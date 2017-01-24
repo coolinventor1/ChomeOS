@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68f3faab_0e1b6b90",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "val is just an int, why do we do do_div() here?",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_8a9f4b3f",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "If this check is needed, should we carry it out in ddrmon_isr()?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 21
+      },
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_2a50df73",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "if (irq \u003c 0) {",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 16
+      },
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_8a290bef",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "return irq;\n\nso we do not clobber errors. As far as I rememeber, even though  platform_get_irq() may technically return 0 sane arches should never do it so check for negative value is appropriate.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_4a32732f",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "I do not think you need to store it.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_0a819b9d",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "mod_delayed_work()? Or you really need work not running at all costs when rockchip_dfi_calc_floor_threshold() is executing?",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_ca12e37d",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "} else {\n    ...\n}\n\nsince \"if\" branch has braces.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_2aa57f47",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "I think this happens automatically in driver core.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_8a5aab5d",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T00:42:43Z",
+      "side": 1,
+      "message": "Hmm, not your patch, but why explicit put? You used devm_regulator_get() to get it, it should clean up automacally.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e828cac7_2d9bd9b9",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f3faab_0e1b6b90",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e828cac7_8a9f4b3f",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2017-01-24T00:42:43Z",
       "side": 1,
       "message": "If this check is needed, should we carry it out in ddrmon_isr()?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 21
+      },
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_4d9a8db2",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_8a9f4b3f",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e828cac7_4de8cdf2",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_2a50df73",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 16
+      },
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e828cac7_8a290bef",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 4
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "e828cac7_addce954",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_8a290bef",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e828cac7_4a32732f",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 4
@@ -93,6 +177,24 @@
       "writtenOn": "2017-01-24T00:42:43Z",
       "side": 1,
       "message": "I do not think you need to store it.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_8dd92565",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_4a32732f",
       "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -151,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "e828cac7_cd779da1",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_ca12e37d",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e828cac7_2aa57f47",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 4
@@ -162,6 +282,24 @@
       "writtenOn": "2017-01-24T00:42:43Z",
       "side": 1,
       "message": "I think this happens automatically in driver core.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_2db2b949",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e828cac7_2aa57f47",
       "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "40a4640c_9a2f9839",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T23:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30667c9_6984fe23",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 6
@@ -30,6 +47,23 @@
       "writtenOn": "2017-01-24T20:58:57Z",
       "side": 1,
       "message": "EXPORT_SYMBOL() to make random builders happy?",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9999747_6a58498e",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T23:40:30Z",
+      "side": 1,
+      "message": "Done",
       "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "a849a18a_0d191205",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T23:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84dbbeac_dedc6941",
         "filename": "drivers/devfreq/event/rockchip-dfi.h",
         "patchSetId": 6
@@ -70,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "c3b4407b_b6fa0520",
+        "filename": "drivers/devfreq/event/rockchip-dfi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T23:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0057f6cd_d0284985",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 6
@@ -81,6 +149,23 @@
       "writtenOn": "2017-01-24T20:58:57Z",
       "side": 1,
       "message": "I do not see us unregistering it anywhere and there isn;t even a method to do so. Also the opp notifier. It woudl be great it it was cleaned up in followup CL(s).",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b96d704b_d12d86f0",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T23:40:30Z",
+      "side": 1,
+      "message": "Will do. The opp notifier uses devm by the way, so I don\u0027t think anything needs to be done for that.",
       "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

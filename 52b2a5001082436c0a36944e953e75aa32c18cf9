@@ -16,6 +16,23 @@
       "revId": "52b2a5001082436c0a36944e953e75aa32c18cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff61ec32_dd8be206",
+        "filename": "include/soc/rockchip/rk3399_dmc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-24T23:08:53Z",
+      "side": 1,
+      "message": "Agreed, but Derek suggested that some other file is going to use it in a patch set he is working on. I can not evaluate if it would make sense to use accessors instead of exporting the structure; this is up to Derek to decide.",
+      "revId": "52b2a5001082436c0a36944e953e75aa32c18cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

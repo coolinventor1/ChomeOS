@@ -21,6 +21,8 @@
 #define DMC_MIN_SET_RATE_NS	(250 * NSEC_PER_USEC)
 #define DMC_MIN_VBLANK_NS	(DMC_MIN_SET_RATE_NS + 50 * NSEC_PER_USEC)
 
+#if IS_ENABLED(CONFIG_ARM_RK3399_DMC_DEVFREQ)
+
 struct rk3399_dmcfreq {
 	struct device *dev;
 	struct devfreq *devfreq;
@@ -47,7 +49,6 @@ struct rk3399_dmcfreq {
 	unsigned long volt;
 };
 
-#if IS_ENABLED(CONFIG_ARM_RK3399_DMC_DEVFREQ)
 int rockchip_dmcfreq_register_clk_sync_nb(struct devfreq *devfreq,
 					struct notifier_block *nb);
 int rockchip_dmcfreq_unregister_clk_sync_nb(struct devfreq *devfreq,

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f8f6ea_90d780c5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-24T21:34:54Z",
+      "side": 1,
+      "message": "Drop",
+      "range": {
+        "startLine": 2773,
+        "startChar": 45,
+        "endLine": 2773,
+        "endChar": 47
+      },
+      "revId": "c5c5ae01f9309df3313e808cbd0e4310f443d780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac89cd52_50e682bb",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-24T21:34:54Z",
+      "side": 1,
+      "message": "Drop",
+      "range": {
+        "startLine": 2779,
+        "startChar": 55,
+        "endLine": 2779,
+        "endChar": 57
+      },
+      "revId": "c5c5ae01f9309df3313e808cbd0e4310f443d780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

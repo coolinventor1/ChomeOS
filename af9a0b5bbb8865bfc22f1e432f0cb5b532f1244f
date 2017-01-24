@@ -101,6 +101,23 @@
       "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2665c4fa_83074bbd",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:59:54Z",
+      "side": 1,
+      "message": "Ah, sorry, I see the CL removing it now.",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

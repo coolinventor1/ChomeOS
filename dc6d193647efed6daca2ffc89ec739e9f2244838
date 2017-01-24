@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "08f6fe9d_f14d20d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-24T02:40:46Z",
+      "side": 1,
+      "message": "Yeah, typo. :(",
+      "parentUuid": "e8852ac9_1995d823",
+      "revId": "dc6d193647efed6daca2ffc89ec739e9f2244838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_990b28d9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -42,6 +60,24 @@
         "endLine": 12,
         "endChar": 14
       },
+      "revId": "dc6d193647efed6daca2ffc89ec739e9f2244838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f0f69f_f3cfe8aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-24T02:40:46Z",
+      "side": 1,
+      "message": "Yeah, the problem was that it was being called after modeset disables/enables, but actually that had some positive sides too (of unknown usefulness for ChromeOS, though), we could reconfigure the CRTC without making the display blink.",
+      "parentUuid": "e8852ac9_990b28d9",
       "revId": "dc6d193647efed6daca2ffc89ec739e9f2244838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -17,6 +17,8 @@
 
 #include <linux/platform_device.h>
 
+#define VPU_SUPPORT_LOG
+
 /**
  * VPU (video processor unit) is a tiny processor controlling video hardware
  * related to video codec, scaling and color format converting.
@@ -191,4 +193,9 @@ int vpu_load_firmware(struct platform_device *pdev);
  **/
 void *vpu_mapping_dm_addr(struct platform_device *pdev,
 			  u32 dtcm_dmem_addr);
+
+#ifdef VPU_SUPPORT_LOG
+int vpu_dump_log(struct platform_device *pdev);
+#endif
+
 #endif /* _MTK_VPU_H */

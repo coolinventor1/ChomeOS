@@ -153,6 +153,9 @@ struct vpu_run {
 	char fw_ver[VPU_FW_VER_LEN];
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+#ifdef VPU_SUPPORT_LOG
+	u32 log_buf;
+#endif
 	wait_queue_head_t wq;
 };
 
@@ -288,6 +291,39 @@ static void vpu_dump_status(struct mtk_vpu *vpu)
 		 vpu_cfg_readl(vpu, VPU_TO_HOST),
 		 vpu_cfg_readl(vpu, VPU_WDT_REG));
 }
+
+int vpu_dump_log(struct platform_device *pdev)
+{
+#ifdef VPU_SUPPORT_LOG
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+	void *log_buf;
+	int ret;
+	
+	if (!vpu) {
+		dev_err(&pdev->dev, "vpu device in not ready\n");
+		return -EPROBE_DEFER;
+	}
+
+	ret = vpu_clock_enable(vpu);
+	if (ret) {
+		dev_err(vpu->dev, "[VPU] enable clock failed %d\n", ret);
+		return 0;
+	}
+	
+	log_buf = (__force void *)vpu->reg.tcm;
+	log_buf += VPU_DTCM_OFFSET;
+	log_buf += vpu->run.log_buf;
+
+	pr_info("\nVPU log:\n");
+	pr_info("%s", (char *)log_buf);
+	pr_info("\nend of VPU log\n");
+	vpu_clock_disable(vpu);
+#else
+	pr_info("vpu: not support log dump\n");
+#endif
+	return 0;
+}
+EXPORT_SYMBOL_GPL(vpu_dump_log);
 
 int vpu_ipi_register(struct platform_device *pdev,
 		     enum ipi_id id, ipi_handler_t handler,
@@ -703,6 +739,9 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(vpu->run.fw_ver, run->fw_ver, VPU_FW_VER_LEN);
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
+#ifdef VPU_SUPPORT_LOG
+	vpu->run.log_buf = run->log_buf;
+#endif
 	wake_up_interruptible(&vpu->run.wq);
 }
 

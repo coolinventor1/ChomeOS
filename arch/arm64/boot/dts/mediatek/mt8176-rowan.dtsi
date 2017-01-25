@@ -74,9 +74,16 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&gpio_keys_pins>;
 
+		home {
+			label = "Home";
+			gpios = <&pio 2 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_HOME>;
+			gpio-key,wakeup;
+		};
+
 		lid {
 			label = "Lid";
-			gpios = <&pio 69 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 120 GPIO_ACTIVE_LOW>;
 			linux,code = <0>; /* SW_LID */
 			linux,input-type = <5>; /* EV_SW */
 			gpio-key,wakeup;
@@ -92,7 +99,7 @@
 
 		tablet_mode {
 			label = "Tablet_mode";
-			gpios = <&pio 121 GPIO_ACTIVE_HIGH>;
+			gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
 			linux,code = <1>; /* SW_TABLET_MODE */
 			linux,input-type = <5>; /* EV_SW */
 			gpio-key,wakeup;
@@ -564,6 +571,11 @@
 	};
 
 	gpio_keys_pins: gpio_keys_pins {
+		home_pin {
+			pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
+			bias-pull-up;
+		};
+
 		volume_pins {
 			pinmux = <MT8173_PIN_123_KPCOL1__FUNC_GPIO123>,
 				 <MT8173_PIN_124_KPCOL2__FUNC_GPIO124>;
@@ -571,7 +583,7 @@
 		};
 
 		tablet_mode_pins {
-			pinmux = <MT8173_PIN_121_KPROW2__FUNC_GPIO121>;
+			pinmux = <MT8173_PIN_116_UCTS0__FUNC_GPIO116>;
 			bias-pull-up;
 		};
 	};

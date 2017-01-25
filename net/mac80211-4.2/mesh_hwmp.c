@@ -319,6 +319,7 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	struct rate_info rinfo;
 	unsigned long delta;
 	u32 fail_avg = sta->mesh->fail_avg;
+	u8 fail_avg_weight = sta->sdata->u.mesh.fail_avg_weight;
 
 	if (!ieee80211_is_data(hdr->frame_control))
 		return;
@@ -326,8 +327,9 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	failed = !(txinfo->flags & IEEE80211_TX_STAT_ACK);
 
 	/* moving average, scaled to 100 */
-	fail_avg = ((80 * fail_avg + 5) / 100 +
-		    20 * (retry_count + failed) / (retry_count +1));
+	fail_avg = (((100 - fail_avg_weight) * fail_avg + 5) / 100 +
+		    fail_avg_weight * (retry_count + failed) /
+		    (retry_count + 1));
 
 	/* bump up fail average since fractional part of average is ignored.
 	 * Otherwise fail average always stuck at the same level and

@@ -719,6 +719,7 @@ struct ieee80211_if_mesh {
 	int meshconf_offset;
 
 	u8 path_switch_threshold;
+	u8 fail_avg_weight;
 
 #if CONFIG_MAC80211_DEBUGFS
 	/* mpath debugfs structures */

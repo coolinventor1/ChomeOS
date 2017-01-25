@@ -522,6 +522,20 @@ static void mtk_mdp_process_done(void *priv, int vb_state)
 	v4l2_m2m_job_finish(ctx->mdp_dev->m2m_dev, ctx->m2m_ctx);
 }
 
+static void mtk_mdp_proc_buf(struct mtk_mdp_ctx *ctx)
+{
+	struct mtk_mdp_frame *d_frame;
+	struct vb2_buffer *dst_vb;
+	u8 *va0;
+
+	d_frame = &ctx->d_frame;
+	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
+	
+	va0 = (u8 *)vb2_plane_vaddr(dst_vb, 0);
+	va0[0] = 0x1;
+	va0[1] = 0x2;
+}
+
 static void mtk_mdp_m2m_worker(struct work_struct *work)
 {
 	struct mtk_mdp_ctx *ctx =
@@ -548,12 +562,19 @@ static void mtk_mdp_m2m_worker(struct work_struct *work)
 
 	mtk_mdp_hw_set_rotation(ctx);
 	mtk_mdp_hw_set_global_alpha(ctx);
-
+#if 1
+	mtk_mdp_proc_buf(ctx);
+	vpu_dump_log(mdp->vpu_dev);
+#endif
 	ret = mtk_mdp_vpu_process(&ctx->vpu);
+pr_info("%s %d> ret=%d\n", __func__, __LINE__, ret);
 	if (ret) {
 		dev_err(&mdp->pdev->dev, "processing failed: %d", ret);
 		goto worker_end;
 	}
+#if 1
+	vpu_dump_log(mdp->vpu_dev);
+#endif
 
 	buf_state = VB2_BUF_STATE_DONE;
 

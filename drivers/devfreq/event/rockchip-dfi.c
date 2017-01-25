@@ -19,7 +19,6 @@
 #include <linux/slab.h>
 #include <linux/list.h>
 #include <linux/of.h>
-//#include <soc/rockchip/rk3399_dmc.h>
 
 #include "rockchip-dfi.h"
 #include "../governor.h"

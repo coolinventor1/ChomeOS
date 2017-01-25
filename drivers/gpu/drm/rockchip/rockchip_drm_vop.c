@@ -66,9 +66,6 @@
 		if (vop->data->afbdc) \
 			REG_SET(x, 0, (x)->data->afbdc->name, v, RELAXED)
 
-#define VOP_INTR_GET(vop, name) \
-		vop_read_reg(vop, 0, &vop->data->ctrl->name)
-
 #define VOP_INTR_SET(vop, name, mask, v) \
 		REG_SET_MASK(vop, 0, vop->data->intr->name, mask, v, NORMAL)
 #define VOP_INTR_SET_TYPE(vop, name, type, v) \
@@ -85,11 +82,11 @@
 #define VOP_INTR_GET_TYPE(vop, name, type) \
 		vop_get_intr_type(vop, &vop->data->intr->name, type)
 
-#define VOP_WIN_GET(x, win, name) \
-		vop_read_reg(x, win->base, &win->phy->name)
+#define REG_GET(x, base, reg) \
+		vop_mask_read(x, base + reg.offset, reg.mask, reg.shift)
 
-#define VOP_WIN_GET_YRGBADDR(vop, win) \
-		vop_readl(vop, win->base + win->phy->yrgb_mst.offset)
+#define VOP_WIN_GET(x, win, name) \
+		REG_GET(x, win->base, win->phy->name)
 
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
@@ -198,6 +195,12 @@ static inline void vop_mask_write(struct vop *vop, uint32_t offset,
 		writel_relaxed(v, vop->regs + offset);
 	else
 		writel(v, vop->regs + offset);
+}
+
+static inline uint32_t vop_mask_read(struct vop *vop, uint32_t offset,
+				 uint32_t mask, uint32_t shift)
+{
+	return (vop->regsbak[offset >> 2] >> shift) & mask;
 }
 
 static inline uint32_t vop_get_intr_type(struct vop *vop,

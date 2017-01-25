@@ -88,6 +88,9 @@
 #define VOP_WIN_GET(x, win, name) \
 		REG_GET(x, win->base, win->phy->name)
 
+#define VIP_WIN_TO_INDEX(vop_win) \
+	((vop_win) - (vop_win)->vop->win)
+
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
 
@@ -108,6 +111,7 @@ struct vop {
 	bool is_enabled;
 
 	struct vop_win *afbdc_win;
+	unsigned int win_enabled;
 
 	struct completion dsp_hold_completion;
 
@@ -618,8 +622,24 @@ void rockchip_drm_set_win_enabled(struct drm_crtc *crtc, bool enabled)
 		struct vop_win *vop_win = &vop->win[i];
 		const struct vop_win_data *win = vop_win->data;
 
-		VOP_WIN_SET(vop, win, enable,
-			    enabled && vop_win->base.crtc == crtc);
+		if (enabled) {
+			pr_info("DOUG: %d, mine=%d, his=%d, vop->is_enabled=%d\n",
+				i,
+				(int)!!(vop->win_enabled & BIT(i)),
+				(int)(vop_win->base.crtc == crtc),
+				(int)vop->is_enabled);
+
+			// What's currently proposed:
+			WARN_ON(((int)!!(vop->win_enabled & BIT(i))) != ((int)(vop_win->base.crtc == crtc)));
+
+			// Maybe needed (???):
+			WARN_ON(((int)!!(vop->win_enabled & BIT(i))) != ((int)(vop->is_enabled && vop_win->base.crtc == crtc)));
+
+			VOP_WIN_SET(vop, win, enable,
+				    !!(vop->win_enabled & BIT(i)));
+		} else {
+			VOP_WIN_SET(vop, win, enable, 0);
+		}
 	}
 
 	VOP_AFBDC_SET(vop, enable, enabled && vop->afbdc_win != NULL);
@@ -651,6 +671,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 
 		spin_lock(&vop->reg_lock);
 		VOP_WIN_SET(vop, win, enable, 0);
+		vop->win_enabled &= ~BIT(i);
 		spin_unlock(&vop->reg_lock);
 	}
 
@@ -792,6 +813,7 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
 		vop->afbdc_win = NULL;
 
 	VOP_WIN_SET(vop, win, enable, 0);
+	vop->win_enabled &= ~BIT(VIP_WIN_TO_INDEX(vop_win));
 
 	spin_unlock(&vop->reg_lock);
 }
@@ -914,6 +936,8 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 	}
 
 	VOP_WIN_SET(vop, win, enable, 1);
+	vop->win_enabled |= BIT(VIP_WIN_TO_INDEX(vop_win));
+
 	spin_unlock(&vop->reg_lock);
 }
 
@@ -1697,6 +1721,7 @@ static int vop_initial(struct vop *vop)
 		const struct vop_win_data *win = &vop_data->win[i];
 
 		VOP_WIN_SET(vop, win, enable, 0);
+		vop->win_enabled &= ~BIT(i);
 	}
 
 	vop_cfg_done(vop);

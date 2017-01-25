@@ -153,6 +153,9 @@ struct vpu_run {
 	char fw_ver[VPU_FW_VER_LEN];
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+#ifdef VPU_SUPPORT_LOG
+	u32 log_buf;
+#endif
 	wait_queue_head_t wq;
 };
 
@@ -288,6 +291,80 @@ static void vpu_dump_status(struct mtk_vpu *vpu)
 		 vpu_cfg_readl(vpu, VPU_TO_HOST),
 		 vpu_cfg_readl(vpu, VPU_WDT_REG));
 }
+
+#if 1
+#include <linux/fs.h>
+#include <asm/uaccess.h>
+
+
+static int dump_buf(char *src, int size, char *filename)
+{
+	mm_segment_t oldfs;
+	struct file *dump_file;
+	int ret;
+
+	//pr_info("%s: %s, size=%d\n", __func__, filename, size);
+
+	dump_file = filp_open(filename, O_RDWR | O_CREAT |O_APPEND, 0);
+	if (!dump_file|| IS_ERR(dump_file)) {
+		pr_err("Fail to create the log file %s\n", filename);
+		return -1;
+	}
+
+	oldfs = get_fs();
+	set_fs(KERNEL_DS);
+	ret = vfs_write(dump_file, src, size, &dump_file->f_pos);
+	set_fs(oldfs);
+
+	if(ret != size) {
+		pr_err("Fail to dump file %s, size %d, ret %d\n", filename, size, ret);
+	}
+	filp_close(dump_file, NULL);
+
+	return 0;
+}
+#endif
+
+int vpu_dump_log(struct platform_device *pdev, int idx)
+{
+
+#ifdef VPU_SUPPORT_LOG
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+	void *log_buf;
+	int ret;
+
+	char filename[128];
+
+	if (!vpu) {
+		dev_err(&pdev->dev, "vpu device in not ready\n");
+		return -EPROBE_DEFER;
+	}
+
+	ret = vpu_clock_enable(vpu);
+	if (ret) {
+		dev_err(vpu->dev, "[VPU] enable clock failed %d\n", ret);
+		return 0;
+	}
+
+	log_buf = vpu_mapping_dm_addr(pdev, vpu->run.log_buf);
+
+	pr_info("\nVPU log: log_buf=%p, vpu->run.log_buf=%x\n", log_buf, vpu->run.log_buf);
+	pr_info("%s", (char *)log_buf);
+	pr_info("\nend of VPU log\n");
+
+	sprintf(filename, "/mnt/sdcard1/frame_%d.log", idx);
+
+	dump_buf(log_buf, 131072, filename);
+
+
+	vpu_clock_disable(vpu);
+
+#else
+	pr_info("vpu: not support log dump\n");
+#endif
+	return 0;
+}
+EXPORT_SYMBOL_GPL(vpu_dump_log);
 
 int vpu_ipi_register(struct platform_device *pdev,
 		     enum ipi_id id, ipi_handler_t handler,
@@ -703,6 +780,9 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(vpu->run.fw_ver, run->fw_ver, VPU_FW_VER_LEN);
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
+#ifdef VPU_SUPPORT_LOG
+	vpu->run.log_buf = run->log_buf;
+#endif
 	wake_up_interruptible(&vpu->run.wq);
 }
 

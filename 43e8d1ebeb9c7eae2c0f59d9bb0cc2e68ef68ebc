@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b29956d_db13e547",
+        "filename": "include/uapi/linux/device_jail.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-26T21:30:09Z",
+      "side": 1,
+      "message": "I should have thought of this earlier.  Could we expose something in sysfs instead?  A directory like this:\ndevjail/\n  add - write path here to create\n  remove - write id here to remove\n  ids/\n     dev/bus/usb/001/003 -- return the device id when read.\n     ...\n\nThat would avoid having to carry around linux-headers patches to keep this working.\n\nOtherwise this looks ready to me.",
+      "revId": "43e8d1ebeb9c7eae2c0f59d9bb0cc2e68ef68ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -864,6 +864,7 @@ void mesh_plink_broken(struct sta_info *sta)
 		}
 	}
 	rcu_read_unlock();
+	sta->mesh->fail_avg = 0;
 	if (paths_deactivated > 0)
 		mpath_dbg(sta->sdata, "MESH MPL the link to %pM is broken and %d path deactivated\n",
 			  sta->addr, paths_deactivated);

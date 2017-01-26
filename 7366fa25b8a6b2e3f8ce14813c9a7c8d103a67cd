@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c2fced6_b3be3009",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "Does this have to be a hot loop ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2cbcb89_2c989cd7",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "I think it would be better to return proper error codes.",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d74dbcc3_8e7a0128",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "Does it add value to repeat this message at every suspend/resume cycle ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c2c7b9c_c4eaf9d3",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "-ENOMEM ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7ac5236_d1218142",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "-ENODATA ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06a08ff7_ecf307b2",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "-EPROTO ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "362041eb_a5d65fff",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "Unnecessary whitespace change",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f445f05a_325abd19",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-26T14:52:03Z",
+      "side": 1,
+      "message": "Are you sure you want to repeat that message each time this is called instead of once where the allocation failed (if at all) ?",
+      "revId": "7366fa25b8a6b2e3f8ce14813c9a7c8d103a67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

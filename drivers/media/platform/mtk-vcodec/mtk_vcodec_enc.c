@@ -692,6 +692,7 @@ const struct v4l2_ioctl_ops mtk_venc_ioctl_ops = {
 };
 
 static int vb2ops_venc_queue_setup(struct vb2_queue *vq,
+				   const void *parg,
 				   unsigned int *nbuffers,
 				   unsigned int *nplanes,
 				   unsigned int sizes[], void *alloc_ctxs[])

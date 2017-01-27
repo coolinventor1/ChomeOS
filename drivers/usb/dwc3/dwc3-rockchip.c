@@ -347,6 +347,12 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 		goto err1;
 	}
 
+	reset_control_assert(rockchip->otg_rst);
+	reset_control_deassert(rockchip->otg_rst);
+
+	/* see comment above */
+	msleep(300);
+
 	/* Allocate and initialize the core */
 	ret = of_platform_populate(np, NULL, NULL, dev);
 	if (ret) {
@@ -370,6 +376,8 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 
 	rockchip->dwc = dwc;
 
+	pm_runtime_get_sync(dwc->dev);
+
 	if (dwc->dr_mode == USB_DR_MODE_HOST ||
 	    dwc->dr_mode == USB_DR_MODE_OTG) {
 		struct usb_hcd *hcd = dev_get_drvdata(&rockchip->dwc->xhci->dev);
@@ -384,21 +392,24 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 			goto err2;
 
 		if (rockchip->edev) {
-			if (hcd->state != HC_STATE_HALT) {
-				usb_remove_hcd(hcd->shared_hcd);
-				usb_remove_hcd(hcd);
-			}
-
-			pm_runtime_dont_use_autosuspend(&child_pdev->dev);
-			pm_runtime_allow(&child_pdev->dev);
-			pm_runtime_put_sync(dev);
-
-			phy_power_off(dwc->usb2_generic_phy);
-			phy_power_off(dwc->usb3_generic_phy);
-
 			if (extcon_get_cable_state_(rockchip->edev,
-						    EXTCON_USB_HOST) > 0)
-				schedule_work(&rockchip->otg_work);
+						    EXTCON_USB_HOST) > 0) {
+				rockchip->connected = true;
+			} else {
+				/* clean up if disconnected */
+				if (hcd->state != HC_STATE_HALT) {
+					usb_remove_hcd(hcd->shared_hcd);
+					usb_remove_hcd(hcd);
+				}
+
+				pm_runtime_dont_use_autosuspend(&child_pdev->dev);
+				pm_runtime_allow(&child_pdev->dev);
+
+				pm_runtime_put_sync(dwc->dev);
+
+				phy_power_off(dwc->usb2_generic_phy);
+				phy_power_off(dwc->usb3_generic_phy);
+			}
 		}
 	}
 

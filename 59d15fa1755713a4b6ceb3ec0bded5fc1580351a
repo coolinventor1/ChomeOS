@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80ebd85c_ef27fd12",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2017-01-27T21:26:58Z",
+      "side": 1,
+      "message": "you mean lines 199-212?",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 13
+      },
+      "revId": "59d15fa1755713a4b6ceb3ec0bded5fc1580351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

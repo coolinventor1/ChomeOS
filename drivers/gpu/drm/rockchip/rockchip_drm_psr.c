@@ -209,6 +209,18 @@ int rockchip_drm_psr_flush(struct drm_crtc *crtc)
 }
 EXPORT_SYMBOL(rockchip_drm_psr_flush);
 
+int rockchip_drm_psr_cancel(struct drm_crtc *crtc)
+{
+	struct psr_drv *psr = find_psr_by_crtc(crtc);
+	if (IS_ERR(psr))
+		return PTR_ERR(psr);
+
+	cancel_delayed_work_sync(&psr->flush_work);
+	return 0;
+}
+EXPORT_SYMBOL(rockchip_drm_psr_cancel);
+
+
 /**
  * rockchip_drm_psr_flush_all - force to flush all registered PSR encoders
  * @dev: drm device

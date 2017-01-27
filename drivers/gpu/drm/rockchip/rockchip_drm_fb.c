@@ -306,6 +306,17 @@ rockchip_drm_psr_flush_state(struct drm_atomic_state *state)
 }
 
 static void
+rockchip_drm_psr_cancel_state(struct drm_atomic_state *state)
+{
+	struct drm_crtc_state *crtc_state;
+	struct drm_crtc *crtc;
+	int i;
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i)
+		rockchip_drm_psr_cancel(crtc);
+}
+
+static void
 rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 {
 	struct drm_atomic_state *state = commit->state;
@@ -332,7 +343,7 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	 * See the kerneldoc entries for these three functions for more details.
 	 */
 
-	rockchip_drm_psr_flush_state(state);
+	rockchip_drm_psr_cancel_state(state);
 
 	mutex_lock(&commit->hw_lock);
 
@@ -343,6 +354,8 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	drm_atomic_helper_commit_planes(dev, state, true);
 
 	mutex_unlock(&commit->hw_lock);
+
+	rockchip_drm_psr_flush_state(state);
 
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 

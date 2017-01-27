@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd59427_705c6013",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Kind of unusual to move this outside the lock. That means it is guaranteed not to be set after it was read and before the lock is acquired, I hope.",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52eb87c3_691f8eae",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Th original code used a loop here to catch events received after reading the status register. Normally that is done to avoid race conditions. Hope it is ok and the impact is understood (presumably, just making sure).",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bec1664c_cc139f68",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "space before and after \u0026",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "110da30b_9cec1356",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "In this case it would probably be better to add { } in both branches of the if statement. Not because it is needed, but because the else path is more than one line.",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2065f81d_4ce015db",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Preferred alignment would be to have the \u0026\u0026 in the first line and align the second line with \u0027(\u0027.",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e92cd5ff_56e32f10",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Unnecessary { }",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d9c863c_6fa641e2",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Are you sure you want to kep this ? I thought it caused trouble.",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "196c6703_d103f319",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "I think there is a ; too much, or the if and the alignment of the next line doesn\u0027t really make sense.",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59cae817_9375a71f",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-27T06:47:18Z",
+      "side": 1,
+      "message": "Unnecessary initialization",
+      "revId": "503d5898636d3d383f7ecf504b5e51a3200af3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

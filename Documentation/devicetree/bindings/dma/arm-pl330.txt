@@ -20,6 +20,8 @@ Optional properties:
   - resets: contains an entry for each entry in reset-names.
 	    See ../reset/reset.txt for details.
   - reset-names: must contain at least "dma", and optional is "dma-ocp".
+  - microcode-cached: Present if DMA microcode should reside in cached memory
+    rather than uncached memory (e.g. Intel Arria 10 devices)
 
 Example:
 

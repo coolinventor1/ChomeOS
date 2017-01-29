@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baa04e8_844576a9",
+        "filename": "drivers/net/wireless/ar10k/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2017-01-29T09:42:29Z",
+      "side": 1,
+      "message": "Will defer to snanda@ and dtor@ if this is acceptable or not.\nParticularly if a system can have one of two wifi modules. \nWould lack of CONFIG_AR10K\u003dm hurt that case? \nWould we have two separate overlays then?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "e717b4806e6b1b3498e9ab5a70a68b3d4985236c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

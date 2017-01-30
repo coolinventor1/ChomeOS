@@ -3293,8 +3293,8 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	    css->queue[IPU3_CSS_QUEUE_VF].css_fmt->bayer_order;
 	cfg_iter->vf_info.raw_type = IMGU_ABI_RAW_TYPE_BAYER;
 
-	cfg_iter->dvs_envelope.width = css->envelope.width;
-	cfg_iter->dvs_envelope.height = css->envelope.height;
+	cfg_iter->dvs_envelope.width = css->envelope.w;
+	cfg_iter->dvs_envelope.height = css->envelope.h;
 
 	/* Configure reference (delay) frames */
 
@@ -3531,8 +3531,8 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	sp_stage->frames.dvs_buf.buf_src.queue_id = IMGU_ABI_QUEUE_G_ID;
 	sp_stage->frames.dvs_buf.buf_type = IMGU_ABI_BUFFER_TYPE_DIS_STATISTICS;
 
-	sp_stage->dvs_envelope.width = css->envelope.width;
-	sp_stage->dvs_envelope.height = css->envelope.height;
+	sp_stage->dvs_envelope.width = css->envelope.w;
+	sp_stage->dvs_envelope.height = css->envelope.h;
 
 	sp_stage->isp_pipe_version = bi->info.isp.sp.pipeline.isp_pipe_version;
 	sp_stage->isp_deci_log_factor = clamp(
@@ -4300,8 +4300,8 @@ int ipu3_css_fmt_set(struct ipu3_css *css,
 	css->current_binary = r;
 	bi = &css->fwp->binary_header[r];
 
-	css->envelope.width = ENVELOPE_WIDTH;
-	css->envelope.height = ENVELOPE_HEIGHT;
+	css->envelope.w = ENVELOPE_WIDTH;
+	css->envelope.h = ENVELOPE_HEIGHT;
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++)
 		if (ipu3_css_queue_init(&css->queue[i], fmts[i],

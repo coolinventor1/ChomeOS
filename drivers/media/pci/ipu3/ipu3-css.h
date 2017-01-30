@@ -175,11 +175,7 @@ struct ipu3_css {
 		unsigned int bytesperpixel;
 	} aux_frames[IPU3_CSS_AUX_FRAME_TYPES];
 
-	struct {
-		/* DVS envelope size for left, right, top, and bottom */
-		unsigned int width;
-		unsigned int height;
-	} envelope;
+	struct ipu3_css_resolution envelope;    /* DVS envelope size */
 
 	struct ipu3_css_queue queue[IPU3_CSS_QUEUES];
 	struct ipu3_css_map abi_buffers[IPU3_CSS_QUEUES]

@@ -24,11 +24,13 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+#include "../../codecs/rt5514.h"
 #include "../../codecs/rt5663.h"
 #include "../../codecs/hdac_hdmi.h"
 #include "../skylake/skl.h"
 
 #define KBL_REALTEK_CODEC_DAI	"rt5663-aif"
+#define KBL_REALTEK_DSP_CODEC_DAI "rt5514-aif"
 #define KBL_MAXIM_CODEC_DAI "max98927-aif1"
 #define DMIC_CH(p)     p->list[p->count-1]
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de8a312_d88198ea",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-31T02:17:20Z",
+      "side": 1,
+      "message": "policy-\u003ecur is updated after the POSTCHANGE transition notifiers are called. This could technically race with the trans_notify function with the following:\n-freq-\u003enew \u003d\u003d 1.8GHz\n-freq-\u003eold \u003d\u003d 1GHz\n-cpufreq_max \u003d\u003d 2GHz\n-run trans_notify up until right after the comparison \"per_cpu(cpufreq_max, freq-\u003ecpu) \u003d\u003d freq-\u003enew\"\n-policy_notify runs, and lowers the max to 1.8GHz. It compares to policy-\u003ecur (which is still 1GHz)\n-Neither schedules the kthread_work.\n\nThis can be fixed by using the per_cpu cpufreq_cur values instead of policy-\u003ecur. I don\u0027t think that this has a race that causes a bug (such as not boosting when you should).\n\nWe can also just remove dmcfreq-\u003eboosted and just have a short function that compares the cur and max per_cpu values for the cpus in the cpufreq_policy_mask.",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "515182c8_54b31b5b",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-31T02:17:20Z",
+      "side": 1,
+      "message": "Forgot to remove the braces here.",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

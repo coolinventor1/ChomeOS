@@ -3293,8 +3293,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	    css->queue[IPU3_CSS_QUEUE_VF].css_fmt->bayer_order;
 	cfg_iter->vf_info.raw_type = IMGU_ABI_RAW_TYPE_BAYER;
 
-	cfg_iter->dvs_envelope.width = css->envelope.w;
-	cfg_iter->dvs_envelope.height = css->envelope.h;
+	cfg_iter->dvs_envelope.width = css->rect[IPU3_CSS_RECT_ENVELOPE].width;
+	cfg_iter->dvs_envelope.height =
+		css->rect[IPU3_CSS_RECT_ENVELOPE].height;
 
 	/* Configure reference (delay) frames */
 
@@ -3531,8 +3532,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	sp_stage->frames.dvs_buf.buf_src.queue_id = IMGU_ABI_QUEUE_G_ID;
 	sp_stage->frames.dvs_buf.buf_type = IMGU_ABI_BUFFER_TYPE_DIS_STATISTICS;
 
-	sp_stage->dvs_envelope.width = css->envelope.w;
-	sp_stage->dvs_envelope.height = css->envelope.h;
+	sp_stage->dvs_envelope.width = css->rect[IPU3_CSS_RECT_ENVELOPE].width;
+	sp_stage->dvs_envelope.height =
+		css->rect[IPU3_CSS_RECT_ENVELOPE].height;
 
 	sp_stage->isp_pipe_version = bi->info.isp.sp.pipeline.isp_pipe_version;
 	sp_stage->isp_deci_log_factor = clamp(
@@ -4125,7 +4127,8 @@ error_no_memory:
  * is found.
  */
 int ipu3_css_fmt_try(struct ipu3_css *css,
-		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES])
+		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
+		     struct v4l2_rect *rects[IPU3_CSS_RECTS])
 {
 	static const char *qnames[IPU3_CSS_QUEUES] = {
 		[IPU3_CSS_QUEUE_IN] = "in",
@@ -4135,12 +4138,17 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	const int binary_nr = css->fwp->file_header.binary_nr;
 	const char *name;
 	struct ipu3_css_queue dummy_queue[IPU3_CSS_QUEUES];
+	struct v4l2_rect dummy_rect[IPU3_CSS_RECTS];
 	struct v4l2_pix_format *in = fmts[IPU3_CSS_QUEUE_IN] ?
 	    &dummy_queue[IPU3_CSS_QUEUE_IN].pix_fmt : NULL;
 	struct v4l2_pix_format *out = fmts[IPU3_CSS_QUEUE_OUT] ?
 	    &dummy_queue[IPU3_CSS_QUEUE_OUT].pix_fmt : NULL;
 	struct v4l2_pix_format *vf = fmts[IPU3_CSS_QUEUE_VF] ?
 	    &dummy_queue[IPU3_CSS_QUEUE_VF].pix_fmt : NULL;
+	struct v4l2_rect *eff = rects[IPU3_CSS_RECT_EFFECTIVE] ?
+		&dummy_rect[IPU3_CSS_RECT_EFFECTIVE] : NULL;
+	struct v4l2_rect *bds = rects[IPU3_CSS_RECT_BDS] ?
+		&dummy_rect[IPU3_CSS_RECT_BDS] : NULL;
 	bool need_bds_half = false;
 	int i, j;
 
@@ -4282,7 +4290,8 @@ bad_format:
 }
 
 int ipu3_css_fmt_set(struct ipu3_css *css,
-		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES])
+		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
+		     struct v4l2_rect *rects[IPU3_CSS_RECTS])
 {
 	static const unsigned int ENVELOPE_WIDTH = 8;
 	static const unsigned int ENVELOPE_HEIGHT = 8;
@@ -4294,14 +4303,14 @@ int ipu3_css_fmt_set(struct ipu3_css *css,
 	int size;
 
 	ipu3_css_binary_cleanup(css);
-	r = ipu3_css_fmt_try(css, fmts);
+	r = ipu3_css_fmt_try(css, fmts, rects);
 	if (r < 0)
 		return r;
 	css->current_binary = r;
 	bi = &css->fwp->binary_header[r];
 
-	css->envelope.w = ENVELOPE_WIDTH;
-	css->envelope.h = ENVELOPE_HEIGHT;
+	css->rect[IPU3_CSS_RECT_ENVELOPE].width = ENVELOPE_WIDTH;
+	css->rect[IPU3_CSS_RECT_ENVELOPE].height = ENVELOPE_HEIGHT;
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++)
 		if (ipu3_css_queue_init(&css->queue[i], fmts[i],

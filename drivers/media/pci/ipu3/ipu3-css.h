@@ -42,6 +42,11 @@
 #define IPU3_CSS_QUEUE_STAT_LACE	6
 #define IPU3_CSS_QUEUES			7
 
+#define IPU3_CSS_RECT_EFFECTIVE		0       /* Effective resolution */
+#define IPU3_CSS_RECT_BDS		1       /* Resolution after BDS */
+#define IPU3_CSS_RECT_ENVELOPE		2       /* DVS envelope size */
+#define IPU3_CSS_RECTS			3
+
 #define IPU3_CSS_POOL_SIZE		4
 
 /*
@@ -175,9 +180,8 @@ struct ipu3_css {
 		unsigned int bytesperpixel;
 	} aux_frames[IPU3_CSS_AUX_FRAME_TYPES];
 
-	struct ipu3_css_resolution envelope;    /* DVS envelope size */
-
 	struct ipu3_css_queue queue[IPU3_CSS_QUEUES];
+	struct v4l2_rect rect[IPU3_CSS_RECTS];
 	struct ipu3_css_map abi_buffers[IPU3_CSS_QUEUES]
 				    [IMGU_ABI_HOST2SP_BUFQ_SIZE];
 
@@ -395,9 +399,11 @@ int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 		  void __iomem *base, dma_addr_t mmu_l1_addr);
 void ipu3_css_cleanup(struct ipu3_css *css);
 int ipu3_css_fmt_try(struct ipu3_css *css,
-		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES]);
+		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
+		     struct v4l2_rect *rects[IPU3_CSS_RECTS]);
 int ipu3_css_fmt_set(struct ipu3_css *css,
-		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES]);
+		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
+		     struct v4l2_rect *rects[IPU3_CSS_RECTS]);
 int ipu3_css_buf_queue(struct ipu3_css *css, struct ipu3_css_buffer *b);
 struct ipu3_css_buffer *ipu3_css_buf_dequeue(struct ipu3_css *css);
 int ipu3_css_set_parameters(struct ipu3_css *css,

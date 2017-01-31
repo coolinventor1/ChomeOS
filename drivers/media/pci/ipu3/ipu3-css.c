@@ -15,6 +15,7 @@
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
 #include <linux/firmware.h>
+#include <linux/gcd.h>
 #include <linux/slab.h>
 #include <linux/string.h>
 #include <linux/swab.h>
@@ -44,6 +45,10 @@
 				 IMGU_IRQCTRL_IRQ_SW_PIN(1))
 
 #define IPU3_CSS_FORMAT_BPP_DEN	50	/* Denominator */
+
+/* Some sane limits for resolutions */
+#define IPU3_CSS_MIN_RES	32
+#define IPU3_CSS_MAX_RES	65535
 
 /* Formats supported by IPU3 Camera Sub System */
 static const struct ipu3_css_format ipu3_css_formats[] = {
@@ -295,8 +300,6 @@ static const struct {
 static int ipu3_css_queue_init(struct ipu3_css_queue *queue,
 			       struct v4l2_pix_format *fmt, u32 flags)
 {
-	static const u32 MIN_DIMENSION = 16;	/* Some sane limits */
-	static const u32 MAX_DIMENSION = 65535;
 	struct v4l2_pix_format *const f = &queue->pix_fmt;
 	int i;
 
@@ -322,10 +325,10 @@ static int ipu3_css_queue_init(struct ipu3_css_queue *queue,
 		f->width = 1;
 		f->height = 1;
 	} else {
-		f->width = ALIGN(clamp(f->width,
-				       MIN_DIMENSION, MAX_DIMENSION), 2);
-		f->height = ALIGN(clamp(f->height,
-					MIN_DIMENSION, MAX_DIMENSION), 2);
+		f->width = ALIGN(clamp_t(u32, f->width,
+				       IPU3_CSS_MIN_RES, IPU3_CSS_MAX_RES), 2);
+		f->height = ALIGN(clamp_t(u32, f->height,
+					IPU3_CSS_MIN_RES, IPU3_CSS_MAX_RES), 2);
 	}
 	queue->width_pad = ALIGN(f->width, queue->css_fmt->width_align);
 	if (queue->css_fmt->frame_format != IPU3_UAPI_FRAME_FORMAT_RAW_PACKED)
@@ -4119,6 +4122,17 @@ error_no_memory:
 	return -ENOMEM;
 }
 
+static u32 ipu3_css_adjust(u32 res, u32 max, u32 align)
+{
+	if (res < IPU3_CSS_MIN_RES)
+		res = IPU3_CSS_MIN_RES;
+	res = roundclosest(res, align);
+	if (res > max)
+		res = round_down(max, align);
+
+	return res;
+}
+
 /* Select a binary matching the required resolutions and formats */
 static int ipu3_css_find_binary(struct ipu3_css *css,
 				struct ipu3_css_queue queue[IPU3_CSS_QUEUES],
@@ -4221,59 +4235,132 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
 		     struct v4l2_rect *rects[IPU3_CSS_RECTS])
 {
+	static const u32 EFF_ALIGN_W = 2;
+	static const u32 BDS_ALIGN_W = 4;
+	static const u32 OUT_ALIGN_W = 8;
+	static const u32 OUT_ALIGN_H = 4;
+	static const u32 VF_ALIGN_W  = 2;
+	static const unsigned int ENVELOPE_WIDTH = 8;	/* Hard coded for now */
+	static const unsigned int ENVELOPE_HEIGHT = 8;
 	static const char *qnames[IPU3_CSS_QUEUES] = {
 		[IPU3_CSS_QUEUE_IN] = "in",
+		[IPU3_CSS_QUEUE_PARAMS]    = "params",
 		[IPU3_CSS_QUEUE_OUT] = "out",
 		[IPU3_CSS_QUEUE_VF] = "vf",
+		[IPU3_CSS_QUEUE_STAT_3A]   = "3a",
+		[IPU3_CSS_QUEUE_STAT_DVS]  = "dvs",
+		[IPU3_CSS_QUEUE_STAT_LACE] = "lace",
 	};
-	struct ipu3_css_queue dummy_queue[IPU3_CSS_QUEUES];
-	struct v4l2_rect dummy_rect[IPU3_CSS_RECTS];
-	struct v4l2_pix_format *in = fmts[IPU3_CSS_QUEUE_IN] ?
-	    &dummy_queue[IPU3_CSS_QUEUE_IN].pix_fmt : NULL;
-	struct v4l2_pix_format *out = fmts[IPU3_CSS_QUEUE_OUT] ?
-	    &dummy_queue[IPU3_CSS_QUEUE_OUT].pix_fmt : NULL;
-	struct v4l2_pix_format *vf = fmts[IPU3_CSS_QUEUE_VF] ?
-	    &dummy_queue[IPU3_CSS_QUEUE_VF].pix_fmt : NULL;
-	struct v4l2_rect *eff = rects[IPU3_CSS_RECT_EFFECTIVE] ?
-		&dummy_rect[IPU3_CSS_RECT_EFFECTIVE] : NULL;
-	struct v4l2_rect *bds = rects[IPU3_CSS_RECT_BDS] ?
-		&dummy_rect[IPU3_CSS_RECT_BDS] : NULL;
+	static const char *rnames[IPU3_CSS_RECTS] = {
+		[IPU3_CSS_RECT_EFFECTIVE] = "effective resolution",
+		[IPU3_CSS_RECT_BDS]       = "bayer-domain scaled resolution",
+		[IPU3_CSS_RECT_ENVELOPE]  = "DVS envelope size",
+	};
+	struct ipu3_css_queue q[IPU3_CSS_QUEUES];
+	struct v4l2_rect r[IPU3_CSS_RECTS] = { };
+	struct v4l2_pix_format *const in  = &q[IPU3_CSS_QUEUE_IN].pix_fmt;
+	struct v4l2_pix_format *const out = &q[IPU3_CSS_QUEUE_OUT].pix_fmt;
+	struct v4l2_pix_format *const vf  = &q[IPU3_CSS_QUEUE_VF].pix_fmt;
+	struct v4l2_rect       *const eff = &r[IPU3_CSS_RECT_EFFECTIVE];
+	struct v4l2_rect       *const bds = &r[IPU3_CSS_RECT_BDS];
+	struct v4l2_rect       *const env = &r[IPU3_CSS_RECT_ENVELOPE];
 	int binary, i;
 
-	/* Always require one input and vf only if out is also enabled */
-	if (!in || (vf && !out))
-		goto bad_format;
+	u32 sf, f, g, gran, gsf, n;
 
 	/* Adjust all formats, get statistics buffer sizes and formats */
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
-		if (qnames[i]) {
 			if (fmts[i])
-				dev_dbg(css->dev, "%s %s: (%i,%i) fmt 0x%x\n",
-					__func__, qnames[i],
-					fmts[i]->width, fmts[i]->height,
+			dev_dbg(css->dev, "%s %s: (%i,%i) fmt 0x%x\n", __func__,
+				qnames[i], fmts[i]->width, fmts[i]->height,
 					fmts[i]->pixelformat);
 			else
-				dev_dbg(css->dev, "%s %s: (not set)\n",
-					__func__, qnames[i]);
+			dev_dbg(css->dev, "%s %s: (not set)\n",	__func__,
+				qnames[i]);
+		if (ipu3_css_queue_init(&q[i], fmts[i],
+					IPU3_CSS_QUEUE_TO_FLAGS(i))) {
+			dev_notice(css->dev, "can not initialize queue %s\n",
+				   qnames[i]);
+			return -EINVAL;
 		}
-		if (ipu3_css_queue_init(&dummy_queue[i], fmts[i],
-					IPU3_CSS_QUEUE_TO_FLAGS(i)))
-			goto bad_format;
 	}
-
+	for (i = 0; i < IPU3_CSS_RECTS; i++) {
+		if (rects[i]) {
+			dev_dbg(css->dev, "%s %s: (%i,%i)\n", __func__,
+				rnames[i], rects[i]->width, rects[i]->height);
+			r[i].width  = rects[i]->width;
+			r[i].height = rects[i]->height;
+		} else
+			dev_dbg(css->dev, "%s %s: (not set)\n", __func__,
+				rnames[i]);
 	/* For now, force known good resolutions */
-	if (in) {
-		in->width = fmts[IPU3_CSS_QUEUE_IN]->width;
-		in->height = fmts[IPU3_CSS_QUEUE_IN]->height;
-		in->pixelformat = fmts[IPU3_CSS_QUEUE_IN]->pixelformat;
-	}
-	if (vf) {
-		vf->width = fmts[IPU3_CSS_QUEUE_VF]->width;
-		vf->height = fmts[IPU3_CSS_QUEUE_VF]->height;
-		vf->pixelformat = fmts[IPU3_CSS_QUEUE_VF]->pixelformat;
+		r[i].left = 0;
+		r[i].top  = 0;
 	}
 
-	binary = ipu3_css_find_binary(css, dummy_queue, dummy_rect);
+	/* Always require one input and vf only if out is also enabled */
+	if (!ipu3_css_queue_enabled(&q[IPU3_CSS_QUEUE_IN]) ||
+	    (ipu3_css_queue_enabled(&q[IPU3_CSS_QUEUE_VF]) &&
+	     !ipu3_css_queue_enabled(&q[IPU3_CSS_QUEUE_OUT]))) {
+		dev_notice(css->dev, "required queues are disabled\n");
+		return -EINVAL;
+	}
+
+	if (!ipu3_css_queue_enabled(&q[IPU3_CSS_QUEUE_OUT])) {
+			out->width = in->width;
+			out->height = in->height;
+	}
+	if (eff->width <= 0 || eff->height <= 0) {
+		eff->width = in->width;
+		eff->height = in->height;
+		}
+	if (bds->width <= 0 || bds->height <= 0) {
+		bds->width = out->width;
+		bds->height = out->height;
+	}
+
+	env->width  = ENVELOPE_WIDTH;
+	env->height = ENVELOPE_HEIGHT;
+
+	in->width   = ipu3_css_adjust(in->width, IPU3_CSS_MAX_RES, 1);
+	in->height  = ipu3_css_adjust(in->height, IPU3_CSS_MAX_RES, 1);
+	eff->width  = ipu3_css_adjust(eff->width, in->width, EFF_ALIGN_W);
+	eff->height = ipu3_css_adjust(eff->height, in->height, 1);
+	bds->width  = ipu3_css_adjust(bds->width, eff->width, BDS_ALIGN_W);
+	bds->height = ipu3_css_adjust(bds->height, eff->height, 1);
+	out->width  = ipu3_css_adjust(out->width, bds->width, OUT_ALIGN_W);
+	out->height = ipu3_css_adjust(out->height, bds->height, OUT_ALIGN_H);
+	vf->width   = ipu3_css_adjust(vf->width, out->width, VF_ALIGN_W);
+	vf->height  = ipu3_css_adjust(vf->height, out->height, 1);
+	f = DIV_ROUND_UP(bds->height, IMGU_BDS_GRANULARITY);
+	bds->height = f * IMGU_BDS_GRANULARITY;
+	sf = eff->height / f;		/* Scale factor */
+	if (sf < IMGU_BDS_GRANULARITY) {
+		eff->width = bds->width = out->width;
+		eff->height = bds->height = out->height;
+	} else {
+		/* Calculate effective and bds resolutions */
+		eff->height = f * sf;
+
+		g = gcd(IMGU_BDS_GRANULARITY, sf);
+		gran = IMGU_BDS_GRANULARITY / g;
+		gsf = sf / g;
+		while (!IS_ALIGNED(gsf, EFF_ALIGN_W) ||
+		       !IS_ALIGNED(gran, BDS_ALIGN_W)) {
+			gsf *= 2;
+			gran *= 2;
+		}
+		/*
+		 * Now gsf is even and gran multiple of 4. When these are used
+		 * as multiplier to get effective and BDS resolution widths,
+		 * respectively, the result will be also even and multiple of 4.
+		 */
+		n = DIV_ROUND_UP(bds->width, gran);
+		bds->width = n * gran;
+		eff->width = n * gsf;
+	}
+
+	binary = ipu3_css_find_binary(css, q, r);
 
 	if (binary < 0) {
 		dev_dbg(css->dev, "failed to find suitable binary\n");
@@ -4283,19 +4370,26 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	/* Final adjustment and set back the queried formats */
 	for (i = 0; i < IPU3_CSS_QUEUES; i++)
 		if (fmts[i]) {
-			if (ipu3_css_queue_init(&dummy_queue[i],
-						&dummy_queue[i].pix_fmt,
-						IPU3_CSS_QUEUE_TO_FLAGS(i)))
-				goto bad_format;
-			*fmts[i] = dummy_queue[i].pix_fmt;
+			if (ipu3_css_queue_init(&q[i], &q[i].pix_fmt,
+						IPU3_CSS_QUEUE_TO_FLAGS(i))) {
+				dev_err(css->dev,
+					"final resolution adjustment failed\n");
+				return -EINVAL;
+			}
+			*fmts[i] = q[i].pix_fmt;
 		}
+	for (i = 0; i < IPU3_CSS_RECTS; i++)
+		if (rects[i])
+			*rects[i] = r[i];
 
+	dev_dbg(css->dev,
+		"in (%u,%u) eff (%u,%u) bds (%u,%u) out (%u,%u) vf (%u,%u)\n",
+		in->width, in->height, eff->width, eff->height,
+		bds->width, bds->height, out->width, out->height,
+		vf->width, vf->height);
 	return binary;
 
 
-bad_format:
-	dev_dbg(css->dev, "unsupported frame format\n");
-	return -EINVAL;
 }
 
 int ipu3_css_fmt_set(struct ipu3_css *css,

@@ -22,6 +22,29 @@
       "revId": "e717b4806e6b1b3498e9ab5a70a68b3d4985236c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d84296_b3107b30",
+        "filename": "drivers/net/wireless/ar10k/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164534
+      },
+      "writtenOn": "2017-01-31T10:07:33Z",
+      "side": 1,
+      "message": "Yeah! the comment suggests that we are not modular but this is just leftover from backports I\u0027ve missed to clean.\n\nIf you look at next line \"depends on m\" you see ar10k is always a module. In fact we build 4 modules ar10k_ath.ko, ar10k_mac80211.ko, ath10k_pci.ko and ath10k_core.ko  so we are fully modular.\n\nI will remove the useless comment.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "e717b4806e6b1b3498e9ab5a70a68b3d4985236c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

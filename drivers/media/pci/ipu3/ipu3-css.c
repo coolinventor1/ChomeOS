@@ -4119,6 +4119,97 @@ error_no_memory:
 	return -ENOMEM;
 }
 
+/* Select a binary matching the required resolutions and formats */
+static int ipu3_css_find_binary(struct ipu3_css *css,
+				struct ipu3_css_queue queue[IPU3_CSS_QUEUES],
+				struct v4l2_rect rects[IPU3_CSS_RECTS])
+{
+	const int binary_nr = css->fwp->file_header.binary_nr;
+	const char *name;
+
+	const struct v4l2_pix_format *in = &queue[IPU3_CSS_QUEUE_IN].pix_fmt;
+	const struct v4l2_pix_format *out = &queue[IPU3_CSS_QUEUE_OUT].pix_fmt;
+	const struct v4l2_pix_format *vf = &queue[IPU3_CSS_QUEUE_VF].pix_fmt;
+
+	int i, j;
+
+	if (!ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_IN]))
+		return -EINVAL;
+
+	for (i = 0; i < binary_nr; i++) {
+		struct imgu_fw_info *bi = &css->fwp->binary_header[i];
+
+		name = (void*)css->fwp + bi->blob.prog_name_offset;
+
+		/* Check that binary supports memory-to-memory processing */
+		if (bi->info.isp.sp.input.source !=
+		    IMGU_ABI_BINARY_INPUT_SOURCE_MEMORY)
+			continue;
+
+		/* Check that binary supports raw10 input */
+		if (!bi->info.isp.sp.enable.input_feeder &&
+		    !bi->info.isp.sp.enable.input_raw)
+			continue;
+
+		/* Since input is RGGB bayer, need to process colors */
+		if (bi->info.isp.sp.enable.luma_only)
+			continue;
+
+		if (in->width < bi->info.isp.sp.input.min_width ||
+		    in->width > bi->info.isp.sp.input.max_width ||
+		    in->height < bi->info.isp.sp.input.min_height ||
+		    in->height > bi->info.isp.sp.input.max_height)
+			continue;
+
+		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_OUT])) {
+			if (bi->info.isp.num_output_pins <= 0)
+				continue;
+			for (j = 0; j < bi->info.isp.num_output_formats; j++)
+				if (bi->info.isp.output_formats[j] ==
+						queue[IPU3_CSS_QUEUE_OUT].
+						css_fmt->frame_format)
+					break;
+			if (j >= bi->info.isp.num_output_formats)
+				continue;
+
+			if (out->width < bi->info.isp.sp.output.min_width ||
+			    out->width > bi->info.isp.sp.output.max_width ||
+			    out->height < bi->info.isp.sp.output.min_height ||
+			    out->height > bi->info.isp.sp.output.max_height)
+				continue;
+
+			if (out->width > bi->info.isp.sp.internal.max_width ||
+			    out->height > bi->info.isp.sp.internal.max_height)
+				continue;
+		}
+
+		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_VF])) {
+			if (bi->info.isp.num_output_pins <= 1)
+				continue;
+			for (j = 0; j < bi->info.isp.num_output_formats; j++)
+				if (bi->info.isp.output_formats[j] ==
+						queue[IPU3_CSS_QUEUE_VF].
+						css_fmt->frame_format)
+					break;
+			if (j >= bi->info.isp.num_output_formats)
+				continue;
+
+			if (vf->width < bi->info.isp.sp.output.min_width ||
+			    vf->width > bi->info.isp.sp.output.max_width ||
+			    vf->height < bi->info.isp.sp.output.min_height ||
+			    vf->height > bi->info.isp.sp.output.max_height)
+				continue;
+		}
+
+		/* All checks passed, select the binary */
+		dev_dbg(css->dev, "using binary %s\n", name);
+		return i;
+	}
+
+	/* Can not find suitable binary for these parameters */
+	return -EINVAL;
+}
+
 /*
  * Check that there is a binary matching requirements. Parameters may be
  * NULL indicating disabled input/output. Return negative if given
@@ -4135,8 +4226,6 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		[IPU3_CSS_QUEUE_OUT] = "out",
 		[IPU3_CSS_QUEUE_VF] = "vf",
 	};
-	const int binary_nr = css->fwp->file_header.binary_nr;
-	const char *name;
 	struct ipu3_css_queue dummy_queue[IPU3_CSS_QUEUES];
 	struct v4l2_rect dummy_rect[IPU3_CSS_RECTS];
 	struct v4l2_pix_format *in = fmts[IPU3_CSS_QUEUE_IN] ?
@@ -4149,8 +4238,7 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		&dummy_rect[IPU3_CSS_RECT_EFFECTIVE] : NULL;
 	struct v4l2_rect *bds = rects[IPU3_CSS_RECT_BDS] ?
 		&dummy_rect[IPU3_CSS_RECT_BDS] : NULL;
-	bool need_bds_half = false;
-	int i, j;
+	int binary, i;
 
 	/* Always require one input and vf only if out is also enabled */
 	if (!in || (vf && !out))
@@ -4185,104 +4273,25 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		vf->pixelformat = fmts[IPU3_CSS_QUEUE_VF]->pixelformat;
 	}
 
-	/* Select binary matching the required resolutions and formats */
+	binary = ipu3_css_find_binary(css, dummy_queue, dummy_rect);
 
-	for (i = 0; i < binary_nr; i++) {
-		struct imgu_fw_info *bi = &css->fwp->binary_header[i];
-		struct imgu_abi_binary_info *sp = &bi->info.isp.sp;
-
-		name = (void *)css->fwp + bi->blob.prog_name_offset;
-
-		/* Check that binary supports memory-to-memory processing */
-		if (sp->input.source !=
-		    IMGU_ABI_BINARY_INPUT_SOURCE_MEMORY)
-			continue;
-
-		/* Check that binary supports raw10 input */
-		if (!sp->enable.input_feeder &&
-		    !sp->enable.input_raw)
-			continue;
-
-		/* Since input is RGGB bayer, need to process colors */
-		if (sp->enable.luma_only)
-			continue;
-
-		if (in->width < sp->input.min_width ||
-		    in->width > sp->input.max_width ||
-		    in->height < sp->input.min_height ||
-		    in->height > sp->input.max_height)
-			continue;
-
-		if (ipu3_css_queue_enabled(&dummy_queue[IPU3_CSS_QUEUE_OUT])) {
-			if (bi->info.isp.num_output_pins <= 0)
-				continue;
-			for (j = 0; j < bi->info.isp.num_output_formats; j++)
-				if (bi->info.isp.output_formats[j] ==
-				    dummy_queue[IPU3_CSS_QUEUE_OUT].css_fmt->
-				    frame_format)
-					break;
-			if (j >= bi->info.isp.num_output_formats)
-				continue;
-
-			if (out && (out->width < sp->output.min_width ||
-				out->width > sp->output.max_width ||
-				out->height < sp->output.min_height ||
-				out->height > sp->output.max_height))
-				continue;
-
-			if (out
-			    && (out->width > sp->internal.max_width ||
-				out->height > sp->internal.max_height))
-				continue;
-
-			/* For main output only bds is supported */
-			if (need_bds_half &&
-			    !(sp->bds.supported_bds_factors &
-			      IMGU_ABI_BDS_FACTOR_1_00))
-				continue;
-		}
-
-		if (ipu3_css_queue_enabled(&dummy_queue[IPU3_CSS_QUEUE_VF])) {
-			if (bi->info.isp.num_output_pins <= 1)
-				continue;
-			for (j = 0; j < bi->info.isp.num_output_formats; j++)
-				if (bi->info.isp.output_formats[j] ==
-				    dummy_queue[IPU3_CSS_QUEUE_VF].css_fmt->
-				    frame_format)
-					break;
-			if (j >= bi->info.isp.num_output_formats)
-				continue;
-
-			if (vf
-			    && (vf->width < sp->output.min_width ||
-				vf->width > sp->output.max_width ||
-				vf->height < sp->output.min_height ||
-				vf->height > sp->output.max_height))
-				continue;
-		}
-
-		break;
+	if (binary < 0) {
+		dev_dbg(css->dev, "failed to find suitable binary\n");
+		return -EINVAL;
 	}
-	if (i >= binary_nr)
-		goto failed;
-
-	dev_dbg(css->dev, "using binary %s\n", name);
 
 	/* Final adjustment and set back the queried formats */
-	for (j = 0; j < IPU3_CSS_QUEUES; j++)
-		if (fmts[j]) {
-			if (ipu3_css_queue_init(&dummy_queue[j],
-						&dummy_queue[j].pix_fmt,
-						IPU3_CSS_QUEUE_TO_FLAGS(j)))
+	for (i = 0; i < IPU3_CSS_QUEUES; i++)
+		if (fmts[i]) {
+			if (ipu3_css_queue_init(&dummy_queue[i],
+						&dummy_queue[i].pix_fmt,
+						IPU3_CSS_QUEUE_TO_FLAGS(i)))
 				goto bad_format;
-			*fmts[j] = dummy_queue[j].pix_fmt;
+			*fmts[i] = dummy_queue[i].pix_fmt;
 		}
 
-	return i;
+	return binary;
 
-failed:
-	dev_dbg(css->dev, "failed to find suitable binary\n");
-	return -EINVAL;
 
 bad_format:
 	dev_dbg(css->dev, "unsupported frame format\n");

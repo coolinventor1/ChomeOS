@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7dfb60_0baff14e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1125329
+      },
+      "writtenOn": "2017-02-01T19:22:39Z",
+      "side": 1,
+      "message": "Could we have just the value of the peer_ps_state in the file w/o the \"ps_state\" string? \nSo, the output will read:\n# cat peer_ps_state\n1\nand not \n# cat peer_ps_state\nps_state: 1",
+      "revId": "0bfd5b51609530046d31cb900614f9f242a8ed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

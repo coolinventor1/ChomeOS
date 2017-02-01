@@ -4396,29 +4396,37 @@ int ipu3_css_fmt_set(struct ipu3_css *css,
 		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],
 		     struct v4l2_rect *rects[IPU3_CSS_RECTS])
 {
-	static const unsigned int ENVELOPE_WIDTH = 8;
-	static const unsigned int ENVELOPE_HEIGHT = 8;
-
 	static const int BYPC = 2;	/* Bytes per component */
 	struct imgu_fw_info *bi;
+	struct v4l2_rect rect_data[IPU3_CSS_RECTS];
+	struct v4l2_rect *all_rects[IPU3_CSS_RECTS];
 	int i, j, r;
 	unsigned int w, h;
 	int size;
 
 	ipu3_css_binary_cleanup(css);
-	r = ipu3_css_fmt_try(css, fmts, rects);
+	for (i = 0; i < IPU3_CSS_RECTS; i++) {
+		if (rects[i])
+			rect_data[i] = *rects[i];
+		else
+			memset(&rect_data[i], 0, sizeof(rect_data[i]));
+		all_rects[i] = &rect_data[i];
+	}
+	r = ipu3_css_fmt_try(css, fmts, all_rects);
 	if (r < 0)
 		return r;
 	css->current_binary = r;
 	bi = &css->fwp->binary_header[r];
 
-	css->rect[IPU3_CSS_RECT_ENVELOPE].width = ENVELOPE_WIDTH;
-	css->rect[IPU3_CSS_RECT_ENVELOPE].height = ENVELOPE_HEIGHT;
-
 	for (i = 0; i < IPU3_CSS_QUEUES; i++)
 		if (ipu3_css_queue_init(&css->queue[i], fmts[i],
 					IPU3_CSS_QUEUE_TO_FLAGS(i)))
 			return -EINVAL;
+	for (i = 0; i < IPU3_CSS_RECTS; i++) {
+		css->rect[i] = rect_data[i];
+		if (rects[i])
+			*rects[i] = rect_data[i];
+	}
 
 	/* Allocate parameter memory blocks for this binary */
 

@@ -448,6 +448,12 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		ctx->vpu_src_fmt = find_format(dev, pix_fmt_mp->pixelformat,
 					       true);
 		ctx->src_fmt = *pix_fmt_mp;
+
+		/*
+		 * Current destination format might become invalid with newly
+		 * selected codec, so reset it to a safe default.
+		 */
+		reset_dst_fmt(ctx);
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
@@ -1222,7 +1228,7 @@ int rockchip_vpu_dec_init(struct rockchip_vpu_ctx *ctx)
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
 	ctx->vpu_src_fmt = find_format(vpu, DEF_SRC_FMT_DEC, false);
-	ctx->vpu_dst_fmt = find_format(vpu, DEF_DST_FMT_DEC, true);
+	reset_dst_fmt(ctx);
 
 	ctx->run_ops = &rockchip_vpu_dec_run_ops;
 

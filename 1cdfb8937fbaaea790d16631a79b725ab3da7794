@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdbf4759_671755b0",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-02-01T02:49:25Z",
+      "side": 1,
+      "message": "I\u0027m still not quite sure why this is needed, other than because the APIs say so. We shouldn\u0027t need any flushing here.",
+      "range": {
+        "startLine": 396,
+        "startChar": 2,
+        "endLine": 396,
+        "endChar": 32
+      },
+      "revId": "1cdfb8937fbaaea790d16631a79b725ab3da7794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

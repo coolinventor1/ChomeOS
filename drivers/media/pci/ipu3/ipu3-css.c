@@ -2588,8 +2588,7 @@ static int ipu3_css_af_ops_calc(struct ipu3_css *css,
 	    af_config->stripes[0].grid_cfg.height_per_slice;
 	struct ipu3_uapi_af_intra_frame_operations_data *to =
 	    &af_config->operations_data;
-	unsigned int image_height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	unsigned int image_height = css->rect[IPU3_CSS_RECT_BDS].height;
 	unsigned short block_height =
 	    1 << af_config->config.grid_cfg.block_height_log2;
 	unsigned short grid_height = af_config->config.grid_cfg.height;
@@ -2790,7 +2789,7 @@ static int ipu3_css_awb_fr_ops_calc(struct ipu3_css *css,
 	struct ipu3_uapi_awb_fr_intra_frame_operations_data *to =
 	    &awb_fr_config->operations_data;
 	unsigned int image_height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+			css->rect[IPU3_CSS_RECT_BDS].height;
 	unsigned short block_height =
 	    1 << awb_fr_config->config.grid_cfg.block_height_log2;
 	unsigned short grid_height = awb_fr_config->config.grid_cfg.height;
@@ -2987,8 +2986,7 @@ static int ipu3_css_awb_ops_calc(struct ipu3_css *css,
 	    &awb_config->operations_data;
 	const unsigned char grid_height_per_slice =
 	    awb_config->stripes[0].grid.height_per_slice;
-	unsigned int image_height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	unsigned int image_height = css->rect[IPU3_CSS_RECT_BDS].height;
 	unsigned short block_height =
 	    1 << awb_config->config.grid.block_height_log2;
 	unsigned short grid_height = awb_config->config.grid.height;
@@ -3224,6 +3222,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	struct imgu_abi_sp_stage *sp_stage;
 	struct imgu_abi_sp_group *sp_group;
 
+	const unsigned int bds_width_pad =
+		ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, 2 * ISP_VEC_NELEMS);
+
 	enum imgu_abi_param_class c = IMGU_ABI_PARAM_CLASS_CONFIG;
 	enum imgu_abi_memories m = IMGU_ABI_MEM_ISP_DMEM0;
 
@@ -3254,12 +3255,10 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	cfg_iter->input_info.raw_type = IMGU_ABI_RAW_TYPE_BAYER;
 
 	cfg_iter->internal_info.res.width =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+			css->rect[IPU3_CSS_RECT_BDS].width;
 	cfg_iter->internal_info.res.height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
-	cfg_iter->internal_info.padded_width =
-	    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline /
-	    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperpixel;
+			css->rect[IPU3_CSS_RECT_BDS].height;
+	cfg_iter->internal_info.padded_width = bds_width_pad;
 	cfg_iter->internal_info.format =
 	    css->queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
 	cfg_iter->internal_info.raw_bit_depth =
@@ -3311,7 +3310,7 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 
 	cfg_ref->port_b.crop = 0;
 	cfg_ref->port_b.elems = IMGU_ABI_ISP_DDR_WORD_BYTES / BYPC;
-	cfg_ref->port_b.width = css->aux_frames[IPU3_CSS_AUX_FRAME_REF].width;
+	cfg_ref->port_b.width  = css->rect[IPU3_CSS_RECT_BDS].width;
 	cfg_ref->port_b.stride =
 	    css->aux_frames[IPU3_CSS_AUX_FRAME_REF].bytesperline;
 	cfg_ref->width_a_over_b =
@@ -3447,9 +3446,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	    ipu3_css_queue_enabled(&css->queue[IPU3_CSS_QUEUE_VF]);
 
 	sp_stage->frames.effective_in_res.width =
-	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width;
+		css->rect[IPU3_CSS_RECT_EFFECTIVE].width;
 	sp_stage->frames.effective_in_res.height =
-	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height;
+		css->rect[IPU3_CSS_RECT_EFFECTIVE].height;
 	sp_stage->frames.in.info.res.width =
 	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width;
 	sp_stage->frames.in.info.res.height =
@@ -3491,12 +3490,10 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	    IMGU_ABI_QUEUE_EVENT_ID;
 
 	sp_stage->frames.internal_frame_info.res.width =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+					css->rect[IPU3_CSS_RECT_BDS].width;
 	sp_stage->frames.internal_frame_info.res.height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
-	sp_stage->frames.internal_frame_info.padded_width =
-	    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline /
-	    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperpixel;
+					css->rect[IPU3_CSS_RECT_BDS].height;
+	sp_stage->frames.internal_frame_info.padded_width = bds_width_pad;
 
 	sp_stage->frames.internal_frame_info.format =
 	    css->queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
@@ -3539,11 +3536,12 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	sp_stage->dvs_envelope.height =
 		css->rect[IPU3_CSS_RECT_ENVELOPE].height;
 
-	sp_stage->isp_pipe_version = bi->info.isp.sp.pipeline.isp_pipe_version;
+	sp_stage->isp_pipe_version =
+				bi->info.isp.sp.pipeline.isp_pipe_version;
 	sp_stage->isp_deci_log_factor = clamp(
-		max(fls(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width /
+		max(fls(css->rect[IPU3_CSS_RECT_BDS].width /
 					IMGU_MAX_BQ_GRID_WIDTH),
-		    fls(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height /
+		    fls(css->rect[IPU3_CSS_RECT_BDS].height /
 					IMGU_MAX_BQ_GRID_HEIGHT)) - 1, 3, 5);
 	sp_stage->isp_vf_downscale_bits = 0;
 	sp_stage->if_config_index = 255;
@@ -4722,7 +4720,7 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	for (s = 0; s < stripes; s++)
 		acc->stripe.bds_out_stripes[s].height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+					css->rect[IPU3_CSS_RECT_BDS].height;
 	acc->stripe.bds_out_stripes[0].offset = 0;
 	if (stripes <= 1) {
 		acc->stripe.bds_out_stripes[0].width =
@@ -4742,41 +4740,40 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	}
 
 	acc->stripe.effective_stripes[0].height =
-	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_EFFECTIVE].height;
 	acc->stripe.effective_stripes[0].offset = 0;
 	acc->stripe.bds_out_stripes_no_overlap[0].height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_BDS].height;
 	acc->stripe.bds_out_stripes_no_overlap[0].offset = 0;
 	acc->stripe.output_stripes[0].height =
 	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
 	acc->stripe.output_stripes[0].offset = 0;
 	if (stripes <= 1) {
 		acc->stripe.down_scaled_stripes[0].width =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+				css->rect[IPU3_CSS_RECT_BDS].width;
 		acc->stripe.down_scaled_stripes[0].height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_BDS].height;
 		acc->stripe.down_scaled_stripes[0].offset = 0;
 
 		acc->stripe.effective_stripes[0].width =
-		    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width;
+				css->rect[IPU3_CSS_RECT_EFFECTIVE].width;
 		acc->stripe.bds_out_stripes_no_overlap[0].width =
-		    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width, f);
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, f);
 
 		acc->stripe.output_stripes[0].width =
 		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
 	} else { /* Two stripes */
-		bds_ds = css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width *
+		bds_ds = css->rect[IPU3_CSS_RECT_EFFECTIVE].width *
 		    IMGU_BDS_GRANULARITY /
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+			 css->rect[IPU3_CSS_RECT_BDS].width;
 
 		acc->stripe.down_scaled_stripes[0] =
 		    acc->stripe.bds_out_stripes[0];
 		acc->stripe.down_scaled_stripes[1] =
 		    acc->stripe.bds_out_stripes[1];
-		if (!IS_ALIGNED(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
-				f))
+		if (!IS_ALIGNED(css->rect[IPU3_CSS_RECT_BDS].width, f))
 			acc->stripe.down_scaled_stripes[1].width +=
-			    (css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
+				(css->rect[IPU3_CSS_RECT_BDS].width
 			     & (f - 1)) - f;
 
 		acc->stripe.effective_stripes[0].width =
@@ -4786,20 +4783,19 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 		    acc->stripe.down_scaled_stripes[1].width
 		    * bds_ds / IMGU_BDS_GRANULARITY;
 		acc->stripe.effective_stripes[1].height =
-		    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height;
+			css->rect[IPU3_CSS_RECT_EFFECTIVE].height;
 		acc->stripe.effective_stripes[1].offset =
 		    acc->stripe.down_scaled_stripes[1].offset
 		    * bds_ds / IMGU_BDS_GRANULARITY;
 
 		acc->stripe.bds_out_stripes_no_overlap[0].width =
 		    acc->stripe.bds_out_stripes_no_overlap[1].offset =
-		    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
-			  2 * f) / 2;
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, 2 * f) / 2;
 		acc->stripe.bds_out_stripes_no_overlap[1].width =
-		    DIV_ROUND_UP(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
-				 f) / 2 * f;
+			DIV_ROUND_UP(css->rect[IPU3_CSS_RECT_BDS].width, f)
+			/ 2 * f;
 		acc->stripe.bds_out_stripes_no_overlap[1].height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+			css->rect[IPU3_CSS_RECT_BDS].height;
 
 		acc->stripe.output_stripes[0].width =
 		    acc->stripe.down_scaled_stripes[0].width - f;
@@ -4883,9 +4879,8 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	}
 
 	acc->stripe.effective_frame_width =
-	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width;
-	acc->stripe.bds_frame_width =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+				css->rect[IPU3_CSS_RECT_EFFECTIVE].width;
+	acc->stripe.bds_frame_width = css->rect[IPU3_CSS_RECT_BDS].width;
 	acc->stripe.out_frame_width =
 	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
 	acc->stripe.out_frame_height =
@@ -4908,11 +4903,15 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	/* acc_param: input_feeder_config */
 
-	ofs_x = css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
+	ofs_x = ((css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width -
+		  css->rect[IPU3_CSS_RECT_EFFECTIVE].width) >> 1) & ~1;
+	ofs_x += css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
 	    IPU3_UAPI_BAYER_ORDER_RGGB ||
 	    css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
 	    IPU3_UAPI_BAYER_ORDER_GBRG ? 1 : 0;
-	ofs_y = css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
+	ofs_y = ((css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height -
+		  css->rect[IPU3_CSS_RECT_EFFECTIVE].height) >> 1) & ~1;
+	ofs_y += css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
 	    IPU3_UAPI_BAYER_ORDER_BGGR ||
 	    css->queue[IPU3_CSS_QUEUE_IN].css_fmt->bayer_order ==
 	    IPU3_UAPI_BAYER_ORDER_GBRG ? 1 : 0;
@@ -5064,10 +5063,8 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	     acc->shd.shd.grid.block_height_log2) %
 	    acc->shd.shd.grid.grid_height_per_slice;
 
-	if (ipu3_css_shd_ops_calc(&acc->shd.shd_ops,
-				  &acc->shd.shd.grid,
-				  css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.
-				  height))
+	if (ipu3_css_shd_ops_calc(&acc->shd.shd_ops, &acc->shd.shd.grid,
+				  css->rect[IPU3_CSS_RECT_BDS].height))
 		return -EINVAL;
 
 	/* acc_param: dvs_stat_config */
@@ -5180,7 +5177,7 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	/* Disable DVS statistics */
 	acc->dvs_stat.operations_data.process_lines_data[0].lines =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_BDS].height;
 	acc->dvs_stat.operations_data.process_lines_data[0].cfg_set = 0;
 	acc->dvs_stat.operations_data.ops[0].op_type =
 	    IMGU_ABI_ACC_OPTYPE_PROCESS_LINES;
@@ -5330,9 +5327,8 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	/* acc_param: bds_config */
 
-	bds_ds = (css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height *
-		  IMGU_BDS_GRANULARITY) /
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	bds_ds = (css->rect[IPU3_CSS_RECT_EFFECTIVE].height *
+		  IMGU_BDS_GRANULARITY) / css->rect[IPU3_CSS_RECT_BDS].height;
 	if (bds_ds < IMGU_BDS_MIN_SF_INV ||
 	    bds_ds - IMGU_BDS_MIN_SF_INV >= ARRAY_SIZE(ipu3_css_bds_configs))
 		return -EINVAL;
@@ -5347,11 +5343,11 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	acc->bds.hor.hor_ctrl0.min_clip_val = IMGU_BDS_MIN_CLIP_VAL;
 	acc->bds.hor.hor_ctrl0.max_clip_val = IMGU_BDS_MAX_CLIP_VAL;
 	acc->bds.hor.hor_ctrl0.out_frame_width =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+					css->rect[IPU3_CSS_RECT_BDS].width;
 	acc->bds.hor.hor_ptrn_arr = cfg_bds->ptrn_arr;
 	acc->bds.hor.hor_phase_arr = cfg_bds->hor_phase_arr;
 	acc->bds.hor.hor_ctrl2.input_frame_height =
-	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_EFFECTIVE].height;
 	acc->bds.ver.ver_ctrl0.min_clip_val = IMGU_BDS_MIN_CLIP_VAL;
 	acc->bds.ver.ver_ctrl0.max_clip_val = IMGU_BDS_MAX_CLIP_VAL;
 	acc->bds.ver.ver_ctrl0.sample_patrn_length =
@@ -5360,9 +5356,9 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	acc->bds.ver.ver_ptrn_arr = cfg_bds->ptrn_arr;
 	acc->bds.ver.ver_phase_arr = cfg_bds->ver_phase_arr;
 	acc->bds.ver.ver_ctrl1.out_frame_width =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+					css->rect[IPU3_CSS_RECT_BDS].width;
 	acc->bds.ver.ver_ctrl1.out_frame_height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+					css->rect[IPU3_CSS_RECT_BDS].height;
 	for (s = 0; s < stripes; s++) {
 		acc->bds.per_stripe.aligned_data[s].data.crop.hor_crop_en = 0;
 		acc->bds.per_stripe.aligned_data[s].data.crop.hor_crop_start =
@@ -5376,7 +5372,7 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 		    out_frame_width = acc->stripe.down_scaled_stripes[s].width;
 		acc->bds.per_stripe.aligned_data[s].data.ver_ctrl1.
 		    out_frame_height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+			css->rect[IPU3_CSS_RECT_BDS].height;
 	}
 	acc->bds.enabled = cfg_bds->hor_ds_en || cfg_bds->ver_ds_en;
 
@@ -5400,17 +5396,17 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	acc->anr.search.frame_width =
 	    acc->anr.stitch.frame_width =
 	    acc->anr.tile2strm.frame_width =
-	    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
+				ALIGN(css->rect[IPU3_CSS_RECT_BDS].width,
 		  IMGU_ISP_VMEM_ALIGN);
 	acc->anr.search.frame_height =
 	    acc->anr.stitch.frame_height =
-	    acc->anr.tile2strm.frame_height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	acc->anr.tile2strm.frame_height =
+		css->rect[IPU3_CSS_RECT_BDS].height;
 	if (acc->anr.transform.xreset > IPU3_UAPI_ANR_MAX_XRESET -
-	    ALIGN((int)css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
+				ALIGN((int)css->rect[IPU3_CSS_RECT_BDS].width,
 		  IMGU_ISP_VMEM_ALIGN))
 		acc->anr.transform.xreset = IPU3_UAPI_ANR_MAX_XRESET -
-		    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
+				ALIGN(css->rect[IPU3_CSS_RECT_BDS].width,
 			  IMGU_ISP_VMEM_ALIGN);
 
 	/* acc_param: awb_fr_config */
@@ -5584,10 +5580,10 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	min_overlap = 10;
 	acc->af.config.frame_size.width =
-	    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width,
-		  IMGU_ISP_VMEM_ALIGN);
+		ALIGN(css->rect[IPU3_CSS_RECT_BDS].width,
+		IMGU_ISP_VMEM_ALIGN);
 	acc->af.config.frame_size.height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+		css->rect[IPU3_CSS_RECT_BDS].height;
 
 	if (acc->stripe.bds_out_stripes[0].width <= min_overlap)
 		return -EINVAL;
@@ -5595,7 +5591,7 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	for (s = 0; s < stripes; s++) {
 		acc->af.stripes[s].grid_cfg = acc->af.config.grid_cfg;
 		acc->af.stripes[s].frame_size.height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+				css->rect[IPU3_CSS_RECT_BDS].height;
 		acc->af.stripes[s].frame_size.width =
 		    acc->stripe.bds_out_stripes[s].width;
 	}

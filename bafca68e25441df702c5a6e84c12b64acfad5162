@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d1f6c8a_0e528d4c",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-02-01T18:58:35Z",
+      "side": 1,
+      "message": "What about the neutered definition in drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h?",
+      "range": {
+        "startLine": 439,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 28
+      },
+      "revId": "bafca68e25441df702c5a6e84c12b64acfad5162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

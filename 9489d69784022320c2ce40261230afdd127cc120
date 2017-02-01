@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a56cba80_9d5e268d",
+        "filename": "include/linux/tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002917
+      },
+      "writtenOn": "2017-02-01T17:45:45Z",
+      "side": 1,
+      "message": "I suggest we either keep all the bit fields the same as upstream, or only add the new fastopen_connect bit. so either\n\nu8 chrono_type:2,\n     rate_app_limited:1,\n     fastopen_connect:1,\n     unused:4;\n\nor\n\nu8 fastopen_connect:1,\n     unused:7;\n\nI slightly favor the first to avoid future backport conflicts b/c upstream has claimed these bits.",
+      "revId": "9489d69784022320c2ce40261230afdd127cc120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

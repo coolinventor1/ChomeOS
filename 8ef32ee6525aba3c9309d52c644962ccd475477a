@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f80a1169_a2b79280",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-02-01T23:06:46Z",
+      "side": 1,
+      "message": "I see quite a few examples of:\nspin_lock();\nfoo \u003d value;\nspin_unlock();\n\nI believe this is wrong and suggests the locking in the file needs to be closely reviewed.\n\nIn this case just \"return feci-\u003eaccel_mode;\".\n\nIn most other cases either the lock needs to be put around a larger section of code or just removed.",
+      "revId": "8ef32ee6525aba3c9309d52c644962ccd475477a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "931fe43e_5edfda5a",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4516,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-02-01T23:06:46Z",
+      "side": 1,
+      "message": "This use of locks doesn\u0027t look correct. Memory stores are atomic and by themselves don\u0027t need locking. wmb() is need in some cases but I don\u0027t think so here.\n\nMaybe you intended to acquire the lock before setting nss_tx_status and testing it\u0027s value?",
+      "revId": "8ef32ee6525aba3c9309d52c644962ccd475477a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

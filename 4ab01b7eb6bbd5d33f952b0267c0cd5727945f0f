@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "1246b265_a6e4ac4f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "Are you sure you want that ?",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ab7130_c11fcf8f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "Are those alignment changes compared to upstream warranted ?",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00545161_cf869fff",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "The variable declarations did not change. It might make sense to keep the upstream version.",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea2a6031_9432f0db",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "The reserved field still exists. Not sure if it is a good idea to remove the memset.",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8cad817_8443a959",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "As above, the change here seems to be unnecessary.",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce431265_84c31738",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "Personally I think it would be better to keep the upstream code here and adjust the calling code.",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c791769_3f7f6c77",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:02:51Z",
+      "side": 1,
+      "message": "Unnecessary revert.",
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19f93770_2be55355",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 4

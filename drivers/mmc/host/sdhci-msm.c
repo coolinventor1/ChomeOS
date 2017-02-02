@@ -67,6 +67,8 @@ struct sdhci_msm_host {
 	struct sdhci_pltfm_data sdhci_msm_pdata;
 };
 
+static void sdhci_msm_toggle_cdr(struct sdhci_host *host, bool enable);
+
 /* Platform specific tuning */
 static inline int msm_dll_poll_ck_out_en(struct sdhci_host *host, u8 poll)
 {
@@ -416,6 +418,7 @@ retry:
 		rc = -EIO;
 	}
 
+	sdhci_msm_toggle_cdr(host, false);
 	return rc;
 }
 

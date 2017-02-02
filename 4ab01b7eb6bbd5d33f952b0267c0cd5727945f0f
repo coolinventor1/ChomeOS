@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "19f93770_2be55355",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-02T09:35:27Z",
+      "side": 1,
+      "message": "Oh, I think I see.\n\nThis part here (which is also missing from upstream) should be using vb2_dma_contig_init_ctx_attrs(), and passing in attrs.\n\nThe same thing is probably true for setting up the ctx for mtk_vcodec_enc_drv.c",
+      "range": {
+        "startLine": 337,
+        "startChar": 18,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "4ab01b7eb6bbd5d33f952b0267c0cd5727945f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a068901_cd46a15b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 4

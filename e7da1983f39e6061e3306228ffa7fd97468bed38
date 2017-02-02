@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec21ee81_8eed8795",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-02T16:55:36Z",
+      "side": 1,
+      "message": "This clock rate varies per SoC, no? We should know what PMC we\u0027re running with to coordinate the correct divisor.",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd3f50af_222a48d5",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-02T16:55:36Z",
+      "side": 1,
+      "message": "These register blocks are one after the other?",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbb246b4_ce2ebed5",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-02T16:55:36Z",
+      "side": 1,
+      "message": "Why not just store size of register block in the ipcdev global?",
+      "range": {
+        "startLine": 888,
+        "startChar": 5,
+        "endLine": 889,
+        "endChar": 29
+      },
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

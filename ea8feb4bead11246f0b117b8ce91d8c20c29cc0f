@@ -96,6 +96,23 @@
       "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5821900_6d4579cd",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-02T19:02:42Z",
+      "side": 1,
+      "message": "actually I think the whole cpufreq_policy_mask optimization is slightly broken.  Apparently we don\u0027t get a policy notification when a CPU is put offline.  So f the \"primary\" cpu goes offline, we stop paying attention to policy changes for the whole group.",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,19 +22,13 @@
 
 #define PSR_FLUSH_TIMEOUT_MS		100
 
-enum psr_state {
-	PSR_FLUSH,
-	PSR_ACTIVE,
-	PSR_INACTIVE,
-};
-
 struct psr_drv {
 	struct list_head	list;
 	struct drm_encoder	*encoder;
 
 	struct mutex		lock;
 	bool			allowed;
-	enum psr_state		state;
+	bool			active;
 
 	struct delayed_work	flush_work;
 	struct work_struct	disable_work;
@@ -78,52 +72,22 @@ out:
 	return psr;
 }
 
-static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
+static int psr_set_active_locked(struct psr_drv *psr, bool active)
 {
-	/*
-	 * Allowed finite state machine:
-	 *
-	 *   PSR_ACTIVE  < = = = = = >  PSR_FLUSH
-	 *       | ^                        |
-	 *       | |                        |
-	 *       v |                        |
-	 *   PSR_INACTIVE < - - - - - - - - -
-	 */
-	if (state == psr->state || !psr->allowed)
-		return;
+	int ret;
 
-	/* Already disabled in flush, change the state, but not the hardware */
-	if (state == PSR_INACTIVE && psr->state == PSR_FLUSH) {
-		psr->state = state;
-		return;
-	}
+	if (!psr->allowed)
+		return -EINVAL;
 
-	/* Actually commit the state change to hardware */
-	switch (state) {
-	case PSR_ACTIVE:
-		if (psr->set(psr->encoder, true))
-			return;
-		break;
+	if (active == psr->active)
+		return 0;
 
-	case PSR_INACTIVE:
-	case PSR_FLUSH:
-		if (psr->set(psr->encoder, false))
-			return;
-		break;
+	ret = psr->set(psr->encoder, active);
+	if (ret)
+		return ret;
 
-	default:
-		pr_err("%s: Unknown state %d\n", __func__, state);
-		return;
-	}
-
-	psr->state = state;
-}
-
-static void psr_set_state(struct psr_drv *psr, enum psr_state state)
-{
-	mutex_lock(&psr->lock);
-	psr_set_state_locked(psr, state);
-	mutex_unlock(&psr->lock);
+	psr->active = active;
+	return 0;
 }
 
 static void psr_flush_handler(struct work_struct *work)
@@ -131,10 +95,8 @@ static void psr_flush_handler(struct work_struct *work)
 	struct psr_drv *psr = container_of(to_delayed_work(work),
 					   struct psr_drv, flush_work);
 
-	/* If the state has changed since we initiated the flush, do nothing */
 	mutex_lock(&psr->lock);
-	if (psr->state == PSR_FLUSH)
-		psr_set_state_locked(psr, PSR_ACTIVE);
+	psr_set_active_locked(psr, true);
 	mutex_unlock(&psr->lock);
 }
 
@@ -176,6 +138,7 @@ int rockchip_drm_psr_disallow(struct drm_encoder *encoder)
 
 	mutex_lock(&psr->lock);
 	psr->allowed = false;
+	psr->active = false;
 	mutex_unlock(&psr->lock);
 	cancel_delayed_work_sync(&psr->flush_work);
 	cancel_work_sync(&psr->disable_work);
@@ -187,8 +150,12 @@ EXPORT_SYMBOL_GPL(rockchip_drm_psr_disallow);
 static void rockchip_drm_do_flush(struct psr_drv *psr)
 {
 	cancel_delayed_work_sync(&psr->flush_work);
-	psr_set_state(psr, PSR_FLUSH);
-	mod_delayed_work(system_wq, &psr->flush_work, PSR_FLUSH_TIMEOUT_MS);
+
+	mutex_lock(&psr->lock);
+	if (!psr_set_active_locked(psr, false))
+		mod_delayed_work(system_wq, &psr->flush_work,
+				 PSR_FLUSH_TIMEOUT_MS);
+	mutex_unlock(&psr->lock);
 }
 
 /**
@@ -355,8 +322,8 @@ int rockchip_drm_psr_register(struct drm_encoder *encoder,
 	INIT_WORK(&psr->disable_work, psr_disable_handler);
 	mutex_init(&psr->lock);
 
-	psr->allowed = true;
-	psr->state = PSR_INACTIVE;
+	psr->allowed = false;
+	psr->active = false;
 	psr->encoder = encoder;
 	psr->set = psr_set;
 

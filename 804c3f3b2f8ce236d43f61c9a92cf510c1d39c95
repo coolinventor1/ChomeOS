@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5642d96a_6b02a212",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:42:39Z",
+      "side": 1,
+      "message": "\u0027also\u0027 is implied and unnecessary",
+      "revId": "804c3f3b2f8ce236d43f61c9a92cf510c1d39c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

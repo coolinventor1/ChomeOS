@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec40cbd2_519fa3b5",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-02T14:42:39Z",
+      "side": 0,
+      "message": "FWIW, unnecessary whitespace change",
+      "revId": "259f77219e6fd89a1e0f74826a3b280aa3c39ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

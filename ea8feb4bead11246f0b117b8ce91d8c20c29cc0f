@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d8f311d9_8e82e80a",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-02T04:54:58Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to convince myself that you wont get a policy change and a transition at the same time\nlooking at drivers/cpufreq/cpufreq.c in cpufreq_driver_target() and it is holding the policy rwsem while it makes the transition\nothers who call __cpufreq_driver_target() directly usually hold some kind of lock if they are dynamic governors but not all of them -- though they may guarantee that a policy change cannot be happening some other way",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "515182c8_54b31b5b",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -33,6 +50,52 @@
       "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f49afb_a8b5c3a3",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-02T04:54:58Z",
+      "side": 1,
+      "message": "not sure I follow what the mutex inversion is here?  am I not seeing where you take a mutex?",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 4
+      },
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ed3325_bc4e62a3",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-02T04:54:58Z",
+      "side": 1,
+      "message": "why can\u0027t we just do this stuff before we register the notifier?",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 54
+      },
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "a46263c0_6a2ba25d",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-02-02T23:13:44Z",
+      "side": 1,
+      "message": "This actually steps around the down throttle policy. I don\u0027t know if we want to fix that or not, though.",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f49afb_a8b5c3a3",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -64,6 +81,30 @@
       "writtenOn": "2017-02-02T04:54:58Z",
       "side": 1,
       "message": "not sure I follow what the mutex inversion is here?  am I not seeing where you take a mutex?",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 885,
+        "endChar": 4
+      },
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731bd24f_ea4dca0c",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-02-02T23:13:44Z",
+      "side": 1,
+      "message": "Oops, I removed the mutex_lock. Feel free to remove the comment.",
+      "parentUuid": "04f49afb_a8b5c3a3",
       "range": {
         "startLine": 880,
         "startChar": 0,

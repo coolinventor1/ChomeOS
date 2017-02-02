@@ -16,6 +16,23 @@
       "revId": "804c3f3b2f8ce236d43f61c9a92cf510c1d39c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15cb94e1_96334c15",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2017-02-02T17:57:31Z",
+      "side": 1,
+      "message": "I felt like it made the logs clearer.  They read more more like english  with it, but it really doesn\u0027t matter either way.  Removed",
+      "revId": "804c3f3b2f8ce236d43f61c9a92cf510c1d39c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

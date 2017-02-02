@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d52a232_c8ebe7fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-02T09:35:27Z",
+      "side": 1,
+      "message": "Mediatek, how can we remove this delta from upstream .dts?",
+      "revId": "2e966d16eaf816a4c0e60ef9e6f23cb7608f249c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ed6b823_21e4c875",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-02T09:35:27Z",
+      "side": 1,
+      "message": "can we remove this delta from upstream?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "2e966d16eaf816a4c0e60ef9e6f23cb7608f249c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a8259b_69f028d3",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-02T09:35:27Z",
+      "side": 1,
+      "message": "can we remove this delta from upstream?",
+      "revId": "2e966d16eaf816a4c0e60ef9e6f23cb7608f249c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

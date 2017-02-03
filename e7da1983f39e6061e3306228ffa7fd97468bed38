@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d8d9827c_c94c59e8",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1127724
+      },
+      "writtenOn": "2017-02-03T22:27:14Z",
+      "side": 1,
+      "message": "There is a generic function for TSC. Please have a look at arch/x86/kernel/tsc.c where it includes atom and core CPU\u0027s to determine crystal frequency. i.e. native_calibrate_tsc(),  I guess we can use this function instead of hardcoding it.",
+      "parentUuid": "3eec3fd9_cfccd2a2",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd3f50af_222a48d5",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 1

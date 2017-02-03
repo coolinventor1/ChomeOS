@@ -1210,6 +1210,15 @@ static int ipu3_css_scaler_calc(struct ipu3_css *css,
 	unsigned int height_alignment = 2;
 	int phase_step_correction = -1;
 
+	/*
+	 * Calculate scaled output width. If the horizontal and vertical scaling
+	 * factor is different, then choose the biggest and crop off excess
+	 * lines or columns after formatting.
+	 */
+	if (target_height * input_width > target_width * input_height)
+		target_width = DIV_ROUND_UP(target_height * input_width,
+			input_height);
+
 	/* memset(cfg, 0, sizeof(*cfg)); */
 	memset(&cfg->scaler_coeffs_chroma, 0,
 	       sizeof(cfg->scaler_coeffs_chroma));

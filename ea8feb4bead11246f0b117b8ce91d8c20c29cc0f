@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "d4937c46_c32bfd6e",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-03T00:46:48Z",
+      "side": 1,
+      "message": "since the logic for figuring out the frequency is not here, should update_devfreq() handle that constraint itself?",
+      "parentUuid": "a46263c0_6a2ba25d",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04f49afb_a8b5c3a3",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -111,6 +129,24 @@
         "endLine": 885,
         "endChar": 4
       },
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f077800_dee2d8c2",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-03T00:46:48Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "731bd24f_ea4dca0c",
       "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -169,6 +205,24 @@
       "side": 1,
       "message": "What happens if the entire cluster is taken offline? Can we get stuck in boost mode?",
       "parentUuid": "a5821900_6d4579cd",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc690249_98e00332",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-03T00:46:48Z",
+      "side": 1,
+      "message": "that\u0027s a good question -- I think we probably would get stuck in boost mode.  So it means we may have to also have a notifier for cpu online/offline.... ugh",
+      "parentUuid": "d7a59002_441b7f33",
       "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

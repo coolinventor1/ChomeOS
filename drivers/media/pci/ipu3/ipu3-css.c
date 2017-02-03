@@ -1019,56 +1019,56 @@ static void ipu3_css_cfg_gdc_table(struct ipu3_uapi_gdc_warp_param *gdc,
 	const unsigned int XMEM_ALIGN_MASK = ~(XMEM_ALIGN - 1);
 	static const unsigned int BCI_ENV = 4;
 	static const unsigned int BYP = 2;	/* Bytes per pixel */
-	static const unsigned int BLOCK_X = 64;	/* Luma blocks */
-	static const unsigned int BLOCK_Y = 32;
-	const unsigned int OFFSET_X = 2 * BLOCK_X + 1;
-	const unsigned int OFFSET_Y = BLOCK_Y + 1;
+	const unsigned int OFFSET_X = 2 * IMGU_DVS_BLOCK_W + 1;
+	const unsigned int OFFSET_Y = IMGU_DVS_BLOCK_H + 1;
 
 	struct ipu3_uapi_gdc_warp_param gdc_luma, gdc_chroma;
 
-	unsigned int blocks_x = ALIGN(DIV_ROUND_UP(frame_out_x, BLOCK_X), 2);
-	unsigned int blocks_y = DIV_ROUND_UP(frame_out_y, BLOCK_Y);
+	unsigned int blocks_x = ALIGN(DIV_ROUND_UP(frame_out_x,
+						   IMGU_DVS_BLOCK_W), 2);
+	unsigned int blocks_y = DIV_ROUND_UP(frame_out_y, IMGU_DVS_BLOCK_H);
 	unsigned int y0, x0, x1, x, y;
 
 	/* Global luma settings */
 	gdc_luma.origin_x = gdc_luma.origin_y = 0;
 	gdc_luma.p0_x = (OFFSET_X - (OFFSET_X & XMEM_ALIGN_MASK)) << S;
 	gdc_luma.p0_y = 0;
-	gdc_luma.p1_x = gdc_luma.p0_x + (BLOCK_X << S);
+	gdc_luma.p1_x = gdc_luma.p0_x + (IMGU_DVS_BLOCK_W << S);
 	gdc_luma.p1_y = gdc_luma.p0_y;
 	gdc_luma.p2_x = gdc_luma.p0_x;
-	gdc_luma.p2_y = gdc_luma.p0_y + (BLOCK_Y << S);
+	gdc_luma.p2_y = gdc_luma.p0_y + (IMGU_DVS_BLOCK_H << S);
 	gdc_luma.p3_x = gdc_luma.p1_x;
 	gdc_luma.p3_y = gdc_luma.p2_y;
 
-	gdc_luma.in_block_width = BLOCK_X +
-	    (OFFSET_X - (OFFSET_X & XMEM_ALIGN_MASK)) + BCI_ENV;
+	gdc_luma.in_block_width = IMGU_DVS_BLOCK_W +
+				  (OFFSET_X - (OFFSET_X & XMEM_ALIGN_MASK)) +
+				  BCI_ENV;
 	gdc_luma.in_block_width_a = DIV_ROUND_UP(gdc_luma.in_block_width,
 						 IPU3_UAPI_ISP_VEC_ELEMS);
 	gdc_luma.in_block_width_b = DIV_ROUND_UP(gdc_luma.in_block_width,
 						 IMGU_ABI_ISP_DDR_WORD_BYTES /
 						 BYP);
-	gdc_luma.in_block_height = BLOCK_Y + BCI_ENV;
+	gdc_luma.in_block_height = IMGU_DVS_BLOCK_H + BCI_ENV;
 	gdc_luma.padding = 0;
 
 	/* Global chroma settings */
 	gdc_chroma.origin_x = gdc_chroma.origin_y = 0;
 	gdc_chroma.p0_x = 0;
 	gdc_chroma.p0_y = 0;
-	gdc_chroma.p1_x = gdc_chroma.p0_x + (BLOCK_X << S);
+	gdc_chroma.p1_x = gdc_chroma.p0_x + (IMGU_DVS_BLOCK_W << S);
 	gdc_chroma.p1_y = gdc_chroma.p0_y;
 	gdc_chroma.p2_x = gdc_chroma.p0_x;
-	gdc_chroma.p2_y = gdc_chroma.p0_y + (BLOCK_Y / 2 << S);
+	gdc_chroma.p2_y = gdc_chroma.p0_y + (IMGU_DVS_BLOCK_H / 2 << S);
 	gdc_chroma.p3_x = gdc_chroma.p1_x;
 	gdc_chroma.p3_y = gdc_chroma.p2_y;
 
-	gdc_chroma.in_block_width = BLOCK_X + BCI_ENV;
+	gdc_chroma.in_block_width = IMGU_DVS_BLOCK_W + BCI_ENV;
 	gdc_chroma.in_block_width_a = DIV_ROUND_UP(gdc_chroma.in_block_width,
 						   IPU3_UAPI_ISP_VEC_ELEMS);
 	gdc_chroma.in_block_width_b = DIV_ROUND_UP(gdc_chroma.in_block_width,
 						   IMGU_ABI_ISP_DDR_WORD_BYTES /
 						   BYP);
-	gdc_chroma.in_block_height = BLOCK_Y / 2 + BCI_ENV;
+	gdc_chroma.in_block_height = IMGU_DVS_BLOCK_H / 2 + BCI_ENV;
 	gdc_chroma.padding = 0;
 
 	/* Calculate block offsets for luma and chroma */
@@ -1076,9 +1076,9 @@ static void ipu3_css_cfg_gdc_table(struct ipu3_uapi_gdc_warp_param *gdc,
 		for (x0 = 0; x0 < blocks_x / 2; x0++) {
 			for (x1 = 0; x1 < 2; x1++) {
 				/* Luma blocks */
-				x = (x0 * 2 + x1) * BLOCK_X + OFFSET_X;
+				x = (x0 * 2 + x1) * IMGU_DVS_BLOCK_W + OFFSET_X;
 				x &= XMEM_ALIGN_MASK;
-				y = y0 * BLOCK_Y + OFFSET_Y;
+				y = y0 * IMGU_DVS_BLOCK_H + OFFSET_Y;
 				*gdc = gdc_luma;
 				gdc->in_addr_offset =
 				    (y * frame_in_x + x) * BYP;
@@ -1086,9 +1086,9 @@ static void ipu3_css_cfg_gdc_table(struct ipu3_uapi_gdc_warp_param *gdc,
 			}
 
 			/* Chroma block */
-			x = x0 * BLOCK_X + OFFSET_X / 2;
+			x = x0 * IMGU_DVS_BLOCK_W + OFFSET_X / 2;
 			x &= XMEM_ALIGN_MASK;
-			y = y0 * (BLOCK_Y / 2) + OFFSET_Y / 2;
+			y = y0 * (IMGU_DVS_BLOCK_H / 2) + OFFSET_Y / 2;
 			*gdc = gdc_chroma;
 			gdc->in_addr_offset = (y * frame_in_x + x) * BYP;
 			gdc++;
@@ -3343,7 +3343,7 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 			       IMGU_DVS_BLOCK_W), 2);
 	cfg_dvs->num_vertical_blocks =
 	    DIV_ROUND_UP(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height,
-			 IMGU_DVS_BLOCK_H * 2);
+			     IMGU_DVS_BLOCK_H);
 
 	if (cfg_dvs->num_horizontal_blocks * cfg_dvs->num_vertical_blocks < 0)
 		return -EPROTO;
@@ -3597,9 +3597,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	    ipu3_css_pool_init(css, &css->pool.acc,
 			       sizeof(struct ipu3_uapi_acc_param)) ||
 	    ipu3_css_pool_init(css, &css->pool.gdc,
-			       sizeof(struct ipu3_uapi_gdc_warp_param) *
-			       cfg_dvs->num_horizontal_blocks *
-			       cfg_dvs->num_vertical_blocks / 2 * 3 * 2) ||
+				sizeof(struct ipu3_uapi_gdc_warp_param) *
+				3 * cfg_dvs->num_horizontal_blocks / 2 *
+				cfg_dvs->num_vertical_blocks) ||
 	    ipu3_css_pool_init(css, &css->pool.obgrid,
 			       ipu3_css_fw_obgrid_size(&css->fwp->
 							binary_header[css->

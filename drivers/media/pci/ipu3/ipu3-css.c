@@ -33,7 +33,8 @@
 #define IMGU_FW_NAME			"ipu3-fw.bin"
 
 #define sqr(x)			((x) * (x))
-
+#define DIV_ROUND_CLOSEST_DOWN(a, b) (((a) + (b / 2) - 1) / (b))
+#define roundclosest_down(a, b) (DIV_ROUND_CLOSEST_DOWN(a, b) * (b))
 #define roundclosest(n, di)				\
 	({ typeof(n) __n = (n); typeof(di) __di = (di); \
 	DIV_ROUND_CLOSEST(__n, __di) * __di; })
@@ -1643,11 +1644,11 @@ static int ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 				 * should happen. Determine the crop factor
 				 * to do the symmetric cropping
 				 */
-				frame_params[pin].crop_left = roundclosest(
+				frame_params[pin].crop_left = roundclosest_down(
 						(reso.input_width -
 						 reso.pin_width[pin]) / 2,
 						 OSYS_DMA_CROP_W_LIMIT);
-				frame_params[pin].crop_top = roundclosest(
+				frame_params[pin].crop_top = roundclosest_down(
 						(reso.input_height -
 						 reso.pin_height[pin]) / 2,
 						 OSYS_DMA_CROP_H_LIMIT);
@@ -1689,11 +1690,11 @@ static int ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 		 * symmetric cropping
 		 */
 		frame_params[IPU3_UAPI_OSYS_PIN_VF].crop_left =
-			roundclosest((reso.pin_width[IPU3_UAPI_OSYS_PIN_VF] -
+			roundclosest_down((reso.pin_width[IPU3_UAPI_OSYS_PIN_VF] -
 			frame_params[IPU3_UAPI_OSYS_PIN_VF].width) / 2,
 			OSYS_DMA_CROP_W_LIMIT);
 		frame_params[IPU3_UAPI_OSYS_PIN_VF].crop_top =
-			roundclosest((reso.pin_height[IPU3_UAPI_OSYS_PIN_VF] -
+			roundclosest_down((reso.pin_height[IPU3_UAPI_OSYS_PIN_VF] -
 			frame_params[IPU3_UAPI_OSYS_PIN_VF].height) / 2,
 			OSYS_DMA_CROP_H_LIMIT);
 

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd8ff3ba_ea93d25d",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-03T12:32:22Z",
+      "side": 1,
+      "message": "Typically these clocks vary between Big Core and Atom SoCs. On BXT SoC 19.2 Mhz XTAL is supported during S0ix. Currently pmc_ipc driver is only supported for Atom.",
+      "parentUuid": "ec21ee81_8eed8795",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd3f50af_222a48d5",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-02T16:55:36Z",
       "side": 1,
       "message": "These register blocks are one after the other?",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce5bd69_4efc2eeb",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-03T12:32:22Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "fd3f50af_222a48d5",
       "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
         "endLine": 889,
         "endChar": 29
       },
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd86174e_cb24fd8f",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-03T12:32:22Z",
+      "side": 1,
+      "message": "Agree but we thought of avoiding adding new field to the global struct since there were recommendations for overall  cleanup of this driver in general. In fact the use of \"has_gcr_regs\" within ipcdev struct is also being frowned upon.",
+      "parentUuid": "cbb246b4_ce2ebed5",
       "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

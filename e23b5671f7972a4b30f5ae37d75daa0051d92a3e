@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0014b05b_62c1086c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-03T16:25:31Z",
+      "side": 1,
+      "message": "s/ ommit//",
+      "revId": "e23b5671f7972a4b30f5ae37d75daa0051d92a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49347ac_489b94ae",
+        "filename": "net/ipv4/netfilter/arp_tables.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-03T16:25:31Z",
+      "side": 1,
+      "message": "Any reason for reformatting this ?",
+      "revId": "e23b5671f7972a4b30f5ae37d75daa0051d92a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c3da5e_80f24e3f",
+        "filename": "net/ipv4/netfilter/ip_tables.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-03T16:25:31Z",
+      "side": 1,
+      "message": "Similar to earlier comments, I don\u0027t see the value in changing formatting here. Even if well intended (maybe it fixes a checkpatch warning ?), all it accomplishes is to increase the likelihood of conflicts later on.",
+      "revId": "e23b5671f7972a4b30f5ae37d75daa0051d92a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "917eeaa4_65414434",
+        "filename": "net/ipv6/netfilter/ip6_tables.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-03T16:25:31Z",
+      "side": 1,
+      "message": "Same comment as earlier.",
+      "revId": "e23b5671f7972a4b30f5ae37d75daa0051d92a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

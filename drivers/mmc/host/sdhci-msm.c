@@ -434,6 +434,16 @@ static struct sdhci_ops sdhci_msm_ops = {
 	.set_uhs_signaling = sdhci_set_uhs_signaling,
 };
 
+static void sdhci_msm_disable_cdr(struct sdhci_host *host)
+{
+	u32 config = readl_relaxed(host->ioaddr + CORE_DLL_CONFIG);
+
+	config &= ~CORE_CDR_EN;
+	config |= CORE_CDR_EXT_EN;
+
+	writel_relaxed(config, host->ioaddr + CORE_DLL_CONFIG);
+}
+
 static void sdhci_reset_ddr_mmc_clock(struct device *dev)
 {
 	struct reset_control *sdhci_ddr_rst;
@@ -558,6 +568,8 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 
 	/* Set HC_MODE_EN bit in HC_MODE register */
 	writel_relaxed(HC_MODE_EN, (msm_host->core_mem + CORE_HC_MODE));
+
+	sdhci_msm_disable_cdr(host);
 
 	host->quirks |= SDHCI_QUIRK_BROKEN_CARD_DETECTION;
 	host->quirks |= SDHCI_QUIRK_SINGLE_POWER_WRITE;

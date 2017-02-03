@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3eec3fd9_cfccd2a2",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-03T14:55:56Z",
+      "side": 1,
+      "message": "\u0027atom\u0027 is a very generic term that doesn\u0027t constitute consistency in my experience. Why not just plan for new clocks showing up now in the patch instead of hunting down a macro with a hard coded clock frequency baked into it?",
+      "parentUuid": "cd8ff3ba_ea93d25d",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd3f50af_222a48d5",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 1
@@ -110,6 +128,24 @@
       "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c16f626_75a43f80",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-03T14:55:56Z",
+      "side": 1,
+      "message": "So this is just a hacky patch that\u0027s going to get cleaned up later?",
+      "parentUuid": "fd86174e_cb24fd8f",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

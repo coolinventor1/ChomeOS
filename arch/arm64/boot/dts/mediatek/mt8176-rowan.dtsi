@@ -169,41 +169,31 @@
 		};
 	};
 
-	panel: panel {
-		compatible = "lg,lp120up1";
-		power-supply = <&panel_fixed_3v3>;
-		ddc-i2c-bus = <&i2c4>;
-		backlight = <&backlight_lcd>;
-
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&ps8640_out>;
-			};
-		};
-	};
-
-	panel_fixed_3v3: regulator@1 {
+	panel_fixed_avdd: regulator@1 {
 		compatible = "regulator-fixed";
-		regulator-name = "PANEL_3V3";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
+		regulator-name = "PANEL_AVDD";
+		regulator-min-microvolt = <5600000>;
+		regulator-max-microvolt = <5600000>;
 		enable-active-high;
-		gpio = <&pio 41 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&panel_fixed_pins>;
-	};
-
-	ps8640_fixed_1v2: regulator@2 {
-		compatible = "regulator-fixed";
-		regulator-name = "PS8640_1V2";
-		regulator-enable-ramp-delay = <2000>;
-		regulator-min-microvolt = <1200000>;
-		regulator-max-microvolt = <1200000>;
-		enable-active-high;
-		regulator-boot-on;
 		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ps8640_fixed_pins>;
+	};
+
+	panel_fixed_avee: regulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "PANEL_AVEE";
+		regulator-min-microvolt = <5600000>;
+		regulator-max-microvolt = <5600000>;
+		enable-active-high;
+		gpio = <&pio 115 GPIO_ACTIVE_HIGH>;
+	};
+
+	panel_fixed_1v8: regulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "PANEL_1V8";
+		regulator-min-microvolt = <5600000>;
+		regulator-max-microvolt = <5600000>;
+		enable-active-high;
+		gpio = <&pio 29 GPIO_ACTIVE_HIGH>;
 	};
 
 	sdio_fixed_3v3: fixedregulator@0 {
@@ -263,15 +253,36 @@
 
 &dsi0 {
 	status = "okay";
+	reg = <0 0x1401b000 0 0x1000>,
+		<0 0x1401c000 0 0x1000>;
+	clocks = <&mmsys CLK_MM_DSI0_ENGINE>,
+		 <&mmsys CLK_MM_DSI1_ENGINE>,
+		 <&mmsys CLK_MM_DSI0_DIGITAL>,
+		 <&mmsys CLK_MM_DSI1_DIGITAL>,
+		 <&mipi_tx0>;
+	clock-names = "engine", "engine1", "digital", "digital1", "hs";
+
 	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
+		port{
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
 
-		port@1 {
-			reg = <1>;
-
-			dsi0_out: endpoint {
-				remote-endpoint = <&ps8640_in>;
+	panel {
+		compatible = "boe,tv097qxm";
+		reg = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&panel_pins>;
+		avdd-supply = <&panel_fixed_avdd>;
+		avee-supply = <&panel_fixed_avee>;
+		vddio-supply = <&panel_fixed_1v8>;
+		backlight = <&backlight_lcd>;
+		reset-gpios = <&pio 89 GPIO_ACTIVE_HIGH>;
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
 			};
 		};
 	};
@@ -315,36 +326,6 @@
 
 &i2c0 {
 	status = "okay";
-
-	ps8640: edp-bridge@8 {
-		compatible = "parade,ps8640";
-		reg = <0x8>;
-		sleep-gpios = <&pio 127 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
-		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ps8640_pins>;
-		vdd12-supply = <&ps8640_fixed_1v2>;
-		vdd33-supply = <&mt6397_vgp2_reg>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@0 {
-			reg = <0>;
-
-			ps8640_in: endpoint {
-				remote-endpoint = <&dsi0_out>;
-			};
-		};
-
-		port@1 {
-			reg = <1>;
-
-			ps8640_out: endpoint {
-				remote-endpoint = <&panel_in>;
-			};
-		};
-	};
 
 	rt5650: audio-codec@1a {
 		#sound-dai-cells = <1>;
@@ -434,6 +415,8 @@
 };
 
 &mipi_tx0 {
+	reg = <0 0x10215000 0 0x1000>,
+		<0 0x10216000 0 0x1000>;
 	status = "okay";
 };
 
@@ -775,23 +758,12 @@
 		};
 	};
 
-	panel_fixed_pins: panel_fixed_pins {
+	panel_pins: panel_pins {
 		pins1 {
-			pinmux = <MT8173_PIN_41_CMMCLK__FUNC_GPIO41>;
-		};
-	};
-
-	ps8640_pins: ps8640_pins {
-		pins1 {
-			pinmux = <MT8173_PIN_92_PCM_CLK__FUNC_GPIO92>,
-				 <MT8173_PIN_115_URTS0__FUNC_GPIO115>,
-				 <MT8173_PIN_127_LCM_RST__FUNC_GPIO127>;
-		};
-	};
-
-	ps8640_fixed_pins: ps8640_fixed_pins {
-		pins1 {
-			pinmux = <MT8173_PIN_30_URTS2__FUNC_GPIO30>;
+			pinmux = <MT8173_PIN_29_UCTS2__FUNC_GPIO29>,
+				<MT8173_PIN_30_URTS2__FUNC_GPIO30>,
+				<MT8173_PIN_89_SRCLKENAI2__FUNC_GPIO89>,
+				<MT8173_PIN_115_URTS0__FUNC_GPIO115>;
 		};
 	};
 

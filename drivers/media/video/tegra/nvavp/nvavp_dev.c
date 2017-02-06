@@ -1760,11 +1760,18 @@ static int tegra_nvavp_audio_open(struct inode *inode, struct file *filp)
 static int tegra_nvavp_release(struct inode *inode,
 		struct file *filp, int channel_id)
 {
-	struct nvavp_clientctx *clientctx = filp->private_data;
-	struct nvavp_info *nvavp = clientctx->nvavp;
+	struct nvavp_clientctx *clientctx;
+	struct nvavp_info *nvavp;
 	int ret = 0;
 
 	dev_dbg(&nvavp->nvhost_dev->dev, "%s: ++\n", __func__);
+
+	clientctx = filp->private_data;
+	if (!clientctx)
+		return ret;
+	nvavp = clientctx->nvavp;
+	if (!nvavp)
+		return ret;
 
 	filp->private_data = NULL;
 
@@ -1833,17 +1840,24 @@ static int nvavp_channel_open(struct file *filp,
 		return err;
 	}
 
-	fd_install(fd, file);
+	mutex_lock(&nvavp->open_lock);
 
 	err = tegra_nvavp_open(file->f_inode, file, clientctx->channel_id);
 	if (err) {
 		put_unused_fd(fd);
 		fput(file);
+		mutex_unlock(&nvavp->open_lock);
 		return err;
 	}
 
 	arg->channel_fd = fd;
+
+	nonseekable_open(file->f_inode, filp);
+	fd_install(fd, file);
+
+	mutex_unlock(&nvavp->open_lock);
 	return err;
+
 }
 
 static long tegra_nvavp_ioctl(struct file *filp, unsigned int cmd,

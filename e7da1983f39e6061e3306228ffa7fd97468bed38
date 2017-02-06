@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "4f14a6bc_92ec74cd",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-06T19:31:49Z",
+      "side": 1,
+      "message": "@ Aaron, while the patch gets reviewed on lkml along with other cleanup of pmc_ipc driver, as Venkat suggested, do you prefer a solution similar to the one here  in http://lxr.free-electrons.com/source/arch/x86/kernel/tsc.c ?\n\nswitch (boot_cpu_data.x86_model) {\n                 case INTEL_FAM6_SKYLAKE_MOBILE:\n                 case INTEL_FAM6_SKYLAKE_DESKTOP:\n                 case INTEL_FAM6_KABYLAKE_MOBILE:\n                 case INTEL_FAM6_KABYLAKE_DESKTOP:\n                         crystal_khz \u003d 24000;    /* 24.0 MHz */\n                         break;\n                 case INTEL_FAM6_SKYLAKE_X:\n                         crystal_khz \u003d 25000;    /* 25.0 MHz */\n                         break;\n                 case INTEL_FAM6_ATOM_GOLDMONT:\n                         crystal_khz \u003d 19200;    /* 19.2 MHz */\n                         break;\n                 }\n\nCurrently, intel_pmc_ipc driver only supports BXT SoC so we preferred it the way its coded currently as also used in intel_telemetry_debugfs.c driver.",
+      "parentUuid": "4f98c8ee_8e5c4855",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd3f50af_222a48d5",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 1

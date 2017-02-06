@@ -45,6 +45,30 @@
       "revId": "e0f1c531a3de8f7d3229d9c26b0f2af294686e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de7fea8f_ff51ce25",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2017-02-06T10:54:08Z",
+      "side": 1,
+      "message": "If remove DEBUG, there will be some build errors, such as \"error: unused variable \u0027msg_id\u0027\" in vcodec driver. So just changing debug level should be better.",
+      "parentUuid": "02467add_52f9a6f8",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "e0f1c531a3de8f7d3229d9c26b0f2af294686e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

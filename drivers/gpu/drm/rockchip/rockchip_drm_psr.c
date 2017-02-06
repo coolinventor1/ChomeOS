@@ -27,7 +27,7 @@ struct psr_drv {
 	struct drm_encoder	*encoder;
 
 	struct mutex		lock;
-	bool			allowed;
+	int			disallow_count;
 	bool			active;
 
 	struct delayed_work	flush_work;
@@ -76,7 +76,7 @@ static int psr_set_active_locked(struct psr_drv *psr, bool active)
 {
 	int ret;
 
-	if (!psr->allowed)
+	if (psr->disallow_count > 0)
 		return -EINVAL;
 
 	if (active == psr->active)
@@ -115,7 +115,12 @@ int rockchip_drm_psr_allow(struct drm_encoder *encoder)
 		return PTR_ERR(psr);
 
 	mutex_lock(&psr->lock);
-	psr->allowed = true;
+
+	--psr->disallow_count;
+	if (!psr->disallow_count)
+		mod_delayed_work(system_wq, &psr->flush_work,
+				 PSR_FLUSH_TIMEOUT_MS);
+
 	mutex_unlock(&psr->lock);
 
 	return 0;
@@ -137,8 +142,10 @@ int rockchip_drm_psr_disallow(struct drm_encoder *encoder)
 		return PTR_ERR(psr);
 
 	mutex_lock(&psr->lock);
-	psr->allowed = false;
-	psr->active = false;
+
+	psr_set_active_locked(psr, false);
+	++psr->disallow_count;
+
 	mutex_unlock(&psr->lock);
 	cancel_delayed_work_sync(&psr->flush_work);
 	cancel_work_sync(&psr->disable_work);
@@ -322,7 +329,7 @@ int rockchip_drm_psr_register(struct drm_encoder *encoder,
 	INIT_WORK(&psr->disable_work, psr_disable_handler);
 	mutex_init(&psr->lock);
 
-	psr->allowed = false;
+	psr->disallow_count = 1;
 	psr->active = false;
 	psr->encoder = encoder;
 	psr->set = psr_set;

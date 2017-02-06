@@ -24,8 +24,8 @@
 
 enum psr_state {
 	PSR_FLUSH,
-	PSR_ENABLE,
-	PSR_DISABLE,
+	PSR_ACTIVE,
+	PSR_INACTIVE,
 };
 
 struct psr_drv {
@@ -33,7 +33,7 @@ struct psr_drv {
 	struct drm_encoder	*encoder;
 
 	struct mutex		lock;
-	bool			active;
+	bool			allowed;
 	enum psr_state		state;
 
 	struct delayed_work	flush_work;
@@ -41,7 +41,7 @@ struct psr_drv {
 
 	struct input_handler    input_handler;
 
-	int (*set)(struct drm_encoder *encoder, bool enable);
+	int (*set)(struct drm_encoder *encoder, bool active);
 };
 
 static struct psr_drv *find_psr_by_crtc(struct drm_crtc *crtc)
@@ -83,29 +83,29 @@ static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 	/*
 	 * Allowed finite state machine:
 	 *
-	 *   PSR_ENABLE  < = = = = = >  PSR_FLUSH
+	 *   PSR_ACTIVE  < = = = = = >  PSR_FLUSH
 	 *       | ^                        |
 	 *       | |                        |
 	 *       v |                        |
-	 *   PSR_DISABLE < - - - - - - - - -
+	 *   PSR_INACTIVE < - - - - - - - - -
 	 */
-	if (state == psr->state || !psr->active)
+	if (state == psr->state || !psr->allowed)
 		return;
 
 	/* Already disabled in flush, change the state, but not the hardware */
-	if (state == PSR_DISABLE && psr->state == PSR_FLUSH) {
+	if (state == PSR_INACTIVE && psr->state == PSR_FLUSH) {
 		psr->state = state;
 		return;
 	}
 
 	/* Actually commit the state change to hardware */
 	switch (state) {
-	case PSR_ENABLE:
+	case PSR_ACTIVE:
 		if (psr->set(psr->encoder, true))
 			return;
 		break;
 
-	case PSR_DISABLE:
+	case PSR_INACTIVE:
 	case PSR_FLUSH:
 		if (psr->set(psr->encoder, false))
 			return;
@@ -134,7 +134,7 @@ static void psr_flush_handler(struct work_struct *work)
 	/* If the state has changed since we initiated the flush, do nothing */
 	mutex_lock(&psr->lock);
 	if (psr->state == PSR_FLUSH)
-		psr_set_state_locked(psr, PSR_ENABLE);
+		psr_set_state_locked(psr, PSR_ACTIVE);
 	mutex_unlock(&psr->lock);
 }
 
@@ -153,7 +153,7 @@ int rockchip_drm_psr_allow(struct drm_encoder *encoder)
 		return PTR_ERR(psr);
 
 	mutex_lock(&psr->lock);
-	psr->active = true;
+	psr->allowed = true;
 	mutex_unlock(&psr->lock);
 
 	return 0;
@@ -175,7 +175,7 @@ int rockchip_drm_psr_disallow(struct drm_encoder *encoder)
 		return PTR_ERR(psr);
 
 	mutex_lock(&psr->lock);
-	psr->active = false;
+	psr->allowed = false;
 	mutex_unlock(&psr->lock);
 	cancel_delayed_work_sync(&psr->flush_work);
 	cancel_work_sync(&psr->disable_work);
@@ -338,7 +338,7 @@ static const struct input_device_id psr_ids[] = {
  * Zero on success, negative errno on failure.
  */
 int rockchip_drm_psr_register(struct drm_encoder *encoder,
-			int (*psr_set)(struct drm_encoder *, bool enable))
+			int (*psr_set)(struct drm_encoder *, bool active))
 {
 	struct rockchip_drm_private *drm_drv = encoder->dev->dev_private;
 	struct psr_drv *psr;
@@ -355,8 +355,8 @@ int rockchip_drm_psr_register(struct drm_encoder *encoder,
 	INIT_WORK(&psr->disable_work, psr_disable_handler);
 	mutex_init(&psr->lock);
 
-	psr->active = true;
-	psr->state = PSR_DISABLE;
+	psr->allowed = true;
+	psr->state = PSR_INACTIVE;
 	psr->encoder = encoder;
 	psr->set = psr_set;
 

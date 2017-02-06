@@ -171,7 +171,7 @@ static const struct ipu3_css_format ipu3_css_formats[] = {
 		.bayer_order = IPU3_UAPI_BAYER_ORDER_BGGR,
 		.bit_depth = 10,
 		.bytesperpixel_num = 64,
-		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
+		.width_align = 2 * IPU3_UAPI_ISP_VEC_ELEMS,
 		.flags = IPU3_CSS_FORMAT_FL_IN,
 	}, {
 		.pixelformat = V4L2_PIX_FMT_IPU3_SGBRG10,
@@ -180,7 +180,7 @@ static const struct ipu3_css_format ipu3_css_formats[] = {
 		.bayer_order = IPU3_UAPI_BAYER_ORDER_GBRG,
 		.bit_depth = 10,
 		.bytesperpixel_num = 64,
-		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
+		.width_align = 2 * IPU3_UAPI_ISP_VEC_ELEMS,
 		.flags = IPU3_CSS_FORMAT_FL_IN,
 	}, {
 		.pixelformat = V4L2_PIX_FMT_IPU3_SGRBG10,
@@ -189,7 +189,7 @@ static const struct ipu3_css_format ipu3_css_formats[] = {
 		.bayer_order = IPU3_UAPI_BAYER_ORDER_GRBG,
 		.bit_depth = 10,
 		.bytesperpixel_num = 64,
-		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
+		.width_align = 2 * IPU3_UAPI_ISP_VEC_ELEMS,
 		.flags = IPU3_CSS_FORMAT_FL_IN,
 	}, {
 		.pixelformat = V4L2_PIX_FMT_IPU3_SRGGB10,
@@ -198,7 +198,7 @@ static const struct ipu3_css_format ipu3_css_formats[] = {
 		.bayer_order = IPU3_UAPI_BAYER_ORDER_RGGB,
 		.bit_depth = 10,
 		.bytesperpixel_num = 64,
-		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
+		.width_align = 2 * IPU3_UAPI_ISP_VEC_ELEMS,
 		.flags = IPU3_CSS_FORMAT_FL_IN,
 
 	}, {	/* Parameter pseudo-format */
@@ -338,8 +338,8 @@ static int ipu3_css_queue_init(struct ipu3_css_queue *queue,
 					bytesperpixel_num,
 					IPU3_CSS_FORMAT_BPP_DEN);
 	else
-		/* For packed raw, need to also align bytesperline here */
-		f->bytesperline = DIV_ROUND_UP(queue->width_pad,
+		/* For packed raw, alignment for bpl is by 50 to the width */
+		f->bytesperline = DIV_ROUND_UP(f->width,
 					IPU3_CSS_FORMAT_BPP_DEN) *
 					queue->css_fmt->bytesperpixel_num;
 	f->sizeimage = f->height * f->bytesperline;

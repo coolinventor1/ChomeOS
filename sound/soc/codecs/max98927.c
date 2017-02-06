@@ -467,7 +467,7 @@ static const struct snd_soc_dapm_widget max98927_dapm_widgets[] = {
 	SND_SOC_DAPM_OUTPUT("BE_OUT"),
 };
 
-static DECLARE_TLV_DB_SCALE(max98927_spk_tlv, 300, 300, 0);
+static DECLARE_TLV_DB_SCALE(max98927_spk_tlv, 0, 300, 1);
 static DECLARE_TLV_DB_SCALE(max98927_digital_tlv, -1600, 25, 0);
 
 static int max98927_spk_gain_get(struct snd_kcontrol *kcontrol,
@@ -489,12 +489,14 @@ static int max98927_spk_gain_put(struct snd_kcontrol *kcontrol,
 	struct max98927_priv *max98927 = snd_soc_codec_get_drvdata(codec);
 	unsigned int sel = ucontrol->value.integer.value[0];
 
-	if (sel < ((1 << MAX98927_SPK_GAIN_WIDTH) - 1)) {
-		regmap_update_bits(max98927->regmap,
-			MAX98927_R003C_SPK_GAIN,
-			MAX98927_SPK_PCM_GAIN_MASK, sel);
-		max98927->spk_gain = sel;
-	}
+	/* 0x7 is reserved */
+	if (sel > 6)
+		return -EINVAL;
+
+	regmap_update_bits(max98927->regmap,
+			   MAX98927_R003C_SPK_GAIN,
+			   MAX98927_SPK_PCM_GAIN_MASK, sel);
+	max98927->spk_gain = sel;
 	return 0;
 }
 
@@ -701,7 +703,7 @@ static const struct soc_enum max98927_enum[] = {
 static const struct snd_kcontrol_new max98927_snd_controls[] = {
 	SOC_SINGLE_EXT_TLV("Speaker Volume",
 		MAX98927_R003C_SPK_GAIN,
-		0, (1<<MAX98927_SPK_GAIN_WIDTH)-1, 0,
+		0, 6, 0,
 		max98927_spk_gain_get, max98927_spk_gain_put,
 		max98927_spk_tlv),
 	SOC_SINGLE_EXT_TLV("Digital Gain",

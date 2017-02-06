@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f09c6da1_13ba621a",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-06T17:21:52Z",
+      "side": 1,
+      "message": "need to define 3 values. \n0-  awake.\n1- sleep.\n\n 2 - 0xffffffff - Unknown state ( this will be set when ever the event is disabled)",
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89728fa8_0ba0b16e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-06T17:21:52Z",
+      "side": 1,
+      "message": "is it okay to call the ath10k_wmi_pdev_set_param in the context of ar-\u003econf_mutex lock ?",
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee220250_055db90e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-06T17:21:52Z",
+      "side": 1,
+      "message": "Also,\n when this enable command is sent to FW, does  FW send the initial peer state event to the host , becase the host does not know the initial state . when this is enabled,  FW needs to send the current\n ps state to the host and followed by an event every time the state is changed. \nThis may be a problem because when this is enabled,  the FW will sent the current PS state of all the connected stations which may be overwhelming.\nNot sure how to handle this ?  any ideas on how to handle this ?",
+      "range": {
+        "startLine": 2637,
+        "startChar": 7,
+        "endLine": 2637,
+        "endChar": 33
+      },
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

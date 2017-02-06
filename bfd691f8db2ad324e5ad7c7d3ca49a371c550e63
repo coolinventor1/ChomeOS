@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00a28c01_b58f284f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-02-06T07:59:01Z",
+      "side": 1,
+      "message": "It seems input error, I guess it should be \"status_reg \u0026 AUX_STATUS_MASK\"",
+      "range": {
+        "startLine": 1209,
+        "startChar": 25,
+        "endLine": 1209,
+        "endChar": 46
+      },
+      "revId": "bfd691f8db2ad324e5ad7c7d3ca49a371c550e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

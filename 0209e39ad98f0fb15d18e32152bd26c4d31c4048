@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8290961_98f7109d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-02-06T18:38:04Z",
+      "side": 1,
+      "message": "Can this be more easily replaced with something more like this?\n\n\u0026dmc_opp_table {\n        opp03 {\n                opp-suspend;\n        };\n\n        /delete-node/ opp03;\n};",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 3
+      },
+      "revId": "0209e39ad98f0fb15d18e32152bd26c4d31c4048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

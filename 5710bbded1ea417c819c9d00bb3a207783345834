@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fcc9a65_9a9e3b03",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2017-02-06T13:46:21Z",
+      "side": 1,
+      "message": "sleep 300ms is useful for the following case:\nUSB3 Apple USB-C Dock with USB3 Transcend Flash Drive 16GB inserted at the same time, \nneed sleep at 300ms to ensure that the Transcend Flash Drive is discovered successfully.\n\nBut I don\u0027t have these two device to retest, I suggest to reserve the delay until we make\nsure that we don\u0027t need it.",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98daeed1_6610b775",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2017-02-06T13:46:21Z",
+      "side": 1,
+      "message": "Maybe we still need the following patch before depopulate:\nwhile (pm_freezing)\n\tmsleep(10);\n\nOr we will hit the issue chrome-os-partner:58705, chrome-os-partner:59103 again.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 29
+      },
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823e2be1_03526113",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2017-02-06T13:46:21Z",
+      "side": 1,
+      "message": "After do unbind operation, I can meet the following warning：\nWARNING: at /mnt/host/source/src/third_party/kernel/v4.4/drivers/clk/clk.c:680\n...\n[  197.246545] [\u003cffffffc000787098\u003e] clk_core_disable+0x28/0x19c\n[  197.252211] [\u003cffffffc0007874e4\u003e] clk_disable+0x34/0x48\n[  197.257352] [\u003cffffffc0006673b4\u003e] dwc3_rockchip_remove+0x94/0xc0\n[  197.263277] [\u003cffffffc0005eaba4\u003e] platform_drv_remove+0x30/0x50\n[  197.269111] [\u003cffffffc0005e8e78\u003e] __device_release_driver+0xb4/0x114\n[  197.275376] [\u003cffffffc0005e8f04\u003e] device_release_driver+0x2c/0x40\n\nThis may because that double disable clk, the first disable clk is in dwc3_rockchip_runtime_suspend，\nthe second disable clk is here.",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 23
+      },
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

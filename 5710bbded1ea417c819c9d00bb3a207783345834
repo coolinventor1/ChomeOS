@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "dcdbdb67_4230b7ec",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-06T18:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70735121_8c2573ac",
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98daeed1_6610b775",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 5
@@ -84,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "22702d78_c70e1b40",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-06T18:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c5dd6f_117e5a8c",
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823e2be1_03526113",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 5
@@ -122,6 +158,24 @@
       "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2897bc8_27ad5005",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-06T18:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7ccf92_a58db7c9",
+      "revId": "5710bbded1ea417c819c9d00bb3a207783345834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -326,7 +326,7 @@ static int vidioc_try_fmt(struct v4l2_format *f, struct mtk_video_fmt *fmt)
 			(pix_fmt_mp->height + 32) <= MTK_VENC_MAX_H)
 			pix_fmt_mp->height += 32;
 
-		mtk_v4l2_debug(0,
+		mtk_v4l2_debug(1,
 			"before resize width=%d, height=%d, after resize width=%d, height=%d, sizeimage=%d",
 			tmp_w, tmp_h, pix_fmt_mp->width,
 			pix_fmt_mp->height,
@@ -406,7 +406,7 @@ static void mtk_venc_set_param(struct mtk_vcodec_ctx *ctx,
 	param->gop_size = enc_params->gop_size;
 	param->bitrate = enc_params->bitrate;
 
-	mtk_v4l2_debug(0,
+	mtk_v4l2_debug(1,
 		"fmt 0x%x, P/L %d/%d, w/h %d/%d, buf %d/%d, fps/bps %d/%d, gop %d, i_period %d",
 		param->input_yuv_fmt, param->h264_profile,
 		param->h264_level, param->width, param->height,

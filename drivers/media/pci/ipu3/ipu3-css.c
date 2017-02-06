@@ -1496,7 +1496,9 @@ static int ipu3_css_osys_out_stripe_width(
 static int ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 			      struct ipu3_uapi_osys_config *osys,
 			      struct ipu3_css_scaler_info *scaler_luma,
-			      struct ipu3_css_scaler_info *scaler_chroma)
+			      struct ipu3_css_scaler_info *scaler_chroma,
+			      struct ipu3_uapi_stripes block_stripes
+						[IPU3_UAPI_MAX_STRIPES])
 {
 	struct {
 		/* Output pins */
@@ -2318,6 +2320,28 @@ static int ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 			param->hist_buff_nr_lines = VMEM1_hst_buf_nlines;
 		}
 	}
+	block_stripes[0].offset = 0;
+	if (stripes <= 1) {
+		block_stripes[0].width = stripe_params[0].input_width;
+	} else {
+		struct imgu_fw_info *bi =
+				&css->fwp->binary_header[css->current_binary];
+		unsigned int sp_block_width =
+				bi->info.isp.sp.block.block_width *
+					IPU3_UAPI_ISP_VEC_ELEMS;
+
+		block_stripes[0].width =
+			roundup(stripe_params[0].input_width, sp_block_width);
+		block_stripes[1].offset =
+			rounddown(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
+			- stripe_params[1].input_width, sp_block_width);
+		block_stripes[1].width =
+			roundup(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
+			- block_stripes[1].offset, sp_block_width);
+	}
+	block_stripes[0].height =
+	block_stripes[1].height =
+			css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
 
 	return 0;
 }
@@ -4704,7 +4728,8 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	/* acc_param: osys_config */
 
 	if (ipu3_css_osys_calc(css, stripes, &acc->osys,
-			       &scaler_luma, &scaler_chroma))
+			       &scaler_luma, &scaler_chroma,
+			       acc->stripe.block_stripes))
 		return -EINVAL;
 
 	/* acc_param: stripe data */
@@ -4821,72 +4846,6 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
 	acc->stripe.output_system_in_frame_height =
 	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
-
-	acc->stripe.block_stripes[0].height =
-	    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
-	acc->stripe.block_stripes[0].offset = 0;
-	if (stripes <= 1) {
-		acc->stripe.block_stripes[0].width =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
-	} else {
-		unsigned int block_width =
-		    bi->info.isp.sp.block.block_width * IPU3_UAPI_ISP_VEC_ELEMS;
-		unsigned int input_width_y_0, input_width_c_0, input_width_y_1;
-		unsigned int output_width_y, output_width_uv;
-		unsigned int offset;
-
-		output_width_y =
-		    rounddown(css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.width /
-			      stripes, 64);
-		output_width_uv = output_width_y / 2;
-
-		input_width_y_0 = (output_width_y + IMGU_SCALER_TAPS_Y - 1)
-		    * IMGU_SCALER_FIR_PHASES;
-		input_width_y_0 = DIV_ROUND_UP(input_width_y_0 -
-					       scaler_luma.phase_init,
-					       scaler_luma.phase_step);
-		input_width_y_0 =
-		    input_width_y_0 - scaler_luma.pad_left -
-		    scaler_luma.pad_right;
-
-		input_width_c_0 = (output_width_uv + IMGU_SCALER_TAPS_UV - 1)
-		    * IMGU_SCALER_FIR_PHASES;
-		input_width_c_0 = DIV_ROUND_UP(input_width_c_0 -
-					       scaler_chroma.phase_init,
-					       scaler_chroma.phase_step);
-		input_width_c_0 =
-		    input_width_c_0 - scaler_chroma.pad_left -
-		    scaler_chroma.pad_right;
-
-		input_width_c_0 = max_t(unsigned int,
-					DIV_ROUND_UP(input_width_y_0, 2),
-					input_width_c_0);
-		input_width_y_0 = input_width_c_0 * 2;
-
-		offset =
-		    rounddown(css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.width /
-			      stripes, IPU3_UAPI_ISP_VEC_ELEMS);
-		offset =
-		    offset * IMGU_SCALER_FIR_PHASES -
-		    scaler_luma.pad_left * scaler_luma.phase_step;
-		offset =
-		    DIV_ROUND_UP(offset - scaler_luma.phase_init,
-				 scaler_luma.phase_step);
-		offset = rounddown(offset, IMGU_OSYS_BLOCK_WIDTH);
-		input_width_y_1 =
-		    ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width - offset,
-			  8);
-		acc->stripe.block_stripes[0].width =
-		    roundup(input_width_y_0, block_width);
-		acc->stripe.block_stripes[1].offset =
-		    rounddown(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width -
-			      input_width_y_1, block_width);
-		acc->stripe.block_stripes[1].width =
-		    roundup(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width -
-			    acc->stripe.block_stripes[1].offset, block_width);
-		acc->stripe.block_stripes[1].height =
-		    css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
-	}
 
 	acc->stripe.effective_frame_width =
 				css->rect[IPU3_CSS_RECT_EFFECTIVE].width;

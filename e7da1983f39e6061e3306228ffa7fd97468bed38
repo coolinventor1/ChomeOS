@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "2ba781d0_9a36fb3b",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-06T19:43:42Z",
+      "side": 1,
+      "message": "Sure. I just think you should plan on supporting more devices. So put in a routine that is easy to identify and extend when needed instead of burying a constant within a macro.",
+      "parentUuid": "4f14a6bc_92ec74cd",
+      "revId": "e7da1983f39e6061e3306228ffa7fd97468bed38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd3f50af_222a48d5",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 1

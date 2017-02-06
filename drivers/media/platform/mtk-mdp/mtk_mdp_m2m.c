@@ -1171,7 +1171,7 @@ static int mtk_mdp_m2m_open(struct file *file)
 	list_add(&ctx->list, &mdp->ctx_list);
 	mutex_unlock(&mdp->lock);
 
-	mtk_mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
+	mtk_mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 
 	return 0;
 
@@ -1205,7 +1205,7 @@ static int mtk_mdp_m2m_release(struct file *file)
 	mdp->ctx_num--;
 	list_del_init(&ctx->list);
 
-	mtk_mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
+	mtk_mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 
 	mutex_unlock(&mdp->lock);
 	kfree(ctx);

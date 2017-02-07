@@ -253,6 +253,126 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 	return r < 0 ? r : 0;
 }
 
+static int imgu_mem2mem2_g_selection(struct ipu3_mem2mem2_device *m2m2_dev,
+				     int node, struct v4l2_selection *s)
+{
+	const struct imgu_device *const imgu =
+		container_of(m2m2_dev, struct imgu_device, mem2mem2);
+	const struct v4l2_pix_format *const in =
+		&m2m2_dev->nodes[IPU3_CSS_QUEUE_IN].vdev_fmt.fmt.pix;
+	const struct v4l2_pix_format *const out =
+		&m2m2_dev->nodes[IPU3_CSS_QUEUE_OUT].vdev_fmt.fmt.pix;
+	const struct v4l2_pix_format *const vf =
+		&m2m2_dev->nodes[IPU3_CSS_QUEUE_VF].vdev_fmt.fmt.pix;
+
+	s->r.left = 0;
+	s->r.top  = 0;
+
+	if (node == IPU3_CSS_QUEUE_IN) {
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+		case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+		case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+			s->r = imgu->rect.eff;
+			break;
+		case V4L2_SEL_TGT_CROP_DEFAULT:
+		case V4L2_SEL_TGT_CROP_BOUNDS:
+		case V4L2_SEL_TGT_NATIVE_SIZE:
+			s->r.width  = in->width;
+			s->r.height = in->height;
+			break;
+		case V4L2_SEL_TGT_COMPOSE:
+		case V4L2_SEL_TGT_COMPOSE_PADDED:
+			s->r = imgu->rect.bds;
+			break;
+		default:
+			return -EINVAL;
+		}
+	} else if (node == IPU3_CSS_QUEUE_OUT) {
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+		case V4L2_SEL_TGT_CROP_DEFAULT:
+		case V4L2_SEL_TGT_CROP_BOUNDS:
+		case V4L2_SEL_TGT_COMPOSE:
+		case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+		case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+		case V4L2_SEL_TGT_COMPOSE_PADDED:
+			s->r.width  = out->width;
+			s->r.height = out->height;
+			break;
+		case V4L2_SEL_TGT_NATIVE_SIZE:
+			s->r = imgu->rect.bds;
+			break;
+		default:
+			return -EINVAL;
+		}
+	} else if (node == IPU3_CSS_QUEUE_VF) {
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+		case V4L2_SEL_TGT_CROP_DEFAULT:
+		case V4L2_SEL_TGT_CROP_BOUNDS:
+		case V4L2_SEL_TGT_NATIVE_SIZE:
+			s->r.width  = out->width;
+			s->r.height = out->height;
+			break;
+		case V4L2_SEL_TGT_COMPOSE:
+		case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+		case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+		case V4L2_SEL_TGT_COMPOSE_PADDED:
+			s->r.width  = vf->width;
+			s->r.height = vf->height;
+			break;
+		default:
+			return -EINVAL;
+		}
+	} else
+		return -ENOIOCTLCMD;
+
+	return 0;
+}
+
+static int imgu_mem2mem2_s_selection(struct ipu3_mem2mem2_device *m2m2_dev,
+			             int node, struct v4l2_selection *s)
+{
+	struct imgu_device *const imgu =
+		container_of(m2m2_dev, struct imgu_device, mem2mem2);
+	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
+	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
+	struct v4l2_rect *rect = NULL;
+	int i, r;
+
+	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
+		fmts[i] = &m2m2_dev->nodes[i].vdev_fmt.fmt.pix;
+
+		/* CSS expects some format on OUT queue */
+		if (i != IPU3_CSS_QUEUE_OUT && !m2m2_dev->nodes[i].enabled)
+			fmts[i] = NULL;
+	}
+	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
+	rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
+
+	if (node == IPU3_CSS_QUEUE_IN) {
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+			rect = &imgu->rect.eff;
+			break;
+		case V4L2_SEL_TGT_COMPOSE:
+			rect = &imgu->rect.bds;
+			break;
+		}
+	} else if (node != IPU3_CSS_QUEUE_OUT && node != IPU3_CSS_QUEUE_VF)
+		return -ENOIOCTLCMD;
+
+	if (!rect)
+		return -EINVAL;
+
+	*rect = s->r;
+	r = ipu3_css_fmt_set(&imgu->css, fmts, rects);
+	s->r = *rect;
+
+	return r;
+}
+
 static struct ipu3_css_buffer *imgu_queue_getbuf(struct imgu_device *imgu,
 						 int queue)
 {
@@ -491,6 +611,8 @@ fail_fmt_set:
 static const struct ipu3_mem2mem2_ops imgu_mem2mem2_ops = {
 	.owner = THIS_MODULE,
 	.fmt = imgu_mem2mem2_fmt,
+	.g_selection = imgu_mem2mem2_g_selection,
+	.s_selection = imgu_mem2mem2_s_selection,
 	.buf_queue = imgu_mem2mem2_buf_queue,
 	.s_stream = imgu_mem2mem2_s_stream,
 };

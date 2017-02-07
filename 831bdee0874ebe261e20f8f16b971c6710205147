@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b37219f1_9852280e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-07T07:47:56Z",
+      "side": 1,
+      "message": "peer_ps_state value will be 2, whenever the event is disabled (initially it is disabled). After the event is enabled, peer_ps_state value will be 2 till the event is received from the fw and peer_ps_state value will be updated as 0 or 1 after the event is received.",
+      "parentUuid": "86edda56_d1a6002b",
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89728fa8_0ba0b16e",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 3

@@ -725,7 +725,7 @@ static const struct snd_kcontrol_new max98927_snd_controls[] = {
 		max98927_dre_en_get, max98927_dre_en_put),
 	SOC_SINGLE_EXT("Amp Volume Location",
 		MAX98927_R0036_AMP_VOL_CTRL,
-		MAX98927_AMP_VOL_SHIFT, 1, 0,
+		MAX98927_AMP_VOL_SEL_SHIFT, 1, 0,
 		max98927_amp_vol_get, max98927_amp_vol_put),
 
 	SOC_ENUM_EXT("Boost Output Voltage", max98927_enum[2],

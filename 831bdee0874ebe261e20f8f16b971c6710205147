@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86edda56_d1a6002b",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-07T05:37:28Z",
+      "side": 1,
+      "message": "Yeah, we can make it as 3 values.",
+      "parentUuid": "f09c6da1_13ba621a",
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89728fa8_0ba0b16e",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 3
@@ -53,6 +71,24 @@
         "endLine": 2637,
         "endChar": 33
       },
+      "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9b4604_b352e36c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-07T05:37:28Z",
+      "side": 1,
+      "message": "\u003eis it okay to call the ath10k_wmi_pdev_set_param in the context of ar-\u003econf_mutex lock ?\n\n[Maha]:  Yeah, It is fine to have ar-\u003econf_mutex lock to call the ath10k_wmi_pdev_set_param\n\n\u003eWhen this enable command is sent to FW, does  FW send the initial peer state event to the host , because the host does not know \u003ethe initial state . when this is enabled,  FW needs to send the current ps state to the host and followed by an event every time the \u003estate is changed.\n\n[Maha]: It is working as same like what you expected and described above.\n\n\u003eThis may be a problem because when this is enabled,  the FW will sent the current PS state of all the connected stations which \u003emay be overwhelming. Not sure how to handle this ?  any ideas on how to handle this ?\n\n[Maha]: As discussed earlier, we introduced the debugfs flag \"ps_state_enable\" to enable/disable this event from the fw for all the STAs. We won\u0027t receive the events when we disable the debugfs flag.",
+      "parentUuid": "ee220250_055db90e",
       "revId": "831bdee0874ebe261e20f8f16b971c6710205147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

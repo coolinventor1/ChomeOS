@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "befdc41c_07f2b820",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-07T19:11:41Z",
+      "side": 1,
+      "message": "That\u0027s not true. This macro takes parameters. Though, it\u0027s unclear what d and s are.",
+      "range": {
+        "startLine": 65,
+        "startChar": 32,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121f177f_f7daaeff",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-07T19:11:41Z",
+      "side": 1,
+      "message": "what are these 2 terms?",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e852e2b6_031492a6",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-07T19:11:41Z",
+      "side": 1,
+      "message": "This is just an exported function. What is preventing:\n\n1. illegal read of gcr_data ?\n2. division by 0?",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

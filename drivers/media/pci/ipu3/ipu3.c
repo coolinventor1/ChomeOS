@@ -79,6 +79,10 @@ struct imgu_device {
 	/* Mostly hw specific */
 	struct ipu3_css css;
 	spinlock_t lock;	/* Protect buffer list operations */
+	struct {
+		struct v4l2_rect eff;
+		struct v4l2_rect bds;
+	} rect;
 };
 
 /**************** Dummy buffers ****************/
@@ -202,6 +206,10 @@ static void imgu_buffer_done(struct imgu_device *imgu,
 	spin_unlock_irqrestore(&imgu->lock, flags);
 }
 
+/*
+ * Set input/output format. Unless it is just a try, this also resets
+ * selections (ie. effective and BDS resolutions) to defaults.
+ */
 static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 			     int node, struct v4l2_format *f, bool try)
 {
@@ -209,6 +217,7 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 	    container_of(m2m2_dev, struct imgu_device, mem2mem2);
 	struct v4l2_pix_format try_fmts[IPU3_CSS_QUEUES];
 	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
+	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	int i, r;
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
@@ -224,6 +233,12 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 			fmts[i] = NULL;
 	}
 
+	if (!try) {
+		memset(&imgu->rect, 0, sizeof(imgu->rect));
+		rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
+		rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
+	}
+
 	/*
 	 * ipu3_mem2mem2 doesn't set the node to the value given by user
 	 * before we return success from this function, so set it here.
@@ -231,9 +246,9 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 	*fmts[node] = f->fmt.pix;
 
 	if (try)
-		r = ipu3_css_fmt_try(&imgu->css, fmts);
+		r = ipu3_css_fmt_try(&imgu->css, fmts, rects);
 	else
-		r = ipu3_css_fmt_set(&imgu->css, fmts);
+		r = ipu3_css_fmt_set(&imgu->css, fmts, rects);
 
 	return r < 0 ? r : 0;
 }
@@ -381,6 +396,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	    container_of(m2m2_dev, struct imgu_device, mem2mem2);
 	struct device *dev = &imgu->pci_dev->dev;
 	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
+	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	int i, r;
 
 	if (!enable) {
@@ -423,7 +439,10 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		fmts[i] = imgu->queue_enabled[i] ?
 		    &m2m2_dev->nodes[i].vdev_fmt.fmt.pix : NULL;
 
-	r = ipu3_css_fmt_set(&imgu->css, fmts);
+	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
+	rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
+
+	r = ipu3_css_fmt_set(&imgu->css, fmts, rects);
 	if (r) {
 		dev_err(dev, "failed to set initial formats (%d)", r);
 		goto fail_fmt_set;
@@ -479,6 +498,7 @@ static const struct ipu3_mem2mem2_ops imgu_mem2mem2_ops = {
 static int imgu_mem2mem2_init(struct imgu_device *imgu)
 {
 	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
+	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	int r, i;
 
 	imgu->mem2mem2.name = IMGU_NAME ":0";
@@ -525,7 +545,9 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 	}
 
 	/* Set initial formats and initialize formats of video nodes */
-	ipu3_css_fmt_set(&imgu->css, fmts);
+	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
+	rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
+	ipu3_css_fmt_set(&imgu->css, fmts, rects);
 
 	return 0;
 }

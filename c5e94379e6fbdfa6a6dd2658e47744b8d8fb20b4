@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "923e52d1_d540cae7",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-07T21:36:17Z",
+      "side": 1,
+      "message": "I\u0027m nearly certain that for true correctness you need to divide bus_hz by what\u0027s stored in \"CLKDIV\" (+1).  That handles 8-bit DDR52 MMC mode for you and also handles any other users of dw_mmc who might want to use this code.",
+      "range": {
+        "startLine": 369,
+        "startChar": 33,
+        "endLine": 369,
+        "endChar": 45
+      },
+      "revId": "c5e94379e6fbdfa6a6dd2658e47744b8d8fb20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668e3ba7_266b86ed",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-07T21:36:17Z",
+      "side": 1,
+      "message": "Just for my own context, this will only ever be 1 ms, 2 ms, or 3 ms.\n\n* minimum sane bus speed: 100 kHz\n* maximum value stored here: 0xff\n* DIV_ROUND_UP(0xff, (100000 / 1000)) \u003d\u003e 3",
+      "range": {
+        "startLine": 369,
+        "startChar": 1,
+        "endLine": 369,
+        "endChar": 7
+      },
+      "revId": "c5e94379e6fbdfa6a6dd2658e47744b8d8fb20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68db7be2_79714aad",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-07T21:36:17Z",
+      "side": 1,
+      "message": "There\u0027s a built-in race here that you need to resolve.  If you start the command right here then it\u0027s possible that the interrupt will fire before you\u0027ve managed to arm your timer.  We have definitely seen preemption strike while running normal code and then you can get a big delay between one instruction and the next.  When the interrupt fires (before you\u0027ve set the timer), you\u0027ll \"cancel\" the timer that you just set.  ...and then you\u0027ll arm a new timer, which might fire randomly at some point in time later.\n\nSomehow you should solve that race.\n\nPresumably using a \"spinlock_irqsave\" with some sort of lock (that you also lock in the interrupt handler) would solve your problem.",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 52
+      },
+      "revId": "c5e94379e6fbdfa6a6dd2658e47744b8d8fb20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33d9c24_18cb515b",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-07T21:36:17Z",
+      "side": 1,
+      "message": "For safety it\u0027s probably wise to add an extra \"+1\" in here.\n\nIn general for a timeout, you need a +1 because:\n* jiffies is integral\n* jiffies might be just about to tick.\n* the timer will fire when jiffies is \u003e\u003d to the value you set here.\n\nImagine jiffies starts out as 1000 and is about to tick to 1001.  HZ\u003d100.  You want to set a timer for 10 ms:\n* you read 1000 and add 1 to it (1 jiffy is 10 ms in HZ\u003d100)\n* you set a timer for 1001\n* immediately the timer ticks\n* your callback is called immediately, not after 10 ms.\n\nTechnically given the numbers at stake here, it\u0027s probably not crazy critical, but it seems nice to be safe.  Specifically you are probably setting a timer for \"10 ms + 1 ms\", which will translate into 2 jiffies (20 ms) at 100 HZ (or 11 jiffies (11 ms) at 1000 HZ).  Either is probably adequate.  ...but that\u0027s really relying on the extra slop provided by the fact that \"cto_ms\" is much less than 10 ms always.",
+      "range": {
+        "startLine": 401,
+        "startChar": 13,
+        "endLine": 401,
+        "endChar": 16
+      },
+      "revId": "c5e94379e6fbdfa6a6dd2658e47744b8d8fb20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

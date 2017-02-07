@@ -781,7 +781,8 @@ void intel_psr_init(struct drm_device *dev)
 
 	/* Per platform default */
 	if (i915.enable_psr == -1) {
-		if (IS_HASWELL(dev) || IS_BROADWELL(dev))
+		if (IS_HASWELL(dev) || IS_BROADWELL(dev) ||
+				(INTEL_INFO(dev_priv)->gen >= 9))
 			i915.enable_psr = 1;
 		else
 			i915.enable_psr = 0;

@@ -31,7 +31,7 @@
 #include <video/videomode.h>
 
 #include "mtk_drm_ddp_comp.h"
-
+#include "mtk_dsi.h"
 #define DSI_START		0x00
 
 #define DSI_INTEN		0x08
@@ -155,44 +155,6 @@
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
 	(type == MIPI_DSI_DCS_READ))
 
-struct phy;
-
-struct mtk_dsi {
-	struct mtk_ddp_comp ddp_comp;
-	struct device *dev;
-	struct mipi_dsi_host host;
-	struct drm_encoder encoder;
-	struct drm_connector conn;
-	struct device_node *panel_node, *device_node;
-	struct drm_panel *panel;
-	struct drm_bridge *bridge;
-	struct phy *phy;
-
-	struct regmap *mmsys_sw_rst_b;
-	u32 sw_rst_b;
-
-	void __iomem *regs;
-	void __iomem *regs_tx1;
-
-	struct clk *engine_clk;
-	struct clk *digital_clk;
-	struct clk *engine1_clk;
-	struct clk *digital1_clk;
-
-	struct clk *hs_clk;
-
-	u32 data_rate;
-
-	unsigned long mode_flags;
-	enum mipi_dsi_pixel_format format;
-	unsigned int lanes;
-	struct videomode vm;
-	int refcount;
-	bool enabled;
-	u32 irq_data;
-	wait_queue_head_t irq_wait_queue;
-};
-
 void write_dsi0(struct mtk_dsi *dsi)
 {
 	writel(0x00000012, dsi->regs + 0x010);
@@ -315,21 +277,6 @@ void write_dsi1(struct mtk_dsi *dsi)
 	writel(0x00000000, dsi->regs_tx1 + 0x18c);
 	writel(0x00290500, dsi->regs_tx1 + 0x200);
 	writel(0x6d965b51, dsi->regs_tx1 + 0x3fc);
-}
-
-static inline struct mtk_dsi *encoder_to_dsi(struct drm_encoder *e)
-{
-	return container_of(e, struct mtk_dsi, encoder);
-}
-
-static inline struct mtk_dsi *connector_to_dsi(struct drm_connector *c)
-{
-	return container_of(c, struct mtk_dsi, conn);
-}
-
-static inline struct mtk_dsi *host_to_dsi(struct mipi_dsi_host *h)
-{
-	return container_of(h, struct mtk_dsi, host);
 }
 
 static void mtk_dsi_mask(struct mtk_dsi *dsi, u32 offset, u32 mask, u32 data)
@@ -1516,7 +1463,21 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dsi);
 
-	return component_add(&pdev->dev, &mtk_dsi_component_ops);
+	ret = component_add(&pdev->dev, &mtk_dsi_component_ops);
+	if (ret) {
+		dev_err(dev, "Failed to add DSI component\n");
+		mipi_dsi_host_unregister(&dsi->host);
+		return -EPROBE_DEFER;
+	}
+
+	ret = mtk_drm_dsi_debugfs_init(dsi);
+	if (ret) {
+		dev_err(dev, "Failed to initialize dsi debugfs\n");
+		mipi_dsi_host_unregister(&dsi->host);
+		return ret;
+	}
+
+	return 0;
 }
 
 static int mtk_dsi_remove(struct platform_device *pdev)
@@ -1524,6 +1485,7 @@ static int mtk_dsi_remove(struct platform_device *pdev)
 	struct mtk_dsi *dsi = platform_get_drvdata(pdev);
 
 	mtk_output_dsi_disable(dsi);
+	mtk_drm_dsi_debugfs_exit(dsi);
 	component_del(&pdev->dev, &mtk_dsi_component_ops);
 
 	return 0;

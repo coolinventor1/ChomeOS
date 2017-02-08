@@ -18,6 +18,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/phy/phy.h>
+#include <mtk_mipi_tx.h>
 
 #define MIPITX_DSI_CON		0x00
 #define RG_DSI_LDOCORE_EN		BIT(0)
@@ -122,15 +123,6 @@
 #define SW_LNT2_LPTX_N			BIT(23)
 #define SW_LNT2_HSTX_PRE_OE		BIT(24)
 #define SW_LNT2_HSTX_OE			BIT(25)
-
-struct mtk_mipi_tx {
-	struct device *dev;
-	void __iomem *regs;
-	void __iomem *regs_tx1;
-	u32 data_rate;
-	struct clk_hw pll_hw;
-	struct clk *pll;
-};
 
 static inline struct mtk_mipi_tx *mtk_mipi_tx_from_clk_hw(struct clk_hw *hw)
 {

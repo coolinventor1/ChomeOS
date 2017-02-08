@@ -43,6 +43,23 @@
     },
     {
       "key": {
+        "uuid": "b9279361_0a062f55",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-08T15:42:38Z",
+      "side": 1,
+      "message": "Are these package scope? From the name it sounds like it. Just wanted to confirm.",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "121f177f_f7daaeff",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -197,6 +214,24 @@
       "side": 1,
       "message": "I think it would be still better if we bring in \"has_gcr_regs\" check that was there in V1 to make it totally safe. Please advice.",
       "parentUuid": "ed4d0a7e_63364d1a",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3605ce9_7142ab3c",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-08T15:42:38Z",
+      "side": 1,
+      "message": "\u003e I think it would be still better if we bring in \"has_gcr_regs\" check that was there in V1 to make it totally safe. Please advice.\n\nThat\u0027s fine. My point is that the Kconfig option could be selected on platforms where at runtime the checks would fail. If the callers of this function don\u0027t guard themselves in some manner then we\u0027ll be reading random memory and/or dividing by 0. Therefore, I think the guards should be in place to prevent future issues.",
+      "parentUuid": "df87a131_6c8ac2c3",
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -130,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "18423418_e4360830",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-08T04:57:08Z",
+      "side": 1,
+      "message": "Then you have a race in the other direction:\n* Start timer\n* context switch out\n* timer fires\n* finally arm interrupt\n\nI think you need real synchronization.",
+      "parentUuid": "a62b52f0_dded3e86",
+      "revId": "c5e94379e6fbdfa6a6dd2658e47744b8d8fb20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e33d9c24_18cb515b",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1

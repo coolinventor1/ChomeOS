@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "224d065d_44805f61",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "Abort if we end up with rdesc-\u003en_voltages \u003d\u003d 0?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12917eb0_c5b7023f",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "devm_kmalloc_array()",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a452214e_4a939ba3",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "if (!drvdata-\u003evtable)",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a9bce7_a2a69fab",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf92b40_835a0fda",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f91f88b_af138926",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cee1f5b_63ea1629",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb459fc_c8fefb9a",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "Would probably change drvdata to something less generic, like vctrl, vctrl_reg, etc.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9afa3e_2f48f75b",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a4271cf_afcf4e7e",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc58e028_b9836dd7",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "\"if (!ptr)\" is more idiomatic.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8b2d83_4f8f365b",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "Do not clobber return value. This is especially important if you get deferral here. \n\nreturn PTR_ERR(drvdata-\u003ectrl_supply);",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be82d39_81edbc97",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "You are smashing stack here. You meant\n\nrdesc \u003d \u0026vctrl_desc_cont;",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f07104_72406882",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-08T07:47:41Z",
+      "side": 1,
+      "message": "GPL v2",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

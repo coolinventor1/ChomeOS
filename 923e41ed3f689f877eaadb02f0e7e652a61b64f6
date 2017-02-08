@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "6dc4b43b_92da9509",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-08T14:58:52Z",
+      "side": 1,
+      "message": "Sure, we will add a comment to clarify it in v3.",
+      "parentUuid": "4a5a86f1_ad0f0177",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e852e2b6_031492a6",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -143,6 +161,24 @@
       "side": 1,
       "message": "What happens when this compilation unit is compiled directly into the kernel? The symbol is exposed globally so anyone could pick it up and call it.",
       "parentUuid": "09a123c1_68603bf1",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4d0a7e_63364d1a",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-08T14:58:52Z",
+      "side": 1,
+      "message": "We have stubbed out the function in the header file when CONFIG_INTEL_PMC_IPC is not set. \nWe will make that function  inline in v3 and also plan to return -ENOSYS instead of  -EINVAL from there.  I hope you\u0027d be fine with these changes in v3?",
+      "parentUuid": "1e4787e9_94abb792",
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "448f6aba_e541923f",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-02-08T02:01:58Z",
+      "side": 1,
+      "message": "update_devfreq does everything, though. It calls get_target, etc. so that frequency update will happen no matter what.\n\nWe are the in the driver that determines the top and floor number, so we could just calculate the new top and floor numbers then call devfreq_event_set_event (which actually writes out the top and floor threshold numbers).",
+      "parentUuid": "d4937c46_c32bfd6e",
+      "revId": "ea8feb4bead11246f0b117b8ce91d8c20c29cc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04f49afb_a8b5c3a3",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2

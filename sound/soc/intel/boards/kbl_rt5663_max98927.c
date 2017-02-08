@@ -318,6 +318,8 @@ static int kabylake_rt5663_hw_params(struct snd_pcm_substream *substream,
 	/* as the expected value is (rate << 8) * 2, i.e (48000 << 8) * 2 = 24576000 */
 	ret = snd_soc_dai_set_sysclk(codec_dai,
 			RT5663_SCLK_S_MCLK, 12288000*2, SND_SOC_CLOCK_IN);
+	/* Need ASRC because of non integer multiple sys clock. */
+	rt5663_sel_asrc_clk_src(codec_dai->codec, RT5663_DA_STEREO_FILTER, 1);
 
 	if (ret < 0) {
 		dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);

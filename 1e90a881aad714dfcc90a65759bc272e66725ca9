@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a61daeba_260eed21",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T21:16:10Z",
+      "side": 1,
+      "message": "Alphabetic order of include files ?",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f9d6f70_96613667",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T21:16:10Z",
+      "side": 1,
+      "message": "Line 433:\n    rdesc \u003d \u0026vdesc-\u003edesc;\nMy point was that it might as well be used here.",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a935f9d_983be248",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "unsigned int. Doesn\u0027t checkpatch report that ?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1819ba75_d7939f15",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "This is quite pointless. orig_sel is already set, and you access drvdata-\u003esel several times directly.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4492875_fd631ac1",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "-1 is wrong. Either case, I don\u0027t see how the condition can ever be true.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c520e268_bca14d00",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "drvdata-\u003esel is int, but selector is unsigned. That makes me vaguely uncomfortable.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3efa72_f2cb0083",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "Isn\u0027t there a better way to calculate next_sel ? This seems quite inefficient.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49590383_fad63ae9",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "Don\u0027t you get a warning here that next_sel can be uninitialized (if the loop above doesn\u0027t exit with break) ?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37ab9a4_0baca095",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t restore drvdata-\u003esel.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "224d065d_44805f61",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -121,6 +240,24 @@
     },
     {
       "key": {
+        "uuid": "dc601ef1_ba863d71",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "Since those structures are copied into drvdata.desc, I think those structures should go away and drvdata.desc should be initialized field by field.",
+      "parentUuid": "8cee1f5b_63ea1629",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bb459fc_c8fefb9a",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -217,6 +354,41 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "You are smashing stack here. You meant\n\nrdesc \u003d \u0026vctrl_desc_cont;",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129e3202_af445c04",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "I think it is how drvdata-\u003edesc is initialized (it is regulator_desc, not regulator_desc *). I don\u0027t really like it. I think it would be better to initialize its fields manually.",
+      "parentUuid": "0be82d39_81edbc97",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac26b3b7_da78ec80",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T08:56:05Z",
+      "side": 1,
+      "message": "\u0026drvdata-\u003edesc -\u003e rdesc",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

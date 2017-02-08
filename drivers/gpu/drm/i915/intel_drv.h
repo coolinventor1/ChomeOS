@@ -835,6 +835,7 @@ struct intel_dp {
 	unsigned long last_power_on;
 	unsigned long last_backlight_off;
 	ktime_t panel_power_off_time;
+	unsigned int debugfs_dpcd_addr;
 
 	struct notifier_block edp_notifier;
 

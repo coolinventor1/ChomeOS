@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "073bbd65_aa8cba81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-02-08T17:07:51Z",
+      "side": 1,
+      "message": "Surely this series makes some kind of visible difference.",
+      "revId": "66c526090e19c4d4555fcdd83826c8c4cc41814c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

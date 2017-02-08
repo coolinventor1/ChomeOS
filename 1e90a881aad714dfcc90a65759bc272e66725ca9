@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b76e098_378aebb6",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a61daeba_260eed21",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08701ace_de5586f9",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-08T21:20:11Z",
       "side": 1,
       "message": "double empty lines are discouraged.",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ca9c38e_b491bcef",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08701ace_de5586f9",
       "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "53784193_068b2084",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9d6f70_96613667",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ebe47bd_e80ada87",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-02-08T21:20:11Z",
       "side": 1,
       "message": "checkpatch: WARNING: unknown module license \"GPLv2\"\n\nI think the correct string is \"GPL v2\".",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00d2145b_1683d7c9",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ebe47bd_e80ada87",
       "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

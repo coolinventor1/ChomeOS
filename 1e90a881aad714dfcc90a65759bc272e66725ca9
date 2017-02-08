@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "08701ace_de5586f9",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T21:20:11Z",
+      "side": 1,
+      "message": "double empty lines are discouraged.",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f9d6f70_96613667",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 2
@@ -30,6 +47,23 @@
       "writtenOn": "2017-02-08T21:16:10Z",
       "side": 1,
       "message": "Line 433:\n    rdesc \u003d \u0026vdesc-\u003edesc;\nMy point was that it might as well be used here.",
+      "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ebe47bd_e80ada87",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T21:20:11Z",
+      "side": 1,
+      "message": "checkpatch: WARNING: unknown module license \"GPLv2\"\n\nI think the correct string is \"GPL v2\".",
       "revId": "1e90a881aad714dfcc90a65759bc272e66725ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

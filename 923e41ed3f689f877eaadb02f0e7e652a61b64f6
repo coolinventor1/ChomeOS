@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "b9262076_0a1a7c86",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-08T08:59:40Z",
+      "side": 1,
+      "message": "Agreed, will fix the comment in v3.",
+      "parentUuid": "befdc41c_07f2b820",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "121f177f_f7daaeff",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "d267b66b_dc6444c4",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-08T08:59:40Z",
+      "side": 1,
+      "message": "Unlike Intel Core SoCs where there is only one S0ix (SLP_S0 toggle low) state, Atom SoCs may have deep and shallow S0ix states. (S0i1, S0i3). \nThis function returns the total time spent in S0ix state which is sum of deep and shallow states\u0027 residencies.",
+      "parentUuid": "121f177f_f7daaeff",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e852e2b6_031492a6",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -53,6 +89,24 @@
       "writtenOn": "2017-02-07T19:11:41Z",
       "side": 1,
       "message": "This is just an exported function. What is preventing:\n\n1. illegal read of gcr_data ?\n2. division by 0?",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a123c1_68603bf1",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-02-08T08:59:40Z",
+      "side": 1,
+      "message": "1. GCR region is mapped along with IPC registers during probe, which is tightly coupled with platform checks. The driver does not load on other SoCs for which the system firmware does not provide INT34D2 based resource mapping.\n2. get_xtal_clock_freq will fail the probe if its not called on GOLDMONT family. When we add newer SoCs we need to take care of returning the right freq from this function.\n3. Do you prefer this for fixing divide by 0?\n\n{\n        u64 deep, shlw;\n\n        deep \u003d gcr_data_readq(GCR_TELEM_DEEP_S0IX_OFFSET);\n        shlw \u003d gcr_data_readq(GCR_TELEM_SHLW_S0IX_OFFSET);\n\n        if(!ipcdev.xtal_khz)\n                return -EINVAL;\n\n        *data \u003d S0IX_RESIDENCY_IN_USECS(deep, shlw, ipcdev.xtal_khz);\n\n        return 0;\n}",
+      "parentUuid": "e852e2b6_031492a6",
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "4a5a86f1_ad0f0177",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-08T14:33:09Z",
+      "side": 1,
+      "message": "So this calculation should be conditionalized based on SoC? Also, please add a comment for clarification.",
+      "parentUuid": "d267b66b_dc6444c4",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e852e2b6_031492a6",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -107,6 +125,24 @@
       "side": 1,
       "message": "1. GCR region is mapped along with IPC registers during probe, which is tightly coupled with platform checks. The driver does not load on other SoCs for which the system firmware does not provide INT34D2 based resource mapping.\n2. get_xtal_clock_freq will fail the probe if its not called on GOLDMONT family. When we add newer SoCs we need to take care of returning the right freq from this function.\n3. Do you prefer this for fixing divide by 0?\n\n{\n        u64 deep, shlw;\n\n        deep \u003d gcr_data_readq(GCR_TELEM_DEEP_S0IX_OFFSET);\n        shlw \u003d gcr_data_readq(GCR_TELEM_SHLW_S0IX_OFFSET);\n\n        if(!ipcdev.xtal_khz)\n                return -EINVAL;\n\n        *data \u003d S0IX_RESIDENCY_IN_USECS(deep, shlw, ipcdev.xtal_khz);\n\n        return 0;\n}",
       "parentUuid": "e852e2b6_031492a6",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4787e9_94abb792",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-08T14:33:09Z",
+      "side": 1,
+      "message": "What happens when this compilation unit is compiled directly into the kernel? The symbol is exposed globally so anyone could pick it up and call it.",
+      "parentUuid": "09a123c1_68603bf1",
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

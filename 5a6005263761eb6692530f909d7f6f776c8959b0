@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "433c6952_cd8adc7b",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Fixed (checkpatch does not report it)",
+      "parentUuid": "4a935f9d_983be248",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1819ba75_d7939f15",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-08T08:56:05Z",
       "side": 1,
       "message": "This is quite pointless. orig_sel is already set, and you access drvdata-\u003esel several times directly.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f87877_0061a285",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Removed.\n\nIt was a remainder from an earlier version that didn\u0027t initialize sel at boot.",
+      "parentUuid": "1819ba75_d7939f15",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "1dad7155_f6050f4f",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "made sel unsigned",
+      "parentUuid": "c520e268_bca14d00",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e3efa72_f2cb0083",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2017-02-08T08:56:05Z",
       "side": 1,
       "message": "Isn\u0027t there a better way to calculate next_sel ? This seems quite inefficient.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ff27e4_2a4c5dea",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "It\u0027s similar to what the core code does in regulator_map_voltage_iterate():\n\nhttp://lxr.free-electrons.com/source/drivers/regulator/helpers.c?v\u003d4.4#L172\n\nOne improvement could be to change the direction of the iteration, which would be more efficient for gradual changes.\n\nAnother option would be to use a binary search for larger tables.",
+      "parentUuid": "1e3efa72_f2cb0083",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "87af04e9_72f1af4b",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "no, the compiler doesn\u0027t generate a warning, not even when bluntly assigning with a variable that definitely is uninitialized :/\n\nassigned next_sel to orig_sel.",
+      "parentUuid": "49590383_fad63ae9",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37ab9a4_0baca095",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -115,6 +205,24 @@
       "writtenOn": "2017-02-08T08:56:05Z",
       "side": 1,
       "message": "This doesn\u0027t restore drvdata-\u003esel.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3192296_1f8a3e13",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37ab9a4_0baca095",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "5f712a94_a3635a8c",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "224d065d_44805f61",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12917eb0_c5b7023f",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -149,6 +275,24 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "devm_kmalloc_array()",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725f7136_59e38a5f",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12917eb0_c5b7023f",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "b6f77d95_3996a054",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a452214e_4a939ba3",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1a9bce7_a2a69fab",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "3be0c857_01180a6d",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a9bce7_a2a69fab",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbf92b40_835a0fda",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -200,6 +380,24 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "const?",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448d4a0f_28b68613",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf92b40_835a0fda",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -258,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "d5d45a82_72ab7374",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Changed to field by field initialization as suggested by Guenter.",
+      "parentUuid": "dc601ef1_ba863d71",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bb459fc_c8fefb9a",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -269,6 +485,24 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "Would probably change drvdata to something less generic, like vctrl, vctrl_reg, etc.",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f88c4e_fcaa748d",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb459fc_c8fefb9a",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -309,6 +543,24 @@
     },
     {
       "key": {
+        "uuid": "34bacc08_d52ab319",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "not changed since the struct is now initialized field by field.",
+      "parentUuid": "6a4271cf_afcf4e7e",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc58e028_b9836dd7",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -326,6 +578,24 @@
     },
     {
       "key": {
+        "uuid": "d2783cd1_0b824990",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc58e028_b9836dd7",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf8b2d83_4f8f365b",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -337,6 +607,24 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "Do not clobber return value. This is especially important if you get deferral here. \n\nreturn PTR_ERR(drvdata-\u003ectrl_supply);",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033b2bbe_7fac123c",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Good point, I saw it as a configuration error and didn\u0027t think about the deferral case.",
+      "parentUuid": "cf8b2d83_4f8f365b",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -378,6 +666,24 @@
     },
     {
       "key": {
+        "uuid": "2715b9b7_d4541041",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "changed to manual field initialization.",
+      "parentUuid": "129e3202_af445c04",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac26b3b7_da78ec80",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -395,6 +701,24 @@
     },
     {
       "key": {
+        "uuid": "e6057cea_a53c8370",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "I think this is correct, drvdata-\u003edesc is a struct regulator_desc, which is what devm_regulator_register() expects.",
+      "parentUuid": "ac26b3b7_da78ec80",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4f07104_72406882",
         "filename": "drivers/regulator/vctrl-regulator.c",
         "patchSetId": 1
@@ -406,6 +730,24 @@
       "writtenOn": "2017-02-08T07:47:41Z",
       "side": 1,
       "message": "GPL v2",
+      "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703df8cb_330dce65",
+        "filename": "drivers/regulator/vctrl-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T20:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f07104_72406882",
       "revId": "5a6005263761eb6692530f909d7f6f776c8959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

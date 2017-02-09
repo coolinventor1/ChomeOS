@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "3ee06345_7d7288b1",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T12:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9262076_0a1a7c86",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9279361_0a062f55",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 2
@@ -146,6 +164,24 @@
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db27d4c0_b53eab4a",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T12:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc4b43b_92da9509",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -271,6 +307,24 @@
       "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7987f5a_58c681ba",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T12:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b9f324_07847a16",
+      "revId": "923e41ed3f689f877eaadb02f0e7e652a61b64f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

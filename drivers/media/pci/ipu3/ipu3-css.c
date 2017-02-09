@@ -4256,6 +4256,58 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 	return -EINVAL;
 }
 
+static int ipu3_css_fmt_try_calc(u32 in1, u32 in2, u32 out1, u32 out2,
+				 u32 *eff1, u32 *eff2, u32 *bds1, u32 *bds2,
+				 bool hor_first)
+{
+	static const u32 EFF_ALIGN_W = 2;
+	static const u32 BDS_ALIGN_W = 4;
+
+	u32 sf;				/* Scale factor */
+	u32 f;
+	u32 g;
+	u32 gran;
+	u32 gsf;
+	u32 n;
+
+	f = DIV_ROUND_UP(out2, IMGU_BDS_GRANULARITY);
+	sf = in2 / f;
+	if (hor_first && !IS_ALIGNED(f, 2) && !IS_ALIGNED(sf, 2)) {
+		/* Make either f or sf even */
+		f++;
+		sf = in2 / f;
+	}
+	*bds2 = f * IMGU_BDS_GRANULARITY;	/* For width, multiple of 4 */
+	if (sf < IMGU_BDS_MIN_SF_INV) {
+		/* Can not scale upwards, disable scaling */
+		*eff1 = *bds1 = out1;
+		*eff2 = *bds2 = out2;
+	} else {
+		/* Calculate effective and bds resolutions */
+		*eff2 = f * sf;		/* If this is width, it will be even */
+
+		g = gcd(IMGU_BDS_GRANULARITY, sf);
+		gran = IMGU_BDS_GRANULARITY / g;
+		gsf = sf / g;
+		while (!hor_first &&
+		       (!IS_ALIGNED(gsf, EFF_ALIGN_W) ||
+		        !IS_ALIGNED(gran, BDS_ALIGN_W))) {
+			gsf *= 2;
+			gran *= 2;
+		}
+		/*
+		 * Now gsf is even and gran multiple of 4. When these are used
+		 * as multiplier to get effective and BDS resolution widths,
+		 * respectively, the result will be also even and multiple of 4.
+		 */
+		n = DIV_ROUND_UP(out1, gran);
+		*bds1 = n * gran;
+		*eff1 = n * gsf;
+	}
+
+	return *eff1 <= in1 && *bds1 >= out1 ? 0 : -EINVAL;
+}
+
 /*
  * Check that there is a binary matching requirements. Parameters may be
  * NULL indicating disabled input/output. Return negative if given
@@ -4297,8 +4349,6 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	struct v4l2_rect       *const bds = &r[IPU3_CSS_RECT_BDS];
 	struct v4l2_rect       *const env = &r[IPU3_CSS_RECT_ENVELOPE];
 	int binary, i;
-
-	u32 sf, f, g, gran, gsf, n;
 
 	/* Adjust all formats, get statistics buffer sizes and formats */
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
@@ -4364,33 +4414,12 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	out->height = ipu3_css_adjust(out->height, bds->height, OUT_ALIGN_H);
 	vf->width   = ipu3_css_adjust(vf->width, out->width, VF_ALIGN_W);
 	vf->height  = ipu3_css_adjust(vf->height, out->height, 1);
-	f = DIV_ROUND_UP(bds->height, IMGU_BDS_GRANULARITY);
-	bds->height = f * IMGU_BDS_GRANULARITY;
-	sf = eff->height / f;		/* Scale factor */
-	if (sf < IMGU_BDS_GRANULARITY) {
-		eff->width = bds->width = out->width;
-		eff->height = bds->height = out->height;
-	} else {
-		/* Calculate effective and bds resolutions */
-		eff->height = f * sf;
-
-		g = gcd(IMGU_BDS_GRANULARITY, sf);
-		gran = IMGU_BDS_GRANULARITY / g;
-		gsf = sf / g;
-		while (!IS_ALIGNED(gsf, EFF_ALIGN_W) ||
-		       !IS_ALIGNED(gran, BDS_ALIGN_W)) {
-			gsf *= 2;
-			gran *= 2;
-		}
-		/*
-		 * Now gsf is even and gran multiple of 4. When these are used
-		 * as multiplier to get effective and BDS resolution widths,
-		 * respectively, the result will be also even and multiple of 4.
-		 */
-		n = DIV_ROUND_UP(bds->width, gran);
-		bds->width = n * gran;
-		eff->width = n * gsf;
-	}
+	if (ipu3_css_fmt_try_calc(in->width, in->height, out->width,
+		out->height, &eff->width, &eff->height, &bds->width,
+		&bds->height, false))
+		ipu3_css_fmt_try_calc(in->height, in->width, out->height,
+			out->width, &eff->height, &eff->width,
+			&bds->height, &bds->width, true);
 
 	binary = ipu3_css_find_binary(css, q, r);
 

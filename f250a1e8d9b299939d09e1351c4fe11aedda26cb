@@ -22,6 +22,24 @@
       "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b75c5a0_e46dba45",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T15:54:37Z",
+      "side": 1,
+      "message": "It is just for protection against divide by 0, just in case if any future platforms doesn’t need the conversion based on XTAL clock for S0ix residency. Currently this doesn’t serve any purpose as we have only one SoC supported. Will remove if you feel it is not required.",
+      "parentUuid": "d290ae55_92bbc56d",
+      "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

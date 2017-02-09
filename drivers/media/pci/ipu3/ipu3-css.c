@@ -4887,7 +4887,7 @@ static int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	acc->input_feeder.data.row_stride =
 	    css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.bytesperline;
 	acc->input_feeder.data.start_row_address =
-	    rounddown(ofs_x, IMGU_PIXELS_PER_WORD) +
+	    ofs_x / IMGU_PIXELS_PER_WORD * IMGU_BYTES_PER_WORD +
 	    ofs_y * acc->input_feeder.data.row_stride;
 	acc->input_feeder.data.start_pixel = ofs_x % IMGU_PIXELS_PER_WORD;
 

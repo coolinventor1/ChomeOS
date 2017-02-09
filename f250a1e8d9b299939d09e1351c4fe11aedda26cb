@@ -61,6 +61,24 @@
     },
     {
       "key": {
+        "uuid": "4afb194b_c128d03e",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T17:59:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed1a9789_9a8e5e1b",
+      "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08d68125_67a05eb4",
         "filename": "drivers/platform/x86/intel_pmc_ipc.c",
         "patchSetId": 3
@@ -72,6 +90,24 @@
       "writtenOn": "2017-02-09T16:12:44Z",
       "side": 1,
       "message": "You are leaking the sysfs group here since you aren\u0027t tearing it down.",
+      "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae96ad6_47224c6d",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2017-02-09T17:59:47Z",
+      "side": 1,
+      "message": "Agree. My fault, will fix it. Thanks for pointing it out.",
+      "parentUuid": "08d68125_67a05eb4",
       "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

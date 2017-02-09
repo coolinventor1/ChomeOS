@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e09eb5ba_35170c6e",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-09T23:49:37Z",
+      "side": 1,
+      "message": "Recommended reading: http://stackoverflow.com/questions/559581/casting-a-function-pointer-to-another-type.\nWonder if const void * and void * are \"compatible\" pointers per C standard. I suspect not; in that case, the behavior of this code is technically undefined (and, yes, there are some odd compilers out there where it won\u0027t work if the pointers are not \"compatible\"). I fell into that trap myself a couple of weeks ago.",
+      "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

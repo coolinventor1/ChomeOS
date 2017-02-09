@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d290ae55_92bbc56d",
+        "filename": "drivers/platform/x86/intel_pmc_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-02-09T15:29:16Z",
+      "side": 1,
+      "message": "You\u0027re currently only setting has_gcr_regs as the last thing in ipc_plat_probe(). What\u0027s purpose of checking both?",
+      "range": {
+        "startLine": 834,
+        "startChar": 30,
+        "endLine": 834,
+        "endChar": 45
+      },
+      "revId": "f250a1e8d9b299939d09e1351c4fe11aedda26cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

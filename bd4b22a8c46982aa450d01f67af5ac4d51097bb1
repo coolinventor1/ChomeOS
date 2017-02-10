@@ -16,6 +16,24 @@
       "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15efd8f2_4dc60044",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-02-10T19:23:04Z",
+      "side": 1,
+      "message": "Should I fix this by defining this as another function?\n\nI hate introducing redundancy for dumb reasons like this...",
+      "parentUuid": "e09eb5ba_35170c6e",
+      "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d53efa88_1d2ebe96",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-02-10T22:48:11Z",
+      "side": 1,
+      "message": "how about\nnum_interfaces \u003d min(config-\u003edesc.bNumInterfaces, USB_MAXINTERFACES);\nfor (i \u003d 0; i \u003c num_interfaces; i++) {\n\njust to help with the indentation.",
+      "revId": "2aab46517304dade460f31a327b57cae643fcde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

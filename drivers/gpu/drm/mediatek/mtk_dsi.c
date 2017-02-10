@@ -620,6 +620,8 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 
 	struct videomode *vm = &dsi->vm;
 
+	DRM_INFO("run mtk_dsi_config_vdo_timing\n");
+
 	if (dsi->format == MIPI_DSI_FMT_RGB565)
 		dsi_tmp_buf_bpp = 2;
 	else
@@ -764,6 +766,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
 
+	DRM_INFO("run mtk_output_dsi_enable start\n");
+
 	if (dsi->enabled)
 		return;
 
@@ -812,6 +816,7 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	}
 
 	dsi->enabled = true;
+	DRM_INFO("run mtk_output_dsi_enable end\n");
 }
 
 static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
@@ -867,6 +872,8 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
+	DRM_INFO("run mtk_dsi_encoder_mode_set\n");
+
 	dsi->vm.pixelclock = adjusted->clock;
 	dsi->vm.hactive = adjusted->hdisplay;
 	dsi->vm.hback_porch = adjusted->htotal - adjusted->hsync_end;
@@ -890,6 +897,7 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
+	DRM_INFO("run mtk_dsi_encoder_enable\n");
 	mtk_output_dsi_enable(dsi);
 }
 
@@ -904,6 +912,14 @@ static int mtk_dsi_connector_get_modes(struct drm_connector *connector)
 	struct mtk_dsi *dsi = connector_to_dsi(connector);
 
 	return drm_panel_get_modes(dsi->panel);
+}
+
+static struct drm_encoder *mtk_dsi_connector_best_encoder(
+		struct drm_connector *connector)
+{
+	struct mtk_dsi *dsi = connector_to_dsi(connector);
+
+	return &dsi->encoder;
 }
 
 static const struct drm_encoder_helper_funcs mtk_dsi_encoder_helper_funcs = {
@@ -926,6 +942,7 @@ static const struct drm_connector_funcs mtk_dsi_connector_funcs = {
 static const struct drm_connector_helper_funcs
 	mtk_dsi_connector_helper_funcs = {
 	.get_modes = mtk_dsi_connector_get_modes,
+	.best_encoder = mtk_dsi_connector_best_encoder,
 };
 
 static int mtk_drm_attach_bridge(struct drm_bridge *bridge,

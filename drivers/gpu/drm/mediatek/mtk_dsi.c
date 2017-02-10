@@ -581,6 +581,8 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 
 	struct videomode *vm = &dsi->vm;
 
+	DRM_INFO("run mtk_dsi_config_vdo_timing\n");
+
 	if (dsi->format == MIPI_DSI_FMT_RGB565)
 		dsi_tmp_buf_bpp = 2;
 	else
@@ -726,6 +728,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	int ret;
 	u32 counter = 0;
 
+	DRM_INFO("run mtk_output_dsi_enable start\n");
+
 	if (dsi->enabled)
 		return;
 
@@ -850,6 +854,7 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	}
 
 	dsi->enabled = true;
+	DRM_INFO("run mtk_output_dsi_enable end\n");
 }
 
 static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
@@ -905,6 +910,8 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
+	DRM_INFO("run mtk_dsi_encoder_mode_set\n");
+
 	dsi->vm.pixelclock = adjusted->clock;
 	dsi->vm.hactive = adjusted->hdisplay;
 	dsi->vm.hback_porch = adjusted->htotal - adjusted->hsync_end;
@@ -928,6 +935,7 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
+	DRM_INFO("run mtk_dsi_encoder_enable\n");
 	mtk_output_dsi_enable(dsi);
 }
 

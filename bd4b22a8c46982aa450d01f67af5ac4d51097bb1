@@ -34,6 +34,24 @@
       "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ab9ca5_e9cf7f0d",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-10T19:46:58Z",
+      "side": 1,
+      "message": "Good question. Yes, I agree, it is dumb. Primary question though is if \"void *\" and \"const void *\" are considered \"compatible\" in C. As it turns out, they are, or at least that is how I interpret the following.\n\n\"6.3.2.3, p2: For any qualifier q, a pointer to a non-q-qualified type may be converted to a pointer to the q-qualified version of the type; the values stored in the original and converted pointers shall compare equal.\"\n\nSo we should be fine. Sorry for the noise.",
+      "parentUuid": "15efd8f2_4dc60044",
+      "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -52,6 +52,24 @@
       "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037d1975_06662912",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-02-10T19:56:45Z",
+      "side": 1,
+      "message": "It\u0027s no problem. Thanks for letting me know that this might be a problem in the future.\n\nI also might rejigger this code to scan for the device using usb_for_each_dev at some point in the future to get rid of the reference to usb_bus_type so we don\u0027t need CL:440486, at which point bus_match_device_by_devt will no longer be necessary either.",
+      "parentUuid": "11ab9ca5_e9cf7f0d",
+      "revId": "bd4b22a8c46982aa450d01f67af5ac4d51097bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81162c6c_478620e9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-10T14:19:35Z",
+      "side": 1,
+      "message": "Wonder if it would be possible to drop this change and the associated changes in the devicetree file.",
+      "revId": "874548902bdfe5957f9e4c6d236c4886e8ef6d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 Started: 12/23/2016
-Last Update: 02/02/2017
+Last Update: 02/11/2017
 
 Daniel Kurtz
 
@@ -32,6 +32,7 @@ Works:
 	Audio works.
 	Video works, with hacks.
 	EC communication works, with SPI fixes.
+        Rowan boots to serial console.
 
 Doesn't work:
 	(1) SDIO/mmc driver throws a WARNING about loading firmware at boot:

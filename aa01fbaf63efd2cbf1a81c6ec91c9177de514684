@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e970e6a4_80b94853",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-11T09:28:32Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 12
+      },
+      "revId": "aa01fbaf63efd2cbf1a81c6ec91c9177de514684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

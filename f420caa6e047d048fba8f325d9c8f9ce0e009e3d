@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97d495cb_33aa17e0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-12T08:13:48Z",
+      "side": 1,
+      "message": "This was actually a mistake.  This hunk should have been added with CL:423653.  (Here and for all oak-rev*.dts)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "f420caa6e047d048fba8f325d9c8f9ce0e009e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4812670b_96c3ea5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-12T08:13:48Z",
+      "side": 1,
+      "message": "This was actually a mistake.  This hunk should have been added with CL:423653.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "f420caa6e047d048fba8f325d9c8f9ce0e009e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

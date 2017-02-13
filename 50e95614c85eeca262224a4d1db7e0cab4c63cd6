@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3964578_65add40d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-02-13T23:19:36Z",
+      "side": 0,
+      "message": "why this change? It doesn\u0027t look like a style problem that checkpatch would report.",
+      "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

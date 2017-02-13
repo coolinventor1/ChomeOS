@@ -22,6 +22,30 @@
       "revId": "aa01fbaf63efd2cbf1a81c6ec91c9177de514684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abd54b03_d0002db9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-13T04:07:10Z",
+      "side": 1,
+      "message": "This line is needed; but it generates build warnings.\nI think it should be something like this:\n\n\u0026dsi0 {\n\n\t#address-cells \u003d \u003c1\u003e;\n\t#size-cells \u003d \u003c0\u003e;\n\n\tpanel@0 {\n\t\tcompatible \u003d \"boe,tv097qxm\";\n\t\treg \u003d \u003c0\u003e;\n\n\nAlthough.... this looks really strange.  Why do you have a panel sub-node here and a \"ports\" node?  Shouldn\u0027t the panel also use of-graph and be the remote-endpoint for the ports-\u003eport-\u003edsi_out ?",
+      "parentUuid": "e970e6a4_80b94853",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 12
+      },
+      "revId": "aa01fbaf63efd2cbf1a81c6ec91c9177de514684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

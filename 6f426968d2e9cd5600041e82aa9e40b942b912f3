@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea2a014_50010eec",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2017-02-13T08:01:05Z",
+      "side": 1,
+      "message": "We don\u0027t have i2c-controlled bl on scarlet.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "6f426968d2e9cd5600041e82aa9e40b942b912f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2f1d30d_ad2d7fc8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2017-02-13T08:01:05Z",
+      "side": 1,
+      "message": "We don\u0027t have trackpad on Scarlet.",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "6f426968d2e9cd5600041e82aa9e40b942b912f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f233e684_f1e6021b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2017-02-13T08:01:05Z",
+      "side": 1,
+      "message": "We don\u0027t have nfc on Scarlet.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "6f426968d2e9cd5600041e82aa9e40b942b912f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d0b0cd3_7e4419b8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2017-02-13T08:01:05Z",
+      "side": 1,
+      "message": "We don\u0027t have gps on Scarlet.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 3
+      },
+      "revId": "6f426968d2e9cd5600041e82aa9e40b942b912f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

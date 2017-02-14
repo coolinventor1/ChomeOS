@@ -16,6 +16,24 @@
       "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70fc234d_b59d66ed",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-02-14T01:56:52Z",
+      "side": 0,
+      "message": "this complaint come from our internal gerrit server\n[smatch] drivers/gpu/drm/rockchip/cdn-dp-reg.c:82 cdn_dp_clock_reset() warn: odd binop \u00270xfffffffffffffffc \u0026 0x3\u0027\n\nso I change it here.",
+      "parentUuid": "f3964578_65add40d",
+      "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

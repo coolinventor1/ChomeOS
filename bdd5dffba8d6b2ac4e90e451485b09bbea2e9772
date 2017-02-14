@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77796f13_8be19f4c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-14T04:38:17Z",
+      "side": 1,
+      "message": "Can we move these to mt817x.dtsi?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "bdd5dffba8d6b2ac4e90e451485b09bbea2e9772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

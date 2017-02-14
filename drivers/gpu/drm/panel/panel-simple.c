@@ -450,7 +450,7 @@ static const struct panel_desc auo_t215hvn01 = {
 	},
 	.delay = {
 		.disable = 5,
-		.unprepare = 1000,
+		.unprepare = 500,
 	}
 };
 

@@ -67,6 +67,8 @@ struct rockchip_dp_device {
 
 	struct analogix_dp_device *adp;
 	struct analogix_dp_plat_data plat_data;
+
+	struct mutex		bind_lock;
 };
 
 static int analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
@@ -356,13 +358,17 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	struct drm_device *drm_dev = data;
 	int ret;
 
+	mutex_lock(&dp->bind_lock);
+
 	dp_data = of_device_get_match_data(dev);
-	if (!dp_data)
-		return -ENODEV;
+	if (!dp_data) {
+		ret = -ENODEV;
+		goto exit;
+	}
 
 	ret = rockchip_dp_init(dp);
 	if (ret < 0)
-		return ret;
+		goto exit;
 
 	dp->data = dp_data;
 	dp->drm_dev = drm_dev;
@@ -370,7 +376,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	ret = rockchip_dp_drm_create_encoder(dp);
 	if (ret) {
 		DRM_ERROR("failed to create drm encoder\n");
-		return ret;
+		goto exit;
 	}
 
 	dp->plat_data.encoder = &dp->encoder;
@@ -383,12 +389,17 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	dp->plat_data.get_modes = rockchip_dp_get_modes;
 
 	dp->adp = analogix_dp_bind(dev, dp->drm_dev, &dp->plat_data);
-	if (IS_ERR(dp->adp))
-		return PTR_ERR(dp->adp);
+	if (IS_ERR(dp->adp)) {
+		ret = PTR_ERR(dp->adp);
+		goto exit;
+	}
 
 	rockchip_drm_psr_register(&dp->encoder, analogix_dp_psr_set);
 
-	return 0;
+exit:
+	mutex_unlock(&dp->bind_lock);
+
+	return ret;
 }
 
 static void rockchip_dp_unbind(struct device *dev, struct device *master,
@@ -396,11 +407,13 @@ static void rockchip_dp_unbind(struct device *dev, struct device *master,
 {
 	struct rockchip_dp_device *dp = dev_get_drvdata(dev);
 
+	mutex_lock(&dp->bind_lock);
+
 	rockchip_drm_psr_unregister(&dp->encoder);
-
 	analogix_dp_unbind(dp->adp);
-
 	dp->adp = ERR_PTR(-ENODEV);
+
+	mutex_unlock(&dp->bind_lock);
 }
 
 static const struct component_ops rockchip_dp_component_ops = {
@@ -414,6 +427,7 @@ static int rockchip_dp_probe(struct platform_device *pdev)
 	struct device_node *panel_node, *port, *endpoint;
 	struct drm_panel *panel = NULL;
 	struct rockchip_dp_device *dp;
+	int ret;
 
 	port = of_graph_get_port_by_id(dev->of_node, 1);
 	if (port) {
@@ -437,22 +451,31 @@ static int rockchip_dp_probe(struct platform_device *pdev)
 			return -EPROBE_DEFER;
 	}
 
-	dp = devm_kzalloc(dev, sizeof(*dp), GFP_KERNEL);
+	/* Allocate _without_ devm since unbind will free devm memory */
+	dp = kzalloc(sizeof(*dp), GFP_KERNEL);
 	if (!dp)
 		return -ENOMEM;
 
+	mutex_init(&dp->bind_lock);
 	dp->dev = dev;
 	dp->adp = ERR_PTR(-ENODEV);
 	dp->plat_data.panel = panel;
 
 	platform_set_drvdata(pdev, dp);
 
-	return component_add(dev, &rockchip_dp_component_ops);
+	ret = component_add(dev, &rockchip_dp_component_ops);
+	if (ret)
+		kfree(dp);
+
+	return ret;
 }
 
 static int rockchip_dp_remove(struct platform_device *pdev)
 {
+	struct rockchip_dp_device *dp = platform_get_drvdata(pdev);
+
 	component_del(&pdev->dev, &rockchip_dp_component_ops);
+	kfree(dp);
 
 	return 0;
 }
@@ -461,31 +484,37 @@ static void rockchip_dp_shutdown(struct platform_device *pdev)
 {
 	struct rockchip_dp_device *dp = platform_get_drvdata(pdev);
 
-	if (IS_ERR(dp->adp))
-		return;
-
-	rockchip_drm_psr_inhibit_get(&dp->encoder);
+	mutex_lock(&dp->bind_lock);
+	if (!IS_ERR(dp->adp))
+		rockchip_drm_psr_inhibit_get(&dp->encoder);
+	mutex_unlock(&dp->bind_lock);
 }
 
 #ifdef CONFIG_PM_SLEEP
 static int rockchip_dp_suspend(struct device *dev)
 {
 	struct rockchip_dp_device *dp = dev_get_drvdata(dev);
+	int ret = 0;
 
-	if (IS_ERR(dp->adp))
-		return 0;
+	mutex_lock(&dp->bind_lock);
+	if (!IS_ERR(dp->adp))
+		ret = analogix_dp_suspend(dp->adp);
+	mutex_unlock(&dp->bind_lock);
 
-	return analogix_dp_suspend(dp->adp);
+	return ret;
 }
 
 static int rockchip_dp_resume(struct device *dev)
 {
 	struct rockchip_dp_device *dp = dev_get_drvdata(dev);
+	int ret = 0;
 
-	if (IS_ERR(dp->adp))
-		return 0;
+	mutex_lock(&dp->bind_lock);
+	if (!IS_ERR(dp->adp))
+		ret = analogix_dp_resume(dp->adp);
+	mutex_unlock(&dp->bind_lock);
 
-	return analogix_dp_resume(dp->adp);
+	return ret;
 }
 #endif
 

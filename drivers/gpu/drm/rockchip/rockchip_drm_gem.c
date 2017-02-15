@@ -178,6 +178,9 @@ static int rockchip_gem_alloc_buf(struct rockchip_gem_object *rk_obj,
 	struct drm_device *drm = obj->dev;
 	struct rockchip_drm_private *private = drm->dev_private;
 
+	if (!private)
+		return -ENODEV;
+
 	if (private->domain)
 		return rockchip_gem_alloc_iommu(rk_obj, alloc_kmap);
 	else
@@ -357,6 +360,9 @@ void rockchip_gem_free_object(struct drm_gem_object *obj)
 	struct rockchip_drm_private *private = drm->dev_private;
 	struct rockchip_gem_object *rk_obj = to_rockchip_obj(obj);
 
+	if (!private)
+		goto out;
+
 	if (obj->import_attach) {
 		if (private->domain) {
 			rockchip_gem_iommu_unmap(rk_obj);
@@ -369,6 +375,7 @@ void rockchip_gem_free_object(struct drm_gem_object *obj)
 		rockchip_gem_free_buf(rk_obj);
 	}
 
+out:
 	rockchip_gem_release_object(rk_obj);
 }
 
@@ -575,6 +582,9 @@ rockchip_gem_prime_import_sg_table(struct drm_device *drm,
 	struct rockchip_drm_private *private = drm->dev_private;
 	struct rockchip_gem_object *rk_obj;
 	int ret;
+
+	if (!private)
+		return ERR_PTR(-ENODEV);
 
 	rk_obj = rockchip_gem_alloc_object(drm, attach->dmabuf->size);
 	if (IS_ERR(rk_obj))

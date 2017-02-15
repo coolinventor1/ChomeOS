@@ -56,6 +56,7 @@ struct rockchip_dp_device {
 	struct drm_device        *drm_dev;
 	struct device            *dev;
 	struct drm_encoder       encoder;
+	struct drm_connector     *connector;
 	struct drm_display_mode  mode;
 
 	struct clk               *pclk;
@@ -171,11 +172,26 @@ static int rockchip_dp_get_modes(struct analogix_dp_plat_data *plat_data,
 	return 0;
 }
 
+static int rockchip_dp_attach(struct analogix_dp_plat_data *plat_data,
+                                   struct drm_bridge *bridge,
+                                   struct drm_connector *connector)
+{
+        struct rockchip_dp_device *dp = to_dp(plat_data);
+
+	dp->connector = connector;
+	return 0;
+}
+
 static void rockchip_dp_cleanup(struct analogix_dp_plat_data *plat_data)
 {
 	struct rockchip_dp_device *dp = to_dp(plat_data);
+	struct drm_encoder *encoder = &dp->encoder;
+	struct drm_connector *connector = dp->connector;
 
 	rockchip_drm_psr_unregister(&dp->encoder);
+
+	encoder->funcs->destroy(encoder);
+	connector->funcs->destroy(connector);
 }
 
 static bool
@@ -394,6 +410,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	dp->plat_data.power_on_end = rockchip_dp_poweron_end;
 	dp->plat_data.power_off = rockchip_dp_powerdown;
 	dp->plat_data.get_modes = rockchip_dp_get_modes;
+	dp->plat_data.attach = rockchip_dp_attach;
 	dp->plat_data.cleanup = rockchip_dp_cleanup;
 
 	rockchip_drm_psr_register(&dp->encoder, analogix_dp_psr_set);

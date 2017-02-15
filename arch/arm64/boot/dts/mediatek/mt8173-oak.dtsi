@@ -448,7 +448,6 @@
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;
 	non-removable;
-	cap-power-off-card;
 
 	#address-cells = <1>;
 	#size-cells = <0>;
@@ -996,8 +995,8 @@
 			mt6397_vgp3_reg: ldo_vgp3 {
 				regulator-compatible = "ldo_vgp3";
 				regulator-name = "vcamaf";
-				regulator-min-microvolt = <1620000>;
-				regulator-max-microvolt = <1980000>;
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <3300000>;
 				regulator-enable-ramp-delay = <218>;
 			};
 

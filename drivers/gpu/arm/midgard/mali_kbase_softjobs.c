@@ -245,6 +245,7 @@ static int kbase_sync_file_wait_async(struct sync_file *sfile,
 static int kbase_sync_file_cancel_async(struct sync_file *sfile,
 					struct dma_fence_cb *cb)
 {
+	printk("DDD canceling wait on fence %p %s\n", sfile->fence, kbase_sync_fence_is_ours(sfile->fence)?"OURS":"FOREIGN");
 	if (!dma_fence_remove_callback(sfile->fence, cb))
 		return -ENOENT;
 	else

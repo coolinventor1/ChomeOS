@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0868e7_901fc08d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-02-16T10:01:23Z",
+      "side": 1,
+      "message": "Need a reset pin, this is different from Gru.\n    pinctrl-0 \u003d \u003c\u0026fp_int \u0026fpc_reset_l\u003e;\n    reset-gpios \u003d \u003c\u0026gpio1 3 GPIO_ACTIVE_LOW\u003e;",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "25d536330d5820261971c4bfa5d54aca37cfb75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

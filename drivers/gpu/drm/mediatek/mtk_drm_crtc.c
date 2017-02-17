@@ -13,6 +13,7 @@
 
 #include <asm/barrier.h>
 #include <drm/drmP.h>
+#include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
@@ -227,6 +228,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 {
 	struct mtk_cmdq_cb_data *cb_data = data.data;
 	struct drm_crtc_state *crtc_state = cb_data->state;
+	struct drm_atomic_state *atomic_state = crtc_state->state;
 	struct drm_crtc *crtc = crtc_state->crtc;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
@@ -239,6 +241,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->pending_needs_vblank = false;
 	}
+	mtk_atomic_state_put_queue(atomic_state);
 	cmdq_pkt_destroy(cb_data->cmdq_handle);
 	kfree(cb_data);
 }
@@ -528,6 +531,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 				      struct drm_crtc_state *old_crtc_state)
 {
 	struct drm_crtc_state *crtc_state = crtc->state;
+	struct drm_atomic_state *old_atomic_state = old_crtc_state->state;
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc_state);
 	struct cmdq_pkt *cmdq_handle = state->cmdq_handle;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -566,6 +570,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			mtk_disp_mutex_release(mtk_crtc->mutex);
 		}
 	} else {
+		drm_atomic_state_get(old_atomic_state);
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
 		cb_data->state = old_crtc_state;
 		cb_data->cmdq_handle = cmdq_handle;
@@ -628,6 +633,7 @@ void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *comp)
 		mtk_drm_finish_page_flip(mtk_crtc);
 	else
 		drm_crtc_handle_vblank(crtc);
+
 }
 
 int mtk_drm_crtc_create(struct drm_device *drm_dev,

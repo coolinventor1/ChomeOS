@@ -17,6 +17,7 @@
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
@@ -60,8 +61,6 @@ static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
 	if (!priv->crtc)
 		return IRQ_NONE;
 
-	mtk_crtc_ddp_irq(priv->crtc, rdma);
-
 	return IRQ_HANDLED;
 }
 
@@ -75,7 +74,8 @@ static void rdma_update_bits(struct mtk_ddp_comp *comp, unsigned int reg,
 }
 
 static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
-				   struct drm_crtc *crtc)
+				   struct drm_crtc *crtc,
+				   struct cmdq_pkt *handle)
 {
 	struct mtk_disp_rdma *priv = container_of(comp, struct mtk_disp_rdma,
 						  ddp_comp);
@@ -85,7 +85,8 @@ static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
 			 RDMA_FRAME_END_INT);
 }
 
-static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
+static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp,
+				    struct cmdq_pkt *handle)
 {
 	struct mtk_disp_rdma *priv = container_of(comp, struct mtk_disp_rdma,
 						  ddp_comp);
@@ -94,26 +95,29 @@ static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
 	rdma_update_bits(comp, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT, 0);
 }
 
-static void mtk_rdma_start(struct mtk_ddp_comp *comp)
+static void mtk_rdma_start(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
-			 RDMA_ENGINE_EN);
+	cmdq_pkt_write_mask(handle, RDMA_ENGINE_EN, comp->cmdq_base,
+			    DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN);
 }
 
-static void mtk_rdma_stop(struct mtk_ddp_comp *comp)
+static void mtk_rdma_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
+	cmdq_pkt_write_mask(handle, 0, comp->cmdq_base,
+			    DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN);
 }
 
 static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 			    unsigned height, unsigned int vrefresh,
-			    unsigned int bpc)
+			    unsigned int bpc, struct cmdq_pkt *handle)
 {
 	unsigned int threshold;
 	unsigned int reg;
 
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_0, 0xfff, width);
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_1, 0xfffff, height);
+	cmdq_pkt_write_mask(handle, width, comp->cmdq_base,
+			    DISP_REG_RDMA_SIZE_CON_0, 0x1fff);
+	cmdq_pkt_write_mask(handle, height, comp->cmdq_base,
+			    DISP_REG_RDMA_SIZE_CON_1, 0xfffff);
 
 	/*
 	 * Enable FIFO underflow since DSI and DPI can't be blocked.
@@ -125,7 +129,7 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 	reg = RDMA_FIFO_UNDERFLOW_EN |
 	      RDMA_FIFO_PSEUDO_SIZE(SZ_8K) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
-	writel(reg, comp->regs + DISP_REG_RDMA_FIFO_CON);
+	cmdq_pkt_write(handle, reg, comp->cmdq_base, DISP_REG_RDMA_FIFO_CON);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_disp_rdma_funcs = {

@@ -221,6 +221,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 {
 	struct mtk_cmdq_cb_data *cb_data = data.data;
 	struct drm_crtc_state *crtc_state = cb_data->state;
+	struct drm_atomic_state *atomic_state = crtc_state->state;
 	struct drm_crtc *crtc = crtc_state->crtc;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
@@ -229,6 +230,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 		mtk_crtc->pending_needs_vblank = false;
 	}
 
+	mtk_atomic_state_put_queue(atomic_state);
 	cmdq_pkt_destroy(cb_data->cmdq_handle);
 	kfree(cb_data);
 }
@@ -400,6 +402,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 				      struct drm_crtc_state *old_crtc_state)
 {
 	struct drm_crtc_state *crtc_state = crtc->state;
+	struct drm_atomic_state *old_atomic_state = old_crtc_state->state;
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc_state);
 	struct cmdq_pkt *cmdq_handle = state->cmdq_handle;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -408,6 +411,8 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
 			 old_crtc_state, old_crtc_state->state,
 			 crtc_state, crtc_state->state);
+
+	mtk_atomic_state_get(old_atomic_state);
 
 	cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
 	cb_data->state = old_crtc_state;

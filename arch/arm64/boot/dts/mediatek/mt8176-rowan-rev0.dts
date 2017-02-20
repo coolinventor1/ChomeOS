@@ -16,6 +16,6 @@
 #include "mt8176-rowan.dtsi"
 
 / {
-	model = "Mediatek Rowan board";
-	compatible = "google,rowan-rev0", "google,rowan", "mediatek,mt8176";
+	model = "Mediatek Rowan rev0 board";
+	compatible = "google,rowan-rev0", "google,rowan", "mediatek,mt8173";
 };

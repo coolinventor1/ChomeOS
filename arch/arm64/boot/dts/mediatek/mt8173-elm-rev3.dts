@@ -13,7 +13,7 @@
  */
 
 /dts-v1/;
-#include "mt8176-rowan.dtsi"
+#include "mt8173-elm.dtsi"
 
 / {
 	model = "Mediatek Elm rev3 board";

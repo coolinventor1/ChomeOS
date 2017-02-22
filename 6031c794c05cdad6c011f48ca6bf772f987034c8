@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab4195e1_814e0692",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-22T00:52:26Z",
+      "side": 1,
+      "message": "nit: extra blank line",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 0
+      },
+      "revId": "6031c794c05cdad6c011f48ca6bf772f987034c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

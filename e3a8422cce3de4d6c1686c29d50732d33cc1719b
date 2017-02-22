@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99addebe_4d8ab937",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-22T16:00:53Z",
+      "side": 1,
+      "message": "Done; used get_idx",
+      "parentUuid": "0e1d3dc6_78de8348",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0c0f8af_00643c8b",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2984028d_01c12b31",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-22T16:00:53Z",
+      "side": 1,
+      "message": "Done; used prep_idx",
+      "parentUuid": "b0c0f8af_00643c8b",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c24edb4d_f294c1a7",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-22T16:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0acc35aa_046ece30",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 5
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e2da3aa_eaafe512",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a67fd5b_4dd73178",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-22T16:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2da3aa_eaafe512",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 3
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

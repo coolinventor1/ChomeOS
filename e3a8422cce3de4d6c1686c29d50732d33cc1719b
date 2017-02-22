@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e1d3dc6_78de8348",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-02-22T01:13:42Z",
+      "side": 1,
+      "message": "get_i perhaps?",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c0f8af_00643c8b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-02-22T01:13:42Z",
+      "side": 1,
+      "message": "prepare_i perhaps?",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acc35aa_046ece30",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-02-22T01:13:42Z",
+      "side": 1,
+      "message": "That way it\u0027ll be easier to tell who\u0027s who in the rollback step.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 5
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2da3aa_eaafe512",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-02-22T01:13:42Z",
+      "side": 1,
+      "message": "Seems a little weird handling the error condition cleanup inside this for loop, perhaps \"if (ret \u003c 0) goto err;\" then put the while loop after the \"return 0;\" with an \"err:\" label, like it is in other places in this file.",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 3
+      },
+      "revId": "e3a8422cce3de4d6c1686c29d50732d33cc1719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

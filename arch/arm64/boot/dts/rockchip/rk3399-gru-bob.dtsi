@@ -137,6 +137,13 @@
 	};
 };
 
+&ppvar_sd_card_io {
+	/*
+	 * Need to wait for regulators to ramp and for the FPF1321 IC.
+	 */
+	regulator-enable-ramp-delay = <3000>;
+};
+
 &spi0 {
 	status = "okay";
 

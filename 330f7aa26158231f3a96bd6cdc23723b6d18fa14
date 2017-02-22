@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d427ac7_1be86e20",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-02-22T19:25:53Z",
+      "side": 1,
+      "message": "I had to have the spacing to pass pre-upload script. Will change surrounding lines to match.",
+      "parentUuid": "764a0aa6_6e37fd23",
+      "range": {
+        "startLine": 508,
+        "startChar": 30,
+        "endLine": 508,
+        "endChar": 39
+      },
+      "revId": "330f7aa26158231f3a96bd6cdc23723b6d18fa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f256b4a_475920e1",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-08T04:48:03Z",
       "side": 1,
       "message": "will this cause double count with the above SN approach?",
+      "range": {
+        "startLine": 621,
+        "startChar": 29,
+        "endLine": 621,
+        "endChar": 45
+      },
+      "revId": "330f7aa26158231f3a96bd6cdc23723b6d18fa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d56b8395_bb46a4b8",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-02-22T19:25:53Z",
+      "side": 1,
+      "message": "There are 2 main blocks (if and else) in this function. The above SN part covers the if path and this part covers the else path",
+      "parentUuid": "9f256b4a_475920e1",
       "range": {
         "startLine": 621,
         "startChar": 29,

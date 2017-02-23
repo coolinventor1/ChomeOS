@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d617da_8596bb2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-23T03:03:54Z",
+      "side": 1,
+      "message": "This statement seems obsolete?",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2fcbaf_a93f1711",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-23T03:03:54Z",
+      "side": 1,
+      "message": "Are these really required? Otherwise, they should go in a new \"Optional properties:\" section.",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8577850a_09d0dfeb",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-23T03:03:54Z",
+      "side": 1,
+      "message": "Please add your new properties to the example.",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

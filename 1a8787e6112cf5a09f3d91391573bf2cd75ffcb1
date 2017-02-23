@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9e6d085_b03afb38",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-02-23T17:36:58Z",
+      "side": 1,
+      "message": "path is not active but an old SN is recorded. This means the path was at one point active but later expired. As we can\u0027t count at the moment they expired, we count them here.",
+      "parentUuid": "9a9aabe7_b3bc128e",
+      "revId": "1a8787e6112cf5a09f3d91391573bf2cd75ffcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf92c5a_7452ec1c",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-22T19:47:08Z",
       "side": 1,
       "message": "same here. if path is not even active. do we need to mark the path expired ?\nMay be I do not uderstand the counter. I thought the intent is to update the counter when the path expires  based on the timer ?",
+      "revId": "1a8787e6112cf5a09f3d91391573bf2cd75ffcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89ce7582_900270b3",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-02-23T17:36:58Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "1cf92c5a_7452ec1c",
       "revId": "1a8787e6112cf5a09f3d91391573bf2cd75ffcb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

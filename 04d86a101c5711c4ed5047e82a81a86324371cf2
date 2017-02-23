@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187fcce8_ca0574f2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-23T18:33:50Z",
+      "side": 1,
+      "message": "where is this initialized to",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38e73d3a_924e150f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-23T18:33:50Z",
+      "side": 1,
+      "message": "need to set the state to 2(disabled) here when the ps_state_enable is false.",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19174bf6_4a744743",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-23T18:33:50Z",
+      "side": 1,
+      "message": "It would be better to initialize this to 2 (invalid) when arsta is allocated and also set it to 2 when it is disabled in FW via debugfs/WMI command.",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12f23757_a5378825",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4494,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-23T18:33:50Z",
+      "side": 1,
+      "message": "do not update the state the ps_state_enable is false\nand leave it to 2(disabled).",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

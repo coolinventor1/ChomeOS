@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a401c70e_ce0f27ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2017-02-23T07:59:08Z",
+      "side": 1,
+      "message": "Thanks your catch. fixed.",
+      "parentUuid": "46d617da_8596bb2e",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c2fcbaf_a93f1711",
         "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eaf0cba5_778527dc",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2017-02-23T07:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2fcbaf_a93f1711",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8577850a_09d0dfeb",
         "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
         "patchSetId": 11
@@ -50,6 +86,24 @@
       "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f571cff_26053027",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/cdn-dp-rockchip.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2017-02-23T07:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8577850a_09d0dfeb",
+      "revId": "3f09dcac07b657c6c2d0880523546e1b0230f2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

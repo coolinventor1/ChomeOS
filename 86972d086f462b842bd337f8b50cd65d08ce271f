@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15231e38_d396d70d",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-24T21:34:37Z",
+      "side": 1,
+      "message": "I have no idea what this does and whether it\u0027s a good idea. Looks like you\u0027re not changing any of the gsmi code, so why the config change? (Generally, I think just \u0027select\u0027ing something that seems completely unrelated is discouraged...?)",
+      "revId": "86972d086f462b842bd337f8b50cd65d08ce271f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384b7140_3656c25a",
+        "filename": "drivers/firmware/google/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-24T21:34:37Z",
+      "side": 1,
+      "message": "nit: if you\u0027re trying to alphabetize here, putting memconsole.o in the middle seems kinda weird?",
+      "revId": "86972d086f462b842bd337f8b50cd65d08ce271f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

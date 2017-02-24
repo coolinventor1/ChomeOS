@@ -160,8 +160,8 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 	dev->irq = irq;
 	platform_set_drvdata(pdev, dev);
 
-	/* fast mode by default because of legacy reasons */
-	dev->clk_freq = 400000;
+	/* Live dangerously run 1mhz everywhere */
+	dev->clk_freq = 1000000;
 
 	if (has_acpi_companion(&pdev->dev)) {
 		dw_i2c_acpi_configure(pdev);
@@ -194,6 +194,9 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev,
 			"Only 100kHz, 400kHz and 1MHz are supported");
 		return -EINVAL;
+	} else {
+		dev_info(&pdev->dev, "i2c bus speed is %d HZ\n",
+			 dev->clk_freq);
 	}
 
 	r = i2c_dw_eval_lock_support(dev);

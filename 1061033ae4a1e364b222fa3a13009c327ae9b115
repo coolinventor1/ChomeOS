@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94d4cd4c_7042f12d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-24T08:15:00Z",
+      "side": 1,
+      "message": "hmm... still not sure how the following cases are handled.\n\n1) when the arsta is allocated we need to set arsta-\u003epeer_ps_state to 2. where is it done ?\n\n2) also when ar-\u003eps_state_enable is set to false by user via debugfs, where is the code to reset the arsta-\u003epeer_ps_state to 2.",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

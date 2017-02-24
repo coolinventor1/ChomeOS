@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "431cd19e_0ad576a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-24T01:53:03Z",
+      "side": 1,
+      "message": "You moved this part into the previous patch now. (Instead, this patch now adds another path to find the coreboot table through the device tree.)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "bff6ff7bcc47d46710ebd79964a3ead826394851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ce547b_4b4761ce",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-24T01:53:03Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "bff6ff7bcc47d46710ebd79964a3ead826394851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

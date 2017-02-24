@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "745f2dce_fa24753f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-24T06:21:50Z",
+      "side": 1,
+      "message": "Will be initialized in wmi.c as 2 in a \"if\" condition in next patchset",
+      "parentUuid": "187fcce8_ca0574f2",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38e73d3a_924e150f",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-23T18:33:50Z",
       "side": 1,
       "message": "need to set the state to 2(disabled) here when the ps_state_enable is false.",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de8f3b54_eef1794a",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-24T06:21:50Z",
+      "side": 1,
+      "message": "We are not setting the state here in debug.c. \nState will be updated in debugfs_sta.c not here. It already has the value as 2(disabled) when the ps_state_enable is false.",
+      "parentUuid": "38e73d3a_924e150f",
       "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b9c1bc37_24dcdb64",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-24T06:21:50Z",
+      "side": 1,
+      "message": "Sure, we can have the state as 2 when wmi is disabled and also arsta is allocated.",
+      "parentUuid": "19174bf6_4a744743",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f23757_a5378825",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2017-02-23T18:33:50Z",
       "side": 1,
       "message": "do not update the state the ps_state_enable is false\nand leave it to 2(disabled).",
+      "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a522f04_21edbc2d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4494,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-02-24T06:21:50Z",
+      "side": 1,
+      "message": "Sure we can do a check for ps_state_enable and update the state.",
+      "parentUuid": "12f23757_a5378825",
       "revId": "04d86a101c5711c4ed5047e82a81a86324371cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e2ef750_8b5793e4",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-02-24T01:50:20Z",
+      "side": 1,
+      "message": "This must have slipped here accidentally in one of the dozen reshufflings that this driver went through over time. The X86_LEGACY part has nothing to do with ACPI (in fact, the dependency on ACPI could probably be removed, too).",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "39ea7f9f69a4e866ec7fd990fb30b4dd8cd372b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

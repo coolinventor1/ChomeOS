@@ -365,8 +365,7 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 		if (ec_wake_gpe >= 0)
 			acpi_clear_gpe(NULL, ec_wake_gpe);
 #endif
-	}
-	else
+	} else
 		sleep_event = HOST_SLEEP_EVENT_S3_SUSPEND;
 
 	ret = cros_ec_sleep_event(ec_dev, sleep_event);
@@ -397,9 +396,16 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 	int ret;
 	u8 sleep_event;
 
-	sleep_event = (acpi_disabled || pm_suspend_via_firmware()) ?
-			HOST_SLEEP_EVENT_S3_RESUME :
-			HOST_SLEEP_EVENT_S0IX_RESUME;
+	if (!acpi_disabled && !pm_suspend_via_firmware()) {
+		sleep_event = HOST_SLEEP_EVENT_S0IX_RESUME;
+#ifdef CONFIG_ACPI
+		/* Clearing the GPE status */
+		if (ec_wake_gpe >= 0)
+			acpi_clear_gpe(NULL, ec_wake_gpe);
+#endif
+
+	} else
+		sleep_event = HOST_SLEEP_EVENT_S3_RESUME;
 
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);

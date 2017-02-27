@@ -1405,32 +1405,17 @@ static int ov13850_resume(struct device *dev)
 static int __init_power_resources(struct ov13850_sensor *sensor)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&sensor->src->sd);
-	struct intel_acpi_camera_pmic_config *pmic_cfg =
-						sensor->i2c_cfg.pmic_config;
 	int ret = 0, i;
 
-	sensor->pwr_entity_num = sensor->i2c_cfg.pmic_config->pwr_entry_num;
 	if (!sensor->pwr_entity_num)
 		return -EINVAL;
 
 	dev_info(&client->dev, "%s num entities: %d\n", __func__,
 		 sensor->pwr_entity_num);
 
-	sensor->pwr_entity = devm_kzalloc(&client->dev,
-				sizeof(struct ov13850_power_seq_entity) *
-				sensor->pwr_entity_num, GFP_KERNEL);
-	if (!sensor->pwr_entity)
-		return -ENOMEM;
-
 	for (i = 0; i < sensor->pwr_entity_num; i++) {
 		struct ov13850_power_seq_entity *entity =
 							&sensor->pwr_entity[i];
-
-		strncpy(entity->ent_name, pmic_cfg->pwr_entry[i].name,
-			sizeof(sensor->pwr_entity[i].ent_name));
-		entity->val = pmic_cfg->pwr_entry[i].value;
-		entity->type = pmic_cfg->pwr_entry[i].entry_type;
-		entity->delay = pmic_cfg->pwr_entry[i].delay;
 
 		dev_info(&client->dev,
 			 "%s entity=%p entity type:%d, name:%s, value:%d\n",
@@ -1599,6 +1584,68 @@ static const struct regmap_config ov13850_rmcfg = {
 	.max_register = U32_MAX,
 };
 
+/*
+ * This function reads the acpi data to locate various entities
+ * required to power up the sensors and stores it, for later
+ * power sequence operations
+ */
+static int ov13850_read_acpi_data(struct device *dev,
+				struct ov13850_sensor *sensor)
+{
+	struct acpi_buffer buf = { ACPI_ALLOCATE_BUFFER, NULL };
+	struct intel_acpi_camera_pwdb *pwdb;
+	union acpi_object *obj;
+	int ret, i;
+
+	ret = acpi_evaluate_object(ACPI_HANDLE(dev), "PWDB", NULL, &buf);
+	if (ACPI_FAILURE(ret) || (!buf.pointer))
+		return -EINVAL;
+
+	obj = buf.pointer;
+	if ((obj->type != ACPI_TYPE_BUFFER) ||
+		(obj->buffer.length < sizeof(*pwdb))) {
+		return -EINVAL;
+	}
+
+	sensor->pwr_entity_num = obj->buffer.length / sizeof(*pwdb);
+	if (!sensor->pwr_entity_num) {
+		ret = -EINVAL;
+		goto error;
+	}
+
+	pwdb = (struct intel_acpi_camera_pwdb *)obj->buffer.pointer;
+	dev_dbg(dev, "%s num entities: %d\n", __func__,
+		 sensor->pwr_entity_num);
+
+	sensor->pwr_entity = devm_kzalloc(dev,
+				sizeof(struct ov13850_power_seq_entity) *
+				sensor->pwr_entity_num, GFP_KERNEL);
+	if (!sensor->pwr_entity) {
+		ret = -ENOMEM;
+		goto error;
+	}
+
+	for (i = 0; i < sensor->pwr_entity_num; i++) {
+		struct ov13850_power_seq_entity *entity =
+					&sensor->pwr_entity[i];
+		struct intel_acpi_camera_pwdb *pwr_entry = &pwdb[i];
+
+		strncpy(entity->ent_name, pwr_entry->name,
+			sizeof(entity->ent_name));
+		entity->val = pwr_entry->value;
+		entity->type = pwr_entry->entry_type;
+		entity->delay = pwr_entry->delay;
+
+		dev_dbg(dev,
+			"%s entity type:%d, name:%s, value:%d, delay:%d\n",
+			__func__, entity->type, entity->ent_name,
+			entity->val, entity->delay);
+	}
+error:
+	ACPI_FREE(obj);
+	return ret;
+}
+
 static int ov13850_probe(struct i2c_client *client,
 			 const struct i2c_device_id *devid)
 {
@@ -1610,7 +1657,7 @@ static int ov13850_probe(struct i2c_client *client,
 		return -ENOMEM;
 
 	/* Get sensor parameters and supported PMIC info */
-	ret = intel_acpi_camera_i2c(&client->dev, &s->i2c_cfg);
+	ret = ov13850_read_acpi_data(&client->dev, s);
 	if (ret)
 		return ret;
 

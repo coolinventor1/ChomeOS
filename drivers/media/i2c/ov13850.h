@@ -186,7 +186,7 @@ struct ov13850_flip_data {
 
 struct ov13850_power_seq_entity {
 	enum intel_acpi_camera_pwr_type type;
-	char ent_name[12];
+	char ent_name[32];
 	int ent_number;
 	u16 address;
 	unsigned int val;
@@ -2068,7 +2068,6 @@ struct ov13850_sensor {
 	struct ov13850_subdev binner;
 	struct ov13850_subdev pixel_array;
 
-	struct intel_acpi_camera_i2c i2c_cfg;
 	struct regmap *regmap;
 
 	unsigned int modes_items;

@@ -1280,11 +1280,12 @@ static int dmc_notify(struct notifier_block *nb,
 {
 	struct vop *vop = container_of(nb, struct vop, dmc_nb);
 	struct drm_crtc *crtc = &vop->crtc;
+	struct rockchip_drm_private *priv = crtc->dev->dev_private;
 	ktime_t *timeout = data;
 	int vact_end;
 	int ret;
 
-	if (WARN_ON(!vop->is_enabled))
+	if (WARN_ON(!vop->is_enabled) || priv->shutdown)
 		return NOTIFY_BAD;
 
 	vact_end = crtc->mode.vtotal - crtc->mode.vsync_start +

@@ -89,6 +89,8 @@ struct rockchip_drm_private {
 	struct devfreq *devfreq;
 	struct devfreq_event_dev *devfreq_event_dev;
 	struct drm_atomic_state *state;
+
+	bool shutdown;
 };
 
 uint32_t rockchip_drm_get_vblank_ns(struct drm_display_mode *mode);

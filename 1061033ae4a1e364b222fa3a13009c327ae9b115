@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d2a6b00_975d4177",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-03-01T20:07:08Z",
+      "side": 1,
+      "message": "Set  peer_ps_state \u003d 2 here when ps_state_enable is set to 0.\nCan we  do that ?\nI guess you will have to go through all stations and set the arsta-\u003epeer_ps_state  to 2 here.",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c9bacab_5a580840",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
         "patchSetId": 5
@@ -22,6 +39,47 @@
       "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38db91e_0b4e177d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-03-01T20:07:08Z",
+      "side": 1,
+      "message": "I see, I guess it would work, but not clean.\nThe function that is reading the peer_ps_state also\n sets the peer_ps_state to 2. which is little hackish and confusing. \nA cleaner approach would be to set peer_ps_state \u003d 2 when ps_state_enable is set to 0.",
+      "parentUuid": "4c9bacab_5a580840",
+      "range": {
+        "startLine": 885,
+        "startChar": 9,
+        "endLine": 885,
+        "endChar": 23
+      },
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8953633_c1319dd3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-03-01T20:07:08Z",
+      "side": 1,
+      "message": "ignore the event here if ps_state_enable is 0.\n  if (!ar-\u003eps_state_enable) \n     return;",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -54,6 +112,24 @@
       "side": 1,
       "message": "For case 1, after \"arsta \u003d (struct ath10k_sta *)sta-\u003edrv_priv;\" set the state as 2 in the \"else\" condition.",
       "parentUuid": "94d4cd4c_7042f12d",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75310879_6047d525",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-03-01T20:07:08Z",
+      "side": 1,
+      "message": "Raj,\n  case 2 is not handled correctly.\n  Lets say user disables the feature by debugfs and sets the ar-\u003eps_state_enable and then there wont be any events from FW and hence this function will never be called , leaving the arsta-\u003epeer_ps_state left to whatever the previous value was . correct ?",
+      "parentUuid": "0d9b07af_9eeb9074",
       "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

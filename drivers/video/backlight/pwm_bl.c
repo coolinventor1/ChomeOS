@@ -90,12 +90,24 @@ static int compute_duty_cycle(struct pwm_bl_data *pb, int brightness)
 	unsigned int lth = pb->lth_brightness;
 	int duty_cycle;
 
-	if (pb->levels)
-		duty_cycle = pb->levels[brightness];
-	else
-		duty_cycle = brightness;
+#define scale(x) (x * (pb->period - lth) / pb->scale) + lth
 
-	return (duty_cycle * (pb->period - lth) / pb->scale) + lth;
+	int coarse = brightness / 256;
+	int fine = brightness % 256;
+
+	printk("brightness=%d coarse=%d fine=%d\n", brightness, coarse, fine);
+
+	if (pb->levels) {
+		duty_cycle = scale(pb->levels[coarse]);
+		if (fine > 0) {
+			duty_cycle += (scale(pb->levels[coarse + 1]) - scale(pb->levels[coarse])) * fine / 256;
+		}
+	} else
+		duty_cycle = scale(brightness);
+
+#undef scale
+
+	return duty_cycle;
 }
 
 static int pwm_backlight_update_status(struct backlight_device *bl)
@@ -158,11 +170,11 @@ static int pwm_backlight_parse_dt(struct device *dev,
 	if (!prop)
 		return -EINVAL;
 
-	data->max_brightness = length / sizeof(u32);
+	data->levels_count = length / sizeof(u32);
 
 	/* read brightness levels from DT property */
-	if (data->max_brightness > 0) {
-		size_t size = sizeof(*data->levels) * data->max_brightness;
+	if (data->levels_count > 0) {
+		size_t size = sizeof(*data->levels) * data->levels_count;
 
 		data->levels = devm_kzalloc(dev, size, GFP_KERNEL);
 		if (!data->levels)
@@ -170,7 +182,7 @@ static int pwm_backlight_parse_dt(struct device *dev,
 
 		ret = of_property_read_u32_array(node, "brightness-levels",
 						 data->levels,
-						 data->max_brightness);
+						 data->levels_count);
 		if (ret < 0)
 			return ret;
 
@@ -180,8 +192,10 @@ static int pwm_backlight_parse_dt(struct device *dev,
 			return ret;
 
 		data->dft_brightness = value;
-		data->max_brightness--;
+		data->levels_count--;
 	}
+
+	data->max_brightness = data->levels_count * 256;
 
 	data->enable_gpio = -EINVAL;
 	return 0;
@@ -238,7 +252,7 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	if (data->levels) {
 		unsigned int i;
 
-		for (i = 0; i <= data->max_brightness; i++)
+		for (i = 0; i <= data->levels_count; i++)
 			if (data->levels[i] > pb->scale)
 				pb->scale = data->levels[i];
 

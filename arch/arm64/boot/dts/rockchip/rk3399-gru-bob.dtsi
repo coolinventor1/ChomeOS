@@ -70,6 +70,14 @@
 	};
 };
 
+&target {
+	temperature = <75000>;
+};
+
+&soc_crit {
+	temperature = <90000>;
+};
+
 &ap_i2c_ts {
 	touchscreen: touchscreen@10 {
 		compatible = "elan,ekth3500";

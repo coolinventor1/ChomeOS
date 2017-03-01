@@ -22,6 +22,30 @@
       "revId": "25d536330d5820261971c4bfa5d54aca37cfb75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1a0aa0_74266441",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-01T21:29:03Z",
+      "side": 1,
+      "message": "Yeah, looks like that was added in the later versions of this design. Without adding the reset, the fpc doesn\u0027t probe for me.\n\nAlso btw, you might want to match the schematic name for the reset line: fp_reset_delayed_l.",
+      "parentUuid": "7d0868e7_901fc08d",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "25d536330d5820261971c4bfa5d54aca37cfb75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

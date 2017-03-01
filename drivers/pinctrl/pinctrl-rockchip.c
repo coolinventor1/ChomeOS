@@ -2077,6 +2077,8 @@ static int rockchip_interrupts_register(struct platform_device *pdev,
 		gc->chip_types[0].chip.irq_mask = rockchip_irq_gc_mask_set_bit;
 		gc->chip_types[0].chip.irq_unmask =
 						  rockchip_irq_gc_mask_clr_bit;
+		gc->chip_types[0].chip.irq_disable =
+						   rockchip_irq_gc_mask_set_bit;
 		gc->chip_types[0].chip.irq_set_wake = irq_gc_set_wake;
 		gc->chip_types[0].chip.irq_suspend = rockchip_irq_suspend;
 		gc->chip_types[0].chip.irq_resume = rockchip_irq_resume;

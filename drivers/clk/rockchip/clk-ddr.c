@@ -18,6 +18,7 @@
 #include <linux/clk-provider.h>
 #include <linux/io.h>
 #include <linux/ktime.h>
+#include <linux/reboot.h>
 #include <linux/slab.h>
 #include <soc/rockchip/rk3399_dmc.h>
 #include <soc/rockchip/rockchip_sip.h>
@@ -36,6 +37,8 @@ struct rockchip_ddrclk {
 	struct work_struct		set_rate_work;
 	struct mutex			lock;
 	struct raw_notifier_head	sync_chain;
+	struct notifier_block		reboot_nb;
+	bool				disabled;
 	bool				timeout_en;
 };
 
@@ -50,6 +53,9 @@ static void rockchip_ddrclk_set_rate_func(struct work_struct *work)
 	ktime_t timeout = ktime_add_ns(ktime_get(), DMC_DEFAULT_TIMEOUT_NS);
 	struct arm_smccc_res res;
 	int ret, i;
+
+	if (unlikely(ddrclk->disabled))
+		return;
 
 	mutex_lock(&ddrclk->lock);
 	for (i = 0; i < DDRCLK_SET_RATE_MAX_RETRIES; i++) {
@@ -220,6 +226,16 @@ static const struct clk_ops rockchip_ddrclk_sip_ops = {
 	.get_parent = rockchip_ddrclk_get_parent,
 };
 
+static int ddrclk_reboot_notifier(struct notifier_block *nb,
+				  unsigned long action, void *data)
+{
+	struct rockchip_ddrclk *ddrclk = container_of(nb,
+			struct rockchip_ddrclk, reboot_nb);
+
+	ddrclk->disabled = true;
+	return NOTIFY_OK;
+}
+
 struct clk *rockchip_clk_register_ddrclk(const char *name, int flags,
 					 const char *const *parent_names,
 					 u8 num_parents, int mux_offset,
@@ -277,6 +293,9 @@ struct clk *rockchip_clk_register_ddrclk(const char *name, int flags,
 		kfree(ddrclk);
 		return NULL;
 	}
+
+	ddrclk->reboot_nb.notifier_call = ddrclk_reboot_notifier;
+	register_reboot_notifier(&ddrclk->reboot_nb);
 
 	return clk;
 }

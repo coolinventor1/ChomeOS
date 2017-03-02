@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9cbf225_e580bbec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-02T06:24:35Z",
+      "side": 1,
+      "message": "Why is the panel 1V8 regulator at 5.6V?",
+      "revId": "076f17ab2dbd7f7ed899931f6519caac2231bece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

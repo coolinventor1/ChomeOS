@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64591aa_875eb887",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-02T05:52:24Z",
+      "side": 1,
+      "message": "This is probably a bug because this will end up unmasking, right?  I\u0027d have to go search through everything, but I think you have a bug with:\n\n1. mask\n2. disable\n3. enable\n\nIn that case, I think you\u0027ll get an implicit \"unmask\" since (other than the clock stuff) you are calling through to the same function for mask and disable (irq_gc_mask_set_bit) and unmask and enable (irq_gc_mask_clr_bit).",
+      "range": {
+        "startLine": 2007,
+        "startChar": 1,
+        "endLine": 2007,
+        "endChar": 24
+      },
+      "revId": "21a289d23c6a23cb4c7cac9a5bcdbab118682e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

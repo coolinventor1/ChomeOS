@@ -26,6 +26,8 @@
 enum wmi_tlv_tx_pause_id;
 enum wmi_tlv_tx_pause_action;
 
+extern bool board_type;
+
 struct ath10k_generic_iter {
 	struct ath10k *ar;
 	int ret;

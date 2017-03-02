@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ba28bdc_c27fc6a9",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-03-02T06:22:28Z",
+      "side": 1,
+      "message": "We can\u0027t set peer_ps_state\u003d2 here as it is the struct arsta",
+      "parentUuid": "5d2a6b00_975d4177",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c9bacab_5a580840",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
         "patchSetId": 5
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "229a9309_586c7582",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-03-02T06:22:28Z",
+      "side": 1,
+      "message": "We don\u0027t need to do return here. Because is ps_state_enable is 0, we won\u0027t get the event from the FW itself. So this function won;t be executed when ps_state_change is 0.",
+      "parentUuid": "d8953633_c1319dd3",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94d4cd4c_7042f12d",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
         "patchSetId": 5
@@ -130,6 +166,24 @@
       "side": 1,
       "message": "Raj,\n  case 2 is not handled correctly.\n  Lets say user disables the feature by debugfs and sets the ar-\u003eps_state_enable and then there wont be any events from FW and hence this function will never be called , leaving the arsta-\u003epeer_ps_state left to whatever the previous value was . correct ?",
       "parentUuid": "0d9b07af_9eeb9074",
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1c1b87b_1bdf44c5",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-03-02T06:22:28Z",
+      "side": 1,
+      "message": "we don\u0027t need this if condition check here. we can remove and simply set value arsta-\u003epeer_ps_state \u003d __le32_to_cpu(ev-\u003epeer_ps_state);",
+      "parentUuid": "75310879_6047d525",
       "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

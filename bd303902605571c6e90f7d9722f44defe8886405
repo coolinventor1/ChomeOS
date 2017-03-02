@@ -16,6 +16,24 @@
       "revId": "bd303902605571c6e90f7d9722f44defe8886405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb13586a_edd182a5",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1185290
+      },
+      "writtenOn": "2017-03-02T03:20:27Z",
+      "side": 1,
+      "message": "i saw sunxi did this, but it should be ok just keep the old way.",
+      "parentUuid": "a3c3bb07_141a6d60",
+      "revId": "bd303902605571c6e90f7d9722f44defe8886405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

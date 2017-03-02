@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32bd91e6_7e08758f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-02T01:40:03Z",
+      "side": 1,
+      "message": "I was sort of suggesting this as a future change. If you want to do it now, can you make it a separate CL? It\u0027s logically separate from the $subject.",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1248,
+        "endChar": 4
+      },
+      "revId": "22302992936ed96abfe0c7152c81c244ed4069ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c3bb07_141a6d60",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-02T03:06:08Z",
+      "side": 1,
+      "message": "Why do we need this? AFAICT it changes the behavior compared to original code, because according to inlcude/linux/irq.h, if chip-\u003eirq_enable is NULL, then chip-\u003eirq_unmask is called.",
+      "revId": "bd303902605571c6e90f7d9722f44defe8886405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

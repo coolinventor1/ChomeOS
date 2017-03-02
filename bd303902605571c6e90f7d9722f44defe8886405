@@ -34,6 +34,24 @@
       "revId": "bd303902605571c6e90f7d9722f44defe8886405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ba332d_22bef8ad",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-02T05:00:58Z",
+      "side": 1,
+      "message": "Hmm, sunxi might have some hardware quirk that requires this. I suppose it used to work correctly in our case, so let\u0027s not change the behavior.",
+      "parentUuid": "cb13586a_edd182a5",
+      "revId": "bd303902605571c6e90f7d9722f44defe8886405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

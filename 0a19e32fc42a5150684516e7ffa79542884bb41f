@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5373d0ea_639585a1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68750559_1d1b3d2d",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d4dc89f_5155e5ec",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-01T21:29:03Z",
       "side": 1,
       "message": "Really? I don\u0027t see this in the schematic. Why not pp3300_disp, like on other boards (and seemingly matching schematic)?",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14827f5e_6b4ccb8c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4dc89f_5155e5ec",
       "range": {
         "startLine": 99,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "53ed0424_7c8a8ae6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07dbf5a_633ca057",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "929049fd_dfb31a35",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-01T21:29:03Z",
       "side": 1,
       "message": "If we\u0027re trying for alphabetical order, this should go after ap_i2c_ts. I think the mipi nodes (later CLs) are out of order too.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5173fa62_f9c0b049",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929049fd_dfb31a35",
       "range": {
         "startLine": 111,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6c5193d3_96c5b618",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260e45b3_cd3a3b89",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 2
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "464d2b0c_6719a161",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 10
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-01T21:29:03Z",
       "side": 1,
       "message": "Considering Kevin is the only snowflake (i.e., different pull) here, maybe we should move this up to -gru.dtsi sometime. Not immediately, but food for thought.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 52
+      },
+      "revId": "0a19e32fc42a5150684516e7ffa79542884bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fafe55_49df737b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-02T01:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464d2b0c_6719a161",
       "range": {
         "startLine": 209,
         "startChar": 3,

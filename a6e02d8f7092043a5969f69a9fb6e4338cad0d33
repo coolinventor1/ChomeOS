@@ -140,6 +140,30 @@
       "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b211ed_249b13e7",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-02T03:25:53Z",
+      "side": 1,
+      "message": "BTW:\n\n1) Changing it from 7 to 3 fails the test.  I thought it was a C\u0026P error but it was intentional.  I added a comment to clarify, then retested.\n\nOn 32-bit x86, sizeof(struct foo) is 12 bytes (so reading foo[1].x in an array requires an unaligned access).  On arm32, struct foo is 16 bytes, so all accesses are aligned.\n\n    struct foo {\n    \tuint64_t x;\n    \tuint8_t y;\n    };\n\n2) The other dirty secret surrounding this change is that CL:427320 is sufficient to pass the autotests (but some other use cases, which may or may not matter in Chrome OS, will break in subtle ways).",
+      "parentUuid": "fd5ed600_2a2c40fe",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 18
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

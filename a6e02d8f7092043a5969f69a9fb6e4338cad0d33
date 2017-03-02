@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a6bfce_7961cc82",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-02T00:33:04Z",
+      "side": 1,
+      "message": "Should we maybe have a \u0027\u0026\u0026 defined(__KERNEL__) clause here, just in case this gets copied to user space somewhere? Seems unlikely and probably a bad idea if that happened, but still...",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3c266e_06ccce3e",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-02T00:33:04Z",
+      "side": 1,
+      "message": "Add a FIXME perhaps, with a bug note to highlight the discussion which yielded this decision?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61963797_2eed31d8",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-02T00:33:04Z",
+      "side": 1,
+      "message": "I haven\u0027t been able to quite figure out why the 7 bytes of padding is needed (why wouldn\u0027t arm32 pack this to 4-byte alignment, instead of 8?). But presumably you\u0027ve verified this well enough...?",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 18
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

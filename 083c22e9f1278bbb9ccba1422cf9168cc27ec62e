@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb8ab9b3_36880c66",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-02T00:37:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t belong at the end of the file. Please accept where the \u0027kernelconfig\u0027 script places it, to avoid churn later.\n\nAlso, this belongs in the chromiumos-arm64.config \"multiplatform\" config too.",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 32
+      },
+      "revId": "083c22e9f1278bbb9ccba1422cf9168cc27ec62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

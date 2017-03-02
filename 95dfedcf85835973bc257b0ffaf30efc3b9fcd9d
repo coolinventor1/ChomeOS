@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "574b8fb3_27ecf53a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-03-02T02:52:51Z",
+      "side": 1,
+      "message": "Doug said: \"b:issue-number is still the right syntax to use.  We\u0027ll fix gerrit to point you in the right place once all the kinks are worked out.\nchrome-os-partner:35813418 definitely doesn\u0027t work.\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "95dfedcf85835973bc257b0ffaf30efc3b9fcd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

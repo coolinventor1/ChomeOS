@@ -22,6 +22,30 @@
       "revId": "21a289d23c6a23cb4c7cac9a5bcdbab118682e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c01cd83_55d7abf9",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1185290
+      },
+      "writtenOn": "2017-03-02T06:41:37Z",
+      "side": 1,
+      "message": "Hi doug,\nin include/linux/irq.h,\n\n * @irq_startup:        start up the interrupt (defaults to -\u003eenable if NULL)\n * @irq_shutdown:       shut down the interrupt (defaults to -\u003edisable if NULL)\n * @irq_enable:         enable the interrupt (defaults to chip-\u003eunmask if NULL)\n * @irq_disable:        disable the interrupt\n\nso i think the irq_enable is ok to unmask irq",
+      "parentUuid": "a64591aa_875eb887",
+      "range": {
+        "startLine": 2007,
+        "startChar": 1,
+        "endLine": 2007,
+        "endChar": 24
+      },
+      "revId": "21a289d23c6a23cb4c7cac9a5bcdbab118682e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

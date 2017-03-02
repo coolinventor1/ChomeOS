@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "4559552b_7832674a",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2017-03-02T06:27:29Z",
+      "side": 1,
+      "message": "It is like a hackish thing but we don\u0027t have any other approach to set peer_ps_state \u003d 2 when ps_state_enable is set to 0.",
+      "parentUuid": "d38db91e_0b4e177d",
+      "range": {
+        "startLine": 885,
+        "startChar": 9,
+        "endLine": 885,
+        "endChar": 23
+      },
+      "revId": "1061033ae4a1e364b222fa3a13009c327ae9b115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8953633_c1319dd3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
         "patchSetId": 5

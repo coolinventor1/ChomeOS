@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "94a80bce_61d12e7f",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-03T01:43:02Z",
+      "side": 1,
+      "message": "\u003e There should not be __KERNEL__ in uapi at all.\n\nWhat do you mean? Why not? I see plenty of instances of this already. And the point here is not to try to do this hackiness in a user-space build. (What\u0027s to say we own the CONFIG_ARM64 symbol there?) We just take whatever the compiler gives. (Or if the header gets sanitized, this first case gets dropped.)",
+      "parentUuid": "b183c9b3_e9d1be38",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f3c266e_06ccce3e",
         "filename": "include/uapi/linux/xfrm.h",
         "patchSetId": 2

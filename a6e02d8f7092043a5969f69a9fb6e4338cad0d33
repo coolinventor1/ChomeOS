@@ -164,6 +164,30 @@
       "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41285ede_7d7813cd",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-03T00:41:30Z",
+      "side": 1,
+      "message": "\u003e On 32-bit x86, sizeof(struct foo) is 12 bytes (so reading foo[1].x in an array requires an unaligned access).  On arm32, struct foo is 16 bytes, so all accesses are aligned.\n\u003e \n\u003e     struct foo {\n\u003e     \tuint64_t x;\n\u003e     \tuint8_t y;\n\u003e     };\n\nAh, thanks. Makes sense. I guess I\u0027m not a compiler.",
+      "parentUuid": "39b211ed_249b13e7",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 18
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

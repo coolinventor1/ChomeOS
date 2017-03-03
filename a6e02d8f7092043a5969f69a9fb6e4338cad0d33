@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "47900295_9cd4550a",
+        "filename": "include/uapi/linux/xfrm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-03T01:36:11Z",
+      "side": 1,
+      "message": "There should not be __KERNEL__ in uapi at all.",
+      "parentUuid": "98a6bfce_7961cc82",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "a6e02d8f7092043a5969f69a9fb6e4338cad0d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f3c266e_06ccce3e",
         "filename": "include/uapi/linux/xfrm.h",
         "patchSetId": 2

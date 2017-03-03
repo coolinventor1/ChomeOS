@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ee84a2d_4dbc4ade",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-03T00:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d4895e_ff244ebd",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "d9ffbb95c171afb1a1f303cca5a96a9f2f8da50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea119b1d_1801a9ff",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-02T20:38:45Z",
       "side": 1,
       "message": "Should this be none or pull_down? There\u0027s no external pull.\n\nAlso, as-is the FPC still doesn\u0027t probe. It probes fine if I make this pull_down (or up; but I think down makes more sense).",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "d9ffbb95c171afb1a1f303cca5a96a9f2f8da50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa179402_53929b6d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-03T00:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea119b1d_1801a9ff",
       "range": {
         "startLine": 201,
         "startChar": 7,

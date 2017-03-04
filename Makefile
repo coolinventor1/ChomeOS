@@ -723,6 +723,11 @@ KBUILD_CFLAGS += $(call cc-disable-warning, switch)
 KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
 KBUILD_CFLAGS += $(call cc-disable-warning, shift-count-negative)
 
+KBUILD_CFLAGS += $(call cc-disable-warning, expansion-to-defined)
+KBUILD_CFLAGS += $(call cc-disable-warning, logical-not-parentheses)
+KBUILD_CFLAGS += $(call cc-disable-warning, incompatible-pointer-types-discards-qualifiers)
+KBUILD_CFLAGS += $(call cc-disable-warning, typedef-redefinition)
+
 # Quiet clang warning: comparison of unsigned expression < 0 is always false
 
 KBUILD_CFLAGS += $(call cc-disable-warning, tautological-compare)

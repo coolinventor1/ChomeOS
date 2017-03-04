@@ -52,8 +52,10 @@ static inline void pm_vt_switch_unregister(struct device *dev)
  * section.  This allows us to detect memory corruption by doing a checksum
  * of all other memory.
  */
-#define __suspend_volatile_bss	__section(.bss.suspend_volatile)
-#define __suspend_volatile	__section(.data.suspend_volatile)
+// #define __suspend_volatile_bss	__section(.bss.suspend_volatile)
+// #define __suspend_volatile	__section(.data.suspend_volatile)
+#define __suspend_volatile_bss
+#define __suspend_volatile
 
 extern u8 __start_suspend_volatile_bss[];
 extern u8 __stop_suspend_volatile_bss[];

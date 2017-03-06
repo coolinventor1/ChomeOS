@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96983421_73953772",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-06T18:35:38Z",
+      "side": 1,
+      "message": "I tend to frown upon changes like this; it works until the next person makes the same change in the next driver, and then everything falls apart again. Overall it seems to me that we should look for upstream feedback on this; the solution looks quite messy to me.",
+      "revId": "e4ccdbf2bf6ddba3a1fe5f9307cef06315bada61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

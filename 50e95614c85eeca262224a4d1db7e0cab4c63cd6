@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27694214_b9985fab",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-06T16:09:00Z",
+      "side": 1,
+      "message": "This will be 0, so this is a useless printout.",
+      "range": {
+        "startLine": 127,
+        "startChar": 54,
+        "endLine": 127,
+        "endChar": 58
+      },
+      "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4659948_f2e87af0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-06T16:09:00Z",
+      "side": 1,
+      "message": "You forgot to set \"ret\" before this jump, so presumably you\u0027ll be returning 0 despite the fact that this function should be returning an error code, right?",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

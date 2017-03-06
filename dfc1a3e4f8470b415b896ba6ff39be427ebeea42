@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bb13273_9a446496",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-06T23:49:30Z",
+      "side": 1,
+      "message": "Not needed on kernel CLs.",
+      "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

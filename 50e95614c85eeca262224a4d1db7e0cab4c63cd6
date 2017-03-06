@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3250cde_4b236caf",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-06T16:52:55Z",
+      "side": 1,
+      "message": "Since we are at it, clk_get_rate() returns an unsigned long, which is assigned to u32. While it is unlikely to return a frequency above 4 GHz, it is just as unlikely as a frequency of 0.",
+      "parentUuid": "27694214_b9985fab",
+      "range": {
+        "startLine": 127,
+        "startChar": 54,
+        "endLine": 127,
+        "endChar": 58
+      },
+      "revId": "50e95614c85eeca262224a4d1db7e0cab4c63cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4659948_f2e87af0",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2

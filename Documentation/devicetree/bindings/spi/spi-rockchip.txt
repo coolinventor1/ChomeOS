@@ -32,6 +32,8 @@ Optional Properties:
 		"sleep", where the "sleep" configuration may describe the state
 		the pins should be in during system suspend. See also
 		pinctrl/pinctrl-bindings.txt.
+- rt: Indicates that the controller should run the message pump with realtime
+                 priority to minimize the transfer latency on the bus.
 
 
 Example:
@@ -50,4 +52,5 @@ Example:
 		pinctrl-0 = <&spi1_pins>;
 		pinctrl-1 = <&spi1_sleep>;
 		pinctrl-names = "default", "sleep";
+		rt;
 	};

@@ -732,6 +732,7 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 	master->unprepare_message = rockchip_spi_unprepare_message;
 	master->transfer_one = rockchip_spi_transfer_one;
 	master->handle_err = rockchip_spi_handle_err;
+	master->rt = of_property_read_bool(pdev->dev.of_node, "rt");
 
 	rs->dma_tx.ch = dma_request_chan(rs->dev, "tx");
 	if (IS_ERR(rs->dma_tx.ch)) {

@@ -52,6 +52,24 @@
       "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbedfaa_113a37e2",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T04:51:08Z",
+      "side": 0,
+      "message": "From: https://www.kernel.org/doc/Documentation/acpi/enumeration.txt\n\n\"The special DT namespace link device ID, PRP0001, provides a means to use the\nexisting DT-compatible device identification in ACPI and to satisfy the above\nrequirements following from the ACPI specification at the same time.  Namely,\nif PRP0001 is returned by _HID, the ACPI subsystem will look for the\n\"compatible\" property in the device object\u0027s _DSD and will use the value of that\nproperty to identify the corresponding device in analogy with the original DT\ndevice identification algorithm.\"\n\nIt is necessary to remove the CONFIG_OF to ensure that the of_match table is available for matching the compatible string with ACPI device.",
+      "parentUuid": "f8bb1bc6_dc2cd57c",
+      "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

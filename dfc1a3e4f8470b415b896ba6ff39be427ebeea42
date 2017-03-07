@@ -16,6 +16,23 @@
       "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa3e96d_8acd5523",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-03-07T00:28:28Z",
+      "side": 1,
+      "message": "The way it was intended to work outside of CONFIG_OF is for cros_ec_dev to ask what the EC support and call the necessary drivers.\nPROBE_DEFER is kind of acky. Maybe there is a better way wtih current effort to merge ACPI and device tree behavior.",
+      "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

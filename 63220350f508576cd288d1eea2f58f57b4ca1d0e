@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f85e92_951e14ce",
+        "filename": "drivers/gpu/drm/i915/intel_dp_aux_backlight.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-03-07T01:29:17Z",
+      "side": 0,
+      "message": "why remove the PWM flag here? without this you can\u0027t adjust the backlight level...",
+      "range": {
+        "startLine": 148,
+        "startChar": 75,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "63220350f508576cd288d1eea2f58f57b4ca1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

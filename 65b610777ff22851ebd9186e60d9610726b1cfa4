@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a8583a7_6b54d6bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T22:28:20Z",
+      "side": 1,
+      "message": "Oops.. Sorry I missed that earlier.",
+      "parentUuid": "d37d0e6a_f22c5449",
+      "revId": "65b610777ff22851ebd9186e60d9610726b1cfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "667d5079_f4ff7b09",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-07T22:14:22Z",
       "side": 1,
       "message": "Does that need #ifdef CONFIG_ACPI ?",
+      "revId": "65b610777ff22851ebd9186e60d9610726b1cfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef1631f_6504d8d3",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T22:28:20Z",
+      "side": 1,
+      "message": "I verified that acpi_device_id is available even when CONFIG_ACPI is not defined. And ACPI_PTR simply ends up putting NULL in .acpi_match_table when CONFIG_ACPI is not defined. So it should be good.",
+      "parentUuid": "667d5079_f4ff7b09",
       "revId": "65b610777ff22851ebd9186e60d9610726b1cfa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

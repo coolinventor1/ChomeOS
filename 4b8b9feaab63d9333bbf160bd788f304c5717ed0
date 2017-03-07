@@ -22,6 +22,30 @@
       "revId": "4b8b9feaab63d9333bbf160bd788f304c5717ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14b65d85_80386818",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2017-03-07T05:16:56Z",
+      "side": 1,
+      "message": "Yes, Fan will submit a formal patch for this.",
+      "parentUuid": "19c1b819_045087a9",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 14
+      },
+      "revId": "4b8b9feaab63d9333bbf160bd788f304c5717ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

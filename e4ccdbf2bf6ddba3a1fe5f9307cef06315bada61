@@ -16,6 +16,24 @@
       "revId": "e4ccdbf2bf6ddba3a1fe5f9307cef06315bada61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b69cbd_88a75ae0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1185290
+      },
+      "writtenOn": "2017-03-07T01:33:58Z",
+      "side": 1,
+      "message": "yes, there are a lot of different ways to handle adding component matches on upstream(hard-coded of match ids/hard-coded driver list/drm_of_component_probe), and it\u0027s true we do need a common fix for them(at least some of them).\n\ncurrently, the rockchip_drm_platform_probe is doing the same job as drm_of_component_probe plus parsing iommu flag.\n\nit looks like we would not going to use iommu flag before rockchip_drm_bind(that means we only use it after all components probed), maybe we can parse iommu flag in each component\u0027s driver, and switch to the common drm_of_component_probe, and fix this issue there(maybe something like what i did in this CL, or maybe someone would point out a better way), for all drivers using drm_of_component_probe.\n\n\ni\u0027ll post this CL upstream first of cause.",
+      "parentUuid": "96983421_73953772",
+      "revId": "e4ccdbf2bf6ddba3a1fe5f9307cef06315bada61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

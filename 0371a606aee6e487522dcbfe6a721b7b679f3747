@@ -45,6 +45,30 @@
       "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fbadc8_07aaca52",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-07T16:40:24Z",
+      "side": 1,
+      "message": "Worse is that the clock rate is used for divide operations, which will now fail to compile on 32 bit machines.",
+      "parentUuid": "4b0592a2_b635aa98",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bb1bc6_dc2cd57c",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-07T04:26:27Z",
+      "side": 0,
+      "message": "That doesn\u0027t explain why it would make sense to remove this #ifdef, especially with of_match_table() below which masks it out if CONFIG_OF is not defined, and a quick check suggesting that it isn\u0027t used elsewhere either. And I don\u0027t think that MODULE_DEVICE_TABLE(of, xxx) is used if OF is disabled.",
+      "parentUuid": "7201d10a_86a35500",
+      "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

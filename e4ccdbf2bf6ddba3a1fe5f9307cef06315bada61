@@ -34,6 +34,24 @@
       "revId": "e4ccdbf2bf6ddba3a1fe5f9307cef06315bada61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b35ec1_dd7d35f6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-07T01:47:01Z",
+      "side": 1,
+      "message": "I really like the way the upstream Exynos driver deals with this. It\u0027s really simple, doesn\u0027t depend on any  timing and.... it\u0027s already upstream. :)",
+      "parentUuid": "22b69cbd_88a75ae0",
+      "revId": "e4ccdbf2bf6ddba3a1fe5f9307cef06315bada61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -51,6 +51,24 @@
       "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "627d2863_4de3d063",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T21:00:12Z",
+      "side": 1,
+      "message": "Looks like _DEP from ACPI doesn\u0027t actually work the way I imagined. It does not affect the probe order, but it allows you to check if the dependency has been met. Thus, we would still need something like:\n\ndiff --git a/drivers/input/keyboard/cros_ec_keyb.c b/drivers/input/keyboard/cros_ec_keyb.c\nindex 6e4b7c2f466b..f82dd36932f6 100644\n--- a/drivers/input/keyboard/cros_ec_keyb.c\n+++ b/drivers/input/keyboard/cros_ec_keyb.c\n@@ -22,6 +22,7 @@\n  */\n \n #include \u003clinux/module.h\u003e\n+#include \u003clinux/acpi.h\u003e\n #include \u003clinux/bitops.h\u003e\n #include \u003clinux/i2c.h\u003e\n #include \u003clinux/input.h\u003e\n@@ -623,6 +624,13 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)\n        struct cros_ec_keyb *ckdev;\n        int err;\n \n+#ifdef CONFIG_ACPI\n+       struct acpi_device *adev \u003d ACPI_COMPANION(\u0026pdev-\u003edev);\n+       if (adev-\u003edep_unmet) {\n+               return -EPROBE_DEFER;\n+       }\n+#endif\n+\n        ckdev \u003d devm_kzalloc(dev, sizeof(*ckdev), GFP_KERNEL);\n        if (!ckdev)\n                return -ENOMEM;\n\n\nConsidering the fact that we would have to still defer the probe, it might be a good idea to just check for ec NULL and decide if probe_defer needs to be returned.\n\nThoughts?",
+      "parentUuid": "5eec8b1a_5622f46d",
+      "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

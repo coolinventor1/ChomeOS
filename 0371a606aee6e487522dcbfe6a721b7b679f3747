@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cde9931_77902b7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-07T16:11:08Z",
+      "side": 1,
+      "message": "This is still the \"bring up DP\" bug and is now closed, so it seems like BUG\u003dNone is better, or if you\u0027ve observed a real bug then you could file it.  That would allow us to decide about merging and help let QA verify the fix.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0592a2_b635aa98",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-07T16:11:08Z",
+      "side": 1,
+      "message": "clk_get_rate() is defined as returning an \"unsigned long\", so that would be a better type to use here.  n a 32-bit machine you couldn\u0027t support more than 4GHz, but that\u0027s presumably fine and it\u0027s an obvious problem for the CCF",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

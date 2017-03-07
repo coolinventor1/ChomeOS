@@ -70,6 +70,30 @@
       "revId": "4b8b9feaab63d9333bbf160bd788f304c5717ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f031cf8_c96b3bee",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-07T11:15:48Z",
+      "side": 1,
+      "message": "Please send patch upstream first, and upload a FROMLIST patch to gerrit.",
+      "parentUuid": "3ec2d1ff_ee1592e4",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 14
+      },
+      "revId": "4b8b9feaab63d9333bbf160bd788f304c5717ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

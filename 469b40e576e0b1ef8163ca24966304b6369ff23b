@@ -70,6 +70,24 @@
       "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20cc20ec_e3223db2",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-07T11:04:37Z",
+      "side": 0,
+      "message": "... but you didn\u0027t drop of_match_ptr() in the assignment to of_match_table, thus it still won\u0027t be available. The above is only correct if MODULE_DEVICE_TABLE is used for matching, not of_match_table.",
+      "parentUuid": "bcbedfaa_113a37e2",
+      "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -69,6 +69,24 @@
       "revId": "65b610777ff22851ebd9186e60d9610726b1cfa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90800f67_8bf8dc79",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T22:30:23Z",
+      "side": 1,
+      "message": "Also verified that this change compiles fine for kevin.",
+      "parentUuid": "cef1631f_6504d8d3",
+      "revId": "65b610777ff22851ebd9186e60d9610726b1cfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

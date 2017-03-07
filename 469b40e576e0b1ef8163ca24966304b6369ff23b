@@ -124,6 +124,24 @@
       "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d85895_74707a8c",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T18:48:50Z",
+      "side": 0,
+      "message": "I tried without removing #ifdef CONFIG_OF here and it still works. Reason being that x86_64 has CONFIG_OF selected. I am not sure what the reasoning behind enabling CONFIG_OF for x86_64 is. But ACPI PRP0001 seems to work even without the CONFIG_OF change.",
+      "parentUuid": "e6af6c8b_d9ebc87b",
+      "revId": "469b40e576e0b1ef8163ca24966304b6369ff23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

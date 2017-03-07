@@ -33,6 +33,24 @@
       "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eec8b1a_5622f46d",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-07T18:48:50Z",
+      "side": 1,
+      "message": "My understanding is that the buttons are more of a device than a feature here. I think it would be cleaner and provides more flexibility with BIOS controlling and providing information about this device rather than kernel adding it as a feature.\n\nAlso, PROBE_DEFER seems to be a way to establish dependency among the different parent and child devices and so I decided to go with that. If it feels too bad, I can also explore the DEP option in ACPI (but it always seems like a safer way to have this check in place. Right now device tree probes parent first and then the child. However, for any reason if the ec device is not available, it wouldn\u0027t make sense to probe the child -- It would just lead to a kernel panic later on).",
+      "parentUuid": "cfa3e96d_8acd5523",
+      "revId": "dfc1a3e4f8470b415b896ba6ff39be427ebeea42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

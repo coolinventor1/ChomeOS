@@ -727,6 +727,8 @@ KBUILD_CFLAGS += $(call cc-disable-warning, expansion-to-defined)
 KBUILD_CFLAGS += $(call cc-disable-warning, logical-not-parentheses)
 KBUILD_CFLAGS += $(call cc-disable-warning, incompatible-pointer-types-discards-qualifiers)
 KBUILD_CFLAGS += $(call cc-disable-warning, typedef-redefinition)
+KBUILD_CFLAGS += $(call cc-disable-warning, self-assign)
+KBUILD_CFLAGS += $(call cc-disable-warning, non-literal-null-conversion)
 
 # Quiet clang warning: comparison of unsigned expression < 0 is always false
 

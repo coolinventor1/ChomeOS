@@ -69,6 +69,30 @@
       "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab42ae9_f6584f81",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-03-08T00:55:14Z",
+      "side": 1,
+      "message": "okay, I am going to change to unsigned long, and then post it to upstream.",
+      "parentUuid": "07fbadc8_07aaca52",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "0371a606aee6e487522dcbfe6a721b7b679f3747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

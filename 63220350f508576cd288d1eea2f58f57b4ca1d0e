@@ -22,6 +22,30 @@
       "revId": "63220350f508576cd288d1eea2f58f57b4ca1d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748046d1_a8d3c0e7",
+        "filename": "drivers/gpu/drm/i915/intel_dp_aux_backlight.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2017-03-08T21:35:59Z",
+      "side": 0,
+      "message": "This is PWM flag for eDP PWM pin. It is not relate to change brightness via TCON",
+      "parentUuid": "a0f85e92_951e14ce",
+      "range": {
+        "startLine": 148,
+        "startChar": 75,
+        "endLine": 148,
+        "endChar": 76
+      },
+      "revId": "63220350f508576cd288d1eea2f58f57b4ca1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

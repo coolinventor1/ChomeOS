@@ -16,6 +16,24 @@
       "revId": "6d523a27ad6f5026c41a10582926846d2bcca426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0deed63_85889e7d",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-08T00:58:08Z",
+      "side": 1,
+      "message": "Yes, ACPI seems to be probing child first and then the parent. With this change in coreboot: https://review.coreboot.org/#/c/18641/2/src/ec/google/chromeec/acpi/cros_ec.asl, it is still necessary to ensure that ec is not NULL\n\nI added some debug logs:\nDiff:\ndiff --git a/drivers/input/keyboard/cros_ec_keyb.c b/drivers/input/keyboard/cros_ec_keyb.c\nindex 313a7b928c53..dbf4fed17f87 100644\n--- a/drivers/input/keyboard/cros_ec_keyb.c\n+++ b/drivers/input/keyboard/cros_ec_keyb.c\n@@ -628,8 +628,12 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)\n         * If the parent ec device has not been probed yet, defer the probe of\n         * this keyboard/button driver until later.\n         */\n-       if (ec \u003d\u003d NULL)\n+       if (ec \u003d\u003d NULL) {\n+               printk(KERN_ERR \"Returning defer GOOG\\n\");\n                return -EPROBE_DEFER;\n+       }\n+\n+       printk(KERN_ERR \"No more defer GOOG\\n\");\n \n        ckdev \u003d devm_kzalloc(dev, sizeof(*ckdev), GFP_KERNEL);\n        if (!ckdev)\n\nHere is what I see in dmesg:\ndmesg | grep GOOG\n[    0.000000] ACPI: NHLT 0x000000007AAB2230 0031A7 (v05 GOOGLE POPPYMAX 00000000 CORE 00000000)\n[    0.649087] Returning defer GOOG\n[    1.180124] cros_ec_lpcs GOOG0004:00: Chrome EC device registered\n[    1.186961] cros_ec_lpcs GOOG0004:00: Initialized, GPE \u003d 0x70\n[    1.378554] No more defer GOOG\n[    1.380086] input: cros_ec_buttons as /devices/pci0000:00/0000:00:1f.0/PNP0C09:00/GOOG0004:00/GOOG0007:00/input/input5",
+      "parentUuid": "a5e3100c_c09ddcf6",
+      "revId": "6d523a27ad6f5026c41a10582926846d2bcca426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

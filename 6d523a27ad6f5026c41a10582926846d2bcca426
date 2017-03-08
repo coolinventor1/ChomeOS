@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e3100c_c09ddcf6",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-03-08T00:34:41Z",
+      "side": 1,
+      "message": "Is it still needed when GOOG0007 is clearly a child of GOOG0004. We use PROBE_DEFER when the a device needs another device/resource with no apparent genealogy links.",
+      "revId": "6d523a27ad6f5026c41a10582926846d2bcca426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

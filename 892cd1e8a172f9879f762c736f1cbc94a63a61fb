@@ -16,6 +16,23 @@
       "revId": "892cd1e8a172f9879f762c736f1cbc94a63a61fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bc57309_3b83e783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-03-08T22:00:21Z",
+      "side": 1,
+      "message": "(cherry picked from commit \u003csha\u003e)\nis the standard form for this.  It is added when using git cherry-pick -x.",
+      "revId": "892cd1e8a172f9879f762c736f1cbc94a63a61fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

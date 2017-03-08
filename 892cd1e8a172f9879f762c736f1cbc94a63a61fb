@@ -33,6 +33,24 @@
       "revId": "892cd1e8a172f9879f762c736f1cbc94a63a61fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8971396_f097dc86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-08T23:18:53Z",
+      "side": 1,
+      "message": "That is most useful if the commit came from a non-rebasing upstream repository.  In this case, 47be4c1862a8 is only in the Android kernel tree.\n\nMaybe it is cleanest to just add a link and omit the other information, e.g.\n\n    Android-Commit: https://android-review.googlesource.com/200245\n\nAOSP gerrit provides the gitiles link, the branch, and the hash.",
+      "parentUuid": "2bc57309_3b83e783",
+      "revId": "892cd1e8a172f9879f762c736f1cbc94a63a61fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

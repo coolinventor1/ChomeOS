@@ -16,6 +16,24 @@
       "revId": "874548902bdfe5957f9e4c6d236c4886e8ef6d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c233f326_01639608",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-09T09:45:50Z",
+      "side": 1,
+      "message": "If I drop this, then video playback doesn\u0027t work, and I see errors like this in /var/log/messages:\n\n[  113.925925] contiguous chunk is too small 65536/344064 b\n[  113.934434] contiguous chunk is too small 65536/344064 b\n[  113.941155] contiguous chunk is too small 65536/344064 b\n[  113.947879] contiguous chunk is too small 65536/344064 b\n[  113.955168] contiguous chunk is too small 131072/344064 b\n[  113.961830] contiguous chunk is too small 196608/344064 b",
+      "parentUuid": "81162c6c_478620e9",
+      "revId": "874548902bdfe5957f9e4c6d236c4886e8ef6d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -17,6 +17,7 @@
 #include <net/udplite.h>
 #include <linux/sock_diag.h>
 
+#ifdef CONFIG_INET_DIAG_DUMP
 static int sk_diag_dump(struct sock *sk, struct sk_buff *skb,
 			struct netlink_callback *cb,
 			const struct inet_diag_req_v2 *req,
@@ -164,15 +165,19 @@ static void udp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
 }
+#endif
 
 static const struct inet_diag_handler udp_diag_handler = {
+#ifdef CONFIG_INET_DIAG_DUMP
 	.dump		 = udp_diag_dump,
 	.dump_one	 = udp_diag_dump_one,
 	.idiag_get_info  = udp_diag_get_info,
 	.idiag_type	 = IPPROTO_UDP,
 	.idiag_info_size = 0,
+#endif
 };
 
+#ifdef CONFIG_INET_DIAG_DUMP
 static void udplite_diag_dump(struct sk_buff *skb, struct netlink_callback *cb,
 			      const struct inet_diag_req_v2 *r,
 			      struct nlattr *bc)
@@ -185,13 +190,16 @@ static int udplite_diag_dump_one(struct sk_buff *in_skb, const struct nlmsghdr *
 {
 	return udp_dump_one(&udplite_table, in_skb, nlh, req);
 }
+#endif
 
 static const struct inet_diag_handler udplite_diag_handler = {
+#ifdef CONFIG_INET_DIAG_DUMP
 	.dump		 = udplite_diag_dump,
 	.dump_one	 = udplite_diag_dump_one,
 	.idiag_get_info  = udp_diag_get_info,
 	.idiag_type	 = IPPROTO_UDPLITE,
 	.idiag_info_size = 0,
+#endif
 };
 
 static int __init udp_diag_init(void)

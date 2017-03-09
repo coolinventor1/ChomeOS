@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40a92cb5_6c02ca75",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-09T01:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e803e4d_b342fed0",
+      "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2c50282_f7adac07",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-23T02:07:57Z",
       "side": 1,
       "message": "Same here. I don\u0027t see the need for the need_boost variable.",
+      "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a8f1af5_88399c02",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-09T01:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c50282_f7adac07",
       "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3037e271_2cbf0362",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-09T01:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a29485_e712fa5e",
+      "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a77a6f_a19cb00d",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2017-02-23T02:07:57Z",
       "side": 1,
       "message": "Did you look into just updating the thresholds instead of calling update_devfreq? This can in theory trigger a lot of back and forth for the DDR frequency. For instance, if PSR is active, we can keep on switching the DDR frequency as fast as we switch the CPU frequency. Originally, we were limited by the 50ms DDR Monitor window and the down throttle time.",
+      "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf174716_b9e792ae",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-09T01:50:58Z",
+      "side": 1,
+      "message": "will do that as a follow up to this patch",
+      "parentUuid": "83a77a6f_a19cb00d",
       "revId": "893873e2f303d0d55d87dfcdf4dfd3e8e8490901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

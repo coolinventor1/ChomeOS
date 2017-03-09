@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d28a927b_f56cc624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-09T09:09:08Z",
+      "side": 1,
+      "message": "Sorry, we just changed bug trackers :(\n\nBUG\u003db:35587148",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d26664ef_4ad28d05",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-09T09:09:08Z",
+      "side": 1,
+      "message": "A quick look at other sdio drivers show they do pm_request_get_sync() in their .request() callback, not msdc_enable_sdio_irq().  For example drivers/mmc/host/atmel-mci.c \u0026 drivers/mmc/host/mmci.c.\n\nI believe this should always be before -\u003eenable_sdio_irq() is called.\n\nThe drivers call pm_runtime_put_autosuspend() and pm_runtime_mark_last_busy() in a \"request_end\" helper, which are called when there are no more active requests to process.",
+      "range": {
+        "startLine": 1590,
+        "startChar": 12,
+        "endLine": 1590,
+        "endChar": 28
+      },
+      "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e88eb095_47968a0f",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-09T09:09:08Z",
+      "side": 1,
+      "message": "always",
+      "range": {
+        "startLine": 1730,
+        "startChar": 28,
+        "endLine": 1730,
+        "endChar": 29
+      },
+      "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9eb75418_a938e51e",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-09T09:09:08Z",
+      "side": 1,
+      "message": "As mentioned in the bug, this get is never put, which means the device never actually pm_runtime suspends.  This can\u0027t be right.\n\nWhy do you need to get pm_runtime to ensure \"DATA1 always need to be detected\"?",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 33
+      },
+      "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

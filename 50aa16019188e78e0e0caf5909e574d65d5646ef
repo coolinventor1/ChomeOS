@@ -22,6 +22,30 @@
       "revId": "50aa16019188e78e0e0caf5909e574d65d5646ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0955de_66bd3875",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-09T18:15:15Z",
+      "side": 1,
+      "message": "Good catch, will do.",
+      "parentUuid": "d7b7ba65_92ab9520",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "50aa16019188e78e0e0caf5909e574d65d5646ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "9d7111ce_07d10853",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T04:33:51Z",
+      "side": 1,
+      "message": "The spin lock here in mtk_jpeg_job_abort() will protect against a new irq starting during the critical section, but it won\u0027t magically stop an already-running irq handler from continuing to execute (and calling mtk_jpeg_dec_reset() simultaneously).",
+      "parentUuid": "0f593d2a_883b2bca",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 40
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f8db895_3b40398a",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 2
@@ -124,6 +148,24 @@
       "side": 1,
       "message": "We need to know if the job has finished already. If the job is already finished, we should not line 875-879 at all. It needs more code. Remove entire job_abort is simpler.",
       "parentUuid": "7f8db895_3b40398a",
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c69482b_442c29ff",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T04:33:51Z",
+      "side": 1,
+      "message": "Indeed.  What you are proposing would remove the race  between job_abort and any running interrupt handler.\n\nIn other words, here is one possible way the code in this patch may get executed:\n\ncpu0\t\t\t\t\tcpu4\n\t\t\t\t\tmtk_jpeg_job_abort()\n-\u003e IRQ EVENT\nmtk_jpeg_dec_irq()\n\t\t\t\t\tspin_lock_irqsave(\u0026jpeg-\u003ehw_lock, flags);\nctx \u003d v4l2_m2m_get_curr_priv(jpeg-\u003em2m_dev);\nsrc_buf \u003d v4l2_m2m_src_buf_remove(ctx-\u003efh.m2m_ctx);\ndst_buf \u003d v4l2_m2m_dst_buf_remove(ctx-\u003efh.m2m_ctx);\njpeg_src_buf \u003d mtk_jpeg_vb2_to_srcbuf(src_buf);\ndec_ret \u003d mtk_jpeg_dec_get_int_status(jpeg-\u003edec_reg_base);\n\t\t\t\t\tmtk_jpeg_dec_reset(jpeg-\u003edec_reg_base);\n\t\t\t\t\tspin_unlock_irqrestore(\u0026jpeg-\u003ehw_lock, flags);\n\t\t\t\t\tsrc_buf \u003d v4l2_m2m_src_buf_remove(ctx-\u003efh.m2m_ctx);\n\t\t\t\t\tdst_buf \u003d v4l2_m2m_dst_buf_remove(ctx-\u003efh.m2m_ctx);\n\t\t\t\t\tv4l2_m2m_buf_done(to_vb2_v4l2_buffer(src_buf), VB2_BUF_STATE_ERROR);\n\t\t\t\t\tv4l2_m2m_buf_done(to_vb2_v4l2_buffer(dst_buf), VB2_BUF_STATE_ERROR);\n\t\t\t\t\tv4l2_m2m_job_finish(jpeg-\u003em2m_dev, ctx-\u003efh.m2m_ctx);\n\ndec_irq_ret \u003d mtk_jpeg_dec_enum_result(dec_ret);\nif (dec_irq_ret \u003e\u003d MTK_JPEG_DEC_RESULT_UNDERFLOW)\nif (dec_irq_ret !\u003d MTK_JPEG_DEC_RESULT_EOF_DONE) {\n\nfor (i \u003d 0; i \u003c dst_buf-\u003enum_planes; i++)\n  vb2_set_plane_payload(dst_buf, i, jpeg_src_buf-\u003edec_param.comp_size[i]);\nbuf_state \u003d VB2_BUF_STATE_DONE;\nv4l2_m2m_buf_done(to_vb2_v4l2_buffer(src_buf), buf_state);\nv4l2_m2m_buf_done(to_vb2_v4l2_buffer(dst_buf), buf_state);\nv4l2_m2m_job_finish(jpeg-\u003em2m_dev, ctx-\u003efh.m2m_ctx);\nreturn IRQ_HANDLED;\n\nIn this case, a spin lock alone doesn\u0027t do anything to prevent the already-running isr. v4l2_m2m_src_buf_remove() will still get called twice - once from isr and once from job_abort.\n\nThe way to prevent this is to fully ensure that irqs have been disabled and no irqs are running using disable_irq(), or synchronize_irq() after disabling the interrupt source (I assume mtk_jpeg_dec_reset() is being used to disable the interrupt source).",
+      "parentUuid": "25afb08c_46cd430a",
       "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -188,6 +230,30 @@
       "side": 1,
       "message": "I\u0027d say not to trust the hardware and assume it can have a bug.",
       "parentUuid": "d32248f1_3bbc949f",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 948,
+        "endChar": 45
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f43fe0d5_248406bc",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T04:33:51Z",
+      "side": 1,
+      "message": "AFAICT, a NULL ctx here can only occur if an interrupt occurs:\n\n (1) before mtk_jpeg_open()\n (2) after mtk_jpeg_release()\n\nSo, it looks like we should be able to carefully enable interrupts only after installing the context in mtk_jpeg_open, and disable the interrupt source and synchronize the interrupt handler before removing the context during mtk_jpeg_release().",
+      "parentUuid": "4032f86d_638cebf8",
       "range": {
         "startLine": 948,
         "startChar": 0,

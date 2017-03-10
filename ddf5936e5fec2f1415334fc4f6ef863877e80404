@@ -195,6 +195,30 @@
     },
     {
       "key": {
+        "uuid": "f1c256d0_86d89dd6",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-03-10T05:56:49Z",
+      "side": 1,
+      "message": "Not really. Src and Dst buffer queue can have many buffers. irq handler removes only one src and one dst buffers from the queues. v4l2_m2m_src_buf_remove and v4l2_m2m_dst_buf_remove can return the next buffers.",
+      "parentUuid": "4e0f55b2_df08f6aa",
+      "range": {
+        "startLine": 877,
+        "startChar": 1,
+        "endLine": 879,
+        "endChar": 53
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceb68726_fdb0df76",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 2

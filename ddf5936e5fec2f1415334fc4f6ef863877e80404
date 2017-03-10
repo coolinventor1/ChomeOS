@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7f32db2_16c3364b",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748f349f_6eebe744",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 13
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e12ee289_25510039",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "Why are you grabbing the spin lock here, but not in most other callers of mtk_jpeg_dec_reset()?",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 40
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f8db895_3b40398a",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "I think what you actually want to do here is disable the interrupt source, and then synchronize with any pending/running interrupts handlers.",
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ceb68726_fdb0df76",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 13
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d32248f1_3bbc949f",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "How can this even be possible?\n\nIt looks like this is just hiding bugs.\n\nI would change the driver such that this it is not possible to get an interrupt when there is no context, rather than trying to work around it like this.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 948,
+        "endChar": 45
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efaee565_56c3cd6d",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-10T03:25:47Z",
+      "side": 1,
+      "message": "mtk_jpeg_dec_enum_result() maps interrupt status bits to a fixed enum value.\n\nThis is a bit unusual; most hardware allows multiple pending interrupts, so this function will hide multiple pending interrupts.",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 960,
+        "endChar": 49
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

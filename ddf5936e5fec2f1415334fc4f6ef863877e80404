@@ -289,6 +289,29 @@
     },
     {
       "key": {
+        "uuid": "9cb39ce3_3c14d080",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-03-10T05:54:09Z",
+      "side": 1,
+      "message": "Or we can move mtk_jpeg_dec_get_int_status up to line 947 and remove this line. Up to you.",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 20
+      },
+      "revId": "ddf5936e5fec2f1415334fc4f6ef863877e80404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efaee565_56c3cd6d",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 2

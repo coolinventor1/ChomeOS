@@ -142,6 +142,30 @@
       "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192afb55_04cbc846",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1129504
+      },
+      "writtenOn": "2017-03-10T04:36:59Z",
+      "side": 1,
+      "message": "Yes, but there are some upstream drivers do job finish during abort.\nhttp://lxr.free-electrons.com/source/drivers/media/platform/exynos-gsc/gsc-m2m.c#L121\nIn my opinion, I hope the hang problem never happen when the HW has some problems. We can\u0027t assume the HW always work.",
+      "parentUuid": "6807d3e0_667f7952",
+      "range": {
+        "startLine": 871,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 19
+      },
+      "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

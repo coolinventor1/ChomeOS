@@ -166,6 +166,30 @@
       "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1b52c7_d4928c5e",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-03-10T05:35:18Z",
+      "side": 1,
+      "message": "Right. That\u0027s why job_abort of gsc-m2m is complicated. You can see you\u0027ll need to add lots of code to make it work (gsc_m2m_ctx_stop_req, cts-\u003eGSC_CTX_ABORT, gsc_ctx_state_lock_clear, gsc_m2m_pending, gsc_ctx_state_lock_set, wait_event_timeout, gsc-\u003eirq_queue, and etc).\n\nThe hang problem is independent from job_abort. If the hardware can hang, it can hang anytime, not only during job_abort.",
+      "parentUuid": "192afb55_04cbc846",
+      "range": {
+        "startLine": 871,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 19
+      },
+      "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

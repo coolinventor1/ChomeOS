@@ -16,6 +16,7 @@
 #include "ccid.h"
 #include "dccp.h"
 
+#ifdef CONFIG_INET_DIAG_DUMP
 static void dccp_get_info(struct sock *sk, struct tcp_info *info)
 {
 	struct dccp_sock *dp = dccp_sk(sk);
@@ -60,13 +61,16 @@ static int dccp_diag_dump_one(struct sk_buff *in_skb,
 {
 	return inet_diag_dump_one_icsk(&dccp_hashinfo, in_skb, nlh, req);
 }
+#endif
 
 static const struct inet_diag_handler dccp_diag_handler = {
+#ifdef CONFIG_INET_DIAG_DUMP
 	.dump		 = dccp_diag_dump,
 	.dump_one	 = dccp_diag_dump_one,
 	.idiag_get_info	 = dccp_diag_get_info,
 	.idiag_type	 = IPPROTO_DCCP,
 	.idiag_info_size = sizeof(struct tcp_info),
+#endif
 };
 
 static int __init dccp_diag_init(void)

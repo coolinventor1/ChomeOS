@@ -22,6 +22,30 @@
       "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f95b4cb_92c18bf4",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2017-03-10T02:56:37Z",
+      "side": 1,
+      "message": "Add irqsave and irqrestore to protect hw reset\nKeep the current job_abort(). Maybe can remove it in another patch for new issue",
+      "parentUuid": "a5db0c38_b481f532",
+      "range": {
+        "startLine": 871,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 19
+      },
+      "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

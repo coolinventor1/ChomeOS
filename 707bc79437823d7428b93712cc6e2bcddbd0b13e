@@ -94,6 +94,30 @@
       "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d031ea0a_47df56a5",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-03-10T04:17:58Z",
+      "side": 1,
+      "message": "Nope. The interrupt should always signal. Otherwise, jpeg decode can hang anytime.\n\nYou can also see job_abort in other drivers (mtk-vcodec, mtk-mdp, and s5p-jpeg). They are all almost empty. \n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18/drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c#446\n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18/drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c#1262\n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18/drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c#1196\n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.8/drivers/media/platform/s5p-jpeg/jpeg-core.c#2351",
+      "parentUuid": "2bb679f9_00f196e8",
+      "range": {
+        "startLine": 871,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 19
+      },
+      "revId": "707bc79437823d7428b93712cc6e2bcddbd0b13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

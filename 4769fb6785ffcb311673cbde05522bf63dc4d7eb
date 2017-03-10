@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de485787_792cb241",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-10T00:32:19Z",
+      "side": 1,
+      "message": "We probably also want to wake up the boost thread if this would exit boost mode. I don\u0027t know if it\u0027s still the case, but we saved power before by doing this (see patch set 2).",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -449,6 +449,15 @@ config INET_DIAG_DESTROY
 	  had been disconnected.
 	  If unsure, say N.
 
+config INET_DIAG_DUMP
+	bool "INET: allow processes to dump socket related information"
+	depends on INET_DIAG
+	default n
+	---help---
+	  Allows user space to read socket related information.
+	  If unsure, say N.
+
+
 menuconfig TCP_CONG_ADVANCED
 	bool "TCP: advanced congestion control"
 	---help---

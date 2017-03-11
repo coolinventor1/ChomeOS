@@ -1,0 +1,599 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87e92f80_8bfd6708",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "The prefix should be \"bluetooth\", and this is kept for Chrome OS for now, so the title should be\nCHROMIUM: bluetooth: add Bluetooth splitter",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c4766e_e8b0f447",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: s/bluez/BlueZ here and elsewhere. Although we all know what bluez is, but using the exact name help others to read. :)",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad75ab0_157cc4c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: s/taht/that",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73d864c_62735352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: s/ot/to",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91493e9b_e1e0a5b4",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: remove extra blank line here and else where?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59a795c_c677ecfb",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "qq: Where does this come from?",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85b5007_f8515f5a",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: add a space right after \"//\" here and elsewhere\nCan you rephrase this comment a bit?",
+      "range": {
+        "startLine": 33,
+        "startChar": 68,
+        "endLine": 33,
+        "endChar": 102
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d04b86_cbe991f8",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: Perhaps this newline is added unintentional?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e678681_20434a15",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "It seems like we can combine hci_le_splitter_init_done and hci_le_splitter_init_fail as hci_le_splitter_init, and the message can depend on the ret value from above ops.",
+      "range": {
+        "startLine": 1425,
+        "startChar": 2,
+        "endLine": 1425,
+        "endChar": 39
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6795faac_bca9e81a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "Do we want to skip all the clean-up work below?",
+      "range": {
+        "startLine": 1539,
+        "startChar": 2,
+        "endLine": 1539,
+        "endChar": 11
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fb06b9_7932a9e1",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4192,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "Perhaps move this block info the if body before the switch case.",
+      "range": {
+        "startLine": 4187,
+        "startChar": 0,
+        "endLine": 4192,
+        "endChar": 6
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87fbca3f_c03654cf",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: ditto on extra blank lines",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17705b9c_b20cf60f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "qq: Where does this magic number come from?",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce756fb_12b7a308",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: Perhaps give a general description on the ops that the lock try to protect?",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 57
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb82be4b_ca6f4d72",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "For readability, it is better to put these two variable in two lines and add comments on describing the variable, so one day we won\u0027t come back and struggle on finding something. :) I notice some kernel header files do alignment like\n\nstatic int local_imp_ver,\n           le_bufs;",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fcb4207_dfa05b56",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "It is unclear to me that |usr_msg_q_len| is indicating the len of the the actual data or the number of packet in queue, so can we put a comment here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801596d8_91e5b514",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "We should also have a mutex lock, perhaps |usr_state_lock|, for rw ops on |usr_inited| and |usr_stack_rdy|.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8930c623_b8fb8d31",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "I think we should apply |usr_msg_q_lock| here.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae4fde7_456b6e3f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "If there |cur_dev| is already set, we may not want to reset the tracked le connections. Should the else case unlock the mutex and do an early return in this case?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c6be25_45a8bf7c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "I think EISCONN may be a better choice.\n\nPerhaps we can do an early return here if the check on |usr_connected| and the rx op do not need to be atomic, so that we do not need to apply both lock for the whole block. If I understand correctly, the state of userspace interface can be decouple from the state of the splitter in the case of queue messages.",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 14
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c9438b_3bb3d5d8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: put a newline between |hci_le_splitter_fops| and |mdev|",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a016eee_fa0bfc01",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "Before checking |usr_inited| and |usr_stck_rdy|, we should apply |usr_state_lock| to make sure the state is aliened.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60583324_3aaebd40",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "It might be better to return int or bool to reflect the result of misc driver registering. Also, |usr_inited| should not be overwritten to true in either failure case or success case.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1216b4b_1f2a29f0",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "This should be removed accordingly.",
+      "range": {
+        "startLine": 381,
+        "startChar": 1,
+        "endLine": 381,
+        "endChar": 19
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4e35e4_717de86b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "This can be replaced by |HCI_LE_SPLITTER_MAX_LE_CONNS|. But for readability, this may be better. It\u0027s your call. :)",
+      "range": {
+        "startLine": 465,
+        "startChar": 17,
+        "endLine": 465,
+        "endChar": 61
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec85092_ab2b0427",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: remove extra space between sentences",
+      "range": {
+        "startLine": 516,
+        "startChar": 59,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd78cc7_e492daeb",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "We can do an early return on the |hdev| \u003d\u003d |cur_dev| or add a goto block to reduce the nested block.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2caef945_06cbe8aa",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "I think we need a /**/ comment right above hci_le_splitter_rw() to describe the implication of the ret value, since it is intuitive to me that ret\u003dfalse actually means the packet is classified as a LE packet.",
+      "range": {
+        "startLine": 862,
+        "startChar": 4,
+        "endLine": 862,
+        "endChar": 15
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeec46ea_3a42c6fc",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "A warning can be placed here.",
+      "range": {
+        "startLine": 871,
+        "startChar": 3,
+        "endLine": 871,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

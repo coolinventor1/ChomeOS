@@ -2,6 +2,189 @@
   "comments": [
     {
       "key": {
+        "uuid": "1c70817e_59f76239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "The prefix should be \"bluetooth\", and this is kept for Chrome OS for now, so the title should be\nCHROMIUM: bluetooth: add Bluetooth splitter",
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c762278_33f21917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "s/BT/Bluetooth (BT)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84d79e4_9201c19c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "s/bluez/BlueZ here and elsewhere. Although we all know what bluez is, but using the exact name help others to read. :)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9ec54e_7634edc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "s/taht/that",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbeffc86_046cbb42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "s/ot/to",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f53f56b_26d131da",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: remove extra blank line",
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6755307d_59d92e0f",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: add a space right after \"//\" here and elsewhere\nCan you rephrase this comment a bit?",
+      "range": {
+        "startLine": 33,
+        "startChar": 68,
+        "endLine": 33,
+        "endChar": 102
+      },
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68709d8_b7cc5052",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit: remove extra blank line",
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03330933_4fa5cb66",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-11T02:57:30Z",
+      "side": 1,
+      "message": "nit:remove extra line",
+      "revId": "e08fa2d7fc2185534b74e444cffe41dc506813e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74aea7ab_e6203ab2",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 1

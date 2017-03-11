@@ -94,6 +94,30 @@
       "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f10c58f_8f56ec7f",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-11T01:44:43Z",
+      "side": 1,
+      "message": "\u003e FWIW, I thought the binding was suggested by both Rob and Olof, IIRC. \n\nYes, but even back then they couldn\u0027t agree on where they wanted it. (I mean, nobody ended up taking the patch, after all.) There was some argumentation that it should be under /reserved-memory instead or something... either way, who knows what they would come up with this time if they got bored enough. Better not rock that boat.\n\nI\u0027m fine with (b).",
+      "parentUuid": "213a716f_0bdaff57",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

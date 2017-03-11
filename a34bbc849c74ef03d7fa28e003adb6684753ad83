@@ -46,6 +46,30 @@
       "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8546db_cf50657f",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-11T01:33:42Z",
+      "side": 1,
+      "message": "\u003e Oh, and you don\u0027t necessarily have to take my word for this. Feel free to pose this sort of question to any relevant maintainers: how does one instantiate a DT-based device, where the binding doesn\u0027t quite follow the normal bus enumeration architecture?\n\nWhile I agree in theory, I\u0027d be a little concerned to debate this too much upstream since they haven\u0027t accepted our binding yet. I want to reduce the chance that some upstream maintainer decrees that the binding we\u0027ve already shipped on a million devices is somehow not good enough because of some fiddly detail like this. So I\u0027d suggest we write this as inconspicuous as possible and hope it just sails by without too much fuzz.",
+      "parentUuid": "cf0bb6a3_4c42c83c",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae2e9cb7_ad47f419",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-11T01:15:08Z",
+      "side": 1,
+      "message": "Yeah, of_platform_populate() is really not exactly the right thing here. I especially misinterpreted the 2nd parameter (\u0027matches\u0027) to think that it would only create/populate *devices* that match; but it\u0027s actually about matching nodes to create *buses*. So I think we\u0027re erroneously going to try to enumerate a \"coreboot\" bus here.\n\nI also believe we don\u0027t want to do a blanket populate here, as that could affect other oddball drivers that utilize /firmware/FOO nodes too. (Unless DT maintainers agree that everything under /firmware/ should enumerate in that same way...)\n\nSo the palatable options I can think of:\n(a) Leave as-is; this wouldn\u0027t be the only driver to register a dummy device unconditionally, even if it\u0027s not a neighborly behavior\n(b) Leave as-is, except gate with the \u0027of_find_node_by_path(\"/firmware\") check, to at least reduce the chance of an unnecessary device creation\n(c) Do some other kind of hacky device creation here in init(); like:\n\n  if (fw_node)\n    for_each_available_child_of_node(fw_node, child)\n      if (... is compatible ...)\n        create plat device, assign of_node...\n\nOption (c) is closer to the ideal target I think, but it\u0027s a lot uglier, since we don\u0027t really have helpers for this.\n\nAnyway, I\u0027m fine with any of the above, with probably a preference for (b) or (c).",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

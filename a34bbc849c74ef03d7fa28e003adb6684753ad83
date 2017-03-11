@@ -70,6 +70,30 @@
       "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213a716f_0bdaff57",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-11T01:37:58Z",
+      "side": 1,
+      "message": "Haha, OK, that\u0027s fine with me. FWIW, I thought the binding was suggested by both Rob and Olof, IIRC. So that\u0027s as close to a reviewed binding as it gets, I think...\n\nAnyway, I\u0027d go with something like (a) or (b) then, to be less conspicuous, with my slight preference for (b).",
+      "parentUuid": "9e8546db_cf50657f",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

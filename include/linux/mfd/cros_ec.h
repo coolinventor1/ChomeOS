@@ -25,6 +25,10 @@
 
 #define CROS_EC_DEV_NAME "cros_ec"
 #define CROS_EC_DEV_PD_NAME "cros_pd"
+#define CROS_EC_DEV_FP_NAME "cros_fp"
+
+/* First minor number for FP MCU device nodes */
+#define CROS_EC_DEV_FP_MINOR_OFFSET 8
 
 /*
  * The EC is unresponsive for a time after a reboot command.  Add a

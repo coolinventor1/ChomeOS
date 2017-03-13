@@ -118,6 +118,30 @@
       "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6a5615_a5d8b061",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-13T20:54:46Z",
+      "side": 1,
+      "message": "SGTM. One note though:\n\n\u003e (I mean, nobody ended up taking the patch, after all.)\n\nThat often doesn\u0027t mean much. No response is pretty much the default, especially for high-visibility maintainers. Even moreso for Olof actually, and he\u0027s probably the one who should have picked it up.",
+      "parentUuid": "8f10c58f_8f56ec7f",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

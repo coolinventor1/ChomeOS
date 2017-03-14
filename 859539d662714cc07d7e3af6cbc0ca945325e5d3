@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2a49722_f0e101f3",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-14T03:14:01Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the first 2 cases (EC would just send 3 EC_SYSRQ_X in a row).\n\nBTW triple \"x\" is currently meaningless (system will crash hard after 2). We should probably use another \"key\" for container reboot (would be useful to have on keyboard devices too).",
+      "revId": "859539d662714cc07d7e3af6cbc0ca945325e5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc17b553_c23e7b8f",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-14T03:14:01Z",
+      "side": 1,
+      "message": "Alternatively, you can just use the char value as parameter. (\u0027x\u0027)",
+      "revId": "859539d662714cc07d7e3af6cbc0ca945325e5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

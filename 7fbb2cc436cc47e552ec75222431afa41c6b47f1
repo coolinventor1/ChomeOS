@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f3ea2542_42bf674e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-14T23:52:09Z",
+      "side": 1,
+      "message": "Oh!  I see where I went wrong.  All of the of_setup() calls get called first.  Then all the probes.  I was mixed up and thinking that they\u0027d alternate, so setup 1 / probe 1 / setup 2 / probe 2.  That wouldn\u0027t have worked.\n\nI missed the part of the commit message that explained this.  Doh.  :(\n\nThanks for explaining!",
+      "parentUuid": "05be02f3_6642f99d",
+      "range": {
+        "startLine": 1393,
+        "startChar": 0,
+        "endLine": 1394,
+        "endChar": 51
+      },
+      "revId": "7fbb2cc436cc47e552ec75222431afa41c6b47f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0cc5b2a_05f608ed",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Right, but there are only one IOMMU ops. :) That\u0027s the essential design issue of the IOMMU framework I\u0027m trying to work around with this CL.",
       "parentUuid": "a0cc5b2a_05f608ed",
+      "range": {
+        "startLine": 1404,
+        "startChar": 1,
+        "endLine": 1404,
+        "endChar": 41
+      },
+      "revId": "7fbb2cc436cc47e552ec75222431afa41c6b47f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbab4841_e358ad34",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-14T23:52:09Z",
+      "side": 1,
+      "message": "OK, so when the _first_ iommu gets removed then all of them become non-functional.\n\nThat\u0027s certainly a strong argument to disallow unbind with this code...",
+      "parentUuid": "9e77260b_d17593b7",
       "range": {
         "startLine": 1404,
         "startChar": 1,

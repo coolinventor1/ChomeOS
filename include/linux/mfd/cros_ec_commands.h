@@ -191,6 +191,14 @@
 #define EC_WIRELESS_SWITCH_WWAN       0x04  /* WWAN power */
 #define EC_WIRELESS_SWITCH_WLAN_POWER 0x08  /* WLAN power */
 
+/* Some form factors (e.g. detachables, tablets) may not have a keyboard and
+ * hence user can use the EC on such form factors to generate the sysrq cmds.
+ * These commands are sent to AP via the EC_MKBP_EVENT_SYSRQ event and using
+ * the following command codes */
+#define EC_SYSRQ_X		    2 /* TBD */
+#define EC_SYSRQ_X_X		    4 /* TBD */
+#define EC_SYSRQ_X_X_X		    6 /* TBD */
+
 /*****************************************************************************/
 /*
  * ACPI commands
@@ -2599,6 +2607,9 @@ enum ec_mkbp_event {
 
 	/* The state of the switches have changed. */
 	EC_MKBP_EVENT_SWITCH = 4,
+
+	/* EC sent a sysrq command */
+	EC_MKBP_EVENT_SYSRQ = 5,
 
 	/* Number of MKBP events */
 	EC_MKBP_EVENT_COUNT,

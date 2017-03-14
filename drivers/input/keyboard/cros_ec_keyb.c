@@ -34,6 +34,7 @@
 #include <linux/input/matrix_keypad.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
+#include <linux/sysrq.h>
 
 #include <asm/unaligned.h>
 
@@ -288,6 +289,27 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 		cros_ec_keyb_process(ckdev,
 				     ckdev->ec->event_data.data.key_matrix,
 				     ckdev->ec->event_size);
+		break;
+
+	case EC_MKBP_EVENT_SYSRQ:
+		val = get_unaligned_le32(&ckdev->ec->event_data.data.buttons);
+
+		dev_err(ckdev->dev, "sysrq code: %X\n", val);
+
+		switch (val) {
+		case EC_SYSRQ_X_X_X:
+			handle_sysrq('x');
+			/* fall through */
+		case EC_SYSRQ_X_X:
+			handle_sysrq('x');
+			/* fall through */
+		case EC_SYSRQ_X:
+			handle_sysrq('x');
+			break;
+		default:
+			dev_err(ckdev->dev, "Invalid EC sysrq code: %X\n", val);
+			break;
+		}
 		break;
 
 	case EC_MKBP_EVENT_BUTTON:

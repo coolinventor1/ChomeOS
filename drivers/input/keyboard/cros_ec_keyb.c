@@ -34,6 +34,7 @@
 #include <linux/input/matrix_keypad.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
+#include <linux/sysrq.h>
 
 #include <asm/unaligned.h>
 
@@ -291,6 +292,12 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 		break;
 
 	case EC_MKBP_EVENT_BUTTON:
+
+		val = get_unaligned_le32(&ckdev->ec->event_data.data.buttons);
+		if (val & BIT(EC_MKBP_SYSRQ_X))
+			handle_sysrq('x');
+		/* Fall through */
+
 	case EC_MKBP_EVENT_SWITCH:
 		/*
 		 * If EC is not the wake source, discard key state

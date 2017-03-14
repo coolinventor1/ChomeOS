@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb483721_5faf2481",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-03-14T22:17:29Z",
+      "side": 1,
+      "message": "you\u0027ll need to export this symbol (see how sys_clock_adjtime is exported in 4.4)",
+      "revId": "3a996e30a2fc01192232b781b9d082e3df444213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

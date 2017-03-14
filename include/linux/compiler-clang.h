@@ -23,6 +23,8 @@
 #define CLANG_DIAGNOSTIC_POP	_Pragma("clang diagnostic pop")
 #define CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_OVERFLOW \
 	_Pragma("clang diagnostic ignored \"-Wshift-count-overflow\"")
+#define CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_NEGATIVE \
+	_Pragma("clang diagnostic ignored \"-Wshift-count-negative\"")
 
 #else
 
@@ -33,5 +35,6 @@
 #define CLANG_DIAGNOSTIC_PUSH
 #define CLANG_DIAGNOSTIC_POP
 #define CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_OVERFLOW
+#define CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_NEGATIVE
 
 #endif

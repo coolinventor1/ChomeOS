@@ -532,6 +532,10 @@ struct drm_connector_state {
  * @detect: is this connector active?
  * @fill_modes: fill mode list for this connector
  * @set_property: property for this connector may need an update
+ * @late_register: This optional hook can be used to register additional
+ *    userspace interfaces attached to the connector
+ * @early_unregister: This optional hook should be used to unregister the
+ *    additional userspace interfaces attached to the connector
  * @destroy: make object go away
  * @force: notify the driver that the connector is forced on
  * @atomic_duplicate_state: duplicate the atomic state for this connector
@@ -562,6 +566,8 @@ struct drm_connector_funcs {
 	int (*fill_modes)(struct drm_connector *connector, uint32_t max_width, uint32_t max_height);
 	int (*set_property)(struct drm_connector *connector, struct drm_property *property,
 			     uint64_t val);
+	int (*late_register)(struct drm_connector *connector);
+	void (*early_unregister)(struct drm_connector *connector);
 	void (*destroy)(struct drm_connector *connector);
 	void (*force)(struct drm_connector *connector);
 

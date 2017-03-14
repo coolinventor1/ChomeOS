@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aee8876a_ed394e8a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-14T05:47:13Z",
+      "side": 1,
+      "message": "Actually, is it even feasible to remove an IOMMU? Maybe we should disallow it (suppress_bind_attr) and remove this code?",
+      "range": {
+        "startLine": 1399,
+        "startChar": 0,
+        "endLine": 1411,
+        "endChar": 0
+      },
+      "revId": "7fbb2cc436cc47e552ec75222431afa41c6b47f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

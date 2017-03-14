@@ -83,12 +83,15 @@ static struct rockchip_pmu *dmc_pmu;
 
 #define DOMAIN(pwr, status, req, idle, ack, wakeup)	\
 {						\
+	CLANG_DIAGNOSTIC_PUSH				\
+	CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_NEGATIVE	\
 	.pwr_mask = (pwr >= 0) ? BIT(pwr) : 0,		\
 	.status_mask = (status >= 0) ? BIT(status) : 0,	\
 	.req_mask = (req >= 0) ? BIT(req) : 0,		\
 	.idle_mask = (idle >= 0) ? BIT(idle) : 0,	\
 	.ack_mask = (ack >= 0) ? BIT(ack) : 0,		\
 	.active_wakeup = wakeup,			\
+	CLANG_DIAGNOSTIC_POP				\
 }
 
 #define DOMAIN_RK3288(pwr, status, req, wakeup)		\

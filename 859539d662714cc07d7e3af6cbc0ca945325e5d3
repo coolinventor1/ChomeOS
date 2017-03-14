@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2aacbfc9_b4c934bd",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-03-14T18:46:10Z",
+      "side": 1,
+      "message": "I think the triple x is (atleast supposed to be) meaningful. Double x was supposed to crash the X window system which I believe must have been in use at the time. We don\u0027t use X anymore, so I will change the code in sysrq_handle_cros_xkey().",
+      "parentUuid": "e2a49722_f0e101f3",
+      "revId": "859539d662714cc07d7e3af6cbc0ca945325e5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc17b553_c23e7b8f",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-14T03:14:01Z",
       "side": 1,
       "message": "Alternatively, you can just use the char value as parameter. (\u0027x\u0027)",
+      "revId": "859539d662714cc07d7e3af6cbc0ca945325e5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de3bfc0_aa1dd531",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-03-14T18:46:10Z",
+      "side": 1,
+      "message": "SGTM, I\u0027ll change  this so as to use the value passed by EC as-is for sysreq call.",
+      "parentUuid": "cc17b553_c23e7b8f",
       "revId": "859539d662714cc07d7e3af6cbc0ca945325e5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "f1ceca01_d021db02",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-15T01:53:27Z",
+      "side": 1,
+      "message": "Hah, I didn\u0027t know you can comment on random files on gerrit. ;)",
+      "parentUuid": "074b0d4f_3e947cac",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 23
+      },
+      "revId": "506479191107ba22bb9b202b0978a16ed3e11975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20227244_d32b7dda",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 1

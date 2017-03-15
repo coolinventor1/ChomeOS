@@ -139,6 +139,30 @@
       "revId": "506479191107ba22bb9b202b0978a16ed3e11975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e75b340_e089460e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-15T01:43:14Z",
+      "side": 1,
+      "message": "This looks the same as what is done upstream in mtk_drm_drv:\n\nhttps://github.com/torvalds/linux/blob/master/drivers/gpu/drm/mediatek/mtk_drm_drv.c#L157\n\nSo, depending on the timing of the iommu subsystem solution, it might make sense to just upstream this now as-is.",
+      "parentUuid": "8efbcfd1_a8a058b4",
+      "range": {
+        "startLine": 615,
+        "startChar": 25,
+        "endLine": 615,
+        "endChar": 59
+      },
+      "revId": "506479191107ba22bb9b202b0978a16ed3e11975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

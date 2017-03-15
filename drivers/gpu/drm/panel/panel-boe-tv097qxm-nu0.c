@@ -109,25 +109,8 @@ static void boe_panel_get_data(struct boe *ctx)
 }
 #endif
 
-static void boe_dcs_write(struct boe *ctx, const void *data, size_t len)
-{
-	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-	ssize_t ret;
-
-	if (ctx->error < 0)
-		return;
-
-	ret = mipi_dsi_dcs_write_buffer(dsi, data, len);
-	if (ret < 0) {
-		dev_err(ctx->dev, "error writing dcs seq\n");
-		ctx->error = ret;
-	}
-}
-
 static void boe_panel_init(struct boe *ctx)
 {
-//	boe_dcs_write_seq_static(ctx, 0x11);
-//	boe_dcs_write_seq_static(ctx, 0x29);
 	mdelay(20);
 }
 
@@ -176,10 +159,6 @@ static int boe_unprepare(struct drm_panel *panel)
 
 	if (!ctx->prepared)
 		return 0;
-
-	boe_dcs_write_seq_static(ctx, MIPI_DCS_SET_DISPLAY_OFF);
-	boe_dcs_write_seq_static(ctx, MIPI_DCS_ENTER_SLEEP_MODE);
-	msleep(120);
 
 	boe_clear_error(ctx);
 

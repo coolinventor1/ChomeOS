@@ -121,6 +121,7 @@ static int dw9714_init_controls(struct dw9714_device *dev_vcm)
 static void dw9714_subdev_cleanup(struct dw9714_device *dw9714_dev)
 {
 	v4l2_ctrl_handler_free(&dw9714_dev->ctrls_vcm);
+	v4l2_async_unregister_subdev(&dw9714_dev->sd);
 	v4l2_device_unregister_subdev(&dw9714_dev->sd);
 	media_entity_cleanup(&dw9714_dev->sd.entity);
 }
@@ -373,6 +374,10 @@ static int dw9714_probe(struct i2c_client *client,
 #else
 	dw9714_dev->sd.entity.function = MEDIA_ENT_F_LENS;
 #endif
+
+	rval = v4l2_async_register_subdev(&dw9714_dev->sd);
+	if (rval < 0)
+		goto err_cleanup;
 
 	pm_runtime_enable(&client->dev);
 

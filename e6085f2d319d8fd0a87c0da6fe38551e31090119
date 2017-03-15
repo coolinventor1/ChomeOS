@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a23d5b_7cfeaa5a",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "nit: can you explicitly set it to false in probe()? kzalloc() will take care of it, but it\u0027s more consistent.",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec11070_f02aab7d",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 109,
+        "startChar": 69,
+        "endLine": 109,
+        "endChar": 72
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9513dde1_25b6c398",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "nit: maybe call this function fpc1020_spi_writeread() and its parent fpc1020_writeread().",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdee5a4_0bcf0f6a",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 143,
+        "startChar": 69,
+        "endLine": 143,
+        "endChar": 72
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d73582_f0a50c27",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 154,
+        "startChar": 64,
+        "endLine": 154,
+        "endChar": 67
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4312565c_fdf6e498",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the else",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a84e84_37bf10a8",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "nit: can you #define the magic value?",
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ce8c62_024fdfee",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "Most of the init code is the same as the other probe(), can you refactor?",
+      "range": {
+        "startLine": 771,
+        "startChar": 11,
+        "endLine": 771,
+        "endChar": 33
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48190691_dfaa338c",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "fpc-\u003espi is dereferenced in many error cases, you shouldn\u0027t just zero it",
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec50b5d_0b81fa3c",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "| GFP_DMA ?",
+      "range": {
+        "startLine": 813,
+        "startChar": 31,
+        "endLine": 813,
+        "endChar": 41
+      },
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8c73cb_57056211",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "Need to unregister the notifier.",
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d979417_a72c0cfc",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2017-03-15T14:27:27Z",
+      "side": 1,
+      "message": "Need to clean up with spi_unregister_driver()?",
+      "revId": "e6085f2d319d8fd0a87c0da6fe38551e31090119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

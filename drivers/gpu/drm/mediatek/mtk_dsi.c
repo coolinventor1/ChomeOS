@@ -385,13 +385,13 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	ret = clk_prepare_enable(dsi->engine1_clk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable engine1 clock: %d\n", ret);
-		goto err_disable_engine_clk;
+		goto err_disable_digital_clk;
 	}
 
 	ret = clk_prepare_enable(dsi->digital1_clk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable digital clock: %d\n", ret);
-		goto err_disable_engine_clk;
+		goto err_disable_engine1_clk;
 	}
 
 	mtk_dsi_enable(dsi);
@@ -400,6 +400,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	return 0;
 
+err_disable_engine1_clk:
+	clk_disable_unprepare(dsi->engine1_clk);
+err_disable_digital_clk:
+	clk_disable_unprepare(dsi->digital_clk);
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
 err_phy_power_off:
@@ -719,7 +723,8 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 
 	clk_disable_unprepare(dsi->engine_clk);
 	clk_disable_unprepare(dsi->digital_clk);
-
+	clk_disable_unprepare(dsi->engine1_clk);
+	clk_disable_unprepare(dsi->digital1_clk);
 	phy_power_off(dsi->phy);
 }
 
@@ -859,7 +864,7 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 
 static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
-	if (!dsi->enabled)
+	if (1)//!dsi->enabled)
 		return;
 
 	if (dsi->panel) {
@@ -1082,6 +1087,7 @@ static void mtk_dsi_ddp_prepare(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
+	return;
 	mtk_dsi_poweron(dsi);
 }
 
@@ -1089,6 +1095,7 @@ static void mtk_dsi_ddp_unprepare(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
+	return;
 	mtk_dsi_poweroff(dsi);
 }
 

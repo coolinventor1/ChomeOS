@@ -16,6 +16,24 @@
       "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edf1ecfb_8b7a3696",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-15T02:58:39Z",
+      "side": 1,
+      "message": "So you\u0027re saying always wake it up?  We can\u0027t tell if it was boosted before -- only the kthread has that knowledge at this point.  Power looked reasonable though -- was getting \u003e 9 hours",
+      "parentUuid": "de485787_792cb241",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

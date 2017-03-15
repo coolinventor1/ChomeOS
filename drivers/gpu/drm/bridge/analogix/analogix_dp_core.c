@@ -1006,6 +1006,12 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 	return ret;
 }
 
+struct drm_connector *analogix_dp_get_connector(struct analogix_dp_device *dp)
+{
+	return &dp->connector;
+}
+EXPORT_SYMBOL(analogix_dp_get_connector);
+
 bool analogix_dp_is_psr_available(struct analogix_dp_device *dp)
 {
 	return dp->psr_enable;

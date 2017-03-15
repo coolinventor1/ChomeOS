@@ -163,6 +163,30 @@
       "revId": "506479191107ba22bb9b202b0978a16ed3e11975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ced8a3d_4b14c4f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-15T01:52:25Z",
+      "side": 1,
+      "message": "Right, but with current upstream RK IOMMU driver, this case can\u0027t happen, as bus_set_iommu() is called at subsys_initcall, OF IOMMU is not used at all and devices can be attached to IOMMU domains only explicitly by master drivers. We still don\u0027t have any probe order guaranties, but typically in upstream kernel RK IOMMU would probe really early, as it doesn\u0027t have any dependencies there (we added dependencies on power domains as a part of the runtime PM handling hack).",
+      "parentUuid": "7e75b340_e089460e",
+      "range": {
+        "startLine": 615,
+        "startChar": 25,
+        "endLine": 615,
+        "endChar": 59
+      },
+      "revId": "506479191107ba22bb9b202b0978a16ed3e11975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

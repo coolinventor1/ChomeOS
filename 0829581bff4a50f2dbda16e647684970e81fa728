@@ -357,6 +357,52 @@
     },
     {
       "key": {
+        "uuid": "576872cb_6e9fe278",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: s/8/0x08",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f82aa6_bc2dd5c4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "qq: Does 5 indicate Core spec 5?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8930c623_b8fb8d31",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -534,6 +580,575 @@
     },
     {
       "key": {
+        "uuid": "3c105561_ab40fa4e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "This one can be ignored. I notice that some kernel comments have 2 space between two sentences.",
+      "parentUuid": "fec85092_ab2b0427",
+      "range": {
+        "startLine": 516,
+        "startChar": 59,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3990b4fe_332d1a75",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "If |evt| will not be modified in hci_le_splitter_filter_disconn(), \"const\" should be added here.",
+      "range": {
+        "startLine": 547,
+        "startChar": 43,
+        "endLine": 547,
+        "endChar": 78
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0794a8_70486ae7",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: perhaps add one extra line right below BUG_ON.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a032bce8_0267c62f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "c-\u003etx_in_flight is set to 0 before this, so this line does nothing. We should move it to the line right below the BUG_ON(...) statement.\n\nI found that expect for reset_tracked_le_conns(), |hci_le_splitter_cur_tx_in_flight| is not assigned with any value through out the splitter.",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 558,
+        "endChar": 53
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413f8e74_da964077",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "In the case where the incoming opcode is 0x0000 when |le_waiting_on_opcode| is also 0, the complete event won\u0027t be recognized as ours. Does the following state make any difference?\n\nAccording to 4.2 spec Vol2, Part E p.861:\nCommand_Opcode, 0x0000 is a NOP (No OPeration), and can be used\nto change the number of outstanding HCI command packets that the Host can\nsend before waiting.\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nI had an offline chat with Dmitry, and he confirmed that there is currently no BT chip sending the number which is \u003e 1 for the packets that the Host can send before waiting.\n\nReason: There is no guarantee on the order of a command sequence in terms of command complete events. So there shouldn\u0027t be more than one command in process. This also makes sense for us to use a single variable to memorize the expected opcode.",
+      "range": {
+        "startLine": 565,
+        "startChar": 5,
+        "endLine": 565,
+        "endChar": 26
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7c30d0_a6a38283",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "HCI_OP_NOP should be used instead.",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237bfa06_656c61d3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "ditto: |evt| should be a const pointer",
+      "range": {
+        "startLine": 584,
+        "startChar": 48,
+        "endLine": 584,
+        "endChar": 79
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10309dbc_4522833f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "Is there any reason not combine this condition with the following if-else sequence?",
+      "range": {
+        "startLine": 590,
+        "startChar": 1,
+        "endLine": 590,
+        "endChar": 42
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457c5469_b2990931",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: s/lebufs/le_buf_size",
+      "range": {
+        "startLine": 592,
+        "startChar": 37,
+        "endLine": 592,
+        "endChar": 43
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10e12ac_94436141",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "qq: Do we need to memorize the le_mtu?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef45ebd_50fb424b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: For multi-line comments, it preferable to use the following style.\n\n/* The preferred comment style for files in net/ and drivers/net\n * looks like this.\n *\n * It is nearly the same as the generally preferred comment style,\n * but there is no initial almost-blank line.\n */",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 5
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ead4ae_e2972c22",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: Add a comment above to describe the reason of waiting here.",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7671e7c_7531e859",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: Add a comment about why the clean-up/refreshing for the existing connection happens later but not in here.\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nOffline discussion:\nOnce the controller receives a reset command, there is no guarantee on the when the reset finishes until we receive a command-complete event for querying the features.",
+      "range": {
+        "startLine": 604,
+        "startChar": 2,
+        "endLine": 604,
+        "endChar": 15
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6025c21_906c5889",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "qq: Is it true that the following cleanup will do done no matter what the value of repl-\u003estatus is?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61756d9_7d740f9d",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: include opcode in the debug message",
+      "range": {
+        "startLine": 609,
+        "startChar": 11,
+        "endLine": 609,
+        "endChar": 38
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea76076_ac6532c3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: \"Downgrade BT HCI version from %d to %d\\n\"",
+      "range": {
+        "startLine": 622,
+        "startChar": 12,
+        "endLine": 622,
+        "endChar": 41
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3e3a27_78bafa69",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "We should add a check on repl-\u003estatus to ensure whether the flags of supported commands are valid.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8de4b0_b41a6730",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: move the if check below  \"repl-\u003ecommands[24] \u0026\u003d ~0x60;\" so that we can reduce one \u0026 op.",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 633,
+        "endChar": 32
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb706d69_5ee14028",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: Add a comment about bit 5 (read LE host) and bit 6 in byte 26.",
+      "range": {
+        "startLine": 633,
+        "startChar": 6,
+        "endLine": 633,
+        "endChar": 31
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc5ecf7_afaec42c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "ditto: |evt| should be a const pointer",
+      "range": {
+        "startLine": 689,
+        "startChar": 46,
+        "endLine": 689,
+        "endChar": 75
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7906bb4f_bcf55742",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: A /**/ style of comment right above the function is preferable.",
+      "range": {
+        "startLine": 780,
+        "startChar": 56,
+        "endLine": 780,
+        "endChar": 79
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d688a34_6a0d416f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "qq: Except for LE Meta Event, how do you determine the event to be included?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2354cc0_438300fb",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "Instead of assigning |evt_data| to these pointers before knowing the type of an event, I think it is better to keep the assignment in each case. it also helps to keep the length of lines \u003c 80 chars.",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 790,
+        "endChar": 94
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bcb295_7ddeb97b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "note: cmd_complete-\u003encmd is either 0 or 1",
+      "range": {
+        "startLine": 802,
+        "startChar": 6,
+        "endLine": 802,
+        "endChar": 24
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223751fc_0517b121",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "nit: brackets can be removed",
+      "range": {
+        "startLine": 802,
+        "startChar": 26,
+        "endLine": 802,
+        "endChar": 27
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff970d44_7d1077a6",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "As hci_le_splitter_rx(), the return value is not intuitive, so adding a function description helps.",
+      "range": {
+        "startLine": 830,
+        "startChar": 1,
+        "endLine": 830,
+        "endChar": 16
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bd78cc7_e492daeb",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -545,6 +1160,29 @@
       "writtenOn": "2017-03-11T02:57:30Z",
       "side": 1,
       "message": "We can do an early return on the |hdev| \u003d\u003d |cur_dev| or add a goto block to reduce the nested block.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921dd354_54eed69f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-03-16T02:07:37Z",
+      "side": 1,
+      "message": "This check is duplicate in case HCI_EVENT_PKT and HCI_ACLDATA_PKT, so we can check it before apply |hci_state_lock| and do an early return if the packet |skb| is invalid.",
+      "range": {
+        "startLine": 844,
+        "startChar": 3,
+        "endLine": 844,
+        "endChar": 88
+      },
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

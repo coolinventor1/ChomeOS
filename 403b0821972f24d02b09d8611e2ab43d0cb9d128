@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953e1784_562f655c",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-03-16T05:37:49Z",
+      "side": 1,
+      "message": "shouldn\u0027t these two be in bind/unbind?",
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

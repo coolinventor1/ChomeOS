@@ -227,8 +227,7 @@
 
 		pwms = <&pwm0 0 3337 0>;
 
-		/* EC turns on w/ ap_core_en; always on for AP */
-		regulator-always-on;
+		/* EC turns on w/ ap_core_en */
 		regulator-boot-on;
 
 		regulator-min-microvolt = <786384>;

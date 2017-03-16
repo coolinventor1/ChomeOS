@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73df381b_d234c204",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T17:17:33Z",
+      "side": 0,
+      "message": "Why did you move this? There is no point in holding a minor occupied for dead device. The cdev is zombie, you can create a new one with this minor.",
+      "revId": "72d45559616e1a161c6d74d0f86b7834ff5fb226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

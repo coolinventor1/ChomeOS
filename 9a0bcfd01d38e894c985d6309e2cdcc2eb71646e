@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc73886_c5bc3493",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T17:17:33Z",
+      "side": 1,
+      "message": "Why do we switch this around?",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cda5fa0_44e1fc89",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T17:17:33Z",
+      "side": 1,
+      "message": "You do not want to use devm here. The opened file descriptor on character device may live past remove(), and when not very well behaved userspace tries to write into it this will result in use after free.\n\nThere was a reason the driver did not use devm as not everything can be devm-ized and mixing manual and automatic resource management is not the best idea.",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b247d6c4_b77a10b3",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T17:17:33Z",
+      "side": 1,
+      "message": "I guess you need to add a new alias as well.",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

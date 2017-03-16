@@ -16,6 +16,24 @@
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13587d88_00ce0424",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-16T06:00:49Z",
+      "side": 1,
+      "message": "No, because the connector isn\u0027t initialized in bind. Thus the connector-\u003edebugfs_entry value is NULL at that point. Since the file has to be added in late_register, I remove the file in early_unregister.",
+      "parentUuid": "953e1784_562f655c",
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

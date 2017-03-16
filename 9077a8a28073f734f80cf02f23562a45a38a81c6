@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1174ac3b_21fff478",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T21:24:47Z",
+      "side": 1,
+      "message": "That won\u0027t make the order alphabetical, but it was screwed up before. Anyway, I agree ;)",
+      "parentUuid": "fa25408d_5196a9de",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a449b8a0_cd490f49",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-03-16T20:39:43Z",
       "side": 1,
       "message": "I think we can just pass all keys, handle_sysrq will ignore whatever is not enabled.",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e83b771_95e9a844",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-16T21:24:47Z",
+      "side": 1,
+      "message": "Yep. We may dynamically enable/disable them even.",
+      "parentUuid": "a449b8a0_cd490f49",
       "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

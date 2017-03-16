@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac51fcc_54abb910",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-16T20:03:26Z",
+      "side": 1,
+      "message": "Just for my own reference, conflict due to our local patch:\n\n 28301d8cf1a5 CHROMIUM: wakeup: Clear wakeup_type in userspace\n\nIt never hurts to put this type of information in the commit message.",
+      "revId": "16f73329a6cf49c9273a34531167551a43b9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398cdffa_862ffdc9",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-16T20:03:26Z",
+      "side": 1,
+      "message": "These aborts are really hard to debug since there\u0027s no message here.  Not suggesting you should change anything here (since this is a clean upstream pick), but just noting...",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 1
+      },
+      "revId": "16f73329a6cf49c9273a34531167551a43b9d283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6916935e_77a586df",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-16T02:47:46Z",
+      "side": 1,
+      "message": "You can put was_boosted in the rk3399_dmcfreq struct. Then everything would have access to it. As long as you make the changes before checking that value and cache the value at the start of the kthread, you should be able to get away with that race free.",
+      "parentUuid": "edf1ecfb_8b7a3696",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

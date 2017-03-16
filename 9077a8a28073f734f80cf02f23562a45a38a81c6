@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa25408d_5196a9de",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-16T20:39:43Z",
+      "side": 1,
+      "message": "nit: alphabetical(-ish) order, I think this should be just before /input",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a449b8a0_cd490f49",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-16T20:39:43Z",
+      "side": 1,
+      "message": "I think we can just pass all keys, handle_sysrq will ignore whatever is not enabled.",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9965a5_c3de461f",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2604,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-16T20:39:43Z",
+      "side": 1,
+      "message": "\u003d 6 (see EC code)",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

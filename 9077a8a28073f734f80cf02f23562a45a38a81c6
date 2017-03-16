@@ -137,6 +137,23 @@
     },
     {
       "key": {
+        "uuid": "86bb3464_b349f051",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-16T21:38:23Z",
+      "side": 1,
+      "message": "Actually, the proper way to do this would be to wait for EC change to land, and resync this file with the latest version in ec repo, as a separate commit. Then stack this patch on top of it.",
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a9965a5_c3de461f",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 3

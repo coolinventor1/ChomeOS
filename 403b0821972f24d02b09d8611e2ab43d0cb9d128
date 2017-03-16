@@ -34,6 +34,24 @@
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7658c636_8ac013fd",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-03-16T06:24:29Z",
+      "side": 1,
+      "message": "Hmm that sounds fragile since you rely on ordering of driver initialization, and encoder-\u003econnector mapping. It might be simpler to just expose it in rockchip\u0027s global debugfs file.",
+      "parentUuid": "13587d88_00ce0424",
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

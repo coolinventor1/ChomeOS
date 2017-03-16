@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "84f87134_35a2aa42",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-16T21:37:17Z",
+      "side": 1,
+      "message": "Oh yeah, it should be sysrq (a new field in event_data: I just realized now that it\u0027s an union, so it won\u0027t take more space ,-))",
+      "parentUuid": "7c0646e0_2d03dab6",
+      "range": {
+        "startLine": 295,
+        "startChar": 55,
+        "endLine": 295,
+        "endChar": 62
+      },
+      "revId": "9077a8a28073f734f80cf02f23562a45a38a81c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a449b8a0_cd490f49",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 3

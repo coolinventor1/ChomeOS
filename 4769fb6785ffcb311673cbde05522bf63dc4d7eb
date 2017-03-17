@@ -52,6 +52,24 @@
       "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0b7398e_b1cccd84",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-17T00:10:54Z",
+      "side": 1,
+      "message": "Not sure how it would be race free?  That\u0027s similar to what we had before and we moved away from it to get rid of race conditions.\n\nPower numbers look pretty reasonable as is - we\u0027re spending 2/3 of our time at 400Mhz and about 20% at 928 vs R57-tip at 38% at 400Mhz and 35% at 928Mhz\n\nGiven how long it\u0027s been and how about we land as is and iterate?  We were going to do that anyway",
+      "parentUuid": "6916935e_77a586df",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

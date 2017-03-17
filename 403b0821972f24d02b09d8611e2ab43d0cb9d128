@@ -70,6 +70,24 @@
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "887a20f4_ffc8380f",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-17T00:02:24Z",
+      "side": 1,
+      "message": "Also, there isn\u0027t a rockchip specific drm directory in debugfs. Are you suggesting we add that?",
+      "parentUuid": "4384eb07_167ff10f",
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

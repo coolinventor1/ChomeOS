@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf6446bd_ebf0baea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-17T16:58:05Z",
+      "side": 1,
+      "message": "You should update this on your patches, if you get a chance.\n\nb:35586882",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "a8fb946a6b15dbe1a7af48bad6f4d62cb2cc550c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

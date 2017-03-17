@@ -1147,6 +1147,13 @@ static struct ctl_table vm_table[] = {
 		.proc_handler	= proc_dointvec,
 	},
 	{
+		.procname	= "oom_use_score_adj_only",
+		.data		= &sysctl_oom_use_score_adj_only,
+		.maxlen		= sizeof(sysctl_oom_use_score_adj_only),
+		.mode		= 0644,
+		.proc_handler	= proc_dointvec,
+	},
+	{
 		.procname	= "overcommit_ratio",
 		.data		= &sysctl_overcommit_ratio,
 		.maxlen		= sizeof(sysctl_overcommit_ratio),

@@ -42,6 +42,7 @@
 int sysctl_panic_on_oom;
 int sysctl_oom_kill_allocating_task;
 int sysctl_oom_dump_tasks = 1;
+int sysctl_oom_use_score_adj_only;
 static DEFINE_SPINLOCK(zone_scan_lock);
 
 #ifdef CONFIG_NUMA
@@ -166,11 +167,17 @@ unsigned long oom_badness(struct task_struct *p, struct mem_cgroup *memcg,
 	}
 
 	/*
-	 * The baseline for the badness score is the proportion of RAM that each
-	 * task's rss, pagetable and swap space use.
+	 * The baseline for the badness score is the proportion of RAM that
+	 * each task's rss, pagetable and swap space use.
+	 * If sysctl_oom_use_score_adj_only is set, assume that user level has
+	 * assigned the scores based on its priorities.
 	 */
-	points = get_mm_rss(p->mm) + atomic_long_read(&p->mm->nr_ptes) +
-		 get_mm_counter(p->mm, MM_SWAPENTS);
+	if (sysctl_oom_use_score_adj_only) {
+		points = 0;
+	} else {
+		points = get_mm_rss(p->mm) + atomic_long_read(&p->mm->nr_ptes) +
+			 get_mm_counter(p->mm, MM_SWAPENTS);
+	}
 	task_unlock(p);
 
 	/*

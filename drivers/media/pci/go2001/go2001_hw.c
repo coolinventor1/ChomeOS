@@ -803,6 +803,31 @@ static int go2001_set_def_encoder_ctrls(struct go2001_ctx *ctx)
 	return go2001_s_ctrl(ctx, GO2001_HW_CTRL_TYPE_CODING, &hw_ctrl);
 }
 
+static int go2001_set_def_encoder_rate_ctrl(struct go2001_ctx *ctx)
+{
+	union go2001_hw_ctrl hw_ctrl;
+	struct go2001_enc_rate_ctrl *ctrl = &hw_ctrl.rate_ctrl;
+
+	memset(&hw_ctrl, 0, sizeof(hw_ctrl));
+
+	/* TODO(pbos): Consider propagating QP thresholds. */
+	ctrl->qp_min = 2;
+	ctrl->qp_max = 103;
+	/* Disable periodic refreshing. */
+	ctrl->intra_picture_rate = 0;
+	ctrl->golden_picture_rate = 0;
+	ctrl->altref_picture_rate = 0;
+	/* This matches the default settings. */
+	ctrl->picture_rc = 1;
+	ctrl->picture_skip = 0;
+	ctrl->qp_hdr = -1;
+	ctrl->bitrate_window = 150;
+	ctrl->adaptive_golden_update = 1;
+	ctrl->adaptive_golden_boost = 15;
+
+	return go2001_s_ctrl(ctx, GO2001_HW_CTRL_TYPE_RATE, &hw_ctrl);
+}
+
 static int go2001_init_encoder(struct go2001_ctx *ctx)
 {
 	struct go2001_dev *gdev = ctx->gdev;
@@ -845,7 +870,10 @@ static int go2001_init_encoder(struct go2001_ctx *ctx)
 		return ret ? ret : -EIO;
 	}
 
-	return go2001_set_def_encoder_ctrls(ctx);
+	ret = go2001_set_def_encoder_ctrls(ctx);
+	if (ret)
+		return ret;
+	return go2001_set_def_encoder_rate_ctrl(ctx);
 }
 
 void go2001_release_codec(struct go2001_ctx *ctx)

@@ -93,6 +93,23 @@
       "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "771a1103_6b19969d",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-03-17T23:33:20Z",
+      "side": 1,
+      "message": "no need to mention a bug # here, but do put it in the commit msg. Here just say that when we disable we need to reset those fields otherwise they persist. By the way has_hdmi_sink is upstream so you need to discuss upstream if you see it persist.",
+      "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

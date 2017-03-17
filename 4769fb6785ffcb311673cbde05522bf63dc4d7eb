@@ -70,6 +70,23 @@
       "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffecc93_f90daf42",
+        "filename": "include/soc/rockchip/rk3399_dmc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-17T02:47:34Z",
+      "side": 1,
+      "message": "nit: remove commented out variables.",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

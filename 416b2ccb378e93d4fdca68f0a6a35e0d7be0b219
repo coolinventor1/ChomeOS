@@ -46,6 +46,30 @@
       "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cebc1f1_905027e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-03-17T23:16:05Z",
+      "side": 1,
+      "message": "This new syntax doesn\u0027t work for partners yet, it directs to a private server.\n\nI don\u0027t have access to \nhttps://partnerissuetracker.corp.google.com/issues/35578414\nPretty sure Matt meant: \n  BUG\u003dhttps://partnerissuetracker.corp.google.com/issues/35579414\n  BUG\u003dhttps://partnerissuetracker.corp.google.com/issues/35568357",
+      "parentUuid": "894ef3fc_477f388a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

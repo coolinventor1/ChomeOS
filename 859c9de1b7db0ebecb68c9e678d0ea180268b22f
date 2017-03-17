@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31cf0787_58a2b912",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-17T16:34:45Z",
+      "side": 1,
+      "message": "Missing BUG\u003d and TEST\u003d",
+      "revId": "859c9de1b7db0ebecb68c9e678d0ea180268b22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

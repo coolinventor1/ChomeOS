@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b927f66a_6386d7e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-17T23:31:17Z",
+      "side": 1,
+      "message": "Replace with \"In I50453017e8961cf9a7fa9f1c83dc122c4eb242f6 and other cherry-picks...\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "894ef3fc_477f388a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

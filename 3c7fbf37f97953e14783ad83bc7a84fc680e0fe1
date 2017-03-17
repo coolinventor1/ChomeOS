@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac209eb_6a0ed51c",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-17T20:40:47Z",
+      "side": 1,
+      "message": "Nit: \"%#x\" so that base is obvious in message.",
+      "revId": "3c7fbf37f97953e14783ad83bc7a84fc680e0fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

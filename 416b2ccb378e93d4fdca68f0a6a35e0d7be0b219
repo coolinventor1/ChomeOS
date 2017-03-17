@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "894ef3fc_477f388a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-03-17T23:08:58Z",
+      "side": 1,
+      "message": "BUG\u003db:35578414\n\nNew buganizer system issues are in the BUG\u003db:\u003cbugnumber\u003e format.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

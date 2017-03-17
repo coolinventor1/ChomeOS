@@ -22,6 +22,30 @@
       "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20196d95_d08fc917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-03-17T23:12:31Z",
+      "side": 1,
+      "message": "Also the bug number is wrong.\n\nBUG\u003db:35579414",
+      "parentUuid": "894ef3fc_477f388a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "416b2ccb378e93d4fdca68f0a6a35e0d7be0b219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

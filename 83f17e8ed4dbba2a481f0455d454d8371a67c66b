@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "135e7c43_8cc433db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-17T04:09:33Z",
+      "side": 1,
+      "message": "To work around this",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "83f17e8ed4dbba2a481f0455d454d8371a67c66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c82b15b_73dd401a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-17T04:09:33Z",
+      "side": 1,
+      "message": "I think I get what you are doing here - re-arming the flag, just in case the device gets reprobed later.\n\nBut, it seems a bit suprising, so perhaps add a comment.",
+      "range": {
+        "startLine": 1403,
+        "startChar": 0,
+        "endLine": 1403,
+        "endChar": 38
+      },
+      "revId": "83f17e8ed4dbba2a481f0455d454d8371a67c66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

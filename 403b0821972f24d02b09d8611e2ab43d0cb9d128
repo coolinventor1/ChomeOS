@@ -88,6 +88,24 @@
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7a32abc_cf9c3422",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-17T02:32:18Z",
+      "side": 1,
+      "message": "Just read through how everything happens. The rockchip_dp_bind function in this file calls the bind function for the connector directly (analogix_dp_bind). This creates the connector, but it doesn\u0027t add the debugfs directory, yet. That\u0027s added in drm_connector_register. Since a previous patch in this series makes multiple calls to register safe, we could call drm_connector_register at the end of rockchip_dp_bind to prevent a call to drm_encoder_register being added somewhere and breaking the ordering. The ordering would be entirely contained within this file, then.",
+      "parentUuid": "887a20f4_ffc8380f",
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

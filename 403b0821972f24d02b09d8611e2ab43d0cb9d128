@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac106f62_42a47ce1",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-18T00:04:31Z",
+      "side": 1,
+      "message": "Okay, I can move it to the rockchip_dp_drm_encoder_mode_set function.",
+      "parentUuid": "4e68f82b_da2f5a16",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953e1784_562f655c",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
         "patchSetId": 2

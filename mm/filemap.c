@@ -584,7 +584,8 @@ int wait_on_page_bit_killable_timeout(struct page *page,
 	if (!test_bit(bit_nr, &page->flags))
 		return 0;
 	return __wait_on_bit(page_waitqueue(page), &wait,
-			     bit_wait_io_timeout, TASK_KILLABLE);
+			     (int (*)(void *)) bit_wait_io_timeout,
+			     TASK_KILLABLE);
 }
 EXPORT_SYMBOL_GPL(wait_on_page_bit_killable_timeout);
 

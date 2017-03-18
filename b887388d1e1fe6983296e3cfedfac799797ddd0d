@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e0617d_dc1ab244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-18T18:33:32Z",
+      "side": 1,
+      "message": "nit: needs CHROMIUM: and Signed-off-by line",
+      "revId": "b887388d1e1fe6983296e3cfedfac799797ddd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -73,6 +73,23 @@
     },
     {
       "key": {
+        "uuid": "dd1d0b0f_6be5f394",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-18T06:38:49Z",
+      "side": 1,
+      "message": "Will ret be less than 0 if the cpu is offline? Technically, we should only set cpufreq_cur for each online cpu. The rest should be set to 0.",
+      "revId": "4769fb6785ffcb311673cbde05522bf63dc4d7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ffecc93_f90daf42",
         "filename": "include/soc/rockchip/rk3399_dmc.h",
         "patchSetId": 5

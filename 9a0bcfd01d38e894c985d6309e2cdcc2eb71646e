@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80011f45_4a6ea6d3",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-03-20T15:30:03Z",
+      "side": 1,
+      "message": "IMO this was simplifying the error paths / remove.\nPut it back.",
+      "parentUuid": "6dc73886_c5bc3493",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cda5fa0_44e1fc89",
         "filename": "drivers/misc/fpc1020.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "90a8241a_a17287ca",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-03-20T15:30:03Z",
+      "side": 1,
+      "message": "Ok, I have reverted all the devm_ I put.\nTo be honest, given a simple sequence like \"rmmod fpc1020 ; modprobe fpc1020\" didn\u0027t work for me (at least a missing free_irq ?) I didn\u0027t assume the best of the current code.",
+      "parentUuid": "4cda5fa0_44e1fc89",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b247d6c4_b77a10b3",
         "filename": "drivers/misc/fpc1020.c",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2017-03-16T17:17:33Z",
       "side": 1,
       "message": "I guess you need to add a new alias as well.",
+      "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57bb11c1_c44c3210",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-03-20T15:30:03Z",
+      "side": 1,
+      "message": "what for ?\nthe platform driver is used as an MFD sub-device (see next CL).",
+      "parentUuid": "b247d6c4_b77a10b3",
       "revId": "9a0bcfd01d38e894c985d6309e2cdcc2eb71646e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

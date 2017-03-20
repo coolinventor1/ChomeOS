@@ -16,6 +16,24 @@
       "revId": "72d45559616e1a161c6d74d0f86b7834ff5fb226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b69064ce_d4703565",
+        "filename": "drivers/misc/fpc1020.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-03-20T15:30:03Z",
+      "side": 0,
+      "message": "To simplify the removal and minimize the duplicated code.\nI\u0027m not sure I understand in which case we are going to keep this minor for too long, but I have reverted this too.",
+      "parentUuid": "73df381b_d234c204",
+      "revId": "72d45559616e1a161c6d74d0f86b7834ff5fb226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

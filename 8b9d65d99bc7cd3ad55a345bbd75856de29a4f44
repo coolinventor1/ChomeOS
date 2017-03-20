@@ -16,6 +16,24 @@
       "revId": "8b9d65d99bc7cd3ad55a345bbd75856de29a4f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354fedfa_a2fd8d0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-03-20T19:33:54Z",
+      "side": 1,
+      "message": "This commit is picked from the patch series for suspend/resume issue in 3.10 ( http://crbug.com/351000 ).\nActually it does not mean IRQs stop firing \u0027forever\u0027 after suspend/resume, just missing the one jack detect on resume. I suppose it\u0027s due to the interaction between driver and Intel audio firmware so I didn\u0027t spend time to figure out exactly why.\nDo you think this patch is not proper for 4.4?",
+      "parentUuid": "a6f12d2c_7c7020dd",
+      "revId": "8b9d65d99bc7cd3ad55a345bbd75856de29a4f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2fc51909_0ce65355",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-20T21:26:38Z",
+      "side": 1,
+      "message": "I\u0027ll add a /sys/kernel/debug/rockchip-drm directory and put the file in there.",
+      "parentUuid": "eeb0fed4_92420ac5",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953e1784_562f655c",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
         "patchSetId": 2

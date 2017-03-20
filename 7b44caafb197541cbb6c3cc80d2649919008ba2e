@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65f86c73_630fbebe",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-03-20T21:34:10Z",
+      "side": 1,
+      "message": "doesn\u0027t look like this lock is used?",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 894,
+        "endChar": 36
+      },
+      "revId": "7b44caafb197541cbb6c3cc80d2649919008ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

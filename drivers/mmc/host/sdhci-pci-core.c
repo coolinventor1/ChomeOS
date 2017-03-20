@@ -263,11 +263,13 @@ static const struct sdhci_pci_fixes sdhci_intel_pch_sdio = {
 
 enum {
 	INTEL_DSM_FNS           =  0,
+	INTEL_DSM_DRV_STRENGTH  =  9,
 	INTEL_DSM_D3_RETUNE     = 10,
 };
 
 struct intel_host {
 	u32     dsm_fns;
+	int     drv_strength;
 	bool    d3_retune;
 };
 
@@ -327,6 +329,9 @@ static void intel_dsm_init(struct intel_host *intel_host, struct device *dev,
 
 	pr_debug("%s: DSM function mask %#x\n",
 		mmc_hostname(mmc), intel_host->dsm_fns);
+
+	err = intel_dsm(intel_host, dev, INTEL_DSM_DRV_STRENGTH, &val);
+	intel_host->drv_strength = err ? 0 : val;
 
 	err = intel_dsm(intel_host, dev, INTEL_DSM_D3_RETUNE, &val);
 	intel_host->d3_retune = err ? true : !!val;

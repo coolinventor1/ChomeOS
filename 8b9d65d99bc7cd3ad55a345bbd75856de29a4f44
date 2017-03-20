@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f12d2c_7c7020dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-03-20T16:33:05Z",
+      "side": 1,
+      "message": "why do they stop firing? Can we fix that?",
+      "revId": "8b9d65d99bc7cd3ad55a345bbd75856de29a4f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

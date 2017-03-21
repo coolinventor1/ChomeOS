@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbcbe50a_7e5e0689",
+        "filename": "drivers/of/of_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-21T20:23:17Z",
+      "side": 1,
+      "message": "It seems to me that we shoudl be freeing bus_range right here, as pci_add_resource() makes a copy of it. Actually, I think bus_range could be a local variable, not a pointer.",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb155bee_8e4609f8",
+        "filename": "drivers/of/of_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-21T20:23:17Z",
+      "side": 1,
+      "message": "Once again, are we sure we need res to be allocated? I think pci_add_resource_offset() makes a copy of res internally.",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ffcaecb_828fe313",
+        "filename": "include/linux/of_pci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-21T20:23:17Z",
+      "side": 1,
+      "message": "You are breaking quite a few other PCI bridge drivers here.",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

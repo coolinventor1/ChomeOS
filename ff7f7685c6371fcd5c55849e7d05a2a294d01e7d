@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83062bc5_3eb41bc0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-21T20:51:44Z",
+      "side": 1,
+      "message": "do you actually need this node at all?",
+      "range": {
+        "startLine": 1636,
+        "startChar": 2,
+        "endLine": 1636,
+        "endChar": 7
+      },
+      "revId": "ff7f7685c6371fcd5c55849e7d05a2a294d01e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54373c1b_4c61b53e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-21T20:51:44Z",
+      "side": 1,
+      "message": "What\u0027s this property doing? It doesn\u0027t match the binding AFAICT, and it only serves to make the driver complain. See:\n\n[    3.230388] dw-mipi-dsi ff960000.mipi: modalias failure on /mipi@ff960000/ports\n\nThis would get skipped if you didn\u0027t have this (superfluous?) property:\n\nint mipi_dsi_host_register(struct mipi_dsi_host *host)\n{\n        struct device_node *node;\n\n        for_each_available_child_of_node(host-\u003edev-\u003eof_node, node) {\n                /* skip nodes without reg property */\n                if (!of_find_property(node, \"reg\", NULL))\n                        continue;\n                of_mipi_dsi_device_add(host, node);\n        }\n...",
+      "range": {
+        "startLine": 1639,
+        "startChar": 3,
+        "endLine": 1639,
+        "endChar": 12
+      },
+      "revId": "ff7f7685c6371fcd5c55849e7d05a2a294d01e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

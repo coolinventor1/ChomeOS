@@ -16,6 +16,24 @@
       "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d967a4_13934457",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-21T22:46:16Z",
+      "side": 1,
+      "message": "\u003e I\u0027m a little confused... what\u0027s the point of fw_node now? The code\n \u003e below doesn\u0027t use it at all.\n\nThis was sort of what I suggested. It was just a lame attempt at only doing this stuff when there\u0027s a relevant DT node. It\u0027s only partially successful at that.\n\n \u003e Also, you\u0027re still removing the compatible string match above but\n \u003e putting nothing else in its place? How is this code going to find\n \u003e the right node? I don\u0027t think this really is what Brian meant...\n\nYeah, this is wrong. It doesn\u0027t set the .of_node field anywhere now. You either need to do that here, or in probe(). With the option (b) we had agreed on...that was going to stay in probe().",
+      "parentUuid": "fe5d6d9d_f86adcb6",
+      "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

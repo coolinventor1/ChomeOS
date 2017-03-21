@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c8d97f06_9f2ad4b5",
+        "filename": "drivers/of/of_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-21T22:07:37Z",
+      "side": 1,
+      "message": "Ah, yes. Maybe we should use resource_list_create_entry() and copy the resource in.",
+      "parentUuid": "bf46ef02_8a96ce5f",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb155bee_8e4609f8",
         "filename": "drivers/of/of_pci.c",
         "patchSetId": 1

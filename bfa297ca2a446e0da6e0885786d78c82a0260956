@@ -34,6 +34,24 @@
       "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3876d994_03300588",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-21T23:52:00Z",
+      "side": 1,
+      "message": "Oh, okay, I see. That seems kinda crappy.\n\nWould it be possible to somehow just do the of_find_compatible_node() in here and then (if it returns anything) create the platform device and stuff the node as pdata in there? (Like of_platform_device_create() maybe?)",
+      "parentUuid": "39d967a4_13934457",
+      "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

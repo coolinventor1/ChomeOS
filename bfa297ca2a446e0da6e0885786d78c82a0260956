@@ -70,6 +70,24 @@
       "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1224f39_8e9ef7ec",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-22T00:10:32Z",
+      "side": 1,
+      "message": "The code we have right now also searches all nodes, it just checks whether /firmware exists before. I still don\u0027t see the big reason why that\u0027s a bad thing? The \"coreboot\" compatible string should be unique in the whole DT.\n\nI mean, if we hate searching through all nodes so much, we could also just use the whole path (/firmware/coreboot) to find the node, since the binding demands that anyway. I think either one would be better than this middle-of-the-road thing that does neither quite correctly.",
+      "parentUuid": "16375057_e0076748",
+      "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

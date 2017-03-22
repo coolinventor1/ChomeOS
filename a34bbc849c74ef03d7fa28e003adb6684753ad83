@@ -142,6 +142,30 @@
       "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b613a4_199bae35",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1172774
+      },
+      "writtenOn": "2017-03-22T15:41:09Z",
+      "side": 1,
+      "message": "Done. Let me know if this is ok and I\u0027ll send the patchset starting at change https://chromium-review.googlesource.com/446102 to the maintainer.",
+      "parentUuid": "2d6a5615_a5d8b061",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "revId": "a34bbc849c74ef03d7fa28e003adb6684753ad83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -52,6 +52,24 @@
       "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16375057_e0076748",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-22T00:04:48Z",
+      "side": 1,
+      "message": "That was option (c), more or less. Which was my original preference :)\n\nExcept, using of_find_compatible_node() is only useful if you want to search *all* nodes in the tree. It isn\u0027t useful for searching under /firmware. So (as I noted in my commentary on (c)) you\u0027d have to do your own search (e.g., a for_each_child_of_node() loop) if you want to be more precise.\n\nOnce you get there though, of_platform_device_create() looks like it\u0027d work though. At first I didn\u0027t think the 2nd and 3rd args were going to pan out, but I think you can just make them NULL to get autopopulated values.",
+      "parentUuid": "3876d994_03300588",
+      "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

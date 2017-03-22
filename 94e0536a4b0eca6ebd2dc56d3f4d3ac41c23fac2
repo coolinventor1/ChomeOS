@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47c43f93_79031956",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-22T11:24:19Z",
+      "side": 1,
+      "message": "Magic numbers... love those...",
+      "revId": "94e0536a4b0eca6ebd2dc56d3f4d3ac41c23fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb5dce3_e5aabf42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-22T11:24:19Z",
+      "side": 1,
+      "message": "No rounding? Is truncating ok?",
+      "revId": "94e0536a4b0eca6ebd2dc56d3f4d3ac41c23fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d7f193_ac758fa3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-03-22T11:24:19Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd that we now set the rate at a quarter of what it used to be...",
+      "revId": "94e0536a4b0eca6ebd2dc56d3f4d3ac41c23fac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

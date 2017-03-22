@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "7e312043_1ef8a9a8",
+        "filename": "drivers/of/of_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-22T01:36:11Z",
+      "side": 1,
+      "message": "No.\n\nI\u0027m removing myself from this review. Please direct your thoughts upstream.",
+      "parentUuid": "e43cc1cb_76e111ef",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb155bee_8e4609f8",
         "filename": "drivers/of/of_pci.c",
         "patchSetId": 1

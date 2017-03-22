@@ -16,6 +16,24 @@
       "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1459ac_1e02dc4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-22T02:52:53Z",
+      "side": 1,
+      "message": "More accurately: it won\u0027t autoload as a module.\n\nBecause basic platform bus code doesn\u0027t know how to probe the /firmware/ hierarchy, no \"coreboot\" device will ever show up automatically (and so there won\u0027t be a udev event for it). That device only gets created in the __init function of this module. But who\u0027s going to decide to load the module?\n\nCatch-22.\n\nIt seems best not to pretend this will work when built as a module.",
+      "parentUuid": "32111065_62b64e45",
+      "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

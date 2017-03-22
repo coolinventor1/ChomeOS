@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "e43cc1cb_76e111ef",
+        "filename": "drivers/of/of_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-03-22T01:33:19Z",
+      "side": 1,
+      "message": "Hi brian,\nmaybe something like this:\n\n+++ b/kernel/resource.c\n@@ -1595,7 +1595,9 @@ struct resource_entry *resource_list_create_entry(struct resource *res,\n        entry \u003d kzalloc(sizeof(*entry) + extra_size, GFP_KERNEL);\n        if (entry) {\n                INIT_LIST_HEAD(\u0026entry-\u003enode);\n-               entry-\u003eres \u003d res ? res : \u0026entry-\u003e__res;\n+               if (res)\n+                       entry-\u003e__res \u003d *res;\n+               entry-\u003eres \u003d \u0026entry-\u003e__res;\n        }\n\n\n\nthen we can still call pci_add_resource, and free the resource after it?",
+      "parentUuid": "533382d8_6fb9a328",
+      "revId": "07f464641846979004e2012a7c3811a67dc58659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb155bee_8e4609f8",
         "filename": "drivers/of/of_pci.c",
         "patchSetId": 1

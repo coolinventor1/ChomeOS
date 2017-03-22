@@ -52,6 +52,24 @@
       "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ca127e_b144bca9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-22T17:46:02Z",
+      "side": 1,
+      "message": "\u003e But this works if loaded manually right?\n\nYes...but who does that?\n\n \u003e So why not having the\n \u003e possibility to compile it as a module?\n\nI suppose it\u0027s fine to let it compile that way. It\u0027s just not going to be very useful to most people.",
+      "parentUuid": "223248f2_1e550c07",
+      "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

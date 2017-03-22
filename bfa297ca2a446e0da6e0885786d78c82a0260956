@@ -88,6 +88,24 @@
       "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c23bea_48dcb04c",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-22T00:33:42Z",
+      "side": 1,
+      "message": "\u003e The code we have right now also searches all nodes, it just checks\n \u003e whether /firmware exists before. I still don\u0027t see the big reason\n \u003e why that\u0027s a bad thing? The \"coreboot\" compatible string should be\n \u003e unique in the whole DT.\n\nMy main problem was creating a \u0027coreboot_table_of\u0027 device that 99.9% of platforms don\u0027t want. That will hang around in kernel memory forever, and be iterated over on deferred probes, etc.\n\nThere\u0027s also not exactly a guarantee that \u0027coreboot\u0027 is globally unique. It could be seen under the context of some other bus hierarchy. But that\u0027s probably not practically a problem.\n\n \u003e I mean, if we hate searching through all nodes so much, we could\n \u003e also just use the whole path (/firmware/coreboot) to find the node,\n \u003e since the binding demands that anyway. I think either one would be\n\nI don\u0027t actually see a binding anywhere, except your old LKML posting :)\n\n \u003e better than this middle-of-the-road thing that does neither quite\n \u003e correctly.\n\nThat\u0027s fine with me.\n\nI\u0027ll reupload this (to resolve the small changes in our tree) and add my diff as a new CL (proposal).",
+      "parentUuid": "a1224f39_8e9ef7ec",
+      "revId": "bfa297ca2a446e0da6e0885786d78c82a0260956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

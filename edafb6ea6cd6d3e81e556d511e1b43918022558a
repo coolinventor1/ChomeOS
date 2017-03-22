@@ -70,6 +70,24 @@
       "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958c4a98_45c8dd53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-22T22:30:28Z",
+      "side": 1,
+      "message": "Hmm... but I think none of these things can autoload anyway, right? memconsole-coreboot or vpd cannot autoload either, right? So autoloading coreboot_of wouldn\u0027t really help anyway.\n\nIdeally, it would be great to have something that checks whether we have /firmware/coreboot, then autoloads coreboot_of, then checks whether there are VPD or console entries in the coreboot table and autoloads the respective modules for those if applicable. But I don\u0027t think we can do any of that easily, so then I think it\u0027s still better to allow modules for everything and have a userspace script do the autoloading (we already have a tool that can read the tables from userspace through /dev/mem, so that wouldn\u0027t be too hard to write).",
+      "parentUuid": "30ca127e_b144bca9",
+      "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

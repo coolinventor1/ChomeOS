@@ -34,6 +34,24 @@
       "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223248f2_1e550c07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1172774
+      },
+      "writtenOn": "2017-03-22T15:37:41Z",
+      "side": 1,
+      "message": "But this works if loaded manually right? So why not having the possibility to compile it as a module?",
+      "parentUuid": "3c1459ac_1e02dc4c",
+      "revId": "edafb6ea6cd6d3e81e556d511e1b43918022558a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

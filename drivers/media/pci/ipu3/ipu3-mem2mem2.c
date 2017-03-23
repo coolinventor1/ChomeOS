@@ -369,6 +369,32 @@ static int mem2mem2_v4l2_s_fmt(struct file *file, void *fh,
 	return r;
 }
 
+static int mem2mem2_v4l2_g_selection(struct file *file, void *fh,
+				     struct v4l2_selection *s)
+{
+	struct ipu3_mem2mem2_device *m2m2 = video_drvdata(file);
+	struct ipu3_mem2mem2_node *node = container_of(video_devdata(file),
+					struct ipu3_mem2mem2_node, vdev);
+
+	if (m2m2->ops && m2m2->ops->g_selection)
+		return m2m2->ops->g_selection(m2m2, node - m2m2->nodes, s);
+	else
+		return -ENOIOCTLCMD;
+}
+
+static int mem2mem2_v4l2_s_selection(struct file *file, void *fh,
+				     struct v4l2_selection *s)
+{
+	struct ipu3_mem2mem2_device *m2m2 = video_drvdata(file);
+	struct ipu3_mem2mem2_node *node = container_of(video_devdata(file),
+					struct ipu3_mem2mem2_node, vdev);
+
+	if (m2m2->ops && m2m2->ops->s_selection)
+		return m2m2->ops->s_selection(m2m2, node - m2m2->nodes, s);
+	else
+		return -ENOIOCTLCMD;
+}
+
 /******************** function pointers ********************/
 
 static const struct v4l2_subdev_video_ops mem2mem2_subdev_video_ops = {
@@ -425,6 +451,9 @@ static const struct v4l2_ioctl_ops mem2mem2_v4l2_ioctl_ops = {
 	.vidioc_g_fmt_vid_cap = mem2mem2_v4l2_g_fmt,
 	.vidioc_s_fmt_vid_cap = mem2mem2_v4l2_s_fmt,
 	.vidioc_try_fmt_vid_cap = mem2mem2_v4l2_try_fmt,
+
+	.vidioc_g_selection = mem2mem2_v4l2_g_selection,
+	.vidioc_s_selection = mem2mem2_v4l2_s_selection,
 
 	.vidioc_g_fmt_vid_out = mem2mem2_v4l2_g_fmt,
 	.vidioc_s_fmt_vid_out = mem2mem2_v4l2_s_fmt,

@@ -92,7 +92,10 @@ struct ipu3_mem2mem2_ops {
 
 	int (*fmt)(struct ipu3_mem2mem2_device *m2m2_dev,
 		int node, struct v4l2_format *f, bool try);
-
+	int (*g_selection)(struct ipu3_mem2mem2_device *m2m2_dev,
+		int node, struct v4l2_selection *s);
+	int (*s_selection)(struct ipu3_mem2mem2_device *m2m2_dev,
+		int node, struct v4l2_selection *s);
 	int (*buf_init)(struct ipu3_mem2mem2_device *m2m2_dev,
 			int node, struct vb2_buffer *vb);
 	int (*buf_prepare)(struct ipu3_mem2mem2_device *m2m2_dev,

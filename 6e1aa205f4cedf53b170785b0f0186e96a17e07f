@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61bed94b_c9f0d1d7",
+        "filename": "drivers/gpu/drm/i915/intel_dpll_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-03-23T21:37:58Z",
+      "side": 1,
+      "message": "what is that bit? indentation is wrong, and it\u0027s not part of the original change",
+      "revId": "6e1aa205f4cedf53b170785b0f0186e96a17e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

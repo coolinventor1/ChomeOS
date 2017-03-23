@@ -376,10 +376,13 @@ static int mem2mem2_v4l2_g_selection(struct file *file, void *fh,
 	struct ipu3_mem2mem2_node *node = container_of(video_devdata(file),
 					struct ipu3_mem2mem2_node, vdev);
 
-	if (m2m2->ops && m2m2->ops->g_selection)
-		return m2m2->ops->g_selection(m2m2, node - m2m2->nodes, s);
-	else
+	if (!m2m2->ops || !m2m2->ops->g_selection)
 		return -ENOIOCTLCMD;
+
+	if (s->type != node->vdev_fmt.type)
+		return -EINVAL;
+
+	return m2m2->ops->g_selection(m2m2, node - m2m2->nodes, s);
 }
 
 static int mem2mem2_v4l2_s_selection(struct file *file, void *fh,
@@ -389,10 +392,13 @@ static int mem2mem2_v4l2_s_selection(struct file *file, void *fh,
 	struct ipu3_mem2mem2_node *node = container_of(video_devdata(file),
 					struct ipu3_mem2mem2_node, vdev);
 
-	if (m2m2->ops && m2m2->ops->s_selection)
-		return m2m2->ops->s_selection(m2m2, node - m2m2->nodes, s);
-	else
+	if (!m2m2->ops || !m2m2->ops->g_selection)
 		return -ENOIOCTLCMD;
+
+	if (s->type != node->vdev_fmt.type)
+		return -EINVAL;
+
+	return m2m2->ops->s_selection(m2m2, node - m2m2->nodes, s);
 }
 
 /******************** function pointers ********************/

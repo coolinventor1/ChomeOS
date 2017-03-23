@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf019fe2_c9e77354",
+        "filename": "arch/x86/include/asm/arch_hweight.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-03-23T18:02:44Z",
+      "side": 1,
+      "message": "Does this cause some CONFIG options to be added or enabled?\nI\u0027m asking in case the chromeos/configs need to be \"re-normalized\" as part of this patch series.",
+      "revId": "ba75564955dc3a878f4802edaf36ee86c0fdcc36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

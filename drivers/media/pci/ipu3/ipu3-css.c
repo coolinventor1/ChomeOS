@@ -4201,6 +4201,9 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 		if (bi->info.isp.sp.enable.luma_only)
 			continue;
 
+		if (bi->info.isp.sp.iterator.num_stripes > 1)
+			continue;
+
 		if (in->width < bi->info.isp.sp.input.min_width ||
 		    in->width > bi->info.isp.sp.input.max_width ||
 		    in->height < bi->info.isp.sp.input.min_height ||

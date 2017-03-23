@@ -16,6 +16,24 @@
       "revId": "ba75564955dc3a878f4802edaf36ee86c0fdcc36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0836d41a_37b3a38f",
+        "filename": "arch/x86/include/asm/arch_hweight.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-03-23T18:18:58Z",
+      "side": 1,
+      "message": "it removes CONFIG_ARCH_HWEIGHT_CFLAGS, so I suppose a \"re-normalization\" CL should be added.",
+      "parentUuid": "cf019fe2_c9e77354",
+      "revId": "ba75564955dc3a878f4802edaf36ee86c0fdcc36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

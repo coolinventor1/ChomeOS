@@ -185,7 +185,6 @@ static const char *const imgu_node_names[IPU3_CSS_QUEUES] = {
 	/* Input streams (from device to user) */
 	[IPU3_CSS_QUEUE_OUT] = "output",
 	[IPU3_CSS_QUEUE_VF] = "vf",
-	[IPU3_CSS_QUEUE_POSTVIEW] = "post view",
 	[IPU3_CSS_QUEUE_STAT_3A] = "3a statistics",
 	[IPU3_CSS_QUEUE_STAT_DVS] = "dvs",
 	[IPU3_CSS_QUEUE_STAT_LACE] = "lace",
@@ -224,18 +223,6 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 		    !m2m2_dev->nodes[i].enabled && i != node)
 			fmts[i] = NULL;
 	}
-
-	if (m2m2_dev->nodes[IPU3_CSS_QUEUE_POSTVIEW].enabled &&
-		m2m2_dev->nodes[IPU3_CSS_QUEUE_VF].enabled) {
-		dev_err(&imgu->pci_dev->dev,
-			"Not support such two node meanwhile\n");
-		return -EINVAL;
-	}
-
-	if (m2m2_dev->nodes[IPU3_CSS_QUEUE_POSTVIEW].enabled)
-		imgu->css.pipe_id  = IPU3_CSS_PIPE_ID_CAPTURE;
-	else
-		imgu->css.pipe_id = IPU3_CSS_PIPE_ID_VIDEO;
 
 	/*
 	 * ipu3_mem2mem2 doesn't set the node to the value given by user
@@ -424,7 +411,6 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	 */
 	imgu->queue_enabled[IPU3_CSS_QUEUE_OUT] = true;
 	imgu->queue_enabled[IPU3_CSS_QUEUE_VF] = true;
-	imgu->queue_enabled[IPU3_CSS_QUEUE_POSTVIEW] = false;
 	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_3A] = true;
 	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_DVS] = true;
 	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_LACE] = false;

@@ -88,16 +88,6 @@ static const struct ipu3_css_format ipu3_css_formats[] = {
 		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
 		.flags = IPU3_CSS_FORMAT_FL_VF,
 	}, {
-		.pixelformat = V4L2_PIX_FMT_NV12,
-		.colorspace = V4L2_COLORSPACE_SRGB,
-		.frame_format = IMGU_ABI_FRAME_FORMAT_NV12,
-		.osys_format = IMGU_ABI_OSYS_FORMAT_NV12,
-		.osys_tiling = IMGU_ABI_OSYS_TILING_NONE,
-		.bytesperpixel_num = 1 * IPU3_CSS_FORMAT_BPP_DEN,
-		.chroma_decim = 4,
-		.width_align = IPU3_UAPI_ISP_VEC_ELEMS,
-		.flags = IPU3_CSS_FORMAT_FL_POSTVIEW,
-	}, {
 		.pixelformat = V4L2_PIX_FMT_YUV422M,
 		.colorspace = V4L2_COLORSPACE_SRGB,
 		.frame_format = IPU3_UAPI_FRAME_FORMAT_YUV422,
@@ -4076,7 +4066,6 @@ int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 	css->base = base;
 	css->mmu_l1_addr = mmu_l1_addr;
 	css->current_binary = -1;
-	css->pipe_id = IPU3_CSS_PIPE_ID_NUM;
 
 	r = ipu3_css_ctrl_init(css, &css->ctrls);
 	if (r)
@@ -4142,7 +4131,6 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		[IPU3_CSS_QUEUE_IN] = "in",
 		[IPU3_CSS_QUEUE_OUT] = "out",
 		[IPU3_CSS_QUEUE_VF] = "vf",
-		[IPU3_CSS_QUEUE_POSTVIEW] = "post view",
 	};
 	const int binary_nr = css->fwp->file_header.binary_nr;
 	const char *name;
@@ -4153,13 +4141,11 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	    &dummy_queue[IPU3_CSS_QUEUE_OUT].pix_fmt : NULL;
 	struct v4l2_pix_format *vf = fmts[IPU3_CSS_QUEUE_VF] ?
 	    &dummy_queue[IPU3_CSS_QUEUE_VF].pix_fmt : NULL;
-	struct v4l2_pix_format *pv = fmts[IPU3_CSS_QUEUE_POSTVIEW] ?
-	    &dummy_queue[IPU3_CSS_QUEUE_POSTVIEW].pix_fmt : NULL;
 	bool need_bds_half = false;
-	int i, j, m, n;
+	int i, j;
 
 	/* Always require one input and vf only if out is also enabled */
-	if (!in || (vf && !out) || (pv && !out))
+	if (!in || (vf && !out))
 		goto bad_format;
 
 	/* Adjust all formats, get statistics buffer sizes and formats */
@@ -4190,29 +4176,10 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		vf->height = fmts[IPU3_CSS_QUEUE_VF]->height;
 		vf->pixelformat = fmts[IPU3_CSS_QUEUE_VF]->pixelformat;
 	}
-	if (pv) {
-		pv->width = fmts[IPU3_CSS_QUEUE_POSTVIEW]->width;
-		pv->height = fmts[IPU3_CSS_QUEUE_POSTVIEW]->height;
-	}
-
-	switch (css->pipe_id) {
-	case IPU3_CSS_PIPE_ID_CAPTURE:
-		m = IPU3_CSS_FW_CAPTURE_L;
-		n = IPU3_CSS_FW_CAPTURE_H;
-		break;
-	case IPU3_CSS_PIPE_ID_VIDEO:
-		m = IPU3_CSS_FW_VIDEO_L;
-		n = IPU3_CSS_FW_VIDEO_H;
-		break;
-	default:
-		m = IPU3_CSS_FW_DEFAULT_L;
-		n = binary_nr;
-		break;
-	}
 
 	/* Select binary matching the required resolutions and formats */
 
-	for (i = m; i < n; i++) {
+	for (i = 0; i < binary_nr; i++) {
 		struct imgu_fw_info *bi = &css->fwp->binary_header[i];
 		struct imgu_abi_binary_info *sp = &bi->info.isp.sp;
 
@@ -4267,8 +4234,7 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 				continue;
 		}
 
-		if (ipu3_css_queue_enabled(&dummy_queue[IPU3_CSS_QUEUE_VF]) &&
-		    css->pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		if (ipu3_css_queue_enabled(&dummy_queue[IPU3_CSS_QUEUE_VF])) {
 			if (bi->info.isp.num_output_pins <= 1)
 				continue;
 			for (j = 0; j < bi->info.isp.num_output_formats; j++)
@@ -4284,28 +4250,6 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 				vf->width > sp->output.max_width ||
 				vf->height < sp->output.min_height ||
 				vf->height > sp->output.max_height))
-				continue;
-		}
-
-		if (ipu3_css_queue_enabled
-		    (&dummy_queue[IPU3_CSS_QUEUE_POSTVIEW])
-		    && css->pipe_id == IPU3_CSS_PIPE_ID_CAPTURE) {
-			if (bi->info.isp.num_output_pins <= 1)
-				continue;
-			for (j = 0; j < bi->info.isp.num_output_formats; j++)
-				if (bi->info.isp.output_formats[j] ==
-				    dummy_queue
-				    [IPU3_CSS_QUEUE_POSTVIEW].css_fmt->
-				    frame_format)
-					break;
-			if (j >= bi->info.isp.num_output_formats)
-				continue;
-
-			if (pv
-			    && (pv->width < sp->output.min_width
-				|| pv->width > sp->output.max_width
-				|| pv->height < sp->output.min_height
-				|| pv->height > sp->output.max_height))
 				continue;
 		}
 
@@ -4455,10 +4399,6 @@ int ipu3_css_buf_queue(struct ipu3_css *css, struct ipu3_css_buffer *b)
 	if (b->queue == IPU3_CSS_QUEUE_VF)
 		abi_buf->payload.frame.padded_width =
 		    css->queue[IPU3_CSS_QUEUE_VF].width_pad;
-
-	if (b->queue == IPU3_CSS_QUEUE_POSTVIEW)
-		abi_buf->payload.frame.padded_width =
-		    css->queue[IPU3_CSS_QUEUE_POSTVIEW].width_pad;
 
 	clflush_cache_range(abi_buf, sizeof(*abi_buf));
 

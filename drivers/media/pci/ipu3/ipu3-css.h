@@ -37,19 +37,12 @@
 #define IPU3_CSS_QUEUE_PARAMS		1
 #define IPU3_CSS_QUEUE_OUT		2
 #define IPU3_CSS_QUEUE_VF		3
-#define IPU3_CSS_QUEUE_POSTVIEW         4
-#define IPU3_CSS_QUEUE_STAT_3A		5
-#define IPU3_CSS_QUEUE_STAT_DVS		6
-#define IPU3_CSS_QUEUE_STAT_LACE	7
-#define IPU3_CSS_QUEUES			8
+#define IPU3_CSS_QUEUE_STAT_3A		4
+#define IPU3_CSS_QUEUE_STAT_DVS		5
+#define IPU3_CSS_QUEUE_STAT_LACE	6
+#define IPU3_CSS_QUEUES			7
 
 #define IPU3_CSS_POOL_SIZE		4
-
-#define IPU3_CSS_FW_DEFAULT_L		0
-#define IPU3_CSS_FW_CAPTURE_L           10
-#define IPU3_CSS_FW_CAPTURE_H           11
-#define IPU3_CSS_FW_VIDEO_L		3
-#define IPU3_CSS_FW_VIDEO_H		9
 
 /*
  * The pipe id type, distinguishes the kind of pipes that
@@ -118,8 +111,6 @@ struct ipu3_css_format {
 			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_OUT)
 #define IPU3_CSS_FORMAT_FL_VF		\
 			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_VF)
-#define IPU3_CSS_FORMAT_FL_POSTVIEW	\
-			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_POSTVIEW)
 #define IPU3_CSS_FORMAT_FL_STAT_3A	\
 			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_STAT_3A)
 #define IPU3_CSS_FORMAT_FL_STAT_DVS	\
@@ -160,7 +151,6 @@ struct ipu3_css {
 	int current_binary;	/* Currently selected binary or -1 */
 	bool streaming;		/* true when streaming is enabled */
 	unsigned long frame;	/* Latest frame not yet processed */
-	enum ipu3_css_pipe_id pipe_id;	/* CSS pipe ID. */
 
 	/* Data structures shared with IMGU and driver, always allocated */
 	struct ipu3_css_map xmem_sp_stage_ptrs[IPU3_CSS_PIPE_ID_NUM]

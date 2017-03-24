@@ -49,6 +49,9 @@
 
 #define IPU3_CSS_POOL_SIZE		4
 
+#define IA_CSS_BINARY_MODE_PRIMARY	2
+#define IA_CSS_BINARY_MODE_VIDEO	3
+
 /*
  * The pipe id type, distinguishes the kind of pipes that
  * can be run in parallel.
@@ -156,6 +159,7 @@ struct ipu3_css {
 	int current_binary;	/* Currently selected binary or -1 */
 	bool streaming;		/* true when streaming is enabled */
 	unsigned long frame;	/* Latest frame not yet processed */
+	enum ipu3_css_pipe_id pipe_id;  /* CSS pipe ID. */
 
 	/* Data structures shared with IMGU and driver, always allocated */
 	struct ipu3_css_map xmem_sp_stage_ptrs[IPU3_CSS_PIPE_ID_NUM]

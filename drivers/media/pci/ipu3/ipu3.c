@@ -46,6 +46,16 @@ MODULE_DESCRIPTION("Intel ipu3_imgu PCI driver");
  */
 #define IMGU_QUEUE_MASTER		IPU3_CSS_QUEUE_IN
 
+#define IMGU_NODE_IN			0 /* Input RAW image */
+#define IMGU_NODE_PARAMS		1 /* Input parameters */
+#define IMGU_NODE_OUT			2 /* Main output for still or video */
+#define IMGU_NODE_VF			3 /* Preview */
+#define IMGU_NODE_PV			4 /* Postview for still capture */
+#define IMGU_NODE_STAT_3A		5 /* 3A statistics */
+#define IMGU_NODE_STAT_DVS		6 /* DVS statistics */
+#define IMGU_NODE_STAT_LACE		7 /* Lace statistics */
+#define IMGU_NODE_NUM			8
+
 struct imgu_buffer {
 	struct ipu3_mem2mem2_buffer m2m2_buf;	/* Must be the first field */
 	struct ipu3_css_buffer css_buf;
@@ -69,8 +79,8 @@ struct imgu_device {
 		struct ipu3_css_buffer dummybufs[IMGU_MAX_QUEUE_DEPTH];
 	} queues[IPU3_CSS_QUEUES];
 	unsigned int current_queue;
-	struct ipu3_mem2mem2_node mem2mem2_nodes[IPU3_CSS_QUEUES];
-	bool queue_enabled[IPU3_CSS_QUEUES];
+	struct ipu3_mem2mem2_node mem2mem2_nodes[IMGU_NODE_NUM];
+	bool queue_enabled[IMGU_NODE_NUM];
 
 	/* Delegate v4l2 support to mem2mem2 */
 	struct ipu3_mem2mem2_device mem2mem2;
@@ -83,6 +93,11 @@ struct imgu_device {
 		struct v4l2_rect eff;
 		struct v4l2_rect bds;
 	} rect;
+};
+
+struct imgu_node_mapping {
+	int css_queue;
+	const char *name;
 };
 
 /**************** Dummy buffers ****************/
@@ -181,18 +196,31 @@ static bool imgu_dummybufs_check(struct imgu_device *imgu,
 
 #define IMGU_QUEUE_FIRST_INPUT		IPU3_CSS_QUEUE_OUT
 
-static const char *const imgu_node_names[IPU3_CSS_QUEUES] = {
-	/* Output streams (from user to device) */
-	[IPU3_CSS_QUEUE_IN] = "input",
-	[IPU3_CSS_QUEUE_PARAMS] = "parameters",
-
-	/* Input streams (from device to user) */
-	[IPU3_CSS_QUEUE_OUT] = "output",
-	[IPU3_CSS_QUEUE_VF] = "vf",
-	[IPU3_CSS_QUEUE_STAT_3A] = "3a statistics",
-	[IPU3_CSS_QUEUE_STAT_DVS] = "dvs",
-	[IPU3_CSS_QUEUE_STAT_LACE] = "lace",
+static struct imgu_node_mapping const imgu_node_map[IMGU_NODE_NUM] = {
+	[IMGU_NODE_IN] = {IPU3_CSS_QUEUE_IN, "input"},
+	[IMGU_NODE_PARAMS] = {IPU3_CSS_QUEUE_PARAMS, "parameters"},
+	[IMGU_NODE_OUT] = {IPU3_CSS_QUEUE_OUT, "output"},
+	[IMGU_NODE_VF] = {IPU3_CSS_QUEUE_VF, "vf"},
+	[IMGU_NODE_PV] = {IPU3_CSS_QUEUE_VF, "pv"},
+	[IMGU_NODE_STAT_3A] = {IPU3_CSS_QUEUE_STAT_3A, "3a stat"},
+	[IMGU_NODE_STAT_DVS] = {IPU3_CSS_QUEUE_STAT_DVS, "dvs stat"},
+	[IMGU_NODE_STAT_LACE] = {IPU3_CSS_QUEUE_STAT_LACE, "lace stat"},
 };
+
+static int imgu_map_node(struct imgu_device *imgu, int css_queue)
+{
+	int i;
+
+	if (css_queue == IPU3_CSS_QUEUE_VF)
+		return (imgu->css.pipe_id == IPU3_CSS_PIPE_ID_VIDEO) ?
+			IMGU_NODE_VF : IMGU_NODE_PV;
+
+	for (i = 0; i < IMGU_NODE_NUM; i++)
+		if (imgu_node_map[i].css_queue == css_queue)
+			return i;
+
+	return -EINVAL;
+}
 
 static void imgu_buffer_done(struct imgu_device *imgu,
 			     struct vb2_buffer *vb, enum vb2_buffer_state state)
@@ -220,16 +248,33 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	int i, r;
 
+	if (m2m2_dev->nodes[IMGU_NODE_PV].enabled &&
+	    m2m2_dev->nodes[IMGU_NODE_VF].enabled) {
+		dev_err(&imgu->pci_dev->dev,
+			"vf and pv should not be both enabled\n");
+		return -EINVAL;
+	}
+
+	if (m2m2_dev->nodes[IMGU_NODE_PV].enabled)
+		imgu->css.pipe_id  = IPU3_CSS_PIPE_ID_CAPTURE;
+	else
+		imgu->css.pipe_id = IPU3_CSS_PIPE_ID_VIDEO;
+
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
+		int inode = imgu_map_node(imgu, i);
+
+		if (inode < 0)
+			return -EINVAL;
 		if (try) {
-			try_fmts[i] = m2m2_dev->nodes[i].vdev_fmt.fmt.pix;
+			try_fmts[i] = m2m2_dev->nodes[inode].vdev_fmt.fmt.pix;
 			fmts[i] = &try_fmts[i];
-		} else
-			fmts[i] = &m2m2_dev->nodes[i].vdev_fmt.fmt.pix;
+		} else {
+			fmts[i] = &m2m2_dev->nodes[inode].vdev_fmt.fmt.pix;
+		}
 
 		/* CSS expects some format on OUT queue */
 		if (i != IPU3_CSS_QUEUE_OUT &&
-		    !m2m2_dev->nodes[i].enabled && i != node)
+		    !m2m2_dev->nodes[inode].enabled && inode != node)
 			fmts[i] = NULL;
 	}
 
@@ -243,7 +288,7 @@ static int imgu_mem2mem2_fmt(struct ipu3_mem2mem2_device *m2m2_dev,
 	 * ipu3_mem2mem2 doesn't set the node to the value given by user
 	 * before we return success from this function, so set it here.
 	 */
-	*fmts[node] = f->fmt.pix;
+	*fmts[imgu_node_map[node].css_queue] = f->fmt.pix;
 
 	if (try)
 		r = ipu3_css_fmt_try(&imgu->css, fmts, rects);
@@ -374,13 +419,19 @@ static int imgu_mem2mem2_s_selection(struct ipu3_mem2mem2_device *m2m2_dev,
 }
 
 static struct ipu3_css_buffer *imgu_queue_getbuf(struct imgu_device *imgu,
-						 int queue)
+						 int node)
 {
 	struct imgu_buffer *buf;
+	int queue = imgu_node_map[node].css_queue;
 
-	/* Find first free buffer from the queue */
+	if (queue < 0) {
+		dev_err(&imgu->pci_dev->dev, "Invalid imgu node.\n");
+		return NULL;
+	}
+
+	/* Find first free buffer from the node */
 	list_for_each_entry(buf,
-			    &imgu->mem2mem2.nodes[queue].buffers,
+			    &imgu->mem2mem2.nodes[node].buffers,
 			    m2m2_buf.list) {
 		if (ipu3_css_buf_state(&buf->css_buf) == IPU3_CSS_BUFFER_NEW)
 			return &buf->css_buf;
@@ -402,7 +453,17 @@ static int imgu_queue_buffers(struct imgu_device *imgu, bool initial)
 
 	spin_lock_irqsave(&imgu->lock, flags);
 	do {
-		if (imgu->queue_enabled[imgu->current_queue]) {
+		if (imgu->current_queue >= IMGU_NODE_NUM)
+			imgu->current_queue = 0;
+		if (imgu->current_queue == IMGU_NODE_VF &&
+		    imgu->css.pipe_id == IPU3_CSS_PIPE_ID_CAPTURE) {
+			imgu->current_queue++;
+			continue;
+		} else if (imgu->current_queue == IMGU_NODE_PV &&
+		    imgu->css.pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+			imgu->current_queue++;
+			continue;
+		} else if (imgu->queue_enabled[imgu->current_queue]) {
 			struct ipu3_css_buffer *buf =
 			    imgu_queue_getbuf(imgu, imgu->current_queue);
 
@@ -415,8 +476,6 @@ static int imgu_queue_buffers(struct imgu_device *imgu, bool initial)
 		}
 
 		imgu->current_queue++;
-		if (imgu->current_queue >= IPU3_CSS_QUEUES)
-			imgu->current_queue = 0;
 	} while (1);
 	spin_unlock_irqrestore(&imgu->lock, flags);
 
@@ -437,7 +496,7 @@ failed:
 		/* If we were called from streamon(), no need to finish bufs */
 		return r;
 
-	for (q = 0; q < IPU3_CSS_QUEUES; q++) {
+	for (q = 0; q < IMGU_NODE_NUM; q++) {
 		struct imgu_buffer *buf, *buf0;
 
 		if (!imgu->queue_enabled[q])
@@ -465,8 +524,14 @@ static void imgu_mem2mem2_buf_queue(struct ipu3_mem2mem2_device *m2m2_dev,
 {
 	struct imgu_device *imgu =
 		container_of(m2m2_dev, struct imgu_device, mem2mem2);
+	int queue = imgu_node_map[node].css_queue;
 
-	if (node == IPU3_CSS_QUEUE_PARAMS) {
+	if (queue < 0) {
+		dev_err(&imgu->pci_dev->dev, "Invalid imgu node.\n");
+		return;
+	}
+
+	if (queue == IPU3_CSS_QUEUE_PARAMS) {
 		unsigned int need_bytes = sizeof(struct ipu3_uapi_params);
 		int r = -EINVAL;
 
@@ -481,7 +546,8 @@ static void imgu_mem2mem2_buf_queue(struct ipu3_mem2mem2_device *m2m2_dev,
 				struct imgu_buffer, m2m2_buf.vbb.vb2_buf);
 		struct sg_table *sg = vb2_dma_sg_plane_desc(vb, 0);
 
-		ipu3_css_buf_init(&buf->css_buf, node, sg_dma_address(sg->sgl));
+		ipu3_css_buf_init(&buf->css_buf, queue,
+			sg_dma_address(sg->sgl));
 
 		if (imgu->mem2mem2.streaming)
 			imgu_queue_buffers(imgu, false);
@@ -517,7 +583,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	struct device *dev = &imgu->pci_dev->dev;
 	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
 	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
-	int i, r;
+	int i, r, node;
 
 	if (!enable) {
 		/* Stop streaming */
@@ -535,7 +601,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 
 	imgu->current_queue = IMGU_QUEUE_MASTER;
 
-	for (i = 0; i < IPU3_CSS_QUEUES; i++)
+	for (i = 0; i < IMGU_NODE_NUM; i++)
 		imgu->queue_enabled[i] = m2m2_dev->nodes[i].enabled;
 
 	/*
@@ -545,19 +611,24 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	 * Force the queues to be enabled and if the user really hasn't
 	 * enabled them, use dummy buffers.
 	 */
-	imgu->queue_enabled[IPU3_CSS_QUEUE_OUT] = true;
-	imgu->queue_enabled[IPU3_CSS_QUEUE_VF] = true;
-	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_3A] = true;
-	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_DVS] = true;
-	imgu->queue_enabled[IPU3_CSS_QUEUE_STAT_LACE] = false;
+	imgu->queue_enabled[IMGU_NODE_OUT] = true;
+	imgu->queue_enabled[IMGU_NODE_VF] = true;
+	imgu->queue_enabled[IMGU_NODE_PV] = true;
+	imgu->queue_enabled[IMGU_NODE_STAT_3A] = true;
+	imgu->queue_enabled[IMGU_NODE_STAT_DVS] = true;
+	imgu->queue_enabled[IMGU_NODE_STAT_LACE] = false;
 
 	/* This is handled specially */
 	imgu->queue_enabled[IPU3_CSS_QUEUE_PARAMS] = false;
 
 	/* Initialize CSS formats */
-	for (i = 0; i < IPU3_CSS_QUEUES; i++)
-		fmts[i] = imgu->queue_enabled[i] ?
-		    &m2m2_dev->nodes[i].vdev_fmt.fmt.pix : NULL;
+	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
+		node = imgu_map_node(imgu, i);
+		if (node < 0)
+			continue;
+		fmts[i] = imgu->queue_enabled[node] ?
+		    &m2m2_dev->nodes[node].vdev_fmt.fmt.pix : NULL;
+	}
 
 	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
 	rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
@@ -625,7 +696,7 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 
 	imgu->mem2mem2.name = IMGU_NAME ":0";
 	imgu->mem2mem2.model = IMGU_NAME;
-	imgu->mem2mem2.num_nodes = IPU3_CSS_QUEUES;
+	imgu->mem2mem2.num_nodes = IMGU_NODE_NUM;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
 	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_sg_init_ctx(imgu->mmu.dev);
 	if (IS_ERR(imgu->mem2mem2.vb2_alloc_ctx))
@@ -642,12 +713,13 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 	imgu->mem2mem2.nodes = imgu->mem2mem2_nodes;
 	imgu->mem2mem2.dev = &imgu->pci_dev->dev;
 
-	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
-		imgu->mem2mem2.nodes[i].name = imgu_node_names[i];
+	for (i = 0; i < IMGU_NODE_NUM; i++) {
+		imgu->mem2mem2.nodes[i].name = imgu_node_map[i].name;
 		imgu->mem2mem2.nodes[i].output = i < IMGU_QUEUE_FIRST_INPUT;
 		imgu->mem2mem2.nodes[i].immutable = false;
 		imgu->mem2mem2.nodes[i].enabled = false;
-		fmts[i] = &imgu->mem2mem2.nodes[i].vdev_fmt.fmt.pix;
+		fmts[imgu_node_map[i].css_queue] =
+		    &imgu->mem2mem2.nodes[i].vdev_fmt.fmt.pix;
 		atomic_set(&imgu->queues[i].sequence, 0);
 	}
 
@@ -707,7 +779,7 @@ static irqreturn_t imgu_isr(int irq, void *imgu_ptr)
 		u64 ns = ktime_get_ns();
 		struct ipu3_css_buffer *b;
 		struct imgu_buffer *buf;
-		int q;
+		int q, node;
 
 		do {
 			spin_lock_irqsave(&imgu->lock, flags);
@@ -729,11 +801,16 @@ static irqreturn_t imgu_isr(int irq, void *imgu_ptr)
 			continue;
 
 		q = b->queue;
+		node = imgu_map_node(imgu, q);
+		if (node < 0) {
+			dev_err(&imgu->pci_dev->dev, "Invalid css queue.\n");
+			break;
+		}
 		buf = container_of(b, struct imgu_buffer, css_buf);
 
 		/* Fill vb2 buffer entries and tell it's ready */
-		if (!imgu->mem2mem2.nodes[q].output) {
-			int bytes = imgu->mem2mem2.nodes[q].
+		if (!imgu->mem2mem2.nodes[node].output) {
+			int bytes = imgu->mem2mem2.nodes[node].
 					vdev_fmt.fmt.pix.sizeimage;
 
 			vb2_set_plane_payload(&buf->m2m2_buf.vbb.vb2_buf, 0,

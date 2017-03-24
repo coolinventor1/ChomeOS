@@ -3384,30 +3384,34 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 
 	/* Configure TNR (temporal noise reduction) */
 
-	cfg_tnr = ipu3_css_pipeline_params(css, c, m, &cofs->dmem.tnr3,
-					   sizeof(*cfg_tnr),
-					   css->binary_params_cs[c -
-								 1][m].vaddr);
-	if (!cfg_tnr)
-		goto bad_firmware;
+	if (css->pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		cfg_tnr = ipu3_css_pipeline_params(css, c, m,
+			&cofs->dmem.tnr3, sizeof(*cfg_tnr),
+			css->binary_params_cs[c - 1][m].vaddr);
+		if (!cfg_tnr)
+			goto bad_firmware;
 
-	cfg_tnr->port_b.crop = 0;
-	cfg_tnr->port_b.elems = IMGU_ABI_ISP_DDR_WORD_BYTES;
-	cfg_tnr->port_b.width = css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].width;
-	cfg_tnr->port_b.stride =
-	    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline;
-	cfg_tnr->width_a_over_b =
-	    IPU3_UAPI_ISP_VEC_ELEMS / cfg_tnr->port_b.elems;
-	cfg_tnr->frame_height = css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].height;
-	cfg_tnr->delay_frame = IPU3_CSS_AUX_FRAMES - 1;
-	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		cfg_tnr->frame_addr[i] =
-		    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].mem[i].daddr;
-	for (; i < IMGU_ABI_FRAMES_TNR; i++)
-		cfg_tnr->frame_addr[i] = 0;
+		cfg_tnr->port_b.crop = 0;
+		cfg_tnr->port_b.elems = IMGU_ABI_ISP_DDR_WORD_BYTES;
+		cfg_tnr->port_b.width =
+		    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].width;
+		cfg_tnr->port_b.stride =
+		    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline;
+		cfg_tnr->width_a_over_b =
+		    IPU3_UAPI_ISP_VEC_ELEMS / cfg_tnr->port_b.elems;
+		cfg_tnr->frame_height =
+		    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].height;
+		cfg_tnr->delay_frame = IPU3_CSS_AUX_FRAMES - 1;
+		for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
+			cfg_tnr->frame_addr[i] =
+			    css->aux_frames[IPU3_CSS_AUX_FRAME_TNR]
+			    .mem[i].daddr;
+		for (; i < IMGU_ABI_FRAMES_TNR; i++)
+			cfg_tnr->frame_addr[i] = 0;
 
-	clflush_cache_range(css->binary_params_cs[c - 1][m].vaddr,
-			    css->binary_params_cs[c - 1][m].size);
+		clflush_cache_range(css->binary_params_cs[c - 1][m].vaddr,
+			css->binary_params_cs[c - 1][m].size);
+	}
 
 	/* Configure ref dmem state parameters */
 
@@ -3425,22 +3429,23 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	cfg_ref_state->ref_out_buf_idx = 1;
 
 	/* Configure tnr dmem state parameters */
+	if (css->pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		cfg_tnr_state = ipu3_css_pipeline_params(css, c, m,
+			&sofs->dmem.tnr3, sizeof(*cfg_tnr_state),
+			css->binary_params_cs[c - 1][m].vaddr);
+		if (!cfg_tnr_state)
+			goto bad_firmware;
 
-	cfg_tnr_state = ipu3_css_pipeline_params(css, c, m, &sofs->dmem.tnr3,
-					sizeof(*cfg_tnr_state),
-					css->binary_params_cs[c - 1][m].vaddr);
-	if (!cfg_tnr_state)
-		goto bad_firmware;
+		cfg_tnr_state->in_bufidx = 0;
+		cfg_tnr_state->out_bufidx = 1;
+		cfg_tnr_state->bypass_filter = 0;
+		cfg_tnr_state->total_frame_counter = 0;
+		for (i = 0; i < IMGU_ABI_BUF_SETS_TNR; i++)
+			cfg_tnr_state->buffer_frame_counter[i] = 0;
 
-	cfg_tnr_state->in_bufidx = 0;
-	cfg_tnr_state->out_bufidx = 1;
-	cfg_tnr_state->bypass_filter = 0;
-	cfg_tnr_state->total_frame_counter = 0;
-	for (i = 0; i < IMGU_ABI_BUF_SETS_TNR; i++)
-		cfg_tnr_state->buffer_frame_counter[i] = 0;
-
-	clflush_cache_range(css->binary_params_cs[c - 1][m].vaddr,
-			    css->binary_params_cs[c - 1][m].size);
+		clflush_cache_range(css->binary_params_cs[c - 1][m].vaddr,
+			css->binary_params_cs[c - 1][m].size);
+	}
 
 	/* Configure ISP stage */
 
@@ -4103,6 +4108,7 @@ int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 	css->base = base;
 	css->mmu_l1_addr = mmu_l1_addr;
 	css->current_binary = -1;
+	css->pipe_id = IPU3_CSS_PIPE_ID_NUM;
 
 	r = ipu3_css_ctrl_init(css, &css->ctrls);
 	if (r)
@@ -4176,11 +4182,30 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 	const struct v4l2_pix_format *in = &queue[IPU3_CSS_QUEUE_IN].pix_fmt;
 	const struct v4l2_pix_format *out = &queue[IPU3_CSS_QUEUE_OUT].pix_fmt;
 	const struct v4l2_pix_format *vf = &queue[IPU3_CSS_QUEUE_VF].pix_fmt;
+	unsigned int binary_mode = (css->pipe_id == IPU3_CSS_PIPE_ID_CAPTURE) ?
+		IA_CSS_BINARY_MODE_PRIMARY : IA_CSS_BINARY_MODE_VIDEO;
 
 	int i, j;
+	u32 stripe_w = 0;
+	u32 stripe_h = 0;
 
 	if (!ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_IN]))
 		return -EINVAL;
+
+	/* Find out the strip size boundary */
+	for (i = 0; i < binary_nr; i++) {
+		struct imgu_fw_info *bi = &css->fwp->binary_header[i];
+
+		u32 max_width = bi->info.isp.sp.output.max_width;
+		u32 max_height = bi->info.isp.sp.output.max_height;
+
+		if (bi->info.isp.sp.iterator.num_stripes <= 1) {
+			stripe_w = stripe_w ?
+				min(stripe_w, max_width) : max_width;
+			stripe_h = stripe_h ?
+				min(stripe_h, max_height) : max_height;
+		}
+	}
 
 	for (i = 0; i < binary_nr; i++) {
 		struct imgu_fw_info *bi = &css->fwp->binary_header[i];
@@ -4197,11 +4222,12 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 		    !bi->info.isp.sp.enable.input_raw)
 			continue;
 
-		/* Since input is RGGB bayer, need to process colors */
-		if (bi->info.isp.sp.enable.luma_only)
+		/* Check binary mode */
+		if (bi->info.isp.sp.pipeline.mode != binary_mode)
 			continue;
 
-		if (bi->info.isp.sp.iterator.num_stripes > 1)
+		/* Since input is RGGB bayer, need to process colors */
+		if (bi->info.isp.sp.enable.luma_only)
 			continue;
 
 		if (in->width < bi->info.isp.sp.input.min_width ||
@@ -4230,6 +4256,12 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 			if (out->width > bi->info.isp.sp.internal.max_width ||
 			    out->height > bi->info.isp.sp.internal.max_height)
 				continue;
+
+			/* Skip stripe binary if not necessary. */
+			if ((out->width <= stripe_w &&
+			    out->height <= stripe_h) &&
+			    bi->info.isp.sp.iterator.num_stripes > 1)
+				continue;
 		}
 
 		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_VF])) {
@@ -4247,6 +4279,14 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 			    vf->width > bi->info.isp.sp.output.max_width ||
 			    vf->height < bi->info.isp.sp.output.min_height ||
 			    vf->height > bi->info.isp.sp.output.max_height)
+				continue;
+
+			/* Skip stripe binary if not necessary. */
+			if (!ipu3_css_queue_enabled(
+			    &queue[IPU3_CSS_QUEUE_OUT]) &&
+			    (vf->width <= stripe_w &&
+			    vf->height <= stripe_h) &&
+			    bi->info.isp.sp.iterator.num_stripes > 1)
 				continue;
 		}
 
@@ -5808,15 +5848,18 @@ static int ipu3_css_cfg_vmem0(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	}
 
 	/* Configure TNR3 VMEM parameters */
-
-	tnr_vmem = ipu3_css_cfg_copy(css, use && use->tnr3_vmem_params,
-				     &user->tnr3_vmem_params, vmem0_old, vmem0,
-				     m, &pofs->vmem.tnr3, sizeof(*tnr_vmem));
-	if (!IS_ERR_OR_NULL(tnr_vmem)) {
-		/* Generate parameter from scratch */
-		for (i = 0; i < IPU3_UAPI_ISP_TNR3_VMEM_LEN; i++)
-			tnr_vmem->sigma[i] = 256;
+	if (css->pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		tnr_vmem = ipu3_css_cfg_copy(css,
+			use && use->tnr3_vmem_params,
+			&user->tnr3_vmem_params, vmem0_old, vmem0,
+			m, &pofs->vmem.tnr3, sizeof(*tnr_vmem));
+		if (!IS_ERR_OR_NULL(tnr_vmem)) {
+			/* Generate parameter from scratch */
+			for (i = 0; i < IPU3_UAPI_ISP_TNR3_VMEM_LEN; i++)
+				tnr_vmem->sigma[i] = 256;
+		}
 	}
+	i = IPU3_UAPI_ISP_TNR3_VMEM_LEN;
 
 	/* Configure XNR3 VMEM parameters */
 
@@ -5853,7 +5896,7 @@ static int ipu3_css_cfg_dmem0(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	struct imgu_fw_param_memory_offsets *pofs = (void *)css->fwp +
 	    bi->blob.memory_offsets.offsets[IMGU_ABI_PARAM_CLASS_PARAM];
 
-	struct ipu3_uapi_isp_tnr3_params *tnr_dmem;
+	struct ipu3_uapi_isp_tnr3_params *tnr_dmem = NULL;
 	struct ipu3_uapi_isp_xnr3_params *xnr_dmem;
 
 	const enum imgu_abi_param_class c = IMGU_ABI_PARAM_CLASS_PARAM;
@@ -5864,14 +5907,16 @@ static int ipu3_css_cfg_dmem0(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	memset(dmem0, 0, bi->info.isp.sp.mem_initializers.params[c][m].size);
 
 	/* Configure TNR3 DMEM0 parameters */
-
-	tnr_dmem = ipu3_css_cfg_copy(css, use && use->tnr3_dmem_params,
-				     &user->tnr3_dmem_params, dmem0_old, dmem0,
-				     m, &pofs->dmem.tnr3, sizeof(*tnr_dmem));
-	if (!IS_ERR_OR_NULL(tnr_dmem)) {
-		/* Generate parameter from scratch */
-		tnr_dmem->knee_y1 = 768;
-		tnr_dmem->knee_y2 = 1280;
+	if (css->pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		tnr_dmem = ipu3_css_cfg_copy(css,
+			use && use->tnr3_dmem_params,
+			&user->tnr3_dmem_params, dmem0_old, dmem0,
+			m, &pofs->dmem.tnr3, sizeof(*tnr_dmem));
+		if (!IS_ERR_OR_NULL(tnr_dmem)) {
+			/* Generate parameter from scratch */
+			tnr_dmem->knee_y1 = 768;
+			tnr_dmem->knee_y2 = 1280;
+		}
 	}
 
 	/* Configure XNR3 DMEM0 parameters */

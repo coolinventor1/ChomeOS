@@ -390,18 +390,9 @@ unsigned long kbase_mem_evictable_reclaim_count_objects(struct shrinker *s,
 		struct shrink_control *sc)
 {
 	struct kbase_context *kctx;
-	struct kbase_mem_phy_alloc *alloc;
-	unsigned long pages = 0;
 
 	kctx = container_of(s, struct kbase_context, reclaim);
-
-	mutex_lock(&kctx->evict_lock);
-
-	list_for_each_entry(alloc, &kctx->evict_list, evict_node)
-		pages += alloc->nents;
-
-	mutex_unlock(&kctx->evict_lock);
-	return pages;
+	return kctx->evict_nents;
 }
 
 /**
@@ -433,7 +424,13 @@ unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s,
 	unsigned long freed = 0;
 
 	kctx = container_of(s, struct kbase_context, reclaim);
-	mutex_lock(&kctx->evict_lock);
+
+	if (sc->gfp_mask & __GFP_FS)
+		mutex_lock(&kctx->evict_lock);
+	else if (!mutex_trylock(&kctx->evict_lock)) {
+		pr_info("DOUG: stop!\n");
+		return SHRINK_STOP;
+	}
 
 	list_for_each_entry_safe(alloc, tmp, &kctx->evict_list, evict_node) {
 		int err;
@@ -458,6 +455,7 @@ unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s,
 		alloc->evicted = alloc->nents;
 
 		kbase_free_phy_pages_helper(alloc, alloc->evicted);
+		kctx->evict_nents -= alloc->nents;
 		freed += alloc->evicted;
 		list_del_init(&alloc->evict_node);
 
@@ -714,6 +712,7 @@ int kbase_mem_evictable_make(struct kbase_mem_phy_alloc *gpu_alloc)
 	 */
 	mutex_lock(&kctx->evict_lock);
 	list_add(&gpu_alloc->evict_node, &kctx->evict_list);
+	kctx->evict_nents += gpu_alloc->nents;
 	mutex_unlock(&kctx->evict_lock);
 	kbase_mem_evictable_mark_reclaim(gpu_alloc);
 
@@ -733,6 +732,7 @@ bool kbase_mem_evictable_unmake(struct kbase_mem_phy_alloc *gpu_alloc)
 	 * longer eligible for eviction.
 	 */
 	mutex_lock(&kctx->evict_lock);
+	kctx->evict_nents -= gpu_alloc->nents;
 	list_del_init(&gpu_alloc->evict_node);
 	mutex_unlock(&kctx->evict_lock);
 

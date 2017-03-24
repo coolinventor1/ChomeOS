@@ -1217,6 +1217,7 @@ struct kbase_context {
 	struct shrinker         reclaim;
 	struct list_head        evict_list;
 	struct mutex            evict_lock;
+	unsigned int		evict_nents;
 
 	struct list_head waiting_soft_jobs;
 	spinlock_t waiting_soft_jobs_lock;

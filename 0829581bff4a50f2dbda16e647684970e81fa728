@@ -254,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "b125995a_3500e484",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87fbca3f_c03654cf",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17705b9c_b20cf60f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -274,6 +292,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048d0975_4d7c5dd2",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17705b9c_b20cf60f",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "550709ec_5cff259a",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce756fb_12b7a308",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 57
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb82be4b_ca6f4d72",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -314,6 +380,24 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88eb7fb0_61efe84d",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb82be4b_ca6f4d72",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -337,6 +421,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0316423_34ab7576",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fcb4207_dfa05b56",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -403,6 +511,30 @@
     },
     {
       "key": {
+        "uuid": "cb726f89_dea83ebe",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "as name of define implies, this is the value for \"version 3\" as per spec",
+      "parentUuid": "95f82aa6_bc2dd5c4",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8930c623_b8fb8d31",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -414,6 +546,24 @@
       "writtenOn": "2017-03-11T02:57:30Z",
       "side": 1,
       "message": "I think we should apply |usr_msg_q_lock| here.",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ccce3e2_3d212c92",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "all callers hold it. comment aded",
+      "parentUuid": "8930c623_b8fb8d31",
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -434,6 +584,24 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa3ad2a_9a584768",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae4fde7_456b6e3f",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -713,6 +881,30 @@
     },
     {
       "key": {
+        "uuid": "2300cb51_0fd6ded2",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "we use 0 to indicate we\u0027re not waiting",
+      "parentUuid": "ec7c30d0_a6a38283",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 25
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "237bfa06_656c61d3",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -733,6 +925,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfe28a2_0117470f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237bfa06_656c61d3",
+      "range": {
+        "startLine": 584,
+        "startChar": 48,
+        "endLine": 584,
+        "endChar": 79
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -759,6 +975,30 @@
     },
     {
       "key": {
+        "uuid": "ee526921_ffde3955",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10309dbc_4522833f",
+      "range": {
+        "startLine": 590,
+        "startChar": 1,
+        "endLine": 590,
+        "endChar": 42
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "457c5469_b2990931",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -782,6 +1022,30 @@
     },
     {
       "key": {
+        "uuid": "2f4fa769_989b8c67",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "457c5469_b2990931",
+      "range": {
+        "startLine": 592,
+        "startChar": 37,
+        "endLine": 592,
+        "endChar": 43
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d10e12ac_94436141",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -793,6 +1057,24 @@
       "writtenOn": "2017-03-16T02:07:37Z",
       "side": 1,
       "message": "qq: Do we need to memorize the le_mtu?",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc3910c_14f76371",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "no. actual le stack will ask about that itself. we need packet count for our logic",
+      "parentUuid": "d10e12ac_94436141",
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -822,6 +1104,30 @@
     },
     {
       "key": {
+        "uuid": "bfa5b212_c363dbad",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef45ebd_50fb424b",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 5
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13ead4ae_e2972c22",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -833,6 +1139,30 @@
       "writtenOn": "2017-03-16T02:07:37Z",
       "side": 1,
       "message": "nit: Add a comment above to describe the reason of waiting here.",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a112f94_9d60de34",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "the comment above does describe this, and there is no waiting - trylock is instant",
+      "parentUuid": "13ead4ae_e2972c22",
       "range": {
         "startLine": 603,
         "startChar": 2,
@@ -865,6 +1195,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc95ab32_4fc243bb",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7671e7c_7531e859",
+      "range": {
+        "startLine": 604,
+        "startChar": 2,
+        "endLine": 604,
+        "endChar": 15
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -908,6 +1262,30 @@
     },
     {
       "key": {
+        "uuid": "07c39c09_1257702c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "this command cannot fail. but if it somehow does, values ca nbe ignored, so us editing ignored values is safe",
+      "parentUuid": "f61756d9_7d740f9d",
+      "range": {
+        "startLine": 609,
+        "startChar": 11,
+        "endLine": 609,
+        "endChar": 38
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dea76076_ac6532c3",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -928,6 +1306,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e2eb3e_981e6972",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea76076_ac6532c3",
+      "range": {
+        "startLine": 622,
+        "startChar": 12,
+        "endLine": 622,
+        "endChar": 41
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -994,6 +1396,54 @@
     },
     {
       "key": {
+        "uuid": "4c905601_20f7cbe9",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8de4b0_b41a6730",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 633,
+        "endChar": 32
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08a3178c_7fe924ad",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "no need. if fail (impossible) we\u0027re editing ignored data anyways",
+      "parentUuid": "bb706d69_5ee14028",
+      "range": {
+        "startLine": 633,
+        "startChar": 6,
+        "endLine": 633,
+        "endChar": 31
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cc5ecf7_afaec42c",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1014,6 +1464,30 @@
       "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb1de9e_9b0172f9",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc5ecf7_afaec42c",
+      "range": {
+        "startLine": 689,
+        "startChar": 46,
+        "endLine": 689,
+        "endChar": 75
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1040,6 +1514,30 @@
     },
     {
       "key": {
+        "uuid": "c1e16f72_b14f39a8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7906bb4f_bcf55742",
+      "range": {
+        "startLine": 780,
+        "startChar": 56,
+        "endLine": 780,
+        "endChar": 79
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d688a34_6a0d416f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1057,6 +1555,24 @@
     },
     {
       "key": {
+        "uuid": "41e62d0e_ef929ca8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "all of this produces no code, just typecasts that are 0 instructions",
+      "parentUuid": "6d688a34_6a0d416f",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2354cc0_438300fb",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1068,6 +1584,30 @@
       "writtenOn": "2017-03-16T02:07:37Z",
       "side": 1,
       "message": "Instead of assigning |evt_data| to these pointers before knowing the type of an event, I think it is better to keep the assignment in each case. it also helps to keep the length of lines \u003c 80 chars.",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 790,
+        "endChar": 94
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72d20b5_da0c980d",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "compiler removes all assignments and variables as these are effectively typecasts only\nmoving will make line length worse as the lines will be the same, but indented more",
+      "parentUuid": "f2354cc0_438300fb",
       "range": {
         "startLine": 784,
         "startChar": 0,
@@ -1126,6 +1666,54 @@
     },
     {
       "key": {
+        "uuid": "2a76008c_bba045a8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bcb295_7ddeb97b",
+      "range": {
+        "startLine": 802,
+        "startChar": 6,
+        "endLine": 802,
+        "endChar": 24
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4741ae23_7fcf2b14",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223751fc_0517b121",
+      "range": {
+        "startLine": 802,
+        "startChar": 26,
+        "endLine": 802,
+        "endChar": 27
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff970d44_7d1077a6",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1149,6 +1737,30 @@
     },
     {
       "key": {
+        "uuid": "4a259700_b4fd65e4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff970d44_7d1077a6",
+      "range": {
+        "startLine": 830,
+        "startChar": 1,
+        "endLine": 830,
+        "endChar": 16
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd78cc7_e492daeb",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1166,6 +1778,24 @@
     },
     {
       "key": {
+        "uuid": "ac10d256_add398bd",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "code is same both ways, no?",
+      "parentUuid": "9bd78cc7_e492daeb",
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "921dd354_54eed69f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1177,6 +1807,30 @@
       "writtenOn": "2017-03-16T02:07:37Z",
       "side": 1,
       "message": "This check is duplicate in case HCI_EVENT_PKT and HCI_ACLDATA_PKT, so we can check it before apply |hci_state_lock| and do an early return if the packet |skb| is invalid.",
+      "range": {
+        "startLine": 844,
+        "startChar": 3,
+        "endLine": 844,
+        "endChar": 88
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e24675a_efd687e7",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "not duplicate - different compare values\ncurrent method of checking if proper device first would result sin faster fast path imho",
+      "parentUuid": "921dd354_54eed69f",
       "range": {
         "startLine": 844,
         "startChar": 3,
@@ -1212,6 +1866,30 @@
     },
     {
       "key": {
+        "uuid": "96596826_f937b260",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "added above",
+      "parentUuid": "2caef945_06cbe8aa",
+      "range": {
+        "startLine": 862,
+        "startChar": 4,
+        "endLine": 862,
+        "endChar": 15
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eeec46ea_3a42c6fc",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -1223,6 +1901,30 @@
       "writtenOn": "2017-03-11T02:57:30Z",
       "side": 1,
       "message": "A warning can be placed here.",
+      "range": {
+        "startLine": 871,
+        "startChar": 3,
+        "endLine": 871,
+        "endChar": 33
+      },
+      "revId": "0829581bff4a50f2dbda16e647684970e81fa728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21308c6_fc7b42cb",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-03-24T00:45:39Z",
+      "side": 1,
+      "message": "not really as these weird things include replies for firmware upload (many many of them)",
+      "parentUuid": "eeec46ea_3a42c6fc",
       "range": {
         "startLine": 871,
         "startChar": 3,

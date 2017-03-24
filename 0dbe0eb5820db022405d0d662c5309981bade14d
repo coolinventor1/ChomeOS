@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e096e95b_a68971be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-24T15:46:56Z",
+      "side": 1,
+      "message": "What \"calls\" ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4775bab_ba8cd6e3",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -19,6 +42,23 @@
         "endLine": 359,
         "endChar": 33
       },
+      "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12685928_35cfb983",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-24T15:46:56Z",
+      "side": 1,
+      "message": "Why would you clear the GPE only in this path? Assuming the firmware cleared the GPEs in the S3 path?",
       "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

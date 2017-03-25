@@ -22,6 +22,30 @@
       "revId": "7b44caafb197541cbb6c3cc80d2649919008ba2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd5af75_6bc590c2",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-25T01:27:03Z",
+      "side": 1,
+      "message": "It doesn\u0027t. I forget to take it out. I\u0027ll remove it after we figure out the other changes needed for this patch.",
+      "parentUuid": "65f86c73_630fbebe",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 894,
+        "endChar": 36
+      },
+      "revId": "7b44caafb197541cbb6c3cc80d2649919008ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -281,10 +281,18 @@ int rockchip_gem_mmap_buf(struct drm_gem_object *obj,
 			  struct vm_area_struct *vma)
 {
 	int ret;
+	pgprot_t cached_pgprot = vm_get_page_prot(vma->vm_flags);
+	struct rockchip_gem_object *rk_obj = to_rockchip_obj(vma->vm_private_data);
 
 	ret = drm_gem_mmap_obj(obj, obj->size, vma);
 	if (ret)
 		return ret;
+
+	/*
+	 * Removing the write combine page protection flag (set by
+	 * drm_gem_mmap_obj) results in faster accesses to the mapped area.
+	 */
+	vma->vm_page_prot = cached_pgprot;
 
 	return rockchip_drm_gem_object_mmap(obj, vma);
 }
@@ -449,6 +457,34 @@ out:
 	return 0;
 }
 
+static int rockchip_gem_begin_cpu_access(struct dma_buf *dma_buf,
+					 enum dma_data_direction direction)
+{
+	struct rockchip_gem_object *rk_obj = to_rockchip_obj(dma_buf->priv);
+	struct drm_device *drm = rk_obj->base.dev;
+
+	dma_sync_sg_for_cpu(drm->dev, rk_obj->sgt->sgl, rk_obj->sgt->nents,
+			    DMA_FROM_DEVICE);
+
+	printk("successful call of the dma sync begin ioctl with rk_obj %p and drm_dev %p\n", rk_obj, drm);
+
+	return 0;
+}
+
+static int rockchip_gem_end_cpu_access(struct dma_buf *dma_buf,
+				       enum dma_data_direction direction)
+{
+	struct rockchip_gem_object *rk_obj = to_rockchip_obj(dma_buf->priv);
+	struct drm_device *drm = rk_obj->base.dev;
+
+	dma_sync_sg_for_cpu(drm->dev, rk_obj->sgt->sgl, rk_obj->sgt->nents,
+			    DMA_TO_DEVICE);
+
+	printk("successful call of the dma sync end ioctl with rk_obj %p and drm_dev %p\n", rk_obj, drm);
+
+	return 0;
+}
+
 static const struct dma_buf_ops rockchip_gem_prime_dmabuf_ops = {
 	.attach = drm_gem_map_attach,
 	.detach = drm_gem_map_detach,
@@ -462,6 +498,8 @@ static const struct dma_buf_ops rockchip_gem_prime_dmabuf_ops = {
 	.mmap = drm_gem_dmabuf_mmap,
 	.vmap = drm_gem_dmabuf_vmap,
 	.vunmap = drm_gem_dmabuf_vunmap,
+	.begin_cpu_access = rockchip_gem_begin_cpu_access,
+	.end_cpu_access = rockchip_gem_end_cpu_access,
 };
 
 struct dma_buf *rockchip_gem_prime_export(struct drm_device *dev,

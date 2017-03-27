@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09fe811e_74115ce8",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5837,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-03-27T18:29:13Z",
+      "side": 1,
+      "message": "what is the difference between this new event (PDEV_TPC_TABLE_EVENTID) and the PDEV_TPC_CONFIG_EVENTID ?",
+      "revId": "3dd00ad2ed3665b8132b17071abf58dcf420a798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

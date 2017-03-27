@@ -62,6 +62,9 @@ int rockchip_gem_dumb_create(struct drm_file *file_priv,
 int rockchip_gem_dumb_map_offset(struct drm_file *file_priv,
 				 struct drm_device *dev, uint32_t handle,
 				 uint64_t *offset);
+struct dma_buf *rockchip_gem_prime_export(struct drm_device *dev,
+					  struct drm_gem_object *obj,
+					  int flags);
 int rockchip_gem_map_offset_ioctl(struct drm_device *drm, void *data,
 				  struct drm_file *file_priv);
 /*

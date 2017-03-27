@@ -638,6 +638,7 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	struct device *dev = &spi->dev;
 	struct cros_ec_device *ec_dev;
 	struct cros_ec_spi *ec_spi;
+	struct spi_device *spidev;
 	int err;
 
 	spi->bits_per_word = 8;
@@ -672,13 +673,25 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 
 	err = cros_ec_register(ec_dev);
 	if (err) {
-		dev_err(dev, "cannot register EC\n");
-		return err;
+		dev_err(dev, "cannot register EC, fallback to spidev\n");
+		ec_dev->irq = 0;
+		/* HACK: add a spidev on the interface for flashing */
+		spidev = spi_alloc_device(spi->master);
+		dev_set_name(&spidev->dev, "%s.spidev", dev_name(&spi->dev));
+		strncpy(spidev->modalias, "spidev", SPI_NAME_SIZE);
+		spidev->max_speed_hz = spi->max_speed_hz;
+		err = device_add(&spidev->dev);
+		if (err < 0)
+			dev_err(dev, "can't add %s, status %d\n",
+				dev_name(&spidev->dev), err);
+		else
+			dev_info(dev, "registered SPIDEV %s\n",
+				 dev_name(&spidev->dev));
+	} else {
+		device_init_wakeup(&spi->dev, true);
 	}
 
-	device_init_wakeup(&spi->dev, true);
-
-	return 0;
+	return err;
 }
 
 static int cros_ec_spi_remove(struct spi_device *spi)

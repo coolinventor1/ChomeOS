@@ -122,6 +122,24 @@
       "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74700608_9d44dc9f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-03-27T21:16:31Z",
+      "side": 1,
+      "message": "Archana, what Aaron is referring to here is the clearing of GPE for S3 as well as S0ix (not just in suspend and resume paths).",
+      "parentUuid": "74ea4c63_934ab44a",
+      "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

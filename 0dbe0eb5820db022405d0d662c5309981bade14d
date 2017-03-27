@@ -104,6 +104,24 @@
       "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ea4c63_934ab44a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-27T17:45:53Z",
+      "side": 1,
+      "message": "I missed that change? I still see the change conditionalized on !pm_suspend_via_firmware(). That\u0027s fine, bit it\u0027s important to note your assumption which I think that in the pm_suspend_via_firmware() case you are counting on the firmware to clear the gpe bits? Or some other mechanism?",
+      "parentUuid": "75a29b20_1cdde639",
+      "revId": "0dbe0eb5820db022405d0d662c5309981bade14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e54ca5_2268056c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-27T17:45:53Z",
+      "side": 1,
+      "message": "Put the else on the same line as } ?",
+      "revId": "392d6343e1713cd283f530a2adfa8df5ad5e4fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

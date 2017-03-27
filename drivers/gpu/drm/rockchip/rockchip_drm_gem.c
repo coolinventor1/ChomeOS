@@ -449,6 +449,40 @@ out:
 	return 0;
 }
 
+static const struct dma_buf_ops rockchip_gem_prime_dmabuf_ops = {
+	.attach = drm_gem_map_attach,
+	.detach = drm_gem_map_detach,
+	.map_dma_buf = drm_gem_map_dma_buf,
+	.unmap_dma_buf = drm_gem_unmap_dma_buf,
+	.release = drm_gem_dmabuf_release,
+	.kmap_atomic = drm_gem_dmabuf_kmap_atomic,
+	.kunmap_atomic = drm_gem_dmabuf_kunmap_atomic,
+	.kmap = drm_gem_dmabuf_kmap,
+	.kunmap = drm_gem_dmabuf_kunmap,
+	.mmap = drm_gem_dmabuf_mmap,
+	.vmap = drm_gem_dmabuf_vmap,
+	.vunmap = drm_gem_dmabuf_vunmap,
+};
+
+struct dma_buf *rockchip_gem_prime_export(struct drm_device *dev,
+					  struct drm_gem_object *obj,
+					  int flags)
+{
+	struct dma_buf_export_info exp_info = {
+		.exp_name = KBUILD_MODNAME, /* white lie for debug */
+		.owner = dev->driver->fops->owner,
+		.ops = &rockchip_gem_prime_dmabuf_ops,
+		.size = obj->size,
+		.flags = flags,
+		.priv = obj,
+	};
+
+	if (dev->driver->gem_prime_res_obj)
+		exp_info.resv = dev->driver->gem_prime_res_obj(obj);
+
+	return dma_buf_export(&exp_info);
+}
+
 /*
  * rockchip_gem_dumb_create - (struct drm_driver)->dumb_create callback
  * function

@@ -1076,7 +1076,30 @@ extern struct drm_gem_object *drm_gem_prime_import(struct drm_device *dev,
 		struct dma_buf *dma_buf);
 extern int drm_gem_prime_fd_to_handle(struct drm_device *dev,
 		struct drm_file *file_priv, int prime_fd, uint32_t *handle);
+extern int drm_gem_map_attach(struct dma_buf *dma_buf,
+			      struct device *target_dev,
+			      struct dma_buf_attachment *attach);
+extern void drm_gem_map_detach(struct dma_buf *dma_buf,
+			       struct dma_buf_attachment *attach);
+
+extern struct sg_table *drm_gem_map_dma_buf(struct dma_buf_attachment *attach,
+					    enum dma_data_direction dir);
+extern void drm_gem_unmap_dma_buf(struct dma_buf_attachment *attach,
+				  struct sg_table *sgt,
+				  enum dma_data_direction dir);
 extern void drm_gem_dmabuf_release(struct dma_buf *dma_buf);
+extern void *drm_gem_dmabuf_vmap(struct dma_buf *dma_buf);
+extern void drm_gem_dmabuf_vunmap(struct dma_buf *dma_buf, void *vaddr);
+extern void *drm_gem_dmabuf_kmap_atomic(struct dma_buf *dma_buf,
+					unsigned long page_num);
+extern void drm_gem_dmabuf_kunmap_atomic(struct dma_buf *dma_buf,
+					 unsigned long page_num, void *addr);
+extern void *drm_gem_dmabuf_kmap(struct dma_buf *dma_buf,
+				 unsigned long page_num);
+extern void drm_gem_dmabuf_kunmap(struct dma_buf *dma_buf,
+				  unsigned long page_num, void *addr);
+extern int drm_gem_dmabuf_mmap(struct dma_buf *dma_buf,
+			       struct vm_area_struct *vma);
 
 extern int drm_prime_sg_to_page_addr_arrays(struct sg_table *sgt, struct page **pages,
 					    dma_addr_t *addrs, int max_pages);

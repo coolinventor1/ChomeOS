@@ -451,6 +451,7 @@ suspend_fail:
 table_complete_fail:
 add_target_fail:
 	dm_unlock_md_type(md);
+	dm_table_destroy(table);
 dm_table_create_fail:
 	dm_put(md);
 dm_create_fail:

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f1faf5_23b3129b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-28T03:52:21Z",
+      "side": 1,
+      "message": "nit: Was there a merge conflict that degraded this from UPSTREAM to BACKPORT? The original patch seems trivial and identical to this CL.",
+      "revId": "a8fb1f163a8f8ab39449e435ea46a2fad6ab72a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

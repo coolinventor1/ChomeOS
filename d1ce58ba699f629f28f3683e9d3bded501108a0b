@@ -22,6 +22,30 @@
       "revId": "d1ce58ba699f629f28f3683e9d3bded501108a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2591c869_58adf65b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-03-28T23:03:22Z",
+      "side": 1,
+      "message": "sorry, wrong id, should be \nhttps://issuetracker.google.com/issues/36659825\n\nReference Info: 36659825 Fievel PVT - low external webcam quality (grainy, incorrect colors)",
+      "parentUuid": "d14af454_62b6834a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "d1ce58ba699f629f28f3683e9d3bded501108a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

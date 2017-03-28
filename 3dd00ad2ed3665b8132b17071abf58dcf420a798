@@ -16,6 +16,24 @@
       "revId": "3dd00ad2ed3665b8132b17071abf58dcf420a798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a352d24_765f3ec1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5837,
+      "author": {
+        "id": 1122364
+      },
+      "writtenOn": "2017-03-28T17:22:52Z",
+      "side": 1,
+      "message": "According to QCA\u0027s email, \"The event from FW for the PDEV_TPC_CONFIG_EVENTID doesn’t contain CTL power table info.\nEvent for PDEV_TPC_TABLE_EVENTID(newly added) contains CTL power table info.\"",
+      "parentUuid": "09fe811e_74115ce8",
+      "revId": "3dd00ad2ed3665b8132b17071abf58dcf420a798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

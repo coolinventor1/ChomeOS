@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "616933f2_7d8f5ca9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-03-28T18:31:51Z",
+      "side": 1,
+      "message": "re the hotlinking, I can file an internal bug to make sure that BUG\u003db:\u003cbug number\u003e uses the \"issuetracker\" links instead of the internal buganizer ones.\n\nFor now, please change this to BUG\u003db:35578414 as chrome-os-partner hotlink is meaningless now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "9afec16893842834d4558d73c87f29e04fdff550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

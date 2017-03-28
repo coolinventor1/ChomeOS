@@ -1303,7 +1303,7 @@ static void ieee80211_drv_tx(struct ieee80211_local *local,
 
 	__skb_queue_tail(&txqi->queue, skb);
 	spin_unlock_bh(&txqi->queue.lock);
-
+	info->tx_start_time =  ieee80211_txdely_get_time();
 	drv_wake_tx_queue(local, txqi);
 
 	return;

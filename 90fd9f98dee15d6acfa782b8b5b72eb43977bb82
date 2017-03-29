@@ -22,6 +22,29 @@
       "revId": "90fd9f98dee15d6acfa782b8b5b72eb43977bb82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "399d3673_11b59914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-29T00:39:03Z",
+      "side": 1,
+      "message": "Please add:\nCQ-DEPEND\u003dCL:461306\n\nso we make sure to fix the memory leak before committing.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "90fd9f98dee15d6acfa782b8b5b72eb43977bb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

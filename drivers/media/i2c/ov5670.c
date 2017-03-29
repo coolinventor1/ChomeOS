@@ -993,9 +993,11 @@ static int ov5670_set_stream(struct v4l2_subdev *subdev, int enable)
 	struct ov5670_sensor *sensor = to_ov5670_sensor(subdev);
 	int rval = 0;
 
-	rval = ov5670_set_power(subdev, enable);
-	if (rval)
-		return rval;
+	if (enable) {
+		rval = ov5670_set_power(subdev, enable);
+		if (rval)
+			return rval;
+	}
 
 	mutex_lock(&sensor->mutex);
 
@@ -1013,6 +1015,9 @@ static int ov5670_set_stream(struct v4l2_subdev *subdev, int enable)
 
 out:
 	mutex_unlock(&sensor->mutex);
+
+	if (!enable)
+		ov5670_set_power(subdev, enable);
 
 	return rval;
 }

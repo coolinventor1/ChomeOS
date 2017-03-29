@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c75531be_f91aa7e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-29T04:02:40Z",
+      "side": 1,
+      "message": "I think we need a better test for this and other CLs. At least checking if the camera in question works.",
+      "revId": "340a6af0bd5582c48dcf2da1270cbc4fdfc035bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

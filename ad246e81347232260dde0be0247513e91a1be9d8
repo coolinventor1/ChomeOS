@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f89a3abe_6d68b53e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-30T14:09:06Z",
+      "side": 1,
+      "message": "Now that this code is identical why not make it a function that both cros_ec_suspend() and cros_ec_resume can call returning if s0ix was taken or not?  The there\u0027s no need for repeating the same stanza of code.",
+      "revId": "ad246e81347232260dde0be0247513e91a1be9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

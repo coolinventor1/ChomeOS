@@ -47,12 +47,16 @@
 
 / {
 	model = "Google Bob";
-	compatible = "google,bob-rev11", "google,bob-rev10",
-		     "google,bob-rev9", "google,bob-rev8",
-		     "google,bob-rev7", "google,bob-rev6",
-		     "google,bob-rev5", "google,bob-rev4",
-		     "google,bob-rev3", "google,bob-rev2",
+	compatible = "google,bob-rev2",
 		     "google,bob", "google,gru", "rockchip,rk3399";
+};
+
+&dmc_opp_table {
+	opp02 {
+		opp-suspend;
+	};
+
+	/delete-node/ opp03;
 };
 
 /*

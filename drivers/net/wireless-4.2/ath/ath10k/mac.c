@@ -7962,8 +7962,11 @@ int ath10k_mac_register(struct ath10k *ar)
 	 * long. Otherwise firmware's scheduling algorithm doesn't reach
 	 * optimal performance.
 	 */
-	if (test_bit(ATH10K_FW_FEATURE_PEER_FLOW_CONTROL, ar->fw_features))
-		ar->hw->txq_ac_max_pending = 2048;
+	if (test_bit(ATH10K_FW_FEATURE_PEER_FLOW_CONTROL, ar->fw_features)) {
+		ar->hw->txq_ac_max_pending = ath10k_tx_pending;
+		ath10k_warn(ar, "txq_max_pending value : %d\n",
+			    ar->hw->txq_ac_max_pending);
+	}
 
 	ret = ath10k_wow_init(ar);
 	if (ret) {

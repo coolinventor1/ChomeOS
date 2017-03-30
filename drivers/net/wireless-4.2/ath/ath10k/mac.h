@@ -43,6 +43,7 @@ struct rfc1042_hdr {
 
 extern u32 ath10k_default_antenna_2g;
 extern u32 ath10k_default_antenna_5g;
+extern u32 ath10k_tx_pending;
 
 struct ath10k *ath10k_mac_create(size_t priv_size);
 void ath10k_mac_destroy(struct ath10k *ar);

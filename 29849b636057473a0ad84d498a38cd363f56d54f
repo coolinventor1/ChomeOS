@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "590df1d1_f7911d86",
+        "filename": "include/uapi/linux/sock_diag.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-31T04:00:47Z",
+      "side": 1,
+      "message": "Please use BACKPORT: in the changelog, as the upstream commit (64be0aed59ad519d6f2160868734f7e278290ac1) uses \"SOCK_DESTROY\" here.",
+      "revId": "29849b636057473a0ad84d498a38cd363f56d54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

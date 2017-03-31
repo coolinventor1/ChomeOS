@@ -818,6 +818,16 @@ struct mm_struct *get_task_mm(struct task_struct *task)
 }
 EXPORT_SYMBOL_GPL(get_task_mm);
 
+static bool android_mm_access(struct task_struct *task)
+{
+	bool result;
+
+	rcu_read_lock();
+	result = ns_capable(__task_cred(task)->user_ns, CAP_SYS_RESOURCE);
+	rcu_read_unlock();
+	return result;
+}
+
 struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
 {
 	struct mm_struct *mm;
@@ -830,7 +840,7 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
 	mm = get_task_mm(task);
 	if (mm && mm != current->mm &&
 			!ptrace_may_access(task, mode) &&
-			!capable(CAP_SYS_RESOURCE)) {
+			!android_mm_access(task)) {
 		mmput(mm);
 		mm = ERR_PTR(-EACCES);
 	}

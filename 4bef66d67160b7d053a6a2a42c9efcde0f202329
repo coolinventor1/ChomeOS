@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48368934_8c5dbe0a",
+        "filename": "net/ipv4/inet_diag.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-31T04:03:05Z",
+      "side": 1,
+      "message": "This commit should use \"BACKPORT:\" in the changelog as well.",
+      "revId": "4bef66d67160b7d053a6a2a42c9efcde0f202329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

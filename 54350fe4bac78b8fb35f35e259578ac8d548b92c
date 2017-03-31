@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7dfc2da_f5a89551",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-31T14:54:29Z",
+      "side": 1,
+      "message": "This curly needs to be on its own line. This is a function.",
+      "revId": "54350fe4bac78b8fb35f35e259578ac8d548b92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c44160a_240dd055",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-03-31T14:54:29Z",
+      "side": 1,
+      "message": "You do realize you could have returned sleep type. Like s0ix or not.\n\nstatic bool cros_ec_is_s3_suspend_clear_gpe(void)\n{\n  bool s3suspend \u003d true;\n  if (!acpi_disabled \u0026\u0026 !pm_suspend_via_firmware()) {\n    s3suspend \u003d false;\n#if CONFIG_ACPI\n   if (ec_wake_gpe \u003e\u003d 0)\n     acpi_clear_gpe(NULL, ec_wake_gpe);\n#endif\n  }\n  return s3suspend;\n}\n\nif (cros_ec_is_s3_suspend_clear_gpe())\n   sleep_event \u003d ...;\nelse\n   sleep_event \u003d ...;",
+      "revId": "54350fe4bac78b8fb35f35e259578ac8d548b92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

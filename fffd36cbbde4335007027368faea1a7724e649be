@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9bd6698_e1b01553",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-31T02:34:15Z",
+      "side": 1,
+      "message": "Azhar, your Conflicts text below didn\u0027t help me. Let me give it a try and see what you think:\n\nConflicts:\n- v4.6 added the flag in the probe function instead. No need to remove it from the chromeos-3.18 probe function since it was never there.\n- Pure textual conflict with unrelated flag MMC_CAP_BUS_WIDTH_TEST which is gone upstream (why?)",
+      "revId": "fffd36cbbde4335007027368faea1a7724e649be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6dadbb_f8366cd2",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-31T02:34:15Z",
+      "side": 1,
+      "message": "How about moving WIDTH_TEST on the second line to keep the first line closer to upstream code and make the diff with upstream simpler to read?",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "fffd36cbbde4335007027368faea1a7724e649be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

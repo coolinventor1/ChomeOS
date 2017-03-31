@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "039864ed_a15ce633",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-31T04:07:38Z",
+      "side": 1,
+      "message": "I think it\u0027s generally preferred to use the `git cherry-pick -x` format here, because scripts might try to parse these changelogs to figure out the origin of each patch.",
+      "revId": "fa5fed25fb01af313a9fdeb429c9534e9d4cdb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

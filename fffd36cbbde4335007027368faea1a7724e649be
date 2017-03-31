@@ -81,6 +81,30 @@
       "revId": "fffd36cbbde4335007027368faea1a7724e649be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9ec88b_4e34e4d4",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-31T19:44:57Z",
+      "side": 1,
+      "message": "It\u0027s a (very minor) trade-off between minimising and making easier to read: 1. the current diff above, versus: 2. the future difference between chromeos-3.18 and upstream after this gets merged.\nNo big deal forget it.",
+      "parentUuid": "ac1a100a_9e55d151",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "fffd36cbbde4335007027368faea1a7724e649be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

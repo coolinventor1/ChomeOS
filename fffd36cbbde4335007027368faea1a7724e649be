@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9927ea4e_6a8e509a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177294
+      },
+      "writtenOn": "2017-03-31T16:34:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b9bd6698_e1b01553",
+      "revId": "fffd36cbbde4335007027368faea1a7724e649be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b6dadbb_f8366cd2",
         "filename": "drivers/mmc/host/sdhci-acpi.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-03-31T02:34:15Z",
       "side": 1,
       "message": "How about moving WIDTH_TEST on the second line to keep the first line closer to upstream code and make the diff with upstream simpler to read?",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "fffd36cbbde4335007027368faea1a7724e649be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac1a100a_9e55d151",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1177294
+      },
+      "writtenOn": "2017-03-31T16:34:21Z",
+      "side": 1,
+      "message": "Would prefer to keep it as it is. So as to keep the original code untouched.",
+      "parentUuid": "7b6dadbb_f8366cd2",
       "range": {
         "startLine": 233,
         "startChar": 12,

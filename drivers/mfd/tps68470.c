@@ -15,6 +15,7 @@
 
 #include <linux/module.h>
 #include <linux/regmap.h>
+#include <linux/delay.h>
 #include <linux/acpi.h>
 #include <linux/mfd/core.h>
 #include <linux/mfd/tps68470.h>
@@ -31,14 +32,15 @@ static const struct mfd_cell tps68470s[] = {
 	},
 };
 
-/**
+/*
  * tps68470_reg_read: Read a single tps68470 register.
  *
  * @tps: Device to read from.
  * @reg: Register to read.
  * @val: Contians the value
  */
-int tps68470_reg_read(struct tps68470 *tps, unsigned int reg, unsigned int *val)
+int tps68470_reg_read(struct tps68470 *tps, unsigned int reg,
+			unsigned int *val)
 {
 	return regmap_read(tps->regmap, reg, val);
 }
@@ -52,7 +54,8 @@ EXPORT_SYMBOL_GPL(tps68470_reg_read);
  * @reg: Register to write to.
  * @val: Value to write.
  */
-int tps68470_reg_write(struct tps68470 *tps, unsigned int reg, unsigned int val)
+int tps68470_reg_write(struct tps68470 *tps, unsigned int reg,
+			unsigned int val)
 {
 	return regmap_write(tps->regmap, reg, val);
 }
@@ -163,6 +166,11 @@ static int tps68470_probe(struct i2c_client *client,
 	 */
 	tps68470_reg_write(tps, TPS68470_REG_GPCTL1A, 0);
 	tps68470_reg_write(tps, TPS68470_REG_GPCTL2A, 0);
+
+	/* Enable daisy chain */
+	tps68470_set_bits(tps, TPS68470_REG_S_I2C_CTL, 1, 1);
+	usleep_range(TPS68470_DAISY_CHAIN_DELAY,
+			TPS68470_DAISY_CHAIN_DELAY + 10);
 
 	return 0;
 fail:

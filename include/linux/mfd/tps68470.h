@@ -148,6 +148,7 @@
 #define TPS68470_GPIO_MODE_OUT_CMOS	2
 #define TPS68470_GPIO_MODE_OUT_ODRAIN	3
 
+#define TPS68470_PLL_STARTUP_DELAY	1000 /* usecs */
 #define TPS68470_DAISY_CHAIN_DELAY	3000 /* usecs */
 
 enum tps68470_regulator_id {

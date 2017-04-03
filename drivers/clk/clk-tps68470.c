@@ -17,6 +17,7 @@
 
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
+#include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/mfd/tps68470.h>
@@ -180,6 +181,10 @@ static int tps68470_clk_prepare(struct clk_hw *hw)
 	    TPS68470_CLK_SRC_XTAL << TPS68470_CLK_SRC_SHIFT;
 
 	tps68470_reg_write(tps, TPS68470_REG_PLLCTL, val);
+
+	/* Typical PLL start up time for TPS68470 */
+	usleep_range(TPS68470_PLL_STARTUP_DELAY,
+			TPS68470_PLL_STARTUP_DELAY + 10);
 
 	return 0;
 }

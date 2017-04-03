@@ -1300,12 +1300,12 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 		goto out_dp_clk_pre;
 	}
 
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
-
 	if (dp->plat_data->power_on_start)
 		dp->plat_data->power_on_start(dp->plat_data);
 
 	phy_power_on(dp->phy);
+
+	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
 
 	ret = analogix_dp_init_dp(dp);
 	if (ret)

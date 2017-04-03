@@ -28,10 +28,7 @@
  */
 #define TPS68470_N_LOGIC_OUTPUT	3
 #define TPS68470_N_REGULAR_GPIO	7
-/* FIXME: hiding daisy-chain config as gpio for now */
-#define TPS68470_N_I2C_DC_AS_GPIO 1
-#define TPS68470_N_GPIO	(TPS68470_N_LOGIC_OUTPUT + TPS68470_N_REGULAR_GPIO + \
-			 TPS68470_N_I2C_DC_AS_GPIO)
+#define TPS68470_N_GPIO	(TPS68470_N_LOGIC_OUTPUT + TPS68470_N_REGULAR_GPIO)
 
 struct tps68470_gpio_data {
 	struct tps68470 *tps68470;
@@ -54,11 +51,6 @@ static int tps68470_gpio_get(struct gpio_chip *gc, unsigned offset)
 	    offset < TPS68470_N_LOGIC_OUTPUT + TPS68470_N_REGULAR_GPIO) {
 		reg = TPS68470_REG_SGPO;
 		offset -= TPS68470_N_REGULAR_GPIO;
-	} else if (offset >= TPS68470_N_LOGIC_OUTPUT +
-			TPS68470_N_REGULAR_GPIO) {
-		/* read i2c daisy-chaining status */
-		ret = tps68470_reg_read(tps, TPS68470_REG_S_I2C_CTL, &val);
-		return val & 0x01;
 	} else {
 		return -EINVAL;
 	}
@@ -86,11 +78,6 @@ static void tps68470_gpio_set(struct gpio_chip *gc, unsigned offset, int value)
 	    offset < TPS68470_N_LOGIC_OUTPUT + TPS68470_N_REGULAR_GPIO) {
 		reg = TPS68470_REG_SGPO;
 		offset -= TPS68470_N_REGULAR_GPIO;
-	} else if (offset >= TPS68470_N_LOGIC_OUTPUT +
-			TPS68470_N_REGULAR_GPIO) {
-		/* enable i2c daisy-chaining */
-		offset = 0;
-		reg = TPS68470_REG_S_I2C_CTL;
 	}
 
 	if (value)
@@ -164,9 +151,6 @@ struct gpiod_lookup_table gpios_table = {
 		  GPIO_LOOKUP("tps68470-gpio", 7, "s_enable", GPIO_ACTIVE_HIGH),
 		  GPIO_LOOKUP("tps68470-gpio", 8, "s_idle", GPIO_ACTIVE_HIGH),
 		  GPIO_LOOKUP("tps68470-gpio", 9, "s_resetn", GPIO_ACTIVE_HIGH),
-		  /* FIXME: Hiding daisy-chain enable behing gpio for now */
-		  GPIO_LOOKUP("tps68470-gpio", 10, "daisy-chain",
-			      GPIO_ACTIVE_HIGH),
 		  {},
 		  },
 };

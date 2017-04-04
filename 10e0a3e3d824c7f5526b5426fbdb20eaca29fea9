@@ -22,6 +22,30 @@
       "revId": "10e0a3e3d824c7f5526b5426fbdb20eaca29fea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "547eebe9_0b288c1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-04-04T20:47:26Z",
+      "side": 1,
+      "message": "yeah looks like it changed... Will update it in next patchset",
+      "parentUuid": "66cebc4a_263b3a6b",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "10e0a3e3d824c7f5526b5426fbdb20eaca29fea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

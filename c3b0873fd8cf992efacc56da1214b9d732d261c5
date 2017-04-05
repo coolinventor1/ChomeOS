@@ -16,6 +16,24 @@
       "revId": "c3b0873fd8cf992efacc56da1214b9d732d261c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9dd23b_7199fec6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-05T03:32:27Z",
+      "side": 1,
+      "message": "Updated with the real thing.",
+      "parentUuid": "9bebff91_a1c49976",
+      "revId": "c3b0873fd8cf992efacc56da1214b9d732d261c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

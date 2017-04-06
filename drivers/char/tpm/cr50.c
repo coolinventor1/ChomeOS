@@ -70,8 +70,10 @@ int cr50_resume(struct device *dev)
 
 	if (pm_suspend_via_firmware())
 		return tpm_pm_resume(dev);
-	else
+	else {
+		set_bit(0, &chip->is_suspended);
 		return 0;
+	}
 }
 EXPORT_SYMBOL(cr50_resume);
 
@@ -91,6 +93,7 @@ int cr50_suspend(struct device *dev)
 		cr50_control_deep_sleep(chip, 1);
 		return tpm_pm_suspend(dev);
 	} else {
+		clear_bit(0, &chip->is_suspended);
 		/*
 		 * TODO(http://crosbug.com/p/59007): stop ignoring errors
 		 * from tpm when the control-deep-sleep command is implemented

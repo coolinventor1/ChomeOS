@@ -70,7 +70,7 @@ struct mem_cgroup_reclaim_cookie {
 struct mem_cgroup_id {
 	int id;
 	atomic_t ref;
-};
+}
 
 /*
  * Per memcg event counter is incremented at every pagein/pageout. With THP,

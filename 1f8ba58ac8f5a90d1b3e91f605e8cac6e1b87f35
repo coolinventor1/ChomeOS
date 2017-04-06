@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f507be4_4e71ba2d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-04-06T07:46:17Z",
+      "side": 0,
+      "message": "This should be a bug in upstream. I\u0027m in a business trip and don\u0027t have access to my elm. Can you try this with the original upstream code? \n\ns/V4L2_BUF_TYPE_VIDEO_CAPTURE/V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE/",
+      "revId": "1f8ba58ac8f5a90d1b3e91f605e8cac6e1b87f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10542213_c0d61031",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-04-06T07:46:17Z",
+      "side": 0,
+      "message": "s/V4L2_BUF_TYPE_VIDEO_OUTPUT/V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE/",
+      "revId": "1f8ba58ac8f5a90d1b3e91f605e8cac6e1b87f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644feda0_25ee301d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-04-06T07:46:17Z",
+      "side": 0,
+      "message": "This should be a bug in upstream. I\u0027m in a business trip and don\u0027t have access to my elm. Can you try this with the original upstream code? \n\ns/V4L2_BUF_TYPE_VIDEO_CAPTURE/V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE/",
+      "revId": "1f8ba58ac8f5a90d1b3e91f605e8cac6e1b87f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2da645_12ab8608",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-04-06T07:46:17Z",
+      "side": 0,
+      "message": "s/V4L2_BUF_TYPE_VIDEO_OUTPUT/V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE/",
+      "revId": "1f8ba58ac8f5a90d1b3e91f605e8cac6e1b87f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

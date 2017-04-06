@@ -91,6 +91,30 @@
       "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e013879_750ee4b3",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1133324
+      },
+      "writtenOn": "2017-04-06T10:23:47Z",
+      "side": 1,
+      "message": "In SDIO IRQ mode, interrupt is always in DATA1. Without PM, we can not detect the interrupt. If it does not have any request from sdio upper layer(PM is off now), but it comes a wifi/bt interrupt in DATA1, we may lost this interrupt because we have no chance to detect it.\nDifferent platform has the different behavior. \nTherefore, we should let PM always on if it is in SDIO DATA1 IRQ mode.",
+      "parentUuid": "9eb75418_a938e51e",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 33
+      },
+      "revId": "77350e1bcebd0b66496d2c0838f7470f663881a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

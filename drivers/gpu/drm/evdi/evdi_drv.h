@@ -31,7 +31,7 @@
 
 struct evdi_fbdev;
 struct evdi_painter;
-struct evdi_flip_queue;
+struct evdi_atomic_commit;
 
 struct evdi_device {
 	struct device *dev;
@@ -46,7 +46,7 @@ struct evdi_device {
 
 	int dev_index;
 
-	struct evdi_flip_queue *flip_queue;
+	struct evdi_atomic_commit *atomic_commit;
 };
 
 struct evdi_gem_object {
@@ -115,9 +115,9 @@ void evdi_painter_close(struct evdi_device *evdi, struct drm_file *file);
 u8 *evdi_painter_get_edid_copy(struct evdi_device *evdi);
 void evdi_painter_mark_dirty(struct evdi_device *evdi,
 			     const struct drm_clip_rect *rect);
+void evdi_painter_send_update_ready_if_needed(struct evdi_device *evdi);
 void evdi_painter_dpms_notify(struct evdi_device *evdi, int mode);
 void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
-				      struct drm_framebuffer *fb,
 				      struct drm_display_mode *mode);
 void evdi_painter_crtc_state_notify(struct evdi_device *evdi, int state);
 

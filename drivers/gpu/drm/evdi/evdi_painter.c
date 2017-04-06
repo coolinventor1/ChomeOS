@@ -312,12 +312,19 @@ void evdi_painter_mark_dirty(struct evdi_device *evdi,
 	memcpy(&painter->dirty_rects[painter->num_dirts], &rect, sizeof(rect));
 	painter->num_dirts++;
 
+unlock:
+	painter_unlock(evdi->painter);
+}
+
+void evdi_painter_send_update_ready_if_needed(struct evdi_device *evdi)
+{
+	struct evdi_painter *painter = evdi->painter;
+
+	painter_lock(evdi->painter);
 	if (painter->was_update_requested) {
 		evdi_painter_send_update_ready(painter);
 		painter->was_update_requested = false;
 	}
-
-unlock:
 	painter_unlock(evdi->painter);
 }
 
@@ -348,13 +355,18 @@ void evdi_painter_crtc_state_notify(struct evdi_device *evdi, int state)
 }
 
 void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
-				      struct drm_framebuffer *fb,
 				      struct drm_display_mode *new_mode)
 {
 	struct evdi_painter *painter = evdi->painter;
+	struct drm_framebuffer *fb = &painter->scanout_fb->base;
+
+	if (fb == NULL)
+		return;
+
 	EVDI_DEBUG("(dev=%d) Notifying mode changed: %dx%d@%d; bpp %d; ",
 		evdi->dev_index, new_mode->hdisplay, new_mode->vdisplay,
 		drm_mode_vrefresh(new_mode), fb->bits_per_pixel);
+
 	EVDI_DEBUG("pixel format %d\n", fb->pixel_format);
 	evdi_painter_send_mode_changed(painter,
 				       new_mode,
@@ -362,11 +374,10 @@ void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
 				       fb->pixel_format);
 }
 
-int
-evdi_painter_connect(struct evdi_device *evdi,
-		     void const __user *edid_data, unsigned int edid_length,
-		     uint32_t sku_area_limit,
-		     struct drm_file *file, int dev_index)
+int evdi_painter_connect(struct evdi_device *evdi,
+			 void const __user *edid_data, unsigned int edid_length,
+			 uint32_t sku_area_limit,
+			 struct drm_file *file, int dev_index)
 {
 	struct evdi_painter *painter = evdi->painter;
 	struct edid *new_edid = NULL;

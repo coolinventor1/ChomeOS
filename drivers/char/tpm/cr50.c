@@ -70,8 +70,10 @@ int cr50_resume(struct device *dev)
 
 	if (pm_suspend_via_firmware())
 		return tpm_pm_resume(dev);
-	else
+	else {
+		clear_bit(0, &chip->is_suspended);
 		return 0;
+	}
 }
 EXPORT_SYMBOL(cr50_resume);
 
@@ -97,6 +99,7 @@ int cr50_suspend(struct device *dev)
 		 * on the tpm side.
 		 */
 		cr50_control_deep_sleep(chip, 0);
+		set_bit(0, &chip->is_suspended);
 		return 0;
 	}
 }

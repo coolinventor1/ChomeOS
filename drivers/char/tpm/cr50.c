@@ -16,6 +16,7 @@
  * This file contains common code for devices with Cr50 firmware.
  */
 
+#include <linux/kthread.h>
 #include <linux/suspend.h>
 #include "cr50.h"
 
@@ -60,10 +61,30 @@ int cr50_control_deep_sleep(struct tpm_chip *chip, bool enable)
 }
 EXPORT_SYMBOL(cr50_control_deep_sleep);
 
+static struct task_struct *dbg_task = NULL;
+static int dbg_thread(void *data)
+{
+	struct tpm_chip *chip = (struct tpm_chip *)data;
+	u32 value;
+
+	printk(KERN_ERR "DBGDBG starting dbg_thread\n");
+	while (!kthread_should_stop()) {
+		tpm2_get_tpm_pt(chip, TPM2_PT_PERMANENT, &value, "reading permanent flags");
+		printk(KERN_ERR "DBGDBG flags = %08x\n", value);
+	}
+	printk(KERN_ERR "DBGDBG stopping dbg_thread\n");
+	return 0;
+}
+
 #ifdef CONFIG_PM_SLEEP
 int cr50_resume(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
+
+	if (dbg_task) {
+		kthread_stop(dbg_task);
+		dbg_task = NULL;
+	}
 
 	/* Disable deep-sleep, ignore if command failed. */
 	cr50_control_deep_sleep(chip, 0);
@@ -71,7 +92,7 @@ int cr50_resume(struct device *dev)
 	if (pm_suspend_via_firmware())
 		return tpm_pm_resume(dev);
 	else {
-		set_bit(0, &chip->is_suspended);
+		//set_bit(0, &chip->is_suspended); // DBGDBG
 		return 0;
 	}
 }
@@ -80,6 +101,9 @@ EXPORT_SYMBOL(cr50_resume);
 int cr50_suspend(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
+
+	if (!dbg_task)
+		dbg_task = kthread_run(dbg_thread, chip, "DBGDBG");
 
 	/*
 	 * - Enable deep-sleep and call tpm_pm_suspend, which sends

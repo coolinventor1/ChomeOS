@@ -462,6 +462,15 @@ void evdi_fbdev_unplug(struct drm_device *dev)
 	}
 }
 
+int evdi_fb_get_bpp(uint32_t format)
+{
+	unsigned int depth;
+	int bpp;
+
+	drm_fb_get_bpp_depth(format, &depth, &bpp);
+	return bpp;
+}
+
 struct drm_framebuffer *evdi_fb_user_fb_create(
 					struct drm_device *dev,
 					struct drm_file *file,
@@ -471,11 +480,8 @@ struct drm_framebuffer *evdi_fb_user_fb_create(
 	struct evdi_framebuffer *ufb;
 	int ret;
 	uint32_t size;
+	int bpp = evdi_fb_get_bpp(mode_cmd->pixel_format);
 
-	unsigned int depth;
-	int bpp;
-
-	drm_fb_get_bpp_depth(mode_cmd->pixel_format, &depth, &bpp);
 	if (bpp != 32) {
 		EVDI_ERROR("Unsupported bpp (%d)\n", bpp);
 		return ERR_PTR(-EINVAL);

@@ -1735,6 +1735,7 @@ struct ieee80211_sta {
 	bool mfp;
 
 	struct ieee80211_txq *txq[IEEE80211_NUM_TIDS];
+	u32 last_tx_bitrate; /* in the unit of 100Kbps */
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));

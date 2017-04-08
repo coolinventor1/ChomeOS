@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2536e882_d37144ea",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001337
+      },
+      "writtenOn": "2017-04-08T00:53:27Z",
+      "side": 1,
+      "message": "I\u0027m trusting you to know for sure that all four of these boards use\nthe 3.14 kernel, because I sure don\u0027t...",
+      "revId": "6b0359f11348e7edc381728e08afd34397dcfb4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

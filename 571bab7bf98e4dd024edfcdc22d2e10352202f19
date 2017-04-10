@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "664644be_b344540c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-10T19:02:34Z",
+      "side": 1,
+      "message": "How does the change relate to the LLVM build?\n(It is actually true that the clang patches touch spin_lock_prefetch())",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "571bab7bf98e4dd024edfcdc22d2e10352202f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

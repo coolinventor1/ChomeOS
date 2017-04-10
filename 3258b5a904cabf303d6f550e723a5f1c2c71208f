@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b015a00_a3ec3292",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-10T17:24:36Z",
+      "side": 1,
+      "message": "Can you specify an IRQ here to avoid \"No IRQ, will use 20ms delay for TPM ready\"? Not sure what\u0027s used for Rowan.",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 8
+      },
+      "revId": "3258b5a904cabf303d6f550e723a5f1c2c71208f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

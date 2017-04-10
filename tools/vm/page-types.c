@@ -166,6 +166,7 @@ static int		opt_list;	/* list pages (in ranges) */
 static int		opt_no_summary;	/* don't show summary */
 static pid_t		opt_pid;	/* process to walk */
 const char *		opt_file;
+static unsigned long	opt_min_page = 1;
 
 #define MAX_ADDR_RANGES	1024
 static int		nr_addr_ranges;
@@ -181,6 +182,7 @@ static unsigned long	pg_end[MAX_VMAS];
 static int		nr_bit_filters;
 static uint64_t		opt_mask[MAX_BIT_FILTERS];
 static uint64_t		opt_bits[MAX_BIT_FILTERS];
+static uint64_t		ignore_mask = KPF_ALL_BITS;
 
 static int		page_size;
 
@@ -398,7 +400,7 @@ static void show_summary(void)
 		"  symbolic-flags\t\t\tlong-symbolic-flags\n");
 
 	for (i = 0; i < ARRAY_SIZE(nr_pages); i++) {
-		if (nr_pages[i])
+		if (nr_pages[i] >= opt_min_page)
 			printf("0x%016llx\t%10lu %8lu  %s\t%s\n",
 				(unsigned long long)page_flags[i],
 				nr_pages[i],
@@ -580,6 +582,8 @@ static void add_page(unsigned long voffset,
 		show_page_range(voffset, offset, 1, flags);
 	else if (opt_list == 2)
 		show_page(voffset, offset, flags);
+	else
+		flags = flags & ignore_mask;
 
 	nr_pages[hash_slot(flags)]++;
 	total_pages++;
@@ -653,8 +657,11 @@ static void walk_task(unsigned long index, unsigned long count)
 		start = max_t(unsigned long, pg_start[i], index);
 		index = min_t(unsigned long, pg_end[i], end);
 
-		assert(start < index);
-		walk_vma(start, index - start);
+		/* print a warning instead of assert */
+		if (start < index)
+			walk_vma(start, index - start);
+		else
+			printf("warning: start >= index\n");
 	}
 }
 
@@ -807,6 +814,11 @@ static void parse_pid(const char *str)
 		}
 	}
 	fclose(file);
+}
+
+static void parse_min_page(const char *str)
+{
+	opt_min_page = parse_number(str);
 }
 
 static void show_file(const char *name, const struct stat *st)
@@ -1069,6 +1081,14 @@ static void parse_bits_mask(const char *optarg)
 	add_bits_filter(mask, bits);
 }
 
+
+static void ignore_flags(const char *optarg)
+{
+	uint64_t bits = parse_flag_names(optarg, 0);
+
+	ignore_mask = ~bits;
+}
+
 static void describe_flags(const char *optarg)
 {
 	uint64_t flags = parse_flag_names(optarg, 0);
@@ -1086,6 +1106,8 @@ static const struct option opts[] = {
 	{ "addr"      , 1, NULL, 'a' },
 	{ "bits"      , 1, NULL, 'b' },
 	{ "describe"  , 1, NULL, 'd' },
+	{ "ignore"    , 1, NULL, 'i' },
+	{ "min_page"  , 1, NULL, 'm' },
 	{ "list"      , 0, NULL, 'l' },
 	{ "list-each" , 0, NULL, 'L' },
 	{ "no-summary", 0, NULL, 'N' },
@@ -1102,7 +1124,7 @@ int main(int argc, char *argv[])
 	page_size = getpagesize();
 
 	while ((c = getopt_long(argc, argv,
-				"rp:f:a:b:d:lLNXxh", opts, NULL)) != -1) {
+				"rp:f:a:b:d:i:m:lLNXxh", opts, NULL)) != -1) {
 		switch (c) {
 		case 'r':
 			opt_raw = 1;
@@ -1122,6 +1144,12 @@ int main(int argc, char *argv[])
 		case 'd':
 			describe_flags(optarg);
 			exit(0);
+		case 'i':
+			ignore_flags(optarg);
+			break;
+		case 'm':
+			parse_min_page(optarg);
+			break;
 		case 'l':
 			opt_list = 1;
 			break;

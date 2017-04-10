@@ -22,6 +22,30 @@
       "revId": "571bab7bf98e4dd024edfcdc22d2e10352202f19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e6f4449_5ae8cfbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-10T19:26:56Z",
+      "side": 1,
+      "message": "The LLVM patch (upstream 52e662326e1e) broke the build. I find it appropriate to attach the fix to the same bug.",
+      "parentUuid": "664644be_b344540c",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "571bab7bf98e4dd024edfcdc22d2e10352202f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

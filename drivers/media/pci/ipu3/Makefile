@@ -1,0 +1,18 @@
+#
+#  Copyright (c) 2017, Intel Corporation.
+#
+#  This program is free software; you can redistribute it and/or modify it
+#  under the terms and conditions of the GNU General Public License,
+#  version 2, as published by the Free Software Foundation.
+#
+#  This program is distributed in the hope it will be useful, but WITHOUT
+#  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+#  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+#  more details.
+#
+
+obj-$(CONFIG_VIDEO_IPU3_CIO2) += ipu3-cio2.o
+ipu3-imgu-objs += ipu3.o ipu3-dmamap.o ipu3-css.o ipu3-tables.o
+obj-$(CONFIG_VIDEO_IPU3_IMGU) += ipu3-imgu.o
+obj-$(CONFIG_IPU3_MEM2MEM2_DEV) += ipu3-mem2mem2.o
+obj-$(CONFIG_INTEL_IPU3_MMU) += ipu3-mmu.o

@@ -814,6 +814,9 @@ static int cio2_vb2_buf_init(struct vb2_buffer *vb)
 
 	/* Fill LOP */
 	sg = vb2_dma_sg_plane_desc(vb, 0);
+	if (!sg)
+		return -EFAULT;
+
 	for_each_sg_page(sg->sgl, &sg_iter, sg->nents, 0)
 		*lop++ = sg_page_iter_dma_address(&sg_iter) >> PAGE_SHIFT;
 	*lop++ = cio2->dummy_page_bus_addr >> PAGE_SHIFT;

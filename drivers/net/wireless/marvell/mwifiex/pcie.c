@@ -1959,24 +1959,23 @@ static int mwifiex_pcie_event_complete(struct mwifiex_adapter *adapter,
  */
 
 static int mwifiex_extract_wifi_fw(struct mwifiex_adapter *adapter,
-				   u8 *firmware, u32 firmware_len) {
-	struct mwifiex_fw_data fwdata;
+				   const void *firmware, u32 firmware_len) {
+	const struct mwifiex_fw_data *fwdata;
 	u32 offset = 0, data_len, dnld_cmd;
 	int ret = 0;
 	bool cmd7_before = false;
 
 	while (1) {
-		if (offset + sizeof(fwdata.header) >= firmware_len) {
+		if (offset + sizeof(fwdata->header) >= firmware_len) {
 			mwifiex_dbg(adapter, ERROR,
 				    "extract wifi-only firmware failure!");
 			ret = -1;
 			goto done;
 		}
 
-		memcpy(&fwdata.header, firmware + offset,
-		       sizeof(fwdata.header));
-		dnld_cmd = le32_to_cpu(fwdata.header.dnld_cmd);
-		data_len = le32_to_cpu(fwdata.header.data_length);
+		fwdata = firmware + offset;
+		dnld_cmd = le32_to_cpu(fwdata->header.dnld_cmd);
+		data_len = le32_to_cpu(fwdata->header.data_length);
 
 		switch (dnld_cmd) {
 		case MWIFIEX_FW_DNLD_CMD_1:
@@ -1986,19 +1985,19 @@ static int mwifiex_extract_wifi_fw(struct mwifiex_adapter *adapter,
 				ret = -1;
 				goto done;
 			}
-			offset += data_len + sizeof(fwdata.header);
+			offset += data_len + sizeof(fwdata->header);
 			break;
 		case MWIFIEX_FW_DNLD_CMD_5:
-			offset += data_len + sizeof(fwdata.header);
+			offset += data_len + sizeof(fwdata->header);
 			break;
 		case MWIFIEX_FW_DNLD_CMD_6:
-			offset += data_len + sizeof(fwdata.header);
+			offset += data_len + sizeof(fwdata->header);
 			ret = offset;
 			goto done;
 		case MWIFIEX_FW_DNLD_CMD_7:
 			if (!cmd7_before)
 				cmd7_before = true;
-			offset += sizeof(fwdata.header);
+			offset += sizeof(fwdata->header);
 			break;
 		default:
 			mwifiex_dbg(adapter, ERROR, "unknown dnld_cmd %d\n",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be2809c_e2c7490f",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-04-12T21:02:23Z",
+      "side": 1,
+      "message": "as far as i can tell, this is an exploitable kernel crash\nmake the config file large enough to not fit in memory twice\nkstrdup will return NULL\nnobody checked for that\nwe\u0027ll memcpy from null and crash",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "c50ae289e2be684329cf44f3055f0cb69ede42ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c281a3_45affac4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-04-12T02:21:17Z",
+      "side": 1,
+      "message": "As i test we can copy kevin ddr idle setting to bob",
+      "revId": "677e63e3058ad10570bf6a7abd922df212b89324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

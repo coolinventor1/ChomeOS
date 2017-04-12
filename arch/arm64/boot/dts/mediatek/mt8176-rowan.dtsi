@@ -477,6 +477,16 @@
 			pinmux = <MT8173_PIN_4_EINT4__FUNC_GPIO4>;
 			bias-disable;
 		};
+
+		pins2 {
+			pinmux = <MT8173_PIN_84_AUD_DAT_MISO__FUNC_GPIO84>;
+			output-high;
+		};
+
+		pins3 {
+			pinmux = <MT8173_PIN_92_PCM_CLK__FUNC_GPIO92>;
+			output-low;
+		};
 	};
 
 	disp_pwm0_pins: disp_pwm0_pins {
@@ -932,9 +942,10 @@
 			mt6397_vgp4_reg: ldo_vgp4 {
 				regulator-compatible = "ldo_vgp4";
 				regulator-name = "vgp4";
-				regulator-min-microvolt = <1200000>;
-				regulator-max-microvolt = <3300000>;
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
 				regulator-enable-ramp-delay = <218>;
+				regulator-always-on;
 			};
 
 			mt6397_vgp5_reg: ldo_vgp5 {

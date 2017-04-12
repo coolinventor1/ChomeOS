@@ -1105,6 +1105,13 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 		return ret;
 	}
 
+	/*
+	 * The rt5514 can get confused if the i2c lines glitch together, as
+	 * can happen at bootup as regulators are turned off and on.  A bogus
+	 * read effectively gets the rt5514 into a good state again.
+	 */
+	regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);
+
 	regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);
 	if (val != RT5514_DEVICE_ID) {
 		dev_err(&i2c->dev,

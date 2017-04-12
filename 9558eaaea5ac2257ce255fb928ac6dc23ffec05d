@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "098567c9_1a4d2749",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-12T02:03:32Z",
+      "side": 1,
+      "message": "I _think_ we can remove the bump up voltage for center-logic after hardware rework.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "9558eaaea5ac2257ce255fb928ac6dc23ffec05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec3a453_6b4ec809",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-12T02:03:32Z",
+      "side": 1,
+      "message": "I still keep the 50 mv firstly.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "9558eaaea5ac2257ce255fb928ac6dc23ffec05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

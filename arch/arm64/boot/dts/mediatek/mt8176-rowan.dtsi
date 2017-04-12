@@ -56,6 +56,19 @@
 		pinctrl-0 = <&bl_fixed_pins>;
 	};
 
+	front_camera_control: front_camera_control {
+		compatible = "regulator-fixed";
+		regulator-name = "fcam_ctrl";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		startup-delay-us = <1000>;
+		enable-active-high;
+		gpio = <&pio 84 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&front_camera_pins>;
+		regulator-always-on;
+	};
+
 	chosen {
 		linux,stdout-path = &uart0;
 	};
@@ -497,6 +510,18 @@
 	disp_pwm0_pins: disp_pwm0_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_87_DISP_PWM0__FUNC_DISP_PWM0>;
+			output-low;
+		};
+	};
+
+	front_camera_pins: front_camera_pins {
+		en_fcam_pwr {
+			pinmux = <MT8173_PIN_84_AUD_DAT_MISO__FUNC_GPIO84>;
+			output-high;
+		};
+
+		cam_select_mipih_usbl {
+			pinmux = <MT8173_PIN_92_PCM_CLK__FUNC_GPIO92>;
 			output-low;
 		};
 	};
@@ -947,9 +972,10 @@
 			mt6397_vgp4_reg: ldo_vgp4 {
 				regulator-compatible = "ldo_vgp4";
 				regulator-name = "vgp4";
-				regulator-min-microvolt = <1200000>;
-				regulator-max-microvolt = <3300000>;
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
 				regulator-enable-ramp-delay = <218>;
+				regulator-always-on;
 			};
 
 			mt6397_vgp5_reg: ldo_vgp5 {

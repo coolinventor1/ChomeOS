@@ -22,6 +22,30 @@
       "revId": "3258b5a904cabf303d6f550e723a5f1c2c71208f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b947dd_88cbf1bc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-12T22:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b015a00_a3ec3292",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 8
+      },
+      "revId": "3258b5a904cabf303d6f550e723a5f1c2c71208f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

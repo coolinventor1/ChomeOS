@@ -46,6 +46,30 @@
       "revId": "c50ae289e2be684329cf44f3055f0cb69ede42ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc8fac1_0cd584f1",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-12T22:05:09Z",
+      "side": 1,
+      "message": "Nice catch! I will upload a patch to the upstream and pick the fix as a FROMLIST.",
+      "parentUuid": "7be2809c_e2c7490f",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "c50ae289e2be684329cf44f3055f0cb69ede42ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

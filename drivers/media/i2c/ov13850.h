@@ -2047,7 +2047,7 @@ static struct ov13850_csi_data_fmt ov13850_ov13850_csi_data_fmt[] = {
 	},
 };
 
-static const s64 ov13850_op_sys_clock[] = {1190400000, 640000000};
+static const s64 ov13850_op_sys_clock[] = {640000000, 1190400000};
 
 struct ov13850_subdev {
 	struct v4l2_subdev sd;

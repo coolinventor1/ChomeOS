@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "7ddc8dd8_c700877a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-12T03:05:53Z",
+      "side": 0,
+      "message": "I tried, and the problem is not just the _MPLANE, but also that the mapping CAPTURE:compose/OUTPUT:crop logic is backwards:\n\n[   41.696670] mtk_mdp_m2m_s_selection [10] type:10,256 valid: 0\n[   41.696721] mtk_mdp_m2m_s_selection [10] type:9,0 valid: 0\n\n\nTo make it work, we would need essentially:\n\nvalid \u003d\u003d\n    (s-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE \u0026\u0026 \n     s-\u003etarget \u003d\u003d V4L2_SEL_TGT_CROP) || \n    (s-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE \u0026\u0026 \n     s-\u003etarget \u003d\u003d V4L2_SEL_TGT_COMPOSE_BOUNDS);",
+      "parentUuid": "644feda0_25ee301d",
+      "revId": "1f8ba58ac8f5a90d1b3e91f605e8cac6e1b87f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b2da645_12ab8608",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 13

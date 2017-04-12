@@ -266,7 +266,8 @@ static int fpc1020_get_finger_present(struct fpc_data *fpc,
 		return error;
 	}
 
-	if (fpc->scratch_buf[1] & FPC_FINGER_PRESENT)
+	if ((fpc->scratch_buf[1] != FPC_RESET_MASK) &&
+	    (fpc->scratch_buf[1] & FPC_FINGER_PRESENT))
 		*finger_present = true;
 
 	return 0;

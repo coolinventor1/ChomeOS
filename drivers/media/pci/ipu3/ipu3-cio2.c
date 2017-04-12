@@ -334,27 +334,28 @@ static int cio2_hw_init(struct cio2_device *cio2, struct cio2_queue *q)
 	       CIO2_PBM_ARB_CTRL_PLL_AHD_WK_UP_SHIFT,
 	       base + CIO2_REG_PBM_ARB_CTRL);
 	writel(CIO2_CSIRX_STATUS_DLANE_HS_MASK,
-	       base + CIO2_REG_CSIRX_STATUS_DLANE_HS(csi2bus));
+	       q->csi_rx_base + CIO2_REG_CSIRX_STATUS_DLANE_HS);
 	writel(CIO2_CSIRX_STATUS_DLANE_LP_MASK,
-	       base + CIO2_REG_CSIRX_STATUS_DLANE_LP(csi2bus));
+	       q->csi_rx_base + CIO2_REG_CSIRX_STATUS_DLANE_LP);
 
 	writel(CIO2_FB_HPLL_FREQ, base + CIO2_REG_FB_HPLL_FREQ);
 	writel(CIO2_ISCLK_RATIO, base + CIO2_REG_ISCLK_RATIO);
 
 	/* Configure MIPI backend */
 	for (i = 0; i < NUM_VCS; i++)
-		writel(1, base + CIO2_REG_MIPIBE_SP_LUT_ENTRY(csi2bus, i));
+		writel(1, q->csi_rx_base + CIO2_REG_MIPIBE_SP_LUT_ENTRY(i));
+
 	for (i = 0; i < 16; i++)
 		writel(CIO2_MIPIBE_LP_LUT_ENTRY_DISREGARD,
-		       base + CIO2_REG_MIPIBE_LP_LUT_ENTRY(csi2bus, i));
+		       q->csi_rx_base + CIO2_REG_MIPIBE_LP_LUT_ENTRY(i));
 	writel(CIO2_MIPIBE_GLOBAL_LUT_DISREGARD,
-	       base + CIO2_REG_MIPIBE_GLOBAL_LUT_DISREGARD(csi2bus));
+	       q->csi_rx_base + CIO2_REG_MIPIBE_GLOBAL_LUT_DISREGARD);
 
 	writel(CIO2_INT_EN_EXT_IE_MASK, base + CIO2_REG_INT_EN_EXT_IE);
-	writel(CIO2_IRQCTRL_MASK, base + CIO2_REG_IRQCTRL_MASK(csi2bus));
-	writel(CIO2_IRQCTRL_MASK, base + CIO2_REG_IRQCTRL_ENABLE(csi2bus));
-	writel(0, base + CIO2_REG_IRQCTRL_EDGE(csi2bus));
-	writel(0, base + CIO2_REG_IRQCTRL_LEVEL_NOT_PULSE(csi2bus));
+	writel(CIO2_IRQCTRL_MASK, q->csi_rx_base + CIO2_REG_IRQCTRL_MASK);
+	writel(CIO2_IRQCTRL_MASK, q->csi_rx_base + CIO2_REG_IRQCTRL_ENABLE);
+	writel(0, q->csi_rx_base + CIO2_REG_IRQCTRL_EDGE);
+	writel(0, q->csi_rx_base + CIO2_REG_IRQCTRL_LEVEL_NOT_PULSE);
 	writel(CIO2_INT_EN_EXT_OE_MASK, base + CIO2_REG_INT_EN_EXT_OE);
 
 	writel(CIO2_INT_IOC(CIO2_DMA_CHAN), base + CIO2_REG_INT_EN);
@@ -365,28 +366,26 @@ static int cio2_hw_init(struct cio2_device *cio2, struct cio2_queue *q)
 	writel(SID << CIO2_MIPIBE_LP_LUT_ENTRY_SID_SHIFT |
 	       sensor_vc << CIO2_MIPIBE_LP_LUT_ENTRY_VC_SHIFT |
 	       mipicode << CIO2_MIPIBE_LP_LUT_ENTRY_FORMAT_TYPE_SHIFT,
-	       base + CIO2_REG_MIPIBE_LP_LUT_ENTRY(csi2bus, ENTRY));
-	writel(0, base + CIO2_REG_MIPIBE_COMP_FORMAT(csi2bus, sensor_vc));
-	writel(0, base + CIO2_REG_MIPIBE_FORCE_RAW8(csi2bus));
+	       q->csi_rx_base + CIO2_REG_MIPIBE_LP_LUT_ENTRY(ENTRY));
+	writel(0, q->csi_rx_base + CIO2_REG_MIPIBE_COMP_FORMAT(sensor_vc));
+	writel(0, q->csi_rx_base + CIO2_REG_MIPIBE_FORCE_RAW8);
 	writel(0, base + CIO2_REG_PXM_SID2BID0(csi2bus));
 
 	r = cio2_calc_timing(cio2, q, &timing);
 
-	writel(timing.clk_termen,
-	       base + CIO2_REG_CSIRX_DLY_CNT_TERMEN(csi2bus,
-						CIO2_CSIRX_DLY_CNT_CLANE_IDX));
-	writel(timing.clk_settle,
-	       base + CIO2_REG_CSIRX_DLY_CNT_SETTLE(csi2bus,
-						CIO2_CSIRX_DLY_CNT_CLANE_IDX));
+	writel(timing.clk_termen, q->csi_rx_base +
+		CIO2_REG_CSIRX_DLY_CNT_TERMEN(CIO2_CSIRX_DLY_CNT_CLANE_IDX));
+	writel(timing.clk_settle, q->csi_rx_base +
+		CIO2_REG_CSIRX_DLY_CNT_SETTLE(CIO2_CSIRX_DLY_CNT_CLANE_IDX));
 
 	for (i = 0; i < lanes; i++) {
 		writel(timing.dat_termen,
-		       base + CIO2_REG_CSIRX_DLY_CNT_TERMEN(csi2bus, i));
+		       q->csi_rx_base + CIO2_REG_CSIRX_DLY_CNT_TERMEN(i));
 		writel(timing.dat_settle,
-		       base + CIO2_REG_CSIRX_DLY_CNT_SETTLE(csi2bus, i));
+		       q->csi_rx_base + CIO2_REG_CSIRX_DLY_CNT_SETTLE(i));
 	}
 
-	writel(lanes, base + CIO2_REG_CSIRX_NOF_ENABLED_LANES(csi2bus));
+	writel(lanes, q->csi_rx_base + CIO2_REG_CSIRX_NOF_ENABLED_LANES);
 	writel(CIO2_CGC_PRIM_TGE |
 	       CIO2_CGC_SIDE_TGE |
 	       CIO2_CGC_XOSC_TGE |
@@ -438,17 +437,17 @@ static int cio2_hw_init(struct cio2_device *cio2, struct cio2_queue *q)
 	       CIO2_PXM_FRF_CFG_MSK_ECC_DPHY_NR |
 	       CIO2_PXM_FRF_CFG_MSK_ECC_RE |
 	       CIO2_PXM_FRF_CFG_MSK_ECC_DPHY_NE,
-	       base + CIO2_REG_PXM_FRF_CFG(csi2bus));
+	       base + CIO2_REG_PXM_FRF_CFG(q->csi2.port));
 
 	/* Clear interrupts */
-	writel(CIO2_IRQCTRL_MASK, base + CIO2_REG_IRQCTRL_CLEAR(csi2bus));
+	writel(CIO2_IRQCTRL_MASK, q->csi_rx_base + CIO2_REG_IRQCTRL_CLEAR);
 	writel(~0, base + CIO2_REG_INT_STS_EXT_OE);
 	writel(~0, base + CIO2_REG_INT_STS_EXT_IE);
 	writel(~0, base + CIO2_REG_INT_STS);
 
 	/* Enable devices, starting from the last device in the pipe */
-	writel(1, base + CIO2_REG_MIPIBE_ENABLE(csi2bus));
-	writel(1, base + CIO2_REG_CSIRX_ENABLE(csi2bus));
+	writel(1, q->csi_rx_base + CIO2_REG_MIPIBE_ENABLE);
+	writel(1, q->csi_rx_base + CIO2_REG_CSIRX_ENABLE);
 
 	return 0;
 }
@@ -457,11 +456,10 @@ static void cio2_hw_exit(struct cio2_device *cio2, struct cio2_queue *q)
 {
 	void __iomem *base = cio2->base;
 	int i, maxloops = 1000;
-	u8 csi2bus = q->csi2.port;
 
 	/* Disable CSI receiver and MIPI backend devices */
-	writel(0, base + CIO2_REG_CSIRX_ENABLE(csi2bus));
-	writel(0, base + CIO2_REG_MIPIBE_ENABLE(csi2bus));
+	writel(0, q->csi_rx_base + CIO2_REG_CSIRX_ENABLE);
+	writel(0, q->csi_rx_base + CIO2_REG_MIPIBE_ENABLE);
 
 	/* Halt DMA */
 	writel(0, base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN));
@@ -664,6 +662,8 @@ static irqreturn_t cio2_irq(int irq, void *cio2_ptr)
 
 		for (port = 0; port < CIO2_NUM_PORTS; port++) {
 			u32 port_status = (ie_status >> (port * 8)) & 0xff;
+			void __iomem *const csi_rx_base =
+						base + CIO2_REG_PIPE_BASE(port);
 			unsigned int i;
 
 			for (i = 0; i < ARRAY_SIZE(cio2_port_errs); i++) {
@@ -678,8 +678,8 @@ static irqreturn_t cio2_irq(int irq, void *cio2_ptr)
 
 				u32 csi2_status, csi2_clear;
 
-				csi2_clear = csi2_status =
-				    readl(base + CIO2_REG_IRQCTRL_STATUS(port));
+				csi2_status = csi2_clear = readl(csi_rx_base +
+						CIO2_REG_IRQCTRL_STATUS);
 				for (i = 0; i < ARRAY_SIZE(cio2_irq_errs);
 				     i++) {
 					if (csi2_status & (1 << i)) {
@@ -691,7 +691,7 @@ static irqreturn_t cio2_irq(int irq, void *cio2_ptr)
 				}
 
 				writel(csi2_clear,
-				       base + CIO2_REG_IRQCTRL_CLEAR(port));
+				       csi_rx_base + CIO2_REG_IRQCTRL_CLEAR);
 				if (csi2_status)
 					dev_warn(dev,
 						 "unknown CSI2 error 0x%x on port %i\n",
@@ -1317,6 +1317,7 @@ static int cio2_notifier_bound(struct v4l2_async_notifier *notifier,
 			return -ENODEV;
 
 		q->sensor = sd;
+		q->csi_rx_base = cio2->base + CIO2_REG_PIPE_BASE(q->csi2.port);
 
 		dev_info(&cio2->pci_dev->dev, "bound sub device %s to %s\n",
 			 (char *)asd->match.custom.priv, sd->name);

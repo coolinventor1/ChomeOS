@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db642019_48b7d0ca",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-13T03:30:05Z",
+      "side": 0,
+      "message": "If \"adapter\" can be invalid on line 1475 it can also be invalid on line 1473. But this is upstream so +2 I guess. It is not worse than what it used to be.",
+      "range": {
+        "startLine": 1473,
+        "startChar": 0,
+        "endLine": 1475,
+        "endChar": 32
+      },
+      "revId": "2b57ea8fdffe4a2f44b9d4315522838c601f730f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

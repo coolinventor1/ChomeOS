@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46833c2c_4efd5328",
+        "filename": "drivers/staging/android/sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-04-13T18:42:56Z",
+      "side": 0,
+      "message": "used in drivers/gpu/arm/midgard/mali_kbase_softjobs.c:265",
+      "revId": "d5fcc4774a338a2cc2c71bce01891c28ff261807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

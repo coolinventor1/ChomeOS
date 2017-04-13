@@ -40,6 +40,120 @@ static char *cros_ec_loc[] = {
 	[MOTIONSENSE_LOC_MAX] = "unknown",
 };
 
+static void get_default_min_max_freq_and_fifo_size(enum motionsensor_type type,
+	uint32_t *min_freq, uint32_t *max_freq, uint32_t *max_fifo_events)
+{
+	/* we don't know size of fifo, so default to smallest size */
+	*max_fifo_events = 128;
+	switch (type) {
+	case MOTIONSENSE_TYPE_ACCEL:
+	case MOTIONSENSE_TYPE_GYRO:
+		*min_freq = 80000;
+		*max_freq = 10000;
+		break;
+	case MOTIONSENSE_TYPE_MAG:
+		*min_freq = 200000;
+		*max_freq = 40000;
+		break;
+	case MOTIONSENSE_TYPE_PROX:
+	case MOTIONSENSE_TYPE_LIGHT:
+		*min_freq = 10000000;
+		*max_freq = 20000;
+		break;
+	case MOTIONSENSE_TYPE_BARO:
+		*min_freq = 4000000;
+		*max_freq = 50000;
+		break;
+	case MOTIONSENSE_TYPE_ACTIVITY:
+	default:
+		*max_fifo_events = 0;
+		*min_freq = 0;
+		*max_freq = 0;
+		break;
+	}
+}
+
+#define EC_COMMAND_RETRIES      50
+static int send_command(struct cros_ec_device *ec_dev,
+                        struct cros_ec_command *msg)
+{
+	int ret;
+
+	if (ec_dev->suspended) {
+		dev_dbg(ec_dev->dev, "Device suspended.\n");
+		return -EHOSTDOWN;
+	}
+
+	if (ec_dev->proto_version > 2)
+		ret = ec_dev->pkt_xfer(ec_dev, msg);
+	else
+		ret = ec_dev->cmd_xfer(ec_dev, msg);
+
+	if (msg->result == EC_RES_IN_PROGRESS) {
+		int i;
+		struct cros_ec_command status_msg;
+		struct ec_response_get_comms_status status;
+
+		status_msg.version = 0;
+		status_msg.command = EC_CMD_GET_COMMS_STATUS;
+		status_msg.outdata = NULL;
+		status_msg.outsize = 0;
+		status_msg.indata = (u8 *)&status;
+		status_msg.insize = sizeof(status);
+
+		/*
+		 * Query the EC's status until it's no longer busy or
+		 * we encounter an error.
+		 */
+		for (i = 0; i < EC_COMMAND_RETRIES; i++) {
+			usleep_range(10000, 11000);
+
+			if (ec_dev->proto_version > 2)
+				ret = ec_dev->pkt_xfer(ec_dev, &status_msg);
+			else
+				ret = ec_dev->cmd_xfer(ec_dev, &status_msg);
+
+			if (ret < 0)
+				break;
+
+			msg->result = status_msg.result;
+			if (status_msg.result != EC_RES_SUCCESS)
+				break;
+			if (!(status.flags & EC_COMMS_STATUS_PROCESSING))
+				break;
+		}
+	}
+
+	return ret;
+}
+
+static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+        u16 cmd, u32 *mask)
+{
+	struct ec_params_get_cmd_versions pver;
+	struct ec_response_get_cmd_versions rver;
+	struct cros_ec_command msg = {
+		.command = EC_CMD_GET_CMD_VERSIONS,
+		.version = 0,
+		.outdata = (u8 *)&pver,
+		.outsize = sizeof(pver),
+		.indata = (u8 *)&rver,
+		.insize = sizeof(rver),
+	};
+	int ret;
+
+	pver.cmd = cmd;
+	ret = send_command(ec_dev, &msg);
+	if (ret >= 0) {
+		if (msg.result == EC_RES_SUCCESS)
+			*mask = rver.version_mask;
+		else
+			*mask = 0;
+	}
+	return ret;
+}
+
+
 /*
  * cros_ec_sensors_core_init
  *
@@ -58,6 +172,8 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	struct cros_ec_sensors_core_state *state = iio_priv(indio_dev);
 	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
+	u32 ver_mask;
+	int ret = 0;
 
 	platform_set_drvdata(pdev, indio_dev);
 
@@ -68,8 +184,19 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 		return -ENOMEM;
 
 	mutex_init(&state->cmd_lock);
+
+	/* determine what version of MOTIONSENSE CMD EC has */
+        ver_mask = 0;
+        ret = cros_ec_get_host_command_version_mask(state->ec,
+                                                    EC_CMD_MOTION_SENSE_CMD,
+                                                    &ver_mask);
+        if (ret < 0 || ver_mask == 0) {
+		dev_warn(dev, "Motionsense cmd version too old, aborting...\n");
+		return -ENODEV;
+	}
+
 	/* Set up the host command structure. */
-	state->msg.version = 2;
+	state->msg.version = fls(ver_mask);
 	state->msg.command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset;
 	state->msg.outdata = (u8 *)&state->param;
 	state->msg.outsize = sizeof(struct ec_params_motion_sense);
@@ -87,8 +214,24 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 			dev_warn(dev, "Can not access sensor info\n");
 			return -EIO;
 		}
-		state->type = state->resp->info.type;
-		state->loc = state->resp->info.location;
+		if (state->msg.version < 3) {
+			state->type = state->resp->info.type;
+			state->loc = state->resp->info.location;
+			get_default_min_max_freq_and_fifo_size(
+					state->resp->info.type,
+					&state->min_freq,
+					&state->max_freq,
+					&state->fifo_max_event_count);
+		} else {
+			state->min_freq =
+				state->resp->info_3.min_frequency;
+			state->max_freq =
+				state->resp->info_3.max_frequency;
+			state->fifo_max_event_count =
+				state->resp->info_3.fifo_max_event_count;
+			state->type = state->resp->info_3.type;
+			state->loc = state->resp->info_3.location;
+		}
 	}
 	return 0;
 }
@@ -192,6 +335,33 @@ static ssize_t cros_ec_sensors_loc(struct iio_dev *indio_dev,
 	return sprintf(buf, "%s\n", cros_ec_loc[st->loc]);
 }
 
+static ssize_t cros_ec_sensors_min_freq(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->min_freq);
+}
+
+static ssize_t cros_ec_sensors_max_freq(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->max_freq);
+}
+
+static ssize_t cros_ec_sensors_event_fifo_size(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->fifo_max_event_count);
+}
+
 const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
 #if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
 	{
@@ -214,6 +384,21 @@ const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
 		.name = "location",
 		.shared = IIO_SHARED_BY_ALL,
 		.read = cros_ec_sensors_loc
+	},
+	{
+		.name = "min_frequency",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_min_freq
+	},
+	{
+		.name = "max_frequency",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_max_freq
+	},
+	{
+		.name = "max_events",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_event_fifo_size
 	},
 	{ },
 };

@@ -16,6 +16,24 @@
       "revId": "3566ce9d070a4ea56bdf8abf308d724f5db91c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0689c0_3270ee79",
+        "filename": "drivers/staging/android/uapi/sync.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-04-14T22:03:49Z",
+      "side": 1,
+      "message": "You mean something like this ?\n\nstruct sync_merge_data_old {\n\t__s32\tfd2; /* fd of second fence */\n\tchar\tname[32]; /* name of new fence */\n\t__s32\tfence; /* fd on newly created fence */\n};\n\nstruct sync_merge_data {\n\tchar\tname[32]; /* name of new fence */\n\t__s32\tfd2; /* fd of second fence */\n\t__s32\tfence; /* fd on newly created fence */\n\t__u32\tflags;\n\t__u32\tpad;\n};",
+      "parentUuid": "7eed6e68_6be2dcda",
+      "revId": "3566ce9d070a4ea56bdf8abf308d724f5db91c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

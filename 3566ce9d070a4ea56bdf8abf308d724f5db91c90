@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eed6e68_6be2dcda",
+        "filename": "drivers/staging/android/uapi/sync.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-04-14T21:52:39Z",
+      "side": 1,
+      "message": "I think we will have to retain old versions of these structs and ioctls (and add _old or _compat to their names) to preserve binary compatibility with existing android userspace programs and libraries. then we will have to keep all of this throughout all other CLs and de-staging.",
+      "revId": "3566ce9d070a4ea56bdf8abf308d724f5db91c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

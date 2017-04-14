@@ -16,6 +16,24 @@
       "revId": "697435d8ab2958dcdce26d0b485bf18cbeb0b14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748d5707_a2d00529",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-14T19:03:27Z",
+      "side": 1,
+      "message": "It is in the master branch of the maintainer, my understanding was that this makes it eligible for the UPSTREAM tag.\n\nThe maintainer merges upstream into his tree (e.g. https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id\u003d2e6d603e5163e6f32a8686744b4d53e8778957ba) instead of rebasing, therefore the commit hash should not change.",
+      "parentUuid": "a8e70a6e_b6231a41",
+      "revId": "697435d8ab2958dcdce26d0b485bf18cbeb0b14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

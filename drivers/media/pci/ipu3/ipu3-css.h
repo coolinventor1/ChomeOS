@@ -202,6 +202,7 @@ struct ipu3_css {
 		/* PARAM_CLASS_PARAM parameters for binding while streaming */
 		struct ipu3_css_pool binary_params_p[IMGU_ABI_NUM_MEMORIES];
 	} pool;
+	bool vf_output_en;
 };
 
 /******************* Firmware file definitions *******************/

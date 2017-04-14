@@ -131,6 +131,16 @@ static int imgu_dummybufs_init(struct imgu_device *imgu)
 			imgu->queues[q].dummybuf_vaddr = NULL;
 			continue;
 		}
+		if (!imgu->mem2mem2.nodes[IMGU_NODE_VF].enabled &&
+			!imgu->mem2mem2.nodes[IMGU_NODE_PV].enabled &&
+			q == IPU3_CSS_QUEUE_VF) {
+			/*
+			 * Do not enable dummy buffers for VF/PV if it is not
+			 * requested by the user.
+			 */
+			imgu->queues[q].dummybuf_vaddr = NULL;
+			continue;
+		}
 
 		imgu->queues[q].dummybuf_size =
 		    imgu->mem2mem2.nodes[q].vdev_fmt.fmt.pix.sizeimage;
@@ -456,11 +466,13 @@ static int imgu_queue_buffers(struct imgu_device *imgu, bool initial)
 		if (imgu->current_queue >= IMGU_NODE_NUM)
 			imgu->current_queue = 0;
 		if (imgu->current_queue == IMGU_NODE_VF &&
-		    imgu->css.pipe_id == IPU3_CSS_PIPE_ID_CAPTURE) {
+		    (imgu->css.pipe_id == IPU3_CSS_PIPE_ID_CAPTURE ||
+			!imgu->mem2mem2.nodes[IMGU_NODE_VF].enabled)) {
 			imgu->current_queue++;
 			continue;
 		} else if (imgu->current_queue == IMGU_NODE_PV &&
-		    imgu->css.pipe_id == IPU3_CSS_PIPE_ID_VIDEO) {
+		    (imgu->css.pipe_id == IPU3_CSS_PIPE_ID_VIDEO ||
+			!imgu->mem2mem2.nodes[IMGU_NODE_PV].enabled)) {
 			imgu->current_queue++;
 			continue;
 		} else if (imgu->queue_enabled[imgu->current_queue]) {
@@ -629,6 +641,13 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		fmts[i] = imgu->queue_enabled[node] ?
 		    &m2m2_dev->nodes[node].vdev_fmt.fmt.pix : NULL;
 	}
+
+	/* Enable VF output only when VF or PV queue requested by user */
+	if (!m2m2_dev->nodes[IMGU_NODE_VF].enabled &&
+		!m2m2_dev->nodes[IMGU_NODE_PV].enabled)
+		imgu->css.vf_output_en = 0;
+	else
+		imgu->css.vf_output_en = 1;
 
 	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
 	rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;

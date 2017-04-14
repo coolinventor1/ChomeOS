@@ -3481,8 +3481,9 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	sp_stage->isp_online = 0;
 	sp_stage->isp_copy_vf = 0;
 	sp_stage->isp_copy_output = 0;
-	sp_stage->enable.vf_output =
-	    ipu3_css_queue_enabled(&css->queue[IPU3_CSS_QUEUE_VF]);
+
+	/* Enable VF output only when VF or PV queue requested by user */
+	sp_stage->enable.vf_output = css->vf_output_en;
 
 	sp_stage->frames.effective_in_res.width =
 		css->rect[IPU3_CSS_RECT_EFFECTIVE].width;

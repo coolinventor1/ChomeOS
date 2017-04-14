@@ -16,6 +16,24 @@
       "revId": "45a19fe612bc897d9871ab4200a88ba4d355d495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0434712_67f8e452",
+        "filename": "include/linux/nvme.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1174570
+      },
+      "writtenOn": "2017-04-14T15:30:29Z",
+      "side": 1,
+      "message": "For reference, current upstream patch discussion - http://lists.infradead.org/pipermail/linux-nvme/2017-March/008851.html\nThis has been ratified, but not yet published, for the next version of the NVMe spec.  The two reviewers, Keith \u0026 Christoph, in the linked mailing list are NVMe members that were also involved in this.",
+      "parentUuid": "35f335d7_6a5caafa",
+      "revId": "45a19fe612bc897d9871ab4200a88ba4d355d495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

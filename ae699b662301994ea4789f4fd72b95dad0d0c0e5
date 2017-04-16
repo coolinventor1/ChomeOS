@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0070fc47_70230962",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-04-16T05:54:58Z",
+      "side": 1,
+      "message": "Should this number (2 or 4), be defined in device tree instead?",
+      "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

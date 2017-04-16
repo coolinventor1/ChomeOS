@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e49bf172_928293cc",
+        "filename": "fs/ecryptfs/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-16T02:40:00Z",
+      "side": 1,
+      "message": "I think this will needlessly warn if underlying file does not support fsyncing (vfs_fsunc() return -EINVAL in this case). Is it possible scenario with ecryptfs?\n\nAlso, should you post this upstream?",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 3
+      },
+      "revId": "545f58af2e6e33f0f05689720964383ec59d59bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

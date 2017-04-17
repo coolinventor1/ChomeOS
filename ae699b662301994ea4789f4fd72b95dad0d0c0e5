@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6f535d2c_7fd8193d",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-17T03:24:53Z",
+      "side": 1,
+      "message": "Let\u0027s refactor .dev_id so we can keep this as a const array-of-structs.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 70
+      },
+      "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0070fc47_70230962",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 6
@@ -13,6 +36,24 @@
       "writtenOn": "2017-04-16T05:54:58Z",
       "side": 1,
       "message": "Should this number (2 or 4), be defined in device tree instead?",
+      "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999f35c3_c80b74c5",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-17T03:24:53Z",
+      "side": 1,
+      "message": "Yeah, I agree. A much simpler solution would be to keep the compatible the same, and just add another dt property:\n\n mediatek,svs-bigcore-id \u003d \u003c2\u003e;\n\nThis won\u0027t be upstreamable, but let\u0027s let upstream / MTK worry about that later, when actually trying to upsream SVS again.",
+      "parentUuid": "0070fc47_70230962",
       "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

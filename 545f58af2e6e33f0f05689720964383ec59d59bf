@@ -22,6 +22,30 @@
       "revId": "545f58af2e6e33f0f05689720964383ec59d59bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad6eab90_7355f09b",
+        "filename": "fs/ecryptfs/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-17T17:23:40Z",
+      "side": 1,
+      "message": "1) Yes, should be posted upstream imo eventually. Here was added as a WIP, so that we can check if it helps with the issue we see.|\n2) Yes, for fs which don\u0027t support fsync, it will unnecessarily pollute the log file. In Chrome OS case, though, a warning here is justified. It\u0027s always ext4 underneath. If we see the original bug symptoms it\u0027d be important to know if fsync failed or succeeded",
+      "parentUuid": "e49bf172_928293cc",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 3
+      },
+      "revId": "545f58af2e6e33f0f05689720964383ec59d59bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

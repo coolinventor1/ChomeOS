@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef234353_c5240cbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-17T18:31:34Z",
+      "side": 1,
+      "message": "The lack of regression is taken for granted, there\u0027s never a need to write anything like this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "0fa52536bc698f15b2162b880bbfdf68faaef062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

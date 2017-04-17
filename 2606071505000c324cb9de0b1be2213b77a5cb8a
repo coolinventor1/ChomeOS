@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4449905_3b4f0f85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-04-17T19:14:14Z",
+      "side": 1,
+      "message": "This test doesn\u0027t tell you if the patch was merged or not, it is very generic. \nPerhaps something like this would be useful:\n\n\"TEST\u003decho freeze \u003e /sys/power/state; wake the system and check for:\n  cat /sys/kernel/debug/pmc_core/slp_s0_residency_usec\nTEST\u003dAbove sysfs will provide the S0ix count which will be incremented\n  everytime platform enters S0ix.\"",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "2606071505000c324cb9de0b1be2213b77a5cb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

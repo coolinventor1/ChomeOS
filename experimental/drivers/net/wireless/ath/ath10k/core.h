@@ -639,6 +639,7 @@ struct ath10k_debug {
 	u32 fw_dbglog_level;
 	u32 reg_addr;
 	u32 nf_cal_period;
+	u32 wlan_traffic_priority;
 	void *cal_data;
 	u32 enable_extd_tx_stats;
 	int ftmr_enabled[ATH10K_FTMR_MAX_NUM_VDEVS];

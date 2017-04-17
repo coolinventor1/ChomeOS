@@ -1024,6 +1024,7 @@ struct wmi_cmd_map {
 	u32 peer_set_cfr_capture_conf_cmdid;
 	u32 vdev_aggr_size_per_ac_cmdid;
 	u32 per_peer_per_tid_config_cmdid;
+	u32 set_coex_param_cmdid;
 };
 
 /*
@@ -3024,6 +3025,10 @@ struct wmi_ext_resource_config_10_4_cmd {
 	/* number of tdls buffer sta supported */
 	__le32 max_tdls_concurrent_buffer_sta;
 };
+
+struct wmi_set_coex_param_10_4_cmd {
+	__le32 wlan_traffic_priority;
+} __packed;
 
 /* strucutre describing host memory chunk. */
 struct host_memory_chunk {

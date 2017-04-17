@@ -2447,6 +2447,9 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
 		/* Enable vdev stats by default */
 		val |= WMI_10_4_VDEV_STATS;
 
+		if (test_bit(WMI_SERVICE_COEX_GPIO, ar->wmi.svc_map))
+			val |= WMI_10_4_COEX_GPIO_SUPPORT;
+
 		if (test_bit(WMI_SERVICE_BSS_CHANNEL_INFO_64, ar->wmi.svc_map))
 			val |= WMI_10_4_BSS_CHANNEL_INFO_64;
 

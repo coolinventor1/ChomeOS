@@ -22,6 +22,30 @@
       "revId": "776ef1bc4779f036fc0298b6d1967dd38ac21c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118ddd7f_e5dcf0d7",
+        "filename": "fs/ext4/crypto_fname.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2017-04-18T23:42:49Z",
+      "side": 1,
+      "message": "The |iname| here is the filename encrypted by a block cipher,\nso the expectation is that there\u0027s no easy artificial pattern like that any more.\n\n(The problem of the existing implementation is using the last 16-bytes encrypted block,\nwhich only depends on the prefix of the filenames excluding the last 16 bytes. According to\nthe algorithm used, the next-to-last 16 byte bytes in the encrypted name is calculated from\nthe whole filename and expected to be somewhat evenly distributed in the 64-bit space,\n(hence collision is expected to happen if we put 2^32 files under the same directory.)\n\n\nThat said, I am not confident with this hand-crafted xor hashing is keeping the collision rate\nas I described above (compared to the reliability of the established standard AES256-CBC-CTS cipher as-is).\n\nGwendal\u0027s proposal to use the last 32-byte looks fine if we care about robustness among\nother supported filename encryption scheme (HEH?) as hashimoto@ concerns,\nhttps://chromium-review.googlesource.com/c/480906/",
+      "parentUuid": "3e44abbc_7c02a01a",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 38
+      },
+      "revId": "776ef1bc4779f036fc0298b6d1967dd38ac21c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

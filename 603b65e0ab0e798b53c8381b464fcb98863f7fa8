@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed64524_01046eb1",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2017-04-18T10:20:14Z",
+      "side": 0,
+      "message": "How about using the second-last 16 byte block instead, that is,\n\nde-\u003ename + (de-\u003ename_len-1)/16*16 - 16\n\n? It is the last block of CBS-CTS block cipher, so it contains the information from all the parts of the original filename,\nand I think we can trust it more than the hand-crafted hash function.\n\nDownside is that it depends on the specific filename encryption mode.",
+      "range": {
+        "startLine": 1248,
+        "startChar": 16,
+        "endLine": 1248,
+        "endChar": 44
+      },
+      "revId": "603b65e0ab0e798b53c8381b464fcb98863f7fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

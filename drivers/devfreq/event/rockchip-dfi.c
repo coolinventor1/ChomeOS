@@ -13,6 +13,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/devfreq.h>
 #include <linux/devfreq-event.h>
 #include <linux/kernel.h>
@@ -289,6 +290,9 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 	if (info->enabled)
 		update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
+
+	/* Avoid busy calling update_devfreq when it blocked */
+	mdelay(10);
 
 	return IRQ_HANDLED;
 }

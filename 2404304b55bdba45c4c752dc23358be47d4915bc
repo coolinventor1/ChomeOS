@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6084f24_03e7f24d",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "do not initialize ret",
+      "range": {
+        "startLine": 384,
+        "startChar": 8,
+        "endLine": 384,
+        "endChar": 12
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53258f2f_4440daa9",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "80-cols.  Please always try repo upload w/out \"--no-verify\" first and fix any reported checkpatch errors/warnings.",
+      "range": {
+        "startLine": 387,
+        "startChar": 63,
+        "endLine": 387,
+        "endChar": 108
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d897b273_da24d555",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "nit: please remove this part of the message.\n\nAlso it should be \"register\"",
+      "range": {
+        "startLine": 389,
+        "startChar": 23,
+        "endLine": 389,
+        "endChar": 52
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7f8fa18_ef592947",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "Drop these messages.",
+      "range": {
+        "startLine": 395,
+        "startChar": 23,
+        "endLine": 395,
+        "endChar": 52
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ae00762_8d039fdc",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "This is just svs-\u003e now.",
+      "range": {
+        "startLine": 1059,
+        "startChar": 27,
+        "endLine": 1059,
+        "endChar": 51
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "461f10ba_f871663d",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "svs-\u003e",
+      "range": {
+        "startLine": 1122,
+        "startChar": 36,
+        "endLine": 1122,
+        "endChar": 49
+      },
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2973bfde_6eab71a9",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-18T10:32:10Z",
+      "side": 1,
+      "message": "Move mtk_svs_get_cpu_id() here.",
+      "revId": "2404304b55bdba45c4c752dc23358be47d4915bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

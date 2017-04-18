@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cff02399_8b310600",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-18T04:29:56Z",
+      "side": 1,
+      "message": "Just from looking at pretty graphs, it seems like this might be a little high.  Could be 820 or 815, maybe?  ...but 825 is OK I guess.",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "c0dd424efb9a385f780cc7b9bb54a8757ba9f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce5fa8d_f68ec3fc",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-18T04:29:56Z",
+      "side": 1,
+      "message": "These need to be adjusted.  The 2nd column here is the energy cost and needs to scale up.\n\nScales by v^2.\n\nSo since 600M went up from 800 to 825, you get:\n\n 55 * (825 * 825) / (800 * 800) \u003d\u003e 58.49 \u003d\u003e 58\n\n...you need to do this with all the energy costs.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "c0dd424efb9a385f780cc7b9bb54a8757ba9f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38384df7_8ff3cc39",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-18T04:29:56Z",
+      "side": 1,
+      "message": "These too.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "c0dd424efb9a385f780cc7b9bb54a8757ba9f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

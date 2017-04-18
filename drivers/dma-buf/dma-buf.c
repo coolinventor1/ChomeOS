@@ -72,15 +72,19 @@ static int dma_buf_mmap_internal(struct file *file, struct vm_area_struct *vma)
 {
 	struct dma_buf *dmabuf;
 
-	if (!is_dma_buf_file(file))
+	if (!is_dma_buf_file(file)) {
+		printk("dma-buf-mmap: dma_buf_mmap_internal returning EINVAL 1.\n");
 		return -EINVAL;
+	}
 
 	dmabuf = file->private_data;
 
 	/* check for overflowing the buffer's size */
 	if (vma->vm_pgoff + ((vma->vm_end - vma->vm_start) >> PAGE_SHIFT) >
-	    dmabuf->size >> PAGE_SHIFT)
+	    dmabuf->size >> PAGE_SHIFT) {
+		printk("dma-buf-mmap: dma_buf_mmap_internal returning EINVAL 2.\n");
 		return -EINVAL;
+	}
 
 	return dmabuf->ops->mmap(dmabuf, vma);
 }

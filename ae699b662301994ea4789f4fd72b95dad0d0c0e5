@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "a0b6af88_7744750a",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2017-04-18T03:10:51Z",
+      "side": 1,
+      "message": "Will refactor this in the next patchset. Thanks very much.",
+      "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0070fc47_70230962",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 6
@@ -54,6 +71,24 @@
       "side": 1,
       "message": "Yeah, I agree. A much simpler solution would be to keep the compatible the same, and just add another dt property:\n\n mediatek,svs-bigcore-id \u003d \u003c2\u003e;\n\nThis won\u0027t be upstreamable, but let\u0027s let upstream / MTK worry about that later, when actually trying to upsream SVS again.",
       "parentUuid": "0070fc47_70230962",
+      "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2f2f25_e3d9e238",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2017-04-18T03:10:51Z",
+      "side": 1,
+      "message": "Hi Daniel \u0026 Nicolas, No problem. I Will apply this value in dts. Thanks a lot.\n\nmediatek,svs-bigcore-id \u003d \u003c2\u003e;",
+      "parentUuid": "999f35c3_c80b74c5",
       "revId": "ae699b662301994ea4789f4fd72b95dad0d0c0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

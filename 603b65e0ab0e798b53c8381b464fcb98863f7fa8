@@ -22,6 +22,30 @@
       "revId": "603b65e0ab0e798b53c8381b464fcb98863f7fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0381e1_016ebc80",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2017-04-18T11:06:36Z",
+      "side": 0,
+      "message": "Yes it also works with CTS, as you have discovered, the last block can\u0027t be used to distinguish a file name from similar ones (btw, tons of thanks for investigating this!), but the one before the last one can be used.\nhttps://en.wikipedia.org/wiki/Ciphertext_stealing#ECB_ciphertext_stealing\n\nHowever, I\u0027m a bit hesitant to rely on behavior of specific filename encryption mode as it looks fragile.\nFor example, Android has introduced a new file name encryption mode EXT4_ENCRYPTION_MODE_AES_256_HEH.\nhttps://android.googlesource.com/kernel/common/+/3e0dd6ec69beb4748a2fc93b5140da2248693736\n\nThat being said, I have no strong feeling about this, so if anyone is inclined to submit an alternative CL with a different approach I\u0027ll be happy to abandon this CL.",
+      "parentUuid": "fed64524_01046eb1",
+      "range": {
+        "startLine": 1248,
+        "startChar": 16,
+        "endLine": 1248,
+        "endChar": 44
+      },
+      "revId": "603b65e0ab0e798b53c8381b464fcb98863f7fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

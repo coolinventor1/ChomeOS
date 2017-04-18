@@ -16,6 +16,24 @@
       "revId": "d577d271a72fec30181cdc1afc54806d65c5aa4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85616528_01c9d541",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/backports.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-18T22:16:59Z",
+      "side": 1,
+      "message": "The initial code also does that :(\n\nBut good that you brought this up. I didn\u0027t realize that the backport in my tree is still from the first version of the patch, the second (and the one which Johannes merged) fixes the pointer hackery. Will update with the correct version.\n\nThanks for catching this!",
+      "parentUuid": "78abd390_c0eca6bd",
+      "revId": "d577d271a72fec30181cdc1afc54806d65c5aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

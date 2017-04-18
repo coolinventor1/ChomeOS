@@ -46,6 +46,30 @@
       "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf463023_b79214b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-18T23:59:51Z",
+      "side": 1,
+      "message": "I thought UPSTREAM was allowed for non-rebasing trees. So if mac80211-next is non-rebasing, then that would be UPSTREAM.\n\nAm I supposed to start using this tag? I backport plenty of things from various for-next trees, often non-rebasing. I usually just call them UPSTREAM.",
+      "parentUuid": "08545457_916a4f19",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

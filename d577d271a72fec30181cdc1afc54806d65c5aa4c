@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78abd390_c0eca6bd",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/backports.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-18T21:59:27Z",
+      "side": 1,
+      "message": "Isn\u0027t this an undefined behavior? You can add/subtract pointers as long as the result points to the same object, or 1 element _after_ the array, not before.",
+      "revId": "d577d271a72fec30181cdc1afc54806d65c5aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

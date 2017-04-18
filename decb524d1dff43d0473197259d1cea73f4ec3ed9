@@ -22,6 +22,30 @@
       "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08545457_916a4f19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-18T23:21:31Z",
+      "side": 1,
+      "message": "That the change has been cherry-picked from a !UPSTREAM git repository, typically a maintainer tree. It is similar to FROMLIST, but indicates a higher likelihood that the change eventually ends up in upstream. In difference to FROMLIST it also may include fixups done by the maintainer. UPSTREAM should be only used for changes that have landed in Linus Torvalds tree.",
+      "parentUuid": "84ea22b5_c93f403d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

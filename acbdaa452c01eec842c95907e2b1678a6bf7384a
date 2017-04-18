@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708f74d1_9b16d8e2",
+        "filename": "fs/ext4/crypto_fname.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-18T22:09:08Z",
+      "side": 1,
+      "message": "just for my understanding, am I right that this is how 55 calculated here? \nit used to be \u0027_\u0027 + digest_encode(buf, 24, oname-\u003ename+1). \nnow it\u0027s \u0027_\u0027 + digest_encode(buf, EXT4_FNAME_CRYPTO_DIGEST_SIZE + sizeof(u64), oname-\u003ename+1).\nand digest_encode converts 24 bytes to 32, and 40 to 54, since there are 8 encoded bits for each 6 unencoded?",
+      "range": {
+        "startLine": 439,
+        "startChar": 32,
+        "endLine": 439,
+        "endChar": 34
+      },
+      "revId": "acbdaa452c01eec842c95907e2b1678a6bf7384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c69eddf_db2f297f",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-18T22:09:08Z",
+      "side": 1,
+      "message": "should also be EXT4_FNAME_CRYPTO_DIGEST_SIZE (32), correct?",
+      "range": {
+        "startLine": 1246,
+        "startChar": 22,
+        "endLine": 1246,
+        "endChar": 24
+      },
+      "revId": "acbdaa452c01eec842c95907e2b1678a6bf7384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d33066_fac6c7a9",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-18T22:09:08Z",
+      "side": 1,
+      "message": "should it be EXT4_FNAME_CRYPTO_DIGEST_SIZE instead of 32 to match the changes in crypto_fname.c?",
+      "range": {
+        "startLine": 1248,
+        "startChar": 42,
+        "endLine": 1248,
+        "endChar": 44
+      },
+      "revId": "acbdaa452c01eec842c95907e2b1678a6bf7384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca922614_9a7dec6e",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-18T22:09:08Z",
+      "side": 1,
+      "message": "sizeof(u64) to match the changes in crypto_fname.c?",
+      "range": {
+        "startLine": 1249,
+        "startChar": 34,
+        "endLine": 1249,
+        "endChar": 35
+      },
+      "revId": "acbdaa452c01eec842c95907e2b1678a6bf7384a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

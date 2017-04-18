@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e44abbc_7c02a01a",
+        "filename": "fs/ext4/crypto_fname.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2017-04-18T22:17:28Z",
+      "side": 1,
+      "message": "_super_ naïve question: wouldn\u0027t this cause another collision between e.g.\n\nbaaaaaaaaaaaaaaab\naaaaaaaaaaaaaaaaa\n\nthen again, this is a digest, so we\u0027ll have to live with some amount of collisions :( i just want to understand the tradeoffs to know if that\u0027ll cause more collisions with the crc files :P",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 38
+      },
+      "revId": "776ef1bc4779f036fc0298b6d1967dd38ac21c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

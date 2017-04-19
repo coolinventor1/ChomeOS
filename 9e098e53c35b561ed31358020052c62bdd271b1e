@@ -22,6 +22,30 @@
       "revId": "9e098e53c35b561ed31358020052c62bdd271b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2541e50_dbd43f89",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2017-04-19T02:47:53Z",
+      "side": 1,
+      "message": "I think this is meant to be guard against access violation below so I think \"\u003c\" should be more appropriate.\nIn other words, even when _ext4_fname_disk_to_usr() is changed to also use the big name code path if iname-\u003elen \u003d\u003d EXT4_FNAME_CRYPTO_DIGEST_SIZE, IIUC this code just continues to work.",
+      "parentUuid": "afb3a1ee_12e33993",
+      "range": {
+        "startLine": 1246,
+        "startChar": 20,
+        "endLine": 1246,
+        "endChar": 21
+      },
+      "revId": "9e098e53c35b561ed31358020052c62bdd271b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

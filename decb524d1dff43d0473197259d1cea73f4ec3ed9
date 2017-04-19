@@ -70,6 +70,30 @@
       "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3951a23b_af6de1e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-19T16:43:20Z",
+      "side": 1,
+      "message": "Your use of UPSTREAM is also my understanding of our (still) current practice.\n\nThe use of FROMGIT was discussed in an informal setting, so far I haven\u0027t seen an \u0027official\u0027 announcement. However I saw that this dianders@ guy started using the tag ;-)\n\nAs of now nobody should yell at you for keep using UPSTREAM for non-rebasing maintainer trees. Sorry I can\u0027t give you a more binary answer, personally I\u0027d prefer to have clear unified criteria, which currently isn\u0027t the case :(",
+      "parentUuid": "cf463023_b79214b9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "decb524d1dff43d0473197259d1cea73f4ec3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

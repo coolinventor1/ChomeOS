@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb3a1ee_12e33993",
+        "filename": "fs/ext4/namei.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2017-04-19T01:32:10Z",
+      "side": 1,
+      "message": "nit: \u003c\u003d ?",
+      "range": {
+        "startLine": 1246,
+        "startChar": 20,
+        "endLine": 1246,
+        "endChar": 21
+      },
+      "revId": "9e098e53c35b561ed31358020052c62bdd271b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

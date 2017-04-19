@@ -34,6 +34,24 @@
       "revId": "3566ce9d070a4ea56bdf8abf308d724f5db91c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeaf7676_6308e313",
+        "filename": "drivers/staging/android/uapi/sync.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-04-19T20:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0689c0_3270ee79",
+      "revId": "3566ce9d070a4ea56bdf8abf308d724f5db91c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1531,7 +1531,7 @@ static irqreturn_t vop_isr(int irq, void *data)
 
 	if (active_irqs & LINE_FLAG_INTR) {
 		vop->line_flag_timestamp = ktime_get();
-		complete(&vop->line_flag_completion);
+		//complete(&vop->line_flag_completion);
 		active_irqs &= ~LINE_FLAG_INTR;
 		ret = IRQ_HANDLED;
 	}

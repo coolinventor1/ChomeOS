@@ -253,7 +253,11 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 {
 	int i;
 
+	printk("%s[%d]: %s before mutex_lock\n",
+		__func__, __LINE__, pd->genpd.name);
 	mutex_lock(&pd->pmu->mutex);
+	printk("%s[%d]: %s after mutex_lock\n",
+		__func__, __LINE__, pd->genpd.name);
 
 	if (rockchip_pmu_domain_is_on(pd) != power_on) {
 		for (i = 0; i < pd->num_clks; i++)
@@ -587,6 +591,9 @@ static int dmc_notify(struct notifier_block *nb, unsigned long event,
 		mutex_lock(&dmc_pmu->mutex);
 	else if (event == DEVFREQ_POSTCHANGE)
 		mutex_unlock(&dmc_pmu->mutex);
+	printk("%s[%d]: dmc_notify after %s\n",
+		__func__, __LINE__,
+		event == DEVFREQ_PRECHANGE? "mutex_lock" : "mutex_unlock");
 
 	return NOTIFY_OK;
 }

@@ -288,13 +288,7 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 
 	mutex_lock(&devfreq->lock);
 	if (info->enabled)
-		if (update_devfreq(devfreq) < 0) {
-			mutex_unlock(&devfreq->lock);
-
-			/* Avoid busy retrying update_devfreq */
-			msleep(10);
-			return IRQ_HANDLED;
-		}
+		update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
 
 	return IRQ_HANDLED;
@@ -318,7 +312,7 @@ static irqreturn_t ddrmon_isr(int irq, void *dev_id)
 	}
 
 	/* clear irq status */
-	writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
+	//writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
 	return ret;
 }
 

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb58af6d_b423717a",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-19T03:22:00Z",
+      "side": 1,
+      "message": "cam move this up now.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 2,
+        "endLine": 1042,
+        "endChar": 26
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4da5393_f3bc0463",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-19T03:22:00Z",
+      "side": 1,
+      "message": "nit: the indentation is not right.\nIt should be either 2 tabs, or aligned with (",
+      "range": {
+        "startLine": 1285,
+        "startChar": 4,
+        "endLine": 1285,
+        "endChar": 49
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97157b66_12cfd1e0",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-19T03:22:00Z",
+      "side": 1,
+      "message": "Let\u0027s be explicit:\n\nCannot find property mediatek,svs-little-core-id.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 30,
+        "endLine": 1287,
+        "endChar": 52
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

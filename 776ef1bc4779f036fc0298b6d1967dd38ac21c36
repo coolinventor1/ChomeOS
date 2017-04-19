@@ -46,6 +46,30 @@
       "revId": "776ef1bc4779f036fc0298b6d1967dd38ac21c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dee8f91_eafdc75d",
+        "filename": "fs/ext4/crypto_fname.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2017-04-19T00:48:39Z",
+      "side": 1,
+      "message": "Yes, as Kazuhiro said, here we are dealing with encrypted file names.\n\nWith CBC-CTS, when the file name is 32 bytes (i.e. 2 blocks), the result 16 bytes will be:\n  encrypt(IV ^ block1) ^ encrypt(encrypt(IV ^ block1) ^ block2)\nHere I\u0027m assuming these 16 bytes won\u0027t collide easily (e.g. by swapping block1 and block2).\n\nIn reality, we reach here only when the length is greater than EXT4_FNAME_CRYPTO_DIGEST_SIZE (32), but the same logic applies.",
+      "parentUuid": "118ddd7f_e5dcf0d7",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 38
+      },
+      "revId": "776ef1bc4779f036fc0298b6d1967dd38ac21c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

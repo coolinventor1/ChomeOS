@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "720f2c03_9f358ffe",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2017-04-19T05:19:52Z",
+      "side": 1,
+      "message": "Okay. I will move this up.",
+      "parentUuid": "cb58af6d_b423717a",
+      "range": {
+        "startLine": 1041,
+        "startChar": 2,
+        "endLine": 1042,
+        "endChar": 26
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4da5393_f3bc0463",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4ae4886f_db0b3d1c",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2017-04-19T05:19:52Z",
+      "side": 1,
+      "message": "\u003e nit: the indentation is not right.\n\u003e It should be either 2 tabs, or aligned with (\n\nOkay. I\u0027ll align the code with (",
+      "parentUuid": "f4da5393_f3bc0463",
+      "range": {
+        "startLine": 1285,
+        "startChar": 4,
+        "endLine": 1285,
+        "endChar": 49
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97157b66_12cfd1e0",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-19T03:22:00Z",
       "side": 1,
       "message": "Let\u0027s be explicit:\n\nCannot find property mediatek,svs-little-core-id.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 30,
+        "endLine": 1287,
+        "endChar": 52
+      },
+      "revId": "bc1426d90dcd2bd603198fd59fc37ee2028f8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1a8ebf_f54e3d83",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2017-04-19T05:19:52Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s be explicit:\n\u003e \n\u003e Cannot find property mediatek,svs-little-core-id.\n\nNo problem. It\u0027s more explicit.",
+      "parentUuid": "97157b66_12cfd1e0",
       "range": {
         "startLine": 1287,
         "startChar": 30,

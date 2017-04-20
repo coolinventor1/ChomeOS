@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a34996_8bce9011",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "Do not put filenames in comments - they tend to become obsolete as files get renamed.",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ecdc737_e3b4b850",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "Looks like you are leaking \"info\".",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719c87f9_a56630a0",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "Isn\u0027t this too early? Swap the 2 statements.",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a205712_5229e5e6",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "\u003d 0;",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a37eaa9_2d4ca129",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "kasprintf()?",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94da0387_c307e785",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "kobject_put()",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239cb89b_0f16ad40",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "No need to initialize.",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a761b593_ae057b63",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "You are leaking pdev on module unload. Why do you need platform device at all?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07fde92_37bb079c",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "Not needed, statics are always zeroed out.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 0
+      },
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a00f221_c5a5b6ca",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "kobject_put() instead. kobject_del() only makes kobj \"invisible\".",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6bee7d1_7c0322cb",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T21:43:12Z",
+      "side": 1,
+      "message": "\"GPL v2\"",
+      "revId": "0f6b7d70ee3605e1ed1bcb8b3c9259ab49aa4ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

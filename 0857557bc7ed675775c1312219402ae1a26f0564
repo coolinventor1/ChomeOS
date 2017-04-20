@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deb3f492_bfc0c8a8",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-04-20T01:27:52Z",
+      "side": 1,
+      "message": "Instead of this code, we should probably just call rockchip_dmcfreq_block instead.",
+      "revId": "0857557bc7ed675775c1312219402ae1a26f0564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1e5cc8_944e3355",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-04-20T01:27:52Z",
+      "side": 1,
+      "message": "Same here, except call rockchip_dmcfreq_unblock.",
+      "revId": "0857557bc7ed675775c1312219402ae1a26f0564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

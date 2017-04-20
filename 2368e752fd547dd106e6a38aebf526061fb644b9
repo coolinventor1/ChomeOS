@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96a4df4f_6b0a72b9",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-20T22:43:38Z",
+      "side": 1,
+      "message": "Why are we \"putting\" node that we do not own/get?",
+      "revId": "2368e752fd547dd106e6a38aebf526061fb644b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c1194c5_5a34d3ef",
+        "filename": "drivers/staging/android/sw_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-04-21T02:06:19Z",
+      "side": 1,
+      "message": "I\u0027d rather we remove dup and compare from mali driver. If we keep this around we are not making progress and merging further upstream stuff will get more complicated.",
+      "revId": "be2c781c8b689e8dc3f895f66d5824a9573a68e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

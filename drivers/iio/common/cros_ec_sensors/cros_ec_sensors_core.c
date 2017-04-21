@@ -40,6 +40,49 @@ static char *cros_ec_loc[] = {
 	[MOTIONSENSE_LOC_MAX] = "unknown",
 };
 
+
+static void get_default_min_max_freq_and_fifo_size(uint8_t type,
+	uint32_t *min_freq, uint32_t *max_freq, uint32_t *max_fifo_events)
+{
+	*max_fifo_events = 256;
+	switch (type) {
+	case MOTIONSENSE_TYPE_ACCEL:
+		*min_freq = 80000;
+		*max_freq = 10000;
+		break;
+	case MOTIONSENSE_TYPE_GYRO:
+		*min_freq = 80000;
+		*max_freq = 10000;
+		break;
+	case MOTIONSENSE_TYPE_MAG:
+		*min_freq = 200000;
+		*max_freq = 40000;
+		break;
+	case MOTIONSENSE_TYPE_PROX:
+		*min_freq = 10000000;
+		*max_freq = 20000;
+		break;
+	case MOTIONSENSE_TYPE_LIGHT:
+		*min_freq = 10000000;
+		*max_freq = 20000;
+		break;
+	case MOTIONSENSE_TYPE_ACTIVITY:
+		*min_freq = 0;
+		*max_freq = 0; // sensor_hub uses -1
+		break;
+	case MOTIONSENSE_TYPE_BARO:
+		*min_freq = 4000000;
+		*max_freq = 50000;
+		break;
+	default:
+	printk("%s: njv: default case for type=%d \n", __func__, type);
+		*max_fifo_events = 1;
+		*min_freq = 0;
+		*max_freq = 0; // sensor_hub uses -1
+		break;
+	}
+}
+
 /*
  * cros_ec_sensors_core_init
  *
@@ -58,6 +101,7 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	struct cros_ec_sensors_core_state *state = iio_priv(indio_dev);
 	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
+	uint32_t ver_mask = 0;
 
 	platform_set_drvdata(pdev, indio_dev);
 
@@ -68,8 +112,20 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 		return -ENOMEM;
 
 	mutex_init(&state->cmd_lock);
+
+	/* determine what version of MOTIONSENSE CMD EC has */
+	ver_mask = state->ec->motionsense_cmd_version_mask;
+	if (ver_mask == 0)
+		state->msg.version = 0;
+	else if (ver_mask & EC_VER_MASK(3))
+		state->msg.version = 3;
+	else if (ver_mask & EC_VER_MASK(2))
+		state->msg.version = 2;
+	else
+		state->msg.version = 1;
+	printk("%s: njv: using MOTIONSENSE_CMD version %d\n", __func__, state->msg.version);
+
 	/* Set up the host command structure. */
-	state->msg.version = 2;
 	state->msg.command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset;
 	state->msg.outdata = (u8 *)&state->param;
 	state->msg.outsize = sizeof(struct ec_params_motion_sense);
@@ -87,15 +143,32 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 			dev_warn(dev, "Can not access sensor info\n");
 			return -EIO;
 		}
-		state->type = state->resp->info.type;
-		state->loc = state->resp->info.location;
-		state->min_sampl_freq =
-			state->resp->info.min_sampling_frequency;
-		state->max_sampl_freq =
-			state->resp->info.max_sampling_frequency;
-		state->fifo_max_event_count =
-			state->resp->info.fifo_max_event_count;
-	}
+		if (state->msg.version < 3) {
+			state->type = state->resp->info.type;
+			state->loc = state->resp->info.location;
+			get_default_min_max_freq_and_fifo_size(
+					state->resp->info.type,
+					&state->min_sampl_freq,
+					&state->max_sampl_freq,
+					&state->fifo_max_event_count);
+
+	printk("%s: njv: get_default_min_max_freq_and_fifo_size returned %d, %d, %d\n", __func__,
+			state->min_sampl_freq,
+			state->max_sampl_freq,
+			state->fifo_max_event_count);
+		} else {
+	printk("%s: njv: using version 3\n", __func__);
+		        state->min_sampl_freq =
+				state->resp->info_3.min_sampling_frequency;
+			state->max_sampl_freq =
+				state->resp->info_3.max_sampling_frequency;
+			state->fifo_max_event_count =
+				state->resp->info_3.fifo_max_event_count;
+			state->type = state->resp->info_3.type;
+			state->loc = state->resp->info_3.location;
+                }
+	} else
+		printk("%s: njv: not physical_device\n", __func__);
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensors_core_init);
@@ -204,6 +277,8 @@ static ssize_t cros_ec_sensors_min_sampling_freq(struct iio_dev *indio_dev,
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
+	printk("%s: njv: type=%d loc=%d st->min_sampl_freq = %d\n", __func__,
+		st->type, st->loc, st->min_sampl_freq);
 	return sprintf(buf, "%d\n", st->min_sampl_freq);
 }
 
@@ -213,6 +288,8 @@ static ssize_t cros_ec_sensors_max_sampling_freq(struct iio_dev *indio_dev,
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
+	printk("%s: njv: type=%d loc=%d st->max_sampl_freq = %d\n", __func__,
+		st->type, st->loc, st->max_sampl_freq);
 	return sprintf(buf, "%d\n", st->max_sampl_freq);
 }
 
@@ -222,6 +299,8 @@ static ssize_t cros_ec_sensors_event_fifo_size(struct iio_dev *indio_dev,
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
+	printk("%s: njv: type=%d loc=%d st->fifo_max_event_count = %d\n", __func__,
+		st->type, st->loc, st->fifo_max_event_count);
 	return sprintf(buf, "%d\n", st->fifo_max_event_count);
 }
 

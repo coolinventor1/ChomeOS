@@ -4257,12 +4257,6 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 			if (out->width > bi->info.isp.sp.internal.max_width ||
 			    out->height > bi->info.isp.sp.internal.max_height)
 				continue;
-
-			/* Skip stripe binary if not necessary. */
-			if ((out->width <= stripe_w &&
-			    out->height <= stripe_h) &&
-			    bi->info.isp.sp.iterator.num_stripes > 1)
-				continue;
 		}
 
 		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_VF])) {
@@ -4280,14 +4274,6 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 			    vf->width > bi->info.isp.sp.output.max_width ||
 			    vf->height < bi->info.isp.sp.output.min_height ||
 			    vf->height > bi->info.isp.sp.output.max_height)
-				continue;
-
-			/* Skip stripe binary if not necessary. */
-			if (!ipu3_css_queue_enabled(
-			    &queue[IPU3_CSS_QUEUE_OUT]) &&
-			    (vf->width <= stripe_w &&
-			    vf->height <= stripe_h) &&
-			    bi->info.isp.sp.iterator.num_stripes > 1)
 				continue;
 		}
 

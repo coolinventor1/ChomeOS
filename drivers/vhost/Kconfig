@@ -24,6 +24,7 @@ config VHOST_SCSI
 config VHOST_VSOCK
 	tristate "vhost virtio-vsock driver"
 	depends on VSOCKETS && EVENTFD
+	depends on BROKEN
 	select VIRTIO_VSOCKETS_COMMON
 	select VHOST
 	default n

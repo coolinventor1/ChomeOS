@@ -26,7 +26,7 @@ static inline unsigned long get_available_mem(int lru_base)
 	unsigned long min_free_pages = min_free_kbytes >> (PAGE_SHIFT - 10);
 	/* free_mem is completely unallocated; clean file-backed memory
 	 * (file_mem - dirty_mem) is easy to reclaim, except for the last
-	 * min_filelist_kbytes.
+	 * min_filelist_kbytes in each zone.
 	 */
 	unsigned long free_mem =
 			global_page_state(NR_FREE_PAGES) - min_free_pages;
@@ -34,7 +34,8 @@ static inline unsigned long get_available_mem(int lru_base)
 			global_page_state(lru_base + LRU_ACTIVE_FILE) +
 			global_page_state(lru_base + LRU_INACTIVE_FILE);
 	unsigned long dirty_mem = global_page_state(NR_FILE_DIRTY);
-	unsigned long min_file_mem = min_filelist_kbytes >> (PAGE_SHIFT - 10);
+	unsigned long min_file_mem =
+		low_mem_nr_zones * min_filelist_kbytes >> (PAGE_SHIFT - 10);
 	unsigned long available_file_mem = file_mem - dirty_mem - min_file_mem;
 	unsigned long available_mem = free_mem + available_file_mem;
 	return available_mem;

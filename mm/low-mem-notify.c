@@ -32,9 +32,12 @@
 
 static DECLARE_WAIT_QUEUE_HEAD(low_mem_wait);
 static atomic_t low_mem_state = ATOMIC_INIT(0);
-unsigned low_mem_margin_mb = 50;
+#define DEFAULT_LOW_MEM_MARGIN_MB 50
+unsigned low_mem_margin_mb = DEFAULT_LOW_MEM_MARGIN_MB;
 bool low_mem_margin_enabled = true;
 unsigned long low_mem_minfree;
+int low_mem_nr_zones;
+
 /*
  * We're interested in worst-case anon memory usage when the low-memory
  * notification fires.  To contain logging, we limit our interest to
@@ -169,11 +172,22 @@ static struct attribute_group low_mem_attr_group = {
 
 static int __init low_mem_init(void)
 {
+	struct zone *zone;
 	int err = sysfs_create_group(mm_kobj, &low_mem_attr_group);
 	if (err)
 		printk(KERN_ERR "low_mem: register sysfs failed\n");
 	low_mem_minfree = low_mem_margin_to_minfree(low_mem_margin_mb);
 	low_mem_lowest_seen_anon_mem = totalram_pages;
+	/* Count the number of zones affected by min_filelist_kbytes.
+	 * I don't know how to count properly, but this works on ARM
+	 * and X86 and it kind of makes sense.
+	 */
+	low_mem_nr_zones = 0;
+	for_each_zone(zone) {
+		if (zone->current_pages >
+		    DEFAULT_LOW_MEM_MARGIN_MB * (1024 * 1024 / PAGE_SIZE))
+			low_mem_nr_zones++;
+	}
 	return err;
 }
 module_init(low_mem_init)

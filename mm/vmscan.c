@@ -167,12 +167,16 @@ static bool global_reclaim(struct scan_control *sc)
 static unsigned long zone_reclaimable_pages(struct zone *zone)
 {
 	unsigned long pages_min;
+	u64 min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 	int nr;
 
 	nr = zone_page_state(zone, NR_ACTIVE_FILE) +
 	     zone_page_state(zone, NR_INACTIVE_FILE);
 
-	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
+	min *= zone->managed_pages;
+	do_div(min, totalram_pages);
+	pages_min = min;
+
 	if (nr < pages_min)
 		nr = 0;
 
@@ -1907,11 +1911,15 @@ static int file_is_low(struct lruvec *lruvec)
 {
 	unsigned long pages_min, active, inactive;
 	struct zone *zone = lruvec_zone(lruvec);
+	u64 min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 
 	if (!mem_cgroup_disabled())
 		return false;
 
-	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
+	min *= zone->managed_pages;
+	do_div(min, totalram_pages);
+	pages_min = min;
+
 	active = zone_page_state(zone, NR_ACTIVE_FILE);
 	inactive = zone_page_state(zone, NR_INACTIVE_FILE);
 

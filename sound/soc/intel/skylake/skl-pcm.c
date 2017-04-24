@@ -935,12 +935,12 @@ static snd_pcm_uframes_t skl_platform_pcm_pointer
 	 * Use the position buffer for capture, as DPIB write gets
 	 * completed earlier than the actual data written to the DDR.
 	 */
-	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+	//if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
 		pos = readl(ebus->bus.remap_addr + AZX_REG_VS_SDXDPIB_XBASE +
 				(AZX_REG_VS_SDXDPIB_XINTERVAL *
 				hdac_stream(hstream)->index));
-	else
-		pos = snd_hdac_stream_get_pos_posbuf(hdac_stream(hstream));
+	//else
+	//	pos = snd_hdac_stream_get_pos_posbuf(hdac_stream(hstream));
 
 	if (pos >= hdac_stream(hstream)->bufsize)
 		pos = 0;

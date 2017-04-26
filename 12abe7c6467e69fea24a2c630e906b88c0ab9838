@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af7102a0_89143f1a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r3.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-04-26T00:44:14Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to be removed now, but we should try to remove these lines later on.",
+      "revId": "12abe7c6467e69fea24a2c630e906b88c0ab9838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

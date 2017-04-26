@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "37995799_510a59c8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "nit: use consistent style for the inline comment",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "373208fa_318064cd",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "nit: add a comment?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bdbffab_08e49ad3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "nit: add a comment?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db2419c_6974fc8c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "nit: s/onyl/only",
+      "range": {
+        "startLine": 283,
+        "startChar": 64,
+        "endLine": 283,
+        "endChar": 68
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ccdfdd_547fba92",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "If this is true, we should enforce the msg_q_lock here.",
+      "range": {
+        "startLine": 344,
+        "startChar": 49,
+        "endLine": 344,
+        "endChar": 89
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63a371a1_f14a9d08",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 3
@@ -173,6 +288,92 @@
         "startChar": 73,
         "endLine": 748,
         "endChar": 74
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a73647_be098d12",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "It looks like plen is never modified since its first assignment, so let\u0027s put the assignments of new_hdr-\u003eevt and new_hdr-\u003eplen close to each other?",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 24
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67454257_52727ef3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "Apart from moving the EDR info to the front, do we need to clean up the rest? If we leave the rest  as it is, there may be risk to access the unwanted hci_comp_pkts_info.",
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a478b318_eabb1f4c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "The number of le conns has been calculated, and it\u0027s more intuitive to use evt-\u003enum_hndl instead of i. So (j - i) can be replaced by (le_conns - evt-\u003enum_hndl)?",
+      "range": {
+        "startLine": 783,
+        "startChar": 15,
+        "endLine": 783,
+        "endChar": 20
+      },
+      "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b885fb_7b26eda4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-04-26T11:27:46Z",
+      "side": 1,
+      "message": "s/j/evt-\u003enum_hndl - le_conns",
+      "range": {
+        "startLine": 786,
+        "startChar": 18,
+        "endLine": 786,
+        "endChar": 19
       },
       "revId": "bf4b368bbb6be36bacbc24e58ebd2647a28d7f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

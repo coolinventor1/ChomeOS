@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab655837_5653b56b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-26T16:04:39Z",
+      "side": 1,
+      "message": "We really need 50 mV more here?  That\u0027s a pretty big difference.",
+      "range": {
+        "startLine": 149,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "7186691cffb4017ce959dd244c0c1051aa465cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

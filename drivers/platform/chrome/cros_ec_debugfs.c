@@ -244,9 +244,11 @@ static int ec_read_version_supported(struct cros_ec_dev *ec)
 	params->cmd = EC_CMD_CONSOLE_READ;
 	response = (struct ec_response_get_cmd_versions *)msg->data;
 
+	printk("%s: njv: insize = %d, outsize = %d\n", __func__, msg->insize, msg->outsize);
 	ret = cros_ec_cmd_xfer(ec->ec_dev, msg) >= 0 &&
 		msg->result == EC_RES_SUCCESS &&
 		(response->version_mask & EC_VER_MASK(1));
+	printk("%s: njv: result: %d\n", __func__, ret);
 
 	kfree(msg);
 

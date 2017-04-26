@@ -464,7 +464,7 @@ static int cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	len = response->data_len;
 	sum = 0;
 	if (len > ec_msg->insize) {
-		dev_err(ec_dev->dev, "packet too long (%d bytes, expected %d)",
+		dev_err(ec_dev->dev, "2 packet too long (%d bytes, expected %d)",
 			len, ec_msg->insize);
 		ret = -EMSGSIZE;
 		goto exit;
@@ -585,7 +585,7 @@ static int cros_ec_cmd_xfer_spi(struct cros_ec_device *ec_dev,
 	len = ptr[1];
 	sum = ptr[0] + ptr[1];
 	if (len > ec_msg->insize) {
-		dev_err(ec_dev->dev, "packet too long (%d bytes, expected %d)",
+		dev_err(ec_dev->dev, "1 packet too long (%d bytes, expected %d)",
 			len, ec_msg->insize);
 		ret = -ENOSPC;
 		goto exit;

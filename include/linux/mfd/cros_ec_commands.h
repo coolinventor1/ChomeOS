@@ -385,8 +385,8 @@
  * byte boundary.
  */
 #define __ec_align1 __packed
-#define __ec_align2 __packed __aligned(2)
-#define __ec_align4 __packed __aligned(4)
+#define __ec_align2 (__packed __aligned(2))
+#define __ec_align4 (__packed __aligned(4))
 
 /*
  * Packed structure which must be under-aligned, because its size is not a
@@ -403,7 +403,7 @@
  * parent structure is not a 4-byte multiple.
  */
 #define __ec_align_offset1 __packed
-#define __ec_align_offset2 __packed __aligned(2)
+#define __ec_align_offset2 (__packed __aligned(2))
 
 /*
  * Structures which are complicated enough that I'm skipping them on the first
@@ -2820,9 +2820,9 @@ union __ec_align_offset1 ec_response_get_next_data {
 
 	uint32_t switches;
 
-	uint32_t sysrq;
-
 	uint32_t fp_events;
+
+	uint32_t sysrq;
 };
 
 struct __ec_align1 ec_response_get_next_event {
@@ -3826,9 +3826,11 @@ struct __ec_align4 ec_params_usb_pd_fw_update {
 struct __ec_align1 ec_params_usb_pd_rw_hash_entry {
 	uint16_t dev_id;
 	uint8_t dev_rw_hash[PD_RW_HASH_SIZE];
-	uint8_t reserved;        /* For alignment of current_image
+	uint8_t reserved;        /*
+				  * For alignment of current_image
 				  * TODO(rspangler) but it's not aligned!
-				  * Should have been reserved[2]. */
+				  * Should have been reserved[2].
+				  */
 	uint32_t current_image;  /* One of ec_current_image */
 };
 

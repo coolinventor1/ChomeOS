@@ -524,6 +524,10 @@ struct zone {
 	/* Set to true when the PG_migrate_skip bits should be cleared */
 	bool			compact_blockskip_flush;
 #endif
+	/*
+	 * watermark used to prevent fscache thrashing during low memory.
+	 */
+	unsigned long min_filelist_watermark;
 
 	ZONE_PADDING(_pad3_)
 	/* Zone statistics */

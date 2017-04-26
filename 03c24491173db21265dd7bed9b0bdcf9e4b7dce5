@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e1f12dc_df4bb9e9",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-04-26T10:56:04Z",
+      "side": 1,
+      "message": "This is TBD, just a proposal for the allocation.",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 12
+      },
+      "revId": "03c24491173db21265dd7bed9b0bdcf9e4b7dce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca10a91_d56f2c46",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-26T17:40:40Z",
+      "side": 1,
+      "message": "Technically, we did figure this out, but old hardware can\u0027t be fixed.",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb0c6c5_8ae584e1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r2.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-26T17:40:40Z",
+      "side": 1,
+      "message": "We did figure it out.",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a394bb3c_94c4e759",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r2.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-26T17:40:40Z",
+      "side": 1,
+      "message": "Interesting that -rev1 / -rev0 don\u0027t have this?  Do they not need it, or did we just forget?  ...or have we tossed all -rev0 and -rev1 boards?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0736a8_add5a383",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r4.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-26T17:40:40Z",
+      "side": 1,
+      "message": "Copy forward Derek\u0027s comment that he thinks this can be removed, but we can do it in a future CL if we\u0027re worried about it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

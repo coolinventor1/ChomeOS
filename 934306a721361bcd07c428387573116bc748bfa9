@@ -16,6 +16,24 @@
       "revId": "934306a721361bcd07c428387573116bc748bfa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdebb1b_73bd6448",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-04-27T19:49:59Z",
+      "side": 1,
+      "message": "[ 0.288725] pci 0000:00:0d.0: can\u0027t claim BAR 0 [mem 0xd0000000-0xd0ffffff 64bit]: address conflict with INT3452:03 [mem 0xd0c00000-0xd0c03fff]\n\nThis conflict message is not seen anymore, with the changes in coreboot mentioned here https://partnerissuetracker.corp.google.com/issues/35572567#comment44",
+      "parentUuid": "79bb15c7_e4d4b32b",
+      "revId": "934306a721361bcd07c428387573116bc748bfa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

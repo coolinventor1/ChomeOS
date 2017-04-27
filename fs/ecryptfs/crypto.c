@@ -1409,6 +1409,48 @@ int ecryptfs_read_and_validate_xattr_region(struct dentry *dentry,
 }
 
 /**
+ * ecryptfs_attempt_recovery
+ * @rc: unsuccessful return code from the previous call to
+ *      ecryptfs_read_headers_virt()
+ * @page_virt: the virtual address of the header page read from the lower file
+ * @ecryptfs_dentry: the eCryptfs dentry
+ *
+ * Detects if auto-recovery is possible after unsuccessfully parsing the header
+ * read from the lower file. And attempts auto-recovery, if so.
+ * One auto-recovery case is supported: the lower file consists only of
+ * ecryptfs header, and the 1st page of header is zeroed out. In such case,
+ * auto-recover to an empty file.
+ *
+ * Returns zero if auto-recovery was attempted and succeeded; non-zero otherwise
+ */
+int ecryptfs_attempt_recovery(int rc, char *page_virt,
+			      struct dentry *ecryptfs_dentry)
+{
+	struct inode *ecryptfs_inode = d_inode(ecryptfs_dentry);
+	struct ecryptfs_crypt_stat *crypt_stat =
+	    &ecryptfs_inode_to_private(ecryptfs_inode)->crypt_stat;
+	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(ecryptfs_dentry);
+	u64 lower_size = i_size_read(d_inode(lower_dentry));
+
+	if (lower_size != crypt_stat->metadata_size ||
+	    !ecryptfs_mem_is_zero(page_virt, crypt_stat->extent_size))
+		return rc;
+
+	ecryptfs_printk(KERN_WARNING, "Recovering from zeroed header\n");
+	rc = ecryptfs_initialize_file(ecryptfs_dentry, ecryptfs_inode);
+	if (rc) {
+		ecryptfs_printk(KERN_ERR, "Failed to recover, rc=[%d]\n", rc);
+		return rc;
+	}
+	rc = ecryptfs_truncate(ecryptfs_dentry, 0);
+	if (rc) {
+		ecryptfs_printk(KERN_ERR, "Failed to truncate, rc=[%d]\n", rc);
+		return rc;
+	}
+	return 0;
+}
+
+/**
  * ecryptfs_read_metadata
  *
  * Common entry point for reading file metadata. From here, we could
@@ -1443,11 +1485,14 @@ int ecryptfs_read_metadata(struct dentry *ecryptfs_dentry)
 	}
 	rc = ecryptfs_read_lower(page_virt, 0, crypt_stat->extent_size,
 				 ecryptfs_inode);
-	if (rc >= 0)
+	if (rc >= 0) {
 		rc = ecryptfs_read_headers_virt(page_virt, crypt_stat,
 						ecryptfs_dentry,
 						ECRYPTFS_VALIDATE_HEADER_SIZE);
-	else
+		if (rc)
+			rc = ecryptfs_attempt_recovery(rc, page_virt,
+						       ecryptfs_dentry);
+	} else
 		ecryptfs_printk(KERN_WARNING, "ecryptfs_read_lower failed with "
 		       "rc=%d (extent_size = %zu)\n", rc,
 		       crypt_stat->extent_size);

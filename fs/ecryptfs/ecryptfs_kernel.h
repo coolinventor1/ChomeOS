@@ -531,6 +531,14 @@ ecryptfs_dentry_to_lower_path(struct dentry *dentry)
 __printf(1, 2)
 void __ecryptfs_printk(const char *fmt, ...);
 
+static inline int
+ecryptfs_mem_is_zero(void *addr, size_t size_bytes)
+{
+	size_t size_bits = size_bytes * 8;
+
+	return find_first_bit((unsigned long *)addr, size_bits) == size_bits;
+}
+
 extern const struct file_operations ecryptfs_main_fops;
 extern const struct file_operations ecryptfs_dir_fops;
 extern const struct inode_operations ecryptfs_main_iops;

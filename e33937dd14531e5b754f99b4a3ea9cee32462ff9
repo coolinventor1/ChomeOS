@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "ce56d940_6717f66a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r2.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-27T08:30:38Z",
+      "side": 1,
+      "message": "hum, not put it there, may we don\u0027t have the stable tests for the old boards.",
+      "parentUuid": "a394bb3c_94c4e759",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db0736a8_add5a383",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r4.dts",
         "patchSetId": 12
@@ -82,6 +106,30 @@
       "writtenOn": "2017-04-26T17:40:40Z",
       "side": 1,
       "message": "Copy forward Derek\u0027s comment that he thinks this can be removed, but we can do it in a future CL if we\u0027re worried about it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "e33937dd14531e5b754f99b4a3ea9cee32462ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb9ac85d_93adb87e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r4.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-27T08:30:38Z",
+      "side": 1,
+      "message": "We need worry about it from the previous tests.",
+      "parentUuid": "db0736a8_add5a383",
       "range": {
         "startLine": 58,
         "startChar": 0,

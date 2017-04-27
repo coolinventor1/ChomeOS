@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fe7251f_1270ea90",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-04-27T17:02:06Z",
+      "side": 1,
+      "message": "That\u0027s kind of unrelated.\nYou should update the EC firmware side to say that EC_CMD_CONSOLE_READ v1 is not supported for your firmware, then cros_ec_debugfs_init will skip it.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 2
+      },
+      "revId": "ade83a02dbe2c9801472d6d3024660b71a20ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -69,6 +69,30 @@
       "revId": "7186691cffb4017ce959dd244c0c1051aa465cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f50521_8c731908",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-27T08:39:27Z",
+      "side": 1,
+      "message": "we don\u0027t need change it here.\n\nWe need retest the sustainable-power if the cpu/gpu opp are updated now.",
+      "parentUuid": "0c91b13d_ec1b8db4",
+      "range": {
+        "startLine": 1529,
+        "startChar": 3,
+        "endLine": 1532,
+        "endChar": 25
+      },
+      "revId": "7186691cffb4017ce959dd244c0c1051aa465cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

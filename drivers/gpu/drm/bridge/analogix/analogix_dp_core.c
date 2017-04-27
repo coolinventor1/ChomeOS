@@ -1037,7 +1037,8 @@ int analogix_dp_enable_psr(struct analogix_dp_device *dp)
 	psr_vsc.DB0 = 0;
 	psr_vsc.DB1 = EDP_VSC_PSR_STATE_ACTIVE | EDP_VSC_PSR_CRC_VALUES_VALID;
 
-	ret = analogix_dp_send_psr_spd(dp, &psr_vsc, true);
+	ret = analogix_dp_send_psr_spd(dp, &psr_vsc,
+				       dp->plat_data->psr_debounce + 1);
 	/* Power down the eDP PHY until psr is disabled*/
 	if (!ret)
 		analogix_dp_set_analog_power_down(dp, POWER_ALL, true);
@@ -1087,7 +1088,7 @@ int analogix_dp_disable_psr(struct analogix_dp_device *dp)
 
 	psr_vsc.DB0 = 0;
 	psr_vsc.DB1 = 0;
-	return analogix_dp_send_psr_spd(dp, &psr_vsc, false);
+	return analogix_dp_send_psr_spd(dp, &psr_vsc, 0);
 }
 EXPORT_SYMBOL_GPL(analogix_dp_disable_psr);
 

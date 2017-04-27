@@ -466,6 +466,9 @@ static int rockchip_dp_probe(struct platform_device *pdev)
 	dp->adp = ERR_PTR(-ENODEV);
 	dp->plat_data.panel = panel;
 
+	of_property_read_u32(panel_node, "psr_debounce",
+			     &dp->plat_data.psr_debounce);
+
 	platform_set_drvdata(pdev, dp);
 
 	return component_add(dev, &rockchip_dp_component_ops);

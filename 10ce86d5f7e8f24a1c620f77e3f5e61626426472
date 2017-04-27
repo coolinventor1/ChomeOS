@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b16cb39_7da8d7f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-27T16:00:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be in linux/master.  Has it landed in any upstream git tree?  UPSTREAM tag is only if it\u0027s landed in some upstream tree somewhere and you\u0027re confident that the git hash will be stable when this patch makes it to mainline.  If you\u0027re uncertain, you can use FROMGIT (and make sure you list the git tree you got it from).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "10ce86d5f7e8f24a1c620f77e3f5e61626426472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215d0066_59104f2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-27T16:00:51Z",
+      "side": 1,
+      "message": "You are missing the upstream git hash.",
+      "revId": "10ce86d5f7e8f24a1c620f77e3f5e61626426472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

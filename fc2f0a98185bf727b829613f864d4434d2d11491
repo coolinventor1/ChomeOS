@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6fdc3f3_975fb431",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2017-04-27T11:04:05Z",
+      "side": 1,
+      "message": "nit: the setting actually disables auto power down for greater than or equal to 800M. The DMC will not use auto power down at 800M with the current setting.",
+      "revId": "fc2f0a98185bf727b829613f864d4434d2d11491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

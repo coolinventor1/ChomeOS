@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36b57d8b_ed572ecd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-28T05:12:01Z",
+      "side": 1,
+      "message": "As Vincent said, you could remove that feature from the EC.\nAlso, have you tried reducing the buffer size, to query in more frequent but smaller burst?",
+      "revId": "099aa3ceae1124b96959c06c84554801efdc647d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

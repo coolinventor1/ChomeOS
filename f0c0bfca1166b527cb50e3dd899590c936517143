@@ -22,6 +22,30 @@
       "revId": "f0c0bfca1166b527cb50e3dd899590c936517143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aeb4390_611bd39f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-28T20:15:59Z",
+      "side": 1,
+      "message": "Oops, I this is the hash of this change in another of my branches. I guess I cherry-picked it from there when rebuilding the stack and then used the local hash instead of upstream. \n\nShould be 1f318a8bafcfba9f0d623f4870c4e890fd22e659\n\nWill fix",
+      "parentUuid": "fae1f4f6_e705dbf6",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "f0c0bfca1166b527cb50e3dd899590c936517143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

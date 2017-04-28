@@ -16,6 +16,24 @@
       "revId": "f25d6e9db9d16ca3e29010f55ec13e57eda0b4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31b5727a_46a3979b",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-04-28T05:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab1f1a1_f00650f6",
+      "revId": "f25d6e9db9d16ca3e29010f55ec13e57eda0b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

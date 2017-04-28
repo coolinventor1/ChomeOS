@@ -46,6 +46,30 @@
       "revId": "5bb7c72eb7f5c030c541a6e65c5fd79105d1a287",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c353b3_738e6030",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-28T17:22:54Z",
+      "side": 1,
+      "message": "If you look at the Gerrit web interface, the BUG\u003d line turns into a link. There are several different bug trackers, and the default one (when no prefix is applied) points to crbug.com (the public Chromium / Chromium OS bug tracker). You want the Partner Tracker (i.e., Buganizer), via \u0027b:\u0027. If you look at the git log, you can see various examples (e.g., \u0027chromium:\u0027 is also crbug.com; \u0027chrome-os-partner:\u0027 is the old bug tracker, which was retired for \u0027b:\u0027).\n\nThis is also noted loosely here:\nhttps://www.chromium.org/chromium-os/developer-guide#TOC-Upload-your-changes-and-get-a-code-review\nThough it doesn\u0027t really explain the different bug trackers.",
+      "parentUuid": "bffc44f6_e4cabf7c",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "5bb7c72eb7f5c030c541a6e65c5fd79105d1a287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

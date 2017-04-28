@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab1f1a1_f00650f6",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-28T05:09:01Z",
+      "side": 1,
+      "message": "Looking at http://lxr.free-electrons.com/source/drivers/dma/dw/platform.c, we need #ifdef CONFIG_ACPI and #ifdef CONFIG_OF around respective module table (we don\u0027t see the problem given we are linked in vmlinux).",
+      "revId": "f25d6e9db9d16ca3e29010f55ec13e57eda0b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

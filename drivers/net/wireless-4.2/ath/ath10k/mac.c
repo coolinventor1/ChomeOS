@@ -34,6 +34,7 @@
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
 #include "smart_ant.h"
 #endif
+#include <net/codel.h>
 
 /*********/
 /* Rates */
@@ -3361,7 +3362,7 @@ static void ath10k_tx_h_add_p2p_noa_ie(struct ath10k *ar,
 static void ath10k_mac_tx_h_fill_cb(struct ath10k *ar,
 				    struct ieee80211_vif *vif,
 				    struct ieee80211_txq *txq,
-				    struct sk_buff *skb)
+				    struct sk_buff *skb, u32 airtime)
 {
 	struct ieee80211_hdr *hdr = (void *)skb->data;
 	struct ath10k_skb_cb *cb = ATH10K_SKB_CB(skb);
@@ -3378,6 +3379,7 @@ static void ath10k_mac_tx_h_fill_cb(struct ath10k *ar,
 
 	cb->vif = vif;
 	cb->txq = txq;
+	cb->airtime_est = airtime;
 }
 
 bool ath10k_mac_tx_frm_has_freq(struct ath10k *ar)
@@ -3675,6 +3677,16 @@ void ath10k_mgmt_over_wmi_tx_work(struct work_struct *work)
 	}
 }
 
+static void atf_scheduler_init(struct ieee80211_txq *txq)
+{
+	struct ath10k_txq *artxq = (void *)txq->drv_priv;
+	struct atf_scheduler *atf = &artxq->atf;
+
+	atf->quantum = IEEE80211_ATF_QUANTUM;
+	atf->deficit = IEEE80211_ATF_QUANTUM;
+	atf->deficit_max = atf->quantum * 2;
+}
+
 static void ath10k_mac_txq_init(struct ieee80211_txq *txq)
 {
 	struct ath10k_txq *artxq;
@@ -3684,6 +3696,7 @@ static void ath10k_mac_txq_init(struct ieee80211_txq *txq)
 
 	artxq = (void *)txq->drv_priv;
 	INIT_LIST_HEAD(&artxq->list);
+	atf_scheduler_init(txq);
 }
 
 static void ath10k_mac_txq_unref(struct ath10k *ar, struct ieee80211_txq *txq)
@@ -3731,24 +3744,135 @@ struct ieee80211_txq *ath10k_mac_txq_lookup(struct ath10k *ar,
 		return NULL;
 }
 
+/* Replenish deficit for all txqs
+ * it is called while holding txq_lock
+ */
+static void ath10k_atf_refill_deficit(struct ath10k *ar)
+{
+	struct ieee80211_txq *txq;
+	struct ath10k_txq *artxq;
+	bool reset = false;
+	struct atf_scheduler *atf;
+	u32 now;
+
+	now = codel_get_time();
+	if (codel_time_after(now, ar->atf_next_interval)) {
+		reset = true;
+		ar->atf_next_interval = now + ar->atf_sch_interval;
+		ar->atf_bytes_send_last_interval = ar->atf_bytes_send;
+		ar->atf_bytes_send = 0;
+	}
+
+	if ((ar->airtime_inflight > ar->airtime_inflight_max) && !reset)
+		return;
+
+	list_for_each_entry(artxq, &ar->txqs, list) {
+		txq = container_of((void *)artxq, struct ieee80211_txq,
+				   drv_priv);
+		atf = &artxq->atf;
+		if (reset) {
+			atf->deficit += atf->quantum;
+			if (atf->deficit < 0)
+				atf->deficit = 0;
+			atf->bytes_send_last_interval = atf->bytes_send;
+			atf->bytes_send = 0;
+		} else {
+			if (atf->airtime_inflight < ar->atf_deficit_max)
+				atf->deficit += atf->quantum;
+		}
+		if (atf->deficit > atf->deficit_max)
+			atf->deficit = ar->atf_deficit_max;
+	}
+}
+
 static bool ath10k_mac_tx_can_push(struct ieee80211_hw *hw,
 				   struct ieee80211_txq *txq)
 {
 	struct ath10k *ar = hw->priv;
 	struct ath10k_txq *artxq = (void *)txq->drv_priv;
+	struct atf_scheduler *atf = &artxq->atf;
 
 	/* No need to get locks */
+	if (ath10k_atf_scheduler_enabled(ar)) {
+		if (atf->deficit < 0) {
+			if (!atf->frames_inflight)
+				ath10k_atf_refill_deficit(ar);
+			else
+				return false;
+		}
+	}
 
 	if (ar->htt.tx_q_state.mode == HTT_TX_MODE_SWITCH_PUSH)
 		return true;
 
 	if (ar->htt.num_pending_tx < ar->htt.tx_q_state.num_push_allowed)
+
 		return true;
 
 	if (artxq->num_fw_queued < artxq->num_push_allowed)
 		return true;
 
 	return false;
+}
+
+/* Return estimated airtime in microsecond, which is calculated using last
+ * reported TX rate. This is a rough estimation because host has no knowledge of
+ * the actual transmit rate, retries or aggregation. If actual airtime can be
+ * reported by firmware, then delta between estimated and actual airtime can be
+ * adjusted from deficit.
+ */
+u32 ath10k_atf_update_airtime(struct ath10k *ar, struct ieee80211_txq *txq,
+			      struct sk_buff *skb)
+{
+	u32 now, pktlen, overhead;
+	u32 airtime = 0;
+
+	struct atf_scheduler *atf;
+	struct ath10k_txq *artxq;
+
+	spin_lock_bh(&ar->htt.tx_lock);
+	if (!txq) {
+		airtime = 0;
+		spin_unlock_bh(&ar->htt.tx_lock);
+		return airtime;
+	}
+	artxq = (void *)txq->drv_priv;
+	atf = &artxq->atf;
+
+	/* overhead of media access time and IFS */
+	if (codel_time_after(now, atf->next_epoch)) {
+		/* Host driver has no information regarding how aggregation will
+		 * be formed, which is done in firmware, so just make a crude
+		 * assumption that frames released to firmware within a few ms
+		 * apart is likely be aggregated together.
+		 */
+		atf->next_epoch = now + atf->quantum;
+		overhead = 100; /* 100us for IFS + some slot time */
+	} else {
+		overhead = 16;  /* Just IFS */
+	}
+
+	pktlen = skb->len + 32; /* Assume MAC header 26, SNAP 8 for most case */
+	now = codel_get_time();
+	if (txq && txq->sta && txq->sta->last_tx_bitrate) {
+		/* airtime in us, last_tx_bitrate in 100kbps */
+		airtime = (skb->len * 8 * (1000 / 100))
+				/ txq->sta->last_tx_bitrate;
+	} else {
+		overhead = 100; /* 100us for IFS + some slot time */
+	}
+
+	airtime += overhead;
+
+	if (ath10k_atf_scheduler_enabled(ar))
+		atf->deficit -= airtime;
+	ar->airtime_inflight += airtime;
+	ar->airtime_last_epoch += airtime;
+	atf->frames_inflight++;
+	atf->airtime_inflight += airtime;
+
+	spin_unlock_bh(&ar->htt.tx_lock);
+	return airtime;
 }
 
 int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
@@ -3766,6 +3890,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	size_t skb_len;
 	bool is_mgmt;
 	int ret;
+	u32 airtime;
 
 	spin_lock_bh(&ar->htt.tx_lock);
 	ret = ath10k_htt_tx_inc_pending(htt);
@@ -3783,12 +3908,13 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 		return -ENOENT;
 	}
 
-	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
-
 	skb_len = skb->len;
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);
 	txpath = ath10k_mac_tx_h_get_txpath(ar, skb, txmode);
 	is_mgmt = (txpath == ATH10K_MAC_TX_HTT_MGMT);
+
+	airtime = ath10k_atf_update_airtime(ar, txq, skb);
+	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb, airtime);
 
 	if (is_mgmt) {
 		hdr = (struct ieee80211_hdr *)skb->data;
@@ -3831,7 +3957,10 @@ void ath10k_mac_tx_push_pending(struct ath10k *ar)
 	struct ath10k_txq *artxq;
 	struct ath10k_txq *last;
 	int ret;
-	int max;
+	struct atf_scheduler *atf;
+
+	int	retry = 3;
+	bool	refill_airtime = false;
 
 	if (ar->htt.num_pending_tx >= (ar->htt.max_num_pending_tx / 2))
 		return;
@@ -3839,16 +3968,17 @@ void ath10k_mac_tx_push_pending(struct ath10k *ar)
 	spin_lock_bh(&ar->txqs_lock);
 	rcu_read_lock();
 
+again:
 	last = list_last_entry(&ar->txqs, struct ath10k_txq, list);
 	while (!list_empty(&ar->txqs)) {
 		artxq = list_first_entry(&ar->txqs, struct ath10k_txq, list);
 		txq = container_of((void *)artxq, struct ieee80211_txq,
 				   drv_priv);
+		atf = &artxq->atf;
 
 		/* Prevent aggressive sta/tid taking over tx queue */
-		max = 16;
 		ret = 0;
-		while (ath10k_mac_tx_can_push(hw, txq) && max--) {
+		while (ath10k_mac_tx_can_push(hw, txq)) {
 			ret = ath10k_mac_tx_push_txq(hw, txq);
 			if (ret < 0)
 				break;
@@ -3860,8 +3990,24 @@ void ath10k_mac_tx_push_pending(struct ath10k *ar)
 
 		ath10k_htt_tx_txq_update(hw, txq);
 
+		if (ath10k_atf_scheduler_enabled(ar)) {
+			if (atf->deficit < 0)
+				refill_airtime = true;
+			if (ar->airtime_inflight > ar->airtime_inflight_max) {
+				retry = 0;
+				break;
+			}
+		}
+
 		if (artxq == last || (ret < 0 && ret != -ENOENT))
 			break;
+	}
+
+	if (ath10k_atf_scheduler_enabled(ar)) {
+		if ((refill_airtime) && (retry-- > 0)) {
+			ath10k_atf_refill_deficit(ar);
+			goto again;
+		}
 	}
 
 	rcu_read_unlock();
@@ -4047,14 +4193,16 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 	bool is_mgmt;
 	bool is_presp;
 	int ret;
-
-	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
+	u32 airtime;
 
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);
 	txpath = ath10k_mac_tx_h_get_txpath(ar, skb, txmode);
 	is_htt = (txpath == ATH10K_MAC_TX_HTT ||
 		  txpath == ATH10K_MAC_TX_HTT_MGMT);
 	is_mgmt = (txpath == ATH10K_MAC_TX_HTT_MGMT);
+
+	airtime = ath10k_atf_update_airtime(ar, txq, skb);
+	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb, airtime);
 
 	if (is_htt) {
 		spin_lock_bh(&ar->htt.tx_lock);
@@ -4103,7 +4251,6 @@ static void ath10k_mac_op_wake_tx_queue(struct ieee80211_hw *hw,
 	struct ieee80211_txq *f_txq;
 	struct ath10k_txq *f_artxq;
 	int ret = 0;
-	int max = 16;
 
 	spin_lock_bh(&ar->txqs_lock);
 	if (list_empty(&artxq->list))
@@ -4113,7 +4260,7 @@ static void ath10k_mac_op_wake_tx_queue(struct ieee80211_hw *hw,
 	f_txq = container_of((void *)f_artxq, struct ieee80211_txq, drv_priv);
 	list_del_init(&f_artxq->list);
 
-	while (ath10k_mac_tx_can_push(hw, f_txq) && max--) {
+	while (ath10k_mac_tx_can_push(hw, f_txq)) {
 		ret = ath10k_mac_tx_push_txq(hw, f_txq);
 		if (ret)
 			break;

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7efb7e_45abfcde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-28T18:17:25Z",
+      "side": 1,
+      "message": "Need more specific summary.  This summary makes it seem like you\u0027re updating the temp on all rockchip arm64 dts files.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "4312588faa76eee75e64bb51e95683f34f19709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105e9213_1aa0774d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-28T18:17:25Z",
+      "side": 1,
+      "message": "bob",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "4312588faa76eee75e64bb51e95683f34f19709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa94bfe1_3e14063e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-28T18:17:25Z",
+      "side": 1,
+      "message": "\"t\" (the start of threshold) sorts after \"s\" (the start of spi0)\n\nNote that \"pinctrl\" is special and always at the end.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "4312588faa76eee75e64bb51e95683f34f19709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

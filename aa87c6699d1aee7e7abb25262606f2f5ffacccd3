@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4dc9ed12_8a18bda4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-04-28T16:59:47Z",
+      "side": 1,
+      "message": "There is a BUG. I will add it and share version 3.",
+      "parentUuid": "6995cf14_f30918b1",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a873085_30aba1ee",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-28T16:44:30Z",
       "side": 1,
       "message": "Bob? Or Kevin?",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc37ee6_4991f9ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-04-28T16:59:47Z",
+      "side": 1,
+      "message": "I will remove \"TEST\" for now as we don\u0027t have Bob to test this. Will wait for Asus to confirm it is working.",
+      "parentUuid": "8a873085_30aba1ee",
       "range": {
         "startLine": 13,
         "startChar": 49,

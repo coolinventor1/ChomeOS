@@ -93,6 +93,30 @@
       "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e503ba_c111ed41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-28T17:12:46Z",
+      "side": 1,
+      "message": "I didn\u0027t suggest removing the TEST. Just correcting the board name. You can get someone else to test (and mark \u0027Verified\u0027).",
+      "parentUuid": "fbc37ee6_4991f9ee",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

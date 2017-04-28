@@ -117,6 +117,30 @@
       "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e417585_9a8c684b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-04-28T17:16:19Z",
+      "side": 1,
+      "message": "Ok. Sure. I will do that.",
+      "parentUuid": "29e503ba_c111ed41",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "aa87c6699d1aee7e7abb25262606f2f5ffacccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "5bb7c72eb7f5c030c541a6e65c5fd79105d1a287",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffc44f6_e4cabf7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-04-28T17:16:19Z",
+      "side": 1,
+      "message": "Ok . I didn\u0027t knew this format. May I know what is that for. Meanwhile I will update the same",
+      "parentUuid": "889235b4_61b60e3f",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "5bb7c72eb7f5c030c541a6e65c5fd79105d1a287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c2cd4e_062fb518",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-28T20:31:30Z",
+      "side": 1,
+      "message": "Whoa it does? That would break a *lot* of code, which sticks \u0027static inline\u0027 functions in headers.\n\nBut I guess (via testing on my machine) it complains when it\u0027s defined (and unused) within the main compilation unit (i.e., foo.c), not when it\u0027s included indirectly via #include.\n\nThis one is a weird case because the macro is defined in the header but used in the .c file. So I guess clang treats that as defined (and unused) in the .c.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "a764b263050ee7c8a6410c729ec44cbcc8ba3d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

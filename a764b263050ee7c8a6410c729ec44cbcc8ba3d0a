@@ -22,6 +22,30 @@
       "revId": "a764b263050ee7c8a6410c729ec44cbcc8ba3d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ac7203_5814fa7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-28T20:58:48Z",
+      "side": 1,
+      "message": "Indeed, the warning is only raised on functions in the main compilation unit.",
+      "parentUuid": "19c2cd4e_062fb518",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "a764b263050ee7c8a6410c729ec44cbcc8ba3d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

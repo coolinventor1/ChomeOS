@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61a40db7_5453f41d",
+        "filename": "kernel/user_namespace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-28T16:51:59Z",
+      "side": 1,
+      "message": "I don\u0027t think that is a good idea. Please see upstream commit f0d62aec931e (\"userns: Rename id_map_mutex to userns_state_mutex).",
+      "revId": "d8d3e1e44cbea7325143e2b0f7c78ae319292794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

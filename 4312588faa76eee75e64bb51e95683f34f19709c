@@ -68,6 +68,30 @@
       "revId": "4312588faa76eee75e64bb51e95683f34f19709c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6811b4_a8fe3f83",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-04-29T04:41:22Z",
+      "side": 1,
+      "message": "If the threshold is set to 65 degree, the target is also need changed for bob. That should be set to 80 degree.",
+      "parentUuid": "aa94bfe1_3e14063e",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "4312588faa76eee75e64bb51e95683f34f19709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53cd29b2_1da62554",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-29T00:52:23Z",
+      "side": 1,
+      "message": "Missing the git hash that should have been added by git cherry-pick -x\n\n034042cc1e2837a584cda0a5e4fc2b0a96b74543\n\n...\n\nAlso: please keep the CONFLICTS line so we know what to focus on in evaluating the backport.",
+      "revId": "a56e2431f14ca433f0fbdab44e3a3b5f24bb1f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

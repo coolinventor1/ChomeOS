@@ -1262,6 +1262,8 @@ static int __maybe_unused rockchip_pcie_suspend_noirq(struct device *dev)
 	phy_power_off(rockchip->phy);
 	phy_exit(rockchip->phy);
 
+	gpiod_set_value(rockchip->ep_gpio, 0);
+
 	clk_disable_unprepare(rockchip->clk_pcie_pm);
 	clk_disable_unprepare(rockchip->hclk_pcie);
 	clk_disable_unprepare(rockchip->aclk_perf_pcie);

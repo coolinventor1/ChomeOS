@@ -2343,6 +2343,7 @@ static int skl_tplg_get_manifest_tkn(struct device *dev,
 		off += array->size;
 		switch (array->type) {
 		case SND_SOC_TPLG_TUPLE_TYPE_STRING:
+			tkn_count=0;
 			ret = skl_tplg_get_str_tkn(dev, array, skl);
 
 			if (ret < 0)

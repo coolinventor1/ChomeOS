@@ -2085,8 +2085,15 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 			   zone_page_state(zone, NR_INACTIVE_FILE);
 
 		if (unlikely(zonefile + zonefree <= high_wmark_pages(zone))) {
-			scan_balance = SCAN_ANON;
-			goto out;
+			unsigned long zoneanon;
+
+			zoneanon = zone_page_state(zone, NR_ACTIVE_ANON) +
+				zone_page_state(zone, NR_INACTIVE_ANON);
+
+			if (zoneanon + zonefree > high_wmark_pages(zone)) {
+				scan_balance = SCAN_ANON;
+				goto out;
+			}
 		}
 	}
 

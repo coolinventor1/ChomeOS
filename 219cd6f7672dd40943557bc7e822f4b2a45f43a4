@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c7f220c_e031b9e5",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2017-05-01T17:57:25Z",
+      "side": 1,
+      "message": "Looks like additional line w.r.t upstream commit.",
+      "range": {
+        "startLine": 286,
+        "startChar": 41,
+        "endLine": 286,
+        "endChar": 42
+      },
+      "revId": "219cd6f7672dd40943557bc7e822f4b2a45f43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "524a82be_2e05b388",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2017-05-01T17:57:25Z",
+      "side": 1,
+      "message": "Code changes w.r.t upstream.",
+      "range": {
+        "startLine": 299,
+        "startChar": 48,
+        "endLine": 299,
+        "endChar": 49
+      },
+      "revId": "219cd6f7672dd40943557bc7e822f4b2a45f43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b016aef_2437f776",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2017-05-01T17:57:25Z",
+      "side": 1,
+      "message": "Same here..",
+      "range": {
+        "startLine": 306,
+        "startChar": 48,
+        "endLine": 306,
+        "endChar": 49
+      },
+      "revId": "219cd6f7672dd40943557bc7e822f4b2a45f43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

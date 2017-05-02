@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad5c3152_be1253fd",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-05-02T21:39:36Z",
+      "side": 1,
+      "message": "I believe PSR2 is not implemented upstream yet.",
+      "revId": "394fc468b0a46337949a10fdf3b5d9ee32cf6629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "ade83a02dbe2c9801472d6d3024660b71a20ef72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f6f7db_c4d7d87a",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-05-02T15:31:22Z",
+      "side": 1,
+      "message": "The part of debugfs you don\u0027t like is the console log (panic log can be useful).\ndebugfs code assumes CONSOLE_READ_RECENT and EC_CMD_CONSOLE_SNAPSHOT are working. \n\nOne solution is a CONFIG_ #define around them and add a feature flag if that CONFIG_ is defined (default).\n\nAnother solution is to see if using smaller burst for console read could help resolve the issue (see my comment earlier)\nTo test that, you could limit in console_read_helper() reading the buffer at 32 or 64 bytes, instead of (args-\u003eresponse_max - 1).",
+      "parentUuid": "9c0bfe42_befe2842",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 2
+      },
+      "revId": "ade83a02dbe2c9801472d6d3024660b71a20ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

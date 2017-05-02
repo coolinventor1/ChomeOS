@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20747f97_06e747c9",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-05-02T19:11:59Z",
+      "side": 0,
+      "message": "I just noticed that this part of the change breaks ARM64, need to revisit",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "2c1dca54234406255a13244c5589c91d24bc5bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

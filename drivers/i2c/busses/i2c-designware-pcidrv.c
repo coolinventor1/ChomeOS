@@ -160,11 +160,33 @@ static struct dw_pci_controller dw_pci_controllers[] = {
 };
 
 #ifdef CONFIG_PM
+static void i2c_dw_debug_transaction(struct pci_dev *pdev, char *when)
+{
+#if 1 /* DBGDBG */
+	dev_err(&pdev->dev, "DBGDBG %s id = %u, name = %s\n", when, pdev->dev.id, pdev->dev.init_name ? pdev->dev.init_name : "<null>");
+	if (pdev->dev.id == 2) {
+		struct dw_i2c_dev *dev = pci_get_drvdata(pdev);
+		struct i2c_adapter *adap = &dev->adapter;
+		u16 tpm_i2c_addr = 0xA0;
+		u8 reg_addr = 0;
+		u8 reg_value;
+		struct i2c_msg msgs[] = {
+			{ .addr=tpm_i2c_addr, .flags=0, .len=1, .buf=&reg_addr},
+			{ .addr=tpm_i2c_addr, .flags=I2C_M_RD, .len=1, .buf=&reg_value},
+		};
+
+		adap->algo->master_xfer(adap, msgs, 2);
+		dev_err(&pdev->dev, "DBGDBG %s TPM reg 0 = 0x%02x\n", when, reg_value);
+	}
+#endif
+}
+
 static int i2c_dw_pci_suspend(struct device *dev)
 {
 	struct pci_dev *pdev = container_of(dev, struct pci_dev, dev);
 
 	i2c_dw_disable(pci_get_drvdata(pdev));
+	i2c_dw_debug_transaction(pdev, "after suspend");
 	return 0;
 }
 
@@ -172,6 +194,7 @@ static int i2c_dw_pci_resume(struct device *dev)
 {
 	struct pci_dev *pdev = container_of(dev, struct pci_dev, dev);
 
+	i2c_dw_debug_transaction(pdev, "before resume");
 	return i2c_dw_init(pci_get_drvdata(pdev));
 }
 #endif

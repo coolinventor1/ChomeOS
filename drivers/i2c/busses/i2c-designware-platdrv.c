@@ -294,6 +294,31 @@ static void dw_i2c_plat_complete(struct device *dev)
 #endif
 
 #ifdef CONFIG_PM
+#if 0
+static void i2c_dw_debug_transaction(struct platform_device *pdev, char *when)
+{
+#if 1 /* DBGDBG */
+	//dev_err(&pdev->dev, "DBGDBG %s id = %u, name = %s\n", when, pdev->dev.id, pdev->dev.init_name ? pdev->dev.init_name : "<null>");
+	//dev_err(&pdev->dev, "DBGDBG %s p_id = %u, p_name = %s\n", when, pdev->id, pdev->name ? pdev->name : "<null>");
+	if (pdev->id == 2) {
+		struct dw_i2c_dev *dev = platform_get_drvdata(pdev);
+		struct i2c_adapter *adap = &dev->adapter;
+		u16 tpm_i2c_addr = 0xA0;
+		u8 reg_addr = 0;
+		u8 reg_value;
+		struct i2c_msg msgs[] = {
+			{ .addr=tpm_i2c_addr, .flags=0, .len=1, .buf=&reg_addr},
+			{ .addr=tpm_i2c_addr, .flags=I2C_M_RD, .len=1, .buf=&reg_value},
+		};
+
+		dev_err(&pdev->dev, "DBGDBG %s\n", when);
+		adap->algo->master_xfer(adap, msgs, 2);
+		dev_err(&pdev->dev, "DBGDBG %s TPM reg 0 = 0x%02x\n", when, reg_value);
+	}
+#endif
+}
+#endif
+
 static int dw_i2c_plat_suspend(struct device *dev)
 {
 	struct platform_device *pdev = to_platform_device(dev);
@@ -301,6 +326,7 @@ static int dw_i2c_plat_suspend(struct device *dev)
 
 	i2c_dw_disable(i_dev);
 	clk_disable_unprepare(i_dev->clk);
+	//i2c_dw_debug_transaction(pdev, "after suspend");
 
 	return 0;
 }
@@ -310,6 +336,7 @@ static int dw_i2c_plat_resume(struct device *dev)
 	struct platform_device *pdev = to_platform_device(dev);
 	struct dw_i2c_dev *i_dev = platform_get_drvdata(pdev);
 
+	//i2c_dw_debug_transaction(pdev, "before resume");
 	clk_prepare_enable(i_dev->clk);
 
 	if (!i_dev->pm_runtime_disabled)

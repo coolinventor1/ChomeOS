@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dece6136_9509de37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-02T04:50:52Z",
+      "side": 1,
+      "message": "Please follow other changes to the same file and mention that you\u0027re changing bob, like:\n\n  CHROMIUM: arm64: dts: rockchip: Update thermal numbers on rk3399-bob",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "619266d19a125f1849b0dd1e177483a11bdf3df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8023eb_a69c8de0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-02T04:50:52Z",
+      "side": 1,
+      "message": "These are still mis-sorted.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "619266d19a125f1849b0dd1e177483a11bdf3df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

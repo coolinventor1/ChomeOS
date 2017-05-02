@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6309cbf7_c679ffdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-05-02T18:21:17Z",
+      "side": 1,
+      "message": "ack, we don\u0027t use usernamespaces in 3.10 so this is fine.",
+      "revId": "cae6508d6a5abf79c61db782245b8f9d55658a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

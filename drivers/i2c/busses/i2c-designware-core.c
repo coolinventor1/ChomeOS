@@ -381,6 +381,28 @@ int i2c_dw_init(struct dw_i2c_dev *dev)
 }
 EXPORT_SYMBOL_GPL(i2c_dw_init);
 
+static void i2c_dw_dump_one_reg(struct dw_i2c_dev *dev, char *name, int offset)
+{
+	dev_err(dev->dev, "REGDUMP %s = 0x%08x\n", name, dw_readl(dev, offset));
+}
+
+static void i2c_dw_dump_registers(struct dw_i2c_dev *dev)
+{
+#define DUMP_REG(r) i2c_dw_dump_one_reg(dev, #r, r)
+	DUMP_REG(DW_IC_CON);
+	DUMP_REG(DW_IC_TAR);
+	//DUMP_REG(DW_IC_INTR_STAT);
+	//DUMP_REG(DW_IC_INTR_MASK);
+	DUMP_REG(DW_IC_RAW_INTR_STAT);
+	DUMP_REG(DW_IC_ENABLE);
+	DUMP_REG(DW_IC_STATUS);
+	DUMP_REG(DW_IC_TXFLR);
+	DUMP_REG(DW_IC_RXFLR);
+	DUMP_REG(DW_IC_TX_TL);
+	DUMP_REG(DW_IC_RX_TL);
+#undef DUMP_REG
+}
+
 /*
  * Waiting for bus not busy
  */
@@ -658,6 +680,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	/* wait for tx to complete */
 	if (!wait_for_completion_timeout(&dev->cmd_complete, HZ)) {
 		dev_err(dev->dev, "controller timed out\n");
+		i2c_dw_dump_registers(dev);
 		/* i2c_dw_init implicitly disables the adapter */
 		i2c_dw_init(dev);
 		ret = -ETIMEDOUT;
@@ -687,6 +710,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	/* We have an error */
 	if (dev->cmd_err == DW_IC_ERR_TX_ABRT) {
 		ret = i2c_dw_handle_tx_abort(dev);
+		i2c_dw_dump_registers(dev);
 		goto done;
 	}
 	ret = -EIO;

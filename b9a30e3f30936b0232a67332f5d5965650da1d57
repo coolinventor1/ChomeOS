@@ -16,6 +16,24 @@
       "revId": "b9a30e3f30936b0232a67332f5d5965650da1d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ec97d2_d42dc8b1",
+        "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2017-05-02T21:47:53Z",
+      "side": 1,
+      "message": "I know. That\u0027s what was merged upstream, though. This code is almost reworked into a proper state in the next patch and actually fixed in the final patch of the series.\n\nWould you prefer squashing the two commits into something that works in case the recursive locking CL gets reverted?",
+      "parentUuid": "a87c94c6_3a072c58",
+      "revId": "b9a30e3f30936b0232a67332f5d5965650da1d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

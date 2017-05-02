@@ -162,6 +162,7 @@ static int xhci_plat_probe(struct platform_device *pdev)
 			(pdata && pdata->usb3_lpm_capable))
 		xhci->quirks |= XHCI_LPM_SUPPORT;
 
+<<<<<<< HEAD   (853b7c CHROMIUM: arm64: dts: rockchip: Update thermal numbers on rk)
 	if (pdata && pdata->usb3_slow_suspend)
 		xhci->quirks |= XHCI_SLOW_SUSPEND;
 
@@ -171,6 +172,8 @@ static int xhci_plat_probe(struct platform_device *pdev)
 	if (HCC_MAX_PSA(xhci->hcc_params) >= 4)
 		xhci->shared_hcd->can_do_streams = 1;
 
+=======
+>>>>>>> BRANCH (cfe37e CHROMIUM: Revert "netlink: remove mmapped netlink support")
 	hcd->usb_phy = devm_usb_get_phy_by_phandle(&pdev->dev, "usb-phy", 0);
 	if (IS_ERR(hcd->usb_phy)) {
 		ret = PTR_ERR(hcd->usb_phy);
@@ -186,6 +189,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
 	ret = usb_add_hcd(hcd, irq, IRQF_SHARED);
 	if (ret)
 		goto disable_usb_phy;
+
+	if (HCC_MAX_PSA(xhci->hcc_params) >= 4)
+		xhci->shared_hcd->can_do_streams = 1;
 
 	ret = usb_add_hcd(xhci->shared_hcd, irq, IRQF_SHARED);
 	if (ret)
@@ -223,8 +229,11 @@ static int xhci_plat_remove(struct platform_device *dev)
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct clk *clk = xhci->clk;
 
+<<<<<<< HEAD   (853b7c CHROMIUM: arm64: dts: rockchip: Update thermal numbers on rk)
 	pm_runtime_disable(&dev->dev);
 
+=======
+>>>>>>> BRANCH (cfe37e CHROMIUM: Revert "netlink: remove mmapped netlink support")
 	xhci->xhc_state |= XHCI_STATE_REMOVING;
 
 	usb_remove_hcd(xhci->shared_hcd);

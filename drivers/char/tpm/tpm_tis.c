@@ -102,9 +102,21 @@ static int tpm_tcg_write_bytes(struct tpm_tis_data *data, u32 addr, u16 len,
 {
 	struct tpm_tis_tcg_phy *phy = to_tpm_tis_tcg_phy(data);
 
+<<<<<<< HEAD   (853b7c CHROMIUM: arm64: dts: rockchip: Update thermal numbers on rk)
 	while (len--)
 		iowrite8(*value++, phy->iobase + addr);
 	return 0;
+=======
+	intmask =
+	    ioread32(chip->vendor.iobase +
+		     TPM_INT_ENABLE(chip->vendor.locality));
+	intmask &= ~TPM_GLOBAL_INT_ENABLE;
+	iowrite32(intmask,
+		  chip->vendor.iobase +
+		  TPM_INT_ENABLE(chip->vendor.locality));
+	devm_free_irq(chip->pdev, chip->vendor.irq, chip);
+	chip->vendor.irq = 0;
+>>>>>>> BRANCH (cfe37e CHROMIUM: Revert "netlink: remove mmapped netlink support")
 }
 
 static int tpm_tcg_read16(struct tpm_tis_data *data, u32 addr, u16 *result)

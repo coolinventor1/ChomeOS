@@ -22,6 +22,30 @@
       "revId": "ade83a02dbe2c9801472d6d3024660b71a20ef72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0bfe42_befe2842",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-02T06:50:31Z",
+      "side": 1,
+      "message": "What is the correct way to do this in the EC side? Should I add a new CONFIG option for that or are there anyway to override the host command implementation in the board.c/h ?",
+      "parentUuid": "1fe7251f_1270ea90",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 2
+      },
+      "revId": "ade83a02dbe2c9801472d6d3024660b71a20ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

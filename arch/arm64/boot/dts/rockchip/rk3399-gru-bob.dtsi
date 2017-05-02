@@ -136,6 +136,13 @@
 	};
 };
 
+/* See http://b/37490617 */
+&mvl_wifi {
+	/delete-property/ interrupt-parent;
+	/delete-property/ interrupts;
+	/delete-property/ wakeup-source;
+};
+
 &spi0 {
 	status = "okay";
 

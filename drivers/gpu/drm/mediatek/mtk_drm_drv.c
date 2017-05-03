@@ -83,7 +83,21 @@ void mtk_atomic_state_put_queue(struct drm_atomic_state *state)
 	unsigned long flags;
 
 	spin_lock_irqsave(&mtk_drm->unreference.lock, flags);
-	list_add_tail(&mtk_state->list, &mtk_drm->unreference.list);
+
+	/* Normally the list head will be empty and it will be added to the
+	 * unreference.list to avoid calling mtk_atomic_state_put() in atomic
+	 * context. But if it is not empty, it is already on the unreference.list
+	 * and hasn't been processed yet, so we know we aren't the terminal
+	 * reference and can safely call mtk_atomic_state_put(), even in atomic
+	 * context. This avoids having two copies of the same state object on the
+	 * unreference.list at the same time, which cannot work, because there is
+	 * only one list head.
+	 */
+	if (list_empty(&mtk_state->list))
+		list_add_tail(&mtk_state->list, &mtk_drm->unreference.list);
+	else
+		mtk_atomic_state_put(&mtk_state->base);
+
 	spin_unlock_irqrestore(&mtk_drm->unreference.lock, flags);
 
 	schedule_work(&mtk_drm->unreference.work);
@@ -192,7 +206,7 @@ static void mtk_unreference_work(struct work_struct *work)
 	 */
 	spin_lock_irqsave(&mtk_drm->unreference.lock, flags);
 	list_for_each_entry_safe(state, tmp, &mtk_drm->unreference.list, list) {
-		list_del(&state->list);
+		list_del_init(&state->list);
 		spin_unlock_irqrestore(&mtk_drm->unreference.lock, flags);
 		mtk_atomic_state_put(&state->base);
 		spin_lock_irqsave(&mtk_drm->unreference.lock, flags);

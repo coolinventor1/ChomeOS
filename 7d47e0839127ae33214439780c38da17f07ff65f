@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fc02a958_9530eb22",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-05-04T17:56:07Z",
+      "side": 1,
+      "message": "Ok. I will create a patch for document update.",
+      "parentUuid": "0cbe2037_5601d114",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "7d47e0839127ae33214439780c38da17f07ff65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb545863_2eecb06e",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
         "patchSetId": 5

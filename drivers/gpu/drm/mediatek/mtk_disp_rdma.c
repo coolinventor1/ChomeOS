@@ -75,7 +75,7 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 			    unsigned height, unsigned int vrefresh,
 			    unsigned int bpc, struct cmdq_rec *handle)
 {
-	unsigned int threshold;
+	unsigned long long threshold;
 	unsigned int reg;
 
 	cmdq_write_mask(handle, width, comp->regs + DISP_REG_RDMA_SIZE_CON_0,
@@ -89,10 +89,11 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 	 * output threshold to 6 microseconds with 7/6 overhead to
 	 * account for blanking, and with a pixel depth of 4 bytes:
 	 */
-	threshold = width * height * vrefresh * 4 * 7 / 1000000;
+	threshold = (unsigned long long)width * height * vrefresh *
+		    4 * 7 / 1000000;
 	reg = RDMA_FIFO_UNDERFLOW_EN |
 	      RDMA_FIFO_PSEUDO_SIZE(SZ_8K) |
-	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
+	      (unsigned int)RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
 	cmdq_write(handle, reg, comp->regs + DISP_REG_RDMA_FIFO_CON);
 }
 

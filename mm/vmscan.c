@@ -1946,6 +1946,11 @@ enum scan_balance {
 	SCAN_FILE,
 };
 
+#define SCAN_LEN 6
+int get_scan_len = SCAN_LEN;
+long get_scan[SCAN_LEN];
+module_param_array(get_scan, long, &get_scan_len, 0600);
+
 /*
  * Determine how aggressively the anon and file LRU lists should be
  * scanned.  The relative value of each set of LRU lists is determined
@@ -1989,6 +1994,7 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	/* If we have no swap space, do not bother scanning anon pages. */
 	if (!sc->may_swap || (get_nr_swap_pages() <= 0)) {
 		scan_balance = SCAN_FILE;
+		++get_scan[0];
 		goto out;
 	}
 
@@ -2001,6 +2007,7 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	 */
 	if (!global_reclaim(sc) && !swappiness) {
 		scan_balance = SCAN_FILE;
+		++get_scan[1];
 		goto out;
 	}
 
@@ -2011,6 +2018,7 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	 */
 	if (!sc->priority && swappiness) {
 		scan_balance = SCAN_EQUAL;
+		++get_scan[2];
 		goto out;
 	}
 
@@ -2033,6 +2041,7 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 
 		if (unlikely(zonefile + zonefree <= high_wmark_pages(zone))) {
 			scan_balance = SCAN_ANON;
+			++get_scan[3];
 			goto out;
 		}
 	}
@@ -2043,8 +2052,11 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	 */
 	if (!inactive_file_is_low(lruvec)) {
 		scan_balance = SCAN_FILE;
+		++get_scan[4];
 		goto out;
 	}
+
+	++get_scan[5];
 
 	scan_balance = SCAN_FRACT;
 
@@ -3082,6 +3094,10 @@ static bool kswapd_shrink_zone(struct zone *zone,
 	return sc->nr_scanned >= sc->nr_to_reclaim;
 }
 
+long prio_count[DEF_PRIORITY + 1];
+int prio_len = DEF_PRIORITY + 1;
+module_param_array(prio_count, long, &prio_len, 0600);
+
 /*
  * For kswapd, balance_pgdat() will work across all this node's zones until
  * they are all at high_wmark_pages(zone).
@@ -3231,6 +3247,8 @@ static unsigned long balance_pgdat(pg_data_t *pgdat, int order,
 							order, sc.gfp_mask,
 							&nr_soft_scanned);
 			sc.nr_reclaimed += nr_soft_reclaimed;
+
+			++prio_count[sc.priority];
 
 			/*
 			 * There should be no need to raise the scanning

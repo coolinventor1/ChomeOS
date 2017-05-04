@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3dc4d6e_9541fa62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-04T20:49:53Z",
+      "side": 1,
+      "message": "BUG\u003d, TEST\u003d",
+      "revId": "37dd320f8b50bf894c5fa4c8299e6aa3a4828b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b5a675_b23e89bb",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-04T20:49:53Z",
+      "side": 1,
+      "message": "Kind of a funny, esoteric case to handle.  :-P  ...seems terribly unlikely, but better safe than sorry.\n\nTechnically, though, one could argue that if binder_get_thread() returned NULL then you have successfully freed all 0 threads that were allocated.  Assuming that shortens this function because it\u0027s now a \"void\" function--it can\u0027t fail.",
+      "range": {
+        "startLine": 2676,
+        "startChar": 1,
+        "endLine": 2679,
+        "endChar": 2
+      },
+      "revId": "37dd320f8b50bf894c5fa4c8299e6aa3a4828b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24d867c_21ae9d15",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-04T20:49:53Z",
+      "side": 1,
+      "message": "I think you mentioned you were going to change this away from preempt_disabled()",
+      "range": {
+        "startLine": 2737,
+        "startChar": 5,
+        "endLine": 2737,
+        "endChar": 36
+      },
+      "revId": "37dd320f8b50bf894c5fa4c8299e6aa3a4828b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec8cab8_53ad98d1",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-04T20:49:53Z",
+      "side": 1,
+      "message": "No need for preempt disabled.",
+      "range": {
+        "startLine": 2880,
+        "startChar": 11,
+        "endLine": 2880,
+        "endChar": 36
+      },
+      "revId": "37dd320f8b50bf894c5fa4c8299e6aa3a4828b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

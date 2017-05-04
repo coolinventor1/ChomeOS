@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "fe7d140f_c4515821",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-04T23:49:03Z",
+      "side": 1,
+      "message": "Agreed.  ...just that now with the cleanup it\u0027s possible to do better than the old behavior...  ;)",
+      "parentUuid": "978c3505_e1c54de6",
+      "range": {
+        "startLine": 2676,
+        "startChar": 1,
+        "endLine": 2679,
+        "endChar": 2
+      },
+      "revId": "37dd320f8b50bf894c5fa4c8299e6aa3a4828b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a24d867c_21ae9d15",
         "filename": "drivers/staging/android/binder.c",
         "patchSetId": 1

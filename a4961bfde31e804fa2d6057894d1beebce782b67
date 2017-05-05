@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccd68704_92fec3dc",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-05T20:11:56Z",
+      "side": 1,
+      "message": "If you get an interrupt you\u0027ll get a retval of -EINTR (-4), right?  Are we sure that\u0027s the right thing to return?  Previously my patch returned -ERESTARTSYS.  I _think_ you want -ERESTARTSYS, don\u0027t you?  That would at least match what would be returned if the signal was delivered in wait_event_interruptible().\n\nDoing some quick brushing up on these two return codes, it looks as if -ERESTARTSYS will be more transparent to the user as long as our call is restartable.  Presumably since we return it in other cases we are restartable...",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 54
+      },
+      "revId": "a4961bfde31e804fa2d6057894d1beebce782b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

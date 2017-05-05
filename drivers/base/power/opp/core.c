@@ -33,8 +33,8 @@ DEFINE_MUTEX(dev_opp_list_lock);
 
 #define opp_rcu_lockdep_assert(s)					\
 do {									\
-	RCU_LOCKDEP_WARN(!rcu_read_lock_held() &&			\
-				(s && srcu_read_lock_held(s)) ||	\
+	RCU_LOCKDEP_WARN((!rcu_read_lock_held() &&			\
+				((s) && srcu_read_lock_held(s))) ||	\
 				!lockdep_is_held(&dev_opp_list_lock),	\
 			   "Missing rcu_read_lock() or "		\
 			   "dev_opp_list_lock protection");		\

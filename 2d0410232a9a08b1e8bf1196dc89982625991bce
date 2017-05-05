@@ -45,6 +45,30 @@
       "revId": "2d0410232a9a08b1e8bf1196dc89982625991bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ac9bd3_20d67d49",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-05T18:24:41Z",
+      "side": 1,
+      "message": "Instead of enabling interrupt early, can we try clearing  interrupt by reading (and discarding data) from the device, before enabling interrupt and sending the reset command? The read would go into finish_fw_update() code.",
+      "parentUuid": "8c66fbec_925d10e0",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 502,
+        "endChar": 11
+      },
+      "revId": "2d0410232a9a08b1e8bf1196dc89982625991bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

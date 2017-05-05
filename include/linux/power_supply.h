@@ -173,6 +173,7 @@ enum power_supply_type {
 	POWER_SUPPLY_TYPE_USB_TYPE_C,	/* Type C Port */
 	POWER_SUPPLY_TYPE_USB_PD,	/* Type C Power Delivery Port */
 	POWER_SUPPLY_TYPE_USB_PD_DRP,	/* Type C PD Dual Role Port */
+	POWER_SUPPLY_TYPE_APPLE_BRICK,	/* Apple Charging Method */
 };
 
 enum power_supply_notifier_events {

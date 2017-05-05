@@ -5,7 +5,7 @@
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
  * Author: KT Liao <kt.liao@emc.com.tw>
- * Version: 1.6.2
+ * Version: 1.6.3
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -497,6 +497,9 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 
 		sw_checksum += checksum;
 	}
+
+	/*enable IRQ early for old touchapd FW*/
+	enable_irq(client->irq);
 
 	/* Wait WDT reset and power on reset */
 	msleep(600);

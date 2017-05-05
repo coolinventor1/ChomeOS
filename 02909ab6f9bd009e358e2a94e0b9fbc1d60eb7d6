@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98aee2b9_c6a775b0",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2612,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-05T19:52:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer you not make this unrelated and unneeded change so we don\u0027t need to figure out if it\u0027s right and don\u0027t need to deal with future merge conflicts.\n\nSpecifically I\u0027m hard pressed to confirm that \"*p \u003d\u003d NULL\" always means \"thread \u003d\u003d NULL\".  I\u0027ll try, though:\n* Are we actually guaranteed to go through the \"while\" loop at least once?  If not then \"thread\" will be uninitted.  If we are guaranteed, a \"do while\" would make this more obvious.  Personally I don\u0027t know if \"proc-\u003ethreads.rb_node\" is guarantted to be non-NULL upon entry of this function.\n* I\u0027d need to think about all of the ways this loop can finish.  It seems a little bit weird that if we hit the loop condition that thread would actually be NULL.  It seems like it would be pointing to the thread entry of the node whose left/right was NULL...\n\nThought I certainly could be wrong, the above makes me think that your new code is broken.  Even if it\u0027s not broken the fact that I got so confused indicates that maybe we should put this back to the way it was?",
+      "range": {
+        "startLine": 2610,
+        "startChar": 0,
+        "endLine": 2612,
+        "endChar": 14
+      },
+      "revId": "02909ab6f9bd009e358e2a94e0b9fbc1d60eb7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

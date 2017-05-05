@@ -46,6 +46,30 @@
       "revId": "a4961bfde31e804fa2d6057894d1beebce782b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce357d93_8c87c3a9",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-05T22:14:14Z",
+      "side": 1,
+      "message": "\u003e From include/linux/errno.h:\n\u003e \n\u003e /*\n\u003e  * These should never be seen by user programs.  \n\nNote that these are never _seen_ by user programs, but they can still be returned by calls.\n\n\u003e  To return one of ERESTART*\n\nAs indicated by the \"To return one\", you can return ERESTART* \n\n\u003e  * codes, signal_pending() MUST be set.  \n\nIn our case signal_pending() is set.\n\n\u003e Note that ptrace can observe these\n\u003e  * at syscall exit tracing, but they will never be left for the debugged user\n\u003e  * process to see.\n\u003e  */\n\u003e #define ERESTARTSYS|----512\n\u003e #define ERESTARTNOINTR|-513\n\u003e #define ERESTARTNOHAND|-514|----/* restart if no handler.. */\n\u003e \n\u003e We did not return values from wait_event_interruptible() directly before, we converted them to -EAGAIN. Still, even if we happened to leak wrong error codes to userspace, it does not mean we should be adding more places doing that.\n\nThis is not true.\n* binder_thread_read() directly calls wait_event_freezable() and stores the return value in \u0027ret\u0027.\n* This \"ret\" is directly returned from binder_thread_read()\n* That\u0027s returned from binder_ioctl_write_read().\n* That\u0027s returned from binder_ioctl(), which has an explicit check for ERESTARTSYS.\n\n\tif (ret \u0026\u0026 ret !\u003d -ERESTARTSYS)\n\t\tpr_info(\"%d:%d ioctl %x %lx returned %d\\n\", proc-\u003epid, current-\u003epid, cmd, arg, ret);\n\n\nAlso note that returns of -EAGAIN mean something totally different.  That means that someone specifically did something like set \"BINDER_LOOPER_STATE_NEED_RETURN\".  In our case we simply got a signal.  Returning -EAGAIN is not correct.",
+      "parentUuid": "f328bdf2_effe8503",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 54
+      },
+      "revId": "a4961bfde31e804fa2d6057894d1beebce782b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

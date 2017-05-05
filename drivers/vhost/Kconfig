@@ -26,6 +26,7 @@ config VHOST_VSOCK
 	depends on VSOCKETS && EVENTFD
 	select VIRTIO_VSOCKETS_COMMON
 	select VHOST
+	select VHOST_RING
 	default n
 	---help---
 	This kernel module can be loaded in the host kernel to provide AF_VSOCK

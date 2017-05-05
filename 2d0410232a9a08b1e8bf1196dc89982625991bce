@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f28f6c_4618f929",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-05-05T17:42:19Z",
+      "side": 1,
+      "message": "should be \"b:\u003cbug number\u003e\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "2d0410232a9a08b1e8bf1196dc89982625991bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c66fbec_925d10e0",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-05-05T17:42:19Z",
+      "side": 1,
+      "message": "If you enable irq early on in the core driver, the same driver should disable it after the call to finish_fw_update() instead of assuming the callback function to disable it.",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 502,
+        "endChar": 11
+      },
+      "revId": "2d0410232a9a08b1e8bf1196dc89982625991bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

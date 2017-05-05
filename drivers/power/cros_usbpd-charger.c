@@ -266,7 +266,7 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 			port->psy_type = POWER_SUPPLY_TYPE_USB;
 		break;
 	case USB_CHG_TYPE_PROPRIETARY:
-		port->psy_type = POWER_SUPPLY_TYPE_MAINS;
+		port->psy_type = POWER_SUPPLY_TYPE_APPLE_BRICK;
 		break;
 	case USB_CHG_TYPE_C:
 		port->psy_type = POWER_SUPPLY_TYPE_USB_TYPE_C;

@@ -1530,9 +1530,9 @@ static inline void unlock_sock_fast(struct sock *sk, bool slow)
 
 static inline bool sock_owned_by_user(const struct sock *sk)
 {
-#ifdef CONFIG_LOCKDEP
-	WARN_ON(!lockdep_sock_is_held(sk));
-#endif
+// #ifdef CONFIG_LOCKDEP
+// 	WARN_ON(!lockdep_sock_is_held(sk));
+// #endif
 	return sk->sk_lock.owned;
 }
 

@@ -22,6 +22,30 @@
       "revId": "a4961bfde31e804fa2d6057894d1beebce782b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f328bdf2_effe8503",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-05T21:11:46Z",
+      "side": 1,
+      "message": "From include/linux/errno.h:\n\n/*\n * These should never be seen by user programs.  To return one of ERESTART*\n * codes, signal_pending() MUST be set.  Note that ptrace can observe these\n * at syscall exit tracing, but they will never be left for the debugged user\n * process to see.\n */\n#define ERESTARTSYS|----512\n#define ERESTARTNOINTR|-513\n#define ERESTARTNOHAND|-514|----/* restart if no handler.. */\n\nWe did not return values from wait_event_interruptible() directly before, we converted them to -EAGAIN. Still, even if we happened to leak wrong error codes to userspace, it does not mean we should be adding more places doing that.",
+      "parentUuid": "ccd68704_92fec3dc",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 442,
+        "endChar": 54
+      },
+      "revId": "a4961bfde31e804fa2d6057894d1beebce782b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

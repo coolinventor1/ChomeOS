@@ -21,6 +21,8 @@
 #include <linux/of_platform.h>
 #include <linux/irqchip.h>
 #include <linux/memblock.h>
+#include <linux/regmap.h>
+#include <linux/mfd/syscon.h>
 #include <asm/mach/arch.h>
 #include <asm/mach/map.h>
 #include <asm/hardware/cache-l2x0.h>
@@ -30,6 +32,15 @@
 static void __iomem *rockchip_cpu_debug[4];
 static struct clk *pclk_dbg;
 static struct clk *pclk_core_niu;
+
+#define RK3288_GRF_SOC_CON0		0x0244
+
+/*
+ * The higher 16-bit of this register is used for write protection
+ * only if BIT(x + 16) set to 1 the BIT(x) can be written.
+ */
+#define HIWORD_UPDATE(val, mask, shift) \
+		((val) << (shift) | (mask) << ((shift) + 16))
 
 #define RK3288_DEBUG_PA_CPU(x)		(0xffbb0000 + (x * 0x2000))
 #define CPU_DBGPCSR			0xa0
@@ -99,12 +110,27 @@ static void __init rockchip_panic_init(void)
 				       &rockchip_panic_nb);
 }
 
+static void __init rockchip_jtag_init(void)
+{
+	if (of_machine_is_compatible("rockchip,rk3288")) {
+		struct regmap *grf;
+
+		grf = syscon_regmap_lookup_by_compatible("rockchip,rk3288-grf");
+		if (!IS_ERR(grf)) {
+			pr_info("%s: enable force jtag\n", __func__);
+			regmap_write(grf, RK3288_GRF_SOC_CON0, HIWORD_UPDATE(1, 1, 12));
+		}
+	}
+}
+
 static void __init rockchip_dt_init(void)
 {
 	l2x0_of_init(0, ~0UL);
 	rockchip_suspend_init();
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
 	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
+
+	rockchip_jtag_init();
 
 	/* HACKY (and rk3288-specific) panic notifier */
 	rockchip_panic_init();

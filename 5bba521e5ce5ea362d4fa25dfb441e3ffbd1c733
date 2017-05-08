@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1161db3d_3a9c9923",
+        "filename": "drivers/gpu/drm/img-rogue/module_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-05-08T17:50:28Z",
+      "side": 1,
+      "message": "Is this function even needed ? I see it is defined and public, but I don\u0027t see any callers.",
+      "revId": "5bba521e5ce5ea362d4fa25dfb441e3ffbd1c733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc8ba9cb_f4ae62b6",
+        "filename": "drivers/gpu/drm/img-rogue/module_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-05-08T17:50:28Z",
+      "side": 1,
+      "message": "Are all those exports actually needed ? I did a grep on some of the symbols, but I did not find any which are actually called from other drivers.",
+      "revId": "5bba521e5ce5ea362d4fa25dfb441e3ffbd1c733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6634163a_c7895284",
+        "filename": "drivers/gpu/drm/img-rogue/module_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-05-08T17:50:28Z",
+      "side": 1,
+      "message": "Interestingly, those functions are exported, but I seem to be missing the functions that go with it. Is it correct to assume that the code necessary to support PVRSRV_GPUVIRT_MULTIDRV_MODEL isn\u0027t there ?",
+      "revId": "5bba521e5ce5ea362d4fa25dfb441e3ffbd1c733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f2c7b4d_acd53223",
+        "filename": "drivers/gpu/drm/img-rogue/module_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-05-08T17:50:28Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t really make sense anymore, or am I missing something ? At least it should be moved with the extern declarations if they are actually needed.",
+      "revId": "5bba521e5ce5ea362d4fa25dfb441e3ffbd1c733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2171b650_533811f3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: add a blank line right above struct hci_rp_read_le_host_supported",
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ccb7f5_f326114b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: not needed?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97b24c1_99fa1c7c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "s/only call/always called",
+      "range": {
+        "startLine": 103,
+        "startChar": 69,
+        "endLine": 103,
+        "endChar": 73
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dd14ad4_b4f272e5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "I think this one is missed out.",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2222e519_5f82abd4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "Perhaps \"// send the packet and notify HCI traffic monitor\".",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 5
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0c17cb_17f94ce3",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: if we plan to change this later, it\u0027s always good to add a TODO above.",
+      "range": {
+        "startLine": 434,
+        "startChar": 102,
+        "endLine": 434,
+        "endChar": 109
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe4ed13_5ba8e8a9",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: add a blank line above",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 44
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5e3184_67f932ae",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: add a blank line above?",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 561,
+        "endChar": 64
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a0a7e6_19cf97e9",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "nit: add a blank line above?",
+      "range": {
+        "startLine": 568,
+        "startChar": 1,
+        "endLine": 568,
+        "endChar": 52
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0029e5f_96dab9cc",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T19:23:34Z",
+      "side": 1,
+      "message": "s/biger/bigger",
+      "range": {
+        "startLine": 779,
+        "startChar": 42,
+        "endLine": 779,
+        "endChar": 47
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

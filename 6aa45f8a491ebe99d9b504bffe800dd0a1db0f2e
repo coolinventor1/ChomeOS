@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe4987b_d4857029",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-09T01:16:19Z",
+      "side": 1,
+      "message": "Nit: can you add a mention here that this was added (incorrectly) by CHROMIUM commit xxxxxxxxxxxx (\"...\").\n\nThis will explain why this fix is not needed UPSTREAM.",
+      "revId": "6aa45f8a491ebe99d9b504bffe800dd0a1db0f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

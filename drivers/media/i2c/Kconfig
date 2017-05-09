@@ -516,6 +516,19 @@ config VIDEO_OV13850
 	  To compile this driver as a module, choose M here: the
 	  module will be called ov13850.
 
+config VIDEO_OV13858
+	tristate "OmniVision OV13858 sensor support"
+	depends on I2C && VIDEO_V4L2
+	depends on MEDIA_CAMERA_SUPPORT
+	depends on REGULATOR_TPS68470
+	depends on COMMON_CLK_TPS68470
+	depends on GPIO_TPS68470
+	---help---
+	  This is a Video4Linux2 sensor-level driver for OmniVision OV13858
+	  camera.
+	  To compile this driver as a module, choose M here: the
+	  module will be called ov13858.
+
 config VIDEO_OV7640
 	tristate "OmniVision OV7640 sensor support"
 	depends on I2C && VIDEO_V4L2

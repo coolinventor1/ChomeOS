@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "82bd7e39_c5814437",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T20:45:01Z",
+      "side": 1,
+      "message": "CHROMIUM: Bluetooth: Add BT splitter",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "9be33b1283ce4974d2032fb3e4024f73d3dc4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2171b650_533811f3",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 7

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1c56c2_8809a0db",
+        "filename": "mm/filemap.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-09T22:06:21Z",
+      "side": 1,
+      "message": "are you sure this case is always PGMAJFAULT_F ?  I\u0027m not sure but I think in some cases pages considered SHMEM are in the page cache.",
+      "range": {
+        "startLine": 1899,
+        "startChar": 2,
+        "endLine": 1899,
+        "endChar": 30
+      },
+      "revId": "1a1ced50e4b0a5b91499a89ecce161f0f1bdc395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

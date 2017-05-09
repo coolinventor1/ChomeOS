@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b5f2f1_8f14ea1d",
+        "filename": "arch/arm64/include/asm/sysreg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-09T23:44:38Z",
+      "side": 0,
+      "message": "Can\u0027t you just change this to u64 ?",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

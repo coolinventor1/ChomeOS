@@ -22,6 +22,30 @@
       "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6accb9_3f5e80a7",
+        "filename": "arch/arm64/include/asm/sysreg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-05-09T23:55:47Z",
+      "side": 0,
+      "message": "yes, that should do.\n\nIn the broader picture there are other similar constructs that raise warnings. If we decide to fix them we can as well do it the upstream way. I have a stack that builds without warnings, but now that it has grown a bit larger I have doubts whether it is really worth the effort/risk.",
+      "parentUuid": "90b5f2f1_8f14ea1d",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

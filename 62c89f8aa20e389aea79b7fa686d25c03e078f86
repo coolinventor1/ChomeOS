@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "463ce31a_c6ac2174",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5a21114_1f634027",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 5
@@ -117,6 +140,259 @@
     },
     {
       "key": {
+        "uuid": "7649c008_dcebefb8",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "Move the declaration to the HCI_ACLDATA_PKT block.\nRename aclHdr to acl_hdr. It\u0027s better to keep consistent naming style throughout, since this_is_my_name style is adopted mostly instead of thisIsMyName, so let\u0027s rename some IDs. :)",
+      "range": {
+        "startLine": 187,
+        "startChar": 20,
+        "endLine": 187,
+        "endChar": 26
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592fd730_ade13ff4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d472018a_28862f8f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "qq: Using unlikely with copy_from_user seems be rare in kernel. Out of curiosity, is there a reason for this?",
+      "range": {
+        "startLine": 194,
+        "startChar": 5,
+        "endLine": 194,
+        "endChar": 28
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e7580d_8c34d6a0",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "After copying the header, pointer |userbuf| should be shifted by HCI_ACl_HDR_SIZE, and the same amount should be subtracted from |bytes|, so the below bt_skb_alloc() allocates the length excluding |pkt_type| and either |acl_hdr.dlen| or |cmd_hdr.plan|.",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 67
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf948e5_c43b83aa",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "If HCI_COMMAND_HDR_SIZE is subtracted from |bytes|, then this check can be\n\nif (bytes !\u003d acl_hdr.dlen) ...",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 60
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "975b4ddd_bd019b49",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "ditto:rename",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 31
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe6ebc3_8178db96",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 49
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b59d5a9_509a3e74",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "s/infligth/inflight",
+      "range": {
+        "startLine": 257,
+        "startChar": 30,
+        "endLine": 257,
+        "endChar": 38
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ce8d62_2c253530",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "Should we update |hci_le_splitter_cur_tx_in_flight| here?",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 23
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d73811_e1ab26a5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "s/onyl/only",
+      "range": {
+        "startLine": 299,
+        "startChar": 64,
+        "endLine": 299,
+        "endChar": 68
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e692decd_c2698c9f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "|hci_le_splitter_cur_tx_in_flight| is not assigned with a value (except for zero in the reset function) anywhere.",
+      "range": {
+        "startLine": 300,
+        "startChar": 40,
+        "endLine": 300,
+        "endChar": 72
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f136c5a8_efa044a2",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 5
@@ -133,6 +409,29 @@
         "startChar": 71,
         "endLine": 360,
         "endChar": 81
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ce63dd_61ef7653",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "qq: Does this mean that both incoming events and outgoing commands will be processed even if the stack is shutting down?",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 45
       },
       "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -179,6 +478,29 @@
         "startChar": 2,
         "endLine": 437,
         "endChar": 40
+      },
+      "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d89746_1d1d162e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T00:43:08Z",
+      "side": 1,
+      "message": "nit: Move this into the block right above?",
+      "range": {
+        "startLine": 478,
+        "startChar": 3,
+        "endLine": 478,
+        "endChar": 18
       },
       "revId": "62c89f8aa20e389aea79b7fa686d25c03e078f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

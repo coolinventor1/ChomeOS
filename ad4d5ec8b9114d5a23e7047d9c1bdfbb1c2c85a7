@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e965fc6d_1b126034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-05-09T22:52:21Z",
+      "side": 1,
+      "message": "BUG\u003d\u003cbug number for splitter\u003e\nTEST\u003d\u003cTest description\u003e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "ad4d5ec8b9114d5a23e7047d9c1bdfbb1c2c85a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

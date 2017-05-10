@@ -263,13 +263,13 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
 		WARN_ONCE(pid_ns->nr_hashed < init_pids,
 			  "nr_hashed=%d, init_pids=%d\n",
 			  pid_ns->nr_hashed, init_pids);
-		if (time_after(jiffies, timeout) && !printed) {
+		if (time_after_eq(jiffies, timeout) && !printed) {
 			pr_info("Threads still running after 10 seconds: nr_hashed=%d, init_pids=%d\n",
 				pid_ns->nr_hashed, init_pids);
 			printed = true;
 			print_pidns_threads(pid_ns);
 		}
-		schedule();
+		schedule_timeout(HZ * 10);
 	}
 	__set_current_state(TASK_RUNNING);
 

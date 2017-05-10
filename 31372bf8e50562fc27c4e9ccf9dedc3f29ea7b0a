@@ -70,6 +70,30 @@
       "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb59e45_9dd7581d",
+        "filename": "arch/arm64/include/asm/sysreg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-05-10T16:54:37Z",
+      "side": 0,
+      "message": "I also think this approach is preferable.\n\nI have been working with the ARM maintainers on this warning (well, I showed off my ignorance, they did the real work :), a patch series which should eliminate the vast majority of them is on it\u0027s way to 4.12. There are one or two more which probably won\u0027t be hard to fix.",
+      "parentUuid": "ace1810f_6e76b950",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

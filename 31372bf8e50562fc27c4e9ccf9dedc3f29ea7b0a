@@ -46,6 +46,30 @@
       "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace1810f_6e76b950",
+        "filename": "arch/arm64/include/asm/sysreg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-10T16:27:39Z",
+      "side": 0,
+      "message": "Looking at this in the TRM I see that it\u0027s only a 32-bit register.  Thus changing this to u64 is really not terribly important.\n\nSkipping the warning seems sane to me, though it would be nice if we could try turning it back on next time we get an upstream kernel.  AKA: it would be nice to confirm that none of these warnings exist upstream, but probably not critical to backport everything for us...\n\nSound sane?",
+      "parentUuid": "0d6accb9_3f5e80a7",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 4
+      },
+      "revId": "31372bf8e50562fc27c4e9ccf9dedc3f29ea7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

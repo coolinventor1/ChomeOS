@@ -202,7 +202,9 @@ static int i915_gem_dmabuf_mmap(struct dma_buf *dma_buf, struct vm_area_struct *
 
 	if (WARN_ON(obj->base.size < vma->vm_end - vma->vm_start)) {
 		printk(KERN_ERR
-			"dma-buf-mmap: i915_gem_dmabuf_mmap returning EINVAL 1.\n");
+			"dma-buf-mmap: i915_gem_dmabuf_mmap returning EINVAL. "
+			"(dma_buf==gem_bo.dma_buf):%d gem_bo size:%zu dma_buf size:%zu",
+			(dma_buf == obj->base.dma_buf), obj->base.size, dma_buf->size);
 		return -EINVAL;
 	}
 

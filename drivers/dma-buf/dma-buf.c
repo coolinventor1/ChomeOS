@@ -91,10 +91,9 @@ static int dma_buf_mmap_internal(struct file *file, struct vm_area_struct *vma)
 		printk(KERN_ERR
 			"dma-buf-mmap: dma_buf_mmap_internal returning EINVAL. "
 			"bo_size:%zu vm_start:%lu vm_end:%lu vm_pgoff:%lu "
-			"offset_in_page:%lu",
+			"offset_in_page:%lu (file==dmabuf.file):%d",
 		       dmabuf->size, vma->vm_start, vma->vm_end, vma->vm_pgoff,
-		       offset_in_page(vma->vm_end - vma->vm_start));
-		return -EINVAL;
+		       offset_in_page(vma->vm_end - vma->vm_start), (file == dmabuf->file));
 	}
 
 	return dmabuf->ops->mmap(dmabuf, vma);

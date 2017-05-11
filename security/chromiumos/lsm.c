@@ -241,7 +241,7 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	 * addressing.
 	 */
 	WARN(policy == CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK,
-	     "Blocked symlink traversal for path %x:%x:%s\n",
+	     "Blocked symlink traversal for path %x:%x:%s (see https://goo.gl/8xICW6 for context and rationale)\n",
 	     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 

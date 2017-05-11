@@ -89,6 +89,8 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 		goto out;
 	}
 
+	/* Cut off at the first newline and resolve the path. */
+	*strchrnul(filename, '\n') = '\0';
 	ret = kern_path(filename, 0, path);
 	if (ret)
 		goto out;

@@ -19,6 +19,7 @@
 #include <linux/module.h>
 #include <linux/i2c.h>
 #include <linux/interrupt.h>
+#include <linux/jiffies.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/platform_device.h>
@@ -286,6 +287,34 @@ done:
 	return ret;
 }
 
+static void set_i2c_timeout(struct cros_ec_device *ec_dev)
+{
+	int ret;
+	struct i2c_client *client = ec_dev->priv;
+	struct {
+		struct cros_ec_command msg;
+		struct ec_response_i2c_get_timeout resp;
+	} __packed buf;
+	struct ec_response_i2c_get_timeout *resp = &buf.resp;
+	struct cros_ec_command *msg = &buf.msg;
+
+	memset(&buf, 0, sizeof(buf));
+	msg->command = EC_CMD_I2C_GET_TIMEOUT;
+	msg->version = 0;
+	msg->insize = sizeof(*resp);
+
+	ret = cros_ec_cmd_xfer(ec_dev, msg);
+	if (ret < 0) {
+		/* Older EC might not support this command, just ignore it */
+		dev_err(ec_dev->dev, "can not get i2c timeout\n");
+		return;
+	}
+
+	dev_dbg(ec_dev->dev, "i2c transfer timeout set to %d ms\n",
+		resp->timeout);
+	client->adapter->timeout = msecs_to_jiffies(resp->timeout);
+}
+
 static int cros_ec_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *dev_id)
 {
@@ -313,6 +342,9 @@ static int cros_ec_i2c_probe(struct i2c_client *client,
 		dev_err(dev, "cannot register EC\n");
 		return err;
 	}
+
+	/* Set board specific i2c timeout value */
+	set_i2c_timeout(ec_dev);
 
 	return 0;
 }

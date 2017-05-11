@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecb1d2be_90d137ef",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-11T16:08:10Z",
+      "side": 1,
+      "message": "If we want to do a table lookup, we could send EC_CMD_GET_CHIP_INFO to get the chip info, and only set the timeout for chips that we know that have problem.",
+      "revId": "adac6b19b6631afa6c15912a74d54b46ce1aff09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

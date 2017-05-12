@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4384f4_b5f5a1ee",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2017-05-12T11:59:53Z",
+      "side": 1,
+      "message": "You might want to handle the case that multiple ec devices shared the same adapter.",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 16
+      },
+      "revId": "17e5f4481e09f09fc2733cd9d6c7b76bb779bc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1fdae6a1_11614cbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1042c388_70d55b36",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81617b46_5e1b0c8c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1cc4bc8c_66616107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81617b46_5e1b0c8c",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82467e8e_81b3be46",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "s/taht/that/",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebb03503_a9c27557",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82467e8e_81b3be46",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "0febbd87_eb5562b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ecd2b7_0b7a08ef",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5dc2e71_b750adfc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -87,6 +165,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "Missing signed-off-by.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6119ac80_c6e09bbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5dc2e71_b750adfc",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "8a10fd2c_a68d1e92",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91006088_80ab289a",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29e8446e_11508953",
         "filename": "include/net/bluetooth/hci_le_splitter.h",
         "patchSetId": 9
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "09b40b86_7dff0f12",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e8446e_11508953",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae21b527_ee07382a",
         "filename": "include/net/bluetooth/hci_le_splitter.h",
         "patchSetId": 9
@@ -138,6 +270,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "struct hci_dev;\nstruct sk_buff;",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bba11c8_9025a9fd",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae21b527_ee07382a",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -167,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "94d33775_580bf0a8",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4da1912_accea88c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eddacbcd_8ded9b2a",
         "filename": "net/bluetooth/Kconfig",
         "patchSetId": 9
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "64b30e62_d18099db",
+        "filename": "net/bluetooth/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eddacbcd_8ded9b2a",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "759cda43_b827074c",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 9
@@ -195,6 +387,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "I wonder if this should be made more general: register a blocking notifier block and allow different clients hook into the flow and \"steal\" whatever they want.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "983e1c19_3d164453",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "probably, but i do not know what that could be for, and it would certainly make this change larger, whereas I\u0027d like to minimize kernel intrusions :)",
+      "parentUuid": "759cda43_b827074c",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -224,6 +434,30 @@
     },
     {
       "key": {
+        "uuid": "ee5edaff_6cd75a2a",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34dfe611_c6ed850c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06487682_86cbfa85",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -235,6 +469,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "static?",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2200225a_7804ceab",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06487682_86cbfa85",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -258,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "e0077eaf_3fb9b228",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d07fac0_5a9207e5",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23fe4f96_0505aa95",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -269,6 +539,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "No raw kernel pointers in log messages. It is invitation for exploit.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3455d7cb_15c9c393",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fe4f96_0505aa95",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -292,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "b9dbe171_36934e90",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5150cd28_fa7d15fe",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f9601d_2044f03c",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -303,6 +609,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "What about O_NONBLOCK? IIUC cmd_sem can be down for extended periods of time.\n\nBut why do we need to do that? If userspace decides to screw itself and send multiple commands at once - do we really need to handle this?",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9823e301_78eca05c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "blocking is on purpose - we want commands to block this is the best method to flow-control commands form userspace. if userspace screws itself - it screws itself. same as with real BT chip",
+      "parentUuid": "37f9601d_2044f03c",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -326,6 +650,24 @@
     },
     {
       "key": {
+        "uuid": "17b3087f_2f4dda4f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be136df8_864d928b",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5b3f9a8_ad53dca0",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -337,6 +679,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "Bad pattern - why do we offer something to userpsace if it is not ready?\n\nAlso wrong: you should return POLERR on erros, given it returns unsigned int.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2959d0dc_a76bf3b1",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "will think about this",
+      "parentUuid": "f5b3f9a8_ad53dca0",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -360,6 +720,24 @@
     },
     {
       "key": {
+        "uuid": "19796549_44c483f5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "will think about this",
+      "parentUuid": "0bf1955b_39fca57a",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32a9b7fe_05ddbf3f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -371,6 +749,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "You need to check both conditions and return, not wait for one, then wait for another.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e765f494_a9e405a0",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "will think about this",
+      "parentUuid": "32a9b7fe_05ddbf3f",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -394,6 +790,24 @@
     },
     {
       "key": {
+        "uuid": "16782215_143b9165",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "on purpose - we only support one userspace stack",
+      "parentUuid": "6809f859_8701ef55",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0af52102_be596ffc",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -405,6 +819,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "switch()?",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b7666b_e06cb1d9",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "last condition is not a simple value",
+      "parentUuid": "0af52102_be596ffc",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -428,6 +860,24 @@
     },
     {
       "key": {
+        "uuid": "9752b5d8_a4370d3e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "this is only done once per chip init so once per user\u0027s action of turning BT on/off, so no",
+      "parentUuid": "cc4adbd0_1b5930c0",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "623fbe68_a5de15ab",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -439,6 +889,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "Even if we have bookkeeping bug, can we fail more gracefully?",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cecd025_af5fe986",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "i\u0027ll think more on this",
+      "parentUuid": "623fbe68_a5de15ab",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -479,6 +947,24 @@
     },
     {
       "key": {
+        "uuid": "506b97e1_43b003c5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "the conditions are not just opcode - there is more complex logic in ifs",
+      "parentUuid": "1561b9f3_5e12492b",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "215cc581_054fc04a",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -490,6 +976,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "u32, u16, u8.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64b8fae5_d6aaf6e5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done, everywhere",
+      "parentUuid": "215cc581_054fc04a",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -513,6 +1017,24 @@
     },
     {
       "key": {
+        "uuid": "13ebdd88_fe179f99",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45adfbe2_82f70163",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba6352f_4f7a3b9f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -524,6 +1046,24 @@
       "writtenOn": "2017-05-09T23:35:19Z",
       "side": 1,
       "message": "u16 - we are in the kernel.",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b79778_60f4d568",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-12T20:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba6352f_4f7a3b9f",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

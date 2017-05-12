@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110c6e64_1ff84460",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-12T15:08:03Z",
+      "side": 1,
+      "message": "dev_err is an awful strong level for something that we fully expect to be optional.",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 52
+      },
+      "revId": "ced5e70364b310cafd39cc1c15a14221ac80b818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff780d77_e855c41b",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-12T15:08:03Z",
+      "side": 1,
+      "message": "This still reaches into the adapter and jams in a timeout, which I still say is an abstraction violation.",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "ced5e70364b310cafd39cc1c15a14221ac80b818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

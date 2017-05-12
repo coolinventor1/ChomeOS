@@ -1078,6 +1078,8 @@ enum ec_feature_code {
 	EC_FEATURE_FINGERPRINT = 28,
 	/* The MCU exposes a Touchpad */
 	EC_FEATURE_TOUCHPAD = 29,
+	/* The MCU has RWSIG task enabled */
+	EC_FEATURE_RWSIG = 30,
 };
 
 #define EC_FEATURE_MASK_0(event_code) (1UL << (event_code % 32))
@@ -1718,6 +1720,8 @@ enum ec_led_id {
 	EC_LED_ID_LEFT_LED,
 	/* LED to indicate right side */
 	EC_LED_ID_RIGHT_LED,
+	/* LED to indicate recovery mode with HW_REINIT */
+	EC_LED_ID_RECOVERY_HW_REINIT_LED,
 
 	EC_LED_ID_COUNT
 };
@@ -4048,6 +4052,26 @@ struct __ec_align2 ec_response_pd_chip_info {
 struct __ec_align4 ec_response_rwsig_check_status {
 	uint32_t status;
 };
+
+/* For controlling RWSIG task */
+#define EC_CMD_RWSIG_ACTION	0x011D
+
+enum rwsig_action {
+	RWSIG_ACTION_ABORT = 0,		/* Abort RWSIG and prevent jumping */
+	RWSIG_ACTION_CONTINUE = 1,	/* Jump to RW immediately */
+};
+
+struct __ec_align4 ec_params_rwsig_action {
+	uint32_t action;
+};
+
+/* Get I2C transfer timeout to set for the host driver */
+#define EC_CMD_I2C_GET_TIMEOUT 0x011E
+
+struct __ec_align4 ec_response_i2c_get_timeout {
+	uint32_t timeout;	/* Desired i2c transfer timeout in ms */
+};
+
 
 #endif  /* !__ACPI__ */
 

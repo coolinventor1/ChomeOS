@@ -22,6 +22,30 @@
       "revId": "17e5f4481e09f09fc2733cd9d6c7b76bb779bc65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5023b926_721b4e06",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-12T12:31:39Z",
+      "side": 1,
+      "message": "We don\u0027t usually connect two ECs to the same bus. Even if we do, the i2c timeout settings shouldn\u0027t  affect the other EC as we increase the timeout.",
+      "parentUuid": "5b4384f4_b5f5a1ee",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 16
+      },
+      "revId": "17e5f4481e09f09fc2733cd9d6c7b76bb779bc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

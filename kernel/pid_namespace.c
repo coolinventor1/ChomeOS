@@ -187,6 +187,8 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
 	int rc;
 	struct task_struct *task, *me = current;
 	int init_pids = thread_group_leader(me) ? 1 : 2;
+	pid_t ppid = 0;
+	bool print = false;
 
 	/* Don't allow any more processes into the pid namespace */
 	disable_pid_allocation(pid_ns);
@@ -195,6 +197,19 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
 	spin_lock_irq(&me->sighand->siglock);
 	me->sighand->action[SIGCHLD - 1].sa.sa_handler = SIG_IGN;
 	spin_unlock_irq(&me->sighand->siglock);
+
+	if (me->real_parent)
+		ppid = me->real_parent->pid;
+
+	if (pid_ns->nr_hashed >= 5) {
+		print = true;
+		me->zombie_debug = 1;
+	}
+
+	if (print)
+		pr_info("zap_pid before wait4, pid: %d, ppid: %d, level: %d, hash: 0x%x, init: 0x%x\n",
+			me->pid, ppid, pid_ns->level, pid_ns->nr_hashed,
+			init_pids);
 
 	/*
 	 * The last thread in the cgroup-init thread group is terminating.
@@ -228,19 +243,33 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
 	do {
 		clear_thread_flag(TIF_SIGPENDING);
 		rc = sys_wait4(-1, NULL, __WALL, NULL);
+		if (print)
+			pr_info("zap_pid wait4, pid: %d, rc: %d\n",
+				me->pid, rc);
 	} while (rc != -ECHILD);
 
 	/*
 	 * sys_wait4() above can't reap the TASK_DEAD children.
 	 * Make sure they all go away, see free_pid().
 	 */
+	if (print)
+		pr_info("zap_pid wait start, pid: %d, ppid: %d, level: %d, hash: 0x%x, init: 0x%x\n",
+			me->pid, ppid, pid_ns->level, pid_ns->nr_hashed,
+			init_pids);
+
 	for (;;) {
+		if (print)
+			pr_info("zap_pid checking, pid: %d, hash: 0x%x\n",
+				me->pid, pid_ns->nr_hashed);
 		set_current_state(TASK_UNINTERRUPTIBLE);
 		if (pid_ns->nr_hashed == init_pids)
 			break;
 		schedule();
 	}
 	__set_current_state(TASK_RUNNING);
+	if (print)
+		pr_info("zap_pid wait end, pid: %d, hash: 0x%x\n",
+			me->pid, pid_ns->nr_hashed);
 
 	if (pid_ns->reboot)
 		current->signal->group_exit_code = pid_ns->reboot;

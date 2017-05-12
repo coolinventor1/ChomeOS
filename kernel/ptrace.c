@@ -1033,6 +1033,8 @@ SYSCALL_DEFINE4(ptrace, long, request, long, pid, unsigned long, addr,
 	struct task_struct *child;
 	long ret;
 
+	pr_info_ratelimited("ptrace: cur_pid: %d, req: %ld, pid: %ld, addr: %ld, data: %ld",
+			    current->pid, request, pid, addr, data);
 	if (request == PTRACE_TRACEME) {
 		ret = ptrace_traceme();
 		if (!ret)

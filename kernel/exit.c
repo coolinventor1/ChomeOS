@@ -601,6 +601,11 @@ static void forget_original_parent(struct task_struct *father)
 static void exit_notify(struct task_struct *tsk, int group_dead)
 {
 	bool autoreap;
+	struct pid *pid = tsk->pids[PIDTYPE_PID].pid;
+	struct pid_namespace *ns = NULL;
+
+	if (pid->level >= 2)
+		ns = pid->numbers[2].ns;
 
 	/*
 	 * This does two things:
@@ -622,9 +627,15 @@ static void exit_notify(struct task_struct *tsk, int group_dead)
 				!ptrace_reparented(tsk) ?
 			tsk->exit_signal : SIGCHLD;
 		autoreap = do_notify_parent(tsk, sig);
+		if (!autoreap && ns)
+			pr_info("exit_notify ptraced autoreap=0, tsk_pid: %d, reaper: %d, sig: %d\n",
+				tsk->pid, ns->child_reaper->pid, sig);
 	} else if (thread_group_leader(tsk)) {
 		autoreap = thread_group_empty(tsk) &&
 			do_notify_parent(tsk, tsk->exit_signal);
+		if (!autoreap && ns)
+			pr_info("exit_notify thread_group_leader autoreap=0, tsk_pid: %d, reaper: %d\n",
+				tsk->pid, ns->child_reaper->pid);
 	} else {
 		autoreap = true;
 	}
@@ -1424,9 +1435,15 @@ static int wait_consider_task(struct wait_opts *wo, int ptrace,
 static int do_wait_thread(struct wait_opts *wo, struct task_struct *tsk)
 {
 	struct task_struct *p;
+	if (current->zombie_debug)
+		pr_info("do_wait_thread start, cur: %d, tsk: %d\n",
+			current->pid, tsk->pid);
 
 	list_for_each_entry(p, &tsk->children, sibling) {
 		int ret = wait_consider_task(wo, 0, p);
+		if (current->zombie_debug)
+			pr_info("do_wait_thread iteration, cur: %d, p: %d\n",
+				current->pid, p->pid);
 
 		if (ret)
 			return ret;
@@ -1489,6 +1506,9 @@ repeat:
 	 * it yet.
 	 */
 	wo->notask_error = -ECHILD;
+	if (current->zombie_debug)
+		pr_info("do_wait start, cur: %d\n", current->pid);
+
 	if ((wo->wo_type < PIDTYPE_MAX) &&
 	   (!wo->wo_pid || hlist_empty(&wo->wo_pid->tasks[wo->wo_type])))
 		goto notask;

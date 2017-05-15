@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9e35d3ff_722444d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T16:35:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228ce000_7ba4657e",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d12ef7a_bd330529",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 5
@@ -119,6 +137,24 @@
       "writtenOn": "2017-05-15T16:03:09Z",
       "side": 1,
       "message": "Does this delay only affect I2C? Should it not be in the parent driver, so that it can affect SPI also?",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71427fac_c853c035",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T16:35:36Z",
+      "side": 1,
+      "message": "I\u0027m under the impression that SPI doesn\u0027t really have \"timeouts\". From the code EC continuously send 0xfa (EC_SPI_PROCESSING) when spi transaction is in progress. In this case adding timeout won\u0027t solve it since the CPU is stalled and nothing can be sent to SPI.",
+      "parentUuid": "a90c2c41_139b0b99",
       "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

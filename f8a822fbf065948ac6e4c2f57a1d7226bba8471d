@@ -633,6 +633,24 @@
     },
     {
       "key": {
+        "uuid": "2ba8126b_7652fc9e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-15T18:41:41Z",
+      "side": 1,
+      "message": "Since, as you mentioned, there is only one user, I\u0027d very much prefer the complex logic be there. The problem with leaving semaphore downed is that if userspace crashes (or gets killed, or whatever), this whole thing will get wedged.",
+      "parentUuid": "9823e301_78eca05c",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be136df8_864d928b",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -843,6 +861,24 @@
     },
     {
       "key": {
+        "uuid": "80052c6e_9b48a7bb",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-15T18:41:41Z",
+      "side": 1,
+      "message": "It can be converted to it.\n\n#define OGF_TO_OPCODE(n)  ((n) \u003c\u003c 10)\n\n    case OGF_TO_COPCODE(HCI_OGF_LE):\n        ...\n        break;",
+      "parentUuid": "79b7666b_e06cb1d9",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc4adbd0_1b5930c0",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -959,6 +995,24 @@
       "side": 1,
       "message": "the conditions are not just opcode - there is more complex logic in ifs",
       "parentUuid": "1561b9f3_5e12492b",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0be20c64_758ba116",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-15T18:41:41Z",
+      "side": 1,
+      "message": "You can push !ours condition into individual case branches; the main switch is on opcode still.",
+      "parentUuid": "506b97e1_43b003c5",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

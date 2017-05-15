@@ -24,6 +24,13 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 
+/*
+ * Some EC chip has larger flash sector size which requires longer erase time.
+ * During erase the CPU is usually stalled. We sleep for a while to block any
+ * EC command from executing during the flash erase period.
+ */
+#define EC_FLASH_ERASE_DELAY_MS	3000
+
 /**
  * Request format for protocol v3
  * byte 0	0xda (EC_COMMAND_PROTOCOL_3)
@@ -181,6 +188,16 @@ static int cros_ec_pkt_xfer_i2c(struct cros_ec_device *ec_dev,
 done:
 	if (msg->command == EC_CMD_REBOOT_EC)
 		msleep(EC_REBOOT_DELAY_MS);
+
+	/*
+	 * If we get EC_RES_IN_PROGRESS for EC_CMD_FLASH_ERASE this means EC
+	 * need a long time to erase flash, during the flash erase CPU is
+	 * stalled, so we sleep for a while to stop new EC commands from
+	 * communicating with EC.
+	 */
+	if (msg->command == EC_CMD_FLASH_ERASE &&
+	    msg->result == EC_RES_IN_PROGRESS)
+		msleep(EC_FLASH_ERASE_DELAY_MS);
 
 	return ret;
 }

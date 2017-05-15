@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d0a76c_b866af23",
+        "filename": "net/netfilter/nf_conntrack_netlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-05-15T23:25:55Z",
+      "side": 1,
+      "message": "I\u0027m confused; which caller of this is not using the correct type for the 3rd parameter? I see the problem for the other change, but not for this one.",
+      "range": {
+        "startLine": 2425,
+        "startChar": 0,
+        "endLine": 2425,
+        "endChar": 24
+      },
+      "revId": "d920260e654e98e26ef2fffe6a486549064a9d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

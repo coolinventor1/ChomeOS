@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a48265ac_2d2d59f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-15T15:15:25Z",
+      "side": 1,
+      "message": "Maybe mention that the EC can\u0027t even respond to interrupts during this time, which is why it\u0027s so important not to try to talk to it.",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d12ef7a_bd330529",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-15T15:15:25Z",
+      "side": 1,
+      "message": "Seems like you only want the delay in the non-error case?",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

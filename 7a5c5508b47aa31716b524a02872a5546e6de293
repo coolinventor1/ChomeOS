@@ -87,6 +87,24 @@
       "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41753df9_49253997",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T15:43:03Z",
+      "side": 1,
+      "message": "Got it, I thought you meant the command return code instead of the \u0027ret\u0027 return code, will move it above \"done\".",
+      "parentUuid": "d17064c2_81407252",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

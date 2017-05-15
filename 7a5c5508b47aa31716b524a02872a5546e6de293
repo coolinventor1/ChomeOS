@@ -158,6 +158,24 @@
       "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef753ea7_d3aa12da",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-15T16:42:19Z",
+      "side": 1,
+      "message": "That sounds sane to me.  Basically the problem is that a particular EC can\u0027t respond to interrupts when erasing flash.  ...and on this particular EC we\u0027re talking via i2c and i2c needs code to run on the EC for a response.  Presumably for SPI we could get the EC SoC to just respond with a \"I\u0027m busy\" byte (without code needing to run on the EC), so you\u0027d want a different solution there even if we had a similar problem...",
+      "parentUuid": "71427fac_c853c035",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

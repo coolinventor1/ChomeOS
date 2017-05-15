@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f5900b6_14a85995",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-15T23:02:31Z",
+      "side": 1,
+      "message": "Gwendal says this already been fixed on April 22nd. You want to rebase your kernel to TOT and see what\u0027s left.",
+      "revId": "a66dba58eb39f24fc0c34e90929aae33f1e17e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

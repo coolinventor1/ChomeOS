@@ -69,6 +69,24 @@
       "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17064c2_81407252",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-15T15:41:08Z",
+      "side": 1,
+      "message": "Sure, but if we get a checksum error (see above) then we shouldn\u0027t rely on the result, right?  ...or if the response size is too large / too short?  ...or if the EC returned an invalid command.\n\nI believe that just moving this above the \"done\" is sufficient.\n\nThe \"reboot\" case is different because:\n* I could imagine that there might be cases where we sent a reboot and that caused the EC to do a transaction error, even though the reboot was successful.  We still want a delay.\n* We don\u0027t look at the result at all--we delay after all reboots.",
+      "parentUuid": "0c5d7714_9dd0cd21",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

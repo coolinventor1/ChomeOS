@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0cb2fb_ada16775",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-05-15T17:06:03Z",
+      "side": 1,
+      "message": "See proposal in bug for encoding the requested delay in the result code.\n\nThat\u0027ll get rid of your hard-coded delay.",
+      "range": {
+        "startLine": 196,
+        "startChar": 20,
+        "endLine": 196,
+        "endChar": 38
+      },
+      "revId": "f69158dcb32aeb1300ef92aec17c8ebf59076cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41882ddd_82c1ea11",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T08:28:01Z",
+      "side": 1,
+      "message": "Any suggestion for getting this from EC? Using a constant atm should be fine, as there are no board using i2c interface with CONIFG_HOST_COMMAND_STATUS other than rose.\n\nWe could add a host command for this, but that means adding a new field in \u0027struct cros_ec\u0027 to store this.. dunno if it\u0027s a good idea.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "65168bcd65ce92fd19ee8dab7c11c1f50e5bc076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

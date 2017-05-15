@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "228ce000_7ba4657e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T15:27:14Z",
+      "side": 1,
+      "message": "ok, I\u0027ll change it before I post upstream.",
+      "parentUuid": "a48265ac_2d2d59f9",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d12ef7a_bd330529",
         "filename": "drivers/mfd/cros_ec_i2c.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-15T15:15:25Z",
       "side": 1,
       "message": "Seems like you only want the delay in the non-error case?",
+      "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5d7714_9dd0cd21",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-15T15:27:14Z",
+      "side": 1,
+      "message": "Yes, the delay should only happen when CONFIG_HOST_COMMAND_STATUS is enabled in EC (which returns EC_RES_IN_PROGRESS), else it wouldn\u0027t work anyway (without CONFIG_HOST_COMMAND_STATUS, EC_CMD_FLASH_ERASE will timeout.",
+      "parentUuid": "5d12ef7a_bd330529",
       "revId": "7a5c5508b47aa31716b524a02872a5546e6de293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

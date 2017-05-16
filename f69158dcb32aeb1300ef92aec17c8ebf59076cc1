@@ -22,6 +22,29 @@
       "revId": "f69158dcb32aeb1300ef92aec17c8ebf59076cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41cd967c_d60060f9",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2017-05-16T00:28:58Z",
+      "side": 1,
+      "message": "Are you looking at the wrong result here?\n\nShould be looking at ec_response-\u003eresult (that is, the result in the response packet), not msg-\u003eresult (the transport result).\n\nAlso, I\u0027m not sure how this code ever gets called, since lines 128-132 should cause this code to be skipped.",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 16
+      },
+      "revId": "f69158dcb32aeb1300ef92aec17c8ebf59076cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

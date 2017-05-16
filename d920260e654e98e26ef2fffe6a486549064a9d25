@@ -46,6 +46,30 @@
       "revId": "d920260e654e98e26ef2fffe6a486549064a9d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d8d9eb_c0e0bd43",
+        "filename": "net/netfilter/nf_conntrack_netlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-05-16T00:25:38Z",
+      "side": 1,
+      "message": "Ah. I presumed erroneously that CTA_EXPECT_* were all the same enum (I checked some, but not all).",
+      "parentUuid": "1d5a04af_9e73e2e8",
+      "range": {
+        "startLine": 2425,
+        "startChar": 0,
+        "endLine": 2425,
+        "endChar": 24
+      },
+      "revId": "d920260e654e98e26ef2fffe6a486549064a9d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

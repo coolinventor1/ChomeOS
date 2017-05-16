@@ -45,6 +45,30 @@
       "revId": "f69158dcb32aeb1300ef92aec17c8ebf59076cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "616034f2_19ab4764",
+        "filename": "drivers/mfd/cros_ec_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-05-16T02:30:11Z",
+      "side": 1,
+      "message": "L122 msg-\u003eresult \u003d ec_response_i2c-\u003eresult;\nAlso the following switch case is looking at msg-\u003eresult, so it should be fine.\n\nand I moved this above \"done\" after diander\u0027s review and didn\u0027t look close enough, my bad :(\nwill fix this.",
+      "parentUuid": "41cd967c_d60060f9",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 16
+      },
+      "revId": "f69158dcb32aeb1300ef92aec17c8ebf59076cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

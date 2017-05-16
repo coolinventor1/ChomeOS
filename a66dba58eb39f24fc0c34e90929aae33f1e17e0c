@@ -16,6 +16,24 @@
       "revId": "a66dba58eb39f24fc0c34e90929aae33f1e17e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1ea87b3_d634e4f4",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1186109
+      },
+      "writtenOn": "2017-05-16T00:38:25Z",
+      "side": 1,
+      "message": "Yes, you\u0027re correct.  I was looking into why gerrit was showing merge conflict with this change and after sync\u0027ing to latest kernel sources, noticed that that fix has been applied already as Gwendal indicated.\n\nAfter syncing to latest sources, the only change left in this file was just to appease a checkin hook complaint, which is not related to my change, so I abandoned this file\u0027s change.",
+      "parentUuid": "3f5900b6_14a85995",
+      "revId": "a66dba58eb39f24fc0c34e90929aae33f1e17e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

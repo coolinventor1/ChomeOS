@@ -56,6 +56,7 @@
 #define ETP_FINGER_DATA_OFFSET	4
 #define ETP_HOVER_INFO_OFFSET	30
 #define ETP_MAX_REPORT_LEN	34
+#define ETP_I2C_INF_LENGTH		2
 
 /* The main device structure */
 struct elan_tp_data {
@@ -474,6 +475,9 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 	u16 iap_start_addr;
 	u16 boot_page_count;
 	u16 sw_checksum = 0, fw_checksum = 0;
+	u8  buffer[ETP_I2C_INF_LENGTH];
+	int len;
+	int repeat;
 
 	error = data->ops->prepare_fw_update(client);
 	if (error)
@@ -497,14 +501,28 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 
 		sw_checksum += checksum;
 	}
-
-	/*enable IRQ early for old touchapd FW*/
-	enable_irq(client->irq);
-
 	/* Wait WDT reset and power on reset */
 	msleep(600);
 
-	error = data->ops->finish_fw_update(client, &data->fw_completion);
+	/*Use I2C read command to reset interrupt status for old FW*/
+	len = i2c_master_recv(client, buffer, ETP_I2C_INF_LENGTH);
+	if (len != ETP_I2C_INF_LENGTH) {
+		error = len < 0 ? len : -EIO;
+		dev_err(dev, "failed to read I2C data after FW WDT reset: %d (%d)\n",
+			error, len);
+		return error;
+	}
+
+	repeat = ETP_RETRY_COUNT;
+	do {
+		error = data->ops->finish_fw_update(client, &data->fw_completion);
+		if (!error)
+		{
+			dev_info(dev, "finish_fw_update pass and repeat = %d\n", repeat);
+			break;
+		}
+	} while (--repeat > 0);
+
 	if (error)
 		return error;
 

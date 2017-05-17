@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6178f4a_1c69f3c2",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1120944
+      },
+      "writtenOn": "2017-05-17T21:29:18Z",
+      "side": 1,
+      "message": "I\u0027m afraid this could quickly get tricky and brittle :-(  It would certainly make the patch MUCH bigger - 2 characters is hard to beat :-)\n\nDoes Google get any *actual* NMI hard lockups reported with chromeos-4.4 these days?",
+      "parentUuid": "b6f58738_4b3981c3",
+      "range": {
+        "startLine": 667,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 22
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "237b8500_d2b8b736",
         "filename": "kernel/watchdog.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-17T18:58:05Z",
       "side": 1,
       "message": "nit, lets file a bug to track this and add something like,\n\n  TODO(crbug.com/xxyyzz): remove 3x once constant perf counter implemented.",
+      "range": {
+        "startLine": 670,
+        "startChar": 32,
+        "endLine": 671,
+        "endChar": 26
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbae31fe_1f4b84ef",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1120944
+      },
+      "writtenOn": "2017-05-17T21:29:18Z",
+      "side": 1,
+      "message": "I thought about leaving b:35587084 open instead to keep everything in one place? I can rephrase the comment either way.",
+      "parentUuid": "237b8500_d2b8b736",
       "range": {
         "startLine": 670,
         "startChar": 32,

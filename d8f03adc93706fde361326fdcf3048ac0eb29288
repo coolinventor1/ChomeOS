@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6506c6a0_c0af3d84",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-18T17:47:21Z",
+      "side": 1,
+      "message": "Could the device have more than 2 bytes of data pending? Can we do\n\n(void) i2c_master_recv(client, buffer, ETP_I2C_REPORT_LEN);\n\ni.e. we do not care if we get data or not, just try to clear interrupt state.\n\nAlso, please move this into elan_i2c_finish_fw_update().",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 2
+      },
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4431318c_176ad926",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-18T17:47:21Z",
+      "side": 1,
+      "message": "Did you actually observe that you need to reset the device repeatedly?",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

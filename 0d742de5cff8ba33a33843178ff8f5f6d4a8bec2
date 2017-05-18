@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e8200c8_6e0d9651",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2017-05-18T16:17:01Z",
+      "side": 1,
+      "message": "nit, can we change to HACK: CHROMIUM:?\n\nSeems to be prevailing prefix for something we definitely should remove at some point",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6f58738_4b3981c3",
         "filename": "kernel/watchdog.c",
         "patchSetId": 2
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I\u0027m afraid this could quickly get tricky and brittle :-(  It would certainly make the patch MUCH bigger - 2 characters is hard to beat :-)\n\nDoes Google get any *actual* NMI hard lockups reported with chromeos-4.4 these days?",
       "parentUuid": "b6f58738_4b3981c3",
+      "range": {
+        "startLine": 667,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 22
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1d7a06_298847fc",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2017-05-18T16:17:01Z",
+      "side": 1,
+      "message": "Figured it would get messy ... but wanted to ask.\n\nBy *actual* you mean not related to this bug ... would need to dig at logs",
+      "parentUuid": "a6178f4a_1c69f3c2",
       "range": {
         "startLine": 667,
         "startChar": 4,

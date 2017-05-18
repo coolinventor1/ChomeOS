@@ -39,6 +39,40 @@
       "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68ae40ae_c2b7fba9",
+        "filename": "drivers/input/mouse/elan_i2c_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-18T22:00:52Z",
+      "side": 1,
+      "message": "We already have this. I think you need to squash this on top of your previous CL.",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86d78640_762a26b5",
+        "filename": "drivers/input/mouse/elan_i2c_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-18T22:00:52Z",
+      "side": 1,
+      "message": "If there is a concern with interrupting this, I\u0027d be OK with changing this to wait_for_completion_timeout(), given that our timeout is only 300 msec.\n\nI am still curious, what sends signals to this thread though.",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

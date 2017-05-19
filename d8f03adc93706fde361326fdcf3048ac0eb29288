@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "ed5b4755_a00d16f8",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1153039
+      },
+      "writtenOn": "2017-05-19T05:58:06Z",
+      "side": 1,
+      "message": "Do you mean that I keep repeat loop and \"wait_for_completion_interruptible_timeout\" in this CL and then  remove repeat loop and change to \"wait_for_completion_timeout\" in another CL?  Or I skip any modification for this system call issue and only solve old FW\u0027s interrupt  reset issue. then create another CL for the issue?\nBTW, I have no idea who sends signal to break wait routine now. From our testing report , it  only happen on kernel 4.4 basking . \nBut I don\u0027t have 4.4 system on hand,now,  I will get the 4.4 system  and check it .",
+      "parentUuid": "cfe08b15_dcc2f2f7",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ae40ae_c2b7fba9",
         "filename": "drivers/input/mouse/elan_i2c_i2c.c",
         "patchSetId": 1

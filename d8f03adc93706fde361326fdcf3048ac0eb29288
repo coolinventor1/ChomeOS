@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "00865ae8_64508544",
+        "filename": "drivers/input/mouse/elan_i2c_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1153039
+      },
+      "writtenOn": "2017-05-19T09:25:28Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand \"squash this on top of your previous CL\"\nDo you mean that I abandon current two patches and  then create a new CL from original source?",
+      "parentUuid": "68ae40ae_c2b7fba9",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86d78640_762a26b5",
         "filename": "drivers/input/mouse/elan_i2c_i2c.c",
         "patchSetId": 1

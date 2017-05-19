@@ -1,0 +1,607 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a074121d_a406a558",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "What is this needed for?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ddf162_68be37a4",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Wasn\u0027t IPU3 supposed to support only NV12?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b16fe93_3d09dcdf",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 5
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae006b4a_d79a7cff",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Isn\u0027t queue-\u003epix_fmt.pixelformat already equal to queue-\u003ecss_fmt-\u003epixelformat at this point? At line 316 we assign \u0026ipu3_css_formats[i] to queue-\u003ecss_fmt and we can get to this line only if (ipu3_css_formats[i].pixelformat \u003d\u003d fmt-\u003epixelformat) (line 317-318).",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 58
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761ff5a2_ce86b68a",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Width and height should be zero for formats that are not images.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 16
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fb2225_7ac4893a",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Both callers of this seem to have len aligned to 4, so they could just use writesl() and this function could be removed.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 1
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34276914_581d335e",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "There is already readl_poll_timeout() (and others) in the kernel for doing this.",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 1
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa228774_3900b18b",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "This is not necessary for memory allocated with dma_alloc_coherent(), because such memory is uncached.",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 842,
+        "endChar": 41
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a33ff2_b2b93c18",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Why is this initialized to 0xfe?",
+      "range": {
+        "startLine": 1572,
+        "startChar": 0,
+        "endLine": 1575,
+        "endChar": 0
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361c977c_9aa93bdd",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Not needed for memory allocated with dma_alloc_coherent().",
+      "range": {
+        "startLine": 3412,
+        "startChar": 0,
+        "endLine": 3413,
+        "endChar": 41
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8983c150_ba585156",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Whether it matters depends on how often this function gets called, but we should be able to avoid the division here by simply checking the range instead, i.e.\n\n\tend2 \u003d end + 1;\n\tif (end2 \u003d\u003d size)\n\t\tend2 \u003d 0;\n\n(This assumes that \"end\" is always \u003c \"size\", which should be always true if the firmware is sane. If it\u0027s not, we might not hit the if condition and further increment it, but since it was already out of bounds it wouldn\u0027t do any further harm...)",
+      "range": {
+        "startLine": 3702,
+        "startChar": 0,
+        "endLine": 3702,
+        "endChar": 25
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27891746_074f8a10",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3743,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 3743,
+        "startChar": 0,
+        "endLine": 3743,
+        "endChar": 29
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55045b94_e8715210",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3936,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "There is an off by one here (fortunately leaning to the more paranoid side), which will trigger an error even though the string (including terminating 0) is exactly at the end of the firmware image. Also the way it\u0027s written is not very intuitive and easy to miss mistakes. It should be more or less like below\n\n\tbi-\u003eblob.prog_name_offset + len + 1 \u003e css-\u003efw-\u003esize\n\nwhich clearly shows that \"len\" doesn\u0027t include the terminating 0 and it allows the terminating 0 to be at the last byte of the fw image.",
+      "range": {
+        "startLine": 3936,
+        "startChar": 6,
+        "endLine": 3936,
+        "endChar": 58
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d51679_3384aae6",
+        "filename": "drivers/media/pci/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3988,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "We should validate this before calling ipu3_css_fw_show_binary().",
+      "range": {
+        "startLine": 3986,
+        "startChar": 0,
+        "endLine": 3988,
+        "endChar": 15
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b609fa_9149149a",
+        "filename": "drivers/media/pci/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Instead of copying code from ARM, which itself is actually far from perfect, please try to use the much more modern generic helpers from drivers/iommu/dma-iommu.c and drivers/base/dma-mapping.c, without copying.",
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941cf825_d76a9eda",
+        "filename": "drivers/media/pci/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "ipu3_dmamap_alloc_buffer() seems to be just allocating regular (cached) pages. If your hardware is not coherent with the CPU, you need to remap the memory with uncached/writecombine attributes. Probably that\u0027s why you needed those clflush*() calls all over the driver (even though you shouldn\u0027t if you use dma_alloc_coherent()). Please fix this to behave correctly (it can probably be achieved easily by adopting the generic helpers I mentioned before).",
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c961b0f3_e360aa10",
+        "filename": "drivers/media/pci/ipu3/ipu3-mem2mem2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "When can this happen? Should we really return all the buffers if it\u0027s already streaming (and the buffers are in use)?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926dbddf_ad4e94ed",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "No virt_to_phys() please. This is a device memory view and it\u0027s heavily dependent on kernel internals and hardware architecture whether it really corresponds to CPU physical addresses. Please use dma_map_single() with the dev argument pointing to the real device that accesses the memory (I suppose that would be the IPU3 PCI device).",
+      "range": {
+        "startLine": 235,
+        "startChar": 13,
+        "endLine": 235,
+        "endChar": 25
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3a0649_25c5aab1",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Why not just free_page((unsigned long)l2_virt)? Or even better, for consistency, ipu3_mmu_free_page_table(l2_virt).",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 53
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0012ecdf_4273a183",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "Don\u0027t you need to actually translate this address into your IOMMU device view of the bus? Isn\u0027t it possible on x86 to put your PCI device behind a global IOMMU (for security reasons) that wouldn\u0027t have 1:1 mapping to physical address space?",
+      "range": {
+        "startLine": 269,
+        "startChar": 17,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adfe4da9_06ab82f3",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "I\u0027d prefer dma_sync_single_for_device() to be used instead, as it is the preferred way to do this, because it is aware of the device that is the consumer. It is also the generic API, as compared to the x86-specific clflush_cache_range().",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 60
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b717c55f_e7114ef5",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "This is racy. Some other thread might map a page to L2 table after it was detected as unused, but this function would unmap the L1 table anyway. In other IOMMU drivers we actually tend to not care about unmapping the L2 tables (other than completely destroying the IOMMU domain), for performance and simplicity reasons (no need for taking care of such synchronization issues).",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 2
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a807e6_f346752e",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "This belongs to the DMA mapping ops, which should own the domain.",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 17
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231982e9_f991b2f1",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "You can link the domain to the mmu, by embedding iommu_ops in your ipu3_mmu struct and then using container of on the former, whenever you need to get a pointer to the latter.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 23
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394702ed_46e50846",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary if you use the DMA mapping helpers I mentioned in comments for ipu3-dmamap.c. (And even if not, this belong to the DMA mapping ops, not MMU driver.)",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 0
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d67802_58744c07",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "bus_set_iommu(dev-\u003ebus, NULL);",
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaadfd2_a30f54ee",
+        "filename": "drivers/media/pci/ipu3/ipu3-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:22:23Z",
+      "side": 1,
+      "message": "No static devices please. Please just embed this in your ipu3_mmu struct and initialize the fields in ipu3_mmu_init().",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 2
+      },
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

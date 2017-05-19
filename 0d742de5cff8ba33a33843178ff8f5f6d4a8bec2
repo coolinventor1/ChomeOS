@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fde2a72_072c707b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-05-19T21:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e8200c8_6e0d9651",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6f58738_4b3981c3",
         "filename": "kernel/watchdog.c",
         "patchSetId": 2
@@ -188,6 +212,30 @@
       "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a54b9a_440f42fa",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-05-19T21:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fceb8b6c_f08160c6",
+      "range": {
+        "startLine": 670,
+        "startChar": 32,
+        "endLine": 671,
+        "endChar": 26
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

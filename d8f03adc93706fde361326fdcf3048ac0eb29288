@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "326a7e67_59b9bcdc",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1153039
+      },
+      "writtenOn": "2017-05-19T02:57:10Z",
+      "side": 1,
+      "message": "Device will have more than 2 bytes if finger touch during FW updating. \nI tested it on Candy , Interrupt  status was cleaned because host\u0027s clock stopped and NACK the bus.\nBut I think your concern is right, maybe not all FW follow the rule. I will discuss it with FW team.",
+      "parentUuid": "6506c6a0_c0af3d84",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 2
+      },
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4431318c_176ad926",
         "filename": "drivers/input/mouse/elan_i2c_core.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-05-18T17:47:21Z",
       "side": 1,
       "message": "Did you actually observe that you need to reset the device repeatedly?",
+      "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "517cd840_2ad1fea7",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1153039
+      },
+      "writtenOn": "2017-05-19T02:57:10Z",
+      "side": 1,
+      "message": "This is to prevent unexpected interrupt signal to break waiting completion\nI will cancel retry loop and use wait_for_completion_timeout()",
+      "parentUuid": "4431318c_176ad926",
       "revId": "d8f03adc93706fde361326fdcf3048ac0eb29288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -602,6 +602,23 @@
       "revId": "f67adbd6129f42118b8233077d486cae35365565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fea123_cbcc0bae",
+        "filename": "drivers/media/pci/ipu3/ipu3-tables.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T18:26:49Z",
+      "side": 1,
+      "message": "I\u0027m sorry, such large tables are unacceptable in the kernel. They should probably be specified by userspace as a V4L2 control (only entry one at once, matching the scenario userspace needs at the moment).",
+      "revId": "f67adbd6129f42118b8233077d486cae35365565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

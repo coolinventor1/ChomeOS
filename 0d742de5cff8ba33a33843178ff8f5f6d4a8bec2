@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e25d51ea_c5892729",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-05-19T00:01:29Z",
+      "side": 1,
+      "message": "Yes, by actual I meant are there any reports of systems actually hard locking up with this (admittedly brand new) kernel",
+      "parentUuid": "9f1d7a06_298847fc",
+      "range": {
+        "startLine": 667,
+        "startChar": 4,
+        "endLine": 668,
+        "endChar": 22
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "237b8500_d2b8b736",
         "filename": "kernel/watchdog.c",
         "patchSetId": 2
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I thought about leaving b:35587084 open instead to keep everything in one place? I can rephrase the comment either way.",
       "parentUuid": "237b8500_d2b8b736",
+      "range": {
+        "startLine": 670,
+        "startChar": 32,
+        "endLine": 671,
+        "endChar": 26
+      },
+      "revId": "0d742de5cff8ba33a33843178ff8f5f6d4a8bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fceb8b6c_f08160c6",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-05-19T00:01:29Z",
+      "side": 1,
+      "message": "By the way is there a new http://crosbug.com/p/35587084 short URL that works with the new partner tracker?",
+      "parentUuid": "cbae31fe_1f4b84ef",
       "range": {
         "startLine": 670,
         "startChar": 32,

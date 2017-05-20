@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30459f7_1e76e95e",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-20T16:53:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer we did not loop here, at least not at this time. IIRC the issue you were facing was due to waint being interrupted, which we can take care of by changing to wait_completion_timeout().\n\nAlso please post the next version upstream so we can loop it through there.\n\nThank you for your efforts!",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 24
+      },
+      "revId": "2958cdbc00ef4c1e9baffc91d771ce4d86d1f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ace0478c_ffda542d",
+        "filename": "drivers/input/mouse/elan_i2c_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-20T16:53:25Z",
+      "side": 1,
+      "message": "Let\u0027s not error out here, reset might clear error state. Also please change the dev_err() to dev_warn() above.",
+      "revId": "2958cdbc00ef4c1e9baffc91d771ce4d86d1f5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

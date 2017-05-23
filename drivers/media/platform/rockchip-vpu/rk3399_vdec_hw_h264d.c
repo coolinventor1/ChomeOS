@@ -588,6 +588,15 @@ static void rk3399_vdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
 	offset = offsetof(struct rk3399_vdec_h264d_priv_tbl, err_info);
 	vdpu_write_relaxed(vpu, priv_start_addr + offset,
 			   RKVDEC_REG_H264_ERRINFO_BASE);
+
+	/*
+	 * Enable error detect, hw will report the error information and trigger
+	 * interrupt when there is a stream error, otherwise, hw will try to
+	 * decoding remain stream and sometimes cause a unrecoverable error.
+	 */
+	vdpu_write_relaxed(vpu, 0xffffffff, RKVDEC_REG_STRMD_ERR_EN);
+	vdpu_write_relaxed(vpu, 0xffffffff, RKVDEC_REG_H264_ERR_E);
+	vdpu_write_relaxed(vpu, 0xff, RKVDEC_REG_FPGADEBUG_RESET);
 }
 
 void rk3399_vdec_h264d_run(struct rockchip_vpu_ctx *ctx)
@@ -604,8 +613,25 @@ void rk3399_vdec_h264d_run(struct rockchip_vpu_ctx *ctx)
 
 	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 
+	/* Testonly, temporary cache and iommu operation */
+	vdpu_write_relaxed(vpu, 4, 0x480 + 8);
+	vdpu_write_relaxed(vpu, 4, 0x4c0 + 8);
+	vdpu_write_relaxed(vpu, 3, 0x400 + 7 * 4);
+	vdpu_write_relaxed(vpu, 3, 0x440 + 7 * 4);
+	vdpu_write_relaxed(vpu, 1, 0x400 + 0x10);
+	vdpu_write_relaxed(vpu, 1, 0x440 + 0x10);
+	vdpu_write_relaxed(vpu, 0, 0x400 + 0x1c);
+	vdpu_write_relaxed(vpu, 0, 0x440 + 0x1c);
 	/* Start decoding! */
+	/*
+	 * Enable buffer empty and timeout error reported by hw, otherwise,
+	 * hw will hang till reset by software
+	 */
 	vdpu_write(vpu, RKVDEC_INTERRUPT_DEC_E
-			   | RKVDEC_CONFIG_DEC_CLK_GATE_E,
+			   | RKVDEC_CONFIG_DEC_CLK_GATE_E
+			   | RKVDEC_BUF_EMPTY_E
+			   | RKVDEC_TIMEOUT_E
+			   | RKVDEC_FORCE_SOFTRESET_VALID
+			   | RKVDEC_E_REWRITE_VALID,
 			   RKVDEC_REG_INTERRUPT);
 }

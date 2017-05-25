@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a609bd39_df5c9a3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2017-05-25T02:39:07Z",
+      "side": 1,
+      "message": "Lets add some details behind why revert should happen.\n\nPerhaps reference to http://www.spinics.net/lists/intel-gfx/msg128835.html or paraphrase.\n\nLets also either reference the upstreaming effort bug b:35648322 in commit message body or perhaps better add it to BUG\u003d stanza",
+      "revId": "07b9bf5641183486e02b9d4fc75cec59e444cc8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

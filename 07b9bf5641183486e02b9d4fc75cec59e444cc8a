@@ -16,6 +16,24 @@
       "revId": "07b9bf5641183486e02b9d4fc75cec59e444cc8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4467ad_8f0f63d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2017-05-25T23:07:42Z",
+      "side": 1,
+      "message": "The comment is already in the https://patchwork.freedesktop.org/series/21086/ link I added.",
+      "parentUuid": "a609bd39_df5c9a3a",
+      "revId": "07b9bf5641183486e02b9d4fc75cec59e444cc8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

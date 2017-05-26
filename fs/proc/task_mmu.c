@@ -1706,6 +1706,9 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 			if (type == RECLAIM_FILE && !vma->vm_file)
 				continue;
 
+			if (vma->vm_flags & VM_LOCKED)
+				continue;
+
 			reclaim_walk.private = vma;
 			walk_page_range(vma->vm_start, vma->vm_end,
 				&reclaim_walk);

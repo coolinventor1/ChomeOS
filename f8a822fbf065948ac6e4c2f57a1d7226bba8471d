@@ -756,6 +756,24 @@
     },
     {
       "key": {
+        "uuid": "37d8a9ab_8a49d12e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-26T20:48:22Z",
+      "side": 1,
+      "message": "this is perfectly ok.\nthis is not a blocking call\nalmost all users of poll_wait call it with a lock held.",
+      "parentUuid": "19796549_44c483f5",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32a9b7fe_05ddbf3f",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 9
@@ -785,6 +803,24 @@
       "side": 1,
       "message": "will think about this",
       "parentUuid": "32a9b7fe_05ddbf3f",
+      "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db9e3cb9_dea7b6de",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-05-26T20:48:22Z",
+      "side": 1,
+      "message": "no waiting is done. this func is called repeatedly by kernel and poll_wait tells kernel when to call us back.",
+      "parentUuid": "e765f494_a9e405a0",
       "revId": "f8a822fbf065948ac6e4c2f57a1d7226bba8471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

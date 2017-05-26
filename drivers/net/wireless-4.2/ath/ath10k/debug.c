@@ -1073,6 +1073,7 @@ static int ath10k_debug_htt_stats_req(struct ath10k *ar)
 		return 0;
 
 	cookie = get_jiffies_64();
+	ar->debug.htt_req_cookie = cookie;
 
 	ret = ath10k_htt_h2t_stats_req(&ar->htt, ar->debug.htt_stats_mask,
 				       cookie);
@@ -1244,6 +1245,44 @@ out:
 
 static const struct file_operations fops_reset_htt_stats = {
 	.write = ath10k_write_reset_htt_stats,
+	.owner = THIS_MODULE,
+	.open = simple_open,
+	.llseek = default_llseek,
+};
+
+static ssize_t ath10k_write_rest_htt_stats(struct file *file,
+                                           const char __user *user_buf,
+                                           size_t count, loff_t *ppos)
+{
+        struct ath10k *ar = file->private_data;
+        unsigned long reset;
+        int ret;
+
+        ret = kstrtoul_from_user(user_buf, count, 0, &reset);
+        if (ret)
+                return ret;
+
+        if (reset == 0 || reset > 0x3fff)
+                return -EINVAL;
+
+        mutex_lock(&ar->conf_mutex);
+
+        ar->debug.reset_htt_stats = reset;
+
+        ret = ath10k_debug_htt_stats_req(ar);
+        if (ret)
+                goto out;
+
+        ret = count;
+
+out:
+        mutex_unlock(&ar->conf_mutex);
+
+        return ret;
+}
+
+static const struct file_operations fops_rest_htt_stats = {
+	.write = ath10k_write_rest_htt_stats,
 	.owner = THIS_MODULE,
 	.open = simple_open,
 	.llseek = default_llseek,
@@ -2858,6 +2897,9 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("nf_cal_period", S_IRUSR | S_IWUSR,
 			    ar->debug.debugfs_phy, ar, &fops_nf_cal_period);
 
+	debugfs_create_file("reset_htt_stats", S_IRUSR | S_IWUSR,
+			    ar->debug.debugfs_phy, ar, &fops_nf_cal_period);
+
 	if (config_enabled(CONFIG_ATH10K_DFS_CERTIFIED)) {
 		debugfs_create_file("dfs_simulate_radar", S_IWUSR,
 				    ar->debug.debugfs_phy, ar,
@@ -2910,6 +2952,7 @@ int ath10k_debug_register(struct ath10k *ar)
 #endif
 	ath10k_txdelay_debugfs_register(ar);
 
+	ath10k_htt_debug_stats_init(ar);
 	return 0;
 }
 

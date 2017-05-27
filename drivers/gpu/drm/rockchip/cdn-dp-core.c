@@ -765,7 +765,6 @@ static void cdn_dp_encoder_mode_set(struct drm_encoder *encoder,
 	struct cdn_dp_device *dp = encoder_to_dp(encoder);
 	struct drm_display_info *display_info = &dp->connector.display_info;
 	struct video_info *video = &dp->video_info;
-	struct rockchip_crtc_state *state;
 	int ret;
 	u32 val;
 
@@ -789,17 +788,6 @@ static void cdn_dp_encoder_mode_set(struct drm_encoder *encoder,
 	if (ret < 0) {
 		DRM_DEV_ERROR(dp->dev, "Could not get vop id, %d", ret);
 		return;
-	}
-
-	DRM_DEV_DEBUG_KMS(dp->dev, "vop %s output to cdn-dp\n",
-			  (ret) ? "LIT" : "BIG");
-	state = to_rockchip_crtc_state(encoder->crtc->state);
-	if (ret) {
-		val = DP_SEL_VOP_LIT | (DP_SEL_VOP_LIT << 16);
-		state->output_mode = ROCKCHIP_OUT_MODE_P888;
-	} else {
-		val = DP_SEL_VOP_LIT << 16;
-		state->output_mode = ROCKCHIP_OUT_MODE_AAAA;
 	}
 
 	ret = cdn_dp_grf_write(dp, GRF_SOC_CON9, val);

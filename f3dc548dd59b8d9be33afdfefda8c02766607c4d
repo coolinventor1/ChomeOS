@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd71fef_c416b5e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1212469
+      },
+      "writtenOn": "2017-05-31T02:24:24Z",
+      "side": 0,
+      "message": "This SOC finally name to RV1108, so I sent another patchset to do the rename.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/commit/?id\u003db9c6dcab265e93c47bdcd99ab7c6acda90ed669b",
+      "revId": "f3dc548dd59b8d9be33afdfefda8c02766607c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

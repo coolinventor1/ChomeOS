@@ -936,6 +936,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
 
 static int analogix_dp_fast_link_train_detection(struct analogix_dp_device *dp)
 {
+#if 0
 	int ret;
 	u8 spread;
 
@@ -948,6 +949,10 @@ static int analogix_dp_fast_link_train_detection(struct analogix_dp_device *dp)
 	dev_dbg(dp->dev, "fast link training %s\n",
 		dp->fast_train_enable ? "supported" : "unsupported");
 	return 0;
+#else
+	dp->fast_train_enable = 0;
+	return 0;
+#endif
 }
 
 static int analogix_dp_commit(struct analogix_dp_device *dp)

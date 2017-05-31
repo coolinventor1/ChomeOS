@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46e43faa_42f4559f",
+        "filename": "drivers/media/pci/ipu3/ipu3-abi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-05-31T06:55:26Z",
+      "side": 1,
+      "message": "I consulted Sakari on this, \"...bit fields can be used in user space ABI. There\u0027s a *lot* of them in the interface and it\u0027s already there so switching might not be that useful. The user space code would look quite ugly as a result.\n\nEndianness has an effect to the bit fields. See this example:\ninclude/uapi/linux/icmpv6.h .\n\nThe likelihood of using the ipu3 in a big endian system is pretty remote. If someone does the integration, I think we can add big endian definitions to these bit fields. :-)\n\nBut the compilation should fail if one tries it on a big endian system.\nHow about this:\n\n#ifndef __LITTLE_ENDIAN_BITFIELD\nBUILD_BUG()\n#endif",
+      "parentUuid": "84f604be_fbea0d2c",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 0
+      },
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8ab0217_3774fd5a",
         "filename": "drivers/media/pci/ipu3/ipu3.c",
         "patchSetId": 4
@@ -53,6 +77,24 @@
       "writtenOn": "2017-05-31T06:41:21Z",
       "side": 1,
       "message": "Copying my conclusion from old CL:\n\nIn case of such severe error, I\u0027d recommend marking the whole state as erroneous, resetting the hardware and resuming the operation only after next VIDIOC_STREAMON.",
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f42a9d_9a9026ba",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-05-31T06:55:26Z",
+      "side": 1,
+      "message": "Ack, will do and simulate the error condition when other fix are done.",
+      "parentUuid": "553efaff_a3e087ee",
       "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +135,24 @@
       "writtenOn": "2017-05-31T06:41:21Z",
       "side": 1,
       "message": "Shouldn\u0027t we return IRQ_HANDLED here?",
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1bf66b2_93da19c0",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-05-31T06:55:26Z",
+      "side": 1,
+      "message": "I made the suggested changes in the past, but observed some strange reliability issue, so decided to revisit.",
+      "parentUuid": "f1453fd6_ff8784f5",
       "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

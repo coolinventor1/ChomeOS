@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f604be_fbea0d2c",
+        "filename": "drivers/media/pci/ipu3/ipu3-abi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "As discussed before, rationale against bitfields:\n\nhttp://yarchive.net/comp/linux/bitfields.html\nhttps://lwn.net/Articles/478657/\n\nand many more",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 0
+      },
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ab0217_3774fd5a",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Copying my comment from the old CL:\n\nSo the conclusion is that the loop has to be modified to check the queues for presence of buffers instead, right? If so, sounds good to me.",
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553efaff_a3e087ee",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Copying my conclusion from old CL:\n\nIn case of such severe error, I\u0027d recommend marking the whole state as erroneous, resetting the hardware and resuming the operation only after next VIDIOC_STREAMON.",
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6ec0d3_330be6d8",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Can you redefine the API to either use -EBUSY or NULL?\n\nIt\u0027s a general guideline that either ERR_PTR() or NULL is used for an error condition. I think it would make sense to always use NULL for a normal case, when there is simply no more buffers available and then ERR_PTR() for everything else that needs to print an error.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 10
+      },
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1453fd6_ff8784f5",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we return IRQ_HANDLED here?",
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0230b6a_aeef1fd6",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we simply return that IRQ_NONE here, since we got an interrupt signal, but no interrupt activity in the hardware.",
+      "range": {
+        "startLine": 838,
+        "startChar": 2,
+        "endLine": 838,
+        "endChar": 15
+      },
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b1c78e_b93dcd9f",
+        "filename": "drivers/media/pci/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-31T06:41:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we always return IRQ_HANDLED here, as we got an interrupt activity, acked it in hardware, but we\u0027re not interested in any further processing?",
+      "range": {
+        "startLine": 841,
+        "startChar": 9,
+        "endLine": 841,
+        "endChar": 10
+      },
+      "revId": "6905cbad037834241f4d2cce294e3144a75a3137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

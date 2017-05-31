@@ -1011,6 +1011,12 @@ static int __init intel_idle_probe(void)
 		return -ENODEV;
 	}
 
+	if ((const struct idle_cpu *)id->driver_data == &idle_cpu_byt &&
+	    num_online_cpus() == 4) {
+		pr_info(PREFIX "Use acpi_idle on quad-core Baytrail due to crbug.com/719040\n");
+		return -ENODEV;
+	}
+
 	if (boot_cpu_data.cpuid_level < CPUID_MWAIT_LEAF)
 		return -ENODEV;
 

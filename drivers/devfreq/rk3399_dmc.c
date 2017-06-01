@@ -28,6 +28,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/rwsem.h>
 #include <linux/suspend.h>
+#include <linux/thermal.h>
 
 #include <soc/rockchip/rockchip_sip.h>
 #include <soc/rockchip/rk3399_dmc.h>
@@ -421,12 +422,27 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	unsigned int pd_idle_cycle, standby_idle_cycle, sr_idle_cycle;
 	unsigned int sr_mc_gate_idle_cycle, srpd_lite_idle_cycle;
 	unsigned int ddrcon_mhz;
+	unsigned long thermal_throttling_rate;
 
 	rcu_read_lock();
 	opp = devfreq_recommended_opp(dev, freq, flags);
 	if (IS_ERR(opp)) {
 		rcu_read_unlock();
 		return PTR_ERR(opp);
+	}
+
+	if (dmcfreq->num_levels) {
+		thermal_throttling_rate =
+			dmcfreq->freq_table[dmcfreq->thermal_throttling_level];
+
+		if (*freq > thermal_throttling_rate) {
+			dev_dbg(dev, "Thermal throttling %lu to %lu\n", *freq,
+				thermal_throttling_rate);
+
+			*freq = thermal_throttling_rate;
+			opp = devfreq_recommended_opp(
+				dev, freq, DEVFREQ_FLAG_LEAST_UPPER_BOUND);
+		}
 	}
 
 	target_rate = dev_pm_opp_get_freq(opp);
@@ -750,6 +766,44 @@ static int rk3399_dmcfreq_stop_boost_kthread(struct rk3399_dmcfreq *dmcfreq)
 	return kthread_stop(dmcfreq->boost_thread);
 }
 
+static int dmc_set_cur_state(struct thermal_cooling_device *cdev,
+			     unsigned long state)
+{
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(cdev->devdata);
+
+	WARN_ON(state >= dmcfreq->num_levels);
+	dmcfreq->thermal_throttling_level = state;
+	dsb(sy);
+
+	return 0;
+}
+
+static int dmc_get_max_state(struct thermal_cooling_device *cdev,
+			     unsigned long *state)
+{
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(cdev->devdata);
+
+	*state = dmcfreq->num_levels - 1;
+
+	return 0;
+}
+
+static int dmc_get_cur_state(struct thermal_cooling_device *cdev,
+			     unsigned long *state)
+{
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(cdev->devdata);
+
+	*state = dmcfreq->thermal_throttling_level;
+
+	return 0;
+}
+
+static struct thermal_cooling_device_ops const dmcfreq_cooling_ops = {
+	.get_max_state = dmc_get_max_state,
+	.get_cur_state = dmc_get_cur_state,
+	.set_cur_state = dmc_set_cur_state,
+};
+
 static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -905,6 +959,52 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 
 		per_cpu(cpufreq_max, cpu_tmp) = policy.max;
 		per_cpu(cpufreq_cur, cpu_tmp) = policy.cur;
+	}
+
+	if (of_find_property(np, "#cooling-cells", NULL)) {
+		struct thermal_cooling_device *cdev;
+		unsigned long freq;
+		int num_opps;
+		int i;
+		/*
+		 * Make a table of frequencies as of probe time, just like
+		 * everyone else using OPP.  Kinda defeats the purpose of
+		 * OPP (doesn't handle someone else adding to the list), but
+		 * oh well.
+		 */
+		rcu_read_lock();
+		num_opps = dev_pm_opp_get_opp_count(dev);
+		data->freq_table =
+			devm_kzalloc(dev, num_opps * sizeof(*data->freq_table),
+				     GFP_ATOMIC);
+		if (!data->freq_table) {
+			dev_err(dev, "No memory for freq table\n");
+			num_opps = 0;
+		}
+
+		for (i = 0, freq = ULONG_MAX; i < num_opps; i++, freq--) {
+			struct dev_pm_opp *opp;
+
+			opp = dev_pm_opp_find_freq_floor(dev, &freq);
+			if (IS_ERR(opp)) {
+				dev_err(dev, "Error getting opp %d\n", i);
+				num_opps = i;
+				break;
+			}
+			data->freq_table[i] = freq;
+		}
+		rcu_read_unlock();
+		data->num_levels = num_opps;
+
+		if (num_opps) {
+			cdev = thermal_of_cooling_device_register(
+				np, "thermal-ddrfreq",
+				&data, &dmcfreq_cooling_ops);
+
+			if (IS_ERR(cdev))
+				pr_err("dmc w/out cooling device: %ld\n",
+				       PTR_ERR(cdev));
+		}
 	}
 
 	/* The dfi irq won't trigger a frequency update until this is done. */

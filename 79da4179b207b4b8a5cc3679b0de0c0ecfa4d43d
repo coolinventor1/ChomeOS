@@ -16,6 +16,24 @@
       "revId": "79da4179b207b4b8a5cc3679b0de0c0ecfa4d43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "535fb59b_6148d7f2",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-02T22:43:38Z",
+      "side": 1,
+      "message": "Ah, doh.\n\nHrm, maybe I looked at a different version of the patch...  Ah, yeah.  I got mhocko\u0027s version, which he said he didn\u0027t like as much.",
+      "parentUuid": "02e7b447_0cf98baa",
+      "revId": "79da4179b207b4b8a5cc3679b0de0c0ecfa4d43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -12,6 +12,7 @@ extern const struct file_operations low_mem_notify_fops;
 extern bool low_mem_margin_enabled;
 extern unsigned long low_mem_lowest_seen_anon_mem;
 extern const unsigned long low_mem_anon_mem_delta;
+extern unsigned int low_mem_ram_vs_swap_weight;
 
 /*
  * Compute "available" memory, that is either free memory or memory that can be
@@ -49,12 +50,13 @@ static inline bool _is_low_mem_situation(void)
 	static bool was_low_mem;	/* = false, as per style guide */
 	/* We declare a low-memory condition when a combination of RAM and swap
 	 * space is low.  The contribution of swap is reduced by a factor of
-	 * ram_vs_swap_weight.
+	 * low_mem_ram_vs_swap_weight.  A value of 0 for the latter is treated
+	 * as infinity (i.e. swap is ignored).
 	 */
-	const int ram_vs_swap_weight = 4;
 	long _nr_swap_pages = get_nr_swap_pages();
 	unsigned long available_mem = get_available_mem(lru_base) +
-		_nr_swap_pages / ram_vs_swap_weight;
+		(low_mem_ram_vs_swap_weight ?
+		 _nr_swap_pages / low_mem_ram_vs_swap_weight : 0);
 	bool is_low_mem = available_mem < low_mem_minfree;
 
 	if (unlikely(is_low_mem && !was_low_mem)) {

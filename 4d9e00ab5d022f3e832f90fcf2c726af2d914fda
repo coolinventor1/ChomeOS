@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bc566a9_403d422b",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-02T23:02:13Z",
+      "side": 1,
+      "message": "In the original patch, this looked like the below but with \"anon\" instead of file.  ...so for my backport, I\u0027ve done the same.  I don\u0027t actually know what all this code does, though.",
+      "range": {
+        "startLine": 2093,
+        "startChar": 3,
+        "endLine": 2093,
+        "endChar": 39
+      },
+      "revId": "4d9e00ab5d022f3e832f90fcf2c726af2d914fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd0603d_bda6c6d7",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-02T23:02:13Z",
+      "side": 1,
+      "message": "Matched against here.",
+      "range": {
+        "startLine": 2104,
+        "startChar": 6,
+        "endLine": 2104,
+        "endChar": 34
+      },
+      "revId": "4d9e00ab5d022f3e832f90fcf2c726af2d914fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

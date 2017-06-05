@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6fe0de09_390171df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1127987
+      },
+      "writtenOn": "2017-06-05T08:32:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b4f31a8_6c290f33",
+      "revId": "e60149516cdeae6c81049e540239eac4dd88cc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e73b345b_ca08241a",
         "filename": "sound/soc/intel/skylake/skl-pcm.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-05T07:55:49Z",
       "side": 1,
       "message": "We don\u0027t need to keep the old code using //.\nCould you please remove it, and also update the comments above ?",
+      "revId": "e60149516cdeae6c81049e540239eac4dd88cc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "780dd44c_c843743b",
+        "filename": "sound/soc/intel/skylake/skl-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1127987
+      },
+      "writtenOn": "2017-06-05T08:32:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e73b345b_ca08241a",
       "revId": "e60149516cdeae6c81049e540239eac4dd88cc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -436,6 +436,8 @@ static int rockchip_dp_probe(struct platform_device *pdev)
 	struct drm_panel *panel = NULL;
 	struct rockchip_dp_device *dp;
 
+	u32 value;
+
 	port = of_graph_get_port_by_id(dev->of_node, 1);
 	if (port) {
 		endpoint = of_get_child_by_name(port, "endpoint");
@@ -465,6 +467,12 @@ static int rockchip_dp_probe(struct platform_device *pdev)
 	dp->dev = dev;
 	dp->adp = ERR_PTR(-ENODEV);
 	dp->plat_data.panel = panel;
+
+	if (of_property_read_u32(panel_node, "elan,fastlink-on",
+				 &value))
+		dp->plat_data.fastlink_on = 1;
+	else
+		dp->plat_data.fastlink_on = value;
 
 	platform_set_drvdata(pdev, dp);
 

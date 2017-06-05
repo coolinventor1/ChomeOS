@@ -998,10 +998,14 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 			return ret;
 	}
 
-	/* Check whether panel supports fast training */
-	ret =  analogix_dp_fast_link_train_detection(dp);
-	if (ret)
-		dp->psr_enable = false;
+	if (dp->plat_data->fastlink_on) {
+		/* Check whether panel supports fast training */
+		ret =  analogix_dp_fast_link_train_detection(dp);
+		if (ret)
+			dp->psr_enable = false;
+	} else {
+		dp->fast_train_enable = false;
+	}
 
 	return ret;
 }

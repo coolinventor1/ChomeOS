@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc1af83a_803e7885",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-06-05T19:29:59Z",
+      "side": 1,
+      "message": "Hmm, your CL is for the 4.4 branch, but this Change-ID is for the 3.14 branch. You can probably omit this Fixes: line.",
+      "revId": "8e982a4b00a82d749976bd822d5166274837a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ac9ef81_10e3d496",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-06-05T19:29:59Z",
+      "side": 1,
+      "message": "You can omit this SOB line as well. The Android commit hash isn\u0027t useful to us, but the upstream dc647... hash is useful.",
+      "revId": "8e982a4b00a82d749976bd822d5166274837a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

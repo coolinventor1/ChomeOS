@@ -451,6 +451,30 @@ config TOUCHSCREEN_MTOUCH
 	  To compile this driver as a module, choose M here: the
 	  module will be called mtouch.
 
+config TOUCHSCREEN_HIDEEP_CRIMSON
+	bool "Crimson Touch IC"
+	depends on TOUCHSCREEN_HIDEEP
+	help
+		say Y to enable driver for Touchpanel using HiDeep Crimson Touch IC.
+
+config TOUCHSCREEN_HIDEEP_LIME
+	bool "Lime Touch IC"
+	depends on TOUCHSCREEN_HIDEEP
+	help
+		say Y to enable driver for Touchpanel using HiDeep Lime Touch IC.
+
+config HIDEEP_AULU_Z
+	bool "Support Aulu_Z Functoin"
+	depends on TOUCHSCREEN_HIDEEP_LIME || TOUCHSCREEN_HIDEEP_CRIMSON
+	help
+		say Y to support Aulu_Z function.
+
+config HIDEEP_STYLUS
+	bool "Support Stylus Function"
+	depends on TOUCHSCREEN_HIDEEP_LIME
+	help
+		say Y to support stylus function.
+
 config TOUCHSCREEN_INEXIO
 	tristate "iNexio serial touchscreens"
 	select SERIO
@@ -999,3 +1023,5 @@ config TOUCHSCREEN_ZFORCE
 	  module will be called zforce_ts.
 
 endif
+
+source "drivers/input/touchscreen/hideep/Kconfig"

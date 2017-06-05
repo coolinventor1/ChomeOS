@@ -1,0 +1,39 @@
+menuconfig TOUCHSCREEN_HIDEEP
+	tristate "HiDeep Touch IC"
+
+if TOUCHSCREEN_HIDEEP
+
+choice
+	prompt "Select IC"
+config TOUCHSCREEN_HIDEEP_CRIMSON
+	bool "Crimson Touch IC"
+	depends on TOUCHSCREEN_HIDEEP
+	help
+		say Y to enable driver for Touchpanel using HiDeep Crimson Touch IC.
+
+config TOUCHSCREEN_HIDEEP_LIME
+	bool "Lime Touch IC"
+	depends on TOUCHSCREEN_HIDEEP
+	help
+		say Y to enable driver for Touchpanel using HiDeep Lime Touch IC.
+endchoice
+
+if TOUCHSCREEN_HIDEEP_LIME || TOUCHSCREEN_HIDEEP_CRIMSON
+menu "Support HiDeep IC Options"
+config HIDEEP_AULU_Z
+	bool "Support Aulu_Z Functoin"
+	depends on TOUCHSCREEN_HIDEEP_LIME || TOUCHSCREEN_HIDEEP_CRIMSON
+	help
+		say Y to support Aulu_Z function.
+
+
+config HIDEEP_STYLUS
+	bool "Support Stylus Function"
+	depends on TOUCHSCREEN_HIDEEP_LIME
+	help
+		say Y to support stylus function.
+endmenu
+endif
+endif
+
+

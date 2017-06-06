@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb7b27e3_af1fe5c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-06T16:56:41Z",
+      "side": 1,
+      "message": "this isn\u0027t needed",
+      "revId": "37a1dbd39d2882f40957200886071e6d5a81765b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5db89fc_2faeb34e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-06T16:56:41Z",
+      "side": 1,
+      "message": "In the future, please make sure that all FROMLIST commits have a link to the mailing list post.",
+      "revId": "37a1dbd39d2882f40957200886071e6d5a81765b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

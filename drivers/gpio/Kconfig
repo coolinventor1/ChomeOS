@@ -149,6 +149,12 @@ config GPIO_CLPS711X
 	help
 	  Say yes here to support GPIO on CLPS711X SoCs.
 
+config GPIO_CROS_EC
+	tristate "Chrome OS EC GPIO support"
+	depends on MFD_CROS_EC
+	help
+	  Say yes here to enable GPIO support for Chrome OS EC.
+
 config GPIO_DAVINCI
 	bool "TI Davinci/Keystone GPIO support"
 	default y if ARCH_DAVINCI

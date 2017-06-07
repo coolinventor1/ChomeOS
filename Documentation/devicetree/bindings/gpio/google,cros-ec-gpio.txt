@@ -1,0 +1,25 @@
+* ChromeOS EC GPIO
+
+Google's ChromeOS EC GPIO driver is a simple GPIO driver. It controls GPIO of
+the Embedded Controller(EC) via a host-command interface.
+
+A ChromeOS EC GPIO node should be only found as a sub-node of the EC node (see
+Documentation/devicetree/bindings/mfd/cros-ec.txt).
+
+Required properties:
+- compatible: Must contain "google,cros-ec-gpio"
+- #gpio-cells: Should be 2. The first cell is the GPIO number and the second
+   cell specifies GPIO flags, as defined in <dt-bindings/gpio/gpio.h>. Only the
+   GPIO_ACTIVE_HIGH and GPIO_ACTIVE_LOW flags are supported.
+
+Example:
+	cros-ec@0 {
+		compatible = "google,cros-ec-spi";
+
+		...
+
+		cros_ec_gpio: cros-ec-gpio {
+			compatible = "google,cros-ec-gpio";
+			#gpio-cells = <2>;
+		};
+	};

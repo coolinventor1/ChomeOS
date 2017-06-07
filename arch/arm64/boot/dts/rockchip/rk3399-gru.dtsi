@@ -950,6 +950,12 @@ ap_i2c_audio: &i2c8 {
 			#extcon-cells = <0>;
 		};
 
+		cros_ec_gpio: cros-ec-gpio {
+			compatible = "google,cros-ec-gpio";
+
+			#gpio-cells = <0x2>;
+			status = "disabled";
+		};
 	};
 };
 

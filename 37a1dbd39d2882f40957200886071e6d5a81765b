@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df8bf2ae_11a5cc17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-06-07T03:35:07Z",
+      "side": 1,
+      "message": "oops. I was putting link https://patchwork.kernel.org/patch/9768125/ in patchset#2 but somehow the commit message editing hangs so I edited that again but paste the wrong url...",
+      "parentUuid": "cb7b27e3_af1fe5c0",
+      "revId": "37a1dbd39d2882f40957200886071e6d5a81765b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5db89fc_2faeb34e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

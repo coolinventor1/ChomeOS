@@ -444,10 +444,6 @@
 
 	/* pp3300 aliases; these are always on for AP so just use alias */
 
-	/* EC turns on w/ pp3300_trackpad_en_l */
-	pp3300_trackpad: pp3300-trackpad {
-	};
-
 	/* EC turns on w/ pp3300_usb_en_l */
 	pp3300_usb: pp3300 {
 	};
@@ -950,6 +946,17 @@ ap_i2c_audio: &i2c8 {
 			#extcon-cells = <0>;
 		};
 
+		ec_gpio_regulator: ec-gpio-regulator {
+			compatible = "google,regulator-cros-ec-gpio";
+
+			regulators {
+				pp3300_trackpad: pp3300-trackpad {
+					regulator-name = "pp3300_trackpad";
+
+					ec-gpio-name = "PP3300_TRACKPAD_EN_L";
+				};
+			};
+		};
 	};
 };
 

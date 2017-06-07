@@ -154,6 +154,12 @@ config REGULATOR_BCM590XX
 	  BCM590xx PMUs. This will enable support for the software
 	  controllable LDO/Switching regulators.
 
+config REGULATOR_CROS_EC_GPIO
+	tristate "Chromeos EC GPIO regulator"
+	depends on MFD_CROS_EC
+	help
+	  Provides simple access to Chromeos EC GPIO.
+
 config REGULATOR_CROS_EC_TPS65090
 	tristate "Chromeos EC regulator"
 	depends on MFD_CROS_EC

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "511f9255_1a9a1383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-06-08T05:43:59Z",
+      "side": 1,
+      "message": "mtk-vcodec: Show error without DEBUG definition\n\nFor codec drivers, we use their name as prefix.",
+      "revId": "d21300450e769bf2c9afba1f228c82da16a13c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "ce9be1792ca8a0f010a7ddba16af9fd0f55efe39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e44f380_e49de596",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-06-08T03:06:31Z",
+      "side": 1,
+      "message": "I thought kernel/git/next/linux-next.git is upstream too.",
+      "parentUuid": "095945ba_9d04ca04",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "ce9be1792ca8a0f010a7ddba16af9fd0f55efe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

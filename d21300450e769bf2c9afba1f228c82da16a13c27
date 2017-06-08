@@ -33,6 +33,24 @@
       "revId": "d21300450e769bf2c9afba1f228c82da16a13c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7a72db_56b3abbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-06-08T05:56:20Z",
+      "side": 1,
+      "message": "On the other hand, some people don\u0027t like \"This patch\", so the last sentence probably should be rewritten to:\n\nEnable error messages regardless of the DEBUG symbol, which is okay, because it affects only error paths.",
+      "parentUuid": "2ba228c8_ad1870d4",
+      "revId": "d21300450e769bf2c9afba1f228c82da16a13c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

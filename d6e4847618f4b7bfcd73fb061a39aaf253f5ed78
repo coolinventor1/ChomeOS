@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d282c05c_75ec1beb",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "No need to set this to 0. You already have done a memset to 0.",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f555aa1_e6a4ee63",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "Both of these could use a single function:\n\nstatic int cros_ec_set_mask(struct cros_ec_device *ec_dev, uint8_t type, uint32_t mask)\n{\n    struct ... buf;\n    struct cros_ec_command *msg \u003d \u0026buf.msg;\n    struct ec_response_host_event_mask *req \u003d \u0026buf.data;\n\n    memset(\u0026buf, 0, sizeof(buf));\n    req-\u003ecommand \u003d type;\n    req-\u003emask \u003d mask;\n    req-\u003eoutsize \u003d sizeof(*req);\n    return cros_ec_cmd_xfer(ec_dev, msg);\n}\n\nstatic int cros_ec_set_wake_mask(...)\n{\n    return cros_ec_set_mask(EC_CMD_HOST_EVENT_SET_WAKE_MASK, mask);\n}\n\nstatic int cros_ec_clear_event_mask(...)\n{\n    return cros_ec_set_mask(EC_CMD_HOST_EVENT_CLEAR, mask);\n}",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 1
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "043ff217_9af23b78",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "Not required. You already did a memset 0 on buf.",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 18
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3e63e6_6b76b142",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "blank not required",
+      "range": {
+        "startLine": 430,
+        "startChar": 9,
+        "endLine": 430,
+        "endChar": 10
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b16c881_1101ac78",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "If we fail to read/write wake mask, is it okay to still go to suspend? Or should we bail out giving an error?",
+      "range": {
+        "startLine": 437,
+        "startChar": 3,
+        "endLine": 437,
+        "endChar": 39
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c90a6a_9c6d253f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "not required",
+      "range": {
+        "startLine": 472,
+        "startChar": 9,
+        "endLine": 472,
+        "endChar": 10
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6bd877_abb900c6",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "At least print debug message if clearing of mask or event fails?",
+      "range": {
+        "startLine": 480,
+        "startChar": 3,
+        "endLine": 480,
+        "endChar": 39
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217fb8fd_4178480e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "EC_HOST_EVENT_MASK just expects one event as a parameter at a time. This should be :\nEC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED) | EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_OPEN) | EC_HOST_EVENT_MASK(EC_HOST_EVENT_MODE_CHANGE)\n\nIn fact you can define this as a macro:\n\n#define EC_HOST_EVENT_MASK  \\\n         (EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED) |  \\\n          EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_OPEN) |    \\\n          EC_HOST_EVENT_MASK(EC_HOST_EVENT_MODE_CHANGE))\n\nand that can be used above to clear wake mask:\nmask \u0026\u003d ~EC_HOST_EVENT_MASK;\n\nand here to clear event mask:\ncros_ec_clear_event(ec_dev, EC_HOST_EVENT_MASK);",
+      "range": {
+        "startLine": 484,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 21
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493ac172_d9f6414d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-06-08T02:41:39Z",
+      "side": 1,
+      "message": "Why is LID_CLOSED used for clearing mask but not while setting mask during suspend? It should be done either in both cases or in none. Currently, EC code does not do it in either case. I believe it would be good to follow the same.",
+      "range": {
+        "startLine": 484,
+        "startChar": 22,
+        "endLine": 484,
+        "endChar": 46
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

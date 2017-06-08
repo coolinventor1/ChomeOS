@@ -46,6 +46,30 @@
       "revId": "ce9be1792ca8a0f010a7ddba16af9fd0f55efe39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998a4236_4617fab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-08T17:40:50Z",
+      "side": 1,
+      "message": "Not exactly. It is *likely* to go into an upstream release, but there\u0027s no guarantee. \"UPSTREAM\" means either Linus\u0027s tree, or a non-rebasing maintainer branch. We never point directly at linux-next.git, since that\u0027s just a dumping ground that gets regenerated constantly, with no guarantees of stability.\n\nSee, for example, Dmitry\u0027s comment here:\n\nhttps://groups.google.com/a/chromium.org/d/msg/chromium-os-dev/_nY16h27k1s/8ofkoPN9DAAJ\n\nI\u0027ll look at updating this Wiki entry to be a little more verbose:\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-How-do-I-backport-an-upstream-patch-",
+      "parentUuid": "2e44f380_e49de596",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "ce9be1792ca8a0f010a7ddba16af9fd0f55efe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

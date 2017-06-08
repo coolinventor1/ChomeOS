@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "095945ba_9d04ca04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-08T01:44:45Z",
+      "side": 1,
+      "message": "That\u0027s only in Heiko\u0027s tree right now, not Linus\u0027. So you need to put a link to the git repo.",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "ce9be1792ca8a0f010a7ddba16af9fd0f55efe39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

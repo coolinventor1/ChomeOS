@@ -16,6 +16,23 @@
       "revId": "d21300450e769bf2c9afba1f228c82da16a13c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba228c8_ad1870d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-06-08T05:54:27Z",
+      "side": 1,
+      "message": "My typical pattern for commit message is:\n\n\u003cSay what\u0027s current behavior\u003e. \u003cSay why it\u0027s wrong\u003e. \u003cSay how the patch fixes it\u003e.\n\nFor your patch it would be something like:\n\nCurrently the driver does not print error messages if DEBUG is not defined. It makes it much more difficult to find failure reasons on systems running kernels built without additional debugging. This patch fixes it by enabling error messages regardless of the DEBUG symbol, which is okay, because it affects only error paths.",
+      "revId": "d21300450e769bf2c9afba1f228c82da16a13c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -512,6 +512,31 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 }
 STA_OPS(rx_stats);
 
+static ssize_t sta_rx_duration_read(struct file *file, char __user *userbuf,
+				    size_t count, loff_t *ppos)
+{
+	struct sta_info *sta = file->private_data;
+	struct station_info sinfo = {};
+	int ret = 0, len = 0;
+	const int size = 32;
+	char *buf;
+
+	buf = kzalloc(size, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	sinfo.filled = 0;
+	sta_set_sinfo(sta, &sinfo);
+
+	len = scnprintf(buf, size, "rx duration: %llu\n", sinfo.rx_duration);
+
+	ret = simple_read_from_buffer(userbuf, count, ppos, buf, len);
+
+	return ret;
+}
+
+STA_OPS(rx_duration);
+
 static ssize_t sta_vht_capa_read(struct file *file, char __user *userbuf,
 				 size_t count, loff_t *ppos)
 {
@@ -672,7 +697,6 @@ void ieee80211_rx_h_sta_stats(struct sta_info *sta, struct sk_buff *skb)
 		mcs_idx = status->rate_idx;
 		nss_idx = mcs_idx >> 3;
 
-
 		if (status->rate_idx > IEEE80211_VHT_MCS_NUM - 1 ||
 		    nss_idx > IEEE80211_NSS_NUM - 1)
 			goto out;
@@ -768,6 +792,7 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD(ht_capa);
 	DEBUGFS_ADD(vht_capa);
 	DEBUGFS_ADD(rx_stats);
+	DEBUGFS_ADD(rx_duration);
 
 	DEBUGFS_ADD_COUNTER(rx_duplicates, rx_stats.num_duplicates);
 	DEBUGFS_ADD_COUNTER(rx_fragments, rx_stats.fragments);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "032b2bb3_2a4bf99e",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-06-09T23:03:20Z",
+      "side": 1,
+      "message": "Since this is totally not UPSTREAM this really needs:\n\n  } else {\n     dev_notice(dev_priv-\u003edrm.dev,\n\t\t\t   \"Failed to load DMC firmware\"\n\t\t\t   \" [\" FIRMWARE_URL \"],\"\n\t\t\t   \" enabling runtime power management anyway.\\n\");\n }\n\nNote this function run only once; no risk of log spam.",
+      "revId": "2d8d939196ba0caee4e071c304a0a73337032e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

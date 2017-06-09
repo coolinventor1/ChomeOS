@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a9ccbb5_f3bc135a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-09T16:45:40Z",
+      "side": 1,
+      "message": "UPSTREAM/BACKPORT tag missing",
+      "revId": "167efbb9896f3e3fc6a9609b0f1057f4e96291ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -69,6 +69,30 @@
       "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0533ad1_f936c99f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-09T19:39:53Z",
+      "side": 1,
+      "message": "\u003e you are right, the spi core\u0027s auto_runtime_pm will keep pm active for every single message.\n\u003e but ec\u0027s xfer contains at least 2 messages(send and receive), if we power down spi during them, the ec log sometimes complain about unexpected CS irq(npcx ec\u0027s shi.c driver use CS falling irq) or unexpected in msg.\n\nYes, that\u0027s exactly what I said. But that\u0027s not really explained in the commit message, as I read it. At a minimum, I think the commit message should be improved.\n\n\u003e and i saw the npcx ec driver(shi.c) already tried to filter out unexpected CS irq(or glitch) by checking state machine, maybe they can filter out this case too? i haven\u0027t got time to take a deeper look, maybe we can ask shawnn and npcx guys first?\n\nShawn may not be available yet. But I think the usage here is a general requirement for the CrOS EC; we can\u0027t deassert CS in between. So I don\u0027t think we can (or at least, want to) fix this on the EC side.\n\nMy only question was: is CrOS EC weird enough that we should expect it to grab a runtime PM reference, or is this a bug in the SPI core? I suppose I could lean toward the former, but I\u0027d also appreciate you cleaning up the commit message and sending this upstream, with Mark Brown CC\u0027d, to see if this is expected behavior.",
+      "parentUuid": "7e049959_dea9ca65",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

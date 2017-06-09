@@ -45,6 +45,30 @@
       "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e049959_dea9ca65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-06-09T18:59:10Z",
+      "side": 1,
+      "message": "Hi brian,\nyou are right, the spi core\u0027s auto_runtime_pm will keep pm active for every single message.\nbut ec\u0027s xfer contains at least 2 messages(send and receive), if we power down spi during them, the ec log sometimes complain about unexpected CS irq(npcx ec\u0027s shi.c driver use CS falling irq) or unexpected in msg.\n\nand i saw the npcx ec driver(shi.c) already tried to filter out unexpected CS irq(or glitch) by checking state machine, maybe they can filter out this case too? i haven\u0027t got time to take a deeper look, maybe we can ask shawnn and npcx guys first?",
+      "parentUuid": "648fe298_4d6779c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

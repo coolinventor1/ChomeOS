@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912860d9_bfad5242",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-09T18:08:15Z",
+      "side": 1,
+      "message": "Maybe? There seems to be some uncertainty in your explanation.",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648fe298_4d6779c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-09T18:08:15Z",
+      "side": 1,
+      "message": "The SPI core already does this (see the -\u003eauto_runtime_pm flag). Can you explain what the problem with it is?\n\nMy guess from reading this, is that because the SPI core only holds PM runtime enabled around each message, it\u0027s allowing the device to runtime suspend in between messages. But the EC expects we hold CS asserted for the duration of the sequence. Then my guess is that by allowing the SPI logic to suspend, CS deasserts. Does that match what you\u0027ve observed?\n\nSo I guess I\u0027m wondering if this is the job of the \"auto runtime PM\" logic in the SPI core (to keep the controller active while it\u0027s asserting CS), or if it\u0027s up to the caller (i.e., EC driver) to understand the limitations of the SPI framework here.\n\nThis does seem like a stretch use case for SPI\u0027s \u0027auto_runtime_pm\u0027, so maybe your solution is fine. But I wonder what upstream folks would say.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

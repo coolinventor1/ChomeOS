@@ -93,6 +93,30 @@
       "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a6c7b2_47c93430",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-06-10T00:52:43Z",
+      "side": 1,
+      "message": "ok, it looks like almost every ec spi msg(except for the gap one), are flagging cs_change, which is to tell the spi core/driver keep cs active after the last msg, and toggle it before processing next msg.\n\nso yes, i think we should figure out how to keep it active in spi core or our driver(than workaround it in cros_ec_spi driver?)\n\nmaybe provide a spi common flag to say could this driver be able to keep cs after pm off, and let spi core to keep PM active if not?\n\nor we can try to figure out could our driver be able to keep cs active after pm off. maybe some magic register, or maybe try to support using cs_gpio?",
+      "parentUuid": "d0533ad1_f936c99f",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "d47cdbba1e0ee48f24f9dba329fc66d2b5962e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

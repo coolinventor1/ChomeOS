@@ -16,6 +16,24 @@
       "revId": "2d8d939196ba0caee4e071c304a0a73337032e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d886d2_319eec40",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2017-06-10T04:40:50Z",
+      "side": 1,
+      "message": "I\u0027m fine keeping the notice was just matching the original CL which also removed it.",
+      "parentUuid": "032b2bb3_2a4bf99e",
+      "revId": "2d8d939196ba0caee4e071c304a0a73337032e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

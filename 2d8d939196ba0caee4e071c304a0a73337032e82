@@ -34,6 +34,24 @@
       "revId": "2d8d939196ba0caee4e071c304a0a73337032e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b80d9e_fbce59a7",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-06-10T05:46:33Z",
+      "side": 1,
+      "message": "Note I recommend CHANGING the notice slightly so logs purposely don\u0027t match upstream logs.",
+      "parentUuid": "38d886d2_319eec40",
+      "revId": "2d8d939196ba0caee4e071c304a0a73337032e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

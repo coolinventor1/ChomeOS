@@ -483,13 +483,6 @@ typedef struct _RGXFWIF_SLCFLUSHINVALDATA_
 	RGXFWIF_DM  eDM;                    /*!< DM to flush entries for (only useful when bDMContext == TRUE) */
 } RGXFWIF_SLCFLUSHINVALDATA;
 
-typedef struct _RGXFWIF_STATEFLAG_CTRL_
-{
-	IMG_BOOL    bSetNotClear; /*!< Set or clear config flags */
-	IMG_UINT32  ui32Config;   /*!< Mask of config flags to change */
-	RGXFWIF_DEV_VIRTADDR sSyncObjDevVAddr;	/*!< sync primitive used to return the status */
-} RGXFWIF_STATEFLAG_CTRL;
-
 typedef struct _RGXFWIF_HCS_CTL_
 {
 	IMG_UINT32  ui32HCSDeadlineMS;  /* New number of milliseconds C/S is allowed to last */
@@ -738,7 +731,6 @@ typedef struct _RGXFWIF_KCCB_CMD_
 		RGXFWIF_PDVFS_OPP_DATA				sPDVFSOppData;
 		RGXFWIF_PDVFS_MAX_FREQ_DATA			sPDVFSMaxFreqData;
 		RGXFWIF_OSID_PRIORITY_DATA			sCmdOSidPriorityData;	/*!< Data for updating an OSid priority */
-		RGXFWIF_STATEFLAG_CTRL				sStateFlagCtrl;			/*!< Data for StateFlag control command */
 		RGXFWIF_HCS_CTL						sHCSCtrl;				/*!< Data for Hard Context Switching */
 		RGXFWIF_OSID_ISOLATION_GROUP_DATA   sCmdOSidIsolationData;  /*!< Data for updating the OSid isolation group */
 		RGXFWIF_OS_STATE_CHANGE_DATA        sCmdOSOnlineStateData;  /*!< Data for updating the Guest Online states */

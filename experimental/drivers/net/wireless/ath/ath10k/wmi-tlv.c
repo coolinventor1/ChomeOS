@@ -2482,6 +2482,41 @@ ath10k_wmi_tlv_op_gen_vdev_set_param(struct ath10k *ar, u32 vdev_id,
 }
 
 static struct sk_buff *
+ath10k_wmi_tlv_op_gen_vdev_set_bt_coex_args(struct ath10k *ar, u32 vdev_id,
+					    u32 coex_type,
+					    struct ath10k_bt_coex_args
+					    coex_args)
+{
+	struct wmi_tlv_vdev_set_bt_coex_interval_cmd *cmd;
+	struct wmi_tlv *tlv;
+	struct sk_buff *skb;
+
+	skb = ath10k_wmi_alloc_skb(ar, sizeof(*tlv) + sizeof(*cmd));
+	if (!skb)
+		return ERR_PTR(-ENOMEM);
+
+	tlv = (void *)skb->data;
+	tlv->tag = __cpu_to_le16(WMI_TLV_TAG_STRUCT_COEX_CONFIG_CMD);
+	tlv->len = __cpu_to_le16(sizeof(*cmd));
+	cmd = (void *)tlv->value;
+	cmd->vdev_id = __cpu_to_le32(vdev_id);
+	cmd->type = __cpu_to_le32(coex_type);
+	cmd->arg1 = __cpu_to_le32(coex_args.arg1);
+	cmd->arg2 = __cpu_to_le32(coex_args.arg2);
+	cmd->arg3 = __cpu_to_le32(coex_args.arg3);
+	cmd->arg4 = __cpu_to_le32(coex_args.arg4);
+	cmd->arg5 = __cpu_to_le32(coex_args.arg5);
+	cmd->arg6 = __cpu_to_le32(coex_args.arg6);
+
+	ath10k_dbg(ar, ATH10K_DBG_WMI,
+		   "%s: vdev_id=%d, type=%u, args=%u:%u:%u:%u:%u:%u\n",
+		   __func__, cmd->vdev_id, cmd->type,
+		   cmd->arg1, cmd->arg2, cmd->arg3,
+		   cmd->arg4, cmd->arg5, cmd->arg6);
+	return skb;
+}
+
+static struct sk_buff *
 ath10k_wmi_tlv_op_gen_vdev_install_key(struct ath10k *ar,
 				       const struct wmi_vdev_install_key_arg *arg)
 {
@@ -4220,6 +4255,7 @@ static struct wmi_cmd_map wmi_tlv_cmd_map = {
 	.vdev_down_cmdid = WMI_TLV_VDEV_DOWN_CMDID,
 	.vdev_set_param_cmdid = WMI_TLV_VDEV_SET_PARAM_CMDID,
 	.vdev_install_key_cmdid = WMI_TLV_VDEV_INSTALL_KEY_CMDID,
+	.vdev_set_coex_interval_cmdid = WMI_TLV_VDEV_COEX_CONFIG_CMDID,
 	.peer_create_cmdid = WMI_TLV_PEER_CREATE_CMDID,
 	.peer_delete_cmdid = WMI_TLV_PEER_DELETE_CMDID,
 	.peer_flush_tids_cmdid = WMI_TLV_PEER_FLUSH_TIDS_CMDID,
@@ -4585,6 +4621,8 @@ static const struct wmi_ops wmi_tlv_ops = {
 	.gen_vdev_set_param = ath10k_wmi_tlv_op_gen_vdev_set_param,
 	.gen_vdev_install_key = ath10k_wmi_tlv_op_gen_vdev_install_key,
 	.gen_vdev_wmm_conf = ath10k_wmi_tlv_op_gen_vdev_wmm_conf,
+	.gen_vdev_set_coex_interval =
+		ath10k_wmi_tlv_op_gen_vdev_set_bt_coex_args,
 	.gen_peer_create = ath10k_wmi_tlv_op_gen_peer_create,
 	.gen_peer_delete = ath10k_wmi_tlv_op_gen_peer_delete,
 	.gen_peer_flush = ath10k_wmi_tlv_op_gen_peer_flush,

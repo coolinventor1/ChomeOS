@@ -309,6 +309,7 @@ enum wmi_tlv_cmd_id {
 	WMI_TLV_NAN_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_NAN),
 	WMI_TLV_MODEM_POWER_STATE_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_COEX),
 	WMI_TLV_CHAN_AVOID_UPDATE_CMDID,
+	WMI_TLV_VDEV_COEX_CONFIG_CMDID,
 	WMI_TLV_OBSS_SCAN_ENABLE_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_OBSS_OFL),
 	WMI_TLV_OBSS_SCAN_DISABLE_CMDID,
 	WMI_TLV_LPI_MGMT_SNOOPING_CONFIG_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_LPI),
@@ -2135,6 +2136,17 @@ struct wmi_tlv_vdev_set_aggr_per_ac_cmd {
 	__le32 tx_aggr_size;
 	__le32 rx_aggr_size;
 	__le32 enable_bitmap;
+} __packed;
+
+struct wmi_tlv_vdev_set_bt_coex_interval_cmd {
+	__le32 vdev_id;
+	__le32 type;
+	__le32 arg1;
+	__le32 arg2;
+	__le32 arg3;
+	__le32 arg4;
+	__le32 arg5;
+	__le32 arg6;
 } __packed;
 
 struct wmi_tlv_phyerr_ev {

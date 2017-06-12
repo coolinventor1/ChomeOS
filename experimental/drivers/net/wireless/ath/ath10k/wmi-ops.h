@@ -212,6 +212,11 @@ struct wmi_ops {
 				enum wmi_vdev_subtype subtype);
 	struct sk_buff *(*gen_set_coex_param)(struct ath10k *ar,
 					      u32 wlan_traffic_priority);
+	struct sk_buff
+	*(*gen_vdev_set_coex_interval)(struct ath10k *ar, u32 vdev_id,
+				       u32 coex_type,
+				       struct ath10k_bt_coex_args
+				       bt_coex_interval);
 	struct sk_buff *(*gen_pdev_bss_chan_info_req)
 					(struct ath10k *ar,
 					 enum wmi_bss_survey_req_type type);
@@ -1541,6 +1546,25 @@ ath10k_wmi_set_coex_param(struct ath10k *ar, u32 wlan_traffic_priority)
 
 	return ath10k_wmi_cmd_send(ar, skb,
 				   ar->wmi.cmd->set_coex_param_cmdid);
+}
+
+static inline int
+ath10k_wmi_set_btcoex_interval(struct ath10k *ar, u32 vdev_id, u32 coex_type,
+			       struct ath10k_bt_coex_args coex_interval)
+{
+	struct sk_buff *skb;
+
+	if (!ar->wmi.ops->gen_vdev_set_coex_interval)
+		return -EOPNOTSUPP;
+
+	skb = ar->wmi.ops->gen_vdev_set_coex_interval(ar, vdev_id, coex_type,
+						      coex_interval);
+
+	if (IS_ERR(skb))
+		return PTR_ERR(skb);
+
+	return ath10k_wmi_cmd_send(ar, skb,
+				   ar->wmi.cmd->vdev_set_coex_interval_cmdid);
 }
 
 static inline int

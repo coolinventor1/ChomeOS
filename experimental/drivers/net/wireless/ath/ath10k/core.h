@@ -615,6 +615,16 @@ struct ath10k_fw_crash_data {
 };
 
 #define ATH10K_FTMR_MAX_NUM_VDEVS 20
+
+struct ath10k_bt_coex_args {
+	u32 arg1;
+	u32 arg2;
+	u32 arg3;
+	u32 arg4;
+	u32 arg5;
+	u32 arg6;
+};
+
 struct ath10k_debug {
 	struct dentry *debugfs_phy;
 
@@ -643,6 +653,8 @@ struct ath10k_debug {
 	void *cal_data;
 	u32 enable_extd_tx_stats;
 	int ftmr_enabled[ATH10K_FTMR_MAX_NUM_VDEVS];
+
+	struct ath10k_bt_coex_args bt_coex_sink_wlan_tdm_args;
 };
 
 enum ath10k_state {

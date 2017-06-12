@@ -1025,6 +1025,7 @@ struct wmi_cmd_map {
 	u32 vdev_aggr_size_per_ac_cmdid;
 	u32 per_peer_per_tid_config_cmdid;
 	u32 set_coex_param_cmdid;
+	u32 vdev_set_coex_interval_cmdid;
 };
 
 /*
@@ -7322,6 +7323,76 @@ enum wmi_host_platform_type {
 enum wmi_bss_survey_req_type {
 	WMI_BSS_SURVEY_REQ_TYPE_READ = 1,
 	WMI_BSS_SURVEY_REQ_TYPE_READ_CLEAR,
+};
+
+enum wmi_coex_config_type {
+	/* config interval (arg1 BT, arg2 WLAN) for P2P + PAGE */
+	WMI_COEX_CONFIG_PAGE_P2P_TDM        = 1,
+	/* config interval (arg1 BT, arg2 WLAN) for STA + PAGE */
+	WMI_COEX_CONFIG_PAGE_STA_TDM        = 2,
+	/* config interval (arg1 BT, arg2 WLAN) for SAP + PAGE */
+	WMI_COEX_CONFIG_PAGE_SAP_TDM        = 3,
+	/* config during WLAN connection */
+	WMI_COEX_CONFIG_DURING_WLAN_CONN    = 4,
+	/* config to enable/disable BTC */
+	WMI_COEX_CONFIG_BTC_ENABLE          = 5,
+	/* config of COEX debug setting */
+	WMI_COEX_CONFIG_COEX_DBG            = 6,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN)
+	 * for P2P + STA + PAGE
+	 */
+	WMI_COEX_CONFIG_PAGE_P2P_STA_TDM    = 7,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN) for P2P + INQUIRY */
+	WMI_COEX_CONFIG_INQUIRY_P2P_TDM     = 8,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN) for STA + INQUIRY */
+	WMI_COEX_CONFIG_INQUIRY_STA_TDM     = 9,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN) for SAP + INQUIRY */
+	WMI_COEX_CONFIG_INQUIRY_SAP_TDM     = 10,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN)
+	 * for P2P + STA + INQUIRY
+	 */
+	WMI_COEX_CONFIG_INQUIRY_P2P_STA_TDM = 11,
+	/* config wlan total tx power when bt coex
+	 * (arg1 is wlan_tx_power_limit, in 0.5dbm units)
+	 */
+	WMI_COEX_CONFIG_TX_POWER            = 12,
+	/* config  whether enable PTA and GPIO number
+	 * (arg1 is pta_enable, arg2 is GPIO number used as
+	 * /BT_ACTIVE/BT_PRIORITY/WLAN_DENY,8 bit for each)
+	 */
+	WMI_COEX_CONFIG_PTA_CONFIG          = 13,
+	/* config interval (arg1 duty cycle in ms, arg2 WLAN duration in ms)
+	 * for AP
+	 */
+	WMI_COEX_CONFIG_AP_TDM              = 14,
+	/* config to set WLAN priority during Off Channel Scan */
+	WMI_COEX_CONFIG_WLAN_SCAN_PRIORITY  = 15,
+	/* config to set WLAN priority for
+	 * BE/BK/VO/VI/Beacon/Management frame
+	 */
+	WMI_COEX_CONFIG_WLAN_PKT_PRIORITY   = 16,
+	/* config PTA interface,
+	 * arg1 PTA num,
+	 * arg2 mode (2-wire/3-wire/PTA),
+	 * arg3 first slot time in microsec,
+	 * arg4 BT priority time in microsec,
+	 * arg5 PTA algorithm (WMI_COEX_ALGO_TYPE),
+	 * arg6 PTA priority
+	 */
+	WMI_COEX_CONFIG_PTA_INTERFACE       = 17,
+	/* config interval (ms units)
+	 * (arg1 WLAN pause duration, arg2 WLAN unpause duration)
+	 * for WLAN UL + BT Rx
+	 */
+	WMI_COEX_CONFIG_BTC_DUTYCYCLE       = 18,
+	/* config to set WLAN RSSI (dBm units) at which device switches
+	 * from Hybrid to TDD coex mode
+	 */
+	WMI_COEX_CONFIG_HANDOVER_RSSI       = 19,
+	/* config interval (ms units) (arg1 BT, arg2 WLAN) for A2DP
+	 * SINK + WLAN
+	 */
+	WMI_COEX_CONFIG_SINK_WLAN_TDM       = 21,
 };
 
 struct wmi_pdev_chan_info_req_cmd {

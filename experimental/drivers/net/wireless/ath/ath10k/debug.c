@@ -2738,7 +2738,6 @@ static ssize_t ath10k_read_ftm_resp(struct file *file, char __user *user_buf,
 	ssize_t ret_cnt;
 	int len = 0, buf_len = 4096;
 	char *buf;
-
 	buf = kzalloc(buf_len, GFP_KERNEL);
 	if (!buf)
 		return -ENOMEM;
@@ -2766,6 +2765,216 @@ static const struct file_operations fops_ftm_resp = {
 	.open = simple_open,
 	.owner = THIS_MODULE,
 	.llseek = default_llseek,
+};
+
+#define ATH10K_COEX_SINK_WLAN_TDM_BT_MIN 30
+#define ATH10K_COEX_SINK_WLAN_TDM_BT_MAX 120
+#define ATH10K_COEX_SINK_WLAN_TDM_WLAN_MIN 20
+#define ATH10K_COEX_SINK_WLAN_TDM_WLAN_MAX 40
+static bool
+ath10k_is_valid_btcoex_args(u32 btcoex_type,
+			    struct ath10k_bt_coex_args coex_interval)
+{
+	switch (btcoex_type) {
+	case WMI_COEX_CONFIG_SINK_WLAN_TDM:
+		if (coex_interval.arg1 >= ATH10K_COEX_SINK_WLAN_TDM_BT_MIN &&
+		    coex_interval.arg1 <= ATH10K_COEX_SINK_WLAN_TDM_BT_MAX &&
+		    coex_interval.arg2 >= ATH10K_COEX_SINK_WLAN_TDM_WLAN_MIN &&
+		    coex_interval.arg2 <= ATH10K_COEX_SINK_WLAN_TDM_WLAN_MAX &&
+		    coex_interval.arg3 == 0 && coex_interval.arg4 == 0 &&
+		    coex_interval.arg5 == 0 && coex_interval.arg6 == 0)
+			return true;
+		break;
+	}
+	return false;
+}
+
+static ssize_t
+ath10k_write_btcoex_args_by_type(struct file *file,
+				 const char __user *user_buf,
+				 size_t count, loff_t *ppos, u32 btcoex_type)
+{
+	struct ath10k *ar = file->private_data;
+	struct ath10k_bt_coex_args coex_interval;
+	int ret;
+	u8 *buf = NULL;
+	u8 *arg, *arg_next;
+	u32 args[6] = {0};
+	int i = 0;
+
+	if (*ppos < 0)
+		return -EINVAL;
+
+	if (!count)
+		return 0;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON &&
+	    ar->state != ATH10K_STATE_RESTARTED) {
+		ret = -ENETDOWN;
+		goto exit;
+	}
+
+	buf = vzalloc(count + 1);
+	if (!buf) {
+		ret = -ENOMEM;
+		goto exit;
+	}
+
+	ret = copy_from_user(buf, user_buf, count);
+	if (ret) {
+		ret = -EFAULT;
+		goto exit;
+	}
+
+	arg = buf;
+	/*  skip redundant spaces */
+	while (arg && *arg == ' ')
+		arg++;
+
+	arg_next = strchr(arg, ' ');
+	while (arg && arg_next && i < 6) {
+		*arg_next = '\0';
+		arg_next++;
+
+		/*  skip redundant spaces */
+		while (arg_next && *arg_next == ' ')
+			arg_next++;
+
+		if (kstrtou32(arg, 0, &args[i++])) {
+			ret = -EINVAL;
+			goto exit;
+		}
+
+		arg = arg_next;
+		arg_next = strchr(arg, ' ');
+	}
+
+	if (i < 6 && *arg != '\0' && *arg != '\n' &&
+	    kstrtou32(arg, 0, &args[i])) {
+		ret = -EINVAL;
+		goto exit;
+	}
+
+	coex_interval.arg1 = args[0];
+	coex_interval.arg2 = args[1];
+	coex_interval.arg3 = args[2];
+	coex_interval.arg4 = args[3];
+	coex_interval.arg5 = args[4];
+	coex_interval.arg6 = args[5];
+
+	if (!ath10k_is_valid_btcoex_args(btcoex_type, coex_interval)) {
+		ret = -EINVAL;
+		goto exit;
+	}
+
+	/* vdev_id is not in use, set it to 0 */
+	ret = ath10k_wmi_set_btcoex_interval(ar, 0,
+					     btcoex_type, coex_interval);
+
+	if (ret) {
+		ath10k_warn(ar, "failed to set bt coex interval %d\n", ret);
+		goto exit;
+	}
+
+	memcpy(&ar->debug.bt_coex_sink_wlan_tdm_args, &coex_interval,
+	       sizeof(ar->debug.bt_coex_sink_wlan_tdm_args));
+
+	ret = count;
+
+exit:
+	if (buf)
+		vfree(buf);
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+#define ATH10K_BT_COEX_MAX_BUF_SIZE 512
+static ssize_t
+ath10k_read_btcoex_args_by_type(struct file *file, char __user *ubuf,
+				size_t count, loff_t *ppos, u32 btcoex_type)
+{
+	char buf[ATH10K_BT_COEX_MAX_BUF_SIZE] = {0};
+	struct ath10k_bt_coex_args *bt_coex_args;
+	struct ath10k *ar = file->private_data;
+
+	mutex_lock(&ar->conf_mutex);
+	switch (btcoex_type) {
+	case WMI_COEX_CONFIG_SINK_WLAN_TDM:
+		bt_coex_args = &ar->debug.bt_coex_sink_wlan_tdm_args;
+		break;
+	default:
+		bt_coex_args = NULL;
+	}
+
+	if (!bt_coex_args) {
+		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+			  "%sInvalid type for BT COEX.\n", buf);
+		goto out;
+	}
+
+	if (!bt_coex_args->arg1) {
+		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+			  "%sIt has NOT been set by user.\n", buf);
+	} else {
+		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+			  "%sThe current configuration is:\n%u",
+			  buf, bt_coex_args->arg1);
+
+		if (bt_coex_args->arg2) {
+			scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+				  "%s %u", buf, bt_coex_args->arg2);
+		}
+
+		if (bt_coex_args->arg3) {
+			scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+				  "%s %u", buf, bt_coex_args->arg3);
+		}
+
+		if (bt_coex_args->arg4) {
+			scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+				  "%s %u", buf, bt_coex_args->arg4);
+		}
+
+		if (bt_coex_args->arg5) {
+			scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+				  "%s %u", buf, bt_coex_args->arg5);
+		}
+
+		if (bt_coex_args->arg6) {
+			scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
+				  "%s %u", buf, bt_coex_args->arg6);
+		}
+
+		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,  "%s\n", buf);
+	}
+
+out:
+	mutex_unlock(&ar->conf_mutex);
+	return simple_read_from_buffer(ubuf, count, ppos, buf, strlen(buf));
+}
+
+static ssize_t ath10k_write_btcoex_sink_wlan_tdm(struct file *file,
+						 const char __user *user_buf,
+						 size_t count, loff_t *ppos)
+{
+	return ath10k_write_btcoex_args_by_type(file, user_buf, count, ppos,
+						WMI_COEX_CONFIG_SINK_WLAN_TDM);
+}
+
+static ssize_t ath10k_read_btcoex_sink_wlan_tdm(struct file *file,
+						char __user *ubuf,
+						size_t count, loff_t *ppos)
+{
+	return ath10k_read_btcoex_args_by_type(file, ubuf, count, ppos,
+					       WMI_COEX_CONFIG_SINK_WLAN_TDM);
+}
+
+static const struct file_operations fops_btcoex_sink_wlan_tdm = {
+	.read = ath10k_read_btcoex_sink_wlan_tdm,
+	.write = ath10k_write_btcoex_sink_wlan_tdm,
+	.open = simple_open
 };
 
 int ath10k_debug_register(struct ath10k *ar)
@@ -2895,6 +3104,11 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	debugfs_create_file("ftm_resp", 0600,
 			    ar->debug.debugfs_phy, ar, &fops_ftm_resp);
+
+	debugfs_create_file("btcoex_sink_wlan_tdm", 0600,
+			    ar->debug.debugfs_phy, ar,
+			    &fops_btcoex_sink_wlan_tdm);
+
 	return 0;
 }
 

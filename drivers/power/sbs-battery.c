@@ -167,6 +167,7 @@ struct sbs_info {
 	int				poll_time;
 	struct delayed_work		work;
 	int				ignore_changes;
+	struct mutex			mode_lock;
 };
 
 static char model_name[I2C_SMBUS_BLOCK_MAX + 1];
@@ -489,7 +490,7 @@ static enum sbs_battery_mode sbs_set_battery_mode(struct i2c_client *client,
 
 static int sbs_get_battery_capacity(struct i2c_client *client,
 	int reg_offset, enum power_supply_property psp,
-	union power_supply_propval *val)
+	struct mutex *mode_lock, union power_supply_propval *val)
 {
 	s32 ret;
 	enum sbs_battery_mode mode = BATTERY_MODE_WATTS;
@@ -497,13 +498,19 @@ static int sbs_get_battery_capacity(struct i2c_client *client,
 	if (power_supply_is_amp_property(psp))
 		mode = BATTERY_MODE_AMPS;
 
+	/* Set battery mode, and ensure we stay in the desired mode for the
+	 * duration of the attribute read.
+	 */
+	mutex_lock(mode_lock);
 	mode = sbs_set_battery_mode(client, mode);
-	if (mode < 0)
-		return mode;
+	if (mode < 0) {
+		ret = mode;
+		goto get_battery_capacity_done;
+	}
 
 	ret = sbs_read_word_data(client, sbs_data[reg_offset].addr);
 	if (ret < 0)
-		return ret;
+		goto get_battery_capacity_done;
 
 	if (psp == POWER_SUPPLY_PROP_CAPACITY) {
 		/* sbs spec says that this can be >100 %
@@ -513,6 +520,9 @@ static int sbs_get_battery_capacity(struct i2c_client *client,
 		val->intval = ret;
 
 	ret = sbs_set_battery_mode(client, mode);
+
+get_battery_capacity_done:
+	mutex_unlock(mode_lock);
 	if (ret < 0)
 		return ret;
 
@@ -556,6 +566,7 @@ static int sbs_get_property(struct power_supply *psy,
 	int ret = 0;
 	struct sbs_info *chip = power_supply_get_drvdata(psy);
 	struct i2c_client *client = chip->client;
+	struct mutex *mode_lock = &chip->mode_lock;
 
 	switch (psp) {
 	case POWER_SUPPLY_PROP_PRESENT:
@@ -580,7 +591,8 @@ static int sbs_get_property(struct power_supply *psy,
 		if (ret < 0)
 			break;
 
-		ret = sbs_get_battery_capacity(client, ret, psp, val);
+		ret = sbs_get_battery_capacity(client, ret, psp, mode_lock,
+					       val);
 		break;
 
 	case POWER_SUPPLY_PROP_SERIAL_NUMBER:
@@ -831,6 +843,7 @@ static int sbs_probe(struct i2c_client *client,
 	 */
 	chip->ignore_changes = 1;
 	chip->last_state = POWER_SUPPLY_STATUS_UNKNOWN;
+	mutex_init(&chip->mode_lock);
 
 	pdata = sbs_of_populate_pdata(client);
 

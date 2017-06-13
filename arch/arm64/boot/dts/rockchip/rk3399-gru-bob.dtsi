@@ -118,7 +118,7 @@
 };
 
 &spi0 {
-	status = "okay";
+//	status = "okay";
 
 	cr50@0 {
 		compatible = "google,cr50";

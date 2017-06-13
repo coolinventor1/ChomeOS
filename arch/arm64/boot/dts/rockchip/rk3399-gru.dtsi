@@ -878,7 +878,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &spi1 {
-	status = "okay";
+	//status = "okay";
 
 	pinctrl-names = "default", "sleep";
 	pinctrl-1 = <&spi1_sleep>;
@@ -893,7 +893,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &spi2 {
-	status = "okay";
+	//status = "okay";
 
 	hotword_codec: spi2@0 {
 		compatible = "realtek,rt5514";
@@ -1085,7 +1085,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 #include "common/cros-ec-keyboard.dtsi"
-#include "common/cros-ec-sbs.dtsi"
+//#include "common/cros-ec-sbs.dtsi"
 
 /* PINCTRL: always below everything else */
 

@@ -87,6 +87,30 @@
       "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62464297_25d8623d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-14T19:31:10Z",
+      "side": 1,
+      "message": "Fixing (1) while keeping the sysctl behavior same is tricky.  The sysctl value may change (by user) between claim_swapfile()[https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/mm/swapfile.c#2465] and mutex_unlock()[https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/mm/swapfile.c#2609].\n\nIts unlikely anyone will abuse it, but there will be a window where users will now be able to cause the kernel to mess up the locking state for this mutex.\n(unless somehow we prevent the sysctl from changing throughout the swapon() call).",
+      "parentUuid": "e6c89aff_2ad5b6d4",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

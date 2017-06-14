@@ -63,6 +63,30 @@
       "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c89aff_2ad5b6d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-14T19:12:07Z",
+      "side": 1,
+      "message": "Ultimately you are changing the ABI with your current patch.\nYou are mixing a bug fix (1) with a change in behavior (2), which I think is not such a good idea. I think it would be better to only implement (1) now, and (2) separately. (2) should then remove the sysctl completely. This way you can apply (1) to stable branches without behavioral change, and keep (2) (if you want it) for R61.",
+      "parentUuid": "2154c3c2_9a15e12a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

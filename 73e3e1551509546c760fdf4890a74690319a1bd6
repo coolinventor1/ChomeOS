@@ -39,6 +39,30 @@
       "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2154c3c2_9a15e12a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-14T19:00:40Z",
+      "side": 1,
+      "message": "Yeah, some of our users set it. Don\u0027t know if anyone other than \u0027lakitu\u0027 uses it. So I wanted to give them some time.\nBut I guess I can remove it this CL itself since 61 is still dev. I can notify lakitu users using it to remove this.\nWill update the CL shortly.",
+      "parentUuid": "efaf732f_3c583147",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

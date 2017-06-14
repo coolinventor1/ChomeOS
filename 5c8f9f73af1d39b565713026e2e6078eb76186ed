@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4535823f_a6b9d3bb",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2017-06-14T05:33:16Z",
+      "side": 1,
+      "message": "Formatting changes - Club all the variables related to MCS 0-9:\nMoving \u0027STBC count\u0027 below \u0027SGI Count\u0027 would be better as both of these are for MCS 0 to 9.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 637,
+        "endChar": 1
+      },
+      "revId": "5c8f9f73af1d39b565713026e2e6078eb76186ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3350bd3e_d1d85ef0",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2017-06-14T05:33:16Z",
+      "side": 1,
+      "message": "Formatting changes - Club all the variables related to MCS 0-9:\nMoving \u0027STBC count\u0027 below \u0027SGI Count\u0027 would be better as both of these are for MCS 0 to 9.",
+      "range": {
+        "startLine": 736,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 1
+      },
+      "revId": "5c8f9f73af1d39b565713026e2e6078eb76186ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4e7ac4_95446bfd",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2017-06-14T05:33:16Z",
+      "side": 1,
+      "message": "Formatting changes - Club all the variables related to MCS 0-9:\nMoving \u0027MU MCS counts\u0027 below \u0027SGI Count\u0027 would be better as both of these are for MCS 0 to 9.",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 1
+      },
+      "revId": "5c8f9f73af1d39b565713026e2e6078eb76186ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e54433_f6b6ba58",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2017-06-14T05:33:16Z",
+      "side": 1,
+      "message": "Formatting changes - Club all the variables related to MCS 0-9:\nMoving \u0027STBC count\u0027 below \u0027SGI Count\u0027 would be better as both of these are for MCS 0 to 9.",
+      "range": {
+        "startLine": 1744,
+        "startChar": 0,
+        "endLine": 1744,
+        "endChar": 1
+      },
+      "revId": "5c8f9f73af1d39b565713026e2e6078eb76186ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378ce6cf_189cfc6d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2017-06-14T05:33:16Z",
+      "side": 1,
+      "message": "Formatting changes - Club all the variables related to MCS 0-9:\nMoving \u0027STBC count\u0027 below \u0027SGI Count\u0027 would be better as both of these are for MCS 0 to 9.",
+      "range": {
+        "startLine": 1834,
+        "startChar": 0,
+        "endLine": 1834,
+        "endChar": 1
+      },
+      "revId": "5c8f9f73af1d39b565713026e2e6078eb76186ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

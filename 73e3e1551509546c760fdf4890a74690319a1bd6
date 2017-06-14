@@ -16,6 +16,29 @@
       "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efaf732f_3c583147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1127965
+      },
+      "writtenOn": "2017-06-14T18:47:59Z",
+      "side": 1,
+      "message": "Why can\u0027t this be done in the same CL? Is the sysctl kept in order to not break existing code?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

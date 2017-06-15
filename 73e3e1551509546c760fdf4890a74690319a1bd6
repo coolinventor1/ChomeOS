@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "58b1dacc_68795cbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T03:06:49Z",
+      "side": 1,
+      "message": "s/missmatch/mismatch/",
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0573e747_44c37842",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T03:06:49Z",
+      "side": 1,
+      "message": "s/upstrem/upstream/",
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3588bb28_0207b420",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -102,6 +136,30 @@
       "side": 1,
       "message": "Fixing (1) while keeping the sysctl behavior same is tricky.  The sysctl value may change (by user) between claim_swapfile()[https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/mm/swapfile.c#2465] and mutex_unlock()[https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/mm/swapfile.c#2609].\n\nIts unlikely anyone will abuse it, but there will be a window where users will now be able to cause the kernel to mess up the locking state for this mutex.\n(unless somehow we prevent the sysctl from changing throughout the swapon() call).",
       "parentUuid": "e6c89aff_2ad5b6d4",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9df308_7f54c649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T03:06:49Z",
+      "side": 1,
+      "message": "Seems to me that would warrant an explanation in the patch description. You explain above that you make the change to match upstream behavior, when in reality it is to avoid a race condition.",
+      "parentUuid": "62464297_25d8623d",
       "range": {
         "startLine": 45,
         "startChar": 0,

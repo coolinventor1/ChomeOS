@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "943501f8_4dc9e011",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T16:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b1dacc_68795cbf",
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0573e747_44c37842",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-15T03:06:49Z",
       "side": 1,
       "message": "s/upstrem/upstream/",
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bd3d782_b3939b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T16:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0573e747_44c37842",
       "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -160,6 +196,30 @@
       "side": 1,
       "message": "Seems to me that would warrant an explanation in the patch description. You explain above that you make the change to match upstream behavior, when in reality it is to avoid a race condition.",
       "parentUuid": "62464297_25d8623d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "73e3e1551509546c760fdf4890a74690319a1bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0360f9_bdaa2038",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T16:48:41Z",
+      "side": 1,
+      "message": "In the new patchset, there is no race condition. we read the sysctl value at the beginning of the function and use that throughout the swapon() call. I will update the commit description with this info.",
+      "parentUuid": "0d9df308_7f54c649",
       "range": {
         "startLine": 45,
         "startChar": 0,

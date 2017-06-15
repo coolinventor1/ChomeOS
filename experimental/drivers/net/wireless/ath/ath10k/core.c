@@ -2766,7 +2766,7 @@ static void ath10k_core_register_work(struct work_struct *work)
 	int status;
 
 	/* peer stats are enabled by default */
-	set_bit(ATH10K_FLAG_PEER_STATS, &ar->dev_flags);
+	set_bit(ATH10K_FLAG_PEER_STATS_DISABLED, &ar->dev_flags);
 
 	status = ath10k_core_probe_fw(ar);
 	if (status) {

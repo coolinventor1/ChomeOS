@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77b28191_c545bbad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-15T19:32:11Z",
+      "side": 1,
+      "message": "also signed-off-by hychao",
+      "revId": "93e4682a199ee2cda9f469e607d85daf8f2abfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31612090_315fb56c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-15T19:32:11Z",
+      "side": 1,
+      "message": "use cherry-pick -x to get the upstream commit sha added to the message.",
+      "revId": "93e4682a199ee2cda9f469e607d85daf8f2abfd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

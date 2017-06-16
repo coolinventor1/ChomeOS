@@ -1417,7 +1417,8 @@ static void ath10k_fwlog_print(struct ath10k *ar, u32 mod_id, u16 vap_id,
 
 	int i;
 	u32 module_id_max;
-	char *(*dbg_msg_arr)[][MAX_DBG_MSGS];
+	char *(*dbg_msg_arr)[][MAX_DBG_MSGS], buf[500];
+	int len = 0;
 
 	if ((ar->running_fw->fw_file.wmi_op_version ==
 	     ATH10K_FW_WMI_OP_VERSION_10_4)) {
@@ -1428,25 +1429,23 @@ static void ath10k_fwlog_print(struct ath10k *ar, u32 mod_id, u16 vap_id,
 		dbg_msg_arr = &DBG_MSG_ARR;
 	}
 
-	if (vap_id < FW_DBGLOG_VAPID_NUM_MAX)
-		printk(KERN_CONT FW_DBGLOG_PRINT_PREFIX "[%u] vap-%u %s ( ",
-		       timestamp,
-		       vap_id, fw_dbglog_get_msg(mod_id, dbg_id,
-						 module_id_max,
-						 dbg_msg_arr));
-	else
-		printk(KERN_CONT FW_DBGLOG_PRINT_PREFIX "[%u] %s ( ",
-		       timestamp,
-		       fw_dbglog_get_msg(mod_id, dbg_id,
-					 module_id_max, dbg_msg_arr));
-
-	 for (i = 0; i < numargs; i++) {
-		printk(KERN_CONT "%#x", args[i]);
+	for (i = 0; i < numargs; i++) {
+		len += scnprintf(buf + len, sizeof(buf) - len, "%#x", args[i]);
 		if ((i + 1) < numargs)
-			printk(KERN_CONT ", ");
+			len += scnprintf(buf + len, sizeof(buf) - len, ", ");
 	}
 
-	printk(KERN_CONT " )\n");
+	if (vap_id < FW_DBGLOG_VAPID_NUM_MAX)
+		printk(FW_DBGLOG_PRINT_PREFIX "[%s][%u] vap-%u %s ( %s )",
+		       wiphy_name(ar->hw->wiphy), timestamp,
+		       vap_id, fw_dbglog_get_msg(mod_id, dbg_id,
+						 module_id_max,
+						 dbg_msg_arr), buf);
+	else
+		printk(FW_DBGLOG_PRINT_PREFIX "[%s][%u] %s ( %s )",
+		       wiphy_name(ar->hw->wiphy), timestamp,
+		       fw_dbglog_get_msg(mod_id, dbg_id,
+					 module_id_max, dbg_msg_arr), buf);
 }
 
 static void ath10k_fwlog_parse_msg(struct ath10k *ar, u8 *data, int len) {
@@ -1488,8 +1487,6 @@ static void ath10k_fwlog_parse_msg(struct ath10k *ar, u8 *data, int len) {
 
 		if (moduleid >= ar->fwlog_max_moduleid)
 			return;
-
-		printk("[%s] ", wiphy_name(ar->hw->wiphy));
 
 		ath10k_fwlog_print(ar, moduleid, vapid, debugid,
 			           timestamp, numargs,

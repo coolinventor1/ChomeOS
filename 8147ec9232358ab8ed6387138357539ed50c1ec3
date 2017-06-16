@@ -22,6 +22,30 @@
       "revId": "8147ec9232358ab8ed6387138357539ed50c1ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b22d58_e2b90734",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-06-16T09:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27683034_3bd486be",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "8147ec9232358ab8ed6387138357539ed50c1ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

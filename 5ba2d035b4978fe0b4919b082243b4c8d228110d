@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e13670a_a6aa5212",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-06-16T01:57:44Z",
+      "side": 1,
+      "message": "If this patch is still in linux-media tree, it\u0027s not yet upstream (aka Linus\u0027 tree) and should be marked as FROMLIST.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5ba2d035b4978fe0b4919b082243b4c8d228110d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae92c57e_4d2e271b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-06-16T01:57:44Z",
+      "side": 1,
+      "message": "Please retain the original commit message up to here and then add a pointer to the patch (e.g. patchwork link) and sign-off by yourself. Change-Id should not be mixed up with original sign-offs.",
+      "revId": "5ba2d035b4978fe0b4919b082243b4c8d228110d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

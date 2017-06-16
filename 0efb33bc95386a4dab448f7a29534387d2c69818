@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b026f47_dccbffd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-06-16T18:53:41Z",
+      "side": 1,
+      "message": "nit: a/asn/as",
+      "range": {
+        "startLine": 22,
+        "startChar": 39,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c47e5b_10f5462c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-06-16T18:53:41Z",
+      "side": 1,
+      "message": "nit: s/exosts/exists",
+      "range": {
+        "startLine": 27,
+        "startChar": 49,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed0a2d8_152874f2",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-06-16T18:53:41Z",
+      "side": 1,
+      "message": "nit: a space should be added before RXed",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d049a21f_a40ba5a4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-06-16T18:53:41Z",
+      "side": 1,
+      "message": "nit: allow_commands",
+      "range": {
+        "startLine": 74,
+        "startChar": 52,
+        "endLine": 74,
+        "endChar": 70
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

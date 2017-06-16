@@ -56,6 +56,7 @@ struct kbl_rt5663_private {
 
 enum {
 	KBL_DPCM_AUDIO_PB = 0,
+	KBL_DPCM_AUDIO_DB_PB,
 	KBL_DPCM_AUDIO_CP,
 	KBL_DPCM_AUDIO_HS_PB,
 	KBL_DPCM_AUDIO_ECHO_REF_CP,
@@ -600,6 +601,22 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 			SND_SOC_DPCM_TRIGGER_POST, SND_SOC_DPCM_TRIGGER_POST},
 		.dpcm_playback = 1,
 		.ops = &kabylake_fe_ops,
+	},
+	[KBL_DPCM_AUDIO_DB_PB] = {
+		.name = "Kbl Deepbuffer Port",
+		.stream_name = "Deep Buffer Audio",
+		.cpu_dai_name = "Deepbuffer Pin",
+		.platform_name = "0000:00:1f.3",
+		.dynamic = 1,
+		.codec_name = "snd-soc-dummy",
+		.codec_dai_name = "snd-soc-dummy-dai",
+                .nonatomic = 1,
+                .init = kabylake_pb_fe_init,
+		.trigger = {
+			SND_SOC_DPCM_TRIGGER_POST, SND_SOC_DPCM_TRIGGER_POST},
+		.dpcm_playback = 1,
+		.ops = &kabylake_fe_ops,
+
 	},
 	[KBL_DPCM_AUDIO_CP] = {
 		.name = "Kbl Audio Capture Port",

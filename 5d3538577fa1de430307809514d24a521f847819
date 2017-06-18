@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac9e4f31_befa5d3d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-06-18T17:54:07Z",
+      "side": 1,
+      "message": "use tabs here instead of spaces for consistency.",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "5d3538577fa1de430307809514d24a521f847819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

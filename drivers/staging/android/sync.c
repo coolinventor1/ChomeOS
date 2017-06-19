@@ -210,3 +210,4 @@ const struct fence_ops timeline_fence_ops = {
 	.fence_value_str = timeline_fence_value_str,
 	.timeline_value_str = timeline_fence_timeline_value_str,
 };
+EXPORT_SYMBOL(timeline_fence_ops);

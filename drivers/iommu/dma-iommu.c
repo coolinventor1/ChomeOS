@@ -34,6 +34,11 @@ int iommu_dma_init(void)
 	return iova_cache_get();
 }
 
+void iommu_dma_cleanup(void)
+{
+	iova_cache_put();
+}
+
 /**
  * iommu_get_dma_cookie - Acquire DMA-API resources for a domain
  * @domain: IOMMU domain to prepare for DMA-API usage

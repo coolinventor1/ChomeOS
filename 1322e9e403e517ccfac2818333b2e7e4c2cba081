@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba930979_a3fd08bf",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-19T23:52:36Z",
+      "side": 1,
+      "message": "edma_alloc_rx_buf() could return -1;\nso it should be:\nif (ret_count \u003e\u003d 0)\n  erdr-\u003epending_fill \u003d ret_count;",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9799a0c6_80ff7b0c",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-19T23:52:36Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fba13832_e93400a6",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-19T23:52:36Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fd128599_a14d72fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-06-20T21:07:18Z",
+      "side": 1,
+      "message": "I\u0027m confused by this logic. S3 state is very different from s0ix. What are we trying to duplicate that is necessary? It seems wrong to see policy for all devices within the kernel. What\u0027s your reasoning?",
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d282c05c_75ec1beb",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1

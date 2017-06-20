@@ -23,5 +23,6 @@
 
 /* API to read SLP_S0_RESIDENCY counter */
 int intel_pmc_slp_s0_counter_read(u32 *data);
+void pmc_core_ppfear_display(void);
 
 #endif /* _ASM_PMC_CORE_H */

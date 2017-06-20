@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2017 Intel Corporation.
+ * Copyright (C) 2017 Google, Inc.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License version
@@ -21,11 +22,15 @@
 #include <media/videobuf2-dma-contig.h>
 
 #include "ipu3.h"
+#include "ipu3-dmamap.h"
+#include "ipu3-mmu.h"
 
 #define IMGU_NAME			"ipu3-imgu"
+#define IMGU_DMA_NAME			"ipu3-imgu-dma"
+#define IMGU_DMA_BUS_NAME		"ipu3-imgu-bus"
 #define IMGU_PCI_ID			0x1919
 #define IMGU_PCI_BAR			0
-#define IMGU_DMA_MASK			DMA_BIT_MASK(39)
+#define IMGU_DMA_MASK			DMA_BIT_MASK(32)
 #define IMGU_MAX_QUEUE_DEPTH		(2 + 2)
 
 static struct imgu_node_mapping const imgu_node_map[IMGU_NODE_NUM] = {
@@ -66,7 +71,7 @@ void imgu_dummybufs_cleanup(struct imgu_device *imgu)
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
 		if (imgu->queues[i].dummybuf_vaddr)
-			dma_free_coherent(imgu->mmu.dev,
+			dma_free_coherent(&imgu->dma_dev,
 					imgu->queues[i].dummybuf_size,
 					imgu->queues[i].dummybuf_vaddr,
 					imgu->queues[i].dummybuf_daddr);
@@ -106,7 +111,7 @@ int imgu_dummybufs_init(struct imgu_device *imgu)
 		imgu->queues[i].dummybuf_size =
 			imgu->mem2mem2.nodes[node].vdev_fmt.fmt.pix.sizeimage;
 		imgu->queues[i].dummybuf_vaddr =
-			dma_alloc_coherent(imgu->mmu.dev,
+			dma_alloc_coherent(&imgu->dma_dev,
 				imgu->queues[i].dummybuf_size,
 				&imgu->queues[i].dummybuf_daddr,
 				GFP_KERNEL);
@@ -420,11 +425,11 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 	imgu->mem2mem2.model = IMGU_NAME;
 	imgu->mem2mem2.num_nodes = IMGU_NODE_NUM;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
-	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_contig_init_ctx(imgu->mmu.dev);
+	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_contig_init_ctx(&imgu->dma_dev);
 	if (IS_ERR(imgu->mem2mem2.vb2_alloc_ctx))
 		return PTR_ERR(imgu->mem2mem2.vb2_alloc_ctx);
 #else
-	imgu->mem2mem2.vb2_alloc_dev = imgu->mmu.dev;
+	imgu->mem2mem2.vb2_alloc_dev = &imgu->dma_dev;
 #endif
 	imgu->mem2mem2.vb2_mem_ops = &vb2_dma_contig_memops;
 	imgu->mem2mem2.ops = &imgu_mem2mem2_ops;
@@ -595,6 +600,67 @@ static int imgu_pci_config_setup(struct pci_dev *dev)
 	return 0;
 }
 
+static int imgu_dma_bus_probe(struct device *dev)
+{
+	return 0;
+}
+
+static int imgu_dma_bus_remove(struct device *dev)
+{
+	return 0;
+}
+
+static int imgu_dma_bus_match(struct device *dev, struct device_driver *drv)
+{
+	return 0;
+}
+
+static void imgu_dma_dev_release(struct device *dev)
+{
+}
+
+static int imgu_dma_dev_init(struct imgu_device *imgu)
+{
+	int r;
+
+	imgu->dma_bus.name = IMGU_DMA_BUS_NAME;
+	imgu->dma_bus.match = imgu_dma_bus_match,
+	imgu->dma_bus.probe = imgu_dma_bus_probe,
+	imgu->dma_bus.remove = imgu_dma_bus_remove,
+	r = bus_register(&imgu->dma_bus);
+	if (r)
+		return r;
+
+	imgu->dma_dev.release = imgu_dma_dev_release,
+	r = dev_set_name(&imgu->dma_dev, IMGU_DMA_NAME);
+	if (r)
+		goto fail_bus;
+
+	imgu->dma_dev.bus = &imgu->dma_bus;
+	r = device_register(&imgu->dma_dev);
+	if (r)
+		goto fail_bus;
+
+	r = dma_coerce_mask_and_coherent(&imgu->dma_dev, IMGU_DMA_MASK);
+	if (r)
+		goto fail_device;
+
+	return 0;
+
+fail_device:
+	device_unregister(&imgu->dma_dev);
+fail_bus:
+	bus_unregister(&imgu->dma_bus);
+
+	return r;
+}
+
+static void imgu_dma_dev_exit(struct imgu_device *imgu)
+{
+	device_unregister(&imgu->dma_dev);
+	bus_unregister(&imgu->dma_bus);
+}
+
 static int imgu_pci_probe(struct pci_dev *pci_dev,
 			const struct pci_device_id *id)
 {
@@ -642,34 +708,43 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 
 	pci_set_master(pci_dev);
 
-	r = pci_set_dma_mask(pci_dev, IMGU_DMA_MASK);
-	if (!r)
-		r = pci_set_consistent_dma_mask(pci_dev, IMGU_DMA_MASK);
-	if (r) {
-		dev_err(&pci_dev->dev, "failed to set DMA mask (%d)\n", r);
-		return r;
-	}
-
 	r = imgu_pci_config_setup(pci_dev);
 	if (r)
 		return r;
 
 	mutex_init(&imgu->lock);
 
-	r = ipu3_mmu_init(&imgu->mmu, imgu->base, &pci_dev->dev);
+	r = imgu_dma_dev_init(imgu);
 	if (r) {
+		dev_err(&pci_dev->dev,
+			"failed to initialize IPU3 DMA device (%d)\n", r);
+		goto failed_dma_dev;
+	}
+
+	r = ipu3_css_set_powerup(&pci_dev->dev, imgu->base);
+	if (r) {
+		dev_err(&pci_dev->dev,
+			"failed to power up CSS (%d)\n", r);
+		goto failed_powerup;
+	}
+
+	imgu->mmu = ipu3_mmu_init(&pci_dev->dev, imgu->base, &imgu->dma_bus);
+	if (IS_ERR(imgu->mmu)) {
+		r = PTR_ERR(imgu->mmu);
 		dev_err(&pci_dev->dev, "failed to initialize MMU (%d)\n", r);
 		goto failed_mmu;
 	}
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
-	imgu->mmu.dev->archdata.dma_ops = &ipu3_dmamap_ops;
-#else
-	imgu->mmu.dev->dma_ops = &ipu3_dmamap_ops;
-#endif
+	r = ipu3_dmamap_init(&imgu->dma_dev, 0, IMGU_DMA_MASK + 1);
+	if (r) {
+		dev_err(&pci_dev->dev,
+			"failed to initialize DMA mapping (%d)\n", r);
+		goto failed_dmamap;
+	}
+
 	/* ISP programming */
-	r = ipu3_css_init(imgu->mmu.dev, &imgu->css, imgu->base,
-				imgu->mmu.pgtbl, phys_len);
+	r = ipu3_css_init(&pci_dev->dev, &imgu->css, imgu->base, phys_len,
+			  &imgu->dma_dev);
 	if (r) {
 		dev_err(&pci_dev->dev, "failed to initialize CSS (%d)\n", r);
 		goto failed_css;
@@ -699,8 +774,20 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 failed_mem2mem2:
 	ipu3_css_cleanup(&imgu->css);
 failed_css:
-	ipu3_mmu_exit(&imgu->mmu);
+	ipu3_dmamap_cleanup(&imgu->dma_dev);
+failed_dmamap:
 failed_mmu:
+	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
+failed_powerup:
+	/*
+	 * This is a bit tricky, but DMA device must be unregistered before
+	 * MMU to remove references to the MMU group and allow freeing things
+	 * cleanly.
+	 */
+	imgu_dma_dev_exit(imgu);
+	if (!IS_ERR_OR_NULL(imgu->mmu))
+		ipu3_mmu_exit(imgu->mmu);
+failed_dma_dev:
 	mutex_destroy(&imgu->lock);
 	return r;
 }
@@ -709,13 +796,16 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 {
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
 
-	imgu_mem2mem2_exit(imgu);
-	ipu3_css_cleanup(&imgu->css);
-	ipu3_mmu_exit(&imgu->mmu);
-	mutex_destroy(&imgu->lock);
-
 	pm_runtime_forbid(&pci_dev->dev);
 	pm_runtime_get_noresume(&pci_dev->dev);
+
+	imgu_mem2mem2_exit(imgu);
+	ipu3_css_cleanup(&imgu->css);
+	ipu3_dmamap_cleanup(&imgu->dma_dev);
+	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
+	imgu_dma_dev_exit(imgu);
+	ipu3_mmu_exit(imgu->mmu);
+	mutex_destroy(&imgu->lock);
 }
 
 static int imgu_runtime_suspend(struct device *dev)
@@ -723,15 +813,23 @@ static int imgu_runtime_suspend(struct device *dev)
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
 
-	return ipu3_css_set_powerdown(&imgu->css);
+	ipu3_mmu_suspend(imgu->mmu);
+
+	return ipu3_css_set_powerdown(dev, imgu->base);
 }
 
 static int imgu_runtime_resume(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
+	int r;
 
-	return ipu3_css_set_powerup(&imgu->css);
+	r = ipu3_css_set_powerup(dev, imgu->base);
+	if (r)
+		return r;
+
+	ipu3_mmu_resume(imgu->mmu);
+	return 0;
 }
 
 static const struct dev_pm_ops imgu_pm_ops = {

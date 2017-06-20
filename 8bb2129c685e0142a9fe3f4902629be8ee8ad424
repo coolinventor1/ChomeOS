@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ae8952f_746745bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-20T01:18:38Z",
+      "side": 1,
+      "message": "I was able to do a clean cherry pick of 1c64738f7b84e975a560c34c9040764b1419eed8 onto chromeos-3.14 -- so why these conflicts?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "8bb2129c685e0142a9fe3f4902629be8ee8ad424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3d71bd_3ec656db",
+        "filename": "mm/mmap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-20T01:18:38Z",
+      "side": 1,
+      "message": "I think we lost the check for addr \u003e\u003d mmap_min_addr here?",
+      "range": {
+        "startLine": 1920,
+        "startChar": 0,
+        "endLine": 1922,
+        "endChar": 42
+      },
+      "revId": "8bb2129c685e0142a9fe3f4902629be8ee8ad424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60b698c_e7177f33",
+        "filename": "mm/mmap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-20T01:18:38Z",
+      "side": 1,
+      "message": "same here -- need addr \u003e\u003d mmap_min_addr",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1963,
+        "endChar": 40
+      },
+      "revId": "8bb2129c685e0142a9fe3f4902629be8ee8ad424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

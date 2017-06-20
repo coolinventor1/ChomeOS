@@ -140,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "eed72709_8bed7696",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1214649
+      },
+      "writtenOn": "2017-06-20T10:58:19Z",
+      "side": 1,
+      "message": "EC_HOST_EVENT_MODE_CHANGE is not a  wake source for all platforms. Its not straightforward to do board specific tasks in kernel. Either we need a board specific ACPI implementation or needs to be done inside EC where host sleep events are handled (https://chromium-review.googlesource.com/#/c/513705/2/power/common.c). I prefer the EC based approach since its straightforward. Furquan, any comments?",
+      "range": {
+        "startLine": 479,
+        "startChar": 26,
+        "endLine": 479,
+        "endChar": 51
+      },
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b6bd877_abb900c6",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1

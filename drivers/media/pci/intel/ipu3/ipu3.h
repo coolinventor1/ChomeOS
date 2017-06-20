@@ -19,8 +19,6 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 #include "ipu3-css.h"
-#include "ipu3-dmamap.h"
-#include "ipu3-mmu.h"
 
 /*
  * The semantics of the driver is that whenever there is a buffer available in
@@ -156,8 +154,11 @@ struct imgu_device {
 
 	/* Delegate v4l2 support */
 	struct ipu3_mem2mem2_device mem2mem2;
+	/* DMA device */
+	struct bus_type dma_bus;
+	struct device dma_dev;
 	/* MMU driver for css */
-	struct ipu3_mmu mmu;
+	struct ipu3_mmu *mmu;
 	/* css - Camera Sub-System */
 	struct ipu3_css css;
 

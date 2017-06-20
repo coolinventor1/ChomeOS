@@ -410,6 +410,10 @@ static int pcie_pme_suspend(struct pcie_device *srv)
 	if (wakeup) {
 		ret = enable_irq_wake(srv->irq);
 		data->suspend_level = PME_SUSPEND_WAKEUP;
+		/*
+		 * Set RCTL IE bit to enable generating irq from root port
+		 */
+		pcie_pme_interrupt_enable(port, true);
 	}
 	if (!wakeup || ret) {
 		struct pci_dev *port = srv->port;

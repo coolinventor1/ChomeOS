@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6505b87_d0c0a6e4",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-20T00:25:13Z",
+      "side": 1,
+      "message": "Should this code (and same below) still write the RX_SW_CONS_IDX_Q register if edma_alloc_rx_buff() returns -1?",
+      "parentUuid": "ba930979_a3fd08bf",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9799a0c6_80ff7b0c",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 1

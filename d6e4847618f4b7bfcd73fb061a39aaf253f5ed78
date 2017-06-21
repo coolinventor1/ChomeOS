@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6b87a99_c0572011",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1214649
+      },
+      "writtenOn": "2017-06-21T06:29:25Z",
+      "side": 1,
+      "message": "Idea was to set s0ix wake masks from kernel. But we realized that wake masks may vary from platform to platform (like EC_HOST_EVENT_MODE_CHANGE). So this needs to be taken care in EC (in https://chromium-review.googlesource.com/#/c/513705/2/power/common.c where host sleep events are handled). So will abandon this patch and submit EC patch to address this",
+      "parentUuid": "fd128599_a14d72fa",
+      "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d282c05c_75ec1beb",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1

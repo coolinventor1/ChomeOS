@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2fbcc31_cd6a6800",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-21T23:03:34Z",
+      "side": 1,
+      "message": "UPSTREAM ? FROMLIST ? CHROMIUM ?\n\nIf the latter, whyy do we have to keep this pivate ?",
+      "revId": "aa6db3ee775a77c8e0072e4cb783c1945e4ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

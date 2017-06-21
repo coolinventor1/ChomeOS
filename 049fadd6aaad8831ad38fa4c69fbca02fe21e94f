@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "af63b949_0bb985c6",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "maybe mention that this is only for backward compatibility (which is a good idea) and that it can be ripped off later",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c86495e0_73096f8a",
         "filename": "include/linux/low-mem-notify.h",
         "patchSetId": 2
@@ -65,6 +88,214 @@
         "startChar": 35,
         "endLine": 85,
         "endChar": 49
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86dcee0_ec387c2a",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Oh much better, those are classy abbreviations :)",
+      "parentUuid": "f59119ef_3e61c36b",
+      "range": {
+        "startLine": 85,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faefd8c1_1b920327",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "This should be \"low_mem_tholds_mb\" for consistency.\n\nBut it would be better to not have this at all, just use low_mem_tholds and convert to and from pages in the _show() and _store() callbacks.",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed9cea1_5302de83",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Why three values?  I could see a logic for 1 (the rest is 0), 2 (to make it clearer this is zero-terminated), or maybe even 5.",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e4b448_6f97a466",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "If you\u0027re using this, then \"0 means not used\" doesn\u0027t really apply.",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651237bb_f1bd4dd4",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "I guess it\u0027s not likely we\u0027ll every overflow the buffer.  For consistency, do similar *_show() functions worry about it?",
+      "range": {
+        "startLine": 128,
+        "startChar": 14,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297c589b_075aa59b",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Do you care about the space before the newline?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30cf956_85ae8935",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Also return EINVAL when the max is exceeded?",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 46
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9042a4a_cdb3e2fd",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Where do you check for syntax errors?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c4e527_51ae284b",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-21T23:34:48Z",
+      "side": 1,
+      "message": "Will this also check for other syntax errors?  If so, maybe the comment could say that.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 43
       },
       "revId": "049fadd6aaad8831ad38fa4c69fbca02fe21e94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

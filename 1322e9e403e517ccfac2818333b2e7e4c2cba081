@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "cb0900ea_16fefc87",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-22T22:21:22Z",
+      "side": 1,
+      "message": "Memory allocation can still fail, but in Rev 2 of the patch changed not to return negative value, so I am ok with this part now. I don\u0027t see pending_fill could be larger than ring size, but it is nice to have BUG_ON() check as Grant suggested.\nHowever, I still think there is problem in line 735. Please check the comment there.",
+      "parentUuid": "167c4ff8_bbe3042e",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd5efc9_a9b27867",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Alloc will never fail now, so no update needed.",
       "parentUuid": "0dd5efc9_a9b27867",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec54ed90_74b23f2e",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-22T22:21:22Z",
+      "side": 1,
+      "message": "Allocate still could fail, just edma_alloc_rx_buf() don\u0027t return negative value.\n\nThere is still a problem, if in 1st iteration, no sk_buff get allocated in edma_alloc_rx_buf(), then in subsequent  iterations, clean_count will start from EDMA_RX_BUFFER_WRITE + 1, and it never get the chance to refill the Rx ring.\n \nIt should be:\nif (cleaned_count \u003e\u003d EDMA_RX_BUFFER_WRITE) {",
+      "parentUuid": "b0b6e489_f0a19561",
       "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

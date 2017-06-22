@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f12c0a1_cd529de2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1139569
+      },
+      "writtenOn": "2017-06-22T06:01:24Z",
+      "side": 1,
+      "message": "I guess this should be applicable in upstream.\n\n@Luca: Can you please confirm the same.",
+      "parentUuid": "c26319df_4d65fabf",
+      "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ddf2653_7b94388d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

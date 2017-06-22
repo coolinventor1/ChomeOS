@@ -16,6 +16,29 @@
       "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddf2653_7b94388d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-06-22T05:49:35Z",
+      "side": 1,
+      "message": "Which function exactly? Why is not re-enabling interrupts?",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -39,6 +39,30 @@
       "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d044c7db_35bd7148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1139569
+      },
+      "writtenOn": "2017-06-22T05:59:02Z",
+      "side": 1,
+      "message": "\u003eWhich function exactly?\nirq handler function name: pcie_pme_irq\nAs soon as IRQ occurs, the irq handler disables it.\n\nNext S3 onward, PME irq is not entertained i.e., PCIe PME irq count doesn\u0027t increments. Although it wakes up due to WAKE# signal assertion(sideband).\n\n\u003eWhy is not re-enabling interrupts?\nWhile debugging the mentioned bug, we found that once S3 resume(wake using PME) is done, irq was disables. Then onwards PME(inband wake) was not acting to wake the system.",
+      "parentUuid": "9ddf2653_7b94388d",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

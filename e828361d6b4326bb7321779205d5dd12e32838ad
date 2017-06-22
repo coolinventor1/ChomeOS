@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b24123fb_6dd7e051",
+        "filename": "include/drm/drm_dp_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-06-22T22:58:32Z",
+      "side": 1,
+      "message": "These should apparently be called something like:\n\n #define DP_PARADETECH_OUI 0x001cf8 // for instance PS8617\n #define DP_ANALOGIX[_7737]_OUI 0x0022b9 // for instance DELL DA200\n\nThese names would highlight better potential collisions caused by these workarounds like for instance collision I025bdcf5f8caf4be95",
+      "revId": "e828361d6b4326bb7321779205d5dd12e32838ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

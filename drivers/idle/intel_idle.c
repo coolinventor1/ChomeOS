@@ -105,7 +105,7 @@ struct idle_cpu {
  * be). Any reasonable power increases above this will not be visible to the
  * user.
  */
-#define DEFAULT_SLP_S0_SECONDS 10
+#define DEFAULT_SLP_S0_SECONDS 2
 
 struct timed_freeze_data {
 	u32 slp_s0_saved_count;

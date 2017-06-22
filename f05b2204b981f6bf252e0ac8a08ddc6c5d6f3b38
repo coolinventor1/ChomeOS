@@ -105,6 +105,23 @@
       "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3bd420a_ca96d176",
+        "filename": "drivers/pci/pcie/pme.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-06-22T07:20:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right place to do this.  And should you really do it unconditionally? How do you know it was enabled before?",
+      "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

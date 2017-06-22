@@ -81,6 +81,30 @@
       "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3636db6_637f63ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-06-22T06:04:44Z",
+      "side": 1,
+      "message": "(please clarify the commit message to include function names)\n\nAnyway, yes, pcie_pme_irq disables interrupts, then calls the work function pcie_pme_work_fn which, I guess, is supposed to reenable the interrupt if (data-\u003esuspend_level \u003d\u003d PME_SUSPEND_NONE). Why does this not happen?",
+      "parentUuid": "d044c7db_35bd7148",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "f05b2204b981f6bf252e0ac8a08ddc6c5d6f3b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

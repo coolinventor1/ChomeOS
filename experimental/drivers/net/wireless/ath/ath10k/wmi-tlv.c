@@ -2083,6 +2083,46 @@ static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 	return skb;
 }
 
+static void
+ath10k_wmi_tlv_fix_scan_args(struct ath10k *ar,
+			     struct wmi_tlv_start_scan_cmd *cmd)
+{
+	struct ath10k_vif *arvif;
+	u32 vdev_id, dwell_time_active;
+
+	vdev_id = __le32_to_cpu(cmd->common.vdev_id);
+	arvif = ath10k_get_arvif(ar, vdev_id);
+	dwell_time_active = __le32_to_cpu(cmd->common.dwell_time_active);
+
+	/* fix the scan args for remain on channel only */
+	if (arvif && arvif->vdev_type == WMI_VDEV_TYPE_AP && arvif->is_up &&
+	    cmd->common.dwell_time_active == cmd->common.dwell_time_passive) {
+		/* fw will force the scan priority to higher than HIGHT level
+		 * if burst_duration_ms is not 0 or WMI_SCAN_FLAG_PASSIVE is
+		 * set, then beacon miss may happen, which is forbidden when
+		 * dwell_time_active is shorter than beacon interval.
+		 * Reset these args, to rely on scan_priority only.
+		 */
+		cmd->burst_duration_ms = __cpu_to_le32(0);
+		cmd->common.scan_ctrl_flags &=
+			~__cpu_to_le32(WMI_SCAN_FLAG_PASSIVE);
+		if (dwell_time_active >= arvif->beacon_interval) {
+			/* to make sure the scan request will be scheduled
+			 * in firmware
+			 */
+			cmd->common.scan_priority =
+				__cpu_to_le32(WMI_SCAN_PRIORITY_VERY_HIGH);
+		} else {
+			/* to avoid beacon miss */
+			cmd->common.scan_priority =
+				__cpu_to_le32(WMI_SCAN_PRIORITY_LOW);
+		}
+		ath10k_dbg(ar, ATH10K_DBG_WMI,
+			   "fix scan args: vdev[%d]-dewll[%d]-beacon[%d]\n",
+			   vdev_id, dwell_time_active, arvif->beacon_interval);
+	}
+}
+
 static struct sk_buff *
 ath10k_wmi_tlv_op_gen_start_scan(struct ath10k *ar,
 				 const struct wmi_start_scan_arg *arg)
@@ -2135,6 +2175,8 @@ ath10k_wmi_tlv_op_gen_start_scan(struct ath10k *ar,
 	 * e.g. WMI-TLV inverts the logic behind the following flag.
 	 */
 	cmd->common.scan_ctrl_flags ^= __cpu_to_le32(WMI_SCAN_FILTER_PROBE_REQ);
+
+	ath10k_wmi_tlv_fix_scan_args(ar,  cmd);
 
 	ptr += sizeof(*tlv);
 	ptr += sizeof(*cmd);

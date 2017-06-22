@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "167c4ff8_bbe3042e",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-22T20:43:35Z",
+      "side": 1,
+      "message": "There is a case where edma_alloc_rx_buf() can return cleaned_count \u003d\u003d ret_count (nothing happened since alloc_skb, alloc_page, or dma_map*() calls have failed. Is it still ok to write EDMA_REG_RX_SW_CONS_IDX_Q and tell the firmware to clean the same thing again?\n\nIf you are confident about the assertion \"we are not returning -1\", then please change this code in edma_alloc_rx_buf():\n\n 186         if (cleaned_count \u003e erdr-\u003ecount) {\n 187                 dev_err(\u0026pdev-\u003edev, \"Incorrect cleaned_count %d\",\n 188                        cleaned_count);\n 189                 return -1;\n 190         }\n\nto:\n\n 186         BUG_ON(cleaned_count \u003e erdr-\u003ecount);\n\nIf you are not confident enough to make that code change, it would be reasonable to reconsider Kan\u0027s concerns. You can reply with the CL # that implements the above and I\u0027ll CR+2 it.",
+      "parentUuid": "27f4d7a3_d00d02a4",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd5efc9_a9b27867",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 1

@@ -39,7 +39,9 @@ config INTEL_IPU3_MMU
 	virtual address to 39 bits wide physical address for 64GBytes space access.
 
 config INTEL_IPU3_DMAMAP
-	bool "Intel IPU3 DMA mapping driver"
+	tristate
+	default n
+	select IOMMU_DMA
 	select IOMMU_IOVA
 	---help---
 	This is IPU3 IOMMU domain specific DMA driver.

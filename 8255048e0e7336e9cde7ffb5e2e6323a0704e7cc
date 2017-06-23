@@ -88,6 +88,24 @@
       "revId": "8255048e0e7336e9cde7ffb5e2e6323a0704e7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19aa211b_726cfc94",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-06-23T16:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7d29c3_69ed4dea",
+      "revId": "8255048e0e7336e9cde7ffb5e2e6323a0704e7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

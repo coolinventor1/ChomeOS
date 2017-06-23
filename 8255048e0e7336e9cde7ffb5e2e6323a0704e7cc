@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a96637ab_220a6ea7",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-06-23T15:46:13Z",
+      "side": 1,
+      "message": "setting this to 0 seems unnecessary.",
+      "revId": "8255048e0e7336e9cde7ffb5e2e6323a0704e7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

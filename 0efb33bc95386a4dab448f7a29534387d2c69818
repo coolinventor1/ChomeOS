@@ -48,6 +48,80 @@
     },
     {
       "key": {
+        "uuid": "2fcd766d_2b3b6ceb",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Please no indentation for #ifdefs.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4867134_2baf9811",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Opening brace on new line please.",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e07c527_7b90f86f",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "It would be great if init_done did not leave things to clean up when it fails so this call to hci_le_splitter_init_fail() woudl not be needed.",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "969a066f_7680aa5e",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "It looks like hci_le_splitter_tx() returns false when we get LE command and want to suppress it. Shouldn\u0027t we free skb in that case?\n\nIn general, I wonder if we could have hci_le_splitter_tx() return something other than bool. Maybe:\n\nint hci_le_splitter_intercept_tx()\n\nreturn -EINVAL when caller tries to send LE command, 0 otherwise.",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed0a2d8_152874f2",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 15
@@ -91,6 +165,114 @@
       "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7194b23b_def3f99f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Could we have a dedicated setter for \"cur_dev\" and a separate function to check if it matches our dev?",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e3c4510_7b6c613d",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Do we really want to re-init usr_msg_q and register misc device when we get 2nd instance of hci_dev?",
+      "range": {
+        "startLine": 128,
+        "startChar": 7,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8369139_e70d8b39",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Userspace might not release the fd for a _long_ time. If I understand this correctly, if we reset BT chip we might re-register the whole thing and when userspace gets around to our -\u003erelease() we\u0027ll end up sending this command to wrong device.\n\nIt is probably OK for our use case and first intecation, but ideally we\u0027d want to support separate splitter instance per hci_dev instance.",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "063fed79_65988818",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "No need to cast, cmdParams is void *",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09bd0033_48418542",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "No need to cast, cmdParams is void *",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2380c401_25f1f19f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "\"%#016llX\" should work.",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

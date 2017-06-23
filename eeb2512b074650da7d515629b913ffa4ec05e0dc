@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "ce0841e8_56236e56",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Please do not indent #ifdef blocks.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d08651_d878aa02",
+        "filename": "include/net/bluetooth/hci_le_splitter.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "For functions we either have { return 0; } or (preferrably) opening brace goes onto a new line.",
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8aaf4b3b_e71495b3",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 14
@@ -42,6 +82,23 @@
     },
     {
       "key": {
+        "uuid": "d74f5d43_bc675533",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Whitespace damage.",
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "020d3fa8_97d76623",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 14
@@ -53,6 +110,40 @@
       "writtenOn": "2017-06-12T22:28:41Z",
       "side": 1,
       "message": "atomic_set(\u0026chip_ready_for_second_stack, 0)?",
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf59aa0e_ac6cd2fc",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Why do we need this one? Also, why is isn\u0027t it a void function? How would callers handle failures?",
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012f103b_50bf9a6c",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "Use %#016llX?",
       "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +167,23 @@
         "endLine": 515,
         "endChar": 70
       },
+      "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267dc906_a793a19f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-23T17:12:01Z",
+      "side": 1,
+      "message": "No camelCasing.",
       "revId": "eeb2512b074650da7d515629b913ffa4ec05e0dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

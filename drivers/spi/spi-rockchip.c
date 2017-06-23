@@ -149,6 +149,8 @@
  */
 #define ROCKCHIP_SPI_MAX_TRANLEN		0xffff
 
+#define ROCKCHIP_SPI_NUM_CHIPSELECT		2
+
 enum rockchip_ssi_type {
 	SSI_MOTO_SPI = 0,
 	SSI_TI_SSP,
@@ -192,6 +194,9 @@ struct rockchip_spi {
 	u32 state;
 	/* protect state */
 	spinlock_t lock;
+
+	int cs_state[ROCKCHIP_SPI_NUM_CHIPSELECT];
+	struct device *spi[ROCKCHIP_SPI_NUM_CHIPSELECT];
 
 	u32 use_dma;
 	struct sg_table tx_sg;
@@ -295,6 +300,9 @@ static void rockchip_spi_set_cs(struct spi_device *spi, bool enable)
 	writel_relaxed(ser, rs->regs + ROCKCHIP_SPI_SER);
 
 	pm_runtime_put_sync(rs->dev);
+
+	rs->spi[spi->chip_select] = &spi->dev;
+	rs->cs_state[spi->chip_select] = enable;
 }
 
 static int rockchip_spi_prepare_message(struct spi_master *master,
@@ -739,7 +747,7 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 	master->auto_runtime_pm = true;
 	master->bus_num = pdev->id;
 	master->mode_bits = SPI_CPOL | SPI_CPHA | SPI_LOOP;
-	master->num_chipselect = 2;
+	master->num_chipselect = ROCKCHIP_SPI_NUM_CHIPSELECT;
 	master->dev.of_node = pdev->dev.of_node;
 	master->bits_per_word_mask = SPI_BPW_MASK(16) | SPI_BPW_MASK(8);
 
@@ -829,6 +837,67 @@ static int rockchip_spi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM
+static int rockchip_spi_runtime_suspend(struct device *dev)
+{
+	int i;
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct rockchip_spi *rs = spi_master_get_devdata(master);
+
+	pinctrl_pm_select_sleep_state(dev);
+
+	for (i = 0; i < ROCKCHIP_SPI_NUM_CHIPSELECT; i++) {
+		struct pinctrl_state *state;
+		struct device *spi = rs->spi[i];
+
+		if (!spi || !spi->pins)
+			continue;
+
+		state = pinctrl_lookup_state(spi->pins->p,
+					     rs->cs_state[i] ? "cs_high":"cs_low");
+		if (IS_ERR_OR_NULL(state))
+			continue;
+
+		pinctrl_select_state(spi->pins->p, state);
+	}
+
+	clk_disable_unprepare(rs->spiclk);
+	clk_disable_unprepare(rs->apb_pclk);
+
+	return 0;
+}
+
+static int rockchip_spi_runtime_resume(struct device *dev)
+{
+	int ret, i;
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct rockchip_spi *rs = spi_master_get_devdata(master);
+
+	ret = clk_prepare_enable(rs->apb_pclk);
+	if (ret)
+		return ret;
+
+	ret = clk_prepare_enable(rs->spiclk);
+	if (ret) {
+		clk_disable_unprepare(rs->apb_pclk);
+		return ret;
+	}
+
+	for (i = 0; i < ROCKCHIP_SPI_NUM_CHIPSELECT; i++) {
+		struct device *spi = rs->spi[i]; 
+
+		if (!spi || !spi->pins)
+			continue;
+
+		pinctrl_pm_select_default_state(spi);
+	}
+
+	pinctrl_pm_select_default_state(dev);
+
+	return ret;
+}
+#endif /* CONFIG_PM */
+
 #ifdef CONFIG_PM_SLEEP
 static int rockchip_spi_suspend(struct device *dev)
 {
@@ -840,12 +909,8 @@ static int rockchip_spi_suspend(struct device *dev)
 	if (ret)
 		return ret;
 
-	if (!pm_runtime_suspended(dev)) {
-		clk_disable_unprepare(rs->spiclk);
-		clk_disable_unprepare(rs->apb_pclk);
-	}
-
-	pinctrl_pm_select_sleep_state(dev);
+	if (!pm_runtime_suspended(dev))
+		ret = rockchip_spi_runtime_suspend(dev);
 
 	return ret;
 }
@@ -856,19 +921,9 @@ static int rockchip_spi_resume(struct device *dev)
 	struct spi_master *master = dev_get_drvdata(dev);
 	struct rockchip_spi *rs = spi_master_get_devdata(master);
 
-	pinctrl_pm_select_default_state(dev);
-
-	if (!pm_runtime_suspended(dev)) {
-		ret = clk_prepare_enable(rs->apb_pclk);
-		if (ret < 0)
-			return ret;
-
-		ret = clk_prepare_enable(rs->spiclk);
-		if (ret < 0) {
-			clk_disable_unprepare(rs->apb_pclk);
-			return ret;
-		}
-	}
+	ret = rockchip_spi_runtime_resume(dev);
+	if (ret < 0)
+		return ret;
 
 	ret = spi_master_resume(rs->master);
 	if (ret < 0) {
@@ -879,36 +934,6 @@ static int rockchip_spi_resume(struct device *dev)
 	return ret;
 }
 #endif /* CONFIG_PM_SLEEP */
-
-#ifdef CONFIG_PM
-static int rockchip_spi_runtime_suspend(struct device *dev)
-{
-	struct spi_master *master = dev_get_drvdata(dev);
-	struct rockchip_spi *rs = spi_master_get_devdata(master);
-
-	clk_disable_unprepare(rs->spiclk);
-	clk_disable_unprepare(rs->apb_pclk);
-
-	return 0;
-}
-
-static int rockchip_spi_runtime_resume(struct device *dev)
-{
-	int ret;
-	struct spi_master *master = dev_get_drvdata(dev);
-	struct rockchip_spi *rs = spi_master_get_devdata(master);
-
-	ret = clk_prepare_enable(rs->apb_pclk);
-	if (ret)
-		return ret;
-
-	ret = clk_prepare_enable(rs->spiclk);
-	if (ret)
-		clk_disable_unprepare(rs->apb_pclk);
-
-	return ret;
-}
-#endif /* CONFIG_PM */
 
 static const struct dev_pm_ops rockchip_spi_pm = {
 	SET_SYSTEM_SLEEP_PM_OPS(rockchip_spi_suspend, rockchip_spi_resume)

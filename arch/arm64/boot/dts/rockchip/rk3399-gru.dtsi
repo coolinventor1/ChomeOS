@@ -914,11 +914,16 @@ ap_i2c_audio: &i2c8 {
 &spi5 {
 	status = "okay";
 
+	pinctrl-names = "default", "sleep";
+	pinctrl-1 = <&spi5_tx &spi5_rx>;
+
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
 		reg = <0>;
-		pinctrl-names = "default";
+		pinctrl-names = "default", "cs_low", "cs_high";
 		pinctrl-0 = <&ec_ap_int_l>;
+		pinctrl-1 = <&spi5_cs0_low_clk_low &ec_ap_int_l>;
+		pinctrl-2 = <&spi5_cs0_high_clk_low &ec_ap_int_l>;
 
 		interrupt-parent = <&gpio0>;
 		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
@@ -1234,6 +1239,18 @@ ap_i2c_audio: &i2c8 {
 					<1 10 RK_FUNC_GPIO &pcfg_pull_down>,
 					<1 7 RK_FUNC_GPIO &pcfg_pull_down>,
 					<1 8 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+	};
+
+	spi5 {
+		spi5_cs0_low_clk_low: spi5-cs-low-clk-low {
+			rockchip,pins = <2 22 RK_FUNC_GPIO &pcfg_output_low>,
+					<2 23 RK_FUNC_GPIO &pcfg_output_low>;
+		};
+
+		spi5_cs0_high_clk_low: spi5-cs-high-clk-low {
+			rockchip,pins = <2 22 RK_FUNC_GPIO &pcfg_output_low>,
+					<2 23 RK_FUNC_GPIO &pcfg_output_high>;
 		};
 	};
 

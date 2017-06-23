@@ -1457,9 +1457,9 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 		    in->height > bi->info.isp.sp.input.max_height)
 			continue;
 
-		q_fmt = queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
-
 		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_OUT])) {
+			q_fmt = queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
+
 			if (bi->info.isp.num_output_pins <= 0)
 				continue;
 			for (j = 0; j < bi->info.isp.num_output_formats; j++)
@@ -1479,9 +1479,9 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 				continue;
 		}
 
-		q_fmt = queue[IPU3_CSS_QUEUE_VF].css_fmt->frame_format;
-
 		if (ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_VF])) {
+			q_fmt = queue[IPU3_CSS_QUEUE_VF].css_fmt->frame_format;
+
 			if (bi->info.isp.num_output_pins <= 1)
 				continue;
 			for (j = 0; j < bi->info.isp.num_output_formats; j++)

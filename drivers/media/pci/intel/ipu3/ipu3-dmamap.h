@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2017 Intel Corporation.
+ * Copyright (C) 2017 Google, Inc.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License version
@@ -15,6 +16,7 @@
 #ifndef __IPU3_DMAMAP_H
 #define __IPU3_DMAMAP_H
 
-extern struct dma_map_ops ipu3_dmamap_ops;
+int ipu3_dmamap_init(struct device *dev, u64 dma_base, u64 size);
+void ipu3_dmamap_cleanup(struct device *dev);
 
 #endif

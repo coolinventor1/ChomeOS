@@ -52,6 +52,24 @@
       "revId": "8255048e0e7336e9cde7ffb5e2e6323a0704e7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "822ce06f_a2064440",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-06-23T16:25:51Z",
+      "side": 1,
+      "message": "Are you updating the patch on the list then? they should be equal so we don\u0027t have conflicting code once things are applied.",
+      "parentUuid": "233d6788_5481ba9f",
+      "revId": "8255048e0e7336e9cde7ffb5e2e6323a0704e7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

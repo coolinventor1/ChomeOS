@@ -13,12 +13,14 @@
  *
  */
 
+#include <linux/dma-iommu.h>
 #include <linux/iova.h>
 #include <linux/iommu.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <linux/slab.h>
+#include <linux/vmalloc.h>
 
 #include <asm/cacheflush.h>
 
@@ -229,8 +231,7 @@ static struct iommu_domain *ipu3_mmu_domain_alloc(unsigned int type)
 	 * Allocate the array of L2PT CPU pointers, initialized to zero,
 	 * which means the dummy L2PT allocated above.
 	 */
-	mmu_dom->l2pts = kvmalloc_array(IPU3_PT_PTES, sizeof(*mmu_dom->l2pts),
-					GFP_KERNEL | __GFP_ZERO);
+	mmu_dom->l2pts = vzalloc(IPU3_PT_PTES * sizeof(*mmu_dom->l2pts));
 	if (!mmu_dom->l2pts)
 		goto fail_l2pt;
 
@@ -258,7 +259,7 @@ static void ipu3_mmu_domain_free(struct iommu_domain *domain)
 
 	for (pte = 0; pte < IPU3_PT_PTES; ++pte)
 		ipu3_mmu_free_page_table(mmu_dom->l2pts[pte]); /* NULL-safe */
-	kvfree(mmu_dom->l2pts);
+	vfree(mmu_dom->l2pts);
 
 	ipu3_mmu_free_page_table(mmu_dom->dummy_l2pt);
 	kfree(mmu_dom->dummy_page);

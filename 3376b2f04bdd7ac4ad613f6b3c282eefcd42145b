@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4963b4d5_792b48e1",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "Is this file even included if the CONFIG option is turned off?\nIf it\u0027s included, shouldn\u0027t this #ifdef wrap the entire file?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f4708e_9268ca5f",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "is there a reason why this needs to be last?  Logically it goes better a few lines up, before the threshold calculations.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f55bd9b_d244138c",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "I would take this out, it doesn\u0027t seem to mean anything.  Whether the index is used or not depends on low_mem_threshold_count, not on any particular value of the element.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea489b1_60be9eee",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "should this be low_mem_threshold_last for consistency?",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6dcad14_8fb212f6",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027re setting this any more.  Have you fully tested the code?",
+      "range": {
+        "startLine": 101,
+        "startChar": 44,
+        "endLine": 101,
+        "endChar": 57
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3641fd64_f44fb9ba",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "This name makes it sound like there is some special conversion from a low_mem_margin to a mm threshold (or something), but it\u0027s just a change of units.  Maybe it should be \"mb_to_pages()\"?",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a81eb8_7fb6aec5",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T01:00:10Z",
+      "side": 1,
+      "message": "Mmm.  Sorry, I just noticed that maybe we should use kstrtoul() instead.  Of course this could diminish the reusability of the patches, I don\u0027t know how far back that goes.",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -27,9 +27,9 @@
  * to driver-specific character of this file.
  */
 
-static pgprot_t __get_dma_pgprot(unsigned long attrs, pgprot_t prot)
+static pgprot_t __get_dma_pgprot(struct dma_attrs *attrs, pgprot_t prot)
 {
-	if (attrs & DMA_ATTR_NON_CONSISTENT)
+	if (dma_get_attr(DMA_ATTR_NON_CONSISTENT, attrs))
 		return prot;
 	return pgprot_writecombine(prot);
 }
@@ -48,9 +48,9 @@ static void flush_page(struct device *dev, const void *virt, phys_addr_t phys)
 
 static void *ipu3_dmamap_alloc(struct device *dev, size_t size,
 			       dma_addr_t *handle, gfp_t gfp,
-			       unsigned long attrs)
+			       struct dma_attrs *attrs)
 {
-	int ioprot = dma_info_to_prot(DMA_BIDIRECTIONAL, false, attrs);
+	int ioprot = dma_direction_to_prot(DMA_BIDIRECTIONAL, false);
 	size_t iosize = size;
 	struct page **pages;
 	pgprot_t prot;
@@ -61,7 +61,7 @@ static void *ipu3_dmamap_alloc(struct device *dev, size_t size,
 
 	if (WARN(!gfpflags_allow_blocking(gfp),
 		 "atomic allocations not supported\n") ||
-	    WARN(attrs & DMA_ATTR_FORCE_CONTIGUOUS,
+	    WARN(dma_get_attr(DMA_ATTR_FORCE_CONTIGUOUS, attrs),
 	         "contiguous allocations not supported\n"))
 		return NULL;
 
@@ -100,7 +100,7 @@ static void *ipu3_dmamap_alloc(struct device *dev, size_t size,
 }
 
 static void ipu3_dmamap_free(struct device *dev, size_t size, void *cpu_addr,
-			     dma_addr_t handle, unsigned long attrs)
+			     dma_addr_t handle, struct dma_attrs *attrs)
 {
 	struct page **pages;
 	size_t iosize = size;
@@ -121,7 +121,7 @@ static void ipu3_dmamap_free(struct device *dev, size_t size, void *cpu_addr,
 
 static int ipu3_dmamap_mmap(struct device *dev, struct vm_area_struct *vma,
 			    void *cpu_addr, dma_addr_t dma_addr, size_t size,
-			    unsigned long attrs)
+			    struct dma_attrs *attrs)
 {
 	struct page **pages;
 
@@ -136,7 +136,7 @@ static int ipu3_dmamap_mmap(struct device *dev, struct vm_area_struct *vma,
 
 static int ipu3_dmamap_get_sgtable(struct device *dev, struct sg_table *sgt,
 				   void *cpu_addr, dma_addr_t dma_addr,
-				   size_t size, unsigned long attrs)
+				   size_t size, struct dma_attrs *attrs)
 {
 	unsigned int count = PAGE_ALIGN(size) >> PAGE_SHIFT;
 	struct page **pages;
@@ -172,13 +172,13 @@ static void ipu3_dmamap_sync_single_for_device(struct device *dev,
 static dma_addr_t ipu3_dmamap_map_page(struct device *dev, struct page *page,
 				   unsigned long offset, size_t size,
 				   enum dma_data_direction dir,
-				   unsigned long attrs)
+				   struct dma_attrs *attrs)
 {
-	int prot = dma_info_to_prot(dir, false, attrs);
+	int prot = dma_direction_to_prot(dir, false);
 	dma_addr_t dev_addr = iommu_dma_map_page(dev, page, offset, size, prot);
 
 	if (!iommu_dma_mapping_error(dev, dev_addr) &&
-	    (attrs & DMA_ATTR_SKIP_CPU_SYNC) == 0)
+	    (dma_get_attr(DMA_ATTR_SKIP_CPU_SYNC, attrs)) == 0)
 		ipu3_dmamap_sync_single_for_device(dev, dev_addr, size, dir);
 
 	return dev_addr;
@@ -186,9 +186,9 @@ static dma_addr_t ipu3_dmamap_map_page(struct device *dev, struct page *page,
 
 static void ipu3_dmamap_unmap_page(struct device *dev, dma_addr_t dev_addr,
 			       size_t size, enum dma_data_direction dir,
-			       unsigned long attrs)
+			       struct dma_attrs *attrs)
 {
-	if ((attrs & DMA_ATTR_SKIP_CPU_SYNC) == 0)
+	if ((dma_get_attr(DMA_ATTR_SKIP_CPU_SYNC, attrs)) == 0)
 		ipu3_dmamap_sync_single_for_cpu(dev, dev_addr, size, dir);
 
 	iommu_dma_unmap_page(dev, dev_addr, size, dir, attrs);
@@ -218,20 +218,20 @@ static void ipu3_dmamap_sync_sg_for_device(struct device *dev,
 
 static int ipu3_dmamap_map_sg(struct device *dev, struct scatterlist *sgl,
 			      int nents, enum dma_data_direction dir,
-			      unsigned long attrs)
+			      struct dma_attrs *attrs)
 {
-	if ((attrs & DMA_ATTR_SKIP_CPU_SYNC) == 0)
+	if ((dma_get_attr(DMA_ATTR_SKIP_CPU_SYNC, attrs)) == 0)
 		ipu3_dmamap_sync_sg_for_device(dev, sgl, nents, dir);
 
 	return iommu_dma_map_sg(dev, sgl, nents,
-				dma_info_to_prot(dir, false, attrs));
+				dma_direction_to_prot(dir, false));
 }
 
 static void ipu3_dmamap_unmap_sg(struct device *dev, struct scatterlist *sgl,
 				 int nents, enum dma_data_direction dir,
-				 unsigned long attrs)
+				 struct dma_attrs *attrs)
 {
-	if ((attrs & DMA_ATTR_SKIP_CPU_SYNC) == 0)
+	if ((dma_get_attr(DMA_ATTR_SKIP_CPU_SYNC, attrs)) == 0)
 		ipu3_dmamap_sync_sg_for_cpu(dev, sgl, nents, dir);
 
 	iommu_dma_unmap_sg(dev, sgl, nents, dir, attrs);
@@ -250,8 +250,6 @@ static struct dma_map_ops ipu3_dmamap_ops = {
 	.sync_single_for_device = ipu3_dmamap_sync_single_for_device,
 	.sync_sg_for_cpu = ipu3_dmamap_sync_sg_for_cpu,
 	.sync_sg_for_device = ipu3_dmamap_sync_sg_for_device,
-	.map_resource = iommu_dma_map_resource,
-	.unmap_resource = iommu_dma_unmap_resource,
 	.mapping_error = iommu_dma_mapping_error,
 };
 
@@ -279,25 +277,21 @@ int ipu3_dmamap_init(struct device *dev, u64 dma_base, u64 size)
 		 dev_name(dev)))
 		return -EINVAL;
 
-	ret = iommu_dma_init_domain(domain, dma_base, size, dev);
+	ret = iommu_dma_init_domain(domain, dma_base, size);
 	if (ret) {
 		pr_warn("Failed to init IOMMU domain for device %s\n",
 			dev_name(dev));
 		return ret;
 	}
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
 	dev->archdata.dma_ops = &ipu3_dmamap_ops;
-#else
-	dev->dma_ops = &ipu3_dmamap_ops;
-#endif
 	return 0;
 }
 EXPORT_SYMBOL_GPL(ipu3_dmamap_init);
 
 void ipu3_dmamap_cleanup(struct device *dev)
 {
-	dev->dma_ops = NULL;
+	dev->archdata.dma_ops = &ipu3_dmamap_ops;
 	iommu_dma_cleanup();
 }
 EXPORT_SYMBOL_GPL(ipu3_dmamap_cleanup);

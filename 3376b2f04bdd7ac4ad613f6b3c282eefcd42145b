@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d9665f0d_77d5e43a",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T03:27:03Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "3a675f1d_528fdca0",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9f4708e_9268ca5f",
         "filename": "include/linux/low-mem-notify.h",
         "patchSetId": 3
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "f1067dfc_e00cfab1",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T03:27:03Z",
+      "side": 1,
+      "message": "Sounds good.  It probably doesn\u0027t need to be a global variable any more or does it?  You can figure it out.",
+      "parentUuid": "a563e8d0_c9c97597",
+      "range": {
+        "startLine": 101,
+        "startChar": 44,
+        "endLine": 101,
+        "endChar": 57
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3641fd64_f44fb9ba",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -284,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "3de7d717_8ad3896e",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T03:27:03Z",
+      "side": 1,
+      "message": "Yeah looks like I named it.  That is super-annoying. :)",
+      "parentUuid": "9235178b_8c29b7ec",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 41
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6a81eb8_7fb6aec5",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -319,6 +391,30 @@
       "side": 1,
       "message": "it looks like despite the warnings that simple_strtoul is deprecated, it is still used in over 1000 places in the kernel, and also it doesn\u0027t offer an equivalent API because it doesn\u0027t return a count of characters consumed.  I can try to do something else though to avoid the warning.",
       "parentUuid": "f6a81eb8_7fb6aec5",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 32
+      },
+      "revId": "3376b2f04bdd7ac4ad613f6b3c282eefcd42145b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14b6268_8a84f749",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-24T03:27:03Z",
+      "side": 1,
+      "message": "OK to keep using it then.  Or something else.  Up to you.",
+      "parentUuid": "a0c18e65_bf9e4331",
       "range": {
         "startLine": 172,
         "startChar": 18,

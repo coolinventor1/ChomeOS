@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65271a7d_727ecd83",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 2,
+        "startChar": 42,
+        "endLine": 2,
+        "endChar": 52
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086f9424_e61104bd",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "This should be like below,\n* Modified from:\n*   Intel Kabylake I2S Machine driver supporting MAXIM98927 and\n*   RT5663 codecs",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e03dc51_cf566d33",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "not needed and isn\u0027t self-explanatory.\nI too should have removed this in poppy mach driver",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 59
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99aa6d66_bf0b1c3f",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "Query: We were only using hdmi pin-5 and pin-6 for chromebooks, does fizz use three ports ?\nIf not, then we wont be needing all this HDMI jacks and initialization",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 1
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7dd579c_fe4ce5bb",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "again 3 FEs don\u0027t make sense here as we have only 2 pins to use in chromebooks, not aware of fizz\u0027s h/w although",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 3
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de4aa7b2_beacc082",
+        "filename": "sound/soc/intel/boards/kbl_rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-26T19:00:19Z",
+      "side": 1,
+      "message": "3 hdmi here again",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 3
+      },
+      "revId": "c04f168f6b48ac030558777c6182f7dfc88c8754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

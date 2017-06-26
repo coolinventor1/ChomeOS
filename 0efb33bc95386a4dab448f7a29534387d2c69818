@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "f31a4ba8_daa4c55d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-26T23:33:27Z",
+      "side": 1,
+      "message": "Not too strongly, but the semantics is not obvious from the name. Maybe call it \"hci_le_splitter_allow_tx\"?\n\nStill the open question about potentially missing kfree_skb() if tx is rejected.",
+      "parentUuid": "d8ce3793_72ac99f7",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed0a2d8_152874f2",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 15

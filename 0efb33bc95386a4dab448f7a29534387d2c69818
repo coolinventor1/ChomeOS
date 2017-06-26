@@ -305,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "7c526f3c_138683a2",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-06-26T23:33:37Z",
+      "side": 1,
+      "message": "ok, will do",
+      "parentUuid": "2dea07f2_3f962332",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e3c4510_7b6c613d",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 15
@@ -399,6 +417,24 @@
       "side": 1,
       "message": "It is not only about having multiple physical devices. What happens if you re-initialize the controller? Does it get torn down and re-created? Let\u0027s say you reloading firmware for some reason?\n\nWhy don\u0027t you stick a \"splitter\" pointer into struct hci_dev?",
       "parentUuid": "05d8b320_35ffb673",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39e4b46b_234194be",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-06-26T23:33:37Z",
+      "side": 1,
+      "message": "i am doing my best to minimize changes to bluez code at expense of everything else. we\u0027ll have to forever take patches to bluez\u0027s kernel parts and i don\u0027t want to touch any structs at all.",
+      "parentUuid": "a55c6377_cc629bcf",
       "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

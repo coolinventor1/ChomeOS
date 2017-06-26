@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "d8ce3793_72ac99f7",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-06-26T22:38:30Z",
+      "side": 1,
+      "message": "i liked it as a bool because it answers the simple question of \"should we allow this packet to continue or not?\"  If you feel strongly about changing this to int, i can do it",
+      "parentUuid": "969a066f_7680aa5e",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed0a2d8_152874f2",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 15

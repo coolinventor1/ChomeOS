@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "f3572abf_5f09581c",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-26T21:58:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb0900ea_16fefc87",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd5efc9_a9b27867",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Allocate still could fail, just edma_alloc_rx_buf() don\u0027t return negative value.\n\nThere is still a problem, if in 1st iteration, no sk_buff get allocated in edma_alloc_rx_buf(), then in subsequent  iterations, clean_count will start from EDMA_RX_BUFFER_WRITE + 1, and it never get the chance to refill the Rx ring.\n \nIt should be:\nif (cleaned_count \u003e\u003d EDMA_RX_BUFFER_WRITE) {",
       "parentUuid": "b0b6e489_f0a19561",
+      "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56faa8a5_bfda29a4",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-26T21:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec54ed90_74b23f2e",
       "revId": "1322e9e403e517ccfac2818333b2e7e4c2cba081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb53b37_feda1294",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-26T21:58:29Z",
+      "side": 1,
+      "message": "This assignment is needed to avoid calling napi_complete() at line 2145.\n\nBut it\u0027s also causing us to lie to the caller about how much work was actually done on this iteration. It could be zero work was done if edma_alloc_rx_buf() fails early. Wouldn\u0027t it be more honest to assign budget \u003d work_done here?\n\nIf work_done \u003d\u003d 0, do we need to write the EDMA_REG_RX_ISR/TX_ISR registers _again_? (I say again since if we didn\u0027t process any packets, nothing changed).  In other words, could we just return work_done here in that case and not bother assigning anything?\n\nBut I don\u0027t know what gets logged by the caller or what the caller of edma_poll() does with the return value.",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

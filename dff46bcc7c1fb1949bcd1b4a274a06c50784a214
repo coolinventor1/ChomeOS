@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b6a75ed_2923e2b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-26T16:55:19Z",
+      "side": 1,
+      "message": "enabe the wake...",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f893ad2c_071198e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-26T16:55:19Z",
+      "side": 1,
+      "message": "user?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8ea7b1_f9ff0ac7",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-06-26T16:55:19Z",
+      "side": 1,
+      "message": "make config changes in separate commits.",
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

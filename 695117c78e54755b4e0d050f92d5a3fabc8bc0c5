@@ -34,6 +34,24 @@
       "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225ae199_52dbff44",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-26T23:18:28Z",
+      "side": 1,
+      "message": "Ok - Can we add a comment explaining why line 2125 is ok as-is? The next person to read through this code will likely get this wrong (like I did).\n\nWe aren\u0027t re-enabling interrupts. But lines 2140-2141are unconditionally clearing the interrupt status bits.  If \"work_done\" was zero, seems like we should only clear TX status and not RX status (since we can continue to TX and process TX events).",
+      "parentUuid": "5ffc1bee_20054c4f",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

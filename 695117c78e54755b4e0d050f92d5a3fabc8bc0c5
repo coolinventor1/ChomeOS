@@ -16,6 +16,24 @@
       "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ffc1bee_20054c4f",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-26T22:20:54Z",
+      "side": 1,
+      "message": "That\u0027s ok, setting return value of work_done to budget indicates more works is needed. Basically, telling kernel to schedule poll() again.\nPlease note here we don\u0027t clear Rx interrupt  status. This is to ensure poll() will be reschedule until the deficit in Rx buffer get replenished.",
+      "parentUuid": "7bb53b37_feda1294",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -269,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "2dea07f2_3f962332",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-26T23:25:28Z",
+      "side": 1,
+      "message": "No it is both setter and checker. There are parts of code that I believe have nothing to so with setting \u0027cur_dev\u0027, but that are calling this fucntion to see if they are dealing with \"their\" device. It is much clearer to have a separate setter and checker.",
+      "parentUuid": "65e84700_4cbdf2d5",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e3c4510_7b6c613d",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 15
@@ -345,6 +363,24 @@
       "side": 1,
       "message": "we have no plans to support devices with \u003e\u003d2 BT device using this code\n[at least for now]",
       "parentUuid": "d8369139_e70d8b39",
+      "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a55c6377_cc629bcf",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-26T23:25:28Z",
+      "side": 1,
+      "message": "It is not only about having multiple physical devices. What happens if you re-initialize the controller? Does it get torn down and re-created? Let\u0027s say you reloading firmware for some reason?\n\nWhy don\u0027t you stick a \"splitter\" pointer into struct hci_dev?",
+      "parentUuid": "05d8b320_35ffb673",
       "revId": "0efb33bc95386a4dab448f7a29534387d2c69818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

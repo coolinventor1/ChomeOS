@@ -34,6 +34,24 @@
       "revId": "c66a67d61cc0d72136746cecd39760d18bd70c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966f9e21_ade0c111",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-06-27T09:25:10Z",
+      "side": 1,
+      "message": "Currently i\u0027m blocked with MST changes, back-porting patches is still in progress to v4.4, until this is done, we need to use this patch.\nWe have scheduled a meeting for this, this evening, will check on this and update.",
+      "parentUuid": "4ba9756c_d3209a59",
+      "revId": "c66a67d61cc0d72136746cecd39760d18bd70c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

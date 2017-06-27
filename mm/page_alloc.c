@@ -76,6 +76,8 @@ DEFINE_PER_CPU(int, numa_node);
 EXPORT_PER_CPU_SYMBOL(numa_node);
 #endif
 
+DEFINE_PER_CPU(u64, progress_counter);
+
 #ifdef CONFIG_HAVE_MEMORYLESS_NODES
 /*
  * N.B., Do NOT reference the '_numa_mem_' per cpu variable directly.
@@ -2147,6 +2149,25 @@ this_zone_full:
 	return NULL;
 }
 
+u64 global_progress(void)
+{
+	int cpu;
+	u64 total = 0;
+
+	for_each_possible_cpu(cpu)
+		total += per_cpu(progress_counter, cpu);
+
+	return total;
+}
+
+static inline void record_this_cpu_progress(void)
+{
+	/* I don't think we need to disable preemption because if preemption
+	 * happens, some progress will still be recorded.
+	 */
+	__get_cpu_var(progress_counter)++;
+}
+
 /*
  * Large machines with many possible nodes should not always dump per-node
  * meminfo in irq context.
@@ -2569,6 +2590,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
 	enum migrate_mode migration_mode = MIGRATE_ASYNC;
 	bool deferred_compaction = false;
 	int contended_compaction = COMPACT_CONTENDED_NONE;
+	u64 starting_progress;
 
 	/*
 	 * In the slowpath, we sanity check order to avoid ever trying to
@@ -2617,6 +2639,8 @@ restart:
 	}
 
 rebalance:
+	starting_progress = global_progress();
+
 	/* This is the last chance, in general, before the goto nopage. */
 	page = get_page_from_freelist(gfp_mask, nodemask, order, zonelist,
 			high_zoneidx, alloc_flags & ~ALLOC_NO_WATERMARKS,
@@ -2727,7 +2751,12 @@ rebalance:
 	 * If we failed to make any progress reclaiming, then we are
 	 * running out of options and have to consider going OOM
 	 */
-	if (!did_some_progress) {
+	if (did_some_progress)
+		record_this_cpu_progress();
+	else {
+		/* Did someone else make progress? */
+		if (global_progress() > starting_progress)
+			goto restart;
 		if (oom_gfp_allowed(gfp_mask)) {
 			if (oom_killer_disabled)
 				goto nopage;
@@ -2791,6 +2820,7 @@ nopage:
 	warn_alloc_failed(gfp_mask, order, NULL);
 	return page;
 got_pg:
+	record_this_cpu_progress();
 	if (kmemcheck_enabled)
 		kmemcheck_pagealloc_alloc(page, order, gfp_mask);
 
@@ -2853,7 +2883,9 @@ retry_cpuset:
 	page = get_page_from_freelist(gfp_mask|__GFP_HARDWALL, nodemask, order,
 			zonelist, high_zoneidx, alloc_flags,
 			preferred_zone, classzone_idx, migratetype);
-	if (unlikely(!page)) {
+	if (likely(page))
+		record_this_cpu_progress();
+	else {
 		/*
 		 * Runtime PM, block IO and its error handling path
 		 * can deadlock because I/O on the device might not

@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "64cf8848_ddfdb5db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-06-27T08:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f893ad2c_071198e9",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc060ffc_a8854c77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-06-27T08:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6a75ed_2923e2b0",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed8ea7b1_f9ff0ac7",
         "filename": "chromeos/config/x86_64/common.config",
         "patchSetId": 3
@@ -59,6 +107,24 @@
       "writtenOn": "2017-06-26T16:55:19Z",
       "side": 1,
       "message": "make config changes in separate commits.",
+      "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a790670_e5e1c340",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-06-27T08:55:37Z",
+      "side": 1,
+      "message": "Separated to CL:549678\nThanks!",
+      "parentUuid": "ed8ea7b1_f9ff0ac7",
       "revId": "dff46bcc7c1fb1949bcd1b4a274a06c50784a214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

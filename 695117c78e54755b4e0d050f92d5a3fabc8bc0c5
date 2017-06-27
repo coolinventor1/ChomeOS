@@ -106,6 +106,24 @@
       "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3302cac_4227fc2d",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-27T00:29:01Z",
+      "side": 1,
+      "message": "This is how NAPI operate. Here it is in polling mode and it is suppose to clear all HW interrupt.\n\nHardware interrupt status only matters after napi_complete() and switch back to interrupt mode.",
+      "parentUuid": "1b1f242f_7658663f",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

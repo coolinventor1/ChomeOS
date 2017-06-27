@@ -16,6 +16,24 @@
       "revId": "c66a67d61cc0d72136746cecd39760d18bd70c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba9756c_d3209a59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-06-27T08:51:39Z",
+      "side": 1,
+      "message": "This messages is copied from Naveen\u0027s commit for Poppy driver.\nThe hdac_hdmi code is quite different than upstream. A quick look up I found least 20 and more commits needs to be backported so we need Intel\u0027s help to decide if we need anything from upstream hdac_hdmi driver.\n\nNaveen: can you help advise? If there\u0027s no plan to use upstream hda hdmi driver, I can merge this commit to the machine driver instead of keeping the compilation fix alone.",
+      "parentUuid": "eb93a55f_7bf08e0c",
+      "revId": "c66a67d61cc0d72136746cecd39760d18bd70c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

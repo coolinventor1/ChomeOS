@@ -124,6 +124,24 @@
       "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b112c7f7_ca30980f",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-27T01:47:49Z",
+      "side": 1,
+      "message": "Ack - I understood this was in polling mode and that the driver is responsible for clearing hw status....my concern was there might side effects of clearing the hw status that the polling mode code wasn\u0027t handling. Sounds like there aren\u0027t any side effects either. :)",
+      "parentUuid": "e3302cac_4227fc2d",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

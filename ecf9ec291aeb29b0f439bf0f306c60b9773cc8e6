@@ -22,6 +22,30 @@
       "revId": "ecf9ec291aeb29b0f439bf0f306c60b9773cc8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85969d1f_5e356ea7",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-27T00:49:28Z",
+      "side": 1,
+      "message": "it could happen if !CONFIG_SYSFS",
+      "parentUuid": "6a8dd7ab_7075295a",
+      "range": {
+        "startLine": 291,
+        "startChar": 5,
+        "endLine": 291,
+        "endChar": 30
+      },
+      "revId": "ecf9ec291aeb29b0f439bf0f306c60b9773cc8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

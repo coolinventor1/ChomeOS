@@ -88,6 +88,24 @@
       "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1f242f_7658663f",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-27T00:12:22Z",
+      "side": 1,
+      "message": "ACK - I overlooked that rx_status wasn\u0027t being cleared if rx_pending_fill was set. That does guarantee we will handle RX again later.\n\nBut I\u0027m still concerned that shadow_rx_status is used to update EDMA_REG_RX_ISR and not rx_status. This means that the HW is being told \"we handled everything in this queue\" while in fact we might not have (in the case when rx_status !\u003d shadow_rx_status). Is there any chance of the HW changing the state of the queues that we haven\u0027t handled yet?\n\nthanks for adding the comment!",
+      "parentUuid": "f82265fa_7fe10cdb",
+      "revId": "695117c78e54755b4e0d050f92d5a3fabc8bc0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

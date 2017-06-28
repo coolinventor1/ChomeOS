@@ -15,6 +15,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/firmware.h>
 #include <linux/gcd.h>
+#include <linux/iopoll.h>
 #include <linux/slab.h>
 #include <linux/string.h>
 #include <linux/swab.h>
@@ -222,27 +223,20 @@ static void writes(void *mem, ssize_t len, void __iomem *reg)
 }
 
 /* Wait until register `reg', masked with `mask', becomes `cmp' */
-static int ipu3_css_hw_wait(struct ipu3_css *css, int reg, u32 mask, u32 cmp)
+static int ipu3_hw_wait(void __iomem *base, int reg, u32 mask, u32 cmp)
 {
-	static const unsigned int delay = 1000;
-	unsigned int maxloops = 1000000 / 10 / delay;
+	u32 val;
 
-	do {
-		if ((readl(css->base + reg) & mask) == cmp)
-			return 0;
-		usleep_range(delay, 2 * delay);
-	} while (--maxloops);
-
-	return -EIO;
+	return readl_poll_timeout(base + reg, val, (val & mask) == cmp,
+				  1000, 100 * 1000);
 }
 
 /* Initialize the IPU3 CSS hardware and associated h/w blocks */
 
-int ipu3_css_set_powerup(struct ipu3_css *css)
+int ipu3_css_set_powerup(struct device *dev, void __iomem *base)
 {
-	struct device *dev = css->dev;
-	void __iomem *const base = css->base;
-	u32 pm_ctrl, state;
+	static const unsigned int freq = 320;
+	u32 pm_ctrl, state, val;
 
 	dev_dbg(dev, "power up.\n");
 	/* Clear the CSS busy signal */
@@ -250,9 +244,11 @@ int ipu3_css_set_powerup(struct ipu3_css *css)
 	writel(0, base + IMGU_REG_GP_BUSY);
 
 	/* Wait for idle signal */
-	if (ipu3_css_hw_wait(css, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
-						IMGU_STATE_IDLE_STS))
-		dev_warn(dev, "failed to set CSS idle\n");
+	if (ipu3_hw_wait(base, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
+			 IMGU_STATE_IDLE_STS)) {
+		dev_err(dev, "failed to set CSS idle\n");
+		goto fail;
+	}
 
 	/* Reset the css */
 	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_FORCE_RESET,
@@ -272,9 +268,11 @@ int ipu3_css_set_powerup(struct ipu3_css *css)
 	if (state & IMGU_STATE_POWER_DOWN) {
 		writel(IMGU_PM_CTRL_RACE_TO_HALT | IMGU_PM_CTRL_START,
 			base + IMGU_REG_PM_CTRL);
-		if (ipu3_css_hw_wait(css, IMGU_REG_PM_CTRL,
-					IMGU_PM_CTRL_START, 0))
-			dev_warn(dev, "failed to power up CSS\n");
+		if (ipu3_hw_wait(base, IMGU_REG_PM_CTRL,
+				 IMGU_PM_CTRL_START, 0)) {
+			dev_err(dev, "failed to power up CSS\n");
+			goto fail;
+		}
 		usleep_range(2000, 3000);
 	} else {
 		writel(IMGU_PM_CTRL_RACE_TO_HALT, base + IMGU_REG_PM_CTRL);
@@ -283,22 +281,58 @@ int ipu3_css_set_powerup(struct ipu3_css *css)
 	/* Set the busy bit */
 	writel(readl(base + IMGU_REG_GP_BUSY) | 1, base + IMGU_REG_GP_BUSY);
 
+	/* Set CSS clock frequency */
+	pm_ctrl = readl(base + IMGU_REG_PM_CTRL);
+	val = pm_ctrl & ~(IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
+	writel(val, base + IMGU_REG_PM_CTRL);
+	writel(0, base + IMGU_REG_GP_BUSY);
+	if (ipu3_hw_wait(base, IMGU_REG_STATE,
+			 IMGU_STATE_PWRDNM_FSM_MASK, 0)) {
+		dev_err(dev, "failed to pwrdn CSS\n");
+		goto fail;
+	}
+	val = (freq / IMGU_SYSTEM_REQ_FREQ_DIVIDER) & IMGU_SYSTEM_REQ_FREQ_MASK;
+	writel(val, base + IMGU_REG_SYSTEM_REQ);
+	writel(1, base + IMGU_REG_GP_BUSY);
+	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_FORCE_HALT,
+		base + IMGU_REG_PM_CTRL);
+	if (ipu3_hw_wait(base, IMGU_REG_STATE, IMGU_STATE_HALT_STS,
+			 IMGU_STATE_HALT_STS)) {
+		dev_err(dev, "failed to halt CSS\n");
+		goto fail;
+	}
+
+	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_START,
+		base + IMGU_REG_PM_CTRL);
+	if (ipu3_hw_wait(base, IMGU_REG_PM_CTRL, IMGU_PM_CTRL_START, 0)) {
+		dev_err(dev, "failed to start CSS\n");
+		goto fail;
+	}
+	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_FORCE_UNHALT,
+		base + IMGU_REG_PM_CTRL);
+
+	val = readl(base + IMGU_REG_PM_CTRL);	/* get pm_ctrl */
+	val &= ~(IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
+	val |= pm_ctrl & (IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
+	writel(val, base + IMGU_REG_PM_CTRL);
+
 	return 0;
+
+fail:
+	ipu3_css_set_powerdown(dev, base);
+	return -EIO;
 }
 
-int ipu3_css_set_powerdown(struct ipu3_css *css)
+int ipu3_css_set_powerdown(struct device *dev, void __iomem *base)
 {
-	struct device *dev = css->dev;
-	void __iomem *const base = css->base;
-
 	dev_dbg(dev, "power down.\n");
 	/* Clear the CSS busy signal */
 	readl(base + IMGU_REG_GP_BUSY);
 	writel(0, base + IMGU_REG_GP_BUSY);
 
 	/* Wait for idle signal */
-	if (ipu3_css_hw_wait(css, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
-						IMGU_STATE_IDLE_STS))
+	if (ipu3_hw_wait(base, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
+			 IMGU_STATE_IDLE_STS))
 		dev_warn(dev, "failed to set CSS idle\n");
 
 	/* Reset the css */
@@ -359,45 +393,9 @@ static int ipu3_css_hw_init(struct ipu3_css *css)
 		},
 	};
 
-	static const unsigned int freq = 320;
 	struct device *dev = css->dev;
 	void __iomem *const base = css->base;
-	u32 pm_ctrl, val, i;
-
-	/* Set CSS clock frequency */
-
-	pm_ctrl = readl(base + IMGU_REG_PM_CTRL);
-	val = pm_ctrl & ~(IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
-	writel(val, base + IMGU_REG_PM_CTRL);
-	writel(0, base + IMGU_REG_GP_BUSY);
-	if (ipu3_css_hw_wait(css, IMGU_REG_STATE,
-				IMGU_STATE_PWRDNM_FSM_MASK, 0))
-		dev_err(dev, "failed to pwrdn CSS\n");
-	val = (freq / IMGU_SYSTEM_REQ_FREQ_DIVIDER) & IMGU_SYSTEM_REQ_FREQ_MASK;
-	writel(val, base + IMGU_REG_SYSTEM_REQ);
-	writel(1, base + IMGU_REG_GP_BUSY);
-	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_FORCE_HALT,
-		base + IMGU_REG_PM_CTRL);
-	if (ipu3_css_hw_wait(css, IMGU_REG_STATE, IMGU_STATE_HALT_STS,
-				IMGU_STATE_HALT_STS))
-		dev_err(dev, "failed to halt CSS\n");
-
-	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_START,
-		base + IMGU_REG_PM_CTRL);
-	if (ipu3_css_hw_wait(css, IMGU_REG_PM_CTRL, IMGU_PM_CTRL_START, 0))
-		dev_err(dev, "failed to start CSS\n");
-	writel(readl(base + IMGU_REG_PM_CTRL) | IMGU_PM_CTRL_FORCE_UNHALT,
-		base + IMGU_REG_PM_CTRL);
-
-	val = readl(base + IMGU_REG_PM_CTRL);	/* get pm_ctrl */
-	val &= ~(IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
-	val |= pm_ctrl & (IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
-	writel(val, base + IMGU_REG_PM_CTRL);
-
-	/* Set MMU L1 table address and flush TLB */
-
-	writel(css->mmu_l1_addr >> IMGU_MMU_PADDR_SHIFT,
-		base + IMGU_REG_L1_PHYS);
+	u32 val, i;
 
 	/* Set up interrupts */
 
@@ -516,9 +514,9 @@ static int ipu3_css_hw_start_sp(struct ipu3_css *css, int sp)
 	writel(readl(base + IMGU_REG_SP_CTRL(sp))
 		| IMGU_CTRL_START | IMGU_CTRL_RUN, base + IMGU_REG_SP_CTRL(sp));
 
-	if (ipu3_css_hw_wait(css, IMGU_REG_SP_DMEM_BASE(sp)
-				+ bi->info.sp.sw_state,
-				~0, IMGU_ABI_SP_SWSTATE_INITIALIZED))
+	if (ipu3_hw_wait(css->base, IMGU_REG_SP_DMEM_BASE(sp)
+			 + bi->info.sp.sw_state,
+			 ~0, IMGU_ABI_SP_SWSTATE_INITIALIZED))
 		return -EIO;
 
 	return 0;
@@ -576,8 +574,9 @@ static int ipu3_css_hw_start(struct ipu3_css *css)
 
 	writel(readl(base + IMGU_REG_ISP_CTRL)
 		| IMGU_CTRL_START | IMGU_CTRL_RUN, base + IMGU_REG_ISP_CTRL);
-	if (ipu3_css_hw_wait(css, IMGU_REG_ISP_DMEM_BASE + bl->info.bl.sw_state,
-				~0, IMGU_ABI_BL_SWSTATE_OK)) {
+	if (ipu3_hw_wait(css->base, IMGU_REG_ISP_DMEM_BASE
+			 + bl->info.bl.sw_state, ~0,
+			 IMGU_ABI_BL_SWSTATE_OK)) {
 		dev_err(css->dev, "failed to start bootloader\n");
 		return -EIO;
 	}
@@ -643,8 +642,8 @@ static void ipu3_css_hw_cleanup(struct ipu3_css *css)
 	writel(0, base + IMGU_REG_GP_BUSY);
 
 	/* Wait for idle signal */
-	if (ipu3_css_hw_wait(css, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
-				IMGU_STATE_IDLE_STS))
+	if (ipu3_hw_wait(css->base, IMGU_REG_STATE, IMGU_STATE_IDLE_STS,
+			 IMGU_STATE_IDLE_STS))
 		dev_err(css->dev, "failed to shut down hw cleanly\n");
 
 	/* Reset the css */

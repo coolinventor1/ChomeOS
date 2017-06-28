@@ -134,7 +134,7 @@ struct ipu3_css_queue {
 struct ipu3_css {
 	struct device *dev;
 	void __iomem *base;
-	dma_addr_t mmu_l1_addr;
+	struct device *dma_dev;
 	const struct firmware *fw;
 	struct imgu_fw_header *fwp;
 	int iomem_length;

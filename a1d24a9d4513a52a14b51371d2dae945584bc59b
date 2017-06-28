@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7311d379_540ee928",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-06-28T07:41:38Z",
+      "side": 1,
+      "message": "why the broken version is still here ?",
+      "range": {
+        "startLine": 1994,
+        "startChar": 0,
+        "endLine": 1995,
+        "endChar": 17
+      },
+      "revId": "a1d24a9d4513a52a14b51371d2dae945584bc59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

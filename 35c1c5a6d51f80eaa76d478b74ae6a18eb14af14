@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30820958_531ba1d5",
+        "filename": "fs/overlayfs/inode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1001658
+      },
+      "writtenOn": "2017-06-28T20:14:26Z",
+      "side": 1,
+      "message": "Does it compile? IIRC I had to rename i_rwsem to mutex or something, for kernel v4.4.70.",
+      "revId": "35c1c5a6d51f80eaa76d478b74ae6a18eb14af14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

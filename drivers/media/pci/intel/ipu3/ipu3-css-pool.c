@@ -16,15 +16,15 @@
 
 #include "ipu3-css-pool.h"
 
-int ipu3_css_dma_alloc(struct device *dev,
-			struct ipu3_css_map *map, size_t size)
+int ipu3_css_dma_alloc(struct device *dma_dev,
+		       struct ipu3_css_map *map, size_t size)
 {
 	if (size == 0) {
 		map->vaddr = NULL;
 		return 0;
 	}
 
-	map->vaddr = dma_alloc_coherent(dev, size, &map->daddr, GFP_KERNEL);
+	map->vaddr = dma_alloc_coherent(dma_dev, size, &map->daddr, GFP_KERNEL);
 	if (!map->vaddr)
 		return -ENOMEM;
 	map->size = size;
@@ -32,28 +32,29 @@ int ipu3_css_dma_alloc(struct device *dev,
 	return 0;
 }
 
-void ipu3_css_dma_free(struct device *dev, struct ipu3_css_map *map)
+void ipu3_css_dma_free(struct device *dma_dev, struct ipu3_css_map *map)
 {
 	if (map->vaddr)
-		dma_free_coherent(dev, map->size, map->vaddr, map->daddr);
+		dma_free_coherent(dma_dev, map->size, map->vaddr, map->daddr);
 	map->vaddr = NULL;
 }
 
-void ipu3_css_pool_cleanup(struct device *dev, struct ipu3_css_pool *pool)
+void ipu3_css_pool_cleanup(struct device *dma_dev, struct ipu3_css_pool *pool)
 {
 	int i;
 
 	for (i = 0; i < IPU3_CSS_POOL_SIZE; i++)
-		ipu3_css_dma_free(dev, &pool->entry[i].param);
+		ipu3_css_dma_free(dma_dev, &pool->entry[i].param);
 }
 
-int ipu3_css_pool_init(struct device *dev, struct ipu3_css_pool *pool, int size)
+int ipu3_css_pool_init(struct device *dma_dev, struct ipu3_css_pool *pool,
+		       int size)
 {
 	int i;
 
 	for (i = 0; i < IPU3_CSS_POOL_SIZE; i++) {
 		pool->entry[i].framenum = INT_MIN;
-		if (ipu3_css_dma_alloc(dev, &pool->entry[i].param, size))
+		if (ipu3_css_dma_alloc(dma_dev, &pool->entry[i].param, size))
 			goto fail;
 	}
 
@@ -62,7 +63,7 @@ int ipu3_css_pool_init(struct device *dev, struct ipu3_css_pool *pool, int size)
 	return 0;
 
 fail:
-	ipu3_css_pool_cleanup(dev, pool);
+	ipu3_css_pool_cleanup(dma_dev, pool);
 	return -ENOMEM;
 }
 

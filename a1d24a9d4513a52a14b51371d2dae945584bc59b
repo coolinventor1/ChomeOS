@@ -22,6 +22,30 @@
       "revId": "a1d24a9d4513a52a14b51371d2dae945584bc59b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1230f127_b2d087d6",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-28T10:56:53Z",
+      "side": 1,
+      "message": "Because I didn\u0027t chump the revert and CQ refused to accept it initially. Gone now.",
+      "parentUuid": "7311d379_540ee928",
+      "range": {
+        "startLine": 1994,
+        "startChar": 0,
+        "endLine": 1995,
+        "endChar": 17
+      },
+      "revId": "a1d24a9d4513a52a14b51371d2dae945584bc59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

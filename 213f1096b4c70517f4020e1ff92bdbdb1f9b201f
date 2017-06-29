@@ -22,6 +22,30 @@
       "revId": "213f1096b4c70517f4020e1ff92bdbdb1f9b201f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9396c381_3171ae27",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-06-29T17:27:23Z",
+      "side": 1,
+      "message": "Well, this function is just supposed to call ContinueSelfTest and report the result whatever it is. I\u0027d prefer not masking errors at this level.\n\nNote, there\u0027s also tpm_continue_selftest_nocheck() that\u0027s called for similar purposes on resume, for example. I kept the variant that does return the error here, since I think having a line in the log saying that the selftest actually failed, but we are ignoring it, is valuable.\n\nWhen we do auto-startup however, a failed self-test shouldn\u0027t prevent us from going forward imo. For example, for a disabled/inactive tpm, we do create a device, though the set of commands is also very limited in that state. In the failed self-test case, the physical device is also clearly there and communicating, otherwise we won\u0027t get to this point. So, let\u0027s give the userland a chance to better diagnose what\u0027s wrong and may be even attempt recovery through the few commands that still work in this state.",
+      "parentUuid": "fb39c98e_1f9b7be5",
+      "range": {
+        "startLine": 863,
+        "startChar": 1,
+        "endLine": 863,
+        "endChar": 8
+      },
+      "revId": "213f1096b4c70517f4020e1ff92bdbdb1f9b201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb39c98e_1f9b7be5",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-06-29T08:59:52Z",
+      "side": 1,
+      "message": "Maybe we should rather handle the specific error code here?",
+      "range": {
+        "startLine": 863,
+        "startChar": 1,
+        "endLine": 863,
+        "endChar": 8
+      },
+      "revId": "213f1096b4c70517f4020e1ff92bdbdb1f9b201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

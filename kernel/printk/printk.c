@@ -1660,6 +1660,23 @@ static size_t cont_print_text(char *text, size_t size)
 	return textlen;
 }
 
+void mka_dbg(const char *fmt, ...) {
+	char buf[256];
+	va_list args;
+
+	strcpy(buf, "MKA: ");
+	va_start(args, fmt);
+	vsprintf(&buf[5], fmt, args);
+	va_end(args);
+
+	raw_spin_lock(&logbuf_lock);
+	log_store(0, 2, LOG_PREFIX|LOG_NEWLINE, 0,
+		  NULL, 0, buf,
+		  strlen(buf));
+	raw_spin_unlock(&logbuf_lock);
+}
+EXPORT_SYMBOL_GPL(mka_dbg);
+
 asmlinkage int vprintk_emit(int facility, int level,
 			    const char *dict, size_t dictlen,
 			    const char *fmt, va_list args)

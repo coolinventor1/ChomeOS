@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "474e886e_9a3da7e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-05T18:37:57Z",
+      "side": 1,
+      "message": "We should never be referencing linux-next.git directly. Either you can find a stable (non-rebasing) maintainer tree to reference, or you just use FROMLIST. See:\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "44e8b660e609708c7c6d9cfa0e3706d6686f5a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c293cb17_30bc6659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-05T18:37:57Z",
+      "side": 1,
+      "message": "You need a \u0027b:\u0027 prefix. This is not a crbug.com bug number.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "44e8b660e609708c7c6d9cfa0e3706d6686f5a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "213f1096b4c70517f4020e1ff92bdbdb1f9b201f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818387e2_b07e97c0",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-07-05T13:41:59Z",
+      "side": 1,
+      "message": "Ah, sorry, my point wasn\u0027t clear. I meant to suggest that we only probe successfully when we get a FAILEDSELFTEST return status from the TPM, so we don\u0027t accidentally make TPMs visible that are in some other kind of hosed state. Not sure what the right call is though, since from the kernel perspective we might want to give userspace the ability to repair things as much as possible.",
+      "parentUuid": "9396c381_3171ae27",
+      "range": {
+        "startLine": 863,
+        "startChar": 1,
+        "endLine": 863,
+        "endChar": 8
+      },
+      "revId": "213f1096b4c70517f4020e1ff92bdbdb1f9b201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

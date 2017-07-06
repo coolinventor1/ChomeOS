@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b0e3bb9_1c66e1a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-07-06T23:09:55Z",
+      "side": 1,
+      "message": "nit:\nBUG\u003dnone\nTEST\u003ddescribe is there is any; none otherwise",
+      "revId": "75735d497530d4f9bcf39e43fa2bdd645ad24ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -213,6 +213,10 @@
 		#clock-cells = <0>;
 	};
 
+	edac {
+		compatible = "arm,cortex-a53-edac";
+	};
+
 	amba {
 		compatible = "arm,amba-bus";
 		#address-cells = <2>;

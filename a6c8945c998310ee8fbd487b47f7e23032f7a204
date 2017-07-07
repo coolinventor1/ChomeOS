@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c756efdf_23d9f5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-07T22:04:50Z",
+      "side": 1,
+      "message": "If you cherry-pick something from the main tree you don\u0027t necessary have to include this link, this is useful mostly for FROMLIST patches.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 71
+      },
+      "revId": "a6c8945c998310ee8fbd487b47f7e23032f7a204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5d4ec1_a51ebe1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-07T22:04:50Z",
+      "side": 1,
+      "message": "you can use git describe --contains \u003csha1\u003e output, in this case you can simply replace with:\n\"from v4.7-rc1\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "a6c8945c998310ee8fbd487b47f7e23032f7a204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

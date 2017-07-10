@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f7ace5b_51e67484",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-07-10T04:22:43Z",
+      "side": 1,
+      "message": "Would it not be better to also mention about /proc/interrupts for PME Irq count for the below scenario?\n\nS0 -\u003e S3(suspend to mem) -\u003e Wake using WoWLAN \n\u0026 \nS0 -\u003e S0ix(suspend-to-idle) -\u003e Wake using WoWLAN\n\nAnd while you are at it, please remove the white space.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "4f64731a17549e10203308fee0803a698a09341b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

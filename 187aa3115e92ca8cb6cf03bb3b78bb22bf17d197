@@ -34,6 +34,24 @@
       "revId": "187aa3115e92ca8cb6cf03bb3b78bb22bf17d197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d37a528_31a4707a",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-10T07:47:48Z",
+      "side": 1,
+      "message": "Right, didn\u0027t notice that they got automatically enabled after unsetting CONFIG_MEDIA_SUBDRV_AUTOSELECT. Done.",
+      "parentUuid": "115d4e5c_fafc3f02",
+      "revId": "187aa3115e92ca8cb6cf03bb3b78bb22bf17d197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

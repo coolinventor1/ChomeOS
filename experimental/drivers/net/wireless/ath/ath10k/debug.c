@@ -211,6 +211,122 @@ static const struct file_operations fops_wmi_services = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_write_txstbc(struct file *file,
+				   const char __user *ubuf,
+				   size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	struct ath10k_vif *arvif;
+	int ret;
+	u32 txstbc;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON &&
+	    ar->state != ATH10K_STATE_UTF) {
+		ret = -ENETDOWN;
+		goto exit;
+	}
+
+	spin_lock_bh(&ar->data_lock);
+	arvif = list_first_entry(&ar->arvifs, typeof(*arvif), list);
+	spin_unlock_bh(&ar->data_lock);
+
+	ret = kstrtou32_from_user(ubuf, count, 0, &txstbc);
+	if (ret)
+		goto exit;
+
+	if (txstbc > 1) {
+		ret = -EINVAL;
+		goto exit;
+	}
+
+	ret = ath10k_wmi_vdev_set_param(ar, arvif->vdev_id,
+					ar->wmi.vdev_param->tx_stbc, txstbc);
+
+	if (ret) {
+		ath10k_warn(ar, "failed to set txstbc %d\n", ret);
+		goto exit;
+	}
+
+	ar->mac.sbands[NL80211_BAND_5GHZ].ht_cap.cap &=
+						~IEEE80211_HT_CAP_TX_STBC;
+	ar->mac.sbands[NL80211_BAND_5GHZ].vht_cap.cap &=
+						~IEEE80211_VHT_CAP_TXSTBC;
+	ar->mac.sbands[NL80211_BAND_5GHZ].ht_cap.cap |= (txstbc << 7);
+	ar->mac.sbands[NL80211_BAND_5GHZ].vht_cap.cap |= (txstbc << 7);
+
+	ieee80211_connection_loss(arvif->vif);
+
+	ret = count;
+exit:
+	mutex_unlock(&ar->conf_mutex);
+
+	return ret;
+}
+
+static const struct file_operations fops_txstbc = {
+	.write = ath10k_write_txstbc,
+	.open = simple_open
+};
+
+static ssize_t ath10k_write_rxstbc(struct file *file,
+				   const char __user *ubuf,
+				   size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	struct ath10k_vif *arvif;
+	int ret;
+	u32 rxstbc;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON &&
+	    ar->state != ATH10K_STATE_UTF) {
+		ret = -ENETDOWN;
+		goto exit;
+	}
+
+	spin_lock_bh(&ar->data_lock);
+	arvif = list_first_entry(&ar->arvifs, typeof(*arvif), list);
+	spin_unlock_bh(&ar->data_lock);
+
+	ret = kstrtou32_from_user(ubuf, count, 0, &rxstbc);
+	if (ret)
+		goto exit;
+
+	if (rxstbc > 1) {
+		ret = -EINVAL;
+		goto exit;
+	}
+
+	ret = ath10k_wmi_vdev_set_param(ar, arvif->vdev_id,
+					ar->wmi.vdev_param->rx_stbc, rxstbc);
+	if (ret) {
+		ath10k_warn(ar, "failed to set rxstbc %d\n", ret);
+		goto exit;
+	}
+
+	ar->mac.sbands[NL80211_BAND_5GHZ].ht_cap.cap &=
+						~IEEE80211_HT_CAP_RX_STBC;
+	ar->mac.sbands[NL80211_BAND_5GHZ].vht_cap.cap &=
+						~IEEE80211_VHT_CAP_RXSTBC_MASK;
+	ar->mac.sbands[NL80211_BAND_5GHZ].ht_cap.cap |= (rxstbc << 8);
+	ar->mac.sbands[NL80211_BAND_5GHZ].vht_cap.cap |= (rxstbc << 8);
+
+	ieee80211_connection_loss(arvif->vif);
+
+	ret = count;
+exit:
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static const struct file_operations fops_rxstbc = {
+	.write = ath10k_write_rxstbc,
+	.open = simple_open
+};
+
 static void ath10k_fw_stats_pdevs_free(struct list_head *head)
 {
 	struct ath10k_fw_stats_pdev *i, *tmp;
@@ -3111,6 +3227,12 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("btcoex_sink_wlan_tdm", 0600,
 			    ar->debug.debugfs_phy, ar,
 			    &fops_btcoex_sink_wlan_tdm);
+
+	debugfs_create_file("rxstbc", S_IWUSR,
+			    ar->debug.debugfs_phy, ar, &fops_rxstbc);
+
+	debugfs_create_file("txstbc", S_IWUSR,
+			    ar->debug.debugfs_phy, ar, &fops_txstbc);
 
 	return 0;
 }

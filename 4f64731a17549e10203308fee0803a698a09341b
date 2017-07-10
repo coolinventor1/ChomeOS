@@ -22,6 +22,30 @@
       "revId": "4f64731a17549e10203308fee0803a698a09341b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9d48a7_cd2e2733",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-07-10T08:15:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f7ace5b_51e67484",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "4f64731a17549e10203308fee0803a698a09341b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

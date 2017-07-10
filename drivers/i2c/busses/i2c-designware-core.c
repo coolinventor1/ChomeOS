@@ -623,6 +623,8 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 {
 	struct dw_i2c_dev *dev = i2c_get_adapdata(adap);
 	int ret;
+	int trigger_stuck_sda = 0;
+	static int errs_in_a_row;
 
 	dev_dbg(dev->dev, "%s: msgs: %d\n", __func__, num);
 
@@ -648,12 +650,24 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 		}
 	}
 
+	// DBGDBG
+	if (msgs && msgs[0].flags & 0x100) {
+		trigger_stuck_sda = 1;
+	}
+
 	ret = i2c_dw_wait_bus_not_busy(dev);
 	if (ret < 0)
 		goto done;
 
 	/* start the transfers */
 	i2c_dw_xfer_init(dev);
+
+	// DBGDBG
+	if (trigger_stuck_sda && (errs_in_a_row < 100)) {
+		usleep_range(35, 100); // TODO: ok?
+		__i2c_dw_enable(dev, false);
+		dev_err(dev->dev, "DBGDBG triggered stuck SDA, %d errors in a row", errs_in_a_row);
+	}
 
 	/* wait for tx to complete */
 	if (!wait_for_completion_timeout(&dev->cmd_complete, adap->timeout)) {
@@ -692,6 +706,12 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	ret = -EIO;
 
 done:
+	if (ret < 0)
+		errs_in_a_row++;
+	else if (errs_in_a_row < 100) {
+		errs_in_a_row = 0;
+	}
+
 	if (dev->release_lock)
 		dev->release_lock(dev);
 

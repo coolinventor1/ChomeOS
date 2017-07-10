@@ -158,7 +158,7 @@ static int cr50_i2c_transfer(struct device *dev, struct i2c_adapter *adapter,
  *
  * Returns negative number for error, 0 for success.
  */
-static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
+static int cr50_i2c_read_internal(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 {
 	struct i2c_client *client = to_i2c_client(chip->dev.parent);
 	struct i2c_msg msg1 = {
@@ -173,6 +173,7 @@ static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 		.buf = buffer
 	};
 	int rc;
+	static unsigned byte_count;
 
 	i2c_lock_adapter(client->adapter);
 
@@ -190,6 +191,15 @@ static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 		goto out;
 
 	/* Read response data from the TPM */
+	if (byte_count > 500) {
+		msg2.flags |= 0x100; // DBGDBG - trigger stuck SDA
+		dev_err(&chip->dev,
+			"DBGDBG will trigger stuck SDA after %d bytes",
+			byte_count);
+		byte_count = 0;
+	} else {
+		byte_count += len;
+	}
 	rc = cr50_i2c_transfer(&chip->dev, client->adapter, &msg2, 1);
 
 out:
@@ -202,6 +212,11 @@ out:
 		return -EIO; /* No i2c segments transferred */
 	else
 		return 0;
+}
+
+static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
+{
+	return cr50_i2c_read_internal(chip, addr, buffer, len);
 }
 
 /*
@@ -440,7 +455,7 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 			goto out_err;
 
 		len = min_t(size_t, burstcnt, expected - cur);
-		rc = cr50_i2c_read(chip, addr, buf + cur, len);
+		rc = cr50_i2c_read_internal(chip, addr, buf + cur, len);
 		if (rc < 0) {
 			dev_err(&chip->dev, "Read failed\n");
 			goto out_err;

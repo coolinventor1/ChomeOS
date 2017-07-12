@@ -209,11 +209,16 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 		if (number_data == 0) {
 			dev_dbg(&indio_dev->dev, "Unexpected empty FIFO\n");
 			break;
+		} else if (out + number_data >
+			   state->ring + fifo_info->info.count) {
+			WARN(1,
+			     "Too many samples: %d (%ld data) to %d entries for expected %d entries",
+			     i, out - state->ring, i + number_data,
+			     fifo_info->info.count);
+			break;
 		}
-
 		for (in = state->core.resp->fifo_read.data, j = 0;
 		     j < number_data; j++, in++) {
-			BUG_ON(out >= state->ring + fifo_info->info.size);
 			if (cros_ec_ring_process_event(
 					fifo_info, fifo_timestamp,
 					&current_timestamp, in, out)) {

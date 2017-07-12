@@ -213,7 +213,12 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 
 		for (in = state->core.resp->fifo_read.data, j = 0;
 		     j < number_data; j++, in++) {
-			BUG_ON(out >= state->ring + fifo_info->info.size);
+			if (out >= state->ring + fifo_info->info.size) {
+				WARN(1, "Too many samples: %ld out of %d at %d out %d of entries",
+				     out - state->ring, fifo_info->info.size,
+				     j, number_data);
+				break;
+			}
 			if (cros_ec_ring_process_event(
 					fifo_info, fifo_timestamp,
 					&current_timestamp, in, out)) {

@@ -3218,10 +3218,10 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 					skb->len -
 					offsetof(struct htt_resp,
 						 pktlog_msg.payload));
-
-		if (ath10k_peer_stats_enabled(ar))
-			ath10k_fetch_10_2_tx_stats(ar,
-						   resp->pktlog_msg.payload);
+		if (ath10k_peer_stats_enabled(ar) &&
+		    ar->running_fw->fw_file.wmi_op_version ==
+		    ATH10K_FW_WMI_OP_VERSION_10_2_4)
+			ath10k_fetch_10_2_tx_stats(ar, resp->pktlog_msg.payload);
 		break;
 	}
 	case HTT_T2H_MSG_TYPE_RX_FLUSH: {

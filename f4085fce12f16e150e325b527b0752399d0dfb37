@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2f67b21_fbd83d0a",
+        "filename": "drivers/char/tpm/tpm_tis_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-07-12T16:21:15Z",
+      "side": 1,
+      "message": "do we need rc at all? we never print it, so basically it\u0027s just:\nif (tpm_do_selftest(chip)) {\n  dev_err(dev, \"TPM self test failed\\n\");\n}",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 4
+      },
+      "revId": "f4085fce12f16e150e325b527b0752399d0dfb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

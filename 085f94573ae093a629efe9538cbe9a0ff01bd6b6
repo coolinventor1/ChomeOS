@@ -22,6 +22,30 @@
       "revId": "085f94573ae093a629efe9538cbe9a0ff01bd6b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ca5851_bd230266",
+        "filename": "drivers/video/backlight/arcxcnn_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-07-13T17:30:26Z",
+      "side": 1,
+      "message": "Yeah it confused me too if I just looked at the binding docs. Had to find this code to set the right register.",
+      "parentUuid": "f3f8e675_ca81b541",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 33
+      },
+      "revId": "085f94573ae093a629efe9538cbe9a0ff01bd6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

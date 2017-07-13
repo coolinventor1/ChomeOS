@@ -536,6 +536,7 @@ config X86_INTEL_QUARK
 config X86_INTEL_LPSS
 	bool "Intel Low Power Subsystem Support"
 	depends on ACPI
+	depends on X86_64
 	select COMMON_CLK
 	select PINCTRL
 	---help---

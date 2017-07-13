@@ -22,6 +22,30 @@
       "revId": "f4085fce12f16e150e325b527b0752399d0dfb37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cd348c_77777964",
+        "filename": "drivers/char/tpm/tpm_tis_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-07-13T10:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2f67b21_fbd83d0a",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 4
+      },
+      "revId": "f4085fce12f16e150e325b527b0752399d0dfb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

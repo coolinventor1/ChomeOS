@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5bc8b4_c71b9d46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-13T15:20:20Z",
+      "side": 1,
+      "message": "Just to keep things clean, it would be nice to add a:\n\n  CQ-DEPEND\u003dCL:569308\n\nThat way the whole series goes in together and we don\u0027t end up with a build where the backlight doesn\u0027t work.",
+      "revId": "079e974972e07072360f4c829c5c5955f66fe22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

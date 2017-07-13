@@ -227,6 +227,8 @@ static void rk3288_slp_mode_set_resume(int level)
 		rk3288_ddr_resume();
 }
 
+#include <linux/kgdb.h>
+
 static int rockchip_lpmode_enter(unsigned long arg)
 {
 	flush_cache_all();
@@ -234,6 +236,7 @@ static int rockchip_lpmode_enter(unsigned long arg)
 	cpu_do_idle();
 
 	pr_err("%s: Failed to suspend\n", __func__);
+	kgdb_breakpoint();
 
 	return 1;
 }

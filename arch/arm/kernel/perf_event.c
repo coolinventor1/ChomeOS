@@ -464,6 +464,35 @@ static void armpmu_disable(struct pmu *pmu)
 	armpmu->stop(armpmu);
 }
 
+#ifdef CONFIG_PM
+static int armpmu_suspend(struct device *dev)
+{
+	struct arm_pmu *armpmu = dev_get_drvdata(dev);
+	atomic_t *active_events = &armpmu->active_events;
+
+	mutex_lock(&armpmu->reserve_mutex);
+	if (atomic_read(active_events) != 0)
+		armpmu_release_hardware(armpmu);
+	mutex_unlock(&armpmu->reserve_mutex);
+
+	return 0;
+}
+
+static int armpmu_resume(struct device *dev)
+{
+	struct arm_pmu *armpmu = dev_get_drvdata(dev);
+	atomic_t *active_events = &armpmu->active_events;
+	int err;
+
+	mutex_lock(&armpmu->reserve_mutex);
+	if (atomic_read(active_events) != 0)
+		err = armpmu_reserve_hardware(armpmu);
+	mutex_unlock(&armpmu->reserve_mutex);
+
+	return err;
+}
+#endif
+
 #ifdef CONFIG_PM_RUNTIME
 static int armpmu_runtime_resume(struct device *dev)
 {
@@ -488,6 +517,7 @@ static int armpmu_runtime_suspend(struct device *dev)
 
 const struct dev_pm_ops armpmu_dev_pm_ops = {
 	SET_RUNTIME_PM_OPS(armpmu_runtime_suspend, armpmu_runtime_resume, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(armpmu_suspend, armpmu_resume)
 };
 
 static void armpmu_init(struct arm_pmu *armpmu)

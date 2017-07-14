@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16423f41_60dfa9ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-07-14T18:23:58Z",
+      "side": 1,
+      "message": "prepend CHROMIUM:",
+      "revId": "9297480563e69f1c68bfa0c55fbfe2e421cdee83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

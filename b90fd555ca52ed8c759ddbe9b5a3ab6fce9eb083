@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a420f0_a79593ef",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-14T06:52:34Z",
+      "side": 1,
+      "message": "I think you need to delete dst_buf from the list before calling go2001_cleanup_queue(). Otherwise it would call vb2_buffer_done() with VB2_BUF_STATE_ERROR on it again.",
+      "revId": "b90fd555ca52ed8c759ddbe9b5a3ab6fce9eb083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

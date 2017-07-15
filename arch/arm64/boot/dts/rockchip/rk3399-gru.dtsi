@@ -785,9 +785,9 @@ ap_i2c_audio: &i2c8 {
 			       0x83010000 0x0 0x00100000 0x0 0x00100000>;
 			pinctrl-names = "default";
 			pinctrl-0 = <&wlan_host_wake_l>;
-			interrupt-parent = <&gpio0>;
-			interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
-			wakeup-source;
+			//interrupt-parent = <&gpio0>;
+			//interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
+			//wakeup-source;
 		};
 	};
 };

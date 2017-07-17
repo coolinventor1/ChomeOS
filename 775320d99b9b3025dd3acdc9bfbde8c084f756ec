@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2201c52e_2e46ee2f",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1001439
+      },
+      "writtenOn": "2017-07-17T05:19:45Z",
+      "side": 1,
+      "message": "Have the ignore_suspend check after mutex_lock to prevent from racing?",
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe7373cc_4157cba4",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1001439
+      },
+      "writtenOn": "2017-07-17T05:19:45Z",
+      "side": 1,
+      "message": "I think we should still need to have mutex_lock to make sure there is no race condition for accessing is_suspended flag from tpm_get_random() called by hwrng kernel thread.",
+      "range": {
+        "startLine": 992,
+        "startChar": 19,
+        "endLine": 992,
+        "endChar": 31
+      },
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

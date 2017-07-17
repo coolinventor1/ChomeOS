@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "919cbbc8_96d27a19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-17T18:24:01Z",
+      "side": 1,
+      "message": "I haven\u0027t dug, but presumably you\u0027ve confirmed that this is true in our backport?",
+      "range": {
+        "startLine": 11,
+        "startChar": 38,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "3e743b4769ba7351af16f0b333f9ab4de22a89a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

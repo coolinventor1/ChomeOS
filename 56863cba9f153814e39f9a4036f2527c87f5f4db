@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eef523a3_e0ecd903",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-07-17T17:29:25Z",
+      "side": 1,
+      "message": "Should we WARN_ONCE? or Always do it?",
+      "revId": "56863cba9f153814e39f9a4036f2527c87f5f4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

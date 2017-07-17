@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0881d39_edbe16ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-17T17:54:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a CQ-DEPEND on CL:572467 ?",
+      "revId": "0b152069de2ae7398a565a3b7abc48c06977b65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

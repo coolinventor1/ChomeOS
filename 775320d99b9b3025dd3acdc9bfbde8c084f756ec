@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "171a046d_9bbff391",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-07-17T17:05:53Z",
+      "side": 1,
+      "message": "Doesn\u0027t this still has a race: chip-\u003eis_suspended may change it\u0027s state while this function is running?",
+      "parentUuid": "d9c9e83d_cd61552d",
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe7373cc_4157cba4",
         "filename": "drivers/char/tpm/tpm-interface.c",
         "patchSetId": 2
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "the current logic is sufficient to prevent the race.\ntpm_get_random() goes through tpm_transmit_cmd() -\u003e tpm_transmit(), which use chip-\u003etpm_mutex. only one tpm_transmit() can execute at the time. if tpm_get_random() started before this line but is still ongoing, tpm_transmit_cmd_internal(SAVESTATE) below will wait for it to complete, which is what\u0027s needed for our purposes - we need to ensure that SaveState is sent last. if tpm_get_random() starts after this line, it will see is_suspended set and do nothing.",
       "parentUuid": "fe7373cc_4157cba4",
+      "range": {
+        "startLine": 992,
+        "startChar": 19,
+        "endLine": 992,
+        "endChar": 31
+      },
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9e16c70_0da6b4da",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-07-17T17:05:53Z",
+      "side": 1,
+      "message": "As far as I can see many users may wait for the mutex in tmp_transmit() to become available. Yes, only one will get further, but many will go past the is_suspended check.",
+      "parentUuid": "10232aef_4aa23a5d",
       "range": {
         "startLine": 992,
         "startChar": 19,

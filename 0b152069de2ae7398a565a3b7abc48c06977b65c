@@ -16,6 +16,24 @@
       "revId": "0b152069de2ae7398a565a3b7abc48c06977b65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293b46e6_7bf9c60d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-17T18:19:59Z",
+      "side": 1,
+      "message": "Actually, should have two CQ-DEPEND.\n\nCQ-DEPEND\u003dCL:572467\nCQ-DEPEND\u003dCL:572465\n\nThose two CLs should be as close to this one as possible to keep the number of CLs w/ the regression small.",
+      "parentUuid": "a0881d39_edbe16ae",
+      "revId": "0b152069de2ae7398a565a3b7abc48c06977b65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

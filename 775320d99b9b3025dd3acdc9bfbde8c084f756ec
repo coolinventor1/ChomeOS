@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9c9e83d_cd61552d",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-07-17T15:13:25Z",
+      "side": 1,
+      "message": "yes, to prevent the race, we now set is_suspended flag before sending SaveState. and then ignore is_suspended when sending SaveState and SaveState only. this way we know that no other command can be sent after SaveState when suspending.",
+      "parentUuid": "2201c52e_2e46ee2f",
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe7373cc_4157cba4",
         "filename": "drivers/char/tpm/tpm-interface.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-07-17T05:19:45Z",
       "side": 1,
       "message": "I think we should still need to have mutex_lock to make sure there is no race condition for accessing is_suspended flag from tpm_get_random() called by hwrng kernel thread.",
+      "range": {
+        "startLine": 992,
+        "startChar": 19,
+        "endLine": 992,
+        "endChar": 31
+      },
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10232aef_4aa23a5d",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-07-17T15:13:25Z",
+      "side": 1,
+      "message": "the current logic is sufficient to prevent the race.\ntpm_get_random() goes through tpm_transmit_cmd() -\u003e tpm_transmit(), which use chip-\u003etpm_mutex. only one tpm_transmit() can execute at the time. if tpm_get_random() started before this line but is still ongoing, tpm_transmit_cmd_internal(SAVESTATE) below will wait for it to complete, which is what\u0027s needed for our purposes - we need to ensure that SaveState is sent last. if tpm_get_random() starts after this line, it will see is_suspended set and do nothing.",
+      "parentUuid": "fe7373cc_4157cba4",
       "range": {
         "startLine": 992,
         "startChar": 19,

@@ -40,15 +40,16 @@
  * Model specific counters:
  *	MSR_CORE_C1_RES: CORE C1 Residency Counter
  *			 perf code: 0x00
- *			 Available model: SLM,AMT
+ *			 Available model: SLM,AMT,GLM
  *			 Scope: Core (each processor core has a MSR)
  *	MSR_CORE_C3_RESIDENCY: CORE C3 Residency Counter
  *			       perf code: 0x01
- *			       Available model: NHM,WSM,SNB,IVB,HSW,BDW,SKL
+ *			       Available model: NHM,WSM,SNB,IVB,HSW,BDW,SKL,GLM
  *			       Scope: Core
  *	MSR_CORE_C6_RESIDENCY: CORE C6 Residency Counter
  *			       perf code: 0x02
- *			       Available model: SLM,AMT,NHM,WSM,SNB,IVB,HSW,BDW,SKL
+ *			       Available model: SLM,AMT,NHM,WSM,SNB,IVB,HSW,BDW,
+ *						SKL,GLM
  *			       Scope: Core
  *	MSR_CORE_C7_RESIDENCY: CORE C7 Residency Counter
  *			       perf code: 0x03
@@ -56,15 +57,16 @@
  *			       Scope: Core
  *	MSR_PKG_C2_RESIDENCY:  Package C2 Residency Counter.
  *			       perf code: 0x00
- *			       Available model: SNB,IVB,HSW,BDW,SKL
+ *			       Available model: SNB,IVB,HSW,BDW,SKL,GLM
  *			       Scope: Package (physical package)
  *	MSR_PKG_C3_RESIDENCY:  Package C3 Residency Counter.
  *			       perf code: 0x01
- *			       Available model: NHM,WSM,SNB,IVB,HSW,BDW,SKL
+ *			       Available model: NHM,WSM,SNB,IVB,HSW,BDW,SKL,GLM
  *			       Scope: Package (physical package)
  *	MSR_PKG_C6_RESIDENCY:  Package C6 Residency Counter.
  *			       perf code: 0x02
- *			       Available model: SLM,AMT,NHM,WSM,SNB,IVB,HSW,BDW,SKL
+ *			       Available model: SLM,AMT,NHM,WSM,SNB,IVB,HSW,BDW,
+ *						SKL,GLM
  *			       Scope: Package (physical package)
  *	MSR_PKG_C7_RESIDENCY:  Package C7 Residency Counter.
  *			       perf code: 0x03
@@ -80,7 +82,7 @@
  *			       Scope: Package (physical package)
  *	MSR_PKG_C10_RESIDENCY: Package C10 Residency Counter.
  *			       perf code: 0x06
- *			       Available model: HSW ULT only
+ *			       Available model: HSW ULT, GLM
  *			       Scope: Package (physical package)
  *
  */
@@ -179,6 +181,12 @@ bool test_core(int idx)
 	case 76: /* 14nm Atom "Airmont"                   */
 		if (idx == PERF_CSTATE_CORE_C1_RES ||
 		    idx == PERF_CSTATE_CORE_C6_RES)
+			return true;
+		break;
+	case 92: /* 14nm Atom "Goldmont" */
+		if (idx == PERF_CSTATE_CORE_C1_RES ||
+			idx == PERF_CSTATE_CORE_C3_RES ||
+			idx == PERF_CSTATE_CORE_C6_RES)
 			return true;
 		break;
 	}
@@ -309,6 +317,13 @@ bool test_pkg(int idx)
 	case 77: /* 22nm Atom "Silvermont Avoton/Rangely" */
 	case 76: /* 14nm Atom "Airmont"                   */
 		if (idx == PERF_CSTATE_CORE_C6_RES)
+			return true;
+		break;
+	case 92: /* 14nm Atom "Goldmont" */
+		if (idx == PERF_CSTATE_PKG_C2_RES ||
+			idx == PERF_CSTATE_PKG_C3_RES ||
+			idx == PERF_CSTATE_PKG_C6_RES ||
+			idx == PERF_CSTATE_PKG_C10_RES)
 			return true;
 		break;
 	case 69: /* 22nm Haswell ULT */

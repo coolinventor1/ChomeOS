@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "769c838d_05efc5a9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-18T20:50:07Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure we want to keep support for rev0, at least for now. So please split this into rev0 and rev1, and keep the pin settings for rev0 left alone, if possible.\n\nOf course, we\u0027ll want to structure this so that the base -gru-scarlet.dtsi mostly reflects the latest revision (and so -gru-scarlet-r1.dts will not need many/any overrides); leave the crazy overrides in the scarlet-r0.dts.",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 51
+      },
+      "revId": "5d89aaf005b44cd6d313e170cf45452bd588ddf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

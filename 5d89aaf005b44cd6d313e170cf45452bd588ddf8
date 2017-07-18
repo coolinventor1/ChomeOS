@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "157be026_f72b19c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-07-18T20:56:18Z",
+      "side": 1,
+      "message": "Generally you don\u0027t need a BRANCH\u003d line for the non firmware commits.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "5d89aaf005b44cd6d313e170cf45452bd588ddf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "769c838d_05efc5a9",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2

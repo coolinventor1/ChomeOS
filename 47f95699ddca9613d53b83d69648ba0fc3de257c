@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d36fc4_c7dd2db5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-07-18T20:09:28Z",
+      "side": 1,
+      "message": "There are significant changes from the upstream commit, so this should not be tagged \"UPSTREAM:\"\n\n\"BACKPORT:\" is more appropriate.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "47f95699ddca9613d53b83d69648ba0fc3de257c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1421e4a4_5e3aae4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-07-18T20:09:28Z",
+      "side": 1,
+      "message": "We need to try to minimize the number of conflict resolutions to minimize deviations from upstream. If that means picking back more changes to do so, then that is the recommendation.\n\nPlease explain all of the required conflict resolutions you had to do for this backport.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "47f95699ddca9613d53b83d69648ba0fc3de257c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

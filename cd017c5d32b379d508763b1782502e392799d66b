@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f9d0024_2eb197de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-07-18T00:38:46Z",
+      "side": 1,
+      "message": "Upstream SHA would be helpful.",
+      "revId": "cd017c5d32b379d508763b1782502e392799d66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

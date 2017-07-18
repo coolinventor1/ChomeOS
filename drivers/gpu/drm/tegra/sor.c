@@ -1142,6 +1142,10 @@ static int tegra_output_sor_enable(struct tegra_output *output)
 
 		tegra_sor_dp_term_calibrate(sor);
 		drm_dp_link_train_init(&sor->link.train);
+
+		sor->link.train.clock_recovered = true;
+		sor->link.train.channel_equalized = true;
+
 		err = drm_dp_link_train(&sor->link);
 		if (err < 0) {
 			dev_err(sor->dev, "DP link training failed: %d\n", err);

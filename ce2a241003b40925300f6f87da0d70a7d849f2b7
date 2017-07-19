@@ -88,6 +88,40 @@
     },
     {
       "key": {
+        "uuid": "0f57faf6_f94de2b6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-19T22:52:03Z",
+      "side": 1,
+      "message": "I think you need to delete the \"hotword_codec\" under here.",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adaa0e03_a18a8d9a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-19T22:52:03Z",
+      "side": 1,
+      "message": "Somewhere in here you need:\n\n\u0026ap_i2c_mic {\n  status \u003d \"disabled\";\n};\n\n...right?  ...since no rt5514",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71973121_051f94d7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3

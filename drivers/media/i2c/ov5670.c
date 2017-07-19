@@ -19,15 +19,12 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 
+#ifndef V4L2_CID_DIGITAL_GAIN
+#define V4L2_CID_DIGITAL_GAIN		V4L2_CID_GAIN
+#endif
+
 #define OV5670_REG_CHIP_ID		0x300a
 #define OV5670_CHIP_ID			0x005670
-
-/* Group access */
-#define OV5670_REG_GROUP_ACCESS		0x3208
-#define OV5670_GROUP_HOLD_START(g_id)	(0x00 | (g_id))
-#define OV5670_GROUP_HOLD_END(g_id)	(0x10 | (g_id))
-#define OV5670_GROUP_LAUNCH(g_id)	(0xa0 | (g_id))
-#define OV5670_GROUP_FAST_LAUNCH(g_id)	(0xe0 | (g_id))
 
 #define OV5670_REG_MODE_SELECT		0x0100
 #define OV5670_MODE_STANDBY		0x00
@@ -39,18 +36,17 @@
 /* vertical-timings from sensor */
 #define OV5670_REG_VTS			0x380e
 #define OV5670_VTS_30FPS		0x0808 /* default for 30 fps */
-#define OV5670_VTS_MAX			0x7fff
+#define OV5670_VTS_MAX			0xffff
 #define OV5670_VBLANK_MIN		56
 
 /* horizontal-timings from sensor */
-#define OV5670_MAX_PPL			3408	/* Maximum pixels per line */
+#define OV5670_REG_HTS			0x380c
+#define OV5670_DEF_PPL			3360	/* Default pixels per line */
 
 /* Exposure controls from sensor */
 #define OV5670_REG_EXPOSURE		0x3500
-#define	OV5670_EXPOSURE_MIN		0
-#define	OV5670_EXPOSURE_MAX		65535
+#define	OV5670_EXPOSURE_MIN		4
 #define	OV5670_EXPOSURE_STEP		1
-#define	OV5670_EXPOSURE_DEFAULT		1992
 
 /* Analog gain controls from sensor */
 #define OV5670_REG_ANALOG_GAIN		0x3508
@@ -77,6 +73,9 @@
 #define OV5670_REG_VALUE_16BIT		2
 #define OV5670_REG_VALUE_24BIT		3
 
+/* Initial number of frames to skip to avoid possible garbage */
+#define OV5670_NUM_OF_SKIP_FRAMES	2
+
 struct ov5670_reg {
 	u16 address;
 	u8 val;
@@ -101,9 +100,6 @@ struct ov5670_mode {
 
 	/* Vertical timining size */
 	u32 vts;
-
-	/* Initial number of frames to skip to avoid garbage in the frames */
-	u32 skip_frames;
 
 	/* Link frequency needed for this resolution */
 	u32 link_freq_index;
@@ -151,8 +147,8 @@ static const struct ov5670_reg mode_2592x1944_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -241,8 +237,8 @@ static const struct ov5670_reg mode_2592x1944_regs[] = {
 	{0x380b, 0x98},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x02},
 	{0x3814, 0x01},
@@ -414,8 +410,8 @@ static const struct ov5670_reg mode_1296x972_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -504,8 +500,8 @@ static const struct ov5670_reg mode_1296x972_regs[] = {
 	{0x380b, 0xcc},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x04},
 	{0x3814, 0x03},
@@ -677,8 +673,8 @@ static const struct ov5670_reg mode_648x486_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -767,8 +763,8 @@ static const struct ov5670_reg mode_648x486_regs[] = {
 	{0x380b, 0xe6},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x02},
 	{0x3814, 0x07},
@@ -940,8 +936,8 @@ static const struct ov5670_reg mode_2560x1440_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -1030,8 +1026,8 @@ static const struct ov5670_reg mode_2560x1440_regs[] = {
 	{0x380b, 0xa0},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x02},
 	{0x3814, 0x01},
@@ -1202,8 +1198,8 @@ static const struct ov5670_reg mode_1280x720_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -1292,8 +1288,8 @@ static const struct ov5670_reg mode_1280x720_regs[] = {
 	{0x380b, 0xd0},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x02},
 	{0x3814, 0x03},
@@ -1465,8 +1461,8 @@ static const struct ov5670_reg mode_640x360_regs[] = {
 	{0x3042, 0xf0},
 	{0x3106, 0x11},
 	{0x3500, 0x00},
-	{0x3501, 0x7c},
-	{0x3502, 0x80},
+	{0x3501, 0x80},
+	{0x3502, 0x00},
 	{0x3503, 0x04},
 	{0x3504, 0x03},
 	{0x3505, 0x83},
@@ -1555,8 +1551,8 @@ static const struct ov5670_reg mode_640x360_regs[] = {
 	{0x380b, 0x68},
 	{0x380c, 0x06},
 	{0x380d, 0x90},
-	{0x380e, 0x07},
-	{0x380f, 0xb8},
+	{0x380e, 0x08},
+	{0x380f, 0x08},
 	{0x3811, 0x04},
 	{0x3813, 0x02},
 	{0x3814, 0x07},
@@ -1713,11 +1709,12 @@ static const char * const ov5670_test_pattern_menu[] = {
 };
 
 /* Supported link frequencies */
-#define OV5670_LINK_FREQ_840MBPS	840000000
-#define OV5670_LINK_FREQ_840MBPS_INDEX	0
+#define OV5670_LINK_FREQ_420MHZ		420000000
+#define OV5670_LINK_FREQ_420MHZ_INDEX	0
 static const struct ov5670_link_freq_config link_freq_configs[] = {
 	{
-		.pixel_rate = 336000000,
+		/* Pixel rate determined by OV5670 SCLK */
+		.pixel_rate = 208457142,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mipi_data_rate_840mbps),
 			.regs = mipi_data_rate_840mbps,
@@ -1725,8 +1722,8 @@ static const struct ov5670_link_freq_config link_freq_configs[] = {
 	}
 };
 
-static const const s64 link_freq_menu_items[] = {
-	OV5670_LINK_FREQ_840MBPS
+static const s64 link_freq_menu_items[] = {
+	OV5670_LINK_FREQ_420MHZ
 };
 
 /*
@@ -1739,67 +1736,61 @@ static const struct ov5670_mode supported_modes[] = {
 		.width = 2592,
 		.height = 1944,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_2592x1944_regs),
 			.regs = mode_2592x1944_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	},
 	{
 		.width = 1296,
 		.height = 972,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_1296x972_regs),
 			.regs = mode_1296x972_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	},
 	{
 		.width = 648,
 		.height = 486,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_648x486_regs),
 			.regs = mode_648x486_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	},
 	{
 		.width = 2560,
 		.height = 1440,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_2560x1440_regs),
 			.regs = mode_2560x1440_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	},
 	{
 		.width = 1280,
 		.height = 720,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_1280x720_regs),
 			.regs = mode_1280x720_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	},
 	{
 		.width = 640,
 		.height = 360,
 		.vts = OV5670_VTS_30FPS,
-		.skip_frames = 2,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_640x360_regs),
 			.regs = mode_640x360_regs,
 		},
-		.link_freq_index = OV5670_LINK_FREQ_840MBPS_INDEX,
+		.link_freq_index = OV5670_LINK_FREQ_420MHZ_INDEX,
 	}
 };
 
@@ -1814,8 +1805,6 @@ struct ov5670 {
 	struct v4l2_ctrl *vblank;
 	struct v4l2_ctrl *hblank;
 	struct v4l2_ctrl *exposure;
-	struct v4l2_ctrl *analog_gain;
-	struct v4l2_ctrl *digital_gain;
 
 	/* Current mode */
 	const struct ov5670_mode *cur_mode;
@@ -1928,12 +1917,12 @@ static int ov5670_write_reg_list(struct ov5670 *ov5670,
 static int ov5670_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
 	struct ov5670 *ov5670 = to_ov5670(sd);
-	struct v4l2_mbus_framefmt *try_fmt = v4l2_subdev_get_try_format(sd,
-									fh->pad,
-									0);
+	struct v4l2_mbus_framefmt *try_fmt =
+				v4l2_subdev_get_try_format(sd, fh->pad, 0);
 
 	mutex_lock(&ov5670->mutex);
 
+	/* Initialize try_fmt */
 	try_fmt->width = ov5670->cur_mode->width;
 	try_fmt->height = ov5670->cur_mode->height;
 	try_fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
@@ -1943,27 +1932,6 @@ static int ov5670_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	mutex_unlock(&ov5670->mutex);
 
 	return 0;
-}
-
-static int ov5670_update_analog_gain(struct ov5670 *ov5670, u32 a_gain)
-{
-	 return ov5670_write_reg(ov5670, OV5670_REG_ANALOG_GAIN,
-			       OV5670_REG_VALUE_16BIT,
-			       a_gain);
-}
-
-static int ov5670_update_exp_time(struct ov5670 *ov5670, u32 exp_time)
-{
-	return ov5670_write_reg(ov5670, OV5670_REG_EXPOSURE,
-				OV5670_REG_VALUE_24BIT,
-				exp_time << 4);
-}
-
-static int ov5670_update_vblank(struct ov5670 *ov5670, u32 vblank)
-{
-	return ov5670_write_reg(ov5670, OV5670_REG_VTS,
-			   OV5670_REG_VALUE_16BIT,
-			   ov5670->cur_mode->height + vblank);
 }
 
 static int ov5670_update_digital_gain(struct ov5670 *ov5670, u32 d_gain)
@@ -2016,35 +1984,48 @@ static int ov5670_set_ctrl(struct v4l2_ctrl *ctrl)
 					     struct ov5670, ctrl_handler);
 	struct i2c_client *client = v4l2_get_subdevdata(&ov5670->sd);
 	s64 max;
-	int ret;
+	int ret = 0;
 
 	/* Propagate change of current control to all related controls */
 	switch (ctrl->id) {
 	case V4L2_CID_VBLANK:
-	/* Update max exposure while meeting expected vblanking */
-	max = ov5670->cur_mode->height + ctrl->val - 8;
-	__v4l2_ctrl_modify_range(ov5670->exposure, ov5670->exposure->minimum,
-				 max, ov5670->exposure->step, max);
-	break;
-	};
+		/* Update max exposure while meeting expected vblanking */
+		max = ov5670->cur_mode->height + ctrl->val - 8;
+		__v4l2_ctrl_modify_range(ov5670->exposure,
+					 ov5670->exposure->minimum, max,
+					 ov5670->exposure->step, max);
+		break;
+	}
 
 	/* V4L2 controls values will be applied only when power is already up */
 	if (pm_runtime_get_if_in_use(&client->dev) <= 0)
 		return 0;
 
-	ret = 0;
 	switch (ctrl->id) {
 	case V4L2_CID_ANALOGUE_GAIN:
-		ret = ov5670_update_analog_gain(ov5670, ctrl->val);
+		ret = ov5670_write_reg(ov5670, OV5670_REG_ANALOG_GAIN,
+				       OV5670_REG_VALUE_16BIT, ctrl->val);
 		break;
-	case V4L2_CID_GAIN:
+	case V4L2_CID_DIGITAL_GAIN:
 		ret = ov5670_update_digital_gain(ov5670, ctrl->val);
 		break;
 	case V4L2_CID_EXPOSURE:
-		ret = ov5670_update_exp_time(ov5670, ctrl->val);
+		/* 4 least significant bits of expsoure are fractional part */
+		ret = ov5670_write_reg(ov5670, OV5670_REG_EXPOSURE,
+				       OV5670_REG_VALUE_24BIT, ctrl->val << 4);
 		break;
 	case V4L2_CID_VBLANK:
-		ret = ov5670_update_vblank(ov5670, ctrl->val);
+		/* Update VTS that meets expected vertical blanking */
+		ret = ov5670_write_reg(ov5670, OV5670_REG_VTS,
+				       OV5670_REG_VALUE_16BIT,
+				       ov5670->cur_mode->height + ctrl->val);
+		break;
+	case V4L2_CID_HBLANK:
+		/* Update HTS that meets expected horizontal blanking */
+		ret = ov5670_write_reg(ov5670, OV5670_REG_HTS,
+				       OV5670_REG_VALUE_16BIT,
+				       (ov5670->cur_mode->width +
+					ctrl->val) / 2);
 		break;
 	case V4L2_CID_TEST_PATTERN:
 		ret = ov5670_enable_test_pattern(ov5670, ctrl->val);
@@ -2070,6 +2051,7 @@ static int ov5670_init_controls(struct ov5670 *ov5670)
 	struct v4l2_ctrl_handler *ctrl_hdlr;
 	s64 vblank_max;
 	s64 vblank_def;
+	s64 exposure_max;
 	int ret;
 
 	ctrl_hdlr = &ov5670->ctrl_handler;
@@ -2079,16 +2061,17 @@ static int ov5670_init_controls(struct ov5670 *ov5670)
 
 	ctrl_hdlr->lock = &ov5670->mutex;
 	ov5670->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
-				&ov5670_ctrl_ops,
-				V4L2_CID_LINK_FREQ, 0, 0,
-				link_freq_menu_items);
+						   &ov5670_ctrl_ops,
+						   V4L2_CID_LINK_FREQ,
+						   0, 0, link_freq_menu_items);
 	ov5670->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
 	/* By default, V4L2_CID_PIXEL_RATE is read only */
 	ov5670->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops,
-					V4L2_CID_PIXEL_RATE, 0,
-					OV5670_LINK_FREQ_840MBPS, 1,
-					link_freq_configs[0].pixel_rate);
+					       V4L2_CID_PIXEL_RATE, 0,
+					       link_freq_configs[0].pixel_rate,
+					       1,
+					       link_freq_configs[0].pixel_rate);
 
 	vblank_max = OV5670_VTS_MAX - ov5670->cur_mode->height;
 	vblank_def = ov5670->cur_mode->vts - ov5670->cur_mode->height;
@@ -2096,35 +2079,29 @@ static int ov5670_init_controls(struct ov5670 *ov5670)
 					   V4L2_CID_VBLANK, OV5670_VBLANK_MIN,
 					   vblank_max, 1, vblank_def);
 
-	ov5670->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops,
-				V4L2_CID_HBLANK,
-				OV5670_MAX_PPL - ov5670->cur_mode->width,
-				OV5670_MAX_PPL - ov5670->cur_mode->width, 1,
-				OV5670_MAX_PPL - ov5670->cur_mode->width);
+	ov5670->hblank = v4l2_ctrl_new_std(
+				ctrl_hdlr, &ov5670_ctrl_ops, V4L2_CID_HBLANK,
+				OV5670_DEF_PPL - ov5670->cur_mode->width,
+				OV5670_DEF_PPL - ov5670->cur_mode->width, 1,
+				OV5670_DEF_PPL - ov5670->cur_mode->width);
 
 	/* Get min, max, step, default from sensor */
-	ov5670->analog_gain = v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops,
-						V4L2_CID_ANALOGUE_GAIN,
-						ANALOG_GAIN_MIN,
-						ANALOG_GAIN_MAX,
-						ANALOG_GAIN_STEP,
-						ANALOG_GAIN_DEFAULT);
+	v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
+			  ANALOG_GAIN_MIN, ANALOG_GAIN_MAX, ANALOG_GAIN_STEP,
+			  ANALOG_GAIN_DEFAULT);
 
 	/* Digital gain */
-	ov5670->digital_gain = v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops,
-						 V4L2_CID_GAIN,
-						 OV5670_DGTL_GAIN_MIN,
-						 OV5670_DGTL_GAIN_MAX,
-						 OV5670_DGTL_GAIN_STEP,
-						 OV5670_DGTL_GAIN_DEFAULT);
+	v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
+			  OV5670_DGTL_GAIN_MIN, OV5670_DGTL_GAIN_MAX,
+			  OV5670_DGTL_GAIN_STEP, OV5670_DGTL_GAIN_DEFAULT);
 
 	/* Get min, max, step, default from sensor */
+	exposure_max = ov5670->cur_mode->vts - 8;
 	ov5670->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &ov5670_ctrl_ops,
 					     V4L2_CID_EXPOSURE,
 					     OV5670_EXPOSURE_MIN,
-					     OV5670_EXPOSURE_MAX,
-					     OV5670_EXPOSURE_STEP,
-					     OV5670_EXPOSURE_DEFAULT);
+					     exposure_max, OV5670_EXPOSURE_STEP,
+					     exposure_max);
 
 	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &ov5670_ctrl_ops,
 				     V4L2_CID_TEST_PATTERN,
@@ -2249,12 +2226,12 @@ static int ov5670_set_pad_format(struct v4l2_subdev *sd,
 {
 	struct ov5670 *ov5670 = to_ov5670(sd);
 	const struct ov5670_mode *mode;
-	s64 h_blank;
+	s32 vblank_def;
+	s32 h_blank;
 
 	mutex_lock(&ov5670->mutex);
 
-	if (fmt->format.code != MEDIA_BUS_FMT_SGRBG10_1X10)
-		fmt->format.code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	fmt->format.code = MEDIA_BUS_FMT_SGRBG10_1X10;
 
 	mode = ov5670_find_best_fit(ov5670, fmt);
 	ov5670_update_pad_format(mode, fmt);
@@ -2267,11 +2244,13 @@ static int ov5670_set_pad_format(struct v4l2_subdev *sd,
 			ov5670->pixel_rate,
 			link_freq_configs[mode->link_freq_index].pixel_rate);
 		/* Update limits and set FPS to default */
+		vblank_def = ov5670->cur_mode->vts - ov5670->cur_mode->height;
 		__v4l2_ctrl_modify_range(
 			ov5670->vblank, OV5670_VBLANK_MIN,
 			OV5670_VTS_MAX - ov5670->cur_mode->height, 1,
-			ov5670->cur_mode->vts - ov5670->cur_mode->height);
-		h_blank = OV5670_MAX_PPL - ov5670->cur_mode->width;
+			vblank_def);
+		__v4l2_ctrl_s_ctrl(ov5670->vblank, vblank_def);
+		h_blank = OV5670_DEF_PPL - ov5670->cur_mode->width;
 		__v4l2_ctrl_modify_range(ov5670->hblank, h_blank, h_blank, 1,
 					 h_blank);
 	}
@@ -2283,11 +2262,7 @@ static int ov5670_set_pad_format(struct v4l2_subdev *sd,
 
 static int ov5670_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
 {
-	struct ov5670 *ov5670 = to_ov5670(sd);
-
-	mutex_lock(&ov5670->mutex);
-	*frames = ov5670->cur_mode->skip_frames;
-	mutex_unlock(&ov5670->mutex);
+	*frames = OV5670_NUM_OF_SKIP_FRAMES;
 
 	return 0;
 }
@@ -2338,7 +2313,7 @@ static int ov5670_start_streaming(struct ov5670 *ov5670)
 		return ret;
 	}
 
-	ov5670->streaming = 1;
+	ov5670->streaming = true;
 
 	return 0;
 }
@@ -2350,13 +2325,15 @@ static int ov5670_stop_streaming(struct ov5670 *ov5670)
 
 	ret = ov5670_write_reg(ov5670, OV5670_REG_MODE_SELECT,
 			       OV5670_REG_VALUE_08BIT, OV5670_MODE_STANDBY);
-	if (ret) {
+	if (ret)
 		dev_err(&client->dev, "%s failed to set stream\n", __func__);
-		return ret;
-	}
-	ov5670->streaming = 0;
 
-	return ret;
+	ov5670->streaming = false;
+
+	/* Return success even if it was an error, as there is nothing the
+	 * caller can do about it.
+	 */
+	return 0;
 }
 
 static int ov5670_set_stream(struct v4l2_subdev *sd, int enable)
@@ -2479,7 +2456,12 @@ static int ov5670_probe(struct i2c_client *client,
 {
 	struct ov5670 *ov5670;
 	const char *err_msg;
+	u32 input_clk = 0;
 	int ret;
+
+	device_property_read_u32(&client->dev, "clock-frequency", &input_clk);
+	if (input_clk != 19200000)
+		return -EINVAL;
 
 	ov5670 = devm_kzalloc(&client->dev, sizeof(*ov5670), GFP_KERNEL);
 	if (!ov5670) {
@@ -2512,19 +2494,11 @@ static int ov5670_probe(struct i2c_client *client,
 	ov5670->sd.internal_ops = &ov5670_internal_ops;
 	ov5670->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 	ov5670->sd.entity.ops = &ov5670_subdev_entity_ops;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
 	ov5670->sd.entity.type = MEDIA_ENT_T_V4L2_SUBDEV_SENSOR;
-#else
-	ov5670->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-#endif
 
 	/* Source pad initialization */
 	ov5670->pad.flags = MEDIA_PAD_FL_SOURCE;
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
 	ret = media_entity_init(&ov5670->sd.entity, 1, &ov5670->pad, 0);
-#else
-	ret = media_entity_pads_init(&ov5670->sd.entity, 1, &ov5670->pad);
-#endif
 	if (ret) {
 		err_msg = "media_entity_pads_init() error";
 		goto error_handler_free;
@@ -2537,7 +2511,7 @@ static int ov5670_probe(struct i2c_client *client,
 		goto error_entity_cleanup;
 	}
 
-	ov5670->streaming = 0;
+	ov5670->streaming = false;
 
 	/*
 	 * Device is already turned on by i2c-core with ACPI domain PM.
@@ -2610,7 +2584,6 @@ MODULE_DEVICE_TABLE(acpi, ov5670_acpi_ids);
 static struct i2c_driver ov5670_i2c_driver = {
 	.driver = {
 		.name = "ov5670",
-		.owner = THIS_MODULE,
 		.pm = &ov5670_pm_ops,
 		.acpi_match_table = ACPI_PTR(ov5670_acpi_ids),
 	},

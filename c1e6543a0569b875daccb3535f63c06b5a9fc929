@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea844b89_adb116c2",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "This is only for debugging, right?",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 56
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9a7604_4dae3803",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "All the setup done before your code needs to be undone, in case of a failure.\n\nHowever, you could avoid the failure point. Instead of allocating the buffer struct, you could just embed it in the context structure directly (make the buffer struct, not a pointer, a member of the ctx struct).",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 2
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dc3f1a_97a96d4f",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think the data accessed below cannot be modified by another thread at the same time at this point of time (we are creating the ctx here, so nobody can use ctx until this function returns).",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 25
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da6c0ac_aab5b3e6",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think the spec only says that the flag should be set for last buffer of CAPTURE queue. Also, this flush OUTPUT buffer is not returned to userspace. Is there any reason to set the flag here too?",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 62
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b5b6e2_7bbabc93",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "Unnecessary blank line.",
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3505296_4c9f3062",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think a more human readable message would be nice. ;) For example:\n\n\"Unsupported DECODER_CMD flags given: %u\", cmd-\u003eflags",
+      "range": {
+        "startLine": 2235,
+        "startChar": 26,
+        "endLine": 2235,
+        "endChar": 39
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19862975_e388311a",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think you need to return from the function here?",
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97c674b_361e9575",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think you need to return from the function here?",
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b39e0b_298bbfb4",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "We might also need to handle some misbehaving userspace here, for security reasons. For example, what happens if the userspace calls V4L2_DEC_CMD_STOP two times?",
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ea4564_331b2846",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "Both the official and Pawel\u0027s spec are not clear about this, but what happens if the userspace calls V4L2_DEC_CMD_START after V4L2_DEC_CMD_STOP, but before it dequeues the last buffer?",
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca9756d_2eba6c7a",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this function and upstream s5p_mfc doesn\u0027t behave correctly in the end, at least according to Pawel\u0027s spec.\n\nMy understanding of Pawel\u0027s spec is that when the last OUTPUT buffer is processed (fake buffer in case of this driver), we should:\n - take the topmost CAPTURE buffer from the queue, \n - set its plane payloads to 0,\n - add V4L2_BUF_FLAG_LAST to its flags,\n - call vb2_buffer_done() with VB2_BUF_STATE_DONE on it.\nThe driver shouldn\u0027t do anything with remaining buffers in either queue.",
+      "range": {
+        "startLine": 1181,
+        "startChar": 0,
+        "endLine": 1195,
+        "endChar": 1
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad01cc85_3df61495",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-19T07:07:31Z",
+      "side": 1,
+      "message": "You can just move your flushing code above and avoid the need to change this if.",
+      "range": {
+        "startLine": 1247,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 2
+      },
+      "revId": "c1e6543a0569b875daccb3535f63c06b5a9fc929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

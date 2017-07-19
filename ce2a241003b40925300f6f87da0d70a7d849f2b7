@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "7b1f3eb7_6a8c6114",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "\"Rev 0\"",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100002ab_604a5df9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "\"Rev 1+\"",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cbf4c3_97493776",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Do we also want to delete mvl_wifi node? It currently has an incorrect interrupts property (pointing to the Gru GPIO, not the Scarlet one), and its binding doesn\u0027t match QCA.\n\nWe may want to figure out how to coexist, if Marvell and QCA ever get swapped out. But probably not right now.\n\nAlso delete or modify \u0026gpio_keys { wake-on-bt } node.",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd590508_a27bf64c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Are we going to get a MIPI + panel node to use this? Or do we really not know what panel(s) we\u0027re using yet?\n\n(Also, if we have different panels but no board ID diff...that\u0027s not going to be easy, is it?)",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c55f6d9f_93a597c9",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -36,6 +128,29 @@
       "writtenOn": "2017-07-19T22:03:09Z",
       "side": 1,
       "message": "I general I think the idea is to alphabetize orderings here.  If we somehow need them ordered in some other means then we should add commented sections.",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d5b0e9_0667d4c2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Do you need to repeat that part?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 26
+      },
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +220,47 @@
     },
     {
       "key": {
+        "uuid": "c84a7fa3_81414a93",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "And modify the \"sound\" node, and possibly modify rk3399_gru_sound.c? Ugh, that driver is weird.",
+      "parentUuid": "0f57faf6_f94de2b6",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a91a43c_612f7d38",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Carry over the cdn_dp overrides from -scarlet-r0 then? We removed the disabled phy and extcon there.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adaa0e03_a18a8d9a",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -116,6 +272,29 @@
       "writtenOn": "2017-07-19T22:52:03Z",
       "side": 1,
       "message": "Somewhere in here you need:\n\n\u0026ap_i2c_mic {\n  status \u003d \"disabled\";\n};\n\n...right?  ...since no rt5514",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "591ca4cb_429e76ac",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same as Doug\u0027s comment below. This can be a more obvious override with:\n\n\u0026sdmmc_cd_gpio {\n...\n};",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 15
+      },
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -137,6 +316,214 @@
         "startLine": 206,
         "startChar": 1,
         "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c28ccc_f4a88891",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same for many others.",
+      "parentUuid": "71973121_051f94d7",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea79508_706b39d4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48ff317_c6b6d7fa",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 11
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e94f4c5_bcc58e77",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same. Use the \u0026ap_fw_wp { ... } notation",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd02bb28_a92c9774",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Make the override more obvious with:\n\n\u0026h1_int_od_l {\n...\n};",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12427251_f47e0822",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "This one\u0027s a little weird; don\u0027t know why each derivative had to add this separately; there was only one override (and now two). I would probably move the main definition back to -gru.dtsi, and keep only \u0026wlan_host_wake_l overrides in the derivatives.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 18
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157631bb_40df62d1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Similar to bl_en, this can just be an override with:\n\n\u0026bt_host_wake_l {\n  rockchip,pins \u003d ...\n};",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 16
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c1a794_38f6c946",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Too much indentation, but that\u0027s likely because you don\u0027t have a pin group node for this. I think that\u0027s required, no?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2795984_3d5f32b6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-19T23:43:58Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
         "endChar": 3
       },
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b6e56ec_c794aab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-07-19T19:39:06Z",
+      "side": 1,
+      "message": "I think somehow the problem will not be understood very well by upstream (who have no context about our issue) with the commit message, so it might be better to give suspend/resume sequences before and after this change to highlight the problem and the solution.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "87e2b9b9e4c59da65a3ecbb696c998610807a964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "beae6888_828368f1",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-07-19T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171a046d_9bbff391",
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe7373cc_4157cba4",
         "filename": "drivers/char/tpm/tpm-interface.c",
         "patchSetId": 2
@@ -138,6 +156,30 @@
       "side": 1,
       "message": "oh, you right. the check for is_susend should be moved under the mutex",
       "parentUuid": "a9e16c70_0da6b4da",
+      "range": {
+        "startLine": 992,
+        "startChar": 19,
+        "endLine": 992,
+        "endChar": 31
+      },
+      "revId": "775320d99b9b3025dd3acdc9bfbde8c084f756ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0762a9d_93cf7bd0",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-07-19T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e41c91_020085a2",
       "range": {
         "startLine": 992,
         "startChar": 19,

@@ -22,6 +22,8 @@
 #include <media/videobuf2-dma-sg.h>
 
 #include "ipu3.h"
+#define CREATE_TRACE_POINTS
+#include "ipu3-trace-event.h"
 #include "ipu3-dmamap.h"
 #include "ipu3-mmu.h"
 
@@ -307,6 +309,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES];
 	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	int i, r, node;
+	void __iomem *base = imgu->base;
 
 	if (!enable) {
 		/* Stop streaming */
@@ -315,6 +318,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		ipu3_css_stop_streaming(&imgu->css);
 		mutex_unlock(&imgu->lock);
 		imgu_dummybufs_cleanup(imgu);
+		trace_ipu3_perf_reg(IMGU_REG_STATE, readl(base + IMGU_REG_STATE));
 		pm_runtime_put(&imgu->pci_dev->dev);
 
 		return 0;
@@ -368,6 +372,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		return r;
 	}
 
+	trace_ipu3_perf_reg(IMGU_REG_STATE, readl(base + IMGU_REG_STATE));
 	/* Set Power */
 	r = pm_runtime_get_sync(dev);
 	if (r < 0) {
@@ -573,6 +578,10 @@ irqreturn_t imgu_isr(int irq, void *imgu_ptr)
 {
 	struct imgu_device *imgu = imgu_ptr;
 	irqreturn_t r = IRQ_HANDLED;
+	void __iomem *const base = imgu->base;
+
+	trace_ipu3_perf_reg(IMGU_REG_SYSTEM_REQ, readl(base + IMGU_REG_SYSTEM_REQ));
+	trace_ipu3_perf_reg(IMGU_REG_STATE, readl(base + IMGU_REG_STATE));
 
 	/* acknowledge interruption */
 	if (ipu3_css_irq_ack(&imgu->css) >= 0)

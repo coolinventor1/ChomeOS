@@ -24,6 +24,7 @@
 #include "ipu3-css-fw.h"
 #include "ipu3-css-params.h"
 #include "ipu3-tables.h"
+#include "ipu3-trace-event.h"
 
 /* IRQ configuration */
 #define IMGU_IRQCTRL_IRQ_MASK	(IMGU_IRQCTRL_IRQ_SP1 | \
@@ -235,7 +236,7 @@ static int ipu3_hw_wait(void __iomem *base, int reg, u32 mask, u32 cmp)
 
 int ipu3_css_set_powerup(struct device *dev, void __iomem *base)
 {
-	static const unsigned int freq = 320;
+	static const unsigned int freq = 450;
 	u32 pm_ctrl, state, val;
 
 	dev_dbg(dev, "power up.\n");
@@ -315,6 +316,9 @@ int ipu3_css_set_powerup(struct device *dev, void __iomem *base)
 	val &= ~(IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
 	val |= pm_ctrl & (IMGU_PM_CTRL_CSS_PWRDN | IMGU_PM_CTRL_RST_AT_EOF);
 	writel(val, base + IMGU_REG_PM_CTRL);
+	trace_ipu3_perf_reg(IMGU_REG_SYSTEM_REQ,
+			    readl(base + IMGU_REG_SYSTEM_REQ));
+	trace_ipu3_perf_reg(IMGU_REG_STATE, readl(base + IMGU_REG_STATE));
 
 	return 0;
 
@@ -343,6 +347,8 @@ int ipu3_css_set_powerdown(struct device *dev, void __iomem *base)
 	if (ipu3_hw_wait(base, IMGU_REG_STATE, IMGU_PM_CTRL_CSS_PWRDN,
 			     IMGU_PM_CTRL_CSS_PWRDN))
 		dev_warn(dev, "failed to set CSS power down\n");
+
+	trace_ipu3_perf_reg(IMGU_REG_STATE, readl(base + IMGU_REG_STATE));
 
 	return 0;
 }
@@ -1355,12 +1361,12 @@ int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 	for (p = 0; p < IPU3_CSS_PIPE_ID_NUM; p++)
 		for (i = 0; i < IMGU_ABI_MAX_STAGES; i++) {
 			if (ipu3_css_dma_alloc(dma_dev,
-					&css->xmem_sp_stage_ptrs[p][i],
-					sizeof(struct imgu_abi_sp_stage)))
+			    &css->xmem_sp_stage_ptrs[p][i],
+			    sizeof(struct imgu_abi_sp_stage)))
 				goto error_no_memory;
 			if (ipu3_css_dma_alloc(dma_dev,
-					&css->xmem_isp_stage_ptrs[p][i],
-					sizeof(struct imgu_abi_isp_stage)))
+			    &css->xmem_isp_stage_ptrs[p][i],
+			    sizeof(struct imgu_abi_isp_stage)))
 				goto error_no_memory;
 		}
 
@@ -1865,6 +1871,9 @@ int ipu3_css_buf_queue(struct ipu3_css *css, struct ipu3_css_buffer *b)
 		goto queueing_failed;
 
 	dev_dbg(css->dev, "queued buffer %p to css queue %i\n", b, b->queue);
+	if (b->queue == IPU3_CSS_QUEUE_IN)
+		trace_ipu3_pg_kcmd(__func__, css->pipe_id, css->pipe_id,
+				   IPU3_CSS_QUEUE_IN, 0);
 
 	return 0;
 
@@ -1905,6 +1914,7 @@ struct ipu3_css_buffer *ipu3_css_buf_dequeue(struct ipu3_css *css)
 
 	evtype = (event & IMGU_ABI_EVTTYPE_EVENT_MASK) >>
 	    IMGU_ABI_EVTTYPE_EVENT_SHIFT;
+	trace_ipu3_perf_reg(IMGU_ABI_QUEUE_EVENT_ID, evtype);
 
 	switch (evtype) {
 	case IMGU_ABI_EVTTYPE_OUT_FRAME_DONE:
@@ -1960,6 +1970,8 @@ struct ipu3_css_buffer *ipu3_css_buf_dequeue(struct ipu3_css *css)
 	case IMGU_ABI_EVTTYPE_PIPELINE_DONE:
 		dev_dbg(css->dev, "event: pipeline done 0x%x for frame %ld\n",
 			 event, css->frame);
+		trace_ipu3_pg_kcmd(__func__, css->pipe_id, css->pipe_id,
+				   IPU3_CSS_QUEUE_OUT, 0);
 		if (css->frame == LONG_MAX)
 			css->frame = 0;
 		else

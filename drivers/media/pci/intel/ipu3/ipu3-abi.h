@@ -376,6 +376,8 @@
 #define IMGU_ABI_OSYS_PIN_OUT			1
 #define IMGU_ABI_OSYS_PINS			2
 
+typedef u32 imgu_addr_t;
+
 enum imgu_abi_frame_format {
 	IMGU_ABI_FRAME_FORMAT_NV11,	/* 12 bit YUV 411, Y, UV plane */
 	IMGU_ABI_FRAME_FORMAT_NV12,	/* 12 bit YUV 420, Y, UV plane */
@@ -1006,7 +1008,6 @@ struct imgu_abi_binary_info {
 		u8 output;
 		u8 ref_frame;
 		u8 tnr;
-		u8 tnr3_1;
 		u8 xnr;
 		u8 params;
 		u8 ca_gdc;

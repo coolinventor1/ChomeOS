@@ -62,7 +62,7 @@ static void *ipu3_dmamap_alloc(struct device *dev, size_t size,
 	if (WARN(!gfpflags_allow_blocking(gfp),
 		 "atomic allocations not supported\n") ||
 	    WARN(dma_get_attr(DMA_ATTR_FORCE_CONTIGUOUS, attrs),
-	         "contiguous allocations not supported\n"))
+		 "contiguous allocations not supported\n"))
 		return NULL;
 
 	size = PAGE_ALIGN(size);

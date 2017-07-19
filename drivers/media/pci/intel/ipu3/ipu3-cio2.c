@@ -36,6 +36,8 @@
 
 #include "ipu3-cio2.h"
 
+#define CREATE_TRACE_POINTS
+#include "ipu3-trace-event.h"
 /*
  * These are raw formats used in Intel's third generation of
  * Image Processing Unit known as IPU3.
@@ -547,7 +549,7 @@ static void cio2_buffer_done(struct cio2_device *cio2, unsigned int dma_chan)
 
 		b = q->bufs[q->bufs_first];
 		if (b) {
-			u64 ns = entry[1].second_entry.timestamp * 100;
+			u64 ns = ktime_get_ns();
 			int bytes = entry[1].second_entry.num_of_bytes;
 
 			q->bufs[q->bufs_first] = NULL;
@@ -584,6 +586,7 @@ static void cio2_queue_event_sof(struct cio2_device *cio2, struct cio2_queue *q)
 		.u.frame_sync.frame_sequence =
 			atomic_inc_return(&q->frame_sequence) - 1,
 	};
+	trace_ipu3_sof_seqid(event.u.frame_sync.frame_sequence, -1, -1);
 	v4l2_event_queue(q->subdev.devnode, &event);
 }
 
@@ -618,6 +621,15 @@ static const char *const cio2_port_errs[] = {
 	"PKT2LONG",
 };
 
+static u16 pci_read_config_word_wrapper(const struct pci_dev *dev,
+					int where)
+{
+	u16 pm;
+
+	pci_read_config_word(dev, where, &pm);
+	return pm;
+}
+
 static irqreturn_t cio2_irq(int irq, void *cio2_ptr)
 {
 	struct cio2_device *cio2 = cio2_ptr;
@@ -625,8 +637,13 @@ static irqreturn_t cio2_irq(int irq, void *cio2_ptr)
 	struct device *dev = &cio2->pci_dev->dev;
 	u32 int_status, int_clear;
 
+	trace_ipu3_perf_reg(CIO2_PMCSR_OFFSET, pci_read_config_word_wrapper(
+			    cio2->pci_dev, cio2->pci_dev->pm_cap +
+			    CIO2_PMCSR_OFFSET));
+
 	int_status = readl(base + CIO2_REG_INT_STS);
 	int_clear = int_status;
+	trace_ipu3_perf_reg(CIO2_REG_INT_STS, int_status);
 	if (!int_status)
 		return IRQ_NONE;
 
@@ -927,6 +944,10 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 
 	cio2->cur_queue = q;
 	atomic_set(&q->frame_sequence, 0);
+
+	trace_ipu3_perf_reg(CIO2_PMCSR_OFFSET, pci_read_config_word_wrapper(
+			    cio2->pci_dev, cio2->pci_dev->pm_cap +
+			    CIO2_PMCSR_OFFSET));
 
 	r = pm_runtime_get_sync(&cio2->pci_dev->dev);
 	if (r < 0) {
@@ -1493,7 +1514,7 @@ int cio2_queue_init(struct cio2_device *cio2, struct cio2_queue *q)
 
 	/* Initialize vbq */
 	vbq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
-	vbq->io_modes = VB2_USERPTR | VB2_MMAP;
+	vbq->io_modes = VB2_USERPTR | VB2_MMAP | VB2_DMABUF;
 	vbq->ops = &cio2_vb2_ops;
 	vbq->mem_ops = &vb2_dma_sg_memops;
 	vbq->buf_struct_size = sizeof(struct cio2_buffer);
@@ -1738,6 +1759,8 @@ static int cio2_runtime_suspend(struct device *dev)
 	pci_write_config_word(pci_dev, pci_dev->pm_cap + CIO2_PMCSR_OFFSET,
 				pm);
 
+	trace_ipu3_perf_reg(CIO2_PMCSR_OFFSET, pci_read_config_word_wrapper(
+			    pci_dev, pci_dev->pm_cap + CIO2_PMCSR_OFFSET));
 	return 0;
 }
 
@@ -1757,6 +1780,8 @@ static int cio2_runtime_resume(struct device *dev)
 	pci_write_config_word(pci_dev, pci_dev->pm_cap + CIO2_PMCSR_OFFSET,
 				pm);
 
+	trace_ipu3_perf_reg(CIO2_PMCSR_OFFSET, pci_read_config_word_wrapper(
+			    pci_dev, pci_dev->pm_cap + CIO2_PMCSR_OFFSET));
 	return 0;
 }
 

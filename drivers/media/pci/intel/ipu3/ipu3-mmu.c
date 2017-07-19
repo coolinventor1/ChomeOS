@@ -145,7 +145,7 @@ static u32 *ipu3_mmu_alloc_page_table(u32 pteval)
 	u32 *pt;
 	int pte;
 
-	pt = kmalloc(IPU3_PT_PTES * sizeof(*pt), GFP_KERNEL);
+	pt = kmalloc_array(IPU3_PT_PTES, sizeof(*pt), GFP_KERNEL);
 	if (!pt)
 		return NULL;
 

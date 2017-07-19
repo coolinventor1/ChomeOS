@@ -22,6 +22,30 @@
       "revId": "87e2b9b9e4c59da65a3ecbb696c998610807a964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9f2863_bb6c5b4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-07-19T20:56:08Z",
+      "side": 1,
+      "message": "Updated the commit message. Does this look better?",
+      "parentUuid": "5b6e56ec_c794aab2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "87e2b9b9e4c59da65a3ecbb696c998610807a964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

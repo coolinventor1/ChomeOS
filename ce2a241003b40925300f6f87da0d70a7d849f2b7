@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "ae9d7552_c7cdb1bf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-20T00:25:21Z",
+      "side": 1,
+      "message": "Need an ap_i2c_ts node?\n\nPen eject?",
+      "parentUuid": "c5cbf4c3_97493776",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd590508_a27bf64c",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -82,6 +106,30 @@
       "writtenOn": "2017-07-19T23:43:58Z",
       "side": 1,
       "message": "Are we going to get a MIPI + panel node to use this? Or do we really not know what panel(s) we\u0027re using yet?\n\n(Also, if we have different panels but no board ID diff...that\u0027s not going to be easy, is it?)",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d01deb_80fcd853",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-20T00:25:21Z",
+      "side": 1,
+      "message": "But at least put a skeleton node (possibly disabled?) with a TODO, if nothing else.",
+      "parentUuid": "bd590508_a27bf64c",
       "range": {
         "startLine": 55,
         "startChar": 1,
@@ -371,6 +419,52 @@
     },
     {
       "key": {
+        "uuid": "846b5ee1_241e620a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-20T00:25:21Z",
+      "side": 1,
+      "message": "Need to override the \u0026cros_ec interrupt{s,-parent} properties too.",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 31
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39084729_5a3aead7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-20T00:25:21Z",
+      "side": 1,
+      "message": "The use of RK_GPIOx macros is inconsistent, both here and (existing) in -gru.dtsi. Probably elsewhere too. Perhaps we can at least start being consistent here; let\u0027s go with plain numbers? There are no examples upstream of RK_GPIOx in arm64, except for the copied -gru.dtsi stuff I upstreamed. But there are in arch/arm/...",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 28
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f48ff317_c6b6d7fa",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -433,6 +527,29 @@
         "startChar": 2,
         "endLine": 232,
         "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b39299f_e2129dac",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-20T00:25:21Z",
+      "side": 1,
+      "message": "Need to override \u0026wifi_perst_l, and fixup the \u0026pcie0 node.\n\nAlso need to delete \u0026wlan_module_reset_l...which means we need to undo much of the power sequencing hack we currently have in here :(",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 5
       },
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

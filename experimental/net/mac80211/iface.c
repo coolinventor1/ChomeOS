@@ -1915,6 +1915,9 @@ int ieee80211_if_add(struct ieee80211_local *local, const char *name,
 	if (new_wdev)
 		*new_wdev = &sdata->wdev;
 
+	for (i = 0; i < IEEE80211_NUM_SIGNAL; i++)
+		sdata->vif.rx_signal_pkt[i] =  0;
+
 	return 0;
 }
 

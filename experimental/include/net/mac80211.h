@@ -148,6 +148,8 @@ enum ieee80211_ac_numbers {
 	IEEE80211_AC_BK		= 3,
 };
 
+#define IEEE80211_NUM_SIGNAL	100
+
 /**
  * struct ieee80211_tx_queue_params - transmit queue configuration
  *
@@ -1512,6 +1514,7 @@ struct ieee80211_vif {
 	u32 driver_flags;
 
 #ifdef CONFIG_MAC80211_DEBUGFS
+	u64 rx_signal_pkt[IEEE80211_NUM_SIGNAL];
 	struct dentry *debugfs_dir;
 #endif
 

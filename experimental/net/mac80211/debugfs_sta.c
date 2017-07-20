@@ -693,6 +693,9 @@ void ieee80211_rx_h_sta_stats(struct sta_info *sta, struct sk_buff *skb)
 	else
 		bw_idx = 0;
 
+	i = abs(status->signal);
+	sta->sdata->vif.rx_signal_pkt[i]++;
+
 	if (status->encoding & RX_ENC_HT) {
 		mcs_idx = status->rate_idx;
 		nss_idx = mcs_idx >> 3;

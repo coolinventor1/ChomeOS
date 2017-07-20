@@ -30,7 +30,7 @@ static ssize_t ieee80211_if_read(
 	size_t count, loff_t *ppos,
 	ssize_t (*format)(const struct ieee80211_sub_if_data *, char *, int))
 {
-	char buf[200];
+	char buf[512];
 	ssize_t ret = -EINVAL;
 
 	read_lock(&dev_base_lock);
@@ -649,6 +649,22 @@ IEEE80211_IF_FILE(dot11MeshAwakeWindowDuration,
 
 #define DEBUGFS_ADD(name) DEBUGFS_ADD_MODE(name, 0400)
 
+static ssize_t ieee80211_if_fmt_signal_stats(
+	const struct ieee80211_sub_if_data *sdata, char *buf, int buflen)
+{
+	int len = 0, i;
+
+	for (i = 0; i < IEEE80211_NUM_SIGNAL; i++) {
+		len += scnprintf(buf + len, buflen - len, " %llu ",
+				 sdata->vif.rx_signal_pkt[i]);
+		if ((i + 1) % 10 == 0)
+			len += scnprintf(buf + len, buflen - len, "\n");
+	}
+
+	return len;
+}
+IEEE80211_IF_FILE_R(signal_stats);
+
 static void add_common_files(struct ieee80211_sub_if_data *sdata)
 {
 	DEBUGFS_ADD(rc_rateidx_mask_2ghz);
@@ -658,6 +674,7 @@ static void add_common_files(struct ieee80211_sub_if_data *sdata)
 	DEBUGFS_ADD(rc_rateidx_vht_mcs_mask_2ghz);
 	DEBUGFS_ADD(rc_rateidx_vht_mcs_mask_5ghz);
 	DEBUGFS_ADD(hw_queues);
+	DEBUGFS_ADD(signal_stats);
 
 	if (sdata->local->ops->wake_tx_queue)
 		DEBUGFS_ADD(aqm);

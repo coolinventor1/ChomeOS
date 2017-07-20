@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf88c013_3738f228",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-07-20T00:35:28Z",
+      "side": 1,
+      "message": "I saw the special pp3300_pg with gpio1_c6, so maybe we should add it for nefario.\n\n　　　　pp3300_pg: pp3300-pg {\n\t\tcompatible \u003d \"regulator-fixed\";\n\t\tregulator-name \u003d \"pp3300_pg\";\n\n\t\tenable-active-high;\n\t\tgpio \u003d \u003c\u0026gpio1 22 GPIO_ACTIVE_HIGH\u003e;\n\n\t\tvin-supply \u003d \u003c\u0026pp3300\u003e;\n\t};",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "57bab6408adfae6d159bb9e134367153ac2522ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ce72f2_5b2216f0",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 3
@@ -45,6 +68,29 @@
       "revId": "57bab6408adfae6d159bb9e134367153ac2522ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeaf8080_cb1315b5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-07-20T00:35:28Z",
+      "side": 1,
+      "message": "The sdmmc_det is float with gpio0_a7, so maybe we should overvire the sdmmc. Says:\n\n\u0026sdmmc {\n\tpinctrl-0 \u003d \u003c\u0026sdmmc_clk \u0026sdmmc_cmd \u0026sdmmc_cd_gpio \u0026sdmmc_bus4\u003e;\n};",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "57bab6408adfae6d159bb9e134367153ac2522ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -512,6 +512,92 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 }
 STA_OPS(rx_stats);
 
+static ssize_t sta_reset_rx_stats_read(struct file *file, char __user *userbuf,
+				       size_t count, loff_t *ppos)
+{
+	return 0;
+}
+
+static ssize_t sta_reset_rx_stats_write(struct file *file,
+					const char __user *userbuf,
+					size_t count, loff_t *ppos)
+{
+	char _buf[2] = {0}, *buf = _buf;
+	struct sta_info *sta = file->private_data;
+	struct ieee80211_local *local = sta->local;
+	struct station_info sinfo = {};
+	int i, ret;
+	bool val;
+
+	if (count > sizeof(_buf))
+		return -EINVAL;
+
+	if (copy_from_user(buf, userbuf, count))
+		return -EFAULT;
+
+	buf[sizeof(_buf) - 1] = '\0';
+
+	if (strtobool(buf, &val) != 0)
+		return -EINVAL;
+
+	if (!val || !local->rx_stats_enabled)
+		return -ENOTSUPP;
+
+	mutex_lock(&local->sta_mtx);
+	sinfo.filled = 0;
+	sta_set_sinfo(sta, &sinfo);
+	mutex_unlock(&local->sta_mtx);
+
+	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++)
+		sta->rx_vht_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++)
+		sta->rx_ht_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_BW_NUM; i++)
+		sta->rx_bw_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_NSS_NUM; i++)
+		sta->rx_nss_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_GI_NUM; i++)
+		sta->rx_gi_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++)
+		sta->rx_legacy_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_RATE_TABLE_NUM; i++)
+		sta->rx_rate_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_NUM_SIGNAL; i++)
+		sta->sdata->vif.rx_signal_pkt[i] = 0;
+
+	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++)
+		sta->rx_vht_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++)
+		sta->rx_ht_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_NSS_NUM; i++)
+		sta->rx_nss_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_BW_NUM; i++)
+		sta->rx_bw_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_GI_NUM; i++)
+		sta->rx_gi_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++)
+		sta->rx_legacy_byte[i] = 0;
+
+	for (i = 0; i < IEEE80211_RATE_TABLE_NUM; i++)
+		sta->rx_rate_byte[i] = 0;
+
+	return ret ?: count;
+}
+
+STA_OPS_RW(reset_rx_stats);
+
 static ssize_t sta_rx_duration_read(struct file *file, char __user *userbuf,
 				    size_t count, loff_t *ppos)
 {
@@ -795,6 +881,7 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD(ht_capa);
 	DEBUGFS_ADD(vht_capa);
 	DEBUGFS_ADD(rx_stats);
+	DEBUGFS_ADD(reset_rx_stats);
 	DEBUGFS_ADD(rx_duration);
 
 	DEBUGFS_ADD_COUNTER(rx_duplicates, rx_stats.num_duplicates);

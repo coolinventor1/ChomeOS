@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "189688ea_8eefbe7c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1f3eb7_6a8c6114",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "100002ab_604a5df9",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r1.dts",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db89510_7f066e59",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "100002ab_604a5df9",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "Need an ap_i2c_ts node?\n\nPen eject?",
       "parentUuid": "c5cbf4c3_97493776",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ce576f_4956c5d6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "scarlet have touchscreen, so we need it. And in the rk3399-gru.dtsi do not have pen eject node.",
+      "parentUuid": "ae9d7552_c7cdb1bf",
       "range": {
         "startLine": 53,
         "startChar": 27,
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "1ea71ad7_54a9de93",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "it is mipi pannel supply, do you think we will modify it in future hardware version?",
+      "parentUuid": "bd590508_a27bf64c",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c55f6d9f_93a597c9",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -165,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "5fd44d9d_26fd8dbd",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55f6d9f_93a597c9",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "061d8a1b_d3665001",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -182,6 +302,24 @@
     },
     {
       "key": {
+        "uuid": "797177b2_34d6944a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061d8a1b_d3665001",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29d5b0e9_0667d4c2",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -193,6 +331,30 @@
       "writtenOn": "2017-07-19T23:43:58Z",
       "side": 1,
       "message": "Do you need to repeat that part?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a5ec07_e5cce65f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "will delete it next version.",
+      "parentUuid": "29d5b0e9_0667d4c2",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -228,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "1c86a1e1_3bcc8ae1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08899c8_5438812c",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 32
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c764cb99_10304457",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -239,6 +425,30 @@
       "writtenOn": "2017-07-19T22:03:09Z",
       "side": 1,
       "message": "This is APIO4.  It\u0027s also pp1800_s0.  AKA:\n\n  gpio1830-supply \u003d \u003c\u0026pp1800_s0\u003e;\t\t/* APIO4_VDD;  4c 4d */\n\nRight?",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 35
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e0e721_02947239",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "thanks for pointing it, finally know what is use for :)",
+      "parentUuid": "c764cb99_10304457",
       "range": {
         "startLine": 146,
         "startChar": 1,
@@ -309,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "7a8762dc_9c3f28a5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "there only one usb in scarlet, so delete all the usb1 node.",
+      "parentUuid": "3a91a43c_612f7d38",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adaa0e03_a18a8d9a",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -323,6 +557,24 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab34f40_df6eae6e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adaa0e03_a18a8d9a",
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +598,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c878830e_3100f6f8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591ca4cb_429e76ac",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 15
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -396,6 +672,30 @@
     },
     {
       "key": {
+        "uuid": "78526015_4fb152c0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c28ccc_f4a88891",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ea79508_706b39d4",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -416,6 +716,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa165444_5bb5eaa9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea79508_706b39d4",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -465,6 +789,54 @@
     },
     {
       "key": {
+        "uuid": "c0ff6424_aef1b2b6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39084729_5a3aead7",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 28
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b058d3e_da70bd7a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846b5ee1_241e620a",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 31
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f48ff317_c6b6d7fa",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -485,6 +857,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64cfe9b3_906ad8c4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48ff317_c6b6d7fa",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 11
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -511,6 +907,30 @@
     },
     {
       "key": {
+        "uuid": "ca52c897_9e154ed2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e94f4c5_bcc58e77",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd02bb28_a92c9774",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -531,6 +951,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2392253_559c043e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd02bb28_a92c9774",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -580,6 +1024,30 @@
     },
     {
       "key": {
+        "uuid": "bd156af0_03f49b6c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12427251_f47e0822",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 18
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157631bb_40df62d1",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -603,6 +1071,30 @@
     },
     {
       "key": {
+        "uuid": "d07b700d_92a15658",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157631bb_40df62d1",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 16
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c1a794_38f6c946",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -614,6 +1106,30 @@
       "writtenOn": "2017-07-19T23:43:58Z",
       "side": 1,
       "message": "Too much indentation, but that\u0027s likely because you don\u0027t have a pin group node for this. I think that\u0027s required, no?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368eba8a_ddc18ea4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "yes, i need to define the alias, in case next version will quote it.",
+      "parentUuid": "f7c1a794_38f6c946",
       "range": {
         "startLine": 248,
         "startChar": 2,
@@ -646,6 +1162,30 @@
       "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc92ded_89912f17",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:21:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2795984_3d5f32b6",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 3
+      },
+      "revId": "ce2a241003b40925300f6f87da0d70a7d849f2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

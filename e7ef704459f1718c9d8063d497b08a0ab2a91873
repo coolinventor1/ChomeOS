@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ddb26c3_e8fcab2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-20T01:02:36Z",
+      "side": 1,
+      "message": "Is this in the same state as CL568825?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e7ef704459f1718c9d8063d497b08a0ab2a91873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f385ba6_435a1052",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-20T01:02:36Z",
+      "side": 1,
+      "message": "coding style: remove braces around single line \"then\" (or \"else\") statements.",
+      "revId": "e7ef704459f1718c9d8063d497b08a0ab2a91873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b92d4d_afb75194",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-20T01:02:36Z",
+      "side": 1,
+      "message": "coding style: remove braces around single line \"then\" (or \"else\") statements.",
+      "range": {
+        "startLine": 3246,
+        "startChar": 24,
+        "endLine": 3246,
+        "endChar": 25
+      },
+      "revId": "e7ef704459f1718c9d8063d497b08a0ab2a91873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

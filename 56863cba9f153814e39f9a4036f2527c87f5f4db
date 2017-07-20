@@ -16,6 +16,24 @@
       "revId": "56863cba9f153814e39f9a4036f2527c87f5f4db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f5bd21_84b3fb24",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-07-20T22:40:50Z",
+      "side": 1,
+      "message": "(Hopefully) we don\u0027t expect this to happen often enough to be a distraction, so I think doing always (and thus seeking attention) is OK.",
+      "parentUuid": "eef523a3_e0ecd903",
+      "revId": "56863cba9f153814e39f9a4036f2527c87f5f4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

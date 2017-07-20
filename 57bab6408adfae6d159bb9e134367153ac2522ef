@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "47db070f_e0d465a2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-20T03:23:25Z",
+      "side": 1,
+      "message": "i think it should be \"/delete-property/\"",
+      "revId": "57bab6408adfae6d159bb9e134367153ac2522ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eeaf8080_cb1315b5",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 3

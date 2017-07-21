@@ -251,6 +251,12 @@ static int edma_alloc_rx_buf(struct edma_common_info
 		if (++i == erdr->count)
 			i = 0;
 		cleaned_count--;
+
+		/* System is low in memory, only refill one buffer and replenish
+		 * the rest of rx ring later when there is more memory.
+		 */
+		if (global_page_state(NR_FREE_PAGES) < 2000)
+			break;
 	}
 
 	erdr->sw_next_to_fill = i;
@@ -757,10 +763,6 @@ static u16 edma_rx_complete(struct edma_common_info *edma_cinfo,
 	if (likely(cleaned_count)) {
 		ret_count = edma_alloc_rx_buf(edma_cinfo, erdr, cleaned_count, queue_id);
 		erdr->pending_fill = ret_count;
-		if (ret_count) {
-			if (net_ratelimit())
-				dev_dbg(&pdev->dev, "Not all buffers was reallocated");
-		}
 
 		edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
 			      erdr->sw_next_to_clean);

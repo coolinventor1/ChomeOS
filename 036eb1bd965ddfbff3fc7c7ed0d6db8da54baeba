@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c577b8c_b5021a6d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:17:18Z",
+      "side": 1,
+      "message": "+Julius and Philip: what do you guys think about this craziness?",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8652ed9_db8c3a51",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:17:18Z",
+      "side": 1,
+      "message": "simple-panel changes to follow soon.",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1f0bf1_16c1448b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:17:18Z",
+      "side": 1,
+      "message": "Personally I find it saner to put the regulators separate from the rest since that\u0027s what we do in the main DTS.",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 22
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4ad6eb_41a172bc",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:17:18Z",
+      "side": 1,
+      "message": "I think deletion first may be important in some cases (it allows us to re-define the alias).  Hopefully this isn\u0027t too confusing.",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 40
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e819f2c_68789e70",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:17:18Z",
+      "side": 1,
+      "message": "As Brian points out, this won\u0027t work yet.  b:64034515",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 0
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

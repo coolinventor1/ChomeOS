@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "042dffd8_f0cabd1b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-25T09:20:14Z",
+      "side": 1,
+      "message": "yes, it can not work.",
+      "parentUuid": "88c56ee1_a6787f8b",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "09cebbc68d0216eb88cae88924c95f3b575077be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30fa41c6_27c29a38",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-21T00:23:06Z",
       "side": 1,
       "message": "This isn\u0027t really what I meant. We can leave the bus enabled, but kill off the Marvell-specific binding for the device. i.e.:\n\n/delete-node/ \u0026mvl_wifi;",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "09cebbc68d0216eb88cae88924c95f3b575077be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fad4d65_f0bf869b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-25T09:20:14Z",
+      "side": 1,
+      "message": "okay, will do that.",
+      "parentUuid": "30fa41c6_27c29a38",
       "range": {
         "startLine": 194,
         "startChar": 0,

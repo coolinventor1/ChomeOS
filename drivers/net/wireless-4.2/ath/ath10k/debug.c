@@ -1968,6 +1968,152 @@ static const struct file_operations fops_tpc_stats = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_write_atf_enable(struct file *file,
+				       const char __user *user_buf,
+				       size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int ret;
+	u8 enable;
+
+	if (kstrtou8_from_user(user_buf, count, 0, &enable))
+		return -EINVAL;
+	mutex_lock(&ar->conf_mutex);
+	spin_lock_bh(&ar->txqs_lock);
+	rcu_read_lock();
+	if (ar->atf_enabled == enable) {
+		ret = count;
+		goto exit;
+	}
+
+	ar->atf_enabled = enable;
+	ret = count;
+exit:
+	rcu_read_unlock();
+	spin_unlock_bh(&ar->txqs_lock);
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static ssize_t ath10k_read_atf_enable(struct file *file, char __user *user_buf,
+				      size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int len = 0;
+	char buf[32];
+
+	len = scnprintf(buf, sizeof(buf) - len, "%d\n",
+			ar->atf_enabled);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+}
+
+static const struct file_operations fops_atf_enable = {
+	.read = ath10k_read_atf_enable,
+	.write = ath10k_write_atf_enable,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
+static ssize_t ath10k_write_atf_threshold(struct file *file,
+					  const char __user *user_buf,
+					  size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int ret;
+	u32 threshold;
+
+	if (kstrtou32_from_user(user_buf, count, 0, &threshold))
+		return -EINVAL;
+	mutex_lock(&ar->conf_mutex);
+	spin_lock_bh(&ar->txqs_lock);
+	rcu_read_lock();
+	if (ar->airtime_inflight_max == threshold) {
+		ret = count;
+		goto exit;
+	}
+
+	ar->airtime_inflight_max = threshold;
+	ret = count;
+exit:
+	rcu_read_unlock();
+	spin_unlock_bh(&ar->txqs_lock);
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static ssize_t ath10k_read_atf_threshold(struct file *file,
+					 char __user *user_buf,
+					 size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int len = 0;
+	char buf[32];
+
+	len = scnprintf(buf, sizeof(buf) - len, "%d\n",
+			ar->airtime_inflight_max);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+}
+
+static const struct file_operations fops_atf_threshold = {
+	.read = ath10k_read_atf_threshold,
+	.write = ath10k_write_atf_threshold,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
+static ssize_t ath10k_write_atf_deficit_max(struct file *file,
+					    const char __user *user_buf,
+					    size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int ret;
+	u32 max;
+
+	if (kstrtou32_from_user(user_buf, count, 0, &max))
+		return -EINVAL;
+	mutex_lock(&ar->conf_mutex);
+	spin_lock_bh(&ar->txqs_lock);
+	rcu_read_lock();
+	if (ar->atf_deficit_max == max) {
+		ret = count;
+		goto exit;
+	}
+
+	ar->atf_deficit_max = max;
+	ret = count;
+exit:
+	rcu_read_unlock();
+	spin_unlock_bh(&ar->txqs_lock);
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static ssize_t ath10k_read_atf_deficit_max(struct file *file,
+					   char __user *user_buf,
+					   size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int len = 0;
+	char buf[32];
+
+	len = scnprintf(buf, sizeof(buf) - len, "%d\n",
+			ar->atf_deficit_max);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+}
+
+static const struct file_operations fops_atf_deficit_max = {
+	.read = ath10k_read_atf_deficit_max,
+	.write = ath10k_write_atf_deficit_max,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 int ath10k_debug_start(struct ath10k *ar)
 {
 	int ret;
@@ -2988,6 +3134,15 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	debugfs_create_file("ps_state_enable", S_IRUSR | S_IWUSR,
 			    ar->debug.debugfs_phy, ar, &fops_ps_state_enable);
+
+	debugfs_create_file("atf_enable", 0600,
+			    ar->debug.debugfs_phy, ar, &fops_atf_enable);
+
+	debugfs_create_file("atf_airtime_threshold", 0600,
+			    ar->debug.debugfs_phy, ar, &fops_atf_threshold);
+
+	debugfs_create_file("atf_deficit_max", 0600,
+			    ar->debug.debugfs_phy, ar, &fops_atf_deficit_max);
 
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
 	ath10k_smart_ant_debugfs_init(ar);

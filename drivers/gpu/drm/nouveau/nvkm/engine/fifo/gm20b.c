@@ -20,37 +20,25 @@
  * DEALINGS IN THE SOFTWARE.
  */
 #include "gk104.h"
+#include "changk104.h"
 
-static int
-gm20b_fifo_init(struct nvkm_object *object)
-{
-	struct gk104_fifo_priv *priv = (void *)object;
-	int i, ret;
-
-	ret = gk104_fifo_init(object);
-	if (ret)
-		return ret;
-
-	/* set fb timeout period to max */
-	nv_mask(priv, 0x002a04, 0x3fffffff, 0x3fffffff);
-
-	/* set pbdma timeout period */
-	for (i = 0; i < priv->spoon_nr; i++)
-		nv_wr32(priv, 0x04012c + i * 0x2000, 0xffffffff);
-
-	return 0;
-}
-
-struct nvkm_oclass *
-gm20b_fifo_oclass = &(struct gk104_fifo_impl) {
-	.base.handle = NV_ENGINE(FIFO, 0x2b),
-	.base.ofuncs = &(struct nvkm_ofuncs) {
-		.ctor = gm204_fifo_ctor,
-		.dtor = gk104_fifo_dtor,
-		.init = gm20b_fifo_init,
-		.fini = gk104_fifo_fini,
+static const struct nvkm_fifo_func
+gm20b_fifo = {
+	.dtor = gk104_fifo_dtor,
+	.oneinit = gk104_fifo_oneinit,
+	.init = gk104_fifo_init,
+	.fini = gk104_fifo_fini,
+	.intr = gk104_fifo_intr,
+	.uevent_init = gk104_fifo_uevent_init,
+	.uevent_fini = gk104_fifo_uevent_fini,
+	.chan = {
+		&gm204_fifo_gpfifo_oclass,
+		NULL
 	},
-	.channels = 512,
-	.engine = gk20a_fifo_engines,
-	.num_engine = ARRAY_SIZE(gk20a_fifo_engines),
-}.base;
+};
+
+int
+gm20b_fifo_new(struct nvkm_device *device, int index, struct nvkm_fifo **pfifo)
+{
+	return gk104_fifo_new_(&gm20b_fifo, device, index, 512, pfifo);
+}

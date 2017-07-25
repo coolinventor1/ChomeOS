@@ -19,74 +19,9 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
  * DEALINGS IN THE SOFTWARE.
  */
-
 #ifndef __NOUVEAU_PLATFORM_H__
 #define __NOUVEAU_PLATFORM_H__
-
-#include "core/device.h"
-#include "core/mm.h"
-
-struct reset_control;
-struct clk;
-struct regulator;
-struct iommu_domain;
-struct platform_driver;
-
-struct nouveau_platform_gpu {
-	struct reset_control *rst;
-	struct clk *clk;
-	struct clk *clk_ref;
-	struct clk *clk_pwr;
-	struct clk *clk_emc;
-	struct clk *clk_fuse;
-
-	struct regulator *vdd;
-
-	struct tegra_mc *mc;
-	unsigned int swgroup;
-	const struct tegra_mc_flush *mc_flush;
-
-	struct {
-		/*
-		 * Protects accesses to mm from subsystems
-		 */
-		struct mutex mutex;
-
-		struct nvkm_mm _mm;
-		/*
-		 * Just points to _mm. We need this to avoid embedding
-		 * struct nvkm_mm in os.h
-		 */
-		struct nvkm_mm *mm;
-		struct iommu_domain *domain;
-		unsigned long pgshift;
-
-		/* Bit number that enables IOMMU translation */
-		unsigned long translation_enable_bit;
-	} iommu;
-};
-
-struct nouveau_platform_device {
-	struct nvkm_device device;
-
-	struct nouveau_platform_gpu *gpu;
-
-	int gpu_speedo_id;
-	int gpu_speedo_value;
-};
-
-/*
- * struct nouveau_platform_data - SoC specific data
- *
- * @phys_addr_bit_num: the physical address bits number of SoC
- */
-struct nouveau_platform_data {
-	int phys_addr_bits_num;
-};
-
-#define nv_device_to_platform(d)                                               \
-	container_of(d, struct nouveau_platform_device, device)
+#include "nouveau_drm.h"
 
 extern struct platform_driver nouveau_platform_driver;
-
 #endif

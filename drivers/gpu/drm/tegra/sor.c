@@ -15,12 +15,10 @@
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
 
-#include <soc/tegra/kfuse.h>
 #include <soc/tegra/pmc.h>
 
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_dp_helper.h>
-#include <drm/drm_hdcp_helper.h>
 #include <drm/drm_panel.h>
 
 #include "dc.h"
@@ -43,6 +41,7 @@ struct tegra_sor_hdmi_settings {
 	u8 preemphasis[4];
 };
 
+#if 1
 static const struct tegra_sor_hdmi_settings tegra210_sor_hdmi_defaults[] = {
 	{
 		.frequency = 54000000,
@@ -96,6 +95,51 @@ static const struct tegra_sor_hdmi_settings tegra210_sor_hdmi_defaults[] = {
 		.preemphasis = { 0x00, 0x00, 0x00, 0x00 },
 	},
 };
+#else
+static const struct tegra_sor_hdmi_settings tegra210_sor_hdmi_defaults[] = {
+	{
+		.frequency = 75000000,
+		.vcocap = 0x3,
+		.ichpmp = 0x1,
+		.loadadj = 0x3,
+		.termadj = 0x9,
+		.tx_pu = 0x40,
+		.bg_vref = 0x8,
+		.drive_current = { 0x29, 0x29, 0x29, 0x29 },
+		.preemphasis = { 0x00, 0x00, 0x00, 0x00 },
+	}, {
+		.frequency = 150000000,
+		.vcocap = 0x3,
+		.ichpmp = 0x1,
+		.loadadj = 0x3,
+		.termadj = 0x9,
+		.tx_pu = 0x66,
+		.bg_vref = 0x8,
+		.drive_current = { 0x30, 0x37, 0x37, 0x37 },
+		.preemphasis = { 0x01, 0x02, 0x02, 0x02 },
+	}, {
+		.frequency = 300000000,
+		.vcocap = 0x3,
+		.ichpmp = 0x6,
+		.loadadj = 0x3,
+		.termadj = 0x9,
+		.tx_pu = 0x66,
+		.bg_vref = 0xf,
+		.drive_current = { 0x30, 0x37, 0x37, 0x37 },
+		.preemphasis = { 0x10, 0x3e, 0x3e, 0x3e },
+	}, {
+		.frequency = 600000000,
+		.vcocap = 0x3,
+		.ichpmp = 0xa,
+		.loadadj = 0x3,
+		.termadj = 0xb,
+		.tx_pu = 0x66,
+		.bg_vref = 0xe,
+		.drive_current = { 0x35, 0x3e, 0x3e, 0x3e },
+		.preemphasis = { 0x02, 0x3f, 0x3f, 0x3f },
+	},
+};
+#endif
 
 struct tegra_sor_soc {
 	bool supports_edp;
@@ -105,14 +149,6 @@ struct tegra_sor_soc {
 
 	const struct tegra_sor_hdmi_settings *settings;
 	unsigned int num_settings;
-
-	const u8 *xbar_cfg;
-	const u8 *lane_map;
-
-	const u8 (*voltage_swing)[4][4];
-	const u8 (*pre_emphasis)[4][4];
-	const u8 (*post_cursor)[4][4];
-	const u8 (*tx_pu)[4][4];
 };
 
 struct tegra_sor;
@@ -121,8 +157,6 @@ struct tegra_sor_ops {
 	const char *name;
 	int (*probe)(struct tegra_sor *sor);
 	int (*remove)(struct tegra_sor *sor);
-	int (*suspend)(struct tegra_sor *sor);
-	int (*resume)(struct tegra_sor *sor);
 };
 
 struct tegra_sor {
@@ -132,7 +166,6 @@ struct tegra_sor {
 
 	const struct tegra_sor_soc *soc;
 	void __iomem *regs;
-	unsigned int irq;
 
 	struct reset_control *rst;
 	struct clk *clk_parent;
@@ -140,8 +173,7 @@ struct tegra_sor {
 	struct clk *clk_dp;
 	struct clk *clk;
 
-	struct drm_dp_aux *aux;
-	struct drm_dp_link link;
+	struct tegra_dpaux *dpaux;
 
 	struct drm_info_list *debugfs_files;
 	struct drm_minor *minor;
@@ -156,24 +188,7 @@ struct tegra_sor {
 	struct regulator *avdd_io_supply;
 	struct regulator *vdd_pll_supply;
 	struct regulator *hdmi_supply;
-
-	struct tegra_kfuse *kfuse;
-	struct drm_hdcp hdcp;
-
-	int powergate;
 };
-
-struct tegra_sor_state {
-	struct drm_connector_state base;
-
-	unsigned int bpc;
-};
-
-static inline struct tegra_sor_state *
-to_sor_state(struct drm_connector_state *state)
-{
-	return container_of(state, struct tegra_sor_state, base);
-}
 
 struct tegra_sor_config {
 	u32 bits_per_pixel;
@@ -210,138 +225,110 @@ static inline void tegra_sor_writel(struct tegra_sor *sor, u32 value,
 	writel(value, sor->regs + (offset << 2));
 }
 
-static int tegra_sor_set_parent_clock(struct tegra_sor *sor, struct clk *parent)
+static int tegra_sor_dp_train_fast(struct tegra_sor *sor,
+				   struct drm_dp_link *link)
 {
+	unsigned int i;
+	u8 pattern;
+	u32 value;
 	int err;
 
-	clk_disable_unprepare(sor->clk);
+	/* setup lane parameters */
+	value = SOR_LANE_DRIVE_CURRENT_LANE3(0x40) |
+		SOR_LANE_DRIVE_CURRENT_LANE2(0x40) |
+		SOR_LANE_DRIVE_CURRENT_LANE1(0x40) |
+		SOR_LANE_DRIVE_CURRENT_LANE0(0x40);
+	tegra_sor_writel(sor, value, SOR_LANE_DRIVE_CURRENT0);
 
-	err = clk_set_parent(sor->clk, parent);
-	if (err < 0)
-		return err;
+	value = SOR_LANE_PREEMPHASIS_LANE3(0x0f) |
+		SOR_LANE_PREEMPHASIS_LANE2(0x0f) |
+		SOR_LANE_PREEMPHASIS_LANE1(0x0f) |
+		SOR_LANE_PREEMPHASIS_LANE0(0x0f);
+	tegra_sor_writel(sor, value, SOR_LANE_PREEMPHASIS0);
 
-	err = clk_prepare_enable(sor->clk);
-	if (err < 0)
-		return err;
+	value = SOR_LANE_POSTCURSOR_LANE3(0x00) |
+		SOR_LANE_POSTCURSOR_LANE2(0x00) |
+		SOR_LANE_POSTCURSOR_LANE1(0x00) |
+		SOR_LANE_POSTCURSOR_LANE0(0x00);
+	tegra_sor_writel(sor, value, SOR_LANE_POSTCURSOR0);
 
-	return 0;
-}
+	/* disable LVDS mode */
+	tegra_sor_writel(sor, 0, SOR_LVDS);
 
-static int tegra_sor_power_up_lanes(struct tegra_sor *sor, unsigned int lanes)
-{
-	unsigned long timeout;
-	u32 value;
-
-	/*
-	 * Clear or set the PD_TXD bit corresponding to each lane, depending
-	 * on whether it is used or not.
-	 */
 	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
-
-	if (sor->link.lanes <= 2)
-		value &= ~(SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[3]) |
-			   SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[2]));
-	else
-		value |= SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[3]) |
-			 SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[2]);
-
-	if (sor->link.lanes <= 1)
-		value &= ~SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[1]);
-	else
-		value |= SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[1]);
-
-	if (sor->link.lanes == 0)
-		value &= ~SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[0]);
-	else
-		value |= SOR_DP_PADCTL_PD_TXD(sor->soc->lane_map[0]);
-
+	value |= SOR_DP_PADCTL_TX_PU_ENABLE;
+	value &= ~SOR_DP_PADCTL_TX_PU_MASK;
+	value |= SOR_DP_PADCTL_TX_PU(2); /* XXX: don't hardcode? */
 	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
 
-	/* start lane sequencer */
-	value = SOR_LANE_SEQ_CTL_TRIGGER | SOR_LANE_SEQ_CTL_SEQUENCE_DOWN |
-		SOR_LANE_SEQ_CTL_POWER_STATE_UP;
-	tegra_sor_writel(sor, value, SOR_LANE_SEQ_CTL);
-
-	timeout = jiffies + msecs_to_jiffies(250);
-
-	while (time_before(jiffies, timeout)) {
-		value = tegra_sor_readl(sor, SOR_LANE_SEQ_CTL);
-		if ((value & SOR_LANE_SEQ_CTL_TRIGGER) == 0)
-			break;
-
-		usleep_range(250, 1000);
-	}
-
-	if ((value & SOR_LANE_SEQ_CTL_TRIGGER) != 0)
-		return -ETIMEDOUT;
-
-	return 0;
-}
-
-static int tegra_sor_power_down_lanes(struct tegra_sor *sor)
-{
-	unsigned long timeout;
-	u32 value;
-
-	/* power down all lanes */
 	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
-	value &= ~(SOR_DP_PADCTL_PD_TXD_3 | SOR_DP_PADCTL_PD_TXD_0 |
-		   SOR_DP_PADCTL_PD_TXD_1 | SOR_DP_PADCTL_PD_TXD_2);
+	value |= SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
+		 SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0;
 	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
 
-	/* start lane sequencer */
-	value = SOR_LANE_SEQ_CTL_TRIGGER | SOR_LANE_SEQ_CTL_SEQUENCE_UP |
-		SOR_LANE_SEQ_CTL_POWER_STATE_DOWN;
-	tegra_sor_writel(sor, value, SOR_LANE_SEQ_CTL);
-
-	timeout = jiffies + msecs_to_jiffies(250);
-
-	while (time_before(jiffies, timeout)) {
-		value = tegra_sor_readl(sor, SOR_LANE_SEQ_CTL);
-		if ((value & SOR_LANE_SEQ_CTL_TRIGGER) == 0)
-			break;
-
-		usleep_range(25, 100);
-	}
-
-	if ((value & SOR_LANE_SEQ_CTL_TRIGGER) != 0)
-		return -ETIMEDOUT;
-
-	return 0;
-}
-
-static void tegra_sor_dp_precharge(struct tegra_sor *sor, unsigned int lanes)
-{
-	u32 value;
-
-	/* pre-charge all used lanes */
-	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
-
-	if (lanes <= 2)
-		value &= ~(SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[3]) |
-			   SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[2]));
-	else
-		value |= SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[3]) |
-			 SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[2]);
-
-	if (lanes <= 1)
-		value &= ~SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[1]);
-	else
-		value |= SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[1]);
-
-	if (lanes == 0)
-		value &= ~SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[0]);
-	else
-		value |= SOR_DP_PADCTL_CM_TXD(sor->soc->lane_map[0]);
-
-	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
-
-	usleep_range(15, 100);
+	usleep_range(10, 100);
 
 	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
 	value &= ~(SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
 		   SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0);
 	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
+
+	err = tegra_dpaux_prepare(sor->dpaux, DP_SET_ANSI_8B10B);
+	if (err < 0)
+		return err;
+
+	for (i = 0, value = 0; i < link->num_lanes; i++) {
+		unsigned long lane = SOR_DP_TPG_CHANNEL_CODING |
+				     SOR_DP_TPG_SCRAMBLER_NONE |
+				     SOR_DP_TPG_PATTERN_TRAIN1;
+		value = (value << 8) | lane;
+	}
+
+	tegra_sor_writel(sor, value, SOR_DP_TPG);
+
+	pattern = DP_TRAINING_PATTERN_1;
+
+	err = tegra_dpaux_train(sor->dpaux, link, pattern);
+	if (err < 0)
+		return err;
+
+	value = tegra_sor_readl(sor, SOR_DP_SPARE0);
+	value |= SOR_DP_SPARE_SEQ_ENABLE;
+	value &= ~SOR_DP_SPARE_PANEL_INTERNAL;
+	value |= SOR_DP_SPARE_MACRO_SOR_CLK;
+	tegra_sor_writel(sor, value, SOR_DP_SPARE0);
+
+	for (i = 0, value = 0; i < link->num_lanes; i++) {
+		unsigned long lane = SOR_DP_TPG_CHANNEL_CODING |
+				     SOR_DP_TPG_SCRAMBLER_NONE |
+				     SOR_DP_TPG_PATTERN_TRAIN2;
+		value = (value << 8) | lane;
+	}
+
+	tegra_sor_writel(sor, value, SOR_DP_TPG);
+
+	pattern = DP_LINK_SCRAMBLING_DISABLE | DP_TRAINING_PATTERN_2;
+
+	err = tegra_dpaux_train(sor->dpaux, link, pattern);
+	if (err < 0)
+		return err;
+
+	for (i = 0, value = 0; i < link->num_lanes; i++) {
+		unsigned long lane = SOR_DP_TPG_CHANNEL_CODING |
+				     SOR_DP_TPG_SCRAMBLER_GALIOS |
+				     SOR_DP_TPG_PATTERN_NONE;
+		value = (value << 8) | lane;
+	}
+
+	tegra_sor_writel(sor, value, SOR_DP_TPG);
+
+	pattern = DP_TRAINING_PATTERN_DISABLE;
+
+	err = tegra_dpaux_train(sor->dpaux, link, pattern);
+	if (err < 0)
+		return err;
+
+	return 0;
 }
 
 static void tegra_sor_dp_term_calibrate(struct tegra_sor *sor)
@@ -385,158 +372,6 @@ static void tegra_sor_dp_term_calibrate(struct tegra_sor *sor)
 	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
 }
 
-static int tegra_sor_dp_link_apply_training(struct drm_dp_link *link)
-{
-	struct tegra_sor *sor = container_of(link, struct tegra_sor, link);
-	u32 voltage_swing = 0, pre_emphasis = 0, post_cursor = 0;
-	const struct tegra_sor_soc *soc = sor->soc;
-	u32 pattern = 0, tx_pu = 0, value;
-	unsigned int i;
-
-	for (value = 0, i = 0; i < link->lanes; i++) {
-		u8 vs = link->train.request.voltage_swing[i];
-		u8 pe = link->train.request.pre_emphasis[i];
-		u8 pc = link->train.request.post_cursor[i];
-		u8 shift = sor->soc->lane_map[i] << 3;
-
-		voltage_swing |= soc->voltage_swing[pc][vs][pe] << shift;
-		pre_emphasis |= soc->pre_emphasis[pc][vs][pe] << shift;
-		post_cursor |= soc->post_cursor[pc][vs][pe] << shift;
-
-		if (sor->soc->tx_pu[pc][vs][pe] > tx_pu)
-			tx_pu = sor->soc->tx_pu[pc][vs][pe];
-
-		switch (link->train.pattern) {
-		case DP_TRAINING_PATTERN_DISABLE:
-			value = SOR_DP_TPG_SCRAMBLER_GALIOS |
-				SOR_DP_TPG_PATTERN_NONE;
-			break;
-
-		case DP_TRAINING_PATTERN_1:
-			value = SOR_DP_TPG_SCRAMBLER_NONE |
-				SOR_DP_TPG_PATTERN_TRAIN1;
-			break;
-
-		case DP_TRAINING_PATTERN_2:
-			value = SOR_DP_TPG_SCRAMBLER_NONE |
-				SOR_DP_TPG_PATTERN_TRAIN2;
-			break;
-
-		case DP_TRAINING_PATTERN_3:
-			value = SOR_DP_TPG_SCRAMBLER_NONE |
-				SOR_DP_TPG_PATTERN_TRAIN3;
-			break;
-
-		default:
-			return -EINVAL;
-		}
-
-		if (link->capabilities & DP_LINK_CAP_ANSI_8B10B)
-			value |= SOR_DP_TPG_CHANNEL_CODING;
-
-		pattern = pattern << 8 | value;
-	}
-
-	tegra_sor_writel(sor, voltage_swing, SOR_LANE_DRIVE_CURRENT0);
-	tegra_sor_writel(sor, pre_emphasis, SOR_LANE_PREEMPHASIS0);
-
-	if (link->capabilities & DP_LINK_CAP_TPS3)
-		tegra_sor_writel(sor, post_cursor, SOR_LANE_POSTCURSOR0);
-
-	tegra_sor_writel(sor, pattern, SOR_DP_TPG);
-
-	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
-	value &= ~SOR_DP_PADCTL_TX_PU_MASK;
-	value |= SOR_DP_PADCTL_TX_PU_ENABLE;
-	value |= SOR_DP_PADCTL_TX_PU(tx_pu);
-	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
-
-	usleep_range(20, 100);
-
-	return 0;
-}
-
-static int tegra_sor_dp_link_configure(struct drm_dp_link *link)
-{
-	struct tegra_sor *sor = container_of(link, struct tegra_sor, link);
-	unsigned int rate, lanes;
-	u32 value;
-	int err;
-
-	rate = drm_dp_link_rate_to_bw_code(link->rate);
-	lanes = link->lanes;
-
-	/* configure link speed and lane count */
-	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
-	value &= ~SOR_CLK_CNTRL_DP_LINK_SPEED_MASK;
-	value |= SOR_CLK_CNTRL_DP_LINK_SPEED(rate);
-	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
-
-	value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
-	value &= ~SOR_DP_LINKCTL_LANE_COUNT_MASK;
-	value |= SOR_DP_LINKCTL_LANE_COUNT(lanes);
-
-	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
-		value |= SOR_DP_LINKCTL_ENHANCED_FRAME;
-
-	tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
-
-	usleep_range(400, 1000);
-
-	/* configure load pulse position adjustment */
-	value = tegra_sor_readl(sor, SOR_PLL1);
-	value &= ~SOR_PLL1_LOADADJ_MASK;
-
-	switch (rate) {
-	case DP_LINK_BW_1_62:
-		value |= SOR_PLL1_LOADADJ(0x3);
-		break;
-
-	case DP_LINK_BW_2_7:
-		value |= SOR_PLL1_LOADADJ(0x4);
-		break;
-
-	case DP_LINK_BW_5_4:
-		value |= SOR_PLL1_LOADADJ(0x6);
-		break;
-	}
-
-	tegra_sor_writel(sor, value, SOR_PLL1);
-
-	/* use alternate scrambler reset for eDP */
-	value = tegra_sor_readl(sor, SOR_DP_SPARE0);
-
-	if (link->edp == 0)
-		value &= ~SOR_DP_SPARE_PANEL_INTERNAL;
-	else
-		value |= SOR_DP_SPARE_PANEL_INTERNAL;
-
-	tegra_sor_writel(sor, value, SOR_DP_SPARE0);
-
-	err = tegra_sor_power_down_lanes(sor);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to power down lanes: %d\n", err);
-		return err;
-	}
-
-	/* power up and pre-charge lanes */
-	err = tegra_sor_power_up_lanes(sor, lanes);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to power up %u lane%s: %d\n",
-			lanes, (lanes != 1) ? "s" : "", err);
-		return err;
-	}
-
-	tegra_sor_dp_precharge(sor, lanes);
-
-	return 0;
-}
-
-static const struct drm_dp_link_ops tegra_sor_dp_link_ops = {
-	.apply_training = tegra_sor_dp_link_apply_training,
-	.configure = tegra_sor_dp_link_configure,
-};
-
 static void tegra_sor_super_update(struct tegra_sor *sor)
 {
 	tegra_sor_writel(sor, 0, SOR_SUPER_STATE0);
@@ -567,14 +402,22 @@ static int tegra_sor_setup_pwm(struct tegra_sor *sor, unsigned long timeout)
 	value |= SOR_PWM_CTL_TRIGGER;
 	tegra_sor_writel(sor, value, SOR_PWM_CTL);
 
-	return wait_for_interval(
-		!(tegra_sor_readl(sor, SOR_PWM_CTL) & SOR_PWM_CTL_TRIGGER),
-		timeout, 25);
+	timeout = jiffies + msecs_to_jiffies(timeout);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_PWM_CTL);
+		if ((value & SOR_PWM_CTL_TRIGGER) == 0)
+			return 0;
+
+		usleep_range(25, 100);
+	}
+
+	return -ETIMEDOUT;
 }
 
 static int tegra_sor_attach(struct tegra_sor *sor)
 {
-	unsigned long value;
+	unsigned long value, timeout;
 
 	/* wake up in normal mode */
 	value = tegra_sor_readl(sor, SOR_SUPER_STATE1);
@@ -589,16 +432,37 @@ static int tegra_sor_attach(struct tegra_sor *sor)
 	tegra_sor_writel(sor, value, SOR_SUPER_STATE1);
 	tegra_sor_super_update(sor);
 
-	return wait_for_interval(
-		tegra_sor_readl(sor, SOR_TEST) & SOR_TEST_ATTACHED, 250, 25);
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_TEST);
+		if ((value & SOR_TEST_ATTACHED) != 0)
+			return 0;
+
+		usleep_range(25, 100);
+	}
+
+	return -ETIMEDOUT;
 }
 
 static int tegra_sor_wakeup(struct tegra_sor *sor)
 {
-	return wait_for_interval(
-		(tegra_sor_readl(sor, SOR_TEST) & SOR_TEST_HEAD_MODE_MASK) ==
-			SOR_TEST_HEAD_MODE_AWAKE,
-		250, 25);
+	unsigned long value, timeout;
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	/* wait for head to wake up */
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_TEST);
+		value &= SOR_TEST_HEAD_MODE_MASK;
+
+		if (value == SOR_TEST_HEAD_MODE_AWAKE)
+			return 0;
+
+		usleep_range(25, 100);
+	}
+
+	return -ETIMEDOUT;
 }
 
 static int tegra_sor_power_up(struct tegra_sor *sor, unsigned long timeout)
@@ -609,9 +473,17 @@ static int tegra_sor_power_up(struct tegra_sor *sor, unsigned long timeout)
 	value |= SOR_PWR_TRIGGER | SOR_PWR_NORMAL_STATE_PU;
 	tegra_sor_writel(sor, value, SOR_PWR);
 
-	return wait_for_interval(
-		!(tegra_sor_readl(sor, SOR_PWR) & SOR_PWR_TRIGGER), timeout,
-		25);
+	timeout = jiffies + msecs_to_jiffies(timeout);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_PWR);
+		if ((value & SOR_PWR_TRIGGER) == 0)
+			return 0;
+
+		usleep_range(25, 100);
+	}
+
+	return -ETIMEDOUT;
 }
 
 struct tegra_sor_params {
@@ -683,11 +555,11 @@ static int tegra_sor_compute_params(struct tegra_sor *sor,
 	error = div_s64(active_sym - approx, tu_size);
 	error *= params->num_clocks;
 
-	if (error <= 0 && abs64(error) < params->error) {
+	if (error <= 0 && abs(error) < params->error) {
 		params->active_count = div_u64(active_count, f);
 		params->active_polarity = active_polarity;
 		params->active_frac = active_frac;
-		params->error = abs64(error);
+		params->error = abs(error);
 		params->tu_size = tu_size;
 
 		if (error == 0)
@@ -697,10 +569,10 @@ static int tegra_sor_compute_params(struct tegra_sor *sor,
 	return false;
 }
 
-static int tegra_sor_compute_config(struct tegra_sor *sor,
-				    const struct drm_display_mode *mode,
-				    struct tegra_sor_config *config,
-				    struct drm_dp_link *link)
+static int tegra_sor_calc_config(struct tegra_sor *sor,
+				 const struct drm_display_mode *mode,
+				 struct tegra_sor_config *config,
+				 struct drm_dp_link *link)
 {
 	const u64 f = 100000, link_rate = link->rate * 1000;
 	const u64 pclk = mode->clock * 1000;
@@ -709,11 +581,11 @@ static int tegra_sor_compute_config(struct tegra_sor *sor,
 	u32 num_syms_per_line;
 	unsigned int i;
 
-	if (!link_rate || !link->lanes || !pclk || !config->bits_per_pixel)
+	if (!link_rate || !link->num_lanes || !pclk || !config->bits_per_pixel)
 		return -EINVAL;
 
+	output = link_rate * 8 * link->num_lanes;
 	input = pclk * config->bits_per_pixel;
-	output = link_rate * 8 * link->lanes;
 
 	if (input >= output)
 		return -ERANGE;
@@ -756,7 +628,7 @@ static int tegra_sor_compute_config(struct tegra_sor *sor,
 	watermark = div_u64(watermark + params.error, f);
 	config->watermark = watermark + (config->bits_per_pixel / 8) + 2;
 	num_syms_per_line = (mode->hdisplay * config->bits_per_pixel) *
-			    (link->lanes * 8);
+			    (link->num_lanes * 8);
 
 	if (config->watermark > 30) {
 		config->watermark = 30;
@@ -776,12 +648,12 @@ static int tegra_sor_compute_config(struct tegra_sor *sor,
 	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
 		config->hblank_symbols -= 3;
 
-	config->hblank_symbols -= 12 / link->lanes;
+	config->hblank_symbols -= 12 / link->num_lanes;
 
 	/* compute the number of symbols per vertical blanking interval */
 	num = (mode->hdisplay - 25) * link_rate;
 	config->vblank_symbols = div_u64(num, pclk);
-	config->vblank_symbols -= 36 / link->lanes + 4;
+	config->vblank_symbols -= 36 / link->num_lanes + 4;
 
 	dev_dbg(sor->dev, "blank symbols: H:%u V:%u\n", config->hblank_symbols,
 		config->vblank_symbols);
@@ -789,140 +661,9 @@ static int tegra_sor_compute_config(struct tegra_sor *sor,
 	return 0;
 }
 
-static void tegra_sor_apply_config(struct tegra_sor *sor,
-				   const struct tegra_sor_config *config)
-{
-	u32 value;
-
-	/* set linkctl */
-	value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
-	value &= ~SOR_DP_LINKCTL_TU_SIZE_MASK;
-	value |= SOR_DP_LINKCTL_TU_SIZE(config->tu_size);
-	tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
-
-	value = tegra_sor_readl(sor, SOR_DP_CONFIG0);
-	value &= ~SOR_DP_CONFIG_WATERMARK_MASK;
-	value |= SOR_DP_CONFIG_WATERMARK(config->watermark);
-
-	value &= ~SOR_DP_CONFIG_ACTIVE_SYM_COUNT_MASK;
-	value |= SOR_DP_CONFIG_ACTIVE_SYM_COUNT(config->active_count);
-
-	value &= ~SOR_DP_CONFIG_ACTIVE_SYM_FRAC_MASK;
-	value |= SOR_DP_CONFIG_ACTIVE_SYM_FRAC(config->active_frac);
-
-	if (config->active_polarity)
-		value |= SOR_DP_CONFIG_ACTIVE_SYM_POLARITY;
-	else
-		value &= ~SOR_DP_CONFIG_ACTIVE_SYM_POLARITY;
-
-	value |= SOR_DP_CONFIG_ACTIVE_SYM_ENABLE;
-	value |= SOR_DP_CONFIG_DISPARITY_NEGATIVE;
-	tegra_sor_writel(sor, value, SOR_DP_CONFIG0);
-
-	value = tegra_sor_readl(sor, SOR_DP_AUDIO_HBLANK_SYMBOLS);
-	value &= ~SOR_DP_AUDIO_HBLANK_SYMBOLS_MASK;
-	value |= config->hblank_symbols & 0xffff;
-	tegra_sor_writel(sor, value, SOR_DP_AUDIO_HBLANK_SYMBOLS);
-
-	value = tegra_sor_readl(sor, SOR_DP_AUDIO_VBLANK_SYMBOLS);
-	value &= ~SOR_DP_AUDIO_VBLANK_SYMBOLS_MASK;
-	value |= config->vblank_symbols & 0xffff;
-	tegra_sor_writel(sor, value, SOR_DP_AUDIO_VBLANK_SYMBOLS);
-}
-
-static void tegra_sor_mode_set(struct tegra_sor *sor,
-			       const struct drm_display_mode *mode,
-			       struct tegra_sor_state *state)
-{
-	struct tegra_dc *dc = to_tegra_dc(sor->output.encoder.crtc);
-	unsigned int vbe, vse, hbe, hse, vbs, hbs;
-	u32 value;
-
-	value = tegra_sor_readl(sor, SOR_STATE1);
-	value &= ~SOR_STATE_ASY_PIXELDEPTH_MASK;
-	value &= ~SOR_STATE_ASY_CRC_MODE_MASK;
-	value &= ~SOR_STATE_ASY_OWNER_MASK;
-
-	value |= SOR_STATE_ASY_CRC_MODE_COMPLETE |
-		 SOR_STATE_ASY_OWNER(dc->pipe + 1);
-
-	if (mode->flags & DRM_MODE_FLAG_PHSYNC)
-		value &= ~SOR_STATE_ASY_HSYNCPOL;
-
-	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
-		value |= SOR_STATE_ASY_HSYNCPOL;
-
-	if (mode->flags & DRM_MODE_FLAG_PVSYNC)
-		value &= ~SOR_STATE_ASY_VSYNCPOL;
-
-	if (mode->flags & DRM_MODE_FLAG_NVSYNC)
-		value |= SOR_STATE_ASY_VSYNCPOL;
-
-	switch (state->bpc) {
-	case 16:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_48_444;
-		break;
-
-	case 12:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_36_444;
-		break;
-
-	case 10:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_30_444;
-		break;
-
-	case 8:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_24_444;
-		break;
-
-	case 6:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_18_444;
-		break;
-
-	default:
-		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_24_444;
-		break;
-	}
-
-	tegra_sor_writel(sor, value, SOR_STATE1);
-
-	/*
-	 * TODO: The video timing programming below doesn't seem to match the
-	 * register definitions.
-	 */
-
-	value = ((mode->vtotal & 0x7fff) << 16) | (mode->htotal & 0x7fff);
-	tegra_sor_writel(sor, value, SOR_HEAD_STATE1(dc->pipe));
-
-	/* sync end = sync width - 1 */
-	vse = mode->vsync_end - mode->vsync_start - 1;
-	hse = mode->hsync_end - mode->hsync_start - 1;
-
-	value = ((vse & 0x7fff) << 16) | (hse & 0x7fff);
-	tegra_sor_writel(sor, value, SOR_HEAD_STATE2(dc->pipe));
-
-	/* blank end = sync end + back porch */
-	vbe = vse + (mode->vtotal - mode->vsync_end);
-	hbe = hse + (mode->htotal - mode->hsync_end);
-
-	value = ((vbe & 0x7fff) << 16) | (hbe & 0x7fff);
-	tegra_sor_writel(sor, value, SOR_HEAD_STATE3(dc->pipe));
-
-	/* blank start = blank end + active */
-	vbs = vbe + mode->vdisplay;
-	hbs = hbe + mode->hdisplay;
-
-	value = ((vbs & 0x7fff) << 16) | (hbs & 0x7fff);
-	tegra_sor_writel(sor, value, SOR_HEAD_STATE4(dc->pipe));
-
-	/* XXX interlacing support */
-	tegra_sor_writel(sor, 0x001, SOR_HEAD_STATE5(dc->pipe));
-}
-
 static int tegra_sor_detach(struct tegra_sor *sor)
 {
-	int err;
-	unsigned long value;
+	unsigned long value, timeout;
 
 	/* switch to safe mode */
 	value = tegra_sor_readl(sor, SOR_SUPER_STATE1);
@@ -930,10 +671,16 @@ static int tegra_sor_detach(struct tegra_sor *sor)
 	tegra_sor_writel(sor, value, SOR_SUPER_STATE1);
 	tegra_sor_super_update(sor);
 
-	err = wait_for_atomic(tegra_sor_readl(sor, SOR_PWR) & SOR_PWR_MODE_SAFE,
-				250);
-	if (err)
-		return err;
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_PWR);
+		if (value & SOR_PWR_MODE_SAFE)
+			break;
+	}
+
+	if ((value & SOR_PWR_MODE_SAFE) == 0)
+		return -ETIMEDOUT;
 
 	/* go to sleep */
 	value = tegra_sor_readl(sor, SOR_SUPER_STATE1);
@@ -947,13 +694,25 @@ static int tegra_sor_detach(struct tegra_sor *sor)
 	tegra_sor_writel(sor, value, SOR_SUPER_STATE1);
 	tegra_sor_super_update(sor);
 
-	return wait_for_interval(
-		!(tegra_sor_readl(sor, SOR_TEST) & SOR_TEST_ATTACHED), 250, 25);
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_TEST);
+		if ((value & SOR_TEST_ATTACHED) == 0)
+			break;
+
+		usleep_range(25, 100);
+	}
+
+	if ((value & SOR_TEST_ATTACHED) != 0)
+		return -ETIMEDOUT;
+
+	return 0;
 }
 
 static int tegra_sor_power_down(struct tegra_sor *sor)
 {
-	unsigned long value;
+	unsigned long value, timeout;
 	int err;
 
 	value = tegra_sor_readl(sor, SOR_PWR);
@@ -961,15 +720,45 @@ static int tegra_sor_power_down(struct tegra_sor *sor)
 	value |= SOR_PWR_TRIGGER;
 	tegra_sor_writel(sor, value, SOR_PWR);
 
-	err = wait_for_interval(
-		!(tegra_sor_readl(sor, SOR_PWR) & SOR_PWR_TRIGGER), 250, 25);
-	if (err)
-		return err;
+	timeout = jiffies + msecs_to_jiffies(250);
 
-	/* switch to safe parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_safe);
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_PWR);
+		if ((value & SOR_PWR_TRIGGER) == 0)
+			return 0;
+
+		usleep_range(25, 100);
+	}
+
+	if ((value & SOR_PWR_TRIGGER) != 0)
+		return -ETIMEDOUT;
+
+	err = clk_set_parent(sor->clk, sor->clk_safe);
 	if (err < 0)
 		dev_err(sor->dev, "failed to set safe parent clock: %d\n", err);
+
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
+	value &= ~(SOR_DP_PADCTL_PD_TXD_3 | SOR_DP_PADCTL_PD_TXD_0 |
+		   SOR_DP_PADCTL_PD_TXD_1 | SOR_DP_PADCTL_PD_TXD_2);
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
+
+	/* stop lane sequencer */
+	value = SOR_LANE_SEQ_CTL_TRIGGER | SOR_LANE_SEQ_CTL_SEQUENCE_UP |
+		SOR_LANE_SEQ_CTL_POWER_STATE_DOWN;
+	tegra_sor_writel(sor, value, SOR_LANE_SEQ_CTL);
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_LANE_SEQ_CTL);
+		if ((value & SOR_LANE_SEQ_CTL_TRIGGER) == 0)
+			break;
+
+		usleep_range(25, 100);
+	}
+
+	if ((value & SOR_LANE_SEQ_CTL_TRIGGER) != 0)
+		return -ETIMEDOUT;
 
 	value = tegra_sor_readl(sor, SOR_PLL2);
 	value |= SOR_PLL2_PORT_POWERDOWN;
@@ -993,9 +782,19 @@ static int tegra_sor_power_down(struct tegra_sor *sor)
 
 static int tegra_sor_crc_wait(struct tegra_sor *sor, unsigned long timeout)
 {
-	return wait_for_interval(
-		tegra_sor_readl(sor, SOR_CRCA) & SOR_CRCA_VALID, timeout,
-		100);
+	u32 value;
+
+	timeout = jiffies + msecs_to_jiffies(timeout);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_sor_readl(sor, SOR_CRCA);
+		if (value & SOR_CRCA_VALID)
+			return 0;
+
+		usleep_range(100, 200);
+	}
+
+	return -ETIMEDOUT;
 }
 
 static int tegra_sor_show_crc(struct seq_file *s, void *data)
@@ -1239,50 +1038,25 @@ static void tegra_sor_debugfs_exit(struct tegra_sor *sor)
 	sor->debugfs = NULL;
 }
 
-static void tegra_sor_connector_reset(struct drm_connector *connector)
-{
-	struct tegra_sor_state *state;
-
-	kfree(connector->state);
-	connector->state = NULL;
-
-	state = kzalloc(sizeof(*state), GFP_KERNEL);
-	if (state)
-		connector->state = &state->base;
-}
-
 static enum drm_connector_status
 tegra_sor_connector_detect(struct drm_connector *connector, bool force)
 {
 	struct tegra_output *output = connector_to_output(connector);
 	struct tegra_sor *sor = to_sor(output);
 
-	if (sor->aux)
-		return drm_dp_aux_detect(sor->aux);
+	if (sor->dpaux)
+		return tegra_dpaux_detect(sor->dpaux);
 
 	return tegra_output_connector_detect(connector, force);
 }
 
-static struct drm_connector_state *
-tegra_sor_connector_duplicate_state(struct drm_connector *connector)
-{
-	struct tegra_sor_state *state = to_sor_state(connector->state);
-	struct tegra_sor_state *copy;
-
-	copy = kmemdup(state, sizeof(*state), GFP_KERNEL);
-	if (!copy)
-		return NULL;
-
-	return &copy->base;
-}
-
 static const struct drm_connector_funcs tegra_sor_connector_funcs = {
 	.dpms = drm_atomic_helper_connector_dpms,
-	.reset = tegra_sor_connector_reset,
+	.reset = drm_atomic_helper_connector_reset,
 	.detect = tegra_sor_connector_detect,
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.destroy = tegra_output_connector_destroy,
-	.atomic_duplicate_state = tegra_sor_connector_duplicate_state,
+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
 
@@ -1292,13 +1066,13 @@ static int tegra_sor_connector_get_modes(struct drm_connector *connector)
 	struct tegra_sor *sor = to_sor(output);
 	int err;
 
-	if (sor->aux)
-		drm_dp_aux_enable(sor->aux, DRM_DP_AUX_MODE_AUX);
+	if (sor->dpaux)
+		tegra_dpaux_enable(sor->dpaux);
 
 	err = tegra_output_connector_get_modes(connector);
 
-	if (sor->aux)
-		drm_dp_aux_disable(sor->aux);
+	if (sor->dpaux)
+		tegra_dpaux_disable(sor->dpaux);
 
 	return err;
 }
@@ -1320,230 +1094,6 @@ static const struct drm_encoder_funcs tegra_sor_encoder_funcs = {
 	.destroy = tegra_output_encoder_destroy,
 };
 
-static int tegra_sor_hdmi_hdcp(struct tegra_sor *sor)
-{
-	unsigned long weight;
-	u64 aksv, bksv, an;
-	size_t size, i, j;
-	u8 caps, info = 0;
-	ssize_t err;
-	void *keys;
-	u32 value;
-	u16 ri;
-
-	err = drm_hdcp_read_caps(&sor->hdcp, &caps);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to read HDCP capabilities: %zd\n",
-			err);
-		return err;
-	}
-
-	if (caps & HDCP_CAPS_1_1)
-		info = HDCP_INFO_1_1;
-
-	err = drm_hdcp_write_info(&sor->hdcp, info);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to write info: %zd\n", err);
-		return err;
-	}
-
-	err = tegra_kfuse_read(sor->kfuse, NULL, 0);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to query KFUSE size: %zd\n",
-			err);
-		return err;
-	}
-
-	size = err;
-
-	keys = kmalloc(size, GFP_KERNEL);
-	if (!keys)
-		return -ENOMEM;
-
-	err = tegra_kfuse_read(sor->kfuse, keys, size);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to read HDMI keys: %zd\n",
-			err);
-		kfree(keys);
-		return err;
-	}
-
-	if (err != size) {
-		dev_err(sor->dev, "not enough data available from KFUSE: got %zd, requested %zu\n", err, size);
-		kfree(keys);
-		return err;
-	}
-
-	dev_info(sor->dev, "  %zu bytes loaded from HDMI key store\n",
-		 size);
-
-	print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1, keys, size,
-		       true);
-
-	value = tegra_sor_readl(sor, SOR_KEY_CTRL);
-	value &= ~SOR_KEY_CTRL_LOAD_ADDRESS_MASK;
-	value |= SOR_KEY_CTRL_LOCAL_KEYS;
-	tegra_sor_writel(sor, value, SOR_KEY_CTRL);
-
-	value = tegra_sor_readl(sor, SOR_KEY_CTRL);
-	value |= SOR_KEY_CTRL_PKEY_REQUEST_RELOAD;
-	tegra_sor_writel(sor, value, SOR_KEY_CTRL);
-
-	while (true) {
-		value = tegra_sor_readl(sor, SOR_KEY_CTRL);
-		if (value & SOR_KEY_CTRL_PKEY_LOADED)
-			break;
-
-		usleep_range(100, 1000);
-	}
-
-	dev_info(sor->dev, "  private key loaded\n");
-
-	/*
-	 * XXX introduce enable/disable API for KFUSE so that it can
-	 * be disabled here since it's no longer used?
-	 */
-
-	for (i = 0; i < size / 4; i += 4) {
-		for (j = 0; j < 4; j++) {
-			memcpy(&value, keys + (i + j) * 4, 4);
-			tegra_sor_writel(sor, value, SOR_KEY_HDCP_KEY_0 + j);
-		}
-
-		value = tegra_sor_readl(sor, SOR_KEY_HDCP_KEY_TRIG);
-		value |= SOR_KEY_HDCP_KEY_TRIG_LOAD;
-		tegra_sor_writel(sor, value, SOR_KEY_HDCP_KEY_TRIG);
-
-		value = tegra_sor_readl(sor, SOR_KEY_CTRL);
-
-		if (i == 0)
-			value &= ~SOR_KEY_CTRL_AUTOINC;
-		else
-			value |= SOR_KEY_CTRL_AUTOINC;
-
-		value |= SOR_KEY_CTRL_WRITE16;
-
-		tegra_sor_writel(sor, value, SOR_KEY_CTRL);
-
-		while (true) {
-			value = tegra_sor_readl(sor, SOR_KEY_CTRL);
-			if ((value & SOR_KEY_CTRL_WRITE16) == 0)
-				break;
-
-			usleep_range(100, 1000);
-		}
-	}
-
-	dev_info(sor->dev, "  keys loaded to HDMI SRAM\n");
-	kfree(keys);
-
-	tegra_sor_writel(sor, 0, SOR_KEY_SKEY_INDEX);
-
-	dev_info(sor->dev, "  key 0 selected\n");
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_CTRL);
-	value |= SOR_TMDS_HDCP_CTRL_RUN;
-	tegra_sor_writel(sor, value, SOR_TMDS_HDCP_CTRL);
-
-	while (true) {
-		value = tegra_sor_readl(sor, SOR_TMDS_HDCP_CTRL);
-		if (value & SOR_TMDS_HDCP_CTRL_AN)
-			break;
-
-		usleep_range(100, 1000);
-	}
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_AKSV_MSB);
-	aksv = (u64)value << 32;
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_AKSV_LSB);
-	aksv |= value;
-
-	dev_info(sor->dev, "  AN ready: aksv: %llx\n", aksv);
-	weight = hweight64(aksv);
-
-	if (weight == 20)
-		dev_info(sor->dev, "    valid\n");
-	else
-		dev_info(sor->dev, "    invalid: weight: %lu\n", weight);
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_AN_MSB);
-	an = (u64)value << 32;
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_AN_LSB);
-	an |= value;
-
-	dev_info(sor->dev, "AN: %llx\n", an);
-
-	err = drm_hdcp_write_an(&sor->hdcp, an);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to write AN to HDCP: %zd\n", err);
-	}
-
-	err = drm_hdcp_write_aksv(&sor->hdcp, aksv);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to write AKSV to HDCP: %zd\n", err);
-	}
-
-	err = drm_hdcp_read_bksv(&sor->hdcp, &bksv);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to read BKSV: %zd\n", err);
-		return err;
-	}
-
-	dev_info(sor->dev, "  BKSV: %llx\n", bksv);
-
-	weight = hweight64(bksv);
-
-	if (weight == 20)
-		dev_info(sor->dev, "    valid\n");
-	else
-		dev_info(sor->dev, "    invalid: weight: %lu\n", weight);
-
-	/* LSB must be written first */
-	value = bksv & 0xffffffff;
-	tegra_sor_writel(sor, value, SOR_TMDS_HDCP_BKSV_LSB);
-
-	value = (bksv >> 32) & 0xff;
-	tegra_sor_writel(sor, value, SOR_TMDS_HDCP_BKSV_MSB);
-
-	while (true) {
-		value = tegra_sor_readl(sor, SOR_TMDS_HDCP_CTRL);
-		if (value & SOR_TMDS_HDCP_CTRL_R0)
-			break;
-
-		usleep_range(100, 1000);
-	}
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_RI);
-	dev_info(sor->dev, "  RI: %04x\n", value);
-
-	/* can't read Ri until 100 ms after Aksv was written */
-	msleep(100);
-
-	err = drm_hdcp_read_ri(&sor->hdcp, &ri);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to read RI from HDCP: %zd\n", err);
-	}
-
-	dev_info(sor->dev, "  RI: %04x\n", ri);
-
-	if (ri != value) {
-		dev_err(sor->dev, "Ri doesn't match: %04x != %04x\n", ri, value);
-		return -EIO;
-	}
-
-	value = tegra_sor_readl(sor, SOR_TMDS_HDCP_CTRL);
-
-	if (caps & HDCP_CAPS_1_1)
-		value |= SOR_TMDS_HDCP_CTRL_ONE_ONE;
-
-	value |= SOR_TMDS_HDCP_CTRL_CRYPT;
-	tegra_sor_writel(sor, value, SOR_TMDS_HDCP_CTRL);
-
-	return 0;
-}
-
 static void tegra_sor_edp_disable(struct drm_encoder *encoder)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
@@ -1562,19 +1112,27 @@ static void tegra_sor_edp_disable(struct drm_encoder *encoder)
 	tegra_sor_writel(sor, 0, SOR_STATE1);
 	tegra_sor_update(sor);
 
-	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-	value &= ~SOR_ENABLE;
-	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	/*
+	 * The following accesses registers of the display controller, so make
+	 * sure it's only executed when the output is attached to one.
+	 */
+	if (dc) {
+		value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+		value &= ~SOR_ENABLE;
+		tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
-	tegra_dc_commit(dc);
+		tegra_dc_commit(dc);
+	}
 
 	err = tegra_sor_power_down(sor);
 	if (err < 0)
 		dev_err(sor->dev, "failed to power down SOR: %d\n", err);
 
-	err = drm_dp_aux_disable(sor->aux);
-	if (err < 0)
-		dev_err(sor->dev, "failed to disable DP: %d\n", err);
+	if (sor->dpaux) {
+		err = tegra_dpaux_disable(sor->dpaux);
+		if (err < 0)
+			dev_err(sor->dev, "failed to disable DP: %d\n", err);
+	}
 
 	err = tegra_io_rail_power_off(TEGRA_IO_RAIL_LVDS);
 	if (err < 0)
@@ -1584,7 +1142,6 @@ static void tegra_sor_edp_disable(struct drm_encoder *encoder)
 		drm_panel_unprepare(output->panel);
 
 	reset_control_assert(sor->rst);
-	usleep_range(1000, 2000);
 	clk_disable_unprepare(sor->clk);
 }
 
@@ -1632,164 +1189,378 @@ static int calc_h_ref_to_sync(const struct drm_display_mode *mode,
 
 static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 {
+	struct drm_display_mode *mode = &encoder->crtc->state->adjusted_mode;
 	struct tegra_output *output = encoder_to_output(encoder);
 	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	unsigned int vbe, vse, hbe, hse, vbs, hbs, i;
 	struct tegra_sor *sor = to_sor(output);
 	struct tegra_sor_config config;
-	struct tegra_sor_state *state;
-	struct drm_display_mode *mode;
-	struct drm_display_info info;
-	unsigned int i;
+	struct drm_dp_link link;
+	struct drm_dp_aux *aux;
+	int err = 0;
 	u32 value;
-	int err;
-
-	state = to_sor_state(output->connector.state);
-	mode = &encoder->crtc->state->adjusted_mode;
-
-	/* Make a copy of the display info and sub in our computed bpc */
-	memcpy(&info, &output->connector.display_info, sizeof(info));
-	info.bpc = state->bpc;
 
 	err = clk_prepare_enable(sor->clk);
 	if (err < 0)
 		dev_err(sor->dev, "failed to enable clock: %d\n", err);
 
-	usleep_range(1000, 2000);
-
 	reset_control_deassert(sor->rst);
-
-	/* switch to safe parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_safe);
-	if (err < 0)
-		dev_err(sor->dev, "failed to set safe parent clock: %d\n", err);
-
-	err = tegra_io_rail_power_on(TEGRA_IO_RAIL_LVDS);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power on LVDS rail: %d\n", err);
-
-	usleep_range(20, 100);
-
-	drm_dp_aux_enable(sor->aux, DRM_DP_AUX_MODE_AUX);
-
-	err = drm_dp_link_probe(sor->aux, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to probe eDP link: %d\n", err);
-		goto out;
-	}
-
-	err = drm_dp_link_choose(&sor->link, mode, &info);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to choose link: %d\n", err);
-		goto out;
-	}
-
-	err = drm_dp_link_power_up(sor->aux, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to power up eDP link: %d\n", err);
-		goto out;
-	}
 
 	if (output->panel)
 		drm_panel_prepare(output->panel);
 
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_BANDGAP_POWERDOWN;
-	tegra_sor_writel(sor, value, SOR_PLL2);
+	/* FIXME: properly convert to struct drm_dp_aux */
+	aux = (struct drm_dp_aux *)sor->dpaux;
 
-	usleep_range(20, 40);
+	if (sor->dpaux) {
+		err = tegra_dpaux_enable(sor->dpaux);
+		if (err < 0)
+			dev_err(sor->dev, "failed to enable DP: %d\n", err);
 
-	value = tegra_sor_readl(sor, SOR_PLL3);
-	value |= SOR_PLL3_PLL_VDD_MODE_3V3;
-	tegra_sor_writel(sor, value, SOR_PLL3);
+		err = drm_dp_link_probe(aux, &link);
+		if (err < 0) {
+			dev_err(sor->dev, "failed to probe eDP link: %d\n",
+				err);
+			return;
+		}
+	}
 
-	value = tegra_sor_readl(sor, SOR_PLL0);
-	value &= ~(SOR_PLL0_VCOPD | SOR_PLL0_PWR);
-	tegra_sor_writel(sor, value, SOR_PLL0);
+	err = clk_set_parent(sor->clk, sor->clk_safe);
+	if (err < 0)
+		dev_err(sor->dev, "failed to set safe parent clock: %d\n", err);
 
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_SEQ_PLLCAPPD_ENFORCE;
-	value |= SOR_PLL2_SEQ_PLLCAPPD;
-	tegra_sor_writel(sor, value, SOR_PLL2);
+	memset(&config, 0, sizeof(config));
+	config.bits_per_pixel = output->connector.display_info.bpc * 3;
 
-	usleep_range(200, 400);
-
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_POWERDOWN_OVERRIDE;
-	value &= ~SOR_PLL2_PORT_POWERDOWN;
-	tegra_sor_writel(sor, value, SOR_PLL2);
+	err = tegra_sor_calc_config(sor, mode, &config, &link);
+	if (err < 0)
+		dev_err(sor->dev, "failed to compute link configuration: %d\n",
+			err);
 
 	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
 	value &= ~SOR_CLK_CNTRL_DP_CLK_SEL_MASK;
 	value |= SOR_CLK_CNTRL_DP_CLK_SEL_SINGLE_DPCLK;
 	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
 
-	value = tegra_sor_readl(sor, SOR_DP_SPARE0);
-	/* XXX not in TRM */
-	value |= SOR_DP_SPARE_PANEL_INTERNAL;
-	value |= SOR_DP_SPARE_SEQ_ENABLE;
-	tegra_sor_writel(sor, value, SOR_DP_SPARE0);
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value &= ~SOR_PLL2_BANDGAP_POWERDOWN;
+	tegra_sor_writel(sor, value, SOR_PLL2);
+	usleep_range(20, 100);
 
-	/* XXX not in TRM */
-	tegra_sor_writel(sor, 0, SOR_LVDS);
+	value = tegra_sor_readl(sor, SOR_PLL3);
+	value |= SOR_PLL3_PLL_VDD_MODE_3V3;
+	tegra_sor_writel(sor, value, SOR_PLL3);
 
-	value = tegra_sor_readl(sor, SOR_PLL0);
-	value &= ~SOR_PLL0_ICHPMP_MASK;
-	value &= ~SOR_PLL0_VCOCAP_MASK;
-	value |= SOR_PLL0_ICHPMP(0x1);
-	value |= SOR_PLL0_VCOCAP(0x3);
-	value |= SOR_PLL0_RESISTOR_EXT;
+	value = SOR_PLL0_ICHPMP(0xf) | SOR_PLL0_VCOCAP_RST |
+		SOR_PLL0_PLLREG_LEVEL_V45 | SOR_PLL0_RESISTOR_EXT;
 	tegra_sor_writel(sor, value, SOR_PLL0);
 
-	/* XXX not in TRM */
-	for (value = 0, i = 0; i < 5; i++)
-		value |= SOR_XBAR_CTRL_LINK0_XSEL(i, sor->soc->xbar_cfg[i]) |
-			 SOR_XBAR_CTRL_LINK1_XSEL(i, i);
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value |= SOR_PLL2_SEQ_PLLCAPPD;
+	value &= ~SOR_PLL2_SEQ_PLLCAPPD_ENFORCE;
+	value |= SOR_PLL2_LVDS_ENABLE;
+	tegra_sor_writel(sor, value, SOR_PLL2);
 
-	tegra_sor_writel(sor, 0x00000000, SOR_XBAR_POL);
-	tegra_sor_writel(sor, value, SOR_XBAR_CTRL);
+	value = SOR_PLL1_TERM_COMPOUT | SOR_PLL1_TMDS_TERM;
+	tegra_sor_writel(sor, value, SOR_PLL1);
 
-	/* switch to DP parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_dp);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to set parent clock: %d\n", err);
-		goto out;
+	while (true) {
+		value = tegra_sor_readl(sor, SOR_PLL2);
+		if ((value & SOR_PLL2_SEQ_PLLCAPPD_ENFORCE) == 0)
+			break;
+
+		usleep_range(250, 1000);
 	}
 
-	/* use DP-A protocol */
-	value = tegra_sor_readl(sor, SOR_STATE1);
-	value &= ~SOR_STATE_ASY_PROTOCOL_MASK;
-	value |= SOR_STATE_ASY_PROTOCOL_DP_A;
-	tegra_sor_writel(sor, value, SOR_STATE1);
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value &= ~SOR_PLL2_POWERDOWN_OVERRIDE;
+	value &= ~SOR_PLL2_PORT_POWERDOWN;
+	tegra_sor_writel(sor, value, SOR_PLL2);
 
-	/* enable port */
+	/*
+	 * power up
+	 */
+
+	/* set safe link bandwidth (1.62 Gbps) */
+	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
+	value &= ~SOR_CLK_CNTRL_DP_LINK_SPEED_MASK;
+	value |= SOR_CLK_CNTRL_DP_LINK_SPEED_G1_62;
+	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
+
+	/* step 1 */
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value |= SOR_PLL2_SEQ_PLLCAPPD_ENFORCE | SOR_PLL2_PORT_POWERDOWN |
+		 SOR_PLL2_BANDGAP_POWERDOWN;
+	tegra_sor_writel(sor, value, SOR_PLL2);
+
+	value = tegra_sor_readl(sor, SOR_PLL0);
+	value |= SOR_PLL0_VCOPD | SOR_PLL0_PWR;
+	tegra_sor_writel(sor, value, SOR_PLL0);
+
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
+	value &= ~SOR_DP_PADCTL_PAD_CAL_PD;
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
+
+	/* step 2 */
+	err = tegra_io_rail_power_on(TEGRA_IO_RAIL_LVDS);
+	if (err < 0)
+		dev_err(sor->dev, "failed to power on I/O rail: %d\n", err);
+
+	usleep_range(5, 100);
+
+	/* step 3 */
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value &= ~SOR_PLL2_BANDGAP_POWERDOWN;
+	tegra_sor_writel(sor, value, SOR_PLL2);
+
+	usleep_range(20, 100);
+
+	/* step 4 */
+	value = tegra_sor_readl(sor, SOR_PLL0);
+	value &= ~SOR_PLL0_VCOPD;
+	value &= ~SOR_PLL0_PWR;
+	tegra_sor_writel(sor, value, SOR_PLL0);
+
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value &= ~SOR_PLL2_SEQ_PLLCAPPD_ENFORCE;
+	tegra_sor_writel(sor, value, SOR_PLL2);
+
+	usleep_range(200, 1000);
+
+	/* step 5 */
+	value = tegra_sor_readl(sor, SOR_PLL2);
+	value &= ~SOR_PLL2_PORT_POWERDOWN;
+	tegra_sor_writel(sor, value, SOR_PLL2);
+
+	/* switch to DP clock */
+	err = clk_set_parent(sor->clk, sor->clk_dp);
+	if (err < 0)
+		dev_err(sor->dev, "failed to set DP parent clock: %d\n", err);
+
+	/* power DP lanes */
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
+
+	if (link.num_lanes <= 2)
+		value &= ~(SOR_DP_PADCTL_PD_TXD_3 | SOR_DP_PADCTL_PD_TXD_2);
+	else
+		value |= SOR_DP_PADCTL_PD_TXD_3 | SOR_DP_PADCTL_PD_TXD_2;
+
+	if (link.num_lanes <= 1)
+		value &= ~SOR_DP_PADCTL_PD_TXD_1;
+	else
+		value |= SOR_DP_PADCTL_PD_TXD_1;
+
+	if (link.num_lanes == 0)
+		value &= ~SOR_DP_PADCTL_PD_TXD_0;
+	else
+		value |= SOR_DP_PADCTL_PD_TXD_0;
+
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
+
 	value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
-	value |= SOR_DP_LINKCTL_ENABLE;
+	value &= ~SOR_DP_LINKCTL_LANE_COUNT_MASK;
+	value |= SOR_DP_LINKCTL_LANE_COUNT(link.num_lanes);
 	tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
 
-	tegra_sor_dp_term_calibrate(sor);
+	/* start lane sequencer */
+	value = SOR_LANE_SEQ_CTL_TRIGGER | SOR_LANE_SEQ_CTL_SEQUENCE_DOWN |
+		SOR_LANE_SEQ_CTL_POWER_STATE_UP;
+	tegra_sor_writel(sor, value, SOR_LANE_SEQ_CTL);
 
-	drm_dp_link_train_init(&sor->link.train);
+	while (true) {
+		value = tegra_sor_readl(sor, SOR_LANE_SEQ_CTL);
+		if ((value & SOR_LANE_SEQ_CTL_TRIGGER) == 0)
+			break;
 
-	err = drm_dp_link_train(&sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "link training failed: %d\n", err);
-		goto out;
+		usleep_range(250, 1000);
 	}
 
-	dev_dbg(sor->dev, "link training succeeded\n");
+	/* set link bandwidth */
+	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
+	value &= ~SOR_CLK_CNTRL_DP_LINK_SPEED_MASK;
+	value |= drm_dp_link_rate_to_bw_code(link.rate) << 2;
+	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
 
-	/* compute configuration */
-	memset(&config, 0, sizeof(config));
-	config.bits_per_pixel = state->bpc * 3;
+	/* set linkctl */
+	value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
+	value |= SOR_DP_LINKCTL_ENABLE;
 
-	err = tegra_sor_compute_config(sor, mode, &config, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to compute configuration: %d\n", err);
-		goto out;
+	value &= ~SOR_DP_LINKCTL_TU_SIZE_MASK;
+	value |= SOR_DP_LINKCTL_TU_SIZE(config.tu_size);
+
+	value |= SOR_DP_LINKCTL_ENHANCED_FRAME;
+	tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
+
+	for (i = 0, value = 0; i < 4; i++) {
+		unsigned long lane = SOR_DP_TPG_CHANNEL_CODING |
+				     SOR_DP_TPG_SCRAMBLER_GALIOS |
+				     SOR_DP_TPG_PATTERN_NONE;
+		value = (value << 8) | lane;
 	}
 
-	tegra_sor_apply_config(sor, &config);
-	tegra_sor_mode_set(sor, mode, state);
+	tegra_sor_writel(sor, value, SOR_DP_TPG);
+
+	value = tegra_sor_readl(sor, SOR_DP_CONFIG0);
+	value &= ~SOR_DP_CONFIG_WATERMARK_MASK;
+	value |= SOR_DP_CONFIG_WATERMARK(config.watermark);
+
+	value &= ~SOR_DP_CONFIG_ACTIVE_SYM_COUNT_MASK;
+	value |= SOR_DP_CONFIG_ACTIVE_SYM_COUNT(config.active_count);
+
+	value &= ~SOR_DP_CONFIG_ACTIVE_SYM_FRAC_MASK;
+	value |= SOR_DP_CONFIG_ACTIVE_SYM_FRAC(config.active_frac);
+
+	if (config.active_polarity)
+		value |= SOR_DP_CONFIG_ACTIVE_SYM_POLARITY;
+	else
+		value &= ~SOR_DP_CONFIG_ACTIVE_SYM_POLARITY;
+
+	value |= SOR_DP_CONFIG_ACTIVE_SYM_ENABLE;
+	value |= SOR_DP_CONFIG_DISPARITY_NEGATIVE;
+	tegra_sor_writel(sor, value, SOR_DP_CONFIG0);
+
+	value = tegra_sor_readl(sor, SOR_DP_AUDIO_HBLANK_SYMBOLS);
+	value &= ~SOR_DP_AUDIO_HBLANK_SYMBOLS_MASK;
+	value |= config.hblank_symbols & 0xffff;
+	tegra_sor_writel(sor, value, SOR_DP_AUDIO_HBLANK_SYMBOLS);
+
+	value = tegra_sor_readl(sor, SOR_DP_AUDIO_VBLANK_SYMBOLS);
+	value &= ~SOR_DP_AUDIO_VBLANK_SYMBOLS_MASK;
+	value |= config.vblank_symbols & 0xffff;
+	tegra_sor_writel(sor, value, SOR_DP_AUDIO_VBLANK_SYMBOLS);
+
+	/* enable pad calibration logic */
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL0);
+	value |= SOR_DP_PADCTL_PAD_CAL_PD;
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL0);
+
+	if (sor->dpaux) {
+		u8 rate, lanes;
+
+		err = drm_dp_link_probe(aux, &link);
+		if (err < 0)
+			dev_err(sor->dev, "failed to probe eDP link: %d\n",
+				err);
+
+		err = drm_dp_link_power_up(aux, &link);
+		if (err < 0)
+			dev_err(sor->dev, "failed to power up eDP link: %d\n",
+				err);
+
+		err = drm_dp_link_configure(aux, &link);
+		if (err < 0)
+			dev_err(sor->dev, "failed to configure eDP link: %d\n",
+				err);
+
+		rate = drm_dp_link_rate_to_bw_code(link.rate);
+		lanes = link.num_lanes;
+
+		value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
+		value &= ~SOR_CLK_CNTRL_DP_LINK_SPEED_MASK;
+		value |= SOR_CLK_CNTRL_DP_LINK_SPEED(rate);
+		tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
+
+		value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
+		value &= ~SOR_DP_LINKCTL_LANE_COUNT_MASK;
+		value |= SOR_DP_LINKCTL_LANE_COUNT(lanes);
+
+		if (link.capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
+			value |= SOR_DP_LINKCTL_ENHANCED_FRAME;
+
+		tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
+
+		/* disable training pattern generator */
+
+		for (i = 0; i < link.num_lanes; i++) {
+			unsigned long lane = SOR_DP_TPG_CHANNEL_CODING |
+					     SOR_DP_TPG_SCRAMBLER_GALIOS |
+					     SOR_DP_TPG_PATTERN_NONE;
+			value = (value << 8) | lane;
+		}
+
+		tegra_sor_writel(sor, value, SOR_DP_TPG);
+
+		err = tegra_sor_dp_train_fast(sor, &link);
+		if (err < 0) {
+			dev_err(sor->dev, "DP fast link training failed: %d\n",
+				err);
+		}
+
+		dev_dbg(sor->dev, "fast link training succeeded\n");
+	}
+
+	err = tegra_sor_power_up(sor, 250);
+	if (err < 0)
+		dev_err(sor->dev, "failed to power up SOR: %d\n", err);
+
+	/*
+	 * configure panel (24bpp, vsync-, hsync-, DP-A protocol, complete
+	 * raster, associate with display controller)
+	 */
+	value = SOR_STATE_ASY_PROTOCOL_DP_A |
+		SOR_STATE_ASY_CRC_MODE_COMPLETE |
+		SOR_STATE_ASY_OWNER(dc->pipe + 1);
+
+	if (mode->flags & DRM_MODE_FLAG_PHSYNC)
+		value &= ~SOR_STATE_ASY_HSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+		value |= SOR_STATE_ASY_HSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_PVSYNC)
+		value &= ~SOR_STATE_ASY_VSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_NVSYNC)
+		value |= SOR_STATE_ASY_VSYNCPOL;
+
+	switch (config.bits_per_pixel) {
+	case 24:
+		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_24_444;
+		break;
+
+	case 18:
+		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_18_444;
+		break;
+
+	default:
+		BUG();
+		break;
+	}
+
+	tegra_sor_writel(sor, value, SOR_STATE1);
+
+	/*
+	 * TODO: The video timing programming below doesn't seem to match the
+	 * register definitions.
+	 */
+
+	value = ((mode->vtotal & 0x7fff) << 16) | (mode->htotal & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE1(dc->pipe));
+
+	vse = mode->vsync_end - mode->vsync_start - 1;
+	hse = mode->hsync_end - mode->hsync_start - 1;
+
+	value = ((vse & 0x7fff) << 16) | (hse & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE2(dc->pipe));
+
+	vbe = vse + (mode->vsync_start - mode->vdisplay);
+	hbe = hse + (mode->hsync_start - mode->hdisplay);
+
+	value = ((vbe & 0x7fff) << 16) | (hbe & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE3(dc->pipe));
+
+	vbs = vbe + mode->vdisplay;
+	hbs = hbe + mode->hdisplay;
+
+	value = ((vbs & 0x7fff) << 16) | (hbs & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE4(dc->pipe));
+
+	tegra_sor_writel(sor, 0x1, SOR_HEAD_STATE5(dc->pipe));
+
+	/* CSTM (LVDS, link A/B, upper) */
+	value = SOR_CSTM_LVDS | SOR_CSTM_LINK_ACT_A | SOR_CSTM_LINK_ACT_B |
+		SOR_CSTM_UPPER;
+	tegra_sor_writel(sor, value, SOR_CSTM);
 
 	/* PWM setup */
 	err = tegra_sor_setup_pwm(sor, 250);
@@ -1798,39 +1569,22 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 
 	tegra_sor_update(sor);
 
-	err = tegra_sor_power_up(sor, 250);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power up SOR: %d\n", err);
-
-	/* attach and wake up */
-	err = tegra_sor_attach(sor);
-	if (err < 0)
-		dev_err(sor->dev, "failed to attach SOR: %d\n", err);
-
 	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
 	value |= SOR_ENABLE;
 	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
 	tegra_dc_commit(dc);
 
+	err = tegra_sor_attach(sor);
+	if (err < 0)
+		dev_err(sor->dev, "failed to attach SOR: %d\n", err);
+
 	err = tegra_sor_wakeup(sor);
 	if (err < 0)
-		dev_err(sor->dev, "failed to wakeup SOR: %d\n", err);
+		dev_err(sor->dev, "failed to enable DC: %d\n", err);
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
-
-out:
-	drm_dp_aux_disable(sor->aux);
-}
-
-static unsigned int tegra_sor_compute_bpc(unsigned int bpc)
-{
-	if (bpc == 6 || bpc == 8)
-		return bpc;
-
-	DRM_DEBUG_KMS("%u bits-per-color not supported\n", bpc);
-	return 8;
 }
 
 static int
@@ -1839,14 +1593,10 @@ tegra_sor_encoder_atomic_check(struct drm_encoder *encoder,
 			       struct drm_connector_state *conn_state)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
-	struct tegra_sor_state *state = to_sor_state(conn_state);
 	struct tegra_dc *dc = to_tegra_dc(conn_state->crtc);
 	unsigned long pclk = crtc_state->mode.clock * 1000;
 	struct tegra_sor *sor = to_sor(output);
-	struct drm_display_info *info;
 	int err;
-
-	info = &output->connector.display_info;
 
 	err = tegra_dc_state_setup_clock(dc, crtc_state, sor->clk_parent,
 					 pclk, 0);
@@ -1854,8 +1604,6 @@ tegra_sor_encoder_atomic_check(struct drm_encoder *encoder,
 		dev_err(output->dev, "failed to setup CRTC state: %d\n", err);
 		return err;
 	}
-
-	state->bpc = tegra_sor_compute_bpc(info->bpc);
 
 	return 0;
 }
@@ -2029,16 +1777,16 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 	struct tegra_output *output = encoder_to_output(encoder);
 	unsigned int h_ref_to_sync = 1, pulse_start, max_ac;
 	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	unsigned int vbe, vse, hbe, hse, vbs, hbs, div;
 	struct tegra_sor_hdmi_settings *settings;
 	struct tegra_sor *sor = to_sor(output);
-	struct tegra_sor_state *state;
 	struct drm_display_mode *mode;
-	unsigned int div, i;
+	struct drm_display_info *info;
 	u32 value;
 	int err;
 
-	state = to_sor_state(output->connector.state);
 	mode = &encoder->crtc->state->adjusted_mode;
+	info = &output->connector.display_info;
 
 	err = clk_prepare_enable(sor->clk);
 	if (err < 0)
@@ -2048,8 +1796,7 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 
 	reset_control_deassert(sor->rst);
 
-	/* switch to safe parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_safe);
+	err = clk_set_parent(sor->clk, sor->clk_safe);
 	if (err < 0)
 		dev_err(sor->dev, "failed to set safe parent clock: %d\n", err);
 
@@ -2145,16 +1892,22 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 	value = SOR_REFCLK_DIV_INT(div) | SOR_REFCLK_DIV_FRAC(div);
 	tegra_sor_writel(sor, value, SOR_REFCLK);
 
-	/* XXX not in TRM */
-	for (value = 0, i = 0; i < 5; i++)
-		value |= SOR_XBAR_CTRL_LINK0_XSEL(i, sor->soc->xbar_cfg[i]) |
-			 SOR_XBAR_CTRL_LINK1_XSEL(i, i);
-
-	tegra_sor_writel(sor, 0x00000000, SOR_XBAR_POL);
+	/* XXX don't hardcode */
+	value = SOR_XBAR_CTRL_LINK1_XSEL(4, 4) |
+		SOR_XBAR_CTRL_LINK1_XSEL(3, 3) |
+		SOR_XBAR_CTRL_LINK1_XSEL(2, 2) |
+		SOR_XBAR_CTRL_LINK1_XSEL(1, 1) |
+		SOR_XBAR_CTRL_LINK1_XSEL(0, 0) |
+		SOR_XBAR_CTRL_LINK0_XSEL(4, 4) |
+		SOR_XBAR_CTRL_LINK0_XSEL(3, 3) |
+		SOR_XBAR_CTRL_LINK0_XSEL(2, 0) |
+		SOR_XBAR_CTRL_LINK0_XSEL(1, 1) |
+		SOR_XBAR_CTRL_LINK0_XSEL(0, 2);
 	tegra_sor_writel(sor, value, SOR_XBAR_CTRL);
 
-	/* switch to parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_parent);
+	tegra_sor_writel(sor, 0x00000000, SOR_XBAR_POL);
+
+	err = clk_set_parent(sor->clk, sor->clk_parent);
 	if (err < 0)
 		dev_err(sor->dev, "failed to set parent clock: %d\n", err);
 
@@ -2264,7 +2017,7 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 	value &= ~DITHER_CONTROL_MASK;
 	value &= ~BASE_COLOR_SIZE_MASK;
 
-	switch (state->bpc) {
+	switch (info->bpc) {
 	case 6:
 		value |= BASE_COLOR_SIZE_666;
 		break;
@@ -2274,8 +2027,7 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 		break;
 
 	default:
-		WARN(1, "%u bits-per-color not supported\n", state->bpc);
-		value |= BASE_COLOR_SIZE_888;
+		WARN(1, "%u bits-per-color not supported\n", info->bpc);
 		break;
 	}
 
@@ -2285,19 +2037,83 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 	if (err < 0)
 		dev_err(sor->dev, "failed to power up SOR: %d\n", err);
 
-	/* configure dynamic range of output */
+	/* configure mode */
+	value = tegra_sor_readl(sor, SOR_STATE1);
+	value &= ~SOR_STATE_ASY_PIXELDEPTH_MASK;
+	value &= ~SOR_STATE_ASY_CRC_MODE_MASK;
+	value &= ~SOR_STATE_ASY_OWNER_MASK;
+
+	value |= SOR_STATE_ASY_CRC_MODE_COMPLETE |
+		 SOR_STATE_ASY_OWNER(dc->pipe + 1);
+
+	if (mode->flags & DRM_MODE_FLAG_PHSYNC)
+		value &= ~SOR_STATE_ASY_HSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+		value |= SOR_STATE_ASY_HSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_PVSYNC)
+		value &= ~SOR_STATE_ASY_VSYNCPOL;
+
+	if (mode->flags & DRM_MODE_FLAG_NVSYNC)
+		value |= SOR_STATE_ASY_VSYNCPOL;
+
+	switch (info->bpc) {
+	case 8:
+		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_24_444;
+		break;
+
+	case 6:
+		value |= SOR_STATE_ASY_PIXELDEPTH_BPP_18_444;
+		break;
+
+	default:
+		BUG();
+		break;
+	}
+
+	tegra_sor_writel(sor, value, SOR_STATE1);
+
 	value = tegra_sor_readl(sor, SOR_HEAD_STATE0(dc->pipe));
 	value &= ~SOR_HEAD_STATE_RANGECOMPRESS_MASK;
 	value &= ~SOR_HEAD_STATE_DYNRANGE_MASK;
 	tegra_sor_writel(sor, value, SOR_HEAD_STATE0(dc->pipe));
 
-	/* configure colorspace */
 	value = tegra_sor_readl(sor, SOR_HEAD_STATE0(dc->pipe));
 	value &= ~SOR_HEAD_STATE_COLORSPACE_MASK;
 	value |= SOR_HEAD_STATE_COLORSPACE_RGB;
 	tegra_sor_writel(sor, value, SOR_HEAD_STATE0(dc->pipe));
 
-	tegra_sor_mode_set(sor, mode, state);
+	/*
+	 * TODO: The video timing programming below doesn't seem to match the
+	 * register definitions.
+	 */
+
+	value = ((mode->vtotal & 0x7fff) << 16) | (mode->htotal & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE1(dc->pipe));
+
+	/* sync end = sync width - 1 */
+	vse = mode->vsync_end - mode->vsync_start - 1;
+	hse = mode->hsync_end - mode->hsync_start - 1;
+
+	value = ((vse & 0x7fff) << 16) | (hse & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE2(dc->pipe));
+
+	/* blank end = sync end + back porch */
+	vbe = vse + (mode->vtotal - mode->vsync_end);
+	hbe = hse + (mode->htotal - mode->hsync_end);
+
+	value = ((vbe & 0x7fff) << 16) | (hbe & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE3(dc->pipe));
+
+	/* blank start = blank end + active */
+	vbs = vbe + mode->vdisplay;
+	hbs = hbe + mode->hdisplay;
+
+	value = ((vbs & 0x7fff) << 16) | (hbs & 0x7fff);
+	tegra_sor_writel(sor, value, SOR_HEAD_STATE4(dc->pipe));
+
+	tegra_sor_writel(sor, 0x1, SOR_HEAD_STATE5(dc->pipe));
 
 	tegra_sor_update(sor);
 
@@ -2315,256 +2131,11 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
 	err = tegra_sor_wakeup(sor);
 	if (err < 0)
 		dev_err(sor->dev, "failed to wakeup SOR: %d\n", err);
-
-	if (sor->kfuse)
-		tegra_sor_hdmi_hdcp(sor);
 }
 
 static const struct drm_encoder_helper_funcs tegra_sor_hdmi_helpers = {
 	.disable = tegra_sor_hdmi_disable,
 	.enable = tegra_sor_hdmi_enable,
-	.atomic_check = tegra_sor_encoder_atomic_check,
-};
-
-static void tegra_sor_dp_disable(struct drm_encoder *encoder)
-{
-	struct tegra_output *output = encoder_to_output(encoder);
-	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
-	struct tegra_sor *sor = to_sor(output);
-	u32 value;
-	int err;
-
-	drm_dp_aux_enable(sor->aux, DRM_DP_AUX_MODE_AUX);
-
-	err = drm_dp_link_power_down(sor->aux, &sor->link);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power down link: %d\n", err);
-
-	drm_dp_aux_disable(sor->aux);
-
-	err = tegra_sor_detach(sor);
-	if (err < 0)
-		dev_err(sor->dev, "failed to detach SOR: %d\n", err);
-
-	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-	value &= ~SOR1_ENABLE;
-	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-	tegra_dc_commit(dc);
-
-	value = tegra_sor_readl(sor, SOR_STATE1);
-	value &= ~SOR_STATE_ASY_PROTOCOL_MASK;
-	value &= ~SOR_STATE_ASY_SUBOWNER_MASK;
-	value &= ~SOR_STATE_ASY_OWNER_MASK;
-	tegra_sor_writel(sor, value, SOR_STATE1);
-	tegra_sor_update(sor);
-
-	/* switch to safe parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_safe);
-	if (err < 0)
-		dev_err(sor->dev, "failed to set safe clock: %d\n", err);
-
-	err = tegra_sor_power_down(sor);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power down SOR: %d\n", err);
-
-	usleep_range(25, 100);
-
-	err = tegra_io_rail_power_off(TEGRA_IO_RAIL_LVDS);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power off LVDS rail: %d\n", err);
-
-	usleep_range(25, 100);
-
-	reset_control_assert(sor->rst);
-	usleep_range(1000, 2000);
-	clk_disable_unprepare(sor->clk);
-}
-
-static void tegra_sor_dp_enable(struct drm_encoder *encoder)
-{
-	struct tegra_output *output = encoder_to_output(encoder);
-	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
-	struct tegra_sor *sor = to_sor(output);
-	struct tegra_sor_config config;
-	struct tegra_sor_state *state;
-	struct drm_display_mode *mode;
-	struct drm_display_info info;
-	unsigned int i;
-	u32 value;
-	int err;
-
-	state = to_sor_state(output->connector.state);
-	mode = &encoder->crtc->state->adjusted_mode;
-
-	/* Make a copy of the display info and sub in our computed bpc */
-	memcpy(&info, &output->connector.display_info, sizeof(info));
-	info.bpc = state->bpc;
-
-	err = clk_prepare_enable(sor->clk);
-	if (err < 0)
-		dev_err(sor->dev, "failed to enable clock: %d\n", err);
-
-	usleep_range(1000, 2000);
-
-	reset_control_deassert(sor->rst);
-
-	/* switch to safe parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_safe);
-	if (err < 0)
-		dev_err(sor->dev, "failed to set safe parent clock: %d\n", err);
-
-	err = tegra_io_rail_power_on(TEGRA_IO_RAIL_LVDS);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power on LVDS rail: %d\n", err);
-
-	usleep_range(20, 100);
-
-	drm_dp_aux_enable(sor->aux, DRM_DP_AUX_MODE_AUX);
-
-	err = drm_dp_link_probe(sor->aux, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to probe DP link: %d\n", err);
-		goto out;
-	}
-
-	err = drm_dp_link_choose(&sor->link, mode, &info);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to choose link: %d\n", err);
-		goto out;
-	}
-
-	err = drm_dp_link_power_up(sor->aux, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to power up DP link: %d\n", err);
-		goto out;
-	}
-
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_BANDGAP_POWERDOWN;
-	tegra_sor_writel(sor, value, SOR_PLL2);
-
-	usleep_range(20, 40);
-
-	value = tegra_sor_readl(sor, SOR_PLL3);
-	value |= SOR_PLL3_PLL_VDD_MODE_3V3;
-	tegra_sor_writel(sor, value, SOR_PLL3);
-
-	value = tegra_sor_readl(sor, SOR_PLL0);
-	value &= ~(SOR_PLL0_VCOPD | SOR_PLL0_PWR);
-	tegra_sor_writel(sor, value, SOR_PLL0);
-
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_SEQ_PLLCAPPD_ENFORCE;
-	value |= SOR_PLL2_SEQ_PLLCAPPD;
-	tegra_sor_writel(sor, value, SOR_PLL2);
-
-	usleep_range(200, 400);
-
-	value = tegra_sor_readl(sor, SOR_PLL2);
-	value &= ~SOR_PLL2_POWERDOWN_OVERRIDE;
-	value &= ~SOR_PLL2_PORT_POWERDOWN;
-	tegra_sor_writel(sor, value, SOR_PLL2);
-
-	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
-	value &= ~SOR_CLK_CNTRL_DP_CLK_SEL_MASK;
-	value |= SOR_CLK_CNTRL_DP_CLK_SEL_SINGLE_DPCLK;
-	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
-
-	value = tegra_sor_readl(sor, SOR_DP_SPARE0);
-	/* XXX not in TRM */
-	value &= ~SOR_DP_SPARE_PANEL_INTERNAL;
-	value |= SOR_DP_SPARE_SEQ_ENABLE;
-	tegra_sor_writel(sor, value, SOR_DP_SPARE0);
-
-	/* XXX not in TRM */
-	tegra_sor_writel(sor, 0, SOR_LVDS);
-
-	value = tegra_sor_readl(sor, SOR_PLL0);
-	value &= ~SOR_PLL0_ICHPMP_MASK;
-	value &= ~SOR_PLL0_VCOCAP_MASK;
-	value |= SOR_PLL0_ICHPMP(0x1);
-	value |= SOR_PLL0_VCOCAP(0x3);
-	value |= SOR_PLL0_RESISTOR_EXT;
-	tegra_sor_writel(sor, value, SOR_PLL0);
-
-	/* XXX not in TRM */
-	for (value = 0, i = 0; i < 5; i++)
-		value |= SOR_XBAR_CTRL_LINK0_XSEL(i, sor->soc->xbar_cfg[i]) |
-			 SOR_XBAR_CTRL_LINK1_XSEL(i, i);
-
-	tegra_sor_writel(sor, 0x00000000, SOR_XBAR_POL);
-	tegra_sor_writel(sor, value, SOR_XBAR_CTRL);
-
-	/* switch to DP parent clock */
-	err = tegra_sor_set_parent_clock(sor, sor->clk_dp);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to set parent clock: %d\n", err);
-		goto out;
-	}
-
-	/* use DP-A protocol */
-	value = tegra_sor_readl(sor, SOR_STATE1);
-	value &= ~SOR_STATE_ASY_PROTOCOL_MASK;
-	value |= SOR_STATE_ASY_PROTOCOL_DP_A;
-	tegra_sor_writel(sor, value, SOR_STATE1);
-
-	/* enable port */
-	value = tegra_sor_readl(sor, SOR_DP_LINKCTL0);
-	value |= SOR_DP_LINKCTL_ENABLE;
-	tegra_sor_writel(sor, value, SOR_DP_LINKCTL0);
-
-	tegra_sor_dp_term_calibrate(sor);
-
-	drm_dp_link_train_init(&sor->link.train);
-
-	err = drm_dp_link_train(&sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "link training failed: %d\n", err);
-		goto out;
-	}
-
-	dev_dbg(sor->dev, "link training succeeded\n");
-
-	/* compute configuration */
-	memset(&config, 0, sizeof(config));
-	config.bits_per_pixel = state->bpc * 3;
-
-	err = tegra_sor_compute_config(sor, mode, &config, &sor->link);
-	if (err < 0) {
-		dev_err(sor->dev, "failed to compute configuration: %d\n", err);
-		goto out;
-	}
-
-	tegra_sor_apply_config(sor, &config);
-	tegra_sor_mode_set(sor, mode, state);
-	tegra_sor_update(sor);
-
-	err = tegra_sor_power_up(sor, 250);
-	if (err < 0)
-		dev_err(sor->dev, "failed to power up SOR: %d\n", err);
-
-	/* attach and wake up */
-	err = tegra_sor_attach(sor);
-	if (err < 0)
-		dev_err(sor->dev, "failed to attach SOR: %d\n", err);
-
-	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-	value |= SOR1_ENABLE;
-	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-
-	tegra_dc_commit(dc);
-
-	err = tegra_sor_wakeup(sor);
-	if (err < 0)
-		dev_err(sor->dev, "failed to wakeup SOR: %d\n", err);
-
-out:
-	drm_dp_aux_disable(sor->aux);
-}
-
-static const struct drm_encoder_helper_funcs tegra_sor_dp_helpers = {
-	.disable = tegra_sor_dp_disable,
-	.enable = tegra_sor_dp_enable,
 	.atomic_check = tegra_sor_encoder_atomic_check,
 };
 
@@ -2577,7 +2148,7 @@ static int tegra_sor_init(struct host1x_client *client)
 	int encoder = DRM_MODE_ENCODER_NONE;
 	int err;
 
-	if (!sor->aux) {
+	if (!sor->dpaux) {
 		if (sor->soc->supports_hdmi) {
 			connector = DRM_MODE_CONNECTOR_HDMIA;
 			encoder = DRM_MODE_ENCODER_TMDS;
@@ -2594,11 +2165,7 @@ static int tegra_sor_init(struct host1x_client *client)
 		} else if (sor->soc->supports_dp) {
 			connector = DRM_MODE_CONNECTOR_DisplayPort;
 			encoder = DRM_MODE_ENCODER_TMDS;
-			helpers = &tegra_sor_dp_helpers;
 		}
-
-		sor->link.ops = &tegra_sor_dp_link_ops;
-		sor->link.aux = sor->aux;
 	}
 
 	sor->output.dev = sor->dev;
@@ -2632,8 +2199,8 @@ static int tegra_sor_init(struct host1x_client *client)
 			dev_err(sor->dev, "debugfs setup failed: %d\n", err);
 	}
 
-	if (sor->aux) {
-		err = drm_dp_aux_attach(sor->aux, &sor->output);
+	if (sor->dpaux) {
+		err = tegra_dpaux_attach(sor->dpaux, &sor->output);
 		if (err < 0) {
 			dev_err(sor->dev, "failed to attach DP: %d\n", err);
 			return err;
@@ -2682,8 +2249,8 @@ static int tegra_sor_exit(struct host1x_client *client)
 
 	tegra_output_exit(&sor->output);
 
-	if (sor->aux) {
-		err = drm_dp_aux_detach(sor->aux);
+	if (sor->dpaux) {
+		err = tegra_dpaux_detach(sor->dpaux);
 		if (err < 0) {
 			dev_err(sor->dev, "failed to detach DP: %d\n", err);
 			return err;
@@ -2772,281 +2339,11 @@ static const struct tegra_sor_ops tegra_sor_hdmi_ops = {
 	.remove = tegra_sor_hdmi_remove,
 };
 
-static int tegra_sor_dp_probe(struct tegra_sor *sor)
-{
-	int err;
-
-	sor->avdd_io_supply = devm_regulator_get(sor->dev, "avdd-io-hdmi-dp");
-	if (IS_ERR(sor->avdd_io_supply))
-		return PTR_ERR(sor->avdd_io_supply);
-
-	err = regulator_enable(sor->avdd_io_supply);
-	if (err < 0)
-		return err;
-
-	sor->vdd_pll_supply = devm_regulator_get(sor->dev, "vdd-hdmi-dp-pll");
-	if (IS_ERR(sor->vdd_pll_supply))
-		return PTR_ERR(sor->vdd_pll_supply);
-
-	err = regulator_enable(sor->vdd_pll_supply);
-	if (err < 0)
-		return err;
-
-	return 0;
-}
-
-static int tegra_sor_dp_remove(struct tegra_sor *sor)
-{
-	return 0;
-}
-
-static int tegra_sor_dp_suspend(struct tegra_sor *sor)
-{
-	int err;
-
-	err = regulator_disable(sor->vdd_pll_supply);
-	if (err < 0) {
-		dev_err(sor->dev,
-			"failed to disable vdd_pll supply: %d\n", err);
-		return err;
-	}
-
-	err = regulator_disable(sor->avdd_io_supply);
-	if (err < 0) {
-		dev_err(sor->dev,
-			"failed to disable avdd_io supply: %d\n", err);
-		return err;
-	}
-
-	return 0;
-}
-
-static int tegra_sor_dp_resume(struct tegra_sor *sor)
-{
-	int err;
-
-	err = regulator_enable(sor->avdd_io_supply);
-	if (err < 0) {
-		dev_err(sor->dev,
-			"failed to enable avdd_io supply: %d\n", err);
-		return err;
-	}
-
-	err = regulator_enable(sor->vdd_pll_supply);
-	if (err < 0) {
-		dev_err(sor->dev,
-			"failed to enable vdd_pll supply: %d\n", err);
-		regulator_disable(sor->avdd_io_supply);
-		return err;
-	}
-
-	return 0;
-}
-
-static const struct tegra_sor_ops tegra_sor_dp_ops = {
-	.name = "DP",
-	.probe = tegra_sor_dp_probe,
-	.remove = tegra_sor_dp_remove,
-	.suspend = tegra_sor_dp_suspend,
-	.resume = tegra_sor_dp_resume,
-};
-
-static irqreturn_t tegra_sor_irq(int irq, void *data)
-{
-	struct tegra_sor *sor = data;
-
-	dev_info(sor->dev, "> %s(irq=%d, data=%p)\n", __func__, irq, data);
-	dev_info(sor->dev, "< %s()\n", __func__);
-
-	return IRQ_HANDLED;
-}
-
-/* Tegra124 and Tegra132 have lanes 0 and 2 swapped. */
-static const u8 tegra124_sor_lane_map[4] = {
-	2, 1, 0, 3,
-};
-
-static const u8 tegra124_sor_xbar_cfg[5] = {
-	0, 1, 2, 3, 4
-};
-
-static const u8 tegra124_sor_voltage_swing[4][4][4] = {
-	{
-		{ 0x13, 0x19, 0x1e, 0x28 },
-		{ 0x1e, 0x25, 0x2d, },
-		{ 0x28, 0x32, },
-		{ 0x3c, },
-	}, {
-		{ 0x12, 0x17, 0x1b, 0x25 },
-		{ 0x1c, 0x23, 0x2a, },
-		{ 0x25, 0x2f, },
-		{ 0x39, }
-	}, {
-		{ 0x12, 0x16, 0x1a, 0x22 },
-		{ 0x1b, 0x20, 0x27, },
-		{ 0x24, 0x2d, },
-		{ 0x36, },
-	}, {
-		{ 0x11, 0x14, 0x17, 0x1f },
-		{ 0x19, 0x1e, 0x24, },
-		{ 0x22, 0x2a, },
-		{ 0x32, },
-	},
-};
-
-static const u8 tegra124_sor_pre_emphasis[4][4][4] = {
-	{
-		{ 0x00, 0x09, 0x13, 0x25 },
-		{ 0x00, 0x0f, 0x1e, },
-		{ 0x00, 0x14, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x0a, 0x14, 0x28 },
-		{ 0x00, 0x0f, 0x1e, },
-		{ 0x00, 0x14, },
-		{ 0x00 },
-	}, {
-		{ 0x00, 0x0a, 0x14, 0x28 },
-		{ 0x00, 0x0f, 0x1e, },
-		{ 0x00, 0x14, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x0a, 0x14, 0x28 },
-		{ 0x00, 0x0f, 0x1e, },
-		{ 0x00, 0x14, },
-		{ 0x00, },
-	},
-};
-
-static const u8 tegra124_sor_post_cursor[4][4][4] = {
-	{
-		{ 0x00, 0x00, 0x00, 0x00 },
-		{ 0x00, 0x00, 0x00, },
-		{ 0x00, 0x00, },
-		{ 0x00, },
-	}, {
-		{ 0x02, 0x02, 0x04, 0x05 },
-		{ 0x02, 0x04, 0x05, },
-		{ 0x04, 0x05, },
-		{ 0x05, },
-	}, {
-		{ 0x04, 0x05, 0x08, 0x0b },
-		{ 0x05, 0x09, 0x0b, },
-		{ 0x08, 0x0a, },
-		{ 0x0b, },
-	}, {
-		{ 0x05, 0x09, 0x0b, 0x12 },
-		{ 0x09, 0x0d, 0x12, },
-		{ 0x0b, 0x0f, },
-		{ 0x12, },
-	},
-};
-
-static const u8 tegra124_sor_tx_pu[4][4][4] = {
-	{
-		{ 0x20, 0x30, 0x40, 0x60 },
-		{ 0x30, 0x40, 0x60, },
-		{ 0x40, 0x60, },
-		{ 0x60, },
-	}, {
-		{ 0x20, 0x20, 0x30, 0x50 },
-		{ 0x30, 0x40, 0x50, },
-		{ 0x40, 0x50, },
-		{ 0x60, },
-	}, {
-		{ 0x20, 0x20, 0x30, 0x40, },
-		{ 0x30, 0x30, 0x40, },
-		{ 0x40, 0x50, },
-		{ 0x60, },
-	}, {
-		{ 0x20, 0x20, 0x20, 0x40, },
-		{ 0x30, 0x30, 0x40, },
-		{ 0x40, 0x40, },
-		{ 0x60, },
-	},
-};
-
 static const struct tegra_sor_soc tegra124_sor = {
 	.supports_edp = true,
 	.supports_lvds = true,
 	.supports_hdmi = false,
 	.supports_dp = false,
-	.xbar_cfg = tegra124_sor_xbar_cfg,
-	.lane_map = tegra124_sor_lane_map,
-	.voltage_swing = tegra124_sor_voltage_swing,
-	.pre_emphasis = tegra124_sor_pre_emphasis,
-	.post_cursor = tegra124_sor_post_cursor,
-	.tx_pu = tegra124_sor_tx_pu,
-};
-
-
-static const u8 tegra210_sor_pre_emphasis[4][4][4] = {
-	{
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x01, 0x0e, 0x1d },
-		{ 0x01, 0x13, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00 },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00, },
-	},
-};
-
-static const u8 tegra132_sor_pre_emphasis[4][4][4] = {
-	{
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x01, 0x0e, 0x1d, },
-		{ 0x01, 0x13, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00 },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00, },
-	}, {
-		{ 0x00, 0x08, 0x12, 0x24 },
-		{ 0x00, 0x0e, 0x1d, },
-		{ 0x00, 0x13, },
-		{ 0x00, },
-	},
-};
-
-static const struct tegra_sor_soc tegra132_sor = {
-	.supports_edp = true,
-	.supports_lvds = true,
-	.supports_hdmi = false,
-	.supports_dp = false,
-	.lane_map = tegra124_sor_lane_map,
-	.xbar_cfg = tegra124_sor_xbar_cfg,
-	.voltage_swing = tegra124_sor_voltage_swing,
-	.pre_emphasis = tegra132_sor_pre_emphasis,
-	.post_cursor = tegra124_sor_post_cursor,
-	.tx_pu = tegra124_sor_tx_pu,
-};
-
-static const u8 tegra210_sor_lane_map[4] = {
-	0, 1, 2, 3,
-};
-
-static const u8 tegra210_sor_xbar_cfg[5] = {
-	2, 1, 0, 3, 4
 };
 
 static const struct tegra_sor_soc tegra210_sor = {
@@ -3054,12 +2351,6 @@ static const struct tegra_sor_soc tegra210_sor = {
 	.supports_lvds = false,
 	.supports_hdmi = false,
 	.supports_dp = false,
-	.xbar_cfg = tegra210_sor_xbar_cfg,
-	.lane_map = tegra210_sor_lane_map,
-	.voltage_swing = tegra124_sor_voltage_swing,
-	.pre_emphasis = tegra124_sor_pre_emphasis,
-	.post_cursor = tegra124_sor_post_cursor,
-	.tx_pu = tegra124_sor_tx_pu,
 };
 
 static const struct tegra_sor_soc tegra210_sor1 = {
@@ -3067,64 +2358,18 @@ static const struct tegra_sor_soc tegra210_sor1 = {
 	.supports_lvds = false,
 	.supports_hdmi = true,
 	.supports_dp = true,
+
 	.num_settings = ARRAY_SIZE(tegra210_sor_hdmi_defaults),
 	.settings = tegra210_sor_hdmi_defaults,
-	.xbar_cfg = tegra210_sor_xbar_cfg,
-	.lane_map = tegra210_sor_lane_map,
-	.voltage_swing = tegra124_sor_voltage_swing,
-	.pre_emphasis = tegra210_sor_pre_emphasis,
-	.post_cursor = tegra124_sor_post_cursor,
-	.tx_pu = tegra124_sor_tx_pu,
 };
 
 static const struct of_device_id tegra_sor_of_match[] = {
 	{ .compatible = "nvidia,tegra210-sor1", .data = &tegra210_sor1 },
 	{ .compatible = "nvidia,tegra210-sor", .data = &tegra210_sor },
-	{ .compatible = "nvidia,tegra132-sor", .data = &tegra132_sor },
 	{ .compatible = "nvidia,tegra124-sor", .data = &tegra124_sor },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, tegra_sor_of_match);
-
-#ifdef CONFIG_PM_SLEEP
-static int tegra_sor_suspend(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct tegra_sor *sor = platform_get_drvdata(pdev);
-	int err;
-
-	if (sor->ops && sor->ops->suspend) {
-		err = sor->ops->suspend(sor);
-		if (err < 0) {
-			dev_err(&pdev->dev, "failed to suspend %s: %d\n",
-				sor->ops->name, err);
-			return err;
-		}
-	}
-	return 0;
-}
-
-static int tegra_sor_resume(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct tegra_sor *sor = platform_get_drvdata(pdev);
-	int err;
-
-	if (sor->ops && sor->ops->resume) {
-		err = sor->ops->resume(sor);
-		if (err < 0) {
-			dev_err(&pdev->dev, "failed to resume %s: %d\n",
-				sor->ops->name, err);
-			return err;
-		}
-	}
-	return 0;
-}
-
-static const struct dev_pm_ops tegra_sor_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(tegra_sor_suspend, tegra_sor_resume)
-};
-#endif
 
 static int tegra_sor_probe(struct platform_device *pdev)
 {
@@ -3133,7 +2378,6 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	struct tegra_sor *sor;
 	struct resource *regs;
 	int err;
-	u32 head;
 
 	match = of_match_device(tegra_sor_of_match, &pdev->dev);
 
@@ -3155,38 +2399,14 @@ static int tegra_sor_probe(struct platform_device *pdev)
 
 	np = of_parse_phandle(pdev->dev.of_node, "nvidia,dpaux", 0);
 	if (np) {
-		sor->aux = drm_dp_aux_find_by_of_node(np);
+		sor->dpaux = tegra_dpaux_find_by_of_node(np);
 		of_node_put(np);
 
-		if (!sor->aux)
-			return -EPROBE_DEFER;
-
-		sor->output.ddc = &sor->aux->ddc;
-	}
-
-	np = of_parse_phandle(pdev->dev.of_node, "nvidia,kfuse", 0);
-	if (np) {
-		sor->kfuse = tegra_kfuse_find_by_of_node(np);
-		of_node_put(np);
-
-		if (!sor->kfuse)
+		if (!sor->dpaux)
 			return -EPROBE_DEFER;
 	}
 
-	err = of_property_read_u32(pdev->dev.of_node, "nvidia,head", &head);
-	if (err < 0) {
-		dev_info(&pdev->dev, "nvidia,head not found in dt\n");
-		head = 0;
-	}
-	if (head == 0)
-		sor->powergate = TEGRA_POWERGATE_DIS;
-	else
-		sor->powergate = TEGRA_POWERGATE_DISB;
-
-	tegra_pmc_unpowergate(sor->powergate);
-
-
-	if (!sor->aux) {
+	if (!sor->dpaux) {
 		if (sor->soc->supports_hdmi) {
 			sor->ops = &tegra_sor_hdmi_ops;
 		} else if (sor->soc->supports_lvds) {
@@ -3200,7 +2420,8 @@ static int tegra_sor_probe(struct platform_device *pdev)
 		if (sor->soc->supports_edp) {
 			sor->ops = &tegra_sor_edp_ops;
 		} else if (sor->soc->supports_dp) {
-			sor->ops = &tegra_sor_dp_ops;
+			dev_err(&pdev->dev, "DisplayPort not supported yet\n");
+			return -ENODEV;
 		} else {
 			dev_err(&pdev->dev, "unknown (DP) support\n");
 			return -ENODEV;
@@ -3222,72 +2443,46 @@ static int tegra_sor_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (sor->kfuse) {
-		err = drm_hdcp_register(&sor->hdcp, sor->output.ddc);
-		if (err < 0) {
-			dev_err(&pdev->dev,
-				"failed to register HDCP helper: %d\n",
-				err);
-			goto remove;
-		}
-	}
-
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	sor->regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(sor->regs)) {
 		err = PTR_ERR(sor->regs);
-		goto hdcp;
+		goto remove;
 	}
-
-	err = platform_get_irq(pdev, 0);
-	if (err < 0) {
-		dev_err(&pdev->dev, "failed to get IRQ: %d\n", err);
-		return err;
-	}
-
-	sor->irq = err;
 
 	sor->rst = devm_reset_control_get(&pdev->dev, "sor");
 	if (IS_ERR(sor->rst)) {
 		err = PTR_ERR(sor->rst);
 		dev_err(&pdev->dev, "failed to get reset control: %d\n", err);
-		goto hdcp;
+		goto remove;
 	}
 
 	sor->clk = devm_clk_get(&pdev->dev, NULL);
 	if (IS_ERR(sor->clk)) {
 		err = PTR_ERR(sor->clk);
 		dev_err(&pdev->dev, "failed to get module clock: %d\n", err);
-		goto hdcp;
+		goto remove;
 	}
 
 	sor->clk_parent = devm_clk_get(&pdev->dev, "parent");
 	if (IS_ERR(sor->clk_parent)) {
 		err = PTR_ERR(sor->clk_parent);
 		dev_err(&pdev->dev, "failed to get parent clock: %d\n", err);
-		goto hdcp;
+		goto remove;
 	}
 
 	sor->clk_safe = devm_clk_get(&pdev->dev, "safe");
 	if (IS_ERR(sor->clk_safe)) {
 		err = PTR_ERR(sor->clk_safe);
 		dev_err(&pdev->dev, "failed to get safe clock: %d\n", err);
-		goto hdcp;
+		goto remove;
 	}
 
 	sor->clk_dp = devm_clk_get(&pdev->dev, "dp");
 	if (IS_ERR(sor->clk_dp)) {
 		err = PTR_ERR(sor->clk_dp);
 		dev_err(&pdev->dev, "failed to get DP clock: %d\n", err);
-		goto hdcp;
-	}
-
-	err = devm_request_irq(&pdev->dev, sor->irq, tegra_sor_irq, 0,
-			       dev_name(&pdev->dev), sor);
-	if (err < 0) {
-		dev_err(&pdev->dev, "failed to request IRQ#%u: %d\n",
-			sor->irq, err);
-		return err;
+		goto remove;
 	}
 
 	INIT_LIST_HEAD(&sor->client.list);
@@ -3298,16 +2493,13 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	if (err < 0) {
 		dev_err(&pdev->dev, "failed to register host1x client: %d\n",
 			err);
-		goto hdcp;
+		goto remove;
 	}
 
 	platform_set_drvdata(pdev, sor);
 
 	return 0;
 
-hdcp:
-	if (sor->kfuse)
-		drm_hdcp_unregister(&sor->hdcp);
 remove:
 	if (sor->ops && sor->ops->remove)
 		sor->ops->remove(sor);
@@ -3328,9 +2520,6 @@ static int tegra_sor_remove(struct platform_device *pdev)
 		return err;
 	}
 
-	if (sor->kfuse)
-		drm_hdcp_unregister(&sor->hdcp);
-
 	if (sor->ops && sor->ops->remove) {
 		err = sor->ops->remove(sor);
 		if (err < 0)
@@ -3339,17 +2528,12 @@ static int tegra_sor_remove(struct platform_device *pdev)
 
 	tegra_output_remove(&sor->output);
 
-	tegra_pmc_powergate(sor->powergate);
-
 	return 0;
 }
 
 struct platform_driver tegra_sor_driver = {
 	.driver = {
 		.name = "tegra-sor",
-#ifdef CONFIG_PM_SLEEP
-		.pm	= &tegra_sor_pm_ops,
-#endif
 		.of_match_table = tegra_sor_of_match,
 	},
 	.probe = tegra_sor_probe,

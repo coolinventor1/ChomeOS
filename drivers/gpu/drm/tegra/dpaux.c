@@ -119,6 +119,7 @@ static ssize_t tegra_dpaux_transfer(struct drm_dp_aux *aux,
 	 */
 	if (msg->size < 1) {
 		switch (msg->request & ~DP_AUX_I2C_MOT) {
+		case DP_AUX_I2C_WRITE_STATUS_UPDATE:
 		case DP_AUX_I2C_WRITE:
 		case DP_AUX_I2C_READ:
 			value = DPAUX_DP_AUXCTL_CMD_ADDRESS_ONLY;
@@ -149,7 +150,7 @@ static ssize_t tegra_dpaux_transfer(struct drm_dp_aux *aux,
 
 		break;
 
-	case DP_AUX_I2C_STATUS:
+	case DP_AUX_I2C_WRITE_STATUS_UPDATE:
 		if (msg->request & DP_AUX_I2C_MOT)
 			value |= DPAUX_DP_AUXCTL_CMD_MOT_RQ;
 		else
@@ -361,6 +362,24 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	if (err < 0)
 		return err;
 
+	/*
+	 * Assume that by default the DPAUX/I2C pads will be used for HDMI,
+	 * so power them up and configure them in I2C mode.
+	 *
+	 * The DPAUX code paths reconfigure the pads in AUX mode, but there
+	 * is no possibility to perform the I2C mode configuration in the
+	 * HDMI path.
+	 */
+	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_SPARE);
+	value &= ~DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
+	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_SPARE);
+
+	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_PADCTL);
+	value = DPAUX_HYBRID_PADCTL_I2C_SDA_INPUT_RCV |
+		DPAUX_HYBRID_PADCTL_I2C_SCL_INPUT_RCV |
+		DPAUX_HYBRID_PADCTL_MODE_I2C;
+	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_PADCTL);
+
 	/* enable and clear all interrupts */
 	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
 		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
@@ -400,30 +419,6 @@ static int tegra_dpaux_remove(struct platform_device *pdev)
 
 	return 0;
 }
-#ifdef CONFIG_PM_SLEEP
-static int tegra_dpaux_suspend(struct device *dev)
-{
-	return 0;
-}
-
-static int tegra_dpaux_resume(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct tegra_dpaux *dpaux = platform_get_drvdata(pdev);
-	u32 value;
-
-	/* enable all interrupts */
-	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
-		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
-	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_EN_AUX);
-
-	return 0;
-}
-
-static const struct dev_pm_ops tegra_dpaux_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(tegra_dpaux_suspend, tegra_dpaux_resume)
-};
-#endif
 
 static const struct of_device_id tegra_dpaux_of_match[] = {
 	{ .compatible = "nvidia,tegra210-dpaux", },
@@ -435,16 +430,13 @@ MODULE_DEVICE_TABLE(of, tegra_dpaux_of_match);
 struct platform_driver tegra_dpaux_driver = {
 	.driver = {
 		.name = "tegra-dpaux",
-#ifdef CONFIG_PM_SLEEP
-		.pm	= &tegra_dpaux_pm_ops,
-#endif
 		.of_match_table = tegra_dpaux_of_match,
 	},
 	.probe = tegra_dpaux_probe,
 	.remove = tegra_dpaux_remove,
 };
 
-struct drm_dp_aux *drm_dp_aux_find_by_of_node(struct device_node *np)
+struct tegra_dpaux *tegra_dpaux_find_by_of_node(struct device_node *np)
 {
 	struct tegra_dpaux *dpaux;
 
@@ -453,7 +445,7 @@ struct drm_dp_aux *drm_dp_aux_find_by_of_node(struct device_node *np)
 	list_for_each_entry(dpaux, &dpaux_list, list)
 		if (np == dpaux->dev->of_node) {
 			mutex_unlock(&dpaux_lock);
-			return &dpaux->aux;
+			return dpaux;
 		}
 
 	mutex_unlock(&dpaux_lock);
@@ -461,9 +453,65 @@ struct drm_dp_aux *drm_dp_aux_find_by_of_node(struct device_node *np)
 	return NULL;
 }
 
-enum drm_connector_status drm_dp_aux_detect(struct drm_dp_aux *aux)
+int tegra_dpaux_attach(struct tegra_dpaux *dpaux, struct tegra_output *output)
 {
-	struct tegra_dpaux *dpaux = to_dpaux(aux);
+	unsigned long timeout;
+	int err;
+
+	output->connector.polled = DRM_CONNECTOR_POLL_HPD;
+	dpaux->output = output;
+
+	err = regulator_enable(dpaux->vdd);
+	if (err < 0)
+		return err;
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		enum drm_connector_status status;
+
+		status = tegra_dpaux_detect(dpaux);
+		if (status == connector_status_connected) {
+			enable_irq(dpaux->irq);
+			return 0;
+		}
+
+		usleep_range(1000, 2000);
+	}
+
+	return -ETIMEDOUT;
+}
+
+int tegra_dpaux_detach(struct tegra_dpaux *dpaux)
+{
+	unsigned long timeout;
+	int err;
+
+	disable_irq(dpaux->irq);
+
+	err = regulator_disable(dpaux->vdd);
+	if (err < 0)
+		return err;
+
+	timeout = jiffies + msecs_to_jiffies(250);
+
+	while (time_before(jiffies, timeout)) {
+		enum drm_connector_status status;
+
+		status = tegra_dpaux_detect(dpaux);
+		if (status == connector_status_disconnected) {
+			dpaux->output = NULL;
+			return 0;
+		}
+
+		usleep_range(1000, 2000);
+	}
+
+	return -ETIMEDOUT;
+}
+
+enum drm_connector_status tegra_dpaux_detect(struct tegra_dpaux *dpaux)
+{
 	u32 value;
 
 	value = tegra_dpaux_readl(dpaux, DPAUX_DP_AUXSTAT);
@@ -474,74 +522,16 @@ enum drm_connector_status drm_dp_aux_detect(struct drm_dp_aux *aux)
 	return connector_status_disconnected;
 }
 
-int drm_dp_aux_attach(struct drm_dp_aux *aux, struct tegra_output *output)
+int tegra_dpaux_enable(struct tegra_dpaux *dpaux)
 {
-	struct tegra_dpaux *dpaux = to_dpaux(aux);
-	int err;
-
-	output->connector.polled = DRM_CONNECTOR_POLL_HPD;
-	dpaux->output = output;
-
-	err = regulator_enable(dpaux->vdd);
-	if (err < 0)
-		return err;
-
-	if (output->panel) {
-		err = wait_for(
-			drm_dp_aux_detect(aux) == connector_status_connected,
-			250);
-		if (err)
-			return -ETIMEDOUT;
-	}
-
-	enable_irq(dpaux->irq);
-
-	return 0;
-}
-
-int drm_dp_aux_detach(struct drm_dp_aux *aux)
-{
-	struct tegra_dpaux *dpaux = to_dpaux(aux);
-	int err;
-
-	disable_irq(dpaux->irq);
-
-	err = regulator_disable(dpaux->vdd);
-	if (err < 0)
-		return err;
-
-	if (dpaux->output->panel) {
-		err = wait_for(
-			drm_dp_aux_detect(aux) == connector_status_disconnected,
-			250);
-		if (err)
-			return -ETIMEDOUT;
-
-		dpaux->output = NULL;
-	}
-
-	return 0;
-}
-
-int drm_dp_aux_enable(struct drm_dp_aux *aux, enum drm_dp_aux_mode mode)
-{
-	struct tegra_dpaux *dpaux = to_dpaux(aux);
 	u32 value;
 
-	if (mode == DRM_DP_AUX_MODE_I2C) {
-		value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_PADCTL);
-		value = DPAUX_HYBRID_PADCTL_I2C_SDA_INPUT_RCV |
-			DPAUX_HYBRID_PADCTL_I2C_SCL_INPUT_RCV |
-			DPAUX_HYBRID_PADCTL_MODE_I2C;
-		tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_PADCTL);
-	} else {
-		value = DPAUX_HYBRID_PADCTL_AUX_CMH(2) |
-			DPAUX_HYBRID_PADCTL_AUX_DRVZ(4) |
-			DPAUX_HYBRID_PADCTL_AUX_DRVI(0x18) |
-			DPAUX_HYBRID_PADCTL_AUX_INPUT_RCV |
-			DPAUX_HYBRID_PADCTL_MODE_AUX;
-		tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_PADCTL);
-	}
+	value = DPAUX_HYBRID_PADCTL_AUX_CMH(2) |
+		DPAUX_HYBRID_PADCTL_AUX_DRVZ(4) |
+		DPAUX_HYBRID_PADCTL_AUX_DRVI(0x18) |
+		DPAUX_HYBRID_PADCTL_AUX_INPUT_RCV |
+		DPAUX_HYBRID_PADCTL_MODE_AUX;
+	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_PADCTL);
 
 	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_SPARE);
 	value &= ~DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
@@ -550,14 +540,82 @@ int drm_dp_aux_enable(struct drm_dp_aux *aux, enum drm_dp_aux_mode mode)
 	return 0;
 }
 
-int drm_dp_aux_disable(struct drm_dp_aux *aux)
+int tegra_dpaux_disable(struct tegra_dpaux *dpaux)
 {
-	struct tegra_dpaux *dpaux = to_dpaux(aux);
 	u32 value;
 
 	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_SPARE);
 	value |= DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
 	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_SPARE);
+
+	return 0;
+}
+
+int tegra_dpaux_prepare(struct tegra_dpaux *dpaux, u8 encoding)
+{
+	int err;
+
+	err = drm_dp_dpcd_writeb(&dpaux->aux, DP_MAIN_LINK_CHANNEL_CODING_SET,
+				 encoding);
+	if (err < 0)
+		return err;
+
+	return 0;
+}
+
+int tegra_dpaux_train(struct tegra_dpaux *dpaux, struct drm_dp_link *link,
+		      u8 pattern)
+{
+	u8 tp = pattern & DP_TRAINING_PATTERN_MASK;
+	u8 status[DP_LINK_STATUS_SIZE], values[4];
+	unsigned int i;
+	int err;
+
+	err = drm_dp_dpcd_writeb(&dpaux->aux, DP_TRAINING_PATTERN_SET, pattern);
+	if (err < 0)
+		return err;
+
+	if (tp == DP_TRAINING_PATTERN_DISABLE)
+		return 0;
+
+	for (i = 0; i < link->num_lanes; i++)
+		values[i] = DP_TRAIN_MAX_PRE_EMPHASIS_REACHED |
+			    DP_TRAIN_PRE_EMPH_LEVEL_0 |
+			    DP_TRAIN_MAX_SWING_REACHED |
+			    DP_TRAIN_VOLTAGE_SWING_LEVEL_0;
+
+	err = drm_dp_dpcd_write(&dpaux->aux, DP_TRAINING_LANE0_SET, values,
+				link->num_lanes);
+	if (err < 0)
+		return err;
+
+	usleep_range(500, 1000);
+
+	err = drm_dp_dpcd_read_link_status(&dpaux->aux, status);
+	if (err < 0)
+		return err;
+
+	switch (tp) {
+	case DP_TRAINING_PATTERN_1:
+		if (!drm_dp_clock_recovery_ok(status, link->num_lanes))
+			return -EAGAIN;
+
+		break;
+
+	case DP_TRAINING_PATTERN_2:
+		if (!drm_dp_channel_eq_ok(status, link->num_lanes))
+			return -EAGAIN;
+
+		break;
+
+	default:
+		dev_err(dpaux->dev, "unsupported training pattern %u\n", tp);
+		return -EINVAL;
+	}
+
+	err = drm_dp_dpcd_writeb(&dpaux->aux, DP_EDP_CONFIGURATION_SET, 0);
+	if (err < 0)
+		return err;
 
 	return 0;
 }

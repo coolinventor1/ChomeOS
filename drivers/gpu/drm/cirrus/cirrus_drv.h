@@ -166,7 +166,6 @@ struct cirrus_device {
 struct cirrus_fbdev {
 	struct drm_fb_helper helper;
 	struct cirrus_framebuffer gfb;
-	struct list_head fbdev_list;
 	void *sysram;
 	int size;
 	int x1, y1, x2, y2; /* dirty rect */
@@ -224,7 +223,8 @@ int cirrus_framebuffer_init(struct drm_device *dev,
 			    const struct drm_mode_fb_cmd2 *mode_cmd,
 			    struct drm_gem_object *obj);
 
-bool cirrus_check_framebuffer(int width, int height, int bpp, int pitch);
+bool cirrus_check_framebuffer(struct cirrus_device *cdev, int width, int height,
+			      int bpp, int pitch);
 
 				/* cirrus_display.c */
 int cirrus_modeset_init(struct cirrus_device *cdev);
@@ -276,15 +276,14 @@ static inline void cirrus_bo_unreserve(struct cirrus_bo *bo)
 int cirrus_bo_push_sysram(struct cirrus_bo *bo);
 int cirrus_bo_pin(struct cirrus_bo *bo, u32 pl_flag, u64 *gpu_addr);
 
-				/* cirrus_prime.c */
 struct sg_table *cirrus_gem_prime_get_sg_table(struct drm_gem_object *obj);
 void *cirrus_gem_prime_vmap(struct drm_gem_object *obj);
 void cirrus_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr);
 int cirrus_gem_prime_pin(struct drm_gem_object *obj);
+
 int cirrus_gem_prime_mmap(struct drm_gem_object *obj,
 			  struct vm_area_struct *vma);
 
 extern int cirrus_bpp;
-
 
 #endif				/* __CIRRUS_DRV_H__ */

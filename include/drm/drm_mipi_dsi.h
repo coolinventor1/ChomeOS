@@ -21,10 +21,6 @@ struct mipi_dsi_device;
 #define MIPI_DSI_MSG_REQ_ACK	BIT(0)
 /* use Low Power Mode to transmit message */
 #define MIPI_DSI_MSG_USE_LPM	BIT(1)
-/* calculate ECC in software */
-#define MIPI_DSI_MSG_SW_ECC	BIT(2)
-/* calculate checksum in software */
-#define MIPI_DSI_MSG_SW_CRC	BIT(3)
 
 /**
  * struct mipi_dsi_msg - read/write DSI buffer
@@ -58,14 +54,12 @@ bool mipi_dsi_packet_format_is_long(u8 type);
  *     Packet Data, and ECC)
  * @payload_length: number of bytes in the payload
  * @payload: a pointer to a buffer containing the payload, if any
- * @checksum: the CRC of the payload (only applies to long packets)
  */
 struct mipi_dsi_packet {
 	size_t size;
 	u8 header[4];
 	size_t payload_length;
 	const u8 *payload;
-	u16 checksum;
 };
 
 int mipi_dsi_create_packet(struct mipi_dsi_packet *packet,
@@ -191,6 +185,31 @@ static inline struct mipi_dsi_device *to_mipi_dsi_device(struct device *dev)
 	return container_of(dev, struct mipi_dsi_device, dev);
 }
 
+/**
+ * mipi_dsi_pixel_format_to_bpp - obtain the number of bits per pixel for any
+ *                                given pixel format defined by the MIPI DSI
+ *                                specification
+ * @fmt: MIPI DSI pixel format
+ *
+ * Returns: The number of bits per pixel of the given pixel format.
+ */
+static inline int mipi_dsi_pixel_format_to_bpp(enum mipi_dsi_pixel_format fmt)
+{
+	switch (fmt) {
+	case MIPI_DSI_FMT_RGB888:
+	case MIPI_DSI_FMT_RGB666:
+		return 24;
+
+	case MIPI_DSI_FMT_RGB666_PACKED:
+		return 18;
+
+	case MIPI_DSI_FMT_RGB565:
+		return 16;
+	}
+
+	return -EINVAL;
+}
+
 struct mipi_dsi_device *
 mipi_dsi_device_register_full(struct mipi_dsi_host *host,
 			      const struct mipi_dsi_device_info *info);
@@ -242,19 +261,9 @@ int mipi_dsi_dcs_set_column_address(struct mipi_dsi_device *dsi, u16 start,
 				    u16 end);
 int mipi_dsi_dcs_set_page_address(struct mipi_dsi_device *dsi, u16 start,
 				  u16 end);
-int mipi_dsi_dcs_set_address_mode(struct mipi_dsi_device *dsi,
-				  bool reverse_page_address,
-				  bool reverse_col_address,
-				  bool reverse_page_col_address,
-				  bool refresh_from_bottom,
-				  bool reverse_rgb,
-				  bool latch_right_to_left,
-				  bool flip_horizontal,
-				  bool flip_vertical);
 int mipi_dsi_dcs_set_tear_off(struct mipi_dsi_device *dsi);
 int mipi_dsi_dcs_set_tear_on(struct mipi_dsi_device *dsi,
 			     enum mipi_dsi_dcs_tear_mode mode);
-int mipi_dsi_dcs_set_tear_scanline(struct mipi_dsi_device *dsi, u16 line);
 int mipi_dsi_dcs_set_pixel_format(struct mipi_dsi_device *dsi, u8 format);
 
 /**

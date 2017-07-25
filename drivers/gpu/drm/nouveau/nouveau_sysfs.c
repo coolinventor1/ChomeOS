@@ -29,7 +29,7 @@
 #include "nouveau_sysfs.h"
 
 MODULE_PARM_DESC(pstate, "enable sysfs pstate file, which will be moved in the future");
-int nouveau_pstate = 1;
+int nouveau_pstate;
 module_param_named(pstate, nouveau_pstate, int, 0400);
 
 static inline struct drm_device *
@@ -47,22 +47,16 @@ drm_device(struct device *d)
 static ssize_t
 nouveau_sysfs_pstate_get(struct device *d, struct device_attribute *a, char *b)
 {
-	struct drm_device *drm_dev = drm_device(d);
-	struct device *dev = drm_dev->dev;
-	struct nouveau_sysfs *sysfs = nouveau_sysfs(drm_dev);
+	struct nouveau_sysfs *sysfs = nouveau_sysfs(drm_device(d));
 	struct nvif_control_pstate_info_v0 info = {};
 	size_t cnt = PAGE_SIZE;
 	char *buf = b;
 	int ret, i;
 
-	ret = pm_runtime_get_sync(dev);
-	if (ret < 0)
-		return ret;
-
 	ret = nvif_mthd(&sysfs->ctrl, NVIF_CONTROL_PSTATE_INFO,
 			&info, sizeof(info));
 	if (ret)
-		goto out;
+		return ret;
 
 	for (i = 0; i < info.count + 1; i++) {
 		const s32 state = i < info.count ? i :
@@ -75,7 +69,7 @@ nouveau_sysfs_pstate_get(struct device *d, struct device_attribute *a, char *b)
 		ret = nvif_mthd(&sysfs->ctrl, NVIF_CONTROL_PSTATE_ATTR,
 				&attr, sizeof(attr));
 		if (ret)
-			goto out;
+			return ret;
 
 		if (i < info.count)
 			snappendf(buf, cnt, "%02x:", attr.state);
@@ -91,7 +85,7 @@ nouveau_sysfs_pstate_get(struct device *d, struct device_attribute *a, char *b)
 					NVIF_CONTROL_PSTATE_ATTR,
 					&attr, sizeof(attr));
 			if (ret)
-				goto out;
+				return ret;
 
 			snappendf(buf, cnt, " %s %d", attr.name, attr.min);
 			if (attr.min != attr.max)
@@ -100,48 +94,32 @@ nouveau_sysfs_pstate_get(struct device *d, struct device_attribute *a, char *b)
 		} while (attr.index);
 
 		if (state >= 0) {
-			if (info.ustate.ac.min == state)
-				snappendf(buf, cnt, " a");
-			if (info.ustate.ac.max == state)
-				snappendf(buf, cnt, " A");
-			if (info.ustate.dc.min == state)
-				snappendf(buf, cnt, " d");
-			if (info.ustate.dc.max == state)
-				snappendf(buf, cnt, " D");
+			if (info.ustate_ac == state)
+				snappendf(buf, cnt, " AC");
+			if (info.ustate_dc == state)
+				snappendf(buf, cnt, " DC");
 			if (info.pstate == state)
 				snappendf(buf, cnt, " *");
 		} else {
-			if (info.ustate.ac.min < -1)
-				snappendf(buf, cnt, " a");
-			if (info.ustate.ac.max < -1)
-				snappendf(buf, cnt, " A");
-			if (info.ustate.dc.min < -1)
-				snappendf(buf, cnt, " d");
-			if (info.ustate.dc.max < -1)
-				snappendf(buf, cnt, " D");
+			if (info.ustate_ac < -1)
+				snappendf(buf, cnt, " AC");
+			if (info.ustate_dc < -1)
+				snappendf(buf, cnt, " DC");
 		}
 
 		snappendf(buf, cnt, "\n");
 	}
 
-	ret = strlen(b);
-
-out:
-	pm_runtime_mark_last_busy(dev);
-	pm_runtime_put_autosuspend(dev);
-
-	return ret;
+	return strlen(b);
 }
 
 static ssize_t
 nouveau_sysfs_pstate_set(struct device *d, struct device_attribute *a,
 			 const char *buf, size_t count)
 {
-	struct drm_device *drm_dev = drm_device(d);
-	struct device *dev = drm_dev->dev;
-	struct nouveau_sysfs *sysfs = nouveau_sysfs(drm_dev);
+	struct nouveau_sysfs *sysfs = nouveau_sysfs(drm_device(d));
 	struct nvif_control_pstate_user_v0 args = { .pwrsrc = -EINVAL };
-	long ret;
+	long value, ret;
 	char *tmp;
 
 	if ((tmp = strchr(buf, '\n')))
@@ -156,57 +134,24 @@ nouveau_sysfs_pstate_set(struct device *d, struct device_attribute *a,
 		buf += 3;
 	}
 
-	if (!strcasecmp(buf, "none")) {
-		args.ustate.min = NVIF_CONTROL_PSTATE_USER_V0_STATE_UNKNOWN;
-		args.ustate.max = NVIF_CONTROL_PSTATE_USER_V0_STATE_UNKNOWN;
-	} else
-	if (!strcasecmp(buf, "auto")) {
-		args.ustate.min = NVIF_CONTROL_PSTATE_USER_V0_STATE_PERFMON;
-		args.ustate.max = NVIF_CONTROL_PSTATE_USER_V0_STATE_PERFMON;
-	} else {
-		if ((tmp = strchr(buf, ','))) {
-			long min, max;
-			ret = kstrtol(&tmp[1], 16, &max);
-			if (ret)
-				return ret;
-
-			*tmp = '\0';
-			ret = kstrtol(buf, 16, &min);
-			if (ret)
-				return ret;
-
-			if (min > max)
-				return -EINVAL;
-
-			args.ustate.min = min;
-			args.ustate.max = max;
-		} else {
-			long value;
-			ret = kstrtol(buf, 16, &value);
-			if (ret)
-				return ret;
-			args.ustate.min = args.ustate.max = value;
-		}
+	if (!strcasecmp(buf, "none"))
+		args.ustate = NVIF_CONTROL_PSTATE_USER_V0_STATE_UNKNOWN;
+	else
+	if (!strcasecmp(buf, "auto"))
+		args.ustate = NVIF_CONTROL_PSTATE_USER_V0_STATE_PERFMON;
+	else {
+		ret = kstrtol(buf, 16, &value);
+		if (ret)
+			return ret;
+		args.ustate = value;
 	}
-
-	/* make sure the Nouveau is not runtime suspended */
-	ret = pm_runtime_get_sync(dev);
-	if (ret < 0)
-		return ret;
-
 
 	ret = nvif_mthd(&sysfs->ctrl, NVIF_CONTROL_PSTATE_USER,
 			&args, sizeof(args));
 	if (ret < 0)
-		goto out;
+		return ret;
 
-	ret = count;
-
-out:
-	pm_runtime_mark_last_busy(dev);
-	pm_runtime_put_autosuspend(dev);
-
-	return ret;
+	return count;
 }
 
 static DEVICE_ATTR(pstate, S_IRUGO | S_IWUSR,
@@ -220,7 +165,7 @@ nouveau_sysfs_fini(struct drm_device *dev)
 	struct nvif_device *device = &drm->device;
 
 	if (sysfs && sysfs->ctrl.priv) {
-		device_remove_file(nv_device_base(nvxx_device(device)), &dev_attr_pstate);
+		device_remove_file(nvxx_device(device)->dev, &dev_attr_pstate);
 		nvif_object_fini(&sysfs->ctrl);
 	}
 
@@ -243,11 +188,10 @@ nouveau_sysfs_init(struct drm_device *dev)
 	if (!sysfs)
 		return -ENOMEM;
 
-	ret = nvif_object_init(nvif_object(device), NULL, NVDRM_CONTROL,
-			       NVIF_IOCTL_NEW_V0_CONTROL, NULL, 0,
-			      &sysfs->ctrl);
+	ret = nvif_object_init(&device->object, 0, NVIF_IOCTL_NEW_V0_CONTROL,
+			       NULL, 0, &sysfs->ctrl);
 	if (ret == 0)
-		device_create_file(nv_device_base(nvxx_device(device)), &dev_attr_pstate);
+		device_create_file(nvxx_device(device)->dev, &dev_attr_pstate);
 
 	return 0;
 }

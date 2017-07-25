@@ -30,12 +30,12 @@
  * software renderer and the X server for efficient buffer sharing.
  */
 
-#include "drmP.h"
 #include <linux/module.h>
 #include <linux/ramfs.h>
 #include <linux/shmem_fs.h>
 #include <linux/dma-buf.h>
 #include "vgem_drv.h"
+#include "../drm_crtc_internal.h"
 
 #define DRIVER_NAME	"vgem"
 #define DRIVER_DESC	"Virtual GEM provider"
@@ -45,7 +45,7 @@
 
 void vgem_gem_put_pages(struct drm_vgem_gem_object *obj)
 {
-	drm_gem_put_pages(&obj->base, obj->pages, true, true);
+	drm_gem_put_pages(&obj->base, obj->pages, false, false);
 	obj->pages = NULL;
 }
 
@@ -72,17 +72,17 @@ static void vgem_gem_free_object(struct drm_gem_object *obj)
 
 int vgem_gem_get_pages(struct drm_vgem_gem_object *obj)
 {
-	int ret = 0;
+	struct page **pages;
 
 	if (obj->pages || obj->base.import_attach)
 		return 0;
 
-	obj->pages = drm_gem_get_pages(&obj->base);
-	if (IS_ERR(obj->pages)) {
-		ret = PTR_ERR(obj->pages);
-		obj->pages = NULL;
-		return ret;
+	pages = drm_gem_get_pages(&obj->base);
+	if (IS_ERR(pages)) {
+		return PTR_ERR(pages);
 	}
+
+	obj->pages = pages;
 
 	return 0;
 }
@@ -124,11 +124,39 @@ static int vgem_gem_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 	}
 }
 
-static struct vm_operations_struct vgem_gem_vm_ops = {
+static const struct vm_operations_struct vgem_gem_vm_ops = {
 	.fault = vgem_gem_fault,
 	.open = drm_gem_vm_open,
 	.close = drm_gem_vm_close,
 };
+
+static int vgem_open(struct drm_device *dev, struct drm_file *file)
+{
+	struct vgem_file *vfile;
+	int ret;
+
+	vfile = kzalloc(sizeof(*vfile), GFP_KERNEL);
+	if (!vfile)
+		return -ENOMEM;
+
+	file->driver_priv = vfile;
+
+	ret = vgem_fence_open(vfile);
+	if (ret) {
+		kfree(vfile);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void vgem_preclose(struct drm_device *dev, struct drm_file *file)
+{
+	struct vgem_file *vfile = file->driver_priv;
+
+	vgem_fence_close(vfile);
+	kfree(vfile);
+}
 
 /* ioctls */
 
@@ -204,7 +232,7 @@ int vgem_gem_dumb_map(struct drm_file *file, struct drm_device *dev,
 	int ret = 0;
 	struct drm_gem_object *obj;
 
-	obj = drm_gem_object_lookup(dev, file, handle);
+	obj = drm_gem_object_lookup(file, handle);
 	if (!obj)
 		return -ENOENT;
 
@@ -229,45 +257,43 @@ int vgem_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 	struct drm_file *priv = filp->private_data;
 	struct drm_device *dev = priv->minor->dev;
 	struct drm_vma_offset_node *node;
-	struct drm_gem_object *obj;
-	struct drm_vgem_gem_object *vgem_obj;
+	struct drm_gem_object *obj = NULL;
 	int ret = 0;
 
-	mutex_lock(&dev->struct_mutex);
+	drm_vma_offset_lock_lookup(dev->vma_offset_manager);
 
-	node = drm_vma_offset_exact_lookup(dev->vma_offset_manager,
-					   vma->vm_pgoff,
-					   vma_pages(vma));
-	if (!node) {
-		ret = -EINVAL;
-		goto out_unlock;
-	} else if (!drm_vma_node_is_allowed(node, filp)) {
-		ret = -EACCES;
-		goto out_unlock;
+	node = drm_vma_offset_exact_lookup_locked(dev->vma_offset_manager,
+						  vma->vm_pgoff,
+						  vma_pages(vma));
+	if (likely(node)) {
+		obj = container_of(node, struct drm_gem_object, vma_node);
+		if (!kref_get_unless_zero(&obj->refcount))
+			obj = NULL;
 	}
+	drm_vma_offset_unlock_lookup(dev->vma_offset_manager);
 
-	obj = container_of(node, struct drm_gem_object, vma_node);
+	if (!obj)
+		return -EINVAL;
 
-	vgem_obj = to_vgem_bo(obj);
+	if (!drm_vma_node_is_allowed(node, filp)) {
+		ret = -EACCES;
+		goto unref;
+	}
 
 	if (obj->import_attach) {
 		ret = dma_buf_mmap(obj->import_attach->dmabuf, vma, 0);
-		goto out_unlock;
+		goto unref;
 	}
 
 	ret = drm_gem_mmap_obj(obj, obj->size, vma);
 	if (ret < 0)
-		goto out_unlock;
+		goto unref;
 
 	vma->vm_flags |= VM_MIXEDMAP;
 	vma->vm_flags &= ~VM_PFNMAP;
 
-	mutex_unlock(&dev->struct_mutex);
-	return ret;
-
-out_unlock:
-	mutex_unlock(&dev->struct_mutex);
-
+unref:
+	drm_gem_object_unreference_unlocked(obj);
 	return ret;
 }
 
@@ -275,6 +301,8 @@ out_unlock:
 static struct drm_ioctl_desc vgem_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(VGEM_MODE_MAP_DUMB, drm_mode_mmap_dumb_ioctl,
 			  DRM_CONTROL_ALLOW|DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(VGEM_FENCE_ATTACH, vgem_fence_attach_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(VGEM_FENCE_SIGNAL, vgem_fence_signal_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
 };
 
 static const struct file_operations vgem_driver_fops = {
@@ -293,9 +321,12 @@ static const struct file_operations vgem_driver_fops = {
 static struct drm_driver vgem_driver = {
 	.driver_features		=
 		DRIVER_GEM | DRIVER_PRIME | DRIVER_RENDER,
-	.gem_free_object		= vgem_gem_free_object,
+	.open				= vgem_open,
+	.preclose			= vgem_preclose,
+	.gem_free_object_unlocked	= vgem_gem_free_object,
 	.gem_vm_ops			= &vgem_gem_vm_ops,
 	.ioctls				= vgem_ioctls,
+	.num_ioctls			= ARRAY_SIZE(vgem_ioctls),
 	.fops				= &vgem_driver_fops,
 	.dumb_create			= vgem_gem_dumb_create,
 	.dumb_map_offset		= vgem_gem_dumb_map,
@@ -304,6 +335,7 @@ static struct drm_driver vgem_driver = {
 	.gem_prime_export		= drm_gem_prime_export,
 	.gem_prime_import		= drm_gem_prime_import,
 	.gem_prime_pin			= vgem_gem_prime_pin,
+	.gem_prime_unpin		= vgem_gem_prime_unpin,
 	.gem_prime_get_sg_table		= vgem_gem_prime_get_sg_table,
 	.gem_prime_import_sg_table	= vgem_gem_prime_import_sg_table,
 	.gem_prime_vmap			= vgem_gem_prime_vmap,
@@ -381,5 +413,6 @@ module_init(vgem_init);
 module_exit(vgem_exit);
 
 MODULE_AUTHOR("Red Hat, Inc.");
+MODULE_AUTHOR("Intel Corporation");
 MODULE_DESCRIPTION(DRIVER_DESC);
 MODULE_LICENSE("GPL and additional rights");

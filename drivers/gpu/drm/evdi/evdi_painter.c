@@ -213,8 +213,6 @@ static void evdi_painter_send_update_ready(struct evdi_painter *painter)
 		event->update_ready.base.length = sizeof(event->update_ready);
 		event->base.event = &event->update_ready.base;
 		event->base.file_priv = painter->drm_filp;
-		event->base.destroy =
-		    (void (*)(struct drm_pending_event *))kfree;
 		evdi_painter_send_event(painter->drm_filp, &event->base.link);
 	} else {
 		EVDI_WARN("Painter is not connected!");
@@ -232,8 +230,6 @@ static void evdi_painter_send_dpms(struct evdi_painter *painter, int mode)
 		event->dpms.mode = mode;
 		event->base.event = &event->dpms.base;
 		event->base.file_priv = painter->drm_filp;
-		event->base.destroy =
-		    (void (*)(struct drm_pending_event *))kfree;
 		evdi_painter_send_event(painter->drm_filp, &event->base.link);
 	} else {
 		EVDI_WARN("Painter is not connected!");
@@ -252,8 +248,6 @@ static void evdi_painter_send_crtc_state(struct evdi_painter *painter,
 		event->crtc_state.state = state;
 		event->base.event = &event->crtc_state.base;
 		event->base.file_priv = painter->drm_filp;
-		event->base.destroy =
-		    (void (*)(struct drm_pending_event *))kfree;
 		evdi_painter_send_event(painter->drm_filp, &event->base.link);
 	} else {
 		 EVDI_WARN("Painter is not connected!");
@@ -282,8 +276,6 @@ static void evdi_painter_send_mode_changed(
 
 		event->base.event = &event->mode_changed.base;
 		event->base.file_priv = painter->drm_filp;
-		event->base.destroy =
-		    (void (*)(struct drm_pending_event *))kfree;
 		evdi_painter_send_event(painter->drm_filp, &event->base.link);
 	} else {
 		 EVDI_WARN("Painter is not connected!");
@@ -361,8 +353,8 @@ void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
 {
 	struct evdi_painter *painter = evdi->painter;
 
-	int bits_per_pixel = fb->bits_per_pixel;
-	uint32_t pixel_format = fb->pixel_format;
+	int bits_per_pixel = fb->format->cpp[0];
+	uint32_t pixel_format = fb->format->format;
 
 	EVDI_DEBUG(
 		"(dev=%d) Notifying mode changed: %dx%d@%d; bpp %d; ",

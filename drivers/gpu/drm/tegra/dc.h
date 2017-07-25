@@ -27,8 +27,6 @@
 #define DC_CMD_CONT_SYNCPT_VSYNC		0x028
 #define  SYNCPT_VSYNC_ENABLE (1 << 8)
 #define DC_CMD_DISPLAY_COMMAND_OPTION0		0x031
-#define MSF_ENABLE                             (1 << 1)
-#define MSF_POLARITY_LOW                       (1 << 0)
 #define DC_CMD_DISPLAY_COMMAND			0x032
 #define DISP_CTRL_MODE_STOP (0 << 5)
 #define DISP_CTRL_MODE_C_DISPLAY (1 << 5)
@@ -55,7 +53,6 @@
 #define WIN_A_UF_INT  (1 << 8)
 #define WIN_B_UF_INT  (1 << 9)
 #define WIN_C_UF_INT  (1 << 10)
-#define MSF_INT       (1 << 12)
 #define WIN_A_OF_INT  (1 << 14)
 #define WIN_B_OF_INT  (1 << 15)
 #define WIN_C_OF_INT  (1 << 16)
@@ -89,6 +86,11 @@
 #define DC_CMD_REG_ACT_CONTROL			0x043
 
 #define DC_COM_CRC_CONTROL			0x300
+#define  DC_COM_CRC_CONTROL_ALWAYS (1 << 3)
+#define  DC_COM_CRC_CONTROL_FULL_FRAME  (0 << 2)
+#define  DC_COM_CRC_CONTROL_ACTIVE_DATA (1 << 2)
+#define  DC_COM_CRC_CONTROL_WAIT (1 << 1)
+#define  DC_COM_CRC_CONTROL_ENABLE (1 << 0)
 #define DC_COM_CRC_CHECKSUM			0x301
 #define DC_COM_PIN_OUTPUT_ENABLE(x) (0x302 + (x))
 #define DC_COM_PIN_OUTPUT_POLARITY(x) (0x306 + (x))
@@ -115,9 +117,6 @@
 #define DC_COM_GPIO_CTRL			0x327
 #define DC_COM_GPIO_DEBOUNCE_COUNTER		0x328
 #define DC_COM_CRC_CHECKSUM_LATCHED		0x329
-
-#define DC_COM_DSC_TOP_CTL			0x33e
-#define DSC_SLCG_OVERRIDE (1 << 2)
 
 #define DC_DISP_DISP_SIGNAL_OPTIONS0		0x400
 #define H_PULSE0_ENABLE (1 <<  8)
@@ -348,7 +347,6 @@
 #define CURSOR_SRC_BLEND_MASK			(3 << 8)
 #define CURSOR_ALPHA				0xff
 
-#define DC_WIN_H_FILTER_P(x)		(0x601 + (x))
 #define DC_WIN_CSC_YOF				0x611
 #define DC_WIN_CSC_KYRGB			0x612
 #define DC_WIN_CSC_KUR				0x613
@@ -357,17 +355,13 @@
 #define DC_WIN_CSC_KVG				0x616
 #define DC_WIN_CSC_KUB				0x617
 #define DC_WIN_CSC_KVB				0x618
-#define DC_WIN_V_FILTER_P(x)		(0x619 + (x))
 
 #define DC_WIN_WIN_OPTIONS			0x700
-#define H_DIRECTION     (1 <<  0)
-#define V_DIRECTION     (1 <<  2)
-#define WIN_SCAN_COLUMN (1 <<  4)
-#define COLOR_EXPAND    (1 <<  6)
-#define H_FILTER_ENABLE (1 <<  8)
-#define V_FILTER_ENABLE (1 << 10)
-#define CSC_ENABLE      (1 << 18)
-#define WIN_ENABLE      (1 << 30)
+#define H_DIRECTION  (1 <<  0)
+#define V_DIRECTION  (1 <<  2)
+#define COLOR_EXPAND (1 <<  6)
+#define CSC_ENABLE   (1 << 18)
+#define WIN_ENABLE   (1 << 30)
 
 #define DC_WIN_BYTE_SWAP			0x701
 #define BYTE_SWAP_NOSWAP  (0 << 0)
@@ -405,9 +399,6 @@
 #define WIN_COLOR_DEPTH_YUV422R        23
 #define WIN_COLOR_DEPTH_YCbCr422RA     24
 #define WIN_COLOR_DEPTH_YUV422RA       25
-#define WIN_COLOR_DEPTH_R5G6B5         34
-#define WIN_COLOR_DEPTH_YCrCb420SP     42
-#define WIN_COLOR_DEPTH_YCbCr420SP     43
 
 #define DC_WIN_POSITION				0x704
 #define H_POSITION(x) (((x) & 0x1fff) <<  0)
@@ -437,19 +428,11 @@
 #define DC_WIN_BUFFER_ADDR_MODE_TILE_UV		(1 << 16)
 #define DC_WIN_DV_CONTROL			0x70e
 
-/* V1 Blending registers */
 #define DC_WIN_BLEND_NOKEY			0x70f
 #define DC_WIN_BLEND_1WIN			0x710
 #define DC_WIN_BLEND_2WIN_X			0x711
 #define DC_WIN_BLEND_2WIN_Y			0x712
 #define DC_WIN_BLEND_3WIN_XY			0x713
-
-/* V2 Blending registers */
-#define DC_WIN_BLEND_LAYER_CONTROL		0x716
-#define K1_VALUE(x)	(((x) & 0xff) << 8)
-#define DC_WIN_BLEND_MATCH_SELECT		0x717
-#define DC_WIN_BLEND_NOMATCH_SELECT		0x718
-#define DC_WIN_BLEND_ALPHA_1BIT			0x719
 
 #define DC_WIN_HP_FETCH_CONTROL			0x714
 
@@ -471,5 +454,9 @@
 #define DC_WINBUF_SURFACE_KIND_TILED	(1 << 0)
 #define DC_WINBUF_SURFACE_KIND_BLOCK	(2 << 0)
 #define DC_WINBUF_SURFACE_KIND_BLOCK_HEIGHT(x) (((x) & 0x7) << 4)
+
+#define DC_WINBUF_AD_UFLOW_STATUS		0xbca
+#define DC_WINBUF_BD_UFLOW_STATUS		0xdca
+#define DC_WINBUF_CD_UFLOW_STATUS		0xfca
 
 #endif /* TEGRA_DC_H */

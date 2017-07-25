@@ -26,6 +26,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_crtc.h"
 
 static phys_addr_t addr_va2pa(void __iomem *va)
 {
@@ -43,18 +44,52 @@ static phys_addr_t addr_va2pa(void __iomem *va)
 #define DISP_OD_INTEN				0x0008
 #define DISP_OD_INTSTA				0x000c
 #define DISP_OD_CFG				0x0020
-#define OD_RELAYMODE				BIT(0)
-#define OD_DITHERING				BIT(2)
 #define DISP_OD_SIZE				0x0030
-#define DISP_OD_DITHER_5			0x0114
-#define DISP_OD_DITHER_7			0x011c
-#define DISP_OD_DITHER_15			0x013c
+#define DISP_DITHER_5				0x0114
+#define DISP_DITHER_7				0x011c
+#define DISP_DITHER_15				0x013c
+#define DISP_DITHER_16				0x0140
+
+#define DISP_REG_SPLIT_START			0x0000
+
+#define DISP_REG_UFO_START			0x0000
+#define DISP_REG_UFO_WIDTH			0x0050
+#define DISP_REG_UFO_HEIGHT			0x0054
+
+#define DISP_COLOR_CFG_MAIN			0x0400
+#define DISP_COLOR_START			0x0c00
+#define DISP_COLOR_WIDTH			0x0c50
+#define DISP_COLOR_HEIGHT			0x0c54
+
+#define DISP_AAL_EN				0x0000
+#define DISP_AAL_SIZE				0x0030
+
+#define DISP_GAMMA_EN				0x0000
+#define DISP_GAMMA_CFG				0x0020
+#define DISP_GAMMA_SIZE				0x0030
+#define DISP_GAMMA_LUT				0x0700
+
+#define LUT_10BIT_MASK				0x03ff
+
+#define COLOR_BYPASS_ALL			BIT(7)
+#define COLOR_SEQ_SEL				BIT(13)
+
+#define OD_RELAYMODE				BIT(0)
+
+#define UFO_BYPASS				BIT(2)
+#define UFO_LR					BIT(3) | BIT(0)
+
+#define AAL_EN					BIT(0)
+
+#define GAMMA_EN				BIT(0)
+#define GAMMA_LUT_EN				BIT(1)
+
+#define DISP_DITHERING				BIT(2)
 #define DITHER_LSB_ERR_SHIFT_R(x)		(((x) & 0x7) << 28)
 #define DITHER_OVFLW_BIT_R(x)			(((x) & 0x7) << 24)
 #define DITHER_ADD_LSHIFT_R(x)			(((x) & 0x7) << 20)
 #define DITHER_ADD_RSHIFT_R(x)			(((x) & 0x7) << 16)
 #define DITHER_NEW_BIT_MODE			BIT(0)
-#define DISP_OD_DITHER_16			0x140
 #define DITHER_LSB_ERR_SHIFT_B(x)		(((x) & 0x7) << 28)
 #define DITHER_OVFLW_BIT_B(x)			(((x) & 0x7) << 24)
 #define DITHER_ADD_LSHIFT_B(x)			(((x) & 0x7) << 20)
@@ -64,17 +99,28 @@ static phys_addr_t addr_va2pa(void __iomem *va)
 #define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
-#define DISP_REG_UFO_START			0x0000
+void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
+		    unsigned int CFG, struct cmdq_rec *handle)
+{
+	/* If bpc equal to 0, the dithering function didn't be enabled */
+	if (bpc == 0)
+		return;
 
-#define DISP_COLOR_CFG_MAIN			0x0400
-#define DISP_COLOR_START			0x0c00
-#define DISP_COLOR_WIDTH			0x0c50
-#define DISP_COLOR_HEIGHT			0x0c54
-
-#define	UFO_BYPASS		BIT(2)
-
-#define	COLOR_BYPASS_ALL	BIT(7)
-#define	COLOR_SEQ_SEL		BIT(13)
+	if (bpc >= MTK_MIN_BPC) {
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_5);
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_7);
+		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_R(MTK_MAX_BPC - bpc) |
+		       DITHER_ADD_LSHIFT_R(MTK_MAX_BPC - bpc) |
+		       DITHER_NEW_BIT_MODE,
+		       comp->regs + DISP_DITHER_15);
+		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_B(MTK_MAX_BPC - bpc) |
+		       DITHER_ADD_LSHIFT_B(MTK_MAX_BPC - bpc) |
+		       DITHER_LSB_ERR_SHIFT_G(MTK_MAX_BPC - bpc) |
+		       DITHER_ADD_LSHIFT_G(MTK_MAX_BPC - bpc),
+		       comp->regs + DISP_DITHER_16);
+		cmdq_write(handle, DISP_DITHERING, comp->regs + CFG);
+	}
+}
 
 static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
@@ -96,24 +142,8 @@ static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int bpc, struct cmdq_rec *handle)
 {
 	cmdq_write(handle, w << 16 | h, comp->regs + DISP_OD_SIZE);
-	if (bpc >= 3 && bpc < 10) {
-		cmdq_write(handle, 0, comp->regs + DISP_OD_DITHER_5);
-		cmdq_write(handle, 0, comp->regs + DISP_OD_DITHER_7);
-		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_R(10 - bpc) |
-			   DITHER_ADD_LSHIFT_R(10 - bpc) |
-			   DITHER_NEW_BIT_MODE,
-			   comp->regs + DISP_OD_DITHER_15);
-		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_B(10 - bpc) |
-			   DITHER_ADD_LSHIFT_B(10 - bpc) |
-			   DITHER_LSB_ERR_SHIFT_G(10 - bpc) |
-			   DITHER_ADD_LSHIFT_G(10 - bpc),
-			   comp->regs + DISP_OD_DITHER_16);
-		cmdq_write(handle, OD_DITHERING,
-			   comp->regs + DISP_OD_CFG);
-	} else {
-		cmdq_write(handle, OD_RELAYMODE,
-			   comp->regs + DISP_OD_CFG);
-	}
+	cmdq_write(handle, OD_RELAYMODE, comp->regs + DISP_OD_CFG);
+	mtk_dither_set(comp, bpc, DISP_OD_CFG, handle);
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
@@ -121,10 +151,98 @@ static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 	cmdq_write(handle, 1, comp->regs + DISP_OD_EN);
 }
 
+static void mtk_ufoe_config(struct mtk_ddp_comp *comp, unsigned int w,
+			    unsigned int h, unsigned int vrefresh,
+			    unsigned int bpc, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, w, comp->regs + DISP_REG_UFO_WIDTH);
+	cmdq_write(handle, h, comp->regs + DISP_REG_UFO_HEIGHT);
+}
+
 static void mtk_ufoe_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	cmdq_write(handle, UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
+	if (comp->dual_dsi_mode)
+		cmdq_write(handle, UFO_LR, comp->regs + DISP_REG_UFO_START);
+	else
+		cmdq_write(handle, UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
 }
+
+static void mtk_split_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, 1, comp->regs + DISP_REG_SPLIT_START);
+}
+
+static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
+			   unsigned int h, unsigned int vrefresh,
+			   unsigned int bpc, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, h << 16 | w, comp->regs + DISP_AAL_SIZE);
+}
+
+static void mtk_aal_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, AAL_EN, comp->regs + DISP_AAL_EN);
+}
+
+static void mtk_aal_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, 0x0, comp->regs + DISP_AAL_EN);
+}
+
+static void mtk_gamma_config(struct mtk_ddp_comp *comp, unsigned int w,
+			     unsigned int h, unsigned int vrefresh,
+			     unsigned int bpc, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, h << 16 | w, comp->regs + DISP_GAMMA_SIZE);
+	mtk_dither_set(comp, bpc, DISP_GAMMA_CFG, handle);
+}
+
+static void mtk_gamma_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, GAMMA_EN, comp->regs  + DISP_GAMMA_EN);
+}
+
+static void mtk_gamma_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+{
+	cmdq_write(handle, 0x0, comp->regs  + DISP_GAMMA_EN);
+}
+
+static void mtk_gamma_set(struct mtk_ddp_comp *comp,
+			  struct drm_crtc_state *state,
+			  struct cmdq_rec *handle)
+{
+	unsigned int i;
+	struct drm_color_lut *lut;
+	void __iomem *lut_base;
+	u32 word;
+
+	if (state->gamma_lut) {
+		cmdq_write_mask(handle, GAMMA_LUT_EN,
+				comp->regs + DISP_GAMMA_CFG, GAMMA_LUT_EN);
+		lut_base = comp->regs + DISP_GAMMA_LUT;
+		lut = (struct drm_color_lut *)state->gamma_lut->data;
+		for (i = 0; i < MTK_LUT_SIZE; i++) {
+			word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
+				(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
+				((lut[i].blue >> 6) & LUT_10BIT_MASK);
+			cmdq_write(handle, word, (lut_base + i * 4));
+		}
+	}
+}
+
+static const struct mtk_ddp_comp_funcs ddp_aal = {
+	.gamma_set = mtk_gamma_set,
+	.config = mtk_aal_config,
+	.start = mtk_aal_start,
+	.stop = mtk_aal_stop,
+};
+
+static const struct mtk_ddp_comp_funcs ddp_gamma = {
+	.gamma_set = mtk_gamma_set,
+	.config = mtk_gamma_config,
+	.start = mtk_gamma_start,
+	.stop = mtk_gamma_stop,
+};
 
 static const struct mtk_ddp_comp_funcs ddp_color = {
 	.config = mtk_color_config,
@@ -138,6 +256,11 @@ static const struct mtk_ddp_comp_funcs ddp_od = {
 
 static const struct mtk_ddp_comp_funcs ddp_ufoe = {
 	.start = mtk_ufoe_start,
+	.config = mtk_ufoe_config,
+};
+
+static const struct mtk_ddp_comp_funcs ddp_split = {
+	.start = mtk_split_start,
 };
 
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
@@ -153,6 +276,7 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_PWM] = "pwm",
 	[MTK_DISP_MUTEX] = "mutex",
 	[MTK_DISP_OD] = "od",
+	[MTK_DISP_SPLIT] = "split",
 };
 
 struct mtk_ddp_comp_match {
@@ -162,13 +286,13 @@ struct mtk_ddp_comp_match {
 };
 
 static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
-	[DDP_COMPONENT_AAL]	= { MTK_DISP_AAL,	0, NULL },
+	[DDP_COMPONENT_AAL]	= { MTK_DISP_AAL,	0, &ddp_aal },
 	[DDP_COMPONENT_COLOR0]	= { MTK_DISP_COLOR,	0, &ddp_color },
 	[DDP_COMPONENT_COLOR1]	= { MTK_DISP_COLOR,	1, &ddp_color },
 	[DDP_COMPONENT_DPI0]	= { MTK_DPI,		0, NULL },
 	[DDP_COMPONENT_DSI0]	= { MTK_DSI,		0, NULL },
 	[DDP_COMPONENT_DSI1]	= { MTK_DSI,		1, NULL },
-	[DDP_COMPONENT_GAMMA]	= { MTK_DISP_GAMMA,	0, NULL },
+	[DDP_COMPONENT_GAMMA]	= { MTK_DISP_GAMMA,	0, &ddp_gamma },
 	[DDP_COMPONENT_OD]	= { MTK_DISP_OD,	0, &ddp_od },
 	[DDP_COMPONENT_OVL0]	= { MTK_DISP_OVL,	0, NULL },
 	[DDP_COMPONENT_OVL1]	= { MTK_DISP_OVL,	1, NULL },
@@ -179,6 +303,8 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_UFOE]	= { MTK_DISP_UFOE,	0, &ddp_ufoe },
 	[DDP_COMPONENT_WDMA0]	= { MTK_DISP_WDMA,	0, NULL },
 	[DDP_COMPONENT_WDMA1]	= { MTK_DISP_WDMA,	1, NULL },
+	[DDP_COMPONENT_SPLIT0]	= { MTK_DISP_SPLIT,	0, &ddp_split },
+	[DDP_COMPONENT_SPLIT1]	= { MTK_DISP_SPLIT,	1, &ddp_split },
 };
 
 int mtk_ddp_comp_get_id(struct device_node *node,
@@ -273,4 +399,10 @@ void mtk_ddp_comp_unregister(struct drm_device *drm, struct mtk_ddp_comp *comp)
 	struct mtk_drm_private *private = drm->dev_private;
 
 	private->ddp_comp[comp->id] = NULL;
+}
+
+void mtk_ddp_comp_set_dual_dsi_mode(struct mtk_ddp_comp *comp,
+		bool dual_dsi_mode)
+{
+	comp->dual_dsi_mode = dual_dsi_mode;
 }

@@ -2,7 +2,7 @@
  * NVIDIA Tegra DRM GEM helper functions
  *
  * Copyright (C) 2012 Sascha Hauer, Pengutronix
- * Copyright (C) 2013-2015 NVIDIA CORPORATION, All rights reserved.
+ * Copyright (C) 2013 NVIDIA CORPORATION, All rights reserved.
  *
  * Based on the GEM/CMA helpers
  *
@@ -35,14 +35,11 @@ static void tegra_bo_put(struct host1x_bo *bo)
 	mutex_unlock(&drm->struct_mutex);
 }
 
-static int tegra_bo_pin(struct host1x_bo *bo, struct sg_table **sgt,
-			    dma_addr_t *addr)
+static dma_addr_t tegra_bo_pin(struct host1x_bo *bo, struct sg_table **sgt)
 {
 	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
 
-	*addr = obj->paddr;
-
-	return 0;
+	return obj->paddr;
 }
 
 static void tegra_bo_unpin(struct host1x_bo *bo, struct sg_table *sgt)
@@ -53,25 +50,11 @@ static void *tegra_bo_mmap(struct host1x_bo *bo)
 {
 	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
 
-	if (obj->vaddr)
-		return obj->vaddr;
-	else if (obj->gem.import_attach)
-		return dma_buf_vmap(obj->gem.import_attach->dmabuf);
-	else
-		return vmap(obj->pages, obj->num_pages, VM_MAP,
-			    pgprot_writecombine(PAGE_KERNEL));
+	return obj->vaddr;
 }
 
 static void tegra_bo_munmap(struct host1x_bo *bo, void *addr)
 {
-	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
-
-	if (obj->vaddr)
-		return;
-	else if (obj->gem.import_attach)
-		dma_buf_vunmap(obj->gem.import_attach->dmabuf, addr);
-	else
-		vunmap(addr);
 }
 
 static void *tegra_bo_kmap(struct host1x_bo *bo, unsigned int page)
@@ -84,26 +67,12 @@ static void *tegra_bo_kmap(struct host1x_bo *bo, unsigned int page)
 		return NULL;
 	}
 
-	if (obj->vaddr)
-		return obj->vaddr + page * PAGE_SIZE;
-	else if (obj->gem.import_attach)
-		return dma_buf_kmap(obj->gem.import_attach->dmabuf, page);
-	else
-		return vmap(obj->pages + page, 1, VM_MAP,
-			    pgprot_writecombine(PAGE_KERNEL));
+	return obj->vaddr + page * PAGE_SIZE;
 }
 
 static void tegra_bo_kunmap(struct host1x_bo *bo, unsigned int page,
 			    void *addr)
 {
-	struct tegra_bo *obj = host1x_to_tegra_bo(bo);
-
-	if (obj->vaddr)
-		return;
-	else if (obj->gem.import_attach)
-		dma_buf_kunmap(obj->gem.import_attach->dmabuf, page, addr);
-	else
-		vunmap(addr);
 }
 
 static struct host1x_bo *tegra_bo_get(struct host1x_bo *bo)
@@ -131,7 +100,6 @@ static const struct host1x_bo_ops tegra_bo_ops = {
 
 static int tegra_bo_iommu_map(struct tegra_drm *tegra, struct tegra_bo *bo)
 {
-	struct drm_device *drm = tegra->drm;
 	int prot = IOMMU_READ | IOMMU_WRITE;
 	ssize_t err;
 
@@ -142,10 +110,8 @@ static int tegra_bo_iommu_map(struct tegra_drm *tegra, struct tegra_bo *bo)
 	if (!bo->mm)
 		return -ENOMEM;
 
-	mutex_lock(&drm->struct_mutex);
 	err = drm_mm_insert_node_generic(&tegra->mm, bo->mm, bo->gem.size,
 					 PAGE_SIZE, 0, 0, 0);
-	mutex_unlock(&drm->struct_mutex);
 	if (err < 0) {
 		dev_err(tegra->drm->dev, "out of I/O virtual memory: %zd\n",
 			err);
@@ -166,9 +132,7 @@ static int tegra_bo_iommu_map(struct tegra_drm *tegra, struct tegra_bo *bo)
 	return 0;
 
 remove:
-	mutex_lock(&drm->struct_mutex);
 	drm_mm_remove_node(bo->mm);
-	mutex_unlock(&drm->struct_mutex);
 free:
 	kfree(bo->mm);
 	return err;
@@ -180,10 +144,7 @@ static int tegra_bo_iommu_unmap(struct tegra_drm *tegra, struct tegra_bo *bo)
 		return 0;
 
 	iommu_unmap(tegra->domain, bo->paddr, bo->size);
-
-	WARN_ON(!mutex_is_locked(&tegra->drm->struct_mutex));
 	drm_mm_remove_node(bo->mm);
-
 	kfree(bo->mm);
 
 	return 0;
@@ -201,10 +162,7 @@ static struct tegra_bo *tegra_bo_alloc_object(struct drm_device *drm,
 
 	host1x_bo_init(&bo->base, &tegra_bo_ops);
 	size = round_up(size, PAGE_SIZE);
-	if (!size) {
-		err = -EINVAL;
-		goto free;
-	}
+
 	err = drm_gem_object_init(drm, &bo->gem, size);
 	if (err < 0)
 		goto free;
@@ -343,7 +301,7 @@ struct tegra_bo *tegra_bo_create_with_handle(struct drm_file *file,
 
 	err = drm_gem_handle_create(file, &bo->gem, handle);
 	if (err) {
-		tegra_bo_free_object_locked(&bo->gem);
+		tegra_bo_free_object(&bo->gem);
 		return ERR_PTR(err);
 	}
 
@@ -432,15 +390,6 @@ void tegra_bo_free_object(struct drm_gem_object *gem)
 	kfree(bo);
 }
 
-void tegra_bo_free_object_locked(struct drm_gem_object *gem)
-{
-	struct drm_device *drm = gem->dev;
-
-	mutex_lock(&drm->struct_mutex);
-	tegra_bo_free_object(gem);
-	mutex_unlock(&drm->struct_mutex);
-}
-
 int tegra_bo_dumb_create(struct drm_file *file, struct drm_device *drm,
 			 struct drm_mode_create_dumb *args)
 {
@@ -467,7 +416,7 @@ int tegra_bo_dumb_map_offset(struct drm_file *file, struct drm_device *drm,
 
 	mutex_lock(&drm->struct_mutex);
 
-	gem = drm_gem_object_lookup(drm, file, handle);
+	gem = drm_gem_object_lookup(file, handle);
 	if (!gem) {
 		dev_err(drm->dev, "failed to lookup GEM object\n");
 		mutex_unlock(&drm->struct_mutex);
@@ -643,35 +592,7 @@ static void tegra_gem_prime_kunmap(struct dma_buf *buf, unsigned long page,
 
 static int tegra_gem_prime_mmap(struct dma_buf *buf, struct vm_area_struct *vma)
 {
-	struct drm_gem_object *gem = buf->priv;
-	struct tegra_bo *bo = to_tegra_bo(gem);
-	int ret;
-
-	ret = drm_gem_mmap_obj(gem, gem->size, vma);
-	if (ret < 0)
-		return ret;
-
-	if (!bo->pages) {
-		int ret;
-		unsigned long vm_pgoff = vma->vm_pgoff;
-
-		vma->vm_pgoff = 0;
-		vma->vm_flags &= ~VM_PFNMAP;
-
-		ret = dma_mmap_writecombine(gem->dev->dev, vma, bo->vaddr,
-					    bo->paddr, gem->size);
-		if (ret) {
-			drm_gem_vm_close(vma);
-			return ret;
-		}
-
-		vma->vm_pgoff = vm_pgoff;
-	} else {
-		vma->vm_flags |= VM_MIXEDMAP;
-		vma->vm_flags &= ~VM_PFNMAP;
-	}
-
-	return 0;
+	return -EINVAL;
 }
 
 static void *tegra_gem_prime_vmap(struct dma_buf *buf)
@@ -703,8 +624,14 @@ struct dma_buf *tegra_gem_prime_export(struct drm_device *drm,
 				       struct drm_gem_object *gem,
 				       int flags)
 {
-	return dma_buf_export(gem, &tegra_gem_prime_dmabuf_ops, gem->size,
-			      flags, NULL);
+	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+
+	exp_info.ops = &tegra_gem_prime_dmabuf_ops;
+	exp_info.size = gem->size;
+	exp_info.flags = flags;
+	exp_info.priv = gem;
+
+	return drm_gem_dmabuf_export(drm, &exp_info);
 }
 
 struct drm_gem_object *tegra_gem_prime_import(struct drm_device *drm,

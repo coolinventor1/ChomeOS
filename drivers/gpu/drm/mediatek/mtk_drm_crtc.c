@@ -225,7 +225,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	struct cmdq_rec *cmdq_handle;
 	struct drm_connector *connector;
 	struct drm_encoder *encoder;
-	unsigned int width, height, vrefresh, bpc = 0;
+	unsigned int width, height, vrefresh, bpc = MTK_MAX_BPC;
 	int ret;
 	int i;
 
@@ -244,8 +244,8 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		drm_for_each_connector(connector, crtc->dev) {
 			if (connector->encoder != encoder)
 				continue;
-			if (connector->display_info.bpc >= 3 &&
-			    (bpc == 0 || bpc > connector->display_info.bpc))
+			if (connector->display_info.bpc != 0 &&
+			    bpc > connector->display_info.bpc)
 				bpc = connector->display_info.bpc;
 		}
 	}
@@ -423,6 +423,15 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			 old_crtc_state, old_crtc_state->state,
 			 crtc_state, crtc_state->state);
 
+	if (crtc->state->color_mgmt_changed) {
+		struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+		int i;
+
+		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
+			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state,
+					  cmdq_handle);
+	}
+
 	mtk_atomic_state_get(old_atomic_state);
 
 	cmdq_rec_flush_async_callback(cmdq_handle, ddp_cmdq_cb,
@@ -502,6 +511,7 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
 	.reset			= mtk_drm_crtc_reset,
 	.atomic_duplicate_state	= mtk_drm_crtc_duplicate_state,
 	.atomic_destroy_state	= mtk_drm_crtc_destroy_state,
+	.gamma_set		= drm_atomic_helper_legacy_gamma_set,
 };
 
 static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
@@ -541,7 +551,9 @@ void mtk_crtc_vblank_irq(struct drm_crtc *crtc)
 }
 
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
-			const enum mtk_ddp_comp_id *path, unsigned int path_len)
+			const enum mtk_ddp_comp_id *path,
+			unsigned int path_len,
+			bool dual_dsi_mode)
 {
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	struct device *dev = drm_dev->dev;
@@ -605,6 +617,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 
 		mtk_crtc->ddp_comp[i] = comp;
+
+		mtk_ddp_comp_set_dual_dsi_mode(comp, dual_dsi_mode);
 	}
 
 	for (zpos = 0; zpos < OVL_LAYER_NR; zpos++) {
@@ -621,7 +635,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 				&mtk_crtc->planes[1], pipe);
 	if (ret < 0)
 		goto unprepare;
-
+	drm_mode_crtc_set_gamma_size(&mtk_crtc->base, MTK_LUT_SIZE);
+	drm_crtc_enable_color_mgmt(&mtk_crtc->base, 0, false, MTK_LUT_SIZE);
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
 

@@ -51,8 +51,6 @@ static int drm_get_platform_dev(struct platform_device *platdev,
 	if (!dev)
 		return -ENOMEM;
 
-	drm_dev_set_unique(dev, dev_name(&platdev->dev));
-
 	dev->platformdev = platdev;
 
 	ret = drm_dev_register(dev, 0);
@@ -96,6 +94,9 @@ EXPORT_SYMBOL(drm_platform_set_busid);
  * Registers the specified DRM device driver and platform device with the DRM
  * subsystem, initializing a drm_device structure and calling the driver's
  * .load() function.
+ *
+ * NOTE: This function is deprecated, please use drm_dev_alloc() and
+ * drm_dev_register() instead and remove your ->load() callback.
  *
  * Return: 0 on success or a negative error code on failure.
  */

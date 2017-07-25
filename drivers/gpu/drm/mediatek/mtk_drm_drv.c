@@ -30,7 +30,6 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
-#include "mtk_drm_fbdev.h"
 #include "mtk_drm_gem.h"
 
 #define DRIVER_NAME "mediatek"
@@ -97,7 +96,7 @@ static uint32_t mtk_atomic_crtc_mask(struct drm_device *drm,
 	int i;
 
 	for (i = 0, crtc_mask = 0; i < drm->mode_config.num_crtc; i++) {
-		struct drm_crtc *crtc = state->crtcs[i];
+		struct drm_crtc *crtc = state->crtcs[i].ptr;
 
 		if (!crtc)
 			continue;
@@ -280,23 +279,15 @@ static int mtk_atomic_commit(struct drm_device *drm,
 		return ret;
 	}
 
-	drm_atomic_helper_swap_state(drm, state);
+	drm_atomic_helper_swap_state(state, true);
 
+	drm_atomic_state_get(state);
 	if (async)
 		mtk_atomic_schedule(drm, state);
 	else
 		mtk_atomic_complete(drm, state);
 
 	return 0;
-}
-
-static void mtk_drm_mode_output_poll_changed(struct drm_device *dev)
-{
-	struct mtk_drm_private *priv = dev->dev_private;
-	struct drm_fb_helper *fb_helper = &priv->fb_helper;
-
-	if (fb_helper)
-		drm_fb_helper_hotplug_event(fb_helper);
 }
 
 static struct drm_atomic_state *mtk_drm_atomic_state_alloc(
@@ -329,7 +320,6 @@ static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
 	.atomic_check = drm_atomic_helper_check,
 	.atomic_commit = mtk_atomic_commit,
-	.output_poll_changed = mtk_drm_mode_output_poll_changed,
 	.atomic_state_alloc = mtk_drm_atomic_state_alloc,
 	.atomic_state_free = mtk_drm_atomic_state_free
 };
@@ -341,6 +331,18 @@ static const enum mtk_ddp_comp_id mtk_ddp_main[] = {
 	DDP_COMPONENT_OD,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_UFOE,
+	DDP_COMPONENT_DSI0,
+	DDP_COMPONENT_PWM0,
+};
+
+static const enum mtk_ddp_comp_id mtk_ddp_split_dsi[] = {
+	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_COLOR0,
+	DDP_COMPONENT_AAL,
+	DDP_COMPONENT_OD,
+	DDP_COMPONENT_RDMA0,
+	DDP_COMPONENT_UFOE,
+	DDP_COMPONENT_SPLIT1,
 	DDP_COMPONENT_DSI0,
 	DDP_COMPONENT_PWM0,
 };
@@ -358,6 +360,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct mtk_drm_private *private = drm->dev_private;
 	struct platform_device *pdev;
 	struct device_node *np;
+	const enum mtk_ddp_comp_id *dsi_stream;
+	int dsi_stream_len;
+	bool dual_dsi_mode;
 	int ret;
 
 	if (!iommu_present(&platform_bus_type))
@@ -392,19 +397,42 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 	/*
 	 * We currently support two fixed data streams, each optional,
-	 * and each statically assigned to a crtc:
+	 * and each statically assigned to a crtc.
+	 *
+	 * By default, UFOE directly drives DSI0:
 	 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
+	 *
+	 * However, if the dsi0 node has "mediatek,dual-dsi-mode" set,
+	 * UFOE will use SPLIT1 to dual drive both DSI0 and DSI1:
+	 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> SPLIT1 -> DSI0 ...
+	 *                                                       \-> DSI1 ...
 	 */
-	ret = mtk_drm_crtc_create(drm, mtk_ddp_main, ARRAY_SIZE(mtk_ddp_main));
+	np = private->comp_node[DDP_COMPONENT_DSI0];
+	if (np && of_property_read_bool(np, "mediatek,dual-dsi-mode")) {
+		dsi_stream = mtk_ddp_split_dsi;
+		dsi_stream_len = ARRAY_SIZE(mtk_ddp_split_dsi);
+		dual_dsi_mode = true;
+	} else {
+		dsi_stream = mtk_ddp_main;
+		dsi_stream_len = ARRAY_SIZE(mtk_ddp_main);
+		dual_dsi_mode = false;
+	}
+	ret = mtk_drm_crtc_create(drm, dsi_stream, dsi_stream_len,
+				  dual_dsi_mode);
 	if (ret < 0)
 		goto err_component_unbind;
-	/* ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0. */
-	ret = mtk_drm_crtc_create(drm, mtk_ddp_ext, ARRAY_SIZE(mtk_ddp_ext));
+
+	/*
+	 * The DPI stream is directly driven from RDMA1:
+	 * ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0
+	 */
+	ret = mtk_drm_crtc_create(drm, mtk_ddp_ext, ARRAY_SIZE(mtk_ddp_ext),
+				  false);
 	if (ret < 0)
 		goto err_component_unbind;
 
 	/* Use OVL device for all DMA memory allocations */
-	np = private->comp_node[mtk_ddp_main[0]] ?:
+	np = private->comp_node[dsi_stream[0]] ?:
 	     private->comp_node[mtk_ddp_ext[0]];
 	pdev = of_find_device_by_node(np);
 	if (!pdev) {
@@ -435,15 +463,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	init_waitqueue_head(&private->commit.crtcs_event);
 	mutex_init(&private->hw_lock);
 
-	ret = mtk_fbdev_init(drm);
-	if (ret)
-		goto err_kms_helper_poll_fini;
-
 	return 0;
 
-err_kms_helper_poll_fini:
-	drm_kms_helper_poll_fini(drm);
-	drm_vblank_cleanup(drm);
 err_component_unbind:
 	component_unbind_all(drm->dev, drm);
 err_config_cleanup:
@@ -454,17 +475,12 @@ err_config_cleanup:
 
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
-	mtk_fbdev_fini(drm);
 	drm_kms_helper_poll_fini(drm);
+
 	drm_vblank_cleanup(drm);
 	component_unbind_all(drm->dev, drm);
 	drm_mode_config_cleanup(drm);
 }
-
-static const struct vm_operations_struct mtk_drm_gem_vm_ops = {
-	.open = drm_gem_vm_open,
-	.close = drm_gem_vm_close,
-};
 
 static const struct drm_ioctl_desc mtk_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(MTK_GEM_CREATE, mtk_gem_create_ioctl,
@@ -482,16 +498,14 @@ static const struct file_operations mtk_drm_fops = {
 	.mmap = mtk_drm_gem_mmap,
 	.poll = drm_poll,
 	.read = drm_read,
-#ifdef CONFIG_COMPAT
 	.compat_ioctl = drm_compat_ioctl,
-#endif
 };
 
 static struct drm_driver mtk_drm_driver = {
 	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME |
 			   DRIVER_ATOMIC | DRIVER_RENDER,
 
-	.get_vblank_counter = drm_vblank_count,
+	.get_vblank_counter = drm_vblank_no_hw_counter,
 	.enable_vblank = mtk_drm_crtc_enable_vblank,
 	.disable_vblank = mtk_drm_crtc_disable_vblank,
 
@@ -588,6 +602,7 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8173-disp-mutex", .data = (void *)MTK_DISP_MUTEX },
 	{ .compatible = "mediatek,mt8173-disp-pwm",   .data = (void *)MTK_DISP_PWM },
 	{ .compatible = "mediatek,mt8173-disp-od",    .data = (void *)MTK_DISP_OD },
+	{ .compatible = "mediatek,mt8173-disp-split", .data = (void *)MTK_DISP_SPLIT },
 	{ }
 };
 

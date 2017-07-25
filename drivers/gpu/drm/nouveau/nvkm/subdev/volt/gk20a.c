@@ -19,18 +19,26 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
  * DEALINGS IN THE SOFTWARE.
  */
+#define gk20a_volt(p) container_of((p), struct gk20a_volt, base)
+#include "priv.h"
 
-#include <core/device.h>
-#include <linux/thermal.h>
+#include <core/tegra.h>
 
-#include <subdev/volt.h>
-#ifdef __KERNEL__
-#include <nouveau_platform.h>
-#endif
+struct cvb_coef {
+	int c0;
+	int c1;
+	int c2;
+	int c3;
+	int c4;
+	int c5;
+};
 
-#include "gk20a.h"
+struct gk20a_volt {
+	struct nvkm_volt base;
+	struct regulator *vdd;
+};
 
-static const struct cvb_coef gk20a_cvb_coef[] = {
+const struct cvb_coef gk20a_cvb_coef[] = {
 	/* MHz,        c0,     c1,   c2,    c3,     c4,   c5 */
 	/*  72 */ { 1209886, -36468,  515,   417, -13123,  203},
 	/* 108 */ { 1130804, -27659,  296,   298, -10834,  221},
@@ -47,14 +55,6 @@ static const struct cvb_coef gk20a_cvb_coef[] = {
 	/* 756 */ { 1464061, -18331, -274,  -119,   1831,  -72},
 	/* 804 */ { 1524225, -20064, -254,  -119,   4272, -155},
 	/* 852 */ { 1608418, -21643, -269,     0,    763,  -48},
-};
-
-/*
- * The last table entry just mean the temperature is larger than 70C,
- * will not use as thermal trip
- */
-static const int gk20a_thermal_table[] = {
-	-10, 10, 30, 50, 70, 71
 };
 
 /**
@@ -89,92 +89,57 @@ gk20a_volt_get_cvb_t_voltage(int speedo, int temp, int s_scale, int t_scale,
 	return mv;
 }
 
-int
-gk20a_volt_calc_voltage(struct gk20a_volt_priv *priv,
-		const struct cvb_coef *coef, int speedo, int therm_idx)
+static int
+gk20a_volt_calc_voltage(const struct cvb_coef *coef, int speedo)
 {
-	int mv, lo, hi, lo_temp, hi_temp;
+	int mv;
 
-	if (!priv->thermal_table) {
-		nv_error(priv, "Thermal table not found\n");
-		return -EINVAL;
-	}
-
-
-	if (therm_idx < priv->therm_nr) {
-		lo_temp = priv->thermal_table[therm_idx];
-		hi_temp = priv->thermal_table[therm_idx + 1];
-	} else {
-		nv_error(priv, "Exceeded thermal table\n");
-		return -EINVAL;
-	}
-
-	lo = gk20a_volt_get_cvb_t_voltage(speedo, lo_temp, 100, 10, coef);
-	hi = gk20a_volt_get_cvb_t_voltage(speedo, hi_temp, 100, 10, coef);
-	mv = max(lo, hi);
+	mv = gk20a_volt_get_cvb_t_voltage(speedo, -10, 100, 10, coef);
 	mv = DIV_ROUND_UP(mv, 1000);
 
 	return mv * 1000;
 }
 
-int
-gk20a_volt_round_voltage(struct gk20a_volt_priv *priv, int uv)
+static int
+gk20a_volt_vid_get(struct nvkm_volt *base)
 {
-	int i, n, ret;
-
-	if (uv <= 0)
-		return -EINVAL;
-
-	n = regulator_count_voltages(priv->vdd);
-	for (i = 0; i < n; i++) {
-		ret = regulator_list_voltage(priv->vdd, i);
-		if (ret <= 0)
-			continue;
-		if (ret >= uv)
-			return ret;
-	}
-
-	return -EINVAL;
-}
-
-int
-gk20a_volt_vid_get(struct nvkm_volt *volt)
-{
-	struct gk20a_volt_priv *priv = (void *)volt;
+	struct gk20a_volt *volt = gk20a_volt(base);
 	int i, uv;
 
-	uv = regulator_get_voltage(priv->vdd);
+	uv = regulator_get_voltage(volt->vdd);
 
-	for (i = 0; i < volt->vid_nr; i++)
-		if (volt->vid[i].uv >= uv)
+	for (i = 0; i < volt->base.vid_nr; i++)
+		if (volt->base.vid[i].uv >= uv)
 			return i;
 
 	return -EINVAL;
 }
 
-int
-gk20a_volt_vid_set(struct nvkm_volt *volt, u8 vid)
+static int
+gk20a_volt_vid_set(struct nvkm_volt *base, u8 vid)
 {
-	struct gk20a_volt_priv *priv = (void *)volt;
+	struct gk20a_volt *volt = gk20a_volt(base);
+	struct nvkm_subdev *subdev = &volt->base.subdev;
 
-	nv_debug(volt, "set voltage as %duv\n", volt->vid[vid].uv);
-	return regulator_set_voltage(priv->vdd, volt->vid[vid].uv, 1200000);
+	nvkm_debug(subdev, "set voltage as %duv\n", volt->base.vid[vid].uv);
+	return regulator_set_voltage(volt->vdd, volt->base.vid[vid].uv, 1200000);
 }
 
-int
-gk20a_volt_set_id(struct nvkm_volt *volt, u8 id, int condition)
+static int
+gk20a_volt_set_id(struct nvkm_volt *base, u8 id, int condition)
 {
-	struct gk20a_volt_priv *priv = (void *)volt;
-	int prev_uv = regulator_get_voltage(priv->vdd);
-	int target_uv = volt->vid[id].uv;
+	struct gk20a_volt *volt = gk20a_volt(base);
+	struct nvkm_subdev *subdev = &volt->base.subdev;
+	int prev_uv = regulator_get_voltage(volt->vdd);
+	int target_uv = volt->base.vid[id].uv;
 	int ret;
 
-	nv_debug(volt, "prev=%d, target=%d, condition=%d\n",
-			prev_uv, target_uv, condition);
+	nvkm_debug(subdev, "prev=%d, target=%d, condition=%d\n",
+		   prev_uv, target_uv, condition);
 	if (!condition ||
 		(condition < 0 && target_uv < prev_uv) ||
 		(condition > 0 && target_uv > prev_uv)) {
-		ret = gk20a_volt_vid_set(volt, volt->vid[id].vid);
+		ret = gk20a_volt_vid_set(&volt->base, volt->base.vid[id].vid);
 	} else {
 		ret = 0;
 	}
@@ -182,195 +147,42 @@ gk20a_volt_set_id(struct nvkm_volt *volt, u8 id, int condition)
 	return ret;
 }
 
-static int
-gk20a_volt_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
-		struct nvkm_oclass *oclass, void *data, u32 size,
-		struct nvkm_object **pobject)
-{
-	struct gk20a_volt_priv *priv;
-	struct nvkm_volt *volt;
-	struct nouveau_platform_device *plat;
-	int i, j, ret, uv, speedo_val;
-
-	ret = nvkm_volt_create(parent, engine, oclass, &priv);
-	*pobject = nv_object(priv);
-	if (ret)
-		return ret;
-
-	volt = &priv->base;
-
-	plat = nv_device_to_platform(nv_device(parent));
-
-	uv = regulator_get_voltage(plat->gpu->vdd);
-	nv_info(priv, "The default voltage is %duV\n", uv);
-
-	priv->vdd = plat->gpu->vdd;
-	priv->base.vid_get = gk20a_volt_vid_get;
-	priv->base.vid_set = gk20a_volt_vid_set;
-	priv->base.set_id = gk20a_volt_set_id;
-	priv->thermal_table = gk20a_thermal_table;
-
-	volt->vid_nr = ARRAY_SIZE(gk20a_cvb_coef);
-	nv_debug(priv, "%s - vid_nr = %d\n", __func__, volt->vid_nr);
-
-	priv->therm_nr = ARRAY_SIZE(gk20a_thermal_table) - 1;
-	if (priv->therm_nr > MAX_THERMAL_LIMITS) {
-		nv_error(priv, "The thermal table is too large\n");
-		return -EINVAL;
-	}
-
-	speedo_val = plat->gpu_speedo_value;
-
-	priv->therm_idx = 0;
-
-	for (j = 0; j < priv->therm_nr; j++) {
-		for (i = 0; i < volt->vid_nr; i++) {
-			struct nvkm_voltage *table = &priv->scale_table[j][i];
-
-			ret = gk20a_volt_calc_voltage(priv, &gk20a_cvb_coef[i],
-						      speedo_val, j);
-			ret = gk20a_volt_round_voltage(priv, ret);
-			if (ret < 0)
-				return ret;
-
-			table->uv = ret;
-			table->vid = i;
-
-			nv_debug(priv, "%2d: therm_idx=%d, vid=%d, uv=%d\n",
-					i, j, table->vid, table->uv);
-		}
-	}
-
-	memcpy(volt->vid, priv->scale_table[priv->therm_idx],
-		sizeof(volt->vid));
-
-	return 0;
-}
-
-struct nvkm_oclass
-gk20a_volt_oclass = {
-	.handle = NV_SUBDEV(VOLT, 0xea),
-	.ofuncs = &(struct nvkm_ofuncs) {
-		.ctor = gk20a_volt_ctor,
-		.dtor = _nvkm_volt_dtor,
-		.init = _nvkm_volt_init,
-		.fini = _nvkm_volt_fini,
-	},
-};
-
-#ifdef CONFIG_THERMAL
-/* Must be called while holding therm_lock */
-static void gk20a_volt_dvfs_update_voltage(struct gk20a_volt_priv *priv)
-{
-	struct nvkm_volt *volt = &priv->base;
-	int id, pre_uv, new_uv, ret;
-
-	WARN_ON(!mutex_is_locked(&volt->therm_lock));
-
-	if (volt->vid_get) {
-		id = volt->vid_get(volt);
-		if (id < 0)
-			return;
-		pre_uv = volt->vid[id].uv;
-	} else {
-		return;
-	}
-
-	memcpy(volt->vid, priv->scale_table[priv->therm_idx],
-		sizeof(volt->vid));
-	new_uv = volt->vid[id].uv;
-
-	if ((pre_uv != new_uv) && (volt->vid_set)) {
-		ret = volt->vid_set(volt, id);
-		nv_debug(volt, "update voltage from %duv to %duv: %d\n",
-				pre_uv, new_uv, ret);
-	}
-}
-
-static int
-gk20a_volt_dvfs_get_vts_cdev_max_state(struct thermal_cooling_device *cdev,
-				 unsigned long *max_state)
-{
-	struct gk20a_volt_priv *priv = (struct gk20a_volt_priv *)cdev->devdata;
-	*max_state = priv->therm_nr - 1;
-
-	return 0;
-}
-
-static int
-gk20a_volt_dvfs_get_vts_cdev_cur_state(struct thermal_cooling_device *cdev,
-				  unsigned long *cur_state)
-{
-	struct gk20a_volt_priv *priv = (struct gk20a_volt_priv *)cdev->devdata;
-	*cur_state = priv->therm_idx;
-
-	return 0;
-}
-
-static int
-gk20a_volt_dvfs_set_vts_cdev_state(struct thermal_cooling_device *cdev,
-			      unsigned long cur_state)
-{
-	struct gk20a_volt_priv *priv = (struct gk20a_volt_priv *)cdev->devdata;
-	struct nvkm_volt *volt = &priv->base;
-
-	mutex_lock(&volt->therm_lock);
-
-	if (priv->therm_idx == cur_state)
-		goto end;
-
-	priv->therm_idx = cur_state;
-	gk20a_volt_dvfs_update_voltage(priv);
-
-end:
-	mutex_unlock(&volt->therm_lock);
-	return 0;
-}
-
-static struct thermal_cooling_device_ops gk20a_volt_dvfs_cooling_ops = {
-	.get_max_state = gk20a_volt_dvfs_get_vts_cdev_max_state,
-	.get_cur_state = gk20a_volt_dvfs_get_vts_cdev_cur_state,
-	.set_cur_state = gk20a_volt_dvfs_set_vts_cdev_state,
+static const struct nvkm_volt_func
+gk20a_volt = {
+	.vid_get = gk20a_volt_vid_get,
+	.vid_set = gk20a_volt_vid_set,
+	.set_id = gk20a_volt_set_id,
 };
 
 int
-gk20a_volt_dvfs_cdev_register(struct gk20a_volt_priv *priv)
+gk20a_volt_new(struct nvkm_device *device, int index, struct nvkm_volt **pvolt)
 {
-	struct nvkm_volt *volt = &priv->base;
-	struct thermal_cooling_device *tcd;
-	struct platform_device *pdev;
-	struct device_node *np, *child;
+	struct nvkm_device_tegra *tdev = device->func->tegra(device);
+	struct gk20a_volt *volt;
+	int i, uv;
 
-	if (priv->therm_nr == -1)
-		return -EINVAL;
+	if (!(volt = kzalloc(sizeof(*volt), GFP_KERNEL)))
+		return -ENOMEM;
 
-	pdev = nv_device(volt)->platformdev;
-	if (IS_ERR_OR_NULL(pdev))
-		return -EINVAL;
-	np = pdev->dev.of_node;
-	child = of_get_child_by_name(np, "gpu-scaling-cdev");
-	if (!child) {
-		nv_error(volt, " No support for gpu_scaling cooling device\n");
-		return -EINVAL;
+	nvkm_volt_ctor(&gk20a_volt, device, index, &volt->base);
+	*pvolt = &volt->base;
+
+	uv = regulator_get_voltage(tdev->vdd);
+	nvkm_info(&volt->base.subdev, "The default voltage is %duV\n", uv);
+
+	volt->vdd = tdev->vdd;
+
+	volt->base.vid_nr = ARRAY_SIZE(gk20a_cvb_coef);
+	nvkm_debug(&volt->base.subdev, "%s - vid_nr = %d\n", __func__,
+		   volt->base.vid_nr);
+	for (i = 0; i < volt->base.vid_nr; i++) {
+		volt->base.vid[i].vid = i;
+		volt->base.vid[i].uv =
+			gk20a_volt_calc_voltage(&gk20a_cvb_coef[i],
+						tdev->gpu_speedo);
+		nvkm_debug(&volt->base.subdev, "%2d: vid=%d, uv=%d\n", i,
+			   volt->base.vid[i].vid, volt->base.vid[i].uv);
 	}
-	tcd = thermal_of_cooling_device_register(child,
-						"gpu_scaling",
-						priv,
-						&gk20a_volt_dvfs_cooling_ops);
-	of_node_put(child);
-	if (IS_ERR_OR_NULL(tcd)) {
-		nv_error(volt,
-			 "Failed register gpu_scaling cooling device\n");
-		return PTR_ERR(tcd);
-	}
-	priv->cdev = tcd;
 
 	return 0;
 }
-
-void gk20a_volt_dvfs_cdev_unregister(struct gk20a_volt_priv *priv)
-{
-	if (priv->cdev)
-		thermal_cooling_device_unregister(priv->cdev);
-}
-#endif

@@ -21,6 +21,7 @@ struct device;
 struct device_node;
 struct drm_crtc;
 struct drm_device;
+struct drm_crtc_state;
 
 enum mtk_ddp_comp_type {
 	MTK_DISP_OVL,
@@ -35,6 +36,7 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_PWM,
 	MTK_DISP_MUTEX,
 	MTK_DISP_OD,
+	MTK_DISP_SPLIT,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
@@ -57,6 +59,8 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_UFOE,
 	DDP_COMPONENT_WDMA0,
 	DDP_COMPONENT_WDMA1,
+	DDP_COMPONENT_SPLIT0,
+	DDP_COMPONENT_SPLIT1,
 	DDP_COMPONENT_ID_MAX,
 };
 
@@ -64,8 +68,8 @@ struct mtk_ddp_comp;
 struct cmdq_rec;
 struct mtk_ddp_comp_funcs {
 	void (*config)(struct mtk_ddp_comp *comp, unsigned int w,
-		       unsigned int h, unsigned int vrefresh,
-		       unsigned int bpc, struct cmdq_rec *handle);
+		       unsigned int h, unsigned int vrefresh, unsigned int bpc,
+		       struct cmdq_rec *handle);
 	void (*prepare)(struct mtk_ddp_comp *comp);
 	void (*unprepare)(struct mtk_ddp_comp *comp);
 	void (*start)(struct mtk_ddp_comp *comp, struct cmdq_rec *handle);
@@ -81,6 +85,9 @@ struct mtk_ddp_comp_funcs {
 	void (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,
 			     struct mtk_plane_pending_state *pending,
 			     struct cmdq_rec *handle);
+	void (*gamma_set)(struct mtk_ddp_comp *comp,
+			  struct drm_crtc_state *state,
+			  struct cmdq_rec *handle);
 };
 
 struct mtk_ddp_comp {
@@ -91,6 +98,7 @@ struct mtk_ddp_comp {
 	enum mtk_ddp_comp_id id;
 	enum mtk_ddp_comp_type type;
 	const struct mtk_ddp_comp_funcs *funcs;
+	bool dual_dsi_mode;
 };
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
@@ -168,6 +176,14 @@ static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
 		comp->funcs->layer_config(comp, idx, pending, handle);
 }
 
+static inline void mtk_ddp_gamma_set(struct mtk_ddp_comp *comp,
+				     struct drm_crtc_state *state,
+				     struct cmdq_rec *handle)
+{
+	if (comp->funcs && comp->funcs->gamma_set)
+		comp->funcs->gamma_set(comp, state, handle);
+}
+
 int mtk_ddp_comp_get_id(struct device_node *node,
 			enum mtk_ddp_comp_type comp_type);
 int mtk_ddp_comp_init(struct device *dev, struct device_node *comp_node,
@@ -175,5 +191,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *comp_node,
 		      const struct mtk_ddp_comp_funcs *funcs);
 int mtk_ddp_comp_register(struct drm_device *drm, struct mtk_ddp_comp *comp);
 void mtk_ddp_comp_unregister(struct drm_device *drm, struct mtk_ddp_comp *comp);
+void mtk_ddp_comp_set_dual_dsi_mode(struct mtk_ddp_comp *comp,
+				    bool dual_dsi_mode);
 
 #endif /* MTK_DRM_DDP_COMP_H */

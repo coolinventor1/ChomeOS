@@ -278,6 +278,9 @@ static unsigned long mtk_mfg_get_static_power(unsigned long voltage)
 	int low_idx = 0, high_idx = POWER_TABLE_NUM_VOLT - 1;
 	int i;
 
+	if (!tz)
+		return 0;
+
 	if (tz->ops->get_temp(tz, &temperature))
 		dev_warn(mfg->dev, "Failed to read temperature\n");
 	do_div(temperature, 1000);
@@ -351,7 +354,8 @@ static unsigned long mtk_mfg_get_dynamic_power(unsigned long freq,
 		power += max_dynamic_power[low_idx];
 	}
 
-	power = (IMG_UINT32)(((IMG_UINT64)power * voltage * voltage)/1000000);
+	power = (IMG_UINT32)div_u64((IMG_UINT64)power * voltage * voltage,
+				    1000000UL);
 
 	return power;
 	#undef NUM_RANGE

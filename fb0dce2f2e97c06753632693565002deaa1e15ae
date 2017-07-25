@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40fe8f3f_f22080c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-07-25T08:12:23Z",
+      "side": 1,
+      "message": "CHROMIUM: mtk-mdp: use upstream mtk_mdp_m2m_s_selection()",
+      "revId": "fb0dce2f2e97c06753632693565002deaa1e15ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa2fb9b_af796eed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-07-25T08:12:23Z",
+      "side": 1,
+      "message": "The Crop/Compose behaviors are reversed in our implementation of mtk_mdp_m2m_s_selection.",
+      "revId": "fb0dce2f2e97c06753632693565002deaa1e15ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba0907e_6e9991d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-07-25T08:12:23Z",
+      "side": 1,
+      "message": "No need to add a linebreak after each sentence. Make them a paragraph.\n\nThe Crop/Compose behaviors are wrong in this function. We want to use\nthe right way to use selection API in user space. Use the upstream\nselection API ...",
+      "revId": "fb0dce2f2e97c06753632693565002deaa1e15ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effdac55_68a108d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-07-25T08:12:23Z",
+      "side": 1,
+      "message": "Use the upstream selection API and",
+      "revId": "fb0dce2f2e97c06753632693565002deaa1e15ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

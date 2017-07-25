@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25212555_65c33bd2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T20:15:12Z",
+      "side": 1,
+      "message": "optional nit: I think it\u0027s slightly cleaner to also delete the node:\n\n\t/* Technically not needed on a disabled bus, but let\u0027s keep it clean */\n\t/delete-node/ rt5514@57;",
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7527e4b7_441a4a76",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T20:15:12Z",
+      "side": 1,
+      "message": "Add an alias for \"wake-on-bt\" to gru?  AKA:\n\n  wake_on_bt: wake-on-bt {\n\n...then you can just override that here?  You don\u0027t need to repeat so much, just override the gpio.  AKA all you should need in this file is:\n\n \u0026wake_on_bt {\n   gpios \u003d \u003c\u0026gpio1 2 GPIO_ACTIVE_LOW\u003e;\n };\n\n...you already updated the pinctrl below...",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 13
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a3eb8_60ccffa5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T20:15:12Z",
+      "side": 1,
+      "message": "Are you sure this is gpio1_a3?  Looks like gpio1_a2 to me.  ...and below in the pinctrl you say gpio1_a2...",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85887711_a738c315",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T20:15:12Z",
+      "side": 1,
+      "message": "You don\u0027t need to repeat the compatible string since you\u0027re not changing it.",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23bfaacc_d57f8346",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T20:15:12Z",
+      "side": 1,
+      "message": "This should be _above_ the pinctrl section (see comment right above).",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 2
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

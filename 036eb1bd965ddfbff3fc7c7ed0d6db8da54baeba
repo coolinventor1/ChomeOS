@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a9bba281_531b3c05",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-25T22:34:33Z",
+      "side": 1,
+      "message": "Just making sure you were OK with nefario and dave having different board names.  Sounds like you\u0027re OK if everyone else is.  I sent an email to the group about this.",
+      "parentUuid": "b1e78220_d39552e9",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8652ed9_db8c3a51",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 5

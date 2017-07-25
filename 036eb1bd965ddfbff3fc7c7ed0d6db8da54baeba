@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1e78220_d39552e9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-07-25T22:29:30Z",
+      "side": 1,
+      "message": "Sure. I mean, this is a kernel-internal decision. Keep the files like this until you need to split them up.",
+      "parentUuid": "9c577b8c_b5021a6d",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8652ed9_db8c3a51",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 5
@@ -65,6 +89,23 @@
         "endLine": 107,
         "endChar": 22
       },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9810f876_a70a7284",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-07-25T22:29:30Z",
+      "side": 1,
+      "message": "BTW, some of these things are news to me. Philip, are you signed up to make the necessary firmware changes? Because I am not (as far as I\u0027m aware right now).",
       "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

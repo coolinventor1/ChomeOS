@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dc383644_0f5993b6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T21:36:59Z",
+      "side": 1,
+      "message": "No, it *does* work, and I\u0027ve verified it. You just need to keep it outside the \u0026spi2 {} block, since the \u0027\u0026\u0027 reference resolves to a full path (which would be incorrect to stick inside \u0026spi2). (And to be extra sure: some imx6 boards use this syntax upstream.)\n\ni.e.:\n\n// Somewhere up at the top, with other deletes?\n/delete-node/ \u0026hotword_codec;\n...\n\u0026spi2 {\n    // carry on as usual\n};",
+      "parentUuid": "042dffd8_f0cabd1b",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "09cebbc68d0216eb88cae88924c95f3b575077be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30fa41c6_27c29a38",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 4
@@ -89,6 +113,29 @@
         "startChar": 0,
         "endLine": 198,
         "endChar": 2
+      },
+      "revId": "09cebbc68d0216eb88cae88924c95f3b575077be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed09a3b_51b50e81",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T21:36:59Z",
+      "side": 1,
+      "message": "You probably want to drop the duplicate in -gru-bob.dtsi, -gru-gru.dtsi, and gru-scarlet-r0.dts now. And make -gru-kevin.dtsi use a \u0027\u0026wlan_host_wake_l { ... }\u0027 override now, to be more obvious.",
+      "range": {
+        "startLine": 1283,
+        "startChar": 2,
+        "endLine": 1283,
+        "endChar": 18
       },
       "revId": "09cebbc68d0216eb88cae88924c95f3b575077be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

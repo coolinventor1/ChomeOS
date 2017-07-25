@@ -88,6 +88,52 @@
     },
     {
       "key": {
+        "uuid": "11500617_3ba1a347",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T21:36:59Z",
+      "side": 1,
+      "message": "I\u0027m now quite sure this won\u0027t work as-is. IIUC, the current driver is going to look for exactly the 5 codecs that it has hardcoded there, and bail out with this if it can\u0027t reference all of them:\n\n[    2.397344] rk3399-gru-sound sound: \u0027rockchip,cpu\u0027[4] invalid\n[    2.397348] rk3399-gru-sound: probe of sound failed with error -22\n\nI\u0027ve filed this:\n\nhttps://issuetracker.google.com/issues/64034515",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3a6e95_1c80099e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T21:36:59Z",
+      "side": 1,
+      "message": "You\u0027ve misspelled \"disabled\". Not sure what the kernel will do with this.",
+      "range": {
+        "startLine": 234,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23bfaacc_d57f8346",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 7
@@ -104,6 +150,29 @@
         "startChar": 0,
         "endLine": 253,
         "endChar": 2
+      },
+      "revId": "8454d989880eb194063b6115580b8336d0317e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a17abf_131b1294",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T21:36:59Z",
+      "side": 1,
+      "message": "You probably want to drop the duplicate in -gru-bob.dtsi, -gru-gru.dtsi, and gru-scarlet-r0.dts now. And make -gru-kevin.dtsi use a \u0027\u0026wlan_host_wake_l { ... }\u0027 override now, to be more obvious.",
+      "range": {
+        "startLine": 1283,
+        "startChar": 2,
+        "endLine": 1283,
+        "endChar": 18
       },
       "revId": "8454d989880eb194063b6115580b8336d0317e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

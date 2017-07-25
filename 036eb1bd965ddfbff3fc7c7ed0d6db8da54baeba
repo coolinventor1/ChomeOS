@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c965af6d_80b9047f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2017-07-25T23:23:14Z",
+      "side": 1,
+      "message": "Why don\u0027t we only consider nefario for now? At this moment nefario \u003d\u003d dave. If two projects diverge later, we can create another dts file for Dave.",
+      "parentUuid": "a9bba281_531b3c05",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8652ed9_db8c3a51",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 5

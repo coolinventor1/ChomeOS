@@ -526,7 +526,7 @@ static ssize_t sta_reset_rx_stats_write(struct file *file,
 	struct sta_info *sta = file->private_data;
 	struct ieee80211_local *local = sta->local;
 	struct station_info sinfo = {};
-	int i, ret;
+	int i;
 	bool val;
 
 	if (count > sizeof(_buf))
@@ -593,7 +593,7 @@ static ssize_t sta_reset_rx_stats_write(struct file *file,
 	for (i = 0; i < IEEE80211_RATE_TABLE_NUM; i++)
 		sta->rx_rate_byte[i] = 0;
 
-	return ret ?: count;
+	return count;
 }
 
 STA_OPS_RW(reset_rx_stats);

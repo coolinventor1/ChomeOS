@@ -410,6 +410,13 @@ static void rk3399_dmcfreq_throttle_work(struct work_struct *work)
 	devfreq_event_set_event(dmcfreq->edev);
 }
 
+int rk3399_dmcfreq_set_voltage(struct rk3399_dmcfreq *dmcfreq, int uV)
+{
+	if (dmcfreq->vdd_center)
+		return regulator_set_voltage(dmcfreq->vdd_center, uV, uV);
+	return 0;
+}
+
 static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 				 u32 flags)
 {
@@ -500,8 +507,7 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	 * If frequency scaling from high to low, adjust frequency first.
 	 */
 	if (old_clk_rate < target_rate) {
-		err = regulator_set_voltage(dmcfreq->vdd_center, target_volt,
-					    target_volt);
+		err = rk3399_dmcfreq_set_voltage(dmcfreq, target_volt);
 		if (err) {
 			dev_err(dev, "Cannot set voltage %lu uV\n",
 				target_volt);
@@ -513,8 +519,7 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	if (err) {
 		dev_err(dev, "Cannot set frequency %lu (%d)\n", target_rate,
 			err);
-		regulator_set_voltage(dmcfreq->vdd_center, dmcfreq->volt,
-				      dmcfreq->volt);
+		rk3399_dmcfreq_set_voltage(dmcfreq, dmcfreq->volt);
 		goto out;
 	}
 
@@ -538,12 +543,10 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	if (dmcfreq->rate != target_rate) {
 		dev_dbg(dev, "Got wrong frequency, Request %lu, Current %lu\n",
 			target_rate, dmcfreq->rate);
-		regulator_set_voltage(dmcfreq->vdd_center, dmcfreq->volt,
-				      dmcfreq->volt);
+		rk3399_dmcfreq_set_voltage(dmcfreq, dmcfreq->volt);
 		goto out;
 	} else if (old_clk_rate > target_rate)
-		err = regulator_set_voltage(dmcfreq->vdd_center, target_volt,
-					    target_volt);
+		err = rk3399_dmcfreq_set_voltage(dmcfreq, target_volt);
 	if (err)
 		dev_err(dev, "Cannot set voltage %lu uV\n", target_volt);
 	else
@@ -770,10 +773,23 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	mutex_init(&data->lock);
 	mutex_init(&data->en_lock);
 
-	data->vdd_center = devm_regulator_get(dev, "center");
+	data->vdd_center = devm_regulator_get_optional(dev, "center");
 	if (IS_ERR(data->vdd_center)) {
-		dev_err(dev, "Cannot get the regulator \"center\"\n");
-		return PTR_ERR(data->vdd_center);
+		if (PTR_ERR(data->vdd_center) == -EPROBE_DEFER) {
+			dev_warn(dev, "regulator \"center\" not ready\n");
+			return -EPROBE_DEFER;
+		} else if (PTR_ERR(data->vdd_center) == -ENODEV) {
+
+			/*
+			 * there may use fix center regulator,
+			 * and do not defined vdd_center in DTS
+			 */
+			data->vdd_center = NULL;
+			dev_dbg(dev, "do not have regulator \"center\"\n");
+		} else {
+			dev_err(dev, "Cannot get the regulator \"center\"\n");
+			return PTR_ERR(data->vdd_center);
+		}
 	}
 
 	data->dmc_clk = devm_clk_get(dev, "dmc_clk");

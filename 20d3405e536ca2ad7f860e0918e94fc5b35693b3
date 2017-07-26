@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6c2f064_ef3b9861",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-26T18:23:30Z",
+      "side": 1,
+      "message": "Brian\u0027s comment in #7 wasn\u0027t addressed:\n\n\u003e You probably want to drop the duplicate in -gru-bob.dtsi, -gru-gru.dtsi, \n\u003e and gru-scarlet-r0.dts now. And make -gru-kevin.dtsi use a \n\u003e \u0027\u0026wlan_host_wake_l { ... }\u0027 override now, to be more obvious.",
+      "range": {
+        "startLine": 1283,
+        "startChar": 2,
+        "endLine": 1286,
+        "endChar": 0
+      },
+      "revId": "20d3405e536ca2ad7f860e0918e94fc5b35693b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

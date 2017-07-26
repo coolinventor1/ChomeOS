@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d01746_803b7926",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-07-26T22:47:18Z",
+      "side": 0,
+      "message": "Hmm, if we are not retrying should we abort here or continue to try and handle the next interrupt condition anyway?",
+      "range": {
+        "startLine": 2470,
+        "startChar": 0,
+        "endLine": 2472,
+        "endChar": 14
+      },
+      "revId": "d9d2b4c6e8eff45473af3a87aeeebaaa19e95dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

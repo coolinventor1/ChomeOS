@@ -65,7 +65,7 @@ static int hammer_register_leds(struct hid_device *hdev)
 		hammer_kbd_brightness_set_blocking;
 	kbd_backlight->cdev.flags = LED_HW_PLUGGABLE;
 
-	// Set backlight to 0% initially.
+	/* Set backlight to 0% initially. */
 	hammer_kbd_brightness_set_blocking(&kbd_backlight->cdev, 0);
 
 	return devm_led_classdev_register(&hdev->dev, &kbd_backlight->cdev);

@@ -340,7 +340,7 @@ static int __i915_sw_fence_await_sw_fence(struct i915_sw_fence *fence,
 	if (!wq) {
 		wq = kmalloc(sizeof(*wq), gfp);
 		if (!wq) {
-			if (!gfpflags_allow_blocking(gfp))
+			if (!(gfp & __GFP_WAIT))
 				return -ENOMEM;
 
 			i915_sw_fence_wait(signaler);
@@ -434,7 +434,7 @@ int i915_sw_fence_await_dma_fence(struct i915_sw_fence *fence,
 
 	cb = kmalloc(sizeof(*cb), gfp);
 	if (!cb) {
-		if (!gfpflags_allow_blocking(gfp))
+		if (!(gfp & __GFP_WAIT))
 			return -ENOMEM;
 
 		return dma_fence_wait(dma, false);

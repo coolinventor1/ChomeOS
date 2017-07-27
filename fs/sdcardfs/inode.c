@@ -38,8 +38,8 @@ const struct cred *override_fsids(struct sdcardfs_sb_info *sbi,
 		uid = AID_MEDIA_OBB;
 	else
 		uid = multiuser_get_uid(data->userid, sbi->options.fs_low_uid);
-	cred->fsuid = make_kuid(&init_user_ns, uid);
-	cred->fsgid = make_kgid(&init_user_ns, sbi->options.fs_low_gid);
+	cred->fsuid = make_kuid(current_user_ns(), uid);
+	cred->fsgid = make_kgid(current_user_ns(), sbi->options.fs_low_gid);
 
 	old_cred = override_creds(cred);
 
@@ -636,8 +636,8 @@ static int sdcardfs_permission(struct vfsmount *mnt, struct inode *inode, int ma
 	 * locks must be dealt with to avoid undefined behavior.
 	 */
 	copy_attrs(&tmp, inode);
-	tmp.i_uid = make_kuid(&init_user_ns, top->d_uid);
-	tmp.i_gid = make_kgid(&init_user_ns, get_gid(mnt, top));
+	tmp.i_uid = make_kuid(current_user_ns(), top->d_uid);
+	tmp.i_gid = make_kgid(current_user_ns(), get_gid(mnt, top));
 	tmp.i_mode = (inode->i_mode & S_IFMT)
 			| get_mode(mnt, SDCARDFS_I(inode), top);
 	data_put(top);
@@ -713,8 +713,8 @@ static int sdcardfs_setattr(struct vfsmount *mnt, struct dentry *dentry, struct 
 	 *
 	 */
 	copy_attrs(&tmp, inode);
-	tmp.i_uid = make_kuid(&init_user_ns, top->d_uid);
-	tmp.i_gid = make_kgid(&init_user_ns, get_gid(mnt, top));
+	tmp.i_uid = make_kuid(current_user_ns(), top->d_uid);
+	tmp.i_gid = make_kgid(current_user_ns(), get_gid(mnt, top));
 	tmp.i_mode = (inode->i_mode & S_IFMT)
 			| get_mode(mnt, SDCARDFS_I(inode), top);
 	tmp.i_size = i_size_read(inode);
@@ -829,8 +829,8 @@ static int sdcardfs_fillattr(struct vfsmount *mnt,
 	stat->ino = inode->i_ino;
 	stat->mode = (inode->i_mode  & S_IFMT) | get_mode(mnt, info, top);
 	stat->nlink = inode->i_nlink;
-	stat->uid = make_kuid(&init_user_ns, top->d_uid);
-	stat->gid = make_kgid(&init_user_ns, get_gid(mnt, top));
+	stat->uid = make_kuid(current_user_ns(), top->d_uid);
+	stat->gid = make_kgid(current_user_ns(), get_gid(mnt, top));
 	stat->rdev = inode->i_rdev;
 	stat->size = i_size_read(inode);
 	stat->atime = inode->i_atime;

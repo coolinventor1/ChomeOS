@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "f2fffeca_82321f87",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-07-27T01:05:18Z",
+      "side": 1,
+      "message": "The ODM told us on 7/25, forward mail to you the latest schematic and information.",
+      "parentUuid": "14cfc462_ac9787ec",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "036eb1bd965ddfbff3fc7c7ed0d6db8da54baeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f1f0bf1_16c1448b",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 5

@@ -200,9 +200,9 @@ static __init int sync_debugfs_init(void)
 	 * no need to protect it against removal races. The use of
 	 * debugfs_create_file_unsafe() is actually safe here.
 	 */
-	debugfs_create_file_unsafe("info", 0444, dbgfs, NULL,
+	debugfs_create_file("info", 0444, dbgfs, NULL,
 				   &sync_info_debugfs_fops);
-	debugfs_create_file_unsafe("sw_sync", 0644, dbgfs, NULL,
+	debugfs_create_file("sw_sync", 0644, dbgfs, NULL,
 				   &sw_sync_debugfs_fops);
 
 	return 0;

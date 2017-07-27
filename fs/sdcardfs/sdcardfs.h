@@ -82,9 +82,9 @@
  */
 #define fixup_tmp_permissions(x)	\
 	do {						\
-		(x)->i_uid = make_kuid(&init_user_ns,	\
+		(x)->i_uid = make_kuid(current_user_ns(),	\
 				SDCARDFS_I(x)->data->d_uid);	\
-		(x)->i_gid = make_kgid(&init_user_ns, AID_SDCARD_RW);	\
+		(x)->i_gid = make_kgid(current_user_ns(), AID_SDCARD_RW);	\
 		(x)->i_mode = ((x)->i_mode & S_IFMT) | 0775;\
 	} while (0)
 
@@ -562,8 +562,8 @@ static inline int prepare_dir(const char *path_s, uid_t uid, gid_t gid, mode_t m
 		goto out_dput;
 	}
 
-	attrs.ia_uid = make_kuid(&init_user_ns, uid);
-	attrs.ia_gid = make_kgid(&init_user_ns, gid);
+	attrs.ia_uid = make_kuid(current_user_ns(), uid);
+	attrs.ia_gid = make_kgid(current_user_ns(), gid);
 	attrs.ia_valid = ATTR_UID | ATTR_GID;
 	mutex_lock(&d_inode(dent)->i_mutex);
 	notify_change2(parent.mnt, dent, &attrs, NULL);
@@ -632,8 +632,8 @@ static inline void sdcardfs_copy_and_fix_attrs(struct inode *dest, const struct 
 {
 	dest->i_mode = (src->i_mode  & S_IFMT) | S_IRWXU | S_IRWXG |
 			S_IROTH | S_IXOTH; /* 0775 */
-	dest->i_uid = make_kuid(&init_user_ns, SDCARDFS_I(dest)->data->d_uid);
-	dest->i_gid = make_kgid(&init_user_ns, AID_SDCARD_RW);
+	dest->i_uid = make_kuid(current_user_ns(), SDCARDFS_I(dest)->data->d_uid);
+	dest->i_gid = make_kgid(current_user_ns(), AID_SDCARD_RW);
 	dest->i_rdev = src->i_rdev;
 	dest->i_atime = src->i_atime;
 	dest->i_mtime = src->i_mtime;

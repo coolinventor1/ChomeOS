@@ -433,7 +433,7 @@ static struct file_system_type sdcardfs_fs_type = {
 	.mount2		= sdcardfs_mount,
 	.alloc_mnt_data = sdcardfs_alloc_mnt_data,
 	.kill_sb	= sdcardfs_kill_sb,
-	.fs_flags	= 0,
+	.fs_flags	= FS_USERNS_MOUNT,
 };
 MODULE_ALIAS_FS(SDCARDFS_NAME);
 

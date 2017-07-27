@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a671c935_6526169d",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-07-27T08:52:06Z",
+      "side": 1,
+      "message": "I can\u0027t believe I named this widget switch.  Can we make it \"HPR Enable\" or something like that?\nThen this can probably go upstream too.",
+      "range": {
+        "startLine": 1079,
+        "startChar": 18,
+        "endLine": 1079,
+        "endChar": 24
+      },
+      "revId": "46b72514b09a564d75ec5fc0b62eba817e4a3b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

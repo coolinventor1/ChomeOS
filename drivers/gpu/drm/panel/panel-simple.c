@@ -571,15 +571,15 @@ static const struct panel_desc avic_tm070ddh03 = {
 };
 
 static const struct drm_display_mode bitland_bt116hdan001_mode = {
-	.clock = 76300,
+	.clock = 75000,
 	.hdisplay = 1366,
 	.hsync_start = 1366 + 48,
 	.hsync_end = 1366 + 48 + 32,
-	.htotal = 1366 + 48 + 32 + 154,
+	.htotal = 1366 + 48 + 32 + 79,
 	.vdisplay = 768,
 	.vsync_start = 768 + 4,
 	.vsync_end = 768 + 4 + 6,
-	.vtotal = 768 + 4 + 6 + 16,
+	.vtotal = 768 + 4 + 6 + 42,
 	.vrefresh = 60,
 	.flags = DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC,
 };
@@ -973,15 +973,15 @@ static const struct panel_desc innolux_zj070na_01p = {
 };
 
 static const struct drm_display_mode kd_kd116n9_30nh_mode = {
-	.clock = 69300,
+	.clock = 72727,
 	.hdisplay = 1366,
 	.hsync_start = 1366 + 30,
 	.hsync_end = 1366 + 30 + 14,
-	.htotal = 1366 + 30 + 14 + 46,
+	.htotal = 1366 + 30 + 14 + 92,
 	.vdisplay = 768,
 	.vsync_start = 768 + 6,
 	.vsync_end = 768 + 6 + 6,
-	.vtotal = 768 + 6 + 6 + 13,
+	.vtotal = 768 + 6 + 6 + 27,
 	.vrefresh = 60,
 	.flags = DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC,
 };

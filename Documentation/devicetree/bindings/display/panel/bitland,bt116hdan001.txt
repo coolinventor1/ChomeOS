@@ -1,0 +1,7 @@
+BITLAND BT116HDAN001 is 11.58” (1336xRGBx768) TFT LCD Panel
+
+Required properties:
+- compatible: should be "bitland,bt116hdan001"
+
+This binding is compatible with the simple-panel binding, which is specified
+in simple-panel.txt in this directory.

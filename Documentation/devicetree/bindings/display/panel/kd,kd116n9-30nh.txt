@@ -1,0 +1,7 @@
+K&D KD116N9-30NH is 11.6” (1366 * 768) а-Si color TFT LCD Panel
+
+Required properties:
+- compatible: should be "kd,kd116n9-30nh"
+
+This binding is compatible with the simple-panel binding, which is specified
+in simple-panel.txt in this directory.

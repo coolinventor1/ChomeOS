@@ -251,6 +251,7 @@ static int evdi_user_framebuffer_dirty(struct drm_framebuffer *fb,
 }
 
 static int evdi_user_framebuffer_create_handle(struct drm_framebuffer *fb,
+					       unsigned int format_plane_index,
 					       struct drm_file *file_priv,
 					       unsigned int *handle)
 {

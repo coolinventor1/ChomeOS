@@ -22,6 +22,30 @@
       "revId": "20d3405e536ca2ad7f860e0918e94fc5b35693b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d3147f_aeffef73",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-28T01:16:36Z",
+      "side": 1,
+      "message": "Oh, sorry for miss it, have done now",
+      "parentUuid": "c6c2f064_ef3b9861",
+      "range": {
+        "startLine": 1283,
+        "startChar": 2,
+        "endLine": 1286,
+        "endChar": 0
+      },
+      "revId": "20d3405e536ca2ad7f860e0918e94fc5b35693b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

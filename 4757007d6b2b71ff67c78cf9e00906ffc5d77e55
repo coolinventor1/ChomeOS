@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2451bed4_1413a361",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2017-07-28T23:49:40Z",
+      "side": 1,
+      "message": "These need to be overridden on scarlet p2+:\nBIGCPU: min \u003d 0.800074V, max \u003d 1.299226V\nGPU: min \u003d 0.799600V, max \u003d 1.099000V\nLITCPU: min \u003d 0.802122V, max \u003d 1.199620V",
+      "range": {
+        "startLine": 188,
+        "startChar": 29,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

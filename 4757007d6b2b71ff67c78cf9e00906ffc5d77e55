@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b855819e_1a907d7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-29T01:53:23Z",
+      "side": 1,
+      "message": "We don\u0027t need this for kernel changes",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "453eff4d_4784bb82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-29T01:53:23Z",
+      "side": 1,
+      "message": "I hope by now we have a better test than this?",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a8d958c_79e71f88",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r1.dts",
         "patchSetId": 10
@@ -18,6 +64,52 @@
         "startChar": 31,
         "endLine": 69,
         "endChar": 36
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ba10fa_3536e8d5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-29T01:53:23Z",
+      "side": 1,
+      "message": "So, you\u0027ve reassigned this, but you didn\u0027t reassign its associated pinctrl -- wlan_module_reset_l. On this chip, it\u0027s called \"wl_en\". Since we\u0027ve removed it from the pinctrl hogs (a hack we did for Marvell\u0027s sequencing), we should probably put it here in this fake \"regulator\" instead.\n\nDavid, do you know if it\u0027s safe to treat this the same as on Marvell? It seems like it\u0027s fine if we hold it high, same as we\u0027d do for PD# (a.k.a. MODULE_RESET#).",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff542bf_e400b905",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-29T01:53:23Z",
+      "side": 1,
+      "message": "Extra blank line",
+      "range": {
+        "startLine": 279,
+        "startChar": 52,
+        "endLine": 280,
+        "endChar": 0
       },
       "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

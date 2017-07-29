@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "22ac4498_f3162869",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-07-29T02:14:50Z",
+      "side": 1,
+      "message": "Does this mean we\u0027re going to try running the backlight at 1/(3337ns) so 300kHz? This seems like an awfully high frequency.\n\nI suggest something in between 500Hz - 1000Hz.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38ba10fa_3536e8d5",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 10

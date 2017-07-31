@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80b79a9_05e3f290",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T17:36:33Z",
+      "side": 1,
+      "message": "IIRC it\u0027s important to round up to 72728.",
+      "range": {
+        "startLine": 976,
+        "startChar": 14,
+        "endLine": 976,
+        "endChar": 15
+      },
+      "revId": "659861701d3cb18e44fe17d15b161a1eab6ad0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

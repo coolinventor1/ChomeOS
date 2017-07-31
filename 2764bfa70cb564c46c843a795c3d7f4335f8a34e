@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c51624d3_0aa4e1a0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-07-31T08:36:42Z",
+      "side": 1,
+      "message": "Error: /mnt/host/source/src/third_party/kernel/v4.4/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi:116.15-26 Label or path dmic_codec not found\nError: /mnt/host/source/src/third_party/kernel/v4.4/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi:119.15-29 Label or path hotword_codec not found\nFATAL ERROR: Syntax error parsing input tree\n\n\nSince Hsin-Yu Chao Revert \"CHROMIUM: ASoC: rt5514: Make hotword implementation compatible with Chrome\" on TOT.\n\nSo need change name for these node too",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "2764bfa70cb564c46c843a795c3d7f4335f8a34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

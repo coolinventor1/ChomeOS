@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c10c40_596f41fd",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T16:05:16Z",
+      "side": 1,
+      "message": "Personally I think everything would be a lot cleaner if you just added a call:\n\n int rk3399_dmcfreq_set_voltage(struct rk3399_dmcfreq *dmcfreq, int uV)\n {\n   if (dmcfreq-\u003evdd_center)\n     return regulator_set_voltage(dmcfreq-\u003evdd_center, uV, uV);\n   return 0;\n }\n\nNow you don\u0027t need to add \"if\" tests everywhere--just switch the function being used to set the voltage.",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 512,
+        "endChar": 2
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd830e1_eb89bba7",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T16:05:16Z",
+      "side": 1,
+      "message": "I probably would have just changed this to devm_regulator_get_optional().  Then you keep the devm.  ...and nothing about this patch talks about why this regulator would need to be exclusive.",
+      "range": {
+        "startLine": 781,
+        "startChar": 20,
+        "endLine": 781,
+        "endChar": 43
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b7a273_cb34bbe6",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T16:05:16Z",
+      "side": 1,
+      "message": "This is not the right test because:\n* You need to check for -EPROBE_DEFER.  In that case you definitely need to pass the error to the caller (and shouldn\u0027t print any error).\n* You should specifically check for -ENODEV and only set data-\u003evdd_center to NULL if that error code is returned.  For all other error codes you should print an error and pass the error to the caller.",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 32
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92be6de_cc16ab16",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T16:05:16Z",
+      "side": 1,
+      "message": "We expect this to run on every boot for many devices.  We really don\u0027t want WARN level errors that are totally expected and correct.  Change to dev_dbg.",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 57
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

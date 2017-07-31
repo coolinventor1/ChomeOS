@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c861e26_672151f4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-07-31T23:41:24Z",
+      "side": 1,
+      "message": "So according to our latest discussions you should take all these out and only leave the nefario ones, right?",
+      "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

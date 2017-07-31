@@ -16,6 +16,24 @@
       "revId": "4504f6dcbb0829cd4590a0cbfd1c6ec4a9642b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d9c48c7_15909021",
+        "filename": "drivers/gpu/drm/i915/intel_hotplug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-07-31T19:09:08Z",
+      "side": 0,
+      "message": "It looks like the patch preserves the behavior handed out to \"mst\" ports (We let them handled by MST helpers before the patch as well as after the patch)? Also, I assume if it breaks them, then they are broken in our ToT already (https://chromium-review.googlesource.com/c/510405/). Sorry, please let me know if I misunderstood your comment (I don\u0027t understand \"mst\" / graphics driver in general).",
+      "parentUuid": "12e438a8_3b30b513",
+      "revId": "4504f6dcbb0829cd4590a0cbfd1c6ec4a9642b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

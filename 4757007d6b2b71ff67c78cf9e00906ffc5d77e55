@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "fdf9ce93_3060dfdd",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-31T06:29:12Z",
+      "side": 1,
+      "message": "yes, i not aware it before, you are right, will modify it to 1KHz, thank you",
+      "parentUuid": "22ac4498_f3162869",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38ba10fa_3536e8d5",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 10
@@ -105,6 +129,30 @@
       "writtenOn": "2017-07-29T01:53:23Z",
       "side": 1,
       "message": "So, you\u0027ve reassigned this, but you didn\u0027t reassign its associated pinctrl -- wlan_module_reset_l. On this chip, it\u0027s called \"wl_en\". Since we\u0027ve removed it from the pinctrl hogs (a hack we did for Marvell\u0027s sequencing), we should probably put it here in this fake \"regulator\" instead.\n\nDavid, do you know if it\u0027s safe to treat this the same as on Marvell? It seems like it\u0027s fine if we hold it high, same as we\u0027d do for PD# (a.k.a. MODULE_RESET#).",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7a6716_0cc26afa",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-31T06:29:12Z",
+      "side": 1,
+      "message": "I am confuse about wifi power control now(forgive me not familiar with it), i start other patch to handle it, i think we can disscuss in that patch:\nhttps://chromium-review.googlesource.com/c/593409/1\n\nand i still don\u0027t know how to handle WLAN_RF_KILL_1V8_L and BT_RF_KILL_1_8_L now.",
+      "parentUuid": "38ba10fa_3536e8d5",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -137,6 +185,30 @@
       "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d9f3c0_4ba0f98e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-07-31T06:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff542bf_e400b905",
+      "range": {
+        "startLine": 279,
+        "startChar": 52,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "4757007d6b2b71ff67c78cf9e00906ffc5d77e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -80,6 +80,20 @@
 		gpio = <&gpio4 27 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&ppvar_sys>;
 	};
+
+	/* EC turns on pp3300_s3_en */
+	pp3300_s3: pp3300 {
+	};
+
+	wlan_pd_3v3: wlan-pd-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "wlan_pd_3v3";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wlan_pd_1v8_l>;
+		enable-active-high;
+		gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&pp3300_s3>;
+	};
 };
 
 /* REGULATOR OVERRIDES (node deletions first) */
@@ -89,6 +103,8 @@
 /delete-node/ &pp1800_audio;
 /delete-node/ &pp1500_ap_io;
 /delete-node/ &pp3300_disp;
+/delete-node/ &pp3300_wifi_bt;
+/delete-node/ &wlan_pd_n;
 
 &ppvar_bigcpu {
 	pwms = <&pwm3 0 3337 0>;
@@ -97,6 +113,14 @@
 &ppvar_sd_card_io {
 	states = <1800000 0x0 3300000 0x1>;
 	regulator-max-microvolt = <3300000>;
+};
+
+&pp1800_pcie {
+	/delete-property/ pinctrl-names;
+	/delete-property/ pinctrl-0;
+	/delete-property/ regulator-enable-ramp-delay;
+	/delete-property/ enable-active-high;
+	/delete-property/ gpio;
 };
 
 &pp3000_sd_slot {
@@ -177,6 +201,22 @@
 
 &pcie0 {
 	ep-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+
+	vpcie3v3-supply = <&wlan_pd_3v3>;
+	vpcie1v8-supply = <&pp1800_pcie>;
+};
+
+&pci_rootport {
+	qcom_wifi: wifi@0,0 {
+		compatible = "qcom,qca6174-wifi";
+		reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
+		       0x83010000 0x0 0x00100000 0x0 0x00100000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wlan_host_wake_l>;
+		interrupt-parent = <&gpio1>;
+		interrupts = <3 IRQ_TYPE_LEVEL_LOW>;
+		wakeup-source;
+	};
 };
 
 &sdmmc {
@@ -229,10 +269,6 @@
 
 &wake_on_bt {
 	gpios = <&gpio1 2 GPIO_ACTIVE_LOW>;
-};
-
-&wlan_pd_n {
-	gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 };
 
 /* PINCTRL OVERRIDES */
@@ -289,6 +325,7 @@
 /delete-node/ &pp1500_en;
 /delete-node/ &pp3300_disp_en;
 /delete-node/ &pp3000_en;
+/delete-node/ &wlan_module_pd_l;
 
 &pinctrl {
 	pinctrl-0 = <
@@ -301,5 +338,9 @@
 
 	ppvarn_lcd_en: ppvarn-lcd-en {
 		rockchip,pins = <4 28 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
+	wlan_pd_1v8_l: wlan-pd-1v8-l {
+		rockchip,pins = <0 4 RK_FUNC_GPIO &pcfg_pull_none>;
 	};
 };

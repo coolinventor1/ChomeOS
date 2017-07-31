@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9172a1_4da52bb0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-31T20:47:05Z",
+      "side": 1,
+      "message": "This is wrong now.  As far as I can tell, it should be:\n\n/*\n * Override list to remove \u0026headsetcodec from rockchip,codec list since\n * there\u0027s no rt5514.\n */\n\u0026sound {\n\trockchip,codec \u003d \u003c\u0026max98357a \u0026codec \u0026cdn_dp\u003e;\n};\n\n...of course that assumes that the sound driver has been updated to handle this properly.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 2
+      },
+      "revId": "404eb2c1eae288eb81b74ce612229adb401bc7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

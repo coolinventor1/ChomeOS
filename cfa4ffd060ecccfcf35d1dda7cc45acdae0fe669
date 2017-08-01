@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24fabea7_42a34b73",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T16:00:34Z",
+      "side": 1,
+      "message": "EPROBE_DEFER is supposed to be silent.",
+      "range": {
+        "startLine": 779,
+        "startChar": 3,
+        "endLine": 779,
+        "endChar": 53
+      },
+      "revId": "cfa4ffd060ecccfcf35d1dda7cc45acdae0fe669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

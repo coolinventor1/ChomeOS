@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4349fbf9_f5a86a09",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-08-01T00:57:02Z",
+      "side": 1,
+      "message": "We could also just put a fixed regulator in the DTS. This will propagate errors when the opp wants a different voltage when we have a fixed regulator.",
+      "parentUuid": "9dd830e1_eb89bba7",
+      "range": {
+        "startLine": 781,
+        "startChar": 20,
+        "endLine": 781,
+        "endChar": 43
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94b7a273_cb34bbe6",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2017-07-31T16:05:16Z",
       "side": 1,
       "message": "This is not the right test because:\n* You need to check for -EPROBE_DEFER.  In that case you definitely need to pass the error to the caller (and shouldn\u0027t print any error).\n* You should specifically check for -ENODEV and only set data-\u003evdd_center to NULL if that error code is returned.  For all other error codes you should print an error and pass the error to the caller.",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 32
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b615bc_be6b2112",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-08-01T00:57:02Z",
+      "side": 1,
+      "message": "Should probably fix in a patch before this (for the -EPROBE_DEFER) then add -ENODEV in this patch.",
+      "parentUuid": "94b7a273_cb34bbe6",
       "range": {
         "startLine": 782,
         "startChar": 1,

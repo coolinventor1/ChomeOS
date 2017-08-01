@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d33e2ed_f9704f70",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-01T05:00:20Z",
+      "side": 1,
+      "message": "ppvarn_lcd should be placed before ppvarp_lcd",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "1ba3c2d6a88b59819a62b240fcbff610886d9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab521090_3d46cd7b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-01T05:00:20Z",
+      "side": 1,
+      "message": "one line is enough",
+      "range": {
+        "startLine": 149,
+        "startChar": 14,
+        "endLine": 151,
+        "endChar": 19
+      },
+      "revId": "1ba3c2d6a88b59819a62b240fcbff610886d9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e16f50_aff8c1d0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-01T05:00:20Z",
+      "side": 1,
+      "message": "why remove wlan_module_reset_l?",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 300,
+        "endChar": 3
+      },
+      "revId": "1ba3c2d6a88b59819a62b240fcbff610886d9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -68,6 +68,30 @@
       "revId": "1ba3c2d6a88b59819a62b240fcbff610886d9efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc939c4f_e9ecce0e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-01T05:10:08Z",
+      "side": 1,
+      "message": "hmm, sorry, this is already discussed, please ignore it.",
+      "parentUuid": "76e16f50_aff8c1d0",
+      "range": {
+        "startLine": 296,
+        "startChar": 10,
+        "endLine": 300,
+        "endChar": 3
+      },
+      "revId": "1ba3c2d6a88b59819a62b240fcbff610886d9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

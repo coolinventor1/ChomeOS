@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "590096a0_cfcebd51",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-01T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c10c40_596f41fd",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 512,
+        "endChar": 2
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dd830e1_eb89bba7",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2876c8b3_524763c8",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-01T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4349fbf9_f5a86a09",
+      "range": {
+        "startLine": 781,
+        "startChar": 20,
+        "endLine": 781,
+        "endChar": 43
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "86706f5e_4057d7a2",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-01T03:00:24Z",
+      "side": 1,
+      "message": "Hi Derek, the original code have returned  EPROBE_DEFER error to caller, there will \n\"return PTR_ERR(data-\u003evdd_center);\"",
+      "parentUuid": "44b615bc_be6b2112",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 32
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c92be6de_cc16ab16",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 2
@@ -139,6 +211,30 @@
       "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe80680c_8b21ec19",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-01T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92be6de_cc16ab16",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 57
+      },
+      "revId": "0bff0e7575b421b52c6f004d2edcf20cc612675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

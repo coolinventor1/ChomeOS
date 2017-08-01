@@ -220,6 +220,8 @@ struct sdcardfs_mount_options {
 	userid_t fs_user_id;
 	bool multiuser;
 	unsigned int reserved_mb;
+        bool fs_init_ns;
+        bool init_ns;
 };
 
 struct sdcardfs_vfsmount_options {
@@ -630,10 +632,14 @@ static inline int check_min_free_space(struct dentry *dentry, size_t size, int d
  */
 static inline void sdcardfs_copy_and_fix_attrs(struct inode *dest, const struct inode *src)
 {
+	struct sdcardfs_sb_info *sbi;
+	struct user_namespace *ns;
 	dest->i_mode = (src->i_mode  & S_IFMT) | S_IRWXU | S_IRWXG |
 			S_IROTH | S_IXOTH; /* 0775 */
-	dest->i_uid = make_kuid(current_user_ns(), SDCARDFS_I(dest)->data->d_uid);
-	dest->i_gid = make_kgid(current_user_ns(), AID_SDCARD_RW);
+	sbi = SDCARDFS_SB(dest->i_sb);
+	ns = sbi->options.init_ns ? &init_user_ns : current_user_ns();
+	dest->i_uid = make_kuid(ns, SDCARDFS_I(dest)->data->d_uid);
+	dest->i_gid = make_kgid(ns, AID_SDCARD_RW);
 	dest->i_rdev = src->i_rdev;
 	dest->i_atime = src->i_atime;
 	dest->i_mtime = src->i_mtime;

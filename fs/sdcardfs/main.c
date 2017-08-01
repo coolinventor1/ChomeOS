@@ -32,6 +32,8 @@ enum {
 	Opt_multiuser,
 	Opt_userid,
 	Opt_reserved_mb,
+	Opt_fs_init_ns,
+	Opt_init_ns,
 	Opt_err,
 };
 
@@ -44,6 +46,8 @@ static const match_table_t sdcardfs_tokens = {
 	{Opt_userid, "userid=%d"},
 	{Opt_multiuser, "multiuser"},
 	{Opt_reserved_mb, "reserved_mb=%u"},
+	{Opt_fs_init_ns, "fs_init_ns"},
+	{Opt_init_ns, "init_ns"},
 	{Opt_err, NULL}
 };
 
@@ -64,6 +68,8 @@ static int parse_options(struct super_block *sb, char *options, int silent,
 	vfsopts->gid = 0;
 	/* by default, 0MB is reserved */
 	opts->reserved_mb = 0;
+	opts->fs_init_ns = false;
+	opts->init_ns = false;
 
 	*debug = 0;
 
@@ -115,6 +121,11 @@ static int parse_options(struct super_block *sb, char *options, int silent,
 				return 0;
 			opts->reserved_mb = option;
 			break;
+		case Opt_fs_init_ns:
+			opts->fs_init_ns = true;
+			break;
+		case Opt_init_ns:
+			opts->init_ns = true;
 		/* unknown option */
 		default:
 			if (!silent)

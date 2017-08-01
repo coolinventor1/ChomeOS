@@ -174,6 +174,7 @@ void fixup_lower_ownership(struct dentry *dentry, const char *name)
 	struct sdcardfs_sb_info *sbi = SDCARDFS_SB(dentry->d_sb);
 	uid_t uid = sbi->options.fs_low_uid;
 	gid_t gid = sbi->options.fs_low_gid;
+	struct user_namespace *ns = sbi->options.init_ns ? &init_user_ns : current_user_ns();
 	struct iattr newattrs;
 
 	info = SDCARDFS_I(d_inode(dentry));
@@ -240,8 +241,8 @@ void fixup_lower_ownership(struct dentry *dentry, const char *name)
 	if (d_inode(path.dentry)->i_gid.val != gid || d_inode(path.dentry)->i_uid.val != uid) {
 retry_deleg:
 		newattrs.ia_valid = ATTR_GID | ATTR_UID | ATTR_FORCE;
-		newattrs.ia_uid = make_kuid(current_user_ns(), uid);
-		newattrs.ia_gid = make_kgid(current_user_ns(), gid);
+		newattrs.ia_uid = make_kuid(ns, uid);
+		newattrs.ia_gid = make_kgid(ns, gid);
 		if (!S_ISDIR(inode->i_mode))
 			newattrs.ia_valid |=
 				ATTR_KILL_SUID | ATTR_KILL_SGID | ATTR_KILL_PRIV;

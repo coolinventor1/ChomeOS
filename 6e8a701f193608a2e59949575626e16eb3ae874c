@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0f10fd0_023d15be",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T18:25:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c861e26_672151f4",
+      "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "939dffe4_943ee5d1",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d196e88c_34ee22d7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T18:25:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939dffe4_943ee5d1",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "8f98bfc6_3ee470de",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T18:25:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c37785_4837ec74",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "844c32a7_4d4dfe46",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 6
@@ -85,6 +151,30 @@
       "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e03121_c1eee750",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T18:25:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "844c32a7_4d4dfe46",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 0
+      },
+      "revId": "6e8a701f193608a2e59949575626e16eb3ae874c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

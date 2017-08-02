@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22ba854f_c2ae05b8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-08-02T07:30:32Z",
+      "side": 1,
+      "message": "Use something like this. Then we don\u0027t need #if 0 in mtk_mdp_m2m_s_selection.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/media/v4l2-core/v4l2-ioctl.c?h\u003dv4.13-rc3#n2173\n\n\tif (p-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)\n\t\tp-\u003etype \u003d V4L2_BUF_TYPE_VIDEO_CAPTURE;\n\telse if (p-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)\n\t\tp-\u003etype \u003d V4L2_BUF_TYPE_VIDEO_OUTPUT;\n\tret \u003d mtk_mdp_m2m_s_selection(file, fh, p);\n\tp-\u003etype \u003d old_type;",
+      "revId": "12f72481a3636c7e9a8669853d25c481d9e98d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2931,6 +2931,26 @@ ath10k_wmi_tlv_op_gen_peer_set_param(struct ath10k *ar, u32 vdev_id,
 	return skb;
 }
 
+static bool
+ath10k_wmi_tlv_peer_assoc_check_args(struct ath10k *ar,
+				     const struct wmi_peer_assoc_complete_arg
+				     *arg)
+{
+	if (arg->peer_mpdu_density > 16)
+		return false;
+	if (arg->peer_legacy_rates.num_rates > MAX_SUPPORTED_RATES)
+		return false;
+	if (arg->peer_ht_rates.num_rates > MAX_SUPPORTED_RATES)
+		return false;
+	if ((arg->peer_legacy_rates.num_rates == 0 &&
+	     arg->peer_phymode <= MODE_11GONLY) ||
+	    (arg->peer_ht_rates.num_rates == 0 &&
+	     arg->peer_phymode > MODE_11GONLY))
+		return false;
+
+	return true;
+}
+
 static struct sk_buff *
 ath10k_wmi_tlv_op_gen_peer_assoc(struct ath10k *ar,
 				 const struct wmi_peer_assoc_complete_arg *arg)
@@ -2942,11 +2962,7 @@ ath10k_wmi_tlv_op_gen_peer_assoc(struct ath10k *ar,
 	size_t len, legacy_rate_len, ht_rate_len;
 	void *ptr;
 
-	if (arg->peer_mpdu_density > 16)
-		return ERR_PTR(-EINVAL);
-	if (arg->peer_legacy_rates.num_rates > MAX_SUPPORTED_RATES)
-		return ERR_PTR(-EINVAL);
-	if (arg->peer_ht_rates.num_rates > MAX_SUPPORTED_RATES)
+	if (!ath10k_wmi_tlv_peer_assoc_check_args(ar, arg))
 		return ERR_PTR(-EINVAL);
 
 	legacy_rate_len = roundup(arg->peer_legacy_rates.num_rates,

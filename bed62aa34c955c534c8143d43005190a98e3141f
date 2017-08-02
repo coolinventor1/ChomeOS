@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec762cbf_d533285c",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2017-08-02T07:52:52Z",
+      "side": 1,
+      "message": "Is this a generally used property? Because it doesn\u0027t have a rockchip,... prefix like rockchip,codec has.",
+      "revId": "bed62aa34c955c534c8143d43005190a98e3141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

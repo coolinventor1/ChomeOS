@@ -16,6 +16,24 @@
       "revId": "bed62aa34c955c534c8143d43005190a98e3141f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d2e2e7_06c627f7",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-02T08:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec762cbf_d533285c",
+      "revId": "bed62aa34c955c534c8143d43005190a98e3141f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

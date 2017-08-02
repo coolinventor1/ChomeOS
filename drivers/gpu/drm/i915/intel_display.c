@@ -2165,7 +2165,7 @@ intel_pin_and_fence_fb_obj(struct drm_framebuffer *fb, unsigned int rotation)
 {
 	struct drm_device *dev = fb->dev;
 	struct drm_i915_private *dev_priv = to_i915(dev);
-	struct drm_i915_gem_object *obj = intel_fb_obj(fb);
+	struct drm_i915_gem_object *obj = to_intel_bo(fb->gem_objs[0]);
 	struct i915_ggtt_view view;
 	struct i915_vma *vma;
 	u32 alignment;
@@ -2501,7 +2501,7 @@ intel_fill_fb_info(struct drm_i915_private *dev_priv,
 		 * fb layout agrees with the fence layout. We already check that the
 		 * fb stride matches the fence stride elsewhere.
 		 */
-		if (i915_gem_object_is_tiled(intel_fb->obj) &&
+		if (i915_gem_object_is_tiled(to_intel_bo(intel_fb->base.gem_objs[0])) &&
 		    (x + width) * cpp > fb->pitches[i]) {
 			DRM_DEBUG("bad fb plane %d offset: 0x%x\n",
 				  i, fb->offsets[i]);
@@ -2587,9 +2587,9 @@ intel_fill_fb_info(struct drm_i915_private *dev_priv,
 		max_size = max(max_size, offset + size);
 	}
 
-	if (max_size * tile_size > to_intel_framebuffer(fb)->obj->base.size) {
+	if (max_size * tile_size > fb->gem_objs[0]->size) {
 		DRM_DEBUG("fb too big for bo (need %u bytes, have %zu bytes)\n",
-			  max_size * tile_size, to_intel_framebuffer(fb)->obj->base.size);
+			  max_size * tile_size, fb->gem_objs[0]->size);
 		return -EINVAL;
 	}
 
@@ -2811,7 +2811,7 @@ valid_fb:
 	intel_state->base.src = drm_plane_state_src(plane_state);
 	intel_state->base.dst = drm_plane_state_dest(plane_state);
 
-	obj = intel_fb_obj(fb);
+	obj = to_intel_bo(fb->gem_objs[0]);
 	if (i915_gem_object_is_tiled(obj))
 		dev_priv->preserve_bios_swizzle = true;
 
@@ -11970,7 +11970,7 @@ static void intel_mmio_flip_work_func(struct work_struct *w)
 	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
 	struct intel_framebuffer *intel_fb =
 		to_intel_framebuffer(crtc->base.primary->fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
+	struct drm_i915_gem_object *obj = to_intel_bo(intel_fb->base.gem_objs[0]);
 
 	WARN_ON(i915_gem_object_wait(obj, 0, MAX_SCHEDULE_TIMEOUT, NULL) < 0);
 
@@ -12070,7 +12070,7 @@ static int intel_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct drm_i915_private *dev_priv = to_i915(dev);
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
-	struct drm_i915_gem_object *obj = intel_fb_obj(fb);
+	struct drm_i915_gem_object *obj = to_intel_bo(fb->gem_objs[0]);
 	struct intel_crtc *intel_crtc = to_intel_crtc(crtc);
 	struct drm_plane *primary = crtc->primary;
 	enum pipe pipe = intel_crtc->pipe;
@@ -12086,7 +12086,7 @@ static int intel_crtc_page_flip(struct drm_crtc *crtc,
 	 * check to be safe.  In the future we may enable pageflipping from
 	 * a disabled primary plane.
 	 */
-	if (WARN_ON(intel_fb_obj(old_fb) == NULL))
+	if (WARN_ON(to_intel_bo(old_fb->gem_objs[0]) == NULL))
 		return -EBUSY;
 
 	/* Can't change pixel format via MI display flips. */
@@ -12224,7 +12224,7 @@ static int intel_crtc_page_flip(struct drm_crtc *crtc,
 	}
 
 	i915_gem_object_wait_priority(obj, 0, I915_PRIORITY_DISPLAY);
-	i915_gem_track_fb(intel_fb_obj(old_fb), obj,
+	i915_gem_track_fb(to_intel_bo(old_fb->gem_objs[0]), obj,
 			  to_intel_plane(primary)->frontbuffer_bit);
 	mutex_unlock(&dev->struct_mutex);
 
@@ -14549,8 +14549,8 @@ static void intel_atomic_track_fbs(struct drm_atomic_state *state)
 	int i;
 
 	for_each_plane_in_state(state, plane, old_plane_state, i)
-		i915_gem_track_fb(intel_fb_obj(old_plane_state->fb),
-				  intel_fb_obj(plane->state->fb),
+		i915_gem_track_fb(to_intel_bo(old_plane_state->fb->gem_objs[0]),
+				  to_intel_bo(plane->state->fb->gem_objs[0]),
 				  to_intel_plane(plane)->frontbuffer_bit);
 }
 
@@ -14726,8 +14726,8 @@ intel_prepare_plane_fb(struct drm_plane *plane,
 		to_intel_atomic_state(new_state->state);
 	struct drm_i915_private *dev_priv = to_i915(plane->dev);
 	struct drm_framebuffer *fb = new_state->fb;
-	struct drm_i915_gem_object *obj = intel_fb_obj(fb);
-	struct drm_i915_gem_object *old_obj = intel_fb_obj(plane->state->fb);
+	struct drm_i915_gem_object *obj = to_intel_bo(fb->gem_objs[0]);
+	struct drm_i915_gem_object *old_obj = to_intel_bo(plane->state->fb->gem_objs[0]);
 	int ret;
 
 	if (!obj && !old_obj)
@@ -15032,7 +15032,7 @@ intel_legacy_cursor_update(struct drm_plane *plane,
 	if (INTEL_INFO(dev_priv)->cursor_needs_physical) {
 		int align = IS_I830(dev_priv) ? 16 * 1024 : 256;
 
-		ret = i915_gem_object_attach_phys(intel_fb_obj(fb), align);
+		ret = i915_gem_object_attach_phys(to_intel_bo(fb->gem_objs[0]), align);
 		if (ret) {
 			DRM_DEBUG_KMS("failed to attach phys object\n");
 			goto out_unlock;
@@ -15054,7 +15054,8 @@ intel_legacy_cursor_update(struct drm_plane *plane,
 	old_fb = old_plane_state->fb;
 	old_vma = to_intel_plane_state(old_plane_state)->vma;
 
-	i915_gem_track_fb(intel_fb_obj(old_fb), intel_fb_obj(fb),
+	i915_gem_track_fb(to_intel_bo(old_fb->gem_objs[0]),
+                          to_intel_bo(fb->gem_objs[0]),
 			  intel_plane->frontbuffer_bit);
 
 	/* Swap plane state */
@@ -15218,7 +15219,7 @@ intel_check_cursor_plane(struct drm_plane *plane,
 			 struct intel_plane_state *state)
 {
 	struct drm_framebuffer *fb = state->base.fb;
-	struct drm_i915_gem_object *obj = intel_fb_obj(fb);
+	struct drm_i915_gem_object *obj = to_intel_bo(fb->gem_objs[0]);
 	enum pipe pipe = to_intel_plane(plane)->pipe;
 	unsigned stride;
 	int ret;
@@ -15291,7 +15292,7 @@ intel_update_cursor_plane(struct drm_plane *plane,
 	struct drm_crtc *crtc = crtc_state->base.crtc;
 	struct intel_crtc *intel_crtc = to_intel_crtc(crtc);
 	struct drm_i915_private *dev_priv = to_i915(plane->dev);
-	struct drm_i915_gem_object *obj = intel_fb_obj(state->base.fb);
+	struct drm_i915_gem_object *obj = to_intel_bo(state->base.fb->gem_objs[0]);
 	uint32_t addr;
 
 	if (!obj)
@@ -15790,25 +15791,10 @@ static void intel_user_framebuffer_destroy(struct drm_framebuffer *fb)
 
 	drm_framebuffer_cleanup(fb);
 	mutex_lock(&dev->struct_mutex);
-	WARN_ON(!intel_fb->obj->framebuffer_references--);
-	i915_gem_object_put(intel_fb->obj);
+	WARN_ON(!to_intel_bo(intel_fb->base.gem_objs[0])->framebuffer_references--);
+	i915_gem_object_put(to_intel_bo(intel_fb->base.gem_objs[0]));
 	mutex_unlock(&dev->struct_mutex);
 	kfree(intel_fb);
-}
-
-static int intel_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-						struct drm_file *file,
-						unsigned int *handle)
-{
-	struct intel_framebuffer *intel_fb = to_intel_framebuffer(fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
-
-	if (obj->userptr.mm) {
-		DRM_DEBUG("attempting to use a userptr for a framebuffer, denied\n");
-		return -EINVAL;
-	}
-
-	return drm_gem_handle_create(file, &obj->base, handle);
 }
 
 static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
@@ -15819,7 +15805,7 @@ static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
 {
 	struct drm_device *dev = fb->dev;
 	struct intel_framebuffer *intel_fb = to_intel_framebuffer(fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
+	struct drm_i915_gem_object *obj = to_intel_bo(intel_fb->base.gem_objs[0]);
 
 	mutex_lock(&dev->struct_mutex);
 	if (obj->pin_display && obj->cache_dirty)
@@ -15832,7 +15818,6 @@ static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
 
 static const struct drm_framebuffer_funcs intel_fb_funcs = {
 	.destroy = intel_user_framebuffer_destroy,
-	.create_handle = intel_user_framebuffer_create_handle,
 	.dirty = intel_user_framebuffer_dirty,
 };
 
@@ -16018,7 +16003,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 		return -EINVAL;
 
 	drm_helper_mode_fill_fb_struct(dev, &intel_fb->base, mode_cmd);
-	intel_fb->obj = obj;
+	intel_fb->base.gem_objs[0] = &obj->base;
 
 	ret = intel_fill_fb_info(dev_priv, &intel_fb->base);
 	if (ret)
@@ -16030,7 +16015,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 		return ret;
 	}
 
-	intel_fb->obj->framebuffer_references++;
+	obj->framebuffer_references++;
 
 	return 0;
 }

@@ -142,7 +142,8 @@ static int ipu3_css_scaler_calc(u32 input_width, u32 input_height,
 				struct ipu3_css_scaler_info *info_luma,
 				struct ipu3_css_scaler_info *info_chroma,
 				unsigned int *output_width,
-				unsigned int *output_height)
+				unsigned int *output_height,
+				unsigned int *procmode)
 {
 	u32 out_width = target_width;
 	u32 out_height = target_height;
@@ -157,6 +158,11 @@ static int ipu3_css_scaler_calc(u32 input_width, u32 input_height,
 	if (target_height * input_width > target_width * input_height)
 		target_width = DIV_ROUND_UP(target_height * input_width,
 			input_height);
+
+	if (input_width == target_width)
+		*procmode = IPU3_UAPI_OSYS_PROCMODE_BYPASS;
+	else
+		*procmode = IPU3_UAPI_OSYS_PROCMODE_DOWNSCALE;
 
 	memset(&cfg->scaler_coeffs_chroma, 0,
 		sizeof(cfg->scaler_coeffs_chroma));
@@ -329,6 +335,7 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 	int output_width;
 	int pin, s;
 	u32 input_width, input_height, target_width, target_height;
+	unsigned int procmode = 0;
 
 	input_width = css->rect[IPU3_CSS_RECT_GDC].width;
 	input_height = css->rect[IPU3_CSS_RECT_GDC].height;
@@ -437,9 +444,11 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 				 target_width, target_height,
 				 osys, scaler_luma, scaler_chroma,
 				 &reso.pin_width[IMGU_ABI_OSYS_PIN_VF],
-				 &reso.pin_height[IMGU_ABI_OSYS_PIN_VF]))
+				 &reso.pin_height[IMGU_ABI_OSYS_PIN_VF],
+				 &procmode))
 		return -EINVAL;
 
+	dev_dbg(css->dev, "osys scaler procmode is %u", procmode);
 	output_width = reso.pin_width[IMGU_ABI_OSYS_PIN_VF];
 
 	if (output_width < reso.input_width / 2) {
@@ -768,13 +777,7 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 			}
 
 			/* If no pin use scale, we use BYPASS mode */
-			if (input_width == target_width)
-				stripe_params[s].processing_mode =
-					IPU3_UAPI_OSYS_PROCMODE_BYPASS;
-			else
-				stripe_params[s].processing_mode =
-					IPU3_UAPI_OSYS_PROCMODE_DOWNSCALE;
-
+			stripe_params[s].processing_mode = procmode;
 			stripe_params[s].phase_step = scaler_luma->phase_step;
 			stripe_params[s].exp_shift = scaler_luma->exp_shift;
 			stripe_params[s].phase_init_left_y =

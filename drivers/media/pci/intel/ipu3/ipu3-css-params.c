@@ -52,44 +52,65 @@ static void ipu3_css_scaler_setup_lut(unsigned int taps,
 	int phase_sum_left = 0;
 	int phase_sum_right = 0;
 
-	for (phase = 0; phase < IMGU_SCALER_PHASES; phase++) {
-		for (tap = 0; tap < taps; tap++) {
-			/* flip table to for convolution reverse indexing */
-			s64 coeff =  coeffs[coeffs_size -
-						((tap * (coeffs_size / taps)) +
-						phase) - 1];
-			coeff *= mantissa;
-			coeff /= input_width;
-
-			/* Add +"0.5" */
-			coeff += 1 << (IMGU_SCALER_COEFF_BITS - 1);
-			coeff >>= IMGU_SCALER_COEFF_BITS;
-
-			coeff_lut[phase * IMGU_SCALER_FILTER_TAPS + tap] =
-				coeff;
+	if (input_width == output_width) {
+		for (phase = 0; phase < IMGU_SCALER_PHASES; phase++) {
+			for (tap = 0; tap < taps; tap++) {
+				coeff_lut[phase * IMGU_SCALER_FILTER_TAPS + tap]
+					= 0;
+			}
 		}
-	}
 
-	phase_step = IMGU_SCALER_PHASES *
+		info->phase_step = IMGU_SCALER_PHASES *
+			(1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF);
+		info->exp_shift = 0;
+		info->pad_left = 0;
+		info->pad_right = 0;
+		info->phase_init = 0;
+		info->crop_left = 0;
+		info->crop_top = 0;
+
+	} else {
+		for (phase = 0; phase < IMGU_SCALER_PHASES; phase++) {
+			for (tap = 0; tap < taps; tap++) {
+				s64 coeff =  coeffs[coeffs_size -
+						    ((tap *
+						      (coeffs_size / taps)) +
+						     phase) - 1];
+				coeff *= mantissa;
+				coeff /= input_width;
+
+				/* Add +"0.5" */
+				coeff += 1 << (IMGU_SCALER_COEFF_BITS - 1);
+				coeff >>= IMGU_SCALER_COEFF_BITS;
+
+				coeff_lut[phase * IMGU_SCALER_FILTER_TAPS + tap]
+					= coeff;
+			}
+		}
+
+		phase_step = IMGU_SCALER_PHASES *
 			(1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF)
 			* output_width / input_width;
-	phase_step += phase_step_correction;
-	phase_sum_left = (taps / 2 * IMGU_SCALER_PHASES *
-			(1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF))
+		phase_step += phase_step_correction;
+		phase_sum_left = (taps / 2 * IMGU_SCALER_PHASES *
+				  (1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF))
 			- (1 << (IMGU_SCALER_PHASE_COUNTER_PREC_REF - 1));
-	phase_sum_right = (taps / 2 * IMGU_SCALER_PHASES *
-			(1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF))
+		phase_sum_right = (taps / 2 * IMGU_SCALER_PHASES *
+				   (1 << IMGU_SCALER_PHASE_COUNTER_PREC_REF))
 			+ (1 << (IMGU_SCALER_PHASE_COUNTER_PREC_REF - 1));
 
-	info->exp_shift = IMGU_SCALER_MAX_EXPONENT_SHIFT - exponent;
-	info->pad_left = (phase_sum_left % phase_step == 0) ?
-		phase_sum_left / phase_step - 1 : phase_sum_left / phase_step;
-	info->pad_right = (phase_sum_right % phase_step == 0) ?
-		phase_sum_right / phase_step - 1 : phase_sum_right / phase_step;
-	info->phase_init = phase_sum_left - phase_step * info->pad_left;
-	info->phase_step = phase_step;
-	info->crop_left = taps - 1;
-	info->crop_top = taps - 1;
+		info->exp_shift = IMGU_SCALER_MAX_EXPONENT_SHIFT - exponent;
+		info->pad_left = (phase_sum_left % phase_step == 0) ?
+			phase_sum_left / phase_step - 1 :
+			phase_sum_left / phase_step;
+		info->pad_right = (phase_sum_right % phase_step == 0) ?
+			phase_sum_right / phase_step - 1 :
+			phase_sum_right / phase_step;
+		info->phase_init = phase_sum_left - phase_step * info->pad_left;
+		info->phase_step = phase_step;
+		info->crop_left = taps - 1;
+		info->crop_top = taps - 1;
+	}
 }
 
 /*
@@ -309,8 +330,8 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 	int pin, s;
 	u32 input_width, input_height, target_width, target_height;
 
-	input_width = css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
-	input_height = css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	input_width = css->rect[IPU3_CSS_RECT_GDC].width;
+	input_height = css->rect[IPU3_CSS_RECT_GDC].height;
 	target_width = css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.width;
 	target_height = css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.height;
 
@@ -344,10 +365,11 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 	/**** Frame params ****/
 
 	/* Input width for Output System is output width of DVS (with GDC) */
-	reso.input_width = css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+	reso.input_width = css->rect[IPU3_CSS_RECT_GDC].width;
 
 	/* Input height for Output System is output height of DVS (with GDC) */
-	reso.input_height = css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+	reso.input_height = css->rect[IPU3_CSS_RECT_GDC].height;
+
 	reso.input_format =
 		css->queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
 
@@ -742,7 +764,8 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 			}
 
 			/* If no pin use scale, we use BYPASS mode */
-			if (pin_scale == 0)
+			if (reso.pin_width[IMGU_ABI_OSYS_PIN_VF] ==
+			    reso.input_width)
 				stripe_params[s].processing_mode =
 					IPU3_UAPI_OSYS_PROCMODE_BYPASS;
 			else
@@ -1119,24 +1142,25 @@ static int ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 	block_stripes[0].offset = 0;
 	if (stripes <= 1) {
 		block_stripes[0].width = stripe_params[0].input_width;
+		block_stripes[0].height = stripe_params[0].input_height;
 	} else {
 		struct imgu_fw_info *bi =
 				&css->fwp->binary_header[css->current_binary];
 		unsigned int sp_block_width =
 				bi->info.isp.sp.block.block_width *
-				IPU3_UAPI_ISP_VEC_ELEMS;
+					IPU3_UAPI_ISP_VEC_ELEMS;
 
 		block_stripes[0].width =
 			roundup(stripe_params[0].input_width, sp_block_width);
 		block_stripes[1].offset =
-			rounddown(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
+			rounddown(css->rect[IPU3_CSS_RECT_GDC].width
 			- stripe_params[1].input_width, sp_block_width);
 		block_stripes[1].width =
-			roundup(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
+			roundup(css->rect[IPU3_CSS_RECT_GDC].width
 			- block_stripes[1].offset, sp_block_width);
+		block_stripes[1].height = block_stripes[0].height =
+			css->rect[IPU3_CSS_RECT_GDC].height;
 	}
-	block_stripes[0].height = block_stripes[1].height =
-			css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
 
 	return 0;
 }
@@ -1870,23 +1894,21 @@ static int ipu3_css_cfg_acc_stripe(
 	acc->stripe.bds_out_stripes[0].offset = 0;
 	if (stripes <= 1) {
 		acc->stripe.bds_out_stripes[0].width =
-			ALIGN(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width, f);
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, f);
 	} else {
 		/* Image processing is divided into two stripes */
 		acc->stripe.bds_out_stripes[0].width =
-		acc->stripe.bds_out_stripes[1].width =
-			(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width
-			/ 2 & ~(f - 1)) + f;
-
+			acc->stripe.bds_out_stripes[1].width =
+			(css->rect[IPU3_CSS_RECT_BDS].width / 2 & ~(f - 1)) + f;
 		/* Sum of width of the two stripes should not be smaller
 		 * than output width and must be even times of overlapping
 		 * unit f.
 		 */
-		if ((css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width / f & 1) !=
-		    !!(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width & (f - 1)))
+		if ((css->rect[IPU3_CSS_RECT_BDS].width / f & 1) !=
+		    !!(css->rect[IPU3_CSS_RECT_BDS].width & (f - 1)))
 			acc->stripe.bds_out_stripes[0].width += f;
-		if ((css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width / f & 1) &&
-		(css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width & (f - 1))) {
+		if ((css->rect[IPU3_CSS_RECT_BDS].width / f & 1) &&
+		(css->rect[IPU3_CSS_RECT_BDS].width & (f - 1))) {
 			acc->stripe.bds_out_stripes[0].width += f;
 			acc->stripe.bds_out_stripes[1].width += f;
 		}
@@ -1964,9 +1986,9 @@ static int ipu3_css_cfg_acc_stripe(
 	}
 
 	acc->stripe.output_system_in_frame_width =
-		css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width;
+		css->rect[IPU3_CSS_RECT_GDC].width;
 	acc->stripe.output_system_in_frame_height =
-		css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.height;
+		css->rect[IPU3_CSS_RECT_GDC].height;
 
 	acc->stripe.effective_frame_width =
 				css->rect[IPU3_CSS_RECT_EFFECTIVE].width;
@@ -1987,9 +2009,14 @@ static int ipu3_css_cfg_acc_stripe(
 	acc->stripe.display_frame_height =
 		css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.height;
 	acc->stripe.bds_aligned_frame_width =
-		css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline /
-		css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperpixel;
-	acc->stripe.half_overlap_vectors = IMGU_STRIPE_FIXED_HALF_OVERLAP;
+		roundup(css->rect[IPU3_CSS_RECT_BDS].width,
+			2 * IPU3_UAPI_ISP_VEC_ELEMS);
+
+	if (stripes > 1)
+		acc->stripe.half_overlap_vectors =
+			IMGU_STRIPE_FIXED_HALF_OVERLAP;
+	else
+		acc->stripe.half_overlap_vectors = 0;
 
 	return 0;
 }

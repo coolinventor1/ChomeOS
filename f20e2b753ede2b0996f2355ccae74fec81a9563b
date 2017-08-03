@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6838cc5_37de6aae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-03T17:32:16Z",
+      "side": 1,
+      "message": "linux-next is not actually UPSTREAM and doesn\u0027t guarantee that you\u0027ve got a stable git hash.  If the change has landed in a tree where you\u0027re confident that they don\u0027t do rebases then you can still tag this as UPSTREAM, but it\u0027s generally safer to use FROMGIT.\n\nI see this change in:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/log/?h\u003dfor-upstream\n\n...and I have no idea if that means it has a stable git hash.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "f20e2b753ede2b0996f2355ccae74fec81a9563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

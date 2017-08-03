@@ -16,6 +16,24 @@
       "revId": "49d549bab0b72606dd82234a8f0102bd74dcabab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8bc578c_0770beed",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T01:04:31Z",
+      "side": 1,
+      "message": "upload the new patch also fix clk defer.",
+      "parentUuid": "8ce2ee0b_9e2528c4",
+      "revId": "49d549bab0b72606dd82234a8f0102bd74dcabab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

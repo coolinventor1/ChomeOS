@@ -1558,6 +1558,7 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	struct v4l2_rect       *const env = &r[IPU3_CSS_RECT_ENVELOPE];
 	struct v4l2_rect       *const gdc = &r[IPU3_CSS_RECT_GDC];
 	int binary, i, s;
+	bool is_valid_rect = true;
 
 	/* Decide which pipe to use */
 	if (css->vf_output_en == IPU3_NODE_PV_ENABLED)
@@ -1616,10 +1617,12 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 	if (bds->width <= 0 || bds->height <= 0) {
 		bds->width = out->width;
 		bds->height = out->height;
+		is_valid_rect = false;
 	}
 	if (gdc->width <= 0 || gdc->height <= 0) {
 		gdc->width = out->width;
 		gdc->height = out->height;
+		is_valid_rect = false;
 	}
 
 	in->width   = ipu3_css_adjust(in->width, IPU3_CSS_MAX_RES, 1);
@@ -1659,9 +1662,11 @@ int ipu3_css_fmt_try(struct ipu3_css *css,
 		}
 	}
 
-	for (i = 0; i < IPU3_CSS_RECTS; i++)
-		if (rects[i])
-			*rects[i] = r[i];
+	if (is_valid_rect) {
+		for (i = 0; i < IPU3_CSS_RECTS; i++)
+			if (rects[i])
+				*rects[i] = r[i];
+	}
 
 	dev_dbg(css->dev,
 		"in(%u,%u) if(%u,%u) ds(%u,%u) gdc(%u,%u) out(%u,%u) vf(%u,%u)",
@@ -1707,6 +1712,10 @@ int ipu3_css_fmt_set(struct ipu3_css *css,
 		if (rects[i])
 			*rects[i] = rect_data[i];
 	}
+
+	if (!css->rect[IPU3_CSS_RECT_BDS].width ||
+	    !css->rect[IPU3_CSS_RECT_GDC].width)
+		return 0;
 
 	/* Allocate parameter memory blocks for this binary */
 

@@ -315,6 +315,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		ipu3_css_stop_streaming(&imgu->css);
 		mutex_unlock(&imgu->lock);
 		imgu_dummybufs_cleanup(imgu);
+		memset(&imgu->rect, 0, sizeof(imgu->rect));
 		pm_runtime_put(&imgu->pci_dev->dev);
 
 		return 0;

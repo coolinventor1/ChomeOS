@@ -681,6 +681,8 @@ static void ipu3_css_pipeline_cleanup(struct ipu3_css *css)
 
 	for (i = 0; i < bi->info.isp.sp.iterator.num_stripes; i++)
 		ipu3_css_dma_free(css->dma_dev, &css->dvs_meta_data[pipe][i]);
+
+	memset(css->rect, 0, sizeof(css->rect));
 }
 
 /*

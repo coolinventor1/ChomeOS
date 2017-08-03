@@ -22,6 +22,30 @@
       "revId": "f20e2b753ede2b0996f2355ccae74fec81a9563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d8df3c_255cb4af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-03T17:38:31Z",
+      "side": 1,
+      "message": "Agreed. Again, please read this:\n\nhttps://sites.google.com/a/chromium.org/dev/chromium-os/how-tos-and-troubleshooting/kernel-faq?pli\u003d1#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you\n\nand ask questions if it\u0027s not clear. I can rewrite it.",
+      "parentUuid": "d6838cc5_37de6aae",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "f20e2b753ede2b0996f2355ccae74fec81a9563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

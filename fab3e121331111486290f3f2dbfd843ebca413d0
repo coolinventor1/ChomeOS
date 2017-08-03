@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbca9814_a1ecff7d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T00:58:16Z",
+      "side": 1,
+      "message": "just copy from your patch, only focus on the code, not on the comment, thank you",
+      "parentUuid": "5aa1d94c_2aa225bd",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d453674_9ffcdcc7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8aacc15a_20516580",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T00:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d453674_9ffcdcc7",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a445b3d_a5d315a0",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22b5896_75b0aea0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T00:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a445b3d_a5d315a0",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 2
+      },
+      "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "acae7072_f29b3234",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T00:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527cc4b6_baef1d8e",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c06bf5_da7cbb7a",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 15
@@ -137,6 +233,30 @@
       "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41228eaf_8ed818a1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-03T00:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c06bf5_da7cbb7a",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 2
+      },
+      "revId": "fab3e121331111486290f3f2dbfd843ebca413d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

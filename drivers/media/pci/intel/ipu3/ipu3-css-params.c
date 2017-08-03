@@ -335,33 +335,6 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 	target_width = css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.width;
 	target_height = css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.height;
 
-	if (ipu3_css_scaler_calc(input_width, input_height,
-				 target_width, target_height,
-				 osys, scaler_luma, scaler_chroma,
-				 &reso.pin_width[IMGU_ABI_OSYS_PIN_VF],
-				 &reso.pin_height[IMGU_ABI_OSYS_PIN_VF]))
-		return -EINVAL;
-	output_width = reso.pin_width[IMGU_ABI_OSYS_PIN_VF];
-
-	if (output_width < css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width / 2) {
-		/* Scaling factor <= 0.5 */
-		reso.chunk_width = IMGU_OSYS_BLOCK_WIDTH;
-		reso.block_width = IMGU_OSYS_BLOCK_WIDTH;
-	} else { /* 0.5 <= Scaling factor <= 1.0 */
-		reso.chunk_width = IMGU_OSYS_BLOCK_WIDTH / 2;
-		reso.block_width = IMGU_OSYS_BLOCK_WIDTH;
-	}
-
-	if (output_width <=
-		css->queue[IPU3_CSS_QUEUE_OUT].pix_fmt.width * 7 / 8) {
-		/* Scaling factor <= 0.875 */
-		reso.chunk_height = IMGU_OSYS_BLOCK_HEIGHT;
-		reso.block_height = IMGU_OSYS_BLOCK_HEIGHT;
-	} else { /* 1.0 <= Scaling factor <= 1.75 */
-		reso.chunk_height = IMGU_OSYS_BLOCK_HEIGHT / 2;
-		reso.block_height = IMGU_OSYS_BLOCK_HEIGHT;
-	}
-
 	/**** Frame params ****/
 
 	/* Input width for Output System is output width of DVS (with GDC) */
@@ -382,6 +355,10 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 	reso.pin_format[IMGU_ABI_OSYS_PIN_OUT] =
 		css->queue[IPU3_CSS_QUEUE_OUT].css_fmt->frame_format;
 
+	reso.pin_width[IMGU_ABI_OSYS_PIN_VF] =
+		css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.width;
+	reso.pin_height[IMGU_ABI_OSYS_PIN_VF] =
+		css->queue[IPU3_CSS_QUEUE_VF].pix_fmt.height;
 	reso.pin_stride[IMGU_ABI_OSYS_PIN_VF] =
 		css->queue[IPU3_CSS_QUEUE_VF].width_pad;
 	reso.pin_format[IMGU_ABI_OSYS_PIN_VF] =
@@ -454,6 +431,33 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 		frame_params[pin].tiling = tiling;
 		frame_params[pin].stride = reso.pin_stride[pin];
 		frame_params[pin].scaled = scaled;
+	}
+
+	if (ipu3_css_scaler_calc(input_width, input_height,
+				 target_width, target_height,
+				 osys, scaler_luma, scaler_chroma,
+				 &reso.pin_width[IMGU_ABI_OSYS_PIN_VF],
+				 &reso.pin_height[IMGU_ABI_OSYS_PIN_VF]))
+		return -EINVAL;
+
+	output_width = reso.pin_width[IMGU_ABI_OSYS_PIN_VF];
+
+	if (output_width < reso.input_width / 2) {
+		/* Scaling factor <= 0.5 */
+		reso.chunk_width = IMGU_OSYS_BLOCK_WIDTH;
+		reso.block_width = IMGU_OSYS_BLOCK_WIDTH;
+	} else { /* 0.5 <= Scaling factor <= 1.0 */
+		reso.chunk_width = IMGU_OSYS_BLOCK_WIDTH / 2;
+		reso.block_width = IMGU_OSYS_BLOCK_WIDTH;
+	}
+
+	if (output_width <= reso.input_width * 7 / 8) {
+		/* Scaling factor <= 0.875 */
+		reso.chunk_height = IMGU_OSYS_BLOCK_HEIGHT;
+		reso.block_height = IMGU_OSYS_BLOCK_HEIGHT;
+	} else { /* 1.0 <= Scaling factor <= 1.75 */
+		reso.chunk_height = IMGU_OSYS_BLOCK_HEIGHT / 2;
+		reso.block_height = IMGU_OSYS_BLOCK_HEIGHT;
 	}
 
 	/*
@@ -764,8 +768,7 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 			}
 
 			/* If no pin use scale, we use BYPASS mode */
-			if (reso.pin_width[IMGU_ABI_OSYS_PIN_VF] ==
-			    reso.input_width)
+			if (input_width == target_width)
 				stripe_params[s].processing_mode =
 					IPU3_UAPI_OSYS_PROCMODE_BYPASS;
 			else
@@ -2179,9 +2182,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	const struct imgu_fw_info *bi =
 		&css->fwp->binary_header[css->current_binary];
 	const unsigned int stripes = bi->info.isp.sp.iterator.num_stripes;
-	const unsigned int tnr_frame_width =
-		css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline /
-		css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperpixel;
+	unsigned int tnr_frame_width;
 	const struct ipu3_css_bds_config *cfg_bds;
 	unsigned int bds_ds;
 	unsigned int ofs_x, ofs_y;
@@ -2196,6 +2197,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 	if (ret)
 		return ret;
 
+	tnr_frame_width = acc->stripe.bds_aligned_frame_width;
 	/* acc_param: input_feeder_config */
 
 	ofs_x = ((css->queue[IPU3_CSS_QUEUE_IN].pix_fmt.width -

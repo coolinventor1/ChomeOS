@@ -855,8 +855,8 @@ static void sdhci_prepare_data(struct sdhci_host *host, struct mmc_command *cmd)
 	sdhci_set_transfer_irqs(host);
 
 	/* Set the DMA boundary value and block size */
-	sdhci_writew(host, SDHCI_MAKE_BLKSZ(SDHCI_DEFAULT_BOUNDARY_ARG,
-		data->blksz), SDHCI_BLOCK_SIZE);
+	sdhci_writew(host, SDHCI_MAKE_BLKSZ(host->sdma_boundary, data->blksz),
+			SDHCI_BLOCK_SIZE);
 	sdhci_writew(host, data->blocks, SDHCI_BLOCK_COUNT);
 }
 
@@ -1987,6 +1987,7 @@ static void sdhci_send_tuning(struct sdhci_host *host, u32 opcode,
 	struct mmc_host *mmc = host->mmc;
 	struct mmc_command cmd = {0};
 	struct mmc_request mrq = {NULL};
+	u32 b = host->sdma_boundary;
 
 	cmd.opcode = opcode;
 	cmd.flags = MMC_RSP_R1 | MMC_CMD_ADTC;
@@ -2000,13 +2001,13 @@ static void sdhci_send_tuning(struct sdhci_host *host, u32 opcode,
 	 */
 	if (cmd.opcode == MMC_SEND_TUNING_BLOCK_HS200) {
 		if (mmc->ios.bus_width == MMC_BUS_WIDTH_8)
-			sdhci_writew(host, SDHCI_MAKE_BLKSZ(7, 128),
+			sdhci_writew(host, SDHCI_MAKE_BLKSZ(b, 128),
 				SDHCI_BLOCK_SIZE);
 		else if (mmc->ios.bus_width == MMC_BUS_WIDTH_4)
-			sdhci_writew(host, SDHCI_MAKE_BLKSZ(7, 64),
+			sdhci_writew(host, SDHCI_MAKE_BLKSZ(b, 64),
 					SDHCI_BLOCK_SIZE);
 	} else {
-		sdhci_writew(host, SDHCI_MAKE_BLKSZ(7, 64),
+		sdhci_writew(host, SDHCI_MAKE_BLKSZ(b, 64),
 				SDHCI_BLOCK_SIZE);
 	}
 
@@ -2956,7 +2957,7 @@ void sdhci_cqe_enable(struct mmc_host *mmc)
 		ctrl |= SDHCI_CTRL_ADMA32;
 	sdhci_writeb(host, ctrl, SDHCI_HOST_CONTROL);
 
-	sdhci_writew(host, SDHCI_MAKE_BLKSZ(SDHCI_DEFAULT_BOUNDARY_ARG, 512),
+	sdhci_writew(host, SDHCI_MAKE_BLKSZ(host->sdma_boundary, 512),
 			SDHCI_BLOCK_SIZE);
 
 	/* Set maximum timeout */
@@ -3073,6 +3074,8 @@ struct sdhci_host *sdhci_alloc_host(struct device *dev,
 	host->cqe_ier     = SDHCI_CQE_INT_MASK;
 	host->cqe_err_ier = SDHCI_CQE_INT_ERR_MASK;
 	host->tuning_delay = -1;
+
+	host->sdma_boundary = SDHCI_DEFAULT_BOUNDARY_ARG;
 
 	return host;
 }

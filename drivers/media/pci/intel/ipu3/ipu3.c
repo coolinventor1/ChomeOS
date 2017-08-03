@@ -489,6 +489,7 @@ static void imgu_mem2mem2_exit(struct imgu_device *imgu)
 static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 {
 	struct imgu_device *imgu = imgu_ptr;
+	irqreturn_t ret = IRQ_HANDLED;
 
 	/* Dequeue / queue buffers */
 	do {
@@ -510,6 +511,7 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 			dev_err(&imgu->pci_dev->dev,
 				"failed to dequeue buffers (%ld)\n",
 				PTR_ERR(b));
+			ret = IRQ_NONE;
 			break;
 		}
 
@@ -517,6 +519,7 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 		node = imgu_map_node(imgu, q);
 		if (node < 0) {
 			dev_err(&imgu->pci_dev->dev, "Invalid css queue.\n");
+			ret = IRQ_NONE;
 			break;
 		}
 
@@ -566,7 +569,7 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 	/* Try to queue more buffers for CSS */
 	imgu_queue_buffers(imgu, false);
 
-	return IRQ_NONE;
+	return ret;
 }
 
 irqreturn_t imgu_isr(int irq, void *imgu_ptr)
@@ -575,7 +578,7 @@ irqreturn_t imgu_isr(int irq, void *imgu_ptr)
 	irqreturn_t r = IRQ_HANDLED;
 
 	/* acknowledge interruption */
-	if (ipu3_css_irq_ack(&imgu->css) >= 0)
+	if (ipu3_css_irq_ack(&imgu->css) < 0)
 		r = IRQ_NONE;
 
 	if (!imgu->mem2mem2.streaming)

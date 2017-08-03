@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5937cac8_82aafc08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-08-03T00:54:06Z",
+      "side": 1,
+      "message": "nit: Change to \"do not print error on -EPROBE_DEFER\"",
+      "revId": "59b363ddee441f605376a8af28d31e8f06add137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

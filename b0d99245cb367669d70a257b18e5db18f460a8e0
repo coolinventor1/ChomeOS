@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94f91cb9_7f53f801",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T06:12:38Z",
+      "side": 1,
+      "message": "To clarify, IRQ_NONE means that there was no interrupt event detected in the hardware. So we should only return in from the hardirq handler (imgu_isr()). This function is a handler for the IRQ thread, which is only called if the hardirq handler returns IRQ_WAKE_THREAD and it should do so only if it detects interrupt event in the hardware (and the need to handle something in the thread).",
+      "revId": "b0d99245cb367669d70a257b18e5db18f460a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03e288d_65e00e43",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T06:12:38Z",
+      "side": 1,
+      "message": "This is still not enough. We will still return IRQ_WAKE_THREAD if imgu-\u003emem2mem2.streaming, even if ipu3_css_irq_ack() fails.\n\nWe should probably do something like this:\n\nirqreturn_t imgu_isr(int irq, void *imgu_ptr)\n{\n\tstruct imgu_device *imgu \u003d imgu_ptr;\n\tif (ipu3_css_irq_ack(\u0026imgu-\u003ecss) \u003c 0)\n\t\treturn IRQ_NONE;\n\n\treturn IRQ_WAKE_THREAD;\n}\n\nEven though we are not streaming, we should respond to hardware interrupts, otherwise the hardware/firmware can get wedged...",
+      "revId": "b0d99245cb367669d70a257b18e5db18f460a8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

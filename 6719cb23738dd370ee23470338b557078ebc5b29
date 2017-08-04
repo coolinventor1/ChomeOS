@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00d7645_770c3f49",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "we can probably find a better name than \"tmp\" for this iterator",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d15c05ff_560bc2de",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "oh, my.",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddac9b09_6e5b5b6f",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "then let\u0027s assert the lock",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6598e2_30d6054c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "shouldn\u0027t this test be in signal_all_before_fence()?",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9d80d7f_17fadc43",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "is it an error though? i.e. do we want user space or other consumers to react to it that way? My experience with android is that you signal everything as if it was fine, and sweep it under the rug.",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aff7b7a_9dc0b535",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "why not hold the lock until we return? this is just allowing the execution of dma_fence_add_callback to be unlocked, and it\u0027s not that heavy (just setting 1 member variable).",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad783cd_96e737c3",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "dma_fence_add_callback can also return -EINVAL. Why test this error specifically?",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecce18b5_a08134f1",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "see, if you do this in the destructor, then it\u0027s not redundant/weird :)",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78d751b9_d865e03a",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "why does seqno need to be an atomic when it\u0027s always being modified with msc-\u003elock held?",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc216ccd_f90481f9",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync_user.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-08-04T05:58:44Z",
+      "side": 1,
+      "message": "I would argue for making a different entry point for freeing the sync context instead of these 2 calls.\n\nMy rationale is that it used to be a single entry point to free the timeline, now we need two to ensure that things are complete (first signal which also drops the refcount of the MSC to 1, then put() which drops it to 0).\n\nThat means that if future code is added to kbase which uses that entry point, we might miss that you always need the double call and create racy things.\n\nAnother side effect is that we can hide the signal_all() function from the API.",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

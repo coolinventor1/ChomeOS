@@ -6650,6 +6650,14 @@ static int ath10k_sta_state(struct ieee80211_hw *hw,
 				ret = -ELNRNG;
 				goto exit;
 			}
+
+			if (!ath10k_peer_find(ar, arvif->vdev_id,
+					      arvif->bssid)) {
+				ath10k_err(ar, "has not connected to any ap!\n");
+				ret = -ENOENT;
+				goto exit;
+			}
+
 			peer_type = WMI_PEER_TYPE_TDLS;
 		}
 

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "14431e78_81c208c0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-04T01:46:19Z",
+      "side": 1,
+      "message": "if have a comment, we do not need add a blank line, i alway do that in coreboot.",
+      "parentUuid": "d46fb2a9_a728b7fc",
+      "revId": "1286dd674a4853054f373e249f85845e25fcf3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57dd1b3b_d5454b1b",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-03T20:32:10Z",
       "side": 1,
       "message": "Perhaps indent this the same way as rk3399-gru.dtsi#438 is.\nIt looks more obvious what it does.",
+      "revId": "1286dd674a4853054f373e249f85845e25fcf3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f5ec9e3_1cf2c480",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-04T01:46:19Z",
+      "side": 1,
+      "message": "i followed somebody(forgot who) suggestion to make them in oneline :(",
+      "parentUuid": "57dd1b3b_d5454b1b",
       "revId": "1286dd674a4853054f373e249f85845e25fcf3a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

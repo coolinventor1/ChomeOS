@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "489f05a2_546bb5a1",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "it?",
+      "parentUuid": "a00d7645_770c3f49",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15c05ff_560bc2de",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-04T05:58:44Z",
       "side": 1,
       "message": "oh, my.",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed17532f_9e471d94",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "oh no!",
+      "parentUuid": "d15c05ff_560bc2de",
       "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a8f570ea_78cbd2fe",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "ddac9b09_6e5b5b6f",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd6598e2_30d6054c",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-08-04T05:58:44Z",
       "side": 1,
       "message": "shouldn\u0027t this test be in signal_all_before_fence()?",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57bb54aa_723c497e",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "no, because then the function would have to be called, sometimes_signal_all_before_fence",
+      "parentUuid": "bd6598e2_30d6054c",
       "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c0665e12_7c951d7c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "The original android timeline fence does set status to -ENOENT error code when timeline is destroyed\nsee\nstatic int _sync_pt_has_signaled(struct sync_pt *pt)\n{\n        int old_status \u003d pt-\u003estatus;\n\n        if (!pt-\u003estatus)\n                pt-\u003estatus \u003d pt-\u003eparent-\u003eops-\u003ehas_signaled(pt);\n\n        if (!pt-\u003estatus \u0026\u0026 pt-\u003eparent-\u003edestroyed)\n                pt-\u003estatus \u003d -ENOENT;\n\n        if (pt-\u003estatus !\u003d old_status)\n                pt-\u003etimestamp \u003d ktime_get();\n\n        return pt-\u003estatus;\n}\n\nSo I guess I need to change it to ENOENT",
+      "parentUuid": "b9d80d7f_17fadc43",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aff7b7a_9dc0b535",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2017-08-04T05:58:44Z",
       "side": 1,
       "message": "why not hold the lock until we return? this is just allowing the execution of dma_fence_add_callback to be unlocked, and it\u0027s not that heavy (just setting 1 member variable).",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036fdb64_f0eee6b8",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "because dma_fence_add_callback would try to re-enter the same lock",
+      "parentUuid": "8aff7b7a_9dc0b535",
       "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "095c94f8_2cc58e72",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "because -ENOENT is returned if fence is signaled and this is what we care about here.",
+      "parentUuid": "fad783cd_96e737c3",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecce18b5_a08134f1",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2017-08-04T05:58:44Z",
       "side": 1,
       "message": "see, if you do this in the destructor, then it\u0027s not redundant/weird :)",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49f4591c_afbaf6d6",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "What I mean here, if the fence is signaled right after creating it it means, that someone has created another fence and signaled it. So this should have signaled us, and all fences before us, so this call is likely redundant.",
+      "parentUuid": "ecce18b5_a08134f1",
       "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "56461083_cdb7d48d",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "I suppose it doesnt have to be. But I used atomic in the old implementation.",
+      "parentUuid": "78d751b9_d865e03a",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc216ccd_f90481f9",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_sync_user.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2017-08-04T05:58:44Z",
       "side": 1,
       "message": "I would argue for making a different entry point for freeing the sync context instead of these 2 calls.\n\nMy rationale is that it used to be a single entry point to free the timeline, now we need two to ensure that things are complete (first signal which also drops the refcount of the MSC to 1, then put() which drops it to 0).\n\nThat means that if future code is added to kbase which uses that entry point, we might miss that you always need the double call and create racy things.\n\nAnother side effect is that we can hide the signal_all() function from the API.",
+      "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6abcf856_742d385a",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync_user.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-08-04T20:16:32Z",
+      "side": 1,
+      "message": "It is called just from a single place and there will be no future code. Next rev of kbase will completely nuke this stuff. But sure.",
+      "parentUuid": "cc216ccd_f90481f9",
       "revId": "6719cb23738dd370ee23470338b557078ebc5b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

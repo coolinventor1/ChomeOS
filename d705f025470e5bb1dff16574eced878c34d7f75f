@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9ab9de07_da7e7319",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-07T22:07:35Z",
+      "side": 1,
+      "message": "\u003e \u003e Yeah, I left it there on purpose but I wasn\u0027t aware of the 10 ms.  I\u0027ll add that.\n\u003e \n\u003e That\u0027s only if I read things right. I have a bug open to straighten that out.\n\nIf nothing else having this in the DTS file as 10 ms means that someone is more likely to look at it again...",
+      "parentUuid": "880055cb_707a8e51",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 34
+      },
+      "revId": "d705f025470e5bb1dff16574eced878c34d7f75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "126b7c53_ec1e982c",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
         "patchSetId": 8

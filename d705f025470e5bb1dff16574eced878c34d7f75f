@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "336bc74e_55ed50d8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-07T21:16:01Z",
+      "side": 1,
+      "message": "Note that you\u0027ve still left the 8ms delay in the pp1800_pcie regulator. This is probably OK, since the QCA module datasheet suggests a delay after bringing power up, before initializing the link. But technically, the datasheet says 10ms. (It may not matter either way; it seems that Scarlet got by with no enforced delay.)",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 34
+      },
+      "revId": "d705f025470e5bb1dff16574eced878c34d7f75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126b7c53_ec1e982c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-07T21:16:01Z",
+      "side": 1,
+      "message": "We decided to stop proliferating this comment.",
+      "range": {
+        "startLine": 248,
+        "startChar": 32,
+        "endLine": 248,
+        "endChar": 53
+      },
+      "revId": "d705f025470e5bb1dff16574eced878c34d7f75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa6d7293_5d6a1404",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-nefario-r0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-07T21:16:01Z",
+      "side": 1,
+      "message": "nit: you\u0027ve screwed up your alphabetical ordering :)",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 6
+      },
+      "revId": "d705f025470e5bb1dff16574eced878c34d7f75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

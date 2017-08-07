@@ -22,6 +22,29 @@
       "revId": "71644ab3636f17e1d75810ff6045219936e13f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db083d7_eb6ca4e1",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-08-07T22:52:55Z",
+      "side": 1,
+      "message": "if (rp-\u003emax_adv_instances \u003e 0) {\n  // set max_adv_instances and set_tx_power_supported\n}",
+      "range": {
+        "startLine": 1455,
+        "startChar": 1,
+        "endLine": 1456,
+        "endChar": 37
+      },
+      "revId": "71644ab3636f17e1d75810ff6045219936e13f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

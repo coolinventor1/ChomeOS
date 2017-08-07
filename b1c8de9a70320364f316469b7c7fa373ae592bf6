@@ -16,6 +16,24 @@
       "revId": "b1c8de9a70320364f316469b7c7fa373ae592bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afc9901_9e4fcc51",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-07T23:40:54Z",
+      "side": 1,
+      "message": "Ugh, that\u0027s an artifact of my refactoring this (the important change) to come before the refactoring (CL:584189). You\u0027ll notice that the end result doesn\u0027t have the double-disable.\n\n(Un?)fortunately this is all making its way upstream already:\n\n2f47150ab3ef mwifiex: pcie: disable device DMA before unmapping/freeing buffers\n\nI could shout there, but the net result is still OK. WDYT?",
+      "parentUuid": "57ea137f_da03b678",
+      "revId": "b1c8de9a70320364f316469b7c7fa373ae592bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

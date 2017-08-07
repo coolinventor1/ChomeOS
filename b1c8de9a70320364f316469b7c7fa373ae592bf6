@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57ea137f_da03b678",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-08-07T23:16:41Z",
+      "side": 1,
+      "message": "Why are we disabling it twice?",
+      "revId": "b1c8de9a70320364f316469b7c7fa373ae592bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

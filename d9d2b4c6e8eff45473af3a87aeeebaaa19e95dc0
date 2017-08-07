@@ -46,6 +46,30 @@
       "revId": "d9d2b4c6e8eff45473af3a87aeeebaaa19e95dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "098f5bac_bc1d21a7",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-08-07T22:57:56Z",
+      "side": 0,
+      "message": "Yes, if we do not resolve the condition then interrupt will fire again.\n\nOK, the comment was simply my musings, we do not really need to change anything at the moment.",
+      "parentUuid": "5e8fe2fe_fbfa7f1d",
+      "range": {
+        "startLine": 2470,
+        "startChar": 0,
+        "endLine": 2472,
+        "endChar": 14
+      },
+      "revId": "d9d2b4c6e8eff45473af3a87aeeebaaa19e95dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

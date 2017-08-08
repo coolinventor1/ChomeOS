@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ced26679_723eebc7",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T01:38:51Z",
+      "side": 1,
+      "message": "FYI, for upstream, you should rather use ns_to_timeval() instead of opencoding this.",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 40
+      },
+      "revId": "c1122696f5f62b2fbc6b46a639e40205ff75d30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

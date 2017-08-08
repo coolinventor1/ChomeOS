@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42106b04_df4867a5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-08T09:05:26Z",
+      "side": 0,
+      "message": "with delete \"headsetcodec\" node, and following your CL:595296, here should add:\nrockchip,codec-names \u003d \"MAX98357A\", \"DA7219\", \"DP\";",
+      "revId": "016d2ecabc1c7f29cbf3dd535614ed9ede4507e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

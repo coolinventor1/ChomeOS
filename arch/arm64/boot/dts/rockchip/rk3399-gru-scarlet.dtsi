@@ -182,12 +182,6 @@ pp900_emmcpll: &pp900_s3 {
 /* MISC OVERRIDES (node deletions first) */
 /delete-node/ &cros_ec_pwm;
 
-/* No rt5514 */
-/delete-node/ &headsetcodec;
-
-/* No rt5514 */
-/delete-node/ &wacky_spi_audio;
-
 /delete-node/ &mvl_wifi;
 
 &ap_i2c_mic {
@@ -240,6 +234,10 @@ pp900_emmcpll: &pp900_s3 {
 	};
 };
 
+&headsetcodec {
+	status = "disabled";
+};
+
 &io_domains {
 	bt656-supply = <&pp1800_s0>;		/* APIO2_VDD;  2a 2b */
 	audio-supply = <&pp1800_s0>;		/* APIO5_VDD;  3d 4a */
@@ -265,14 +263,6 @@ pp900_emmcpll: &pp900_s3 {
 
 &sdmmc {
 	cd-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
-};
-
-/*
- * Override list to remove &headsetcodec from rockchip,codec list since
- * there's no rt5514.
- */
-&sound {
-	rockchip,codec = <&max98357a &codec &cdn_dp>;
 };
 
 &spi2 {
@@ -305,6 +295,10 @@ pp900_emmcpll: &pp900_s3 {
 };
 
 &usbdrd_dwc3_1 {
+	status = "disabled";
+};
+
+&wacky_spi_audio {
 	status = "disabled";
 };
 

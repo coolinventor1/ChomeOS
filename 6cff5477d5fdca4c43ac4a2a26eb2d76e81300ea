@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f60cf01d_95566bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-08T17:35:46Z",
+      "side": 1,
+      "message": "What are you \"fixing up\"? This commit?\n\n2957b8be281e CHROMIUM: tpm: cr50_spi: use irq instead of delays\n\nIt doesn\u0027t look like it was supposed to guard against spurious interrupts. Just against a lack of interrupts (e.g., for DT compatibility, or possibly other failures to retrieve an IRQ).\n\nPersonally, I\u0027d drop the FIXUP label to be clear you\u0027re doing something new.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "6cff5477d5fdca4c43ac4a2a26eb2d76e81300ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

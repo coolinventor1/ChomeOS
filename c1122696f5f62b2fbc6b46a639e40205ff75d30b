@@ -22,6 +22,30 @@
       "revId": "c1122696f5f62b2fbc6b46a639e40205ff75d30b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02681ba_ff0bbfa9",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:09:46Z",
+      "side": 1,
+      "message": "Ah, vbb.timestamp in upstream is just a value in nanoseconds. So, please change it here to use ns_to_timeval().",
+      "parentUuid": "ced26679_723eebc7",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 40
+      },
+      "revId": "c1122696f5f62b2fbc6b46a639e40205ff75d30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

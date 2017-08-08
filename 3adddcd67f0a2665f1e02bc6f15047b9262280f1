@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf45277_89b7252b",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "This seems to be an unrelated change.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebdae99e_6b5d0c1b",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "You can just return here to keep the code more readable and avoid unnecessary white space changes below.",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58548f6_d5ba1809",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "Are you sure this is 100% correct? Original code was checking if scaling is needed on all pins, but this one just checks IMGU_ABI_OSYS_PIN_VF.",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 768,
+        "endChar": 23
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8edf0b_fb3aab8d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t give too much useful information. We already see that the filter is supposed to be 4 by the value itself. The comment should rather mention why is that.\n\nnit: Start with capital letter. Separate from comment start/end with single space.",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6d9a41_664ad15b",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "I guess that was an unrelated bug?",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 27
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f13f528_0d3f82cf",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "Unrelated whitespace change.",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaf1f03_649a47fd",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "Didn\u0027t this just break compatibility between driver and firmware? Couldn\u0027t we have just added the new value at the end, keeping existing values as is?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8600190_2e18e90b",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "CodingStyle",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 39
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606453ed_acc8611e",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "CodingStyle",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 56
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5546bfa_405eb65f",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "fmts[] doesn\u0027t seem to be further referenced in the code below.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 2
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a45bff27_81a4a811",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "This logic looks strange. For IPU3_CSS_QUEUE_OUT and IPU3_CSS_QUEUE_VF we will always fail with -EINVAL, but for other queues (besides IPU3_CSS_QUEUE_IN), that becomes -ENOIOCTLCMD. Can\u0027t we just consistently fail with -ENOIOCTLCMD for all unsupported queues?",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 17
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb94b860_00cb094d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T02:08:31Z",
+      "side": 1,
+      "message": "We also need to implement g_selection.",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

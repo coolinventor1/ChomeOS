@@ -328,6 +328,7 @@ static int cr50_spi_probe(struct spi_device *dev)
 				return rc;
 			dev_warn(&dev->dev, "Requesting IRQ %d failed: %d\n",
 				 dev->irq, rc);
+			dev->irq = 0;
 			/*
 			 * This is not fatal, the driver will fall back to
 			 * delays automatically, since tpm_ready will never
@@ -342,8 +343,19 @@ static int cr50_spi_probe(struct spi_device *dev)
 
 	rc = tpm_tis_core_init(&dev->dev, &phy->priv, -1, &cr50_spi_phy_ops,
 			       NULL);
-	if (rc < 0)
-		return rc;
+	if (rc < 0 && dev->irq > 0) {
+		dev_warn(&dev->dev,
+			 "Failed to init with IRQ %d : %d\n", dev->irq, rc);
+		devm_free_irq(&dev->dev, dev->irq, phy);
+		dev->irq = 0;
+
+		dev_warn(&dev->dev,
+			 "Try to use delays between transactions.\n");
+		rc = tpm_tis_core_init(&dev->dev, &phy->priv, -1,
+				       &cr50_spi_phy_ops, NULL);
+		if (rc < 0)
+			return rc;
+	}
 	dev_info(&dev->dev, "registered shutdown handler [gentle shutdown]\n");
 
 	cr50_get_fw_version(&phy->priv, fw_ver);

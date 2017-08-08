@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2519323e_92d78e7f",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:15:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e06358c_345fd562",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebdae99e_6b5d0c1b",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
         "patchSetId": 2
@@ -128,6 +152,30 @@
       "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba9d060_566d84a9",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:15:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59317fe4_49cbb0af",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 768,
+        "endChar": 23
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +322,30 @@
       "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6ee144_0b4e0bb6",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:15:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a9a6cad_eea1ef08",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -470,6 +542,24 @@
       "side": 1,
       "message": "add this in another patch?",
       "parentUuid": "fb94b860_00cb094d",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffa869a_bc397e86",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:15:13Z",
+      "side": 1,
+      "message": ".vidioc_s_selection and .vidioc_g_selection need to be implemented at the same time, as whenever one is implemented the other one is also mandatory. So should be done in this patch.",
+      "parentUuid": "139b4ca5_57a4aef2",
       "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

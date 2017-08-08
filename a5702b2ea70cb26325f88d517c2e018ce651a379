@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f18bc13_135a6bb3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-08T04:28:33Z",
+      "side": 1,
+      "message": "we do not need this node anymore, so i think delete all node like before is better.",
+      "revId": "a5702b2ea70cb26325f88d517c2e018ce651a379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97521f47_5a636331",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-08T04:28:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a5702b2ea70cb26325f88d517c2e018ce651a379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

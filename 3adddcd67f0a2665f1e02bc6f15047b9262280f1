@@ -537,6 +537,30 @@
     },
     {
       "key": {
+        "uuid": "9326b693_33d64669",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T04:27:26Z",
+      "side": 1,
+      "message": "Yeah, this sounds reasonable +/- coding style. :)\n\n\tif (node !\u003d IPU3_CSS_QUEUE_IN)\n\t\treturn -ENOIOCTLCMD;\n\n\tswitch (s-\u003etarget) {\n\tcase V4L2_SEL_TGT_CROP:\n\t\trect \u003d \u0026imgu-\u003erect.eff;\n\t\tbreak;\n\tcase V4L2_SEL_TGT_COMPOSE:\n\t\trect \u003d \u0026imgu-\u003erect.bds;\n\t\tbreak;\n\tdefault:\n\t\treturn -EINVAL;\n\t}",
+      "parentUuid": "cd3ddb7b_a6b01365",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 17
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb94b860_00cb094d",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
         "patchSetId": 2

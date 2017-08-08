@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e06358c_345fd562",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "once osys input \u003d\u003d output, the scaler info needs re-config.",
+      "parentUuid": "ebf45277_89b7252b",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebdae99e_6b5d0c1b",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "13aec776_d3cf25b2",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebdae99e_6b5d0c1b",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f58548f6_d5ba1809",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-08-08T02:08:31Z",
       "side": 1,
       "message": "Are you sure this is 100% correct? Original code was checking if scaling is needed on all pins, but this one just checks IMGU_ABI_OSYS_PIN_VF.",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 768,
+        "endChar": 23
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59317fe4_49cbb0af",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "scaler is related to vf output, the original code is a big hack, it assumed all the resolution  same as output.",
+      "parentUuid": "f58548f6_d5ba1809",
       "range": {
         "startLine": 767,
         "startChar": 7,
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "5ece76be_5be637fa",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "You are right, I have another patch to remove this unused line.",
+      "parentUuid": "6f6d9a41_664ad15b",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 27
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f13f528_0d3f82cf",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
         "patchSetId": 2
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "548998ad_89f1af1a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f13f528_0d3f82cf",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aaf1f03_649a47fd",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css.h",
         "patchSetId": 2
@@ -133,6 +241,30 @@
       "writtenOn": "2017-08-08T02:08:31Z",
       "side": 1,
       "message": "Didn\u0027t this just break compatibility between driver and firmware? Couldn\u0027t we have just added the new value at the end, keeping existing values as is?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9a6cad_eea1ef08",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "The rects definition here are not firmware related. It has no impact on firmware.",
+      "parentUuid": "2aaf1f03_649a47fd",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -168,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "3d918936_7a3f2bb0",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8600190_2e18e90b",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 39
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "606453ed_acc8611e",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
         "patchSetId": 2
@@ -191,6 +347,30 @@
     },
     {
       "key": {
+        "uuid": "e0107266_090837bb",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "606453ed_acc8611e",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 56
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5546bfa_405eb65f",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
         "patchSetId": 2
@@ -211,6 +391,30 @@
       "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b7adbd_0763c38d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5546bfa_405eb65f",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 2
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +452,24 @@
       "writtenOn": "2017-08-08T02:08:31Z",
       "side": 1,
       "message": "We also need to implement g_selection.",
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139b4ca5_57a4aef2",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 1,
+      "message": "add this in another patch?",
+      "parentUuid": "fb94b860_00cb094d",
       "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

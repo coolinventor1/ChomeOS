@@ -22,6 +22,30 @@
       "revId": "5e0a1125080d995698d603f52a2bdcb3facccb34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b5cf39_49b45c02",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1223509
+      },
+      "writtenOn": "2017-08-08T04:09:03Z",
+      "side": 0,
+      "message": "All the resolution are passed by pipe settings, the max will not be larger than res.\nI shall add an error handling outside of this function.",
+      "parentUuid": "2de13de0_037a2a80",
+      "range": {
+        "startLine": 1395,
+        "startChar": 0,
+        "endLine": 1396,
+        "endChar": 31
+      },
+      "revId": "5e0a1125080d995698d603f52a2bdcb3facccb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

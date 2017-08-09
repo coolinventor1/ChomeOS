@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff43c75b_29b27d34",
+        "filename": "include/net/bluetooth/hci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2017-08-09T02:08:33Z",
+      "side": 1,
+      "message": "OGF \u003d 0x3f\nOCF \u003d 0x0153\n\nOGF \u003c\u003c 10 + OCF \u003d 0xfd53",
+      "parentUuid": "62accce0_87a4b395",
+      "range": {
+        "startLine": 1502,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 11
+      },
+      "revId": "71644ab3636f17e1d75810ff6045219936e13f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db083d7_eb6ca4e1",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "71644ab3636f17e1d75810ff6045219936e13f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66bd196_3ce28702",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2017-08-09T02:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db083d7_eb6ca4e1",
+      "range": {
+        "startLine": 1455,
+        "startChar": 1,
+        "endLine": 1456,
+        "endChar": 37
+      },
+      "revId": "71644ab3636f17e1d75810ff6045219936e13f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

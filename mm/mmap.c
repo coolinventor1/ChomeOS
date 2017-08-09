@@ -2199,7 +2199,11 @@ int expand_upwards(struct vm_area_struct *vma, unsigned long address)
 
 	/* Guard against exceeding limits of the address space. */
 	address &= PAGE_MASK;
+<<<<<<< HEAD   (edc474 kahlee: add to kernel 4.4 pre-cq config)
 	if (address >= TASK_SIZE)
+=======
+	if (address >= (TASK_SIZE & PAGE_MASK))
+>>>>>>> BRANCH (627837 Revert "tpm: Get rid of chip->pdev")
 		return -ENOMEM;
 	address += PAGE_SIZE;
 

@@ -78,7 +78,11 @@ EXPORT_SYMBOL(ipv6_select_ident);
 
 int ip6_find_1stfragopt(struct sk_buff *skb, u8 **nexthdr)
 {
+<<<<<<< HEAD   (edc474 kahlee: add to kernel 4.4 pre-cq config)
 	unsigned int offset = sizeof(struct ipv6hdr);
+=======
+	u16 offset = sizeof(struct ipv6hdr);
+>>>>>>> BRANCH (627837 Revert "tpm: Get rid of chip->pdev")
 	unsigned int packet_len = skb_tail_pointer(skb) -
 		skb_network_header(skb);
 	int found_rhdr = 0;
@@ -86,7 +90,10 @@ int ip6_find_1stfragopt(struct sk_buff *skb, u8 **nexthdr)
 
 	while (offset <= packet_len) {
 		struct ipv6_opt_hdr *exthdr;
+<<<<<<< HEAD   (edc474 kahlee: add to kernel 4.4 pre-cq config)
 		unsigned int len;
+=======
+>>>>>>> BRANCH (627837 Revert "tpm: Get rid of chip->pdev")
 
 		switch (**nexthdr) {
 
@@ -112,10 +119,14 @@ int ip6_find_1stfragopt(struct sk_buff *skb, u8 **nexthdr)
 
 		exthdr = (struct ipv6_opt_hdr *)(skb_network_header(skb) +
 						 offset);
+<<<<<<< HEAD   (edc474 kahlee: add to kernel 4.4 pre-cq config)
 		len = ipv6_optlen(exthdr);
 		if (len + offset >= IPV6_MAXPLEN)
 			return -EINVAL;
 		offset += len;
+=======
+		offset += ipv6_optlen(exthdr);
+>>>>>>> BRANCH (627837 Revert "tpm: Get rid of chip->pdev")
 		*nexthdr = &exthdr->nexthdr;
 	}
 

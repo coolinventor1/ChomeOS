@@ -121,8 +121,15 @@ static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
 
 		if (udpfrag) {
 			int err = ip6_find_1stfragopt(skb, &prevhdr);
+<<<<<<< HEAD   (edc474 kahlee: add to kernel 4.4 pre-cq config)
 			if (err < 0)
 				return ERR_PTR(err);
+=======
+			if (err < 0) {
+				kfree_skb_list(segs);
+				return ERR_PTR(err);
+			}
+>>>>>>> BRANCH (627837 Revert "tpm: Get rid of chip->pdev")
 			fptr = (struct frag_hdr *)((u8 *)ipv6h + err);
 			fptr->frag_off = htons(offset);
 			if (skb->next)

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7f003c_7b2857c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-08-10T21:02:51Z",
+      "side": 1,
+      "message": "nit: seems like we have duplicate BUG\u003d TEST\u003d\nmay try cherry picking directly from 1f5307b1e094bfffa83c65c40ac6e3415c108780",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 68
+      },
+      "revId": "37d8b590444628df50e27fe4064ece228a12f40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

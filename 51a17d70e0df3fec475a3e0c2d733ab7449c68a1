@@ -46,6 +46,30 @@
       "revId": "51a17d70e0df3fec475a3e0c2d733ab7449c68a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72341f5a_cddb903a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-10T00:17:56Z",
+      "side": 1,
+      "message": "I mean, my hardware is completely missing.\n\nBut yes, hopefully (HACK or otherwise) you can verify it.",
+      "parentUuid": "7685a155_fcd4504b",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "51a17d70e0df3fec475a3e0c2d733ab7449c68a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

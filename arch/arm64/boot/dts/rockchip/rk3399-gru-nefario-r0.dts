@@ -245,6 +245,7 @@ ap_i2c_ts: &i2c3 {
  */
 &sound {
 	rockchip,codec = <&max98357a &codec &cdn_dp>;
+	rockchip,codec-names = "MAX98357A", "DA7219", "DP";
 };
 
 &spi0 {

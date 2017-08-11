@@ -806,6 +806,12 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd,
 
 			bus_state->port_c_suspend |= 1 << wIndex;
 			bus_state->suspended_ports &= ~(1 << wIndex);
+
+			if (time_after_eq(hcd->rh_timer.expires,
+					  bus_state->resume_done[wIndex])) {
+				mod_timer(&hcd->rh_timer,
+					  bus_state->resume_done[wIndex]);
+			}
 		} else {
 			/*
 			 * The resume has been signaling for less than

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92faee71_1bde1682",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-08-11T10:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce5881c_4a49fece",
+      "revId": "1530d9e49b91a70e539641988576f3d711ba0be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc90b0_3e09334b",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-08-11T03:09:41Z",
       "side": 1,
       "message": "Also, here you don\u0027t really need the index, you can just traverse the single with a pointer\n\nfor (map \u003d pmcdev-\u003emap-\u003emsr_sts; map-\u003ename; map++)",
+      "revId": "1530d9e49b91a70e539641988576f3d711ba0be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade5b5d3_7ca0c1c0",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-08-11T10:19:17Z",
+      "side": 1,
+      "message": "I think its better readable in the current style. Suggested change did not work for me when i tried.",
+      "parentUuid": "6acc90b0_3e09334b",
       "revId": "1530d9e49b91a70e539641988576f3d711ba0be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

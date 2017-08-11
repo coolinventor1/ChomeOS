@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2735b7d_05a89fb3",
+        "filename": "arch/x86/include/asm/pmc_core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-08-11T12:32:01Z",
+      "side": 1,
+      "message": "will fix this in next revision",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "96c4ff0f5abef64b53325c1739ef399d74762860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

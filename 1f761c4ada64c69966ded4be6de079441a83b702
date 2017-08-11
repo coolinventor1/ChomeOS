@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899abb81_40ffb89f",
+        "filename": "drivers/usb/host/xhci-hub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-08-11T11:03:47Z",
+      "side": 1,
+      "message": "Actually, this already does the right thing, so the hunk below isn\u0027t (always) needed.",
+      "revId": "1f761c4ada64c69966ded4be6de079441a83b702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

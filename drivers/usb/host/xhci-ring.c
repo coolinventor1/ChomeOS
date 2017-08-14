@@ -1699,10 +1699,19 @@ cleanup:
 	 */
 	xhci_dbg(xhci, "%s: starting port polling.\n", __func__);
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
-	spin_unlock(&xhci->lock);
-	/* Pass this up to the core */
-	usb_hcd_poll_rh_status(hcd);
-	spin_lock(&xhci->lock);
+
+	/*
+	 * Since rh_timer alredy modified with USB_RESUME_TIMEOUT delay when
+	 * bus is resuming its ports, prefer passing it to core using rh_timer.
+	 */
+	if (!test_bit(faked_port_index, &bus_state->resuming_ports) ||
+	/* In case rh_timer is not active we need to paas this to core */
+					 !timer_pending(&hcd->rh_timer)) {
+		spin_unlock(&xhci->lock);
+		/* Pass this up to the core */
+		usb_hcd_poll_rh_status(hcd);
+		spin_lock(&xhci->lock);
+	}
 }
 
 /*

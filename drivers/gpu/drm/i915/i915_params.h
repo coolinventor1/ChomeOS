@@ -64,6 +64,7 @@ struct i915_params {
 	bool nuclear_pageflip;
 	bool enable_dp_mst;
 	bool enable_dbc;
+	bool enable_psr2;
 };
 
 extern struct i915_params i915 __read_mostly;

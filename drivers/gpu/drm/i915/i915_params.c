@@ -61,6 +61,7 @@ struct i915_params i915 __read_mostly = {
 	.inject_load_failure = 0,
 	.enable_dpcd_backlight = -1,
 	.enable_dbc = true,
+	.enable_psr2 = true,
 };
 
 module_param_named(modeset, i915.modeset, int, 0400);
@@ -228,3 +229,7 @@ MODULE_PARM_DESC(enable_dpcd_backlight,
 module_param_named_unsafe(enable_dbc, i915.enable_dbc, bool, 0600);
 MODULE_PARM_DESC(enable_dbc,
 	"Enable support for dynamic backlight control (default:true)");
+
+module_param_named_unsafe(enable_psr2, i915.enable_psr2, bool, 0600);
+MODULE_PARM_DESC(enable_psr2,
+	"Enable support for PSR2 (default:true)");

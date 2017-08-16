@@ -418,6 +418,11 @@ static bool intel_psr_match_conditions(struct intel_dp *intel_dp)
 		return false;
 	}
 
+	if (!i915.enable_psr2) {
+		DRM_DEBUG_KMS("PSR: Forcing PSR2 off\n");
+		dev_priv->psr.psr2_support = false;
+	}
+
 	if ((IS_VALLEYVIEW(dev_priv) || IS_CHERRYVIEW(dev_priv)) &&
 	    !dev_priv->psr.link_standby) {
 		DRM_ERROR("PSR condition failed: Link off requested but not supported on this platform\n");

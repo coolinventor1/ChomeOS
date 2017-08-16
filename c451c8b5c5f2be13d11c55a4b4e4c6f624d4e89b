@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70634878_cfa74e8c",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:48:50Z",
+      "side": 1,
+      "message": "My understanding is that scarlet and nefario use dmic instead of rt5514. I guess we should replace all instances of this string in this file with \u0027audio codecs\u0027.",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 71
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a52fb12_27478c84",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:48:50Z",
+      "side": 1,
+      "message": "nit: The variable naming is a bit inconsistent. All four variable are device_node pointers, one has the suffix _node, another the prefix np_ and the other two no prefix or suffix.\n\nI also wonder if the suffix _cdn adds much value here. IMO it would be clearer to have cpu0(_node) and cpu1_(node).\n\nOne suggestion for the variable names: cpu_node, cpu0_node, cpu1_node, codec_node. Or alternatively np_cpu, np_cpu0, ...",
+      "range": {
+        "startLine": 378,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 30
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14a85c31_26e3f25f",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:48:50Z",
+      "side": 1,
+      "message": "I suggest to discuss with upstream if maintaining backwards support is necessary in this case (hardly anyone is currently using an upstream kernel for their kevin) or if cleaner code is preferable.",
+      "range": {
+        "startLine": 396,
+        "startChar": 7,
+        "endLine": 396,
+        "endChar": 13
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beb12d51_fa736a22",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:48:50Z",
+      "side": 1,
+      "message": "This would only happen with a really broken device tree. I suppose it\u0027s still good to check for it, but maybe better outside of the loop, after obtaining the cpu nodes.\n\nSomething like:\n\nBUG_ON(!cpu0_node || !cpu_1_node);",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

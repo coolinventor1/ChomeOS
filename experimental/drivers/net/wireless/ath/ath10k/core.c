@@ -16,6 +16,7 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+#pragma GCC diagnostic ignored "-Wunused-function"
 #include <linux/module.h>
 #include <linux/firmware.h>
 #include <linux/of.h>
@@ -47,6 +48,8 @@ static bool rawmode;
  * by default.
  */
 unsigned long ath10k_coredump_mask = 0x3;
+
+static char country_code[3];
 
 /* FIXME: most of these should be readonly */
 module_param_named(debug_mask, ath10k_debug_mask, uint, 0644);
@@ -614,6 +617,13 @@ static unsigned int ath10k_core_get_fw_feature_str(char *buf,
 
 	return scnprintf(buf, buf_len, "%s", ath10k_core_fw_feature_str[feat]);
 }
+
+static int __init qca_country_code(char *str)
+{
+	strcpy(country_code, str);
+	return 1;
+}
+__setup("country.code=", qca_country_code);
 
 void ath10k_core_get_fw_features_str(struct ath10k *ar,
 				     char *buf,
@@ -1546,7 +1556,21 @@ int ath10k_core_fetch_board_file(struct ath10k *ar)
 
 	ar->bd_api = 2;
 
-	if (node) {
+	if (*country_code) {
+		scnprintf(board_bin, sizeof(board_bin),
+			  "board-2-%s.bin",
+			  country_code);
+		ath10k_country_str_sanitize(country_code);
+		rd = ath_regd_find_country_by_name(country_code);
+		if (rd != 0xffff)
+			ar->ath_common.regulatory.current_rd =
+				rd | COUNTRY_ERD_FLAG;
+
+		ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
+							 board_bin);
+		if (!ret)
+			goto success;
+	} else if (node) {
 		if (ath10k_core_fetch_country_str(node, country_str)) {
 			scnprintf(board_bin, sizeof(board_bin),
 				  "board-2-%s.bin",

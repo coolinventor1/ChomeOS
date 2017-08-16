@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "410258af_a44699d4",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T16:31:39Z",
+      "side": 1,
+      "message": "Sure, my point is that the list is not accurate anymore and that it would probably be better to replace it with a generic term.",
+      "parentUuid": "417cd341_878dfa62",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 71
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a52fb12_27478c84",
         "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
         "patchSetId": 10
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "those nodes are only required when actually needed by codecs.\n\nso it\u0027s ok to not having cpu1_node when we don\u0027t enable cdn in the dts",
       "parentUuid": "beb12d51_fa736a22",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0987f8_24663927",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T16:31:39Z",
+      "side": 1,
+      "message": "ok, thanks for the clarification.",
+      "parentUuid": "c4fa25a6_8347dcc3",
       "range": {
         "startLine": 417,
         "startChar": 2,

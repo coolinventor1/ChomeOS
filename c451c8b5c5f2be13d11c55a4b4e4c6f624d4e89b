@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "417cd341_878dfa62",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-16T02:25:23Z",
+      "side": 1,
+      "message": "actually rt5514 is a little different as dmic, it has dsp(for wake by voice?)\nso we still need to detect it\u0027s a rt5514 or dmic",
+      "parentUuid": "70634878_cfa74e8c",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 71
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a52fb12_27478c84",
         "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-16T01:48:50Z",
       "side": 1,
       "message": "nit: The variable naming is a bit inconsistent. All four variable are device_node pointers, one has the suffix _node, another the prefix np_ and the other two no prefix or suffix.\n\nI also wonder if the suffix _cdn adds much value here. IMO it would be clearer to have cpu0(_node) and cpu1_(node).\n\nOne suggestion for the variable names: cpu_node, cpu0_node, cpu1_node, codec_node. Or alternatively np_cpu, np_cpu0, ...",
+      "range": {
+        "startLine": 378,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 30
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b6c2f51_399ce9a8",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-16T02:25:23Z",
+      "side": 1,
+      "message": "hmm, right",
+      "parentUuid": "6a52fb12_27478c84",
       "range": {
         "startLine": 378,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a0fa5ea4_0354ff0d",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-16T02:25:23Z",
+      "side": 1,
+      "message": "hmm, i already removed this in the patches posted upstream...since we are going to add dmic, which would break old dts anyway.",
+      "parentUuid": "14a85c31_26e3f25f",
+      "range": {
+        "startLine": 396,
+        "startChar": 7,
+        "endLine": 396,
+        "endChar": 13
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beb12d51_fa736a22",
         "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-16T01:48:50Z",
       "side": 1,
       "message": "This would only happen with a really broken device tree. I suppose it\u0027s still good to check for it, but maybe better outside of the loop, after obtaining the cpu nodes.\n\nSomething like:\n\nBUG_ON(!cpu0_node || !cpu_1_node);",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 18
+      },
+      "revId": "c451c8b5c5f2be13d11c55a4b4e4c6f624d4e89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4fa25a6_8347dcc3",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-16T02:25:23Z",
+      "side": 1,
+      "message": "those nodes are only required when actually needed by codecs.\n\nso it\u0027s ok to not having cpu1_node when we don\u0027t enable cdn in the dts",
+      "parentUuid": "beb12d51_fa736a22",
       "range": {
         "startLine": 417,
         "startChar": 2,

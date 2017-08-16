@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0de7abcd_211dce7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:11:52Z",
+      "side": 1,
+      "message": "\u003e Have already sent upstream:\n \u003e https://patchwork.kernel.org/patch/9897499/\n\nThanks for the link\n\n \u003e sorry not include you before.\n\nno prob, you couldn\u0027t know, I just added myself to the review a few hours ago.",
+      "parentUuid": "3bfdd5b4_6d58ad4f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "06ec344c7ad6d74c165285a5262c6996ba4987c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c390a39_cd5f8db3",
         "filename": "sound/soc/codecs/dmic.c",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Have checked this gpio before:\nif (!dmic_data-\u003edmic_en)\n\treturn 0;\nso i think we not need to check NULL here.",
       "parentUuid": "5c390a39_cd5f8db3",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "06ec344c7ad6d74c165285a5262c6996ba4987c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95d338ed_68745d39",
+        "filename": "sound/soc/codecs/dmic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:11:52Z",
+      "side": 1,
+      "message": "oops, I missed that",
+      "parentUuid": "0a2e482f_ae4cfc29",
       "range": {
         "startLine": 49,
         "startChar": 2,

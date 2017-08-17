@@ -1852,6 +1852,81 @@ static void iwl_trans_pcie_write_prph(struct iwl_trans *trans, u32 addr,
 	iwl_trans_pcie_write32(trans, HBUS_TARG_PRPH_WDAT, val);
 }
 
+static void iwl_trans_pcie_err_dump(struct iwl_trans *trans)
+{
+#define PCI_DUMP_SIZE	128
+	struct pci_dev *pdev = IWL_TRANS_GET_PCIE_TRANS(trans)->pci_dev;
+	struct device *dev = &pdev->dev;
+	static bool dumped_once;
+	u32 i, pos, *ptr, *buf;
+
+	if (dumped_once)
+		return;
+
+	buf = kmalloc(512, GFP_ATOMIC);
+	if (!buf) {
+		dev_err(dev, "iwl_trans_pcie_err_dump: No memory\n");
+		return;
+	}
+
+	dev_err(dev, "iwlwifi transaction failed, dumping registers\n");
+
+	/* Print wifi device registers */
+	dev_err(dev, "iwlwifi device config registers:\n");
+	for (i = 0, ptr = buf; i < PCI_DUMP_SIZE; i += 4, ptr++)
+		if (pci_read_config_dword(pdev, i, ptr))
+			goto err_out;
+	print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET, 32, 4,
+		       buf, i, 0);
+
+	dev_err(dev, "iwlwifi device memory mapped registers:\n");
+	for (i = 0, ptr = buf; i < PCI_DUMP_SIZE; i += 4, ptr++)
+		*ptr = iwl_trans_pcie_read32(trans, i);
+	print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET, 32, 4,
+		       buf, i, 0);
+
+	pos = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_ERR);
+	if (pos) {
+		dev_err(dev, "iwlwifi device AER capability structure:\n");
+		for (i = 0, ptr = buf; i < PCI_ERR_ROOT_COMMAND; i += 4, ptr++)
+			if (pci_read_config_dword(pdev, pos + i, ptr))
+				goto err_out;
+		print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET,
+			       32, 4, buf, i, 0);
+	}
+
+	/* Print parent device registers next */
+	pdev = pdev->bus->self;
+	dev = &pdev->dev;
+
+	dev_err(dev, "iwlwifi parent port config registers:\n");
+	for (i = 0, ptr = buf; i < PCI_DUMP_SIZE; i += 4, ptr++)
+		if (pci_read_config_dword(pdev, i, ptr))
+			goto err_out;
+	print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET, 32, 4,
+		       buf, i, 0);
+
+	pos = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_ERR);
+	if (pos) {
+		dev_err(dev, "iwlwifi parent port AER cap structure:\n");
+		for (i = 0, ptr = buf; i <= PCI_ERR_ROOT_ERR_SRC; i += 4, ptr++)
+			if (pci_read_config_dword(pdev, pos + i, ptr))
+				goto err_out;
+		print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET, 32,
+			       4, buf, i, 0);
+	}
+
+	dumped_once = 1;
+	kfree(buf);
+	return;
+
+err_out:
+	print_hex_dump(KERN_ERR, dev_name(dev), DUMP_PREFIX_OFFSET, 32, 4,
+		       buf, i, 0);
+	dev_err(dev, "Read failed at 0x%X\n", i);
+	kfree(buf);
+}
+
 static void iwl_trans_pcie_configure(struct iwl_trans *trans,
 				     const struct iwl_trans_config *trans_cfg)
 {
@@ -1986,6 +2061,7 @@ static bool iwl_trans_pcie_grab_nic_access(struct iwl_trans *trans,
 			   (CSR_GP_CNTRL_REG_FLAG_MAC_CLOCK_READY |
 			    CSR_GP_CNTRL_REG_FLAG_GOING_TO_SLEEP), 15000);
 	if (unlikely(ret < 0)) {
+		iwl_trans_pcie_err_dump(trans);
 		iwl_write32(trans, CSR_RESET, CSR_RESET_REG_FLAG_FORCE_NMI);
 		WARN_ONCE(1,
 			  "Timeout waiting for hardware access (CSR_GP_CNTRL 0x%08x)\n",

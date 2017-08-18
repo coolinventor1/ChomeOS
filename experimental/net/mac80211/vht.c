@@ -281,6 +281,14 @@ ieee80211_vht_cap_ie_to_sta_vht_cap(struct ieee80211_sub_if_data *sdata,
 		sta->cur_max_bandwidth = IEEE80211_STA_RX_BW_80;
 	}
 
+	if (sband->band == NL80211_BAND_2GHZ &&
+	    sta->cur_max_bandwidth > IEEE80211_STA_RX_BW_40) {
+		sta->cur_max_bandwidth = IEEE80211_STA_RX_BW_40;
+		sdata_info(sdata,
+			   "Restrict max bandwidth of 2GHz to 40MHz for %pM\n",
+			   sta->addr);
+	}
+
 	sta->sta.bandwidth = ieee80211_sta_cur_vht_bw(sta);
 
 	/* If HT IE reported 3839 bytes only, stay with that size. */

@@ -254,7 +254,7 @@ static const struct ov13858_reg mode_4224x3136_regs[] = {
 	{0x380c, 0x04},
 	{0x380d, 0x62},
 	{0x380e, 0x0c},
-	{0x380f, 0x8e},
+	{0x380f, 0x9e},
 	{0x3811, 0x04},
 	{0x3813, 0x05},
 	{0x3814, 0x01},
@@ -986,8 +986,8 @@ static const struct ov13858_mode supported_modes[] = {
 	{
 		.width = 4224,
 		.height = 3136,
-		.vts_def = OV13858_VTS_30FPS,
-		.vts_min = OV13858_VTS_30FPS,
+		.vts_def = 0xC9E,
+		.vts_min = 0xC9E,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_4224x3136_regs),
 			.regs = mode_4224x3136_regs,

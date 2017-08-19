@@ -987,6 +987,11 @@ static struct sst_acpi_mach sst_kbl_devdata[] = {
 		.drv_name = "kbl_rt5663",
 		.fw_filename = "intel/dsp_fw_kbl.bin",
 	},
+	{
+		.id = "DLGS7219",
+		.drv_name = "kbl_da7219",
+		.fw_filename = "intel/dsp_fw_kbl.bin",
+	},
 
 	{}
 };

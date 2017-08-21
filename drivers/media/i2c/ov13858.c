@@ -1239,9 +1239,11 @@ static int ov13858_set_ctrl(struct v4l2_ctrl *ctrl)
 		ret = ov13858_update_digital_gain(ov13858, ctrl->val);
 		break;
 	case V4L2_CID_EXPOSURE:
+#if 0
 		ret = ov13858_write_reg(ov13858, OV13858_REG_EXPOSURE,
 					OV13858_REG_VALUE_24BIT,
 					ctrl->val << 4);
+#endif
 		break;
 	case V4L2_CID_VBLANK:
 		/* Update VTS that meets expected vertical blanking */

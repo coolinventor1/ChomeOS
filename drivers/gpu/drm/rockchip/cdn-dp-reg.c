@@ -30,6 +30,8 @@
 #define LINK_TRAINING_RETRY_MS		20
 #define LINK_TRAINING_TIMEOUT_MS	500
 
+#define DPCD_READ_TIMEOUT_MS		5000
+
 void cdn_dp_set_fw_clk(struct cdn_dp_device *dp, unsigned long clk)
 {
 	writel(clk / 1000000, dp->regs + SW_CLK_H);
@@ -226,30 +228,51 @@ int cdn_dp_dpcd_read(struct cdn_dp_device *dp, u32 addr, u8 *data, u16 len)
 {
 	u8 msg[5], reg[5];
 	int ret;
+	unsigned long timeout = jiffies + msecs_to_jiffies(DPCD_READ_TIMEOUT_MS);
+	int retries = 0;
 
-	msg[0] = (len >> 8) & 0xff;
-	msg[1] = len & 0xff;
-	msg[2] = (addr >> 16) & 0xff;
-	msg[3] = (addr >> 8) & 0xff;
-	msg[4] = addr & 0xff;
-	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_READ_DPCD,
-				  sizeof(msg), msg);
-	if (ret)
-		goto err_dpcd_read;
+	while (true) {
+		msg[0] = (len >> 8) & 0xff;
+		msg[1] = len & 0xff;
+		msg[2] = (addr >> 16) & 0xff;
+		msg[3] = (addr >> 8) & 0xff;
+		msg[4] = addr & 0xff;
+		ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_READ_DPCD,
+					sizeof(msg), msg);
+		if (ret)
+			return ret;
 
-	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
-					      DPTX_READ_DPCD,
-					      sizeof(reg) + len);
-	if (ret)
-		goto err_dpcd_read;
+		ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
+						DPTX_READ_DPCD,
+						sizeof(reg) + len);
+		if (!ret)
+			break;
+
+		/*
+		 * If the the controller in the displayport IP block has
+		 * trouble talking DPCD then it will return a zero length
+		 * response and cdn_dp_mailbox_validate_receive() will report
+		 * -EINVAL.  If that happens, we'll retry.  For other errors
+		 * we fail right away.
+		 */
+		if (ret != -EINVAL)
+			return ret;
+
+		if (time_after(jiffies, timeout))
+			return -ETIMEDOUT;
+
+		retries++;
+	}
+
+	if (retries)
+		dev_warn(dp->dev, "DPCD read needed %d retries\n", retries);
 
 	ret = cdn_dp_mailbox_read_receive(dp, reg, sizeof(reg));
 	if (ret)
-		goto err_dpcd_read;
+		return ret;
 
 	ret = cdn_dp_mailbox_read_receive(dp, data, len);
 
-err_dpcd_read:
 	return ret;
 }
 

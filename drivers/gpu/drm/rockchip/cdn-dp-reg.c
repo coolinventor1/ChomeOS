@@ -28,7 +28,8 @@
 #define MAILBOX_RETRY_US		1000
 #define MAILBOX_TIMEOUT_US		5000000
 #define LINK_TRAINING_RETRY_MS		20
-#define LINK_TRAINING_TIMEOUT_MS	500
+#define LINK_TRAINING_TIMEOUT_MS	20000
+#define LINK_TRAINING_TRIES		10
 
 #define DPCD_READ_TIMEOUT_MS		5000
 
@@ -568,38 +569,71 @@ static int cdn_dp_training_start(struct cdn_dp_device *dp)
 	unsigned long timeout;
 	u8 msg, event[2];
 	int ret;
+	int i;
 
 	msg = LINK_TRAINING_RUN;
 
-	/* start training */
-	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_TRAINING_CONTROL,
-				  sizeof(msg), &msg);
-	if (ret)
-		goto err_training_start;
-
-	timeout = jiffies + msecs_to_jiffies(LINK_TRAINING_TIMEOUT_MS);
-	while (time_before(jiffies, timeout)) {
-		msleep(LINK_TRAINING_RETRY_MS);
+	for (i = 0; i < LINK_TRAINING_TRIES; i++) {
+		/* start training */
 		ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX,
-					  DPTX_READ_EVENT, 0, NULL);
-		if (ret)
+					  DPTX_TRAINING_CONTROL, sizeof(msg),
+					  &msg);
+		if (ret) {
+			dev_info(dp->dev, "%s %d, ret=%d\n", __func__, __LINE__, ret);
 			goto err_training_start;
+		}
 
-		ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
-						      DPTX_READ_EVENT,
-						      sizeof(event));
-		if (ret)
-			goto err_training_start;
+		timeout = jiffies + msecs_to_jiffies(LINK_TRAINING_TIMEOUT_MS);
+		while (time_before(jiffies, timeout)) {
+			u32 sw_event;
 
-		ret = cdn_dp_mailbox_read_receive(dp, event, sizeof(event));
-		if (ret)
-			goto err_training_start;
+			do {
+				sw_event = cdn_dp_get_event(dp);
+				if (sw_event & DPTX_TRAINING_EVENT) {
+					break;
+				}
+				msleep(LINK_TRAINING_RETRY_MS);
+			} while (!time_after(jiffies, timeout));
 
-		if (event[1] & EQ_PHASE_FINISHED)
-			return 0;
+			if (!(sw_event & DPTX_TRAINING_EVENT)) {
+				dev_info(dp->dev, "%s %d, no event\n", __func__, __LINE__);
+				break;
+			}
+
+			ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX,
+						DPTX_READ_EVENT, 0, NULL);
+			if (ret) {
+				dev_info(dp->dev, "%s %d, ret=%d\n", __func__, __LINE__, ret);
+				break;
+			}
+
+			ret = cdn_dp_mailbox_validate_receive(
+				dp, MB_MODULE_ID_DP_TX, DPTX_READ_EVENT,
+				sizeof(event));
+			if (ret) {
+				dev_info(dp->dev, "%s %d, ret=%d\n", __func__, __LINE__, ret);
+				break;
+			}
+
+			ret = cdn_dp_mailbox_read_receive(dp, event,
+							  sizeof(event));
+			if (ret)
+				break;
+
+			if (event[1] & EQ_PHASE_FINISHED) {
+				if (i != 0)
+					DRM_DEV_ERROR(
+						dp->dev,
+						"training had %d retries\n", i);
+				return 0;
+			} else if (event[1] & TRAINING_FAILED) {
+				dev_info(dp->dev, "%s %d, event[1]=%#06x\n", __func__, __LINE__, event[1]);
+				break;
+			}
+			ret = -ETIMEDOUT;
+		}
 	}
 
-	ret = -ETIMEDOUT;
 
 err_training_start:
 	DRM_DEV_ERROR(dp->dev, "training failed: %d\n", ret);

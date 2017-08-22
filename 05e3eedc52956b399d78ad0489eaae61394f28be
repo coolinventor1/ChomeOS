@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c641542_608cdc0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-08-22T00:30:21Z",
+      "side": 1,
+      "message": "Well, it also says that:\n\"A reset to zero can happen, in which case the time since the last event is unknown.\"\n\nWhich is a bit weird, as you could have an ambiguity between a roll-over, and a timestamp reset (e.g. if the last value you receive is (unsigned int)-100000, then you get a 0, is it 2 events are separated by 100ms? Or is it a reset and we can\u0027t know the time interval?\n\nAnyway, yes, will upstream.",
+      "parentUuid": "079decdb_a4a1bdd6",
+      "revId": "05e3eedc52956b399d78ad0489eaae61394f28be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d1a4a50_510bd9e8",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0e129858_d9c54624",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-08-22T00:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1a4a50_510bd9e8",
+      "revId": "05e3eedc52956b399d78ad0489eaae61394f28be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eeaa3b0_b19e7b6a",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "05e3eedc52956b399d78ad0489eaae61394f28be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345f13bb_25cea074",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-08-22T00:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eeaa3b0_b19e7b6a",
+      "revId": "05e3eedc52956b399d78ad0489eaae61394f28be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

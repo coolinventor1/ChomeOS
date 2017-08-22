@@ -137,6 +137,16 @@ static int cdn_dp_mailbox_validate_receive(struct cdn_dp_device *dp,
 
 	if (opcode != header[0] || module_id != header[1] ||
 	    req_size != mbox_size) {
+		if (opcode != header[0])
+			dev_warn(dp->dev, "Received opcode %d (expected %d)\n",
+				 (int)header[0], opcode);
+		if (module_id != header[1])
+			dev_warn(dp->dev, "Received module %d (expected %d)\n",
+				 (int)header[1], module_id);
+		if (req_size != mbox_size)
+			dev_warn(dp->dev, "Received size %d (expected %d)\n",
+				 (int)mbox_size, req_size);
+
 		/*
 		 * If the message in mailbox is not what we want, we need to
 		 * clear the mailbox by reading its contents.

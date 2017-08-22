@@ -331,10 +331,12 @@
 #define CMN_READY			BIT(0)
 
 #define DP_PLL_CLOCK_ENABLE		BIT(2)
+#define DP_PLL_READY			BIT(1)
 #define DP_PLL_ENABLE			BIT(0)
 #define DP_PLL_DATA_RATE_RBR		((2 << 12) | (4 << 8))
 #define DP_PLL_DATA_RATE_HBR		((2 << 12) | (4 << 8))
 #define DP_PLL_DATA_RATE_HBR2		((1 << 12) | (2 << 8))
+#define DP_PLL_TIMEOUT_US		100000
 
 #define DP_MODE_A0			BIT(4)
 #define DP_MODE_A2			BIT(6)
@@ -464,18 +466,62 @@ static void tcphy_cfg_usb3_pll(struct rockchip_typec_phy *tcphy)
 		       tcphy->base + usb3_pll_cfg[i].addr);
 }
 
+/* Configure the PLL; it will be left enabled and gated */
 static void tcphy_cfg_dp_pll(struct rockchip_typec_phy *tcphy)
 {
 	u32 i;
 
-	/* set the default mode to RBR */
-	writel(DP_PLL_CLOCK_ENABLE | DP_PLL_ENABLE | DP_PLL_DATA_RATE_RBR,
-	       tcphy->base + DP_CLK_CTL);
+	/* set the default mode to RBR; clock disabled and masked */
+	writel(DP_PLL_DATA_RATE_RBR, tcphy->base + DP_CLK_CTL);
 
 	/* load the configuration of PLL1 */
 	for (i = 0; i < ARRAY_SIZE(dp_pll_cfg); i++)
 		writel(dp_pll_cfg[i].value, tcphy->base + dp_pll_cfg[i].addr);
 }
+
+static void tcphy_enable_dp_pll(struct rockchip_typec_phy *tcphy)
+{
+	int ret;
+	u32 val;
+	ktime_t start, end;
+	u32 dp_clk_ctl = readl(tcphy->base + DP_CLK_CTL);
+
+	/* Mask the clock if needed */
+	if (dp_clk_ctl & DP_PLL_CLOCK_ENABLE) {
+		dp_clk_ctl &= ~DP_PLL_CLOCK_ENABLE;
+		writel(dp_clk_ctl, tcphy->base + DP_CLK_CTL);
+	}
+
+	/* Turn on the PLL and wait for it to report ready */
+	dp_clk_ctl |= DP_PLL_ENABLE;
+	writel(dp_clk_ctl, tcphy->base + DP_CLK_CTL);
+	start = ktime_get();
+	ret = readx_poll_timeout(readl, tcphy->base + DP_CLK_CTL,
+				 val, val & DP_PLL_READY, 10,
+				 DP_PLL_TIMEOUT_US);
+	if (ret < 0) {
+		dev_err(tcphy->dev, "PLL ready timeout\n");
+//		ret = -ETIMEDOUT;
+//		goto err_wait_pma;
+	}
+	end = ktime_get();
+
+	/* Allow the clock through */
+	dp_clk_ctl |= DP_PLL_CLOCK_ENABLE;
+	writel(dp_clk_ctl, tcphy->base + DP_CLK_CTL);
+
+	pr_info("DOUG: (cdn) %p: %08x\n", tcphy->base + DP_CLK_CTL, readl(tcphy->base + DP_CLK_CTL));
+	pr_info("DOUG: (cdn) %s took %d us\n", __func__, (int)ktime_to_us(ktime_sub(end, start)));
+}
+
+static void tcphy_disable_dp_pll(struct rockchip_typec_phy *tcphy)
+{
+	u32 dp_clk_ctl = readl(tcphy->base + DP_CLK_CTL);
+
+	dp_clk_ctl &= ~(DP_PLL_CLOCK_ENABLE | DP_PLL_ENABLE);
+	writel(dp_clk_ctl, tcphy->base + DP_CLK_CTL);
+}
+
 
 static void tcphy_tx_usb3_cfg_lane(struct rockchip_typec_phy *tcphy, u32 lane)
 {
@@ -755,6 +801,8 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 
 	reset_control_deassert(tcphy->uphy_rst);
 
+	tcphy_enable_dp_pll(tcphy);
+
 	ret = readx_poll_timeout(readl, tcphy->base + PMA_CMN_CTRL1,
 				 val, val & CMN_READY, 10,
 				 PHY_MODE_SET_TIMEOUT);
@@ -779,6 +827,8 @@ err_clk_core:
 
 static void tcphy_phy_deinit(struct rockchip_typec_phy *tcphy)
 {
+	tcphy_disable_dp_pll(tcphy);
+
 	reset_control_assert(tcphy->tcphy_rst);
 	reset_control_assert(tcphy->uphy_rst);
 	reset_control_assert(tcphy->pipe_rst);

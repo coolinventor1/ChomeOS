@@ -526,6 +526,7 @@ static void tcphy_rx_usb3_cfg_lane(struct rockchip_typec_phy *tcphy, u32 lane)
 	writel(0x2010, tcphy->base + RX_PSC_RDY(lane));
 	writel(0xfb, tcphy->base + XCVR_DIAG_BIDI_CTRL(lane));
 
+	dev_info(tcphy->dev, "DOUG: %s %d: FLIP is %d\n", __func__, __LINE__, tcphy->flip);
 	if (tcphy->flip) {
 		writel(0x040, tcphy->base + RX_DIAG_RXFE_TM2(lane));
 		writel(0x700, tcphy->base + TX_DIAG_TX_DRV(lane));
@@ -750,6 +751,7 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 
 	reset_control_deassert(tcphy->tcphy_rst);
 
+	dev_info(tcphy->dev, "DOUG: %s %d: FLIP is %d\n", __func__, __LINE__, tcphy->flip);
 	property_enable(tcphy, &cfg->typec_conn_dir, tcphy->flip);
 	tcphy_dp_aux_set_flip(tcphy);
 
@@ -763,7 +765,8 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 		writel(PIN_ASSIGN_C_E, tcphy->base + PMA_LANE_CFG);
 	} else {
 		tcphy_cfg_usb3_pll(tcphy);
-		tcphy_cfg_dp_pll(tcphy);
+		tcphy_cfg_dp_pll(tcphy);  // really???
+		dev_info(tcphy->dev, "DOUG: %s %d: FLIP is %d\n", __func__, __LINE__, tcphy->flip);
 		if (tcphy->flip) {
 			tcphy_tx_usb3_cfg_lane(tcphy, 3);
 			tcphy_rx_usb3_cfg_lane(tcphy, 2);
@@ -860,6 +863,7 @@ static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
 	}
 
 	tcphy->flip = property.intval ? 1 : 0;
+	dev_info(tcphy->dev, "DOUG: %s %d: FLIP is %d (set)\n", __func__, __LINE__, tcphy->flip);
 
 	return mode;
 }
@@ -958,6 +962,7 @@ static int rockchip_dp_phy_power_on(struct phy *phy)
 	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
 	int new_mode, ret = 0;
 	u32 val;
+	ktime_t start, end;
 
 	mutex_lock(&tcphy->lock);
 
@@ -988,6 +993,7 @@ static int rockchip_dp_phy_power_on(struct phy *phy)
 
 	property_enable(tcphy, &cfg->uphy_dp_sel, 1);
 
+	start = ktime_get();
 	ret = readx_poll_timeout(readl, tcphy->base + DP_MODE_CTL,
 				 val, val & DP_MODE_A2, 1000,
 				 PHY_MODE_SET_TIMEOUT);
@@ -995,6 +1001,8 @@ static int rockchip_dp_phy_power_on(struct phy *phy)
 		dev_err(tcphy->dev, "failed to wait TCPHY enter A2\n");
 		goto power_on_finish;
 	}
+	end = ktime_get();
+	dev_err(tcphy->dev, "DOUG: %s %d: %d ms\n", __func__, __LINE__, (int)ktime_to_ms(ktime_sub(end, start)));
 
 	tcphy_dp_aux_calibration(tcphy);
 

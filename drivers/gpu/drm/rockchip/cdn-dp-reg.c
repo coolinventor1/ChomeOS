@@ -114,6 +114,8 @@ static int cdp_dp_mailbox_write(struct cdn_dp_device *dp, u8 val)
 	return 0;
 }
 
+static void cdn_dp_mailbox_report_aux_err(struct cdn_dp_device *dp);
+
 static int cdn_dp_mailbox_validate_receive(struct cdn_dp_device *dp,
 					   u8 module_id, u8 opcode,
 					   u8 req_size)
@@ -142,6 +144,11 @@ static int cdn_dp_mailbox_validate_receive(struct cdn_dp_device *dp,
 		for (i = 0; i < mbox_size; i++)
 			if (cdn_dp_mailbox_read(dp) < 0)
 				break;
+
+		/* Report errors (unless we're recursing) */
+		if (opcode != DPTX_GET_LAST_AUX_STAUS) {
+			cdn_dp_mailbox_report_aux_err(dp);
+		}
 
 		return -EINVAL;
 	}
@@ -190,6 +197,48 @@ static int cdn_dp_mailbox_send(struct cdn_dp_device *dp, u8 module_id,
 	}
 
 	return 0;
+}
+
+static void cdn_dp_mailbox_report_aux_err(struct cdn_dp_device *dp)
+{
+	int ret;
+	const char *msg;
+
+	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX,
+				  DPTX_GET_LAST_AUX_STAUS, 0, NULL);
+	if (ret)
+		return;
+
+	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX, 0x0e, 1);
+	if (ret)
+		return;
+
+	ret = cdn_dp_mailbox_read(dp);
+	if (ret < 0)
+		return;
+
+	switch (ret) {
+	case 0:
+		msg = "ack";
+		break;
+	case 1:
+		msg = "nack";
+		break;
+	case 2:
+		msg = "defer";
+		break;
+	case 3:
+		msg = "sink err";
+		break;
+	case 4:
+		msg = "bus err";
+		break;
+	case 5:
+		msg = "unknown";
+		break;
+	}
+
+	dev_warn(dp->dev, "aux status %s (%d)\n", msg, ret);
 }
 
 static int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)

@@ -346,6 +346,16 @@ static int cdn_dp_connector_set_property(struct drm_connector *connector,
 	return ret;
 }
 
+static int cdn_dp_set_hdcp_drm_property(struct cdn_dp_device *dp, uint64_t val)
+{
+	struct drm_connector *connector = &dp->connector;
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+
+	return drm_object_property_set_value(&connector->base,
+					     mc->content_protection_property,
+					     val);
+}
+
 static int cdn_dp_connector_atomic_get_property(
 					struct drm_connector *connector,
 					const struct drm_connector_state *state,
@@ -601,6 +611,9 @@ static int cdn_dp_disable(struct cdn_dp_device *dp)
 
 	if (!dp->active)
 		return 0;
+
+	cdn_dp_set_hdcp_drm_property(dp,
+				     DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
 
 	for (i = 0; i < dp->ports; i++)
 		cdn_dp_disable_phy(dp, dp->port[i]);
@@ -1149,16 +1162,6 @@ static int cdn_dp_pd_event(struct notifier_block *nb,
 	schedule_work(&dp->event_work);
 
 	return NOTIFY_DONE;
-}
-
-static int cdn_dp_set_hdcp_drm_property(struct cdn_dp_device *dp, uint64_t val)
-{
-	struct drm_connector *connector = &dp->connector;
-	struct drm_mode_config *mc = &connector->dev->mode_config;
-
-	return drm_object_property_set_value(&connector->base,
-					     mc->content_protection_property,
-					     val);
 }
 
 static bool cdn_dp_hdcp_authorize(struct cdn_dp_device *dp)

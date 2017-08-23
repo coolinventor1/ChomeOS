@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "145b3dbc_5f3fecf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2017-08-23T13:39:22Z",
+      "side": 1,
+      "message": "Let\u0027s explicitly say we\u0027re setting the parameter to 60 here:\n\n\"This CL sets the value to 60, large enough for ARC to pass the CTS tests that depend on logcat...\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "f09bc86555bf155bf0331c0caa39d3390bc2524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

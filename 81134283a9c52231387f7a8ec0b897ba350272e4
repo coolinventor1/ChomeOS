@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c6d534_f4945202",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-23T13:38:22Z",
+      "side": 1,
+      "message": "\"DMA queue access\" sounds really weird. Also please use consistent prefixes. An example of better subject:\n\nCHROMIM: [media] intel-ipu3: Allow DMABUF buffers for vb2 queues",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "81134283a9c52231387f7a8ec0b897ba350272e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37369b88_3db8e401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-23T13:38:22Z",
+      "side": 1,
+      "message": "There is no actual support added. Existing support is just being enabled. I\u0027d replace this with \"The driver can already support DMABUF buffers. Allow them by setting VB2_DMABUF bit in vb2 queue io_modes.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "81134283a9c52231387f7a8ec0b897ba350272e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ceaf1d0_add1f2ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-23T13:38:22Z",
+      "side": 1,
+      "message": "nit: Blank line above.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "81134283a9c52231387f7a8ec0b897ba350272e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

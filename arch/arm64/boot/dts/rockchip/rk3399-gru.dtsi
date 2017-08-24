@@ -546,7 +546,7 @@
 };
 
 &cdn_dp {
-	status = "okay";
+	status = "disabled";
 	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
 
 	ports {

@@ -251,12 +251,20 @@ pp900_emmcpll: &pp900_s3 {
 };
 
 &mipi_dsi {
+	status = "okay";
+	rockchip,dual-channel = <&dsi1>;
 	panel {
-		compatible = "TODO TODO TODO TODO";
+		compatible = "innolux,p079zca";
 		reg = <0>;
 		backlight = <&backlight>;
-		power-supply = <&ppvarp_lcd>, <&ppvarn_lcd>;
+		enable-gpios= <&gpio4 25 GPIO_ACTIVE_HIGH>;
+		power-supply = <&pp3300>;
+		status = "okay";
 	};
+};
+
+&dsi1 {
+	status = "okay";
 };
 
 &pcie0 {
@@ -272,7 +280,7 @@ pp900_emmcpll: &pp900_s3 {
  * there's no rt5514.
  */
 &sound {
-	rockchip,codec = <&max98357a &codec &cdn_dp>;
+	rockchip,codec = <&max98357a &codec>;
 };
 
 &spi2 {
@@ -386,5 +394,9 @@ pp900_emmcpll: &pp900_s3 {
 
 	ppvarn_lcd_en: ppvarn-lcd-en {
 		rockchip,pins = <4 28 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
+	display_rst_l: display-rst-l {
+		rockchip,pins = <4 25 RK_FUNC_GPIO &pcfg_pull_none>;
 	};
 };

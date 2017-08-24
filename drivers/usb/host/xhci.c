@@ -2183,7 +2183,7 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 	 * that the HS bus has enough bandwidth if we are activing a new TT.
 	 */
 	if (virt_dev->tt_info) {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for rootport %u",
 				virt_dev->real_port);
 		if (xhci_check_tt_bw_table(xhci, virt_dev, old_active_eps)) {
@@ -2191,12 +2191,12 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 					"newly activated TT.\n");
 			return -ENOMEM;
 		}
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for TT slot %u port %u",
 				virt_dev->tt_info->slot_id,
 				virt_dev->tt_info->ttport);
 	} else {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for rootport %u",
 				virt_dev->real_port);
 	}
@@ -2305,7 +2305,7 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 			xhci->rh_bw[port_index].num_active_tts;
 	}
 
-	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+	xhci_err(xhci,
 		"Final bandwidth: %u, Limit: %u, Reserved: %u, "
 		"Available: %u " "percent",
 		bw_used, max_bandwidth, bw_reserved,
@@ -2630,8 +2630,7 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 				xhci->num_active_eps);
 		return -ENOMEM;
 	}
-	if ((xhci->quirks & XHCI_SW_BW_CHECKING) &&
-	    xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
+	if (xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
 		if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK))
 			xhci_free_host_resources(xhci, ctrl_ctx);
 		spin_unlock_irqrestore(&xhci->lock, flags);
@@ -2709,7 +2708,7 @@ int xhci_check_bandwidth(struct usb_hcd *hcd, struct usb_device *udev)
 	if (xhci->xhc_state & XHCI_STATE_DYING)
 		return -ENODEV;
 
-	xhci_dbg(xhci, "%s called for udev %p\n", __func__, udev);
+	xhci_err(xhci, "%s called for udev %p\n", __func__, udev);
 	virt_dev = xhci->devs[udev->slot_id];
 
 	command = xhci_alloc_command(xhci, false, true, GFP_KERNEL);

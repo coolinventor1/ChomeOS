@@ -654,6 +654,10 @@ static void tcphy_dp_aux_calibration(struct rockchip_typec_phy *tcphy)
 	tx_ana_ctrl_reg_1 |= TXDA_UPHY_SUPPLY_EN_DEL;
 	writel(tx_ana_ctrl_reg_1, tcphy->base + TX_ANA_CTRL_REG_1);
 
+	tx_ana_ctrl_reg_2 |= TXDA_DRV_LDO_BG_FB_EN;
+	tx_ana_ctrl_reg_2 |= TXDA_DRV_LDO_BG_REF_EN;
+	writel(tx_ana_ctrl_reg_2, tcphy->base + TX_ANA_CTRL_REG_2);
+
 	writel(0, tcphy->base + TX_ANA_CTRL_REG_5);
 
 	/*

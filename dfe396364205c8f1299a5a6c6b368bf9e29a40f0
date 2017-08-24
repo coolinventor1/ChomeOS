@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9740e9de_8bfa64b4",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-24T10:17:10Z",
+      "side": 1,
+      "message": "When set to 1, this bit enables the video mode pattern generator.\n\ndsi_write(dsi, DSI_VID_MODE_CFG, val | BIT(16));\nthis is enable mipi test mode, you can see a color ramp on screen",
+      "range": {
+        "startLine": 809,
+        "startChar": 1,
+        "endLine": 809,
+        "endChar": 39
+      },
+      "revId": "dfe396364205c8f1299a5a6c6b368bf9e29a40f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

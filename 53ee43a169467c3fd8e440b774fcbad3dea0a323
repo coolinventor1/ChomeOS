@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb75e25_5cffb454",
+        "filename": "include/wireless-4.2/net/mac80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-08-24T23:16:48Z",
+      "side": 1,
+      "message": "add comment",
+      "range": {
+        "startLine": 1719,
+        "startChar": 1,
+        "endLine": 1719,
+        "endChar": 3
+      },
+      "revId": "53ee43a169467c3fd8e440b774fcbad3dea0a323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

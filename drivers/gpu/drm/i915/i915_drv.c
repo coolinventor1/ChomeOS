@@ -33,6 +33,7 @@
 #include <linux/module.h>
 #include <linux/pci.h>
 #include <linux/pm.h>
+#include <linux/pm_dark_resume.h>
 #include <linux/pm_runtime.h>
 #include <linux/pnp.h>
 #include <linux/slab.h>
@@ -1244,6 +1245,8 @@ int i915_driver_load(struct pci_dev *pdev, const struct pci_device_id *ent)
 	if (ret < 0)
 		goto out_cleanup_vblank;
 
+	dev_dark_resume_add_consumer(&pdev->dev);
+
 	i915_driver_register(dev_priv);
 
 	intel_runtime_pm_enable(dev_priv);
@@ -1309,6 +1312,8 @@ void i915_driver_unload(struct drm_device *dev)
 	drm_modeset_acquire_fini(&ctx);
 
 	i915_driver_unregister(dev_priv);
+
+	dev_dark_resume_remove_consumer(&pdev->dev);
 
 	drm_vblank_cleanup(dev);
 

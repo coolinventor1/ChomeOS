@@ -46,6 +46,7 @@
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_rect.h>
 #include <linux/dma_remapping.h>
+#include <linux/pm_dark_resume.h>
 #include <linux/reservation.h>
 
 static bool is_mmio_work(struct intel_flip_work *work)
@@ -13170,9 +13171,20 @@ static int intel_atomic_legacy_gamma_set(struct drm_crtc *crtc,
 	return 0;
 }
 
+static int intel_crtc_set_config(struct drm_mode_set *set)
+{
+	if (set && set->crtc && set->crtc->dev &&
+	    dev_dark_resume_active(set->crtc->dev->dev)) {
+		dev_info(set->crtc->dev->dev,
+			 "%s: disabled for dark resume\n", __func__);
+		return 0;
+	}
+	return drm_atomic_helper_set_config(set);
+}
+
 static const struct drm_crtc_funcs intel_crtc_funcs = {
 	.gamma_set = intel_atomic_legacy_gamma_set,
-	.set_config = drm_atomic_helper_set_config,
+	.set_config = intel_crtc_set_config,
 	.set_property = drm_atomic_helper_crtc_set_property,
 	.destroy = intel_crtc_destroy,
 	.page_flip = drm_atomic_helper_page_flip,
@@ -15513,6 +15525,11 @@ intel_modeset_setup_hw_state(struct drm_device *dev)
 	int i;
 
 	intel_modeset_readout_hw_state(dev);
+
+	if (dev_dark_resume_active(dev->dev)) {
+		dev_info(dev->dev, "%s: disabled for dark resume\n", __func__);
+		return;
+	}
 
 	/* HW state is read out, now we need to sanitize this mess. */
 	for_each_intel_encoder(dev, encoder) {

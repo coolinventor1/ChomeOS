@@ -16,6 +16,24 @@
       "revId": "5527ba7d4bc4f659edbd6db069decdc6bf93fa2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f294c39_9b666dc5",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2017-08-25T10:32:39Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d4c5d016_8d72db1e",
+      "revId": "5527ba7d4bc4f659edbd6db069decdc6bf93fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

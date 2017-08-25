@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b761337_f11112b5",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-25T10:30:46Z",
+      "side": 1,
+      "message": "{ 0xB2, 0x03 },\nenter the self-test mode of panel",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "dfe396364205c8f1299a5a6c6b368bf9e29a40f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9740e9de_8bfa64b4",
         "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
         "patchSetId": 1

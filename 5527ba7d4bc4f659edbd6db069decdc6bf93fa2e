@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c5d016_8d72db1e",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 0,
+      "message": "No need to remove in this patch.",
+      "revId": "5527ba7d4bc4f659edbd6db069decdc6bf93fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

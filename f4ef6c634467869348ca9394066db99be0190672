@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba29975_41095682",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "CHROMIUM: [media] go2001:\nalso \"Implement\"",
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68df47a7_86175872",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": ". at the end of sentence.",
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea9db8e_4c42227b",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "Is the size important here? The driver seems to check only the index. Also perhaps \"dummy\" would sound better than \"fake\".\n\nalso nit: Sentences start from uppercase.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 56
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d4c50a_22c94d10",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "Maybe \"dummy_flush_buf\" to be consistent with the above suggestion.",
+      "range": {
+        "startLine": 264,
+        "startChar": 22,
+        "endLine": 264,
+        "endChar": 37
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4b15cb_f39fd76f",
+        "filename": "drivers/media/pci/go2001/go2001.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "If you use init_list_head() at initialization and list_del_init() instead of list_del(), you can just check list_empty(\u0026ctx-\u003eempty_flush_buf.list). If it\u0027s empty, it means it\u0027s not linked to any other list_head and so not inserted to queue.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e679b59_2f00a1a9",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "No need to change this in this patch.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76dc7abc_edff9840",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "nit: You can declare i inside of the if body, where it is needed.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 1,
+        "endLine": 1175,
+        "endChar": 7
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a35b782_287ddcd2",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-25T06:51:51Z",
+      "side": 1,
+      "message": "nit: You can use spaces instead of last tab to align precisely.",
+      "range": {
+        "startLine": 1216,
+        "startChar": 1,
+        "endLine": 1216,
+        "endChar": 2
+      },
+      "revId": "f4ef6c634467869348ca9394066db99be0190672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

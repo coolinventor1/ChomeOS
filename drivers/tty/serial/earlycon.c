@@ -217,6 +217,26 @@ static int __init param_setup_earlycon(char *buf)
 }
 early_param("earlycon", param_setup_earlycon);
 
+static void early_gpio_debug(void)
+{
+	static void __iomem *gpio_swporta_dr = NULL;
+	static void __iomem *gpio_swporta_ddr = NULL;
+	int direction;
+	int value;
+
+	/* set gpio1c6 to high */
+	gpio_swporta_dr = early_ioremap(0xff730000, 4);
+	gpio_swporta_ddr = early_ioremap(0xff730004, 4);
+
+	value = readl(gpio_swporta_dr);
+	direction = readl(gpio_swporta_ddr);
+
+	value |= (1 << 22);
+	writel(value, gpio_swporta_dr);
+	direction |= (1 << 22);
+	writel(direction, gpio_swporta_ddr);
+}
+
 #ifdef CONFIG_OF_EARLY_FLATTREE
 
 int __init of_setup_earlycon(const struct earlycon_id *match,
@@ -228,6 +248,8 @@ int __init of_setup_earlycon(const struct earlycon_id *match,
 	const __be32 *val;
 	bool big_endian;
 	u64 addr;
+
+	early_gpio_debug();
 
 	spin_lock_init(&port->lock);
 	port->iotype = UPIO_MEM;

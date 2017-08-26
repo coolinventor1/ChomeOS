@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91559716_6e2a891b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:41:26Z",
+      "side": 1,
+      "message": "It\u0027s a CHROMIUM patch. It isn\u0027t equivalent to that mailing list patch directly. Also the subject and commit message don\u0027t make sense for this incremental change. Please change them to mention what exactly and why this CL does.",
+      "revId": "40c735e0c30cdd28fb17c367932d87564d821bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9a5f76_43f690a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:41:26Z",
+      "side": 1,
+      "message": "nit: Blank line after this line.",
+      "revId": "40c735e0c30cdd28fb17c367932d87564d821bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

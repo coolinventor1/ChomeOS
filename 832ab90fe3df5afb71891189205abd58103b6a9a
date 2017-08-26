@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "44408440_c7f9fb22",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-26T02:06:27Z",
+      "side": 1,
+      "message": "CL:636302 looks to help you eliminate this hack I think",
+      "range": {
+        "startLine": 549,
+        "startChar": 11,
+        "endLine": 549,
+        "endChar": 19
+      },
+      "revId": "832ab90fe3df5afb71891189205abd58103b6a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9dda5ea5_0fc4cf2b",
         "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
         "patchSetId": 2

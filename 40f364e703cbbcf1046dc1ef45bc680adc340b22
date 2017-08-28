@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbac2446_8f50bb96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-28T18:48:58Z",
+      "side": 1,
+      "message": "This is not the correct way to tag this, as it\u0027s not in Linus\u0027 tree yet. Please see:\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you\n\n(Note that the \"FROMGIT\" recommendation is relatively new; but you should always be specifying which maintainer tree you\u0027re pointing at, if it\u0027s not Linus)",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "40f364e703cbbcf1046dc1ef45bc680adc340b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

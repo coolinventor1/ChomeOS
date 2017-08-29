@@ -11,50 +11,52 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/dma-direction.h>
+#include <linux/scatterlist.h>
 #include <linux/types.h>
-#include <linux/dma-mapping.h>
 
 #include "ipu3-css-pool.h"
+#include "ipu3-dmamap.h"
 
-int ipu3_css_dma_alloc(struct device *dma_dev,
+int ipu3_css_dma_alloc(struct device *dev,
 		       struct ipu3_css_map *map, size_t size)
 {
+	struct imgu_device *imgu = dev_get_drvdata(dev);
+
 	if (size == 0) {
 		map->vaddr = NULL;
 		return 0;
 	}
 
-	map->vaddr = dma_alloc_coherent(dma_dev, size, &map->daddr, GFP_KERNEL);
-	if (!map->vaddr)
+	if (!ipu3_dmamap_alloc(imgu, map, size))
 		return -ENOMEM;
-	map->size = size;
 
 	return 0;
 }
 
-void ipu3_css_dma_free(struct device *dma_dev, struct ipu3_css_map *map)
+void ipu3_css_dma_free(struct device *dev, struct ipu3_css_map *map)
 {
-	if (map->vaddr)
-		dma_free_coherent(dma_dev, map->size, map->vaddr, map->daddr);
-	map->vaddr = NULL;
+	struct imgu_device *imgu = dev_get_drvdata(dev);
+
+	ipu3_dmamap_free(imgu, map);
 }
 
-void ipu3_css_pool_cleanup(struct device *dma_dev, struct ipu3_css_pool *pool)
+void ipu3_css_pool_cleanup(struct device *dev, struct ipu3_css_pool *pool)
 {
 	int i;
 
 	for (i = 0; i < IPU3_CSS_POOL_SIZE; i++)
-		ipu3_css_dma_free(dma_dev, &pool->entry[i].param);
+		ipu3_css_dma_free(dev, &pool->entry[i].param);
 }
 
-int ipu3_css_pool_init(struct device *dma_dev, struct ipu3_css_pool *pool,
+int ipu3_css_pool_init(struct device *dev, struct ipu3_css_pool *pool,
 		       int size)
 {
 	int i;
 
 	for (i = 0; i < IPU3_CSS_POOL_SIZE; i++) {
 		pool->entry[i].framenum = INT_MIN;
-		if (ipu3_css_dma_alloc(dma_dev, &pool->entry[i].param, size))
+		if (ipu3_css_dma_alloc(dev, &pool->entry[i].param, size))
 			goto fail;
 	}
 
@@ -63,7 +65,7 @@ int ipu3_css_pool_init(struct device *dma_dev, struct ipu3_css_pool *pool,
 	return 0;
 
 fail:
-	ipu3_css_pool_cleanup(dma_dev, pool);
+	ipu3_css_pool_cleanup(dev, pool);
 	return -ENOMEM;
 }
 

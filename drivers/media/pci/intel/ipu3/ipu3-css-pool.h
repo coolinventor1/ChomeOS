@@ -29,6 +29,7 @@ struct ipu3_css_map {
 	size_t size;
 	void *vaddr;
 	dma_addr_t daddr;
+	struct vm_struct *vma;
 };
 
 struct ipu3_css_pool {
@@ -39,12 +40,12 @@ struct ipu3_css_pool {
 	unsigned int last; /* Latest entry */
 };
 
-int ipu3_css_dma_alloc(struct device *dma_dev, struct ipu3_css_map *map,
-			size_t size);
-void ipu3_css_dma_free(struct device *dma_dev, struct ipu3_css_map *map);
-void ipu3_css_pool_cleanup(struct device *dma_dev, struct ipu3_css_pool *pool);
-int ipu3_css_pool_init(struct device *dma_dev, struct ipu3_css_pool *pool,
-			int size);
+int ipu3_css_dma_alloc(struct device *dev, struct ipu3_css_map *map,
+		       size_t size);
+void ipu3_css_dma_free(struct device *dev, struct ipu3_css_map *map);
+void ipu3_css_pool_cleanup(struct device *dev, struct ipu3_css_pool *pool);
+int ipu3_css_pool_init(struct device *dev, struct ipu3_css_pool *pool,
+		       int size);
 int ipu3_css_pool_get(struct ipu3_css_pool *pool, long framenum);
 void ipu3_css_pool_put(struct ipu3_css_pool *pool);
 const struct ipu3_css_map *ipu3_css_pool_last(struct ipu3_css_pool *pool,

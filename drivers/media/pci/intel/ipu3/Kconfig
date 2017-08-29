@@ -53,7 +53,6 @@ config INTEL_IPU3_MMU
 config INTEL_IPU3_DMAMAP
 	tristate
 	default n
-	select IOMMU_DMA
 	select IOMMU_IOVA
 	---help---
 	This is IPU3 IOMMU domain specific DMA driver.

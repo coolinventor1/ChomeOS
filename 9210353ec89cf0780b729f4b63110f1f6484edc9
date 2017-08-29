@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36cc362_717700e5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-29T23:43:13Z",
+      "side": 1,
+      "message": "Is this the ordering we want? I would have kept this as a child under the \u0026pinctl{}, but it\u0027s nice to use the phandle to ensure we still have a reasonable grouping.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 22
+      },
+      "revId": "9210353ec89cf0780b729f4b63110f1f6484edc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

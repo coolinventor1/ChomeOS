@@ -28,7 +28,6 @@ config VIDEO_IPU3_IMGU
 	depends on MEDIA_CONTROLLER && VIDEO_V4L2_SUBDEV_API
 	depends on X86_64
 	select INTEL_IPU3_MMU
-	select INTEL_IPU3_DMAMAP
 	select VIDEOBUF2_DMA_SG
 	---help---
 	This is the video4linux2 driver for Intel IPU3 image processing unit,
@@ -49,11 +48,3 @@ config INTEL_IPU3_MMU
 
 	  Say Y here if you have Skylake/Kaby Lake SoC with IPU3.
 	  Say N if un-sure.
-
-config INTEL_IPU3_DMAMAP
-	tristate
-	default n
-	select IOMMU_DMA
-	select IOMMU_IOVA
-	---help---
-	This is IPU3 IOMMU domain specific DMA driver.

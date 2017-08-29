@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77e66587_5527c602",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-08-29T15:23:08Z",
+      "side": 1,
+      "message": "fixed in v2.",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "revId": "83ade8a446d62c077ac7721de342ccb0428d796f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

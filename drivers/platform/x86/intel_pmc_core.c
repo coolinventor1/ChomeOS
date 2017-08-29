@@ -120,11 +120,35 @@ static const struct pmc_bit_map spt_pfear_map[] = {
 	{},
 };
 
+static const struct pmc_bit_map spt_pm1_en_sts_map[] = {
+	{"Power Button",		SPT_PMC_BIT_PWRBTN_STS},
+	{"RTC",				SPT_PMC_BIT_RTC_STS},
+	{"PCI Express Wake",		SPT_PMC_BIT_PCIEXP_WAKE_STS},
+	{},
+};
+
+static const struct pmc_bit_map spt_gpe0_sts_map[] = {
+	{"Hot Plug",			SPT_PMC_BIT_GPE0_STS_01},
+	{"Software GPE",		SPT_PMC_BIT_GPE0_STS_02},
+	{"TCO SCI",			SPT_PMC_BIT_GPE0_STS_06},
+	{"SMBus Wake",			SPT_PMC_BIT_GPE0_STS_07},
+	{"PCI Express",			SPT_PMC_BIT_GPE0_STS_09},
+	{"Battery Low",			SPT_PMC_BIT_GPE0_STS_10},
+	{"PME",				SPT_PMC_BIT_GPE0_STS_11},
+	{"PME Bus 0",			SPT_PMC_BIT_GPE0_STS_13},
+	{"GPIO Tier2",			SPT_PMC_BIT_GPE0_STS_15},
+	{"LAN_Wake#",			SPT_PMC_BIT_GPE0_STS_16},
+	{"WADT",			SPT_PMC_BIT_GPE0_STS_18},
+	{},
+};
+
 static const struct pmc_reg_map spt_reg_map = {
 	.pfear_sts = spt_pfear_map,
 	.mphy_sts = spt_mphy_map,
 	.pll_sts = spt_pll_map,
 	.msr_sts = msr_map,
+	.pm1_en_sts = spt_pm1_en_sts_map,
+	.gpe0_sts = spt_gpe0_sts_map,
 };
 
 static const struct pci_device_id pmc_pci_ids[] = {
@@ -507,6 +531,60 @@ static void pmc_core_dbgfs_unregister(struct pmc_dev *pmcdev)
 	debugfs_remove_recursive(pmcdev->dbgfs_dir);
 }
 
+static int pmc_core_wake_source_show(struct seq_file *s, void *unused)
+{
+	struct pmc_dev *pmcdev = s->private;
+	const struct pmc_bit_map *map1 = pmcdev->map->pm1_en_sts;
+	const struct pmc_bit_map *map2 = pmcdev->map->gpe0_sts;
+	int index, reg_index, bit_index, wake_source_valid = 0;
+
+	seq_puts(s, "Wake Source:\t");
+	for (index = 0; map1[index].name; index++) {
+		if (map1[index].bit_mask & pmc.pm1_en_sts_val) {
+			seq_printf(s, "%s\n", map1[index].name);
+			wake_source_valid = 1;
+		}
+	}
+
+	/* Generic GPE0_STS[95:0] wake mapping */
+	for (reg_index = 0; (reg_index < 4) && pmc.gpe0_sts_val[reg_index];
+		reg_index++) {
+		for (bit_index = 0; bit_index < 32; bit_index++) {
+			if (pmc.gpe0_sts_val[reg_index] & (1 << bit_index)) {
+				seq_printf(s,
+					   "GPE0[%d] Wake Event\n",
+					   (reg_index * 32 + bit_index));
+				wake_source_valid = 1;
+			}
+		}
+	}
+
+	/* GPE0_STS_127_96 has specific mapping */
+	for (index = 0; map2[index].name; index++) {
+		if (map2[index].bit_mask & pmc.gpe0_sts_val[3]) {
+			seq_printf(s, "%s\n", map2[index].name);
+			wake_source_valid = 1;
+		}
+	}
+
+	if (!wake_source_valid)
+		seq_puts(s, "Unknown\n");
+
+	return 0;
+}
+
+static int pmc_core_wake_source_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, pmc_core_wake_source_show, inode->i_private);
+}
+
+static const struct file_operations pmc_core_wake_source_ops = {
+	.open           = pmc_core_wake_source_open,
+	.read           = seq_read,
+	.llseek         = seq_lseek,
+	.release        = single_release,
+};
+
 static int pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
 {
 	struct dentry *dir, *file;
@@ -549,6 +627,13 @@ static int pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
 	file = debugfs_create_file("package_cstate_residency",
 				   S_IFREG | S_IRUGO, dir, pmcdev,
 				   &pmc_core_pkgc_ops);
+
+	if (!file)
+		goto err;
+
+	file = debugfs_create_file("sleep_wake_source",
+				   S_IFREG | S_IRUGO, dir, pmcdev,
+				   &pmc_core_wake_source_ops);
 
 	if (!file)
 		goto err;
@@ -608,6 +693,7 @@ static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
 		dev_dbg(&dev->dev, "PMC Core: failed to read PCI config space.\n");
 		return err;
 	}
+
 	pmcdev->base_addr &= PMC_BASE_ADDR_MASK;
 	dev_dbg(&dev->dev, "PMC Core: PWRMBASE is %#x\n", pmcdev->base_addr);
 
@@ -616,6 +702,24 @@ static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
 					      SPT_PMC_MMIO_REG_LEN);
 	if (!pmcdev->regbase) {
 		dev_dbg(&dev->dev, "PMC Core: ioremap failed.\n");
+		return -ENOMEM;
+	}
+
+	err = pci_read_config_dword(dev,
+				    SPT_PMC_IO_ADDR_OFFSET,
+				    &pmcdev->io_addr);
+	if (err < 0) {
+		dev_dbg(&dev->dev, "PMC Core: failed to read PCI config space.\n");
+		return err;
+	}
+	pmcdev->io_addr &= PMC_IO_ADDR_MASK;
+	dev_dbg(&dev->dev, "PMC Core: PMC IO BASE is %#x\n", pmcdev->io_addr);
+
+	pmcdev->iobase = devm_ioport_map(ptr_dev,
+					      pmcdev->io_addr,
+					      SPT_PMC_IO_REG_LEN);
+	if (!pmcdev->iobase) {
+		dev_dbg(&dev->dev, "PMC Core: ioport remap failed.\n");
 		return -ENOMEM;
 	}
 
@@ -628,6 +732,42 @@ static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
 		dev_warn(&dev->dev, "PMC Core: debugfs register failed.\n");
 
 	pmc.has_slp_s0_res = true;
+
+	return 0;
+}
+
+static void pmc_read_wake_source(void)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	int i;
+	u32 gpe0_en[4];
+
+	/* Qualify wake status bit with corresponding enables bits */
+	pmc.pm1_en_sts_val = inl(pmcdev->io_addr + SPT_PMC_PM1_EN_STS_OFFSET);
+	pmc.pm1_en_sts_val &= pmc.pm1_en_sts_val >> 16;
+	for (i = 0; i < 4; i++) {
+		/* Qualify wake status bit with corresponding enables bits */
+		gpe0_en[i] = inl(pmcdev->io_addr + SPT_PMC_GPE0_EN_OFFSET +
+			4 * i);
+		pmc.gpe0_sts_val[i] =
+			inl(pmcdev->io_addr + SPT_PMC_GPE0_STS_OFFSET + 4 * i);
+		pmc.gpe0_sts_val[i] &= gpe0_en[i];
+	}
+}
+
+int pmc_suspend_late(struct pci_dev *dev, pm_message_t state)
+{
+	/* Do nothing */
+	return 0;
+}
+
+int pmc_resume_early(struct pci_dev *dev)
+{
+	/*
+	 * Do nothing, but read the PM STS & GPE STS registers for later
+	 * These are used to report the wake source in debugfs
+	 */
+	pmc_read_wake_source();
 	return 0;
 }
 
@@ -635,6 +775,8 @@ static struct pci_driver intel_pmc_core_driver = {
 	.name = "intel_pmc_core",
 	.id_table = pmc_pci_ids,
 	.probe = pmc_core_probe,
+	.suspend_late = pmc_suspend_late,
+	.resume_early = pmc_resume_early,
 };
 
 builtin_pci_driver(intel_pmc_core_driver);

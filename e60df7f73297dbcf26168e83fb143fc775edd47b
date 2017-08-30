@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94792d6f_e8a1c0dd",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-30T16:42:02Z",
+      "side": 1,
+      "message": "zachr@ FYI (for all configs); but I guess tatl is using a separate config",
+      "range": {
+        "startLine": 676,
+        "startChar": 2,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "e60df7f73297dbcf26168e83fb143fc775edd47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed45c773_7145e982",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-30T16:42:02Z",
+      "side": 1,
+      "message": "wnhuang@ FYI (for all configs)",
+      "range": {
+        "startLine": 779,
+        "startChar": 2,
+        "endLine": 779,
+        "endChar": 26
+      },
+      "revId": "e60df7f73297dbcf26168e83fb143fc775edd47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

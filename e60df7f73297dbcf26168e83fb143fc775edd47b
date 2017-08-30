@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6930c6f7_ec6061a1",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-08-30T17:19:00Z",
+      "side": 1,
+      "message": "yep, and even there we don\u0027t have it set yet",
+      "parentUuid": "94792d6f_e8a1c0dd",
+      "range": {
+        "startLine": 676,
+        "startChar": 2,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "e60df7f73297dbcf26168e83fb143fc775edd47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed45c773_7145e982",
         "filename": "chromeos/config/base.config",
         "patchSetId": 1

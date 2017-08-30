@@ -28,6 +28,7 @@
  */
 
 #include <linux/acpi.h>
+#include <linux/console.h>
 #include <linux/device.h>
 #include <linux/oom.h>
 #include <linux/module.h>

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8898ba27_ec51e17d",
+        "filename": "Documentation/devicetree/bindings/sound/rockchip,rk3399-gru-sound.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-30T18:35:06Z",
+      "side": 1,
+      "message": "Might be worth fixing this up sometime, so diffing upstream is easier",
+      "range": {
+        "startLine": 5,
+        "startChar": 48,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "d4e352c78d829d6224c01ee95598547c97360196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

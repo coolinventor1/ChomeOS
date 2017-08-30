@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cc43014_0c26681b",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-30T10:06:42Z",
+      "side": 1,
+      "message": "Hack the lane clk rate, this freq can not too high for this panel.",
+      "revId": "e05a3197b8a49ea6bba0d3b1ef54bd757cc8f546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

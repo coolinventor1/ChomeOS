@@ -95,6 +95,13 @@
 		pwm-delay-us = <10000>;
 	};
 
+	dmic_codec: dmic-codec {
+		compatible = "dmic-codec";
+		pinctrl-names = "default";
+		pinctrl-0 = <&dmic_en>;
+
+		dmicen-gpios = <&gpio4 3 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 ap_i2c_cam: &i2c2 {
@@ -149,6 +156,10 @@ ap_i2c_cam: &i2c2 {
 		power-supply = <&pp3300_disp>;
 		status = "okay";
 	};
+};
+
+&sound {
+	rockchip,codec = <&max98357a &dmic_codec &codec &cdn_dp>;
 };
 
 &spi0 {
@@ -207,6 +218,10 @@ ap_i2c_cam: &i2c2 {
 /* PINCTRL: always below everything else */
 
 &pinctrl {
+	dmic_en: dmic-en {
+		rockchip,pins = <4 3 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
 	fingerprint {
 		fp_int: fp-int {
 			rockchip,pins = <RK_GPIO1 0 RK_FUNC_GPIO

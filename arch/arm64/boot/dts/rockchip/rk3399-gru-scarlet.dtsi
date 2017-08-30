@@ -98,6 +98,14 @@
 		pwm-delay-us = <10000>;
 	};
 
+	dmic_codec: dmic-codec {
+		compatible = "dmic-codec";
+		pinctrl-names = "default";
+		pinctrl-0 = <&dmic_en>;
+
+		dmicen-gpios = <&gpio4 3 GPIO_ACTIVE_HIGH>;
+	};
+
 	ppvarn_lcd: ppvarn-lcd {
 		compatible = "regulator-fixed";
 		regulator-name = "ppvarn_lcd";
@@ -272,12 +280,8 @@ pp900_emmcpll: &pp900_s3 {
 	cd-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
 };
 
-/*
- * Override list to remove &headsetcodec from rockchip,codec list since
- * there's no rt5514.
- */
 &sound {
-	rockchip,codec = <&max98357a &codec &cdn_dp>;
+	rockchip,codec = <&max98357a &dmic_codec &codec &cdn_dp>;
 };
 
 &spi2 {
@@ -385,6 +389,11 @@ pp900_emmcpll: &pp900_s3 {
 		&ap_pwroff	/* AP will auto-assert this when in S3 */
 		&clk_32k	/* This pin is always 32k on gru boards */
 	>;
+
+	dmic_en: dmic-en {
+		rockchip,pins = <4 3 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
 	ppvarp_lcd_en: ppvarp-lcd-en {
 		rockchip,pins = <4 27 RK_FUNC_GPIO &pcfg_pull_none>;
 	};

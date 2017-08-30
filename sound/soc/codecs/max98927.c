@@ -730,7 +730,7 @@ static int max98927_probe(struct snd_soc_codec *codec)
 		0x1C);
 	regmap_write(max98927->regmap,
 		MAX98927_R0042_BOOST_CTRL1,
-		0x3E);
+		0x14);
 	/* Measurement ADC config */
 	regmap_write(max98927->regmap,
 		MAX98927_R0043_MEAS_ADC_CFG,

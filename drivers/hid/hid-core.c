@@ -2675,6 +2675,20 @@ int hid_add_device(struct hid_device *hdev)
 			hid_warn(hdev, "bad device descriptor (%d)\n", ret);
 	}
 
+#if IS_ENABLED(CONFIG_HID_GOOGLE_HAMMER)
+	/*
+	 * Hammer specific hacks: We want the touchpad on hammer to use the
+	 * hid-multitouch driver, so we the touchpad's group to be set to
+	 * HID_GROUP_MULTITOUCH. For the keyboard, we want it to use the
+	 * hid-google-hammer driver, so we leave it's group to HID_GROUP_ANY
+	 */
+	if (hid_match_id(hdev, hid_have_special_driver)) {
+		hid_scan_report(hdev);
+		if (hdev->group == HID_GROUP_GENERIC)
+			hdev->group = HID_GROUP_ANY;
+	}
+#endif
+
 	/* XXX hack, any other cleaner solution after the driver core
 	 * is converted to allow more than 20 bytes as the device name? */
 	dev_set_name(&hdev->dev, "%04X:%04X:%04X.%04X", hdev->bus,

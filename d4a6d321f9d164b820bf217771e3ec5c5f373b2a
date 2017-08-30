@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67307b16_a67b8200",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1189599
+      },
+      "writtenOn": "2017-08-30T08:48:01Z",
+      "side": 1,
+      "message": "remove this extra tab.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "d4a6d321f9d164b820bf217771e3ec5c5f373b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b87427a_cadc82ae",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-30T18:28:36Z",
+      "side": 1,
+      "message": "Note: This intermediate change breaks audio enumeration, since rockchip_dailinks has five elements, however \"rockchip,codec \u003d \u003c\u0026max98357a \u0026headsetcodec \u0026codec \u0026cdn_dp\u003e;\" in the DT only four. This is fixed in CL:643037, so it\u0027s probably a good idea to add a CQ-DEPEND to avoid that this CL lands without the \u0027fix\u0027.",
+      "revId": "f5bf3a88734647c3b56f8c3e2d33733edccafe7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e80de23_4c5aa18c",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-08-31T19:47:41Z",
+      "side": 1,
+      "message": "Why do we need this function?",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "d4a6d321f9d164b820bf217771e3ec5c5f373b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67307b16_a67b8200",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 3

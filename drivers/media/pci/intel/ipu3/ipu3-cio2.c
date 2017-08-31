@@ -863,9 +863,12 @@ static void cio2_vb2_buf_queue(struct vb2_buffer *vb)
 	struct cio2_buffer *b =
 		container_of(vb, struct cio2_buffer, vbb.vb2_buf);
 	struct cio2_fbpt_entry *entry;
-	unsigned int next = q->bufs_next;
-	int bufs_queued = atomic_inc_return(&q->bufs_queued);
+	unsigned int next;
+	int bufs_queued;
 
+	mutex_lock(&cio2->suspend_lock);
+	next = q->bufs_next;
+	bufs_queued = atomic_inc_return(&q->bufs_queued);
 	if (vb2_start_streaming_called(&q->vbq)) {
 		u32 fbpt_rp =
 			(readl(cio2->base + CIO2_REG_CDMARI(CIO2_DMA_CHAN))
@@ -901,6 +904,7 @@ static void cio2_vb2_buf_queue(struct vb2_buffer *vb)
 	entry = &q->fbpt[next * CIO2_MAX_LOPS];
 	cio2_fbpt_entry_init_buf(cio2, b, entry);
 	q->bufs_next = (next + 1) % CIO2_MAX_BUFFERS;
+	mutex_unlock(&cio2->suspend_lock);
 }
 
 /* Called when each buffer is freed */
@@ -924,6 +928,7 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 	struct cio2_device *cio2 = vb2_get_drv_priv(vq);
 	int r;
 
+	mutex_lock(&cio2->suspend_lock);
 	cio2->cur_queue = q;
 	atomic_set(&q->frame_sequence, 0);
 
@@ -932,7 +937,7 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 		dev_info(&cio2->pci_dev->dev,
 			"failed to set power %d\n", r);
 		pm_runtime_put(&cio2->pci_dev->dev);
-		return r;
+		goto fail_unlock;
 	}
 
 	r = media_entity_pipeline_start(&q->vdev.entity, &q->pipe);
@@ -953,6 +958,8 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 	if (r)
 		goto fail_sensor_subdev;
 
+	cio2->streaming = true;
+	mutex_unlock(&cio2->suspend_lock);
 	return 0;
 
 fail_sensor_subdev:
@@ -964,6 +971,8 @@ fail_hw:
 fail_pipeline:
 	dev_dbg(&cio2->pci_dev->dev, "failed to start streaming (%d)\n", r);
 	cio2_vb2_return_all_buffers(q, VB2_BUF_STATE_QUEUED);
+fail_unlock:
+	mutex_unlock(&cio2->suspend_lock);
 
 	return r;
 }
@@ -974,6 +983,7 @@ static void cio2_vb2_stop_streaming(struct vb2_queue *vq)
 	struct cio2_device *cio2 = vb2_get_drv_priv(vq);
 	int r;
 
+	mutex_lock(&cio2->suspend_lock);
 	if (v4l2_subdev_call(q->sensor, video, s_stream, 0))
 		dev_err(&cio2->pci_dev->dev,
 			"failed to stop sensor streaming\n");
@@ -986,6 +996,8 @@ static void cio2_vb2_stop_streaming(struct vb2_queue *vq)
 	cio2_vb2_return_all_buffers(q, VB2_BUF_STATE_ERROR);
 	media_entity_pipeline_stop(&q->vdev.entity);
 	pm_runtime_put(&cio2->pci_dev->dev);
+	cio2->streaming = false;
+	mutex_unlock(&cio2->suspend_lock);
 }
 
 static const struct vb2_ops cio2_vb2_ops = {
@@ -1635,6 +1647,7 @@ static int cio2_pci_probe(struct pci_dev *pci_dev,
 		return -ENODEV;
 
 	mutex_init(&cio2->lock);
+	mutex_init(&cio2->suspend_lock);
 
 	cio2->vb2_alloc_ctx = vb2_dma_sg_init_ctx(&pci_dev->dev);
 	if (IS_ERR(cio2->vb2_alloc_ctx)) {
@@ -1700,6 +1713,7 @@ fail:
 	cio2->vb2_alloc_ctx = NULL;
 fail_mutex_destroy:
 	mutex_destroy(&cio2->lock);
+	mutex_destroy(&cio2->suspend_lock);
 
 	return r;
 }
@@ -1718,6 +1732,7 @@ static void cio2_pci_remove(struct pci_dev *pci_dev)
 	vb2_dma_sg_cleanup_ctx(cio2->vb2_alloc_ctx);
 	cio2->vb2_alloc_ctx = NULL;
 	mutex_destroy(&cio2->lock);
+	mutex_destroy(&cio2->suspend_lock);
 }
 
 static int cio2_runtime_suspend(struct device *dev)
@@ -1759,9 +1774,61 @@ static int cio2_runtime_resume(struct device *dev)
 	return 0;
 }
 
+static int cio2_suspend(struct device *dev)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+	struct cio2_device *cio2 = pci_get_drvdata(pci_dev);
+	struct cio2_queue *q = cio2->cur_queue;
+
+	dev_dbg(dev, "cio2 suspend\n");
+	mutex_lock(&cio2->suspend_lock);
+	if (!cio2->streaming)
+		goto out;
+
+	/* Stop stream */
+	cio2_hw_exit(cio2, q);
+	pm_runtime_force_suspend(dev);
+
+out:
+	return 0;
+}
+
+static int cio2_resume(struct device *dev)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+	struct cio2_device *cio2 = pci_get_drvdata(pci_dev);
+	int r = 0;
+	struct cio2_queue *q = cio2->cur_queue;
+
+	dev_dbg(dev, "cio2 resume\n");
+	if (!cio2->streaming)
+		goto out;
+	/* Start stream */
+	r = pm_runtime_force_resume(&cio2->pci_dev->dev);
+	if (r < 0) {
+		dev_err(&cio2->pci_dev->dev,
+			"failed to set power %d\n", r);
+		goto out;
+	}
+
+	q->bufs_first = 0;
+	q->bufs_next = 0;
+
+	r = cio2_hw_init(cio2, q);
+	if (r) {
+		dev_err(dev, "fail to init cio2 hw\n");
+		goto out;
+	}
+
+out:
+	mutex_unlock(&cio2->suspend_lock);
+	return r;
+}
+
 static const struct dev_pm_ops cio2_pm_ops = {
 	SET_RUNTIME_PM_OPS(&cio2_runtime_suspend,
 		&cio2_runtime_resume, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(&cio2_suspend, &cio2_resume)
 };
 
 static const struct pci_device_id cio2_pci_id_table[] = {

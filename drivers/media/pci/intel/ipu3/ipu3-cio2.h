@@ -346,7 +346,10 @@ struct cio2_device {
 	struct cio2_queue *cur_queue;
 	/* mutex to be used by video_device */
 	struct mutex lock;
+	/* Forbit streaming and buffer queuing during system suspend */
+	struct mutex suspend_lock;
 	void *vb2_alloc_ctx;
+	bool streaming;
 
 	struct v4l2_async_notifier notifier;
 	struct v4l2_async_subdev *async_subdevs[CIO2_MAX_SUBDEVS];

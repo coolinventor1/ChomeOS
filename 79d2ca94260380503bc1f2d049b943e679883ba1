@@ -22,6 +22,30 @@
       "revId": "79d2ca94260380503bc1f2d049b943e679883ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fedc86_878a6206",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1197434
+      },
+      "writtenOn": "2017-08-31T05:03:48Z",
+      "side": 1,
+      "message": "No Brian. Actually I thought you will run the tests and just added it. Going further, will keep it empty in case I have not run the tests.",
+      "parentUuid": "3d2c0651_ad4e1c7b",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "79d2ca94260380503bc1f2d049b943e679883ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

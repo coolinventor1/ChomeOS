@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d2c0651_ad4e1c7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-31T01:58:01Z",
+      "side": 1,
+      "message": "Did you really do all this, or did you just copy-and-paste my comments from other CLs? The RandomizeMAC tests are the most relevant ones, but I guess the rest is cool too... and fortunately the RandomizeMAC test is included in wifi_matfunc now.\n\nAnyway, I also ran these tests.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "79d2ca94260380503bc1f2d049b943e679883ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

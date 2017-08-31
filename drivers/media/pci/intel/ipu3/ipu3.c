@@ -213,11 +213,13 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial)
 	int r = 0;
 	struct imgu_buffer *ibuf;
 
+	mutex_lock(&imgu->suspend_lock);
 	mutex_lock(&imgu->lock);
 
 	/* Buffer set is queued to FW only when input buffer is ready */
 	if (!imgu_queue_getbuf(imgu, IMGU_NODE_IN)) {
 		mutex_unlock(&imgu->lock);
+		mutex_unlock(&imgu->suspend_lock);
 		return 0;
 	}
 	for (node = IMGU_NODE_IN + 1; 1; node = (node + 1) % IMGU_NODE_NUM) {
@@ -256,6 +258,7 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial)
 			break;
 	}
 	mutex_unlock(&imgu->lock);
+	mutex_unlock(&imgu->suspend_lock);
 
 	if (r && r != -EBUSY)
 		goto failed;
@@ -311,11 +314,13 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	if (!enable) {
 		/* Stop streaming */
 		dev_dbg(dev, "stream off\n");
+		mutex_lock(&imgu->suspend_lock);
 		mutex_lock(&imgu->lock);
 		ipu3_css_stop_streaming(&imgu->css);
 		mutex_unlock(&imgu->lock);
+		pm_runtime_put_sync_suspend(&imgu->pci_dev->dev);
+		mutex_unlock(&imgu->suspend_lock);
 		imgu_dummybufs_cleanup(imgu);
-		pm_runtime_put(&imgu->pci_dev->dev);
 
 		return 0;
 	}
@@ -370,19 +375,24 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	}
 
 	/* Set Power */
+	mutex_lock(&imgu->suspend_lock);
 	r = pm_runtime_get_sync(dev);
 	if (r < 0) {
-		dev_err(dev, "failed to set imgu power\n");
 		pm_runtime_put(dev);
+		mutex_unlock(&imgu->suspend_lock);
+		dev_err(dev, "failed to set imgu power\n");
 		return r;
 	}
 
 	/* Start CSS streaming */
 	r = ipu3_css_start_streaming(&imgu->css);
 	if (r) {
+		pm_runtime_put_sync_suspend(dev);
+		mutex_unlock(&imgu->suspend_lock);
 		dev_err(dev, "failed to start css streaming (%d)", r);
-		goto fail_start_streaming;
+		return r;
 	}
+	mutex_unlock(&imgu->suspend_lock);
 
 	/* Initialize dummy buffers */
 	r = imgu_dummybufs_init(imgu);
@@ -403,9 +413,10 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 fail_queueing:
 	imgu_dummybufs_cleanup(imgu);
 fail_dummybufs:
+	mutex_lock(&imgu->suspend_lock);
 	ipu3_css_stop_streaming(&imgu->css);
-fail_start_streaming:
-	pm_runtime_put(dev);
+	pm_runtime_put_sync_suspend(dev);
+	mutex_unlock(&imgu->suspend_lock);
 
 	return r;
 }
@@ -712,6 +723,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		return r;
 
 	mutex_init(&imgu->lock);
+	mutex_init(&imgu->suspend_lock);
 
 	r = imgu_dma_dev_init(imgu);
 	if (r) {
@@ -787,6 +799,7 @@ failed_powerup:
 	if (!IS_ERR_OR_NULL(imgu->mmu))
 		ipu3_mmu_exit(imgu->mmu);
 failed_dma_dev:
+	mutex_destroy(&imgu->suspend_lock);
 	mutex_destroy(&imgu->lock);
 	return r;
 }
@@ -805,6 +818,7 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 	imgu_dma_dev_exit(imgu);
 	ipu3_mmu_exit(imgu->mmu);
 	mutex_destroy(&imgu->lock);
+	mutex_destroy(&imgu->suspend_lock);
 }
 
 static int imgu_runtime_suspend(struct device *dev)
@@ -812,6 +826,7 @@ static int imgu_runtime_suspend(struct device *dev)
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
 
+	dev_dbg(dev, "imgu_runtime_suspend.\n");
 	ipu3_mmu_suspend(imgu->mmu);
 
 	return ipu3_css_set_powerdown(dev, imgu->base);
@@ -823,6 +838,7 @@ static int imgu_runtime_resume(struct device *dev)
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
 	int r;
 
+	dev_dbg(dev, "imgu_runtime_resume.\n");
 	r = ipu3_css_set_powerup(dev, imgu->base);
 	if (r)
 		return r;
@@ -831,8 +847,73 @@ static int imgu_runtime_resume(struct device *dev)
 	return 0;
 }
 
+static int __maybe_unused imgu_suspend(struct device *dev)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
+	int i, timeout = 1000;
+	bool queue_empty = false;
+
+	dev_dbg(dev, "enter imgu_suspend.\n");
+	/*
+	 * Hold suspend lock in the whole suspend period to
+	 * disable streaming and buffer control.
+	 */
+	mutex_lock(&imgu->suspend_lock);
+	imgu->suspend_in_stream = ipu3_css_is_streaming(&imgu->css);
+	if (!imgu->suspend_in_stream)
+		goto out;
+	/* Wait until all buffers in fw are done. */
+	for (i = 0; i < timeout && !queue_empty; i++) {
+		mutex_lock(&imgu->lock);
+		queue_empty = ipu3_css_queue_empty(&imgu->css);
+		mutex_unlock(&imgu->lock);
+		usleep_range(1000, 1200);
+	}
+	if (!queue_empty)
+		dev_err(dev, "wait queue empty timeout.\n");
+
+	ipu3_css_stop_streaming(&imgu->css);
+
+	pm_runtime_force_suspend(dev);
+
+out:
+	dev_dbg(dev, "leave imgu_suspend\n");
+	return 0;
+}
+
+static int __maybe_unused imgu_resume(struct device *dev)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
+	int r = 0;
+
+	dev_dbg(dev, "enter imgu_resume\n");
+
+	if (!imgu->suspend_in_stream)
+		goto out;
+
+	pm_runtime_force_resume(dev);
+
+	/* Start CSS streaming */
+	r = ipu3_css_start_streaming(&imgu->css);
+	if (r)
+		dev_err(dev, "failed to resume css streaming (%d)", r);
+
+out:
+	mutex_unlock(&imgu->suspend_lock);
+
+	r = imgu_queue_buffers(imgu, true);
+	if (r)
+		dev_err(dev, "failed to queue buffers (%d)", r);
+	dev_dbg(dev, "leave imgu_resume\n");
+
+	return r;
+}
+
 static const struct dev_pm_ops imgu_pm_ops = {
 	SET_RUNTIME_PM_OPS(&imgu_runtime_suspend, &imgu_runtime_resume, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(&imgu_suspend, &imgu_resume)
 };
 
 static const struct pci_device_id imgu_pci_tbl[] = {

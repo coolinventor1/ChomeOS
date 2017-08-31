@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "098453c5_8a8b150d",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-08-31T00:30:13Z",
+      "side": 1,
+      "message": "It seems that row precharge time is too low for the panel? I upped this to 1536 + 100 and the artifacts that I saw went away on dl.project-voodoo.org/screen-tests/belle-nuit-testchart-1080p.png\n\nYou need to set the display to native resolution in chrome://settings to see the artifacts.",
+      "revId": "e05a3197b8a49ea6bba0d3b1ef54bd757cc8f546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc43014_0c26681b",
         "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
         "patchSetId": 3

@@ -33,6 +33,29 @@
       "revId": "e05a3197b8a49ea6bba0d3b1ef54bd757cc8f546",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5668be39_676996f1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-31T01:41:04Z",
+      "side": 1,
+      "message": "swap the dsi0 and dsi1, since the dsi0/1 order is reversed",
+      "range": {
+        "startLine": 1287,
+        "startChar": 2,
+        "endLine": 1287,
+        "endChar": 39
+      },
+      "revId": "e05a3197b8a49ea6bba0d3b1ef54bd757cc8f546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -2345,8 +2345,6 @@ static int ov5670_start_streaming(struct ov5670 *ov5670)
 		return ret;
 	}
 
-	ov5670->streaming = true;
-
 	return 0;
 }
 
@@ -2359,8 +2357,6 @@ static int ov5670_stop_streaming(struct ov5670 *ov5670)
 			       OV5670_REG_VALUE_08BIT, OV5670_MODE_STANDBY);
 	if (ret)
 		dev_err(&client->dev, "%s failed to set stream\n", __func__);
-
-	ov5670->streaming = false;
 
 	/* Return success even if it was an error, as there is nothing the
 	 * caller can do about it.
@@ -2398,6 +2394,7 @@ error:
 	pm_runtime_put(&client->dev);
 
 unlock_and_return:
+	ov5670->streaming = enable;
 	mutex_unlock(&ov5670->mutex);
 
 	return ret;

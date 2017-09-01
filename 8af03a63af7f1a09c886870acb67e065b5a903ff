@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c7221d0a_8c026ba8",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:57:25Z",
+      "side": 1,
+      "message": "Explained in the CL for IMGU.",
+      "parentUuid": "55818976_f052c006",
+      "range": {
+        "startLine": 1784,
+        "startChar": 0,
+        "endLine": 1784,
+        "endChar": 33
+      },
+      "revId": "8af03a63af7f1a09c886870acb67e065b5a903ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a12a5805_3ce46920",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
         "patchSetId": 1
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "52859099_76e16cf5",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:57:25Z",
+      "side": 1,
+      "message": "Okay, as long as we are not returning buffers with garbage to the userspace, we should be fine.",
+      "parentUuid": "636e08f1_47a2b4c9",
+      "range": {
+        "startLine": 1789,
+        "startChar": 0,
+        "endLine": 1789,
+        "endChar": 23
+      },
+      "revId": "8af03a63af7f1a09c886870acb67e065b5a903ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d1e3d81_d0905b72",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
         "patchSetId": 1
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "After resume, CIO2 HW will restart fixed from the first entry of FBPT. This behavior is not configurable, so we must adjust the pointers accordingly.",
       "parentUuid": "0d1e3d81_d0905b72",
+      "range": {
+        "startLine": 1814,
+        "startChar": 0,
+        "endLine": 1815,
+        "endChar": 18
+      },
+      "revId": "8af03a63af7f1a09c886870acb67e065b5a903ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8deb0de5_25fa90f9",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:57:25Z",
+      "side": 1,
+      "message": "I checked what cio2_hw_init() does and I don\u0027t see re-queuing the remaining buffers to FBPT starting from first entry. Could you give me more details on how this works?",
+      "parentUuid": "8eb98ac4_e0532b25",
       "range": {
         "startLine": 1814,
         "startChar": 0,

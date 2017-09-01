@@ -19,15 +19,18 @@
 /* dummy connector to just get EDID,
    all UDL appear to have a DVI-D */
 
-static u8 *udl_get_edid(struct udl_device *udl)
+static bool udl_get_edid(struct udl_device *udl, struct edid **edid)
 {
-	u8 *block;
-	char *rbuf;
+	u8 *block = NULL;
+	char *rbuf = NULL;
 	int ret, i;
+
+	if (edid == NULL)
+		goto error;
 
 	block = kmalloc(EDID_LENGTH, GFP_KERNEL);
 	if (block == NULL)
-		return NULL;
+		goto error;
 
 	rbuf = kmalloc(2, GFP_KERNEL);
 	if (rbuf == NULL)
@@ -35,9 +38,8 @@ static u8 *udl_get_edid(struct udl_device *udl)
 
 	for (i = 0; i < EDID_LENGTH; i++) {
 		ret = usb_control_msg(udl->ddev->usbdev,
-				      usb_rcvctrlpipe(udl->ddev->usbdev, 0), (0x02),
-				      (0x80 | (0x02 << 5)), i << 8, 0xA1, rbuf, 2,
-				      HZ);
+			usb_rcvctrlpipe(udl->ddev->usbdev, 0), (0x02),
+			(0x80 | (0x02 << 5)), i << 8, 0xA1, rbuf, 2, HZ);
 		if (ret < 1) {
 			DRM_ERROR("Read EDID byte %d failed err %x\n", i, ret);
 			goto error;
@@ -45,40 +47,27 @@ static u8 *udl_get_edid(struct udl_device *udl)
 		block[i] = rbuf[1];
 	}
 
+	if (!memchr_inv(block, 0, sizeof(struct edid)))
+		goto error;
+
+	*edid = (struct edid *)block;
 	kfree(rbuf);
-	return block;
+	return true;
 
 error:
 	kfree(block);
 	kfree(rbuf);
-	return NULL;
+	return false;
 }
 
 static int udl_get_modes(struct drm_connector *connector)
 {
-	struct udl_device *udl = connector->dev->dev_private;
-	struct edid *edid;
 	int ret;
 
-	edid = (struct edid *)udl_get_edid(udl);
-	if (!edid || !memchr_inv(edid, 0, sizeof(struct edid))) {
-		drm_mode_connector_update_edid_property(connector, NULL);
-		connector->status = connector_status_disconnected;
-		return 0;
-	}
-
-	/*
-	 * We only read the main block, but if the monitor reports extension
-	 * blocks then the drm edid code expects them to be present, so patch
-	 * the extension count to 0.
-	 */
-	edid->checksum += edid->extensions;
-	edid->extensions = 0;
-
-	drm_mode_connector_update_edid_property(connector, edid);
-	ret = drm_add_edid_modes(connector, edid);
-	kfree(edid);
-	return ret;
+	drm_mode_connector_update_edid_property(connector, connector->udl_edid);
+	if (connector->udl_edid)
+		return drm_add_edid_modes(connector, connector->udl_edid);
+	return 0;
 }
 
 static int udl_mode_valid(struct drm_connector *connector,
@@ -97,6 +86,24 @@ static int udl_mode_valid(struct drm_connector *connector,
 static enum drm_connector_status
 udl_detect(struct drm_connector *connector, bool force)
 {
+	struct udl_device *udl = connector->dev->dev_private;
+
+	if (connector->udl_edid != NULL) {
+		kfree(connector->udl_edid);
+		connector->udl_edid = NULL;
+	}
+
+	if (!udl_get_edid(udl, &connector->udl_edid))
+		return connector_status_disconnected;
+
+	/*
+	 * We only read the main block, but if the monitor reports extension
+	 * blocks then the drm edid code expects them to be present, so patch
+	 * the extension count to 0.
+	 */
+	connector->udl_edid->checksum += connector->udl_edid->extensions;
+	connector->udl_edid->extensions = 0;
+
 	return connector_status_connected;
 }
 
@@ -155,6 +162,8 @@ int udl_connector_init(struct drm_device *dev, struct drm_encoder *encoder)
 
 	drm_connector_register(connector);
 	drm_mode_connector_attach_encoder(connector, encoder);
+	connector->polled = DRM_CONNECTOR_POLL_HPD |
+		DRM_CONNECTOR_POLL_CONNECT | DRM_CONNECTOR_POLL_DISCONNECT;
 
 	drm_object_attach_property(&connector->base,
 				      dev->mode_config.dirty_info_property,

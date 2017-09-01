@@ -1194,6 +1194,7 @@ int drm_connector_init(struct drm_device *dev,
 	INIT_LIST_HEAD(&connector->probed_modes);
 	INIT_LIST_HEAD(&connector->modes);
 	connector->edid_blob_ptr = NULL;
+	connector->udl_edid = NULL;
 	connector->status = connector_status_unknown;
 
 	list_add_tail(&connector->head, &dev->mode_config.connector_list);
@@ -1237,6 +1238,9 @@ void drm_connector_cleanup(struct drm_connector *connector)
 
 	ida_remove(&drm_connector_enum_list[connector->connector_type].ida,
 		   connector->connector_type_id);
+
+	kfree(connector->udl_edid);
+	connector->udl_edid = NULL;
 
 	drm_mode_object_put(dev, &connector->base);
 	kfree(connector->name);

@@ -11,6 +11,7 @@
  * more details.
  */
 #include <drm/drmP.h>
+#include <drm/drm_crtc_helper.h>
 #include "udl_drv.h"
 #include "udl_cursor.h"
 
@@ -324,6 +325,8 @@ int udl_driver_load(struct drm_device *dev, unsigned long flags)
 	if (ret)
 		goto err_fb;
 
+	drm_kms_helper_poll_init(dev);
+
 	return 0;
 err_fb:
 	udl_fbdev_cleanup(dev);
@@ -355,6 +358,7 @@ int udl_driver_unload(struct drm_device *dev)
 	if (udl->cursor)
 		udl_cursor_free(udl->cursor);
 
+	drm_kms_helper_poll_fini(dev);
 	udl_fbdev_cleanup(dev);
 	udl_modeset_cleanup(dev);
 	mutex_destroy(&udl->transfer_lock);

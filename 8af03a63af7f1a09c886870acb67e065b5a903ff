@@ -283,6 +283,30 @@
       "revId": "8af03a63af7f1a09c886870acb67e065b5a903ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1755ff_15661009",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:43:32Z",
+      "side": 1,
+      "message": "Won\u0027t it take the time of several frames to start capturing to real buffers in this case? I don\u0027t think this is something we want.",
+      "parentUuid": "f00fde93_ede7fc25",
+      "range": {
+        "startLine": 1814,
+        "startChar": 0,
+        "endLine": 1815,
+        "endChar": 18
+      },
+      "revId": "8af03a63af7f1a09c886870acb67e065b5a903ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

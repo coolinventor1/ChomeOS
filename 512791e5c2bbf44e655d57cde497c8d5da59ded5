@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d9317c3_5e1b89ca",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T01:06:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem correct. If we have an error, streaming state shouldn\u0027t change.",
+      "range": {
+        "startLine": 2397,
+        "startChar": 0,
+        "endLine": 2397,
+        "endChar": 28
+      },
+      "revId": "512791e5c2bbf44e655d57cde497c8d5da59ded5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

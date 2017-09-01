@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ea20f2_cd90e0f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-01T21:52:59Z",
+      "side": 1,
+      "message": "Typo: CHROMIUM:\n\n\nAlso, please use spaces after each \u0027:\u0027, and proper commit message subject header for this subsystem:\n\nCHROMIUM: ASoC: rt5645: Add Kahlee platform specific changes",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "7ec3e181a7b41dd1a5c9a0c58b10b81ca34fda9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6519170_04b91420",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3541,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-01T21:52:59Z",
+      "side": 1,
+      "message": "This should probably be \"static const struct ...\", and the *_platform_data should be as well.",
+      "range": {
+        "startLine": 3541,
+        "startChar": 0,
+        "endLine": 3541,
+        "endChar": 49
+      },
+      "revId": "7ec3e181a7b41dd1a5c9a0c58b10b81ca34fda9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fd9faf_4cff6689",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-01T21:52:59Z",
+      "side": 1,
+      "message": "This looks like it should be \"static const struct\"  (as should the others above it).",
+      "range": {
+        "startLine": 3647,
+        "startChar": 0,
+        "endLine": 3647,
+        "endChar": 13
+      },
+      "revId": "7ec3e181a7b41dd1a5c9a0c58b10b81ca34fda9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f4941fc_48c6b93a",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3951,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-01T21:52:59Z",
+      "side": 1,
+      "message": "undo this change",
+      "range": {
+        "startLine": 3951,
+        "startChar": 0,
+        "endLine": 3951,
+        "endChar": 0
+      },
+      "revId": "7ec3e181a7b41dd1a5c9a0c58b10b81ca34fda9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

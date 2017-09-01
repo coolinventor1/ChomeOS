@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7992a924_2b363b8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-09-01T01:32:51Z",
+      "side": 1,
+      "message": "since you have to respin anyway please update this with something more actionable, like the example in one of the previous CLs",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "41d5962dc137639c065fcdba586fcfa2500eb52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

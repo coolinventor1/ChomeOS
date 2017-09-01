@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25d7fb5a_42cae4dc",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-09-01T08:24:59Z",
+      "side": 1,
+      "message": "1. I have used __maybe_unused because i am not sure why the original code was setting this flag in suspend but not resetting it in resume. There was no resume in original code, so once system suspends, this (dark_resume_enabled ) remained set forever.\n2. My intention is to call pm_dark_resume_set_enabled(false) if that makes sense and i will remove __maybe_unused or this function itself if #1 is expected.",
+      "parentUuid": "4e80de23_4c5aa18c",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "d4a6d321f9d164b820bf217771e3ec5c5f373b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67307b16_a67b8200",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-30T08:48:01Z",
       "side": 1,
       "message": "remove this extra tab.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "d4a6d321f9d164b820bf217771e3ec5c5f373b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99ea6167_ca62ca33",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-09-01T08:24:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67307b16_a67b8200",
       "range": {
         "startLine": 148,
         "startChar": 0,

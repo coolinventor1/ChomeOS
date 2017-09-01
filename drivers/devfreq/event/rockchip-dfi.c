@@ -20,6 +20,7 @@
 #include <linux/init.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
+#include <linux/irq.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
@@ -103,7 +104,7 @@ struct rockchip_dfi {
 	struct clk *clk;
 	unsigned int top;
 	unsigned int floor;
-	bool enabled;
+	int irq;
 };
 
 static unsigned int rockchip_dfi_calc_threshold_num(unsigned long rate,
@@ -236,7 +237,7 @@ static int rockchip_dfi_disable(struct devfreq_event_dev *edev)
 {
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 
-	info->enabled = false;
+	disable_irq(info->irq);
 	rockchip_dfi_stop_hardware_counter(edev);
 	clk_disable_unprepare(info->clk);
 
@@ -255,7 +256,7 @@ static int rockchip_dfi_enable(struct devfreq_event_dev *edev)
 	}
 
 	rockchip_dfi_start_hardware_counter(edev);
-	info->enabled = true;
+	enable_irq(info->irq);
 	return 0;
 }
 
@@ -285,9 +286,11 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
 	struct devfreq *devfreq = dmcfreq->devfreq;
 
+	if (!devfreq)
+		return IRQ_HANDLED;
+
 	mutex_lock(&devfreq->lock);
-	if (info->enabled)
-		update_devfreq(devfreq);
+	update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
 
 	return IRQ_HANDLED;
@@ -334,7 +337,7 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct devfreq_event_desc *desc;
 	struct device_node *np = pdev->dev.of_node, *node;
-	int irq, err;
+	int err;
 
 	data = devm_kzalloc(dev, sizeof(struct rockchip_dfi), GFP_KERNEL);
 	if (!data)
@@ -376,14 +379,15 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 		return PTR_ERR(data->edev);
 	}
 
-	irq = platform_get_irq(pdev, 0);
-	if (irq < 0) {
+	data->irq = platform_get_irq(pdev, 0);
+	if (data->irq < 0) {
 		dev_err(&pdev->dev, "Failed to get IRQ\n");
-		return irq;
+		return data->irq;
 	}
 
 	platform_set_drvdata(pdev, data);
-	err = devm_request_threaded_irq(&pdev->dev, irq, ddrmon_isr,
+	irq_set_status_flags(data->irq, IRQ_NOAUTOEN);
+	err = devm_request_threaded_irq(&pdev->dev, data->irq, ddrmon_isr,
 					ddrmon_thread_isr, 0, dev_name(dev),
 					data);
 	if (err) {

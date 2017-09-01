@@ -848,6 +848,9 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 
 	data->dev = dev;
 	platform_set_drvdata(pdev, data);
+
+	/* Set drvdata before enable dfi */
+	dev_set_drvdata(&data->edev->dev, data);
 	data->devfreq = devm_devfreq_add_device(dev,
 						&rk3399_devfreq_dmc_profile,
 						"rk3399-dfi",
@@ -914,9 +917,6 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		per_cpu(cpufreq_max, cpu_tmp) = policy.max;
 		per_cpu(cpufreq_cur, cpu_tmp) = policy.cur;
 	}
-
-	/* The dfi irq won't trigger a frequency update until this is done. */
-	dev_set_drvdata(&data->edev->dev, data);
 
 	return 0;
 

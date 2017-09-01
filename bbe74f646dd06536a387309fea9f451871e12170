@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4718d1_54dea5d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-09-01T01:36:49Z",
+      "side": 1,
+      "message": "Does bob even have a DMIC?\n\nBetter:\n\nTEST\u003dboot on scarlet\n  dmesg | grep mapping | grep dmic\n    rk3399-gru-sound sound: dmic-hifi \u003c-\u003e ff880000.i2s mapping ok",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "bbe74f646dd06536a387309fea9f451871e12170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

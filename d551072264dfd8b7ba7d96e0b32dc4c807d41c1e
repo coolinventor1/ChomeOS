@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19bab50b_c36503f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2017-09-01T23:42:14Z",
+      "side": 1,
+      "message": "Please replace the above with the following.\n\n(Based on https://patchwork.linuxtv.org/patch/42651/)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "d551072264dfd8b7ba7d96e0b32dc4c807d41c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

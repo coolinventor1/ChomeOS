@@ -22,6 +22,30 @@
       "revId": "c4dbf214c35714c2e2eab61bc66404ed0e6a2b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f385e40d_438d8100",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-09-01T01:30:08Z",
+      "side": 1,
+      "message": "kevin was a bad example in this case, I suppose you understand what I mean",
+      "parentUuid": "49396409_f4ede68b",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "c4dbf214c35714c2e2eab61bc66404ed0e6a2b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

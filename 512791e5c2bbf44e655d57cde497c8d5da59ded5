@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4f99bf5a_e2185578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2017-09-01T01:26:24Z",
+      "side": 1,
+      "message": "Fix streaming issue after resume?",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "512791e5c2bbf44e655d57cde497c8d5da59ded5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d9317c3_5e1b89ca",
         "filename": "drivers/media/i2c/ov5670.c",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2017-09-01T01:06:45Z",
       "side": 1,
       "message": "This doesn\u0027t seem correct. If we have an error, streaming state shouldn\u0027t change.",
+      "range": {
+        "startLine": 2397,
+        "startChar": 0,
+        "endLine": 2397,
+        "endChar": 28
+      },
+      "revId": "512791e5c2bbf44e655d57cde497c8d5da59ded5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce17f38_58ca182c",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2397,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2017-09-01T01:26:24Z",
+      "side": 1,
+      "message": "I think this line should be moved to just before \"goto unlock_and_return;\" at line #2391",
+      "parentUuid": "5d9317c3_5e1b89ca",
       "range": {
         "startLine": 2397,
         "startChar": 0,

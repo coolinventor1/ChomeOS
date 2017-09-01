@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49396409_f4ede68b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-09-01T01:26:44Z",
+      "side": 1,
+      "message": "This is still very fuzzy.\n\nAn example for something better:\n\nTEST\u003dboot on kevin\n  dmesg | grep \"mapping ok\"\n    rk3399-gru-sound sound: HiFi \u003c-\u003e ff880000.i2s mapping ok\n    rk3399-gru-sound sound: rt5514-aif1 \u003c-\u003e ff880000.i2s mapping ok\n    rk3399-gru-sound sound: da7219-hifi \u003c-\u003e ff880000.i2s mapping ok\n    rk3399-gru-sound sound: i2s-hifi \u003c-\u003e ff8a0000.i2s mapping ok",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "c4dbf214c35714c2e2eab61bc66404ed0e6a2b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

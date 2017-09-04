@@ -46,6 +46,30 @@
       "revId": "d551072264dfd8b7ba7d96e0b32dc4c807d41c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652a9ab2_dca3e979",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-04T03:53:19Z",
+      "side": 1,
+      "message": "Sorry, the selection is wrong. Signed-off-by needs to be preserved.",
+      "parentUuid": "bcd52b20_839f356a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "d551072264dfd8b7ba7d96e0b32dc4c807d41c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

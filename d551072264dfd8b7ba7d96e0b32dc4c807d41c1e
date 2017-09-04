@@ -22,6 +22,30 @@
       "revId": "d551072264dfd8b7ba7d96e0b32dc4c807d41c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcd52b20_839f356a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-04T03:43:19Z",
+      "side": 1,
+      "message": "Yeah, please remove your internal tags as they can be confused with ours. Also Raj\u0027s suggestion is quite good, but instead of \"based on\", I\u0027d say \"included in\".",
+      "parentUuid": "19bab50b_c36503f6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "d551072264dfd8b7ba7d96e0b32dc4c807d41c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -8472,7 +8472,6 @@ ath10k_wmi_10_4_gen_update_fw_tdls_state(struct ath10k *ar, u32 vdev_id,
 {
 	struct wmi_10_4_tdls_set_state_cmd *cmd;
 	struct sk_buff *skb;
-	u32 options = 0;
 
 	skb = ath10k_wmi_alloc_skb(ar, sizeof(*cmd));
 	if (!skb)
@@ -8481,25 +8480,32 @@ ath10k_wmi_10_4_gen_update_fw_tdls_state(struct ath10k *ar, u32 vdev_id,
 	if (test_bit(WMI_SERVICE_TDLS_EXPLICIT_MODE_ONLY, ar->wmi.svc_map))
 		state = WMI_TDLS_ENABLE_PASSIVE;
 
-	if (test_bit(WMI_SERVICE_TDLS_UAPSD_BUFFER_STA, ar->wmi.svc_map))
-		options |= WMI_TDLS_BUFFER_STA_EN;
-
 	cmd = (struct wmi_10_4_tdls_set_state_cmd *)skb->data;
 	cmd->vdev_id = __cpu_to_le32(vdev_id);
 	cmd->state = __cpu_to_le32(state);
-	cmd->notification_interval_ms = __cpu_to_le32(5000);
-	cmd->tx_discovery_threshold = __cpu_to_le32(100);
-	cmd->tx_teardown_threshold = __cpu_to_le32(5);
-	cmd->rssi_teardown_threshold = __cpu_to_le32(-75);
-	cmd->rssi_delta = __cpu_to_le32(-20);
-	cmd->tdls_options = __cpu_to_le32(options);
-	cmd->tdls_peer_traffic_ind_window = __cpu_to_le32(2);
-	cmd->tdls_peer_traffic_response_timeout_ms = __cpu_to_le32(5000);
-	cmd->tdls_puapsd_mask = __cpu_to_le32(0xf);
-	cmd->tdls_puapsd_inactivity_time_ms = __cpu_to_le32(0);
-	cmd->tdls_puapsd_rx_frame_threshold = __cpu_to_le32(10);
-	cmd->teardown_notification_ms = __cpu_to_le32(10);
-	cmd->tdls_peer_kickout_threshold = __cpu_to_le32(96);
+	cmd->notification_interval_ms =
+		__cpu_to_le32(ar->tdls.notification_interval_ms);
+	cmd->tx_discovery_threshold =
+		__cpu_to_le32(ar->tdls.tx_discovery_threshold);
+	cmd->tx_teardown_threshold =
+		__cpu_to_le32(ar->tdls.tx_teardown_threshold);
+	cmd->rssi_teardown_threshold =
+		__cpu_to_le32(ar->tdls.rssi_teardown_threshold);
+	cmd->rssi_delta = __cpu_to_le32(ar->tdls.rssi_delta);
+	cmd->tdls_options = __cpu_to_le32(ar->tdls.options);
+	cmd->tdls_peer_traffic_ind_window =
+		__cpu_to_le32(ar->tdls.peer_traffic_ind_window);
+	cmd->tdls_peer_traffic_response_timeout_ms =
+		__cpu_to_le32(ar->tdls.peer_traffic_response_timeout_ms);
+	cmd->tdls_puapsd_mask = __cpu_to_le32(ar->tdls.puapsd_mask);
+	cmd->tdls_puapsd_inactivity_time_ms =
+		__cpu_to_le32(ar->tdls.puapsd_inactivity_time_ms);
+	cmd->tdls_puapsd_rx_frame_threshold =
+		__cpu_to_le32(ar->tdls.puapsd_rx_frame_threshold);
+	cmd->teardown_notification_ms =
+		__cpu_to_le32(ar->tdls.teardown_notification_ms);
+	cmd->tdls_peer_kickout_threshold =
+		__cpu_to_le32(ar->tdls.peer_kickout_threshold);
 
 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi update fw tdls state %d for vdev %i\n",
 		   state, vdev_id);

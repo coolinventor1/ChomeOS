@@ -101,6 +101,21 @@ static struct ieee80211_rate ath10k_rates_rev2[] = {
 #define ath10k_g_rates_rev2 (ath10k_rates_rev2 + 0)
 #define ath10k_g_rates_rev2_size (ARRAY_SIZE(ath10k_rates_rev2))
 
+#define ATH10K_TDLS_NOTIFICATION_INTERVAL_DEFAULT 5000
+#define ATH10K_TDLS_TX_DISCOVER_THR_DEFAULT 100
+#define ATH10K_TDLS_TX_TEARDOWN_THR_DEFAULT 5
+#define ATH10K_TDLS_RSSI_TEARDOWN_THR_DEFAULT (-75)
+#define ATH10K_TDLS_RSSI_DELTA_DEFAULT (-20)
+#define ATH10K_TDLS_PTI_WINDOW_DEFAULT 2
+#define ATH10K_TDLS_PTR_TIMEOUT_DEFAULT 5000
+#define ATH10K_TDLS_PUAPSD_MASK_DEFAULT 0xf
+#define ATH10K_TDLS_PUAPSD_INACTIVITY_TIME_MS_DEFAULT 0
+#define ATH10K_TDLS_PUAPSD_RX_FRM_THR_DEFAULT 10
+#define ATH10K_TDLS_TEARDOWN_NOTIFICATION_MS_DEFAULT 10
+#define ATH10K_TDLS_PEER_KICKOUT_THR_DEFAULT 96
+
+#define ATH10K_TDLS_TX_TEARDOWN_THR_TLV_DEFAULT 3
+
 static bool ath10k_mac_bitrate_is_cck(int bitrate)
 {
 	switch (bitrate) {
@@ -8719,6 +8734,39 @@ ieee80211_iface_combination ath10k_10_4_bcn_int_if_comb[] = {
 	},
 };
 
+static const struct ath10k_tdls_arg ath10k_default_tdls_args = {
+	.notification_interval_ms = ATH10K_TDLS_NOTIFICATION_INTERVAL_DEFAULT,
+	.tx_discovery_threshold =  ATH10K_TDLS_TX_DISCOVER_THR_DEFAULT,
+	.tx_teardown_threshold = ATH10K_TDLS_TX_TEARDOWN_THR_DEFAULT,
+	.rssi_teardown_threshold = ATH10K_TDLS_RSSI_TEARDOWN_THR_DEFAULT,
+	.rssi_delta = ATH10K_TDLS_RSSI_DELTA_DEFAULT,
+	.peer_traffic_ind_window = ATH10K_TDLS_PTI_WINDOW_DEFAULT,
+	.peer_traffic_response_timeout_ms = ATH10K_TDLS_PTR_TIMEOUT_DEFAULT,
+	.puapsd_mask = ATH10K_TDLS_PUAPSD_MASK_DEFAULT,
+	.puapsd_inactivity_time_ms =
+		ATH10K_TDLS_PUAPSD_INACTIVITY_TIME_MS_DEFAULT,
+	.puapsd_rx_frame_threshold = ATH10K_TDLS_PUAPSD_RX_FRM_THR_DEFAULT,
+	.teardown_notification_ms =
+		ATH10K_TDLS_TEARDOWN_NOTIFICATION_MS_DEFAULT,
+	.peer_kickout_threshold = ATH10K_TDLS_PEER_KICKOUT_THR_DEFAULT,
+};
+
+static const struct ath10k_tdls_arg ath10k_tlv_tdls_args = {
+	.notification_interval_ms = ATH10K_TDLS_NOTIFICATION_INTERVAL_DEFAULT,
+	.tx_discovery_threshold =  ATH10K_TDLS_TX_DISCOVER_THR_DEFAULT,
+	.tx_teardown_threshold = ATH10K_TDLS_TX_TEARDOWN_THR_TLV_DEFAULT,
+	.rssi_teardown_threshold = ATH10K_TDLS_RSSI_TEARDOWN_THR_DEFAULT,
+	.rssi_delta = ATH10K_TDLS_RSSI_DELTA_DEFAULT,
+	.peer_traffic_ind_window = ATH10K_TDLS_PTI_WINDOW_DEFAULT,
+	.peer_traffic_response_timeout_ms = ATH10K_TDLS_PTR_TIMEOUT_DEFAULT,
+	.puapsd_mask = ATH10K_TDLS_PUAPSD_MASK_DEFAULT,
+	.puapsd_inactivity_time_ms =
+		ATH10K_TDLS_PUAPSD_INACTIVITY_TIME_MS_DEFAULT,
+	.puapsd_rx_frame_threshold = ATH10K_TDLS_PUAPSD_RX_FRM_THR_DEFAULT,
+	.teardown_notification_ms = 0,
+	.peer_kickout_threshold = 0,
+};
+
 static void ath10k_get_arvif_iter(void *data, u8 *mac,
 				  struct ieee80211_vif *vif)
 {
@@ -8851,6 +8899,36 @@ static int ath10k_mac_init_rd(struct ath10k *ar)
 
 	ar->ath_common.regulatory.current_rd = rd;
 	return 0;
+}
+
+static int ath10k_tdls_init(struct ath10k *ar)
+{
+	int ret = 0;
+
+	switch (ar->running_fw->fw_file.wmi_op_version) {
+	case ATH10K_FW_WMI_OP_VERSION_TLV:
+		memcpy(&ar->tdls, &ath10k_tlv_tdls_args, sizeof(ar->tdls));
+		if (test_bit(WMI_SERVICE_TDLS_UAPSD_BUFFER_STA,
+			     ar->wmi.svc_map))
+			ar->tdls.options |=  WMI_TLV_TDLS_BUFFER_STA_EN;
+		break;
+	case ATH10K_FW_WMI_OP_VERSION_MAIN:
+	case ATH10K_FW_WMI_OP_VERSION_10_1:
+	case ATH10K_FW_WMI_OP_VERSION_10_2:
+	case ATH10K_FW_WMI_OP_VERSION_10_2_4:
+	case ATH10K_FW_WMI_OP_VERSION_10_4:
+		memcpy(&ar->tdls, &ath10k_default_tdls_args, sizeof(ar->tdls));
+		if (test_bit(WMI_SERVICE_TDLS_UAPSD_BUFFER_STA,
+			     ar->wmi.svc_map))
+			ar->tdls.options |=  WMI_TDLS_BUFFER_STA_EN;
+		break;
+	case ATH10K_FW_WMI_OP_VERSION_UNSET:
+	case ATH10K_FW_WMI_OP_VERSION_MAX:
+		WARN_ON(1);
+		ret = -EINVAL;
+	}
+
+	return ret;
 }
 
 int ath10k_mac_register(struct ath10k *ar)
@@ -9013,6 +9091,10 @@ int ath10k_mac_register(struct ath10k *ar)
 		ar->hw->wiphy->flags |= WIPHY_FLAG_SUPPORTS_TDLS;
 		if (test_bit(WMI_SERVICE_TDLS_WIDER_BANDWIDTH, ar->wmi.svc_map))
 			ieee80211_hw_set(ar->hw, TDLS_WIDER_BW);
+
+		ret = ath10k_tdls_init(ar);
+		if (ret)
+			goto err_free;
 	}
 
 	if (test_bit(WMI_SERVICE_TDLS_UAPSD_BUFFER_STA, ar->wmi.svc_map))

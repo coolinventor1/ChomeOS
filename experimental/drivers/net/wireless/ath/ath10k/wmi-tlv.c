@@ -3705,13 +3705,6 @@ ath10k_wmi_tlv_op_gen_update_fw_tdls_state(struct ath10k *ar, u32 vdev_id,
 	struct sk_buff *skb;
 	void *ptr;
 	size_t len;
-	/* Set to options from wmi_tlv_tdls_options,
-	 * for now none of them are enabled.
-	 */
-	u32 options = 0;
-
-	if (test_bit(WMI_SERVICE_TDLS_UAPSD_BUFFER_STA, ar->wmi.svc_map))
-		options |=  WMI_TLV_TDLS_BUFFER_STA_EN;
 
 	len = sizeof(*tlv) + sizeof(*cmd);
 	skb = ath10k_wmi_alloc_skb(ar, len);
@@ -3723,20 +3716,30 @@ ath10k_wmi_tlv_op_gen_update_fw_tdls_state(struct ath10k *ar, u32 vdev_id,
 	tlv->tag = __cpu_to_le16(WMI_TLV_TAG_STRUCT_TDLS_SET_STATE_CMD);
 	tlv->len = __cpu_to_le16(sizeof(*cmd));
 
+	state = WMI_TDLS_ENABLE_ACTIVE_EXTERNAL_CONTROL;
+
 	cmd = (void *)tlv->value;
 	cmd->vdev_id = __cpu_to_le32(vdev_id);
-	cmd->state = __cpu_to_le32(WMI_TDLS_ENABLE_ACTIVE_EXTERNAL_CONTROL);
-	cmd->notification_interval_ms = __cpu_to_le32(5000);
-	cmd->tx_discovery_threshold = __cpu_to_le32(100);
-	cmd->tx_teardown_threshold = __cpu_to_le32(3);
-	cmd->rssi_teardown_threshold = __cpu_to_le32(-75);
-	cmd->rssi_delta = __cpu_to_le32(-20);
-	cmd->tdls_options = __cpu_to_le32(options);
-	cmd->tdls_peer_traffic_ind_window = __cpu_to_le32(2);
-	cmd->tdls_peer_traffic_response_timeout_ms = __cpu_to_le32(5000);
-	cmd->tdls_puapsd_mask = __cpu_to_le32(0xf);
-	cmd->tdls_puapsd_inactivity_time_ms = __cpu_to_le32(0);
-	cmd->tdls_puapsd_rx_frame_threshold = __cpu_to_le32(10);
+	cmd->state = __cpu_to_le32(state);
+	cmd->notification_interval_ms =
+		__cpu_to_le32(ar->tdls.notification_interval_ms);
+	cmd->tx_discovery_threshold =
+		__cpu_to_le32(ar->tdls.tx_discovery_threshold);
+	cmd->tx_teardown_threshold =
+		__cpu_to_le32(ar->tdls.tx_teardown_threshold);
+	cmd->rssi_teardown_threshold =
+		__cpu_to_le32(ar->tdls.rssi_teardown_threshold);
+	cmd->rssi_delta = __cpu_to_le32(ar->tdls.rssi_delta);
+	cmd->tdls_options = __cpu_to_le32(ar->tdls.options);
+	cmd->tdls_peer_traffic_ind_window =
+		__cpu_to_le32(ar->tdls.peer_traffic_ind_window);
+	cmd->tdls_peer_traffic_response_timeout_ms =
+		__cpu_to_le32(ar->tdls.peer_traffic_response_timeout_ms);
+	cmd->tdls_puapsd_mask = __cpu_to_le32(ar->tdls.puapsd_mask);
+	cmd->tdls_puapsd_inactivity_time_ms =
+		__cpu_to_le32(ar->tdls.puapsd_inactivity_time_ms);
+	cmd->tdls_puapsd_rx_frame_threshold =
+		__cpu_to_le32(ar->tdls.puapsd_rx_frame_threshold);
 
 	ptr += sizeof(*tlv);
 	ptr += sizeof(*cmd);

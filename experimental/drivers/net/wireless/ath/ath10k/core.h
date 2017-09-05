@@ -626,6 +626,22 @@ struct ath10k_bt_coex_args {
 	u32 arg6;
 };
 
+struct ath10k_tdls_arg {
+	u32 notification_interval_ms;
+	u32 tx_discovery_threshold;
+	u32 tx_teardown_threshold;
+	s32 rssi_teardown_threshold;
+	s32 rssi_delta;
+	u32 options;
+	u32 peer_traffic_ind_window;
+	u32 peer_traffic_response_timeout_ms;
+	u32 puapsd_mask;
+	u32 puapsd_inactivity_time_ms;
+	u32 puapsd_rx_frame_threshold;
+	u32 teardown_notification_ms;
+	u32 peer_kickout_threshold;
+};
+
 struct ath10k_debug {
 	struct dentry *debugfs_phy;
 
@@ -1173,6 +1189,7 @@ struct ath10k {
 	struct work_struct fwlog_tx_work;
 	struct sk_buff_head fwlog_tx_queue;
 	struct ath10k_per_peer_tx_stats peer_tx_stats;
+	struct ath10k_tdls_arg tdls;
 
 	/* NAPI */
 	struct net_device napi_dev;

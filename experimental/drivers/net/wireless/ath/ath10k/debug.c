@@ -3094,8 +3094,152 @@ static const struct file_operations fops_btcoex_sink_wlan_tdm = {
 	.open = simple_open
 };
 
+struct ath10k_tdls_cfg {
+	char *name;
+	int offset;
+	u32 min;
+	u32 max;
+	ssize_t (*set)(const char __user *ubuf, size_t count,
+		       struct ath10k *ar, const struct ath10k_tdls_cfg *cfg);
+	ssize_t (*get)(char __user *ubuf, size_t count,  loff_t *ppos,
+		       struct ath10k *ar, const struct ath10k_tdls_cfg *cfg);
+};
+
+#define ath10k_tdls_set_arg(ubuf, count, ar, cfg, type) \
+({ \
+	int ret; \
+	type value; \
+	struct ath10k *ar_m = (ar); \
+	const struct ath10k_tdls_cfg *cfg_m = (cfg); \
+	const char __user *ubuf_m = (ubuf); \
+	size_t count_m = (count); \
+	\
+	ret = kstrto##type##_from_user(ubuf_m, count_m, 0, &value); \
+	if (!ret && value >= (type)cfg_m->min && value <= (type)cfg_m->max) { \
+		mutex_lock(&ar_m->conf_mutex); \
+		*(type *)((char *)&ar_m->tdls + cfg_m->offset) = value; \
+		mutex_unlock(&ar_m->conf_mutex); \
+	} else if (!ret) { \
+		ret = -EINVAL; \
+	} \
+	ret; \
+})
+
+#define ATH10K_TDLS_MAX_BUF_SIZE 64
+#define ath10k_tdls_get_arg(ubuf, count, ppos, ar, cfg, type, fmt) \
+({ \
+	type value; \
+	struct ath10k *ar_m = (ar); \
+	const struct ath10k_tdls_cfg *cfg_m = (cfg); \
+	char __user *ubuf_m = (ubuf); \
+	size_t count_m = (count); \
+	loff_t *ppos_m = ppos; \
+	char buf[ATH10K_TDLS_MAX_BUF_SIZE]; \
+	size_t len;\
+	ssize_t ret; \
+	mutex_lock(&ar_m->conf_mutex); \
+	value = *(type *)((char *)&ar_m->tdls + cfg_m->offset); \
+	mutex_unlock(&ar_m->conf_mutex); \
+	len = scnprintf(buf, ATH10K_TDLS_MAX_BUF_SIZE, fmt "\n", value); \
+	if (len) { \
+		ret = simple_read_from_buffer(ubuf_m, count_m, ppos_m, \
+					      buf, len); \
+	} else { \
+		ret = -ENOTSUPP; \
+	} \
+	ret; \
+})
+
+#define ATH10K_TDLS_ARG_OPS(type, fmt) \
+static ssize_t \
+ath10k_tdls_set_arg_##type(const char __user *ubuf, size_t count, \
+			struct ath10k *ar, const struct ath10k_tdls_cfg *cfg) \
+{ \
+	return ath10k_tdls_set_arg(ubuf, count, ar, cfg, type); \
+} \
+\
+static ssize_t \
+ath10k_tdls_get_arg_##type(char __user *ubuf, size_t count,  loff_t *ppos, \
+			struct ath10k *ar, const struct ath10k_tdls_cfg *cfg) \
+{ \
+	return ath10k_tdls_get_arg(ubuf, count, ppos, ar, cfg, type, fmt); \
+}
+
+/* ATH10K_TDLS_ARG_OPS(arg_type, print_format) */
+ATH10K_TDLS_ARG_OPS(u32, "%u");
+
+#define TDLS_OFFSET(name)	offsetof(struct ath10k_tdls_arg, name)
+#define TDLS_ARG(name, type, min, max) \
+{ \
+	#name, TDLS_OFFSET(name), min, max,\
+	ath10k_tdls_set_arg_##type, ath10k_tdls_get_arg_##type \
+}
+
+static const struct ath10k_tdls_cfg tdls_args[] = {
+	TDLS_ARG(notification_interval_ms, u32, 400, 40000),
+	TDLS_ARG(tx_teardown_threshold, u32, 0, 40000),
+};
+
+static int ath10k_tdls_get_arg_index(const unsigned char *name)
+{
+	u32 index;
+	u32 args_num = ARRAY_SIZE(tdls_args);
+
+	for (index = 0; index < args_num; index++) {
+		if (!strncmp(tdls_args[index].name, name,
+		    sizeof(tdls_args[index].name))) {
+			return index;
+		}
+	}
+	return -EINVAL;
+}
+
+static ssize_t ath10k_write_tdls_arg(struct file *file,
+				     const char __user *ubuf,
+				     size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int ret;
+	int index;
+	const struct ath10k_tdls_cfg *cfg;
+
+	index = ath10k_tdls_get_arg_index(file->f_path.dentry->d_name.name);
+	if (index < 0)
+		return -ENOENT;
+
+	cfg = &tdls_args[index];
+	ret = cfg->set(ubuf, count, ar, cfg);
+	if (ret)
+		return ret;
+
+	return count;
+}
+
+static ssize_t ath10k_read_tdls_arg(struct file *file, char __user *ubuf,
+				    size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int index;
+	const struct ath10k_tdls_cfg *cfg;
+
+	index = ath10k_tdls_get_arg_index(file->f_path.dentry->d_name.name);
+	if (index < 0)
+		return -ENOENT;
+
+	cfg = &tdls_args[index];
+	return cfg->get(ubuf, count, ppos, ar, cfg);
+}
+
+static const struct file_operations fops_tdls_arg = {
+	.read = ath10k_read_tdls_arg,
+	.write = ath10k_write_tdls_arg,
+	.open = simple_open
+};
+
 int ath10k_debug_register(struct ath10k *ar)
 {
+	struct dentry *tdls_dir;
+
 	ar->debug.debugfs_phy = debugfs_create_dir("ath10k",
 						   ar->hw->wiphy->debugfsdir);
 	if (IS_ERR_OR_NULL(ar->debug.debugfs_phy)) {
@@ -3233,6 +3377,22 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	debugfs_create_file("txstbc", S_IWUSR,
 			    ar->debug.debugfs_phy, ar, &fops_txstbc);
+
+	if (test_bit(WMI_SERVICE_TDLS, ar->wmi.svc_map)) {
+		tdls_dir = debugfs_create_dir("tdls", ar->debug.debugfs_phy);
+		if (tdls_dir) {
+			int arg_index;
+			u32 args_num = ARRAY_SIZE(tdls_args);
+
+			for (arg_index = 0; arg_index < args_num;
+			     arg_index++) {
+				debugfs_create_file(tdls_args[arg_index].name,
+						    0600,
+						    tdls_dir, ar,
+						    &fops_tdls_arg);
+			}
+		}
+	}
 
 	return 0;
 }

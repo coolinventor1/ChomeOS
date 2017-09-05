@@ -86,6 +86,8 @@ struct sync_file *sync_file_create(struct dma_fence *fence)
 		 fence->ops->get_timeline_name(fence), fence->context,
 		 fence->seqno);
 
+	dma_fence_enable_sw_signaling(sync_file->fence);
+
 	return sync_file;
 }
 EXPORT_SYMBOL(sync_file_create);
@@ -275,6 +277,8 @@ static struct sync_file *sync_file_merge(const char *name, struct sync_file *a,
 	}
 
 	strlcpy(sync_file->name, name, sizeof(sync_file->name));
+	dma_fence_enable_sw_signaling(sync_file->fence);
+
 	return sync_file;
 
 err:

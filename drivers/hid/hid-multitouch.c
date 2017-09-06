@@ -70,6 +70,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_CONTACT_CNT_ACCURATE	(1 << 12)
 #define MT_QUIRK_FORCE_GET_FEATURE	(1 << 13)
 #define MT_QUIRK_TOUCH_SIZE_SCALING	(1 << 15)
+#define MT_QUIRK_REPORT_ORIENTATION	(1 << 16)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -77,7 +78,7 @@ MODULE_LICENSE("GPL");
 #define MT_BUTTONTYPE_CLICKPAD		0
 
 struct mt_slot {
-	__s32 x, y, cx, cy, p, w, h;
+	__s32 x, y, cx, cy, p, w, h, o;
 	__s32 contactid;	/* the device ContactID assigned to this slot */
 	bool touch_state;	/* is the touch valid? */
 	bool inrange_state;	/* is the finger in proximity of the sensor? */
@@ -559,8 +560,11 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			if (!(cls->quirks & MT_QUIRK_NO_AREA)) {
 				set_abs(hi->input, ABS_MT_TOUCH_MINOR, field,
 					cls->sn_height);
-				input_set_abs_params(hi->input,
-					ABS_MT_ORIENTATION, 0, 1, 0, 0);
+				if (!(cls->quirks &
+				      MT_QUIRK_REPORT_ORIENTATION)) {
+					input_set_abs_params(hi->input,
+						ABS_MT_ORIENTATION, 0, 1, 0, 0);
+				}
 			}
 			mt_store_field(usage, td, hi);
 			return 1;
@@ -585,6 +589,16 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			td->cc_index = field->index;
 			td->cc_value_index = usage->usage_index;
 			return 1;
+		case HID_DG_ORIENTATION:
+			if (cls->quirks & MT_QUIRK_REPORT_ORIENTATION) {
+				hid_map_usage(hi, usage, bit, max,
+						EV_ABS, ABS_MT_ORIENTATION);
+				set_abs(hi->input, ABS_MT_ORIENTATION, field,
+						cls->sn_move);
+				mt_store_field(usage, td, hi);
+				return 1;
+			}
+			return -1;
 		case HID_DG_CONTACTMAX:
 			/* we don't set td->last_slot_field as contactcount and
 			 * contact max are global to the report */
@@ -689,6 +703,10 @@ static void mt_complete_slot(struct mt_device *td, struct input_dev *input)
 			int wide = (s->w > s->h);
 			int major = max(s->w, s->h);
 			int minor = min(s->w, s->h);
+			int orientation = wide;
+
+			if (td->mtclass.quirks & MT_QUIRK_REPORT_ORIENTATION)
+				orientation = s->o;
 
 			if (unlikely(!s->confidence_state)) {
 				/*
@@ -717,7 +735,8 @@ static void mt_complete_slot(struct mt_device *td, struct input_dev *input)
 			input_event(input, EV_ABS, ABS_MT_TOOL_Y, s->cy);
 			input_event(input, EV_ABS, ABS_MT_DISTANCE,
 				!s->touch_state);
-			input_event(input, EV_ABS, ABS_MT_ORIENTATION, wide);
+			input_event(input, EV_ABS, ABS_MT_ORIENTATION,
+				orientation);
 			input_event(input, EV_ABS, ABS_MT_PRESSURE, s->p);
 			input_event(input, EV_ABS, ABS_MT_TOUCH_MAJOR, major);
 			input_event(input, EV_ABS, ABS_MT_TOUCH_MINOR, minor);
@@ -849,6 +868,9 @@ static void mt_process_mt_event(struct hid_device *hid, struct hid_field *field,
 			td->timestamp = mt_compute_timestamp(td, field, value);
 			break;
 		case HID_DG_CONTACTCOUNT:
+			break;
+		case HID_DG_ORIENTATION:
+			td->curdata.o = value;
 			break;
 		case HID_DG_TOUCH:
 			/* do nothing */

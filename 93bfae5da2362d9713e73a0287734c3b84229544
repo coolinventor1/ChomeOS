@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de7f26b2_a36d2c4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-07T16:39:29Z",
+      "side": 1,
+      "message": "Since we plan to change to v4.12 kernel eventually, which already contains all of these patches, for now you can just solve the dependency by adding the below here:\n\nCQ-DEPEND\u003dCL:628241",
+      "revId": "93bfae5da2362d9713e73a0287734c3b84229544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

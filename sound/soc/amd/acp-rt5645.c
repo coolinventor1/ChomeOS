@@ -117,7 +117,6 @@ static struct snd_soc_dai_link cz_dai_rt5650[] = {
 		.codec_name = "i2c-10EC5650:00",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
 				| SND_SOC_DAIFMT_CBM_CFM,
-		.init = cz_init,
 		.ops = &cz_aif1_ops,
 	},
 };

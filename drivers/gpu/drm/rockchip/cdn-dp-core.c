@@ -232,7 +232,7 @@ static int cdn_dp_start_hdcp1x_auth(struct cdn_dp_device *dp)
 	arm_smccc_smc(RK_SIP_HDCP_CONTROL, HDCP_KEY_DATA_START_DECRYPT,
 		      0, 0, 0, 0, 0, 0, &res);
 
-	ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1, true);
+	ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1);
 	if (ret) {
 		DRM_DEV_ERROR(dp->dev, "start hdcp authentication failed: %d\n",
 			      ret);
@@ -328,12 +328,13 @@ static int cdn_dp_set_content_protection(struct cdn_dp_device *dp,
 
 	mutex_lock(&dp->lock);
 
-	if (val == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+	dp->hdcp_desired = val == DRM_MODE_CONTENT_PROTECTION_DESIRED;
+	if (dp->hdcp_desired) {
 		ret = cdn_dp_start_hdcp1x_auth(dp);
 		if (ret)
 			DRM_DEV_ERROR(dp->dev, "Enable HDCP failed %d\n", ret);
 	} else {
-		ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1, false);
+		ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1);
 		if (!ret)
 			DRM_DEV_INFO(dp->dev, "HDCP has been disabled\n");
 		else

@@ -983,13 +983,12 @@ err_audio_config:
 	return ret;
 }
 
-int cdn_dp_hdcp_tx_configuration(struct cdn_dp_device *dp, int tx_mode,
-						 bool active)
+int cdn_dp_hdcp_tx_configuration(struct cdn_dp_device *dp, int tx_mode)
 {
 	u8 msg;
 
 	msg = tx_mode;
-	if (active)
+	if (dp->hdcp_desired)
 		msg |= HDCP_TX_ACTIVATE;
 
 	return cdn_dp_mailbox_send(dp, MB_MODULE_ID_HDCP_TX,

@@ -1698,8 +1698,21 @@ error:
 	return ret;
 }
 
+#define OV13858_OTP_SRAM                 0x7000
+#define OV13858_VENDOR_ID_OFFSET         0x220
+static u32 vendor_id;
+static ssize_t vendor_id_read(struct device *dev, struct device_attribute *attr,
+			      char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%u\n", vendor_id);
+}
+static DEVICE_ATTR(vendor_id, S_IRUGO, vendor_id_read, NULL);
+
 static void ov13858_free_controls(struct ov13858 *ov13858)
 {
+	struct i2c_client *client = v4l2_get_subdevdata(&ov13858->sd);
+
+	device_remove_file(&client->dev, &dev_attr_vendor_id);
 	v4l2_ctrl_handler_free(ov13858->sd.ctrl_handler);
 	mutex_destroy(&ov13858->mutex);
 }
@@ -1753,6 +1766,18 @@ static int ov13858_probe(struct i2c_client *client,
 	ret = v4l2_async_register_subdev(&ov13858->sd);
 	if (ret < 0)
 		goto error_media_entity;
+
+	ret = ov13858_read_reg(ov13858,
+			       OV13858_OTP_SRAM + OV13858_VENDOR_ID_OFFSET,
+			       OV13858_REG_VALUE_08BIT, &vendor_id);
+	if (ret)
+		goto error_media_entity;
+
+	ret = device_create_file(&client->dev, &dev_attr_vendor_id);
+	if (ret) {
+		dev_err(&client->dev, "sysfs vendor_id creation failed\n");
+		goto error_media_entity;
+	}
 
 	/*
 	 * Device is already turned on by i2c-core with ACPI domain PM.

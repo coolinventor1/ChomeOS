@@ -654,6 +654,24 @@ static inline void pmc_core_dbgfs_unregister(struct pmc_dev *pmcdev)
 }
 #endif /* CONFIG_DEBUG_FS */
 
+static void pmc_s0ix_enable(void)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	u32 data = pmc_core_reg_read(pmcdev, SPT_PMC_S0IX_CTRL_OFFSET);
+	printk(KERN_CRIT "RSK: %s: Reg 0x31c before = 0x%x\n", __FUNCTION__, data);
+	data |= BIT(15);
+	pmc_core_reg_write(pmcdev, SPT_PMC_S0IX_CTRL_OFFSET, data);
+}
+
+static void pmc_s0ix_disable(void)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	u32 data = pmc_core_reg_read(pmcdev, SPT_PMC_S0IX_CTRL_OFFSET);
+	printk(KERN_CRIT "RSK: %s: Reg 0x31c before = 0x%x\n", __FUNCTION__, data);
+	data &= ~BIT(15);
+	pmc_core_reg_write(pmcdev, SPT_PMC_S0IX_CTRL_OFFSET, data);
+}
+
 static const struct x86_cpu_id intel_pmc_core_ids[] = {
 	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_SKYLAKE_MOBILE, X86_FEATURE_MWAIT,
 		(kernel_ulong_t)NULL},
@@ -733,6 +751,9 @@ static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
 
 	pmc.has_slp_s0_res = true;
 
+	/* TODO: Enable or disable S0ix at boot based on sysfs */
+	pmc_s0ix_disable();
+
 	return 0;
 }
 
@@ -758,6 +779,9 @@ static void pmc_read_wake_source(void)
 int pmc_suspend_late(struct pci_dev *dev, pm_message_t state)
 {
 	/* Do nothing */
+
+	/* TODO: Enable or disable S0ix based on sysfs */
+	pmc_s0ix_enable();
 	return 0;
 }
 
@@ -767,7 +791,10 @@ int pmc_resume_early(struct pci_dev *dev)
 	 * Do nothing, but read the PM STS & GPE STS registers for later
 	 * These are used to report the wake source in debugfs
 	 */
+
+	/* TODO: Enable or disable S0ix based on sysfs */
 	pmc_read_wake_source();
+	pmc_s0ix_disable();
 	return 0;
 }
 

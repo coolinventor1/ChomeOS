@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74f444e3_17bc459f",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-08T03:19:25Z",
+      "side": 1,
+      "message": "Why here? Please move at the top and align with other definitions.",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 46
+      },
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43edd4c3_e4009d0e",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-08T03:19:25Z",
+      "side": 1,
+      "message": "No global variables please. This should be stored in ov13858 struct, which you can obtain from the device pointer passed as an argument to the function below.",
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d5cbb5_ab177046",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-08T03:19:25Z",
+      "side": 1,
+      "message": "The file was added in probe(), so for consistency should be removed in remove(). Also name of this function is \"free controls\". (not sure why it also destroys the mutex...)",
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e289ffa_8f780e8b",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-08T03:19:25Z",
+      "side": 1,
+      "message": "At this point need to unregister the subdev too.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 7,
+        "endLine": 1774,
+        "endChar": 25
+      },
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

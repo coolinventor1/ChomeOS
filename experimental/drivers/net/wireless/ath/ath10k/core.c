@@ -2806,8 +2806,7 @@ static void ath10k_core_register_work(struct work_struct *work)
 
 	status = ath10k_coredump_register(ar);
 	if (status) {
-		ath10k_err(ar, "unable to register coredump\n");
-		goto err_unregister_mac;
+		ath10k_warn(ar, "unable to register coredump (%d)\n", status);
 	}
 
 	status = ath10k_debug_register(ar);
@@ -2849,7 +2848,6 @@ err_debug_destroy:
 	ath10k_debug_destroy(ar);
 err_unregister_coredump:
 	ath10k_coredump_unregister(ar);
-err_unregister_mac:
 	ath10k_mac_unregister(ar);
 err_release_fw:
 	ath10k_core_free_firmware_files(ar);

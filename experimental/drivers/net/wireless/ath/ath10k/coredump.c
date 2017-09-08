@@ -1267,6 +1267,8 @@ int ath10k_coredump_register(struct ath10k *ar)
 
 	if (test_bit(ATH10K_FW_CRASH_DUMP_RAM_DATA, &ath10k_coredump_mask)) {
 		crash_data->ramdump_buf_len = ath10k_coredump_get_ramdump_size(ar);
+		if (!crash_data->ramdump_buf_len)
+			return -ENOTSUPP;
 
 		crash_data->ramdump_buf = vzalloc(crash_data->ramdump_buf_len);
 		if (!crash_data->ramdump_buf)
@@ -1280,7 +1282,10 @@ void ath10k_coredump_unregister(struct ath10k *ar)
 {
 	struct ath10k_fw_crash_data *crash_data = ar->coredump.fw_crash_data;
 
-	vfree(crash_data->ramdump_buf);
+	if (crash_data->ramdump_buf) {
+		vfree(crash_data->ramdump_buf);
+		crash_data->ramdump_buf = NULL;
+	}
 }
 
 void ath10k_coredump_destroy(struct ath10k *ar)

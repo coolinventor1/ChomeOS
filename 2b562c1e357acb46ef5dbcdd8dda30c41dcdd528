@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f00dac22_c237ec17",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/fweh.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-09-08T07:30:17Z",
+      "side": 1,
+      "message": "In debug code, so probably doesn\u0027t matter much, but passing emsg.datalen before the length check below may lead to out of bounds read.",
+      "range": {
+        "startLine": 244,
+        "startChar": 18,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "2b562c1e357acb46ef5dbcdd8dda30c41dcdd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f1545f_cf148855",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/fweh.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-09-08T07:30:17Z",
+      "side": 1,
+      "message": "packet_len isn\u0027t used at all below. I think the code below is missing a check for datalen + sizeof(*event_packet) \u003c packet_len?",
+      "range": {
+        "startLine": 387,
+        "startChar": 13,
+        "endLine": 387,
+        "endChar": 23
+      },
+      "revId": "2b562c1e357acb46ef5dbcdd8dda30c41dcdd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350155d3_953dac16",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/p2p.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-09-08T07:30:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this access only happen after the length check?",
+      "range": {
+        "startLine": 1860,
+        "startChar": 28,
+        "endLine": 1860,
+        "endChar": 45
+      },
+      "revId": "2b562c1e357acb46ef5dbcdd8dda30c41dcdd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

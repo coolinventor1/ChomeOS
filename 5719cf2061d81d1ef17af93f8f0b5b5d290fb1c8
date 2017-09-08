@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d67e121_96c0ba08",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-09-08T03:59:13Z",
+      "side": 1,
+      "message": "I implemented such that whole code is not scattered as much as possible for easy cherry pick on top of ov13858.c from media-tree. If you want all #defines at the top, I can move these.",
+      "parentUuid": "74f444e3_17bc459f",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 46
+      },
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43edd4c3_e4009d0e",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-09-08T03:19:25Z",
       "side": 1,
       "message": "No global variables please. This should be stored in ov13858 struct, which you can obtain from the device pointer passed as an argument to the function below.",
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f538aa26_fb37a6da",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-09-08T03:59:13Z",
+      "side": 1,
+      "message": "Same reason as above. I can move to the struct.",
+      "parentUuid": "43edd4c3_e4009d0e",
       "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "726566e6_17dc808c",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-09-08T03:59:13Z",
+      "side": 1,
+      "message": "ok, will move to remove()",
+      "parentUuid": "b0d5cbb5_ab177046",
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e289ffa_8f780e8b",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2017-09-08T03:19:25Z",
       "side": 1,
       "message": "At this point need to unregister the subdev too.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 7,
+        "endLine": 1774,
+        "endChar": 25
+      },
+      "revId": "5719cf2061d81d1ef17af93f8f0b5b5d290fb1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9788d70_587abc95",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-09-08T03:59:13Z",
+      "side": 1,
+      "message": "ok, will add unregister too.",
+      "parentUuid": "7e289ffa_8f780e8b",
       "range": {
         "startLine": 1774,
         "startChar": 7,

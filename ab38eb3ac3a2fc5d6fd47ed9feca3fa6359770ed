@@ -22,6 +22,30 @@
       "revId": "ab38eb3ac3a2fc5d6fd47ed9feca3fa6359770ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d12cbffd_599daa64",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-09-11T20:12:05Z",
+      "side": 0,
+      "message": "That option is automatically selected. Question should probably be: \"AMD does not support any crypto algorithms which require this helper ?\" Next question, if any of those are supported, would be if we want to enable them.",
+      "parentUuid": "362051cb_3813c23f",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "ab38eb3ac3a2fc5d6fd47ed9feca3fa6359770ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

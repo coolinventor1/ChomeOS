@@ -819,35 +819,28 @@ static int acp_dma_hw_free(struct snd_pcm_substream *substream)
 static snd_pcm_uframes_t acp_dma_pointer(struct snd_pcm_substream *substream)
 {
 	u16 dscr;
-	u32 mul, dma_config, period_bytes;
+	u32 dma_config, period_bytes;
 	u32 pos = 0;
 
 	struct snd_pcm_runtime *runtime = substream->runtime;
 	struct audio_substream_data *rtd = runtime->private_data;
 
 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
-	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-		dscr = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CUR_DSCR_13);
 
-		if (dscr == PLAYBACK_START_DMA_DESCR_CH13)
-			mul = 0;
-		else
-			mul = 1;
-		pos =  (mul * period_bytes);
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		pos = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CUR_TRANS_CNT_1 + ACP_TO_I2S_DMA_CH_NUM - 1);
+		dscr = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CUR_DSCR_13);
+		if (dscr == PLAYBACK_END_DMA_DESCR_CH13)
+			pos += period_bytes;
 	} else {
+		pos = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CUR_TRANS_CNT_1 + I2S_TO_ACP_DMA_CH_NUM - 1);
 		dma_config = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CNTL_14);
 		if (dma_config != 0) {
 			dscr = acp_reg_read(rtd->acp_mmio,
 						mmACP_DMA_CUR_DSCR_14);
-			if (dscr == CAPTURE_START_DMA_DESCR_CH14)
-				mul = 1;
-			else
-				mul = 2;
-			pos = (mul * period_bytes);
+			if (dscr == CAPTURE_END_DMA_DESCR_CH14)
+				pos += period_bytes;
 		}
-
-		if (pos >= (2 * period_bytes))
-			pos = 0;
 
 	}
 	return bytes_to_frames(runtime, pos);

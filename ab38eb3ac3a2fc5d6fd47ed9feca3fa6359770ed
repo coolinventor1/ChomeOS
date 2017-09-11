@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "362051cb_3813c23f",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-11T20:05:16Z",
+      "side": 0,
+      "message": "AMD does not support the shared async block cipher helpers?",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "ab38eb3ac3a2fc5d6fd47ed9feca3fa6359770ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

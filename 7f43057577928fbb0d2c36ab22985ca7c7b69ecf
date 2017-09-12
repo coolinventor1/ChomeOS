@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1d585924_2c531929",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3229,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-12T23:01:21Z",
+      "side": 1,
+      "message": "Apparently reading is not a good enough code review :( Please build your code before uploading.\n\n\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/pci.c: In function \u0027ath10k_pci_pm_suspend\u0027:\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/pci.c:3229:10: error: \u0027struct ath10k\u0027 has no member named \u0027running_fw\u0027\n        ar-\u003erunning_fw-\u003efw_file.fw_features))\n          ^\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/pci.c: In function \u0027ath10k_pci_pm_resume\u0027:\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/pci.c:3245:10: error: \u0027struct ath10k\u0027 has no member named \u0027running_fw\u0027\n        ar-\u003erunning_fw-\u003efw_file.fw_features))\n          ^\nmake[7]: *** [/mnt/host/source/src/third_party/kernel/v4.4/scripts/Makefile.build:266: drivers/net/wireless/ar10k/ath/ath10k/pci.o] Error 1\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/wow.c: In function \u0027ath10k_wow_op_set_wakeup\u0027:\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/net/wireless/ar10k/ath/ath10k/wow.c:286:10: error: \u0027struct ath10k\u0027 has no member named \u0027running_fw\u0027\n        ar-\u003erunning_fw-\u003efw_file.fw_features)) {\n          ^",
+      "range": {
+        "startLine": 3229,
+        "startChar": 11,
+        "endLine": 3229,
+        "endChar": 21
+      },
+      "revId": "7f43057577928fbb0d2c36ab22985ca7c7b69ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7cb32ce_6b092c12",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
         "patchSetId": 4

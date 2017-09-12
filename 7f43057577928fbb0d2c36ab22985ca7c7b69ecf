@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7cb32ce_6b092c12",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3230,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-12T17:45:55Z",
+      "side": 1,
+      "message": "FYI, this is still probably broken, because the hif_suspend() hook *still* won\u0027t run if we have the ATH10K WoWLAN FW feature, but we don\u0027t enable wowlan in user space. See:\n\nhttps://issuetracker.google.com/65236746\n\nThat\u0027s not an objection to landing this patch (it is upstream, after all). But it suggests this logic still needs to be rewritten.",
+      "range": {
+        "startLine": 3228,
+        "startChar": 0,
+        "endLine": 3230,
+        "endChar": 11
+      },
+      "revId": "7f43057577928fbb0d2c36ab22985ca7c7b69ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

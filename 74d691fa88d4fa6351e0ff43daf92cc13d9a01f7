@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1cdde73_90410f9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-09-12T21:25:00Z",
+      "side": 1,
+      "message": "Since this is an RVP it\u0027s faster and more flexible to change this at boot time in the grub menu.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "74d691fa88d4fa6351e0ff43daf92cc13d9a01f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

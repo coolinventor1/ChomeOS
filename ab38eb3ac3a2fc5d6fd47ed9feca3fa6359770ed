@@ -46,6 +46,30 @@
       "revId": "ab38eb3ac3a2fc5d6fd47ed9feca3fa6359770ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb060ca9_40f39181",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2017-09-12T06:36:50Z",
+      "side": 0,
+      "message": "It got disabled because of CRYPTO_AES_NI_INTEL.\nAm not sure about the ask here as i verified boot, browse and also verified platform_EncryptedStateful autotest also passes.\nIs there any specific test/scenario i need to pass to confirm if this config is required or not?",
+      "parentUuid": "d12cbffd_599daa64",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "ab38eb3ac3a2fc5d6fd47ed9feca3fa6359770ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

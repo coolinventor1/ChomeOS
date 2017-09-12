@@ -108,6 +108,9 @@ static int msr_write_allowed(u32 reg)
 	case 0x64c:
 		/* Allowed: i915 thermal controls. */
 		return 0;
+	case 0x774:
+		/* Allowed: hacks for cpu for intel_pstate driver */
+		return 0;
 	default:
 		break;
 	}

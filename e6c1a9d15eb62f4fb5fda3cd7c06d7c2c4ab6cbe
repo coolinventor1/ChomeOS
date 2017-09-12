@@ -22,6 +22,30 @@
       "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d02ae5_9d8da013",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-12T12:29:01Z",
+      "side": 1,
+      "message": "\u003e \tfor (i \u003d q-\u003ebufs_first, j \u003d 0; i !\u003d q-\u003ebufs_first;\n\u003e \t     i \u003d (i + 1) % CIO2_MAX_BUFFERS) {\n\u003e \t\tif (!q-\u003ebufs[i])\n\u003e \t\t\tcontinue;\n\u003e \n\u003e \t\tbufs[j] \u003d q-\u003ebufs[i];\n\u003e \t\tcio2_fbpt_entry_init_buf(cio2, bufs[j], q-\u003efbpt + j * CIO2_MAX_LOPS);\n\nMaybe this still isn\u0027t simple enough. I missed a line with ++j...",
+      "parentUuid": "152dbc0c_f8a90624",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,23 @@
       "revId": "74d691fa88d4fa6351e0ff43daf92cc13d9a01f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4cc515_d1f8d178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-09-12T23:03:59Z",
+      "side": 1,
+      "message": "You (don\u0027t say you) dropped all changes to efi-pstore.c, which means this commit is broken.",
+      "revId": "74d691fa88d4fa6351e0ff43daf92cc13d9a01f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

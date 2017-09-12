@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "152dbc0c_f8a90624",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-12T12:26:51Z",
+      "side": 1,
+      "message": "I can see this was a second time some problem was found here. Maybe instead of trying to make sure all corner cases are handled, we could do the simple thing, i.e.\n\n\tfor (i \u003d q-\u003ebufs_first, j \u003d 0; i !\u003d q-\u003ebufs_first;\n\t     i \u003d (i + 1) % CIO2_MAX_BUFFERS) {\n\t\tif (!q-\u003ebufs[i])\n\t\t\tcontinue;\n\n\t\tbufs[j] \u003d q-\u003ebufs[i];\n\t\tcio2_fbpt_entry_init_buf(cio2, bufs[j], q-\u003efbpt + j * CIO2_MAX_LOPS);\n\t}\n\n\tmemcpy(q-\u003ebufs, bufs, j * sizeof(*bufs));\n\n\tfor (; j \u003c CIO2_MAX_BUFFERS; ++j) {\n\t\tq-\u003ebufs[j] \u003d NULL;\n\t\tcio2_fbpt_entry_init_dummy(cio2, q-\u003efbpt + j * CIO2_MAX_LOPS);\n\t}\n\nHow do you think?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

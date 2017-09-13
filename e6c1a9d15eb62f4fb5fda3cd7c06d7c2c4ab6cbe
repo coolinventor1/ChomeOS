@@ -46,6 +46,30 @@
       "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0fd6a6_e40275e2",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2017-09-13T04:09:55Z",
+      "side": 1,
+      "message": "for (i \u003d q-\u003ebufs_first, j \u003d 0; i !\u003d q-\u003ebufs_first;\nThis will make the for loop exit immediately?\nTo me this does not seem to be more simple. We still need to be cautious to operate on the indexes and conditions. And calling cio2_fbpt_entry_init_buf() and cio2_fbpt_entry_init_buf() will refill the FBPT page by page which is not necessary.\nWe have verified the current version and it shows enough stability (passed 2000 S3 cycles with cio2 unit test). So I think there should be no other corner issues.",
+      "parentUuid": "49d02ae5_9d8da013",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29afbd4a_98efbac1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-13T17:06:17Z",
+      "side": 1,
+      "message": "The commit is now upstream, but then, you\u0027re also modifying the change to backport it. So this should probably be BACKPORT, right?\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you\n\nAlso, any chance that it will be better long-term to backport the upstream dependencies that cause the conflict? Like:\n\n3fb55c79d092 ath10k: remove deprecated firmware API 1 support\n7ebf721d0d47 ath10k: refactor firmware images to struct ath10k_fw_components",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "fc14a017f914f5e7dea163fb8081c712c3d71842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

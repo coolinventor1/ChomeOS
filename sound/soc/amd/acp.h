@@ -90,7 +90,17 @@ struct audio_drv_data {
 	struct snd_pcm_substream *play_stream;
 	struct snd_pcm_substream *capture_stream;
 	void __iomem *acp_mmio;
+	u64 renderbytescount;
+	u64 capturebytescount;
 	u32 asic_type;
+};
+
+union acp_dma_count {
+	struct {
+	u32 low;
+	u32 high;
+	}bcount;
+	u64 bytescount;
 };
 
 enum {

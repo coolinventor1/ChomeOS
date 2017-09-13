@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "841f3c92_c78107fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-13T07:39:43Z",
+      "side": 1,
+      "message": "We have probe_new() patches backported, so I\u0027d expect the original upstream patch to apply just fine.",
+      "revId": "b015e47df2b70c424c32f1974e67589b7102e2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

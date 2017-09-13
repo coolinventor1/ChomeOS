@@ -70,6 +70,30 @@
       "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180f0e28_8ccb2849",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-13T04:21:18Z",
+      "side": 1,
+      "message": "Yeah. It isn\u0027t much simpler than existing code. Let\u0027s keep it as is for the time being and simplify later if we find a better idea.",
+      "parentUuid": "6d0fd6a6_e40275e2",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "e6c1a9d15eb62f4fb5fda3cd7c06d7c2c4ab6cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

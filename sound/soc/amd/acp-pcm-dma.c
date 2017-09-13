@@ -819,36 +819,37 @@ static int acp_dma_hw_free(struct snd_pcm_substream *substream)
 static snd_pcm_uframes_t acp_dma_pointer(struct snd_pcm_substream *substream)
 {
 	u16 dscr;
-	u32 mul, dma_config, period_bytes;
+	u32 dma_config, period_bytes;
 	u32 pos = 0;
+	u64 bytescount = 0;
+	union acp_dma_count playback_dma_count;
+	union acp_dma_count capture_dma_count;
 
 	struct snd_pcm_runtime *runtime = substream->runtime;
 	struct audio_substream_data *rtd = runtime->private_data;
+	struct snd_soc_pcm_runtime *prtd = substream->private_data;
+	struct audio_drv_data *adata = dev_get_drvdata(prtd->platform->dev);
 
 	period_bytes = frames_to_bytes(runtime, runtime->period_size);
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-		dscr = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CUR_DSCR_13);
-
-		if (dscr == PLAYBACK_START_DMA_DESCR_CH13)
-			mul = 0;
-		else
-			mul = 1;
-		pos =  (mul * period_bytes);
+		playback_dma_count.bcount.high = acp_reg_read(rtd->acp_mmio, mmACP_I2S_TRANSMIT_BYTE_CNT_HIGH);
+		playback_dma_count.bcount.low  = acp_reg_read(rtd->acp_mmio, mmACP_I2S_TRANSMIT_BYTE_CNT_LOW);
+		bytescount  = playback_dma_count.bytescount;
+		if (bytescount > adata->renderbytescount)
+			bytescount = bytescount - adata->renderbytescount;
+		pos =  bytescount % (2 * period_bytes); /*need to check div logic pos = bytescount % 2 * period_bytes;*/
 	} else {
 		dma_config = acp_reg_read(rtd->acp_mmio, mmACP_DMA_CNTL_14);
 		if (dma_config != 0) {
 			dscr = acp_reg_read(rtd->acp_mmio,
 						mmACP_DMA_CUR_DSCR_14);
-			if (dscr == CAPTURE_START_DMA_DESCR_CH14)
-				mul = 1;
-			else
-				mul = 2;
-			pos = (mul * period_bytes);
+			capture_dma_count.bcount.high = acp_reg_read(rtd->acp_mmio, mmACP_I2S_RECEIVED_BYTE_CNT_HIGH);
+			capture_dma_count.bcount.low  = acp_reg_read(rtd->acp_mmio, mmACP_I2S_RECEIVED_BYTE_CNT_LOW);
+			bytescount = capture_dma_count.bytescount;
 		}
-
-		if (pos >= (2 * period_bytes))
-			pos = 0;
-
+		if (bytescount > adata->capturebytescount)
+			bytescount = bytescount - adata->capturebytescount;
+		pos = bytescount % (2 * period_bytes);
 	}
 	return bytes_to_frames(runtime, pos);
 }
@@ -903,10 +904,13 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 {
 	int ret;
 	u32 loops = 1000;
+	union acp_dma_count playback_dma_count;
+	union acp_dma_count capture_dma_count;
 
 	struct snd_pcm_runtime *runtime = substream->runtime;
 	struct snd_soc_pcm_runtime *prtd = substream->private_data;
 	struct audio_substream_data *rtd = runtime->private_data;
+	struct audio_drv_data *adata = dev_get_drvdata(prtd->platform->dev);
 
 	if (!rtd)
 		return -EINVAL;
@@ -915,6 +919,11 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 	case SNDRV_PCM_TRIGGER_RESUME:
 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+			if (adata->renderbytescount == 0) {
+				playback_dma_count.bcount.high = acp_reg_read(rtd->acp_mmio, mmACP_I2S_TRANSMIT_BYTE_CNT_HIGH);
+				playback_dma_count.bcount.low  = acp_reg_read(rtd->acp_mmio, mmACP_I2S_TRANSMIT_BYTE_CNT_LOW);
+				adata->renderbytescount = playback_dma_count.bytescount;
+			}
 			acp_dma_start(rtd->acp_mmio,
 						SYSRAM_TO_ACP_CH_NUM, false);
 			while (acp_reg_read(rtd->acp_mmio, mmACP_DMA_CH_STS) &
@@ -931,6 +940,11 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 					ACP_TO_I2S_DMA_CH_NUM, true);
 
 		} else {
+			if (adata->capturebytescount == 0) {
+				capture_dma_count.bcount.high = acp_reg_read(rtd->acp_mmio, mmACP_I2S_RECEIVED_BYTE_CNT_HIGH);
+				capture_dma_count.bcount.low  = acp_reg_read(rtd->acp_mmio, mmACP_I2S_RECEIVED_BYTE_CNT_LOW);
+				adata->capturebytescount = capture_dma_count.bytescount;
+			}
 			acp_dma_start(rtd->acp_mmio,
 					    I2S_TO_ACP_DMA_CH_NUM, true);
 		}
@@ -944,12 +958,15 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 		 * channels will stopped automatically after its transfer
 		 * completes : SYSRAM_TO_ACP_CH_NUM / ACP_TO_SYSRAM_CH_NUM
 		 */
-		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
 			ret = acp_dma_stop(rtd->acp_mmio,
 					ACP_TO_I2S_DMA_CH_NUM);
-		else
+			adata->renderbytescount = 0;
+		} else {
 			ret = acp_dma_stop(rtd->acp_mmio,
 					I2S_TO_ACP_DMA_CH_NUM);
+			adata->capturebytescount = 0;
+		}
 		break;
 	default:
 		ret = -EINVAL;
@@ -1053,6 +1070,8 @@ static int acp_audio_probe(struct platform_device *pdev)
 
 	audio_drv_data->play_stream = NULL;
 	audio_drv_data->capture_stream = NULL;
+	audio_drv_data->renderbytescount = 0;
+	audio_drv_data->capturebytescount = 0;
 	audio_drv_data->asic_type =  *pdata;
 
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);

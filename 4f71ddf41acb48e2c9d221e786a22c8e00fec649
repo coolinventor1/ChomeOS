@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d23196b_391ac020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-14T04:26:42Z",
+      "side": 1,
+      "message": "As before, I don\u0027t believe in the power of magic numbers. Could you provide more details about the root cause of the issue?",
+      "revId": "4f71ddf41acb48e2c9d221e786a22c8e00fec649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

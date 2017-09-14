@@ -212,7 +212,7 @@ static int cio2_fbpt_rearrange(struct cio2_device *cio2, struct cio2_queue *q)
 			break;
 
 	if (i == CIO2_MAX_BUFFERS)
-		return 0;
+		goto out;
 
 	entries = (CIO2_MAX_BUFFERS - j) * CIO2_MAX_LOPS;
 	size = entries * sizeof(struct cio2_fbpt_entry);
@@ -234,6 +234,7 @@ static int cio2_fbpt_rearrange(struct cio2_device *cio2, struct cio2_queue *q)
 	for (i = 0; i < CIO2_MAX_BUFFERS; i++)
 		cio2_fbpt_entry_enable(cio2, q->fbpt + i * CIO2_MAX_LOPS);
 
+out:
 	vfree(fbpt_temp);
 
 	return 0;

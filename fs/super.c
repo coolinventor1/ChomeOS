@@ -303,7 +303,14 @@ EXPORT_SYMBOL(deactivate_locked_super);
  */
 void deactivate_super(struct super_block *s)
 {
-        if (!atomic_add_unless(&s->s_active, -1, 1)) {
+	char buf[BDEVNAME_SIZE];
+	if (s->s_bdev != NULL) {
+		bdevname(s->s_bdev, buf);
+		if (!strcmp(buf, "dm-1"))
+			printk("%s deactivate %d\n", current->comm, atomic_read(&s->s_active));
+	}
+
+	if (!atomic_add_unless(&s->s_active, -1, 1)) {
 		down_write(&s->s_umount);
 		deactivate_locked_super(s);
 	}
@@ -326,6 +333,12 @@ EXPORT_SYMBOL(deactivate_super);
  */
 static int grab_super(struct super_block *s) __releases(sb_lock)
 {
+	char buf[BDEVNAME_SIZE];
+	if (s->s_bdev != NULL) {
+		bdevname(s->s_bdev, buf);
+		if (!strcmp(buf, "dm-1"))
+			printk("%s grab %d\n", current->comm, atomic_read(&s->s_active));
+	}
 	s->s_count++;
 	spin_unlock(&sb_lock);
 	down_write(&s->s_umount);

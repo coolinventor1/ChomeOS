@@ -279,6 +279,12 @@ static void put_super(struct super_block *sb)
 void deactivate_locked_super(struct super_block *s)
 {
 	struct file_system_type *fs = s->s_type;
+	char buf[BDEVNAME_SIZE];
+	if (s->s_bdev != NULL) {
+		bdevname(s->s_bdev, buf);
+		if (!strcmp(buf, "dm-1"))
+			printk("%s deactivate locked %d\n", current->comm, atomic_read(&s->s_active));
+  }
 	if (atomic_dec_and_test(&s->s_active)) {
 		cleancache_invalidate_fs(s);
 		unregister_shrinker(&s->s_shrink);
@@ -1302,6 +1308,12 @@ static void sb_wait_write(struct super_block *sb, int level)
 int freeze_super(struct super_block *sb)
 {
 	int ret;
+	char buf[BDEVNAME_SIZE];
+	if (sb->s_bdev != NULL) {
+		bdevname(sb->s_bdev, buf);
+		if (!strcmp(buf, "dm-1"))
+			printk("%s freeze %d\n", current->comm, atomic_read(&sb->s_active));
+  }
 
 	atomic_inc(&sb->s_active);
 	down_write(&sb->s_umount);

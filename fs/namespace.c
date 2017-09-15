@@ -939,6 +939,7 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
 	struct super_block *sb = old->mnt.mnt_sb;
 	struct mount *mnt;
 	int err;
+	char buf[BDEVNAME_SIZE];
 
 	mnt = alloc_vfsmnt(old->mnt_devname);
 	if (!mnt)
@@ -977,6 +978,12 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
 	if ((flag & CL_UNPRIVILEGED) && list_empty(&old->mnt_expire))
 		mnt->mnt.mnt_flags |= MNT_LOCKED;
 
+	if (sb->s_bdev != NULL) {
+		bdevname(sb->s_bdev, buf);
+		if (!strcmp(buf, "dm-1"))
+			printk("%s clone mount %d\n", current->comm,
+					atomic_read(&sb->s_active));
+	}
 	atomic_inc(&sb->s_active);
 	mnt->mnt.mnt_sb = sb;
 	mnt->mnt.mnt_root = dget(root);
@@ -2849,6 +2856,8 @@ struct dentry *mount_subtree(struct vfsmount *mnt, const char *name)
 
 	/* trade a vfsmount reference for active sb one */
 	s = path.mnt->mnt_sb;
+	printk("mount_subtree: %s - %s: %d\n", current->comm, name,
+			atomic_read(&s->s_active));
 	atomic_inc(&s->s_active);
 	mntput(path.mnt);
 	/* lock the sucker */

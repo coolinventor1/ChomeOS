@@ -2766,6 +2766,15 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, struct sk_buff *skb,
 	struct hci_ev_cmd_complete *ev = (void *) skb->data;
 
 	*opcode = __le16_to_cpu(ev->opcode);
+
+	if (*opcode == HCI_OP_LE_SET_SCAN_ENABLE && skb->data[sizeof(*ev)] == 0x0C) {
+		printk("BT: ignoring disallowed for scan mode change\n");
+		skb->data[sizeof(*ev)] = 0x00;
+	}
+	if (*opcode == HCI_OP_LE_SET_ADV_ENABLE && skb->data[sizeof(*ev)] == 0x0C) {
+		printk("BT: ignoring disallowed for adv mode change\n");
+		skb->data[sizeof(*ev)] = 0x00;
+	}
 	*status = skb->data[sizeof(*ev)];
 
 	skb_pull(skb, sizeof(*ev));

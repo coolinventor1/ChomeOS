@@ -628,9 +628,31 @@ static const struct platform_suspend_ops acpi_suspend_ops_old = {
 	.recover = acpi_pm_finish,
 };
 
+/* ACPI Suspend-to-idle notifier */
+static BLOCKING_NOTIFIER_HEAD(s2i_notifier_chain_head);
+
+int register_acpi_s2i_notifier(struct notifier_block *nb)
+{
+	return blocking_notifier_chain_register(&s2i_notifier_chain_head, nb);
+}
+
+int unregister_acpi_s2i_notifier(struct notifier_block *nb)
+{
+	return blocking_notifier_chain_unregister(&s2i_notifier_chain_head, nb);
+}
+
+static inline int acpi_s2i_notifier_call_chain(unsigned long val)
+{
+	return blocking_notifier_call_chain(&s2i_notifier_chain_head, val, NULL);
+}
+
 static int acpi_freeze_begin(void)
 {
 	acpi_scan_lock_acquire();
+
+	/* ACPI suspend-to-idle notifier */
+	acpi_s2i_notifier_call_chain(ACPI_FREEZE_BEGIN);
+
 	return 0;
 }
 
@@ -641,6 +663,10 @@ static int acpi_freeze_prepare(void)
 	acpi_os_wait_events_complete();
 	if (acpi_sci_irq_valid())
 		enable_irq_wake(acpi_sci_irq);
+
+	/* ACPI suspend-to-idle notifier */
+	acpi_s2i_notifier_call_chain(ACPI_FREEZE_PREPARE);
+
 	return 0;
 }
 
@@ -650,11 +676,17 @@ static void acpi_freeze_restore(void)
 	if (acpi_sci_irq_valid())
 		disable_irq_wake(acpi_sci_irq);
 	acpi_enable_all_runtime_gpes();
+
+	/* ACPI suspend-to-idle notifier */
+	acpi_s2i_notifier_call_chain(ACPI_FREEZE_RESTORE);
 }
 
 static void acpi_freeze_end(void)
 {
 	acpi_scan_lock_release();
+
+	/* ACPI suspend-to-idle notifier */
+	acpi_s2i_notifier_call_chain(ACPI_FREEZE_END);
 }
 
 static const struct platform_freeze_ops acpi_freeze_ops = {

@@ -923,15 +923,20 @@ void __hci_req_enable_advertising(struct hci_request *req)
 	if (hci_conn_num(hdev, LE_LINK) > 0)
 		return;
 
-	if (hci_dev_test_flag(hdev, HCI_LE_ADV))
-		__hci_req_disable_advertising(req);
+	/* Enable/disable advertising are conditional HCI commands. */
+	__hci_req_disable_advertising(req);
 
+	/* TODO(josephsih): Disable the following hack.
+	 * Do not clear the HCI_LE_ADV bit temporarily. We need the
+	 * HCI_LE_ADV bit to reflect the actual advertising state.
+	 * Need another way for hci_update_random_address.
+	 */
 	/* Clear the HCI_LE_ADV bit temporarily so that the
 	 * hci_update_random_address knows that it's safe to go ahead
 	 * and write a new random address. The flag will be set back on
 	 * as soon as the SET_ADV_ENABLE HCI command completes.
 	 */
-	hci_dev_clear_flag(hdev, HCI_LE_ADV);
+	// hci_dev_clear_flag(hdev, HCI_LE_ADV);
 
 	flags = get_adv_instance_flags(hdev, hdev->cur_adv_instance);
 

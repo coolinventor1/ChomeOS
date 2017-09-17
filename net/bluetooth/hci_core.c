@@ -4211,6 +4211,57 @@ static void hci_rx_work(struct work_struct *work)
 	}
 }
 
+/* This is a conditional HCI command. The HCI command
+ * would be executed only when the run-time condition
+ * is met.
+ */
+static bool skip_conditional_cmd(struct work_struct *work, struct sk_buff *skb)
+{
+	struct hci_dev *hdev = container_of(work, struct hci_dev, cmd_work);
+	bool ret = false;
+
+	hci_dev_lock(hdev);
+
+	BT_INFO("COND opcode=%d, cnt=%d", hci_skb_opcode(skb),
+		atomic_read(&hdev->cmd_cnt));
+	if (hci_skb_pkt_type(skb) == HCI_COMMAND_PKT &&
+	    hci_skb_opcode(skb) == HCI_OP_LE_SET_ADV_ENABLE) {
+		unsigned char enable = !!*(skb_tail_pointer(skb) - 1);
+		unsigned char le_adv_on, le_adv_changing;
+
+		le_adv_on = hci_dev_test_flag(hdev, HCI_LE_ADV);
+		le_adv_changing = hci_dev_test_flag(hdev, HCI_LE_ADV_CHANGE_IN_PROGRESS);
+
+		BT_INFO("COND opcode=%d, enable=%d, le_adv_on=%d, chngn=%d",
+			hci_skb_opcode(skb), enable, le_adv_on, le_adv_changing);
+		/* No need to enable/disable advertising
+		 * if it is already in that state or about to be
+		 */
+		if (le_adv_on == enable || le_adv_changing) {
+			skb_orphan(skb);
+			kfree_skb(skb);
+
+			BT_INFO("  COND LE adv is already %d (chg%d), skip transition to %d", le_adv_on, le_adv_changing, enable);
+			/* See if there are more commands to do in cmd_q.
+			 */
+			atomic_set(&hdev->cmd_cnt, 1);
+			if (!skb_queue_empty(&hdev->cmd_q)) {
+				BT_INFO("  COND call queue_work.");
+				queue_work(hdev->workqueue, &hdev->cmd_work);
+			} else {
+				BT_INFO("  COND no more cmd in queue.");
+			}
+			ret = true;
+			goto out;
+		}
+		hci_dev_set_flag(hdev, HCI_LE_ADV_CHANGE_IN_PROGRESS);
+	}
+
+out:
+	hci_dev_unlock(hdev);
+	return ret;
+}
+
 static void hci_cmd_work(struct work_struct *work)
 {
 	struct hci_dev *hdev = container_of(work, struct hci_dev, cmd_work);
@@ -4220,6 +4271,8 @@ static void hci_cmd_work(struct work_struct *work)
 	       atomic_read(&hdev->cmd_cnt), skb_queue_len(&hdev->cmd_q));
 
 	/* Send queued commands */
+	BT_INFO("COND %s cmd_cnt %d cmd queued %d", hdev->name,
+		atomic_read(&hdev->cmd_cnt), skb_queue_len(&hdev->cmd_q));
 	if (atomic_read(&hdev->cmd_cnt)) {
 		skb = skb_dequeue(&hdev->cmd_q);
 		if (!skb)
@@ -4230,6 +4283,11 @@ static void hci_cmd_work(struct work_struct *work)
 		hdev->sent_cmd = skb_clone(skb, GFP_KERNEL);
 		if (hdev->sent_cmd) {
 			atomic_dec(&hdev->cmd_cnt);
+
+			/* Check if the command could be skipped. */
+			if (skip_conditional_cmd(work, skb))
+				return;
+
 			hci_send_frame(hdev, skb);
 			if (test_bit(HCI_RESET, &hdev->flags))
 				cancel_delayed_work(&hdev->cmd_timer);

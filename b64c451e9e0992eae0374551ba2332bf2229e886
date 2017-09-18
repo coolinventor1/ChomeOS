@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c983d8_e7a19697",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-09-18T21:04:11Z",
+      "side": 1,
+      "message": "We can modify this to UPSTREAM since this commit is available in 4.11.12 stable kernel",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c66592_44b970dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-09-18T21:04:11Z",
+      "side": 1,
+      "message": "We have two tests that pass with this WA and cause a reboot w/o it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

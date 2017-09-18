@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "46f2952c_26013216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-09-18T23:55:37Z",
+      "side": 1,
+      "message": "It\u0027s in stable there: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id\u003dv4.11.6~13",
+      "parentUuid": "dcf0b8c3_2fd59d7e",
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c66592_44b970dd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

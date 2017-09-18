@@ -28,6 +28,7 @@
 
 #include <linux/pm_runtime.h>
 #include <linux/vgaarb.h>
+#include <linux/dmi.h>
 
 #include "i915_drv.h"
 #include "intel_drv.h"
@@ -2178,6 +2179,23 @@ static uint32_t get_allowed_dc_mask(const struct drm_i915_private *dev_priv,
 	return mask;
 }
 
+static int intel_vlv_dpiocmn_wa_dmi_callback(const struct dmi_system_id *id)
+{
+	return 1;
+}
+
+static const struct dmi_system_id intel_vlv_dpiocmn_wa_dmi[] = {
+	{
+		.callback = intel_vlv_dpiocmn_wa_dmi_callback,
+		.ident = "AOPEN Ninja",
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Ninja"),
+		},
+	},
+	{ }
+};
+
 #define set_power_wells(power_domains, __power_wells) ({		\
 	(power_domains)->power_wells = (__power_wells);			\
 	(power_domains)->power_well_count = ARRAY_SIZE(__power_wells);	\
@@ -2193,6 +2211,7 @@ static uint32_t get_allowed_dc_mask(const struct drm_i915_private *dev_priv,
 int intel_power_domains_init(struct drm_i915_private *dev_priv)
 {
 	struct i915_power_domains *power_domains = &dev_priv->power_domains;
+	struct i915_power_well *cmn_bc;
 
 	i915.disable_power_well = sanitize_disable_power_well_option(dev_priv,
 						     i915.disable_power_well);
@@ -2221,6 +2240,13 @@ int intel_power_domains_init(struct drm_i915_private *dev_priv)
 		set_power_wells(power_domains, vlv_power_wells);
 	} else {
 		set_power_wells(power_domains, i9xx_always_on_power_well);
+	}
+
+	if (dmi_check_system(intel_vlv_dpiocmn_wa_dmi)) {
+		DRM_INFO("Keep PUNIT_POWER_WELL_DPIO_CMN_BC enabled on Ninja due to crbug.com/764813\n");
+		cmn_bc = lookup_power_well(dev_priv,
+					   PUNIT_POWER_WELL_DPIO_CMN_BC);
+		cmn_bc->count = 1;
 	}
 
 	return 0;

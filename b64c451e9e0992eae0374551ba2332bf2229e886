@@ -45,6 +45,29 @@
       "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dafbd613_7bd952b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1196396
+      },
+      "writtenOn": "2017-09-18T21:19:20Z",
+      "side": 1,
+      "message": "TEST\u003dOpen 3 webgl aquarium pages (http://webglsamples.org/aquarium/aquarium.html), set number of fish to 4000. Thenn run \"stressapptest -M 3500 -s 3600\". Success if stressapptest results in PASS.\nTEST\u003d run \"echo 1000 \u003e /sys/kernel/mm/chromeium-low_mem/ram_vs_swap_weight\", then do same steps as previous test.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

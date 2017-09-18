@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48b83698_0167b7cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-18T14:18:57Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this was specified as an actual list of commands that can be replayed to verify the patch does what is intended, and that will make it easier to rebase onto a new kernel as needed:\n\necho \"# CONFIG_XXX is not set\" \u003e\u003e chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n\n...\n\nWhen enabling a config, be sure to enable in both amd \u0026 chromiumos configs:\n\necho \"CONFIG_HW_RANDOM_AMD\u003dy\" | tee -a  chromeos/config/x86_64/{chromium-x86_64,chromeos-amd-stoneyridge}.flavour.config\n\necho \"CONFIG_CRYPTO_DEV_CCP\u003dy\" | tee -a  chromeos/config/x86_64/{chromium-x86_64,chromeos-amd-stoneyridge}.flavour.config\n\n...\n\nchromeos/scripts/kernelconfig oldconfig",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "ba5174eee379352639696e669bda7a86af26af09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

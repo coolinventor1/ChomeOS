@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "60873d04_45034c27",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-09-19T22:26:41Z",
+      "side": 1,
+      "message": "\u003e 1. I have used __maybe_unused because i am not sure why the original code was setting this flag in suspend but not resetting it in resume. There was no resume in original code, so once system suspends, this (dark_resume_enabled ) remained set forever.\n\nNo, it could get cleared in suspend_test() routine which may be called for debugging situations. \n\n\u003e 2. My intention is to call pm_dark_resume_set_enabled(false) if that makes sense and i will remove __maybe_unused or this function itself if #1 is expected.\n\nI\u0027d suggest to just stick with setting it in suspend routine, so that we maintain the same flow as before. So I think we can just get rid of the resume function.",
+      "parentUuid": "25d7fb5a_42cae4dc",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 48
+      },
+      "revId": "d4a6d321f9d164b820bf217771e3ec5c5f373b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67307b16_a67b8200",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 3

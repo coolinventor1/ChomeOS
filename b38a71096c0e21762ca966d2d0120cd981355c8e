@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9b4f68e_6958cea6",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "I think it\u0027s clear that 19200000 is 19.2 MHz and 24000000 is 24 MHz. I don\u0027t think these need macros.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328e0119_5d5a1953",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "Could we replace these hardcoded arrays with proper programming in the driver based on clock frequency (and other parameters)?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08bf2413_0e2374cd",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "We parsed clock-frequency from firmware data, shouldn\u0027t we use it here?",
+      "range": {
+        "startLine": 2430,
+        "startChar": 34,
+        "endLine": 2430,
+        "endChar": 42
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03c8037_16e84b7e",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "Do we need to use .s_power() for this? Could we just call ov5670_poweron/off() from runtime PM callbacks? That would match the behavior in ACPI case (where the same sequencing is done during runtime PM resume/suspend, by the ACPI subsystem).",
+      "range": {
+        "startLine": 2485,
+        "startChar": 0,
+        "endLine": 2505,
+        "endChar": 6
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169e64ee_ed832788",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "You should be able to merge this with ov5670_parse_fwnode(). You can use if (ACPI_COMPANION(dev)) to detect at runtime if ACPI is used to skip GPIO and regulator parsing.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 0,
+        "endLine": 2614,
+        "endChar": 26
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f2910d_8ef4fd62",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "fwnode should also work for DT. It\u0027s supposed to be a generic abstraction over all DT-like interfaces.",
+      "range": {
+        "startLine": 2670,
+        "startChar": 7,
+        "endLine": 2670,
+        "endChar": 26
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265e27ba_59086c0f",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:08:22Z",
+      "side": 1,
+      "message": "No need for ifdefs, but you need to use of_match_ptr() macro to set the value of .of_match_table.",
+      "range": {
+        "startLine": 2798,
+        "startChar": 0,
+        "endLine": 2803,
+        "endChar": 6
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

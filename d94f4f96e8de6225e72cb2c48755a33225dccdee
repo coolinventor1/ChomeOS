@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19e365ee_7ca570fd",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2017-09-19T22:12:11Z",
+      "side": 1,
+      "message": "Thanks for catching these 2 misses.\nI somehow ended up posting an earlier / internal version of this patch series.",
+      "parentUuid": "e27a7c64_257f60be",
+      "revId": "d94f4f96e8de6225e72cb2c48755a33225dccdee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "881275d4_4ca65d01",
         "filename": "drivers/media/i2c/dw9714.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d94f4f96e8de6225e72cb2c48755a33225dccdee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7751c1fb_d0a03a04",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2017-09-19T22:12:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "881275d4_4ca65d01",
+      "revId": "d94f4f96e8de6225e72cb2c48755a33225dccdee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "709608d0_daddb382",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T06:21:05Z",
+      "side": 1,
+      "message": "Actually, .s_power() might allow us reducing the start up delay, as we can set power asynchronously, while setting rest of the pipeline at the same time.\n\nI think we should call runtime_pm_get_sync/put() from .s_power() callback and do actual sequencing in .runtime_resume/suspend() callbacks, to ensure .s_power() works fine on ACPI systems too.",
+      "parentUuid": "b03c8037_16e84b7e",
+      "range": {
+        "startLine": 2485,
+        "startChar": 0,
+        "endLine": 2505,
+        "endChar": 6
+      },
+      "revId": "b38a71096c0e21762ca966d2d0120cd981355c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "169e64ee_ed832788",
         "filename": "drivers/media/i2c/ov5670.c",
         "patchSetId": 1

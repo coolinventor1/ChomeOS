@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53d440d5_cc905710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2017-09-19T00:21:45Z",
+      "side": 1,
+      "message": "Leaving as FROMGIT for now to show that the patch isn\u0027t found in Linus\u0027 tree.",
+      "parentUuid": "28c983d8_e7a19697",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcf0b8c3_2fd59d7e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "It\u0027s in stable there: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id\u003dv4.11.6~13",
       "parentUuid": "dcf0b8c3_2fd59d7e",
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3469cf7f_bbb8eae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2017-09-19T00:21:45Z",
+      "side": 1,
+      "message": "Added full link to commit message.",
+      "parentUuid": "46f2952c_26013216",
       "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -94,6 +136,30 @@
       "writtenOn": "2017-09-18T21:19:20Z",
       "side": 1,
       "message": "TEST\u003dOpen 3 webgl aquarium pages (http://webglsamples.org/aquarium/aquarium.html), set number of fish to 4000. Thenn run \"stressapptest -M 3500 -s 3600\". Success if stressapptest results in PASS.\nTEST\u003d run \"echo 1000 \u003e /sys/kernel/mm/chromeium-low_mem/ram_vs_swap_weight\", then do same steps as previous test.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "b64c451e9e0992eae0374551ba2332bf2229e886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffcf79ec_343acb25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2017-09-19T00:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dafbd613_7bd952b3",
       "range": {
         "startLine": 54,
         "startChar": 0,

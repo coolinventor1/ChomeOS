@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27a7c64_257f60be",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T05:24:24Z",
+      "side": 1,
+      "message": "Upstream patch has { { 0 } } here.\n\nAlso \"\" is incorrect, because it doesn\u0027t resolve to 0, but rather a valid 0-length string address.",
+      "revId": "d94f4f96e8de6225e72cb2c48755a33225dccdee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881275d4_4ca65d01",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T05:24:24Z",
+      "side": 1,
+      "message": "Upstream patch doesn\u0027t have this extra blank line.",
+      "revId": "d94f4f96e8de6225e72cb2c48755a33225dccdee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

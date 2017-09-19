@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17829377_6a48b209",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-19T22:32:32Z",
+      "side": 1,
+      "message": "Retroactive review: why are we using CONFIG_PM here, but CPTCFG_PM elsewhere? We should be consistent.",
+      "range": {
+        "startLine": 3221,
+        "startChar": 7,
+        "endLine": 3221,
+        "endChar": 16
+      },
+      "revId": "2df4ed069d8642f9e8ed206caceaa2d474f08faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

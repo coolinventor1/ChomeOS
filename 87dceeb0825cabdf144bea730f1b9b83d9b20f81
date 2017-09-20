@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01ff4c8_82e03f47",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-09-20T17:14:45Z",
+      "side": 1,
+      "message": "I do not understand why we need quirk. If device has Azimuth usage we should use it, otherwise we won\u0027t.",
+      "revId": "87dceeb0825cabdf144bea730f1b9b83d9b20f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9552390c_f3ff8345",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-09-20T17:14:45Z",
+      "side": 1,
+      "message": "In Linux we have orientation reported from 0 to MAX clockwise, whereas MS HID states that values are for rotation counter-clockwise.\n\nAlso, Linux says that orientation should cover first quadrant, and if device is capable for reporting more than 90 degrees it should report coordinates beyond max for the axis (i.e. 2 * MAX for finger that is upside down). See Documentation/input/multi-touch-protocol.rst\n\nMake sure you set min/max with input_set_abs_params().",
+      "revId": "87dceeb0825cabdf144bea730f1b9b83d9b20f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

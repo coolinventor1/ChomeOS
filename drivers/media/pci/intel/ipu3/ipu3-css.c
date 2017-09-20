@@ -2000,10 +2000,9 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 {
 	static const unsigned int queue_id = IMGU_ABI_QUEUE_A_ID;
 	const int stage = 0, thread = 0;
-	const struct imgu_fw_info *bi =
-	    &css->fwp->binary_header[css->current_binary];
-	const int obgrid_size = ipu3_css_fw_obgrid_size(bi);
-	const unsigned int stripes = bi->info.isp.sp.iterator.num_stripes ? : 1;
+	const struct imgu_fw_info *bi;
+	int obgrid_size;
+	unsigned int stripes;
 	struct ipu3_uapi_flags *use = set_params ? &set_params->use : NULL;
 
 	/* Destination buffers which are filled here */
@@ -2021,6 +2020,10 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 
 	if (!css->streaming)
 		return -EPROTO;
+
+	bi = &css->fwp->binary_header[css->current_binary];
+	obgrid_size = ipu3_css_fw_obgrid_size(bi);
+	stripes = bi->info.isp.sp.iterator.num_stripes ? : 1;
 
 	/*
 	 * Check that we can get a new parameter_set_info from the pool.

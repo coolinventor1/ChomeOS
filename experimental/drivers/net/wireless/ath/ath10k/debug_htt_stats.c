@@ -56,6 +56,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct htt_10_4_wal_pdev_txrx *txrx_stats =
 				(struct htt_10_4_wal_pdev_txrx *)skb->data;
 
+			if (len != sizeof(*txrx_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -65,6 +68,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_RX_REORDER: {
 			struct htt_dbg_stats_rx_reorder_stats *rx_reord_stats =
 			(struct htt_dbg_stats_rx_reorder_stats *)skb->data;
+
+			if (len != sizeof(*rx_reord_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -76,6 +82,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_RX_RATE_INFO: {
 			struct htt_10_4_rx_rate_info *rx_rate_info =
 				(struct htt_10_4_rx_rate_info *)skb->data;
+
+			if (len != sizeof(*rx_rate_info))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -93,6 +102,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct htt_10_4_tx_rate_info *tx_rate_info =
 				(struct htt_10_4_tx_rate_info *)skb->data;
 
+			if (len != sizeof(*tx_rate_info))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -104,6 +116,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct htt_10_x_tidq_stats *tidq =
 				(struct htt_10_x_tidq_stats *)skb->data;
 
+			if (len != sizeof(*tidq))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -113,6 +128,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_TXBF_INFO: {
 			struct wlan_10_4_txbf_data_stats *txbf_data_stats =
 				(struct wlan_10_4_txbf_data_stats *)skb->data;
+
+			if (len != sizeof(*txbf_data_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -124,6 +142,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_SND_INFO: {
 			struct wlan_10_4_txbf_snd_stats *txbf_snd_stats =
 				(struct wlan_10_4_txbf_snd_stats *)skb->data;
+
+			if (len != sizeof(*txbf_snd_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -137,6 +158,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct wlan_10_4_wifi2_error_stats *error_stats =
 				(struct wlan_10_4_wifi2_error_stats *)skb->data;
 
+			if (len != sizeof(*error_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -147,6 +171,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_TX_SELFGEN_INFO: {
 			struct wlan_10_4_tx_selfgen_stats *tx_selfgen_stats =
 				(struct wlan_10_4_tx_selfgen_stats *)skb->data;
+
+			if (len != sizeof(*tx_selfgen_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -159,6 +186,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct wlan_10_4_tx_mu_stats *tx_mu_stats =
 				(struct wlan_10_4_tx_mu_stats *)skb->data;
 
+			if (len != sizeof(*tx_mu_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -170,6 +200,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct wlan_10_4_sifs_resp_stats *resp_stats =
 				(struct wlan_10_4_sifs_resp_stats *)skb->data;
 
+			if (len != sizeof(*resp_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -179,6 +212,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_RESET_INFO: {
 			struct wlan_10_4_reset_stats *reset_stats =
 				(struct wlan_10_4_reset_stats *)skb->data;
+
+			if (len != sizeof(*reset_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -191,6 +227,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct wlan_10_4_mac_wdog_stats *wdog_stats =
 				(struct wlan_10_4_mac_wdog_stats *)skb->data;
 
+			if (len != sizeof(*wdog_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -200,6 +239,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_TX_DESC_INFO: {
 			struct wlan_10_4_dbg_tx_desc_stats *tx_desc_stats =
 				(struct wlan_10_4_dbg_tx_desc_stats *)skb->data;
+
+			if (len != sizeof(*tx_desc_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -213,6 +255,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 				*tx_fetch_mgr_stats =
 			(struct wlan_10_4_dbg_tx_fetch_mgr_stats *)skb->data;
 
+			if (len != sizeof(*tx_fetch_mgr_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -224,6 +269,9 @@ static int ath10k_htt_10_4_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct wlan_10_4_dbg_tx_pf_sched_stats
 				*tx_pf_sched_stats =
 			(struct wlan_10_4_dbg_tx_pf_sched_stats *)skb->data;
+
+			if (len != sizeof(*tx_pf_sched_stats))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -272,6 +320,9 @@ static int ath10k_htt_10_2_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct htt_10_2_wal_pdev_txrx *txrx_stats =
 				(struct htt_10_2_wal_pdev_txrx *)skb->data;
 
+			if (len != sizeof(*txrx_stats))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -281,6 +332,9 @@ static int ath10k_htt_10_2_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_RX_RATE_INFO: {
 			struct htt_10_2_rx_rate_info *rx_rate_info =
 				(struct htt_10_2_rx_rate_info *)skb->data;
+
+			if (len != sizeof(*rx_rate_info))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -293,6 +347,9 @@ static int ath10k_htt_10_2_process_stats(struct ath10k *ar, struct sk_buff *skb)
 			struct htt_10_2_tx_rate_info *tx_rate_info =
 				(struct htt_10_2_tx_rate_info *)skb->data;
 
+			if (len != sizeof(*tx_rate_info))
+				return -EPROTO;
+
 			if (!skb_pull(skb, len))
 				return -EPROTO;
 
@@ -303,6 +360,9 @@ static int ath10k_htt_10_2_process_stats(struct ath10k *ar, struct sk_buff *skb)
 		case HTT_DBG_STATS_TIDQ: {
 			struct htt_10_x_tidq_stats *tidq =
 				(struct htt_10_x_tidq_stats *)skb->data;
+
+			if (len != sizeof(*tidq))
+				return -EPROTO;
 
 			if (!skb_pull(skb, len))
 				return -EPROTO;
@@ -328,7 +388,10 @@ int ath10k_htt_process_stats(struct ath10k *ar, struct sk_buff *skb)
 	u32 cookie_msb;
 	int ret = 0;
 
-	skb_pull(skb, sizeof(struct htt_resp_hdr));
+	if (!skb_pull(skb, sizeof(struct htt_resp_hdr))) {
+		ret = -EPROTO;
+		goto exit;
+	}
 
 	conf = (struct htt_stats_conf *)skb->data;
 	cookie_lsb = __le32_to_cpu(conf->cookie_lsb);

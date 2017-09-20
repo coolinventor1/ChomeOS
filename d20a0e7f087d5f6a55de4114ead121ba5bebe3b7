@@ -39,6 +39,24 @@
       "revId": "d20a0e7f087d5f6a55de4114ead121ba5bebe3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff60c0e_583a556c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T02:56:19Z",
+      "side": 1,
+      "message": "FYI, I use git cherry-pick -sxe to add my sign-off, (cherry picked from commit ...) and open the editor to let me add the subject prefix.",
+      "parentUuid": "949f0a98_03dbbf70",
+      "revId": "d20a0e7f087d5f6a55de4114ead121ba5bebe3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

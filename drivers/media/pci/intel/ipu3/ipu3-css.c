@@ -1198,8 +1198,6 @@ static void ipu3_css_binary_cleanup(struct ipu3_css *css)
 		ipu3_css_dma_free(
 			css->dma_dev,
 			&css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].mem[i]);
-
-	css->current_binary = -1;
 }
 
 /* allocate binary-specific resources */

@@ -222,36 +222,34 @@ static struct intel_acpi_camera_pmic_config supported_sensors_pmic[] = {
 	 },
 };
 
-static struct intel_acpi_camera_ssdb *intel_acpi_camera_ssdb(acpi_handle
-							     ahandle)
+static int intel_acpi_camera_ssdb(acpi_handle ahandle,
+	struct intel_acpi_camera_ssdb *ssdb)
 {
 	struct acpi_buffer buf = { ACPI_ALLOCATE_BUFFER, NULL };
 	union acpi_object *obj;
-	struct intel_acpi_camera_ssdb *ssdb;
 	int r;
 
-	if (!ahandle)
-		return NULL;
+	if (!ahandle || !ssdb)
+		return -EINVAL;
 
 	r = acpi_evaluate_object(ahandle, "SSDB", NULL, &buf);
 	obj = buf.pointer;
 	if (ACPI_FAILURE(r) || !obj)
-		return NULL;
+		return -ENODEV;
 	if (obj->type != ACPI_TYPE_BUFFER) {
-		kfree(obj);
-		return NULL;
+		r = -ENODEV;
+		goto cleanup;
 	}
-	ssdb = (struct intel_acpi_camera_ssdb *)obj->buffer.pointer;
-	if (!ssdb || obj->buffer.length < sizeof(*ssdb)) {
-		kfree(obj);
-		return NULL;
+	if (obj->buffer.length < sizeof(*ssdb)) {
+		r = -ENODEV;
+		goto cleanup;
 	}
+	memcpy(ssdb, obj->buffer.pointer, sizeof(*ssdb));
 
-	if (ssdb->mipi_define != 0x01)
-		ssdb = NULL;
-
+	r = ssdb->mipi_define == 0x01 ? 0 : -ENODEV;
+cleanup:
 	kfree(obj);
-	return ssdb;
+	return r;
 }
 
 u64 intel_acpi_camera_camd(acpi_handle ahandle)
@@ -326,18 +324,15 @@ static acpi_status crlmodule_acpi_pmic_walk(acpi_handle ahandle, u32 lvl,
 int intel_acpi_camera_i2c(struct device *dev,
 			  struct intel_acpi_camera_i2c *info)
 {
-	struct intel_acpi_camera_ssdb *ssdb =
-	    intel_acpi_camera_ssdb(ACPI_HANDLE(dev));
+	struct intel_acpi_camera_ssdb ssdb;
+	int r = intel_acpi_camera_ssdb(ACPI_HANDLE(dev), &ssdb);
 
-	if (!ssdb)
-		return -ENODEV;
-
-	if (ssdb->mipi_define != 0x01)
-		return -ENODEV;
+	if (r)
+		return r;
 
 	memset(info, 0, sizeof(*info));
-	info->mclk = ssdb->mclk;
-	info->lanes = ssdb->lanes_used;
+	info->mclk = ssdb.mclk;
+	info->lanes = ssdb.lanes_used;
 	info->xshutdown = -1;
 	info->hid = acpi_device_hid(ACPI_COMPANION(dev));
 
@@ -354,14 +349,15 @@ EXPORT_SYMBOL_GPL(intel_acpi_camera_i2c);
 int intel_acpi_camera_csi2(acpi_handle ahandle,
 			   struct intel_acpi_camera_csi2 *info)
 {
-	struct intel_acpi_camera_ssdb *ssdb = intel_acpi_camera_ssdb(ahandle);
+	struct intel_acpi_camera_ssdb ssdb;
+	int r = intel_acpi_camera_ssdb(ahandle, &ssdb);
 
-	if (!ssdb)
-		return -ENODEV;
+	if (r)
+		return r;
 
 	memset(info, 0, sizeof(*info));
-	info->port = ssdb->link_used;
-	info->lanes = ssdb->lanes_used;
+	info->port = ssdb.link_used;
+	info->lanes = ssdb.lanes_used;
 	return 0;
 }
 

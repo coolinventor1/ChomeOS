@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cbd890d_7e392f93",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-09-23T02:42:12Z",
+      "side": 1,
+      "message": "A .mk suffix would be more usual, but I understand why you want .o",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533564c7_d057e30c",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-09-23T02:42:12Z",
+      "side": 1,
+      "message": "Could use tr?",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43867ec0_bf734141",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-09-23T02:42:12Z",
+      "side": 1,
+      "message": "I think you should put this line in your snippets for the week",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2787834a_c1678009",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-09-23T02:42:12Z",
+      "side": 1,
+      "message": "Do you need all these fields? I wonder if you could just use the option? Are you worried that multiple toolchains might be used? But doesn\u0027t it go in the output dir?",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

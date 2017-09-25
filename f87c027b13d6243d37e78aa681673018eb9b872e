@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "e0b46ac1_5c73e834",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T15:23:10Z",
+      "side": 1,
+      "message": "Wow, I like how bad my Spanish is.  :-P",
+      "range": {
+        "startLine": 110,
+        "startChar": 57,
+        "endLine": 110,
+        "endChar": 63
+      },
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "533564c7_d057e30c",
         "filename": "scripts/Kbuild.include",
         "patchSetId": 1
@@ -30,6 +53,24 @@
       "writtenOn": "2017-09-23T02:42:12Z",
       "side": 1,
       "message": "Could use tr?",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9487de24_537edbe0",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T15:23:10Z",
+      "side": 1,
+      "message": "That would be a fork/exec, though.  I really want this pure make for speed...",
+      "parentUuid": "533564c7_d057e30c",
       "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +111,47 @@
       "writtenOn": "2017-09-23T02:42:12Z",
       "side": 1,
       "message": "Do you need all these fields? I wonder if you could just use the option? Are you worried that multiple toolchains might be used? But doesn\u0027t it go in the output dir?",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6f8b97_2ce74333",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T15:23:10Z",
+      "side": 1,
+      "message": "It\u0027s possible I could skip $(2), but I don\u0027t really want to skip $(1).  The whole reason someone might use this function directly instead of cc-option is that they\u0027re using the host compiler instead of the target one.",
+      "parentUuid": "2787834a_c1678009",
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1680239_6a42b335",
+        "filename": "scripts/Kbuild.include",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T15:23:10Z",
+      "side": 1,
+      "message": "Actually, in my current code __cc-option already caches, huh?\n\nI guess I\u0027ll have to decide whether to rely on that (and thus change \"cc-option\" back to how it was) or make a custom one here...  The custom one would lead to easier/simpler to understand cache files...",
+      "range": {
+        "startLine": 186,
+        "startChar": 9,
+        "endLine": 186,
+        "endChar": 20
+      },
       "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

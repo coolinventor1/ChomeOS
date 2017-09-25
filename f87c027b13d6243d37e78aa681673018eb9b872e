@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6e2e7081_ebf22e5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T22:35:14Z",
+      "side": 1,
+      "message": "Ah, interesting.  Hmm.  From past lives I seem to remember this type of invalidation being very hard to get right...\n\n...how about this: I\u0027ve just included all the flags in my variable names in all cases now.  I already do that for __cc-option right now.  Then if the options change it doesn\u0027t matter--I just won\u0027t get a cache hit...",
+      "parentUuid": "55b28821_36d54a80",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 67
+      },
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbd890d_7e392f93",
         "filename": "scripts/Kbuild.include",
         "patchSetId": 1

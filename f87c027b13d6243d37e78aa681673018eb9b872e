@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3cc9536_56792fc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-25T20:28:02Z",
+      "side": 1,
+      "message": "Any idea how that causes normal \".o\" files to get invalidated?  If you change compiler options or compilers or ... all of those would need to be generated too.",
+      "parentUuid": "e9a8cff6_c0d886bc",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 67
+      },
+      "revId": "f87c027b13d6243d37e78aa681673018eb9b872e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbd890d_7e392f93",
         "filename": "scripts/Kbuild.include",
         "patchSetId": 1

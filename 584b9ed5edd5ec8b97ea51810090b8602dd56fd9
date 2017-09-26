@@ -70,6 +70,30 @@
       "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a412e448_edccb4c7",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-09-26T08:43:00Z",
+      "side": 1,
+      "message": "OK i shall get the change verified from Codec vendors,\nanyways the clk framework is generic, we can customize the way we want.",
+      "parentUuid": "3d9191de_ed706396",
+      "range": {
+        "startLine": 377,
+        "startChar": 7,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

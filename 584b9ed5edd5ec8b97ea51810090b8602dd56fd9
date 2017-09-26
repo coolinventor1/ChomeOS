@@ -22,6 +22,30 @@
       "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf06f81_b55aa384",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2017-09-26T06:45:14Z",
+      "side": 1,
+      "message": "As we understand the codec needs the clock before callback to codec set_sysclk. That\u0027s the reason the clock is enabled in hw_params before call to set_sysclk. And it can be turned off only after stream is OFF, that\u0027s the reason to be turning it OFF during platform_clock as hw_free happens even before the DAPM events are called. \nYes I agree, it is assymetric but that\u0027s what the requirement is.\n\nSimilar explanation was given in upstream post - https://patchwork.kernel.org/patch/9942409/",
+      "parentUuid": "a9dca568_8ff350ae",
+      "range": {
+        "startLine": 377,
+        "startChar": 7,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

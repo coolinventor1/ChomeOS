@@ -3237,6 +3237,10 @@ void __drm_atomic_helper_plane_duplicate_state(struct drm_plane *plane,
 		drm_framebuffer_reference(state->fb);
 
 	state->fence = NULL;
+
+	if (state->degamma_lut)
+		drm_property_reference_blob(state->degamma_lut);
+	state->color_mgmt_changed = false;
 }
 EXPORT_SYMBOL(__drm_atomic_helper_plane_duplicate_state);
 
@@ -3280,6 +3284,8 @@ void __drm_atomic_helper_plane_destroy_state(struct drm_plane *plane,
 
 	if (state->fence)
 		dma_fence_put(state->fence);
+
+	drm_property_unreference_blob(state->degamma_lut);
 }
 EXPORT_SYMBOL(__drm_atomic_helper_plane_destroy_state);
 

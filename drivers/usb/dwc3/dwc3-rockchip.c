@@ -30,6 +30,8 @@
 #include <linux/reset.h>
 #include <linux/slab.h>
 #include <linux/usb.h>
+#include <linux/regmap.h>
+#include <linux/mfd/syscon.h>
 
 struct dwc3_rockchip {
 	int			num_clocks;
@@ -100,6 +102,12 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 	int err;
 	bool device, host;
 
+	struct regmap *grf;
+	u32			B_sessionvalid;
+
+	grf = syscon_regmap_lookup_by_phandle(rockchip->dev->of_node, "rockchip,grf"); //TODO: move this in a better place
+	device_property_read_u32(rockchip->dev, "B_sessionvalid", &B_sessionvalid);
+
 	mutex_lock(&rockchip->lock);
 
 	device = extcon_get_cable_state_(edev, EXTCON_USB) > 0;
@@ -108,6 +116,11 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 	if (device || host) {
 		if (rockchip->populated)
 			goto out;
+
+		if (device && grf) {
+			dev_info(rockchip->dev, "setting b_sessionvalid\n");
+			regmap_write(grf, B_sessionvalid, 0x00100010);
+		}
 
 		/*
 		 * We have to reset the OTG after the USB cable has been
@@ -153,6 +166,11 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 	} else {
 		if (!rockchip->populated)
 			goto out;
+
+		if (grf) {
+			dev_info(rockchip->dev, "clearing b_sessionvalid\n");
+			regmap_write(grf, B_sessionvalid, 0x00100000);
+		}
 
 #ifdef CONFIG_FREEZER
 		/*

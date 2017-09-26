@@ -46,6 +46,30 @@
       "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9191de_ed706396",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-09-26T07:08:08Z",
+      "side": 1,
+      "message": "When does the \"Platform Clock\" power up event happen? is it after Realtek codec set_sysclk?\nPer CL:676514 I tried enable the clocks at widget PMU event and that works quite good.",
+      "parentUuid": "4cf06f81_b55aa384",
+      "range": {
+        "startLine": 377,
+        "startChar": 7,
+        "endLine": 377,
+        "endChar": 26
+      },
+      "revId": "584b9ed5edd5ec8b97ea51810090b8602dd56fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -147,6 +147,7 @@ struct imgu_device {
 		size_t dummybuf_size;
 		void *dummybuf_vaddr;
 		dma_addr_t dummybuf_daddr;
+		struct vm_struct *vma;
 		struct ipu3_css_buffer dummybufs[IMGU_MAX_QUEUE_DEPTH];
 	} queues[IPU3_CSS_QUEUES];
 	struct imgu_video_device mem2mem2_nodes[IMGU_NODE_NUM];

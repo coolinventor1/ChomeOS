@@ -30,7 +30,7 @@
 #define IMGU_DMA_BUS_NAME		"ipu3-imgu-bus"
 #define IMGU_PCI_ID			0x1919
 #define IMGU_PCI_BAR			0
-#define IMGU_DMA_MASK			DMA_BIT_MASK(32)
+#define IMGU_DMA_MASK			DMA_BIT_MASK(39)
 #define IMGU_MAX_QUEUE_DEPTH		(2 + 2)
 
 static struct imgu_node_mapping const imgu_node_map[IMGU_NODE_NUM] = {
@@ -71,10 +71,11 @@ void imgu_dummybufs_cleanup(struct imgu_device *imgu)
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
 		if (imgu->queues[i].dummybuf_vaddr)
-			dma_free_coherent(&imgu->dma_dev,
+			ipu3_dmamap_free(&imgu->dma_dev,
 					imgu->queues[i].dummybuf_size,
 					imgu->queues[i].dummybuf_vaddr,
-					imgu->queues[i].dummybuf_daddr);
+					imgu->queues[i].dummybuf_daddr,
+					imgu->queues[i].vma);
 		imgu->queues[i].dummybuf_vaddr = NULL;
 	}
 }
@@ -111,10 +112,10 @@ int imgu_dummybufs_init(struct imgu_device *imgu)
 		imgu->queues[i].dummybuf_size =
 			imgu->mem2mem2.nodes[node].vdev_fmt.fmt.pix.sizeimage;
 		imgu->queues[i].dummybuf_vaddr =
-			dma_alloc_coherent(&imgu->dma_dev,
+			ipu3_dmamap_alloc(&imgu->dma_dev,
 				imgu->queues[i].dummybuf_size,
 				&imgu->queues[i].dummybuf_daddr,
-				GFP_KERNEL);
+				&imgu->queues[i].vma, GFP_KERNEL);
 		if (!imgu->queues[i].dummybuf_vaddr) {
 			imgu_dummybufs_cleanup(imgu);
 			return -ENOMEM;
@@ -470,7 +471,7 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 	imgu->mem2mem2.model = IMGU_NAME;
 	imgu->mem2mem2.num_nodes = IMGU_NODE_NUM;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
-	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_sg_init_ctx(&imgu->dma_dev);
+	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_sg_init_ctx(&imgu->pci_dev->dev);
 	if (IS_ERR(imgu->mem2mem2.vb2_alloc_ctx))
 		return PTR_ERR(imgu->mem2mem2.vb2_alloc_ctx);
 #else
@@ -695,14 +696,8 @@ static int imgu_dma_dev_init(struct imgu_device *imgu)
 	if (r)
 		goto fail_bus;
 
-	r = dma_coerce_mask_and_coherent(&imgu->dma_dev, IMGU_DMA_MASK);
-	if (r)
-		goto fail_device;
-
 	return 0;
 
-fail_device:
-	device_unregister(&imgu->dma_dev);
 fail_bus:
 	bus_unregister(&imgu->dma_bus);
 
@@ -762,6 +757,12 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 
 	pci_set_master(pci_dev);
 
+	r = pci_set_dma_mask(pci_dev, IMGU_DMA_MASK);
+	if (r) {
+		dev_err(&pci_dev->dev, "failed to set DMA mask (%d)\n", r);
+		return -ENODEV;
+	}
+
 	r = imgu_pci_config_setup(pci_dev);
 	if (r)
 		return r;
@@ -789,13 +790,6 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		r = PTR_ERR(imgu->mmu);
 		dev_err(&pci_dev->dev, "failed to initialize MMU (%d)\n", r);
 		goto failed_mmu;
-	}
-
-	r = ipu3_dmamap_init(&imgu->dma_dev, 0, IMGU_DMA_MASK + 1);
-	if (r) {
-		dev_err(&pci_dev->dev,
-			"failed to initialize DMA mapping (%d)\n", r);
-		goto failed_dmamap;
 	}
 
 	/* ISP programming */
@@ -830,8 +824,6 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 failed_mem2mem2:
 	ipu3_css_cleanup(&imgu->css);
 failed_css:
-	ipu3_dmamap_cleanup(&imgu->dma_dev);
-failed_dmamap:
 failed_mmu:
 	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
 failed_powerup:
@@ -857,7 +849,6 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 
 	imgu_mem2mem2_exit(imgu);
 	ipu3_css_cleanup(&imgu->css);
-	ipu3_dmamap_cleanup(&imgu->dma_dev);
 	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
 	imgu_dma_dev_exit(imgu);
 	ipu3_mmu_exit(imgu->mmu);

@@ -68,6 +68,8 @@ static void hci_connect_le_scan_cleanup(struct hci_conn *conn)
 	bdaddr_t *bdaddr;
 	u8 bdaddr_type;
 
+	BT_DBG("");
+
 	bdaddr = &conn->dst;
 	bdaddr_type = conn->dst_type;
 
@@ -114,6 +116,8 @@ static void hci_connect_le_scan_cleanup(struct hci_conn *conn)
 static void hci_conn_cleanup(struct hci_conn *conn)
 {
 	struct hci_dev *hdev = conn->hdev;
+
+	BT_DBG("");
 
 	if (test_bit(HCI_CONN_PARAM_REMOVAL_PEND, &conn->flags))
 		hci_conn_params_del(conn->hdev, &conn->dst, conn->dst_type);
@@ -324,6 +328,8 @@ u8 hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
 	struct hci_dev *hdev = conn->hdev;
 	struct hci_conn_params *params;
 	struct hci_cp_le_conn_update cp;
+
+	BT_DBG("");
 
 	hci_dev_lock(hdev);
 
@@ -679,6 +685,8 @@ void hci_le_conn_failed(struct hci_conn *conn, u8 status)
 {
 	struct hci_dev *hdev = conn->hdev;
 	struct hci_conn_params *params;
+
+	BT_DBG("");
 
 	params = hci_pend_le_action_lookup(&hdev->pend_le_conns, &conn->dst,
 					   conn->dst_type);

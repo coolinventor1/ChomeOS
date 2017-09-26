@@ -100,6 +100,8 @@ void __hci_abort_conn(struct hci_request *req, struct hci_conn *conn,
 
 static inline void hci_update_background_scan(struct hci_dev *hdev)
 {
+	BT_DBG("");
+
 	queue_work(hdev->req_workqueue, &hdev->bg_scan_update);
 }
 

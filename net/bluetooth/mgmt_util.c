@@ -63,8 +63,10 @@ int mgmt_send_event(u16 event, struct hci_dev *hdev, unsigned short channel,
 	struct mgmt_hdr *hdr;
 
 	skb = alloc_skb(sizeof(*hdr) + data_len, GFP_KERNEL);
-	if (!skb)
+	if (!skb) {
+		BT_DBG("failed to alloc_skb");;
 		return -ENOMEM;
+	}
 
 	hdr = (void *) skb_put(skb, sizeof(*hdr));
 	hdr->opcode = cpu_to_le16(event);

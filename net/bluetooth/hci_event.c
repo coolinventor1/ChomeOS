@@ -1885,6 +1885,8 @@ static void hci_cs_disconnect(struct hci_dev *hdev, u8 status)
 	struct hci_conn *conn;
 	u8 type;
 
+	BT_DBG("%s status 0x%2.2x", hdev->name, status);
+
 	if (!status)
 		return;
 
@@ -2187,6 +2189,9 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 		} else
 			conn->state = BT_CONNECTED;
 
+		BT_DBG("conn type: %d, conn state: %d",
+		       conn->type, conn->state);
+
 		hci_debugfs_create_conn(conn);
 		hci_conn_add_sysfs(conn);
 
@@ -2202,6 +2207,7 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 			cp.handle = ev->handle;
 			hci_send_cmd(hdev, HCI_OP_READ_REMOTE_FEATURES,
 				     sizeof(cp), &cp);
+			BT_DBG("Get remote features");
 
 			hci_req_update_scan(hdev);
 		}
@@ -2370,8 +2376,10 @@ static void hci_disconn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	hci_dev_lock(hdev);
 
 	conn = hci_conn_hash_lookup_handle(hdev, __le16_to_cpu(ev->handle));
-	if (!conn)
+	if (!conn) {
+		BT_DBG("conn not found");
 		goto unlock;
+	}
 
 	if (ev->status) {
 		mgmt_disconnect_failed(hdev, &conn->dst, conn->type,
@@ -2422,6 +2430,8 @@ static void hci_disconn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 	hci_disconn_cfm(conn, ev->reason);
 	hci_conn_del(conn);
+
+	BT_DBG("conn type 0x%02x", type);
 
 	/* Re-enable advertising if necessary, since it might
 	 * have been disabled by the connection. From the
@@ -5029,6 +5039,7 @@ static void hci_le_remote_feat_complete_evt(struct hci_dev *hdev,
 
 	conn = hci_conn_hash_lookup_handle(hdev, __le16_to_cpu(ev->handle));
 	if (conn) {
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
 		if (!ev->status)
 			memcpy(conn->features[0], ev->features, 8);
 
@@ -5310,6 +5321,7 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 
 	if (hdev->sent_cmd && bt_cb(hdev->sent_cmd)->hci.req_event == event) {
 		struct hci_command_hdr *cmd_hdr = (void *) hdev->sent_cmd->data;
+		BT_DBG("send_cmd and same req_event (0x%2.2x)", event);
 		opcode = __le16_to_cpu(cmd_hdr->opcode);
 		hci_req_cmd_complete(hdev, opcode, status, &req_complete,
 				     &req_complete_skb);
@@ -5514,12 +5526,14 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 	}
 
 	if (req_complete) {
+		BT_DBG("calling req_complete");
 		req_complete(hdev, status, opcode);
 	} else if (req_complete_skb) {
 		if (!hci_get_cmd_complete(hdev, opcode, req_evt, orig_skb)) {
 			kfree_skb(orig_skb);
 			orig_skb = NULL;
 		}
+		BT_DBG("calling req_complete_skb");
 		req_complete_skb(hdev, status, opcode, orig_skb);
 	}
 

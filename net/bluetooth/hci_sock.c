@@ -354,6 +354,8 @@ void hci_send_monitor_ctrl_event(struct hci_dev *hdev, u16 event,
 	struct sock *sk;
 	__le16 index;
 
+	BT_DBG("event %d, data_len %d", event, data_len);
+
 	if (hdev)
 		index = cpu_to_le16(hdev->id);
 	else
@@ -1494,6 +1496,8 @@ static int hci_mgmt_cmd(struct hci_mgmt_chan *chan, struct sock *sk,
 	index = __le16_to_cpu(hdr->index);
 	len = __le16_to_cpu(hdr->len);
 
+	BT_DBG("0x%04x", opcode);
+
 	if (len != msglen - sizeof(*hdr)) {
 		err = -EINVAL;
 		goto done;
@@ -1573,7 +1577,13 @@ static int hci_mgmt_cmd(struct hci_mgmt_chan *chan, struct sock *sk,
 
 	cp = buf + sizeof(*hdr);
 
+	BT_DBG("handler->func(): 0x%04x", opcode);
+	if (opcode == MGMT_OP_SET_POWERED) {
+		BT_DBG("cp: 0x%02x", ((struct mgmt_mode *)cp)->val);
+	}
+
 	err = handler->func(sk, hdev, cp, len);
+	BT_DBG("err of handler->func(): %d", err);
 	if (err < 0)
 		goto done;
 

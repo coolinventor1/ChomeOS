@@ -1291,6 +1291,7 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 	hci_req_sync_lock(hdev);
 
 	if (hci_dev_test_flag(hdev, HCI_UNREGISTER)) {
+		BT_DBG("%s: HCI_UNREGISTER", hdev->name);
 		ret = -ENODEV;
 		goto done;
 	}
@@ -1301,6 +1302,7 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		 * proceed (which in itself doesn't cause any RF activity).
 		 */
 		if (hci_dev_test_flag(hdev, HCI_RFKILLED)) {
+			BT_DBG("%s: HCI_RFKILLED", hdev->name);
 			ret = -ERFKILL;
 			goto done;
 		}
@@ -1321,17 +1323,20 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		    hdev->dev_type == HCI_PRIMARY &&
 		    !bacmp(&hdev->bdaddr, BDADDR_ANY) &&
 		    !bacmp(&hdev->static_addr, BDADDR_ANY)) {
+			BT_DBG("%s: EADDRNOTAVAIL", hdev->name);
 			ret = -EADDRNOTAVAIL;
 			goto done;
 		}
 	}
 
 	if (test_bit(HCI_UP, &hdev->flags)) {
+		BT_DBG("%s: EALREADY", hdev->name);
 		ret = -EALREADY;
 		goto done;
 	}
 
 	if (hdev->open(hdev)) {
+		BT_DBG("%s: EIO", hdev->name);
 		ret = -EIO;
 		goto done;
 	}
@@ -1366,8 +1371,10 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		 * also the original Bluetooth public device address
 		 * will be read using the Read BD Address command.
 		 */
-		if (hci_dev_test_flag(hdev, HCI_UNCONFIGURED))
+		if (hci_dev_test_flag(hdev, HCI_UNCONFIGURED)) {
+			BT_DBG("%s: HCI_UNCONFIGURED", hdev->name);
 			ret = __hci_unconf_init(hdev);
+		}
 	}
 
 	if (hci_dev_test_flag(hdev, HCI_CONFIG)) {
@@ -1381,14 +1388,17 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 			ret = hdev->set_bdaddr(hdev, &hdev->public_addr);
 		else
 			ret = -EADDRNOTAVAIL;
+		BT_DBG("inside HCI_CONFIG ret: %d", ret);
 	}
 
 	if (!ret) {
 		if (!hci_dev_test_flag(hdev, HCI_UNCONFIGURED) &&
 		    !hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
 			ret = __hci_init(hdev);
+			BT_DBG("after __hci_init ret: %d", ret);
 			if (!ret && hdev->post_init)
 				ret = hdev->post_init(hdev);
+			BT_DBG("after __post_init ret: %d", ret);
 		}
 	}
 
@@ -1399,6 +1409,8 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 	if (test_bit(HCI_QUIRK_NON_PERSISTENT_DIAG, &hdev->quirks) &&
 	    hci_dev_test_flag(hdev, HCI_VENDOR_DIAG) && hdev->set_diag)
 		ret = hdev->set_diag(hdev, true);
+
+	BT_DBG("after set_diag ret: %d", ret);
 
 	clear_bit(HCI_INIT, &hdev->flags);
 
@@ -1415,6 +1427,7 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		    hci_dev_test_flag(hdev, HCI_MGMT) &&
 		    hdev->dev_type == HCI_PRIMARY) {
 			ret = __hci_req_hci_power_on(hdev);
+			BT_DBG("after __hci_req_hci_power_on ret: %d", ret);
 			mgmt_power_on(hdev, ret);
 		}
 	} else {
@@ -1437,11 +1450,14 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		clear_bit(HCI_RUNNING, &hdev->flags);
 		hci_sock_dev_event(hdev, HCI_DEV_CLOSE);
 
+		BT_DBG("Init failed, cleanup");
+
 		hdev->close(hdev);
 		hdev->flags &= BIT(HCI_RAW);
 	}
 
 done:
+	BT_DBG("ret: %d", ret);
 	hci_req_sync_unlock(hdev);
 	return ret;
 }
@@ -1645,6 +1661,8 @@ int hci_dev_close(__u16 dev)
 	struct hci_dev *hdev;
 	int err;
 
+	BT_DBG("%d", dev);
+
 	hdev = hci_dev_get(dev);
 	if (!hdev)
 		return -ENODEV;
@@ -1703,6 +1721,8 @@ int hci_dev_reset(__u16 dev)
 	struct hci_dev *hdev;
 	int err;
 
+	BT_DBG("%d", dev);
+
 	hdev = hci_dev_get(dev);
 	if (!hdev)
 		return -ENODEV;
@@ -1733,6 +1753,8 @@ int hci_dev_reset_stat(__u16 dev)
 {
 	struct hci_dev *hdev;
 	int ret = 0;
+
+	BT_DBG("%d", dev);
 
 	hdev = hci_dev_get(dev);
 	if (!hdev)
@@ -2036,6 +2058,7 @@ static void hci_power_on(struct work_struct *work)
 		cancel_delayed_work(&hdev->power_off);
 		hci_req_sync_lock(hdev);
 		err = __hci_req_hci_power_on(hdev);
+		BT_DBG("__hci_req_hci_power_on err: %d", err);
 		hci_req_sync_unlock(hdev);
 		mgmt_power_on(hdev, err);
 		return;
@@ -2043,6 +2066,7 @@ static void hci_power_on(struct work_struct *work)
 
 	err = hci_dev_do_open(hdev);
 	if (err < 0) {
+		BT_DBG("hci_dev_do_open err: %d", err);
 		hci_dev_lock(hdev);
 		mgmt_set_powered_failed(hdev, err);
 		hci_dev_unlock(hdev);
@@ -2058,9 +2082,11 @@ static void hci_power_on(struct work_struct *work)
 	    (hdev->dev_type == HCI_PRIMARY &&
 	     !bacmp(&hdev->bdaddr, BDADDR_ANY) &&
 	     !bacmp(&hdev->static_addr, BDADDR_ANY))) {
+		BT_DBG("HCI setup phase, a few error conditions");
 		hci_dev_clear_flag(hdev, HCI_AUTO_OFF);
 		hci_dev_do_close(hdev);
 	} else if (hci_dev_test_flag(hdev, HCI_AUTO_OFF)) {
+		BT_DBG("HCI_AUTO_OFF_TIMEOUT");
 		queue_delayed_work(hdev->req_workqueue, &hdev->power_off,
 				   HCI_AUTO_OFF_TIMEOUT);
 	}
@@ -2080,6 +2106,7 @@ static void hci_power_on(struct work_struct *work)
 		 * and no event will be send.
 		 */
 		mgmt_index_added(hdev);
+		BT_DBG("HCI_SETUP");
 	} else if (hci_dev_test_and_clear_flag(hdev, HCI_CONFIG)) {
 		/* When the controller is now configured, then it
 		 * is important to clear the HCI_RAW flag.
@@ -2092,6 +2119,7 @@ static void hci_power_on(struct work_struct *work)
 		 * configured. This will send the Index Added event.
 		 */
 		mgmt_index_added(hdev);
+		BT_DBG("HCI_CONFIG");
 	}
 }
 
@@ -2678,12 +2706,17 @@ int hci_add_adv_instance(struct hci_dev *hdev, u8 instance, u32 flags,
 		       sizeof(adv_instance->scan_rsp_data));
 	} else {
 		if (hdev->adv_instance_cnt >= HCI_MAX_ADV_INSTANCES ||
-		    instance < 1 || instance > HCI_MAX_ADV_INSTANCES)
+		    instance < 1 || instance > HCI_MAX_ADV_INSTANCES) {
+			BT_DBG("instance %d, adv_instance_cnt %d", instance,
+			       hdev->adv_instance_cnt);
 			return -EOVERFLOW;
+		}
 
 		adv_instance = kzalloc(sizeof(*adv_instance), GFP_KERNEL);
-		if (!adv_instance)
+		if (!adv_instance) {
+			BT_DBG("adv_instnce ENOMEM");
 			return -ENOMEM;
+		}
 
 		adv_instance->pending = true;
 		adv_instance->instance = instance;
@@ -4132,14 +4165,18 @@ void hci_req_cmd_complete(struct hci_dev *hdev, u16 opcode, u8 status,
 		if (test_bit(HCI_INIT, &hdev->flags) && opcode == HCI_OP_RESET)
 			hci_resend_last(hdev);
 
+		BT_DBG("opcode 0x%04x: completed command doesn't match last one", opcode);
+
 		return;
 	}
 
 	/* If the command succeeded and there's still more commands in
 	 * this request the request is not yet complete.
 	 */
-	if (!status && !hci_req_is_complete(hdev))
+	if (!status && !hci_req_is_complete(hdev)) {
+		BT_DBG("opcode 0x%04x: more commands", opcode);
 		return;
+	}
 
 	/* If this was the last command in a request the complete
 	 * callback would be found in hdev->sent_cmd instead of the
@@ -4147,13 +4184,17 @@ void hci_req_cmd_complete(struct hci_dev *hdev, u16 opcode, u8 status,
 	 */
 	if (bt_cb(hdev->sent_cmd)->hci.req_flags & HCI_REQ_SKB) {
 		*req_complete_skb = bt_cb(hdev->sent_cmd)->hci.req_complete_skb;
+		BT_DBG("opcode 0x%04x: last skb command", opcode);
 		return;
 	}
 
 	if (bt_cb(hdev->sent_cmd)->hci.req_complete) {
 		*req_complete = bt_cb(hdev->sent_cmd)->hci.req_complete;
+		BT_DBG("opcode 0x%04x: last command", opcode);
 		return;
 	}
+
+	BT_DBG("opcode 0x%04x: Remove all pending commands", opcode);
 
 	/* Remove all pending commands belonging to this request */
 	spin_lock_irqsave(&hdev->cmd_q.lock, flags);

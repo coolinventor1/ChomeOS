@@ -965,6 +965,8 @@ static void clean_up_hci_complete(struct hci_dev *hdev, u8 status, u16 opcode)
 	BT_DBG("%s status 0x%02x", hdev->name, status);
 
 	if (hci_conn_count(hdev) == 0) {
+		BT_DBG("execute power_off.work");
+
 		cancel_delayed_work(&hdev->power_off);
 		queue_work(hdev->req_workqueue, &hdev->power_off.work);
 	}
@@ -1040,6 +1042,7 @@ static int clean_up_hci_state(struct hci_dev *hdev)
 	hci_req_add(&req, HCI_OP_READ_LOCAL_NAME, 0, NULL);
 
 	err = hci_req_run(&req, clean_up_hci_complete);
+	BT_DBG("err: %d, discov_stopped: %d", err, discov_stopped);
 	if (!err && discov_stopped)
 		hci_discovery_set_state(hdev, DISCOVERY_STOPPING);
 
@@ -1053,7 +1056,7 @@ static int set_powered(struct sock *sk, struct hci_dev *hdev, void *data,
 	struct mgmt_pending_cmd *cmd;
 	int err;
 
-	BT_DBG("request for %s", hdev->name);
+	BT_DBG("request for %s: val = %d", hdev->name, cp->val);
 
 	if (cp->val != 0x00 && cp->val != 0x01)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_POWERED,
@@ -1084,12 +1087,15 @@ static int set_powered(struct sock *sk, struct hci_dev *hdev, void *data,
 	} else {
 		/* Disconnect connections, stop scans, etc */
 		err = clean_up_hci_state(hdev);
-		if (!err)
+		if (!err) {
+			BT_DBG("!err in clean_up_hci_state()");
 			queue_delayed_work(hdev->req_workqueue, &hdev->power_off,
 					   HCI_POWER_OFF_TIMEOUT);
+		}
 
 		/* ENODATA means there were no HCI commands queued */
 		if (err == -ENODATA) {
+			BT_DBG("err == -ENODATA");
 			cancel_delayed_work(&hdev->power_off);
 			queue_work(hdev->req_workqueue, &hdev->power_off.work);
 			err = 0;
@@ -6246,6 +6252,8 @@ static void add_advertising_complete(struct hci_dev *hdev, u8 status,
 	cp = cmd->param;
 	rp.instance = cp->instance;
 
+	BT_DBG("instance %d", cp->instance);
+
 	if (status) {
 		mgmt_cmd_status(cmd->sk, cmd->index, cmd->opcode,
 				mgmt_status(status));
@@ -6287,7 +6295,7 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_pending_cmd *cmd;
 	struct hci_request req;
 
-	BT_DBG("%s", hdev->name);
+	BT_DBG("%s: instance %d", hdev->name, cp->instance);
 
 	status = mgmt_le_support(hdev);
 	if (status)
@@ -6345,6 +6353,8 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 				   cp->data + cp->adv_data_len,
 				   timeout, duration);
 	if (err < 0) {
+		BT_DBG("%s: instance %d, err %d", hdev->name, cp->instance,
+		       err);
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				      MGMT_STATUS_FAILED);
 		goto unlock;
@@ -6384,6 +6394,10 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 		rp.instance = cp->instance;
 		err = mgmt_cmd_complete(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 					MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+		BT_DBG("Simply return: powered: %d, adv: %d, schd_instance: %d",
+		       hdev_is_powered(hdev),
+		       hci_dev_test_flag(hdev, HCI_ADVERTISING),
+		       schedule_instance);
 		goto unlock;
 	}
 
@@ -6403,10 +6417,15 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 
 	err = __hci_req_schedule_adv_instance(&req, schedule_instance, true);
 
-	if (!err)
+	BT_DBG("err: __hci_req_schedule_adv_instance(): %d", err);
+
+	if (!err) {
+		BT_DBG("executing hci_req_run: %d", err);
 		err = hci_req_run(&req, add_advertising_complete);
+	}
 
 	if (err < 0) {
+		BT_DBG("err: sending back MGMT_STATUS_FAILED: %d", err);
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				      MGMT_STATUS_FAILED);
 		mgmt_pending_remove(cmd);
@@ -6440,6 +6459,8 @@ static void remove_advertising_complete(struct hci_dev *hdev, u8 status,
 	cp = cmd->param;
 	rp.instance = cp->instance;
 
+	BT_DBG("instance %d", cp->instance);
+
 	mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode, MGMT_STATUS_SUCCESS,
 			  &rp, sizeof(rp));
 	mgmt_pending_remove(cmd);
@@ -6457,7 +6478,7 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 	struct hci_request req;
 	int err;
 
-	BT_DBG("%s", hdev->name);
+	BT_DBG("%s: instance %d", hdev->name, cp->instance);
 
 	hci_dev_lock(hdev);
 
@@ -6465,6 +6486,7 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 		err = mgmt_cmd_status(sk, hdev->id,
 				      MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_INVALID_PARAMS);
+		BT_DBG("Failed to find the instance %d", cp->instance);
 		goto unlock;
 	}
 
@@ -6475,12 +6497,15 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 			  "MGMT_OP_REMOVE_ADVERTISING error: pending command");
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_BUSY);
+		BT_DBG("find pending flags %d, %d, %d", MGMT_OP_ADD_ADVERTISING,
+		       MGMT_OP_REMOVE_ADVERTISING, MGMT_OP_SET_LE);
 		goto unlock;
 	}
 
 	if (list_empty(&hdev->adv_instances)) {
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_INVALID_PARAMS);
+		BT_DBG("adv_instances list_empty");
 		goto unlock;
 	}
 
@@ -6502,12 +6527,16 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 		err = mgmt_cmd_complete(sk, hdev->id,
 					MGMT_OP_REMOVE_ADVERTISING,
 					MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+		BT_DBG("Simply return: cmd_q empty: %d, powered: %d, adv: %d",
+		       skb_queue_empty(&req.cmd_q), hdev_is_powered(hdev),
+		       hci_dev_test_flag(hdev, HCI_ADVERTISING));
 		goto unlock;
 	}
 
 	cmd = mgmt_pending_add(sk, MGMT_OP_REMOVE_ADVERTISING, hdev, data,
 			       data_len);
 	if (!cmd) {
+		BT_DBG("mgmt_pending_add failed");
 		err = -ENOMEM;
 		goto unlock;
 	}
@@ -6515,8 +6544,10 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 	hci_req_add(&req, HCI_OP_READ_LOCAL_NAME, 0, NULL);
 
 	err = hci_req_run(&req, remove_advertising_complete);
-	if (err < 0)
+	if (err < 0) {
+		BT_DBG("mgmt_pending_add failed");
 		mgmt_pending_remove(cmd);
+	}
 
 unlock:
 	hci_dev_unlock(hdev);
@@ -6812,6 +6843,8 @@ void mgmt_set_powered_failed(struct hci_dev *hdev, int err)
 	struct mgmt_pending_cmd *cmd;
 	u8 status;
 
+	BT_DBG("%s: %d", hdev->name, err);
+
 	cmd = pending_find(MGMT_OP_SET_POWERED, hdev);
 	if (!cmd)
 		return;
@@ -6979,6 +7012,8 @@ void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
 	struct mgmt_ev_device_connected *ev = (void *) buf;
 	u16 eir_len = 0;
 
+	BT_DBG("");
+
 	bacpy(&ev->addr.bdaddr, &conn->dst);
 	ev->addr.type = link_to_bdaddr(conn->type, conn->dst_type);
 
@@ -7012,6 +7047,8 @@ void mgmt_device_connected(struct hci_dev *hdev, struct hci_conn *conn,
 static void disconnect_rsp(struct mgmt_pending_cmd *cmd, void *data)
 {
 	struct sock **sk = data;
+
+	BT_DBG("");
 
 	cmd->cmd_complete(cmd, 0);
 
@@ -7055,6 +7092,8 @@ void mgmt_device_disconnected(struct hci_dev *hdev, bdaddr_t *bdaddr,
 	struct mgmt_ev_device_disconnected ev;
 	struct sock *sk = NULL;
 
+	BT_DBG("reason: %d", reason);
+
 	/* The connection is still in hci_conn_hash so test for 1
 	 * instead of 0 to know if this is the last one.
 	 */
@@ -7091,6 +7130,8 @@ void mgmt_disconnect_failed(struct hci_dev *hdev, bdaddr_t *bdaddr,
 	struct mgmt_cp_disconnect *cp;
 	struct mgmt_pending_cmd *cmd;
 
+	BT_DBG("");
+
 	mgmt_pending_foreach(MGMT_OP_UNPAIR_DEVICE, hdev, unpair_device_rsp,
 			     hdev);
 
@@ -7114,6 +7155,8 @@ void mgmt_connect_failed(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 link_type,
 			 u8 addr_type, u8 status)
 {
 	struct mgmt_ev_connect_failed ev;
+
+	BT_DBG("");
 
 	/* The connection is still in hci_conn_hash so test for 1
 	 * instead of 0 to know if this is the last one.

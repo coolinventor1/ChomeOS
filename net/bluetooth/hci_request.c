@@ -45,6 +45,7 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	struct hci_dev *hdev = req->hdev;
 	struct sk_buff *skb;
 	unsigned long flags;
+	bool result;
 
 	BT_DBG("length %u", skb_queue_len(&req->cmd_q));
 
@@ -52,18 +53,23 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	 * commands queued on the HCI request queue.
 	 */
 	if (req->err) {
+		BT_DBG("req->err");
 		skb_queue_purge(&req->cmd_q);
 		return req->err;
 	}
 
 	/* Do not allow empty requests */
-	if (skb_queue_empty(&req->cmd_q))
+	if (skb_queue_empty(&req->cmd_q)) {
+		BT_DBG("skb_queue_empty(&req->cmd_q)");
 		return -ENODATA;
+	}
 
 	skb = skb_peek_tail(&req->cmd_q);
 	if (complete) {
+		BT_DBG("complete");
 		bt_cb(skb)->hci.req_complete = complete;
 	} else if (complete_skb) {
+		BT_DBG("complete_skb");
 		bt_cb(skb)->hci.req_complete_skb = complete_skb;
 		bt_cb(skb)->hci.req_flags |= HCI_REQ_SKB;
 	}
@@ -72,7 +78,9 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	skb_queue_splice_tail(&req->cmd_q, &hdev->cmd_q);
 	spin_unlock_irqrestore(&hdev->cmd_q.lock, flags);
 
-	queue_work(hdev->workqueue, &hdev->cmd_work);
+	BT_DBG("before queue_work");
+	result = queue_work(hdev->workqueue, &hdev->cmd_work);
+	BT_DBG("after queue_work result: %d", result);
 
 	return 0;
 }
@@ -90,7 +98,7 @@ int hci_req_run_skb(struct hci_request *req, hci_req_complete_skb_t complete)
 static void hci_req_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
 				  struct sk_buff *skb)
 {
-	BT_DBG("%s result 0x%2.2x", hdev->name, result);
+	BT_DBG("%s result 0x%2.2x req_status %d", hdev->name, result, hdev->req_status);
 
 	if (hdev->req_status == HCI_REQ_PEND) {
 		hdev->req_result = result;
@@ -200,6 +208,7 @@ int __hci_req_sync(struct hci_dev *hdev, int (*func)(struct hci_request *req,
 	hdev->req_status = HCI_REQ_PEND;
 
 	err = func(&req, opt);
+	BT_DBG("err of func(): %d", err);
 	if (err) {
 		if (hci_status)
 			*hci_status = HCI_ERROR_UNSPECIFIED;
@@ -210,6 +219,9 @@ int __hci_req_sync(struct hci_dev *hdev, int (*func)(struct hci_request *req,
 	set_current_state(TASK_INTERRUPTIBLE);
 
 	err = hci_req_run_skb(&req, hci_req_sync_complete);
+
+	BT_DBG("error in hci_req_run_skb(): %d", err);
+
 	if (err < 0) {
 		hdev->req_status = 0;
 
@@ -224,6 +236,7 @@ int __hci_req_sync(struct hci_dev *hdev, int (*func)(struct hci_request *req,
 		if (err == -ENODATA) {
 			if (hci_status)
 				*hci_status = 0;
+			BT_DBG("err ENODATA: return 0");
 			return 0;
 		}
 
@@ -233,7 +246,9 @@ int __hci_req_sync(struct hci_dev *hdev, int (*func)(struct hci_request *req,
 		return err;
 	}
 
+	BT_DBG("current->state before: %d", current->state);
 	schedule_timeout(timeout);
+	BT_DBG("current->state after: %d", current->state);
 
 	remove_wait_queue(&hdev->req_wait_q, &wait);
 
@@ -245,16 +260,25 @@ int __hci_req_sync(struct hci_dev *hdev, int (*func)(struct hci_request *req,
 		err = -bt_to_errno(hdev->req_result);
 		if (hci_status)
 			*hci_status = hdev->req_result;
+
+		BT_DBG("HCI_REQ_DONE err: %d", err);
+
 		break;
 
 	case HCI_REQ_CANCELED:
 		err = -hdev->req_result;
 		if (hci_status)
 			*hci_status = HCI_ERROR_UNSPECIFIED;
+
+		BT_DBG("HCI_REQ_CANCELED err: %d", err);
+
 		break;
 
 	default:
 		err = -ETIMEDOUT;
+
+		BT_DBG("default err: %d, req_status: %d", err, hdev->req_status);
+
 		if (hci_status)
 			*hci_status = HCI_ERROR_UNSPECIFIED;
 		break;
@@ -394,21 +418,29 @@ static void __hci_update_background_scan(struct hci_request *req)
 {
 	struct hci_dev *hdev = req->hdev;
 
+	BT_DBG("");
+
 	if (!test_bit(HCI_UP, &hdev->flags) ||
 	    test_bit(HCI_INIT, &hdev->flags) ||
 	    hci_dev_test_flag(hdev, HCI_SETUP) ||
 	    hci_dev_test_flag(hdev, HCI_CONFIG) ||
 	    hci_dev_test_flag(hdev, HCI_AUTO_OFF) ||
-	    hci_dev_test_flag(hdev, HCI_UNREGISTER))
+	    hci_dev_test_flag(hdev, HCI_UNREGISTER)) {
+		BT_DBG("early return due to some conditions");
 		return;
+	}
 
 	/* No point in doing scanning if LE support hasn't been enabled */
-	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED)) {
+		BT_DBG("return due to le not enabled");
 		return;
+	}
 
 	/* If discovery is active don't interfere with it */
-	if (hdev->discovery.state != DISCOVERY_STOPPED)
+	if (hdev->discovery.state != DISCOVERY_STOPPED) {
+		BT_DBG("return due to discovery state: hdev->discovery.state");
 		return;
+	}
 
 	/* Reset RSSI and UUID filters when starting background scanning
 	 * since these filters are meant for service discovery only.
@@ -426,9 +458,13 @@ static void __hci_update_background_scan(struct hci_request *req)
 		 * scanning.
 		 */
 
+		BT_DBG("empty pend_le_conns and empty pend_le_reports");
+
 		/* If controller is not scanning and not about to, we are done. */
-		if (!hci_dev_test_flag(hdev, HCI_LE_SCAN) && !hci_dev_test_flag(hdev, HCI_LE_SCAN_CHANGE_IN_PROGRESS))
+		if (!hci_dev_test_flag(hdev, HCI_LE_SCAN) && !hci_dev_test_flag(hdev, HCI_LE_SCAN_CHANGE_IN_PROGRESS)) {
+			BT_DBG("return due to le not scanning");
 			return;
+		}
 
 		BT_DBG("BT_DBG_DG: call hci_req_add_le_scan_disable: request:__hci_update_background_scan(1)\n");
 		hci_req_add_le_scan_disable(req);
@@ -438,13 +474,16 @@ static void __hci_update_background_scan(struct hci_request *req)
 		/* If there is at least one pending LE connection, we should
 		 * keep the background scan running.
 		 */
+		BT_DBG("pend_le_conns or pend_le_reports");
 
 		/* If controller is connecting, we should not start scanning
 		 * since some controllers are not able to scan and connect at
 		 * the same time.
 		 */
-		if (hci_lookup_le_connect(hdev))
+		if (hci_lookup_le_connect(hdev)) {
+			BT_DBG("return due to le connecting");
 			return;
+		}
 
 		/* If controller is currently scanning or about to, we stop it to ensure we
 		 * don't miss any advertising (due to duplicates filter).
@@ -864,6 +903,8 @@ void __hci_req_disable_advertising(struct hci_request *req)
 {
 	u8 enable = 0x00;
 
+	BT_DBG("");
+
 	hci_req_add(req, HCI_OP_LE_SET_ADV_ENABLE, sizeof(enable), &enable);
 }
 
@@ -932,8 +973,12 @@ void __hci_req_enable_advertising(struct hci_request *req)
 	bool connectable;
 	u32 flags;
 
-	if (hci_conn_num(hdev, LE_LINK) > 0)
+	BT_DBG("");
+
+	if (hci_conn_num(hdev, LE_LINK) > 0) {
+		BT_DBG("hci_conn_num > 0; return early.");
 		return;
+	}
 
 	/* Set advertising to "off" temporarily so that the we can call
 	 * hci_update_random_address & it's safe to go ahead
@@ -1076,8 +1121,10 @@ void __hci_req_update_scan_rsp_data(struct hci_request *req, u8 instance)
 		len = create_default_scan_rsp_data(hdev, cp.data);
 
 	if (hdev->scan_rsp_data_len == len &&
-	    !memcmp(cp.data, hdev->scan_rsp_data, len))
+	    !memcmp(cp.data, hdev->scan_rsp_data, len)) {
+		BT_DBG("adv scan_rsp_data hasn't changed.");
 		return;
+	}
 
 	memcpy(hdev->scan_rsp_data, cp.data, sizeof(cp.data));
 	hdev->scan_rsp_data_len = len;
@@ -1161,8 +1208,10 @@ void __hci_req_update_adv_data(struct hci_request *req, u8 instance)
 	struct hci_cp_le_set_adv_data cp;
 	u8 len;
 
-	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED)) {
+		BT_DBG("No HCI_LE_ENABLED");
 		return;
+	}
 
 	memset(&cp, 0, sizeof(cp));
 
@@ -1170,8 +1219,10 @@ void __hci_req_update_adv_data(struct hci_request *req, u8 instance)
 
 	/* There's nothing to do if the data hasn't changed */
 	if (hdev->adv_data_len == len &&
-	    memcmp(cp.data, hdev->adv_data, len) == 0)
+	    memcmp(cp.data, hdev->adv_data, len) == 0) {
+		BT_DBG("adv data hasn't changed.");
 		return;
+	}
 
 	memcpy(hdev->adv_data, cp.data, sizeof(cp.data));
 	hdev->adv_data_len = len;
@@ -1200,12 +1251,18 @@ void hci_req_reenable_advertising(struct hci_dev *hdev)
 {
 	struct hci_request req;
 
+	BT_DBG("");
+
 	if (!hci_dev_test_flag(hdev, HCI_ADVERTISING) &&
-	    list_empty(&hdev->adv_instances))
+	    list_empty(&hdev->adv_instances)) {
+		BT_DBG("hci_dev_test_flag(hdev, HCI_ADVERTISING): %d", hci_dev_test_flag(hdev, HCI_ADVERTISING));
+		BT_DBG("list_empty(&hdev->adv_instances): %d", list_empty(&hdev->adv_instances));
 		return;
+	}
 
 	hci_req_init(&req, hdev);
 
+	BT_DBG("cur_adv_instance: %d", hdev->cur_adv_instance);
 	if (hdev->cur_adv_instance) {
 		__hci_req_schedule_adv_instance(&req, hdev->cur_adv_instance,
 						true);
@@ -1256,16 +1313,24 @@ int __hci_req_schedule_adv_instance(struct hci_request *req, u8 instance,
 	struct adv_info *adv_instance = NULL;
 	u16 timeout;
 
-	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) ||
-	    list_empty(&hdev->adv_instances))
-		return -EPERM;
+	BT_DBG("instance: %d", instance);
 
-	if (hdev->adv_instance_timeout)
+	if (hci_dev_test_flag(hdev, HCI_ADVERTISING) ||
+	    list_empty(&hdev->adv_instances)) {
+		BT_DBG("-EPERM");
+		return -EPERM;
+	}
+
+	if (hdev->adv_instance_timeout) {
+		BT_DBG("-EBUSY");
 		return -EBUSY;
+	}
 
 	adv_instance = hci_find_adv_instance(hdev, instance);
-	if (!adv_instance)
+	if (!adv_instance) {
+		BT_DBG("-ENOENT");
 		return -ENOENT;
+	}
 
 	/* A zero timeout means unlimited advertising. As long as there is
 	 * only one instance, duration should be ignored. We still set a timeout
@@ -1299,15 +1364,20 @@ int __hci_req_schedule_adv_instance(struct hci_request *req, u8 instance,
 	 */
 	if (!force && hdev->cur_adv_instance == instance &&
 	    hci_dev_test_flag(hdev, HCI_LE_ADV)) {
+		BT_DBG("same instance");
 		/* If advertising parameters have been changed, we need to
 		 * update the parameters and re-enable advertising.
 		 */
 		if (hdev->le_adv_param_changed) {
+			BT_DBG("le_adv_param_changed");
 			__hci_req_enable_advertising(req);
 			hdev->le_adv_param_changed = false;
 		}
+
 		return 0;
 	}
+
+	BT_DBG("HCI_LE_ENABLED: %d", hci_dev_test_flag(hdev, HCI_LE_ENABLED));
 
 	hdev->cur_adv_instance = instance;
 	__hci_req_update_adv_data(req, instance);
@@ -1315,11 +1385,15 @@ int __hci_req_schedule_adv_instance(struct hci_request *req, u8 instance,
 	__hci_req_enable_advertising(req);
 	hdev->le_adv_param_changed = false;
 
+	BT_DBG("update adv data, rsp, and enable adv.");
+
 	return 0;
 }
 
 static void cancel_adv_timeout(struct hci_dev *hdev)
 {
+	BT_DBG("");
+
 	if (hdev->adv_instance_timeout) {
 		hdev->adv_instance_timeout = 0;
 		cancel_delayed_work(&hdev->adv_instance_expire);
@@ -1344,6 +1418,8 @@ void hci_req_clear_adv_instance(struct hci_dev *hdev, struct sock *sk,
 	struct adv_info *adv_instance, *n, *next_instance = NULL;
 	int err;
 	u8 rem_inst;
+
+	BT_DBG("instance: %d, force: %d", instance, force);
 
 	/* Cancel any timeout concerning the removed instance(s). */
 	if (!instance || hdev->cur_adv_instance == instance)
@@ -1396,6 +1472,8 @@ static void set_random_addr(struct hci_request *req, bdaddr_t *rpa)
 {
 	struct hci_dev *hdev = req->hdev;
 
+	BT_DBG("");
+
 	/* If we're advertising or initiating an LE connection we can't
 	 * go ahead and change the random address at this time. This is
 	 * because the eventual initiator address used for the
@@ -1420,6 +1498,8 @@ int hci_update_random_address(struct hci_request *req, bool require_privacy,
 {
 	struct hci_dev *hdev = req->hdev;
 	int err;
+
+	BT_DBG("");
 
 	/* EVE ONLY: Caller must make sure adv will not be on when this
 	 * func's enqueued commands run!
@@ -1719,6 +1799,8 @@ static void discoverable_update_work(struct work_struct *work)
 void __hci_abort_conn(struct hci_request *req, struct hci_conn *conn,
 		      u8 reason)
 {
+	BT_DBG("reason: %d", reason);
+
 	switch (conn->state) {
 	case BT_CONNECTED:
 	case BT_CONFIG:
@@ -1787,6 +1869,8 @@ void __hci_abort_conn(struct hci_request *req, struct hci_conn *conn,
 
 static void abort_conn_complete(struct hci_dev *hdev, u8 status, u16 opcode)
 {
+	BT_DBG("status: 0x%2.2x", status);
+
 	if (status)
 		BT_DBG("Failed to abort connection: status 0x%2.2x", status);
 }
@@ -1795,6 +1879,8 @@ int hci_abort_conn(struct hci_conn *conn, u8 reason)
 {
 	struct hci_request req;
 	int err;
+
+	BT_DBG("reason: %d", reason);
 
 	hci_req_init(&req, conn->hdev);
 
@@ -1825,9 +1911,13 @@ static void bg_scan_update(struct work_struct *work)
 	u8 status;
 	int err;
 
+	BT_DBG("");
+
 	err = hci_req_sync(hdev, update_bg_scan, 0, HCI_CMD_TIMEOUT, &status);
 	if (!err)
 		return;
+
+	BT_DBG("failed to do update_bg_scan");
 
 	hci_dev_lock(hdev);
 

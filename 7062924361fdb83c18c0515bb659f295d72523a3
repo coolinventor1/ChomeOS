@@ -22,6 +22,30 @@
       "revId": "7062924361fdb83c18c0515bb659f295d72523a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d2d038_17083239",
+        "filename": "drivers/media/v4l2-core/v4l2-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-09-26T15:15:26Z",
+      "side": 1,
+      "message": "Thanks, can you please provide this feedback upstream? I guess here:\nhttps://patchwork.kernel.org/patch/9910003/ ?\nThis is just a backport and fixes have to go upstream first.",
+      "parentUuid": "88088f5d_33f275f6",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 43
+      },
+      "revId": "7062924361fdb83c18c0515bb659f295d72523a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

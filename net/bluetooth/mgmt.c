@@ -1037,7 +1037,7 @@ static int set_powered(struct sock *sk, struct hci_dev *hdev, void *data,
 	struct mgmt_pending_cmd *cmd;
 	int err;
 
-	BT_DBG("request for %s", hdev->name);
+	BT_DBG("request for %s: val = %d", hdev->name, cp->val);
 
 	if (cp->val != 0x00 && cp->val != 0x01)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_POWERED,
@@ -6230,6 +6230,8 @@ static void add_advertising_complete(struct hci_dev *hdev, u8 status,
 	cp = cmd->param;
 	rp.instance = cp->instance;
 
+	BT_DBG("instance %d", cp->instance);
+
 	if (status)
 		mgmt_cmd_status(cmd->sk, cmd->index, cmd->opcode,
 				mgmt_status(status));
@@ -6259,7 +6261,7 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_pending_cmd *cmd;
 	struct hci_request req;
 
-	BT_DBG("%s", hdev->name);
+	BT_DBG("%s: instance %d", hdev->name, cp->instance);
 
 	status = mgmt_le_support(hdev);
 	if (status)
@@ -6316,6 +6318,8 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 				   cp->data + cp->adv_data_len,
 				   timeout, duration);
 	if (err < 0) {
+		BT_DBG("%s: instance %d, err %d", hdev->name, cp->instance,
+		       err);
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				      MGMT_STATUS_FAILED);
 		goto unlock;
@@ -6355,6 +6359,10 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 		rp.instance = cp->instance;
 		err = mgmt_cmd_complete(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 					MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+		BT_DBG("Simply return: powered: %d, adv: %d, schd_instance: %d",
+		       hdev_is_powered(hdev),
+		       hci_dev_test_flag(hdev, HCI_ADVERTISING),
+		       schedule_instance);
 		goto unlock;
 	}
 
@@ -6374,10 +6382,15 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 
 	err = __hci_req_schedule_adv_instance(&req, schedule_instance, true);
 
-	if (!err)
+	BT_DBG("err: __hci_req_schedule_adv_instance(): %d", err);
+
+	if (!err) {
+		BT_DBG("executing hci_req_run: %d", err);
 		err = hci_req_run(&req, add_advertising_complete);
+	}
 
 	if (err < 0) {
+		BT_DBG("err: sending back MGMT_STATUS_FAILED: %d", err);
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				      MGMT_STATUS_FAILED);
 		mgmt_pending_remove(cmd);
@@ -6411,6 +6424,8 @@ static void remove_advertising_complete(struct hci_dev *hdev, u8 status,
 	cp = cmd->param;
 	rp.instance = cp->instance;
 
+	BT_DBG("instance %d", cp->instance);
+
 	mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode, MGMT_STATUS_SUCCESS,
 			  &rp, sizeof(rp));
 	mgmt_pending_remove(cmd);
@@ -6428,7 +6443,7 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 	struct hci_request req;
 	int err;
 
-	BT_DBG("%s", hdev->name);
+	BT_DBG("%s: instance %d", hdev->name, cp->instance);
 
 	hci_dev_lock(hdev);
 
@@ -6436,6 +6451,7 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 		err = mgmt_cmd_status(sk, hdev->id,
 				      MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_INVALID_PARAMS);
+		BT_DBG("Failed to find the instance %d", cp->instance);
 		goto unlock;
 	}
 
@@ -6444,12 +6460,15 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 	    pending_find(MGMT_OP_SET_LE, hdev)) {
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_BUSY);
+		BT_DBG("find pending flags %d, %d, %d", MGMT_OP_ADD_ADVERTISING,
+		       MGMT_OP_REMOVE_ADVERTISING, MGMT_OP_SET_LE);
 		goto unlock;
 	}
 
 	if (list_empty(&hdev->adv_instances)) {
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADVERTISING,
 				      MGMT_STATUS_INVALID_PARAMS);
+		BT_DBG("adv_instances list_empty");
 		goto unlock;
 	}
 
@@ -6471,12 +6490,16 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 		err = mgmt_cmd_complete(sk, hdev->id,
 					MGMT_OP_REMOVE_ADVERTISING,
 					MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+		BT_DBG("Simply return: cmd_q empty: %d, powered: %d, adv: %d",
+		       skb_queue_empty(&req.cmd_q), hdev_is_powered(hdev),
+		       hci_dev_test_flag(hdev, HCI_ADVERTISING));
 		goto unlock;
 	}
 
 	cmd = mgmt_pending_add(sk, MGMT_OP_REMOVE_ADVERTISING, hdev, data,
 			       data_len);
 	if (!cmd) {
+		BT_DBG("mgmt_pending_add failed");
 		err = -ENOMEM;
 		goto unlock;
 	}
@@ -6484,8 +6507,10 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 	hci_req_add(&req, HCI_OP_READ_LOCAL_NAME, 0, NULL);
 
 	err = hci_req_run(&req, remove_advertising_complete);
-	if (err < 0)
+	if (err < 0) {
+		BT_DBG("mgmt_pending_add failed");
 		mgmt_pending_remove(cmd);
+	}
 
 unlock:
 	hci_dev_unlock(hdev);

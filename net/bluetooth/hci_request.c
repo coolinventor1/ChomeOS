@@ -45,6 +45,7 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	struct hci_dev *hdev = req->hdev;
 	struct sk_buff *skb;
 	unsigned long flags;
+	bool result;
 
 	BT_DBG("length %u", skb_queue_len(&req->cmd_q));
 
@@ -52,18 +53,23 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	 * commands queued on the HCI request queue.
 	 */
 	if (req->err) {
+		BT_DBG("req->err");
 		skb_queue_purge(&req->cmd_q);
 		return req->err;
 	}
 
 	/* Do not allow empty requests */
-	if (skb_queue_empty(&req->cmd_q))
+	if (skb_queue_empty(&req->cmd_q)) {
+		BT_DBG("skb_queue_empty(&req->cmd_q)");
 		return -ENODATA;
+	}
 
 	skb = skb_peek_tail(&req->cmd_q);
 	if (complete) {
+		BT_DBG("complete");
 		bt_cb(skb)->hci.req_complete = complete;
 	} else if (complete_skb) {
+		BT_DBG("complete_skb");
 		bt_cb(skb)->hci.req_complete_skb = complete_skb;
 		bt_cb(skb)->hci.req_flags |= HCI_REQ_SKB;
 	}
@@ -72,7 +78,9 @@ static int req_run(struct hci_request *req, hci_req_complete_t complete,
 	skb_queue_splice_tail(&req->cmd_q, &hdev->cmd_q);
 	spin_unlock_irqrestore(&hdev->cmd_q.lock, flags);
 
-	queue_work(hdev->workqueue, &hdev->cmd_work);
+	BT_DBG("before queue_work");
+	result = queue_work(hdev->workqueue, &hdev->cmd_work);
+	BT_DBG("after queue_work result: %d", result);
 
 	return 0;
 }
@@ -923,8 +931,10 @@ void __hci_req_enable_advertising(struct hci_request *req)
 	bool connectable;
 	u32 flags;
 
-	if (hci_conn_num(hdev, LE_LINK) > 0)
+	if (hci_conn_num(hdev, LE_LINK) > 0) {
+		BT_DBG("hci_conn_num > 0");
 		return;
+	}
 
 	/* Set advertising to "off" temporarily so that the we can call
 	 * hci_update_random_address & it's safe to go ahead
@@ -1067,8 +1077,10 @@ void __hci_req_update_scan_rsp_data(struct hci_request *req, u8 instance)
 		len = create_default_scan_rsp_data(hdev, cp.data);
 
 	if (hdev->scan_rsp_data_len == len &&
-	    !memcmp(cp.data, hdev->scan_rsp_data, len))
+	    !memcmp(cp.data, hdev->scan_rsp_data, len)) {
+		BT_DBG("adv scan_rsp_data hasn't changed.");
 		return;
+	}
 
 	memcpy(hdev->scan_rsp_data, cp.data, sizeof(cp.data));
 	hdev->scan_rsp_data_len = len;
@@ -1152,8 +1164,10 @@ void __hci_req_update_adv_data(struct hci_request *req, u8 instance)
 	struct hci_cp_le_set_adv_data cp;
 	u8 len;
 
-	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED)) {
+		BT_DBG("No HCI_LE_ENABLED");
 		return;
+	}
 
 	memset(&cp, 0, sizeof(cp));
 
@@ -1161,8 +1175,10 @@ void __hci_req_update_adv_data(struct hci_request *req, u8 instance)
 
 	/* There's nothing to do if the data hasn't changed */
 	if (hdev->adv_data_len == len &&
-	    memcmp(cp.data, hdev->adv_data, len) == 0)
+	    memcmp(cp.data, hdev->adv_data, len) == 0) {
+		BT_DBG("adv data hasn't changed.");
 		return;
+	}
 
 	memcpy(hdev->adv_data, cp.data, sizeof(cp.data));
 	hdev->adv_data_len = len;
@@ -1290,21 +1306,28 @@ int __hci_req_schedule_adv_instance(struct hci_request *req, u8 instance,
 	 */
 	if (!force && hdev->cur_adv_instance == instance &&
 	    hci_dev_test_flag(hdev, HCI_LE_ADV)) {
+		BT_DBG("same instance");
 		/* If advertising parameters have been changed, we need to
 		 * update the parameters and re-enable advertising.
 		 */
 		if (hdev->le_adv_param_changed) {
+			BT_DBG("le_adv_param_changed");
 			__hci_req_enable_advertising(req);
 			hdev->le_adv_param_changed = false;
 		}
+
 		return 0;
 	}
+
+	BT_DBG("HCI_LE_ENABLED: %d", hci_dev_test_flag(hdev, HCI_LE_ENABLED));
 
 	hdev->cur_adv_instance = instance;
 	__hci_req_update_adv_data(req, instance);
 	__hci_req_update_scan_rsp_data(req, instance);
 	__hci_req_enable_advertising(req);
 	hdev->le_adv_param_changed = false;
+
+	BT_DBG("update adv data, rsp, and enable adv.");
 
 	return 0;
 }

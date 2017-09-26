@@ -2163,6 +2163,9 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 		} else
 			conn->state = BT_CONNECTED;
 
+		BT_DBG("conn type: %d, conn state: %d",
+		       conn->type, conn->state);
+
 		hci_debugfs_create_conn(conn);
 		hci_conn_add_sysfs(conn);
 
@@ -2178,6 +2181,7 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 			cp.handle = ev->handle;
 			hci_send_cmd(hdev, HCI_OP_READ_REMOTE_FEATURES,
 				     sizeof(cp), &cp);
+			BT_DBG("Get remote features");
 
 			hci_req_update_scan(hdev);
 		}

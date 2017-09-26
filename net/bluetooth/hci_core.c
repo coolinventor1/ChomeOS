@@ -1632,6 +1632,8 @@ int hci_dev_close(__u16 dev)
 	struct hci_dev *hdev;
 	int err;
 
+	BT_DBG("%d", dev);
+
 	hdev = hci_dev_get(dev);
 	if (!hdev)
 		return -ENODEV;
@@ -1690,6 +1692,8 @@ int hci_dev_reset(__u16 dev)
 	struct hci_dev *hdev;
 	int err;
 
+	BT_DBG("%d", dev);
+
 	hdev = hci_dev_get(dev);
 	if (!hdev)
 		return -ENODEV;
@@ -1720,6 +1724,8 @@ int hci_dev_reset_stat(__u16 dev)
 {
 	struct hci_dev *hdev;
 	int ret = 0;
+
+	BT_DBG("%d", dev);
 
 	hdev = hci_dev_get(dev);
 	if (!hdev)
@@ -2665,12 +2671,17 @@ int hci_add_adv_instance(struct hci_dev *hdev, u8 instance, u32 flags,
 		       sizeof(adv_instance->scan_rsp_data));
 	} else {
 		if (hdev->adv_instance_cnt >= HCI_MAX_ADV_INSTANCES ||
-		    instance < 1 || instance > HCI_MAX_ADV_INSTANCES)
+		    instance < 1 || instance > HCI_MAX_ADV_INSTANCES) {
+			BT_DBG("instance %d, adv_instance_cnt %d", instance,
+			       hdev->adv_instance_cnt);
 			return -EOVERFLOW;
+		}
 
 		adv_instance = kzalloc(sizeof(*adv_instance), GFP_KERNEL);
-		if (!adv_instance)
+		if (!adv_instance) {
+			BT_DBG("adv_instnce ENOMEM");
 			return -ENOMEM;
+		}
 
 		adv_instance->pending = true;
 		adv_instance->instance = instance;

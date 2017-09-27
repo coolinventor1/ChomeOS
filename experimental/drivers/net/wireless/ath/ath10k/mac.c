@@ -7808,14 +7808,21 @@ ath10k_mac_update_vif_chan(struct ath10k *ar,
 			continue;
 
 		ret = ath10k_mac_setup_bcn_tmpl(arvif);
-		if (ret)
+		if (ret) {
 			ath10k_warn(ar, "failed to update bcn tmpl during csa: %d\n",
 				    ret);
 
+			/* firmware will assert if beancon template is not
+			 * setup when bring up vdev for AP/IBSS */
+			continue;
+		}
+
 		ret = ath10k_mac_setup_prb_tmpl(arvif);
-		if (ret)
+		if (ret) {
 			ath10k_warn(ar, "failed to update prb tmpl during csa: %d\n",
 				    ret);
+			continue;
+		}
 
 		ret = ath10k_vdev_restart(arvif, &vifs[i].new_ctx->def);
 		if (ret) {

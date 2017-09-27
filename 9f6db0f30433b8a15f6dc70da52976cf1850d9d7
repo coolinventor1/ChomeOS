@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1279d82e_843b3f18",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-09-27T02:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a3a22d_dd183dab",
+      "range": {
+        "startLine": 876,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 38
+      },
+      "revId": "9f6db0f30433b8a15f6dc70da52976cf1850d9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c2939d7_7c40dd94",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T22:05:24Z",
       "side": 1,
       "message": "I do not think this is quite right, because HID direction is counterclockwise, whereas Linux is clockwise. I think you need:\n\nif (value \u003c\u003d field-\u003elogical_maximum / 2)\n        td-\u003ecurdata.a \u003d -value;\nelse\n        td-\u003ecurdata.a \u003d field-\u003elogical_maximum - value;\n\nOr maybe:\n\ntd-\u003ecurdata.a \u003d -value;\nif (value \u003e\u003d field-\u003elogical_maximum / 2)\n        td-\u003ecurdata.a +\u003d field-\u003elogical_maximum;\n\nI.e when HID reports 359 degrees Linux orientation should be 1 (and for HID 315 Linux is 45), and for HID 45 Linux is -45.\n\nPlease post upstream so people familiar with MS HID could comment and confirm whereas MS HID 0 is due North or due East.",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 36
+      },
+      "revId": "9f6db0f30433b8a15f6dc70da52976cf1850d9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59fa3b32_16c48ca8",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-09-27T02:48:00Z",
+      "side": 1,
+      "message": "I think simply changing it to \n  \n  if (value \u003e\u003d field-\u003elogical_maximum / 2)\n          td-\u003ecurdata.a -\u003d field-\u003elogical_maximum;\n  td-\u003ecurdata.a \u003d -value;\n\n(invert the last assignment, since it\u0027s has the range of [-M/2,M/2])",
+      "parentUuid": "1c2939d7_7c40dd94",
       "range": {
         "startLine": 878,
         "startChar": 0,

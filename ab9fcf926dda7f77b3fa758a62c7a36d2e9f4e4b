@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4539aad8_e608a113",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-27T19:57:00Z",
+      "side": 1,
+      "message": "To me it\u0027s really weird to use this in a case where you\u0027re calling a generic function (AKA not a \"readx\" type function).  ...but I guess it does work...",
+      "range": {
+        "startLine": 1227,
+        "startChar": 7,
+        "endLine": 1227,
+        "endChar": 25
+      },
+      "revId": "ab9fcf926dda7f77b3fa758a62c7a36d2e9f4e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

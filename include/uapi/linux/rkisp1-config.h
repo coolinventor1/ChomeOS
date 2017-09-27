@@ -471,7 +471,7 @@ struct cifisp_isp_meas_cfg {
 	struct cifisp_afc_config afc_config;
 };
 
-struct cifisp_isp_params_cfg {
+struct rkisp1_isp_params_cfg {
 	/* mask the enable bits of which module  should be updated */
 	unsigned int module_en_update;
 	/* mask the enable value of each module, only update the module which correspond
@@ -535,7 +535,7 @@ struct cifisp_stat {
 	struct cifisp_hist_stat hist;
 };
 
-struct cifisp_stat_buffer {
+struct rkisp1_stat_buffer {
 	unsigned int meas_type;
 	unsigned int frame_id;
 	struct cifisp_stat params;

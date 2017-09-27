@@ -656,6 +656,9 @@ struct v4l2_pix_format {
 #define V4L2_META_FMT_IPU3_STAT_DVS	v4l2_fourcc('i', 'p', '3', 'd') /* IPU3 DVS statistics */
 #define V4L2_META_FMT_IPU3_STAT_LACE	v4l2_fourcc('i', 'p', '3', 'l') /* IPU3 LACE statistics */
 
+#define V4L2_META_FMT_RK_PARAMS	v4l2_fourcc('r','k','3','p') /* Rockchip params */
+#define V4L2_META_FMT_RK_STAT_3A v4l2_fourcc('r','k','3','s') /* Rockchip 3A statistics */
+
 /* priv field value to indicates that subsequent fields are valid. */
 #define V4L2_PIX_FMT_PRIV_MAGIC		0xfeedcafe
 

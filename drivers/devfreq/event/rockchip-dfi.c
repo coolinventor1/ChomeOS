@@ -93,6 +93,7 @@ struct dmc_usage {
  * generated to indicate the DDR frequency should be changed.
  */
 struct rockchip_dfi {
+	struct devfreq *devfreq;
 	struct devfreq_event_dev *edev;
 	struct devfreq_event_desc *desc;
 	struct dmc_usage ch_usage[RK3399_DMC_NUM_CH];
@@ -281,8 +282,15 @@ static int rockchip_dfi_get_event(struct devfreq_event_dev *edev,
 static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 {
 	struct rockchip_dfi *info = data;
-	struct devfreq *devfreq = dev_get_drvdata(&info->edev->dev);
+	struct devfreq *devfreq;
 
+	if (IS_ERR_OR_NULL(info->devfreq))
+		info->devfreq = devfreq_get_devfreq_by_phandle(info->dev, 0);
+
+	if (IS_ERR(info->devfreq))
+		return IRQ_HANDLED;
+
+	devfreq = info->devfreq;
 	mutex_lock(&devfreq->lock);
 	if (info->enabled)
 		update_devfreq(devfreq);
@@ -294,13 +302,9 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 static irqreturn_t ddrmon_isr(int irq, void *dev_id)
 {
 	struct rockchip_dfi *info = dev_id;
-	struct devfreq *devfreq = dev_get_drvdata(&info->edev->dev);
 	void __iomem *dfi_regs = info->regs;
 	irqreturn_t ret = IRQ_NONE;
 	u32 val;
-
-	if (!devfreq)
-		return IRQ_HANDLED;
 
 	val = readl_relaxed(dfi_regs + DDRMON_INT_STATUS);
 	if (val & CH_THRESHOLD_MASK) {

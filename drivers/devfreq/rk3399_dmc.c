@@ -909,7 +909,6 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		per_cpu(cpufreq_cur, cpu_tmp) = policy.cur;
 	}
 
-	dev_set_drvdata(&data->edev->dev, data->devfreq);
 	ret = devfreq_add_governor(&rk3399_dfi_governor);
 	if (ret < 0) {
 		dev_err(dev, "Failed to add dfi governor\n");

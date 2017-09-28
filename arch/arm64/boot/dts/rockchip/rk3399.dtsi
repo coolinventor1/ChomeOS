@@ -1759,6 +1759,7 @@
 	dfi: dfi@ff630000 {
 		reg = <0x00 0xff630000 0x00 0x4000>;
 		compatible = "rockchip,rk3399-dfi";
+		devfreq = <&dmc>;
 		rockchip,pmu = <&pmugrf>;
 		interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH 0>;
 		clocks = <&cru PCLK_DDR_MON>;

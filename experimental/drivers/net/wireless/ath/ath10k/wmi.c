@@ -6901,7 +6901,7 @@ void ath10k_wmi_start_scan_init(struct ath10k *ar,
 	arg->dwell_time_passive = 150;
 	arg->min_rest_time = 50;
 	arg->max_rest_time = 500;
-	arg->repeat_probe_time = 0;
+	arg->repeat_probe_time = 10;
 	arg->probe_spacing_time = 0;
 	arg->idle_time = 25;
 	arg->max_scan_time = 20000;

@@ -7798,8 +7798,9 @@ ath10k_mac_update_vif_chan(struct ath10k *ar,
 	spin_unlock_bh(&ar->data_lock);
 
 	for (i = 0; i < n_vifs; i++) {
-		arvif = (void *)vifs[i].vif->drv_priv;
+		struct ieee80211_vif *vif = vifs[i].vif;
 
+		arvif = (void *)vif->drv_priv;
 		if (WARN_ON(!arvif->is_started))
 			continue;
 
@@ -7821,6 +7822,22 @@ ath10k_mac_update_vif_chan(struct ath10k *ar,
 			ath10k_warn(ar, "failed to restart vdev %d: %d\n",
 				    arvif->vdev_id, ret);
 			continue;
+		}
+
+		/* firmware will assert if there is no self peer
+		 * when bringing up vdev for AP/IBSS */
+		if (arvif->vdev_type == WMI_VDEV_TYPE_AP ||
+		    arvif->vdev_type == WMI_VDEV_TYPE_IBSS) {
+			spin_lock_bh(&ar->data_lock);
+			if (!ath10k_peer_find(arvif->ar,
+					      arvif->vdev_id, vif->addr)) {
+				spin_unlock_bh(&ar->data_lock);
+				ath10k_warn(ar,
+					    "failed to get peer %pM:vdev %d\n",
+					    vif->addr, arvif->vdev_id);
+				continue;
+			}
+			spin_unlock_bh(&ar->data_lock);
 		}
 
 		ret = ath10k_wmi_vdev_up(arvif->ar, arvif->vdev_id, arvif->aid,

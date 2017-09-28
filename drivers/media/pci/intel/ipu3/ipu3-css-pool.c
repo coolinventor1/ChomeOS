@@ -39,6 +39,26 @@ void ipu3_css_dma_free(struct device *dma_dev, struct ipu3_css_map *map)
 	map->vaddr = NULL;
 }
 
+int ipu3_css_dma_buffer_resize(struct device *dma_dev,
+			       struct ipu3_css_map *map, size_t size)
+{
+	if ((map->size < size) && map->vaddr) {
+		dev_warn(dma_dev, "dma buffer is resized from %zu to %zu",
+			 map->size, size);
+
+		dma_free_coherent(dma_dev, map->size, map->vaddr, map->daddr);
+
+		map->vaddr = dma_alloc_coherent(dma_dev, size,
+						&map->daddr, GFP_KERNEL);
+		if (!map->vaddr)
+			return -ENOMEM;
+
+		map->size = size;
+	}
+
+	return 0;
+}
+
 void ipu3_css_pool_cleanup(struct device *dma_dev, struct ipu3_css_pool *pool)
 {
 	int i;

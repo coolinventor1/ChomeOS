@@ -186,7 +186,6 @@ void imgu_buffer_done(struct imgu_device *imgu, struct vb2_buffer *vb,
 			enum vb2_buffer_state state);
 int imgu_queue_buffers(struct imgu_device *imgu, bool initial);
 void imgu_dummybufs_cleanup(struct imgu_device *imgu);
-int imgu_dummybufs_init(struct imgu_device *imgu);
 
 int ipu3_v4l2_register(struct imgu_device *dev);
 int ipu3_v4l2_unregister(struct imgu_device *dev);

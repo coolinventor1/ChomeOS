@@ -4911,6 +4911,8 @@ static int ath10k_start(struct ieee80211_hw *hw)
 		clear_bit(ATH10K_FLAG_BTCOEX, &ar->dev_flags);
 	}
 
+	ath10k_wmi_chatter_set_mode(ar, WMI_CHATTER_MODE_MANUAL_EXIT);
+
 	ar->num_started_vdevs = 0;
 	ath10k_regd_update(ar);
 

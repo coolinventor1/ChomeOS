@@ -2397,6 +2397,10 @@ struct wmi_tlv_wow_del_pattern_cmd {
 	__le32 pattern_type;
 } __packed;
 
+struct wmi_tlv_chatter_set_mode_cmd {
+	__le32 chatter_mode;
+} __packed;
+
 /* TDLS Options */
 enum wmi_tlv_tdls_options {
 	WMI_TLV_TDLS_OFFCHAN_EN = BIT(0),

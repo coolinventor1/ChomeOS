@@ -7400,6 +7400,13 @@ struct wmi_pdev_chan_info_req_cmd {
 	__le32 reserved;
 } __packed;
 
+enum wmi_chatter_mode {
+	WMI_CHATTER_MODE_AUTO,
+	WMI_CHATTER_MODE_MANUAL_ENTER,
+	WMI_CHATTER_MODE_MANUAL_EXIT,
+	WMI_CHATTER_MODE_MAX
+};
+
 struct ath10k;
 struct ath10k_vif;
 struct ath10k_fw_stats_pdev;

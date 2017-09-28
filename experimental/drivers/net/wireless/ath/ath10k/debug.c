@@ -3255,7 +3255,7 @@ int ath10k_debug_register(struct ath10k *ar)
 	init_completion(&ar->debug.tpc_complete);
 	init_completion(&ar->debug.fw_stats_complete);
 
-	debugfs_create_file("fw_stats", 0400, ar->debug.debugfs_phy, ar,
+	debugfs_create_file("fw_stats", 0440, ar->debug.debugfs_phy, ar,
 			    &fops_fw_stats);
 
 	debugfs_create_file("fw_reset_stats", 0400, ar->debug.debugfs_phy, ar,

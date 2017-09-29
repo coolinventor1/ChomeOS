@@ -1031,7 +1031,7 @@ ap_i2c_audio: &i2c8 {
 
 &usbdrd_dwc3_1 {
 	status = "okay";
-	dr_mode = "peripheral";
+	dr_mode = "otg";
 };
 
 &vopb {

@@ -2169,7 +2169,7 @@ err:
 }
 
 /* TODO: should add RKISP1_PARAMS_FMT pixel format  to V4L2 framework ? */
-static int rkisp1_params_g_fmt_vid_cap(struct file *file, void *fh,
+static int rkisp1_params_g_fmt_vid_out(struct file *file, void *fh,
 				       struct v4l2_format *f)
 {
 	/*
@@ -2179,7 +2179,7 @@ static int rkisp1_params_g_fmt_vid_cap(struct file *file, void *fh,
 	return 0;
 }
 
-static int rkisp1_params_s_fmt_vid_cap(struct file *file, void *priv,
+static int rkisp1_params_s_fmt_vid_out(struct file *file, void *priv,
 				       struct v4l2_format *f)
 {
 	/*
@@ -2189,7 +2189,7 @@ static int rkisp1_params_s_fmt_vid_cap(struct file *file, void *priv,
 	return 0;
 }
 
-static int rkisp1_params_try_fmt_vid_cap(struct file *file, void *priv,
+static int rkisp1_params_try_fmt_vid_out(struct file *file, void *priv,
 					 struct v4l2_format *f)
 {
 	/*
@@ -2268,9 +2268,9 @@ static const struct v4l2_ioctl_ops rkisp1_params_ioctl = {
 	.vidioc_expbuf = vb2_ioctl_expbuf,
 	.vidioc_streamon = rkisp1_params_streamon,
 	.vidioc_streamoff = rkisp1_params_streamoff,
-	.vidioc_g_fmt_vid_cap = rkisp1_params_g_fmt_vid_cap,
-	.vidioc_s_fmt_vid_cap = rkisp1_params_s_fmt_vid_cap,
-	.vidioc_try_fmt_vid_cap = rkisp1_params_try_fmt_vid_cap,
+	.vidioc_g_fmt_vid_out = rkisp1_params_g_fmt_vid_out,
+	.vidioc_s_fmt_vid_out = rkisp1_params_s_fmt_vid_out,
+	.vidioc_try_fmt_vid_out = rkisp1_params_try_fmt_vid_out,
 	.vidioc_querycap = rkisp1_params_querycap
 };
 
@@ -2381,7 +2381,8 @@ int rkisp1_register_params_vdev(struct rkisp1_isp_params_vdev *params_vdev,
 	isp_params_pool_init(&params_vdev->params_pool);
 
 	strlcpy(vdev->name, "rkisp1-input-params", sizeof(vdev->name));
-	vdev->vfl_type = V4L2_CAP_VIDEO_OUTPUT;
+	/* vdev->vfl_type = V4L2_CAP_VIDEO_OUTPUT; */
+	vdev->vfl_dir = VFL_DIR_TX;
 	video_set_drvdata(vdev, params_vdev);
 	vdev->ioctl_ops = &rkisp1_params_ioctl;
 	vdev->fops = &rkisp1_params_fops;

@@ -53,7 +53,8 @@ static int rkisp1_stats_g_fmt_vid_cap(struct file *file, void *fh,
 	 * Dummy function needed to allow allocation of
 	 * buffers on this device
 	 */
-	return -EPERM;
+	return 0;
+	/* return -EPERM; */
 }
 
 static int rkisp1_stats_s_fmt_vid_cap(struct file *file, void *priv,
@@ -63,7 +64,8 @@ static int rkisp1_stats_s_fmt_vid_cap(struct file *file, void *priv,
 	 * Dummy function needed to allow allocation of
 	 * buffers on this device
 	 */
-	return -EPERM;
+	return 0;
+	/* return -EPERM; */
 }
 
 static int rkisp1_stats_try_fmt_vid_cap(struct file *file, void *priv,
@@ -73,7 +75,8 @@ static int rkisp1_stats_try_fmt_vid_cap(struct file *file, void *priv,
 	 * Dummy function needed to allow allocation of
 	 * buffers on this device
 	 */
-	return -EPERM;
+	return 0;
+	/* return -EPERM; */
 }
 
 static int rkisp1_stats_querycap(struct file *file,

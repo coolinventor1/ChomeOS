@@ -22,6 +22,30 @@
       "revId": "5e94904833909eb0107aeb412e03034c84a804a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada026e6_6b4c6004",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-29T04:07:43Z",
+      "side": 1,
+      "message": "We can get the offset even inside cio2_fbpt_entry_init_buf() with interrupts disabled, because it\u0027s just a trivial operation of reading one integer from the sglist.\n\nI went with a field in cio2_buffer for simplicity, to avoid scattering sglist operations outside cio2_vb2_buf_init().",
+      "parentUuid": "8f4a7a0c_9cbfbef0",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 906,
+        "endChar": 8
+      },
+      "revId": "5e94904833909eb0107aeb412e03034c84a804a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

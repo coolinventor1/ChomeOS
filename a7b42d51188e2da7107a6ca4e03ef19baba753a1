@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee11c118_0e8c751b",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-30T00:42:31Z",
+      "side": 1,
+      "message": "darn, these lines are in the wrong CL.\n\nPlease ignore :)",
+      "range": {
+        "startLine": 696,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 69
+      },
+      "revId": "a7b42d51188e2da7107a6ca4e03ef19baba753a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

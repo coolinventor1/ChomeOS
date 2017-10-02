@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae7f4be_cf6a2b3e",
+        "filename": "fs/ext4/xattr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-10-02T16:38:17Z",
+      "side": 1,
+      "message": "We have merge issue due to 6048c64b26097 missing. But I believe this patch is not a fix, just a performance improvement, so we can skip.",
+      "revId": "6bd50d594851e7e94859ba9bd30d9baf0f33c463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -5,10 +5,20 @@ ifeq ($(ARCH),x86_64)
 ARCH := x86
 endif
 
+$(info DOUG1 MAKEFLAGS - $(origin MAKEFLAGS) $(MAKEFLAGS))
+$(info DOUG1 CC - $(origin CC) $(CC))
+$(info DOUG1 LD - $(origin LD) $(LD))
+
 # always use the host compiler
 CC = gcc
 LD = ld
 AR = ar
+
+$(info DOUG2 MAKEFLAGS - $(origin MAKEFLAGS) $(MAKEFLAGS))
+$(info DOUG2 CC - $(origin CC) $(CC))
+$(info DOUG2 LD - $(origin LD) $(LD))
+
+$(error die)
 
 ifeq ($(srctree),)
 srctree := $(patsubst %/,%,$(dir $(CURDIR)))

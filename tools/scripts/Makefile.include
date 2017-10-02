@@ -82,6 +82,11 @@ ifneq ($(filter s% -s%,$(MAKEFLAGS)),)
 endif
 endif
 
+$(info DOUGz MAKEFLAGS - $(origin MAKEFLAGS) $(MAKEFLAGS))
+$(info DOUGz CC - $(origin CC) $(CC))
+$(info DOUGz LD - $(origin LD) $(LD))
+
+
 #
 # Define a callable command for descending to a new directory
 #

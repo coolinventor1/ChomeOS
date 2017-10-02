@@ -3,7 +3,15 @@
 export srctree=
 export objtree=
 
+$(info DOUGa MAKEFLAGS - $(origin MAKEFLAGS) $(MAKEFLAGS))
+$(info DOUGa CC - $(origin CC) $(CC))
+$(info DOUGa LD - $(origin LD) $(LD))
+
 include scripts/Makefile.include
+
+$(info DOUGb MAKEFLAGS - $(origin MAKEFLAGS) $(MAKEFLAGS))
+$(info DOUGb CC - $(origin CC) $(CC))
+$(info DOUGb LD - $(origin LD) $(LD))
 
 help:
 	@echo 'Possible targets:'

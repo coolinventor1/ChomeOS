@@ -16,6 +16,24 @@
       "revId": "b015e47df2b70c424c32f1974e67589b7102e2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73926060_d1ae7883",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2017-10-03T02:14:19Z",
+      "side": 1,
+      "message": "Ack.\nI lost track of your response about 2 CLs that need to be backported instead of 20 CLs (to support probe_new()), that was completed by Nathan.",
+      "parentUuid": "841f3c92_c78107fb",
+      "revId": "b015e47df2b70c424c32f1974e67589b7102e2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

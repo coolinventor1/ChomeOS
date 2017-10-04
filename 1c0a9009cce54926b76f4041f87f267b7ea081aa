@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc9e305e_765c319f",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1245947
+      },
+      "writtenOn": "2017-10-04T13:32:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you return what ipu3_dmamap_map_sg() returns here to the caller?\n\nIt can fail, too...",
+      "revId": "1c0a9009cce54926b76f4041f87f267b7ea081aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

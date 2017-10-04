@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb11ff88_5789a044",
+        "filename": "fs/ext4/super.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-10-04T18:57:23Z",
+      "side": 1,
+      "message": "since we remove the test, can we /0 here?\nChecked your patch is correctly applied.",
+      "revId": "e309369b698f3d02a75d32848c9395692ced201f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

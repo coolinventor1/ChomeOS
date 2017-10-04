@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d429ceb0_29de2fc0",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-10-04T23:30:10Z",
+      "side": 1,
+      "message": "We shouldn\u0027t mix a mechanical register rename and functional changes in one patch. Reviewing the changes below, it\u0027s hard to follow the functional changes as they get lost in the noise of the renames.",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 47
+      },
+      "revId": "d24ac08757c0625e280d734d39b6f2f900c182a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073670fa_9f8015d6",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-10-04T23:30:10Z",
+      "side": 1,
+      "message": "With the symbolic register names, 0x19 doesn\u0027t look right. Let\u0027s use PLL_INPUT_AND_LOOP_DIVIDER_RATIOS_CONTROL in the comment as well.",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 20
+      },
+      "revId": "d24ac08757c0625e280d734d39b6f2f900c182a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956873c0_05185e29",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-10-04T23:30:10Z",
+      "side": 1,
+      "message": "configrued -\u003e configured",
+      "range": {
+        "startLine": 493,
+        "startChar": 45,
+        "endLine": 493,
+        "endChar": 55
+      },
+      "revId": "d24ac08757c0625e280d734d39b6f2f900c182a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

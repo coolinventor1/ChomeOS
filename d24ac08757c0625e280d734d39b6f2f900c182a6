@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b1b5cd9_cbeae506",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-10-04T23:44:35Z",
+      "side": 1,
+      "message": "Thanks for your review!\n\nFor now these patches are only merged to the stable branch used for the factory image, to have display support for the upcoming EVT build. Upstream review is still ongoing, best send any comments directly there: https://patchwork.kernel.org/patch/9971397/\n\nWe will integrate the patches to master when they are more mature/have been picked up by upstream maintainers.\n\n\nThanks!",
+      "parentUuid": "d429ceb0_29de2fc0",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 47
+      },
+      "revId": "d24ac08757c0625e280d734d39b6f2f900c182a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "073670fa_9f8015d6",
         "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
         "patchSetId": 2

@@ -16,6 +16,24 @@
       "revId": "1c0a9009cce54926b76f4041f87f267b7ea081aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f00c29e_bcc16ff8",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-04T15:31:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc9e305e_765c319f",
+      "revId": "1c0a9009cce54926b76f4041f87f267b7ea081aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

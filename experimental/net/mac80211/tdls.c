@@ -1087,7 +1087,8 @@ ieee80211_tdls_mgmt_setup(struct wiphy *wiphy, struct net_device *dev,
 
 	/* we don't support concurrent TDLS peer setups */
 	if (!is_zero_ether_addr(sdata->u.mgd.tdls_peer) &&
-	    !ether_addr_equal(sdata->u.mgd.tdls_peer, peer)) {
+	    !ether_addr_equal(sdata->u.mgd.tdls_peer, peer) &&
+	    status_code == 0) {
 		ret = -EBUSY;
 		goto out_unlock;
 	}

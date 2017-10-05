@@ -1107,10 +1107,11 @@ ieee80211_tdls_mgmt_setup(struct wiphy *wiphy, struct net_device *dev,
 			goto out_unlock;
 		}
 		rcu_read_unlock();
+
+		ieee80211_flush_queues(local, sdata, false);
+		memcpy(sdata->u.mgd.tdls_peer, peer, ETH_ALEN);
 	}
 
-	ieee80211_flush_queues(local, sdata, false);
-	memcpy(sdata->u.mgd.tdls_peer, peer, ETH_ALEN);
 	mutex_unlock(&local->mtx);
 
 	/* we cannot take the mutex while preparing the setup packet */
@@ -1126,9 +1127,10 @@ ieee80211_tdls_mgmt_setup(struct wiphy *wiphy, struct net_device *dev,
 		return ret;
 	}
 
-	ieee80211_queue_delayed_work(&sdata->local->hw,
-				     &sdata->u.mgd.tdls_peer_del_work,
-				     TDLS_PEER_SETUP_TIMEOUT);
+	if (status_code == 0)
+		ieee80211_queue_delayed_work(&sdata->local->hw,
+					     &sdata->u.mgd.tdls_peer_del_work,
+					     TDLS_PEER_SETUP_TIMEOUT);
 	return 0;
 
 out_unlock:

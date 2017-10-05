@@ -114,6 +114,11 @@ extern int vfs_open(const struct path *, struct file *, const struct cred *);
  */
 extern long prune_icache_sb(struct super_block *sb, struct shrink_control *sc);
 extern void inode_add_lru(struct inode *inode);
+extern void inode_lru_list_del(struct inode *inode);
+extern void dispose_list(struct list_head *head);
+extern bool __inode_invalidate_candidate(struct inode *inode,
+					bool purge_icache);
+
 
 /*
  * fs-writeback.c
@@ -123,7 +128,6 @@ extern void inode_io_list_del(struct inode *inode);
 extern long get_nr_dirty_inodes(void);
 extern void evict_inodes(struct super_block *);
 extern int invalidate_inodes(struct super_block *, bool);
-
 /*
  * dcache.c
  */

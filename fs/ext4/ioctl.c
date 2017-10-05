@@ -17,6 +17,7 @@
 #include <asm/uaccess.h>
 #include "ext4_jbd2.h"
 #include "ext4.h"
+#include "../internal.h"
 
 #define MAX_32_NUM ((((unsigned long long) 1) << 32) - 1)
 
@@ -704,6 +705,14 @@ encryption_policy_out:
 		return 0;
 #else
 		return -EOPNOTSUPP;
+#endif
+	}
+	case EXT4_IOC_DROP_CACHE: {
+#ifdef CONFIG_EXT4_FS_ENCRYPTION
+		purge_dcache_parent(file_dentry(filp));
+		return 0;
+#else
+	return -EOPNOTSUPP;
 #endif
 	}
 	default:

@@ -411,7 +411,7 @@ void inode_add_lru(struct inode *inode)
 }
 
 
-static void inode_lru_list_del(struct inode *inode)
+void inode_lru_list_del(struct inode *inode)
 {
 
 	if (list_lru_del(&inode->i_sb->s_inode_lru, &inode->i_lru))
@@ -566,7 +566,7 @@ static void evict(struct inode *inode)
  * Dispose-list gets a local list with local inodes in it, so it doesn't
  * need to worry about list corruption and SMP locks.
  */
-static void dispose_list(struct list_head *head)
+void dispose_list(struct list_head *head)
 {
 	while (!list_empty(head)) {
 		struct inode *inode;
@@ -671,6 +671,21 @@ int invalidate_inodes(struct super_block *sb, bool kill_dirty)
 	dispose_list(&dispose);
 
 	return busy;
+}
+
+
+bool __inode_invalidate_candidate(struct inode *inode, bool kill_dirty)
+{
+	if (inode->i_state & (I_NEW | I_FREEING | I_WILL_FREE))
+		return false;
+
+	if (inode->i_state & I_DIRTY_ALL && !kill_dirty)
+		return false;
+
+	if (atomic_read(&inode->i_count))
+		return false;
+
+	return true;
 }
 
 /*

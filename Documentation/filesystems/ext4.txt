@@ -612,6 +612,8 @@ EXT4_IOC_SWAP_BOOT	      Swap i_blocks and associated attributes
 			      normal user by accident.
 			      The data blocks of the previous boot loader
 			      will be associated with the given inode.
+EXT4_IOC_DROP_CACHE       This ioctl invalidates all inodes associated with
+            a master key, does nothing if the fs is unencrypted.
 
 ..............................................................................
 

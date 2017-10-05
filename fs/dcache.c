@@ -958,7 +958,9 @@ restart:
 }
 EXPORT_SYMBOL(d_prune_aliases);
 
-static void shrink_dentry_list(struct list_head *list)
+
+static void __shrink_dentry_list(struct list_head *list, bool purge_icache,
+				struct list_head *dispose)
 {
 	struct dentry *dentry, *parent;
 
@@ -1008,6 +1010,16 @@ static void shrink_dentry_list(struct list_head *list)
 
 		__dentry_kill(dentry);
 
+		if (purge_icache && inode) {
+			spin_lock(&inode->i_lock);
+			if (__inode_invalidate_candidate(inode, true)) {
+				inode->i_state |= I_FREEING;
+				inode_lru_list_del(inode);
+				list_add(&inode->i_lru, dispose);
+			}
+			spin_unlock(&inode->i_lock);
+		}
+
 		/*
 		 * We need to prune ancestors too. This is necessary to prevent
 		 * quadratic behavior of shrink_dcache_parent(), but is also
@@ -1033,9 +1045,23 @@ static void shrink_dentry_list(struct list_head *list)
 				continue;
 			}
 			__dentry_kill(dentry);
+			if (purge_icache && inode) {
+				spin_lock(&inode->i_lock);
+				if (__inode_invalidate_candidate(inode, true)) {
+					inode->i_state |= I_FREEING;
+					inode_lru_list_del(inode);
+					list_add(&inode->i_lru, dispose);
+				}
+				spin_unlock(&inode->i_lock);
+			}
 			dentry = parent;
 		}
 	}
+}
+
+static void shrink_dentry_list(struct list_head *list)
+{
+	__shrink_dentry_list(list, false, NULL);
 }
 
 static enum lru_status dentry_lru_isolate(struct list_head *item,
@@ -1436,6 +1462,32 @@ void shrink_dcache_parent(struct dentry *parent)
 	}
 }
 EXPORT_SYMBOL(shrink_dcache_parent);
+
+void purge_dcache_parent(struct dentry *parent)
+{
+	struct  list_head dispose;
+
+	INIT_LIST_HEAD(&dispose);
+
+	for (;;) {
+		struct select_data data;
+
+		INIT_LIST_HEAD(&data.dispose);
+		data.start = parent;
+		data.found = 0;
+
+		d_walk(parent, &data, select_collect, NULL);
+		if (!data.found)
+			break;
+
+		__shrink_dentry_list(&data.dispose, true, &dispose);
+		cond_resched();
+	}
+	dispose_list(&dispose);
+}
+EXPORT_SYMBOL(purge_dcache_parent);
+
+
 
 static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
 {

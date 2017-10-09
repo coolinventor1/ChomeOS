@@ -22,6 +22,30 @@
       "revId": "0d22fdd4b8f2e8b4016eafd0296e72d192d140fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5da8b92_cab167e6",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2017-10-09T18:31:37Z",
+      "side": 0,
+      "message": "Right, CONFIG_DRM_CIRRUS_QEMU had \"select CONFIG_DRM_TTM\" in a Kconfig somewhere. I wasn\u0027t sure that was the reason it was dropped, so I didn\u0027t mention in the commit message (thats cheating) :(",
+      "parentUuid": "245593c4_52505d27",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "0d22fdd4b8f2e8b4016eafd0296e72d192d140fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

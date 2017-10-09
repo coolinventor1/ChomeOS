@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95bf9b2e_088d7c48",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-trans.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-09T18:21:00Z",
+      "side": 1,
+      "message": "No \"return\" in a void function. This function should be just:\n\nif (trans-\u003eops-\u003edump_regs)\n    trans-\u003eops-\u003edump_regs(trans);",
+      "range": {
+        "startLine": 963,
+        "startChar": 1,
+        "endLine": 963,
+        "endChar": 7
+      },
+      "revId": "26d08039e16657fd3c6d41d8629772ee103c2786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81e24aa_e4b52336",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-09T18:21:00Z",
+      "side": 1,
+      "message": "No need to remove \"static\".",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "26d08039e16657fd3c6d41d8629772ee103c2786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

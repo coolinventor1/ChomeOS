@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68359ade_7adf3c34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-09T16:41:43Z",
+      "side": 1,
+      "message": "Technically it was this one:\n\n8a3897712651 CHROMIUM: Add -Werror build option",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "a85e4b728c5d1d2454714ec00c7454b9ec1c9d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

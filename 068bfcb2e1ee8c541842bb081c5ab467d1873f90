@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc99291a_de2db06b",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-trans.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-10T23:17:39Z",
+      "side": 1,
+      "message": "\"!\" is wrong",
+      "range": {
+        "startLine": 961,
+        "startChar": 5,
+        "endLine": 961,
+        "endChar": 6
+      },
+      "revId": "068bfcb2e1ee8c541842bb081c5ab467d1873f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

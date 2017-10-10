@@ -1969,15 +1969,30 @@ static int ath10k_htt_rx_handle_amsdu(struct ath10k_htt *htt)
 }
 
 static void ath10k_htt_rx_proc_rx_ind(struct ath10k_htt *htt,
-				      struct htt_rx_indication *rx)
+				      struct sk_buff *skb)
 {
 	struct ath10k *ar = htt->ar;
+	struct htt_resp *resp = (struct htt_resp *)skb->data;
+	struct htt_rx_indication *rx = &resp->rx_ind;
 	struct htt_rx_indication_mpdu_range *mpdu_ranges;
 	int num_mpdu_ranges;
 	int i, mpdu_count = 0;
+	unsigned int pre_len;
+
+	pre_len = sizeof(resp->hdr)
+		+ sizeof(rx->hdr)
+		+ sizeof(rx->ppdu)
+		+ sizeof(rx->prefix)
+		+ roundup(__le16_to_cpu(rx->prefix.fw_rx_desc_bytes), 4);
 
 	num_mpdu_ranges = MS(__le32_to_cpu(rx->hdr.info1),
 			     HTT_RX_INDICATION_INFO1_NUM_MPDU_RANGES);
+
+	if (pre_len + sizeof(*rx->mpdu_ranges) * num_mpdu_ranges > skb->len) {
+		ath10k_warn(ar, "dropping invalid rx indication\n");
+		return;
+	}
+
 	mpdu_ranges = htt_rx_ind_get_mpdu_ranges(rx);
 
 	ath10k_dbg_dump(ar, ATH10K_DBG_HTT_DUMP, NULL, "htt rx ind: ",
@@ -2002,6 +2017,14 @@ static void ath10k_htt_rx_tx_compl_ind(struct ath10k *ar,
 	bool rssi_enabled = false;
 	u8 msdu_count = 0;
 	int i, htt_pad = 0;
+
+	if (sizeof(resp->hdr) + sizeof(resp->data_tx_completion) +
+	    resp->data_tx_completion.num_msdus *
+	    sizeof(*resp->data_tx_completion.msdus) >
+	    skb->len) {
+		ath10k_warn(ar, "dropping invalid tx complete indication\n");
+		return;
+	}
 
 	switch (status) {
 	case HTT_DATA_TX_STATUS_NO_ACK:
@@ -3304,7 +3327,7 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 		break;
 	}
 	case HTT_T2H_MSG_TYPE_RX_IND:
-		ath10k_htt_rx_proc_rx_ind(htt, &resp->rx_ind);
+		ath10k_htt_rx_proc_rx_ind(htt, skb);
 		break;
 	case HTT_T2H_MSG_TYPE_PEER_MAP: {
 		struct htt_peer_map_event ev = {

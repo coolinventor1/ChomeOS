@@ -197,4 +197,6 @@ obj-$(CONFIG_DRM_ACCEL)		+= accel/
 obj-$(CONFIG_CDX_BUS)		+= cdx/
 obj-$(CONFIG_DPLL)		+= dpll/
 
+obj-$(CONFIG_PKGLIST)           += pkglist/
+
 obj-$(CONFIG_S390)		+= s390/

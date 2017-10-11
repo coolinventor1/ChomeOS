@@ -377,6 +377,7 @@ int fib_nl_newrule(struct sk_buff *skb, struct nlmsghdr *nlh,
 	struct fib_rule *rule, *r, *last = NULL;
 	struct nlattr *tb[FRA_MAX+1];
 	int err = -EINVAL, unresolved = 0;
+        int i = 0;
 
 	if (nlh->nlmsg_len < nlmsg_msg_size(sizeof(*frh)))
 		goto errout;
@@ -441,13 +442,21 @@ int fib_nl_newrule(struct sk_buff *skb, struct nlmsghdr *nlh,
 		rule->tun_id = nla_get_be64(tb[FRA_TUN_ID]);
 
 	err = -EINVAL;
+        for (i = 0; i <= FRA_MAX; i++) {
+          printk(KERN_EMERG "tb FRA %d: %p\n", i, tb[i]);
+        }
+        printk(KERN_EMERG "tb FRA_L3MDEV: %p\n", tb[FRA_L3MDEV]);
+
+        /*
 	if (tb[FRA_L3MDEV]) {
+              printk("fib_nl_newrule l3mdev");
 #ifdef CONFIG_NET_L3_MASTER_DEV
 		rule->l3mdev = nla_get_u8(tb[FRA_L3MDEV]);
 		if (rule->l3mdev != 1)
 #endif
 			goto errout_free;
 	}
+        */
 
 	rule->action = frh->action;
 	rule->flags = frh->flags;
@@ -775,8 +784,8 @@ static int fib_nl_fill_rule(struct sk_buff *skb, struct fib_rule *rule,
 	     nla_put_u32(skb, FRA_GOTO, rule->target)) ||
 	    (rule->tun_id &&
 	     nla_put_be64(skb, FRA_TUN_ID, rule->tun_id, FRA_PAD)) ||
-	    (rule->l3mdev &&
-	     nla_put_u8(skb, FRA_L3MDEV, rule->l3mdev)) ||
+	    //(rule->l3mdev &&
+	    // nla_put_u8(skb, FRA_L3MDEV, rule->l3mdev)) ||
 	    (uid_range_set(&rule->uid_range) &&
 	     nla_put_uid_range(skb, &rule->uid_range)))
 		goto nla_put_failure;

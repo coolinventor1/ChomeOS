@@ -2738,6 +2738,8 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 	return 0;
 }
 
+static int mka_usb_progress[10];
+
 /* Handle port reset and port warm(BH) reset (for USB3 protocol ports) */
 static int hub_port_reset(struct usb_hub *hub, int port1,
 			struct usb_device *udev, unsigned int delay, bool warm)
@@ -2768,11 +2770,15 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 	}
 	clear_bit(port1, hub->warm_reset_bits);
 
+	mka_usb_progress[udev->bus->busnum] = 10;
+
 	/* Reset the port */
 	for (i = 0; i < PORT_RESET_TRIES; i++) {
+		mka_usb_progress[udev->bus->busnum] = 20;
 		status = set_port_feature(hub->hdev, port1, (warm ?
 					USB_PORT_FEAT_BH_PORT_RESET :
 					USB_PORT_FEAT_RESET));
+		mka_usb_progress[udev->bus->busnum] = 30;
 		if (status == -ENODEV) {
 			;	/* The hub is gone */
 		} else if (status) {
@@ -2787,14 +2793,18 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 						"port_wait_reset: err = %d\n",
 						status);
 		}
+		mka_usb_progress[udev->bus->busnum] = 40;
 
 		/* Check for disconnect or reset */
 		if (status == 0 || status == -ENOTCONN || status == -ENODEV) {
+			mka_usb_progress[udev->bus->busnum] = 50;
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_RESET);
 
 			if (!hub_is_superspeed(hub->hdev))
 				goto done;
+
+			mka_usb_progress[udev->bus->busnum] = 60;
 
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_BH_PORT_RESET);
@@ -2803,6 +2813,8 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_CONNECTION);
 
+			mka_usb_progress[udev->bus->busnum] = 70;
+
 			/*
 			 * If a USB 3.0 device migrates from reset to an error
 			 * state, re-issue the warm reset.
@@ -2810,6 +2822,8 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 			if (hub_port_status(hub, port1,
 					&portstatus, &portchange) < 0)
 				goto done;
+
+			mka_usb_progress[udev->bus->busnum] = 80;
 
 			if (!hub_port_warm_reset_required(hub, port1,
 					portstatus))
@@ -4335,7 +4349,6 @@ static int hub_enable_device(struct usb_device *udev)
 	return hcd->driver->enable_device(hcd, udev);
 }
 
-static int mka_usb_progress[10];
 
 /* Reset device, (re)assign address, get device descriptor.
  * Device connection must be stable, no more debouncing needed.
@@ -4525,10 +4538,10 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 			mka_usb_progress[udev->bus->busnum] = 5;
 
 			retval = hub_port_reset(hub, port1, udev, delay, false);
-			mka_usb_progress[udev->bus->busnum] = 10;
+			mka_usb_progress[udev->bus->busnum] = 100;
 			if (retval < 0) {		/* error or disconnect */
 				u16 portstatus, portchange;
-				mka_usb_progress[udev->bus->busnum] = 20;
+				mka_usb_progress[udev->bus->busnum] = 200;
 				dev_err(&udev->dev, "MKA: port reset failed\n");
 				if (hub_port_status(hub, port1, &portstatus, &portchange) >= 0)
 					dev_err(&udev->dev, "MKA: port status: %04x, %04x\n",
@@ -4536,7 +4549,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 				goto fail;
 			}
 			if (oldspeed != udev->speed) {
-				mka_usb_progress[udev->bus->busnum] = 30;
+				mka_usb_progress[udev->bus->busnum] = 300;
 				// dev_dbg(&udev->dev,
 				dev_err(&udev->dev,
 					"MKA: device reset changed speed!\n");
@@ -4544,7 +4557,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 				goto fail;
 			}
 			if (r) {
-				mka_usb_progress[udev->bus->busnum] = 40;
+				mka_usb_progress[udev->bus->busnum] = 400;
 				if (r != -ENODEV)
 					dev_err(&udev->dev, "device descriptor read/64, error %d\n",
 							r);
@@ -4554,7 +4567,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 #undef GET_DESCRIPTOR_BUFSIZE
 		}
 
-		mka_usb_progress[udev->bus->busnum] = 50;
+		mka_usb_progress[udev->bus->busnum] = 500;
 
 		/*
 		 * If device is WUSB, we already assigned an
@@ -4596,7 +4609,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 				break;
 		}
 
-		mka_usb_progress[udev->bus->busnum] = 60;
+		mka_usb_progress[udev->bus->busnum] = 600;
 
 		retval = usb_get_device_descriptor(udev, 8);
 		if (retval < 8) {
@@ -4611,12 +4624,12 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 			break;
 		}
 
-		mka_usb_progress[udev->bus->busnum] = 70;
+		mka_usb_progress[udev->bus->busnum] = 700;
 	}
 	if (retval)
 		goto fail;
 
-	mka_usb_progress[udev->bus->busnum] = 80;
+	mka_usb_progress[udev->bus->busnum] = 800;
 
 	/*
 	 * Some superspeed devices have finished the link training process

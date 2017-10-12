@@ -30,6 +30,15 @@
  * UVC Controls
  */
 
+static void maybe_reset_dev(struct uvc_device *dev)
+{
+	if (dev->quirks & UVC_QUIRK_RESET_ON_CTRL_ERROR) {
+		uvc_printk(KERN_ERR, "Issuing reset for UVC device %s\n",
+			   dev->name);
+		usb_queue_reset_device(dev->intf);
+	}
+}
+
 static int __uvc_query_ctrl(struct uvc_device *dev, __u8 query, __u8 unit,
 			__u8 intfnum, __u8 cs, void *data, __u16 size,
 			int timeout)
@@ -80,6 +89,7 @@ int uvc_query_ctrl(struct uvc_device *dev, __u8 query, __u8 unit,
 		uvc_printk(KERN_ERR, "Failed to query (%s) UVC control %u on "
 			"unit %u: %d (exp. %u).\n", uvc_query_name(query), cs,
 			unit, ret, size);
+		maybe_reset_dev(dev);
 		return -EIO;
 	}
 
@@ -201,6 +211,7 @@ static int uvc_get_video_ctrl(struct uvc_streaming *stream,
 		uvc_printk(KERN_ERR, "Failed to query (%u) UVC %s control : "
 			"%d (exp. %u).\n", query, probe ? "probe" : "commit",
 			ret, size);
+		maybe_reset_dev(stream->dev);
 		ret = -EIO;
 		goto out;
 	}
@@ -282,6 +293,7 @@ static int uvc_set_video_ctrl(struct uvc_streaming *stream,
 		uvc_printk(KERN_ERR, "Failed to set UVC %s control : "
 			"%d (exp. %u).\n", probe ? "probe" : "commit",
 			ret, size);
+		maybe_reset_dev(stream->dev);
 		ret = -EIO;
 	}
 

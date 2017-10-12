@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7e6051a_03803515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-12T01:26:05Z",
+      "side": 1,
+      "message": "I ran the network_WiFi_Perf.vht80 test at my desk (I know, it\u0027s not a controlled environment). Practically negligible change in performance. The max throughput was on ch044_mode11A_none_PSon_udp_tx_throughput, and this moved from 472.11+-11.08 to 485.63+-5.46 Mbps. The other slots (e.g., power-save off, TCP, RX) don\u0027t reach as high of a max, and the deltas are a bit varied anyway.\n\nTL;DR: the change is mostly in the noise.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "ad1ef648c7331eb4fbaa663b259bcffb99b31c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

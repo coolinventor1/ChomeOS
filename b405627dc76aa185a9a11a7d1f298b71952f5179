@@ -22,6 +22,30 @@
       "revId": "b405627dc76aa185a9a11a7d1f298b71952f5179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad12115_a8391be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-10-12T01:59:27Z",
+      "side": 1,
+      "message": "The original patch never made it upstream, so this is a CHROMIUM and basically just a revert. See:\n\nhttps://patchwork.freedesktop.org/patch/173383/",
+      "parentUuid": "d9ede534_f3d72ee7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "b405627dc76aa185a9a11a7d1f298b71952f5179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "64e577cb_c25e1b25",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-13T04:47:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7686ea8b_63930874",
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d6e3841_9a3f56db",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 2
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "5411c808_ee291ffa",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-13T04:47:52Z",
+      "side": 1,
+      "message": "You are right, I think we can have just name.",
+      "parentUuid": "7d6e3841_9a3f56db",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8c081ec_e0faf132",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 2
@@ -76,6 +118,24 @@
       "writtenOn": "2017-10-13T03:17:44Z",
       "side": 1,
       "message": "Why are we skipping volume button information? I think it would be good to be consistent about printing info for all the buttons and switches that we have.",
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3482e3c_218668f9",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-10-13T04:47:52Z",
+      "side": 1,
+      "message": "Because volume button information is not as important. This is primarily for getting some pointers to wake reasons, and also debugging tablet mode issues. \n\nAlso, there is a problem here ;-). Essentially it prints both the LID/TABLET_MODE value for any of these two SWITCH events. Ditto would happen for volume buttons, I think (Volume buttons will get printed also if I press only power button).",
+      "parentUuid": "d8c081ec_e0faf132",
       "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

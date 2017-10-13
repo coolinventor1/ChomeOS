@@ -2697,15 +2697,21 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 				warm ? "warm " : "", delay);
 	}
 
-	if ((portstatus & USB_PORT_STAT_RESET))
+	if ((portstatus & USB_PORT_STAT_RESET)) {
+		dev_err(&hub->ports[port1 - 1]->dev, "MKA: STAT_RESET\n");
 		return -EBUSY;
+	}
 
-	if (hub_port_warm_reset_required(hub, port1, portstatus))
+	if (hub_port_warm_reset_required(hub, port1, portstatus)) {
+		dev_err(&hub->ports[port1 - 1]->dev, "MKA: warm reset required\n");
 		return -ENOTCONN;
+	}
 
 	/* Device went away? */
-	if (!(portstatus & USB_PORT_STAT_CONNECTION))
+	if (!(portstatus & USB_PORT_STAT_CONNECTION)) {
+		dev_err(&hub->ports[port1 - 1]->dev, "MKA: device went away\n");
 		return -ENOTCONN;
+	}
 
 	/* bomb out completely if the connection bounced.  A USB 3.0
 	 * connection may bounce if multiple warm resets were issued,
@@ -2715,8 +2721,10 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 			(portchange & USB_PORT_STAT_C_CONNECTION))
 		return -ENOTCONN;
 
-	if (!(portstatus & USB_PORT_STAT_ENABLE))
+	if (!(portstatus & USB_PORT_STAT_ENABLE)) {
+		dev_err(&hub->ports[port1 - 1]->dev, "MKA: STAT_ENABLE\n");
 		return -EBUSY;
+	}
 
 	if (!udev)
 		return 0;
@@ -2786,10 +2794,12 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 					"cannot %sreset (err = %d)\n",
 					warm ? "warm " : "", status);
 		} else {
+			mka_usb_progress[udev->bus->busnum] = 31;
 			status = hub_port_wait_reset(hub, port1, udev, delay,
 								warm);
 			if (status && status != -ENOTCONN && status != -ENODEV)
-				dev_dbg(hub->intfdev,
+				// dev_dbg(hub->intfdev,
+				dev_err(hub->intfdev,
 						"port_wait_reset: err = %d\n",
 						status);
 		}

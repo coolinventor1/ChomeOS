@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d8cb3d9_897446a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-10-13T03:17:44Z",
+      "side": 1,
+      "message": "You have power button information being printed too.",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7686ea8b_63930874",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-10-13T03:17:44Z",
+      "side": 1,
+      "message": "Add info about new structure members here?",
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6e3841_9a3f56db",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-10-13T03:17:44Z",
+      "side": 1,
+      "message": "Can we get away with only \"name\" here? If name is not set, can we assume that we don\u0027t want the info printed? I am trying to understand in what cases verbose \u003d false and name \u003d \u003cstring\u003e. What would \"name\" be used for in those cases?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c081ec_e0faf132",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-10-13T03:17:44Z",
+      "side": 1,
+      "message": "Why are we skipping volume button information? I think it would be good to be consistent about printing info for all the buttons and switches that we have.",
+      "revId": "34d13e22018a98fa4644a6ee28a85088ed47343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

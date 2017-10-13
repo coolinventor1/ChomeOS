@@ -2067,6 +2067,9 @@ static void ath10k_htt_rx_tx_fetch_ind(struct ath10k *ar, struct sk_buff *skb)
 
 	rcu_read_lock();
 
+	spin_lock_bh(&ar->txqs_lock);
+	ath10k_atf_refill_deficit(ar);
+	spin_unlock_bh(&ar->txqs_lock);
 	for (i = 0; i < num_records; i++) {
 		struct ath10k_txq *artxq;
 		record = &resp->tx_fetch_ind.records[i];
@@ -2129,11 +2132,6 @@ static void ath10k_htt_rx_tx_fetch_ind(struct ath10k *ar, struct sk_buff *skb)
 		ath10k_htt_tx_txq_recalc(hw, txq);
 	}
 
-	if (refill) {
-		spin_lock_bh(&ar->txqs_lock);
-		ath10k_atf_refill_deficit(ar);
-		spin_unlock_bh(&ar->txqs_lock);
-	}
 	rcu_read_unlock();
 
 	resp_ids = ath10k_htt_get_tx_fetch_ind_resp_ids(&resp->tx_fetch_ind);

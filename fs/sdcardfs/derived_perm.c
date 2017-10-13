@@ -177,6 +177,9 @@ void fixup_lower_ownership(struct dentry *dentry, const char *name)
 	struct user_namespace *ns = sbi->options.init_ns ? &init_user_ns : current_user_ns();
 	struct iattr newattrs;
 
+	if (!sbi->options.gid_derivation)
+		return;
+
 	info = SDCARDFS_I(d_inode(dentry));
 	info_d = info->data;
 	perm = info_d->perm;

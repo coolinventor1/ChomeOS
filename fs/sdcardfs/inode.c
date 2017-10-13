@@ -35,10 +35,14 @@ const struct cred *override_fsids(struct sdcardfs_sb_info *sbi,
 	if (!cred)
 		return NULL;
 
+	if (sbi->options.gid_derivation) {
 	if (data->under_obb)
 		uid = AID_MEDIA_OBB;
 	else
 		uid = multiuser_get_uid(data->userid, sbi->options.fs_low_uid);
+	} else {
+		uid = sbi->options.fs_low_uid;
+	}
 	ns = sbi->options.fs_init_ns ? &init_user_ns : current_user_ns();
 	cred->fsuid = make_kuid(ns, uid);
 	cred->fsgid = make_kgid(ns, sbi->options.fs_low_gid);

@@ -89,6 +89,8 @@ struct cros_ec_bs_map {
 	unsigned int code;
 	u8 bit;
 	bool inverted;
+	bool verbose;
+	unsigned char *name;
 };
 
 /* cros_ec_keyb_bs - Map EC button/switch #defines into kernel ones */
@@ -98,6 +100,8 @@ static const struct cros_ec_bs_map cros_ec_keyb_bs[] = {
 		.ev_type	= EV_KEY,
 		.code		= KEY_POWER,
 		.bit		= EC_MKBP_POWER_BUTTON,
+		.name		= "Power Button Pressed",
+		.verbose	= true,
 	},
 	{
 		.ev_type	= EV_KEY,
@@ -116,11 +120,15 @@ static const struct cros_ec_bs_map cros_ec_keyb_bs[] = {
 		.code		= SW_LID,
 		.bit		= EC_MKBP_LID_OPEN,
 		.inverted	= true,
+		.name		= "Lid Open",
+		.verbose	= true,
 	},
 	{
 		.ev_type	= EV_SW,
 		.code		= SW_TABLET_MODE,
 		.bit		= EC_MKBP_TABLET_MODE,
+		.name		= "Tablet Mode",
+		.verbose	= true,
 	},
 };
 
@@ -221,8 +229,12 @@ void cros_ec_keyb_bs_event(struct cros_ec_keyb *ckdev,
 			   const struct cros_ec_bs_map *map,
 			   u32 mask)
 {
+	bool val = !!(mask & BIT(map->bit));
+
+	if (map->verbose && map->name)
+		dev_info(ckdev->dev, "[%s]=%u\n", map->name, val);
 	input_event(ckdev->bs_idev, map->ev_type, map->code,
-		    !!(mask & BIT(map->bit)) ^ map->inverted);
+		    val ^ map->inverted);
 }
 
 

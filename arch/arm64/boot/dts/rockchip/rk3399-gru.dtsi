@@ -1006,7 +1006,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &usb_host0_ohci {
-	// status = "okay";
+	status = "okay";
 };
 
 &usb_host1_ehci {
@@ -1014,7 +1014,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &usb_host1_ohci {
-	// status = "okay";
+	status = "okay";
 };
 
 &usbdrd3_0 {

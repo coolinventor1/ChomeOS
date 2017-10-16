@@ -945,7 +945,6 @@ static int usbhid_output_report(struct hid_device *hid, __u8 *buf, size_t count)
 		if (skipped_report_id)
 			ret++;
 	}
-
 	return ret;
 }
 

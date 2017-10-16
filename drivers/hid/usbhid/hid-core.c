@@ -942,6 +942,10 @@ static int usbhid_output_report(struct hid_device *hid, __u8 *buf, size_t count)
 		skipped_report_id = 1;
 	}
 
+	/* Disable and enable autosuspend of usb device
+	   So that interuppt message won't fail.
+	*/
+	usb_disable_autosuspend(dev);
 	ret = usb_interrupt_msg(dev, usbhid->urbout->pipe,
 				buf, count, &actual_length,
 				USB_CTRL_SET_TIMEOUT);
@@ -952,7 +956,7 @@ static int usbhid_output_report(struct hid_device *hid, __u8 *buf, size_t count)
 		if (skipped_report_id)
 			ret++;
 	}
-
+	usb_enable_autosuspend(dev);
 	return ret;
 }
 

@@ -16,16 +16,21 @@
 #include <linux/leds.h>
 #include <linux/module.h>
 #include <linux/usb.h>
+#include <linux/pm.h>
+#include <linux/device.h>
 
 #include "hid-ids.h"
 
 #define MAX_BRIGHTNESS 100
+#define ZERO_BRIGHTNESS 0
 
 struct hammer_kbd_leds {
 	struct led_classdev cdev;
 	struct hid_device *hdev;
 	u8 buf[2] ____cacheline_aligned;
 };
+
+struct hammer_kbd_leds *kbd_bl;
 
 static int hammer_kbd_brightness_set_blocking(struct led_classdev *cdev,
 		enum led_brightness br)
@@ -66,6 +71,7 @@ static int hammer_register_leds(struct hid_device *hdev)
 	kbd_backlight->cdev.brightness_set_blocking =
 		hammer_kbd_brightness_set_blocking;
 	kbd_backlight->cdev.flags = LED_HW_PLUGGABLE;
+	kbd_bl = kbd_backlight;
 
 	/* Set backlight to 0% initially. */
 	hammer_kbd_brightness_set_blocking(&kbd_backlight->cdev, 0);
@@ -91,6 +97,27 @@ static int hammer_input_configured(struct hid_device *hdev,
 	return 0;
 }
 
+
+#ifdef CONFIG_PM
+static int hammer_kdb_suspend(struct hid_device *hdev, pm_message_t message)
+{
+        hid_warn(hdev, "%s\n", __func__);
+        /* Set backlight to 0% initially. */
+        hammer_kbd_brightness_set_blocking(&kbd_bl->cdev, ZERO_BRIGHTNESS);
+        return 0;
+}
+
+static int hammer_kdb_resume(struct hid_device *hdev)
+{
+       hid_warn(hdev, "%s\n", __func__);
+       /* Set backlight to 100% initially. */
+       hammer_kbd_brightness_set_blocking(&kbd_bl->cdev, MAX_BRIGHTNESS);
+       return 0;
+}
+#endif
+
+
+
 static const struct hid_device_id hammer_devices[] = {
 	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC_OVERRIDE,
 		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_HAMMER) },
@@ -104,7 +131,12 @@ static struct hid_driver hammer_driver = {
 	.name = "hammer",
 	.id_table = hammer_devices,
 	.input_configured = hammer_input_configured,
+#ifdef CONFIG_PM
+       .suspend = hammer_kdb_suspend,
+       .resume = hammer_kdb_resume,
+#endif
+
 };
 module_hid_driver(hammer_driver);
-
+MODULE_DESCRIPTION("HID Backlight driver");
 MODULE_LICENSE("GPL");

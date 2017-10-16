@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb871e9_d427d919",
+        "filename": "drivers/android/binder_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-10-16T16:31:52Z",
+      "side": 1,
+      "message": "mmgrab is available in 4.12.",
+      "revId": "225936ed6d929d05a5a173e92f2098f46b3d5f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d387e8b_4543717c",
+        "filename": "drivers/android/binder_alloc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-10-16T16:31:52Z",
+      "side": 1,
+      "message": "The removed tsk member should be removed from the comment, but that\u0027s for upstream. Easy to miss when reviewing in email.",
+      "revId": "225936ed6d929d05a5a173e92f2098f46b3d5f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

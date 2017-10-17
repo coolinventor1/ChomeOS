@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ed5e6de_ac7c9d82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6475ea8f_d1906d6c",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a99cc08_f88ee26c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-17T15:45:57Z",
       "side": 1,
       "message": "nit: rename it to ampdu_subframe_count  ?",
+      "range": {
+        "startLine": 16,
+        "startChar": 104,
+        "endLine": 16,
+        "endChar": 123
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc91ed05_1d0b3514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a99cc08_f88ee26c",
       "range": {
         "startLine": 16,
         "startChar": 104,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a4dbefe2_5e9ec1ab",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7239f6e_81a05982",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 21
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a3aa811_f91a093c",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-10-17T15:45:57Z",
       "side": 1,
       "message": "nit: rename them to ATH10K_AMPDU_SUBFRAME_COUNT_MAX  and ATH10K_AMPDU_SUBFRAME_COUNT_MIN",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f734cf15_d127c136",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a3aa811_f91a093c",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "baee67ee_05712b25",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aecfd2a4_301a33c5",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 2
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0839a6bc_963a584b",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2017-10-17T15:45:57Z",
       "side": 1,
       "message": "nit: rename it to ampdu_subframe_count.",
+      "range": {
+        "startLine": 915,
+        "startChar": 22,
+        "endLine": 915,
+        "endChar": 41
+      },
+      "revId": "da043134bb01e19195846d47aa65b025a6559986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a52f885_9bd1cff7",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1193989
+      },
+      "writtenOn": "2017-10-17T19:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0839a6bc_963a584b",
       "range": {
         "startLine": 915,
         "startChar": 22,

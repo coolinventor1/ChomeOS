@@ -705,6 +705,71 @@ static const struct file_operations fops_tx_success_bytes = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_dbg_sta_read_ampdu_sframe_size(struct file *file,
+						     char __user *user_buf,
+						     size_t count, loff_t *ppos)
+{
+	struct ieee80211_sta *sta = file->private_data;
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+	struct ath10k *ar = arsta->arvif->ar;
+	char buf[20];
+	int len = 0;
+
+	mutex_lock(&ar->conf_mutex);
+	len = scnprintf(buf, sizeof(buf) - len,
+			"ampdu_sframe_size: %d\n", arsta->ampdu_sframe_size);
+	mutex_unlock(&ar->conf_mutex);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+}
+
+static ssize_t ath10k_dbg_sta_write_ampdu_sframe_size(struct file *file,
+						      const char __user *user_buf,
+						      size_t count,
+						      loff_t *ppos)
+{
+	struct ieee80211_sta *sta = file->private_data;
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+	struct ath10k *ar = arsta->arvif->ar;
+	u8 ampdu_sframe_size;
+	int ret;
+
+	if (kstrtou8_from_user(user_buf, count, 0, &ampdu_sframe_size))
+		return -EINVAL;
+
+	if (ampdu_sframe_size > ATH10K_AMPDU_MAX_VAL ||
+	    ampdu_sframe_size < ATH10K_AMPDU_MIN_VAL)
+		return -EINVAL;
+
+	mutex_lock(&ar->conf_mutex);
+	if (ar->state != ATH10K_STATE_ON) {
+		ret = -EBUSY;
+		goto out;
+	}
+
+	ret = ath10k_wmi_peer_set_param(ar, arsta->arvif->vdev_id, sta->addr,
+					WMI_PEER_AMPDU, ampdu_sframe_size);
+	if (ret) {
+		ath10k_warn(ar, "failed to set ampdu sframe size for station"
+			    " ret: %d\n", ret);
+		goto out;
+	}
+
+	ret = count;
+	arsta->ampdu_sframe_size = ampdu_sframe_size;
+out:
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static const struct file_operations fops_set_ampdu_sframe_size = {
+	.read = ath10k_dbg_sta_read_ampdu_sframe_size,
+	.write = ath10k_dbg_sta_write_ampdu_sframe_size,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 static ssize_t ath10k_dbg_sta_read_tpc(struct file *file,
 				       char __user *user_buf,
 				       size_t count, loff_t *ppos)
@@ -847,6 +912,8 @@ void ath10k_sta_add_debugfs(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 			    &fops_rx_duration);
 	debugfs_create_file("tpc", S_IRUGO | S_IWUSR, dir, sta,
 			    &fops_set_tpc);
+	debugfs_create_file("ampdu_subframe_size", S_IRUGO | S_IWUSR, dir, sta,
+			    &fops_set_ampdu_sframe_size);
 	debugfs_create_file("peer_tid_log", S_IRUSR, dir, sta, &fops_peer_tid_log);
 	debugfs_create_file("tx_success_bytes", S_IRUGO, dir, sta,
 			    &fops_tx_success_bytes);

@@ -430,6 +430,7 @@ struct ath10k_sta {
 #endif
 
 	u8 tpc;
+	u8 ampdu_sframe_size;
 	u32 peer_ps_state;
 
 	struct ath10k_smart_ant_sta *smart_ant_sta;

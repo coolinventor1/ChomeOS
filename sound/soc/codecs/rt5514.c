@@ -1219,6 +1219,9 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 	 * in this glitched state the first i2c read will fail, so we'll give
 	 * it one change to retry.
 	 */
+
+	msleep(100);
+
 	ret = regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);
 	if (ret || val != RT5514_DEVICE_ID)
 		ret = regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);

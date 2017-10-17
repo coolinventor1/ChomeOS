@@ -578,7 +578,8 @@ static int check_reset_complete (
 			return port_status;
 		}
 
-		ehci_dbg (ehci, "port %d full speed --> companion\n",
+		// ehci_dbg (ehci, "port %d full speed --> companion\n",
+		ehci_err (ehci, "MKA: port %d full speed --> companion\n",
 			index + 1);
 
 		// what happens if HCS_N_CC(params) == 0 ?

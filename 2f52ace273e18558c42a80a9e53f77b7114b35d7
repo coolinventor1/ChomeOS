@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c087b0ac_ab4ae5a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-10-18T05:23:33Z",
+      "side": 1,
+      "message": "Commit message needs to be generic, and not mention hammer specifically, as this touches hid-core.",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574cbb66_09c2aaa6",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-10-18T05:23:33Z",
+      "side": 1,
+      "message": "interrupt.\n\nAlso, comment style does not match Linux coding style.",
+      "range": {
+        "startLine": 946,
+        "startChar": 12,
+        "endLine": 946,
+        "endChar": 21
+      },
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

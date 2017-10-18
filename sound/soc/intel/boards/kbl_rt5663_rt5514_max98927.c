@@ -81,6 +81,33 @@ static const struct snd_kcontrol_new kabylake_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Right Spk"),
 	SOC_DAPM_PIN_SWITCH("DMIC"),
 };
+int kbl_rt5663_rt5514_max98927_enable_mclk(int on)
+{
+	struct snd_soc_card *card = &kabylake_audio_card;
+	struct kbl_codec_private *priv = snd_soc_card_get_drvdata(card);
+	int ret = 0;
+
+	if (on) {
+		/* Enable MCLK */
+		ret = clk_set_rate(priv->mclk, 24000000);
+		if (ret < 0) {
+			dev_err(card->dev, "Can't set rate for mclk, err: %d\n",
+				ret);
+			return ret;
+		}
+
+		ret = clk_prepare_enable(priv->mclk);
+		if (ret < 0) {
+			dev_err(card->dev, "Can't enable mclk, err: %d\n", ret);
+			return ret;
+		}
+	} else {
+		clk_disable_unprepare(priv->mclk);
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(kbl_rt5663_rt5514_max98927_enable_mclk);
 
 static int platform_clock_control(struct snd_soc_dapm_widget *w,
 			struct snd_kcontrol *k, int  event)

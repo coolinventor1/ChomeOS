@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "87c140c0_87298ff2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-10-18T05:23:50Z",
+      "side": 1,
+      "message": "If you want to send this upstream, you should probably change the title and description to something that upstream understands. Maybe something like:\n\n  HID: disable USB auto suspend when sending output reports",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "574cbb66_09c2aaa6",
         "filename": "drivers/hid/usbhid/hid-core.c",
         "patchSetId": 2

@@ -2001,7 +2001,11 @@ int uvc_ctrl_add_mapping(struct uvc_video_chain *chain,
 		goto done;
 	}
 
+<<<<<<< HEAD   (4bbb17 fixup! BACKPORT: FROMLIST: v4l: Add support for V4L2_BUF_TYP)
 	/* validate that the user provided bit-size and offset is valid */
+=======
+	/* Validate the user-provided bit-size and offset */
+>>>>>>> BRANCH (69f53f Linux 4.4.92)
 	if (mapping->size > 32 ||
 	    mapping->offset + mapping->size > ctrl->info.size * 8) {
 		ret = -EINVAL;

@@ -56,6 +56,23 @@
       "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e67e0d_23ef03b2",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-18T16:32:05Z",
+      "side": 1,
+      "message": "This absolutely does not belong here. The consumer driver needs to call usb_autopm_get_interface[_async]() to ensure that the interface is not suspended before carrying out the operation.",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

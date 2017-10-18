@@ -565,3 +565,7 @@
 0x19 0x0a 0x1a 0x0a 0x1b 0x0a
 	>;
 };
+
+/* MISC OVERRIDES (node deletions first) */
+/* USB 2.0 camera on USB0, no need for USB 1.1 controller */
+/delete-node/ &usb_host0_ohci;

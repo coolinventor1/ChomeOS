@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a834a233_d0a1142c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T07:04:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87c140c0_87298ff2",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "574cbb66_09c2aaa6",
         "filename": "drivers/hid/usbhid/hid-core.c",
         "patchSetId": 2
@@ -56,6 +74,30 @@
       "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f2dcaa_c7a42742",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T07:04:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "574cbb66_09c2aaa6",
+      "range": {
+        "startLine": 946,
+        "startChar": 12,
+        "endLine": 946,
+        "endChar": 21
+      },
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +133,24 @@
       "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb00c30_81241c42",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T07:04:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e83a89e_f1358e0e",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

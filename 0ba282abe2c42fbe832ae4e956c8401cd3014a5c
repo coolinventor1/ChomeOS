@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c54da0_b61fbc51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-10-19T07:19:11Z",
+      "side": 1,
+      "message": "CHROMIUM: HID: google: enable FullOn ...",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ae6b7d_1f519732",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-10-19T07:19:11Z",
+      "side": 1,
+      "message": "The comment style should be\n\n/*\n * Comments\n * Second line\n */\n\nfor multi-line comments.",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27bd267_e6e84b03",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2017-10-19T07:19:11Z",
+      "side": 1,
+      "message": "/* Request USB HID device back to Normal Mode. */\n\nNo need to add an extra newline for single line comments.",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

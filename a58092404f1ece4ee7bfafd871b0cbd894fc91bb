@@ -16,6 +16,24 @@
       "revId": "a58092404f1ece4ee7bfafd871b0cbd894fc91bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e95131_e8cfbf89",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T18:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd95d1a_93edfd72",
+      "revId": "a58092404f1ece4ee7bfafd871b0cbd894fc91bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

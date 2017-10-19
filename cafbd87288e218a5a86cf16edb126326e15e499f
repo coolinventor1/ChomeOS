@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52ea478e_7a229b72",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-19T20:03:04Z",
+      "side": 1,
+      "message": "I kinda feel like doing a \u0027status \u003d \"disabled\"\u0027 would make more sense. We *have* it wired up; we just don\u0027t want to enable it.",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 30
+      },
+      "revId": "cafbd87288e218a5a86cf16edb126326e15e499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

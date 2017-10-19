@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbf4946b_332f15d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T08:34:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80c54da0_b61fbc51",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16ae6b7d_1f519732",
         "filename": "drivers/hid/hid-google-hammer.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7db3b7c1_56d6671f",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T08:34:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16ae6b7d_1f519732",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c27bd267_e6e84b03",
         "filename": "drivers/hid/hid-google-hammer.c",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8591382c_acce54b6",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-10-19T08:34:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c27bd267_e6e84b03",
+      "revId": "0ba282abe2c42fbe832ae4e956c8401cd3014a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

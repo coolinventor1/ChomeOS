@@ -73,6 +73,24 @@
       "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e83a89e_f1358e0e",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-19T00:51:35Z",
+      "side": 1,
+      "message": "I guess in the case of hammer, since it is a hid device, it should be using hid_hw_power(led-\u003ehdev, PM_HINT_FULLON) before trying to call hid_hw_output_report()/hid_hw_raw_request() and undo it with hid_hw_power(led-\u003ehdev, PM_HINT_NORMAL) afterwards.",
+      "parentUuid": "57e67e0d_23ef03b2",
+      "revId": "2f52ace273e18558c42a80a9e53f77b7114b35d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

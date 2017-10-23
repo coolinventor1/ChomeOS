@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f3c9a58_c0685552",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-23T17:53:47Z",
+      "side": 1,
+      "message": "Also should delete the reset-delay-us property, to be complete.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "df823be6a39a89d91c584e545d7da2ba8eb51042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

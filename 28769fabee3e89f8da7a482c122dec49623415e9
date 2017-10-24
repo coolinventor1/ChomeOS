@@ -16,6 +16,24 @@
       "revId": "28769fabee3e89f8da7a482c122dec49623415e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7681ed63_a0d4a9b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-24T02:51:06Z",
+      "side": 1,
+      "message": "Yeah, and BUG/TEST tags.\n\nI\u0027m intentionally marking these CLs with \"Sanity checked.\" comment only instead of giving CR because tagging is already on Marc Herbert\u0027s TODO list.",
+      "parentUuid": "bc0c9625_95323b4b",
+      "revId": "28769fabee3e89f8da7a482c122dec49623415e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

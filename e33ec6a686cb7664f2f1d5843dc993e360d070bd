@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6da6002_06950e00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "The fastest is HZ\u003d1000, which is 1 ms.  I could use a \"hrtimer\" if necessary but there\u0027s more overhead there.  I\u0027m not convinced that\u0027s needed, but if someone really thinks it is I can try it.\n\nNote that on our kernel HZ\u003d100, so 20 ms is fairly likely.\n\nI\u0027m not 100% sure how this all interacts with the INT, which (on pl2303) was 1 ms.  In that case we might notice the interrupt quickly but then if we had any existing \"BULK IN\" that was sitting there in this NAK state then that transfer might take 20 ms to take place.  I just don\u0027t know how big of a deal that is.  I guess by default I\u0027d prefer to wait until it\u0027s a problem for someone and then fix it then.",
+      "parentUuid": "c1aefe4c_e939fbd2",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2a4a566_9b9f664f",
         "filename": "drivers/usb/dwc2/hcd.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-25T22:39:57Z",
       "side": 1,
       "message": "nit: merge into bitfield below for memory efficiency?",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604421ce_a5577178",
+        "filename": "drivers/usb/dwc2/hcd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "Good point.  I\u0027ll do that in the next rev.",
+      "parentUuid": "f2a4a566_9b9f664f",
       "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d19a6718_f921b0e3",
+        "filename": "drivers/usb/dwc2/hcd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "In general the kernel coding conventions (as I understand them) are that you should rely on kzalloc and _not_ waste code explicitly initting things to 0.",
+      "parentUuid": "08aaafa9_9810acde",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf940210_f7840631",
         "filename": "drivers/usb/dwc2/hcd_intr.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-10-25T22:39:57Z",
       "side": 1,
       "message": "Are we actually sure this only happens for split transactions? Does DWC2 really retry non-split NAKs in hardware? (The code below suggests otherwise...)",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167fac57_c7bd6979",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "Hrm, you\u0027re right.  Let me put some printouts and confirm that, then I can make this apply eveywhere.",
+      "parentUuid": "bf940210_f7840631",
       "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "237549e3_f31da028",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "Yup, I\u0027ll fix this for the next spin.",
+      "parentUuid": "03743e75_86f03065",
+      "range": {
+        "startLine": 1463,
+        "startChar": 4,
+        "endLine": 1463,
+        "endChar": 8
+      },
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fb1a9dc_ba6bcca5",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1
@@ -104,6 +200,24 @@
       "writtenOn": "2017-10-25T22:39:57Z",
       "side": 1,
       "message": "Isn\u0027t there a way to just cancel the timer itself?",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffaff332_84a3b2ff",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-25T22:59:31Z",
+      "side": 1,
+      "message": "It\u0027s complicated, but the short answer is no.\n\nThe long answer is:\n* If I just call del_timer() and the timer is actually running right now, it will continue running.  I believe this is somewhat likely because the timer may be sitting waiting for the spinlock, which we hold right now.  In that case as soon as we release the lock the timer will run, which would be gbad.\n* If I call del_timer_sync() then I deadlock.  ...because I\u0027m holding the lock and it wants it.\n\nThus, here I castrate the timer which means that it _definitely_ can\u0027t do anything from this point forward.  ...and since it grabs the lock and I have the lock, we know it can\u0027t be midway through any of its important lock.  I then call del_timer_sync() later when I\u0027m not holding the lock.",
+      "parentUuid": "5fb1a9dc_ba6bcca5",
       "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

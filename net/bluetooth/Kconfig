@@ -116,6 +116,7 @@ config BT_DEBUGFS
 config BT_HCI_LE_SPLITTER
 	bool "Split LE out for separate userspace stack"
 	depends on BT
+	default n
 	help
 	  Creates a char device to allow a userspace stack to handle LE
 	  comms. Bluez will only see an EDR chip and will act accordingly.

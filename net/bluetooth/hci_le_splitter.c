@@ -5,6 +5,7 @@
 #include <linux/miscdevice.h>
 #include <linux/semaphore.h>
 #include <asm/atomic.h>
+#include <asm/ioctls.h>
 
 
 /* RXed bytes we'll queue before giving up on userspace. picked arbitrarily */
@@ -155,6 +156,7 @@ static ssize_t hci_le_splitter_read(struct file *file, char __user *userbuf,
 				    size_t bytes, loff_t *off)
 {
 	struct sk_buff *skb;
+	u8 packet_typ;
 	ssize_t ret;
 
 
@@ -179,17 +181,17 @@ static ssize_t hci_le_splitter_read(struct file *file, char __user *userbuf,
 
 	} while (!skb);
 
-	if (bytes > skb->len)
-		bytes = skb->len;
+	//one byte for hci packet type
+	packet_typ = hci_skb_pkt_type(skb);
 
-	if (skb->len > bytes) {
-		ret = -ETOOSMALL;
-	} else if (copy_to_user(userbuf, skb->data, bytes)) {
+	if (skb->len + 1 > bytes) {
+		ret = -ENOMEM;
+	} else if (copy_to_user(userbuf, &packet_typ, 1) || copy_to_user(userbuf + 1, skb->data, skb->len)) {
 		ret = -EFAULT;
 	} else {
 		usr_msg_q_len -= bytes;
+		ret = (ssize_t)skb->len + 1;
 		kfree_skb(skb);
-		ret = (ssize_t)bytes;
 	}
 
 	if (ret < 0)
@@ -208,6 +210,7 @@ static ssize_t hci_le_splitter_write(struct file *file,
 {
 	struct hci_acl_hdr acl_hdr;
 	struct sk_buff *skb;
+	u16 cmd_val = 0;
 	u8 pkt_typ;
 
 	if (bytes < 1)
@@ -247,19 +250,25 @@ static ssize_t hci_le_splitter_write(struct file *file,
 		if (bytes - cmd_hdr.plen - HCI_COMMAND_HDR_SIZE)
 			return -EINVAL;
 
+		cmd_val = __le16_to_cpu(cmd_hdr.opcode);
+
 	} else {
 		return -EINVAL;
 	}
+
+	pr_err("*DGV* writing %u\n", bytes);
 
 	skb = bt_skb_alloc(bytes, GFP_KERNEL);
 	if (!skb)
 		return -ENOMEM;
 
 	hci_skb_pkt_type(skb) = pkt_typ;
-	if (copy_from_user(skb->data, userbuf, bytes)) {
+	if (copy_from_user(skb_put(skb, bytes), userbuf, bytes)) {
 		kfree_skb(skb);
 		return -EFAULT;
 	}
+
+	pr_err("*DGV* writing #2\n");
 
 	/* perform appropriate actions-before-sending */
 	if (pkt_typ == HCI_COMMAND_PKT) {
@@ -290,9 +299,21 @@ static ssize_t hci_le_splitter_write(struct file *file,
 		cur_pkts_in_flight++;
 	}
 
+	{
+		int i;
+		pr_err("*DGV* skb len %u\n", skb->len);
+		for (i = 0; i < skb->len; i++)
+			pr_err("*DGV* skb[%u] = 0x%02x\n", i, ((uint8_t*)skb->data)[i]);
+	}
+
+
+
 	/* perform the actual transmission */
 	__net_timestamp(skb);
 	mutex_lock(&hci_state_lock);
+	if (pkt_typ == HCI_COMMAND_PKT)
+		le_waiting_on_opcode = cmd_val;
+
 	hci_send_to_monitor(cur_dev, skb);
 	skb_orphan(skb);
 	if (cur_dev->send(cur_dev, skb) < 0) {
@@ -333,13 +354,18 @@ static int hci_le_splitter_open(struct inode *inode, struct file *file)
 {
 	int ret = 0;
 
+	pr_err("*DGV* opening\n");
+
 	if (atomic_cmpxchg(&usr_connected, 0, 1))
 		return -EBUSY;
 
+	pr_err("*DGV* opening 1\n");
 	mutex_lock(&usr_msg_q_lock);
 	hci_le_splitter_usr_purge_rx_q();
-	hci_le_splitter_usr_queue_reset_message(atomic_read(&chip_ready_for_second_stack) != 0);
 	mutex_unlock(&usr_msg_q_lock);
+	pr_err("*DGV* opening 2\n");
+	hci_le_splitter_usr_queue_reset_message(atomic_read(&chip_ready_for_second_stack) != 0);
+	pr_err("*DGV* opened\n");
 
 	return ret;
 }
@@ -373,6 +399,24 @@ static int hci_le_splitter_release(struct inode *inode, struct file *file)
 	return 0;
 }
 
+static long hci_le_splitter_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+{
+	struct sk_buff *skb;
+	int readable_sz;
+
+	switch (cmd) {
+	case FIONREAD:		//if we had multiple readers, this would be bad
+		mutex_lock(&usr_msg_q_lock);
+		skb = skb_peek(&usr_msg_q);
+		readable_sz = skb ? skb->len + 1 : 0;
+		mutex_unlock(&usr_msg_q_lock);
+		return put_user(readable_sz, (int __user *)arg);
+
+	default:
+		return -EINVAL;
+	}
+}
+
 static const struct file_operations hci_le_splitter_fops = {
 
 	.read	        = hci_le_splitter_read,
@@ -380,6 +424,7 @@ static const struct file_operations hci_le_splitter_fops = {
 	.open	        = hci_le_splitter_open,
 	.poll	        = hci_le_splitter_poll,
 	.release	= hci_le_splitter_release,
+	.unlocked_ioctl	= hci_le_splitter_ioctl,
 };
 
 static struct miscdevice mdev = {
@@ -540,8 +585,8 @@ static void hci_le_splitter_usr_queue_reset_message(bool allow_commands)
 	if (!skb)
 		return;
 
-	ev = (struct hci_event_hdr *)skb->data;
-	cc = (struct hci_ev_cmd_complete *)(ev + 1);
+	ev = (struct hci_event_hdr *)skb_put(skb, HCI_EVENT_HDR_SIZE);
+	cc = (struct hci_ev_cmd_complete *)skb_put(skb, sizeof(struct hci_ev_cmd_complete));
 
 	hci_skb_pkt_type(skb) = HCI_EVENT_PKT;
 	ev->evt = HCI_EV_CMD_COMPLETE;
@@ -798,9 +843,9 @@ static bool hci_le_splitter_filter_num_comp_pkt(struct hci_ev_num_comp_pkts *evt
 						      plen, GFP_KERNEL);
 		if (le_evt) {	/* if this fails, you have bigger problems */
 
-			struct hci_event_hdr *new_hdr = (void *) le_evt->data;
+			struct hci_event_hdr *new_hdr = (struct hci_event_hdr*)skb_put(le_evt, HCI_EVENT_HDR_SIZE);
 			struct hci_ev_num_comp_pkts *new_evt = (struct hci_ev_num_comp_pkts *)
-				(((u8 *) le_evt->data) + HCI_EVENT_HDR_SIZE);
+				skb_put(le_evt, sizeof(struct hci_ev_num_comp_pkts) + sizeof(struct hci_comp_pkts_info) * le_nonzero_conns);
 
 			hci_skb_pkt_type(le_evt) = HCI_EVENT_PKT;
 			new_hdr->evt = HCI_EV_NUM_COMP_PKTS;
@@ -903,13 +948,20 @@ static bool hci_le_splitter_should_allow_bluez_rx_evt(struct sk_buff *skb)
 
 	skb->len += len_chng;
 
+	if(isours) {
+		int i;
+		pr_err("*DGV* RX skb len %u\n", skb->len);
+		for (i = 0; i < skb->len; i++)
+			pr_err("*DGV* RX skb[%u] = 0x%02x\n", i, ((uint8_t*)skb->data)[i]);
+	}
+
 	if (isours && enq_if_ours)
 		hci_le_splitter_enq_packet(skb);
 
 	return !isours;
 }
 
-/* return true to let bluez have the packet */
+/* return true to let bluez have the packet. if we return false, WE must free packet */
 bool hci_le_splitter_should_allow_bluez_rx(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	u16 acl_handle, acl_flags;

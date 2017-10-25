@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1aefe4c_e939fbd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "Are jiffies ever even less than a millisecond?\n\nI\u0027d maybe suggest trying an exponential backoff (based on num_naks) to lower the impact on good transfers, but if it has to be 1+ milliseconds anyway there\u0027s no real point.",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a4a566_9b9f664f",
+        "filename": "drivers/usb/dwc2/hcd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "nit: merge into bitfield below for memory efficiency?",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08aaafa9_9810acde",
+        "filename": "drivers/usb/dwc2/hcd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "I\u0027m confused why some of these are explicitly initialized in dwc2_hcd_qtd_init() and others not. Maybe you should also add this there because it\u0027s important that it starts at 0 (although there\u0027s a kzalloc anyway)?",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf940210_f7840631",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "Are we actually sure this only happens for split transactions? Does DWC2 really retry non-split NAKs in hardware? (The code below suggests otherwise...)",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03743e75_86f03065",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "nit: looks like you renamed that to |data|?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 4,
+        "endLine": 1463,
+        "endChar": 8
+      },
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb1a9dc_ba6bcca5",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T22:39:57Z",
+      "side": 1,
+      "message": "Isn\u0027t there a way to just cancel the timer itself?",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

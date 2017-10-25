@@ -1212,6 +1212,9 @@ static void dwc2_hc_nak_intr(struct dwc2_hsotg *hsotg,
 		qtd->complete_split = 0;
 		qtd->num_naks++;
 		qtd->qh->want_wait = qtd->num_naks >= DWC2_NAKS_BEFORE_DELAY;
+		if (dwc2_qh_is_non_per(qtd->qh)) {
+			trace_printk("%p %p: %d %d\n", qtd->qh, qtd, qtd->num_naks, qtd->qh->want_wait);
+		}
 		dwc2_halt_channel(hsotg, chan, qtd, DWC2_HC_XFER_NAK);
 		goto handle_nak_done;
 	}

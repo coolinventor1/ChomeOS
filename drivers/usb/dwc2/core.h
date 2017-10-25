@@ -51,7 +51,7 @@
  * - trace_printk: Print this info to trace buffer (good for verbose logging)
  */
 
-#define DWC2_TRACE_SCHEDULER		no_printk
+#define DWC2_TRACE_SCHEDULER		pr_info
 #define DWC2_TRACE_SCHEDULER_VB		no_printk
 
 /* Detailed scheduler tracing, but won't overwhelm console */

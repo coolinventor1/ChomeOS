@@ -1479,6 +1479,8 @@ static void dwc2_wait_timer_fn(unsigned long data)
 
 		qh->want_wait = false;
 
+		trace_printk("%p: wait done\n", qh);
+
 		list_move(&qh->qh_list_entry,
 			  &hsotg->non_periodic_sched_inactive);
 

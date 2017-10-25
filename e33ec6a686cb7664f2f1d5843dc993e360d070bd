@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "a32b7452_a1069ea2",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-25T23:17:03Z",
+      "side": 1,
+      "message": "Okay. If you do, please make sure it still only applies to low/full speed transactions (high-speed has the PING protocol enhancement which should prevent this problem... and also, I would be much more worried about performance impact for high-speed bulk transfers).",
+      "parentUuid": "167fac57_c7bd6979",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03743e75_86f03065",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1

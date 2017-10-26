@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5e45ab_3f46d175",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-26T19:28:55Z",
+      "side": 1,
+      "message": "nit: double space",
+      "range": {
+        "startLine": 1207,
+        "startChar": 17,
+        "endLine": 1207,
+        "endChar": 19
+      },
+      "revId": "2cc3853a7cd11e6258498fc4cab13f26c334f2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

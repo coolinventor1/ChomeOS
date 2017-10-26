@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "160e13d3_8d497594",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-10-26T19:28:55Z",
+      "side": 1,
+      "message": "Yeah, thanks for the additional testing. Let\u0027s not worry about non-DMA mode.",
+      "parentUuid": "918c904b_cb29318f",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03743e75_86f03065",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1

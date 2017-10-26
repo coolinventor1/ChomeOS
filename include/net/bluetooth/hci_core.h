@@ -361,6 +361,7 @@ struct hci_dev {
 	struct work_struct	scan_update;
 	struct work_struct	connectable_update;
 	struct work_struct	discoverable_update;
+	struct work_struct	le_scan_disable2;
 	struct delayed_work	le_scan_disable;
 	struct delayed_work	le_scan_restart;
 

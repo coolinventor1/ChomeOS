@@ -3709,7 +3709,7 @@ static int stop_discovery(struct sock *sk, struct hci_dev *hdev, void *data,
 	struct mgmt_pending_cmd *cmd;
 	int err;
 
-	BT_DBG("%s", hdev->name);
+	BT_DBG("%s, state: %d", hdev->name, hdev->discovery.state);
 
 	hci_dev_lock(hdev);
 
@@ -3736,6 +3736,10 @@ static int stop_discovery(struct sock *sk, struct hci_dev *hdev, void *data,
 	cmd->cmd_complete = generic_cmd_complete;
 
 	hci_discovery_set_state(hdev, DISCOVERY_STOPPING);
+
+	BT_DBG("hacky - le_scan_disable2");
+	queue_work(hdev->req_workqueue, &hdev->le_scan_disable2);
+
 	queue_work(hdev->req_workqueue, &hdev->stop_discov_update);
 	err = 0;
 

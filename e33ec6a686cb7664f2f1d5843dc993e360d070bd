@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "918c904b_cb29318f",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-26T16:56:54Z",
+      "side": 1,
+      "message": "The PING protocol is only for \"OUT\" transaction though, right?  It\u0027s to avoid sending all the data on the bus when the device isn\u0027t ready.  In my case I was seeing problems with the \"IN\" transaction.\n\n...basically, though, the only way we can be saved from the delay is if the dwc2 controller can do some amount of retrying itself.  It doesn\u0027t matter if we\u0027re doing an IN or an OUT transfer, the controller just needs to be able to retry the transfer until the other side stops NAKing.  The only difference is that, for high speed OUT, it first sends a PING and needs to handle _that_ NAK instead of handling the NAK of the OUT packet itself.\n\nLooking things up, I\u0027m somewhat encouraged by this statement in the DWC programming manual:\n \n  In DMA mode ... the DWC_otg Host continues sending ping tokens until \n  it receives an ACK, and then switches automatically to the data \n  transaction.\n\nOh, and even more precise in \"5.1.2.2 NAK and NYET Handling With Internal DMA\":\n\n  The application is not required to service these interrupts, since the \n  core takes care of rewinding of buffer pointers and re-initializing the \n  Channel without application intervention.\n\nSo it sounds like we\u0027re OK in that particular case.  The reason that my patch was needed, however, is that the core _can\u0027t_ automatically handle splits.  dwc2 doesn\u0027t have the knowledge for how to send splits and so it can\u0027t have the logic for automatically retry splits.\n\nI also took my test case of using a pl2303 serial cable w/ trace_printk() in this function.  It went from constantly printing out (with pl2303 connected to a hub) to _not_ constantly printing out (with pl2303 connected directly).  So that\u0027s extra confirmation that it works OK.\n\n---\n\nNow in the above I said \"In DMA mode\".  Presumably if we turned _off_ DMA mode then we\u0027d be back in the same boat.  Let\u0027s see.  Ugh, in non-DMA mode even without any pl2303 the system locks up as soon as I plug in my Ethernet controller.\n\nOverall, I\u0027d bet that non-DMA mode is pretty broken and I don\u0027t think anyone really uses it with this driver.  I\u0027m not going to attempt to make non-DMA mode work properly.\n\n---\n\nSo, in conclusion, I\u0027ll keep my patch the way it is and add some more comments.  Hope this sounds OK.",
+      "parentUuid": "a32b7452_a1069ea2",
+      "revId": "e33ec6a686cb7664f2f1d5843dc993e360d070bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03743e75_86f03065",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1

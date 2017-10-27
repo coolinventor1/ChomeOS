@@ -22,6 +22,30 @@
       "revId": "a934877a9b49f5eb1ce6ddb989ef0796dafbe13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e7709d_f204ee11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-27T19:33:45Z",
+      "side": 1,
+      "message": "We settled on FROMGIT as a way to document stuff pulled from maintainer trees. See:\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you\n\nBy now this is UPSTREAM anyway, so we could go with that...",
+      "parentUuid": "cade6758_c7ce6179",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "a934877a9b49f5eb1ce6ddb989ef0796dafbe13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

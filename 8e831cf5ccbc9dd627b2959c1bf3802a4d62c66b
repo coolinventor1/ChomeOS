@@ -16,6 +16,24 @@
       "revId": "8e831cf5ccbc9dd627b2959c1bf3802a4d62c66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af795a55_2b579e6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-10-27T01:33:32Z",
+      "side": 1,
+      "message": "Confirmed, looks like Brian used \"Removed code duplication\" as some kind of placeholder :-( Changing commit message to:\n  \n  Conflicts:\n\tdrivers/base/property.c\n  (Re-align with upstream the const declaration of some local variables without backporting the entire and massive constification commit 0f194992c85f)",
+      "parentUuid": "647e95e7_ea4548f9",
+      "revId": "8e831cf5ccbc9dd627b2959c1bf3802a4d62c66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

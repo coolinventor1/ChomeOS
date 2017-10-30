@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a3e1bb_79969165",
+        "filename": "include/linux/fwnode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-30T06:14:21Z",
+      "side": 1,
+      "message": "nit: I think this change was not needed, but I guess it doesn\u0027t hurt.",
+      "revId": "6ab7d5e24b588ff62af9b26eaad2785ce2d38993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

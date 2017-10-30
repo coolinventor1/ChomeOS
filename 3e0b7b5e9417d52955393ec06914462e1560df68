@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320bf200_26fb1e50",
+        "filename": "drivers/base/property.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-30T06:14:21Z",
+      "side": 0,
+      "message": "Hmm, upstream commit has a comment here.",
+      "revId": "3e0b7b5e9417d52955393ec06914462e1560df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "6ab7d5e24b588ff62af9b26eaad2785ce2d38993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894ec5c9_68e6dc38",
+        "filename": "include/linux/fwnode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-10-30T22:20:17Z",
+      "side": 1,
+      "message": "Agreed, I noticed it too but very late and I didn\u0027t want to upload a new patchset just for it. Now I will address at the same time than the missing doxygen above.",
+      "parentUuid": "16a3e1bb_79969165",
+      "revId": "6ab7d5e24b588ff62af9b26eaad2785ce2d38993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "5bb61cb3_e3ed7b7f",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2017-10-31T18:11:01Z",
+      "side": 1,
+      "message": "I misunderstood the implication here. Now it makes sense to me that no matter what the discovery state we get here, we always call complete function and set the discovery state.",
+      "parentUuid": "0207be9b_ea137155",
+      "revId": "c3fed0b4c9e4993992e4106c801cd57885b8a029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d61f591c_72adc7d6",
         "filename": "net/bluetooth/hci_request.c",
         "patchSetId": 1

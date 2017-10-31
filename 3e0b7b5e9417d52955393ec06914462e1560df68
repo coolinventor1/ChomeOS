@@ -34,6 +34,24 @@
       "revId": "3e0b7b5e9417d52955393ec06914462e1560df68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dfa1d12_44b36aa5",
+        "filename": "drivers/base/property.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-10-31T04:42:17Z",
+      "side": 0,
+      "message": "Done (here\u0027s a weird Gerrit quirk: this comment thread appears only in the base of Patchset 4 and not in the base of any other Patchset - even when most have the same git parent)",
+      "parentUuid": "46b6e01c_3703fba8",
+      "revId": "3e0b7b5e9417d52955393ec06914462e1560df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

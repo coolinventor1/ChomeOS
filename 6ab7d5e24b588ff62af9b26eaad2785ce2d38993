@@ -34,6 +34,24 @@
       "revId": "6ab7d5e24b588ff62af9b26eaad2785ce2d38993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20eb571_2e4bd5b0",
+        "filename": "include/linux/fwnode.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-10-31T04:42:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894ec5c9_68e6dc38",
+      "revId": "6ab7d5e24b588ff62af9b26eaad2785ce2d38993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

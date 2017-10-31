@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80a1b0a1_81653ad7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-10-31T15:46:02Z",
+      "side": 1,
+      "message": "can you describe how exactly you verified this CL to make sure that management frames are not affecting RX bit rate.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "86ac2d632b18797a0c6e5d4b319ec83eef2947ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

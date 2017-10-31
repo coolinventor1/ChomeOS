@@ -100,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "0207be9b_ea137155",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2017-10-31T14:43:12Z",
+      "side": 1,
+      "message": "The following statement \"if (!hci_discovery_active(hdev))\" serves this purpose.",
+      "parentUuid": "ac0e1ff4_beae2a0b",
+      "revId": "c3fed0b4c9e4993992e4106c801cd57885b8a029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d61f591c_72adc7d6",
         "filename": "net/bluetooth/hci_request.c",
         "patchSetId": 1
@@ -111,6 +129,24 @@
       "writtenOn": "2017-10-30T22:21:26Z",
       "side": 1,
       "message": "ditto",
+      "revId": "c3fed0b4c9e4993992e4106c801cd57885b8a029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ccbd609_8f80d593",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2017-10-31T14:43:12Z",
+      "side": 1,
+      "message": "The following statement \"if (hdev-\u003ediscovery.state !\u003d DISCOVERY_STOPPED)\" serves this purpose.",
+      "parentUuid": "d61f591c_72adc7d6",
       "revId": "c3fed0b4c9e4993992e4106c801cd57885b8a029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -365,6 +365,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 		trace_suspend_resume(TPS("machine_suspend"), state, true);
 		error = freeze_enter();
 		trace_suspend_resume(TPS("machine_suspend"), state, false);
+		events_check_enabled = false;
 		goto Platform_wake;
 	}
 

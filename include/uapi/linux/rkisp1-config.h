@@ -34,6 +34,8 @@
 
 #ifndef _UAPI_RKISP1_CONFIG_H
 #define _UAPI_RKISP1_CONFIG_H
+#include <linux/types.h>
+#include <linux/v4l2-controls.h>
 
 #define CIFISP_MODULE_DPCC              BIT(0)
 #define CIFISP_MODULE_BLS               BIT(1)
@@ -370,7 +372,7 @@ struct cifisp_hst_config {
 /* Configuration used by Auto Exposure Control */
 struct cifisp_aec_config {
 	enum cifisp_exp_meas_mode mode;
-	u32 autostop;
+	__u32 autostop;
 	struct cifisp_window meas_window;
 };
 

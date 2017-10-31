@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c346b68c_9b2e9e5e",
+        "filename": "drivers/net/wireless/marvell/mwifiex/tdls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-31T18:33:47Z",
+      "side": 0,
+      "message": "Technically it wasn\u0027t safe to be checking this outside the spinlock anyway. I don\u0027t immediately see how this would be a problem in practice, but still good to do.",
+      "range": {
+        "startLine": 1377,
+        "startChar": 5,
+        "endLine": 1377,
+        "endChar": 38
+      },
+      "revId": "f0bf606431a8c38fc3500ec58833fa4ece9e9122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

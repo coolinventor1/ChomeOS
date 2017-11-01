@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b80cf8a8_44b60fd2",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T04:25:10Z",
+      "side": 1,
+      "message": "Upstream has\n\n\t{ DW9714_NAME, 0 },",
+      "revId": "d2335df31a878c6c4ec1b19634921672b6f8f090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

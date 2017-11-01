@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "459335ad_097a2468",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-01T18:39:41Z",
+      "side": 1,
+      "message": "These descriptions aren\u0027t terribly useful because they don\u0027t tell me what conflicted or what you did to fix it. I don\u0027t really care about dredging up the commits that conflict, just an explanation of what\u0027s different in the patch. \n\nI\u0027d prefer something like\n- kept rk3399_win_data struct to preserve afbc feature\n- conflict in register #define move from afbc registers",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 78
+      },
+      "revId": "bf0cb02f2d959db469278b87ab762e33db4a397f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c38db64_a6572318",
         "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
         "patchSetId": 2

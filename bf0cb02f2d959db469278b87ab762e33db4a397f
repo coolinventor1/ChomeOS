@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c38db64_a6572318",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-01T18:31:31Z",
+      "side": 1,
+      "message": "This was removed in the original commit. It doesn\u0027t seem to be used anywhere, should it be removed here too?",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 2
+      },
+      "revId": "bf0cb02f2d959db469278b87ab762e33db4a397f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5981f7_11c78b6d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-01T18:31:31Z",
+      "side": 1,
+      "message": "These are duplicated from the top of the file, and not part of the cherry-picked change",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 0
+      },
+      "revId": "bf0cb02f2d959db469278b87ab762e33db4a397f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

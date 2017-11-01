@@ -336,18 +336,22 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 		rt5514->dsp_enabled = ucontrol->value.integer.value[0];
 
 		if (rt5514->dsp_enabled) {
-			if (rt5514->ssp1_mclk) {
-				if (clk_set_rate(rt5514->ssp1_mclk, 24000000))
+			if (rt5514->dsp_calib_clk) {
+				if (clk_set_rate(rt5514->dsp_calib_clk, 24000000)) {
 					dev_err(codec->dev,
-						"Can't set rate for mclk, err:"
+						"Can't set rate for calib clk, err:"
 						" %d\n", ret);
+					return ret;
+				}
 
 
-				ret = clk_prepare_enable(rt5514->ssp1_mclk);
-				if (ret < 0)
+				ret = clk_prepare_enable(rt5514->dsp_calib_clk);
+				if (ret < 0) {
 					dev_err(codec->dev,
-						"Can't enable mclk, err: %d\n",
+						"Can't enable calib clk, err: %d\n",
 						ret);
+					return ret;
+				}
 
 				rt5514_calibration(rt5514, true);
 
@@ -360,7 +364,7 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 					buf[2] << 16 | buf[3] << 24;
 
 				rt5514_calibration(rt5514, false);
-				clk_disable_unprepare(rt5514->ssp1_mclk);
+				clk_disable_unprepare(rt5514->dsp_calib_clk);
 			}
 
 			rt5514_enable_dsp_prepare(rt5514);
@@ -428,7 +432,7 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 			regmap_write(rt5514->i2c_regmap, 0x18002f00,
 				0x00055148);
 
-			if (rt5514->ssp1_mclk) {
+			if (rt5514->dsp_calib_clk) {
 				msleep(20);
 
 				regmap_write(rt5514->i2c_regmap, 0x1800211c,
@@ -1111,9 +1115,14 @@ static int rt5514_probe(struct snd_soc_codec *codec)
 	if (PTR_ERR(rt5514->mclk) == -EPROBE_DEFER)
 		return -EPROBE_DEFER;
 
-	rt5514->ssp1_mclk = devm_clk_get(&pdev->dev, "ssp1_mclk");
-	if (PTR_ERR(rt5514->ssp1_mclk) == -EPROBE_DEFER)
-		return -EPROBE_DEFER;
+	if (rt5514->pdata.dsp_calib_clk_name) {
+		rt5514->dsp_calib_clk = devm_clk_get(&pdev->dev,
+				rt5514->pdata.dsp_calib_clk_name);
+		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+	} else {
+		rt5514->dsp_calib_clk = NULL;
+	}
 	rt5514->pll3_cal_value = 0x0078b000;
 
 	rt5514->codec = codec;
@@ -1235,6 +1244,10 @@ static int rt5514_parse_dt(struct rt5514_priv *rt5514, struct device *dev)
 	device_property_read_u32(dev, "realtek,dmic-init-delay",
 		&rt5514->pdata.dmic_init_delay);
 
+	rt5514->pdata.dsp_calib_clk_name = NULL;
+	device_property_read_string(dev, "realtek,dsp-calib-clk-name",
+		&rt5514->pdata.dsp_calib_clk_name);
+
 	return 0;
 }
 
@@ -1270,7 +1283,7 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 
 	if (pdata)
 		rt5514->pdata = *pdata;
-	else if (i2c->dev.of_node)
+	else
 		rt5514_parse_dt(rt5514, &i2c->dev);
 
 	rt5514->i2c_regmap = devm_regmap_init_i2c(i2c, &rt5514_i2c_regmap);

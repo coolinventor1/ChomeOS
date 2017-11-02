@@ -499,6 +499,8 @@ struct ath10k_vif {
 	struct work_struct ap_csa_work;
 	struct delayed_work connection_loss_work;
 	struct cfg80211_bitrate_mask bitrate_mask;
+	u8 force_tim_bitmap[64];
+	bool force_tim_changed;
 };
 
 struct ath10k_vif_iter {

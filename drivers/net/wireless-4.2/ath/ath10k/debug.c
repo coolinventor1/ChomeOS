@@ -3147,6 +3147,29 @@ static const struct file_operations fops_tx_delay_histo = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_debug_tim_update(struct file *file,
+				       const char __user *ubuf,
+				       size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	struct ath10k_vif *arvif = NULL;
+
+	list_for_each_entry(arvif, &ar->arvifs, list)
+	if (arvif) {
+		memset(arvif->force_tim_bitmap, 0, 64);
+		memcpy(arvif->force_tim_bitmap,  (uint8_t *)ubuf, 64);
+		arvif->force_tim_changed = 1;
+	}
+	return count;
+}
+
+static const struct file_operations fops_tim_update = {
+	.write = ath10k_debug_tim_update,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 void ath10k_txdelay_debugfs_register(struct ath10k *ar)
 {
 	struct dentry *tx_delay_histo_dir;
@@ -3310,6 +3333,9 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	debugfs_create_file("atf_stats", 0600, ar->debug.debugfs_phy, ar,
 			    &fops_atf_stats);
+
+	debugfs_create_file("tim_update", 0600, ar->debug.debugfs_phy, ar,
+			    &fops_tim_update);
 
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
 	ath10k_smart_ant_debugfs_init(ar);

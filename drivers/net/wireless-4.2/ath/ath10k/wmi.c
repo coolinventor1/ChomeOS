@@ -3258,6 +3258,7 @@ static void ath10k_wmi_update_tim(struct ath10k *ar,
 	u8 ie_len, pvm_len;
 	__le32 t;
 	u32 v, tim_len;
+	u8 local_tim_bitmap[64] = {0};
 
 	/* When FW reports 0 in tim_len, ensure atleast first byte
 	 * in tim_bitmap is considered for pvm calculation.
@@ -3266,7 +3267,7 @@ static void ath10k_wmi_update_tim(struct ath10k *ar,
 
 	/* if next SWBA has no tim_changed the tim_bitmap is garbage.
 	 * we must copy the bitmap upon change and reuse it later */
-	if (__le32_to_cpu(tim_info->tim_changed)) {
+	if (__le32_to_cpu(tim_info->tim_changed) || arvif->force_tim_changed) {
 		int i;
 
 		if (sizeof(arvif->u.ap.tim_bitmap) < tim_len) {
@@ -3281,15 +3282,22 @@ static void ath10k_wmi_update_tim(struct ath10k *ar,
 			arvif->u.ap.tim_bitmap[i] = (v >> ((i % 4) * 8)) & 0xFF;
 		}
 
+		memcpy(local_tim_bitmap, arvif->u.ap.tim_bitmap, tim_len);
+		for (i = 0; i < tim_len; i++) {
+			local_tim_bitmap[i] |=
+				__le32_to_cpu(arvif->force_tim_bitmap[i]);
+		}
+
 		/* FW reports either length 0 or length based on max supported
 		 * station. so we calculate this on our own
 		 */
 		arvif->u.ap.tim_len = 0;
 		for (i = 0; i < tim_len; i++)
-			if (arvif->u.ap.tim_bitmap[i])
+			if (local_tim_bitmap[i])
 				arvif->u.ap.tim_len = i;
 
 		arvif->u.ap.tim_len++;
+		arvif->force_tim_changed = 0;
 	}
 
 	ies = bcn->data;
@@ -3330,7 +3338,7 @@ static void ath10k_wmi_update_tim(struct ath10k *ar,
 	}
 
 	tim->bitmap_ctrl = !!__le32_to_cpu(tim_info->tim_mcast);
-	memcpy(tim->virtual_map, arvif->u.ap.tim_bitmap, pvm_len);
+	memcpy(tim->virtual_map, local_tim_bitmap, pvm_len);
 
 	if (tim->dtim_count == 0) {
 		ATH10K_SKB_CB(bcn)->flags |= ATH10K_SKB_F_DTIM_ZERO;

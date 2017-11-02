@@ -22,6 +22,30 @@
       "revId": "86ac2d632b18797a0c6e5d4b319ec83eef2947ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10fa112_d2768959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1233389
+      },
+      "writtenOn": "2017-11-02T12:47:55Z",
+      "side": 1,
+      "message": "From the existing code the RX bit rate is calculated only for data frames and this patch doesn\u0027t change for RX bit rate.",
+      "parentUuid": "80a1b0a1_81653ad7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "86ac2d632b18797a0c6e5d4b319ec83eef2947ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

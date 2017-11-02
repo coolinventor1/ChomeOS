@@ -5,7 +5,7 @@ if HAVE_ARCH_KASAN
 
 config KASAN
 	bool "KASan: runtime memory debugger"
-	depends on SLUB || (SLAB && !DEBUG_SLAB)
+	depends on (SLUB || (SLAB && !DEBUG_SLAB)) && BROKEN
 	select CONSTRUCTORS
 	select STACKDEPOT
 	help

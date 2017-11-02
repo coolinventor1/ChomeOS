@@ -353,6 +353,8 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 					return ret;
 				}
 
+				printk(KERN_ERR "enable calib clk done\n");
+
 				rt5514_calibration(rt5514, true);
 
 				msleep(20);
@@ -365,6 +367,8 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 
 				rt5514_calibration(rt5514, false);
 				clk_disable_unprepare(rt5514->dsp_calib_clk);
+
+				printk(KERN_ERR "disable calib clk done\n");
 			}
 
 			rt5514_enable_dsp_prepare(rt5514);
@@ -1247,6 +1251,7 @@ static int rt5514_parse_dt(struct rt5514_priv *rt5514, struct device *dev)
 	rt5514->pdata.dsp_calib_clk_name = NULL;
 	device_property_read_string(dev, "realtek,dsp-calib-clk-name",
 		&rt5514->pdata.dsp_calib_clk_name);
+	printk(KERN_ERR "get calib clk name %s\n", rt5514->pdata.dsp_calib_clk_name);
 
 	return 0;
 }

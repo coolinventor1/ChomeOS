@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87231b24_3f883138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-03T13:46:25Z",
+      "side": 1,
+      "message": "If you\u0027re backporting from a maintainer\u0027s tree, could you please use FROMGIT and list which tree the cherry-pick is coming from?\n\nIn this case, the patch has already landed in Linus\u0027 tree with hash 18db229d30cd19c987885b79b90344ae061e870e, so you can just update the hash.",
+      "revId": "dd2a424e73ff45f0ea6f05a91889a342b99d71aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

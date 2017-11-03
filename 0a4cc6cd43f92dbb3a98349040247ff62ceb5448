@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c8c599f_9a78c2f1",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5864,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-03T13:38:04Z",
+      "side": 1,
+      "message": "These changes are from 47f9ea8b9143 (\"drm/i915/glk: Plane color correction register changes\"), should that be a separate cherry-pick?",
+      "revId": "0a4cc6cd43f92dbb3a98349040247ff62ceb5448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

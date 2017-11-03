@@ -16,6 +16,24 @@
       "revId": "0a4cc6cd43f92dbb3a98349040247ff62ceb5448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "585296d5_db438377",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5864,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-11-03T22:41:11Z",
+      "side": 1,
+      "message": "Ah, I picked too much here, trimmed down to just the #defines from the upstream patch.",
+      "parentUuid": "3c8c599f_9a78c2f1",
+      "revId": "0a4cc6cd43f92dbb3a98349040247ff62ceb5448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

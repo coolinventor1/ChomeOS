@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1baa4ab_70b20816",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-11-06T23:44:30Z",
+      "side": 1,
+      "message": "Format here should be (eg, spaces matter):\n\nCHROMIUM: arm64: dts: mt8173-hana: Add ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "15fb32e65ac75006ed594e2ed1c9f5d147a58f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01e2642f_f9e362f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-11-06T23:44:30Z",
+      "side": 1,
+      "message": "80-col for commit message body.\n\"SYNA\" -\u003e Synaptics\nSpace after \u0027,\u0027\nOnly one space before \"use\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 90
+      },
+      "revId": "15fb32e65ac75006ed594e2ed1c9f5d147a58f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "182ad7a8_9ac10c6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-11-06T23:44:30Z",
+      "side": 1,
+      "message": "blank line before this one.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "15fb32e65ac75006ed594e2ed1c9f5d147a58f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f55eb227_407ad352",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-11-06T23:44:30Z",
+      "side": 1,
+      "message": "syna7817 -\u003e touchscreen",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "15fb32e65ac75006ed594e2ed1c9f5d147a58f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "923b9fcf_e58d13fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-11-06T23:44:30Z",
+      "side": 1,
+      "message": "this is not necessary",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "15fb32e65ac75006ed594e2ed1c9f5d147a58f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

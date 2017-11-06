@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d4e717f_7660a60c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1210164
+      },
+      "writtenOn": "2017-11-06T18:00:50Z",
+      "side": 1,
+      "message": "FROMLIST is for patches that have been published to a kernel mailing list. This should either be CHROMIUM (if we cannot upstream) or should include a link to the mailing list post. https://sites.google.com/a/chromium.org/dev/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you",
+      "revId": "6c6bf3819a76100bf085f00cfe0d62aced30d19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

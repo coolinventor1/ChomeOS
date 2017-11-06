@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee040c4f_4c4ca8c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-11-06T09:24:14Z",
+      "side": 1,
+      "message": "I agree with Guenter in that we need to describe why we\u0027re doing this. Specifically, we should explain which class of attacks this cuts off, i.e. attackers that shell code execution can\u0027t exploit /proc/self/mem to get binary code execution.\n\nPutting this in the patch description will help people decide in the future whether this is still useful and necessary.",
+      "revId": "056195074c08e182aeca86b763ce2d0ceb801122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

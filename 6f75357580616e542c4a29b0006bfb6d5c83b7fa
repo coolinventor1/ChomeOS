@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "382134c8_08062a19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-11-07T06:14:02Z",
+      "side": 1,
+      "message": "\"cherry piecked\" :)",
+      "revId": "6f75357580616e542c4a29b0006bfb6d5c83b7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

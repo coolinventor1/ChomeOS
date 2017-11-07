@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac47c127_4cee074a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-07T02:12:14Z",
+      "side": 1,
+      "message": "This was also reverted in chromeos-4.4; unfortunately with a different Change-Id: I342ccd680f605c5da37c4 This first chromeos-4.4 revert was buggy, later fixed by I8c0abdb7c05a5be",
+      "revId": "199de21af6e3c40d9628d2ee5212142c5f1f2a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

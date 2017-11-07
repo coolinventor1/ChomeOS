@@ -16,6 +16,24 @@
       "revId": "6f75357580616e542c4a29b0006bfb6d5c83b7fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba88158_4bdbd81c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-07T06:20:36Z",
+      "side": 1,
+      "message": "Good catch: this typo will dodge the gazillion of scripts that parse this line; please fix. Always use cherry-pick -x (too bad they changed the default https://public-inbox.org/git/70ccb8fc-30f2-5b23-a832-9e470787a945@intel.com/ )",
+      "parentUuid": "382134c8_08062a19",
+      "revId": "6f75357580616e542c4a29b0006bfb6d5c83b7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

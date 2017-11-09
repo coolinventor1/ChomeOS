@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cad2c8e_0c57809e",
+        "filename": "drivers/gpu/drm/tegra/hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1211942
+      },
+      "writtenOn": "2017-11-09T21:37:37Z",
+      "side": 1,
+      "message": "Prefer a define for constants like this.  Seems like this might be fragile, could this change in the future?",
+      "range": {
+        "startLine": 1069,
+        "startChar": 25,
+        "endLine": 1069,
+        "endChar": 26
+      },
+      "revId": "a17b3e50864fa3c72138979fc7b902de986afe23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "a17b3e50864fa3c72138979fc7b902de986afe23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfdb877_b9d2bb44",
+        "filename": "drivers/gpu/drm/tegra/hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-11-09T21:43:09Z",
+      "side": 1,
+      "message": "This is fine, it\u0027s the max clock that DVI/HDMI1 support, it\u0027s never going to change. Other drivers do the same...",
+      "parentUuid": "7cad2c8e_0c57809e",
+      "range": {
+        "startLine": 1069,
+        "startChar": 25,
+        "endLine": 1069,
+        "endChar": 26
+      },
+      "revId": "a17b3e50864fa3c72138979fc7b902de986afe23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

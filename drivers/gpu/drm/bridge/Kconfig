@@ -76,6 +76,7 @@ config DRM_PARADE_PS8640
 	  MIPI DSI to eDP converter
 
 source "drivers/gpu/drm/bridge/analogix/Kconfig"
+source "drivers/gpu/drm/bridge/synopsys/Kconfig"
 
 config DRM_ANALOGIX_ANX7688
 	tristate "Analogix ANX7688 bridge"

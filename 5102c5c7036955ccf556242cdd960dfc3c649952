@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98151600_eac2a985",
+        "filename": "sound/core/seq/seq_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-11-09T23:09:40Z",
+      "side": 1,
+      "message": "I think this better be flush, not cancel, but it is upstream...",
+      "revId": "5102c5c7036955ccf556242cdd960dfc3c649952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

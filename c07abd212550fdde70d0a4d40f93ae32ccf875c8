@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6389c226_b18042e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "Did you test it with the bluetooth scan bug that we had? Was the wake source reported correctly in that case i.e. USB?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3742f63_897ae8c3",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "Just curious: Shouldn\u0027t you also check if _EN is set for this index? i.e. (curr_val \u0026 STS) \u0026 EN?",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 47
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2cba1a_ae1869ba",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "snprintf?",
+      "range": {
+        "startLine": 715,
+        "startChar": 8,
+        "endLine": 715,
+        "endChar": 44
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be52af1_5db93523",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "snprintf",
+      "range": {
+        "startLine": 725,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 15
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5b29b0_ee6d165e",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this check for _EN bit before logging?",
+      "range": {
+        "startLine": 725,
+        "startChar": 3,
+        "endLine": 725,
+        "endChar": 17
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d34824_e336223c",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "same comment as above.",
+      "range": {
+        "startLine": 732,
+        "startChar": 18,
+        "endLine": 732,
+        "endChar": 26
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9c2e3e_766c1da5",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-09T15:18:29Z",
+      "side": 1,
+      "message": "snprintf",
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

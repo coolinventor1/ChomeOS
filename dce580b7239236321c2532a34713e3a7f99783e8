@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83bfcdbd_e6b771ab",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-10T18:36:08Z",
+      "side": 1,
+      "message": "size_t size",
+      "range": {
+        "startLine": 710,
+        "startChar": 9,
+        "endLine": 710,
+        "endChar": 13
+      },
+      "revId": "dce580b7239236321c2532a34713e3a7f99783e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

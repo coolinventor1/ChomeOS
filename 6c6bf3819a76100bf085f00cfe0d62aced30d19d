@@ -34,6 +34,24 @@
       "revId": "6c6bf3819a76100bf085f00cfe0d62aced30d19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bb561a_cbad91f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2017-11-10T04:42:45Z",
+      "side": 1,
+      "message": "Added the link to patchwork.",
+      "parentUuid": "6e144f4a_127c84b9",
+      "revId": "6c6bf3819a76100bf085f00cfe0d62aced30d19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

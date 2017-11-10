@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c43d8476_5cac0e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Correct me if wrong, the BT scan bug resulted in the suspend abort at kernel level. In this case I would not expect PMC HW to log a wake source (since the SOC was still in S0). The event would be treated as any other runtime interrupt. Makes sense?",
+      "parentUuid": "6389c226_b18042e0",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3742f63_897ae8c3",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "430d270a_3c17baec",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Hi Furquan, If you see the pmc_read_wake_source(), the pmc.pm1_en_sts_val is set to (_STS \u0026 _EN). \n\nFrom pmc_read_wake_source()\n\n\t/*\n\t * Qualify PM1_EN_STS wake status bits with enable bits\n\t * PM1_EN_STS[15:0] contains wake status bits\n\t * PM1_EN_STS[31:16] contains corresponding enable bits\n\t *\n\t * Exception: Power button cannot be disabled, check PWRBTN_STS\n\t * irrespective of the enable bit.\n\t */\n\tpmc.pm1_en_sts_val \u003d ioread32(pmcdev-\u003eiobase +\n\t\t\t\t\tSPT_PMC_PM1_EN_STS_OFFSET);\n\tpmc.pm1_en_sts_val \u0026\u003d (pmc.pm1_en_sts_val \u003e\u003e 16) |\n\t\t\t\t\tSPT_PMC_BIT_PWRBTN_STS;",
+      "parentUuid": "b3742f63_897ae8c3",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 47
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc2cba1a_ae1869ba",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-09T15:18:29Z",
       "side": 1,
       "message": "snprintf?",
+      "range": {
+        "startLine": 715,
+        "startChar": 8,
+        "endLine": 715,
+        "endChar": 44
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ea2ebd_8c4c67ca",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Ok thanks, will change to snprintf",
+      "parentUuid": "dc2cba1a_ae1869ba",
       "range": {
         "startLine": 715,
         "startChar": 8,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "791f38c3_ae7ec787",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "The gpe0_sts_val is set to (_STS \u0026 _EN) in pmc_read_wake_source()",
+      "parentUuid": "ab5b29b0_ee6d165e",
+      "range": {
+        "startLine": 725,
+        "startChar": 3,
+        "endLine": 725,
+        "endChar": 17
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36a238e_0129f13f",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "1be52af1_5db93523",
+      "range": {
+        "startLine": 725,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 15
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1d34824_e336223c",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0c2aabe0_94516d57",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Replied above - the gpe0_sts_val is set to (_STS \u0026 _EN) in pmc_read_wake_source()",
+      "parentUuid": "d1d34824_e336223c",
+      "range": {
+        "startLine": 732,
+        "startChar": 18,
+        "endLine": 732,
+        "endChar": 26
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd9c2e3e_766c1da5",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -151,6 +295,24 @@
       "writtenOn": "2017-11-09T15:18:29Z",
       "side": 1,
       "message": "snprintf",
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f12e7ef_bd4a430f",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-10T04:35:27Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "dd9c2e3e_766c1da5",
       "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

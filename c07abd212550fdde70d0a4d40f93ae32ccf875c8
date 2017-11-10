@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "185cb973_043f6ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-10T06:43:18Z",
+      "side": 1,
+      "message": "Aah yes, that makes sense.",
+      "parentUuid": "c43d8476_5cac0e32",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3742f63_897ae8c3",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Hi Furquan, If you see the pmc_read_wake_source(), the pmc.pm1_en_sts_val is set to (_STS \u0026 _EN). \n\nFrom pmc_read_wake_source()\n\n\t/*\n\t * Qualify PM1_EN_STS wake status bits with enable bits\n\t * PM1_EN_STS[15:0] contains wake status bits\n\t * PM1_EN_STS[31:16] contains corresponding enable bits\n\t *\n\t * Exception: Power button cannot be disabled, check PWRBTN_STS\n\t * irrespective of the enable bit.\n\t */\n\tpmc.pm1_en_sts_val \u003d ioread32(pmcdev-\u003eiobase +\n\t\t\t\t\tSPT_PMC_PM1_EN_STS_OFFSET);\n\tpmc.pm1_en_sts_val \u0026\u003d (pmc.pm1_en_sts_val \u003e\u003e 16) |\n\t\t\t\t\tSPT_PMC_BIT_PWRBTN_STS;",
       "parentUuid": "b3742f63_897ae8c3",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 47
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cddc30_2961d822",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-10T06:43:18Z",
+      "side": 1,
+      "message": "Thanks for the pointer. I had missed that it was already handled. :)",
+      "parentUuid": "430d270a_3c17baec",
       "range": {
         "startLine": 714,
         "startChar": 6,
@@ -230,6 +278,30 @@
         "startChar": 8,
         "endLine": 725,
         "endChar": 15
+      },
+      "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907af864_55891769",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-11-10T06:43:18Z",
+      "side": 1,
+      "message": "Looks good.",
+      "parentUuid": "791f38c3_ae7ec787",
+      "range": {
+        "startLine": 725,
+        "startChar": 3,
+        "endLine": 725,
+        "endChar": 17
       },
       "revId": "c07abd212550fdde70d0a4d40f93ae32ccf875c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

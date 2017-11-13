@@ -74,8 +74,7 @@ struct rkisp1_isp_subdev {
 
 struct rkisp1_sensor_info {
 	struct v4l2_subdev *sd;
-	struct v4l2_async_subdev asd;
-	struct v4l2_fwnode_endpoint ep;
+	struct v4l2_mbus_config mbus;
 };
 
 struct rkisp1_device {
@@ -88,6 +87,7 @@ struct rkisp1_device {
 	struct media_device media_dev;
 	struct v4l2_async_notifier notifier;
 	struct v4l2_subdev *subdevs[RKISP1_SD_MAX];
+	struct rkisp1_sensor_info *active_sensor;
 	struct rkisp1_sensor_info sensors[RKISP1_MAX_SENSOR];
 	int num_sensors;
 	spinlock_t writel_verify_lock;

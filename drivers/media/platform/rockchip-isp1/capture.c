@@ -1101,42 +1101,6 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 }
 
-static void rkisp1_config_clk(struct rkisp1_device *dev)
-{
-	u32 val = CIF_ICCL_ISP_CLK | CIF_ICCL_CP_CLK | CIF_ICCL_MRSZ_CLK |
-		CIF_ICCL_SRSZ_CLK | CIF_ICCL_JPEG_CLK | CIF_ICCL_MI_CLK |
-		CIF_ICCL_MIPI_CLK | CIF_ICCL_DCROP_CLK;
-
-	writel(val, dev->base_addr + CIF_ICCL);
-}
-
-static int rkisp1_set_power(struct rkisp1_device *dev, int on)
-{
-	int ret;
-
-	v4l2_dbg(1, rkisp1_debug, &dev->v4l2_dev,
-		 "streaming count %d, s_power: %d\n",
-		 atomic_read(&dev->poweron_cnt), on);
-
-	if (on) {
-		ret = pm_runtime_get_sync(dev->dev);
-		if (ret < 0)
-			return ret;
-
-		/* TODO: Reset the isp would clear iommu too */
-		/* writel(CIF_IRCL_CIF_SW_RST, dev->base_addr + CIF_IRCL); */
-		/* udelay(1); wait at least 10 module clock cycles */
-
-		rkisp1_config_clk(dev);
-	} else {
-		ret = pm_runtime_put(dev->dev);
-		if (ret < 0)
-			return ret;
-	}
-
-	return 0;
-}
-
 static int rkisp1_create_dummy_buf(struct rkisp1_stream *stream)
 {
 	struct rkisp1_dummy_buffer *dummy_buf = &stream->dummy_buf;
@@ -1209,7 +1173,7 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 		v4l2_err(v4l2_dev, "pipeline close failed error:%d\n", ret);
 		return;
 	}
-	rkisp1_set_power(dev, 0);
+
 	media_entity_pipeline_stop(&node->vdev.entity);
 
 	rkisp1_destory_dummy_buf(stream);
@@ -1227,12 +1191,6 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	ret = rkisp1_create_dummy_buf(stream);
 	if (ret < 0)
 		return ret;
-
-	ret = rkisp1_set_power(dev, 1);
-	if (ret < 0) {
-		v4l2_err(v4l2_dev, "power on isp failed %d\n", ret);
-		goto err;
-	}
 
 	ret = media_entity_pipeline_start(&node->vdev.entity, &dev->pipe.pipe);
 	if (ret < 0) {
@@ -1286,7 +1244,7 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	return 0;
 
 err:
-	rkisp1_set_power(dev, 0);
+	/* FIXME: Error handling. */
 	rkisp1_destory_dummy_buf(stream);
 
 	return ret;

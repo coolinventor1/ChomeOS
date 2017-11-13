@@ -33,6 +33,7 @@
  */
 
 #include <linux/iopoll.h>
+#include <linux/pm_runtime.h>
 #include <linux/videodev2.h>
 #include <linux/vmalloc.h>
 #include <media/v4l2-event.h>
@@ -71,16 +72,28 @@
  * +---------------------------------------------------------+
  */
 
-struct rkisp1_sensor_info *get_active_sensor_info(struct rkisp1_device *dev)
+static struct v4l2_subdev *get_remote_sensor(struct v4l2_subdev *sd)
 {
-	struct v4l2_subdev *sd = dev->subdevs[RKISP1_SD_PHY_CSI];
-	struct media_pad *pad;
+	struct media_pad *local, *remote;
+	struct media_entity *sensor_me;
+
+	local = &sd->entity.pads[RKISP1_ISP_PAD_SINK];
+	remote = media_entity_remote_pad(local);
+	if (!remote) {
+		v4l2_warn(sd, "No link between dphy and sensor\n");
+		return NULL;
+	}
+
+	sensor_me = media_entity_remote_pad(local)->entity;
+	return media_entity_to_v4l2_subdev(sensor_me);
+}
+
+static struct rkisp1_sensor_info *sd_to_sensor(struct rkisp1_device *dev,
+					       struct v4l2_subdev *sd)
+{
 	int i;
 
-	pad = media_entity_remote_pad(&sd->entity.pads[0]);
-	sd = media_entity_to_v4l2_subdev(pad->entity);
-
-	for (i = 0; i < dev->num_sensors; i++)
+	for (i = 0; i < dev->num_sensors; ++i)
 		if (dev->sensors[i].sd == sd)
 			return &dev->sensors[i];
 
@@ -127,7 +140,7 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 	u32 acq_mult;
 	u32 val;
 
-	sensor = get_active_sensor_info(dev);
+	sensor = dev->active_sensor;
 	in_frm = &dev->isp_sdev.in_frm;
 	in_fmt = &dev->isp_sdev.in_fmt;
 	out_fmt = &dev->isp_sdev.out_fmt;
@@ -139,7 +152,7 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 	if (in_fmt->fmt_type == FMT_BAYER) {
 		acq_mult = 1;
 		if (out_fmt->fmt_type == FMT_BAYER) {
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl =
 					CIF_ISP_CTRL_ISP_MODE_RAW_PICT_ITU656;
 			else
@@ -149,17 +162,17 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 			writel(CIF_ISP_DEMOSAIC_TH(0xc),
 			       base + CIF_ISP_DEMOSAIC);
 
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_BAYER_ITU656;
 			else
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_BAYER_ITU601;
 		}
 	} else if (in_fmt->fmt_type == FMT_YUV) {
 		acq_mult = 2;
-		if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+		if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 			isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU601;
 		} else {
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU656;
 			else
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU601;
@@ -170,18 +183,18 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 	}
 
 	/* Set up input acquisition properties */
-	if (sensor->ep.bus_type == V4L2_MBUS_BT656 ||
-	    sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
-		if (sensor->ep.bus.parallel.flags &
+	if (sensor->mbus.type == V4L2_MBUS_BT656 ||
+	    sensor->mbus.type == V4L2_MBUS_PARALLEL) {
+		if (sensor->mbus.flags &
 			V4L2_MBUS_PCLK_SAMPLE_RISING)
 			signal = CIF_ISP_ACQ_PROP_POS_EDGE;
 	}
 
-	if (sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
-		if (sensor->ep.bus.parallel.flags & V4L2_MBUS_VSYNC_ACTIVE_LOW)
+	if (sensor->mbus.type == V4L2_MBUS_PARALLEL) {
+		if (sensor->mbus.flags & V4L2_MBUS_VSYNC_ACTIVE_LOW)
 			signal |= CIF_ISP_ACQ_PROP_VSYNC_LOW;
 
-		if (sensor->ep.bus.parallel.flags & V4L2_MBUS_HSYNC_ACTIVE_LOW)
+		if (sensor->mbus.flags & V4L2_MBUS_HSYNC_ACTIVE_LOW)
 			signal |= CIF_ISP_ACQ_PROP_HSYNC_LOW;
 	}
 
@@ -219,11 +232,11 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 
 static int rkisp1_config_dvp(struct rkisp1_device *dev)
 {
-	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
+	struct ispsd_in_fmt *in_fmt = &dev->isp_sdev.in_fmt;
 	void __iomem *base = dev->base_addr;
 	u32 val, input_sel;
 
-	switch (sensor->ep.bus.parallel.bus_width) {
+	switch (in_fmt->bus_width) {
 	case 8:
 		input_sel = CIF_ISP_ACQ_PROP_IN_SEL_8B_ZERO;
 		break;
@@ -249,10 +262,25 @@ static int rkisp1_config_mipi(struct rkisp1_device *dev)
 	u32 mipi_ctrl, val;
 	void __iomem *base = dev->base_addr;
 	struct ispsd_in_fmt *in_fmt = &dev->isp_sdev.in_fmt;
-	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
-	int lanes = sensor->ep.bus.mipi_csi2.num_data_lanes;
+	struct rkisp1_sensor_info *sensor = dev->active_sensor;
+	int lanes;
 
-	rkisp1_set_mipi_dphy_sy_lanes(dev->subdevs[RKISP1_SD_PHY_CSI], lanes);
+	switch (sensor->mbus.flags & V4L2_MBUS_CSI2_LANES) {
+	case V4L2_MBUS_CSI2_4_LANE:
+		lanes = 4;
+		break;
+	case V4L2_MBUS_CSI2_3_LANE:
+		lanes = 3;
+		break;
+	case V4L2_MBUS_CSI2_2_LANE:
+		lanes = 2;
+		break;
+	case V4L2_MBUS_CSI2_1_LANE:
+		lanes = 1;
+		break;
+	default:
+		return -EINVAL;
+	}
 
 	val = readl(base + CIF_ICCL);
 	writel(val | CIF_ICCL_MIPI_CLK, base + CIF_ICCL);
@@ -293,14 +321,14 @@ static int rkisp1_config_mipi(struct rkisp1_device *dev)
 static int rkisp1_config_path(struct rkisp1_device *dev)
 {
 	int ret = 0;
-	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
+	struct rkisp1_sensor_info *sensor = dev->active_sensor;
 	u32 dpcl = readl(dev->base_addr + CIF_VI_DPCL);
 
-	if (sensor->ep.bus_type == V4L2_MBUS_BT656 ||
-	    sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
+	if (sensor->mbus.type == V4L2_MBUS_BT656 ||
+	    sensor->mbus.type == V4L2_MBUS_PARALLEL) {
 		ret = rkisp1_config_dvp(dev);
 		dpcl |= CIF_VI_DPCL_IF_SEL_PARALLEL;
-	} else if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+	} else if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 		ret = rkisp1_config_mipi(dev);
 		dpcl |= CIF_VI_DPCL_IF_SEL_MIPI;
 	}
@@ -385,7 +413,7 @@ static int rkisp1_isp_stop(struct rkisp1_device *dev)
 
 static int rkisp1_isp_start(struct rkisp1_device *dev)
 {
-	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
+	struct rkisp1_sensor_info *sensor = dev->active_sensor;
 	void __iomem *base = dev->base_addr;
 	u32 val;
 
@@ -395,7 +423,7 @@ static int rkisp1_isp_start(struct rkisp1_device *dev)
 		 dev->stream[RKISP1_STREAM_MP].state);
 
 	/* Activate MIPI */
-	if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+	if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 		val = readl(base + CIF_MIPI_CTRL);
 		writel(val | CIF_MIPI_CTRL_OUTPUT_ENA, base + CIF_MIPI_CTRL);
 	}
@@ -429,81 +457,97 @@ static const struct ispsd_in_fmt rkisp1_isp_input_formats[] = {
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SBGGR8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_YUYV8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_YCBYCR,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_YVYU8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_YCRYCB,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_UYVY8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_CBYCRY,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_VYUY8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_CRYCBY,
+		.bus_width	= 16,
 	},
 };
 
@@ -818,10 +862,27 @@ static int rkisp1_isp_sd_set_selection(struct v4l2_subdev *sd,
 static int rkisp1_isp_sd_s_stream(struct v4l2_subdev *sd, int on)
 {
 	struct rkisp1_device *isp_dev = sd_to_isp_dev(sd);
+	struct rkisp1_sensor_info *sensor;
+	struct v4l2_subdev *sensor_sd;
 	int ret = 0;
 
 	if (!on)
 		return rkisp1_isp_stop(isp_dev);
+
+	sensor_sd = get_remote_sensor(sd);
+	if (!sensor_sd)
+		return -ENODEV;
+
+	sensor = sd_to_sensor(isp_dev, sensor_sd);
+	/*
+	 * Update sensor bus configuration. This is only effective
+	 * for sensors chained off an external CSI2 PHY.
+	 */
+	ret = v4l2_subdev_call(sensor->sd, video, g_mbus_config,
+			       &sensor->mbus);
+	if (ret && ret != -ENOIOCTLCMD)
+		return ret;
+	isp_dev->active_sensor = sensor;
 
 	atomic_set(&isp_dev->isp_sdev.frm_sync_seq, 0);
 	ret = rkisp1_config_cif(isp_dev);
@@ -829,6 +890,43 @@ static int rkisp1_isp_sd_s_stream(struct v4l2_subdev *sd, int on)
 		return ret;
 
 	return rkisp1_isp_start(isp_dev);
+}
+
+static void rkisp1_config_clk(struct rkisp1_device *dev)
+{
+	u32 val = CIF_ICCL_ISP_CLK | CIF_ICCL_CP_CLK | CIF_ICCL_MRSZ_CLK |
+		CIF_ICCL_SRSZ_CLK | CIF_ICCL_JPEG_CLK | CIF_ICCL_MI_CLK |
+		CIF_ICCL_MIPI_CLK | CIF_ICCL_DCROP_CLK;
+
+	writel(val, dev->base_addr + CIF_ICCL);
+}
+
+static int rkisp1_isp_sd_s_power(struct v4l2_subdev *sd, int on)
+{
+	struct rkisp1_device *dev = sd_to_isp_dev(sd);
+	int ret;
+
+	v4l2_dbg(1, rkisp1_debug, &dev->v4l2_dev,
+		 "streaming count %d, s_power: %d\n",
+		 atomic_read(&dev->poweron_cnt), on);
+
+	if (on) {
+		ret = pm_runtime_get_sync(dev->dev);
+		if (ret < 0)
+			return ret;
+
+		/* TODO: Reset the isp would clear iommu too */
+		/* writel(CIF_IRCL_CIF_SW_RST, dev->base_addr + CIF_IRCL); */
+		/* udelay(1); wait at least 10 module clock cycles */
+
+		rkisp1_config_clk(dev);
+	} else {
+		ret = pm_runtime_put(dev->dev);
+		if (ret < 0)
+			return ret;
+	}
+
+	return 0;
 }
 
 static int rkisp1_subdev_link_validate(struct media_link *link)
@@ -899,6 +997,7 @@ static const struct v4l2_subdev_video_ops rkisp1_isp_sd_video_ops = {
 static const struct v4l2_subdev_core_ops rkisp1_isp_core_ops = {
 	.subscribe_event = rkisp1_isp_sd_subs_evt,
 	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+	.s_power = rkisp1_isp_sd_s_power,
 };
 
 static struct v4l2_subdev_ops rkisp1_isp_sd_ops = {
@@ -943,7 +1042,8 @@ int rkisp1_register_isp_subdev(struct rkisp1_device *isp_dev,
 	sd->entity.ops = &rkisp1_isp_sd_media_ops;
 	snprintf(sd->name, sizeof(sd->name), "rkisp1-isp-subdev");
 
-	isp_sdev->pads[RKISP1_ISP_PAD_SINK].flags = MEDIA_PAD_FL_SINK;
+	isp_sdev->pads[RKISP1_ISP_PAD_SINK].flags =
+		MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
 	isp_sdev->pads[RKISP1_ISP_PAD_SINK_PARAMS].flags = MEDIA_PAD_FL_SINK;
 	isp_sdev->pads[RKISP1_ISP_PAD_SOURCE_PATH].flags = MEDIA_PAD_FL_SOURCE;
 	isp_sdev->pads[RKISP1_ISP_PAD_SOURCE_STATS].flags = MEDIA_PAD_FL_SOURCE;

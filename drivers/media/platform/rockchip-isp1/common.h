@@ -64,12 +64,7 @@
 #define RKISP1_PLANE_CB			1
 #define RKISP1_PLANE_CR			2
 
-enum isp_subdev_index {
-	IDX_SENSOR,
-	IDX_MIPIPHY,
-	IDX_ISP,
-	IDX_MAX,
-};
+#define RKISP1_PIPELINE_MAX		4
 
 enum rkisp1_sd_type {
 	RKISP1_SD_SENSOR,
@@ -87,7 +82,8 @@ struct rkisp1_pipeline;
  */
 struct rkisp1_pipeline {
 	struct media_pipeline pipe;
-	struct v4l2_subdev *subdevs[IDX_MAX];
+	int num_subdevs;
+	struct v4l2_subdev *subdevs[RKISP1_PIPELINE_MAX];
 	int (*open)(struct rkisp1_pipeline *p,
 		    struct media_entity *me, bool prepare);
 	int (*close)(struct rkisp1_pipeline *p);
@@ -124,6 +120,7 @@ struct ispsd_in_fmt {
 	u32 mipi_dt;
 	u32 yuv_seq;
 	enum rkisp1_fmt_raw_pat_type bayer_pat;
+	u8 bus_width;
 };
 
 struct ispsd_out_fmt {

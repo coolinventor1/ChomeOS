@@ -22,6 +22,30 @@
       "revId": "dce580b7239236321c2532a34713e3a7f99783e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3226a4b3_079d9eae",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-11-13T08:56:26Z",
+      "side": 1,
+      "message": "Will change to size_t. Also for rc since it is of same \"type\".",
+      "parentUuid": "83bfcdbd_e6b771ab",
+      "range": {
+        "startLine": 710,
+        "startChar": 9,
+        "endLine": 710,
+        "endChar": 13
+      },
+      "revId": "dce580b7239236321c2532a34713e3a7f99783e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

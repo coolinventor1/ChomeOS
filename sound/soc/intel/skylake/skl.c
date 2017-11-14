@@ -747,6 +747,7 @@ static int probe_codec(struct hdac_ext_bus *ebus, int addr)
 	snd_hdac_bus_send_cmd(bus, cmd);
 	snd_hdac_bus_get_response(bus, addr, &res);
 	mutex_unlock(&bus->cmd_mutex);
+	printk("HP: addr=0x%x, cmd=0x%x, res=0x%x\n", addr, cmd, res);
 	if (res == -1)
 		return -EIO;
 	dev_dbg(bus->dev, "codec #%d probed OK\n", addr);

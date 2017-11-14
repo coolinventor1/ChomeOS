@@ -58,6 +58,7 @@ cleaner to write.
 
 #define VFD_ILLEGAL_SIGN_BIT 0x80000000
 #define VFD_HOST_VFD_ID_BIT 0x40000000
+#define VFD_PFN_WAIT_RECONFIGURE 0xffffffffffffffffULL
 
 struct virtwl_vfd_qentry {
 	struct list_head list;
@@ -67,18 +68,23 @@ struct virtwl_vfd_qentry {
 	unsigned int data_offset; /* byte offset into data */
 };
 
+
 struct virtwl_vfd {
 	struct kobject kobj;
 	struct mutex lock;
 
 	struct virtwl_info *vi;
 	uint32_t id;
+
+	/* Everything below is protected by lock */
 	uint32_t flags;
 	uint64_t pfn;
 	uint32_t size;
 
 	struct list_head in_queue; /* list of virtwl_vfd_qentry */
 	wait_queue_head_t in_waitq;
+
+	struct completion reconfigured;
 };
 
 struct virtwl_info {
@@ -364,6 +370,7 @@ static struct virtwl_vfd *virtwl_vfd_alloc(struct virtwl_info *vi)
 	mutex_init(&vfd->lock);
 	INIT_LIST_HEAD(&vfd->in_queue);
 	init_waitqueue_head(&vfd->in_waitq);
+	init_completion(&vfd->reconfigured);
 
 	return vfd;
 }
@@ -409,6 +416,27 @@ static void virtwl_vfd_remove(struct virtwl_vfd *vfd)
 	mutex_unlock(vq_lock);
 
 	virtwl_vfd_free(vfd);
+}
+
+/*
+ * Waits if the vfd is currently being reconfigured by another task. On success,
+ * vfd->lock is held.
+ */
+static int virtwl_vfd_wait_for_reconfigure_and_lock(struct virtwl_vfd *vfd)
+{
+	int ret;
+
+	mutex_lock(&vfd->lock);
+	while (vfd->pfn == VFD_PFN_WAIT_RECONFIGURE) {
+		mutex_unlock(&vfd->lock);
+		ret = wait_for_completion_interruptible(&vfd->reconfigured);
+		if (ret)
+			return ret;
+
+		mutex_lock(&vfd->lock);
+	}
+
+	return 0;
 }
 
 static void vfd_qentry_free_if_empty(struct virtwl_vfd *vfd,
@@ -523,6 +551,73 @@ static size_t vfd_out_vfds_locked(struct virtwl_vfd *vfd,
 	return read_count;
 }
 
+static int do_reconfigure(struct virtwl_vfd *vfd, struct address_space *mapping,
+			  __u32 size)
+{
+	struct virtio_wl_ctrl_vfd_new *ctrl_new;
+	struct virtwl_info *vi = vfd->vi;
+	struct completion finish_completion;
+	struct scatterlist out_sg;
+	struct scatterlist in_sg;
+	uint64_t old_pfn;
+	int ret = 0;
+
+	ctrl_new = kzalloc(sizeof(*ctrl_new), GFP_KERNEL);
+	if (!ctrl_new)
+		return -ENOMEM;
+
+	/* Ensure no other thread is performing a reconfigure. */
+	ret = virtwl_vfd_wait_for_reconfigure_and_lock(vfd);
+	if (ret)
+		goto free_ctrl_new;
+
+	/* Destroys existing mappings so that they will have to fault. */
+	unmap_mapping_range(mapping, 0, 0, 0);
+
+	ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_RECONFIGURE;
+	ctrl_new->vfd_id = vfd->id;
+	ctrl_new->flags = VIRTIO_WL_VFD_WRITE | VIRTIO_WL_VFD_MAP;
+	ctrl_new->size = size;
+
+	sg_init_one(&in_sg, &ctrl_new->hdr, sizeof(*ctrl_new));
+	sg_init_one(&out_sg, &ctrl_new->hdr, sizeof(*ctrl_new));
+	init_completion(&finish_completion);
+
+	ret = vq_queue_out(vi, &out_sg, &in_sg, &finish_completion,
+			   false /* block */);
+	if (ret)
+		goto unlock_vfd;
+
+	/* Stop other threads from mapping when we unlock */
+	old_pfn = vfd->pfn;
+	vfd->pfn = VFD_PFN_WAIT_RECONFIGURE;
+	reinit_completion(&vfd->reconfigured);
+
+	/* Unlock so that other vfd operations can go through the queue */
+	mutex_unlock(&vfd->lock);
+	wait_for_completion(&finish_completion);
+
+	mutex_lock(&vfd->lock);
+	ret = virtwl_resp_err(ctrl_new->hdr.type);
+	if (ret) {
+		vfd->pfn = old_pfn;
+		goto complete_reconfigured;
+	}
+
+	vfd->size = ctrl_new->size;
+	vfd->pfn = ctrl_new->pfn;
+	vfd->flags = ctrl_new->flags;
+
+complete_reconfigured:
+	complete_all(&vfd->reconfigured);
+unlock_vfd:
+	mutex_unlock(&vfd->lock);
+free_ctrl_new:
+	kfree(ctrl_new);
+	return ret;
+}
+
+
 /* this can only be called if the caller has unique ownership of the vfd */
 static int do_vfd_close(struct virtwl_vfd *vfd)
 {
@@ -603,13 +698,54 @@ out_unlock:
 	return read_count;
 }
 
+static int virtwl_vfd_fault(struct vm_area_struct *vma, struct vm_fault *vmf) {
+	struct virtwl_vfd *vfd = vma->vm_private_data;
+	unsigned long vm_size = vma->vm_end - vma->vm_start;
+	int ret;
+
+	ret = virtwl_vfd_wait_for_reconfigure_and_lock(vfd);
+	if (ret)
+		return VM_FAULT_RETRY;
+	/*
+	 * After reconfiguring, vfd->size could be anything so we have to redo
+	 * our size based calculations. Like with an ftruncate that shrinks a
+	 * file, existing mappings that are out of range will trigger a SIGBUS.
+	 */
+	if (vm_size > PAGE_ALIGN(vfd->size))
+		vm_size = PAGE_ALIGN(vfd->size);
+
+	if ((vmf->pgoff << PAGE_SHIFT) >= PAGE_ALIGN(vfd->size)) {
+		mutex_unlock(&vfd->lock);
+		return VM_FAULT_SIGBUS;
+	}
+
+	ret = vm_insert_pfn(vma, vma->vm_start + (vmf->pgoff << PAGE_SHIFT), vfd->pfn + vma->vm_pgoff);
+
+	mutex_unlock(&vfd->lock);
+
+	/* EBUSY means this page was already filled in by another thread. */
+	if (ret == -EBUSY)
+		return VM_FAULT_NOPAGE;
+
+	if (ret)
+		return VM_FAULT_SIGBUS;
+
+	return VM_FAULT_NOPAGE;
+}
+
+struct vm_operations_struct vfd_vm_ops = {
+	.fault = virtwl_vfd_fault,
+};
+
 static int virtwl_vfd_mmap(struct file *filp, struct vm_area_struct *vma)
 {
 	struct virtwl_vfd *vfd = filp->private_data;
 	unsigned long vm_size = vma->vm_end - vma->vm_start;
 	int ret = 0;
 
-	mutex_lock(&vfd->lock);
+	ret = virtwl_vfd_wait_for_reconfigure_and_lock(vfd);
+	if (ret)
+		return ret;
 
 	if (!(vfd->flags & VIRTIO_WL_VFD_MAP)) {
 		ret = -EACCES;
@@ -626,10 +762,13 @@ static int virtwl_vfd_mmap(struct file *filp, struct vm_area_struct *vma)
 		goto out_unlock;
 	}
 
-	ret = io_remap_pfn_range(vma, vma->vm_start, vfd->pfn, vm_size,
-				 vma->vm_page_prot);
+	ret = io_remap_pfn_range(vma, vma->vm_start, vfd->pfn + vma->vm_pgoff,
+				 vm_size, vma->vm_page_prot);
 	if (ret)
 		goto out_unlock;
+
+	vma->vm_ops = &vfd_vm_ops;
+	vma->vm_private_data = vfd;
 
 	vma->vm_flags |= VM_PFNMAP | VM_IO | VM_DONTEXPAND | VM_DONTDUMP;
 
@@ -955,6 +1094,18 @@ free_vfds:
 	return ret;
 }
 
+static long virtwl_ioctl_setsize(struct file *filp, unsigned long arg) {
+	struct virtwl_vfd *vfd = filp->private_data;
+	__u32 new_size;
+	int ret;
+
+	ret = copy_from_user(&new_size, (void __user *)arg, sizeof(__u32));
+	if (ret)
+		return -EFAULT;
+
+	return do_reconfigure(vfd, filp->f_mapping, new_size);
+}
+
 static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 			     unsigned long arg)
 {
@@ -963,6 +1114,8 @@ static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 		return virtwl_ioctl_send(filp, arg);
 	case VIRTWL_IOCTL_RECV:
 		return virtwl_ioctl_recv(filp, arg);
+	case VIRTWL_IOCTL_SETSIZE:
+		return virtwl_ioctl_setsize(filp, arg);
 	default:
 		return -ENOTTY;
 	}

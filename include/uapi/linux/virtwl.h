@@ -33,6 +33,7 @@ struct virtwl_ioctl_txn {
 #define VIRTWL_IOCTL_NEW VIRTWL_IOWR(0x00, struct virtwl_ioctl_new)
 #define VIRTWL_IOCTL_SEND VIRTWL_IOR(0x01, struct virtwl_ioctl_txn)
 #define VIRTWL_IOCTL_RECV VIRTWL_IOW(0x02, struct virtwl_ioctl_txn)
+#define VIRTWL_IOCTL_SETSIZE VIRTWL_IOR(0x03, __u32)
 #define VIRTWL_IOCTL_MAXNR 3
 
 

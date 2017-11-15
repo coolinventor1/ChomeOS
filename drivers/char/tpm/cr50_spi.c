@@ -136,7 +136,8 @@ static void cr50_wake_if_needed(struct cr50_spi_phy *phy)
  * and earlier versions had a bug when it was set too early, so don't
  * check for it during header transfer.
  */
-static int cr50_spi_flow_control(struct cr50_spi_phy *phy)
+static int cr50_spi_flow_control(struct cr50_spi_phy *phy,
+                unsigned long *ts, int *tries)
 {
 	unsigned long timeout_jiffies =
 		jiffies + msecs_to_jiffies(CR50_FLOW_CONTROL_MSEC);
@@ -148,10 +149,16 @@ static int cr50_spi_flow_control(struct cr50_spi_phy *phy)
 		.cs_change = 1,
 	};
 
+        *tries = 0;
 	do {
 		spi_message_init(&m);
 		spi_message_add_tail(&spi_xfer, &m);
+                if (*tries < 10)
+                        ts[2*(*tries)] = jiffies;
 		ret = spi_sync_locked(phy->spi_device, &m);
+                if (*tries < 10)
+                        ts[2*(*tries)+1] = jiffies;
+                *tries = *tries + 1;
 		if (ret < 0)
 			return ret;
 		if (time_after(jiffies, timeout_jiffies))
@@ -172,6 +179,10 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 		.cs_change = 1,
 	};
 	int ret;
+        unsigned long ts[4 + 2*10];
+        unsigned long ts_end;
+        int tries;
+        int i;
 
 	if (len > MAX_SPI_FRAMESIZE)
 		return -EINVAL;
@@ -180,6 +191,7 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	 * Do this outside of spi_bus_lock in case cr50 is not the
 	 * only device on that spi bus.
 	 */
+        ts[0] = jiffies;
 	mutex_lock(&phy->time_track_mutex);
 	cr50_ensure_access_delay(phy);
 	cr50_wake_if_needed(phy);
@@ -192,12 +204,22 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	spi_message_init(&m);
 	spi_message_add_tail(&spi_xfer, &m);
 
+        ts[1] = jiffies;
 	spi_bus_lock(phy->spi_device->master);
+        ts[2] = jiffies;
 	ret = spi_sync_locked(phy->spi_device, &m);
+        ts[3] = jiffies;
 	if (ret < 0)
 		goto exit;
 
-	ret = cr50_spi_flow_control(phy);
+	ret = cr50_spi_flow_control(phy, ts+4, &tries);
+        ts_end = jiffies;
+        dev_err(&phy->spi_device->dev, "DBGDBG flow_control ret=%d, tries=%d\n", ret, tries);
+        for (i=0; i<4+2*tries && i<24; i++) {
+                dev_err(&phy->spi_device->dev, "DBGDBG %3d: %u (%lu)\n", i, jiffies_to_msecs(ts[i] - ts[0]), ts[i]);
+        }
+        dev_err(&phy->spi_device->dev, "DBGDBG end: %u (%lu)\n", jiffies_to_msecs(ts_end - ts[0]), ts_end);
+
 	if (ret < 0)
 		goto exit;
 
@@ -303,6 +325,7 @@ static int cr50_spi_probe(struct spi_device *dev)
 	struct cr50_spi_phy *phy;
 	int rc;
 
+	dev_err(&dev->dev, "DBGDBG cr50_spi_probe\n");
 	phy = devm_kzalloc(&dev->dev, sizeof(struct cr50_spi_phy),
 			   GFP_KERNEL);
 	if (!phy)

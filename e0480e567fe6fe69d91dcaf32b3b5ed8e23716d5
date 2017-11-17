@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bcf47c4_c4c92c4d",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-11-17T00:12:31Z",
+      "side": 1,
+      "message": "If the controller intent to shutdown power in S3, then it has MMC_CAP2_FULL_PWR_CYCLE set, so we should already have sent a power off notify\n\nWhat is incorrect is when we are suspending, we are sending a POWER_OFF_SHORT, while we are suppose to send a SLEEP_NOTIFICATION (see eMMC 5.1 section 7.4.110).\nThis feature has been added in 5.0",
+      "revId": "e0480e567fe6fe69d91dcaf32b3b5ed8e23716d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "revId": "3ed13cbab9045d43e2c616e69a48da445aa3797e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e704c780_d584e83a",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2552,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-17T05:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1f51283_0bc3c269",
+      "revId": "3ed13cbab9045d43e2c616e69a48da445aa3797e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

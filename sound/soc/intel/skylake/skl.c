@@ -744,7 +744,11 @@ static int probe_codec(struct hdac_ext_bus *ebus, int addr)
 	unsigned int res = -1;
 
 	mutex_lock(&bus->cmd_mutex);
-	snd_hdac_bus_send_cmd(bus, cmd);
+	do {
+		int ret = snd_hdac_bus_send_cmd(bus, cmd);
+		if (ret != 0)
+			printk("HP: send_cmd=%d\n", ret);
+	} while (0);
 	snd_hdac_bus_get_response(bus, addr, &res);
 	mutex_unlock(&bus->cmd_mutex);
 	printk("HP: addr=0x%x, cmd=0x%x, res=0x%x\n", addr, cmd, res);

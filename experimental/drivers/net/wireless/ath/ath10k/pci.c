@@ -1882,7 +1882,6 @@ void ath10k_pci_irq_msi_fw_mask(struct ath10k *ar)
 	switch (ar->hw_rev) {
 	case ATH10K_HW_QCA988X:
 	case ATH10K_HW_QCA9887:
-	case ATH10K_HW_QCA6174:
 	case ATH10K_HW_QCA9377:
 		val = ath10k_pci_read32(ar, SOC_CORE_BASE_ADDRESS +
 					CORE_CTRL_ADDRESS);
@@ -1890,6 +1889,7 @@ void ath10k_pci_irq_msi_fw_mask(struct ath10k *ar)
 		ath10k_pci_write32(ar, SOC_CORE_BASE_ADDRESS +
 				   CORE_CTRL_ADDRESS, val);
 		break;
+	case ATH10K_HW_QCA6174:
 	case ATH10K_HW_QCA99X0:
 	case ATH10K_HW_QCA9984:
 	case ATH10K_HW_QCA9888:
@@ -1910,7 +1910,6 @@ static void ath10k_pci_irq_msi_fw_unmask(struct ath10k *ar)
 	switch (ar->hw_rev) {
 	case ATH10K_HW_QCA988X:
 	case ATH10K_HW_QCA9887:
-	case ATH10K_HW_QCA6174:
 	case ATH10K_HW_QCA9377:
 		val = ath10k_pci_read32(ar, SOC_CORE_BASE_ADDRESS +
 					CORE_CTRL_ADDRESS);
@@ -1918,6 +1917,7 @@ static void ath10k_pci_irq_msi_fw_unmask(struct ath10k *ar)
 		ath10k_pci_write32(ar, SOC_CORE_BASE_ADDRESS +
 				   CORE_CTRL_ADDRESS, val);
 		break;
+	case ATH10K_HW_QCA6174:
 	case ATH10K_HW_QCA99X0:
 	case ATH10K_HW_QCA9984:
 	case ATH10K_HW_QCA9888:

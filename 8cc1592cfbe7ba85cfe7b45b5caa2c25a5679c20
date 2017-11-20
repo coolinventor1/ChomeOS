@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4ad656e_3c5ac4bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 1,
+      "message": "missing tag",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23992de2_16c41536",
+        "filename": "arch/x86/include/asm/pvclock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 1,
+      "message": "Why ?",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1275df8_480d1f02",
+        "filename": "arch/x86/kernel/pvclock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 1,
+      "message": "Unnecessary ifdef",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54065bf8_c9fe1e30",
+        "filename": "arch/x86/mm/kaiser.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 1,
+      "message": "include files do not need to be ifdef protected.",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e710f50_0285a635",
+        "filename": "arch/x86/mm/kaiser.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 1,
+      "message": "This change is unrelated to this patch.",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

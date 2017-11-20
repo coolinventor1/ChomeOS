@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28b96c67_7870da02",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:17:02Z",
+      "side": 0,
+      "message": "This suggests that the change in the previous patch is unnecessary. You could reverse the order of the patches instead, for example.",
+      "revId": "82f8ad568cbfa91989d6236e5977937a5c5ff1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

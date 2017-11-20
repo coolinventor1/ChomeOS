@@ -510,6 +510,14 @@ static int cdn_dp_connector_mode_valid(struct drm_connector *connector,
 		break;
 	}
 
+	/*
+	 * We don't deal well with modes wider than 3840, so just
+	 * reject them here.
+	 * https://bugs.chromium.org/p/chromium/issues/detail?id=761104
+	 */
+	if (mode->hdisplay > 3840)
+		return MODE_CLOCK_HIGH;
+
 	requested = mode->clock * bpc * 3 / 1000;
 
 	source_max = dp->lanes;

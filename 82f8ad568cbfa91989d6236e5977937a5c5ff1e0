@@ -16,6 +16,24 @@
       "revId": "82f8ad568cbfa91989d6236e5977937a5c5ff1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e1e9cb4_422c1b7d",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1180379
+      },
+      "writtenOn": "2017-11-20T22:34:48Z",
+      "side": 0,
+      "message": "Would that be preferred? I sent these out as a first patch with a trivial fix and a second with the more involved fix, but could certainly make the second a prerequisite for the first.",
+      "parentUuid": "28b96c67_7870da02",
+      "revId": "82f8ad568cbfa91989d6236e5977937a5c5ff1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

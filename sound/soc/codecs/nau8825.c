@@ -193,6 +193,7 @@ static const struct reg_default nau8825_reg_defaults[] = {
 };
 
 /* register backup table when cross talk detection */
+static bool nau8825_xtalk_baktab_initialized;
 static struct reg_default nau8825_xtalk_baktab[] = {
 	{ NAU8825_REG_ADC_DGAIN_CTRL, 0 },
 	{ NAU8825_REG_HSVOL_CTRL, 0 },
@@ -458,12 +459,15 @@ static void nau8825_xtalk_backup(struct nau8825 *nau8825)
 	for (i = 0; i < ARRAY_SIZE(nau8825_xtalk_baktab); i++)
 		regmap_read(nau8825->regmap, nau8825_xtalk_baktab[i].reg,
 				&nau8825_xtalk_baktab[i].def);
+	nau8825_xtalk_baktab_initialized = true;
 }
 
 static void nau8825_xtalk_restore(struct nau8825 *nau8825)
 {
 	int i, volume;
 
+	if (!nau8825_xtalk_baktab_initialized)
+		return;
 	/* Restore register values from backup table; When the driver restores
 	 * the headphone volumem, it needs recover to original level gradually
 	 * with 3dB per step for less pop noise.

@@ -3684,6 +3684,10 @@ static void atf_scheduler_init(struct ieee80211_txq *txq)
 
 	atf->quantum = IEEE80211_ATF_QUANTUM;
 	atf->deficit = IEEE80211_ATF_QUANTUM;
+	if (txq->ac == IEEE80211_AC_VO) {
+		atf->quantum *= 2;
+		atf->deficit *= 2;
+	}
 	atf->deficit_max = atf->quantum + atf->quantum / 4;
 	atf->next_epoch = codel_get_time() + IEEE80211_ATF_TXQ_AIRTIME_MIN;
 }

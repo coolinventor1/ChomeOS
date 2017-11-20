@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6b818106_41bb4a1f",
+        "filename": "arch/x86/include/asm/pvclock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:49:01Z",
+      "side": 1,
+      "message": "I don\u0027t see value in the ifdef unless there is an else case with a dummy conditional. Of course, one might consider that to be bikeshedding, so feel free to ignore.",
+      "parentUuid": "c30e0a34_9cda44fe",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1275df8_480d1f02",
         "filename": "arch/x86/kernel/pvclock.c",
         "patchSetId": 2

@@ -36,9 +36,8 @@ Example:
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <1>;
 
-			mipi_in: port {
+			mipi_in: port@0 {
 				#address-cells = <1>;
 				#size-cells = <0>;
 				mipi_in_vopb: endpoint@0 {
@@ -50,16 +49,29 @@ Example:
 					remote-endpoint = <&vopl_out_mipi>;
 				};
 			};
+
+			mipi_out: port@1 {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				reg = <1>;
+				mipi_out_panel: endpoint {
+					remote-endpoint = <&mipi_in_panel>;
+				};
+			};
 		};
 
 		panel {
 			compatible ="boe,tv080wum-nl0";
 			reg = <0>;
-
 			enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
 			pinctrl-names = "default";
 			pinctrl-0 = <&lcd_en>;
 			backlight = <&backlight>;
-			status = "okay";
+
+			port {
+				mipi_in_panel: endpoint {
+					remote-endpoint = <&mipi_out_panel>;
+				};
+			};
 		};
 	};

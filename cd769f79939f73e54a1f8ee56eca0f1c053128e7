@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb6c31a_dda6f4ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-20T20:58:19Z",
+      "side": 1,
+      "message": "Got it.  So this is just due to the difference between \u003chttps://chromium-review.googlesource.com/344698\u003e and what landed upstream.  OK, it\u0027s fine to squash this fixup here.  Another option would have been to land a separate patch called:\n\n  FIXUP: ARM64: dts: rockchip: make rk3399\u0027s grf a \"simple-mfd\"\n\n...that fixed up the FROMLIST patch that landed to match what actually landed upstream.\n\nOne advantage of _not_ squashing and instead doing the FIXUP is that it\u0027s more likely you would have noticed the missing \"simple-mfd\".  See other comments in this review.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 66
+      },
+      "revId": "cd769f79939f73e54a1f8ee56eca0f1c053128e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f59fa62_70ebcbf8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-20T20:58:19Z",
+      "side": 1,
+      "message": "You missed adding simple-mfd here.",
+      "revId": "cd769f79939f73e54a1f8ee56eca0f1c053128e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78d753f_3129edc6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-20T20:58:19Z",
+      "side": 1,
+      "message": "Please resolve the conflict by putting this in as close of an order to what\u0027s present upstream to simplify future cherry-picks.  In upstream this node is first.",
+      "range": {
+        "startLine": 1436,
+        "startChar": 0,
+        "endLine": 1440,
+        "endChar": 0
+      },
+      "revId": "cd769f79939f73e54a1f8ee56eca0f1c053128e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

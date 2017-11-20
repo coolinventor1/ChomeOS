@@ -34,6 +34,24 @@
       "revId": "82f8ad568cbfa91989d6236e5977937a5c5ff1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e416bd77_dffe8df4",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1180379
+      },
+      "writtenOn": "2017-11-20T23:03:28Z",
+      "side": 0,
+      "message": "To simplify this and the comment in the parent cl, I\u0027ve reordered these: first fix pvclock + kaiser, then enable paravirt + kaiser.",
+      "parentUuid": "5e1e9cb4_422c1b7d",
+      "revId": "82f8ad568cbfa91989d6236e5977937a5c5ff1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "60437ed2_c052b17b",
+        "filename": "arch/x86/include/asm/pvclock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1180379
+      },
+      "writtenOn": "2017-11-20T23:07:58Z",
+      "side": 1,
+      "message": "hughd@ had a similar comment in the bug, I\u0027ve moved the conditional into the implementation.",
+      "parentUuid": "6b818106_41bb4a1f",
+      "revId": "8cc1592cfbe7ba85cfe7b45b5caa2c25a5679c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1275df8_480d1f02",
         "filename": "arch/x86/kernel/pvclock.c",
         "patchSetId": 2

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f63b435_2f71eb90",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4964,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-11-21T16:04:40Z",
+      "side": 1,
+      "message": "please fix code style",
+      "range": {
+        "startLine": 4964,
+        "startChar": 0,
+        "endLine": 4964,
+        "endChar": 0
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "977e9d9c_dc4afc1b",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-11-21T16:04:40Z",
+      "side": 1,
+      "message": "should be removed",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3539b55_4f7cab62",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-11-21T16:04:40Z",
+      "side": 1,
+      "message": "braces can be removed",
+      "range": {
+        "startLine": 847,
+        "startChar": 41,
+        "endLine": 847,
+        "endChar": 42
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cda4827d_d2e423b6",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-11-21T16:04:40Z",
+      "side": 1,
+      "message": "What kind of relationship is between these CMDID\u0027s and WMI_SCAN_ADD_SPOOFED_MAC_IN_PROBE_REQ ?\n\nDo we need this comment here ?",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

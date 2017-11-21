@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "259e8dbe_6dcd7792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-21T08:55:39Z",
+      "side": 1,
+      "message": "Please provide more information about the crash, e.g. stack trace or way to reproduce.",
+      "revId": "da51731853d8723da9dff3419ecf19abaf6ee0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

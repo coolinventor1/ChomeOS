@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "675eed10_66558356",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-21T08:55:39Z",
+      "side": 0,
+      "message": "I guess the problem was that css-\u003ecurrent_binary would be -1 when streaming is off and this would refer to some random memory instead of a real header?",
+      "range": {
+        "startLine": 2004,
+        "startChar": 30,
+        "endLine": 2004,
+        "endChar": 49
+      },
+      "revId": "1ee02f492607a56c25301decd9145d66a3311cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

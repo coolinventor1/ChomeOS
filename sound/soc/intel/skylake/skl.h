@@ -72,6 +72,8 @@ struct skl {
 	struct hdac_ext_bus ebus;
 	struct pci_dev *pci;
 
+	struct sst_acpi_mach *mach;
+
 	unsigned int init_done:1; /* delayed init status */
 	struct platform_device *dmic_dev;
 	struct platform_device *i2s_dev;

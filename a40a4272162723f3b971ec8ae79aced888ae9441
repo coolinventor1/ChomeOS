@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94548abe_5b51659e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2017-11-21T01:17:08Z",
+      "side": 1,
+      "message": "Would this allow any KAISER-defeating infoleaks from those shared pages? Are there no useful things in there?\n\nIn particular, how is this not defeating the KASLR-supporting features of KAISER?",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "a40a4272162723f3b971ec8ae79aced888ae9441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

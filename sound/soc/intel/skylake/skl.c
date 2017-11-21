@@ -35,7 +35,6 @@
 #include "skl.h"
 #include "skl-sst-dsp.h"
 #include "skl-sst-ipc.h"
-
 static struct skl_machine_pdata skl_dmic_data;
 
 /*
@@ -579,12 +578,11 @@ unsigned long skl_clk_recalc_rate(u32 id, unsigned long parent_rate)
 	return rcfg->rate;
 }
 
+
 static int skl_machine_device_register(struct skl *skl, void *driver_data)
 {
 	struct hdac_bus *bus = ebus_to_hbus(&skl->ebus);
-	struct platform_device *pdev;
 	struct sst_acpi_mach *mach = driver_data;
-	int ret;
 
 	mach = sst_acpi_find_machine(mach);
 	if (mach == NULL) {
@@ -593,23 +591,6 @@ static int skl_machine_device_register(struct skl *skl, void *driver_data)
 	}
 	skl->fw_name = mach->fw_filename;
 
-	pdev = platform_device_alloc(mach->drv_name, -1);
-	if (pdev == NULL) {
-		dev_err(bus->dev, "platform device alloc failed\n");
-		return -EIO;
-	}
-
-	ret = platform_device_add(pdev);
-	if (ret) {
-		dev_err(bus->dev, "failed to add machine device\n");
-		platform_device_put(pdev);
-		return -EIO;
-	}
-
-	if (mach->pdata)
-		dev_set_drvdata(&pdev->dev, mach->pdata);
-
-	skl->i2s_dev = pdev;
 
 	return 0;
 }
@@ -649,6 +630,40 @@ static void skl_dmic_device_unregister(struct skl *skl)
 	if (skl->dmic_dev)
 		platform_device_unregister(skl->dmic_dev);
 }
+
+static int skl_register_platfrom_device(struct skl *skl)
+{
+	struct platform_device *pdev;
+	struct hdac_bus *bus = ebus_to_hbus(&skl->ebus);
+	struct sst_acpi_mach *mach = skl->mach;
+	int ret;
+
+	mach = sst_acpi_find_machine(mach);
+	if (mach == NULL) {
+		dev_err(bus->dev, "No matching machine driver found\n");
+		return -ENODEV;
+	}
+
+	pdev = platform_device_alloc(mach->drv_name, -1);
+	if (pdev == NULL) {
+		dev_err(bus->dev, "platform device alloc failed\n");
+		return -EIO;
+	}
+
+	ret = platform_device_add(pdev);
+	if (ret) {
+		dev_err(bus->dev, "failed to add machine device\n");
+		platform_device_put(pdev);
+		return -EIO;
+	}
+
+	if (mach->pdata)
+		dev_set_drvdata(&pdev->dev, mach->pdata);
+
+	skl->i2s_dev = pdev;
+	return 0;
+}
+
 
 static struct skl_clk_parent_src skl_clk_src[] = {
 	{ .clk_id = SKL_XTAL, .name = "xtal" },
@@ -871,6 +886,7 @@ static void skl_probe_work(struct work_struct *work)
 	pm_runtime_allow(bus->dev);
 	skl->init_done = 1;
 
+	skl_register_platfrom_device(skl);
 	return;
 
 out_err:
@@ -1000,6 +1016,7 @@ static int skl_probe(struct pci_dev *pci,
 		goto out_free;
 
 	skl->pci_id = pci->device;
+	skl->mach = (struct sst_acpi_mach*)pci_id->driver_data;
 
 	device_disable_async_suspend(bus->dev);
 

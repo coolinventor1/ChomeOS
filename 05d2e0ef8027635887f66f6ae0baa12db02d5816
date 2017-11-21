@@ -34,6 +34,24 @@
       "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0c657a_e831199f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2017-11-21T23:57:20Z",
+      "side": 1,
+      "message": "test_that --board\u003dkevin --no-quickmerge kevin cheets_CTS_N.7.1_r12.arm.CtsBionicTestCases\npassed.",
+      "parentUuid": "1a44db7d_969f173a",
+      "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

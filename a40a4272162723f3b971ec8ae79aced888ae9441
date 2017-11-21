@@ -22,6 +22,30 @@
       "revId": "a40a4272162723f3b971ec8ae79aced888ae9441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1aaacc_e4404c5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180379
+      },
+      "writtenOn": "2017-11-21T02:28:07Z",
+      "side": 1,
+      "message": "The data within the pages in this address range do not contain addresses or anything interesting for kaslr, just timekeeping frequency info populated by the host hypervisor (struct pvclock_vcpu_time_info). The addresses of these pages also do not reveal anything: they\u0027re in the fixmap so their kernel address is determined at compile time, not subject to aslr.\n\nWithout kaiser, this range is mapped as readable in all process\u0027 address space and each process knows the address where they live.",
+      "parentUuid": "94548abe_5b51659e",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "a40a4272162723f3b971ec8ae79aced888ae9441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

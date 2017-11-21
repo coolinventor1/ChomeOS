@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77530fec_83da4a71",
+        "filename": "arch/x86/mm/kaiser.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1253029
+      },
+      "writtenOn": "2017-11-21T02:48:10Z",
+      "side": 1,
+      "message": "Thanks for adding that, I missed the significance of your careful placement.\n\nThough I think it\u0027s a matter of the pmds rather than the ptes: the fixmap ptes don\u0027t get shared between uses anyway, whereas the pmds do.  (But I hate getting into this, because we have no consistency in Linux about distinguishing pmds from pmd entries, etc. - or else, I\u0027ve always missed it myself.)  And I\u0027d better not worry about your non-standard commenting style here, unless someone else does.  +1 from me.",
+      "revId": "78080d4faafacaa491b2d9d656c6aa407e3c068e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

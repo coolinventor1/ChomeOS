@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d492a49_ab907aa8",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-11-22T18:15:04Z",
+      "side": 1,
+      "message": "Just FYI: I\u0027m build testing our 4.4 tree and finding that this is wrong. You never initialized \u0027dev\u0027. This seems to have gotten fixed by the time it made it upstream, and hopefully you picked the right stuff for 4.12/4.14.",
+      "range": {
+        "startLine": 492,
+        "startChar": 11,
+        "endLine": 492,
+        "endChar": 14
+      },
+      "revId": "1194e5c1c64f17a093e706a215bb0d823647d32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

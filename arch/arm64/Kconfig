@@ -611,6 +611,7 @@ config ARM64_VA_BITS
 
 config CPU_BIG_ENDIAN
        bool "Build big-endian kernel"
+       depends on BROKEN
        help
          Say Y if you plan on running a kernel in big-endian mode.
 

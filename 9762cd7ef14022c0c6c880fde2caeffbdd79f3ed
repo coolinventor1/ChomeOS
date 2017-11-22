@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f36d2a1_f6adb999",
+        "filename": "drivers/gpu/drm/bridge/panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-11-22T01:01:19Z",
+      "side": 0,
+      "message": "This change seems to have rolled in from this upstream change:\n\ne6f0acb2f0da bridge: Fix panel-bridge error return on !panel.\n\nIf you want it, please backport that separately. (Drop it from this CL.)",
+      "revId": "9762cd7ef14022c0c6c880fde2caeffbdd79f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

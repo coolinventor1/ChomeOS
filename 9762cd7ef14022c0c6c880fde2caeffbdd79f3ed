@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51c73d41_888bc4ee",
+        "filename": "drivers/gpu/drm/drm_atomic_helper.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-11-22T19:01:17Z",
+      "side": 1,
+      "message": "Hmm, upstream was using new helpers, which differentiated between \"old\" and \"new\" state [1]. I *think* this should be OK on 4.4, since we don\u0027t really need to make use \"\u003e1 flip depth and getting rid of all xxx-\u003estate dereferences\", but I\u0027m not 100% sure.\n\nThis will need Stephane or Sean\u0027s review, and it definitely needs labeled BACKPORT.\n\n[1] 581e49fe6b41 drm/atomic: Add new iterators over all state, v3.",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 28
+      },
+      "revId": "9762cd7ef14022c0c6c880fde2caeffbdd79f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

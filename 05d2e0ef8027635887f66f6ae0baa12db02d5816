@@ -52,6 +52,24 @@
       "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe80565_b443a2b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115919
+      },
+      "writtenOn": "2017-11-22T05:27:48Z",
+      "side": 1,
+      "message": "I guess the code you\u0027re deleting is not used for that tests...?\nCould you run \"arm\" CTS on \"X86\" CPUs?",
+      "parentUuid": "0e0c657a_e831199f",
+      "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

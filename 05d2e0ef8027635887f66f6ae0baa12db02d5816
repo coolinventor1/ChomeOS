@@ -70,6 +70,24 @@
       "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2759610a_33c6d11f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2017-11-22T06:08:47Z",
+      "side": 1,
+      "message": "the code I am deleting is used on ARM too, it\u0027s ecryptfs ftruncate/fallocate compatibility code path.",
+      "parentUuid": "fbe80565_b443a2b4",
+      "revId": "05d2e0ef8027635887f66f6ae0baa12db02d5816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

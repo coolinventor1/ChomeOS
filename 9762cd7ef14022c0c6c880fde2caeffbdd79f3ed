@@ -16,6 +16,47 @@
       "revId": "9762cd7ef14022c0c6c880fde2caeffbdd79f3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c4826d_8976098c",
+        "filename": "drivers/gpu/drm/bridge/panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-11-22T20:05:10Z",
+      "side": 0,
+      "message": "Doing this myself.",
+      "parentUuid": "6f36d2a1_f6adb999",
+      "revId": "9762cd7ef14022c0c6c880fde2caeffbdd79f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93f98240_7741f6f3",
+        "filename": "drivers/gpu/drm/bridge/panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-11-22T20:05:10Z",
+      "side": 0,
+      "message": "Oh, and this shouldn\u0027t be in this CL either. It\u0027s from another commit that we don\u0027t really need to backport.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "9762cd7ef14022c0c6c880fde2caeffbdd79f3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

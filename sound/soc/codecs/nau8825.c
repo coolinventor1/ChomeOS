@@ -1,4 +1,4 @@
-/*
+/* 
  * Nuvoton NAU8825 audio codec driver
  *
  * Copyright 2015 Google Chromium project.

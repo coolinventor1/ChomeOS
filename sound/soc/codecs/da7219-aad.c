@@ -11,6 +11,8 @@
  * option) any later version.
  */
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>

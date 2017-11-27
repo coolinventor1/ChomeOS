@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32f407f_7165c473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2017-11-27T06:07:00Z",
+      "side": 1,
+      "message": "Playback uses Tx slots 0 and 1 here",
+      "revId": "2df0a1e8d242f7c757c45a4125c91dec8b70892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7dfe612_2bd30602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2017-11-27T06:07:00Z",
+      "side": 1,
+      "message": "max98927 playback uses 4 5 6 7.\nI don\u0027t understand this part. Could you please explain the difference ?",
+      "revId": "2df0a1e8d242f7c757c45a4125c91dec8b70892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

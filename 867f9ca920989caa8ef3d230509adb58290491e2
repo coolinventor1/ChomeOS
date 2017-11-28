@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a02fc1e_03989cf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1202204
+      },
+      "writtenOn": "2017-11-28T19:53:44Z",
+      "side": 1,
+      "message": "This commit is from v4.12 which drops the history of the previous work on this issue done in v3.18 and v4.4.  Please cherry-pick this from v4.4 and maintain the commit message history.",
+      "revId": "867f9ca920989caa8ef3d230509adb58290491e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

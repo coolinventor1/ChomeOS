@@ -16,6 +16,24 @@
       "revId": "867f9ca920989caa8ef3d230509adb58290491e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3607bd2_ec7c4c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-28T20:27:17Z",
+      "side": 1,
+      "message": "This commit is not upstream AFAIK, so I would recommend no cherry-pick line at all to avoid confusion. The Change-Id seems enough: I7ded154b4ae600",
+      "parentUuid": "6a02fc1e_03989cf7",
+      "revId": "867f9ca920989caa8ef3d230509adb58290491e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

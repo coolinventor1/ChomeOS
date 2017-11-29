@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "963720aa_e64e8fe0",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-11-29T18:21:17Z",
+      "side": 1,
+      "message": "Seems like you\u0027re reporting that this is supported unconditionally, but your commit message says you need a certain firmware version. Can we only include these flags if it\u0027s supported by the firmware? Otherwise devices with firmware that doesn\u0027t support random MAC will fail the autotests.",
+      "range": {
+        "startLine": 7505,
+        "startChar": 0,
+        "endLine": 7507,
+        "endChar": 63
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "977e9d9c_dc4afc1b",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
         "patchSetId": 1
@@ -39,6 +62,40 @@
       "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ae9703c_c6a682d9",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-11-29T18:21:17Z",
+      "side": 1,
+      "message": "doesn\u0027t look like we put blank lines between function pointers here, please remove this for consistency",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf8ee02_1b4b8d66",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-11-29T18:21:17Z",
+      "side": 1,
+      "message": "same as above with blank lines",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

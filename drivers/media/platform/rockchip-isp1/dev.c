@@ -33,6 +33,8 @@
  */
 
 #include <linux/clk.h>
+#include <linux/devfreq.h>
+#include <linux/devfreq-event.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/of.h>

@@ -47,7 +47,7 @@ static int chromiumos_symlink_file_policy_write(
 static int chromiumos_symlink_file_flush_write(
 	struct chromiumos_symlink_file_entry *file_entry, struct dentry *dentry)
 {
-	return chromiumos_flush_symlink_traversal_policy(dentry->d_sb);
+	return chromiumos_flush_stateful_partition_security_policy(dentry->d_sb);
 }
 
 static struct chromiumos_symlink_file_entry chromiumos_symlink_files[] = {

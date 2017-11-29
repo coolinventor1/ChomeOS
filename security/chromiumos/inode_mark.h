@@ -23,9 +23,21 @@ enum chromiumos_symlink_traversal_policy {
 	CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK,
 };
 
+/* Indicates fifo access policy. */
+enum chromiumos_fifo_access_policy {
+	CHROMIUMOS_FIFO_ACCESS_INHERIT, /* Inherit from parent dir */
+	CHROMIUMOS_FIFO_ACCESS_ALLOW,
+	CHROMIUMOS_FIFO_ACCESS_BLOCK,
+};
+
 extern int chromiumos_update_symlink_traversal_policy(
 	struct inode *inode, enum chromiumos_symlink_traversal_policy policy);
-int chromiumos_flush_symlink_traversal_policy(struct super_block *sb);
+extern int chromiumos_update_fifo_access_policy(
+	struct inode *inode, enum chromiumos_fifo_access_policy policy);
+int chromiumos_flush_stateful_partition_security_policy(struct super_block *sb);
 
 extern enum chromiumos_symlink_traversal_policy
 chromiumos_get_symlink_traversal_policy(struct dentry *dentry);
+
+extern enum chromiumos_fifo_access_policy
+chromiumos_get_fifo_access_policy(struct dentry *dentry);

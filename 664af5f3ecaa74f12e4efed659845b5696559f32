@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35098335_5c8b82cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-29T16:15:11Z",
+      "side": 1,
+      "message": "Normally we don\u0027t add this for local fixups, but I suppose it doesn\u0027t hurt.\n\n...one thing I usually add, though, is a link to the the newest version.  If this is UPSTREAM, this would be the same type of format that git cherry-pick -x would give...",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 88
+      },
+      "revId": "664af5f3ecaa74f12e4efed659845b5696559f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

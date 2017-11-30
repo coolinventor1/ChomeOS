@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9c15d622_8cae2a30",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:57:09Z",
+      "side": 1,
+      "message": "We should also think how to enable those flags for public kernel. Any thoughts?",
+      "parentUuid": "c518032a_30079678",
+      "range": {
+        "startLine": 7505,
+        "startChar": 0,
+        "endLine": 7507,
+        "endChar": 63
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "977e9d9c_dc4afc1b",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
         "patchSetId": 1

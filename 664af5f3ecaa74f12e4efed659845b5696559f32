@@ -46,6 +46,30 @@
       "revId": "664af5f3ecaa74f12e4efed659845b5696559f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1cd2dff_85dc9343",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-30T16:28:27Z",
+      "side": 1,
+      "message": "Essentially I think of this as a re-landing of the original patch to resolve the differences between what we landed and what landed upstream.  So I would sorta treat this as a cherry-pick of the upstream commit 16759262492c (\"arm64: dts: rockchip: make rk3399\u0027s grf a \"simple-mfd\"\").  If nothing else, that commit hash should be mentioned somewhere in this commit message.  I usually mention it in \"git cherry-pick -x\" format and pretend that this is sorta a cherry-pick (though it\u0027s really a fixup), but anything sensible would be fine.  ;)",
+      "parentUuid": "3c501e3d_0854a3c9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 88
+      },
+      "revId": "664af5f3ecaa74f12e4efed659845b5696559f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "664af5f3ecaa74f12e4efed659845b5696559f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c501e3d_0854a3c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2017-11-30T08:28:50Z",
+      "side": 1,
+      "message": "\u003e Normally we don\u0027t add this for local fixups, but I suppose it doesn\u0027t hurt.\n\nAck\n\n\u003e ...one thing I usually add, though, is a link to the the newest version.\n\nNewest version of what?\n\n\u003e If this is UPSTREAM, this would be the same type of format that git cherry-pick -x would give...\n\nThis is nothing I\u0027ve pulled from upstream. It\u0027s entirely authored by me, to make our code look like upstream. I guess I should have used a better commit message header?",
+      "parentUuid": "35098335_5c8b82cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 88
+      },
+      "revId": "664af5f3ecaa74f12e4efed659845b5696559f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

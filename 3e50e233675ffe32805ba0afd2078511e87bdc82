@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94d8e030_438b0b3f",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4964,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f63b435_2f71eb90",
+      "range": {
+        "startLine": 4964,
+        "startChar": 0,
+        "endLine": 4964,
+        "endChar": 0
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "963720aa_e64e8fe0",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-29T18:21:17Z",
       "side": 1,
       "message": "Seems like you\u0027re reporting that this is supported unconditionally, but your commit message says you need a certain firmware version. Can we only include these flags if it\u0027s supported by the firmware? Otherwise devices with firmware that doesn\u0027t support random MAC will fail the autotests.",
+      "range": {
+        "startLine": 7505,
+        "startChar": 0,
+        "endLine": 7507,
+        "endChar": 63
+      },
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c518032a_30079678",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7507,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Not sure if we have a good solution of checking firmware support. Asked about support bit for random mac but without any answer on that. In chromium there is no random mac support bit. Checking by string content (ar-\u003ehw-\u003ewiphy-\u003efw_version) is brittle. What solution do you suggest?",
+      "parentUuid": "963720aa_e64e8fe0",
       "range": {
         "startLine": 7505,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "b5bdef24_3e6062e9",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "977e9d9c_dc4afc1b",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ae9703c_c6a682d9",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
         "patchSetId": 1
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "8c2d8f73_d281ef16",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ae9703c_c6a682d9",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecf8ee02_1b4b8d66",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
         "patchSetId": 1
@@ -96,6 +180,24 @@
       "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46072e3_36522e0a",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecf8ee02_1b4b8d66",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +235,24 @@
       "writtenOn": "2017-11-21T16:04:40Z",
       "side": 1,
       "message": "What kind of relationship is between these CMDID\u0027s and WMI_SCAN_ADD_SPOOFED_MAC_IN_PROBE_REQ ?\n\nDo we need this comment here ?",
+      "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28e36297_cd587cdf",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-11-30T15:52:03Z",
+      "side": 1,
+      "message": "Yes. We should leave the comment here to define the relation.",
+      "parentUuid": "cda4827d_d2e423b6",
       "revId": "3e50e233675ffe32805ba0afd2078511e87bdc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

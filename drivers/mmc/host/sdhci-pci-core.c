@@ -400,6 +400,8 @@ static int byt_sd_probe_slot(struct sdhci_pci_slot *slot)
 	    slot->chip->pdev->device == PCI_DEVICE_ID_INTEL_APL_SD)
 		slot->host->mmc_host_ops.get_cd = bxt_get_cd;
 
+	device_init_wakeup(&slot->chip->pdev->dev,true);
+
 	return 0;
 }
 
@@ -591,6 +593,7 @@ static int jmicron_probe(struct sdhci_pci_chip *chip)
 	if (chip->pdev->device == PCI_DEVICE_ID_JMICRON_JMB388_SD ||
 	    chip->pdev->device == PCI_DEVICE_ID_JMICRON_JMB388_ESD)
 		chip->quirks |= SDHCI_QUIRK_UNSTABLE_RO_DETECT;
+
 
 	return 0;
 }
@@ -1582,24 +1585,18 @@ static int sdhci_pci_suspend(struct device *dev)
 
 		slot_pm_flags = slot->host->mmc->pm_flags;
 		if (slot_pm_flags & MMC_PM_WAKE_SDIO_IRQ)
-			sdhci_enable_irq_wakeups(slot->host);
+			if (device_may_wakeup(dev))
+				sdhci_enable_irq_wakeups(slot->host);
 
 		pm_flags |= slot_pm_flags;
 	}
+
 
 	if (chip->fixes && chip->fixes->suspend) {
 		ret = chip->fixes->suspend(chip);
 		if (ret)
 			goto err_pci_suspend;
 	}
-
-	if (pm_flags & MMC_PM_KEEP_POWER) {
-		if (pm_flags & MMC_PM_WAKE_SDIO_IRQ)
-			device_init_wakeup(dev, true);
-		else
-			device_init_wakeup(dev, false);
-	} else
-		device_init_wakeup(dev, false);
 
 	return 0;
 

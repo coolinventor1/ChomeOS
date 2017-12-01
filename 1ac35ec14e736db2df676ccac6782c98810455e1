@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b5b051_142f1b96",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-12-01T05:30:01Z",
+      "side": 1,
+      "message": "groeck: it looks like we\u0027re missing drivers/net/ppp/pppo{lac,pns}.c on 4.14.  These drivers are used by Android\u0027s builtin VPN clients.",
+      "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

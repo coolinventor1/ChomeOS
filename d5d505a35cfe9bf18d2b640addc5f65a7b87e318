@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "928f7c73_de2b01c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-12-01T00:47:11Z",
+      "side": 1,
+      "message": "it got pulled when CONFIG_DRM_PANEL_BRIDGE was added",
+      "revId": "d5d505a35cfe9bf18d2b640addc5f65a7b87e318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6831b34_e16b2163",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-01T05:59:22Z",
+      "side": 1,
+      "message": "Guess we\u0027ll have to pull them in. When I did the Android rebase to 4.12, someone told me that we would not need it. I don\u0027t recall the context, though.",
+      "parentUuid": "60b5b051_142f1b96",
+      "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

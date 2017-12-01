@@ -22,6 +22,30 @@
       "revId": "e33b383875999c8517113308c844266ce51bdf58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd8ebf82_01e53e7e",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-01T01:11:41Z",
+      "side": 1,
+      "message": "SGTM.\n\nAlso probably want some comments on these, to clarify what they mean:\n\n/* Pointer from a master DSI to its slave. Used for dual DSI */\nstruct dw_mipi_dsi *slave;\n/* True if this DSI is a slave and should defer most configuration to the master. Used for dual DSI. */",
+      "parentUuid": "d1dbfd9f_5300a264",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "e33b383875999c8517113308c844266ce51bdf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

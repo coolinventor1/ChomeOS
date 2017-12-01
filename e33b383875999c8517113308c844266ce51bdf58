@@ -46,6 +46,30 @@
       "revId": "e33b383875999c8517113308c844266ce51bdf58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77f4446b_fd661db6",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-12-01T01:28:48Z",
+      "side": 1,
+      "message": "+1 for additional comments.\n\nActually my suggestion was to replace \u0027is_slave\u0027 w/ \u0027dual_channel_mode\u0027, not to add an extra variable.\n\nIn any case up to you, that\u0027s clearly bikeshed territory ;-)",
+      "parentUuid": "bd8ebf82_01e53e7e",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "e33b383875999c8517113308c844266ce51bdf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

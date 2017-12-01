@@ -34,6 +34,24 @@
       "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e129406_c9c2b5c7",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-12-01T06:04:34Z",
+      "side": 1,
+      "message": "Builtin Android VPNs were unsupported up until now.  I\u0027m enabling the kernel prerequisites in all trees.",
+      "parentUuid": "d6831b34_e16b2163",
+      "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

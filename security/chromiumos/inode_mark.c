@@ -29,6 +29,11 @@
 
 #include "inode_mark.h"
 
+char accessed_paths[50][PATH_MAX];
+enum chromiumos_inode_security_policy accessed_policies[50];
+unsigned int num_paths = 0;
+unsigned int num_calls = 0;
+
 /*
  * This file implements facilities to pin inodes in core and attach some
  * meta data to them. We use fsnotify inode marks as a vehicle to attach the
@@ -306,6 +311,9 @@ enum chromiumos_inode_security_policy
 chromiumos_get_inode_security_policy(struct dentry *dentry,
 	enum chromiumos_inode_security_policy_type type)
 {
+
+static char accessed_path[PATH_MAX];
+size_t i = 0;
 	struct chromiumos_super_block_mark *sbm;
 	/* Initializes policy to CHROMIUM_INODE_POLICY_INHERIT, which is
 	 * the value that will be returned if neither |dentry| nor any
@@ -314,6 +322,11 @@ chromiumos_get_inode_security_policy(struct dentry *dentry,
 	 */
 	enum chromiumos_inode_security_policy policy =
 			CHROMIUMOS_INODE_POLICY_INHERIT;
+printk("num_paths: %d, num_calls: %d\n", num_paths, num_calls);
+for (i = 0; i < num_paths; i++)
+	printk("path: %s\ntype: %d\n", accessed_paths[i], accessed_policies[i]);
+
+//printk("num_allows: %d, num_blocks: %d\n", num_allows, num_blocks);
 
 	if (type >= NUMBER_OF_POLICIES)
 		return policy;
@@ -327,17 +340,26 @@ chromiumos_get_inode_security_policy(struct dentry *dentry,
 
 	/* Walk the dentry path and look for a traversal policy. */
 	rcu_read_lock();
+	printk("walk the dentry path: %s\n", dentry_path(dentry, accessed_path, PATH_MAX));
 	while (1) {
 		struct fsnotify_mark *mark = fsnotify_find_inode_mark(
 			sbm->fsn_group, dentry->d_inode);
+		printk("path: %s\n", dentry_path(dentry, accessed_path, PATH_MAX));
 		if (mark) {
 			struct chromiumos_inode_mark *inode_mark
 				= chromiumos_to_inode_mark(mark);
 			policy = READ_ONCE(inode_mark->policies[type]);
 			fsnotify_put_mark(mark);
 
-			if (policy != CHROMIUMOS_INODE_POLICY_INHERIT)
+			if (policy != CHROMIUMOS_INODE_POLICY_INHERIT){
+				if (policy == CHROMIUMOS_INODE_POLICY_BLOCK)
+					printk("real block policy\n");
+				else if (policy == CHROMIUMOS_INODE_POLICY_ALLOW)
+					printk("real allow policy\n");
+				else
+					printk("error, invalid enum val\n");
 				break;
+			}
 		}
 
 		if (IS_ROOT(dentry))

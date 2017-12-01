@@ -29,6 +29,8 @@
 #include <linux/mount.h>
 #include <linux/path.h>
 
+#include <linux/kernel.h>  /* Needed for KERN_ALERT */
+
 #include "inode_mark.h"
 #include "utils.h"
 
@@ -231,6 +233,9 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
+
+//WARN(true, "In hook for follow link.\n");
+printk("Looking up symlink traversal policy for path %x:%x:%s\n", MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev), dentry_path(dentry, accessed_path, PATH_MAX));
 
 	policy = chromiumos_get_inode_security_policy(dentry,
 						CHROMIUMOS_SYMLINK_TRAVERSAL);

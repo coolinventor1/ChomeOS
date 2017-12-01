@@ -42,6 +42,10 @@ static int chromiumos_inode_policy_file_write(
 	struct chromiumos_inode_policy_file_entry *file_entry,
 	struct dentry *dentry)
 {
+dentry_path(dentry, accessed_paths[num_paths], PATH_MAX);
+accessed_policies[num_paths] = file_entry->policy;
+num_paths++;
+
 	return chromiumos_update_inode_security_policy(
 		dentry->d_inode, file_entry->type, file_entry->policy);
 }
@@ -156,6 +160,8 @@ static ssize_t chromiumos_inode_file_write(struct file *file,
 		file->f_inode->i_private;
 	struct path path = {};
 	int ret;
+
+num_calls++;
 
 	if (!capable(CAP_SYS_ADMIN))
 		return -EPERM;

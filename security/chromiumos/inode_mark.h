@@ -18,17 +18,22 @@
 
 /* Generic values for inode metadata related to security policies. */
 enum chromiumos_inode_security_policy {
-	CHROMIUMOS_INODE_POLICY_INHERIT, /* Inherit policy from parent dir */
+	CHROMIUMOS_INODE_POLICY_INHERIT = 0, /* Inherit policy from parent dir */
 	CHROMIUMOS_INODE_POLICY_ALLOW,
 	CHROMIUMOS_INODE_POLICY_BLOCK,
 };
 
 /* Inode security policy types available for use. */
 enum chromiumos_inode_security_policy_type {
-	CHROMIUMOS_SYMLINK_TRAVERSAL = 0,
+	CHROMIUMOS_SYMLINK_TRAVERSAL,
 	CHROMIUMOS_FIFO_ACCESS,
 	NUMBER_OF_POLICIES, /* Do not add entries after this line. */
 };
+
+extern char accessed_paths[50][PATH_MAX];
+extern enum chromiumos_inode_security_policy accessed_policies[50];
+extern unsigned int num_paths;
+extern unsigned int num_calls;
 
 extern int chromiumos_update_inode_security_policy(struct inode *inode,
 			enum chromiumos_inode_security_policy_type type,

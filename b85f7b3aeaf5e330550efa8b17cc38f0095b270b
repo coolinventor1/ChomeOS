@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "38462e58_5d72f92b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-01T17:43:51Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ll have to double check, but usually we try to include only real-ish supplies that match physical connections (and if possible, the naming from the component itself). AIUI, there are only AVDD and AVEE supplies to the panel; don\u0027t know what the \"power-supply\" would actually represent.\n\nAnd especially when you\u0027re writing a driver that handles multiple variant panels, it sometimes helps to make all the regulator DT properties optional.",
+      "parentUuid": "6b9082e1_6d84f04f",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a7d456b_08c41014",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-01T07:25:45Z",
       "side": 1,
       "message": "CL:795631 have been updated, this should be \"avdd-supply \u003d \u003c\u0026ppvarp_lcd\u003e;\" now",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ce10d5_9d434c2d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-01T17:43:51Z",
+      "side": 1,
+      "message": "Sure, that\u0027s why I noted \u0027WIP\u0027 in the commit message :)",
+      "parentUuid": "4a7d456b_08c41014",
       "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "60ecb98f_610a95ea",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-01T17:43:51Z",
+      "side": 1,
+      "message": "Sure, will change.",
+      "parentUuid": "431aa096_5cc2195f",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "101931f0_daf189e3",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-12-01T05:07:44Z",
       "side": 1,
       "message": "How will the kernel treat these in the SKU that doesn\u0027t reference them? Will it just not touch them, or reinitialize them to off on boot?",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff88db61_7dec4d8e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-01T17:43:51Z",
+      "side": 1,
+      "message": "As I read it, we\u0027ll disable unused regulators:\n\n\nstatic int __init regulator_init_complete(void)\n{\n...\n        /* If we have a full configuration then disable any regulators\n         * we have permission to change the status for and which are\n         * not in use or always_on.  This is effectively the default\n         * for DT and ACPI as they have full constraints.\n         */ \n        class_for_each_device(\u0026regulator_class, NULL, NULL,\n                              regulator_late_cleanup);\n\n\nAnd actually today, since we\u0027re not using {ppvarp,ppvarn}_lcd, we see this in the kernel log:\n\n[    3.042715] ppvarn_lcd: disabling\n[    3.046033] ppvarp_lcd: disabling",
+      "parentUuid": "101931f0_daf189e3",
       "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

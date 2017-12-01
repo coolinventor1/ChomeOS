@@ -52,6 +52,24 @@
       "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6ef307_b2b0806b",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-01T14:50:41Z",
+      "side": 1,
+      "message": "That means we\u0027ll have to pull in the respective code first. Enabling an non-existing option won\u0027t help since it will be removed with the next renormalize.",
+      "parentUuid": "9e129406_c9c2b5c7",
+      "revId": "1ac35ec14e736db2df676ccac6782c98810455e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

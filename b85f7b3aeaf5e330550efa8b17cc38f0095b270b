@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b9082e1_6d84f04f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-12-01T07:25:45Z",
+      "side": 1,
+      "message": "i thought this power supply will alway exist, so i use devm_regulator_get_optional() to get it in driver, if delete this property, i think i need to improve innulux panel driver.",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7d456b_08c41014",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-12-01T07:25:45Z",
+      "side": 1,
+      "message": "CL:795631 have been updated, this should be \"avdd-supply \u003d \u003c\u0026ppvarp_lcd\u003e;\" now",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431aa096_5cc2195f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-12-01T07:25:45Z",
+      "side": 1,
+      "message": "this should be \"avee-supply \u003d \u003c\u0026ppvarp_lcd\u003e;\"",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "101931f0_daf189e3",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1

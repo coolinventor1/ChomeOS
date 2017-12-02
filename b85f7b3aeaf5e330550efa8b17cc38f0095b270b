@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3659359a_62ce91df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-12-02T02:50:12Z",
+      "side": 1,
+      "message": "Yeah, but... why? The K\u0026D SKU will still be 7 for rev4, so why would we want to pretend it\u0027s something different in rev3 or less?\n\nThe goal is to go for principle of least surprise here. Having 8 SKU options of which only 6 and 7 are used right now might be a little weird, but I think it\u0027s way less weird than having a SKU ID that\u0027s inverted compared to GPIO state (which we never do with board IDs or RAM codes) or having the essentially same SKU suddenly morph IDs between rev3 and rev4.",
+      "parentUuid": "88463912_a10dc538",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fe7c5600_df5ddef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-02T02:52:48Z",
+      "side": 1,
+      "message": "Sorry, I think I misread. I thought you were saying it would be SKU 7 only for rev{1,2,3}. If it\u0027s consistent, then sure, let\u0027s go with SKU 7, 6.",
+      "parentUuid": "3659359a_62ce91df",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

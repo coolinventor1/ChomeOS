@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88463912_a10dc538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-02T02:44:16Z",
+      "side": 1,
+      "message": "You could just say \"if (revision \u003c 4) SKU \u003d 0;\" ...",
+      "parentUuid": "48590693_2068cfa2",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

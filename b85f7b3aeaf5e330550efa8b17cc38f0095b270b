@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "48590693_2068cfa2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-12-02T02:20:00Z",
+      "side": 1,
+      "message": "So, actually, I only just realized that we\u0027ll have pull-*up*s on the strapping GPIOs, so our old default SKU would become SKU 7. And the new one with the INX panel would then be 0b110 \u003d 6. You need to change the numbers accordingly. (I know it\u0027s a bit weird, but I think it\u0027ll be less confusing in the long run than adding another inversion somewhere in the calculation that will inevitably trip someone up later.)",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

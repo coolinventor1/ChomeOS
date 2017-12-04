@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "1ac56585_911818c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-12-04T18:06:17Z",
+      "side": 1,
+      "message": "Hm, it seems somewhat unintuitive to have SKU numbers 6 and 7 but not 0-5, I am not convinced HW details should impose the numbering scheme. Couldn\u0027t we just have the FW invert the strapping bits?",
+      "parentUuid": "fe7c5600_df5ddef8",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

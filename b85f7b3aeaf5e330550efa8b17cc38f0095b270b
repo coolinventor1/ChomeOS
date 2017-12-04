@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "4d3f658f_38946824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-04T22:41:30Z",
+      "side": 1,
+      "message": "Well, as long as you keep the same number of bits. Remember our conversation if we add another strap (which defaults to \u00271\u0027). Then suddenly 6 and 7 might become 14 and 15...\n\nI\u0027ll just assume you\u0027ll figure something out if we exceed the 3 bits we have.",
+      "parentUuid": "e6b988f1_7ab26c49",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

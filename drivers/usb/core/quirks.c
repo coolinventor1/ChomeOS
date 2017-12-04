@@ -160,6 +160,12 @@ static const struct usb_device_id usb_quirk_list[] = {
 	/* Google - Plankton */
 	{ USB_DEVICE(0x18d1, 0x501e), .driver_info = USB_QUIRK_NO_LPM },
 
+	/* Magewell */
+	{ USB_DEVICE(0x2935, 0x0001), .driver_info = USB_QUIRK_NO_LPM },
+	/* Behringer */
+	{ USB_DEVICE(0x08bb, 0x2902), .driver_info = USB_QUIRK_NO_LPM },
+	{ USB_DEVICE(0x08bb, 0x29c2), .driver_info = USB_QUIRK_NO_LPM },
+
 	/* BUILDWIN Photo Frame */
 	{ USB_DEVICE(0x1908, 0x1315), .driver_info =
 			USB_QUIRK_HONOR_BNUMINTERFACES },

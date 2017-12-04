@@ -690,6 +690,11 @@ static void intel_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 		void __iomem *reg;
 		u32 value;
 
+		/* W1C to clear pending SMI status */
+		reg = community->regs + community->is_offset + gpp * 4;
+		value = BIT(gpp_offset);
+		writel(value, reg);
+
 		reg = community->regs + community->ie_offset + gpp * 4;
 		value = readl(reg);
 		if (mask)

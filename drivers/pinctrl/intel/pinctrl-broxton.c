@@ -21,6 +21,7 @@
 #define BXT_HOSTSW_OWN	0x080
 #define BXT_PADCFGLOCK	0x060
 #define BXT_GPI_IE	0x110
+#define BXT_GPI_IS	0x100
 
 #define BXT_COMMUNITY(s, e)				\
 	{						\
@@ -28,6 +29,7 @@
 		.padcfglock_offset = BXT_PADCFGLOCK,	\
 		.hostown_offset = BXT_HOSTSW_OWN,	\
 		.ie_offset = BXT_GPI_IE,		\
+		.is_offset = BXT_GPI_IS,		\
 		.gpp_size = 32,                         \
 		.pin_base = (s),			\
 		.npins = ((e) - (s) + 1),		\

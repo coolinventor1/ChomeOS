@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "e6b988f1_7ab26c49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-12-04T19:12:12Z",
+      "side": 1,
+      "message": "Yes, we could. But that just adds another layer of possible confusion that may trip people up later. I\u0027m worried that some time down the road someone will tell a hardware guy (maybe on a derivative board, so not necessarily David) to \"strap SKU ID 5\" and then they\u0027ll strap a 0b101 when they should\u0027ve strapped a 0b010 or something like that. It\u0027s just not really worth putting more stones down that may trip people up later. It\u0027s likely that the SKU IDs go all over the place as we add new parts and maybe decide not to use existing ones after all later in development anyway, so I don\u0027t think it\u0027ll matter much where we start from.",
+      "parentUuid": "1ac56585_911818c7",
+      "revId": "b85f7b3aeaf5e330550efa8b17cc38f0095b270b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b9082e1_6d84f04f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r4-sku1.dts",
         "patchSetId": 1

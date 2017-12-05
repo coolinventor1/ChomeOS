@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "031b0b31_3f3d8b63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1202204
+      },
+      "writtenOn": "2017-12-05T16:12:42Z",
+      "side": 1,
+      "message": "I thought this was going to be picked from chromeos-4.4",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "478b64513f56e3daab92c3482969d174d5b4ac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fbcb0b0_4324eee5",
         "filename": "drivers/gpu/drm/i915/intel_csr.c",
         "patchSetId": 3

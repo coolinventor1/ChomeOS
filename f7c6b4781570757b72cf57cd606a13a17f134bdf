@@ -22,6 +22,30 @@
       "revId": "f7c6b4781570757b72cf57cd606a13a17f134bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3446a5_c5f53c18",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2017-12-05T19:00:17Z",
+      "side": 1,
+      "message": "Sounds good to me. I\u0027ll abandon this CL and make the corresponding changes in the devicetree.",
+      "parentUuid": "ff09f3a0_4dc34ae2",
+      "range": {
+        "startLine": 1198,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 2
+      },
+      "revId": "f7c6b4781570757b72cf57cd606a13a17f134bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

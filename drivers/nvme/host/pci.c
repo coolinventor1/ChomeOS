@@ -1780,6 +1780,7 @@ static int nvme_enable_ctrl(struct nvme_dev *dev, u64 cap)
 	return nvme_wait_ready(dev, cap, true);
 }
 
+#if 0
 static int nvme_shutdown_ctrl(struct nvme_dev *dev)
 {
 	unsigned long timeout;
@@ -1804,6 +1805,7 @@ static int nvme_shutdown_ctrl(struct nvme_dev *dev)
 
 	return 0;
 }
+#endif
 
 static void nvme_configure_apst(struct nvme_dev *dev)
 {
@@ -3260,7 +3262,10 @@ static void nvme_dev_shutdown(struct nvme_dev *dev)
 		}
 	} else {
 		nvme_disable_io_queues(dev);
+#if 0
+		/* DO NOT COMMIT: simulate abrupt power loss during suspend. */
 		nvme_shutdown_ctrl(dev);
+#endif
 		nvme_disable_queue(dev, 0);
 	}
 	nvme_pci_disable(dev);

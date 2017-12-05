@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2c1736_2bfcfce9",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-12-05T00:00:06Z",
+      "side": 1,
+      "message": "This is racy if there are multiple readers.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 0
+      },
+      "revId": "1d01bc9cb40621df3a29937f0d2d386fcd32e2d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

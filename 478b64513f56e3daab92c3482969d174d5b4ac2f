@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fbcb0b0_4324eee5",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-05T04:32:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this duplicate statement compiles since there\u0027s no \"ret\" variable in this branch. Wrong conflict resolution, just remove this duplicate statement.",
+      "revId": "478b64513f56e3daab92c3482969d174d5b4ac2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

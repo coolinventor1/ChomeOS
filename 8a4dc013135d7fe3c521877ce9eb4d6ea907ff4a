@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bfe02e0_69dd2116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-12-06T04:43:51Z",
+      "side": 1,
+      "message": "It looks like there are also several other changes included, not mentioned here. Was it intentional?",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24214ad8_1c9046bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-12-06T04:43:51Z",
+      "side": 1,
+      "message": "We need to create a bug for this and explain what it is for there.",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e5466b_74b7d30f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-12-06T04:43:51Z",
+      "side": 1,
+      "message": "I think we need a CQ-DEPEND\u003dCL:809490 here, to keep the headers in sync.",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

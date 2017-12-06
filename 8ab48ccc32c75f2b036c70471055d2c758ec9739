@@ -34,6 +34,24 @@
       "revId": "8ab48ccc32c75f2b036c70471055d2c758ec9739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc83079_e1b2d2fa",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi_rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-06T16:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caae8916_d979f26a",
+      "revId": "8ab48ccc32c75f2b036c70471055d2c758ec9739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

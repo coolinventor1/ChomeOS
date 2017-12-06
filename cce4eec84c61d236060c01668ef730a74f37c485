@@ -22,6 +22,30 @@
       "revId": "cce4eec84c61d236060c01668ef730a74f37c485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2de6bba_fb3e3405",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 0,
+      "message": "Moved it to generic based on the flags set and also based in the condition it is been checked later in the code. This shouldn\u0027t be here But not sure where can pm_flags can get changed in run time.will check again and get back.",
+      "parentUuid": "f92bc411_5fa77381",
+      "range": {
+        "startLine": 1596,
+        "startChar": 0,
+        "endLine": 1602,
+        "endChar": 33
+      },
+      "revId": "cce4eec84c61d236060c01668ef730a74f37c485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "d319703b_8855e416",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a894275_3fd6bf62",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe106cbb_b08bdf72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8745d8ef_64687a86",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85b98229_4dc5b988",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "d7482101_17f827a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c782ae_b8c5c342",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50380f99_a2a9459c",
         "filename": "drivers/mmc/host/sdhci-pci-core.c",
         "patchSetId": 3
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "4d01de2a_4dd53eef",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50380f99_a2a9459c",
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b7bb42d_9cdfea28",
         "filename": "drivers/mmc/host/sdhci.c",
         "patchSetId": 3
@@ -116,6 +206,30 @@
       "writtenOn": "2017-12-06T06:44:33Z",
       "side": 1,
       "message": "Isn\u0027t \"disable\" the default state during suspend entry? In which case you need not disable here.",
+      "range": {
+        "startLine": 2678,
+        "startChar": 2,
+        "endLine": 2678,
+        "endChar": 18
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2c7dea8_24ad8460",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7bb42d_9cdfea28",
       "range": {
         "startLine": 2678,
         "startChar": 2,
@@ -151,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "cf053be3_c660de61",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710c582d_252eca80",
+      "range": {
+        "startLine": 2714,
+        "startChar": 2,
+        "endLine": 2714,
+        "endChar": 17
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6763e3b6_cbe9a372",
         "filename": "drivers/mmc/host/sdhci.c",
         "patchSetId": 3
@@ -162,6 +300,30 @@
       "writtenOn": "2017-12-05T15:19:53Z",
       "side": 1,
       "message": "can we call this after disable_irq_wake(host-\u003eirq) ? \nDon\u0027t we follow some sequence in enabling and disabling irqs for host devices ? Here, I am referring to above sdhci_suspend_host() function and this sdhci_resume_host() function.",
+      "range": {
+        "startLine": 2721,
+        "startChar": 2,
+        "endLine": 2721,
+        "endChar": 18
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94bb70c_93e13b67",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2017-12-06T10:47:17Z",
+      "side": 1,
+      "message": "it should called before host suspend.",
+      "parentUuid": "6763e3b6_cbe9a372",
       "range": {
         "startLine": 2721,
         "startChar": 2,

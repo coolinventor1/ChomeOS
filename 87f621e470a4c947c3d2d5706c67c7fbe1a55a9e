@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b8b8ae_b32ea07f",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-12-06T19:53:32Z",
+      "side": 1,
+      "message": "Races with event consumption.",
+      "revId": "87f621e470a4c947c3d2d5706c67c7fbe1a55a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878546c8_c0574c3f",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-12-06T19:53:32Z",
+      "side": 1,
+      "message": "What about blocking reads? I understand the original did not handle them either, but we should really fix that. Then you do not really need to poll in the descriptor, just read from it on a thread, if you wish.",
+      "revId": "87f621e470a4c947c3d2d5706c67c7fbe1a55a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

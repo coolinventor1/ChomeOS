@@ -16,6 +16,24 @@
       "revId": "1f27ac62fa5cc7d670b1196c18d67bf734243533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2088ce38_e0a13950",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-12-06T08:20:22Z",
+      "side": 1,
+      "message": "Yes the leak is bad.",
+      "parentUuid": "fac5959a_6bda0fae",
+      "revId": "1f27ac62fa5cc7d670b1196c18d67bf734243533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

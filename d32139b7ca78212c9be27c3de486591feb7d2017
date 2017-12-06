@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5ec5df7_8ffec371",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2017-12-06T03:21:53Z",
+      "side": 1,
+      "message": "This CL is not in this patch set.\n\nPlease make the 1st commit in this patch series have CQ-DEPEND to the last commit, doing that will make sure these patches merge all at once.",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "d32139b7ca78212c9be27c3de486591feb7d2017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

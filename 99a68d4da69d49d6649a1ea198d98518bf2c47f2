@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "85b98229_4dc5b988",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-12-06T06:44:33Z",
+      "side": 1,
+      "message": "Do you intended to implement the wake control for selected Intel SOCs or have a generic implementation? I see in later code that you are implementing the wake control in Baytrail specific probe function. Clarify same in commit message / Title",
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c782ae_b8c5c342",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -85,6 +102,52 @@
       "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7bb42d_9cdfea28",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-12-06T06:44:33Z",
+      "side": 1,
+      "message": "Isn\u0027t \"disable\" the default state during suspend entry? In which case you need not disable here.",
+      "range": {
+        "startLine": 2678,
+        "startChar": 2,
+        "endLine": 2678,
+        "endChar": 18
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "710c582d_252eca80",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-12-06T06:44:33Z",
+      "side": 1,
+      "message": "In resume flow, I don\u0027t think the driver needs to enable_irq_wake (the system is returning to S0). Although this may be harmless.",
+      "range": {
+        "startLine": 2714,
+        "startChar": 2,
+        "endLine": 2714,
+        "endChar": 17
+      },
+      "revId": "99a68d4da69d49d6649a1ea198d98518bf2c47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

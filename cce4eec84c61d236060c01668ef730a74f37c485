@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f92bc411_5fa77381",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-12-06T06:44:33Z",
+      "side": 0,
+      "message": "You removed the device_init_wakeup() from here and added to Baytrail specific probe. What about other SOCs?",
+      "range": {
+        "startLine": 1596,
+        "startChar": 0,
+        "endLine": 1602,
+        "endChar": 33
+      },
+      "revId": "cce4eec84c61d236060c01668ef730a74f37c485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

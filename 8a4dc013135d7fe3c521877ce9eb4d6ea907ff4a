@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b528519e_c9390c31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-12-06T16:29:46Z",
+      "side": 1,
+      "message": "We additionally removed the redundant IPU3_ALIGN at couple places, and renamed first two fields of struct ipu3_uapi_params, yes, all intentional.",
+      "parentUuid": "1bfe02e0_69dd2116",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24214ad8_1c9046bb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "96c36c90_fd19c8cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-12-06T16:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24214ad8_1c9046bb",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9e5466b_74b7d30f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a572dde8_a6e10127",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-12-06T16:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e5466b_74b7d30f",
+      "revId": "8a4dc013135d7fe3c521877ce9eb4d6ea907ff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

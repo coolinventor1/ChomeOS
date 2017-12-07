@@ -46,6 +46,30 @@
       "revId": "5c495e438beb999f4cda3b2bf99e786542dd4c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9ba1878_68d26a6b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-rainier-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-07T23:56:39Z",
+      "side": 1,
+      "message": "Don\u0027t both.",
+      "parentUuid": "d73d69ac_d2d9035e",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "5c495e438beb999f4cda3b2bf99e786542dd4c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "548c28c2_95e53086",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/config_kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:09:13Z",
+      "side": 1,
+      "message": "yay! magic numbers!   Are these bits defined somewhere?\n\n(please use lower case for hex constants)",
+      "range": {
+        "startLine": 23,
+        "startChar": 38,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "3dd564c39274f4fa33c2c40e33cd3d2735eb19f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

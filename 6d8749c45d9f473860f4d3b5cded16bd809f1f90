@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93fc6708_1133b70f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "This needs a better summary.  Perhaps:\n\nEnable \u0027GPU clock frequency transition\u0027 debug log",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb1ce8a7_fcfc0998",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "This patch is being deployed to production devices, so needs to be much clearer.\n\n (1) Use dev_warn().\n (2) Please specify which clock is failing, by name.\n (3) Please indicate that the final value is an error code.\n\ndev_warn(mfg-\u003edev, \"Enabling %s failed with error %d\\n\", __clk_get_name(mfg-\u003etop_clk[i]), ret);",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b45e11_6fdbf4a7",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "do not assign within an if (); move this up a line.",
+      "range": {
+        "startLine": 203,
+        "startChar": 7,
+        "endLine": 203,
+        "endChar": 35
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab58a631_1d582843",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "This will always be PVRSRV_DEV_POWER_STATE_OFF -\u003e PVRSRV_DEV_POWER_STATE_ON ... unless there is a race condition somewhere.",
+      "range": {
+        "startLine": 204,
+        "startChar": 52,
+        "endLine": 204,
+        "endChar": 58
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33002d2e_ff47f5af",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "80-cols per line.",
+      "range": {
+        "startLine": 204,
+        "startChar": 57,
+        "endLine": 204,
+        "endChar": 58
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a421aa_d79668d5",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/pvrsrv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "add spaces: \"... !!! (%u -\u003e %u)\", ...",
+      "range": {
+        "startLine": 445,
+        "startChar": 32,
+        "endLine": 445,
+        "endChar": 40
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1b1a2b_688869dc",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "please align the variable names for consistency",
+      "range": {
+        "startLine": 767,
+        "startChar": 11,
+        "endLine": 767,
+        "endChar": 20
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "899ec824_2d19b5c8",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "this cast should not be necessary from void *.",
+      "range": {
+        "startLine": 767,
+        "startChar": 23,
+        "endLine": 767,
+        "endChar": 34
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6d9bdb_6e08b530",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "Move everything except ui64StartCRTimestamp, ui64StartOSTimestamp inside the do {} loop to where you use them.",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 52
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e371e59_96c726d8",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "assign ui32DriverCoreClockSpeed and ui32CoreClockSpeed here so you can detect any race conditions around when these globals are modified.",
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28ce787_d8682743",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-07T17:30:02Z",
+      "side": 1,
+      "message": "1) this is not an error.\n2) space between , \"",
+      "range": {
+        "startLine": 840,
+        "startChar": 11,
+        "endLine": 840,
+        "endChar": 24
+      },
+      "revId": "6d8749c45d9f473860f4d3b5cded16bd809f1f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

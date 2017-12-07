@@ -89,11 +89,17 @@ static int mtk_mfg_enable_clock(struct mtk_mfg *mfg)
 	for (i = 0; i < MAX_TOP_MFG_CLK; i++) {
 		ret = clk_enable(mfg->top_clk[i]);
 		if (ret)
+		{
+			printk(KERN_ERR "Fail:top_clk(%d)(%d)", i, ret);
 			goto unwind;
+		}
 	}
 	ret = clk_enable(mfg->top_mfg);
 	if (ret)
+	{
+		printk(KERN_ERR "Fail:top_mfg(%d)", ret);
 		goto unwind;
+	}
 	mtk_mfg_clr_clock_gating(mfg->reg_base);
 
 	return 0;
@@ -130,15 +136,24 @@ int mtk_mfg_enable(struct mtk_mfg *mfg)
 
 	ret = regulator_enable(mfg->vgpu);
 	if (ret)
+	{
+		printk(KERN_ERR "Fail:regulator_enable(%d)", ret);
 		return ret;
+	}
 
 	ret = pm_runtime_get_sync(mfg->dev);
 	if (ret)
+	{
+		printk(KERN_ERR "Fail:pm_runtime_get_sync(%d)", ret);
 		goto err_regulator_disable;
+	}
 
 	ret = mtk_mfg_enable_clock(mfg);
 	if (ret)
+	{
+		printk(KERN_ERR "Fail:mtk_mfg_enable_clock(%d)", ret);
 		goto err_pm_runtime_put;
+	}
 
 	mtk_mfg_enable_hw_apm(mfg);
 

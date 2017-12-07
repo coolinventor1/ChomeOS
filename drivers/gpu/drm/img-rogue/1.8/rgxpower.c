@@ -764,10 +764,23 @@ PVRSRV_ERROR RGXForcedIdleRequest(IMG_HANDLE hDevHandle, IMG_BOOL bDeviceOffPerm
 	RGXFWIF_KCCB_CMD	sPowCmd;
 	PVRSRV_ERROR		eError;
 	IMG_UINT32		ui32RetryCount = 0;
+	RGX_DATA *psRGXData = (RGX_DATA*)psDeviceNode->psDevConfig->hDevData;
+	RGX_GPU_DVFS_TABLE *psGpuDVFSTable = psDevInfo->psGpuDVFSTable;
+	IMG_UINT64 ui64StartCRTimestamp, ui64StartOSTimestamp;
+	IMG_UINT64 ui64EndCRTimestamp, ui64EndOSTimestamp;
+	IMG_UINT32 ui32DriverCoreClockSpeed, ui32CoreClockSpeed;
+	IMG_UINT32 ui32CalibratedClockSpeed, ui32Remainder;
+#if !defined(NO_HARDWARE)
+	RGXFWIF_TRACEBUF	*psFWTraceBuf;
+#endif
+
+	ui32DriverCoreClockSpeed = psGpuDVFSTable->aui32DVFSClock[psGpuDVFSTable->ui32CurrentDVFSId];
+	ui32CoreClockSpeed       = psRGXData->psRGXTimingInfo->ui32CoreClockSpeed;
+	ui64StartCRTimestamp     = RGXReadHWTimerReg(psDevInfo);
+	ui64StartOSTimestamp     = RGXGPUFreqCalibrateClockus64();
 
 #if !defined(NO_HARDWARE)
-	RGXFWIF_TRACEBUF	*psFWTraceBuf = psDevInfo->psRGXFWIfTraceBuf;
-
+	psFWTraceBuf = psDevInfo->psRGXFWIfTraceBuf;
 	/* Firmware already forced idle */
 	if (psFWTraceBuf->ePowState == RGXFWIF_POW_FORCED_IDLE)
 	{
@@ -816,6 +829,16 @@ PVRSRV_ERROR RGXForcedIdleRequest(IMG_HANDLE hDevHandle, IMG_BOOL bDeviceOffPerm
 		}
 		ui32RetryCount++;
 		PVR_DPF((PVR_DBG_WARNING,"RGXForcedIdleRequest: Request timeout. Retry %d of %d", ui32RetryCount, RGX_FORCED_IDLE_RETRY_COUNT));
+		ui64EndCRTimestamp = RGXReadHWTimerReg(psDevInfo);
+		ui64EndOSTimestamp = RGXGPUFreqCalibrateClockus64();
+
+		ui32CalibratedClockSpeed =
+		    RGXFWIF_GET_GPU_CLOCK_FREQUENCY_HZ(ui64EndCRTimestamp - ui64StartCRTimestamp,
+		                                       ui64EndOSTimestamp - ui64StartOSTimestamp,
+		                                       ui32Remainder);
+
+		PVR_DPF((PVR_DBG_ERROR,"%s: system layer freq %u, driver calibrated freq %u, forced idle req freq %u",
+		         __func__, ui32CoreClockSpeed, ui32DriverCoreClockSpeed, ui32CalibratedClockSpeed));
 		break;
 	} while (IMG_TRUE);
 

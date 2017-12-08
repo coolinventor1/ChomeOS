@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42bc3f6d_04f89bc6",
+        "filename": "drivers/gpu/drm/evdi/evdi_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2017-12-08T06:13:28Z",
+      "side": 1,
+      "message": "Yes. This handle is created here because it is required to be returned by dumb_create callback. This handle assigned to drm_file associated to compositor.",
+      "parentUuid": "97d8c88d_81aa9d9f",
+      "revId": "fb3efcb96bca0531f43b79af7c1c58f71c988953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "399ec6dd_6fb330b9",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-08T00:56:38Z",
       "side": 1,
       "message": "is is possible to have gem object without handle?",
+      "revId": "fb3efcb96bca0531f43b79af7c1c58f71c988953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11ef7f79_4ea0480d",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2017-12-08T06:13:28Z",
+      "side": 1,
+      "message": "We need to create another handle as handle is associated to drm_file, not the gem object. In this case painter-\u003edrm_filp is drm_file of DisplayLinkManager process. The handle created in evdi_gem_create was assigned to compositor.",
+      "parentUuid": "399ec6dd_6fb330b9",
       "revId": "fb3efcb96bca0531f43b79af7c1c58f71c988953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

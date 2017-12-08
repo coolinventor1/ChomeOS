@@ -16,6 +16,24 @@
       "revId": "dfe90bc23175c0878562dd77972e56a72325c4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cfe1974_20eeef8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1205824
+      },
+      "writtenOn": "2017-12-08T16:44:46Z",
+      "side": 1,
+      "message": "Nope, this is the correct warning as the typedefs are all pointers to structs.",
+      "parentUuid": "7cc4bbb6_75310bd3",
+      "revId": "dfe90bc23175c0878562dd77972e56a72325c4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

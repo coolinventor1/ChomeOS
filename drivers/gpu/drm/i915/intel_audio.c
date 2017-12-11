@@ -272,6 +272,7 @@ static void hsw_audio_codec_disable(struct intel_encoder *encoder)
 	tmp &= ~AUDIO_OUTPUT_ENABLE(pipe);
 	I915_WRITE(HSW_AUD_PIN_ELD_CP_VLD, tmp);
 
+	pr_err("Shashank: hsw_audio_codec_disable, done\n");
 	mutex_unlock(&dev_priv->av_mutex);
 }
 
@@ -350,6 +351,7 @@ static void hsw_audio_codec_enable(struct drm_connector *connector,
 
 	I915_WRITE(HSW_AUD_CFG(pipe), tmp);
 
+	pr_err("Shashank: hsw_audio_codec_enable, done\n");
 	mutex_unlock(&dev_priv->av_mutex);
 }
 
@@ -521,6 +523,8 @@ void intel_audio_codec_enable(struct intel_encoder *intel_encoder)
 
 	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+
+	pr_err("Shashank: intel_audio_codec_enable, done\n");
 }
 
 /**
@@ -547,6 +551,8 @@ void intel_audio_codec_disable(struct intel_encoder *intel_encoder)
 
 	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+
+	pr_err("Shashank: intel_audio_codec_disable, done\n");
 }
 
 /**
@@ -586,8 +592,11 @@ static void i915_audio_component_codec_wake_override(struct device *kdev,
 	struct drm_i915_private *dev_priv = kdev_to_i915(kdev);
 	u32 tmp;
 
-	if (!IS_SKYLAKE(dev_priv) && !IS_KABYLAKE(dev_priv))
+	pr_err("Shashank: i915_audio_component_codec_wake_override\n");
+	if (!IS_SKYLAKE(dev_priv) && !IS_KABYLAKE(dev_priv)) {
+		pr_err("Shashank: No gen 9\n");
 		return;
+	}
 
 	/*
 	 * Enable/disable generating the codec wake signal, overriding the
@@ -598,12 +607,16 @@ static void i915_audio_component_codec_wake_override(struct device *kdev,
 	I915_WRITE(HSW_AUD_CHICKENBIT, tmp);
 	usleep_range(1000, 1500);
 
+	pr_err("Shashank: audio codec wake-up signal sent\n");
+
 	if (enable) {
 		tmp = I915_READ(HSW_AUD_CHICKENBIT);
 		tmp |= SKL_AUD_CODEC_WAKE_SIGNAL;
 		I915_WRITE(HSW_AUD_CHICKENBIT, tmp);
 		usleep_range(1000, 1500);
 	}
+
+	pr_err("Shashank: Done\n");
 }
 
 /* Get CDCLK in kHz  */
@@ -614,6 +627,7 @@ static int i915_audio_component_get_cdclk_freq(struct device *kdev)
 	if (WARN_ON_ONCE(!HAS_DDI(dev_priv)))
 		return -ENODEV;
 
+	pr_err("Shashank: returning CD clock %d\n", dev_priv->cdclk.hw.cdclk);
 	return dev_priv->cdclk.hw.cdclk;
 }
 
@@ -662,6 +676,7 @@ static int i915_audio_component_sync_audio_rate(struct device *kdev,
 	/* port must be valid now, otherwise the pipe will be invalid */
 	acomp->aud_sample_rate[port] = rate;
 
+	pr_err("Shashank: i915_audio_component_sync_audio_rate, updating audio config\n");
 	/* 2. check whether to set the N/CTS/M manually or not */
 	if (!audio_rate_need_prog(crtc, mode)) {
 		tmp = I915_READ(HSW_AUD_CFG(pipe));
@@ -700,6 +715,9 @@ static int i915_audio_component_get_eld(struct device *kdev, int port,
 	int ret = -EINVAL;
 
 	mutex_lock(&dev_priv->av_mutex);
+
+	pr_err("Shashank: i915_audio_component_get_eld\n");
+
 	intel_encoder = dev_priv->dig_port_map[port];
 	/* intel_encoder might be NULL for DP MST */
 	if (intel_encoder) {
@@ -745,6 +763,7 @@ static int i915_audio_component_bind(struct device *i915_kdev,
 	dev_priv->audio_component = acomp;
 	drm_modeset_unlock_all(&dev_priv->drm);
 
+	pr_err("Shashank: i915_audio_component_bind, done\n");
 	return 0;
 }
 
@@ -758,6 +777,7 @@ static void i915_audio_component_unbind(struct device *i915_kdev,
 	acomp->ops = NULL;
 	acomp->dev = NULL;
 	dev_priv->audio_component = NULL;
+	pr_err("Shashank: i915_audio_component_unbind, cleared\n");
 	drm_modeset_unlock_all(&dev_priv->drm);
 }
 
@@ -786,14 +806,17 @@ void i915_audio_component_init(struct drm_i915_private *dev_priv)
 {
 	int ret;
 
+	pr_err("Shashank: component_audio_init\n");
 	ret = component_add(dev_priv->drm.dev, &i915_audio_component_bind_ops);
 	if (ret < 0) {
+		pr_err("Shashank: Audio component init failed\n");
 		DRM_ERROR("failed to add audio component (%d)\n", ret);
 		/* continue with reduced functionality */
 		return;
 	}
 
 	dev_priv->audio_component_registered = true;
+	pr_err("Shashank: i915_audio_component_init done\n");
 }
 
 /**

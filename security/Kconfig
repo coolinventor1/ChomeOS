@@ -42,7 +42,7 @@ config SECURITY
 
 config KAISER
 	bool "Remove the kernel mapping in user mode"
-	default y
+	default n
 	depends on X86_64 && SMP && !XEN && !LGUEST_GUEST
 	help
 	  This enforces a strict kernel and user space isolation, in order

@@ -151,6 +151,7 @@ struct iwl_mod_params {
 	bool disable_11ac;
 	bool disable_11ax;
 	bool disable_msix;
+	bool remove_device_when_gone;
 };
 
 #endif /* #__iwl_modparams_h__ */

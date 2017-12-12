@@ -22,6 +22,30 @@
       "revId": "3dd564c39274f4fa33c2c40e33cd3d2735eb19f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bd1d29b_b0bc8f59",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/config_kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-12-12T08:45:18Z",
+      "side": 1,
+      "message": "Thanks for the review comments. We are still discussing internally and will update it later.\n\nThat\u0027s is defined in rgx_fwif.h (0x7c3 denotes RGXFWIF_LOG_TYPE_GROUP_MAIN | RGXFWIF_LOG_TYPE_GROUP_PM | RGXFWIF_LOG_TYPE_GROUP_SPM |RGXFWIF_LOG_TYPE_GROUP_POW | RGXFWIF_LOG_TYPE_GROUP_HWR | RGXFWIF_LOG_TYPE_GROUP_TRACE)",
+      "parentUuid": "548c28c2_95e53086",
+      "range": {
+        "startLine": 23,
+        "startChar": 38,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "3dd564c39274f4fa33c2c40e33cd3d2735eb19f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

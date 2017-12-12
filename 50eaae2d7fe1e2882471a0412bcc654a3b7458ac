@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa15f4c3_b02b2597",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-12-12T02:18:55Z",
+      "side": 1,
+      "message": "we do not use I2S0_SDI1SDO3_d, I2S0_SDI1SDO2_d, I2S0_SDI1SDO1_d for i2s in Dru, they use if as gpio for SKU id later, so we do not need to touch it here.",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 41
+      },
+      "revId": "50eaae2d7fe1e2882471a0412bcc654a3b7458ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

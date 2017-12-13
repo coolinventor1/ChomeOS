@@ -912,6 +912,8 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 
 	if (tries && !ret)
 		dev_info(tcphy->dev, "Needed %d loops to turn on\n", tries);
+	else if (ret)
+		dev_warn(tcphy->dev, "Turn on failed after %d loops\n", tries);
 
 	return ret;
 }

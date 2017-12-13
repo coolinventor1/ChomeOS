@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d31466b4_50a91904",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-13T21:43:51Z",
+      "side": 1,
+      "message": "This patch is not yet upstream, so FROMGIT: would be a better tag. We can also wait a couple of days until it is upstream.",
+      "revId": "8b7bc3e71390e3be03329231ceaea7c0bb0c8e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

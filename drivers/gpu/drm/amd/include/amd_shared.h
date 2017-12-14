@@ -26,6 +26,8 @@
 #include <drm/amd_asic_type.h>
 
 #define AMD_MAX_USEC_TIMEOUT		200000  /* 200 ms */
+struct seq_file;
+
 
 /*
  * Chip flags

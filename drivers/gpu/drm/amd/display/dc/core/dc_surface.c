@@ -28,186 +28,166 @@
 #include "dc.h"
 
 /* DC core (private) */
-#include "core_dc.h"
+#include "core_types.h"
 #include "transform.h"
-
-/*******************************************************************************
- * Private structures
- ******************************************************************************/
-struct surface {
-	struct core_surface protected;
-	enum dc_irq_source irq_source;
-	int ref_count;
-};
-
-struct gamma {
-	struct core_gamma protected;
-	int ref_count;
-};
-
-#define DC_SURFACE_TO_SURFACE(dc_surface) container_of(dc_surface, struct surface, protected.public)
-#define CORE_SURFACE_TO_SURFACE(core_surface) container_of(core_surface, struct surface, protected)
-
-#define DC_GAMMA_TO_GAMMA(dc_gamma) \
-	container_of(dc_gamma, struct gamma, protected.public)
-#define CORE_GAMMA_TO_GAMMA(core_gamma) \
-	container_of(core_gamma, struct gamma, protected)
+#include "dpp.h"
 
 /*******************************************************************************
  * Private functions
  ******************************************************************************/
-static bool construct(struct dc_context *ctx, struct surface *surface)
+static void construct(struct dc_context *ctx, struct dc_plane_state *plane_state)
 {
-	surface->protected.ctx = ctx;
-	return true;
+	plane_state->ctx = ctx;
 }
 
-static void destruct(struct surface *surface)
+static void destruct(struct dc_plane_state *plane_state)
 {
-
+	if (plane_state->gamma_correction != NULL) {
+		dc_gamma_release(&plane_state->gamma_correction);
+	}
+	if (plane_state->in_transfer_func != NULL) {
+		dc_transfer_func_release(
+				plane_state->in_transfer_func);
+		plane_state->in_transfer_func = NULL;
+	}
 }
 
 /*******************************************************************************
  * Public functions
  ******************************************************************************/
-void enable_surface_flip_reporting(struct dc_surface *dc_surface,
+void enable_surface_flip_reporting(struct dc_plane_state *plane_state,
 		uint32_t controller_id)
 {
-	struct surface *surface = DC_SURFACE_TO_SURFACE(dc_surface);
-	surface->irq_source = controller_id + DC_IRQ_SOURCE_PFLIP1 - 1;
+	plane_state->irq_source = controller_id + DC_IRQ_SOURCE_PFLIP1 - 1;
 	/*register_flip_interrupt(surface);*/
 }
 
-struct dc_surface *dc_create_surface(const struct dc *dc)
+struct dc_plane_state *dc_create_plane_state(struct dc *dc)
 {
-	struct core_dc *core_dc = DC_TO_CORE(dc);
+	struct dc *core_dc = dc;
 
-	struct surface *surface = dm_alloc(sizeof(*surface));
+	struct dc_plane_state *plane_state = kzalloc(sizeof(*plane_state),
+						     GFP_KERNEL);
 
-	if (NULL == surface)
-		goto alloc_fail;
+	if (NULL == plane_state)
+		return NULL;
 
-	if (false == construct(core_dc->ctx, surface))
-		goto construct_fail;
+	kref_init(&plane_state->refcount);
+	construct(core_dc->ctx, plane_state);
 
-	dc_surface_retain(&surface->protected.public);
-
-	return &surface->protected.public;
-
-construct_fail:
-	dm_free(surface);
-
-alloc_fail:
-	return NULL;
+	return plane_state;
 }
 
-const struct dc_surface_status *dc_surface_get_status(
-		const struct dc_surface *dc_surface)
+const struct dc_plane_status *dc_plane_get_status(
+		const struct dc_plane_state *plane_state)
 {
-	struct dc_surface_status *surface_status;
-	struct core_surface *core_surface;
-	struct core_dc *core_dc;
+	const struct dc_plane_status *plane_status;
+	struct dc  *core_dc;
 	int i;
 
-	if (dc_surface == NULL)
+	if (!plane_state ||
+		!plane_state->ctx ||
+		!plane_state->ctx->dc) {
+		ASSERT(0);
+		return NULL; /* remove this if above assert never hit */
+	}
+
+	plane_status = &plane_state->status;
+	core_dc = plane_state->ctx->dc;
+
+	if (core_dc->current_state == NULL)
 		return NULL;
 
-	core_surface = DC_SURFACE_TO_CORE(dc_surface);
-
-	if (core_surface == NULL || core_surface->ctx == NULL)
-		return NULL;
-
-	surface_status = &core_surface->status;
-
-	if (core_surface->ctx == NULL || core_surface->ctx->dc == NULL)
-		return NULL;
-
-	core_dc = DC_TO_CORE(core_surface->ctx->dc);
-
-
-	if (core_dc->current_context == NULL)
-		return NULL;
-
-	for (i = 0; i < core_dc->current_context->res_ctx.pool->pipe_count;
-			i++) {
+	for (i = 0; i < core_dc->res_pool->pipe_count; i++) {
 		struct pipe_ctx *pipe_ctx =
-				&core_dc->current_context->res_ctx.pipe_ctx[i];
+				&core_dc->current_state->res_ctx.pipe_ctx[i];
 
-		if (pipe_ctx->surface !=
-				DC_SURFACE_TO_CORE(dc_surface))
+		if (pipe_ctx->plane_state != plane_state)
 			continue;
 
 		core_dc->hwss.update_pending_status(pipe_ctx);
 	}
 
-	return surface_status;
+	return plane_status;
 }
 
-void dc_surface_retain(const struct dc_surface *dc_surface)
+void dc_plane_state_retain(struct dc_plane_state *plane_state)
 {
-	struct surface *surface = DC_SURFACE_TO_SURFACE(dc_surface);
-
-	++surface->ref_count;
+	kref_get(&plane_state->refcount);
 }
 
-void dc_surface_release(const struct dc_surface *dc_surface)
+static void dc_plane_state_free(struct kref *kref)
 {
-	struct surface *surface = DC_SURFACE_TO_SURFACE(dc_surface);
-
-	--surface->ref_count;
-
-	if (surface->ref_count == 0) {
-		destruct(surface);
-		dm_free(surface);
-	}
+	struct dc_plane_state *plane_state = container_of(kref, struct dc_plane_state, refcount);
+	destruct(plane_state);
+	kfree(plane_state);
 }
 
-static bool construct_gamma(struct gamma *gamma)
+void dc_plane_state_release(struct dc_plane_state *plane_state)
 {
-	return true;
+	kref_put(&plane_state->refcount, dc_plane_state_free);
 }
 
-static void destruct_gamma(struct gamma *gamma)
+void dc_gamma_retain(struct dc_gamma *gamma)
 {
-
+	kref_get(&gamma->refcount);
 }
 
-void dc_gamma_retain(const struct dc_gamma *dc_gamma)
+static void dc_gamma_free(struct kref *kref)
 {
-	struct gamma *gamma = DC_GAMMA_TO_GAMMA(dc_gamma);
-
-	++gamma->ref_count;
+	struct dc_gamma *gamma = container_of(kref, struct dc_gamma, refcount);
+	kfree(gamma);
 }
 
-void dc_gamma_release(const struct dc_gamma *dc_gamma)
+void dc_gamma_release(struct dc_gamma **gamma)
 {
-	struct gamma *gamma = DC_GAMMA_TO_GAMMA(dc_gamma);
-	--gamma->ref_count;
-
-	if (gamma->ref_count == 0) {
-		destruct_gamma(gamma);
-		dm_free(gamma);
-	}
+	kref_put(&(*gamma)->refcount, dc_gamma_free);
+	*gamma = NULL;
 }
 
-struct dc_gamma *dc_create_gamma()
+struct dc_gamma *dc_create_gamma(void)
 {
-	struct gamma *gamma = dm_alloc(sizeof(*gamma));
+	struct dc_gamma *gamma = kzalloc(sizeof(*gamma), GFP_KERNEL);
 
 	if (gamma == NULL)
 		goto alloc_fail;
 
-	if (false == construct_gamma(gamma))
-		goto construct_fail;
-
-	dc_gamma_retain(&gamma->protected.public);
-
-	return &gamma->protected.public;
-
-construct_fail:
-	dm_free(gamma);
+	kref_init(&gamma->refcount);
+	return gamma;
 
 alloc_fail:
 	return NULL;
 }
+
+void dc_transfer_func_retain(struct dc_transfer_func *tf)
+{
+	kref_get(&tf->refcount);
+}
+
+static void dc_transfer_func_free(struct kref *kref)
+{
+	struct dc_transfer_func *tf = container_of(kref, struct dc_transfer_func, refcount);
+	kfree(tf);
+}
+
+void dc_transfer_func_release(struct dc_transfer_func *tf)
+{
+	kref_put(&tf->refcount, dc_transfer_func_free);
+}
+
+struct dc_transfer_func *dc_create_transfer_func(void)
+{
+	struct dc_transfer_func *tf = kzalloc(sizeof(*tf), GFP_KERNEL);
+
+	if (tf == NULL)
+		goto alloc_fail;
+
+	kref_init(&tf->refcount);
+
+	return tf;
+
+alloc_fail:
+	return NULL;
+}
+
 

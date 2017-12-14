@@ -94,7 +94,7 @@ struct pixel_clk_params {
 	enum dc_color_depth color_depth;
 	struct csdp_ref_clk_ds_params de_spread_params;
 /*> de-spread info, relevant only for on-the-fly tune-up pixel rate*/
-
+	enum dc_pixel_encoding pixel_encoding;
 	struct pixel_clk_flags flags;
 };
 
@@ -163,6 +163,10 @@ struct clock_source_funcs {
 	bool (*program_pix_clk)(struct clock_source *,
 			struct pixel_clk_params *, struct pll_settings *);
 	uint32_t (*get_pix_clk_dividers)(
+			struct clock_source *,
+			struct pixel_clk_params *,
+			struct pll_settings *);
+	uint32_t (*get_pix_rate_in_hz)(
 			struct clock_source *,
 			struct pixel_clk_params *,
 			struct pll_settings *);

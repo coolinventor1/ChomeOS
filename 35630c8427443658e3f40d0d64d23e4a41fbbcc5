@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99dd822e_99210418",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-12-14T17:01:12Z",
+      "side": 1,
+      "message": "atomic_t removed.\n\nA finger match takes 2 or 3 events.\nSo on average, close to 0.\nAt worse, less than a dozen in a second.",
+      "parentUuid": "cf1be076_bab76d64",
+      "revId": "35630c8427443658e3f40d0d64d23e4a41fbbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa30e4c6_ef166d3b",
         "filename": "drivers/platform/chrome/cros_ec_dev.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2017-12-14T01:53:14Z",
       "side": 1,
       "message": "We have too many unlocks in different branches. Can we do something like:\n\nstatic struct ec_priv_event *ec_fetch_event(struct cros_ec_priv *priv,\n                                            bool fetch, bool block)\n{\n        struct ec_priv_event *event;\n        int error;\n\n        spin_lock(\u0026priv-\u003ewait_event.lock);\n\n        if (!block \u0026\u0026 list_empty(\u0026priv-\u003eevents)) {\n                event \u003d ERR_PTR(-EWOULDBLOCK);\n                goto out;\n        }\n\n        if (!fetch) {\n                event \u003d NULL;\n                goto out;\n        }\n\n        error \u003d wait_event_interruptible_locked(priv-\u003ewait_event,\n                                                !list_empty(\u0026priv-\u003eevents));\n        if (error) {\n                event \u003d ERR_PTR(error);\n                goto out;\n        }\n\n        event \u003d list_first_entry(\u0026priv-\u003eevents, struct ec_priv_event, node);\n\n        list_del(\u0026event-\u003enode);\n        priv-\u003eevent_len -\u003d event-\u003esize + sizeof(struct ec_priv_event);\n\nout:\n        spin_unlock(\u0026priv-\u003ewait_event.lock);\n        return event;\n}\n\nand then do\n\n        if (priv-\u003eevent_mask) { /* queued MKBP event */\n                struct ec_priv_event *event;\n\n                event \u003d ec_fetch_event(priv, length !\u003d 0,\n                                        !(filp-\u003ef_flags \u0026 O_NONBLOCK));\n                if (IS_ERR(event))\n                        return PTR_ERR(event);\n\n                /*\n                 * length \u003d\u003d 0 is special - no IO is done but we check\n                 * for error conditions.\n                 */\n                if (length \u003d\u003d 0)\n                        return 0;\n\n                /* the event is 1 byte of type plus the payload */\n                count \u003d min(length, event-\u003esize + 1);\n\n                ret \u003d copy_to_user(buffer, \u0026event-\u003eevent_type, count);\n                kfree(event);\n\n                if (ret) /* the copy failed */\n                        return -EFAULT;\n\n                return count;",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 36
+      },
+      "revId": "35630c8427443658e3f40d0d64d23e4a41fbbcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc0344d_e40e8c19",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-12-14T17:01:12Z",
+      "side": 1,
+      "message": "Sure we can",
+      "parentUuid": "fa30e4c6_ef166d3b",
       "range": {
         "startLine": 225,
         "startChar": 0,

@@ -1138,6 +1138,8 @@ void rkisp1_params_isr(struct rkisp1_isp_params_vdev *params_vdev, u32 isp_mis)
 {
 	struct rkisp1_isp_params_cfg *new_params;
 	struct rkisp1_buffer *cur_buf = NULL;
+	unsigned int cur_frame_id = -1;
+	cur_frame_id = atomic_read(&params_vdev->dev->isp_sdev.frm_sync_seq) - 1;
 
 	spin_lock(&params_vdev->config_lock);
 	if (!params_vdev->streamon) {
@@ -1162,6 +1164,8 @@ void rkisp1_params_isr(struct rkisp1_isp_params_vdev *params_vdev, u32 isp_mis)
 		spin_lock(&params_vdev->config_lock);
 		list_del(&cur_buf->queue);
 		spin_unlock(&params_vdev->config_lock);
+
+	    cur_buf->vb.sequence = cur_frame_id;
 		vb2_buffer_done(&cur_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 	}
 }
@@ -1371,9 +1375,13 @@ static void rkisp1_params_vb2_buf_queue(struct vb2_buffer *vb)
 	struct rkisp1_isp_params_cfg *new_params;
 	unsigned long flags;
 
+	unsigned int cur_frame_id = -1;
+	cur_frame_id = atomic_read(&params_vdev->dev->isp_sdev.frm_sync_seq) - 1;
+
 	if (params_vdev->first_params) {
 		new_params = (struct rkisp1_isp_params_cfg *)
 			(vb2_plane_vaddr(vb, 0));
+	    vbuf->sequence = cur_frame_id;
 		vb2_buffer_done(&params_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 		params_vdev->first_params = false;
 		params_vdev->cur_params = *new_params;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925b7528_d30cad20",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-12-15T17:33:30Z",
+      "side": 1,
+      "message": "When length is done, you are just checking if there are messages pending, rather than error.",
+      "revId": "1d2f8385eb07f9d8afdf9163bcac1d1bec8c790a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "26d1d382bd6f39097a2936797a4dc5ae70547e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505d89bc_bf87b8e6",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-16T00:55:11Z",
+      "side": 1,
+      "message": "Whichever you prefer.  We print the PID of the task that\u0027s refusing to die in the same message, so it seemed nice to be consistent.  Both the PID and TGID are printed in the oom info in the logs.  AKA in one example I had:\n\n [  104.831889] Task python2:3587 refused to die (killer top:3568, nvcsw\u003d941, nivcsw\u003d3438)\n\n...and above in the logs:\n\n [  104.724513] [ pid ]   uid  tgid total_vm      rss nr_ptes nr_pmds swapents oom_score_adj name\n [  104.727428] [ 3568]     0  3568      658      353       4       2       12         -1000 top\n\nJust let me know which you want and I can fix it up.",
+      "parentUuid": "78a16043_15cc212f",
+      "range": {
+        "startLine": 301,
+        "startChar": 5,
+        "endLine": 301,
+        "endChar": 17
+      },
+      "revId": "26d1d382bd6f39097a2936797a4dc5ae70547e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

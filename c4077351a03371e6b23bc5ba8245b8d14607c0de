@@ -22,6 +22,30 @@
       "revId": "c4077351a03371e6b23bc5ba8245b8d14607c0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968e4d4b_673fd58c",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-16T02:15:55Z",
+      "side": 1,
+      "message": "Yeah, I was in too much of a hurry and uploaded before I tested.  What could go wrong, huh?  It was obvious once I tested it.  Now in patch set 3, it looks like:\n\n [   38.337747] Out of memory: Kill process 3696 (python2) score 1011 or sacrifice child\n [   38.337756] Killed process 3696 (python2) total-vm:168700kB, anon-rss:3100kB, file-rss:40468kB\n [   38.438084] Task python2:3696 refused to die (killer python2:3676:3676, nvcsw\u003d1066, nivcsw\u003d105)\n [   38.539126] Task python2:3696 refused to die (killer python2:3628:3628, nvcsw\u003d1210, nivcsw\u003d137)\n [   38.640124] Task python2:3696 refused to die (killer permission_brok:2446:2446, nvcsw\u003d59, nivcsw\u003d55)\n [   39.436232] Task python2:3696 refused to die (killer TaskSchedulerRe:2283:2278, nvcsw\u003d3, nivcsw\u003d2)\n [   40.775674] Task python2:3696 refused to die (killer FinalizerWatchd:3480:2799, nvcsw\u003d33, nivcsw\u003d18)\n [   40.928831] Task python2:3696 refused to die (killer python2:3605:3605, nvcsw\u003d1740, nivcsw\u003d150)\n [   41.029164] Task python2:3696 refused to die (killer python2:3571:3571, nvcsw\u003d1611, nivcsw\u003d100)\n [   41.130105] Task python2:3696 refused to die (killer python2:3658:3658, nvcsw\u003d1831, nivcsw\u003d176)\n [   41.360994] Task python2:3696 refused to die (killer TaskSchedulerFo:2299:1966, nvcsw\u003d117, nivcsw\u003d12)\n [   41.479769] Task python2:3696 refused to die (killer python2:3548:3548, nvcsw\u003d1684, nivcsw\u003d218)\n [   41.609000] Task python2:3696 refused to die (killer TaskSchedulerFo:2295:1966, nvcsw\u003d45, nivcsw\u003d5)\n\nLookit that.  It took a few seconds in that run!",
+      "parentUuid": "09be13fd_26e6e842",
+      "range": {
+        "startLine": 299,
+        "startChar": 50,
+        "endLine": 299,
+        "endChar": 54
+      },
+      "revId": "c4077351a03371e6b23bc5ba8245b8d14607c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

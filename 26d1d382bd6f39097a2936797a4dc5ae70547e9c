@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78a16043_15cc212f",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-12-16T00:33:03Z",
+      "side": 1,
+      "message": "maybe want current-\u003etgid ?  I think pid won\u0027t match up with anything in top or PS",
+      "range": {
+        "startLine": 301,
+        "startChar": 5,
+        "endLine": 301,
+        "endChar": 17
+      },
+      "revId": "26d1d382bd6f39097a2936797a4dc5ae70547e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

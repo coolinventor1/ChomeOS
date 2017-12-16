@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09be13fd_26e6e842",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-12-16T02:12:09Z",
+      "side": 1,
+      "message": "need a space between the two numbers",
+      "range": {
+        "startLine": 299,
+        "startChar": 50,
+        "endLine": 299,
+        "endChar": 54
+      },
+      "revId": "c4077351a03371e6b23bc5ba8245b8d14607c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

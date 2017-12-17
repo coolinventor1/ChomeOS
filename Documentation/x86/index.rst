@@ -20,6 +20,7 @@ x86-specific Documentation
    mtrr
    pat
    intel_mpx
+   intel_cet
    intel-iommu
    intel_txt
    amd-memory-encryption

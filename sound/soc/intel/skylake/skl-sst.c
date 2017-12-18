@@ -470,7 +470,7 @@ int skl_sst_dsp_init(struct device *dev, void __iomem *mmio_base, int irq,
 	if (dsp)
 		*dsp = skl;
 
-	return ret;
+	return skl_dsp_acquire_irq(sst);
 
 cleanup:
 	skl_sst_dsp_cleanup(dev, skl);

@@ -339,6 +339,8 @@ EXPORT_SYMBOL(cros_ec_register);
 
 int cros_ec_remove(struct cros_ec_device *ec_dev)
 {
+	if (ec_dev->irq)
+		free_irq(ec_dev->irq, ec_dev);
 	mfd_remove_devices(ec_dev->dev);
 #ifdef CONFIG_ACPI
 	if (ec_wake_gpe >= 0)

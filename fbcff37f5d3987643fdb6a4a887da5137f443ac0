@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "715ca475_71953b42",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-19T18:31:18Z",
+      "side": 1,
+      "message": "mtk_mfg_enable failed with ...",
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5edc1c8_867e8c9a",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/pvrsrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-19T18:31:18Z",
+      "side": 1,
+      "message": "Health Status: %u -\u003e %u\n\nBonus points if you can convert those health statuses into strings.",
+      "range": {
+        "startLine": 445,
+        "startChar": 33,
+        "endLine": 445,
+        "endChar": 43
+      },
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0c7b893_0b834ea2",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-12-19T18:31:18Z",
+      "side": 1,
+      "message": "It is really not obvious to me how to translate these variable names to the labels you use in the string.\n\nThe most striking example is that the use of \"calibrated\" it two different places.",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 91
+      },
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

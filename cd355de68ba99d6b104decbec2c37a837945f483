@@ -16,6 +16,24 @@
       "revId": "cd355de68ba99d6b104decbec2c37a837945f483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b5752eb_5fbea62c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-19T00:09:37Z",
+      "side": 1,
+      "message": "Done. UPSTREAM only since v4.15-rc1 so was likely still FROMGIT when this went into chromeos-4.4",
+      "parentUuid": "6dd6385c_5a74b7dc",
+      "revId": "cd355de68ba99d6b104decbec2c37a837945f483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

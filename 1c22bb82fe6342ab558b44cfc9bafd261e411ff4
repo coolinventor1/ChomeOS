@@ -22,6 +22,29 @@
       "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8033d1_ff1abba3",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2017-12-20T19:40:40Z",
+      "side": 1,
+      "message": "Can we have a MACRO to describe this ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

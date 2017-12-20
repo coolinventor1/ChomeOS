@@ -31,9 +31,9 @@
 extern u64 relocated_ramdisk;
 
 #ifdef CONFIG_CHROMEOS
-void cpu_control_vmx(int cpu);
+void cpu_control_vmx(void);
 #else
-static inline void cpu_control_vmx(int cpu) { }
+static inline void cpu_control_vmx(void) { }
 #endif
 
 /* Interrupt control for vSMPowered x86_64 systems */

@@ -1385,7 +1385,7 @@ static int __init dodisablevmx(char *value)
 }
 early_param("disablevmx", dodisablevmx);
 
-void cpu_control_vmx(int cpu)
+void cpu_control_vmx()
 {
 	int ret;
 	u64 msr;
@@ -1417,13 +1417,13 @@ void cpu_control_vmx(int cpu)
 	/* if it's locked, there's really nothing we can do. */
 	if ((msr & FEATURE_CONTROL_LOCKED) && (msr != bits)) {
 		/* But only warn them if it's not what we want. */
-		 pr_warn("can not %s VMX on CPU%d (already locked)\n",
-		    disablevmx ? "disable" : "enable", cpu);
+		 pr_warn("can not %s VMX on CPU (already locked)\n",
+		    disablevmx ? "disable" : "enable");
 		return;
 	}
 
-	pr_info("%s VMX on cpu %d\n",
-			disablevmx ? "Disabling" : "Enabling", cpu);
+	pr_info("%s VMX on cpu\n",
+			disablevmx ? "Disabling" : "Enabling");
 	ret = wrmsrl_safe(MSR_IA32_FEATURE_CONTROL, bits);
 	if (!ret)
 		return;
@@ -1569,8 +1569,6 @@ void cpu_init(void)
 
 	if (is_uv_system())
 		uv_cpu_init();
-
-	cpu_control_vmx(cpu);
 }
 
 #else
@@ -1624,7 +1622,6 @@ void cpu_init(void)
 	dbg_restore_debug_regs();
 
 	fpu__init_cpu();
-	cpu_control_vmx(cpu);
 }
 #endif
 

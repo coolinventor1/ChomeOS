@@ -230,7 +230,7 @@ static void notrace __restore_processor_state(struct saved_context *ctxt)
 	x86_platform.restore_sched_clock_state();
 	mtrr_bp_restore();
 	perf_restore_debug_store();
-	cpu_control_vmx(0);
+	cpu_control_vmx();
 }
 
 /* Needed by apm.c */

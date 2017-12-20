@@ -16,6 +16,23 @@
       "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12e21f9_fb557e63",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-20T21:30:39Z",
+      "side": 1,
+      "message": "two lines would be better here for consistency.",
+      "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

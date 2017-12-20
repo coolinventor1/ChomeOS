@@ -2766,6 +2766,14 @@ static irqreturn_t sdhci_thread_irq(int irq, void *dev_id)
 \*****************************************************************************/
 
 #ifdef CONFIG_PM
+
+static bool sdhci_cd_irq_can_wakeup(struct sdhci_host *host)
+{
+	return mmc_card_is_removable(host->mmc) &&
+		!(host->quirks & SDHCI_QUIRK_BROKEN_CARD_DETECTION) &&
+		host->mmc->slot.cd_irq < 0;
+}
+
 static bool sdhci_enable_irq_wakeups(struct sdhci_host *host)
 {
 	u8 val;
@@ -2774,7 +2782,7 @@ static bool sdhci_enable_irq_wakeups(struct sdhci_host *host)
 	u32 irq_val = 0;
 	u8 wake_val = 0;
 
-	if (!(host->quirks & SDHCI_QUIRK_BROKEN_CARD_DETECTION)) {
+	if (sdhci_cd_irq_can_wakeup(host)) {
 		wake_val |= SDHCI_WAKE_ON_INSERT | SDHCI_WAKE_ON_REMOVE;
 		irq_val |= SDHCI_INT_CARD_INSERT | SDHCI_INT_CARD_REMOVE;
 	}

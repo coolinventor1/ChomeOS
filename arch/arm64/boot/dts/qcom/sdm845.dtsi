@@ -69,6 +69,11 @@
 			compatible = "qcom,cmd-db";
 			reg = <0x0 0x85fe0000 0x0 0x20000>;
 		};
+
+		venus_region: venus@94200000 {
+			reg = <0x0 0x94200000 0x0 0x600000>;
+			no-map;
+		};
 	};
 
 	cpus {

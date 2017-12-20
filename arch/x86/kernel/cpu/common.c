@@ -989,6 +989,9 @@ static void identify_cpu(struct cpuinfo_x86 *c)
 	/* Set up PCID */
 	setup_pcid(c);
 
+	/* Enable or disable virtualization extensions */
+	cpu_control_vmx(c->cpu_index);
+
 	/*
 	 * The vendor-specific functions might have changed features.
 	 * Now we do "generic changes."
@@ -1569,8 +1572,6 @@ void cpu_init(void)
 
 	if (is_uv_system())
 		uv_cpu_init();
-
-	cpu_control_vmx(cpu);
 }
 
 #else
@@ -1624,7 +1625,6 @@ void cpu_init(void)
 	dbg_restore_debug_regs();
 
 	fpu__init_cpu();
-	cpu_control_vmx(cpu);
 }
 #endif
 

@@ -179,6 +179,7 @@ struct rkisp1_stream {
 	struct rkisp1_buffer *curr_buf;
 	struct rkisp1_buffer *next_buf;
 	bool stopping;
+	bool need_force_update;
 	wait_queue_head_t done;
 	union {
 		struct rkisp1_stream_sp sp;

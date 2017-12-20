@@ -136,10 +136,14 @@ static inline void cr4_set_bits_and_update_boot(unsigned long mask)
  * to avoid the need for asm/kaiser.h in unexpected places.
  */
 #ifdef CONFIG_KAISER
-extern void kaiser_setup_pcid(void);
+extern void kaiser_setup_pcid_user(void);
+extern void kaiser_setup_pcid_kernel(void);
 extern void kaiser_flush_tlb_on_return_to_user(void);
 #else
-static inline void kaiser_setup_pcid(void)
+static inline void kaiser_setup_pcid_user(void)
+{
+}
+static inline void kaiser_setup_pcid_kernel(void)
 {
 }
 static inline void kaiser_flush_tlb_on_return_to_user(void)

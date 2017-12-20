@@ -699,6 +699,9 @@ void smp_announce(void)
 {
 	int num_nodes = num_online_nodes();
 
+        /* Finish kaiser setup now that CPUs are ready. */
+        kaiser_setup_pcid_kernel();
+
 	printk(KERN_INFO "x86: Booted up %d node%s, %d CPUs\n",
 	       num_nodes, (num_nodes > 1 ? "s" : ""), num_online_cpus());
 }

@@ -397,23 +397,33 @@ pgd_t kaiser_set_shadow_pgd(pgd_t *pgdp, pgd_t pgd)
 	return pgd;
 }
 
-void kaiser_setup_pcid(void)
+void kaiser_setup_pcid_user(void)
 {
-	unsigned long kern_cr3 = 0;
 	unsigned long user_cr3 = KAISER_SHADOW_PGD_OFFSET;
 
 	if (this_cpu_has(X86_FEATURE_PCID)) {
-		kern_cr3 |= X86_CR3_PCID_KERN_NOFLUSH;
 		user_cr3 |= X86_CR3_PCID_USER_NOFLUSH;
 	}
 	/*
-	 * These variables are used by the entry/exit
+	 * This variable is used by the entry/exit
 	 * code to change PCID and pgd and TLB flushing.
 	 */
-	x86_cr3_pcid_noflush = kern_cr3;
 	this_cpu_write(x86_cr3_pcid_user, user_cr3);
 }
 
+void kaiser_setup_pcid_kernel(void)
+{
+	unsigned long kern_cr3 = 0;
+
+	if (this_cpu_has(X86_FEATURE_PCID)) {
+		kern_cr3 |= X86_CR3_PCID_KERN_NOFLUSH;
+	}
+	/*
+	 * This variable is used by the entry/exit
+	 * code to change PCID and pgd and TLB flushing.
+	 */
+	x86_cr3_pcid_noflush = kern_cr3;
+}
 /*
  * Make a note that this cpu will need to flush USER tlb on return to user.
  * Caller checks whether this_cpu_has(X86_FEATURE_PCID) before calling:

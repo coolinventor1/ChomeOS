@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f19f016_83ed315f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-20T21:12:22Z",
+      "side": 1,
+      "message": "Guenter, while you just reviewed negatively the second bullet would you please consider the first one which really accelerates fixing split config problems *manually* without trying to enforce anything?",
+      "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

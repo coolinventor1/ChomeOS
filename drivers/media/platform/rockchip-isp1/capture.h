@@ -155,6 +155,7 @@ struct streams_ops {
  * @dcrop: coordinates of dual-crop
  *
  * @vbq_lock: lock to protect buf_queue
+ * @mi_lock: lock to protect mi isr
  * @buf_queue: queued buffer list
  * @dummy_buf: dummy space to store dropped data
  *
@@ -174,6 +175,7 @@ struct rkisp1_stream {
 	struct streams_ops *ops;
 	struct stream_config *config;
 	spinlock_t vbq_lock;
+	spinlock_t mi_lock;
 	struct list_head buf_queue;
 	struct rkisp1_dummy_buffer dummy_buf;
 	struct rkisp1_buffer *curr_buf;

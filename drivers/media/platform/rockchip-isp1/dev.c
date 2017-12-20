@@ -457,6 +457,7 @@ static irqreturn_t rkisp1_irq_handler(int irq, void *ctx)
 	struct device *dev = ctx;
 	struct rkisp1_device *rkisp1_dev = dev_get_drvdata(dev);
 	void __iomem *base = rkisp1_dev->base_addr;
+	unsigned long lock_flags = 0;
 	unsigned int mis_val, i;
 
 	mis_val = readl(rkisp1_dev->base_addr + CIF_ISP_MIS);
@@ -470,8 +471,10 @@ static irqreturn_t rkisp1_irq_handler(int irq, void *ctx)
 	for (i = 0; i < RKISP1_MAX_STREAM; ++i) {
 		struct rkisp1_stream *stream = &rkisp1_dev->stream[i];
 
+		spin_lock_irqsave(&stream->mi_lock, lock_flags);
 		if (stream->ops->is_frame_end_int_masked(base))
 			rkisp1_mi_isr(stream);
+		spin_unlock_irqrestore(&stream->mi_lock, lock_flags);
 	}
 
 	return IRQ_HANDLED;

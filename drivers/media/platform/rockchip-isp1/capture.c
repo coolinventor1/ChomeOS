@@ -958,7 +958,6 @@ static int mi_frame_end(struct rkisp1_stream *stream)
 					struct rkisp1_buffer, queue);
 		list_del(&stream->next_buf->queue);
 	}
-
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 
 	update_mi(stream);
@@ -1003,6 +1002,8 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 	void __iomem *base = stream->ispdev->base_addr;
 	struct rkisp1_device *dev = stream->ispdev;
 	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
+	struct rkisp1_buffer *tmp_buf;
+	unsigned long lock_flags = 0;
 	int ret;
 
 	stream->ops->set_data_path(base);
@@ -1023,9 +1024,28 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 	 * when run at 120fps.
 	 */
 	if (other->state != RKISP1_STATE_STREAMING) {
+		/* update shadow register */
 		force_cfg_update(base);
+		/* buffer flip, Set up an buffer for the next-next frame */
 		mi_frame_end(stream);
+	} else {
+		spin_lock_irqsave(&other->mi_lock, lock_flags);
+		/* mainpath */
+		tmp_buf= other->next_buf;
+		other->next_buf = other->curr_buf;
+		update_mi(other);
+		other->next_buf = tmp_buf;
+
+		/* update shadow register */
+		force_cfg_update(base);
+		update_mi(other);
+
+		 /* skip this frame to avoid conflict */
+		if (other->ops->is_frame_end_int_masked(base))
+			other->ops->clr_frame_end_int(base);
+		spin_unlock_irqrestore(&other->mi_lock, lock_flags);
 	}
+
 	stream->state = RKISP1_STATE_STREAMING;
 
 	return 0;
@@ -1080,6 +1100,7 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	struct rkisp1_buffer *ispbuf = to_rkisp1_buffer(vbuf);
 	struct vb2_queue *queue = vb->vb2_queue;
 	struct rkisp1_stream *stream = queue->drv_priv;
+	void __iomem *base = stream->ispdev->base_addr;
 	unsigned long lock_flags = 0;
 	struct v4l2_pix_format_mplane *pixm = &stream->out_fmt;
 	struct capture_fmt *isp_fmt = &stream->out_isp_fmt;
@@ -1099,7 +1120,23 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	}
 
 	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
-	list_add_tail(&ispbuf->queue, &stream->buf_queue);
+
+	/* XXX: replace dummy to speed up  */
+	if(stream->state == RKISP1_STATE_STREAMING &&
+	   stream->next_buf == NULL) {
+		spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
+		spin_lock_irqsave(&stream->mi_lock, lock_flags);
+		 /* skip this frame to avoid conflict */
+		if (stream->ops->is_frame_end_int_masked(base))
+			stream->ops->clr_frame_end_int(base);
+
+		stream->next_buf = ispbuf;
+		update_mi(stream);
+		spin_unlock_irqrestore(&stream->mi_lock, lock_flags);
+		spin_lock_irqsave(&stream->vbq_lock, lock_flags);
+	} else {
+		list_add_tail(&ispbuf->queue, &stream->buf_queue);
+	}
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 }
 
@@ -1396,6 +1433,7 @@ void rkisp1_stream_init(struct rkisp1_device *dev, u32 id)
 	INIT_LIST_HEAD(&stream->buf_queue);
 	init_waitqueue_head(&stream->done);
 	spin_lock_init(&stream->vbq_lock);
+	spin_lock_init(&stream->mi_lock);
 	if (stream->id == RKISP1_STREAM_SP) {
 		stream->ops = &rkisp1_sp_streams_ops;
 		stream->config = &rkisp1_sp_stream_config;

@@ -1010,22 +1010,24 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 	if (ret)
 		return ret;
 
-	/* Set up an buffer for the next frame */
+	/* Set up an buffer for the first frame */
 	mi_frame_end(stream);
-	stream->ops->enable_mi(stream);
+
 	/* It's safe to config ACTIVE and SHADOW regs for the
 	 * first stream. While when the second is starting, do NOT
 	 * force_cfg_update() because it also update the first one.
-	 *
-	 * The latter case would drop one more buf(that is 2) since
-	 * there's not buf in shadow when the second FE received. This's
-	 * also required because the sencond FE maybe corrupt especially
-	 * when run at 120fps.
 	 */
 	if (other->state != RKISP1_STATE_STREAMING) {
+		stream->ops->enable_mi(stream);
+		/* update shadow register */
 		force_cfg_update(base);
+		/* buffer flip, Set up an buffer for the second frame */
 		mi_frame_end(stream);
+	} else {
+		/* Need other stream call force_cfg_update for it */
+		stream->need_force_update = true;
 	}
+
 	stream->state = RKISP1_STATE_STREAMING;
 
 	return 0;
@@ -1708,7 +1710,23 @@ void rkisp1_mi_isr(struct rkisp1_stream *stream)
 {
 	struct rkisp1_device *dev = stream->ispdev;
 	void __iomem *base = stream->ispdev->base_addr;
+	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
 	u32 val;
+
+	/* The other stream need a force_update and
+	 * here is the safest place to call force_update
+	 *
+	 * potential risk:
+	 * The Next SOF have come when executing this funciton.
+	 * I think our driver is based on assumption that that situation
+	 * won't happen, otherwise frm_sync_seq will be disorder.
+	 */
+	if(other->need_force_update) {
+		other->need_force_update = false;
+		other->ops->enable_mi(other);
+		force_cfg_update(base);
+		mi_frame_end(other);
+	}
 
 	stream->ops->clr_frame_end_int(base);
 	if (stream->ops->is_frame_end_int_masked(base)) {

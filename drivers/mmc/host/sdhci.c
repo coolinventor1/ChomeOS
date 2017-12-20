@@ -2709,6 +2709,9 @@ int sdhci_suspend_host(struct sdhci_host *host)
 		sdhci_writel(host, 0, SDHCI_SIGNAL_ENABLE);
 		free_irq(host->irq, host);
 	}
+
+	mmc_gpio_set_cd_wake(host->mmc, true);
+
 	return 0;
 }
 
@@ -2734,6 +2737,8 @@ int sdhci_resume_host(struct sdhci_host *host)
 		sdhci_init(host, (host->mmc->pm_flags & MMC_PM_KEEP_POWER));
 		mmiowb();
 	}
+
+	mmc_gpio_set_cd_wake(host->mmc, false);
 
 	if (host->irq_wake_enabled) {
 		sdhci_disable_irq_wakeups(host);

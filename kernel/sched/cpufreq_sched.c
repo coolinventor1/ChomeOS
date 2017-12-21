@@ -90,28 +90,6 @@ static void cpufreq_sched_try_driver_target(struct cpufreq_policy *policy,
 	up_write(&policy->rwsem);
 }
 
-static bool finish_last_request(struct gov_data *gd, unsigned int cur_freq)
-{
-	ktime_t now = ktime_get();
-
-	ktime_t throttle = gd->requested_freq < cur_freq ?
-		gd->down_throttle : gd->up_throttle;
-
-	if (ktime_after(now, throttle))
-		return false;
-
-	while (1) {
-		int usec_left = ktime_to_ns(ktime_sub(throttle, now));
-
-		usec_left /= NSEC_PER_USEC;
-		trace_cpufreq_sched_throttled(usec_left);
-		usleep_range(usec_left, usec_left + 100);
-		now = ktime_get();
-		if (ktime_after(now, throttle))
-			return true;
-	}
-}
-
 /*
  * we pass in struct cpufreq_policy. This is safe because changing out the
  * policy requires a call to __cpufreq_governor(policy, CPUFREQ_GOV_STOP),
@@ -149,12 +127,6 @@ static int cpufreq_sched_thread(void *data)
 				break;
 			schedule();
 		} else {
-			/*
-			 * if the frequency thread sleeps while waiting to be
-			 * unthrottled, start over to check for a newer request
-			 */
-			if (finish_last_request(gd, policy->cur))
-				continue;
 			last_request = new_request;
 			cpufreq_sched_try_driver_target(policy, new_request);
 		}
@@ -226,12 +198,25 @@ static void update_fdomain_capacity_request(int cpu)
 	if (freq_new == gd->requested_freq)
 		goto out;
 
-	gd->requested_freq = freq_new;
-
 	/*
+	 * If we have a slow cpufreq driver, then before waking up the
+	 * kschedfreq thread, check if we're still in a throttle period.
+	 *
 	 * Throttling is not yet supported on platforms with fast cpufreq
 	 * drivers.
 	 */
+	if (cpufreq_driver_slow) {
+		ktime_t now, throttle;
+
+		now = ktime_get();
+		throttle = freq_new < policy->cur ?
+			gd->down_throttle : gd->up_throttle;
+		if (ktime_before(now, throttle))
+			goto out;
+	}
+
+	gd->requested_freq = freq_new;
+
 	if (cpufreq_driver_slow)
 		irq_work_queue_on(&gd->irq_work, cpu);
 	else

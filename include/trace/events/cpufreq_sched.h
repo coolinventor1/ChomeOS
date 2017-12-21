@@ -15,18 +15,6 @@
 #include <linux/sched.h>
 #include <linux/tracepoint.h>
 
-TRACE_EVENT(cpufreq_sched_throttled,
-	    TP_PROTO(unsigned int rem),
-	    TP_ARGS(rem),
-	    TP_STRUCT__entry(
-		    __field(	unsigned int,	rem)
-	    ),
-	    TP_fast_assign(
-		    __entry->rem = rem;
-	    ),
-	    TP_printk("throttled - %d usec remaining", __entry->rem)
-);
-
 TRACE_EVENT(cpufreq_sched_request_opp,
 	    TP_PROTO(int cpu,
 		     unsigned long capacity,

@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "34146116_16218dbe",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-12-21T08:24:14Z",
+      "side": 1,
+      "message": "some descriptions in comments would be nice",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "663143a6_6c4ae049",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-12-21T08:24:14Z",
+      "side": 1,
+      "message": "isn\u0027t this too much? practically this can only be 800 max right?",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e4a43c7_9e93f1c3",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 1
@@ -45,6 +91,52 @@
       "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39848a9_e5bb3b19",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-12-21T08:24:14Z",
+      "side": 1,
+      "message": "redundant?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "315a7fac_f592d815",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-12-21T08:24:14Z",
+      "side": 1,
+      "message": "this would potentially overflow time_const.",
+      "range": {
+        "startLine": 1405,
+        "startChar": 7,
+        "endLine": 1405,
+        "endChar": 20
+      },
+      "revId": "1c22bb82fe6342ab558b44cfc9bafd261e411ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

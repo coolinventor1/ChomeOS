@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f29f7f1f_1280be50",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-21T20:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1bea51_f18068aa",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 57
+      },
+      "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d12e21f9_fb557e63",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 3
@@ -53,6 +77,24 @@
       "writtenOn": "2017-12-20T21:30:39Z",
       "side": 1,
       "message": "two lines would be better here for consistency.",
+      "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31863c84_0086de05",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-21T20:55:54Z",
+      "side": 1,
+      "message": "This is meant to be a reminder of and be consistent with... the implementation above if that\u0027s OK with you?",
+      "parentUuid": "d12e21f9_fb557e63",
       "revId": "90c23279519eb06e90e9c3b859b9a82d11773597",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

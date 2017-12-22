@@ -118,6 +118,9 @@
 /delete-node/ &vopl_out_mipi;
 /delete-node/ &vopb_out_mipi;
 /delete-node/ &mipi_dsi;
+/delete-node/ &vopl_out_mipi1;
+/delete-node/ &vopb_out_mipi1;
+/delete-node/ &mipi_dsi1;
 /delete-node/ &digitizer;
 
 /* Rainier uses different touch controller, which is defined below. */
@@ -127,6 +130,11 @@
 pp900_edp: &pp900_s0 {
 };
 pp1800_edp: &pp1800_s0 {
+};
+
+/* Rainier do not use mipi camera */
+&mipi_dphy_rx0 {
+	status = "disabled";
 };
 
 /* Add EDP configs. */

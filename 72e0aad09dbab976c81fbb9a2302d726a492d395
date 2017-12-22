@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2638b0a_7aae30f1",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1122364
+      },
+      "writtenOn": "2017-12-22T05:37:58Z",
+      "side": 1,
+      "message": "return won\u0027t be 0 anymore, right?",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 67
+      },
+      "revId": "72e0aad09dbab976c81fbb9a2302d726a492d395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

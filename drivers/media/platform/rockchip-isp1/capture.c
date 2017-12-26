@@ -847,20 +847,17 @@ static void sp_disable_mi(struct rkisp1_stream *stream)
 }
 
 /* Update buffer info to memory interface, it's called in interrupt */
-static void update_mi(struct rkisp1_stream *stream)
+static void update_mi(struct rkisp1_stream *stream, struct rkisp1_buffer *buf)
 {
 	struct rkisp1_dummy_buffer *dummy_buf = &stream->dummy_buf;
 
 	/* The dummy space allocated by dma_alloc_coherent is used, we can
 	 * throw data to it if there is no available buffer.
 	 */
-	if (stream->next_buf) {
-		mi_set_y_addr(stream,
-			stream->next_buf->buff_addr[RKISP1_PLANE_Y]);
-		mi_set_cb_addr(stream,
-			stream->next_buf->buff_addr[RKISP1_PLANE_CB]);
-		mi_set_cr_addr(stream,
-			stream->next_buf->buff_addr[RKISP1_PLANE_CR]);
+	if (buf) {
+		mi_set_y_addr(stream, buf->buff_addr[RKISP1_PLANE_Y]);
+		mi_set_cb_addr(stream, buf->buff_addr[RKISP1_PLANE_CB]);
+		mi_set_cr_addr(stream, buf->buff_addr[RKISP1_PLANE_CR]);
 	} else {
 		v4l2_dbg(1, rkisp1_debug, &stream->ispdev->v4l2_dev,
 			 "stream %d: to dummy buf\n", stream->id);
@@ -961,7 +958,7 @@ static int mi_frame_end(struct rkisp1_stream *stream)
 
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 
-	update_mi(stream);
+	update_mi(stream, stream->next_buf);
 
 	return 0;
 }
@@ -1025,7 +1022,16 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 	if (other->state != RKISP1_STATE_STREAMING) {
 		force_cfg_update(base);
 		mi_frame_end(stream);
+	} else if(atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq) == 0) {
+		/* 
+		 * BUG: We have found that sometimes if dual-path
+		 * start at the same time, the last path's mi_shd reg
+		 * might be not updated, which make data writen to 0x00.
+		 */
+		while(atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq) == 0)
+			msleep(1);
 	}
+
 	stream->state = RKISP1_STATE_STREAMING;
 
 	return 0;
@@ -1105,7 +1111,7 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	   stream->next_buf == NULL &&
 	   atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq) == 0) {
 		stream->next_buf = ispbuf;
-		update_mi(stream);
+		update_mi(stream, stream->next_buf);
 	} else {
 		list_add_tail(&ispbuf->queue, &stream->buf_queue);
 	}

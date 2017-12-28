@@ -26,6 +26,7 @@
 #include <linux/irqdomain.h>
 #include <linux/pm_domain.h>
 #include <linux/platform_device.h>
+#include <linux/dmi.h>
 #include <sound/designware_i2s.h>
 #include <sound/pcm.h>
 
@@ -57,6 +58,15 @@
 #define ACP_I2S_COMP2_CAP_REG_OFFSET		0xa8
 #define ACP_I2S_COMP1_PLAY_REG_OFFSET		0x6c
 #define ACP_I2S_COMP2_PLAY_REG_OFFSET		0x68
+#define ACP_BT_PLAY_REGS_START			0x14970
+#define ACP_BT_PLAY_REGS_END			0x14a24
+#define ACP_BT_CAP_REGS_START			0x14970
+#define ACP_BT_CAP_REGS_END			0x14a24
+
+#define ACP_BT_COMP1_CAP_REG_OFFSET		0xac
+#define ACP_BT_COMP2_CAP_REG_OFFSET		0xa8
+#define ACP_BT_COMP1_PLAY_REG_OFFSET		0x6c
+#define ACP_BT_COMP2_PLAY_REG_OFFSET		0x68
 
 #define mmACP_PGFSM_RETAIN_REG			0x51c9
 #define mmACP_PGFSM_CONFIG_REG			0x51ca
@@ -77,7 +87,6 @@
 #define ACP_SOFT_RESET_DONE_TIME_OUT_VALUE	0x000000FF
 
 #define ACP_TIMEOUT_LOOP			0x000000FF
-#define ACP_DEVS				3
 #define ACP_SRC_ID				162
 
 enum {
@@ -86,6 +95,16 @@ enum {
 	ACP_TILE_DSP0,
 	ACP_TILE_DSP1,
 	ACP_TILE_DSP2,
+};
+
+static struct dmi_system_id dmi_platform_amd_stoney[] = {
+	{
+		.ident = "Chrome Grunt",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Grunt"),
+		},
+	},
+	{ }
 };
 
 static int acp_sw_init(void *handle)
@@ -271,6 +290,7 @@ static int acp_hw_init(void *handle)
 	uint64_t acp_base;
 	u32 val = 0;
 	u32 count = 0;
+	int  acp_devs = 0;
 	struct device *dev;
 	struct i2s_platform_data *i2s_pdata;
 
@@ -296,6 +316,12 @@ static int acp_hw_init(void *handle)
 		return 0;
 	else if (r)
 		return r;
+
+	if (dmi_check_system(dmi_platform_amd_stoney))
+		acp_devs = 5;
+	else
+		acp_devs = 3;
+
 	if (adev->asic_type != CHIP_STONEY) {
 		adev->acp.acp_genpd = kzalloc(sizeof(struct acp_pm_domain), GFP_KERNEL);
 		if (adev->acp.acp_genpd == NULL)
@@ -311,20 +337,30 @@ static int acp_hw_init(void *handle)
 		pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
 	}
 
-	adev->acp.acp_cell = kzalloc(sizeof(struct mfd_cell) * ACP_DEVS,
+	adev->acp.acp_cell = kzalloc(sizeof(struct mfd_cell) * acp_devs,
 							GFP_KERNEL);
 
 	if (adev->acp.acp_cell == NULL)
 		return -ENOMEM;
-
-	adev->acp.acp_res = kzalloc(sizeof(struct resource) * 4, GFP_KERNEL);
+	switch (adev->asic_type) {
+	case CHIP_STONEY:
+		adev->acp.acp_res = kzalloc(sizeof(struct resource) * 6, GFP_KERNEL);
+		break;
+	default:
+		adev->acp.acp_res = kzalloc(sizeof(struct resource) * 4, GFP_KERNEL);
+		break;
+	}
 
 	if (adev->acp.acp_res == NULL) {
 		kfree(adev->acp.acp_cell);
 		return -ENOMEM;
 	}
 
-	i2s_pdata = kzalloc(sizeof(struct i2s_platform_data) * 2, GFP_KERNEL);
+	if (dmi_check_system(dmi_platform_amd_stoney))
+		i2s_pdata = kzalloc(sizeof(struct i2s_platform_data) * 4, GFP_KERNEL);
+	else
+		i2s_pdata = kzalloc(sizeof(struct i2s_platform_data) * 2, GFP_KERNEL);
+
 	if (i2s_pdata == NULL) {
 		kfree(adev->acp.acp_res);
 		kfree(adev->acp.acp_cell);
@@ -343,6 +379,7 @@ static int acp_hw_init(void *handle)
 	i2s_pdata[0].snd_rates = SNDRV_PCM_RATE_8000_96000;
 	i2s_pdata[0].i2s_reg_comp1 = ACP_I2S_COMP1_PLAY_REG_OFFSET;
 	i2s_pdata[0].i2s_reg_comp2 = ACP_I2S_COMP2_PLAY_REG_OFFSET;
+
 	switch (adev->asic_type) {
 	case CHIP_STONEY:
 		i2s_pdata[1].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
@@ -359,51 +396,129 @@ static int acp_hw_init(void *handle)
 	i2s_pdata[1].i2s_reg_comp1 = ACP_I2S_COMP1_CAP_REG_OFFSET;
 	i2s_pdata[1].i2s_reg_comp2 = ACP_I2S_COMP2_CAP_REG_OFFSET;
 
-	adev->acp.acp_res[0].name = "acp2x_dma";
-	adev->acp.acp_res[0].flags = IORESOURCE_MEM;
-	adev->acp.acp_res[0].start = acp_base;
-	adev->acp.acp_res[0].end = acp_base + ACP_DMA_REGS_END;
+	if (dmi_check_system(dmi_platform_amd_stoney)) {
+		i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
+			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
+		i2s_pdata[2].cap = DWC_I2S_PLAY;
+		i2s_pdata[2].snd_rates = SNDRV_PCM_RATE_8000_96000;
+		i2s_pdata[2].i2s_reg_comp1 = ACP_BT_COMP1_PLAY_REG_OFFSET;
+		i2s_pdata[2].i2s_reg_comp2 = ACP_BT_COMP2_PLAY_REG_OFFSET;
 
-	adev->acp.acp_res[1].name = "acp2x_dw_i2s_play";
-	adev->acp.acp_res[1].flags = IORESOURCE_MEM;
-	adev->acp.acp_res[1].start = acp_base + ACP_I2S_PLAY_REGS_START;
-	adev->acp.acp_res[1].end = acp_base + ACP_I2S_PLAY_REGS_END;
+		i2s_pdata[3].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
+			DW_I2S_QUIRK_COMP_PARAM1 |
+			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
 
-	adev->acp.acp_res[2].name = "acp2x_dw_i2s_cap";
-	adev->acp.acp_res[2].flags = IORESOURCE_MEM;
-	adev->acp.acp_res[2].start = acp_base + ACP_I2S_CAP_REGS_START;
-	adev->acp.acp_res[2].end = acp_base + ACP_I2S_CAP_REGS_END;
+		i2s_pdata[3].cap = DWC_I2S_RECORD;
+		i2s_pdata[3].snd_rates = SNDRV_PCM_RATE_8000_96000;
+		i2s_pdata[3].i2s_reg_comp1 = ACP_BT_COMP1_CAP_REG_OFFSET;
+		i2s_pdata[3].i2s_reg_comp2 = ACP_BT_COMP2_CAP_REG_OFFSET;
 
-	adev->acp.acp_res[3].name = "acp2x_dma_irq";
-	adev->acp.acp_res[3].flags = IORESOURCE_IRQ;
-	adev->acp.acp_res[3].start = amdgpu_irq_create_mapping(adev, 162);
-	adev->acp.acp_res[3].end = adev->acp.acp_res[3].start;
+		adev->acp.acp_res[0].name = "acp2x_dma";
+		adev->acp.acp_res[0].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[0].start = acp_base;
+		adev->acp.acp_res[0].end = acp_base + ACP_DMA_REGS_END;
 
-	adev->acp.acp_cell[0].name = "acp_audio_dma";
-	adev->acp.acp_cell[0].num_resources = 4;
-	adev->acp.acp_cell[0].resources = &adev->acp.acp_res[0];
-	adev->acp.acp_cell[0].platform_data = &adev->asic_type;
-	adev->acp.acp_cell[0].pdata_size = sizeof(adev->asic_type);
+		adev->acp.acp_res[1].name = "acp2x_dw_i2s_play";
+		adev->acp.acp_res[1].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[1].start = acp_base + ACP_I2S_PLAY_REGS_START;
+		adev->acp.acp_res[1].end = acp_base + ACP_I2S_PLAY_REGS_END;
 
-	adev->acp.acp_cell[1].name = "designware-i2s";
-	adev->acp.acp_cell[1].num_resources = 1;
-	adev->acp.acp_cell[1].resources = &adev->acp.acp_res[1];
-	adev->acp.acp_cell[1].platform_data = &i2s_pdata[0];
-	adev->acp.acp_cell[1].pdata_size = sizeof(struct i2s_platform_data);
+		adev->acp.acp_res[2].name = "acp2x_dw_i2s_cap";
+		adev->acp.acp_res[2].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[2].start = acp_base + ACP_I2S_CAP_REGS_START;
+		adev->acp.acp_res[2].end = acp_base + ACP_I2S_CAP_REGS_END;
 
-	adev->acp.acp_cell[2].name = "designware-i2s";
-	adev->acp.acp_cell[2].num_resources = 1;
-	adev->acp.acp_cell[2].resources = &adev->acp.acp_res[2];
-	adev->acp.acp_cell[2].platform_data = &i2s_pdata[1];
-	adev->acp.acp_cell[2].pdata_size = sizeof(struct i2s_platform_data);
+		adev->acp.acp_res[3].name = "acp2x_dw_bt_i2s_play";
+		adev->acp.acp_res[3].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[3].start = acp_base + ACP_BT_PLAY_REGS_START;
+		adev->acp.acp_res[3].end = acp_base + ACP_BT_PLAY_REGS_END;
+
+		adev->acp.acp_res[4].name = "acp2x_dw_bt_i2s_cap";
+		adev->acp.acp_res[4].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[4].start = acp_base + ACP_BT_CAP_REGS_START;
+		adev->acp.acp_res[4].end = acp_base + ACP_BT_CAP_REGS_END;
+
+		adev->acp.acp_res[5].name = "acp2x_dma_irq";
+		adev->acp.acp_res[5].flags = IORESOURCE_IRQ;
+		adev->acp.acp_res[5].start = amdgpu_irq_create_mapping(adev, 162);
+		adev->acp.acp_res[5].end = adev->acp.acp_res[3].start;
+
+		adev->acp.acp_cell[0].name = "acp_audio_dma";
+		adev->acp.acp_cell[0].num_resources = 6;
+		adev->acp.acp_cell[0].resources = &adev->acp.acp_res[0];
+		adev->acp.acp_cell[0].platform_data = &adev->asic_type;
+		adev->acp.acp_cell[0].pdata_size = sizeof(adev->asic_type);
+
+		adev->acp.acp_cell[1].name = "designware-i2s";
+		adev->acp.acp_cell[1].num_resources = 1;
+		adev->acp.acp_cell[1].resources = &adev->acp.acp_res[1];
+		adev->acp.acp_cell[1].platform_data = &i2s_pdata[0];
+		adev->acp.acp_cell[1].pdata_size = sizeof(struct i2s_platform_data);
+
+		adev->acp.acp_cell[2].name = "designware-i2s";
+		adev->acp.acp_cell[2].num_resources = 1;
+		adev->acp.acp_cell[2].resources = &adev->acp.acp_res[2];
+		adev->acp.acp_cell[2].platform_data = &i2s_pdata[1];
+		adev->acp.acp_cell[2].pdata_size = sizeof(struct i2s_platform_data);
+
+		adev->acp.acp_cell[3].name = "designware-i2s";
+		adev->acp.acp_cell[3].num_resources = 1;
+		adev->acp.acp_cell[3].resources = &adev->acp.acp_res[3];
+		adev->acp.acp_cell[3].platform_data = &i2s_pdata[2];
+		adev->acp.acp_cell[3].pdata_size = sizeof(struct i2s_platform_data);
+
+		adev->acp.acp_cell[4].name = "designware-i2s";
+		adev->acp.acp_cell[4].num_resources = 1;
+		adev->acp.acp_cell[4].resources = &adev->acp.acp_res[4];
+		adev->acp.acp_cell[4].platform_data = &i2s_pdata[3];
+		adev->acp.acp_cell[4].pdata_size = sizeof(struct i2s_platform_data);
+	} else {
+		adev->acp.acp_res[0].name = "acp2x_dma";
+		adev->acp.acp_res[0].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[0].start = acp_base;
+		adev->acp.acp_res[0].end = acp_base + ACP_DMA_REGS_END;
+
+		adev->acp.acp_res[1].name = "acp2x_dw_i2s_play";
+		adev->acp.acp_res[1].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[1].start = acp_base + ACP_I2S_PLAY_REGS_START;
+		adev->acp.acp_res[1].end = acp_base + ACP_I2S_PLAY_REGS_END;
+
+		adev->acp.acp_res[2].name = "acp2x_dw_i2s_cap";
+		adev->acp.acp_res[2].flags = IORESOURCE_MEM;
+		adev->acp.acp_res[2].start = acp_base + ACP_I2S_CAP_REGS_START;
+		adev->acp.acp_res[2].end = acp_base + ACP_I2S_CAP_REGS_END;
+
+		adev->acp.acp_res[3].name = "acp2x_dma_irq";
+		adev->acp.acp_res[3].flags = IORESOURCE_IRQ;
+		adev->acp.acp_res[3].start = amdgpu_irq_create_mapping(adev, 162);
+		adev->acp.acp_res[3].end = adev->acp.acp_res[3].start;
+
+		adev->acp.acp_cell[0].name = "acp_audio_dma";
+		adev->acp.acp_cell[0].num_resources = 6;
+		adev->acp.acp_cell[0].resources = &adev->acp.acp_res[0];
+		adev->acp.acp_cell[0].platform_data = &adev->asic_type;
+		adev->acp.acp_cell[0].pdata_size = sizeof(adev->asic_type);
+
+		adev->acp.acp_cell[1].name = "designware-i2s";
+		adev->acp.acp_cell[1].num_resources = 1;
+		adev->acp.acp_cell[1].resources = &adev->acp.acp_res[1];
+		adev->acp.acp_cell[1].platform_data = &i2s_pdata[0];
+		adev->acp.acp_cell[1].pdata_size = sizeof(struct i2s_platform_data);
+
+		adev->acp.acp_cell[2].name = "designware-i2s";
+		adev->acp.acp_cell[2].num_resources = 1;
+		adev->acp.acp_cell[2].resources = &adev->acp.acp_res[2];
+		adev->acp.acp_cell[2].platform_data = &i2s_pdata[1];
+		adev->acp.acp_cell[2].pdata_size = sizeof(struct i2s_platform_data);
+	}
 
 	r = mfd_add_hotplug_devices(adev->acp.parent, adev->acp.acp_cell,
-								ACP_DEVS);
+								acp_devs);
 	if (r)
 		return r;
 
 	if (adev->asic_type != CHIP_STONEY) {
-		for (i = 0; i < ACP_DEVS ; i++) {
+		for (i = 0; i < acp_devs; i++) {
 			dev = get_mfd_cell_dev(adev->acp.acp_cell[i].name, i);
 			r = pm_genpd_add_device(&adev->acp.acp_genpd->gpd, dev);
 			if (r) {
@@ -464,7 +579,7 @@ static int acp_hw_init(void *handle)
  */
 static int acp_hw_fini(void *handle)
 {
-	int i, ret;
+	int i, ret, acp_devs = 0;
 	u32 val = 0;
 	u32 count = 0;
 	struct device *dev;
@@ -510,8 +625,13 @@ static int acp_hw_fini(void *handle)
 		udelay(100);
 	}
 
+	if (dmi_check_system(dmi_platform_amd_stoney))
+		acp_devs = 5;
+	else
+		acp_devs = 3;
+
 	if (adev->acp.acp_genpd) {
-		for (i = 0; i < ACP_DEVS ; i++) {
+		for (i = 0; i < acp_devs; i++) {
 			dev = get_mfd_cell_dev(adev->acp.acp_cell[i].name, i);
 			ret = pm_genpd_remove_device(&adev->acp.acp_genpd->gpd, dev);
 			/* If removal fails, dont giveup and try rest */

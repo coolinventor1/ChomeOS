@@ -1,0 +1,45 @@
+#!/bin/bash
+# Check whether split configs are normalized
+#
+# See this page for more details:
+# http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration
+
+set -e
+
+error() {
+	printf 'error: %b\n' "$*" >&2
+}
+
+die() {
+	error "$@"
+	exit 1
+}
+
+main()
+{
+
+	test -x ./chromeos/scripts/kernelconfig ||
+	    die "This must be run as ./chromeos/scripts/$(basename $0)"
+(
+	cd chromeos
+
+	local configs_before="./checksplitconfig.before/"
+	local configs_after="./checksplitconfig.after/"
+
+	rm -rf "${configs_before}" "${configs_after}"
+	cp -a config/ "${configs_before}"
+	./scripts/kernelconfig olddefconfig > /dev/null
+	cp -a config/ "${configs_after}"
+	rm -rf config/
+	mv "${configs_before}" config
+
+	diff -ru config/ "${configs_after}" ||
+		die 'split configs are not normalized,
+try: ./chromeos/scripts/kernelconfig olddefconfig && git diff'
+
+	printf "split configs are normalized\n"
+	rm -rf "${configs_after}"
+)
+}
+
+main "$@"

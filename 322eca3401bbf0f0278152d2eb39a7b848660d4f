@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82dc1f0b_8640d122",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:27:49Z",
+      "side": 0,
+      "message": "nit: No need to remove this line.",
+      "revId": "322eca3401bbf0f0278152d2eb39a7b848660d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

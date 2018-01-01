@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7932008a_406293ee",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "I think we should disable these.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401d0a95_348ee8ba",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "This is unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2956fbbe_4c7a71d5",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4552b265_20a3f875",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab0219ce_102b8cb2",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b8e430_c55995ce",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T11:47:45Z",
+      "side": 1,
+      "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "7537a1e3cd1f93bb9e0ccd5377d2a2e37a8cb11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0f6167_3134f988",
+        "filename": "drivers/gpu/drm/i915/i915_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1001815
+      },
+      "writtenOn": "2018-01-02T18:55:06Z",
+      "side": 1,
+      "message": "Maybe you can help me understand this, I am not trying to modify this in any way although repo upload scripts will report an error as unsigned (without int) is not supported.  Should I ignore repo upload scripts?\n\nThis and other patches in this series are not final yet, we\u0027re working on final versions.",
+      "parentUuid": "9b5408e6_053f5b70",
+      "range": {
+        "startLine": 1618,
+        "startChar": 46,
+        "endLine": 1618,
+        "endChar": 58
+      },
+      "revId": "7537a1e3cd1f93bb9e0ccd5377d2a2e37a8cb11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

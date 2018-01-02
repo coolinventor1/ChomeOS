@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f277ef_0fc492d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:41:57Z",
+      "side": 1,
+      "message": "not needed, since we already select them in:\n\nconfig VIDEO_ROCKCHIP_ISP1\n    tristate \"Rockchip Image Signal Processing v1 Unit driver\"\n    depends on VIDEO_V4L2 \u0026\u0026 VIDEO_V4L2_SUBDEV_API\n    depends on ARCH_ROCKCHIP || COMPILE_TEST\n    select VIDEOBUF2_DMA_CONTIG\n    select VIDEOBUF2_VMALLOC\n    select V4L2_FWNODE",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d6a3ad_308c3a32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:41:57Z",
+      "side": 1,
+      "message": "maybe fire a bug, and do this in another CL?",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187e08af_c809a392",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:41:57Z",
+      "side": 1,
+      "message": "use chromeos/config/arm64/chromiumos-rockchip64.flavour.config\n\nand also do this to chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd04be5f_0ad21428",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:41:57Z",
+      "side": 1,
+      "message": "seems like we need an extra CL to renormalize the configs.",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 25
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

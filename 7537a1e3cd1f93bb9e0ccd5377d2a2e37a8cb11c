@@ -46,6 +46,30 @@
       "revId": "7537a1e3cd1f93bb9e0ccd5377d2a2e37a8cb11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc22d953_55758410",
+        "filename": "drivers/gpu/drm/i915/i915_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-02T19:10:06Z",
+      "side": 1,
+      "message": "\u003e Should I ignore repo upload scripts?\n\nYes. In the case of backports, ignore repo warnings. We want to minimize the number of differences from upstream, even if that means making repo/checkpatch angry.",
+      "parentUuid": "2e0f6167_3134f988",
+      "range": {
+        "startLine": 1618,
+        "startChar": 46,
+        "endLine": 1618,
+        "endChar": 58
+      },
+      "revId": "7537a1e3cd1f93bb9e0ccd5377d2a2e37a8cb11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

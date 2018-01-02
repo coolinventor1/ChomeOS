@@ -115,6 +115,30 @@
       "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd95f50_7b404ba6",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T06:31:08Z",
+      "side": 1,
+      "message": "Add a separate CL to normalize configs,\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/846592/1",
+      "parentUuid": "a6d1e488_163c7cc1",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 25
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

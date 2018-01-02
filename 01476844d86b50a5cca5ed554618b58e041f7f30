@@ -91,6 +91,30 @@
       "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d1e488_163c7cc1",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-02T04:31:05Z",
+      "side": 1,
+      "message": "Yep. For camera CL we should only commit the parts directly related to camera changes.",
+      "parentUuid": "bd04be5f_0ad21428",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 25
+      },
+      "revId": "01476844d86b50a5cca5ed554618b58e041f7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f52c2e3_1ec91e7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-01-02T19:17:53Z",
+      "side": 1,
+      "message": "BUG\u003dchromium:782050\nTEST\u003dRan S3 stress on Robo. No Kernel panic.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "a731f95d9147fca6cd715ab07ff71b946049ced9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

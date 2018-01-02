@@ -50,6 +50,16 @@
 #define IMX258_EXPOSURE_STEP		1
 #define IMX258_EXPOSURE_DEFAULT		0x640
 
+/* Digital gain control */
+#define IMX258_REG_GR_DIGITAL_GAIN	0x020e
+#define IMX258_REG_R_DIGITAL_GAIN	0x0210
+#define IMX258_REG_B_DIGITAL_GAIN	0x0212
+#define IMX258_REG_GB_DIGITAL_GAIN	0x0214
+#define IMX258_DGTL_GAIN_MIN            0
+#define IMX258_DGTL_GAIN_MAX            4096   /* Max = 0xFFF */
+#define IMX258_DGTL_GAIN_DEFAULT        1024
+#define IMX258_DGTL_GAIN_STEP           1
+
 /* Analog gain control */
 #define IMX258_REG_ANALOG_GAIN		0x0204
 #define IMX258_ANA_GAIN_MIN		0
@@ -445,8 +455,26 @@ static int imx258_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	case V4L2_CID_EXPOSURE:
 		ret = imx258_write_reg(imx258, IMX258_REG_EXPOSURE,
-					IMX258_REG_VALUE_24BIT,
-					ctrl->val << 4);
+					IMX258_REG_VALUE_16BIT,
+					ctrl->val);
+		break;
+	case V4L2_CID_DIGITAL_GAIN:
+		ret = imx258_write_reg(imx258, IMX258_REG_GR_DIGITAL_GAIN,
+					IMX258_REG_VALUE_16BIT,
+					ctrl->val);
+
+		ret = imx258_write_reg(imx258, IMX258_REG_R_DIGITAL_GAIN,
+					IMX258_REG_VALUE_16BIT,
+					ctrl->val);
+
+		ret = imx258_write_reg(imx258, IMX258_REG_B_DIGITAL_GAIN,
+					IMX258_REG_VALUE_16BIT,
+					ctrl->val);
+
+		ret = imx258_write_reg(imx258, IMX258_REG_GB_DIGITAL_GAIN,
+					IMX258_REG_VALUE_16BIT,
+					ctrl->val);
+
 		break;
 	case V4L2_CID_VBLANK:
 		/* Update VTS that meets expected vertical blanking */
@@ -883,6 +911,11 @@ static int imx258_init_controls(struct imx258 *imx258)
 	v4l2_ctrl_new_std(ctrl_hdlr, &imx258_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
 			  IMX258_ANA_GAIN_MIN, IMX258_ANA_GAIN_MAX,
 			  IMX258_ANA_GAIN_STEP, IMX258_ANA_GAIN_DEFAULT);
+
+	/* Digital gain */
+	v4l2_ctrl_new_std(ctrl_hdlr, &imx258_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
+			IMX258_DGTL_GAIN_MIN, IMX258_DGTL_GAIN_MAX,
+			IMX258_DGTL_GAIN_STEP, IMX258_DGTL_GAIN_DEFAULT);
 
 	if (ctrl_hdlr->error) {
 		ret = ctrl_hdlr->error;

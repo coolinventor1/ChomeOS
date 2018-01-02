@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "087982e6_bc9b4d2f",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "This is default setting :\n  default m if !MEDIA_SUBDRV_AUTOSELECT\n\nWe can disable it manually.",
+      "parentUuid": "7932008a_406293ee",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "401d0a95_348ee8ba",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-01-01T11:47:45Z",
       "side": 1,
       "message": "This is unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8715f9_c8b49add",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "Selected by IP_NF_NAT",
+      "parentUuid": "401d0a95_348ee8ba",
       "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "bc1c7fb7_553295d5",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "The default state of NET_DSA is okay.\nIt\u0027s a new function by f38a3a1c8f1a net: dsa: select NET_SWITCHDEV",
+      "parentUuid": "2956fbbe_4c7a71d5",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4552b265_20a3f875",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2018-01-01T11:47:45Z",
       "side": 1,
       "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcb9e22_d7c08557",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "I think this is selected by NF_CONNTRACK_PPTP which is enabled in https://chromium-review.googlesource.com/802778",
+      "parentUuid": "4552b265_20a3f875",
       "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "b39adb47_cfaa50bf",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "Selected by NF_NAT_PPTP.\nhttps://chromium-review.googlesource.com/802778",
+      "parentUuid": "ab0219ce_102b8cb2",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88b8e430_c55995ce",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2
@@ -104,6 +200,24 @@
       "writtenOn": "2018-01-01T11:47:45Z",
       "side": 1,
       "message": "Unrelated.",
+      "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03eacd4f_acd76eda",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-01-02T03:08:26Z",
+      "side": 1,
+      "message": "Selected by PPP",
+      "parentUuid": "88b8e430_c55995ce",
       "revId": "64c2e70ccd49c86e6f1114a9203e8a31bfbf77fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -212,10 +212,10 @@ static int kingdisplay_panel_unprepare(struct drm_panel *panel)
 		return err;
 	}
 
-	gpiod_set_value_cansleep(kingdisplay->enable_gpio, 0);
+	/* T15: 100ms */
+	msleep(100);
 
-	/* T8: 80ms - 1000ms */
-	msleep(80);
+	gpiod_set_value_cansleep(kingdisplay->enable_gpio, 0);
 
 	err = regulator_disable(kingdisplay->supply);
 	if (err < 0)
@@ -234,6 +234,9 @@ static int kingdisplay_panel_prepare(struct drm_panel *panel)
 
 	if (kingdisplay->prepared)
 		return 0;
+
+	kingdisplay->backlight->props.power = FB_BLANK_POWERDOWN;
+	backlight_update_status(kingdisplay->backlight);
 
 	gpiod_set_value_cansleep(kingdisplay->enable_gpio, 0);
 

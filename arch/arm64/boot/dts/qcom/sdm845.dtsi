@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * SDM845 SoC device tree source
- *
- * Copyright (c) 2018, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2016-2018, The Linux Foundation. All rights reserved.
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/clock/qcom,gcc-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/clock/qcom,dispcc-sdm845.h>
 #include <dt-bindings/clock/qcom,gpucc-sdm845.h>
 #include <dt-bindings/clock/qcom,videocc-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -791,3 +791,7 @@
 #include "pmi8998.dtsi"
 #include "sdm845-pinctrl.dtsi"
 #include "sdm845-regulator.dtsi"
+/*#include "msm-gdsc-sdm845.dtsi"*/
+#include "sdm845-dpu-pll.dtsi"
+#include "sdm845-qupv3.dtsi"
+#include "sdm845-dpu.dtsi"

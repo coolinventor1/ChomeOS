@@ -437,7 +437,11 @@ static void __init xen_init_cpuid_mask(void)
 	 * Xen PV would need some work to support PCID: CR3 handling as well
 	 * as xen_flush_tlb_others() would need updating.
 	 */
+<<<<<<< HEAD   (0e09b1 FROMLIST: Bluetooth: Prevent stack info leak from the EFS el)
 	cpuid_leaf1_ecx_mask &= ~(1 << X86_FEATURE_PCID);  /* disable PCID */
+=======
+	cpuid_leaf1_ecx_mask &= ~(1 << (X86_FEATURE_PCID % 32));  /* disable PCID */
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 
 	if (!xen_initial_domain())
 		cpuid_leaf1_edx_mask &=

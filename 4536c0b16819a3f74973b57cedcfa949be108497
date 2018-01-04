@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48e64973_afa8ceac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-04T01:42:22Z",
+      "side": 1,
+      "message": "That\u0027s not normally where I\u0027d look for kernel and DTS changes. But if that\u0027s the official place for V4L stuff (and you\u0027ve properly CC\u0027d linux-rockchip@) then I guess that\u0027s fine.",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "4536c0b16819a3f74973b57cedcfa949be108497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

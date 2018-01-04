@@ -46,6 +46,30 @@
       "revId": "51e3eeaba7d04b9d1c215b5f8412eb9169531cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c9dfbd8_3f82b811",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-01-04T17:58:01Z",
+      "side": 1,
+      "message": "I would have scattered printfs in cras, I like mka\u0027s method.",
+      "parentUuid": "4ccfc066_f5d0d8f0",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 87
+      },
+      "revId": "51e3eeaba7d04b9d1c215b5f8412eb9169531cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

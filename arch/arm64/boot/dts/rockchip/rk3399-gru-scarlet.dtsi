@@ -439,6 +439,18 @@ ap_i2c_dig: &i2c2 {
 	};
 };
 
+&soc_thermal {
+	sustainable-power = <2000>; /* milliwatts */
+};
+
+&target {
+	temperature = <71000>;
+};
+
+&threshold {
+	temperature = <66000>;
+};
+
 &tcphy1 {
 	status = "disabled";
 };

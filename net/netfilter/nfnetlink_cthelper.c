@@ -392,9 +392,12 @@ nfnl_cthelper_new(struct sock *nfnl, struct sk_buff *skb,
 	struct nf_conntrack_tuple tuple;
 	struct nfnl_cthelper *nlcth;
 	int ret = 0;
+<<<<<<< HEAD   (ef35ab CHROMIUM: media: fix module building error of rockchip isp1)
 
 	if (!capable(CAP_NET_ADMIN))
 		return -EPERM;
+=======
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 
 	if (!tb[NFCTH_NAME] || !tb[NFCTH_TUPLE])
 		return -EINVAL;
@@ -667,9 +670,12 @@ nfnl_cthelper_del(struct sock *nfnl, struct sk_buff *skb,
 	bool tuple_set = false, found = false;
 	struct nfnl_cthelper *nlcth, *n;
 	int j = 0, ret;
+<<<<<<< HEAD   (ef35ab CHROMIUM: media: fix module building error of rockchip isp1)
 
 	if (!capable(CAP_NET_ADMIN))
 		return -EPERM;
+=======
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 
 	if (tb[NFCTH_NAME])
 		helper_name = nla_data(tb[NFCTH_NAME]);

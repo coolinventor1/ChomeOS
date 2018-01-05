@@ -195,7 +195,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	struct iio_chan_spec *channel;
 	int ret, i;
 
-	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*state));
+	indio_dev = devm_iio_device_alloc(dev, sizeof(*state));
 	if (!indio_dev)
 		return -ENOMEM;
 
@@ -235,7 +235,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 			channel->type = IIO_MAGN;
 			break;
 		default:
-			dev_err(&pdev->dev, "Unknown motion sensor\n");
+			dev_err(dev, "Unknown motion sensor\n");
 			return -EINVAL;
 		}
 	}

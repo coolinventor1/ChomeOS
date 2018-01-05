@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a188f4ad_094ef4a3",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-05T02:18:05Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s no longer true. regmap_read_poll_timeout() sleeps, which is not quite what a busy wait normally means. IIUC, it\u0027s probably fine to sleep instead, but we should describe it accurately.\n\nI\u0027ll try to respond upstream too.",
+      "range": {
+        "startLine": 220,
+        "startChar": 32,
+        "endLine": 220,
+        "endChar": 55
+      },
+      "revId": "6c7ce484ff370c4a665605373f12ce4ec0c893c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

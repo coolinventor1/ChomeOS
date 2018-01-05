@@ -173,19 +173,13 @@ static const struct iio_info ec_sensors_info = {
 static int cros_ec_sensors_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct cros_ec_device *ec_device = dev_get_drvdata(dev->parent);
 	struct iio_dev *indio_dev;
 	struct cros_ec_sensors_state *st;
 	struct iio_chan_spec *channel;
 	unsigned long activities;
 	int i, index, ret, nb_activities;
 
-	if (!ec_device) {
-		dev_warn(&pdev->dev, "No CROS EC device found.\n");
-		return -EINVAL;
-	}
-
-	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*st));
+	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
 	if (!indio_dev)
 		return -ENOMEM;
 
@@ -213,7 +207,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		return -ENODEV;
 
 	/* Allocate a channel per activity and one for timestamp */
-	st->channels = devm_kcalloc(&pdev->dev, nb_activities,
+	st->channels = devm_kcalloc(dev, nb_activities,
 				    sizeof(*st->channels), GFP_KERNEL);
 	if (!st->channels)
 		return -ENOMEM;
@@ -237,7 +231,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 			channel->channel2 = IIO_MOD_DOUBLE_TAP;
 			break;
 		default:
-			dev_warn(&pdev->dev, "Unknown activity: %d\n", i);
+			dev_warn(dev, "Unknown activity: %d\n", i);
 			continue;
 		}
 		channel->ext_info = cros_ec_sensors_limited_info;

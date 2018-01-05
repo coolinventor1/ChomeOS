@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baa78bc_89926bb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-05T01:56:51Z",
+      "side": 1,
+      "message": "I thought we usually do this when applying a follow-up fix to a FROMLIST patch. e.g., we merge a FROMLIST patch, and later there are bugfixes to it before it gets merged upstream. IMO, FROMLIST with an appropriate Conflicts description (yours looks fine) is enough.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "3470edbdaf23bb68acc07d6dfb2b68f53754f2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -56,6 +56,17 @@ struct its_collection {
 };
 
 /*
+ * Saved ITS state - this is where saved state for the ITS is stored
+ * when it's disabled during system suspend.
+ */
+struct its_ctx {
+	u64			baser[8];
+	u64			cbaser;
+	u64			cwriter;
+	u32			ctlr;
+};
+
+/*
  * The ITS structure - contains most of the infrastructure, with the
  * top-level MSI domain, the command queue, the collections, and the
  * list of devices writing to it.
@@ -69,6 +80,7 @@ struct its_node {
 	struct its_cmd_block	*cmd_write;
 	void			*tables[GITS_BASER_NR_REGS];
 	struct its_collection	*collections;
+	struct its_ctx		its_ctx;
 	struct list_head	its_device_list;
 	u64			flags;
 	u32			ite_size;
@@ -1462,6 +1474,47 @@ static void its_enable_quirks(struct its_node *its)
 	u32 iidr = readl_relaxed(its->base + GITS_IIDR);
 
 	gic_enable_quirks(iidr, its_quirks, its);
+}
+
+void its_save_disable(void)
+{
+	struct its_node *its;
+
+	spin_lock(&its_lock);
+	list_for_each_entry(its, &its_nodes, entry) {
+		struct its_ctx *ctx = &its->its_ctx;
+		void __iomem *base = its->base;
+		int i;
+
+		ctx->ctlr = readl_relaxed(base + GITS_CTLR);
+		its_force_quiescent(base);
+		ctx->cbaser = readq_relaxed(base + GITS_CBASER);
+		ctx->cwriter = readq_relaxed(base + GITS_CWRITER);
+		for (i = 0; i < ARRAY_SIZE(ctx->baser); i++)
+			ctx->baser[i] = readq_relaxed(base + GITS_BASER +
+						      i * sizeof(*ctx->baser));
+	}
+	spin_unlock(&its_lock);
+}
+
+void its_restore_enable(void)
+{
+	struct its_node *its;
+
+	spin_lock(&its_lock);
+	list_for_each_entry(its, &its_nodes, entry) {
+		struct its_ctx *ctx = &its->its_ctx;
+		void __iomem *base = its->base;
+		int i;
+
+		writeq_relaxed(ctx->cbaser, base + GITS_CBASER);
+		writeq_relaxed(ctx->cwriter, base + GITS_CWRITER);
+		for (i = 0; i < ARRAY_SIZE(ctx->baser); i++)
+			writeq_relaxed(ctx->baser[i], base + GITS_BASER +
+						      i * sizeof(*ctx->baser));
+		writel_relaxed(ctx->ctlr, base + GITS_CTLR);
+	}
+	spin_unlock(&its_lock);
 }
 
 static int its_probe(struct device_node *node, struct irq_domain *parent)

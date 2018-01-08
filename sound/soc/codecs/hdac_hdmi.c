@@ -754,7 +754,7 @@ static int hdac_hdmi_set_pin_mux(struct snd_kcontrol *kcontrol,
 					snd_hdac_codec_write_nocached(
 							&edev->hdac,
 							pin->nid, 0,
-							AC_VERB_SET_CONNECT_SEL
+							AC_VERB_SET_CONNECT_SEL,
 							pin->conn_index - 1);
 					if (err < 0) {
 						dev_err(&edev->hdac.dev,
@@ -1115,7 +1115,7 @@ static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin)
 			snd_hdac_codec_write_nocached(
 					&edev->hdac,
 					pin->nid, 0,
-					AC_VERB_SET_CONNECT_SEL
+					AC_VERB_SET_CONNECT_SEL,
 					pin->conn_index - 1);
 			if (err < 0) {
 				dev_err(&edev->hdac.dev, "pin %d conn select "

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "493b2ce7_2d3a74c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2018-01-08T23:13:01Z",
+      "side": 1,
+      "message": "Prefix this with UPSTREAM or BACKPORT. See https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-UPSTREAM-BACKPORT-FROMLIST-and-you",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "9a257133c66c7568156c58dc936ff75e6b23f93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e18e221_512588bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2018-01-08T23:13:01Z",
+      "side": 1,
+      "message": "Add: BUG\u003d and TEST\u003d lines.\nNormally, if you do \u0027repo upload\u0027, it complains.",
+      "revId": "9a257133c66c7568156c58dc936ff75e6b23f93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

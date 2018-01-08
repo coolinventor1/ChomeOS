@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "f966b38a_ba3f31be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-01-08T23:24:37Z",
+      "side": 1,
+      "message": "We don\u0027t use that terminology. Please use inline\n\"(cherry picked from commit: \u003csha\u003e)\", ie the output from \"git cherry-pick -s -x\".",
+      "revId": "9a257133c66c7568156c58dc936ff75e6b23f93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e18e221_512588bc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +56,23 @@
       "revId": "9a257133c66c7568156c58dc936ff75e6b23f93c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea0d05e_60703f07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-01-08T23:24:37Z",
+      "side": 1,
+      "message": "Signature missing.",
+      "revId": "9a257133c66c7568156c58dc936ff75e6b23f93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

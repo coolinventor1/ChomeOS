@@ -34,8 +34,6 @@
 struct evdi_fbdev;
 struct evdi_painter;
 
-extern bool evdi_enable_cursor_blending __read_mostly;
-
 struct evdi_device {
 	struct device *dev;
 	struct drm_device *ddev;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec19bbca_2c981eae",
+        "filename": "drivers/gpu/drm/i915/intel_lrc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T21:54:37Z",
+      "side": 1,
+      "message": "You removed the definitions for hws_seqno_address and MI_FLUSH_DW from the upstream patch:\n\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c: In function \u0027gen8_emit_request\u0027:\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c:1747:46: error: \u0027WA_TAIL_DWORDS\u0027 undeclared (first use in this function)\n  ret \u003d intel_logical_ring_begin(request, 6 + WA_TAIL_DWORDS);\n                                              ^\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c:1747:46: note: each undeclared identifier is reported only once for each function it appears in\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c:1757:5: error: implicit declaration of function \u0027hws_seqno_address\u0027 [-Werror\u003dimplicit-function-declaration]\n     hws_seqno_address(request-\u003ering) |\n     ^\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c: In function \u0027gen8_emit_request_render\u0027:\n/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/i915/intel_lrc.c:1771:46: error: \u0027WA_TAIL_DWORDS\u0027 undeclared (first use in this function)\n  ret \u003d intel_logical_ring_begin(request, 6 + WA_TAIL_DWORDS);\n                                              ^\ncc1: all warnings being treated as errors\nmake[5]: *** [/mnt/host/source/src/third_party/kernel/v3.18/scripts/Makefile.build:257: drivers/gpu/drm/i915/intel_lrc.o] Error 1",
+      "revId": "b205d352cafc1259deba1837d2858266371c3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

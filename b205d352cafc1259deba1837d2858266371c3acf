@@ -16,6 +16,24 @@
       "revId": "b205d352cafc1259deba1837d2858266371c3acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618eada9_a1e68d55",
+        "filename": "drivers/gpu/drm/i915/intel_lrc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1001815
+      },
+      "writtenOn": "2018-01-09T22:44:19Z",
+      "side": 1,
+      "message": "Yes, I screw up in one of the rebases.  It should be fixed now.",
+      "parentUuid": "ec19bbca_2c981eae",
+      "revId": "b205d352cafc1259deba1837d2858266371c3acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45e600ce_fdcdd1cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T19:19:36Z",
+      "side": 1,
+      "message": "I\u0027m more of the opinion that these patches should be kept as pristine as possible. So if there\u0027s no other reason than \"not needed\", I\u0027d much rather have an UPSTREAM backport of the original.",
+      "revId": "8c792b4d7d26107ef58304b331e541c4757fe61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

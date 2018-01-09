@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79f0497a_30c20a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T21:41:11Z",
+      "side": 1,
+      "message": "(cherry picked from ...)",
+      "revId": "9069ac54684d43faef728dd22525448d4bc2d3e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

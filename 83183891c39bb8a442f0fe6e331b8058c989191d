@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c04160e1_a497b696",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-01-09T18:42:57Z",
+      "side": 1,
+      "message": "e) Explore if the otg reset in drivers/usb/dwc3/dwc3-rockchip.c (and its entire complexity) is still needed.",
+      "revId": "83183891c39bb8a442f0fe6e331b8058c989191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

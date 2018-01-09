@@ -16,6 +16,24 @@
       "revId": "49c556224aea2df54e96d611325db00f8a91b923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e28a92_f4af9f37",
+        "filename": "drivers/gpu/drm/i915/i915_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4032,
+      "author": {
+        "id": 1001815
+      },
+      "writtenOn": "2018-01-09T21:38:52Z",
+      "side": 1,
+      "message": "This is a mistake, it should be part of the previous patch.  As for the ring engine change, the original cherry-picks use engine as it was renamed in some refactoring that happened before this change.  I would want to avoid bringing those changes as it will require extra rework.",
+      "parentUuid": "7d694cd8_4faa5196",
+      "revId": "49c556224aea2df54e96d611325db00f8a91b923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

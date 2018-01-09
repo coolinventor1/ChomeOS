@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dff15ed9_5751870d",
+        "filename": "drivers/gpu/drm/i915/i915_irq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-01-09T23:12:50Z",
+      "side": 1,
+      "message": "Is there something cheaper like for instance reading the TSC? Relative time is probably enough and better.",
+      "revId": "e2fbab52b9670decfa36b7485a15ad54fd67c010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e99667_71fc01e4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12888,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-01-09T23:12:50Z",
+      "side": 1,
+      "message": "I think something like: \"last irq was x msecs ago\" would be more useful.",
+      "revId": "e2fbab52b9670decfa36b7485a15ad54fd67c010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

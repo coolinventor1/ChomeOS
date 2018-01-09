@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb37b682_9100a6b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2018-01-09T08:52:39Z",
+      "side": 1,
+      "message": "s/CHROMIUM/FROMLIST/ now that it\u0027s sent to\nhttps://patchwork.linuxtv.org/patch/46370.",
+      "revId": "b6e5cf688369515e8d24ff0cc9e3ab5239a2c429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93807945_0dbc4dc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-01-09T19:44:50Z",
+      "side": 1,
+      "message": "It worries me that we are putting random delay in kernel to postpone sending reset command to the controller to avoid race condition. There is no guarantee that the time taken for the future controllers to reboot (assuming they have the same issues) would be similar to 7265. How long does it take for 7265 to reboot?",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "e0f25eb1b9dc0b249042b12c1d9423bc4b44af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

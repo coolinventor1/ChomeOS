@@ -42,3 +42,6 @@ hci_uart-$(CONFIG_BT_HCIUART_MRVL)	+= hci_mrvl.o
 hci_uart-objs				:= $(hci_uart-y)
 
 ccflags-y += -D__CHECK_ENDIAN__
+
+# Enable debug logs for some important files.
+CFLAGS_btusb.o := -DDEBUG

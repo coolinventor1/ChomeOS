@@ -22,3 +22,13 @@ bluetooth-$(CONFIG_BT_DEBUGFS) += hci_debugfs.o
 bluetooth-$(CONFIG_BT_SELFTEST) += selftest.o
 
 subdir-ccflags-y += -D__CHECK_ENDIAN__
+
+# Enable debug logs for some important files.
+CFLAGS_mgmt.o := -DDEBUG
+CFLAGS_hci_conn.o := -DDEBUG
+CFLAGS_hci_core.o := -DDEBUG
+CFLAGS_hci_event.o := -DDEBUG
+CFLAGS_hci_request.o := -DDEBUG
+
+CFLAGS_hci_sock.o := -DDEBUG
+CFLAGS_mgmt_util.o := -DDEBUG

@@ -16,6 +16,24 @@
       "revId": "9069ac54684d43faef728dd22525448d4bc2d3e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882aa38c_522e6929",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001815
+      },
+      "writtenOn": "2018-01-09T22:07:30Z",
+      "side": 1,
+      "message": "Ok, this raises another question.\n\nAll these patches were cherry-picked from v4.4 ChromeOS kernel, and as such all the (cherry-picked from...) where left untouched, which reflect upstream sha\u0027s.  Is this correct?\n\nFor this particular, should I use v4.4 sha or should I look for upstream sha.  In 4.4 ChromeOS kernel this patch was taken straight from drm-next",
+      "parentUuid": "79f0497a_30c20a22",
+      "revId": "9069ac54684d43faef728dd22525448d4bc2d3e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

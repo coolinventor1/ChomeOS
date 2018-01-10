@@ -22,6 +22,23 @@
       "revId": "e0f25eb1b9dc0b249042b12c1d9423bc4b44af81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85678b1_f085758d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2018-01-10T01:07:28Z",
+      "side": 1,
+      "message": "Looking at the comments above, the reset command was used before for a buggy controller. Is this reset command still required today?",
+      "revId": "e0f25eb1b9dc0b249042b12c1d9423bc4b44af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

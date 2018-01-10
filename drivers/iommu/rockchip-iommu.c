@@ -1399,7 +1399,7 @@ static int rk_iommu_probe(struct platform_device *pdev)
 	if (atomic_dec_and_test(&rk_iommu_probes_pending))
 		bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
 
-	of_iommu_set_ops(dev->of_node, &rk_iommu_ops);
+	iommu_register_instance(dev->fwnode, &rk_iommu_ops);
 
 	return 0;
 }

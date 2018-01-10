@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08cdafd_934c673a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T17:31:40Z",
+      "side": 1,
+      "message": "What? No. It was *already* in between\n\n#ifdef CONFIG_REGMAP\n...\n#endif\n\nwhereas upstream, it\u0027s outside of the #ifdef. Your v1-\u003ev2 change didn\u0027t make any difference.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "57f575b756e96665019ed9834cf138e658fbebf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad657f20_0c3e1fd0",
+        "filename": "include/linux/regmap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T17:31:40Z",
+      "side": 1,
+      "message": "This needs to be *below* the regmap_read_poll_timeout() macro.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "57f575b756e96665019ed9834cf138e658fbebf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

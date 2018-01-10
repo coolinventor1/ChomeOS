@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f07fa86_b4fe7d36",
+        "filename": "drivers/gpu/drm/i915/i915_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2018-01-10T02:23:53Z",
+      "side": 0,
+      "message": "I\u0027m surprised this ever compiled...",
+      "range": {
+        "startLine": 3399,
+        "startChar": 0,
+        "endLine": 3399,
+        "endChar": 28
+      },
+      "revId": "6d3d3ca1d226a8f45c819071e53f59a6fcb976cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

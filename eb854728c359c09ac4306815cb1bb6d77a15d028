@@ -69,6 +69,30 @@
       "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29af5664_ed044c18",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T02:22:56Z",
+      "side": 1,
+      "message": "(By the time we get to the kernel, they\u0027re no longer being used as straps. But the principle is still true I think.)",
+      "parentUuid": "a384e397_be0da65d",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

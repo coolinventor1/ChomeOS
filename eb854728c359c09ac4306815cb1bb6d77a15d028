@@ -45,6 +45,30 @@
       "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a384e397_be0da65d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-10T02:12:10Z",
+      "side": 1,
+      "message": "I also think we shouldn\u0027t mess with these pins, especially since they are assigned to other functions (strapping).",
+      "parentUuid": "ac2e67c1_8c5c8a87",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "f8edd5d7f23acd00204d45bfb756e1bb2956a76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d6311e_65463aff",
+        "filename": "kernel/cpu_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2018-01-10T20:28:13Z",
+      "side": 1,
+      "message": "It seems that a lot of drivers don\u0027t use the CPU_PM_ENTER_FAILED transition at all, so I think it\u0027s best to fix it this way (you also mentioned in person that the *_FAILED transition states seems useless).\n\nAs we talked about in person, we should probably fix the bug then try to remove the unneeded transition states in a later patch.",
+      "parentUuid": "4af2989b_f425c22a",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "f8edd5d7f23acd00204d45bfb756e1bb2956a76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -2227,6 +2227,7 @@ i915_gem_object_put_pages_gtt(struct drm_i915_gem_object *obj,
 {
 	struct sgt_iter sgt_iter;
 	struct page *page;
+	struct address_space *mapping;
 
 	__i915_gem_object_release_shmem(obj, pages, true);
 
@@ -2245,6 +2246,10 @@ i915_gem_object_put_pages_gtt(struct drm_i915_gem_object *obj,
 		page_cache_release(page);
 	}
 	obj->mm.dirty = false;
+
+	mapping = file_inode(obj->base.filp)->i_mapping;
+	mapping_clear_unevictable(mapping);
+	shmem_unlock_mapping(mapping);
 
 	sg_free_table(pages);
 	kfree(pages);
@@ -2355,6 +2360,7 @@ rebuild_st:
 	 * Fail silently without starting the shrinker
 	 */
 	mapping = file_inode(obj->base.filp)->i_mapping;
+	mapping_set_unevictable(mapping);
 	gfp = mapping_gfp_constraint(mapping, ~(__GFP_IO | __GFP_RECLAIM));
 	gfp |= __GFP_NORETRY | __GFP_NOWARN;
 	sg = st->sgl;
@@ -2429,6 +2435,8 @@ err_sg:
 err_pages:
 	for_each_sgt_page(page, sgt_iter, st)
 		page_cache_release(page);
+	mapping_clear_unevictable(mapping);
+	shmem_unlock_mapping(mapping);
 	sg_free_table(st);
 	kfree(st);
 

@@ -46,6 +46,30 @@
       "revId": "f8edd5d7f23acd00204d45bfb756e1bb2956a76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67fadc1_74f366b7",
+        "filename": "kernel/cpu_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T20:32:31Z",
+      "side": 1,
+      "message": "SGTM. Or maybe somebody upstream can explain how *_FAILED is not useless.",
+      "parentUuid": "c4d6311e_65463aff",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "f8edd5d7f23acd00204d45bfb756e1bb2956a76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

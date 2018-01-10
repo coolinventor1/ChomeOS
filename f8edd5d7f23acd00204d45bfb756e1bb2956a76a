@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4af2989b_f425c22a",
+        "filename": "kernel/cpu_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T01:02:31Z",
+      "side": 1,
+      "message": "Actually, I really don\u0027t understand the difference between the CPU_PM_EXIT and CPU_PM_ENTER_FAILED transitions. Should this be a *_FAILED state? All the CPU_PM_ENTER notifications succeeded, but only the cluster_pm ones failed. But we never actually *did* anything extra (e.g., we don\u0027t offline the CPU(s) until much later).",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "f8edd5d7f23acd00204d45bfb756e1bb2956a76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

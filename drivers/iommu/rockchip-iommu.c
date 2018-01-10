@@ -1399,6 +1399,8 @@ static int rk_iommu_probe(struct platform_device *pdev)
 	if (atomic_dec_and_test(&rk_iommu_probes_pending))
 		bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
 
+	of_iommu_set_ops(dev->of_node, &rk_iommu_ops);
+
 	return 0;
 }
 
@@ -1444,21 +1446,10 @@ subsys_initcall(rk_iommu_init);
 
 static int __init rk_iommu_of_setup(struct device_node *np)
 {
-	struct platform_device *pdev;
-
 	if (!of_device_is_available(np))
 		return 0;
 
 	atomic_inc(&rk_iommu_probes_pending);
-
-	pdev = of_platform_device_create(np, NULL, platform_bus_type.dev_root);
-	if (IS_ERR(pdev)) {
-		pr_err("Failed to create platform device for IOMMU %s\n",
-		       of_node_full_name(np));
-		return PTR_ERR(pdev);
-	}
-
-	of_iommu_set_ops(np, &rk_iommu_ops);
 
 	return 0;
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ca6c36_d98a69b8",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-10T19:38:11Z",
+      "side": 1,
+      "message": "As commented upstream, this 5 doesn\u0027t make tons of sense to me.",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 13
+      },
+      "revId": "65f3f8796b8a686c126ae57b6478d597e0b48613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47478cff_5b796ec0",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-10T19:38:11Z",
+      "side": 1,
+      "message": "Ideally this should say \"failed\", not \"timeout\".",
+      "range": {
+        "startLine": 179,
+        "startChar": 22,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "65f3f8796b8a686c126ae57b6478d597e0b48613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

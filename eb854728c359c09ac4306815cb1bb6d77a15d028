@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16cfcb2a_0070ed1e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T00:36:58Z",
+      "side": 1,
+      "message": "I think this would be clearer if you *just* use the phandle, outside of this \u0026pinctrl block, similarly to how we override a lot of other pin configurations (e.g., wifi_perst_l). So it\u0027d be:\n\n\u0026i2s0_8ch_bus {\n    rockchip,pins \u003d ...;\n};",
+      "range": {
+        "startLine": 553,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 30
+      },
+      "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2e67c1_8c5c8a87",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T00:36:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be removed from this list entirely?",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 561,
+        "endChar": 37
+      },
+      "revId": "eb854728c359c09ac4306815cb1bb6d77a15d028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

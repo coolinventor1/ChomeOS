@@ -46,6 +46,30 @@
       "revId": "50eaae2d7fe1e2882471a0412bcc654a3b7458ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edeebc83_1dd00b9e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-10T00:36:58Z",
+      "side": 1,
+      "message": "If they\u0027re not used as I2S on our device, why are we configuring them as I2S at all? Seems like that could cause leakages, at least? So rather than \u0027pull_none\u0027 (as in the later version), shouldn\u0027t they be removed from this list entirely (and left at default GPIO states, or whatever firmware does with them to read straps)?",
+      "parentUuid": "ebaa8651_599a520c",
+      "range": {
+        "startLine": 543,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 41
+      },
+      "revId": "50eaae2d7fe1e2882471a0412bcc654a3b7458ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

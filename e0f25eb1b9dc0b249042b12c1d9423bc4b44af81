@@ -39,6 +39,24 @@
       "revId": "e0f25eb1b9dc0b249042b12c1d9423bc4b44af81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a7cda2_6a15356a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-01-10T02:20:30Z",
+      "side": 1,
+      "message": "This fix was for WSP. same code/driver applicable to StP. No issue observe in Stp so far. lets try if this delay improve the recovery. Followed by we need to be optimize before merge.",
+      "parentUuid": "f85678b1_f085758d",
+      "revId": "e0f25eb1b9dc0b249042b12c1d9423bc4b44af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

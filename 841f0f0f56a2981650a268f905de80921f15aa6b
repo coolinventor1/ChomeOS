@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6307f8b_394ce50a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-11T23:00:29Z",
+      "side": 1,
+      "message": "This didn\u0027t cherry-pick cleanly.  It looks like we have this commit in our tree:\n\n  6bd6ae2dfc7e drm/msm: fix error path cleanup\n\n...but cd414f3d931687eb1ebeb87533d85537e315f195 is based on a tree that didn\u0027t have that commit.  Presumably it was resolved in a merge upstream.\n\nThat\u0027s fine, but it\u0027s nice to include the \"Conflicts\" line in the commit message so that reviewers know to be more careful and double-check your work.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "841f0f0f56a2981650a268f905de80921f15aa6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

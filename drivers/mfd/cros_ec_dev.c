@@ -559,6 +559,7 @@ static __maybe_unused int ec_device_suspend(struct device *dev)
 	cros_ec_debugfs_suspend(ec);
 
 	lb_suspend(ec);
+	cros_ec_debugfs_suspend(ec);
 
 	return 0;
 }
@@ -570,6 +571,7 @@ static __maybe_unused int ec_device_resume(struct device *dev)
 	cros_ec_debugfs_resume(ec);
 
 	lb_resume(ec);
+	cros_ec_debugfs_resume(ec);
 
 	return 0;
 }

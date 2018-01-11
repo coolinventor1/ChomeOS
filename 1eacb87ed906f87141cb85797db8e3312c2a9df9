@@ -22,6 +22,30 @@
       "revId": "1eacb87ed906f87141cb85797db8e3312c2a9df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e62945_2d3ed33e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-11T14:01:15Z",
+      "side": 1,
+      "message": "I feel like that would take me way more than a month :)\n\nThanks for the review!",
+      "parentUuid": "888503dc_96f9e9e3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "1eacb87ed906f87141cb85797db8e3312c2a9df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

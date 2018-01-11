@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0ea20c4_6d2b3203",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-11T17:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715ca475_71953b42",
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5edc1c8_867e8c9a",
         "filename": "drivers/gpu/drm/img-rogue/1.8/pvrsrv.c",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ba8df824_ebf585fd",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/pvrsrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-11T17:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5edc1c8_867e8c9a",
+      "range": {
+        "startLine": 445,
+        "startChar": 33,
+        "endLine": 445,
+        "endChar": 43
+      },
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c7b893_0b834ea2",
         "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-12-19T18:31:18Z",
       "side": 1,
       "message": "It is really not obvious to me how to translate these variable names to the labels you use in the string.\n\nThe most striking example is that the use of \"calibrated\" it two different places.",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 91
+      },
+      "revId": "fbcff37f5d3987643fdb6a4a887da5137f443ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ef0b8de_3e6b87ac",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/rgxpower.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-11T17:00:55Z",
+      "side": 1,
+      "message": "By \"calibrated\" clock speed we mean a frequency calculated by the driver by sampling the CPU and GPU timers together at two different points in time, and then figuring out what the GPU clock speed was between those two points.\n\nIn the debug patch, both ui32PowerEventCalibratedClockSpeed and ui32ForcedIdleCalibratedClockSpeed are calibrated clock speeds.\n\nThe first one is calculated using as points in time certain GPU power events (DVFS, power on/off), and it is also calculated periodically.\n\nThe second one, added by the debug patch, is calculated around the time when the driver waits for a forced idle request to complete. It is calculated only if a request times out.\n\nThe system layer clock speed mentioned in the error message is the clock speed provided by the customer.\n\nNote that this change is temporary and only used as an experiment (will revert it once we collect the related information).",
+      "parentUuid": "c0c7b893_0b834ea2",
       "range": {
         "startLine": 844,
         "startChar": 0,

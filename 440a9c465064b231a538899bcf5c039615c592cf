@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb84806d_08d00f25",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/config_kernel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-12T04:12:31Z",
+      "side": 1,
+      "message": "Thanks for the reminding. It has been fixed.",
+      "parentUuid": "0552dbd5_7f8d1ac4",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "440a9c465064b231a538899bcf5c039615c592cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1655b62b_5a725393",
         "filename": "drivers/gpu/drm/img-rogue/1.8/config_kernel.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-11T21:48:41Z",
       "side": 1,
       "message": "what does this change do?  Did you mention it in the commit message?",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "440a9c465064b231a538899bcf5c039615c592cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0704aee5_3b53aad5",
+        "filename": "drivers/gpu/drm/img-rogue/1.8/config_kernel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-12T04:12:31Z",
+      "side": 1,
+      "message": "It denotes the generating format of firmware log as trace (sorry that we do not have a specific meaning macro naming for that)",
+      "parentUuid": "1655b62b_5a725393",
       "range": {
         "startLine": 30,
         "startChar": 21,

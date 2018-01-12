@@ -85,8 +85,10 @@ bool drm_dp_clock_recovery_ok(const u8 link_status[DP_LINK_STATUS_SIZE],
 
 	for (lane = 0; lane < lane_count; lane++) {
 		lane_status = dp_get_lane_status(link_status, lane);
-		if ((lane_status & DP_LANE_CR_DONE) == 0)
+		if ((lane_status & DP_LANE_CR_DONE) == 0){
+			DRM_ERROR("DRM_DP_CLOCK_RECOVER: %d lane failed\n", lane);
 			return false;
+		}
 	}
 	return true;
 }

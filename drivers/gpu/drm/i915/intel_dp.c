@@ -98,8 +98,7 @@ static const int bxt_rates[] = { 162000, 216000, 243000, 270000,
 				  324000, 432000, 540000 };
 static const int skl_rates[] = { 162000, 216000, 270000,
 				  324000, 432000, 540000 };
-static const int cnl_rates[] = { 162000, 216000, 270000,
-				 324000 };
+static const int cnl_rates[] = { 162000, 216000, 270000, 540000 };
 static const int default_rates[] = { 162000, 270000, 540000 };
 
 /**
@@ -401,6 +400,8 @@ intel_dp_mode_valid(struct drm_connector *connector,
 	if (intel_dp_is_edp(intel_dp) && (mode->type & DRM_MODE_TYPE_PREFERRED))
 		return MODE_OK;
 
+	DRM_ERROR("%d mode_rate, %d max_rate, %d target_clock, %d max_dotclock\n",
+	mode_rate, max_rate, target_clock, max_dotclk);
 	if (mode_rate > max_rate || target_clock > max_dotclk)
 		return MODE_CLOCK_HIGH;
 

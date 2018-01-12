@@ -22,6 +22,30 @@
       "revId": "4a0431eeb71eb1fcf9b1c5859b02967bd9e63e5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b898b47_c72f9195",
+        "filename": "drivers/gpu/drm/img-rogue/1.9/pvrsrv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2018-01-12T03:46:11Z",
+      "side": 1,
+      "message": "No change in this patch but in commit d0ae0782b9da41e8894245974814a07fb5165fd4.",
+      "parentUuid": "dbaeadd5_24c5ed2e",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 38
+      },
+      "revId": "4a0431eeb71eb1fcf9b1c5859b02967bd9e63e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

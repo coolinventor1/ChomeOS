@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e67a552d_33df102f",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-01-13T00:38:08Z",
+      "side": 1,
+      "message": "Move to CL:831812",
+      "revId": "f729ec9cb18580448ab66aab512ed611bb6896f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

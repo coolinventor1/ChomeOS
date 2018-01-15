@@ -177,6 +177,14 @@ config BATTERY_BQ27XXX_PLATFORM
 	help
 	  Say Y here to enable support for batteries with BQ27xxx (HDQ) chips.
 
+config BATTERY_CROS
+	tristate "Chrome OS EC battery"
+	depends on MFD_CROS_EC
+	default n
+	help
+	  Say Y here to enable Chrome OS EC based battery driver. This driver
+          gets information from batteries using EC host commands.
+
 config BATTERY_DA9030
 	tristate "DA9030 battery driver"
 	depends on PMIC_DA903X

@@ -422,6 +422,24 @@ static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 	return ec->features[feature / 32] & EC_FEATURE_MASK_0(feature);
 }
 
+static const struct mfd_cell cros_battery_devs[] = {
+	{
+		.name = "cros-battery",
+		.id   = -1,
+	},
+};
+
+static void cros_ec_battery_register(struct cros_ec_dev *ec)
+{
+	int ret;
+
+	ret = mfd_add_devices(ec->dev, 0, cros_battery_devs,
+			      ARRAY_SIZE(cros_battery_devs),
+			      NULL, 0, NULL);
+	if (ret)
+		dev_err(ec->dev, "failed to add battery device\n");
+}
+
 static const struct mfd_cell cros_usb_pd_charger_devs[] = {
 	{
 		.name = "cros-usb-pd-charger",
@@ -697,6 +715,12 @@ static int ec_device_probe(struct platform_device *pdev)
 		dev_err(dev, "dev_set_name failed => %d\n", retval);
 		goto set_named_failed;
 	}
+
+	/*
+	 * Register extra battery, the driver only adds the devices that are
+	 * required, if any.
+	 */
+	cros_ec_battery_register(ec);
 
 	/* check whether this EC instance has the PD charge manager */
 	if (cros_ec_check_features(ec, EC_FEATURE_USB_PD))

@@ -16,6 +16,24 @@
       "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b36af19_c6e4edf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-17T09:13:17Z",
+      "side": 1,
+      "message": "i have no idea of this, the order is followed upstream...\n\ncould be something related to upstream merge...",
+      "parentUuid": "766c7981_690a7e36",
+      "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40c6f1fa_9f2a5493",
+        "filename": "sound/soc/intel/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114159
+      },
+      "writtenOn": "2018-01-17T15:48:42Z",
+      "side": 1,
+      "message": "This should be:\n    depends on SND_SOC_INTEL_SKYLAKE\notherwise build will fail.",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 35
+      },
+      "revId": "36401a8c8a37117f3b20581939b44a2540d8368e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

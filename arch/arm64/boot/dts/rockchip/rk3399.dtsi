@@ -418,8 +418,6 @@
 		clock-names = "clk_usb3otg0_ref", "clk_usb3otg0_suspend",
 			      "aclk_usb3otg0", "aclk_usb3_rksoc_axi_perf",
 			      "aclk_usb3", "aclk_usb3_grf";
-		resets = <&cru SRST_A_USB3_OTG0>;
-		reset-names = "usb3-otg";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
@@ -455,8 +453,6 @@
 		clock-names = "clk_usb3otg1_ref", "clk_usb3otg1_suspend",
 			      "aclk_usb3otg1", "aclk_usb3_rksoc_axi_perf",
 			      "aclk_usb3", "aclk_usb3_grf";
-		resets = <&cru SRST_A_USB3_OTG1>;
-		reset-names = "usb3-otg";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;

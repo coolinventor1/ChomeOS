@@ -37,7 +37,6 @@ struct dwc3_rockchip {
 	bool			suspended;
 	struct device		*dev;
 	struct clk		**clks;
-	struct reset_control	*otg_rst;
 	struct extcon_dev	*edev;
 	struct notifier_block	host_nb;
 	struct work_struct	otg_work;
@@ -92,34 +91,6 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 	if (extcon_get_cable_state_(edev, EXTCON_USB_HOST) > 0) {
 		if (rockchip->populated)
 			goto out;
-
-		/*
-		 * We have to reset the OTG after the USB cable has been
-		 * inserted before we can initialize it.
-		 * Without this reset, USB3 devices connected to various
-		 * docking stations such as Anker Premium USB-C hub
-		 * may not be discovered at all.
-		 *
-		 * Give the port some time to settle before resetting it.
-		 * Non-scientific experiments suggest that this additional
-		 * delay helps to avoid 'port not accepting address' errors
-		 * (error -71). Note that a delay of 50 mS was found to be
-		 * insufficient.
-		 */
-		msleep(100);
-		reset_control_assert(rockchip->otg_rst);
-		reset_control_deassert(rockchip->otg_rst);
-
-		/*
-		 * The following sleep helps to ensure that some special
-		 * USB3 devices are discovered.
-		 * 1. USB3 Ethernet devices which are already inserted
-		 *    when booting need to sleep at least 10ms.
-		 * 2. USB3 Apple USB-C Dock with USB3 Transcend Flash
-		 *    Drive 16GB already inserted need to sleep at least
-		 *    300ms to ensure that it is discovered successfully.
-		 */
-		msleep(300);
 
 		/* Don't abort on errors. Just report it. */
 		err = dwc3_rockchip_of_populate(rockchip);
@@ -257,13 +228,6 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mutex_init(&rockchip->lock);
-
-	rockchip->otg_rst = devm_reset_control_get(dev, "usb3-otg");
-	if (IS_ERR(rockchip->otg_rst)) {
-		if (PTR_ERR(rockchip->otg_rst) != -EPROBE_DEFER)
-			dev_err(dev, "could not get reset controller\n");
-		return PTR_ERR(rockchip->otg_rst);
-	}
 
 	platform_set_drvdata(pdev, rockchip);
 	rockchip->dev = dev;

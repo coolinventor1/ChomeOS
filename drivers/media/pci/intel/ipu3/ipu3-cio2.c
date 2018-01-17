@@ -1067,6 +1067,7 @@ static void cio2_vb2_stop_streaming(struct vb2_queue *vq)
 		dev_err(&cio2->pci_dev->dev, "failed to stop CSI2 streaming\n");
 
 	cio2_hw_exit(cio2, q);
+	synchronize_irq(cio2->pci_dev->irq);
 	cio2_vb2_return_all_buffers(q, VB2_BUF_STATE_ERROR);
 	media_entity_pipeline_stop(&q->vdev.entity);
 	pm_runtime_put(&cio2->pci_dev->dev);

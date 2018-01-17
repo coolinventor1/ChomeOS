@@ -1622,6 +1622,7 @@ static int vop_create_crtc(struct vop *vop)
 				   rotation_property,
 				   DRM_ROTATE_0);
 
+	drm_plane_enable_color_mgmt(primary, 0, true, 0);
 	if (ret)
 		goto err_cleanup_planes;
 
@@ -1655,6 +1656,7 @@ static int vop_create_crtc(struct vop *vop)
 		drm_object_attach_property(&vop_win->base.base,
 					   rotation_property,
 					   DRM_ROTATE_0);
+		drm_plane_enable_color_mgmt(&vop_win->base, 0, true, 0);
 	}
 
 	port = of_get_child_by_name(dev->of_node, "port");

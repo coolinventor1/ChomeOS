@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766c7981_690a7e36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-17T09:07:15Z",
+      "side": 1,
+      "message": "This is cherry-picked in CL:859182. Should the order of CLs be changed?",
+      "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

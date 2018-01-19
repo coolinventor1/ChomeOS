@@ -383,6 +383,9 @@ static int dwc3_rockchip_resume(struct device *dev)
 {
 	struct dwc3_rockchip *rockchip = dev_get_drvdata(dev);
 
+	reset_control_assert(rockchip->otg_rst);
+	reset_control_deassert(rockchip->otg_rst);
+
 	rockchip->suspended = false;
 
 	if (rockchip->edev)

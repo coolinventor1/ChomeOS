@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4452c9b_cd32fb47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2018-01-19T22:45:28Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, it seems like the title should read\n\"Add color conversion registers\" and then only refer\nto YUV2YUV registers, since reading the datasheet there\u0027re\nYUV2YUV _and_ RGB2RGB (at least on Win0/Win1 layer), and\nhere we\u0027re just wiring the YUV2YUV ones.\n\nWait, I\u0027m re-reading the upstream rockchip_vop_reg.h and I\nthink I understand: the registers are called \n  RK3399_WIN?_YUV2YUV_3X3\nwhereas they configure the RGB2RGB. Confusing as hell, because\nthe struct where they\u0027re all bundled is called, somewhat\nmisguidingly, |vop_yuv2yuv| :-)",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "e45bdb3d00471b364e25ebe04b7392c528241c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

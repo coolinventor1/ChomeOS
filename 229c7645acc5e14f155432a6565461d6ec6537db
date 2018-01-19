@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ddeca0d_de210c78",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2018-01-19T22:45:28Z",
+      "side": 0,
+      "message": "It seems like |win0_enable| and |win1_enable|\nwere not initialized nor used on ToT :-S",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "229c7645acc5e14f155432a6565461d6ec6537db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

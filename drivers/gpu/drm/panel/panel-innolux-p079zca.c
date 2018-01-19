@@ -121,10 +121,12 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 {
 	struct innolux_panel *innolux = to_innolux_panel(panel);
 	int err;
+	bool first_pass = true;
 
 	if (innolux->prepared)
 		return 0;
 
+prepare:
 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
 
 	err = regulator_enable(innolux->vddi);
@@ -198,6 +200,17 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 	usleep_range(5000, 6000);
 
 	innolux->prepared = true;
+
+	/*
+	 * HACK: For unknown reasons panels without OTP programming are
+	 * often not properly initialized in the first pass. A
+	 * re-initialization appears to initialize the panel reliably.
+	 */
+	if (first_pass) {
+		innolux_panel_unprepare(panel);
+		first_pass = false;
+		goto prepare;
+	}
 
 	return 0;
 

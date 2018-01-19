@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c3e1dba_d5bf4bc4",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-19T00:59:31Z",
+      "side": 1,
+      "message": "This CL has, among other problems, whitespace issues. These spaces should be tabs.",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 4
+      },
+      "revId": "518f3284dd9e0c307abc0af8c3f77e5e9e3c4cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

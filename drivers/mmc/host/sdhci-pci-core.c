@@ -1313,7 +1313,9 @@ static const struct pci_device_id pci_ids[] = {
 	SDHCI_PCI_DEVICE(O2, FUJIN2,   o2),
 	SDHCI_PCI_DEVICE(O2, SDS0,     o2),
 	SDHCI_PCI_DEVICE(O2, SDS1,     o2),
+#if 0
 	SDHCI_PCI_DEVICE(O2, SEABIRD0, o2),
+#endif
 	SDHCI_PCI_DEVICE(O2, SEABIRD1, o2),
 	SDHCI_PCI_DEVICE_CLASS(AMD, SYSTEM_SDHCI, PCI_CLASS_MASK, amd),
 	/* Generic SD host controller */
@@ -1649,6 +1651,11 @@ static int sdhci_pci_probe(struct pci_dev *pdev,
 
 	u8 slots, first_bar;
 	int ret, i;
+
+	if (pdev->device == PCI_DEVICE_ID_O2_SEABIRD0) {
+		dev_err(&pdev->dev, "Forcing probe failure for O2 SEABIRD device.\n");
+		return -ENODEV;
+	}
 
 	BUG_ON(pdev == NULL);
 	BUG_ON(ent == NULL);

@@ -121,6 +121,7 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 {
 	struct innolux_panel *innolux = to_innolux_panel(panel);
 	int err;
+	static bool initial_prepare = true;
 
 	if (innolux->prepared)
 		return 0;
@@ -198,6 +199,12 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 	usleep_range(5000, 6000);
 
 	innolux->prepared = true;
+
+	if (initial_prepare) {
+		initial_prepare = false;
+		innolux_panel_unprepare(panel);
+		innolux_panel_prepare(panel);
+	}
 
 	return 0;
 

@@ -22,6 +22,30 @@
       "revId": "229c7645acc5e14f155432a6565461d6ec6537db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7962fd_b2b68ff6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-01-20T01:02:47Z",
+      "side": 0,
+      "message": "Yep, my fault, I think I added them originally since I was confused by the naming of the registers and I thought we\u0027d need to enable YUV2YUV_3X3 to set the coefficients of YUV2YUV_Y2R. Then I forgot to remove them. :/",
+      "parentUuid": "5ddeca0d_de210c78",
+      "range": {
+        "startLine": 103,
+        "startChar": 16,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "229c7645acc5e14f155432a6565461d6ec6537db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

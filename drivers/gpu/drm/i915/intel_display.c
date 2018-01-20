@@ -14092,9 +14092,12 @@ intel_disable_cursor_plane(struct drm_plane *plane,
 			   struct drm_crtc *crtc)
 {
 	struct intel_crtc *intel_crtc = to_intel_crtc(crtc);
+	struct drm_i915_private *dev_priv = to_i915(plane->dev);
 
 	intel_crtc->cursor_addr = 0;
 	intel_crtc_update_cursor(crtc, NULL);
+
+	intel_wait_for_vblank(dev_priv, intel_crtc->pipe);
 }
 
 static void

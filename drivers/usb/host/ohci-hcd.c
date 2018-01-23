@@ -324,6 +324,14 @@ static int ohci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
 		 * some upcoming INTR_SF to call finish_unlinks()
 		 */
 		urb_priv = urb->hcpriv;
+
+		if (status == -ENOENT) {
+			if (ed_to_kill)
+				dump_stack();
+
+			ed_to_kill = urb_priv->ed;
+		}
+
 		if (urb_priv->ed->state == ED_OPER)
 			start_ed_unlink(ohci, urb_priv->ed);
 

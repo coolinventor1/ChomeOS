@@ -10,6 +10,8 @@
 #include <linux/irq.h>
 #include <linux/slab.h>
 
+static struct ed *ed_to_kill;
+
 static void urb_free_priv (struct ohci_hcd *hc, urb_priv_t *urb_priv)
 {
 	int		last = urb_priv->length - 1;
@@ -484,6 +486,11 @@ static void start_ed_unlink (struct ohci_hcd *ohci, struct ed *ed)
 {
 	ed->hwINFO |= cpu_to_hc32 (ohci, ED_DEQUEUE);
 	ed_deschedule (ohci, ed);
+
+	if (ed == ed_to_kill)
+		printk("%s, %d, next:%p, prev:%p, ed_rm_list:%p\n",
+			__func__, __LINE__, ed->ed_next, ed->ed_prev,
+			ohci->ed_rm_list);
 
 	/* rm_list is just singly linked, for simplicity */
 	ed->ed_next = ohci->ed_rm_list;
@@ -1014,6 +1021,11 @@ skip_ed:
 		wmb();
 		ed->hwINFO &= ~cpu_to_hc32(ohci, ED_SKIP | ED_DEQUEUE);
 
+		if (ed == ed_to_kill)
+			printk("%s, %d, next:%p, last:%p, ed_rm_list:%p\n",
+				__func__, __LINE__, ed->ed_next, *last,
+				ohci->ed_rm_list);
+
 		/* reentrancy:  if we drop the schedule lock, someone might
 		 * have modified this list.  normally it's just prepending
 		 * entries (which we'd ignore), but paranoia won't hurt.
@@ -1072,6 +1084,9 @@ rescan_this:
 			if (urb_priv->td_cnt >= urb_priv->length) {
 				modified = completed = 1;
 				finish_urb(ohci, urb, 0);
+				if (ed == ed_to_kill)
+					printk("%s, %d, finish_urb\n",
+						__func__, __LINE__);
 			}
 		}
 		if (completed && !list_empty (&ed->td_list))
@@ -1089,6 +1104,11 @@ rescan_this:
 		} else if (ohci->rh_state == OHCI_RH_RUNNING) {
 			ed_schedule(ohci, ed);
 		} else {
+			if (ed == ed_to_kill)
+				printk("%s, %d, next:%p, last:%p, ed_rm_list:%p\n",
+					__func__, __LINE__, ed->ed_next, *last,
+					ohci->ed_rm_list);
+
 			ed->ed_next = ohci->ed_rm_list;
 			ohci->ed_rm_list = ed;
 			/* Don't loop on the same ED */
@@ -1158,8 +1178,11 @@ static void takeback_td(struct ohci_hcd *ohci, struct td *td)
 	urb_priv->td_cnt++;
 
 	/* If all this urb's TDs are done, call complete() */
-	if (urb_priv->td_cnt >= urb_priv->length)
+	if (urb_priv->td_cnt >= urb_priv->length) {
+		if (ed == ed_to_kill)
+			printk("%s, %d, finish_urb\n", __func__, __LINE__);
 		finish_urb(ohci, urb, status);
+	}
 
 	/* clean schedule:  unlink EDs that are no longer busy */
 	if (list_empty(&ed->td_list)) {

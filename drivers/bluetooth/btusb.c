@@ -1101,10 +1101,13 @@ failed:
 
 static void btusb_stop_traffic(struct btusb_data *data)
 {
+	dump_stack();
+	printk("jeffy %s, %d\n", __func__, __LINE__);
 	usb_kill_anchored_urbs(&data->intr_anchor);
 	usb_kill_anchored_urbs(&data->bulk_anchor);
 	usb_kill_anchored_urbs(&data->isoc_anchor);
 	usb_kill_anchored_urbs(&data->diag_anchor);
+	printk("jeffy %s, %d\n", __func__, __LINE__);
 }
 
 static int btusb_close(struct hci_dev *hdev)

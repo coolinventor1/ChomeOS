@@ -36,6 +36,7 @@
 #include <asm/smap.h>
 #include <asm/pgtable_types.h>
 #include <asm/kaiser.h>
+#include <asm/nospec-branch.h>
 #include <linux/err.h>
 
 /* Avoid __ASSEMBLER__'ifying <linux/audit.h> just for this.  */
@@ -196,12 +197,22 @@ entry_SYSCALL_64_fastpath:
 # endif /* CONFIG_ALT_SYSCALL */
 #endif
 	movq	%r10, %rcx
+<<<<<<< HEAD   (e925de CHROMIUM: arm64: dts: rockchip: set DISPLAY_RST_L to pull do)
 #ifdef CONFIG_ALT_SYSCALL
 	movq	ASM_THREAD_INFO(TI_sys_call_table, %rsp, SIZEOF_PTREGS), %r11
 	call	*(%r11, %rax, 8)
+=======
+#ifdef CONFIG_RETPOLINE
+	movq	sys_call_table(, %rax, 8), %rax
+	call	__x86_indirect_thunk_rax
+>>>>>>> BRANCH (f0d0a9 Linux 4.4.113)
 #else
 	call	*sys_call_table(, %rax, 8)
 #endif
+<<<<<<< HEAD   (e925de CHROMIUM: arm64: dts: rockchip: set DISPLAY_RST_L to pull do)
+=======
+
+>>>>>>> BRANCH (f0d0a9 Linux 4.4.113)
 	movq	%rax, RAX(%rsp)
 1:
 /*
@@ -305,9 +316,15 @@ tracesys_phase2:
 # endif /* CONFIG_ALT_SYSCALL */
 #endif
 	movq	%r10, %rcx			/* fixup for C */
+<<<<<<< HEAD   (e925de CHROMIUM: arm64: dts: rockchip: set DISPLAY_RST_L to pull do)
 #ifdef CONFIG_ALT_SYSCALL
 	movq	ASM_THREAD_INFO(TI_sys_call_table, %rsp, SIZEOF_PTREGS), %r11
 	call	*(%r11, %rax, 8)
+=======
+#ifdef CONFIG_RETPOLINE
+	movq	sys_call_table(, %rax, 8), %rax
+	call	__x86_indirect_thunk_rax
+>>>>>>> BRANCH (f0d0a9 Linux 4.4.113)
 #else
 	call	*sys_call_table(, %rax, 8)
 #endif
@@ -525,7 +542,7 @@ ENTRY(ret_from_fork)
 	 * nb: we depend on RESTORE_EXTRA_REGS above
 	 */
 	movq	%rbp, %rdi
-	call	*%rbx
+	CALL_NOSPEC %rbx
 	movl	$0, RAX(%rsp)
 	RESTORE_EXTRA_REGS
 	jmp	int_ret_from_sys_call
@@ -1053,7 +1070,7 @@ idtentry async_page_fault	do_async_page_fault	has_error_code=1
 #endif
 
 #ifdef CONFIG_X86_MCE
-idtentry machine_check					has_error_code=0	paranoid=1 do_sym=*machine_check_vector(%rip)
+idtentry machine_check		do_mce			has_error_code=0	paranoid=1
 #endif
 
 /*

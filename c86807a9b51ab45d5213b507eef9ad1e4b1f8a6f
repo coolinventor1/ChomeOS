@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d8b7a57_9fd5b4da",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-01-23T05:12:16Z",
+      "side": 1,
+      "message": "Is it important to remove the call to device_init_wakeup(dev, TRUE) and if yes why? If it doesn\u0027t matter than you can avoid the negation and have this easier to read:\n\n  if (pm_flags \u0026 MMC_PM_KEEP_POWER \u0026\u0026\n      pm_flags \u0026 MMC_PM_WAKE_SDIO_IRQ)\n\t   device_init_wakeup(dev, true);\n  else\n           device_init_wakeup(dev, false);\n\nNow if removing the call to device_init_wakeup(dev, true) doesn\u0027t matter... then why change anything here at all? More CHROMIUM code means more risks of future git conflicts.",
+      "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

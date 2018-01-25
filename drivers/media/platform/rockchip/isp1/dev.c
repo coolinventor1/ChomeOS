@@ -137,8 +137,7 @@ err_power_off:
 }
 
 static int rkisp1_pipeline_open(struct rkisp1_pipeline *p,
-				struct media_entity *me,
-				bool prepare)
+				struct media_entity *me)
 {
 	int ret;
 
@@ -148,8 +147,7 @@ static int rkisp1_pipeline_open(struct rkisp1_pipeline *p,
 		return 0;
 
 	/* go through media graphic and get subdevs */
-	if (prepare)
-		__isp_pipeline_prepare(p, me);
+	__isp_pipeline_prepare(p, me);
 
 	if (!p->num_subdevs)
 		return -EINVAL;
@@ -407,6 +405,7 @@ static int rkisp1_register_platform_subdevs(struct rkisp1_device *dev)
 	}
 
 	return 0;
+
 err_unreg_params_vdev:
 	rkisp1_unregister_params_vdev(&dev->params_vdev);
 err_unreg_stats_vdev:
@@ -623,7 +622,7 @@ static int rkisp1_plat_probe(struct platform_device *pdev)
 
 	ret = v4l2_device_register(isp_dev->dev, &isp_dev->v4l2_dev);
 	if (ret < 0)
-		return ret;
+		goto err_free_handler;
 
 	ret = media_device_register(&isp_dev->media_dev);
 	if (ret < 0) {
@@ -645,6 +644,9 @@ err_unreg_media_dev:
 	media_device_unregister(&isp_dev->media_dev);
 err_unreg_v4l2_dev:
 	v4l2_device_unregister(&isp_dev->v4l2_dev);
+err_free_handler:
+	v4l2_ctrl_handler_free(&isp_dev->ctrl_handler);
+
 	return ret;
 }
 
@@ -655,6 +657,7 @@ static int rkisp1_plat_remove(struct platform_device *pdev)
 	pm_runtime_disable(&pdev->dev);
 	media_device_unregister(&isp_dev->media_dev);
 	v4l2_device_unregister(&isp_dev->v4l2_dev);
+	v4l2_ctrl_handler_free(&isp_dev->ctrl_handler);
 	rkisp1_unregister_params_vdev(&isp_dev->params_vdev);
 	rkisp1_unregister_stats_vdev(&isp_dev->stats_vdev);
 	rkisp1_unregister_stream_vdevs(isp_dev);

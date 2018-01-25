@@ -268,7 +268,7 @@ static void set_acp_to_i2s_dma_descriptors(void __iomem *acp_mmio, u32 size,
 					 (i * (size/2));
 			/* dmadscr[i].dest is unused by hardware. */
 			dmadscr[i].dest = 0;
-			dmadscr[i].xfer_val |= BIT(22) | (TO_ACP_I2S_1 << 16) |
+			dmadscr[i].xfer_val |= BIT(22) | (destination << 16) |
 						(size / 2);
 		} else {
 			dma_dscr_idx = dma_dscr_idx + i;
@@ -284,7 +284,7 @@ static void set_acp_to_i2s_dma_descriptors(void __iomem *acp_mmio, u32 size,
 					 sram_bank + (i * (size / 2));
 			}
 			dmadscr[i].xfer_val |= BIT(22) |
-					(FROM_ACP_I2S_1 << 16) | (size / 2);
+					(destination << 16) | (size / 2);
 		}
 		config_dma_descriptor_in_sram(acp_mmio, dma_dscr_idx,
 						&dmadscr[i]);
@@ -368,7 +368,7 @@ static void config_acp_dma(void __iomem *acp_mmio,
 			ch1 = ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM;
 			ch2 = I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM;
 			sram_bank = ACP_SHARED_RAM_BANK_11_ADDRESS;
-			destination = TO_BLUETOOTH;
+			destination = FROM_BLUETOOTH;
 			break;
 		case I2S_SP_INSTANCE:
 		default:
@@ -376,7 +376,7 @@ static void config_acp_dma(void __iomem *acp_mmio,
 			ch1 = SYSRAM_TO_ACP_CH_NUM;
 			ch2 = ACP_TO_I2S_DMA_CH_NUM;
 			sram_bank = ACP_SHARED_RAM_BANK_3_ADDRESS;
-			destination = TO_ACP_I2S_1;
+			destination = FROM_ACP_I2S_1;
 			break;
 		}
 	}
@@ -872,8 +872,8 @@ static int acp_dma_open(struct snd_pcm_substream *substream)
 	 * This enablement is not required for another stream, if current
 	 * stream is not closed
 	 */
-	if (!intr_data->play_i2ssp_stream && !intr_data->capture_i2ssp_stream &&
-			!intr_data->play_i2sbt_stream && !intr_data->capture_i2sbt_stream)
+	if ((!intr_data->play_i2ssp_stream && !intr_data->capture_i2ssp_stream) ||
+		(intr_data->play_i2sbt_stream && !intr_data->capture_i2sbt_stream))
 		acp_reg_write(1, adata->acp_mmio, mmACP_EXTERNAL_INTR_ENB);
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
 		switch (adata->i2s_play_instance) {
@@ -1063,20 +1063,20 @@ static int acp_dma_prepare(struct snd_pcm_substream *substream)
 		case I2S_BT_INSTANCE:
 			start_dscr_idx =  PLAYBACK_START_DMA_DESCR_CH8;
 			config_acp_dma_channel(rtd->acp_mmio, SYSRAM_TO_ACP_BT_INSTANCE_CH_NUM,
-						PLAYBACK_START_DMA_DESCR_CH12,
+						start_dscr_idx,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			config_acp_dma_channel(rtd->acp_mmio, ACP_TO_I2S_DMA_BT_INSTANCE_CH_NUM,
-						PLAYBACK_START_DMA_DESCR_CH13,
+						start_dscr_idx + 2,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			break;
 		case I2S_SP_INSTANCE:
 		default:
 			start_dscr_idx = PLAYBACK_START_DMA_DESCR_CH12;
 			config_acp_dma_channel(rtd->acp_mmio, SYSRAM_TO_ACP_CH_NUM,
-						PLAYBACK_START_DMA_DESCR_CH12,
+						start_dscr_idx,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			config_acp_dma_channel(rtd->acp_mmio, ACP_TO_I2S_DMA_CH_NUM,
-						PLAYBACK_START_DMA_DESCR_CH13,
+						start_dscr_idx + 2,
 						NUM_DSCRS_PER_CHANNEL, 0);
 		}
 	} else {
@@ -1084,20 +1084,20 @@ static int acp_dma_prepare(struct snd_pcm_substream *substream)
 		case I2S_BT_INSTANCE:
 			start_dscr_idx = CAPTURE_START_DMA_DESCR_CH10;
 			config_acp_dma_channel(rtd->acp_mmio, ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM,
-						CAPTURE_START_DMA_DESCR_CH10,
+						start_dscr_idx,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			config_acp_dma_channel(rtd->acp_mmio, I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM,
-						CAPTURE_START_DMA_DESCR_CH11,
+						start_dscr_idx + 2,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			break;
 		case I2S_SP_INSTANCE:
 		default:
 			start_dscr_idx = CAPTURE_START_DMA_DESCR_CH14;
 			config_acp_dma_channel(rtd->acp_mmio, ACP_TO_SYSRAM_CH_NUM,
-						CAPTURE_START_DMA_DESCR_CH14,
+						start_dscr_idx,
 						NUM_DSCRS_PER_CHANNEL, 0);
 			config_acp_dma_channel(rtd->acp_mmio, I2S_TO_ACP_DMA_CH_NUM,
-						CAPTURE_START_DMA_DESCR_CH15,
+						start_dscr_idx + 2,
 						NUM_DSCRS_PER_CHANNEL, 0);
 		}
 	}
@@ -1191,11 +1191,15 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 			switch (rtd->i2s_play_instance) {
 			case I2S_BT_INSTANCE:
 				ret = acp_dma_stop(rtd->acp_mmio,
+						SYSRAM_TO_ACP_BT_INSTANCE_CH_NUM);
+				ret = acp_dma_stop(rtd->acp_mmio,
 						ACP_TO_I2S_DMA_BT_INSTANCE_CH_NUM);
 				rtd->i2sbt_renderbytescount = 0;
 				break;
 			case I2S_SP_INSTANCE:
 			default:
+				ret = acp_dma_stop(rtd->acp_mmio,
+						SYSRAM_TO_ACP_CH_NUM);
 				ret =  acp_dma_stop(rtd->acp_mmio,
 						ACP_TO_I2S_DMA_CH_NUM);
 				rtd->i2ssp_renderbytescount = 0;
@@ -1206,12 +1210,16 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 			case I2S_BT_INSTANCE:
 				ret = acp_dma_stop(rtd->acp_mmio,
 						I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM);
+				ret = acp_dma_stop(rtd->acp_mmio,
+						ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM);
 				rtd->i2sbt_capturebytescount = 0;
 				break;
 			case I2S_SP_INSTANCE:
 			default:
 				ret = acp_dma_stop(rtd->acp_mmio,
 						I2S_TO_ACP_DMA_CH_NUM);
+				ret = acp_dma_stop(rtd->acp_mmio,
+						ACP_TO_SYSRAM_CH_NUM);
 				rtd->i2ssp_capturebytescount = 0;
 				break;
 			}
@@ -1289,7 +1297,8 @@ static int acp_dma_close(struct snd_pcm_substream *substream)
 	/* Disable ACP irq, when the current stream is being closed and
 	 * another stream is also not active.
 	*/
-	if (!adata->play_i2ssp_stream && !adata->capture_i2ssp_stream)
+	if ((!adata->play_i2ssp_stream && !adata->capture_i2ssp_stream) ||
+		(!adata->play_i2sbt_stream && !adata->capture_i2sbt_stream))
 		acp_reg_write(0, adata->acp_mmio, mmACP_EXTERNAL_INTR_ENB);
 
 	return 0;
@@ -1401,16 +1410,6 @@ static int acp_pcm_resume(struct device *dev)
 			adata->play_i2ssp_stream->runtime->private_data,
 			adata->asic_type);
 	}
-	if (adata->play_i2sbt_stream && adata->play_i2sbt_stream->runtime) {
-		if (adata->asic_type != CHIP_STONEY) {
-			for (bank = 9; bank <= 12; bank++)
-				acp_set_sram_bank_state(adata->acp_mmio, bank,
-						true);
-		}
-		config_acp_dma(adata->acp_mmio,
-			adata->play_i2sbt_stream->runtime->private_data,
-			adata->asic_type);
-	}
 	if (adata->capture_i2ssp_stream && adata->capture_i2ssp_stream->runtime) {
 		if (adata->asic_type != CHIP_STONEY) {
 			for (bank = 5; bank <= 8; bank++)
@@ -1421,17 +1420,20 @@ static int acp_pcm_resume(struct device *dev)
 			adata->capture_i2ssp_stream->runtime->private_data,
 			adata->asic_type);
 	}
-	if (adata->capture_i2sbt_stream && adata->capture_i2sbt_stream->runtime) {
-		if (adata->asic_type != CHIP_STONEY) {
-			for (bank = 13; bank <= 16; bank++)
-				acp_set_sram_bank_state(adata->acp_mmio, bank,
-						true);
+	if (adata->asic_type != CHIP_CARRIZO) {
+		if (adata->play_i2sbt_stream &&
+			adata->play_i2sbt_stream->runtime) {
+			config_acp_dma(adata->acp_mmio,
+				adata->play_i2sbt_stream->runtime->private_data,
+				adata->asic_type);
 		}
-		config_acp_dma(adata->acp_mmio,
-			adata->capture_i2sbt_stream->runtime->private_data,
-			adata->asic_type);
+		if (adata->capture_i2sbt_stream &&
+			adata->capture_i2sbt_stream->runtime) {
+			config_acp_dma(adata->acp_mmio,
+				adata->capture_i2sbt_stream->runtime->private_data,
+				adata->asic_type);
+		}
 	}
-
 	acp_reg_write(1, adata->acp_mmio, mmACP_EXTERNAL_INTR_ENB);
 	return 0;
 }

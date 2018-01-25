@@ -635,8 +635,8 @@ static struct stream_config rkisp1_sp_stream_config = {
 	},
 };
 
-static const
-struct capture_fmt *find_fmt(struct rkisp1_stream *stream, const u32 pixelfmt)
+static const struct capture_fmt *
+find_fmt(struct rkisp1_stream *stream, const u32 pixelfmt)
 {
 	const struct capture_fmt *fmt;
 	int i;
@@ -646,6 +646,7 @@ struct capture_fmt *find_fmt(struct rkisp1_stream *stream, const u32 pixelfmt)
 		if (fmt->fourcc == pixelfmt)
 			return fmt;
 	}
+
 	return NULL;
 }
 
@@ -1112,6 +1113,19 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 }
 
+static void rkisp1_return_queued_bufs(struct rkisp1_stream *stream,
+				      enum vb2_buffer_state state)
+{
+	struct rkisp1_buffer *buf;
+
+	while (!list_empty(&stream->buf_queue)) {
+		buf = list_first_entry(&stream->buf_queue,
+				       struct rkisp1_buffer, queue);
+		list_del(&buf->queue);
+		vb2_buffer_done(&buf->vb.vb2_buf, state);
+	}
+}
+
 static int rkisp1_create_dummy_buf(struct rkisp1_stream *stream)
 {
 	struct rkisp1_dummy_buffer *dummy_buf = &stream->dummy_buf;
@@ -1150,7 +1164,6 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 	struct rkisp1_vdev_node *node = &stream->vnode;
 	struct rkisp1_device *dev = stream->ispdev;
 	struct v4l2_device *v4l2_dev = &dev->v4l2_dev;
-	struct rkisp1_buffer *buf;
 	unsigned long lock_flags = 0;
 	int ret;
 
@@ -1172,12 +1185,7 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 		list_add_tail(&stream->next_buf->queue, &stream->buf_queue);
 		stream->next_buf = NULL;
 	}
-	while (!list_empty(&stream->buf_queue)) {
-		buf = list_first_entry(&stream->buf_queue,
-				       struct rkisp1_buffer, queue);
-		list_del(&buf->queue);
-		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
-	}
+	rkisp1_return_queued_bufs(stream, VB2_BUF_STATE_ERROR);
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 
 	ret = dev->pipe.close(&dev->pipe);
@@ -1232,10 +1240,6 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	if (WARN_ON(stream->state != RKISP1_STATE_READY))
 		return -EBUSY;
 
-	ret = rkisp1_create_dummy_buf(stream);
-	if (ret < 0)
-		return ret;
-
 	/*
 	 * we need to disalbe ddr dvfs to avoid frame drop
 	 * ddr frequency will bump up to max frequency when disable it
@@ -1243,8 +1247,12 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	if (stream->ispdev->devfreq)
 		rockchip_dmcfreq_block(stream->ispdev->devfreq);
 
+	ret = rkisp1_create_dummy_buf(stream);
+	if (ret < 0)
+		goto free_buf_queue;
+
 	/* enable clocks/power-domains */
-	ret = dev->pipe.open(&dev->pipe, &node->vdev.entity, true);
+	ret = dev->pipe.open(&dev->pipe, &node->vdev.entity);
 	if (ret < 0) {
 		v4l2_err(v4l2_dev, "open cif pipeline failed %d\n", ret);
 		goto destroy_dummy_buf;
@@ -1278,6 +1286,8 @@ close_pipe:
 	dev->pipe.close(&dev->pipe);
 destroy_dummy_buf:
 	rkisp1_destroy_dummy_buf(stream);
+free_buf_queue:
+	rkisp1_return_queued_bufs(stream, VB2_BUF_STATE_QUEUED);
 
 	if (stream->ispdev->devfreq)
 		rockchip_dmcfreq_unblock(stream->ispdev->devfreq);
@@ -1670,8 +1680,7 @@ static int rkisp1_register_stream_vdev(struct rkisp1_stream *stream)
 	vdev->minor = -1;
 	vdev->v4l2_dev = v4l2_dev;
 	vdev->lock = &node->vlock;
-	vdev->device_caps = V4L2_CAP_VIDEO_CAPTURE_MPLANE |
-				V4L2_CAP_STREAMING;
+	vdev->device_caps = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING;
 	video_set_drvdata(vdev, stream);
 	vdev->vfl_dir = VFL_DIR_RX;
 	node->pad.flags = MEDIA_PAD_FL_SINK;
@@ -1684,7 +1693,7 @@ static int rkisp1_register_stream_vdev(struct rkisp1_stream *stream)
 	if (ret < 0) {
 		v4l2_err(v4l2_dev,
 			 "video_register_device failed with error %d\n", ret);
-		return ret;
+		goto destroy_mutex;
 	}
 
 	ret = media_entity_init(&vdev->entity, 1, &node->pad, 0);
@@ -1692,15 +1701,19 @@ static int rkisp1_register_stream_vdev(struct rkisp1_stream *stream)
 		goto unreg;
 
 	return 0;
+
 unreg:
 	video_unregister_device(vdev);
+destroy_mutex:
+	mutex_destroy(&node->vlock);
+
 	return ret;
 }
 
 int rkisp1_register_stream_vdevs(struct rkisp1_device *dev)
 {
 	struct rkisp1_stream *stream;
-	int i, j, ret;
+	int i, ret;
 
 	for (i = 0; i < RKISP1_MAX_STREAM; i++) {
 		stream = &dev->stream[i];
@@ -1711,9 +1724,10 @@ int rkisp1_register_stream_vdevs(struct rkisp1_device *dev)
 	}
 
 	return 0;
+
 err:
-	for (j = 0; j < i; j++) {
-		stream = &dev->stream[j];
+	for (--i; i >= 0; --i) {
+		stream = &dev->stream[i];
 		rkisp1_unregister_stream_vdev(stream);
 	}
 
@@ -1731,7 +1745,7 @@ void rkisp1_mi_isr(struct rkisp1_stream *stream)
 	stream->ops->clr_frame_end_int(base);
 	if (stream->ops->is_frame_end_int_masked(base)) {
 		val = mi_get_masked_int_status(base);
-		v4l2_err(&dev->v4l2_dev, "icr err: 0x%x\n", val);
+		v4l2_err(&dev->v4l2_dev, "mi icr err: 0x%x\n", val);
 	}
 
 	if (stream->stopping) {

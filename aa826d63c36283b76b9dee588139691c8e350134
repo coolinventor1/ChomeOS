@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22c7251c_4a6a02ec",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-01-26T17:25:17Z",
+      "side": 1,
+      "message": "This is not an offset.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "aa826d63c36283b76b9dee588139691c8e350134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "830675f4_af3cd8bb",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-01-26T17:25:17Z",
+      "side": 1,
+      "message": "space after *",
+      "range": {
+        "startLine": 573,
+        "startChar": 2,
+        "endLine": 573,
+        "endChar": 4
+      },
+      "revId": "aa826d63c36283b76b9dee588139691c8e350134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7324386_b277395f",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-01-26T17:25:17Z",
+      "side": 1,
+      "message": "Whether to do this or not is a board decision, which needs to be specified via ACPI or devicetree.",
+      "range": {
+        "startLine": 573,
+        "startChar": 49,
+        "endLine": 576,
+        "endChar": 71
+      },
+      "revId": "aa826d63c36283b76b9dee588139691c8e350134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

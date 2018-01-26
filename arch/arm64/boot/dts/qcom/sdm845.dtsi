@@ -1139,6 +1139,12 @@
 		};
 
 	};
+
+	firmware {
+		scm {
+			compatible = "qcom,scm-msm8996";
+		};
+	};
 };
 
 &apps_rsc {

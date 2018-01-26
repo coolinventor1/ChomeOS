@@ -30,6 +30,19 @@ config BT_HCIBTUSB
 	  Say Y here to compile support for Bluetooth USB devices into the
 	  kernel or say M to compile it as module (btusb).
 
+config BT_HCIBTUSB_OOB_WAKEUP_CROS_EC
+	bool "Out of band wakeup for HCI USB devices through the CrOS EC"
+	# depends on BT_HCIBTUSB && MFD_CROS_EC
+
+	default n
+	help
+	  Enable out of band wakeup through the Chrome OS Embedded
+	  Controller (EC) for Bluetooth devices with USB interface.
+	  This feature requires a wakeup signal derived from the USB
+	  D+/- lines of the Bluetooth controller to be wired to a
+	  wakeup capable pin on the EC and the EC firmware to be
+	  configured to properly handle this signal.
+
 config BT_HCIBTUSB_BCM
 	bool "Broadcom protocol support"
 	depends on BT_HCIBTUSB

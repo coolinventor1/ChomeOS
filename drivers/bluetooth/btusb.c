@@ -2979,6 +2979,11 @@ static int btusb_probe(struct usb_interface *intf,
 		if (err)
 			goto out_free_dev;
 	}
+
+#ifdef CONFIG_BT_HCIBTUSB_OOB_WAKEUP_CROS_EC
+	device_init_wakeup(&data->udev->dev, true);
+#endif
+
 #endif
 
 	if (id->driver_info & BTUSB_CW6622)

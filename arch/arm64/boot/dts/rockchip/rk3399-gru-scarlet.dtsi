@@ -413,6 +413,11 @@ camera: &i2c7 {
 	phys = <&tcphy0_dp>;
 };
 
+&its {
+	reset-on-suspend;
+	collections-reset-on-suspend;
+};
+
 &cros_ec {
 	interrupt-parent = <&gpio1>;
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;

@@ -70,6 +70,24 @@
       "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f37b6e7c_a0fdb811",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-29T13:00:00Z",
+      "side": 1,
+      "message": "I see. Let\u0027s keep it as is then. Thanks for checking.",
+      "parentUuid": "ccf97b43_75e060b4",
+      "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

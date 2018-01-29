@@ -16,6 +16,24 @@
       "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9ac27d_54232034",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2018-01-29T06:23:12Z",
+      "side": 1,
+      "message": "I will check and update. However The reason i kept Device_init_wakeup false here, is to have flow as original. By default wake capability is enabled,In case some platform do not want to have wake capability enable, it gets disable here as previous.",
+      "parentUuid": "8d8b7a57_9fd5b4da",
+      "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

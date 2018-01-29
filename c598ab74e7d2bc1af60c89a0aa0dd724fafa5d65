@@ -52,6 +52,24 @@
       "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf97b43_75e060b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-29T10:45:46Z",
+      "side": 1,
+      "message": "hmm, i\u0027ve tried that, and that would cause conflict in include/linux/of_iommu.h...",
+      "parentUuid": "ba3b04c7_2418f825",
+      "revId": "c598ab74e7d2bc1af60c89a0aa0dd724fafa5d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

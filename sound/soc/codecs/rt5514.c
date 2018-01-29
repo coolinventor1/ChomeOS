@@ -443,8 +443,9 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 		} else {
 			regmap_multi_reg_write(rt5514->i2c_regmap,
 				rt5514_i2c_patch, ARRAY_SIZE(rt5514_i2c_patch));
-			regcache_mark_dirty(rt5514->regmap);
-			regcache_sync(rt5514->regmap);
+			printk(KERN_ERR "@@ Skip setting dirty and sync regmap");
+			//regcache_mark_dirty(rt5514->regmap);
+			//regcache_sync(rt5514->regmap);
 		}
 	}
 
@@ -1268,6 +1269,9 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 	int ret;
 	unsigned int val = ~0;
 
+	if (1) {
+		printk(KERN_ERR "@@ early return in rt5514_i2c_probe");
+	}
 	rt5514 = devm_kzalloc(&i2c->dev, sizeof(struct rt5514_priv),
 				GFP_KERNEL);
 	if (rt5514 == NULL)

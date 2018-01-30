@@ -3275,6 +3275,7 @@ static int __init ath10k_pci_init(void)
 {
 	int ret;
 
+	printk("pci init , skb_orphan, carl, testing purpose. \n");
 	ret = pci_register_driver(&ath10k_pci_driver);
 	if (ret)
 		printk(KERN_ERR "failed to register ath10k pci driver: %d\n",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d34da04f_f8386c87",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3278,
+      "author": {
+        "id": 1263521
+      },
+      "writtenOn": "2018-01-30T07:44:50Z",
+      "side": 1,
+      "message": "this is just for test.",
+      "revId": "c024caf2a6cc718b1cafe18d2bd98f2572daec6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

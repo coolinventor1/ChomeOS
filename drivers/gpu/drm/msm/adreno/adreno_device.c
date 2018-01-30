@@ -131,7 +131,7 @@ struct msm_gpu *adreno_load_gpu(struct drm_device *dev)
 	struct msm_gpu *gpu = NULL;
 
 	if (!pdev) {
-		dev_err(dev->dev, "no adreno device\n");
+		//dev_err(dev->dev, "no adreno device\n");
 		return NULL;
 	}
 

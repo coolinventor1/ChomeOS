@@ -930,6 +930,19 @@ static int mi_frame_end(struct rkisp1_stream *stream)
 	unsigned long lock_flags = 0;
 	int i = 0;
 
+	/* throw faulty frames to dummy buffer */
+	if(rkisp1_is_frame_skip_on(isp_sd)) {
+		/* first stream path */
+		if (stream->curr_buf) {
+			/* next_buf must be NULL in this case */
+			stream->next_buf = stream->curr_buf;
+			stream->curr_buf = NULL;
+			update_mi(stream);
+		}
+		/* HACK: skip one more frame */
+		return 0;
+	}
+
 	if (stream->curr_buf) {
 		u64 ns = ktime_get_ns();
 
@@ -959,7 +972,6 @@ static int mi_frame_end(struct rkisp1_stream *stream)
 					struct rkisp1_buffer, queue);
 		list_del(&stream->next_buf->queue);
 	}
-
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 
 	update_mi(stream);
@@ -1100,9 +1112,13 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 
 	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
 
-	/* XXX: replace dummy to speed up  */
+	/*
+	 *  XXX: replace dummy to speed up
+	 *  Only take effect when  frame skip is no needed.
+	 */
 	if (stream->state == RKISP1_STATE_STREAMING &&
 	    stream->next_buf == NULL &&
+	    stream->ispdev->isp_sdev.frame_skip == 0 &&
 	    atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq) == 0) {
 		stream->next_buf = ispbuf;
 		update_mi(stream);

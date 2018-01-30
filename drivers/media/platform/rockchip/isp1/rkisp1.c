@@ -897,6 +897,7 @@ static int rkisp1_isp_sd_set_selection(struct v4l2_subdev *sd,
 static int rkisp1_isp_sd_s_stream(struct v4l2_subdev *sd, int on)
 {
 	struct rkisp1_device *isp_dev = sd_to_isp_dev(sd);
+	struct rkisp1_isp_subdev *isp_sdev = &isp_dev->isp_sdev;
 	struct rkisp1_sensor_info *sensor;
 	struct v4l2_subdev *sensor_sd;
 	int ret = 0;
@@ -918,6 +919,10 @@ static int rkisp1_isp_sd_s_stream(struct v4l2_subdev *sd, int on)
 	if (ret && ret != -ENOIOCTLCMD)
 		return ret;
 	isp_dev->active_sensor = sensor;
+
+	/* get frame skip info from sensor */
+	isp_sdev->frame_skip = 0;
+	v4l2_subdev_call(sensor->sd, sensor, g_skip_frames, &isp_sdev->frame_skip);
 
 	atomic_set(&isp_dev->isp_sdev.frm_sync_seq, 0);
 	ret = rkisp1_config_cif(isp_dev);

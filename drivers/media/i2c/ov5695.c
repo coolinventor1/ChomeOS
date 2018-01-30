@@ -1048,6 +1048,13 @@ static int ov5695_runtime_suspend(struct device *dev)
 	return 0;
 }
 
+static int ov5695_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
+{
+	*frames = 2;
+
+	return 0;
+}
+
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 static int ov5695_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
@@ -1089,6 +1096,10 @@ static const struct v4l2_subdev_pad_ops ov5695_pad_ops = {
 	.enum_frame_size = ov5695_enum_frame_sizes,
 	.get_fmt = ov5695_get_fmt,
 	.set_fmt = ov5695_set_fmt,
+};
+
+static const struct v4l2_subdev_sensor_ops ov5695_sensor_ops = {
+	.g_skip_frames = ov5695_get_skip_frames,
 };
 
 static const struct v4l2_subdev_ops ov5695_subdev_ops = {

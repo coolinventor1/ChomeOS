@@ -1750,6 +1750,8 @@ void rkisp1_mi_isr(struct rkisp1_stream *stream)
 			stream->ops->stop_mi(stream);
 		}
 	} else {
-		mi_frame_end(stream);
+		/*  skip frames at stream start */
+		if(!rkisp1_is_frame_skip_on(&stream->ispdev->isp_sdev))
+			mi_frame_end(stream);
 	}
 }

@@ -34,6 +34,10 @@
 	status = "ok";
 };
 
+&sdhc2 {
+	status = "ok";
+};
+
 &labibb {
 	status = "ok";
 	qcom,qpnp-labibb-mode = "lcd";

@@ -35,7 +35,7 @@
 #define MAX_BUFFER (PLAYBACK_MAX_PERIOD_SIZE * PLAYBACK_MAX_NUM_PERIODS)
 #define MIN_BUFFER MAX_BUFFER
 
-#define ST_PLAYBACK_MAX_PERIOD_SIZE 8192
+#define ST_PLAYBACK_MAX_PERIOD_SIZE 4096
 #define ST_CAPTURE_MAX_PERIOD_SIZE  ST_PLAYBACK_MAX_PERIOD_SIZE
 #define ST_MAX_BUFFER (ST_PLAYBACK_MAX_PERIOD_SIZE * PLAYBACK_MAX_NUM_PERIODS)
 #define ST_MIN_BUFFER ST_MAX_BUFFER
@@ -345,15 +345,15 @@ static void config_acp_dma(void __iomem *acp_mmio,
 	if (audio_config->direction == SNDRV_PCM_STREAM_PLAYBACK) {
 		switch (audio_config->i2s_play_instance) {
 		case I2S_BT_INSTANCE:
-			pte_offset = 30; //TODO: Recheck value
+			pte_offset = 0x08;// Recheck value
 			ch1 = SYSRAM_TO_ACP_BT_INSTANCE_CH_NUM;
 			ch2 = ACP_TO_I2S_DMA_BT_INSTANCE_CH_NUM;
-			sram_bank = ACP_SHARED_RAM_BANK_9_ADDRESS;
+			sram_bank = ACP_SHARED_RAM_BANK_3_ADDRESS;
 			destination = TO_BLUETOOTH;
 			break;
 		case I2S_SP_INSTANCE:
 		default:
-			pte_offset = ACP_PLAYBACK_PTE_OFFSET;
+			pte_offset = 0x04; //ACP_PLAYBACK_PTE_OFFSET;
 			ch1 = SYSRAM_TO_ACP_CH_NUM;
 			ch2 = ACP_TO_I2S_DMA_CH_NUM;
 			sram_bank = ACP_SHARED_RAM_BANK_1_ADDRESS;
@@ -364,18 +364,18 @@ static void config_acp_dma(void __iomem *acp_mmio,
 	} else {
 		switch (audio_config->i2s_capture_instance) {
 		case I2S_BT_INSTANCE:
-			pte_offset = 20; //TODO: Recheck value
+			pte_offset = 12; //TODO: Recheck value
 			ch1 = ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM;
 			ch2 = I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM;
-			sram_bank = ACP_SHARED_RAM_BANK_11_ADDRESS;
+			sram_bank = ACP_SHARED_RAM_BANK_4_ADDRESS;
 			destination = FROM_BLUETOOTH;
 			break;
 		case I2S_SP_INSTANCE:
 		default:
-			pte_offset = ACP_CAPTURE_PTE_OFFSET;
+			pte_offset = 0x00;//ACP_CAPTURE_PTE_OFFSET;
 			ch1 = SYSRAM_TO_ACP_CH_NUM;
 			ch2 = ACP_TO_I2S_DMA_CH_NUM;
-			sram_bank = ACP_SHARED_RAM_BANK_3_ADDRESS;
+			sram_bank = ACP_SHARED_RAM_BANK_2_ADDRESS;
 			destination = FROM_ACP_I2S_1;
 			break;
 		}

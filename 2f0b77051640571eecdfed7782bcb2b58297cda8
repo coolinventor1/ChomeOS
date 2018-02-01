@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba79a8f3_e43ab2ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-01T17:57:18Z",
+      "side": 1,
+      "message": "Nit: I think \"BACKPORT: FROMLIST: reads better.\n\n(this alone is not worth a new patchset)",
+      "revId": "2f0b77051640571eecdfed7782bcb2b58297cda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -45,6 +45,8 @@
 #define V4L2_CID_PRIVATE_ROCKCHIP_REG_PARAMS	(V4L2_CID_CUSTOM_BASE + 1)
 #define V4L2_CID_PRIVATE_ROCKCHIP_HW_PARAMS	(V4L2_CID_CUSTOM_BASE + 2)
 #define V4L2_CID_PRIVATE_ROCKCHIP_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 3)
+#define V4L2_CID_PRIVATE_ROCKCHIP_Y_QUANT_TBL	(V4L2_CID_CUSTOM_BASE + 4)
+#define V4L2_CID_PRIVATE_ROCKCHIP_C_QUANT_TBL	(V4L2_CID_CUSTOM_BASE + 5)
 
 static const struct rockchip_vpu_fmt *find_format(struct rockchip_vpu_dev *dev,
 						  u32 fourcc, bool bitstream)
@@ -91,6 +93,8 @@ enum {
 	ROCKCHIP_VPU_ENC_CTRL_REG_PARAMS,
 	ROCKCHIP_VPU_ENC_CTRL_HW_PARAMS,
 	ROCKCHIP_VPU_ENC_CTRL_RET_PARAMS,
+	ROCKCHIP_VPU_ENC_CTRL_Y_QUANT_TBL,
+	ROCKCHIP_VPU_ENC_CTRL_C_QUANT_TBL,
 };
 
 static struct rockchip_vpu_control controls[] = {
@@ -127,6 +131,20 @@ static struct rockchip_vpu_control controls[] = {
 		.is_read_only = true,
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = ROCKCHIP_RET_PARAMS_SIZE,
+	},
+	[ROCKCHIP_VPU_ENC_CTRL_Y_QUANT_TBL] = {
+		.id = V4L2_CID_PRIVATE_ROCKCHIP_Y_QUANT_TBL,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rockchip Private Lumin Quant Table",
+		.max_stores = 1,
+		.elem_size = ROCKCHIP_JPEG_QUANT_ELE_SIZE,
+	},
+	[ROCKCHIP_VPU_ENC_CTRL_C_QUANT_TBL] = {
+		.id = V4L2_CID_PRIVATE_ROCKCHIP_C_QUANT_TBL,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rockchip Private Chroma Quant Table",
+		.max_stores = 1,
+		.elem_size = ROCKCHIP_JPEG_QUANT_ELE_SIZE,
 	},
 	/* Generic controls. (currently ignored) */
 	{
@@ -889,6 +907,8 @@ static int rockchip_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_PRIVATE_ROCKCHIP_HEADER:
 	case V4L2_CID_PRIVATE_ROCKCHIP_REG_PARAMS:
 	case V4L2_CID_PRIVATE_ROCKCHIP_HW_PARAMS:
+	case V4L2_CID_PRIVATE_ROCKCHIP_Y_QUANT_TBL:
+	case V4L2_CID_PRIVATE_ROCKCHIP_C_QUANT_TBL:
 		/* Nothing to do here. The control is used directly. */
 		break;
 
@@ -1176,6 +1196,14 @@ static void rockchip_vpu_buf_finish(struct vb2_buffer *vb)
 
 		buf = vb_to_buf(vb);
 		rk3288_vpu_vp8e_assemble_bitstream(ctx, buf);
+	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE
+		   && vb->state == VB2_BUF_STATE_DONE
+		   && ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_JPEG_RAW) {
+		struct rockchip_vpu_buf *buf;
+
+		buf = vb_to_buf(vb);
+		vb2_set_plane_payload(&buf->b.vb2_buf, 0,
+			       ctx->run.dst->jpege.encoded_size);
 	}
 
 	vpu_debug_leave();
@@ -1338,6 +1366,13 @@ static void rockchip_vpu_enc_prepare_run(struct rockchip_vpu_ctx *ctx)
 	} else if (ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_H264) {
 		ctx->run.h264e.reg_params = get_ctrl_ptr(ctx,
 			ROCKCHIP_VPU_ENC_CTRL_REG_PARAMS);
+	} else if (ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_JPEG_RAW) {
+		memcpy(ctx->run.jpege.lumin_quant_tbl,
+			get_ctrl_ptr(ctx, ROCKCHIP_VPU_ENC_CTRL_Y_QUANT_TBL),
+			ROCKCHIP_JPEG_QUANT_ELE_SIZE);
+		memcpy(ctx->run.jpege.chroma_quant_tbl,
+			get_ctrl_ptr(ctx, ROCKCHIP_VPU_ENC_CTRL_C_QUANT_TBL),
+			ROCKCHIP_JPEG_QUANT_ELE_SIZE);
 	}
 }
 

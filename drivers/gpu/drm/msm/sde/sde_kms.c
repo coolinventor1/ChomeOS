@@ -506,6 +506,9 @@ static void sde_kms_prepare_commit(struct msm_kms *kms,
 	struct msm_drm_private *priv;
 	struct drm_device *dev;
 	struct drm_encoder *encoder;
+        struct drm_crtc_state *crtc_state;
+        struct drm_crtc *crtc;
+        int i;
 
 	if (!kms)
 		return;
@@ -517,6 +520,9 @@ static void sde_kms_prepare_commit(struct msm_kms *kms,
 	priv = dev->dev_private;
 	pm_runtime_get_sync(dev->dev);
 	sde_power_resource_enable(&priv->phandle, sde_kms->core_client, true);
+
+	for_each_new_crtc_in_state(state, crtc, crtc_state, i)
+		drm_crtc_vblank_get(crtc);
 
 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head)
 		if (encoder->crtc != NULL)

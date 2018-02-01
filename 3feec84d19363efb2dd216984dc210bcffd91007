@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3446d24_e9a7fd52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-01T23:30:19Z",
+      "side": 1,
+      "message": "It\u0027s nice to have the actual commands that were run here, to make it easier to replay when rebasing.  So:\n\n\necho \"CONFIG_X86_AMD_FREQ_SENSITIVITY\u003dy\" \u003e\u003e\n  chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n\nchromeos/scripts/kernelconfig oldconfig",
+      "revId": "3feec84d19363efb2dd216984dc210bcffd91007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c36315b_f944f06a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-01T23:30:19Z",
+      "side": 1,
+      "message": "Please explain *why* we want to enable this config.  What does it do?  What problem does this solve?  What benefit will it give?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "3feec84d19363efb2dd216984dc210bcffd91007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

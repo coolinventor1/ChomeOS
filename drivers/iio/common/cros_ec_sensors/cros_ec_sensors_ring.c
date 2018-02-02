@@ -17,6 +17,7 @@
  * iio sysfs.
  */
 
+#include <linux/circ_buf.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/iio/buffer.h>
@@ -30,6 +31,7 @@
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
+#include <linux/sort.h>
 #include <linux/slab.h>
 #include <linux/platform_device.h>
 
@@ -111,17 +113,142 @@ static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
 }
 
 /*
+ * dx[n] = x[n-1] - x[n]
+ * dy[n] = x[n-1] - x[n]
+ * m[n] = dy[n] / dx[n]
+ * median_m = median(m[n-k:n])
+ * error[i] = y[n-i] - median_m * x[n-i] //this should be y-intercept, as if its m was the median
+ * median_error = median(error[:k])
+ * yp[n] = median_m * x + median_error
+ */
+
+#define M_PRECISION (1 << 23)
+#define TS_HISTORY_SIZE 64
+
+s64 x_history[TS_HISTORY_SIZE] = {};
+s64 y_history[TS_HISTORY_SIZE] = {};
+s64 m_history[TS_HISTORY_SIZE] = {}; //stored as *M_PRECISION
+int history_head;
+int history_tail;
+#define HISTORY_LAST_ENTRY ((history_head - 1) & (TS_HISTORY_SIZE - 1))
+#define HISTORY_INC_POINTER(pointer) \
+	(pointer = ((pointer + 1) & (TS_HISTORY_SIZE - 1)))
+
+void cros_ec_ring_ts_add_history(s64 new_x, s64 new_y, s64 new_m)
+{
+	if (!CIRC_SPACE(history_head, history_tail, TS_HISTORY_SIZE)) {
+		/* throw away oldest sample */
+		HISTORY_INC_POINTER(history_tail);
+	}
+	x_history[history_head] = new_x;
+	y_history[history_head] = new_y;
+	m_history[history_head] = new_m;
+	HISTORY_INC_POINTER(history_head);
+}
+
+int cros_ec_ring_ts_cmp(const void *ts1, const void *ts2)
+{
+	return *(s64 *)ts1 < *(s64 *)ts2 ? -1 : 1;
+}
+
+s64 cros_ec_ring_ts_median(s64 *array, size_t length)
+{
+	/* Warning: this sorts the input array */
+	/* Get the length/2'th element without implementing quickselect. */
+	sort(array, length, sizeof(s64), cros_ec_ring_ts_cmp, 0);
+	return array[length / 2];
+}
+
+s64 expected_c; //TODO: remove
+
+s64 cros_ec_ring_ts_filter(s64 c, s64 b, s64 a)
+{
+	/* TODO: Document what a, b and c are */
+	s64 x, y;
+	s64 dx, dy;
+	s64 m; //stored as *M_PRECISION
+	s64 m_history_copy[TS_HISTORY_SIZE];
+	s64 median_m;
+	s64 error[TS_HISTORY_SIZE];
+	s64 median_error;
+	s64 yp; //TODO: remove
+	int i, history_peek;
+
+	x = b / 1000;
+	y = c - b;
+
+	dx = x_history[HISTORY_LAST_ENTRY] - x;
+	if (dx == 0)
+		goto past_add_history;
+	dy = y_history[HISTORY_LAST_ENTRY] - y;
+	m = (dy * M_PRECISION) / dx;
+
+	cros_ec_ring_ts_add_history(x, y, m);
+past_add_history:
+
+#define for_element_in_history \
+	for (i = 0, history_peek = history_tail; \
+	     CIRC_CNT(history_head, history_peek, TS_HISTORY_SIZE); \
+	     i++, HISTORY_INC_POINTER(history_peek))
+
+	for_element_in_history {
+		m_history_copy[i] = m_history[history_peek];
+	}
+	median_m = cros_ec_ring_ts_median(m_history_copy, i);
+
+	for_element_in_history {
+		error[i] = y_history[history_peek] -
+			   median_m * x_history[history_peek] / M_PRECISION;
+	}
+	median_error = cros_ec_ring_ts_median(error, i);
+
+	//TODO: remove
+	yp = median_m * x / M_PRECISION + median_error;
+	expected_c = yp + b;
+
+	return median_m * (a / 1000) / M_PRECISION + median_error + a;
+}
+
+/*
+ * Since a and b were originally 32 bit values from the EC,
+ * they overflow relatively often, casting is not enough, so we need to
+ * add an offset.
+ */
+static void cros_ec_ring_fix_overflow(s64 *a, s64 *b, const s64 overflow_period)
+{
+	static s64 a_offset, b_offset;
+	static s64 last_a, last_b;
+	s64 adjust;
+
+	*a += a_offset;
+	if (abs(last_a - *a) > (overflow_period / 2)) {
+		adjust = last_a > *a ? overflow_period : -overflow_period;
+		a_offset += adjust;
+		*a += adjust;
+	}
+	last_a = *a;
+
+	*b += b_offset;
+	if (abs(last_b - *b) > (overflow_period / 2)) {
+		adjust = last_b > *b ? overflow_period : -overflow_period;
+		b_offset += adjust;
+		*b += adjust;
+	}
+	last_b = *b;
+}
+
+/*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
  * Process one EC event, add it in the ring if necessary.
  *
  * Return true if out event has been populated.
  *
- * fifo_info: fifo information from the EC.
- * fifo_timestamp: timestamp at time of fifo_info collection.
- * current_timestamp: estimated current timestamp.
- * in: incoming FIFO event from EC
- * out: outgoing event to user space.
+ * fifo_info: fifo information from the EC (includes b point, EC timebase).
+ * fifo_timestamp: EC IRQ, kernel timebase (aka c)
+ * current_timestamp: calculated event timestamp, kernel timebase (aka a')
+ * in: incoming FIFO event from EC (includes a point, EC timebase)
+ * out: outgoing event to user space (includes a')
  */
 static bool cros_ec_ring_process_event(
 				const struct cros_ec_fifo_info *fifo_info,
@@ -134,15 +261,26 @@ static bool cros_ec_ring_process_event(
 	s64 new_timestamp;
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP) {
-		new_timestamp = fifo_timestamp -
-			((s64)fifo_info->info.timestamp * 1000) +
-			((s64)in->timestamp * 1000);
+		s64 a, b, c;
+
+		a = (s64)in->timestamp;
+		b = (s64)fifo_info->info.timestamp;
+		c = fifo_timestamp;
+		cros_ec_ring_fix_overflow(&a, &b, 1LL << 32);
+		/* convert to ns */
+		a *= 1000;
+		b *= 1000;
+
+		new_timestamp = cros_ec_ring_ts_filter(c, b, a);
+// 		printk("process_event, c=%lld c_exp=%lld a'=%lld b=%lld a=%lld ", c, expected_c, new_timestamp, b/1000, a/1000);  //TODO: remove
 		/*
 		 * The timestamp can be stale if we had to use the fifo
 		 * info timestamp.
 		 */
 		if (new_timestamp - *current_timestamp > 0)
 			*current_timestamp = new_timestamp;
+	} else {
+// 		printk("sensor(%d)\n", in->sensor_num); //TODO: remove
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {

@@ -22,6 +22,30 @@
       "revId": "a092a66a3bb08a21036ce04ced5b993613fe7ac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1725764b_30806342",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-02-02T17:35:24Z",
+      "side": 1,
+      "message": "Re#2: shall add None\nRe#3: functionally no changes, just that it eases backporting effort of upstreamed driver and helps in re-use of the codec_dai(code clean-up)",
+      "parentUuid": "58545cad_beda583d",
+      "range": {
+        "startLine": 18,
+        "startChar": 50,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "a092a66a3bb08a21036ce04ced5b993613fe7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

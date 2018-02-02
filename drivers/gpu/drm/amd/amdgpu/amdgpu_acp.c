@@ -401,7 +401,7 @@ static int acp_hw_init(void *handle)
 	if (dmi_check_system(dmi_platform_amd_stoney)) {
 		i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
 			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
-		i2s_pdata[2].cap = DWC_I2S_PLAY;
+		i2s_pdata[2].cap = DWC_I2S_PLAY | DWC_I2S_RECORD;
 		i2s_pdata[2].snd_rates = SNDRV_PCM_RATE_8000_96000;
 		i2s_pdata[2].i2s_reg_comp1 = ACP_BT_COMP1_PLAY_REG_OFFSET;
 		i2s_pdata[2].i2s_reg_comp2 = ACP_BT_COMP2_PLAY_REG_OFFSET;

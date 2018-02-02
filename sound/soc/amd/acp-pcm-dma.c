@@ -795,7 +795,7 @@ static irqreturn_t dma_irq_handler(int irq, void *arg)
 	}
 	if ((intr_flag & BIT(ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM)) != 0) {
 		valid_irq = true;
-		snd_pcm_period_elapsed(irq_data->capture_i2ssp_stream);
+		snd_pcm_period_elapsed(irq_data->capture_i2sbt_stream);
 		acp_reg_write((intr_flag & BIT(ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM)) << 16,
 				acp_mmio, mmACP_EXTERNAL_INTR_STAT);
 	}
@@ -831,18 +831,18 @@ static int acp_dma_open(struct snd_pcm_substream *substream)
 			adata->i2ssp_renderbytescount = 0;
 			pr_err("acp dma open playback I2S SP instance\n");
 		}
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.3.auto") == 0) {
 			adata->i2s_play_instance = I2S_BT_INSTANCE;
 			adata->i2sbt_renderbytescount = 0;
 			pr_err("acp dma open playback I2S BT instance\n");
 		}
 	} else {
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.1.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
 			adata->i2s_capture_instance = I2S_SP_INSTANCE;
 			adata->i2ssp_capturebytescount = 0;
 			pr_err("acp dma open capture I2S SP instance\n");
 		}
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.3.auto") == 0) {
 			adata->i2s_capture_instance = I2S_BT_INSTANCE;
 			adata->i2sbt_capturebytescount = 0;
 			pr_err("acp dma open capture I2S BT instance\n");

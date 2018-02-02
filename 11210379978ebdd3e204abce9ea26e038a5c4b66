@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bb197ac_bedcd07a",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-02T22:53:57Z",
+      "side": 1,
+      "message": "AFAICT, this resource collision causes the following during dw_i2s_probe():\n\ndesignware-i2s designware-i2s.4.auto: can\u0027t request region for resource [mem 0xf0b14970-0xf0b14a24]\ndesignware-i2s designware-i2s.4.auto: dw_i2s_probe: devm_ioremap_resource([mem 0xf0b14970-0xf0b14a24]) failed with -16\ndesignware-i2s: probe of designware-i2s.4.auto failed with error -16\n\n\nMy devres foo is not good enough to know the proper way to do this (define two devices (or two mfd sub-devices)) that use the same mapped register ranges.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9599b760_b2f94520",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-02T22:53:57Z",
+      "side": 1,
+      "message": "still 4?   Or better \"acp_devs + 1\"?",
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e201beda_98c362bb",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-02T22:53:57Z",
+      "side": 1,
+      "message": "This part is common; just make the if () block add the BT_I2S res/cells.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 70
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

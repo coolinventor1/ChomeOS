@@ -116,6 +116,70 @@ static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
 }
 
 /*
+ * dx = x[n-1] - x[n]
+ * dy' = y'[n-1] - y[n]
+ * m[n] = dy' / dx
+ * y'[n] = lpf(m[-k:]) * dx + y'[n-1]
+ * lpf - simple average for now
+ * note: s/'/p since ' can't be in a variable
+ */
+
+#define M_FILTER_SIZE 10  //aka k
+
+
+//takes in new m, returns filtered m
+s64 cros_ec_ring_filter_m(s64 new) {
+	const int coeffs[] = {1,1,2,3,4,5,4,3,2,1};
+	static s64 m[M_FILTER_SIZE];
+	s64 output = new * coeffs[0];
+	s64 coeff_sum = coeffs[0];
+
+	// move everything over while adding to the filter
+	for (int i = (M_FILTER_SIZE - 1); i >= 1 ; i--) {
+		output += (m[i] = m[i-1]) * coeffs[i];
+		coeff_sum += coeffs[i];
+	}
+
+	m[0] = new;
+
+	return output/coeff_sum;
+}
+
+const s64 M_PRECISION = 1000000;
+s64 filtered_m;
+
+s64 cros_ec_ring_ts_filter(s64 c, s64 b, s64 a) {
+	//todo a is not used yet
+	//todo return something nicer, not an implementation detail
+
+	s64 x, y, yp;
+	static s64 last_x, last_yp;
+	s64 dx, dyp;
+	s64 m; //stored as *M_PRECISION
+
+	y = c - b;
+	x = b / 1000;
+
+	dx = x - last_x;
+	dyp = y - last_yp;
+
+	m = (dyp * M_PRECISION) / dx;
+
+	filtered_m = cros_ec_ring_filter_m(m);
+	yp = filtered_m * dx / M_PRECISION + last_yp;
+
+	last_x = x;
+	last_yp = yp;
+
+	printk("x=%lld y=%lld last_x=%lld last_yp=%lld dx=%lld dyp=%lld m=%lld filtered_m=%lld yp=%lld\n",
+		x, y, last_x, last_yp, dx, dyp, m, filtered_m, yp
+	);
+
+	return yp;
+}
+
+
+/*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
  * Process one EC event, add it in the ring if necessary.
@@ -137,17 +201,24 @@ static bool cros_ec_ring_process_event(
 {
 	int axis;
 	s64 new_timestamp;
+	s64 a, b, c, expected_c;
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP) {
-		new_timestamp = fifo_timestamp -
-			((s64)fifo_info->info.timestamp * 1000) +
-			((s64)in->timestamp * 1000);
+		a = ((s64)in->timestamp * 1000);
+		b = ((s64)fifo_info->info.timestamp * 1000);
+		c = fifo_timestamp;
+		expected_c = cros_ec_ring_ts_filter(c, b, a) + b;
+
+		new_timestamp = expected_c - b + a;
+		printk("process_event, c=%lld c_exp=%lld a'=%lld b=%lld a=%lld fm=%lld\n", c, expected_c, new_timestamp, b/1000, a/1000, filtered_m);
 		/*
 		 * The timestamp can be stale if we had to use the fifo
 		 * info timestamp.
 		 */
 		if (new_timestamp - *current_timestamp > 0)
 			*current_timestamp = new_timestamp;
+	} else {
+// 		printk("sensor(%d)\n", in->sensor_num);
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48ea3c5_991ac07c",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-02T22:57:44Z",
+      "side": 1,
+      "message": "capture_i2sbt_stream",
+      "range": {
+        "startLine": 798,
+        "startChar": 35,
+        "endLine": 798,
+        "endChar": 55
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

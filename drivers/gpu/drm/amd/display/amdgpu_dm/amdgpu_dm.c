@@ -3073,6 +3073,36 @@ static const u32 cursor_formats[] = {
 	DRM_FORMAT_ARGB8888
 };
 
+static uint32_t amdgpu_plane_get_default_zpos(enum drm_plane_type type)
+{
+	switch (type) {
+	case DRM_PLANE_TYPE_PRIMARY:
+		return 0;
+	case DRM_PLANE_TYPE_OVERLAY:
+		return 1;
+	default:
+		return 0;
+	}
+}
+
+static void amdgpu_plane_attach_zorder_property(struct drm_plane *drm_plane,
+					     enum drm_plane_type type)
+{
+	uint32_t zpos = amdgpu_plane_get_default_zpos(type);
+
+	switch (type) {
+	case DRM_PLANE_TYPE_PRIMARY:
+	case DRM_PLANE_TYPE_CURSOR:
+		drm_plane_create_zpos_property(drm_plane, zpos, 0, MAX_SURFACES - 1);
+	case DRM_PLANE_TYPE_OVERLAY:
+		drm_plane_create_zpos_property(drm_plane, zpos, 1, MAX_SURFACES - 1);
+		break;
+	default:
+		/* TODO: Handle Cursor plane type */
+		break;
+	}
+}
+
 static int amdgpu_dm_plane_init(struct amdgpu_display_manager *dm,
 				struct amdgpu_plane *aplane,
 				unsigned long possible_crtcs)
@@ -3115,6 +3145,8 @@ static int amdgpu_dm_plane_init(struct amdgpu_display_manager *dm,
 	}
 
 	drm_plane_helper_add(&aplane->base, &dm_plane_helper_funcs);
+
+	amdgpu_plane_attach_zorder_property(&aplane->base, aplane->plane_type);
 
 	/* Create (reset) the plane state */
 	if (aplane->base.funcs->reset)

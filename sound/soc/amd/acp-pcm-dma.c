@@ -831,18 +831,18 @@ static int acp_dma_open(struct snd_pcm_substream *substream)
 			adata->i2ssp_renderbytescount = 0;
 			pr_err("acp dma open playback I2S SP instance\n");
 		}
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.3.auto") == 0) {
 			adata->i2s_play_instance = I2S_BT_INSTANCE;
 			adata->i2sbt_renderbytescount = 0;
 			pr_err("acp dma open playback I2S BT instance\n");
 		}
 	} else {
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.1.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
 			adata->i2s_capture_instance = I2S_SP_INSTANCE;
 			adata->i2ssp_capturebytescount = 0;
 			pr_err("acp dma open capture I2S SP instance\n");
 		}
-		if (strcmp(prtd->cpu_dai->name, "designware-i2s.2.auto") == 0) {
+		if (strcmp(prtd->cpu_dai->name, "designware-i2s.4.auto") == 0) {
 			adata->i2s_capture_instance = I2S_BT_INSTANCE;
 			adata->i2sbt_capturebytescount = 0;
 			pr_err("acp dma open capture I2S BT instance\n");

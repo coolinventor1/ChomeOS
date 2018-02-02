@@ -468,12 +468,14 @@ static int acp_hw_init(void *handle)
 		adev->acp.acp_cell[3].resources = &adev->acp.acp_res[3];
 		adev->acp.acp_cell[3].platform_data = &i2s_pdata[2];
 		adev->acp.acp_cell[3].pdata_size = sizeof(struct i2s_platform_data);
+		adev->acp.acp_cell[3].ignore_resource_conflicts = 1;
 
 		adev->acp.acp_cell[4].name = "designware-i2s";
 		adev->acp.acp_cell[4].num_resources = 1;
 		adev->acp.acp_cell[4].resources = &adev->acp.acp_res[4];
 		adev->acp.acp_cell[4].platform_data = &i2s_pdata[3];
 		adev->acp.acp_cell[4].pdata_size = sizeof(struct i2s_platform_data);
+		adev->acp.acp_cell[4].ignore_resource_conflicts = 1;
 	} else {
 		adev->acp.acp_res[0].name = "acp2x_dma";
 		adev->acp.acp_res[0].flags = IORESOURCE_MEM;

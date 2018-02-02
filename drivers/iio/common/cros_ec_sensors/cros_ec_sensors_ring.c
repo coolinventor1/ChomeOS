@@ -115,6 +115,27 @@ static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
 	return ret;
 }
 
+#define coeff 250
+
+//y = mx+b
+s64 cros_ec_timestamp_filter(s64 x, s64 y) {
+	static s64 m = 10000, b = 11000;
+	static s64 last_y, last_x;
+
+	if (x != last_x) {
+		s64 i_m = (last_y - y)*100000000 / (last_x - x);
+		s64 i_b = (y - i_m * x/100000000);
+
+		m = (coeff * m + (256 - coeff) * i_m) / 256;
+		b = (coeff * b + (256 - coeff) * i_b) / 256;
+
+		last_x = x;
+		last_y = y;
+	}
+
+	return m * x/100000000 + b;
+}
+
 /*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
@@ -137,17 +158,24 @@ static bool cros_ec_ring_process_event(
 {
 	int axis;
 	s64 new_timestamp;
+	s64 a, b, c, expected_c;
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP) {
-		new_timestamp = fifo_timestamp -
-			((s64)fifo_info->info.timestamp * 1000) +
-			((s64)in->timestamp * 1000);
+		a = ((s64)in->timestamp * 1000);
+		b = ((s64)fifo_info->info.timestamp * 1000);
+		c = fifo_timestamp;
+		expected_c = cros_ec_timestamp_filter(b, c);
+
+		new_timestamp = expected_c - b + a;
+		printk("process_event, c=%lld c_exp=%lld a'=%lld b=%lld a=%lld ", c, expected_c, new_timestamp, b/1000, a/1000);
 		/*
 		 * The timestamp can be stale if we had to use the fifo
 		 * info timestamp.
 		 */
 		if (new_timestamp - *current_timestamp > 0)
 			*current_timestamp = new_timestamp;
+	} else {
+		printk("sensor(%d)\n", in->sensor_num);
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {

@@ -16,6 +16,24 @@
       "revId": "873c405a24dcd1971a942904925239ca3bb27460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1f27d0_32a20e63",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-02-02T16:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2b4b26_956dceb4",
+      "revId": "873c405a24dcd1971a942904925239ca3bb27460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

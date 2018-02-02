@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58545cad_beda583d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2018-02-02T17:29:17Z",
+      "side": 1,
+      "message": "1. No need to provide \"Link\" as patch is already in mainline kernel.\n2. Missing \"BUG\" and \"TEST\".\n3. What specific problem this patch series addresses?",
+      "range": {
+        "startLine": 18,
+        "startChar": 50,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "a092a66a3bb08a21036ce04ced5b993613fe7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

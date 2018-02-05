@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ec77f304_0c06986a",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-05T10:28:29Z",
+      "side": 1,
+      "message": "I tried with these patches but still failing to with same resource conflict.\n\n7e0e2ed65d9f (HEAD -\u003e audio) mtd: nand: davinci: Use devm_ioremap_shared_resource()\n2376cbfdff4d devres: Add devm_ioremap_shared_resource()\nef1cd02d12b0 devres: Make devm_ioremap_release() static\n5d3d347bbdcc PCI: Move managed resource alloc to devres\nf18acdb44121 devres: Move managed io function declarations into device.h",
+      "parentUuid": "6a7ee64a_9fca55fb",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8df06ff9_ad15cb47",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 2

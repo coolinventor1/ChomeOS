@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf2bb837_cb0e5c0c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-05T18:21:46Z",
+      "side": 1,
+      "message": "This enables the usb3 host after tcphy_phy_init failed (line 874)), if it is already enabled (line 869), and after the pipe ready check timed out (line 890). Does that really make sense ?",
+      "revId": "9ed9e2c082b1b28f6b0e40226a2fc63e848e16e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

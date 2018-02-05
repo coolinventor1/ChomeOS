@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6a7ee64a_9fca55fb",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-05T08:23:16Z",
+      "side": 1,
+      "message": "Thanks, will try with those patches.",
+      "parentUuid": "dd2c8d19_f3561aac",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8df06ff9_ad15cb47",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 2
@@ -66,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "d2a8ea6a_d7cb9522",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-05T08:23:16Z",
+      "side": 1,
+      "message": "When we push upstream we will make it ST specific and not board specific. Did it for fail safe when using same code for Kahlee and Grunt during testing.",
+      "parentUuid": "8df06ff9_ad15cb47",
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1894271_5b3397b8",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 2
@@ -77,6 +119,30 @@
       "writtenOn": "2018-02-03T01:35:50Z",
       "side": 1,
       "message": "This makes me go \"ewww...\" We really need to try and get it described in a generic way.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 0
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e98d2fa_fffd7e78",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-05T08:23:16Z",
+      "side": 1,
+      "message": "accepted. it will be done in a cleaner way for upstream.",
+      "parentUuid": "e1894271_5b3397b8",
       "range": {
         "startLine": 320,
         "startChar": 0,
@@ -117,6 +183,30 @@
       "writtenOn": "2018-02-02T22:53:57Z",
       "side": 1,
       "message": "This part is common; just make the if () block add the BT_I2S res/cells.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 70
+      },
+      "revId": "11210379978ebdd3e204abce9ea26e038a5c4b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aff4a2c_21d1aa85",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-05T08:23:16Z",
+      "side": 1,
+      "message": "considering an options of using same cpu dai for capture and playback on BT.",
+      "parentUuid": "e201beda_98c362bb",
       "range": {
         "startLine": 476,
         "startChar": 0,

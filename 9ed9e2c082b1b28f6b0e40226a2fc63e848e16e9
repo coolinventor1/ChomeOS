@@ -34,6 +34,24 @@
       "revId": "9ed9e2c082b1b28f6b0e40226a2fc63e848e16e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2771253_68ceddba",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-02-06T02:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3dd120_a4bfdb59",
+      "revId": "9ed9e2c082b1b28f6b0e40226a2fc63e848e16e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

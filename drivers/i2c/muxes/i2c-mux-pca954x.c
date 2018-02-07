@@ -103,6 +103,10 @@ static const struct chip_desc chips[] = {
 		.nchans = 8,
 		.muxtype = pca954x_isswi,
 	},
+	[tca_9546] = {
+		.nchans = 4,
+		.muxtype = pca954x_isswi,
+	},
 };
 
 static const struct i2c_device_id pca954x_id[] = {
@@ -114,6 +118,7 @@ static const struct i2c_device_id pca954x_id[] = {
 	{ "pca9546", pca_9545 },
 	{ "pca9547", pca_9547 },
 	{ "pca9548", pca_9548 },
+	{ "tca9546", tca_9546 },
 	{ }
 };
 MODULE_DEVICE_TABLE(i2c, pca954x_id);

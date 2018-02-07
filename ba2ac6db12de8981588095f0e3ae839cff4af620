@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b35914f5_7607f0c3",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-07T03:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48ea3c5_991ac07c",
+      "range": {
+        "startLine": 798,
+        "startChar": 35,
+        "endLine": 798,
+        "endChar": 55
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1881605_a26538a0",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-07T00:20:02Z",
       "side": 1,
       "message": "Boom!  Can\u0027t derference rtd after kfree\u0027ing it...",
+      "range": {
+        "startLine": 1260,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 35
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08e4836_058b9886",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-07T03:59:51Z",
+      "side": 1,
+      "message": "oops! Thanks, kfree to be moved.",
+      "parentUuid": "f1881605_a26538a0",
       "range": {
         "startLine": 1260,
         "startChar": 0,

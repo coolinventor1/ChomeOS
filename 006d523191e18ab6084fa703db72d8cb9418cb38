@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82501bc_f69460ce",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-07T22:08:01Z",
+      "side": 1,
+      "message": "Alphabetical ordering please. This goes between isp0_mmu and max98357a",
+      "range": {
+        "startLine": 416,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 4
+      },
+      "revId": "006d523191e18ab6084fa703db72d8cb9418cb38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

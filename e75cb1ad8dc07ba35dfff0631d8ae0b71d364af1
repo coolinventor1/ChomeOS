@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60bf5ecb_10fc8883",
+        "filename": "drivers/irqchip/irq-gic-v3-its.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-07T23:22:49Z",
+      "side": 1,
+      "message": "Marc seems to think this is wrong, but I\u0027m not so sure I agree. I responded upstream.",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1560,
+        "endChar": 66
+      },
+      "revId": "e75cb1ad8dc07ba35dfff0631d8ae0b71d364af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

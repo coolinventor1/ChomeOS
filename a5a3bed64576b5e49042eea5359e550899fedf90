@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e263c25d_29fdf713",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-07T02:51:13Z",
+      "side": 1,
+      "message": "Apart from the above changes, can we also check if there is ongoing advertising, scanning and connection? If no, we can do an early return without calling clean-up_hci_state().",
+      "range": {
+        "startLine": 1086,
+        "startChar": 8,
+        "endLine": 1086,
+        "endChar": 33
+      },
+      "revId": "a5a3bed64576b5e49042eea5359e550899fedf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

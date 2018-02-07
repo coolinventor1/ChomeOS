@@ -22,6 +22,30 @@
       "revId": "a5a3bed64576b5e49042eea5359e550899fedf90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61acbe0d_7dc8fa22",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2018-02-07T02:55:28Z",
+      "side": 1,
+      "message": "Good idea! This is actually the first shortcut that is described in the commit message.",
+      "parentUuid": "e263c25d_29fdf713",
+      "range": {
+        "startLine": 1086,
+        "startChar": 8,
+        "endLine": 1086,
+        "endChar": 33
+      },
+      "revId": "a5a3bed64576b5e49042eea5359e550899fedf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

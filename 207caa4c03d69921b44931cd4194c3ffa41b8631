@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7909c36_703affc2",
+        "filename": "drivers/irqchip/irq-gic-v3-its.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-08T19:07:15Z",
+      "side": 1,
+      "message": "You didn\u0027t backport all the comments you added here?",
+      "range": {
+        "startLine": 1563,
+        "startChar": 0,
+        "endLine": 1564,
+        "endChar": 0
+      },
+      "revId": "207caa4c03d69921b44931cd4194c3ffa41b8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

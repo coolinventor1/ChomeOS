@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b0b61d7_b7fdf62b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2018-02-08T20:39:17Z",
+      "side": 1,
+      "message": "isn\u0027t it better to make this a power of two, so that you can use bit operations instead of integer division/modulo?",
+      "range": {
+        "startLine": 129,
+        "startChar": 20,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "688b6229_1b9872a6",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -36,6 +59,30 @@
       "writtenOn": "2018-02-08T04:05:21Z",
       "side": 1,
       "message": "These should be preseeded better. Starting with 0 is not great.\n\nUntil the EC sends at least a good portion of TS_HISTORY_SIZE in terms of packets, we can\u0027t really be sure the filter is spewing out proper things.",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227a79fc_eef0a3c3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2018-02-08T20:39:17Z",
+      "side": 1,
+      "message": "bypass the filtering until the ring buffer loops around once, or, if you switch to storing deltas, flood the ring buffer when you store the first value.",
+      "parentUuid": "8494fd06_0a91a145",
       "range": {
         "startLine": 132,
         "startChar": 33,
@@ -151,6 +198,30 @@
       "writtenOn": "2018-02-08T04:05:21Z",
       "side": 1,
       "message": "a and b itself overflow because they\u0027re stored as 32 bits (and they count us) (overflow ). We should be smarter than just casting to 64 bit.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe8f817_192db74e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2018-02-08T20:39:17Z",
+      "side": 1,
+      "message": "If you know the maximum delta between samples (or are OK with saturated deltas since they\u0027ll be mostly filtered out with medians), you can store just the n-bit deltas in the ring buffer.  Your approach to calculating medians will change a fair bit, but might result in some optimizations as well.  Saturated deltas will impact the calculated median y-intercepts, though (but maybe it\u0027s acceptable).",
+      "parentUuid": "46b41a43_41fc6581",
       "range": {
         "startLine": 223,
         "startChar": 2,

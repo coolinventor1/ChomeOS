@@ -4100,7 +4100,7 @@ static int log_one_extent(struct btrfs_trans_handle *trans,
 
 	if (ordered_io_err) {
 		ctx->io_err = -EIO;
-		return ctx->io_err;
+		return 0;
 	}
 
 	btrfs_init_map_token(&token);

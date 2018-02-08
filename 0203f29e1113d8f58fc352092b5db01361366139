@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688b6229_1b9872a6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "I changed this to 50 for my better looking test.",
+      "range": {
+        "startLine": 130,
+        "startChar": 24,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8494fd06_0a91a145",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "These should be preseeded better. Starting with 0 is not great.\n\nUntil the EC sends at least a good portion of TS_HISTORY_SIZE in terms of packets, we can\u0027t really be sure the filter is spewing out proper things.",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a48148_a0ad7627",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "This needs to turn into a ringbuffer so it\u0027s not a O(n) insert (unless the memcpy has to stay, then it\u0027s moot).",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d5b3c08_f063d0d3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "Not happy about this. Maybe I should look for dsp friendly ways to do windowed medians.",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 51
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d30a7f3_c6399d41",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "This can be turned into quickselect. O(n) average complexity instead of a full sort.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60eeb00_3436ff53",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "This is bad, will cause overflows. Maybe subtract everything with the last x and y. Then we need less bits to store everything.",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 18
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b41a43_41fc6581",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-08T04:05:21Z",
+      "side": 1,
+      "message": "a and b itself overflow because they\u0027re stored as 32 bits (and they count us) (overflow ). We should be smarter than just casting to 64 bit.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

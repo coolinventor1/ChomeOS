@@ -2036,6 +2036,27 @@ static void iwl_trans_pcie_set_pmi(struct iwl_trans *trans, bool state)
 		clear_bit(STATUS_TPOWER_PMI, &trans->status);
 }
 
+#ifdef CPTCFG_IWLWIFI_NIC_DISAPPEAR_TRIGGER_UEVENT
+struct iwl_trans_pcie_rescan {
+	struct device *dev;
+	struct work_struct work;
+};
+
+static void iwl_trans_pcie_rescan_wk(struct work_struct *wk)
+{
+	struct iwl_trans_pcie_rescan *rescan;
+	struct device *dev;
+	char *prop[] = {"REASON=OFFBUS", NULL};
+
+	rescan = container_of(wk, struct iwl_trans_pcie_rescan, work);
+	dev = rescan->dev;
+
+	kobject_uevent_env(&dev->kobj, KOBJ_CHANGE, prop);
+	kfree(rescan);
+}
+#endif
+
+
 static bool iwl_trans_pcie_grab_nic_access(struct iwl_trans *trans,
 					   unsigned long *flags)
 {
@@ -2078,12 +2099,39 @@ static bool iwl_trans_pcie_grab_nic_access(struct iwl_trans *trans,
 			   (CSR_GP_CNTRL_REG_FLAG_MAC_CLOCK_READY |
 			    CSR_GP_CNTRL_REG_FLAG_GOING_TO_SLEEP), 15000);
 	if (unlikely(ret < 0)) {
+		u32 cntrl = iwl_read32(trans, CSR_GP_CNTRL);
+
 		iwl_trans_pcie_dump_regs(trans);
 		iwl_write32(trans, CSR_RESET, CSR_RESET_REG_FLAG_FORCE_NMI);
 		WARN_ONCE(1,
 			  "Timeout waiting for hardware access (CSR_GP_CNTRL 0x%08x)\n",
-			  iwl_read32(trans, CSR_GP_CNTRL));
+			  cntrl);
 		spin_unlock_irqrestore(&trans_pcie->reg_lock, *flags);
+#ifdef CPTCFG_IWLWIFI_NIC_DISAPPEAR_TRIGGER_UEVENT
+		if (cntrl == 0xffffffff) {
+			struct iwl_trans_pcie_rescan *rescan;
+
+			if (trans_pcie->off_bus)
+				return false;
+
+			/*
+			 * we don't need to clear this flag, because
+			 * the trans will be freed and reallocated.
+			 */
+			trans_pcie->off_bus = true;
+
+			IWL_ERR(trans, "Device disconnected - sending an uevent !\n");
+
+			rescan = kzalloc(sizeof(*rescan), GFP_ATOMIC);
+			if (!rescan)
+				return false;
+
+			rescan->dev = trans->dev;
+			INIT_WORK(&rescan->work, iwl_trans_pcie_rescan_wk);
+			schedule_work(&rescan->work);
+		}
+#endif
+
 		return false;
 	}
 
@@ -3440,6 +3488,9 @@ struct iwl_trans *iwl_trans_pcie_alloc(struct pci_dev *pdev,
 	trans->runtime_pm_mode = IWL_PLAT_PM_MODE_DISABLED;
 #endif /* CPTCFG_IWLWIFI_PCIE_RTPM */
 
+#ifdef CPTCFG_IWLWIFI_NIC_DISAPPEAR_TRIGGER_UEVENT
+	trans_pcie->off_bus = false;
+#endif
 	return trans;
 
 out_free_ict:

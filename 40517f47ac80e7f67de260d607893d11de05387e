@@ -22,6 +22,30 @@
       "revId": "40517f47ac80e7f67de260d607893d11de05387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d74231_6dac80cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-11T13:56:08Z",
+      "side": 1,
+      "message": "Looking at s5p-jpeg driver [1], it already hardcodes them, but header is produced by hardware, so it can\u0027t cause any problems. In our case, we should rather create standard controls for quantization tables, since they can be defined in a standard way, as per the JPEG spec. s5p-jpeg could then also start using them optionally.\n\nhttp://elixir.free-electrons.com/linux/v4.15.2/source/drivers/media/platform/s5p-jpeg/jpeg-core.c#L375",
+      "parentUuid": "69542224_cd36ee02",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "40517f47ac80e7f67de260d607893d11de05387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

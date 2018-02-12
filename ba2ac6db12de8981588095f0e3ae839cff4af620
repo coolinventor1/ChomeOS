@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ee9398d_0689d4ae",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-12T22:08:51Z",
+      "side": 1,
+      "message": "What is BIT(22), and why is it set for all transactions except sysmem playback?",
+      "range": {
+        "startLine": 271,
+        "startChar": 26,
+        "endLine": 271,
+        "endChar": 33
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48ea3c5_991ac07c",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 2

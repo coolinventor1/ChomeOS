@@ -78,6 +78,36 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 	}
 #endif
 
+	if (!(flags & (MS_BIND | MS_MOVE | MS_SHARED | MS_PRIVATE | MS_SLAVE |
+		       MS_UNBINDABLE)) &&
+	    !capable(CAP_SYS_ADMIN)) {
+		/*
+		 * Even though a combination like MS_REMOUNT|MS_BIND is allowed,
+		 * it is only allowed to change the MS_RDONLY flag.
+		 */
+		if (!(flags & MS_NOEXEC)) {
+			report("sb_mount", path,
+			       "Mounting a filesystem without noexec without CAP_SYS_ADMIN in init ns prohibited");
+			pr_notice("sb_mount dev=%s type=%s flags=%#lx\n",
+				  dev_name, type, flags);
+			return -EPERM;
+		}
+		if (!(flags & MS_NOSUID)) {
+			report("sb_mount", path,
+			       "Mounting a filesystem without nosuid without CAP_SYS_ADMIN in init ns prohibited");
+			pr_notice("sb_mount dev=%s type=%s flags=%#lx\n",
+				  dev_name, type, flags);
+			return -EPERM;
+		}
+		if (!(flags & MS_NODEV) && strcmp(type, "devpts")) {
+			report("sb_mount", path,
+			       "Mounting a filesystem without nodev without CAP_SYS_ADMIN in init ns prohibited");
+			pr_notice("sb_mount dev=%s type=%s flags=%#lx\n",
+				  dev_name, type, flags);
+			return -EPERM;
+		}
+	}
+
 	return 0;
 }
 

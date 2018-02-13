@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbcb8ee4_fab26c0b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-13T23:11:35Z",
+      "side": 1,
+      "message": "should have a blank line after the #endif",
+      "revId": "b2085779c09bfd008aa2da51cef799cf03a0db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefb5fcc_a1fa41e6",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-13T23:11:35Z",
+      "side": 1,
+      "message": "i\u0027m thinking we should add checks for MS_NODEV \u0026 MS_NOSUID too.  probably do a whitelist of filesystem formats for each ?\n\nfor suid, only allow for \"real\" formats ?  e.g. ext[234] and squashfs ?\n\nfor dev, also allow those, and allow it for devtmpfs/selinuxfs/devpts.  ARC++ throws a wrench in by using tmpfs too for some /dev paths ...",
+      "revId": "b2085779c09bfd008aa2da51cef799cf03a0db17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "9a6666d5ee7fc19e272dd8056d57375eefa52707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29c0d2f_bac9bfc0",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-13T21:13:45Z",
+      "side": 1,
+      "message": "yeah i missed the prototype.  kept seeing char* with the dev_name.",
+      "parentUuid": "e774c865_e637c18e",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "9a6666d5ee7fc19e272dd8056d57375eefa52707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

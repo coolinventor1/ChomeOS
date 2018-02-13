@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "e840452d_24569dbd",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-13T17:18:31Z",
+      "side": 1,
+      "message": "Similarly, what is the field ACP_DMA_CNTL_0.DMAChIOCEn, and why is it not set for the SYSRAM_TO_ACP channels?",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 65
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac5de125_954587bc",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-13T17:18:31Z",
+      "side": 1,
+      "message": "If I understand this correctly, we are only alerting the pcm core when a buffer has cleared I2S.\n\nIn other words, only after *2* DMA transactions are complete, SYSRAM -\u003e ACP SRAM -\u003e I2S.\n\nThis seems like this will always leave one of the two DMA engines idle, adding unnecessary latency.\n\nShouldn\u0027t we actually alert PCM core after the 1st transaction is complete, so we can start a new SYSRAM -\u003e ACP DMA into a second ACP buffer while the ACP-\u003eI2S buffer is going from the first buffer?",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 2
+      },
+      "revId": "ba2ac6db12de8981588095f0e3ae839cff4af620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48ea3c5_991ac07c",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 2

@@ -381,6 +381,13 @@ static void mwifiex_pcie_reset_notify(struct pci_dev *pdev, bool prepare)
 			dev_err(&pdev->dev, "reinit failed: %d\n", ret);
 			return;
 		}
+
+		if (adapter->second_flr) {
+			adapter->second_flr = 0;
+		} else {
+			adapter->second_flr = 1;
+			pci_reset_function(card->dev);
+		}
 	}
 	mwifiex_dbg(adapter, INFO, "%s, successful\n", __func__);
 }

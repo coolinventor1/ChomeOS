@@ -1033,6 +1033,7 @@ struct mwifiex_adapter {
 	/* Wake-on-WLAN (WoWLAN) */
 	int irq_wakeup;
 	bool wake_by_wifi;
+	bool second_flr;
 };
 
 void mwifiex_process_tx_queue(struct mwifiex_adapter *adapter);

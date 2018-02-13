@@ -32,25 +32,6 @@
 #include "inode_mark.h"
 #include "utils.h"
 
-int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
-				 const char *type, unsigned long flags,
-				 void *data)
-{
-#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
-	if (nameidata_get_total_link_count()) {
-		char *cmdline;
-
-		cmdline = printable_cmdline(current);
-		pr_notice("Mount path with symlinks prohibited - pid=%d cmdline=%s\n",
-			task_pid_nr(current), cmdline);
-		kfree(cmdline);
-		return -ELOOP;
-	}
-#endif
-
-	return 0;
-}
-
 static void report_load(const char *origin, struct path *path, char *operation)
 {
 	char *alloced = NULL, *cmdline;
@@ -82,6 +63,23 @@ static void report_load(const char *origin, struct path *path, char *operation)
 
 	kfree(cmdline);
 	kfree(alloced);
+}
+
+int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
+				 const char *type, unsigned long flags,
+				 void *data)
+{
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
+	if (nameidata_get_total_link_count()) {
+		report_load("sb_mount", path,
+			    "Mount path with symlinks prohibited");
+		pr_notice("sb_mount dev=%s type=%s flags=%#lx\n",
+			  dev_name, type, flags);
+		return -ELOOP;
+	}
+#endif
+
+	return 0;
 }
 
 static int module_locking = 1;

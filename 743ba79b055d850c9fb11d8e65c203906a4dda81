@@ -16,6 +16,24 @@
       "revId": "743ba79b055d850c9fb11d8e65c203906a4dda81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdf7ff0_f7478697",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1257310
+      },
+      "writtenOn": "2018-02-13T08:57:05Z",
+      "side": 1,
+      "message": "Sorry, my bad. Will respin to create a complete backport of the patch and will  add the conflicts too. Thanks for reviewing.",
+      "parentUuid": "f07d7e48_e8e7f143",
+      "revId": "743ba79b055d850c9fb11d8e65c203906a4dda81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

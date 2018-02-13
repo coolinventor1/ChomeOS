@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f07d7e48_e8e7f143",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-13T07:39:13Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this break build of those other drivers, since the number of arguments to IOMMU_OF_DECLARE() changes? Please make a proper backport that covers all the affected drivers in our tree.\n\nAlso, next time, please use the conflict list that git automatically puts in your commit message after you resolve them (commented out by default), so that we can see exactly which files were affected.",
+      "revId": "743ba79b055d850c9fb11d8e65c203906a4dda81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

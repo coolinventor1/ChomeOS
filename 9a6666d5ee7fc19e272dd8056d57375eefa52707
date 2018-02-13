@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e774c865_e637c18e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-02-13T17:15:09Z",
+      "side": 1,
+      "message": "Is this something that can be printed as-is? The 4.4 branch seems to use a helper that invokes d_path(path, ...):\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/f56c09e2db090a4d09618925c105c0328684c038/security/chromiumos/lsm.c#54\n\nAt least for that branch using report_load() should give more logging info.",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "9a6666d5ee7fc19e272dd8056d57375eefa52707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

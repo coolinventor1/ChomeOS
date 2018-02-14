@@ -81,7 +81,7 @@ config VIRTIO_MMIO_CMDLINE_DEVICES
 
 config VIRTIO_WL
 	bool "Virtio Wayland driver"
-	depends on VIRTIO
+	depends on VIRTIO && COMPAT
 	---help---
 	 This driver supports proxying of a wayland socket from host to guest.
 

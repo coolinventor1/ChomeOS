@@ -2437,6 +2437,13 @@ config ISA_DMA_API
 	  Enables ISA-style DMA support for devices requiring such controllers.
 	  If unsure, say Y.
 
+config ISA_DMA_I8237A
+	bool "ISA I8237A DMA support"
+	depends on ISA_DMA_API
+	default n
+	help
+	  Enables ISA-style I8237A legacy DMA controller support.
+	  If unsure, say Y.
 if X86_32
 
 config ISA

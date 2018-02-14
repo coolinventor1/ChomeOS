@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94a330d7_0f4be5e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-14T22:18:46Z",
+      "side": 1,
+      "message": "To make sure we don\u0027t accidentally make Guenter\u0027s builder\u0027s fail, let\u0027s add:\n\n  CQ-DEPEND\u003dCL:917606",
+      "revId": "ebb6b9bb61950851108e3ac5803e10f7e3f53550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

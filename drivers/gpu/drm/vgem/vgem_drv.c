@@ -61,6 +61,32 @@ static void vgem_gem_free_object(struct drm_gem_object *obj)
 	kfree(vgem_obj);
 }
 
+static void vgem_gem_put_pages(struct drm_vgem_gem_object *obj)
+{
+	if (obj->base.import_attach) {
+		kvfree(obj->pages);
+		obj->pages = NULL;
+		return;
+	}
+
+	drm_gem_put_pages(&obj->base, obj->pages, true, true);
+	obj->pages = NULL;
+}
+
+static int vgem_gem_get_pages(struct drm_vgem_gem_object *obj)
+{
+	if (obj->pages)
+	       return 0;
+
+	obj->pages = drm_gem_get_pages(&obj->base);
+	if (IS_ERR(obj->pages)) {
+	       obj->pages = NULL;
+	       return PTR_ERR(obj->pages);
+	}
+
+	return 0;
+}
+
 static int vgem_gem_fault(struct vm_fault *vmf)
 {
 	struct vm_area_struct *vma = vmf->vma;
@@ -173,6 +199,7 @@ static struct drm_vgem_gem_object *__vgem_gem_create(struct drm_device *dev,
 
 static void __vgem_gem_destroy(struct drm_vgem_gem_object *obj)
 {
+	vgem_gem_put_pages(obj);
 	drm_gem_object_release(&obj->base);
 	kfree(obj);
 }
@@ -286,16 +313,14 @@ static struct page **vgem_pin_pages(struct drm_vgem_gem_object *bo)
 {
 	mutex_lock(&bo->pages_lock);
 	if (bo->pages_pin_count++ == 0) {
-		struct page **pages;
+		int ret;
 
-		pages = drm_gem_get_pages(&bo->base);
-		if (IS_ERR(pages)) {
+		ret = vgem_gem_get_pages(bo);
+		if (ret) {
 			bo->pages_pin_count--;
 			mutex_unlock(&bo->pages_lock);
-			return pages;
+			return ERR_PTR(ret);
 		}
-
-		bo->pages = pages;
 	}
 	mutex_unlock(&bo->pages_lock);
 
@@ -305,10 +330,9 @@ static struct page **vgem_pin_pages(struct drm_vgem_gem_object *bo)
 static void vgem_unpin_pages(struct drm_vgem_gem_object *bo)
 {
 	mutex_lock(&bo->pages_lock);
-	if (--bo->pages_pin_count == 0) {
-		drm_gem_put_pages(&bo->base, bo->pages, true, true);
-		bo->pages = NULL;
-	}
+	if (--bo->pages_pin_count == 0)
+		vgem_gem_put_pages(bo);
+
 	mutex_unlock(&bo->pages_lock);
 }
 

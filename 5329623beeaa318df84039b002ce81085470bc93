@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "727596f9_4b833f5c",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-02-15T20:39:39Z",
+      "side": 1,
+      "message": "This should go in the chromeos-intel-pineview.flavour.config file.",
+      "revId": "5329623beeaa318df84039b002ce81085470bc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

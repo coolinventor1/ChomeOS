@@ -93,6 +93,24 @@
       "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e64a51e_93ae8659",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-15T21:59:00Z",
+      "side": 1,
+      "message": "Thanks Douglas and fair point about the near-zero chance of linux-*STABLE* changing a default config and turning some major feature ON or OFF. Good to know it\u0027s theoretically possible in general and in other, non-ChromeOS situations though.\n\n\u003e Also, what\u0027s the status of that topic you point at? Did we stall at CL:846368?\n\nYes stalled a bit far from the top of the current priority list, sorry. The proof of concept was useful to get feedback and learn that... a quite different approach is required!\n\nIt took a few years to get \"olddefconfig\" and rid of return key cramps plus Douglas just said something like \"we don\u0027t need to stress too much\" ;-)\n\n\u003e it sounds to me like the request was to note the source of this change in the commit message, not just the Gerrit comments.\n\nThat conversation is happening in the top-level thread.",
+      "parentUuid": "e23625bf_66c56414",
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

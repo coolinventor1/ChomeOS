@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba664c14_13b330d8",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-15T20:52:49Z",
+      "side": 1,
+      "message": "This came with v4.4.115 merge Ie72b6f8685ba18f8603. I\u0027m still wondering whether merges can accidentally turn on new options and/or features without anyone noticing; one of the ideas behind https://chromium-review.googlesource.com/q/topic:stop-denormalized-kconfig",
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

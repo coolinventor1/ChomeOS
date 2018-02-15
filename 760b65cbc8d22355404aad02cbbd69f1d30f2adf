@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39e596c2_fe48195a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1130551
+      },
+      "writtenOn": "2018-02-15T16:37:05Z",
+      "side": 1,
+      "message": "x86",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548ade87_9b3acff4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1130551
+      },
+      "writtenOn": "2018-02-15T16:37:05Z",
+      "side": 1,
+      "message": "it can be disabled.",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e9dc1e_5d7af737",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1130551
+      },
+      "writtenOn": "2018-02-15T16:37:05Z",
+      "side": 1,
+      "message": "i8237A can be disabled",
+      "range": {
+        "startLine": 14,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

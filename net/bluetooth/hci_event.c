@@ -3349,6 +3349,45 @@ static void hci_num_comp_blocks_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	queue_work(hdev->workqueue, &hdev->tx_work);
 }
 
+static void hci_intel_evt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct hci_ev_intel *ev = (void *)skb->data;
+	struct hci_ev_intel_exception *ex;
+	struct hci_ev_intel_boot_up *bu;
+
+	switch (ev->event_id) {
+	case 0x02:	/* Intel Boot Up*/
+		if (skb->len != sizeof(struct hci_ev_intel) +
+				sizeof(struct hci_ev_intel_boot_up)) {
+			BT_DBG("%s bad parameters", hdev->name);
+			return;
+		}
+		ex = (void *)(skb->data + sizeof(*ev));
+		BT_INFO("Intel vendor specific event, ID:0x%02x, supported HCI
+			CMD packets:0x%04x, source:0x%02x, reset type:0x%02x,
+			reset reason:0x%02x, DDC status:0x%02x", ev->event_id,
+			bu->supported_hci_cmd_packets, bu->source,
+			bu->reset_type, bu->reset_reason, bu->ddc_status);
+		break;
+	case 0x01:	/* Fatal Exception*/
+	case 0x08:	/* Debug Exception*/
+		if (skb->len != sizeof(struct hci_ev_intel) +
+				sizeof(struct hci_ev_intel_exception)) {
+			BT_DBG("%s bad parameters", hdev->name);
+			return;
+		}
+
+		bu = (void *)(skb->data + sizeof(*ev));
+		BT_INFO("Intel vendor specific event, ID:0x%02x, line_num:
+			0x%04x, module:0x%02x, reason:0x%02x", ev->event_id,
+			ex->line_num, ex->module, ex->reason);
+		break;
+	default:
+		BT_ERR("Unknown event 0x%02x", ev->event_id);
+		break;
+	}
+}
+
 static void hci_mode_change_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_ev_mode_change *ev = (void *) skb->data;
@@ -5446,6 +5485,10 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 
 	case HCI_EV_NUM_COMP_BLOCKS:
 		hci_num_comp_blocks_evt(hdev, skb);
+		break;
+
+	case HCI_EV_INTEL:
+		hci_intel_evt(hdev, skb);
 		break;
 
 	default:

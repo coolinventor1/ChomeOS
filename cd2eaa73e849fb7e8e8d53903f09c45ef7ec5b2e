@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6aae1eec_5b1e1724",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-02-15T18:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50cf0f2_3565a3b8",
+      "revId": "cd2eaa73e849fb7e8e8d53903f09c45ef7ec5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faba359f_dfada5fc",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "cd2eaa73e849fb7e8e8d53903f09c45ef7ec5b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b99c6d0_e17e80cc",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-02-15T18:54:15Z",
+      "side": 1,
+      "message": "Yeah, I struggled very hard to keep the actual flag names, but this makes much more sense.",
+      "parentUuid": "faba359f_dfada5fc",
+      "revId": "cd2eaa73e849fb7e8e8d53903f09c45ef7ec5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

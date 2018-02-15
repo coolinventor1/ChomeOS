@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e034be4d_9e645315",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-02-15T14:24:32Z",
+      "side": 1,
+      "message": "Yes, changing the MS_RDONLY flag (which is the only thing allowed by MS_BIND|MS_REMOUNT[1]). I\u0027ll note that in a comment. The exec etc. bits are completely ignored by all the MS_BIND requests: [2] takes us to [1], and [3] only cares about MS_REC.\n\nHaving said that, MS_MOVE also looks to be safe. I\u0027ll add that one too.\n\n1: http://elixir.free-electrons.com/linux/latest/source/fs/namespace.c#L2261\n2: http://elixir.free-electrons.com/linux/latest/source/fs/namespace.c#L2328\n3: http://elixir.free-electrons.com/linux/latest/source/fs/namespace.c#L2836",
+      "parentUuid": "0fadf49e_c7415092",
+      "revId": "481115b088c9d597b5f37cd52bd630036c469137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "531b98a3_0b633792",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "481115b088c9d597b5f37cd52bd630036c469137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf0862a_6d9ff316",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-02-15T14:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531b98a3_0b633792",
+      "revId": "481115b088c9d597b5f37cd52bd630036c469137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

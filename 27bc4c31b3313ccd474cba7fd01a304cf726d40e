@@ -75,6 +75,24 @@
       "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23625bf_66c56414",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-15T21:38:50Z",
+      "side": 1,
+      "message": "The changes around EPBF_JIT were intended to address Spectre attack vectors. Various other configuration options, such as CONFIG_RETPOLINE, are being introduced into stable releases for the same purpose and, in many cases, enabled by default. The same can and will happen again to address other security vulnerabilities. There is nothing accidental about that.\nNote that this specific change doesn\u0027t have an effect on the image - it just recognizes that arm64 supports EBPF_JIT.",
+      "parentUuid": "8605be11_a1902a5f",
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

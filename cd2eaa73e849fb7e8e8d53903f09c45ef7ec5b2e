@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e50cf0f2_3565a3b8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-15T18:35:59Z",
+      "side": 1,
+      "message": "i\u0027m not sure this is accurate, but we can just rephrase to say that the flags below we\u0027re checking won\u0027t be modified when doing a remount/bind\n\ncan you reference the other files/funcs where this policy is enforced ?  note that the MNT_LOCK_xxx flags you referred to earlier only apply when user namespaces are active, not all the time.\n\nadding these notes will keep us from making assumptions about the functionality of this code in the future if we try to rely on it to do more than it (currently) does.\n\nwould also like a note that the kernel does not allow changing mount attributes the same time as propagation flags, so that\u0027s why we don\u0027t check them",
+      "revId": "cd2eaa73e849fb7e8e8d53903f09c45ef7ec5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faba359f_dfada5fc",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-15T18:35:59Z",
+      "side": 1,
+      "message": "there\u0027s a lot of negatives in here and i might be confused.  how about this phrasing:\n\n Mounting a filesystem with \u0027exec\u0027 flag requires CAP_SYS_ADMIN in init ns",
+      "revId": "cd2eaa73e849fb7e8e8d53903f09c45ef7ec5b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

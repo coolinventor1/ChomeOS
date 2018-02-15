@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c5b023d5_18bef00d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-15T18:35:59Z",
+      "side": 1,
+      "message": "i was thinking of situations like devpts (before \"newinstance\" existed) where doing a mount of it would change the original mount settings, but i guess you could say that was a bug in devpts rather than the core mount code, and that bug has since been fixed\n\ni\u0027m not sure MS_RDONLY is the only flag you can do on a per-bind basis, but it does look like the three we care about don\u0027t work, so that\u0027s fine",
+      "parentUuid": "e034be4d_9e645315",
+      "revId": "481115b088c9d597b5f37cd52bd630036c469137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "531b98a3_0b633792",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 5

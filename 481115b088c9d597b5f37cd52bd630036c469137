@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fadf49e_c7415092",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-15T06:00:05Z",
+      "side": 1,
+      "message": "if you use MS_BIND|MS_REMOUNT, you can change other bits\n\nthe propagation type checks don\u0027t look like a problem as the kernel enforces uniqueness with these bits\n\nthat said, is there a reason we need to whitelist these in the first place ?  wrt propagation, it\u0027d be redundant, but it would simplify the code here, and protect us if the kernel changed behavior elsewhere.  this isn\u0027t a perf critical code path either.\n\nis there a valid scenario where we want to allow the exec/etc... bits in conjunction with MS_BIND ?",
+      "revId": "481115b088c9d597b5f37cd52bd630036c469137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531b98a3_0b633792",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2018-02-15T06:00:05Z",
+      "side": 1,
+      "message": "we\u0027re not enforcing \"is in init ns\", we\u0027re enforcing \"has CAP_SYS_ADMIN in init ns\"",
+      "revId": "481115b088c9d597b5f37cd52bd630036c469137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

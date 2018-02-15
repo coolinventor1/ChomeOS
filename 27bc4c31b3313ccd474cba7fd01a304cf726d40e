@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7d363566_328a9a96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-15T21:35:40Z",
+      "side": 1,
+      "message": "Oh, nice! I didn\u0027t see that land.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba664c14_13b330d8",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 1
@@ -31,6 +54,24 @@
       "side": 1,
       "message": "Merges pull in all sorts of code.  You either review the code in great depth or trust the source or a little bit of both.  Yeah, they can bring in code that\u0027s associated with a config.  They can also bring in lots of code that\u0027s not associated with a config.\n\nIn this particular case the config was \"select\"ed by another config that we already had on.  Assuming we trust the change that landed this (and presumably we do--it came from linux stable) then that means that someone decided this config should always be turned on in those cases.  I don\u0027t think this is something that was accidentally turned on.\n\nIt\u0027s still nice to look over changes like this normalization, but we don\u0027t need to stress too much about it I think...",
       "parentUuid": "ba664c14_13b330d8",
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239bbc9b_5d3227ab",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-15T21:35:40Z",
+      "side": 1,
+      "message": "@Marc: it sounds to me like the request was to note the source of this change in the commit message, not just the Gerrit comments.\n\nAlso, what\u0027s the status of that topic you point at? Did we stall at CL:846368?",
+      "parentUuid": "8605be11_a1902a5f",
       "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

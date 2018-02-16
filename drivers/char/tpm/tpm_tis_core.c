@@ -46,8 +46,11 @@ static int wait_startup(struct tpm_chip *chip, int l)
 		u8 access;
 
 		rc = tpm_tis_read8(priv, TPM_ACCESS(l), &access);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "Failed to read TPM_ACCESS: %d\n",
+				rc);
 			return rc;
+		}
 
 		if (access & TPM_ACCESS_VALID)
 			return 0;
@@ -63,8 +66,10 @@ static int check_locality(struct tpm_chip *chip, int l)
 	u8 access;
 
 	rc = tpm_tis_read8(priv, TPM_ACCESS(l), &access);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "Failed to read TPM_ACCESS: %d\n", rc);
 		return rc;
+	}
 
 	if ((access & (TPM_ACCESS_ACTIVE_LOCALITY | TPM_ACCESS_VALID)) ==
 	    (TPM_ACCESS_ACTIVE_LOCALITY | TPM_ACCESS_VALID))
@@ -80,8 +85,10 @@ static void release_locality(struct tpm_chip *chip, int l, int force)
 	u8 access;
 
 	rc = tpm_tis_read8(priv, TPM_ACCESS(l), &access);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "Failed to read TPM_ACCESS: %d\n", rc);
 		return;
+	}
 
 	if (force || (access &
 		      (TPM_ACCESS_REQUEST_PENDING | TPM_ACCESS_VALID)) ==
@@ -100,8 +107,10 @@ static int request_locality(struct tpm_chip *chip, int l)
 		return l;
 
 	rc = tpm_tis_write8(priv, TPM_ACCESS(l), TPM_ACCESS_REQUEST_USE);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "Failed to write TPM_ACCESS: %ld\n", rc);
 		return rc;
+	}
 
 	stop = jiffies + chip->timeout_a;
 
@@ -138,8 +147,10 @@ static u8 tpm_tis_status(struct tpm_chip *chip)
 	u8 status;
 
 	rc = tpm_tis_read8(priv, TPM_STS(priv->locality), &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "Failed to read TPM_STS: %d\n", rc);
 		return 0;
+	}
 
 	return status;
 }
@@ -164,8 +175,11 @@ static int get_burstcount(struct tpm_chip *chip)
 	stop = jiffies + chip->timeout_d;
 	do {
 		rc = tpm_tis_read32(priv, TPM_STS(priv->locality), &value);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "Failed to read burstcnt: %d\n",
+				rc);
 			return rc;
+		}
 
 		burstcnt = (value >> 8) & 0xFFFF;
 		if (burstcnt) {
@@ -196,8 +210,12 @@ static int recv_data(struct tpm_chip *chip, u8 *buf, size_t count)
 
 		rc = tpm_tis_read_bytes(priv, TPM_DATA_FIFO(priv->locality),
 					burstcnt, buf + size);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev,
+				"FIFO read error at %d/%zu: %d (bcnt = %d)\n",
+				size, count, rc, burstcnt);
 			return rc;
+		}
 
 		size += burstcnt;
 	}
@@ -211,6 +229,8 @@ static int tpm_tis_recv(struct tpm_chip *chip, u8 *buf, size_t count)
 	int expected, status;
 
 	if (count < TPM_HEADER_SIZE) {
+		dev_err(&chip->dev, "Buffer is smaller than header: %zu < %u\n",
+			count, TPM_HEADER_SIZE);
 		size = -EIO;
 		goto out;
 	}
@@ -218,12 +238,16 @@ static int tpm_tis_recv(struct tpm_chip *chip, u8 *buf, size_t count)
 	size = recv_data(chip, buf, TPM_HEADER_SIZE);
 	/* read first 10 bytes, including tag, paramsize, and result */
 	if (size < TPM_HEADER_SIZE) {
-		dev_err(&chip->dev, "Unable to read header\n");
+		dev_err(&chip->dev, "Unable to read header: %d < %u\n",
+			size, TPM_HEADER_SIZE);
 		goto out;
 	}
 
 	expected = be32_to_cpu(*(__be32 *) (buf + 2));
 	if (expected > count) {
+		dev_err(&chip->dev,
+			"Response is bigger than buffer: %d > %zu\n",
+			expected, count);
 		size = -EIO;
 		goto out;
 	}
@@ -231,7 +255,9 @@ static int tpm_tis_recv(struct tpm_chip *chip, u8 *buf, size_t count)
 	size += recv_data(chip, &buf[TPM_HEADER_SIZE],
 			  expected - TPM_HEADER_SIZE);
 	if (size < expected) {
-		dev_err(&chip->dev, "Unable to read remainder of result\n");
+		dev_err(&chip->dev,
+			"Unable to read remainder of result: %d < %d\n",
+			size, expected);
 		size = -ETIME;
 		goto out;
 	}
@@ -240,7 +266,7 @@ static int tpm_tis_recv(struct tpm_chip *chip, u8 *buf, size_t count)
 			  &priv->int_queue, false);
 	status = tpm_tis_status(chip);
 	if (status & TPM_STS_DATA_AVAIL) {	/* retry? */
-		dev_err(&chip->dev, "Error left over data\n");
+		dev_err(&chip->dev, "Error left over data: 0x%x\n", status);
 		size = -EIO;
 		goto out;
 	}
@@ -281,8 +307,12 @@ static int tpm_tis_send_data(struct tpm_chip *chip, u8 *buf, size_t len)
 		burstcnt = min_t(int, get_burstcount(chip), len - count - 1);
 		rc = tpm_tis_write_bytes(priv, TPM_DATA_FIFO(priv->locality),
 					 burstcnt, buf + count);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev,
+				"FIFO write error at %zu/%zu: %d (bcnt = %d)\n",
+				count, len, rc, burstcnt);
 			goto out_err;
+		}
 
 		count += burstcnt;
 
@@ -290,6 +320,9 @@ static int tpm_tis_send_data(struct tpm_chip *chip, u8 *buf, size_t len)
 				  &priv->int_queue, false);
 		status = tpm_tis_status(chip);
 		if (!itpm && (status & TPM_STS_DATA_EXPECT) == 0) {
+			dev_err(&chip->dev,
+				"Data not expected when sending: 0x%x\n",
+				status);
 			rc = -EIO;
 			goto out_err;
 		}
@@ -297,13 +330,19 @@ static int tpm_tis_send_data(struct tpm_chip *chip, u8 *buf, size_t len)
 
 	/* write last byte */
 	rc = tpm_tis_write8(priv, TPM_DATA_FIFO(priv->locality), buf[count]);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev,
+			"Writing last byte to FIFO failed: %d\n", rc);
 		goto out_err;
+	}
 
 	wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
 			  &priv->int_queue, false);
 	status = tpm_tis_status(chip);
 	if (!itpm && (status & TPM_STS_DATA_EXPECT) != 0) {
+		dev_err(&chip->dev,
+			"Data still expected after sending everything: 0x%x\n",
+			status);
 		rc = -EIO;
 		goto out_err;
 	}
@@ -352,8 +391,10 @@ static int tpm_tis_send_main(struct tpm_chip *chip, u8 *buf, size_t len)
 
 	/* go and do it */
 	rc = tpm_tis_write8(priv, TPM_STS(priv->locality), TPM_STS_GO);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "Failed to write GO to TPM_STS: %d\n", rc);
 		goto out_err;
+	}
 
 	if (chip->flags & TPM_CHIP_FLAG_IRQ) {
 		ordinal = be32_to_cpu(*((__be32 *) (buf + 6)));

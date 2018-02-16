@@ -34,6 +34,24 @@
       "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495e4bf7_b395084c",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-02-16T20:32:04Z",
+      "side": 1,
+      "message": "Hello Haridhar, I did not quite understand, can you elaborate or update. If there is no behavior change noticed by the user space with or without this code segment, we would like to not change the code.",
+      "parentUuid": "8b9ac27d_54232034",
+      "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

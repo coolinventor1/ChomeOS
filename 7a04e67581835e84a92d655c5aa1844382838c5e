@@ -16,6 +16,24 @@
       "revId": "7a04e67581835e84a92d655c5aa1844382838c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01fa6edd_382b82d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-16T22:48:02Z",
+      "side": 1,
+      "message": "Yeah, I like that too.  Good point that it would be good to document that here.  This will also need to rebased atop CL:924261.  Can either wait until that lands or even do it now by doing this (make sure you have no WIP changes since the reset --hard will clobber):\n\n  repo start my_crazy_rebase .\n  git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/61/924261/2\n  git reset --hard FETCH_HEAD\n  # \u003capply your change\u003e\n  repo upload . --cbr\n\nYou can make sure that the repo upload refers to your parent change as exactly the same git hash as it shows in gerrit.  Then you won\u0027t clobber it / reset any trybot status there.",
+      "parentUuid": "2240f939_9a2941d8",
+      "revId": "7a04e67581835e84a92d655c5aa1844382838c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

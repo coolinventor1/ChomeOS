@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ed7856e_74beb972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-16T21:15:19Z",
+      "side": 1,
+      "message": "Brian do you think someone could update https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration ? (as usual I wish this page were managed by Gerrit)",
+      "parentUuid": "7d363566_328a9a96",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba664c14_13b330d8",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 1

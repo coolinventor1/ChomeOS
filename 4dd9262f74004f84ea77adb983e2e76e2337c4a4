@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb001ce1_34215161",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-16T17:00:37Z",
+      "side": 0,
+      "message": "This is because CL:922641 was not normalized",
+      "range": {
+        "startLine": 1047,
+        "startChar": 0,
+        "endLine": 1047,
+        "endChar": 38
+      },
+      "revId": "4dd9262f74004f84ea77adb983e2e76e2337c4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

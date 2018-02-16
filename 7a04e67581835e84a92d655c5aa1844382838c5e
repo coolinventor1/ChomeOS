@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2240f939_9a2941d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-16T21:26:00Z",
+      "side": 1,
+      "message": "I find it helpful to include the recipe here of the exact commands you would do on the command line to implement this patch.\n\nThis makes it easier to determine which settings are being set explicitly, versus those that are fallout from dependencies or renormalization.  And while at it, do not forget to include the normalization step:\n ./chromeos/scripts/kernelconfig olddefconfig\n\nFor an example, see CL:924262",
+      "revId": "7a04e67581835e84a92d655c5aa1844382838c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

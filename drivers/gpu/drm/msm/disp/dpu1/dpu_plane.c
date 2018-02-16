@@ -847,7 +847,6 @@ static int _dpu_plane_get_aspace(
 		struct msm_gem_address_space **aspace)
 {
 	struct dpu_kms *kms;
-	int mode;
 
 	if (!pdpu || !pstate || !aspace) {
 		DPU_ERROR("invalid parameters\n");
@@ -1456,6 +1455,8 @@ static int _dpu_plane_color_fill(struct dpu_plane *pdpu,
 	return 0;
 }
 
+
+#ifdef CONFIG_CHROME_ROT
 /**
  * _dpu_plane_fb_get/put - framebuffer callback for crtc res ops
  */
@@ -1489,6 +1490,7 @@ static struct dpu_crtc_res_ops fbo_res_ops = {
 	.put = _dpu_plane_fbo_put,
 	.get = _dpu_plane_fbo_get,
 };
+#endif
 
 /**
  * dpu_plane_rot_calc_prefill - calculate rotator start prefill
@@ -1798,7 +1800,6 @@ static int dpu_plane_rot_submit_command(struct drm_plane *plane,
 	struct drm_crtc_state *cstate;
 	struct dpu_crtc_state *dpu_cstate;
 	int ret, i;
-	int fb_mode;
 
 	if (!plane || !state || !state->fb || !rstate->rot_hw) {
 		DPU_ERROR("invalid parameters\n");
@@ -2001,6 +2002,8 @@ static void _dpu_plane_rot_get_fb(struct drm_plane *plane,
 static int dpu_plane_rot_prepare_fb(struct drm_plane *plane,
 		struct drm_plane_state *new_state)
 {
+	return 0;
+#ifdef CONFIG_CHROME_ROT
 	struct drm_framebuffer *fb = new_state->fb;
 	struct dpu_plane_state *new_pstate = to_dpu_plane_state(new_state);
 	struct dpu_plane_rot_state *new_rstate = &new_pstate->rot;
@@ -2115,6 +2118,7 @@ error_create_fbo_res:
 	new_rstate->out_fbo = NULL;
 error_create_fbo:
 	return ret;
+#endif
 }
 
 /**
@@ -2347,7 +2351,6 @@ static void dpu_plane_rot_atomic_update(struct drm_plane *plane,
 	struct drm_plane_state *state;
 	struct dpu_plane_state *pstate;
 	struct dpu_plane_rot_state *rstate;
-	int ret = 0;
 
 	if (!plane || !plane->state) {
 		DPU_ERROR("invalid plane/state\n");
@@ -2372,9 +2375,6 @@ static void dpu_plane_rot_atomic_update(struct drm_plane *plane,
 	dpu_plane_rot_submit_command(plane, state, DPU_HW_ROT_CMD_COMMIT);
 
 	return;
-
-error_prepare_output_buffer:
-	msm_framebuffer_cleanup(state->fb, pstate->aspace);
 }
 
 void dpu_plane_kickoff(struct drm_plane *plane)
@@ -2444,6 +2444,7 @@ static int dpu_plane_rot_duplicate_state(struct drm_plane *plane,
  * @plane: Pointer to drm plane
  * return: none
  */
+#ifdef CONFIG_QCOM_DPU_ROT
 static void dpu_plane_rot_install_caps(struct drm_plane *plane)
 {
 	struct dpu_plane *pdpu = to_dpu_plane(plane);
@@ -2507,6 +2508,7 @@ static void dpu_plane_rot_install_caps(struct drm_plane *plane)
 error_rot:
 	kfree(info);
 }
+#endif
 
 /**
  * dpu_plane_rot_install_properties - install plane rotator properties
@@ -4099,6 +4101,7 @@ static int dpu_plane_atomic_set_property(struct drm_plane *plane,
 	return ret;
 }
 
+#if 0
 static int dpu_plane_set_property(struct drm_plane *plane,
 		struct drm_property *property, uint64_t val)
 {
@@ -4107,6 +4110,7 @@ static int dpu_plane_set_property(struct drm_plane *plane,
 	return dpu_plane_atomic_set_property(plane,
 			plane->state, property, val);
 }
+#endif
 
 static int dpu_plane_atomic_get_property(struct drm_plane *plane,
 		const struct drm_plane_state *state,

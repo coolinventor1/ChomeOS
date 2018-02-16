@@ -264,7 +264,6 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
 	const struct msm_format *format;
 	int ret;
 	struct msm_gem_address_space *aspace;
-	u32 fb_mode;
 
 	if (!phys_enc || !phys_enc->dpu_kms || !phys_enc->dpu_kms->catalog ||
 			!phys_enc->connector) {

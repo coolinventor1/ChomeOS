@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbaefc1_377e258a",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-16T16:36:53Z",
+      "side": 1,
+      "message": "This is a Qualcomm driver, pulled in with commit a78d93e2aaa just a couple of days ago. Are you sure we want it disabled here ?",
+      "revId": "c56004b9683998a1e3dc90a0eb2df4041b1de6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

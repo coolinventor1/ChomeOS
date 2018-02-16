@@ -370,10 +370,12 @@ static int acp_hw_init(void *handle)
 	switch (adev->asic_type) {
 	case CHIP_STONEY:
 		i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
+			DW_I2S_QUIRK_COMP_PARAM1 |
 			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
 		break;
 	default:
-		i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET;
+		i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
+			DW_I2S_QUIRK_COMP_PARAM1;
 	}
 
 	i2s_pdata[2].cap = DWC_I2S_PLAY;

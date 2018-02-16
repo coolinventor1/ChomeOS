@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "e3ff8887_ed6e9b71",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-16T22:12:08Z",
+      "side": 1,
+      "message": "We actually do need it; CRYPTO_ECDH is being selected by CONFIG_BT.\n\nThe recent v4.14.17 merge presumably fixed a previously unknown bug.\n\nSee crbug.com/813198.",
+      "parentUuid": "fae1d18a_0e31f69c",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 19
+      },
+      "revId": "c56004b9683998a1e3dc90a0eb2df4041b1de6b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cd0b0b3_e5676f79",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1

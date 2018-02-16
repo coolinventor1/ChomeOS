@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99f9ea16_1b638de1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-02-16T02:41:56Z",
+      "side": 1,
+      "message": "CHROMIUM: or FROMLIST\n\nPlease, send it upstream and also explore the possibility of binding it to FADT.LEGACY_DEVICES",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39e596c2_fe48195a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -64,6 +87,29 @@
         "startChar": 52,
         "endLine": 15,
         "endChar": 6
+      },
+      "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3a4be0_df8e9ec8",
+        "filename": "arch/x86/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-02-16T02:41:56Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 2443,
+        "startChar": 1,
+        "endLine": 2443,
+        "endChar": 9
       },
       "revId": "760b65cbc8d22355404aad02cbbd69f1d30f2adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

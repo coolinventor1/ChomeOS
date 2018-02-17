@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "cdf83869_a6346ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-17T00:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82da4c71_00e52264",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba664c14_13b330d8",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 1
@@ -183,6 +207,24 @@
       "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720653d4_6881dfaa",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-17T00:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e64a51e_93ae8659",
+      "revId": "27bc4c31b3313ccd474cba7fd01a304cf726d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

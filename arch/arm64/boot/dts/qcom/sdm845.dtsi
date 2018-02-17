@@ -12,6 +12,7 @@
 #include <dt-bindings/clock/qcom,videocc-sdm845.h>
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/msm/msm-bus-ids.h>
 #include <dt-bindings/phy/phy-qcom-qusb2.h>
 #include <dt-bindings/power/qcom-rpmpd.h>
 #include <dt-bindings/reset/qcom,sdm845-aoss.h>
@@ -1701,6 +1702,11 @@
 			rpmhcc: clock-controller {
 				compatible = "qcom,sdm845-rpmh-clk";
 				#clock-cells = <1>;
+			};
+
+			msm-bus-apps-rsc {
+				compatible = "qcom,msm-bus-rsc";
+				qcom,msm-bus-id = <MSM_BUS_RSC_APPS>;
 			};
 
 			rpmhpd_opp_table: opp-table {

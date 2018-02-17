@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f77a2ae_34111376",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-17T01:11:14Z",
+      "side": 1,
+      "message": "+ TEST\u003d./chromeos/scripts/kernelconfig olddefconfig produces no change.",
+      "revId": "c4b7d823c8577ed058d112011c51712f07d79360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb45e5e_6013dcce",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-17T01:11:14Z",
+      "side": 1,
+      "message": "This normalization issue is getting fixed in  Ie5935f5111f420d, you\u0027ll want to rebase on top of that. Should be merged soon.\nIt\u0027s much easier to review if you split normalization changes (fixing previous errors) versus actual config changes into separate commits.",
+      "revId": "c4b7d823c8577ed058d112011c51712f07d79360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

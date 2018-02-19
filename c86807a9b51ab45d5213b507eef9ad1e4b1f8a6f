@@ -52,6 +52,24 @@
       "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5093ecf_4680ab19",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2018-02-19T08:51:48Z",
+      "side": 1,
+      "message": "Rajat: This functionality(device_init_wakeup) is moved to probe and should not be in suspend call.I was suppose to remove false case also and had update in latest patch. The same logic has been taken in upstream patches also.",
+      "parentUuid": "495e4bf7_b395084c",
+      "revId": "c86807a9b51ab45d5213b507eef9ad1e4b1f8a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

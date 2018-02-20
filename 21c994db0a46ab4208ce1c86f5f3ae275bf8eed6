@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb969ebf_276137c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T23:06:31Z",
+      "side": 1,
+      "message": "color",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "21c994db0a46ab4208ce1c86f5f3ae275bf8eed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a187369_38f222f5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T23:06:31Z",
+      "side": 1,
+      "message": "This all should be a lot less copy and paste with the suggested changes.",
+      "revId": "21c994db0a46ab4208ce1c86f5f3ae275bf8eed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

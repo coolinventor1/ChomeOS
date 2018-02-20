@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ec74ec7_37c28f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2018-02-20T21:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f77a2ae_34111376",
+      "revId": "c4b7d823c8577ed058d112011c51712f07d79360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccb45e5e_6013dcce",
         "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c4b7d823c8577ed058d112011c51712f07d79360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260a5e22_c139d4dc",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2018-02-20T21:49:22Z",
+      "side": 1,
+      "message": "Done. Ie5935f5111f420d already merged. Rebased on top of this.",
+      "parentUuid": "ccb45e5e_6013dcce",
+      "revId": "c4b7d823c8577ed058d112011c51712f07d79360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

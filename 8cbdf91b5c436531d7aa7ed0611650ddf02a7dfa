@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c06f929_5bdbc18b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T22:48:43Z",
+      "side": 1,
+      "message": "I think we can do something like what we do for .win below:\n\n  .win_csc \u003d rk3399_vop_win_csc_data\n\nwith \n\n  struct vop_win_csc_data rk3399_vop_win_csc_data[] \u003d {\n    { .base \u003d 0x4e0, .phy \u003d \u0026rk3399_csc_data,\n      .yuv2yuv_r2y_enable \u003d VOP_REG(RK3399_YUV2YUV_WIN, 0x1, 1) },\n    { .base \u003d 0x540, .phy \u003d \u0026rk3399_csc_data,\n      .yuv2yuv_r2y_enable \u003d VOP_REG(RK3399_YUV2YUV_WIN, 0x1, 9) },\n    ...\n  };\n\nand\n\n  struct vop_win_csc_phy rk3399_csc_data \u003d {\n    .y2r_coefficients \u003d {\n       ...\n    }\n  };\n\nand then define a VOP_WIN_CSC_SET helper for the coefficients similar to VOP_WIN_SET and maybe just use VOP_REG_SET(vop, win_csc, yuv2yuv_r2y_enable, v) for the registers defined in struct vop_win_csc_data (just the yuv2yuv_r2y_enable for now).",
+      "revId": "8cbdf91b5c436531d7aa7ed0611650ddf02a7dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

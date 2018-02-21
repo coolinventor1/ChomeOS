@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ea78aa13_50a45e43",
+        "filename": "drivers/media/cec/cec-adap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-21T17:35:46Z",
+      "side": 1,
+      "message": "I fixed \"longer than 80 lines\" issues, which is probably why you\u0027re seeing things have moved down a line. Should I just use whatever the mainline has, or this works?",
+      "parentUuid": "81943924_e89670b7",
+      "range": {
+        "startLine": 1971,
+        "startChar": 2,
+        "endLine": 1973,
+        "endChar": 44
+      },
+      "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6848925f_d8bf6c74",
         "filename": "drivers/media/cec/cec-adap.c",
         "patchSetId": 3

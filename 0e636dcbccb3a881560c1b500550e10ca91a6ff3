@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df2aded_a2675bd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-02-21T21:53:59Z",
+      "side": 1,
+      "message": "I saw \"Signed-off-by: David S. Miller \u003cdavem@davemloft.net\u003e\" in the upstream patch. but i guess that doesn\u0027t matter much",
+      "revId": "0e636dcbccb3a881560c1b500550e10ca91a6ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

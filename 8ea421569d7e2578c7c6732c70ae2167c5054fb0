@@ -22,6 +22,30 @@
       "revId": "8ea421569d7e2578c7c6732c70ae2167c5054fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfa05c7_159514db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-02-21T18:32:02Z",
+      "side": 1,
+      "message": ":) typo.",
+      "parentUuid": "ab2227ab_38553cdc",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "8ea421569d7e2578c7c6732c70ae2167c5054fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "cc1f4148cce77c68c2dad0cb1a0baf1732c094b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1645b06e_bae0205b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-22T00:50:48Z",
+      "side": 1,
+      "message": "I did test it manually by deploying to DUT and it was working. We are in the process of writing autotests for this as well. I\u0027m okay with holding off on merging these if waiting for autotests is a better idea.",
+      "parentUuid": "9ee7abdf_81f77327",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "cc1f4148cce77c68c2dad0cb1a0baf1732c094b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

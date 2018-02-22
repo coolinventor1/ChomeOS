@@ -29,6 +29,11 @@ config CFG80211
 
 	  When built as a module it will be called cfg80211.
 
+config CFG80211_BUILD
+	tristate
+	depends on CFG80211 && IWL7000=n
+	default CFG80211
+
 config NL80211_TESTMODE
 	bool "nl80211 testmode command"
 	depends on CFG80211

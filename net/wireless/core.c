@@ -1340,6 +1340,12 @@ static int __init cfg80211_init(void)
 {
 	int err;
 
+	err = nl80211_init();
+	if (err) {
+		pr_err("Netlink registration failed: error %d\n", err);
+		return err;
+	}
+
 	err = register_pernet_device(&cfg80211_pernet_ops);
 	if (err)
 		goto out_fail_pernet;
@@ -1351,10 +1357,6 @@ static int __init cfg80211_init(void)
 	err = register_netdevice_notifier(&cfg80211_netdev_notifier);
 	if (err)
 		goto out_fail_notifier;
-
-	err = nl80211_init();
-	if (err)
-		goto out_fail_nl80211;
 
 	ieee80211_debugfs_dir = debugfs_create_dir("ieee80211", NULL);
 
@@ -1374,14 +1376,13 @@ out_fail_wq:
 	regulatory_exit();
 out_fail_reg:
 	debugfs_remove(ieee80211_debugfs_dir);
-	nl80211_exit();
-out_fail_nl80211:
 	unregister_netdevice_notifier(&cfg80211_netdev_notifier);
 out_fail_notifier:
 	wiphy_sysfs_exit();
 out_fail_sysfs:
 	unregister_pernet_device(&cfg80211_pernet_ops);
 out_fail_pernet:
+	nl80211_exit();
 	return err;
 }
 subsys_initcall(cfg80211_init);

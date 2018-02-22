@@ -1430,6 +1430,15 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 		dev_warn(&pdev->dev, "TCXO clk not present (%d)\n", ret);
 	}
 
+	/* Vote for maximum clock rate for maximum performance */
+	ret = clk_set_rate(msm_host->clk, INT_MAX);
+	if (ret)
+		dev_warn(&pdev->dev, "core clock boost failed\n");
+
+	ret = clk_prepare_enable(msm_host->clk);
+	if (ret)
+		goto pclk_disable;
+
 	core_memres = platform_get_resource(pdev, IORESOURCE_MEM, 1);
 	msm_host->core_mem = devm_ioremap_resource(&pdev->dev, core_memres);
 
@@ -1438,18 +1447,6 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 		ret = PTR_ERR(msm_host->core_mem);
 		goto clk_disable;
 	}
-
-	/*
-	 * Ok, so previous iterations of the MSM SD controller seemed to
-	 * have two distinct regions. This one has one region. I've picked
-	 * an offset that seems to line up most of the CORE_ registers
-	 * (DLL_CONFIG, DLL_STATUS, VENDOR_SPEC, etc). This isn't perfect
-	 * though because 1) I just defined that other region in the device
-	 * tree and threw it away, and 2) some registers like CORE_MCI_VERSION
-	 * (or really any CORE_MCI_* register) don't seem to exist. Who knows
-	 * what they're reading.
-	 */
-	msm_host->core_mem = (void *)host->ioaddr + 0x164;
 
 	/* Reset the vendor spec register to power on reset state */
 	writel_relaxed(CORE_VENDOR_SPEC_POR_VAL,
@@ -1474,9 +1471,6 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 	dev_dbg(&pdev->dev, "MCI Version: 0x%08x, major: 0x%04x, minor: 0x%02x\n",
 		core_version, core_major, core_minor);
 
-	/* CORE_MCI_VERSION doesn't exist in SDM845, so fake it. */
-	core_major = 1;
-	core_minor = 0x43;
 	if (core_major == 1 && core_minor >= 0x42)
 		msm_host->use_14lpp_dll_reset = true;
 

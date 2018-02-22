@@ -1,5 +1,5 @@
 #undef TRACE_SYSTEM
-#define TRACE_SYSTEM cfg80211
+#define TRACE_SYSTEM iwl7000_cfg80211
 
 #define UNDEF_TRACE_SYMS
 #include <hdrs/symbols-rename-trace.h>

@@ -193,6 +193,24 @@
       "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff22c6ca_577a6c52",
+        "filename": "drivers/media/cec/cec-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-22T00:43:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c69f2b13_0072ded9",
+      "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

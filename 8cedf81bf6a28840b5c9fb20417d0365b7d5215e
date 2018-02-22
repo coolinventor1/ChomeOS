@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cfa33013_68e99518",
+        "filename": "drivers/media/cec/cec-adap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-22T00:43:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a69740d_df0bb79c",
+      "range": {
+        "startLine": 1925,
+        "startChar": 0,
+        "endLine": 1966,
+        "endChar": 38
+      },
+      "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81943924_e89670b7",
         "filename": "drivers/media/cec/cec-adap.c",
         "patchSetId": 3
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "5526a76e_24c51aef",
+        "filename": "drivers/media/cec/cec-adap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-22T00:43:18Z",
+      "side": 1,
+      "message": "Reverted the style changes in new patch.",
+      "parentUuid": "50dd41eb_8210445f",
+      "range": {
+        "startLine": 1971,
+        "startChar": 2,
+        "endLine": 1973,
+        "endChar": 44
+      },
+      "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6848925f_d8bf6c74",
         "filename": "drivers/media/cec/cec-adap.c",
         "patchSetId": 3
@@ -110,6 +158,24 @@
       "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375a5ac0_b45ecae4",
+        "filename": "drivers/media/cec/cec-adap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1239286
+      },
+      "writtenOn": "2018-02-22T00:43:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6848925f_d8bf6c74",
+      "revId": "8cedf81bf6a28840b5c9fb20417d0365b7d5215e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

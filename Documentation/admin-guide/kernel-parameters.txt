@@ -828,6 +828,13 @@
 			It will be ignored when crashkernel=X,high is not used
 			or memory reserved is below 4G.
 
+	crashzone=nn[KMG]
+			[KNL] Similar to crashkernel parameter above as it
+			also reserves memory for the kdump kernel.
+			However, this memory will still be used by the main
+			kernel for movable allocations and kdump kernel
+			will get copied into this region only on panic.
+
 	cryptomgr.notests
 			[KNL] Disable crypto self-tests
 

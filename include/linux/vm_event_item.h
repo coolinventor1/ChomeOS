@@ -8,6 +8,12 @@
 #define DMA_ZONE(xx)
 #endif
 
+#ifdef CONFIG_ZONE_CRASH
+#define CRASH_ZONE(xx) xx##_CRASH,
+#else
+#define CRASH_ZONE(xx)
+#endif
+
 #ifdef CONFIG_ZONE_DMA32
 #define DMA32_ZONE(xx) xx##_DMA32,
 #else
@@ -20,7 +26,7 @@
 #define HIGHMEM_ZONE(xx)
 #endif
 
-#define FOR_ALL_ZONES(xx) DMA_ZONE(xx) DMA32_ZONE(xx) xx##_NORMAL, HIGHMEM_ZONE(xx) xx##_MOVABLE
+#define FOR_ALL_ZONES(xx) DMA_ZONE(xx) CRASH_ZONE(xx) DMA32_ZONE(xx) xx##_NORMAL, HIGHMEM_ZONE(xx) xx##_MOVABLE
 
 enum vm_event_item { PGPGIN, PGPGOUT, PSWPIN, PSWPOUT,
 		FOR_ALL_ZONES(PGALLOC),

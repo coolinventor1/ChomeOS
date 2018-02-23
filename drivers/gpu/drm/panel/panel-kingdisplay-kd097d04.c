@@ -32,12 +32,12 @@ struct kingdisplay_panel {
 	bool enabled;
 };
 
-struct kingdisplay_pannel_cmd {
+struct kingdisplay_panel_cmd {
 	char cmd;
 	char data;
 };
 
-static const struct kingdisplay_pannel_cmd init_code[] = {
+static const struct kingdisplay_panel_cmd init_code[] = {
 	/* voltage setting */
 	{ 0xB0, 0x00 },
 	{ 0xB2, 0x02 },
@@ -171,6 +171,47 @@ static const struct kingdisplay_pannel_cmd init_code[] = {
 	{ 0xD5, 0x3F },
 };
 
+/* Set voltage level of gate control signal to VGH during display off */
+static const struct kingdisplay_panel_cmd poweroff_code[] = {
+	{ 0xB0, 0x01 },
+	{ 0xC0, 0x50 },
+	{ 0xC1, 0x4F },
+	{ 0xC2, 0x4E },
+	{ 0xC3, 0x4D },
+	{ 0xC4, 0x4C },
+	{ 0xC5, 0x4B },
+	{ 0xC6, 0x4A },
+	{ 0xC7, 0x49 },
+	{ 0xC8, 0x48 },
+	{ 0xC9, 0x47 },
+	{ 0xCA, 0x46 },
+	{ 0xCB, 0x45 },
+	{ 0xCC, 0x40 },
+	{ 0xCD, 0x41 },
+	{ 0xCE, 0x42 },
+	{ 0xCF, 0x43 },
+	{ 0xD0, 0x44 },
+	{ 0xD6, 0x50 },
+	{ 0xD7, 0x4F },
+	{ 0xD8, 0x4E },
+	{ 0xD9, 0x4D },
+	{ 0xDA, 0x4C },
+	{ 0xDB, 0x4B },
+	{ 0xDC, 0x4A },
+	{ 0xDD, 0x49 },
+	{ 0xDE, 0x48 },
+	{ 0xDF, 0x47 },
+	{ 0xE0, 0x46 },
+	{ 0xE1, 0x45 },
+	{ 0xE2, 0x40 },
+	{ 0xE3, 0x41 },
+	{ 0xE4, 0x42 },
+	{ 0xE5, 0x43 },
+	{ 0xE6, 0x44 },
+	{ 0xE7, 0x40 },
+	{ 0xEC, 0xC0 },
+};
+
 static inline struct kingdisplay_panel *to_kingdisplay_panel(struct drm_panel *panel)
 {
 	return container_of(panel, struct kingdisplay_panel, base);
@@ -180,12 +221,17 @@ static int kingdisplay_panel_disable(struct drm_panel *panel)
 {
 	struct kingdisplay_panel *kingdisplay = to_kingdisplay_panel(panel);
 	int err;
+	int i;
 
 	if (!kingdisplay->enabled)
 		return 0;
 
 	kingdisplay->backlight->props.power = FB_BLANK_POWERDOWN;
 	backlight_update_status(kingdisplay->backlight);
+
+	for (i = 0; i < ARRAY_SIZE(poweroff_code); i++)
+		mipi_dsi_generic_write(kingdisplay->link, &poweroff_code[i],
+				       sizeof(poweroff_code[i]));
 
 	err = mipi_dsi_dcs_set_display_off(kingdisplay->link);
 	if (err < 0)
@@ -251,7 +297,7 @@ static int kingdisplay_panel_prepare(struct drm_panel *panel)
 
 	for (i = 0; i < ARRAY_SIZE(init_code); i++)
 		mipi_dsi_generic_write(kingdisplay->link, &init_code[i],
-				       sizeof(struct kingdisplay_pannel_cmd));
+				       sizeof(init_code[i]));
 
 	err = mipi_dsi_dcs_exit_sleep_mode(kingdisplay->link);
 	if (err < 0) {

@@ -246,6 +246,12 @@ IF_HAVE_VM_SOFTDIRTY(VM_SOFTDIRTY,	"softdirty"	)		\
 #define IFDEF_ZONE_DMA(X)
 #endif
 
+#ifdef CONFIG_ZONE_CRASH
+#define IFDEF_ZONE_CRASH(X) X
+#else
+#define IFDEF_ZONE_CRASH(X)
+#endif
+
 #ifdef CONFIG_ZONE_DMA32
 #define IFDEF_ZONE_DMA32(X) X
 #else
@@ -260,6 +266,7 @@ IF_HAVE_VM_SOFTDIRTY(VM_SOFTDIRTY,	"softdirty"	)		\
 
 #define ZONE_TYPE						\
 	IFDEF_ZONE_DMA(		EM (ZONE_DMA,	 "DMA"))	\
+	IFDEF_ZONE_CRASH(	EM (ZONE_CRASH,	 "Crash"))	\
 	IFDEF_ZONE_DMA32(	EM (ZONE_DMA32,	 "DMA32"))	\
 				EM (ZONE_NORMAL, "Normal")	\
 	IFDEF_ZONE_HIGHMEM(	EM (ZONE_HIGHMEM,"HighMem"))	\

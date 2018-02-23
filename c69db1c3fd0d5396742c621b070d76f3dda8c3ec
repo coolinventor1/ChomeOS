@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c60eec01_c0f80012",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-23T19:41:03Z",
+      "side": 1,
+      "message": "To be more clear, I would name these:\n\n ACP_BT_I2S_*",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aebc1a9_04708fb7",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-23T19:41:03Z",
+      "side": 1,
+      "message": "We seem to be missing a capture device.  There should be 3, corresponding to the 3 I2S input pins on the part:\n I2S_DATA_MIC0\n I2S_DATA_MIC1\n BT_I2S_SDI",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 59
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5250ccc_dafce7cf",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-23T19:41:03Z",
+      "side": 1,
+      "message": "This seems more straightforward:\n\n\ti2s_pdata[2].quirks \u003d DW_I2S_QUIRK_COMP_REG_OFFSET;\n\tswitch (adev-\u003easic_type) {\n\tcase CHIP_STONEY:\n\t\ti2s_pdata[2].quirks |\u003d DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;\n\t\tbreak;\n\t}",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 2
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

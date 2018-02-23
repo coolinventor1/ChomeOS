@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28ff5ad6_3d4eb869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-23T19:57:40Z",
+      "side": 1,
+      "message": "No, not common.config, put identical changes in both stoneyridge and the chromiumos-x86_64 (super-set) config:\n\necho \"CONFIG_SND_SOC_AMD_CZ_DA7219MX98357_MACH\u003dm\nCONFIG_SND_SOC_DA7219\u003dm\nCONFIG_SND_SOC_ADAU7002\u003dm\nCONFIG_SND_SOC_MAX98357A\u003dm\" | \\\n  tee -a chromeos/config/x86_64/common.config \\\n         chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "d3b55033ddaf61a974a0de013a705a7cda883456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b86500b3_3143e1e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-23T19:57:40Z",
+      "side": 1,
+      "message": "New feature:\n\n chromeos/scripts/kernelconfig olddefconfig",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "d3b55033ddaf61a974a0de013a705a7cda883456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

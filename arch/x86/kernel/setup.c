@@ -483,6 +483,61 @@ static int __init reserve_crashkernel_low(void)
 	return 0;
 }
 
+#ifdef CONFIG_ZONE_CRASH
+
+#define MIN_ZONE_CRASH_SIZE	(16 * 1024 * 1024)
+static void __init reserve_crash_zone(void)
+{
+	const unsigned long long alignment = 2 * 1024 * 1024;
+	unsigned long long size, base, start;
+	char *p = boot_command_line, *cz = NULL;
+	const char param[] = "crashzone=";
+
+	/* find 'crashzone' parameter and use the last one */
+	p = strstr(p, param);
+	while (p) {
+		cz = p;
+		p = strstr(p + 1, param);
+	}
+	if (!cz)
+		return;
+
+	cz += sizeof(param) - 1;
+	size = memparse(cz, NULL);
+	if (size < MIN_ZONE_CRASH_SIZE) {
+		pr_warn("invalid crash zone size - %s\n", cz);
+		return;
+	}
+
+	/* Make sure crash zone doesn't overlap with (optional) ZONE_DMA. */
+	start = MAX_DMA_PFN << PAGE_SHIFT;
+	do {
+		base = memblock_find_in_range(start, start + size, size,
+					      alignment);
+		start += alignment;
+	} while (!base && start + size <= CRASH_ADDR_LOW_MAX);
+
+	if (!base) {
+		pr_warn("crash zone reservation failed\n");
+		return;
+	}
+	memblock_reserve(base, size);
+
+	pr_info("Reserving %ldMB of memory (%ld MB at %ldMB) for crash zone\n",
+	       (unsigned long)((size + base) >> 20),
+	       (unsigned long)(size >> 20),
+	       (unsigned long)(base >> 20));
+
+	crashk_res.start = base;
+	crashk_res.end = base + size - 1;
+	/* This marks reservation as part of the crash zone. */
+	crashk_res.flags &= ~IORESOURCE_BUSY;
+	insert_resource(&iomem_resource, &crashk_res);
+}
+#else
+static inline void reserve_crash_zone(void) {}
+#endif	/* CONFIG_ZONE_CRASH */
+
 static void __init reserve_crashkernel(void)
 {
 	unsigned long long crash_size, crash_base, total_mem;
@@ -497,8 +552,10 @@ static void __init reserve_crashkernel(void)
 		/* crashkernel=X,high */
 		ret = parse_crashkernel_high(boot_command_line, total_mem,
 					     &crash_size, &crash_base);
-		if (ret != 0 || crash_size <= 0)
+		if (ret != 0 || crash_size <= 0) {
+			reserve_crash_zone();
 			return;
+		}
 		high = true;
 	}
 

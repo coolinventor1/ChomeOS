@@ -487,11 +487,14 @@ struct page *kimage_alloc_control_pages(struct kimage *image,
 	struct page *pages = NULL;
 
 	switch (image->type) {
+	case KEXEC_TYPE_CRASH:
+		if (!crash_zone_enabled()) {
+			pages = kimage_alloc_crash_control_pages(image, order);
+			break;
+		}
+		fallthrough;
 	case KEXEC_TYPE_DEFAULT:
 		pages = kimage_alloc_normal_control_pages(image, order);
-		break;
-	case KEXEC_TYPE_CRASH:
-		pages = kimage_alloc_crash_control_pages(image, order);
 		break;
 	}
 
@@ -503,7 +506,7 @@ int kimage_crash_copy_vmcoreinfo(struct kimage *image)
 	struct page *vmcoreinfo_page;
 	void *safecopy;
 
-	if (image->type != KEXEC_TYPE_CRASH)
+	if (image->type != KEXEC_TYPE_CRASH || crash_zone_enabled())
 		return 0;
 
 	/*
@@ -922,11 +925,14 @@ int kimage_load_segment(struct kimage *image,
 	int result = -ENOMEM;
 
 	switch (image->type) {
+	case KEXEC_TYPE_CRASH:
+		if (!crash_zone_enabled()) {
+			result = kimage_load_crash_segment(image, segment);
+			break;
+		}
+		fallthrough;
 	case KEXEC_TYPE_DEFAULT:
 		result = kimage_load_normal_segment(image, segment);
-		break;
-	case KEXEC_TYPE_CRASH:
-		result = kimage_load_crash_segment(image, segment);
 		break;
 	}
 
@@ -1107,6 +1113,9 @@ ssize_t crash_get_memory_size(void)
 {
 	ssize_t size = 0;
 
+	if (crash_zone_enabled())
+		return size;
+
 	if (!kexec_trylock())
 		return -EBUSY;
 
@@ -1132,6 +1141,9 @@ int crash_shrink_memory(unsigned long new_size)
 	unsigned long start, end;
 	unsigned long old_size;
 	struct resource *ram_res;
+
+	if (crash_zone_enabled())
+		return -EINVAL;
 
 	if (!kexec_trylock())
 		return -EBUSY;
@@ -1342,3 +1354,17 @@ void __weak arch_kexec_protect_crashkres(void)
 
 void __weak arch_kexec_unprotect_crashkres(void)
 {}
+
+#ifdef CONFIG_ZONE_CRASH
+static int __init free_crash_zone(void)
+{
+	if (crash_zone_enabled()) {
+		/* Give reserved memory back to the system allocator. */
+		crash_free_reserved_phys_range(crashk_res.start,
+					       crashk_res.end);
+	}
+	return 0;
+}
+__initcall(free_crash_zone);
+#endif	/* CONFIG_ZONE_CRASH */
+

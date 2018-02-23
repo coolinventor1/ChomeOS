@@ -443,6 +443,36 @@ static inline int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, g
 static inline void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages) { }
 #endif
 
+#ifdef CONFIG_ZONE_CRASH
+static inline int crash_zone_enabled(void)
+{
+	return !(crashk_res.flags & IORESOURCE_BUSY);
+}
+
+/* The first page *after* crash zone end. */
+static inline unsigned long crash_zone_end_pfn(void)
+{
+	if (crash_zone_enabled())
+		return (crashk_res.end + 1) >> PAGE_SHIFT;
+	else
+		return 0;
+}
+
+/*
+ * Chunk of the crash zone that has been reserved for the kdump kernel,
+ * NOT the full zone size.
+ */
+static inline size_t crash_zone_reserved_size(void)
+{
+	if (crash_zone_enabled())
+		return resource_size(&crashk_res);
+	else
+		return 0;
+}
+#else
+static inline int crash_zone_enabled(void) { return 0; }
+#endif /* CONFIG_ZONE_CRASH */
+
 #else /* !CONFIG_KEXEC_CORE */
 struct pt_regs;
 struct task_struct;

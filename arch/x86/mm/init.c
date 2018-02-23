@@ -7,6 +7,7 @@
 #include <linux/swapops.h>
 #include <linux/kmemleak.h>
 #include <linux/sched/task.h>
+#include <linux/kexec.h>
 
 #include <asm/set_memory.h>
 #include <asm/e820/api.h>
@@ -1026,6 +1027,9 @@ void __init zone_sizes_init(void)
 
 #ifdef CONFIG_ZONE_DMA
 	max_zone_pfns[ZONE_DMA]		= min(MAX_DMA_PFN, max_low_pfn);
+#endif
+#ifdef CONFIG_ZONE_CRASH
+	max_zone_pfns[ZONE_CRASH]	= crash_zone_end_pfn();
 #endif
 #ifdef CONFIG_ZONE_DMA32
 	max_zone_pfns[ZONE_DMA32]	= min(MAX_DMA32_PFN, max_low_pfn);

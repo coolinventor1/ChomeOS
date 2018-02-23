@@ -413,6 +413,9 @@ static inline bool
 cfg80211_chandef_identical(const struct cfg80211_chan_def *chandef1,
 			   const struct cfg80211_chan_def *chandef2)
 {
+	 printk(KERN_INFO "Debug-M65:%s %d chan1 info %d %d %d %d chan2 info %d %d %d %d",
+                __func__,__LINE__,chandef1->chan, chandef1->width, chandef1->center_freq1, chandef1->center_freq2,
+                chandef2->chan, chandef2->width, chandef2->center_freq1, chandef2->center_freq2);
 	return (chandef1->chan == chandef2->chan &&
 		chandef1->width == chandef2->width &&
 		chandef1->center_freq1 == chandef2->center_freq1 &&

@@ -861,6 +861,7 @@ void cfg80211_process_wdev_events(struct wireless_dev *wdev)
 	unsigned long flags;
 	const u8 *bssid = NULL;
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	spin_lock_irqsave(&wdev->event_lock, flags);
 	while (!list_empty(&wdev->event_list)) {
 		ev = list_first_entry(&wdev->event_list,
@@ -897,6 +898,7 @@ void cfg80211_process_wdev_events(struct wireless_dev *wdev)
 					       ev->ij.channel);
 			break;
 		case EVENT_STOPPED:
+			printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 			__cfg80211_leave(wiphy_to_rdev(wdev->wiphy), wdev);
 			break;
 		}
@@ -915,6 +917,7 @@ void cfg80211_process_rdev_events(struct cfg80211_registered_device *rdev)
 
 	ASSERT_RTNL();
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	list_for_each_entry(wdev, &rdev->wdev_list, list)
 		cfg80211_process_wdev_events(wdev);
 }
@@ -958,6 +961,7 @@ int cfg80211_change_iface(struct cfg80211_registered_device *rdev,
 
 		switch (otype) {
 		case NL80211_IFTYPE_AP:
+			printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 			cfg80211_stop_ap(rdev, dev, true);
 			break;
 		case NL80211_IFTYPE_ADHOC:
@@ -977,6 +981,7 @@ int cfg80211_change_iface(struct cfg80211_registered_device *rdev,
 			break;
 		}
 
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 		cfg80211_process_rdev_events(rdev);
 	}
 

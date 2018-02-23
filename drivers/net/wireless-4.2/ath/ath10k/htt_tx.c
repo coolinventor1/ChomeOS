@@ -168,6 +168,16 @@ int ath10k_htt_tx_inc_pending(struct ath10k_htt *htt)
 		return -EBUSY;
 
 	htt->num_pending_tx++;
+	if ((htt->num_pending_tx >= htt->max_num_pending_tx)) {                 
+                if (!(htt->drop_count % 100)) {                                 
+                        printk(KERN_INFO "Debug-M65: %s %d pending:%d max:%d\n",
+                                __func__,__LINE__, htt->num_pending_tx,         
+                                htt->max_num_pending_tx);                       
+                        htt->drop_count = 0;                                    
+                }                                                               
+                htt->drop_count++;                                              
+        }
+
 	if (htt->num_pending_tx == htt->max_num_pending_tx)
 		ath10k_mac_tx_lock(htt->ar, ATH10K_TX_PAUSE_Q_FULL);
 
@@ -185,8 +195,12 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 		return 0;
 
 	if (is_presp &&
-	    ar->hw_params.max_probe_resp_desc_thres < htt->num_pending_mgmt_tx)
+	    ar->hw_params.max_probe_resp_desc_thres < htt->num_pending_mgmt_tx) {
+             	printk(KERN_INFO "Debug-M65: %s %d pending:%d max:%d\n",        
+                       	__func__,__LINE__, htt->num_pending_tx,                 
+                       	htt->max_num_pending_tx);                               
 		return -EBUSY;
+	}
 
 	htt->num_pending_mgmt_tx++;
 

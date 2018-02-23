@@ -1126,6 +1126,7 @@ drv_switch_vif_chanctx(struct ieee80211_local *local,
 					     vifs, n_vifs, mode);
 	trace_drv_return_int(local, ret);
 
+	printk(KERN_INFO "Debug-M65:%s %d ret:%d\n", __func__,__LINE__, ret);
 	if (!ret && mode == CHANCTX_SWMODE_SWAP_CONTEXTS) {
 		for (i = 0; i < n_vifs; i++) {
 			struct ieee80211_chanctx *new_ctx =

@@ -1612,6 +1612,7 @@ static void reg_leave_invalid_chans(struct wiphy *wiphy)
 
 	ASSERT_RTNL();
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	list_for_each_entry(wdev, &rdev->wdev_list, list)
 		if (!reg_wdev_chan_valid(wiphy, wdev))
 			cfg80211_leave(rdev, wdev);

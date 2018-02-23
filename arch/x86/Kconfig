@@ -2080,6 +2080,13 @@ config KEXEC_JUMP
 	  Jump between original kernel and kexeced kernel and invoke
 	  code in physical address mode via KEXEC
 
+config ZONE_CRASH
+	bool "Reserve memory zone for the crash capture kernel"
+	depends on !ZONE_DMA && KEXEC
+	help
+	  In order to actually create crash zone, pass 'crashzone=xxM' on
+	  kernel command line with a proper size for the crash capture kernel.
+
 config PHYSICAL_START
 	hex "Physical address where the kernel is loaded" if (EXPERT || CRASH_DUMP)
 	default "0x1000000"

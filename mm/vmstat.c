@@ -1143,6 +1143,12 @@ int fragmentation_index(struct zone *zone, unsigned int order)
 #define TEXT_FOR_DMA(xx)
 #endif
 
+#ifdef CONFIG_ZONE_CRASH
+#define TEXT_FOR_CRASH(xx) xx "_crash",
+#else
+#define TEXT_FOR_CRASH(xx)
+#endif
+
 #ifdef CONFIG_ZONE_DMA32
 #define TEXT_FOR_DMA32(xx) xx "_dma32",
 #else
@@ -1161,7 +1167,8 @@ int fragmentation_index(struct zone *zone, unsigned int order)
 #define TEXT_FOR_DEVICE(xx)
 #endif
 
-#define TEXTS_FOR_ZONES(xx) TEXT_FOR_DMA(xx) TEXT_FOR_DMA32(xx) xx "_normal", \
+#define TEXTS_FOR_ZONES(xx) TEXT_FOR_DMA(xx) TEXT_FOR_CRASH(xx) \
+					TEXT_FOR_DMA32(xx) xx "_normal", \
 					TEXT_FOR_HIGHMEM(xx) xx "_movable", \
 					TEXT_FOR_DEVICE(xx)
 

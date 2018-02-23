@@ -46,7 +46,8 @@ static int kimage_alloc_init(struct kimage **rimage, unsigned long entry,
 
 	if (kexec_on_panic) {
 		/* Enable special crash kernel control page alloc policy. */
-		image->control_page = crashk_res.start;
+		if (!crash_zone_enabled())
+			image->control_page = crashk_res.start;
 		image->type = KEXEC_TYPE_CRASH;
 	}
 
@@ -67,7 +68,7 @@ static int kimage_alloc_init(struct kimage **rimage, unsigned long entry,
 		goto out_free_image;
 	}
 
-	if (!kexec_on_panic) {
+	if (!kexec_on_panic || crash_zone_enabled()) {
 		image->swap_page = kimage_alloc_control_pages(image, 0);
 		if (!image->swap_page) {
 			pr_err("Could not allocate swap buffer\n");
@@ -101,7 +102,7 @@ static int do_kexec_load(unsigned long entry, unsigned long nr_segments,
 
 	if (flags & KEXEC_ON_CRASH) {
 		dest_image = &kexec_crash_image;
-		if (kexec_crash_image)
+		if (kexec_crash_image && !crash_zone_enabled())
 			arch_kexec_unprotect_crashkres();
 	} else {
 		dest_image = &kexec_image;
@@ -114,12 +115,14 @@ static int do_kexec_load(unsigned long entry, unsigned long nr_segments,
 		goto out_unlock;
 	}
 	if (flags & KEXEC_ON_CRASH) {
-		/*
-		 * Loading another kernel to switch to if this one
-		 * crashes.  Free any current crash dump kernel before
-		 * we corrupt it.
-		 */
-		kimage_free(xchg(&kexec_crash_image, NULL));
+		if (!crash_zone_enabled()) {
+			/*
+			 * Loading another kernel to switch to if this one
+			 * crashes.  Free any current crash dump kernel before
+			 * we corrupt it.
+			 */
+			kimage_free(xchg(&kexec_crash_image, NULL));
+		}
 	}
 
 	ret = kimage_alloc_init(&image, entry, nr_segments, segments, flags);
@@ -157,7 +160,8 @@ static int do_kexec_load(unsigned long entry, unsigned long nr_segments,
 	image = xchg(dest_image, image);
 
 out:
-	if ((flags & KEXEC_ON_CRASH) && kexec_crash_image)
+	if ((flags & KEXEC_ON_CRASH) && kexec_crash_image &&
+	    !crash_zone_enabled())
 		arch_kexec_protect_crashkres();
 
 	kimage_free(image);

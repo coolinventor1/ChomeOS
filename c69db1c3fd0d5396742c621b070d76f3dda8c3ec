@@ -68,6 +68,23 @@
       "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b6b54cd_87fd9e11",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-23T19:48:56Z",
+      "side": 1,
+      "message": "Same comment as Daniel\u0027s comments above. Also, I think there should always be a break; statement to avoid static analyzer complaints.",
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

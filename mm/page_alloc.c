@@ -286,6 +286,13 @@ int sysctl_lowmem_reserve_ratio[MAX_NR_ZONES] = {
 #ifdef CONFIG_ZONE_DMA
 	[ZONE_DMA] = 256,
 #endif
+#ifdef CONFIG_ZONE_CRASH
+	/*
+	 * We don't need any lowmem reservations for CRASH zone
+	 * because we only allocate user memory there
+	 */
+	[ZONE_CRASH] = 0,
+#endif
 #ifdef CONFIG_ZONE_DMA32
 	[ZONE_DMA32] = 256,
 #endif
@@ -299,6 +306,9 @@ int sysctl_lowmem_reserve_ratio[MAX_NR_ZONES] = {
 static char * const zone_names[MAX_NR_ZONES] = {
 #ifdef CONFIG_ZONE_DMA
 	 "DMA",
+#endif
+#ifdef CONFIG_ZONE_CRASH
+	 "Crash",
 #endif
 #ifdef CONFIG_ZONE_DMA32
 	 "DMA32",
@@ -4109,6 +4119,19 @@ retry:
 				goto retry;
 			}
 		}
+
+#ifdef CONFIG_ZONE_CRASH
+		/*
+		 * Don't allocate "unmovable" pages from the crash zone.
+		 * Such pages are likely belong to kernel or used for DMA,
+		 * and we don't want them in memory that can be used by the
+		 * crash capture kernel.
+		 */
+		if (unlikely((gfp_mask & GFP_ZONEMASK) !=
+			     (__GFP_MOVABLE | __GFP_HIGHMEM) &&
+			     zone_idx(zone) == ZONE_CRASH))
+			continue;
+#endif
 
 		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK);
 		if (!zone_watermark_fast(zone, order, mark,

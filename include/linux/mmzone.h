@@ -726,6 +726,16 @@ enum zone_type {
 #ifdef CONFIG_ZONE_DMA
 	ZONE_DMA,
 #endif
+#ifdef CONFIG_ZONE_CRASH
+	/*
+	 * Special zone for the kdump kernel - this is where it will get copied
+	 * on kexec after the crash.
+	 * We limit memory allocations from this zone to the MOVABLE pages only,
+	 * in order not to lose internal kernel data structures content on
+	 * crash.
+	 */
+	ZONE_CRASH,
+#endif
 #ifdef CONFIG_ZONE_DMA32
 	ZONE_DMA32,
 #endif

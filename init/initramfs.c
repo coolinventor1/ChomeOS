@@ -649,7 +649,7 @@ static bool __init kexec_free_initrd(void)
 	 * If the initrd region is overlapped with crashkernel reserved region,
 	 * free only memory that is not part of crashkernel region.
 	 */
-	if (initrd_start >= crashk_end || initrd_end <= crashk_start)
+	if (crash_zone_enabled() || initrd_start >= crashk_end || initrd_end <= crashk_start)
 		return false;
 
 	/*

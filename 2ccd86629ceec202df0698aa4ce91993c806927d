@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0ac10bb_9536aec3",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "are these all integers  ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43092ce8_7c3e44f5",
+        "filename": "net/mac80211-4.2/cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "can this be NULL and cause  a crash ?",
+      "range": {
+        "startLine": 727,
+        "startChar": 2,
+        "endLine": 727,
+        "endChar": 13
+      },
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc7dfcf9_98d1e3b4",
+        "filename": "net/mac80211-4.2/chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "why do we need this ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90c59389_d74dd1a9",
+        "filename": "net/mac80211-4.2/driver-ops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "why do we need this ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adeaf598_618cf543",
+        "filename": "net/mac80211-4.2/iface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "can this be  NULL ?",
+      "range": {
+        "startLine": 796,
+        "startChar": 67,
+        "endLine": 796,
+        "endChar": 78
+      },
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b679662_18fff0bf",
+        "filename": "net/wireless-4.2/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "we dont need this .",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "923237c6_511daadf",
+        "filename": "net/wireless-4.2/reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "why do we need this ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d791e08c_ec277072",
+        "filename": "net/wireless-4.2/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "why do  we need this ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f8fde7_2990496f",
+        "filename": "net/wireless-4.2/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "why do we need this ?",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6bfe346_07e23be8",
+        "filename": "net/wireless-4.2/wext-compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-23T02:48:55Z",
+      "side": 1,
+      "message": "we dont  need all of this.  dump_stakc should give all the info needed.",
+      "revId": "2ccd86629ceec202df0698aa4ce91993c806927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

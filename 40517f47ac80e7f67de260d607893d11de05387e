@@ -46,6 +46,30 @@
       "revId": "40517f47ac80e7f67de260d607893d11de05387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a364df_ca90b259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-02-24T10:05:10Z",
+      "side": 1,
+      "message": "A new patch(CL:936521) adds new controls to configure quantization tables.\nAs talking in email, the jpeg encoder driver is supposed to send to upstream mail list, but it actually depends on the vpu driver, what can we do then, re-send the whole vpu driver?\n\nIf there is not user of the new added controls(V4L2_PIX_FMT_JPEG_RAW and V4L2_CID_JPEG_LUMIN/CHROMA_QUANTIZATION), is it meaningful to send them to upstream individual?",
+      "parentUuid": "85d74231_6dac80cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "40517f47ac80e7f67de260d607893d11de05387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

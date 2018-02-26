@@ -16,6 +16,24 @@
       "revId": "8cbdf91b5c436531d7aa7ed0611650ddf02a7dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c6e606_854726c3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-02-26T22:48:21Z",
+      "side": 1,
+      "message": "Done. Thank you for the suggestion.\n\nI used the string \"yuv2yuv\" instead of \"csc\" in the struct namings since we\u0027ll extend them to support the YUV2YUV pipeline that includes more than CSC registers.\n\nI couldn\u0027t use VOP_REG_SET(vop, win_csc, yuv2yuv_r2y_enable, v) since VOP_REG_SET expects to work on vop and not a win struct, I introduced a VOP_WIN_YUV2YUV_ENABLE instead.",
+      "parentUuid": "4c06f929_5bdbc18b",
+      "revId": "8cbdf91b5c436531d7aa7ed0611650ddf02a7dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

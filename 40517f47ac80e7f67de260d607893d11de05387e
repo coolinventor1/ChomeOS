@@ -70,6 +70,30 @@
       "revId": "40517f47ac80e7f67de260d607893d11de05387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7ce103_225bb966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T08:58:44Z",
+      "side": 1,
+      "message": "Alex is already finalizing the request API and actually starting the work on upstreaming the VPU driver for rk3399. I think we can base on his work after he sends initial patches. Probably not much sense in sending the new controls alone, unless we also extend some drivers (e.g. s5p-jpeg) to use them. Maybe better to focus on other work for now and revisit this later.",
+      "parentUuid": "15a364df_ca90b259",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "40517f47ac80e7f67de260d607893d11de05387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

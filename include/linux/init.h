@@ -5,10 +5,17 @@
 #include <linux/types.h>
 
 /* Built-in __init functions needn't be compiled with retpoline */
+<<<<<<< HEAD   (7cb2d4 CHROMIUM: drm/img-rogue/1.9: fix sparse lock context warning)
 #if defined(__noretpoline) && !defined(MODULE)
 #define __noinitretpoline __noretpoline
 #else
 #define __noinitretpoline
+=======
+#if defined(RETPOLINE) && !defined(MODULE)
+#define __noretpoline __attribute__((indirect_branch("keep")))
+#else
+#define __noretpoline
+>>>>>>> BRANCH (a19705 CHROMIUM: Revert "arm64: dts: add #cooling-cells to CPU node)
 #endif
 
 /* These macros are used to mark some functions or 
@@ -46,7 +53,11 @@
 
 /* These are for everybody (although not all archs will actually
    discard it in modules) */
+<<<<<<< HEAD   (7cb2d4 CHROMIUM: drm/img-rogue/1.9: fix sparse lock context warning)
 #define __init		__section(.init.text) __cold notrace __noinitretpoline
+=======
+#define __init		__section(.init.text) __cold notrace __noretpoline
+>>>>>>> BRANCH (a19705 CHROMIUM: Revert "arm64: dts: add #cooling-cells to CPU node)
 #define __initdata	__section(.init.data)
 #define __initconst	__constsection(.init.rodata)
 #define __exitdata	__section(.exit.data)

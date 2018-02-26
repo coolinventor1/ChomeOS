@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03daa4e4_27228fa6",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "Perhaps it could make sense to make the ops optional and drop the stubs?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef20774_6666fed4",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "nit: Both \"round up\" and \"aligned\" have the same meaning in this context, one is enough.",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04dc55b9_b358fbb3",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "nit: s/arleady/already/",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f859a80_28421d6f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "There is already a helper for this in the kernel. Please see \u003casm/unaligned.h\u003e and the headers that it includes. In this case,\n\n  reg \u003d get_unaligned_be32(\u0026qtable[i * 4]);\n\nwould be the equivalent.",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db52a75f_2cd18380",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "This should be called just before programming the register that actually starts the hardware, i.e. VEPU_REG_ENCODE_START.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 68
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9b887a_db94a567",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "We already have a timeout handling in this driver using the delayed work and we don\u0027t want the hardware timeout (which we decided not to trust for RK3288) to race with the software mechanism. So we probably shouldn\u0027t set this.",
+      "range": {
+        "startLine": 162,
+        "startChar": 32,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e28ea2_987f9d88",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "We don\u0027t set this for other codec modes. What\u0027s the meaning of this bit?",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b00a87_e6f08398",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_regs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "nit: Use spaces in this place.",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e285ba88_0d71b444",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "I think we should make v4l2_ctrl_fill() do this automatically, since this is a generic control.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15965b3b_c4fa23df",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16933c92_bc5c3a53",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:00:00Z",
+      "side": 1,
+      "message": "I think we can just call this from rk3399_vpu_jpege_done(), similarly to what we do for other modes. Then we should be also able to remove ctx-\u003erun.dst-\u003ejpege field completely.",
+      "range": {
+        "startLine": 1201,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 44
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

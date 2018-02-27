@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2578c13_f376742e",
+        "filename": "drivers/gpu/drm/msm/msm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-27T22:31:07Z",
+      "side": 1,
+      "message": "We can get here with msm_obj-\u003epages !\u003d NULL and msm_obj-\u003esgt \u003d\u003d NULL now, in which case the msm_obj-\u003esgt-\u003esgl deref will segfault.\n\nSince this is already upstream, we\u0027ll do a follow-up patch.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "098a994832e93492268b0e75f5486c2bdfa16c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

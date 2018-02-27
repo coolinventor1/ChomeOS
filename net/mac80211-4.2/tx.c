@@ -1254,6 +1254,7 @@ static void ieee80211_drv_tx(struct ieee80211_local *local,
 	struct ieee80211_txq *txq = NULL;
 	struct txq_info *txqi;
 	u8 ac;
+	__le16 fc;
 
 	if (info->control.flags & IEEE80211_TX_CTRL_PS_RESPONSE)
 		goto tx_normal;
@@ -1284,6 +1285,9 @@ static void ieee80211_drv_tx(struct ieee80211_local *local,
 	return;
 
 tx_normal:
+	fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+	if (ieee80211_is_auth(fc))
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	drv_tx(local, &control, skb);
 }
 
@@ -1338,6 +1342,7 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 {
 	struct sk_buff *skb, *tmp;
 	unsigned long flags;
+	__le16 fc;
 
 	skb_queue_walk_safe(skbs, skb, tmp) {
 		struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
@@ -1351,6 +1356,9 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 		}
 #endif
 
+        	fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+		if (ieee80211_is_auth(fc))
+			printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 		spin_lock_irqsave(&local->queue_stop_reason_lock, flags);
 		if (local->queue_stop_reasons[q] ||
 		    (!txpending && !skb_queue_empty(&local->pending[q]))) {
@@ -1367,6 +1375,9 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 					spin_unlock_irqrestore(
 						&local->queue_stop_reason_lock,
 						flags);
+        				fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+					if (ieee80211_is_auth(fc))
+						printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 					ieee80211_purge_tx_queue(&local->hw,
 								 skbs);
 					return true;
@@ -1374,10 +1385,17 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 			} else {
 
 #ifdef CONFIG_QCA_NSS_DRV
+        			fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+				if (ieee80211_is_auth(fc))
+					printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 				if (skb_queue_len(&local->pending[q]) >= 1000) {
 					spin_unlock_irqrestore(
 						&local->queue_stop_reason_lock,
 						flags);
+					skb = skb_peek(skbs);                                                   
+        				fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+					if (ieee80211_is_auth(fc))
+						printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 					ieee80211_purge_tx_queue(&local->hw,
 								 skbs);
 					return false;
@@ -1388,6 +1406,9 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 				 * later transmission from the tx-pending
 				 * tasklet when the queue is woken again.
 				 */
+        			fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+				if (ieee80211_is_auth(fc))
+					printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 				if (txpending)
 					skb_queue_splice_init(skbs,
 							      &local->pending[q]);
@@ -1405,6 +1426,9 @@ static bool ieee80211_tx_frags(struct ieee80211_local *local,
 		info->control.vif = vif;
 
 		__skb_unlink(skb, skbs);
+        	fc = ((struct ieee80211_hdr *)skb->data)->frame_control;
+		if (ieee80211_is_auth(fc))
+			printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 		ieee80211_drv_tx(local, vif, sta, skb);
 	}
 
@@ -1467,6 +1491,8 @@ static bool __ieee80211_tx(struct ieee80211_local *local,
 		break;
 	}
 
+	if (ieee80211_is_auth(fc))
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	result = ieee80211_tx_frags(local, vif, pubsta, skbs,
 				    txpending);
 
@@ -1627,9 +1653,13 @@ static bool ieee80211_tx(struct ieee80211_sub_if_data *sdata,
 		info->hw_queue =
 			sdata->vif.hw_queue[skb_get_queue_mapping(skb)];
 
-	if (!invoke_tx_handlers(&tx))
+	if (!invoke_tx_handlers(&tx)) {
+		struct ieee80211_hdr *hdr = (struct ieee80211_hdr *) skb->data;
+		if (ieee80211_is_auth(hdr->frame_control))
+			printk(KERN_INFO "Debug-M65:%s %d-TESTING\n", __func__,__LINE__);
 		result = __ieee80211_tx(local, &tx.skbs, led_len,
 					tx.sta, txpending);
+	}
 
 	return result;
 }

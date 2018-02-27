@@ -3007,6 +3007,7 @@ void ath10k_mac_tx_lock(struct ath10k *ar, int reason)
 
 	WARN_ON(reason >= ATH10K_TX_PAUSE_MAX);
 	ar->tx_paused |= BIT(reason);
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	ieee80211_stop_queues(ar->hw);
 }
 
@@ -3048,6 +3049,7 @@ void ath10k_mac_vif_tx_lock(struct ath10k_vif *arvif, int reason)
 
 	WARN_ON(reason >= BITS_PER_LONG);
 	arvif->tx_paused |= BIT(reason);
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	ieee80211_stop_queue(ar->hw, arvif->vdev_id);
 }
 
@@ -3343,18 +3345,26 @@ static void ath10k_mac_tx(struct ath10k *ar, struct sk_buff *skb)
 		break;
 	case ATH10K_HW_TXRX_MGMT:
 		if (test_bit(ATH10K_FW_FEATURE_HAS_WMI_MGMT_TX,
-			     ar->fw_features))
+			     ar->fw_features)) {
 			ret = ath10k_mac_tx_wmi_mgmt(ar, skb);
-		else if (ar->htt.target_version_major >= 3)
+			if (ret)
+				printk(KERN_INFO "Debug-M65:%s %d ret %d\n", __func__,__LINE__, ret);
+		} else if (ar->htt.target_version_major >= 3) {
 			ret = ath10k_htt_tx(htt, skb);
-		else
+			if (ret)
+				printk(KERN_INFO "Debug-M65:%s %d ret %d\n", __func__,__LINE__, ret);
+		} else {
 			ret = ath10k_htt_mgmt_tx(htt, skb);
+			if (ret)
+				printk(KERN_INFO "Debug-M65:%s %d ret %d\n", __func__,__LINE__, ret);
+		}
 		break;
 	}
 
 	if (ret) {
 		ath10k_warn(ar, "failed to transmit packet, dropping: %d\n",
 			    ret);
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 		ieee80211_free_txskb(ar->hw, skb);
 	}
 }
@@ -3363,6 +3373,7 @@ void ath10k_offchan_tx_purge(struct ath10k *ar)
 {
 	struct sk_buff *skb;
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	for (;;) {
 		skb = skb_dequeue(&ar->offchan_tx_queue);
 		if (!skb)
@@ -3451,6 +3462,7 @@ void ath10k_mgmt_over_wmi_tx_purge(struct ath10k *ar)
 {
 	struct sk_buff *skb;
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	for (;;) {
 		skb = skb_dequeue(&ar->wmi_mgmt_tx_queue);
 		if (!skb)
@@ -3466,6 +3478,7 @@ void ath10k_mgmt_over_wmi_tx_work(struct work_struct *work)
 	struct sk_buff *skb;
 	int ret;
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	for (;;) {
 		skb = skb_dequeue(&ar->wmi_mgmt_tx_queue);
 		if (!skb)
@@ -3676,6 +3689,7 @@ static void ath10k_tx(struct ieee80211_hw *hw,
 		break;
 	case ATH10K_HW_TXRX_RAW:
 		if (!test_bit(ATH10K_FLAG_RAW_MODE, &ar->dev_flags)) {
+			printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 			WARN_ON_ONCE(1);
 			ieee80211_free_txskb(hw, skb);
 			return;
@@ -3993,6 +4007,7 @@ static void ath10k_stop(struct ieee80211_hw *hw)
 
 	ath10k_drain_tx(ar);
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	mutex_lock(&ar->conf_mutex);
 	if (ar->state != ATH10K_STATE_OFF) {
 		ath10k_halt(ar);
@@ -4246,6 +4261,14 @@ static int ath10k_add_interface(struct ieee80211_hw *hw,
 
 	arvif->vdev_id = bit;
 	arvif->vdev_subtype = WMI_VDEV_SUBTYPE_NONE;
+	printk(KERN_INFO "Debug-M65:%s %d bssid:%02x:%02x:%02x:%02x:%02x:%02x id:arvif->vdev_id %d\n",
+		__func__,__LINE__,
+		arvif->bssid[0],
+		arvif->bssid[1],
+		arvif->bssid[2],
+		arvif->bssid[3],
+		arvif->bssid[4],
+		arvif->bssid[5], arvif->vdev_id);
 
 	switch (vif->type) {
 	case NL80211_IFTYPE_P2P_DEVICE:
@@ -5877,6 +5900,7 @@ static void ath10k_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	if (drop)
 		return;
 
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	mutex_lock(&ar->conf_mutex);
 
 	if (ar->state == ATH10K_STATE_WEDGED)
@@ -7525,6 +7549,7 @@ int ath10k_mac_register(struct ath10k *ar)
 	return 0;
 
 err_unregister:
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	ieee80211_unregister_hw(ar->hw);
 
 err_dfs_detector_exit:
@@ -7541,6 +7566,7 @@ err_free:
 
 void ath10k_mac_unregister(struct ath10k *ar)
 {
+	printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	ieee80211_unregister_hw(ar->hw);
 
 	if (config_enabled(CONFIG_ATH10K_DFS_CERTIFIED) && ar->dfs_detector)

@@ -101,6 +101,7 @@ void ath10k_txrx_tx_unref(struct ath10k_htt *htt,
 	info->status.rates[0] = ar->htt.tx_rate;
 
 	if (tx_done->discard) {
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 		ieee80211_free_txskb(htt->ar->hw, msdu);
 		return;
 	}

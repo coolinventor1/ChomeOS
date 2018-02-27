@@ -3463,6 +3463,8 @@ static int ieee80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
 	}
 
 	if (!need_offchan) {
+		if (ieee80211_is_auth(mgmt->frame_control))
+			printk(KERN_INFO "Debug-M65:%s %d-testing\n", __func__,__LINE__);
 		ieee80211_tx_skb(sdata, skb);
 		ret = 0;
 		goto out_unlock;
@@ -3475,6 +3477,8 @@ static int ieee80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
 			local->hw.offchannel_tx_hw_queue;
 
 	/* This will handle all kinds of coalescing and immediate TX */
+	if (ieee80211_is_auth(mgmt->frame_control))
+		printk(KERN_INFO "Debug-M65:%s %d\n", __func__,__LINE__);
 	ret = ieee80211_start_roc_work(local, sdata, params->chan,
 				       params->wait, cookie, skb,
 				       IEEE80211_ROC_TYPE_MGMT_TX);

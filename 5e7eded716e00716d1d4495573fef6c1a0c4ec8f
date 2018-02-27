@@ -22,6 +22,30 @@
       "revId": "5e7eded716e00716d1d4495573fef6c1a0c4ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6bef91b_1c8d8e87",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-02-27T19:21:27Z",
+      "side": 1,
+      "message": "Renamed this macro do VOP_WIN_YUV2YUV_SET and the one below VOP_WIN_YUV2YUV_COEFFICIENT_SET.\n\nI left WIN in the name since all the macros that operates on per-window registers seem to have that in the name.\n\nWDYT?",
+      "parentUuid": "1523ed4f_1bb68696",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5e7eded716e00716d1d4495573fef6c1a0c4ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

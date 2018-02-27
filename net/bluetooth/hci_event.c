@@ -3194,6 +3194,12 @@ static void hci_hardware_error_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	flush_work(&hdev->cmd_work);
 	skb_queue_purge(&hdev->cmd_q);
 
+	BT_INFO("clear adv-instances");
+	list_for_each_entry(adv_instance, &hdev->adv_instances, list) {
+		hci_req_clear_adv_instance(hdev, NULL, NULL,
+					   adv_instance->instance, true);
+	}
+
 	hci_req_sync_unlock(hdev);
 
 	queue_work(hdev->req_workqueue, &hdev->error_reset);

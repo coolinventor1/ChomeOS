@@ -46,6 +46,30 @@
       "revId": "5e7eded716e00716d1d4495573fef6c1a0c4ec8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47230ca_98c338ac",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-27T19:23:54Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "d6bef91b_1c8d8e87",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "5e7eded716e00716d1d4495573fef6c1a0c4ec8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

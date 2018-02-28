@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1e1a959d_64da631d",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-28T18:00:46Z",
+      "side": 1,
+      "message": "What is the \"m/c\" driver?  Can you push a patch up to illustrate what you mean?",
+      "parentUuid": "22457c65_c7fbf0e9",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 59
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5250ccc_dafce7cf",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 3

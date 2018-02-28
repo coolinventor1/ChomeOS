@@ -1110,6 +1110,7 @@ config SERIAL_MSM_GENI_CONSOLE
 config SERIAL_QCOM_GENI
 	bool "QCOM on-chip GENI based serial port support"
 	depends on ARCH_QCOM
+	depends on QCOM_GENI_SE
 	select SERIAL_CORE
 	select SERIAL_CORE_CONSOLE
 	select SERIAL_EARLYCON

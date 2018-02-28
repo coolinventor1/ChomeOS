@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1c65be7_0b57cff3",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-28T06:56:40Z",
+      "side": 1,
+      "message": "Actually we are following the hardware register naming convention.",
+      "parentUuid": "c60eec01_c0f80012",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aebc1a9_04708fb7",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-23T19:41:03Z",
       "side": 1,
       "message": "We seem to be missing a capture device.  There should be 3, corresponding to the 3 I2S input pins on the part:\n I2S_DATA_MIC0\n I2S_DATA_MIC1\n BT_I2S_SDI",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 59
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22457c65_c7fbf0e9",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-28T06:56:40Z",
+      "side": 1,
+      "message": "The 2 capture devices are part of I2S_MIC channel. So the missing capture device changes is needed in m/c driver where we need to register one more device on same cpu dai as MIC1",
+      "parentUuid": "2aebc1a9_04708fb7",
       "range": {
         "startLine": 363,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9c2ada83_d1afb134",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-28T06:56:40Z",
+      "side": 1,
+      "message": "Accepted. Will push as v2 in upstream.",
+      "parentUuid": "d5250ccc_dafce7cf",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 2
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b6b54cd_87fd9e11",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2018-02-23T19:48:56Z",
       "side": 1,
       "message": "Same comment as Daniel\u0027s comments above. Also, I think there should always be a break; statement to avoid static analyzer complaints.",
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cfedc0_b97c6db1",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-02-28T06:56:40Z",
+      "side": 1,
+      "message": "Accepted. Will push as v2 in upstream.",
+      "parentUuid": "0b6b54cd_87fd9e11",
       "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

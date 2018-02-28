@@ -836,6 +836,7 @@ config I2C_PXA_SLAVE
 config I2C_QCOM_GENI
 	tristate "Qualcomm Technologies Inc.'s GENI based I2C controller"
 	depends on ARCH_QCOM
+	depends on QCOM_GENI_SE
 	help
 	  If you say yes to this option, support will be included for the
 	  built-in I2C interface on the Qualcomm Technologies Inc.'s SoCs.

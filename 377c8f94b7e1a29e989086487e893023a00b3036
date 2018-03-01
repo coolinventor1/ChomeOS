@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6680a5d_3858f927",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1234504
+      },
+      "writtenOn": "2018-03-01T05:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45abaa14_a71b2668",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 2
+      },
+      "revId": "377c8f94b7e1a29e989086487e893023a00b3036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23ace937_bfd00f7e",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4de30cf3_88025829",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1234504
+      },
+      "writtenOn": "2018-03-01T05:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ace937_bfd00f7e",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "377c8f94b7e1a29e989086487e893023a00b3036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f27f439e_9a44e13c",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "377c8f94b7e1a29e989086487e893023a00b3036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e037ec27_2437dbf4",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1234504
+      },
+      "writtenOn": "2018-03-01T05:52:27Z",
+      "side": 1,
+      "message": "\u003e space\n\nnot sure how checkpatch missed it. BTW updated the changes in patchset2.",
+      "parentUuid": "f27f439e_9a44e13c",
+      "range": {
+        "startLine": 317,
+        "startChar": 17,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "377c8f94b7e1a29e989086487e893023a00b3036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

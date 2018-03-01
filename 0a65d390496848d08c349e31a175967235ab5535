@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1422e60_bd09c73c",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-03-01T23:04:44Z",
+      "side": 1,
+      "message": "What registers are controlling muxing? Doesn\u0027t this get handled by the normal iomux registers? Or is this yet another sideband control of certain pins? Can these settings be applied in the firmware?  And/or do we need to supply options through an ACPI device such that the driver can pick it up?",
+      "revId": "0a65d390496848d08c349e31a175967235ab5535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

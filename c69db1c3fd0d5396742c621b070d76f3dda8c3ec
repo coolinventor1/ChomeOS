@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "135ea9ea_9d83721e",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-03-01T09:56:10Z",
+      "side": 1,
+      "message": "I have explained in:\nhttps://partnerissuetracker.corp.google.com/u/1/issues/73830739#comment3",
+      "parentUuid": "1e1a959d_64da631d",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 59
+      },
+      "revId": "c69db1c3fd0d5396742c621b070d76f3dda8c3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5250ccc_dafce7cf",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
         "patchSetId": 3

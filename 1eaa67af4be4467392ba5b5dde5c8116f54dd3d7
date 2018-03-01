@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53f06e29_0e03acb4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-03-01T16:00:59Z",
+      "side": 1,
+      "message": "Use the #define here too?",
+      "range": {
+        "startLine": 917,
+        "startChar": 18,
+        "endLine": 917,
+        "endChar": 20
+      },
+      "revId": "1eaa67af4be4467392ba5b5dde5c8116f54dd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

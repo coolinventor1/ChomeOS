@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "33e49067_13b16433",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-03-01T01:30:35Z",
+      "side": 1,
+      "message": "VEPU_REG_CLK_GATING_EN is enable after reset(default value). If don\u0027t use VEPU_REG_INTERRUPT_TIMEOUT_EN as previous comment, it can be removed.",
+      "parentUuid": "02e28ea2_987f9d88",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54b00a87_e6f08398",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_regs.h",
         "patchSetId": 4

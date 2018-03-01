@@ -80,6 +80,8 @@ static struct dpu_crtc_custom_events custom_events[] = {
 
 #define MISR_BUFF_SIZE			256
 
+#define PENDING_FLIP 0x2
+
 static inline struct dpu_kms *_dpu_crtc_get_kms(struct drm_crtc *crtc)
 {
 	struct msm_drm_private *priv;
@@ -1787,13 +1789,17 @@ static void dpu_crtc_vblank_cb(void *data)
 {
 	struct drm_crtc *crtc = (struct drm_crtc *)data;
 	struct dpu_crtc *dpu_crtc = to_dpu_crtc(crtc);
+	unsigned int pending;
 
+	pending = atomic_xchg(&dpu_crtc->pending, 0);
 	/* keep statistics on vblank callback - with auto reset via debugfs */
 	if (ktime_compare(dpu_crtc->vblank_cb_time, ktime_set(0, 0)) == 0)
 		dpu_crtc->vblank_cb_time = ktime_get();
 	else
 		dpu_crtc->vblank_cb_count++;
-	_dpu_crtc_complete_flip(crtc, NULL);
+
+	if (pending & PENDING_FLIP)
+		_dpu_crtc_complete_flip(crtc, NULL);
 	drm_crtc_handle_vblank(crtc);
 	DRM_DEBUG_VBL("crtc%d\n", crtc->base.id);
 	DPU_EVT32_VERBOSE(DRMID(crtc));
@@ -2021,6 +2027,30 @@ static void dpu_crtc_frame_event_cb(void *data, u32 event)
 	fevent->crtc = crtc;
 	fevent->ts = ktime_get();
 	kthread_queue_work(&priv->event_thread[crtc_id].worker, &fevent->work);
+}
+
+/**
+ * dpu_crtc_request_flip_cb - callback to request page_flip events
+ * Once the HW flush is complete , userspace must be notified of
+ * PAGE_FLIP completed event in the next vblank event.
+ * Using this callback, a hint is set to signal any callers waiting
+ * for a PAGE_FLIP complete event.
+ * This is called within the enc_spinlock.
+ * @data: Pointer to cb private data
+ */
+static void dpu_crtc_request_flip_cb(void *data)
+{
+	struct drm_crtc *crtc = (struct drm_crtc *)data;
+	struct dpu_crtc *dpu_crtc;
+
+	if (!crtc) {
+		DPU_ERROR("invalid parameters\n");
+		return;
+	}
+	dpu_crtc = to_dpu_crtc(crtc);
+	atomic_or(PENDING_FLIP, &dpu_crtc->pending);
+	DPU_DEBUG("%s request flip callback done\n",
+				dpu_crtc->name);
 }
 
 void dpu_crtc_complete_commit(struct drm_crtc *crtc,
@@ -2683,7 +2713,6 @@ static void dpu_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct dpu_crtc *dpu_crtc;
 	struct drm_encoder *encoder;
 	struct drm_device *dev;
-	unsigned long flags;
 	struct dpu_crtc_smmu_state_data *smmu_state;
 
 	if (!crtc) {
@@ -2707,14 +2736,6 @@ static void dpu_crtc_atomic_begin(struct drm_crtc *crtc,
 		_dpu_crtc_setup_mixers(crtc);
 		_dpu_crtc_setup_is_ppsplit(crtc->state);
 		_dpu_crtc_setup_lm_bounds(crtc, crtc->state);
-	}
-
-	if (dpu_crtc->event) {
-		WARN_ON(dpu_crtc->event);
-	} else {
-		spin_lock_irqsave(&dev->event_lock, flags);
-		dpu_crtc->event = crtc->state->event;
-		spin_unlock_irqrestore(&dev->event_lock, flags);
 	}
 
 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head) {
@@ -3466,6 +3487,7 @@ static void dpu_crtc_disable(struct drm_crtc *crtc)
 		if (encoder->crtc != crtc)
 			continue;
 		dpu_encoder_register_frame_event_callback(encoder, NULL, NULL);
+		dpu_encoder_register_request_flip_callback(encoder, NULL, NULL);
 		cstate->rsc_client = NULL;
 		cstate->rsc_update = false;
 	}
@@ -3524,6 +3546,8 @@ static void dpu_crtc_enable(struct drm_crtc *crtc,
 			continue;
 		dpu_encoder_register_frame_event_callback(encoder,
 				dpu_crtc_frame_event_cb, (void *)crtc);
+		dpu_encoder_register_request_flip_callback(encoder,
+				dpu_crtc_request_flip_cb, (void *)crtc);
 	}
 
 	mutex_lock(&dpu_crtc->crtc_lock);

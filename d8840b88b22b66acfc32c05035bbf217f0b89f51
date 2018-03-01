@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "d12f73d1_e129c395",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-01T02:00:30Z",
+      "side": 1,
+      "message": "Actually, the runtime PM autosuspend is used, so power off doesn\u0027t happen instantly. Also for some reason we don\u0027t seem to be calling vpu-\u003evariant-\u003eclk_disable and vpu-\u003evariant-\u003eclk_enable anywhere else other than probe and remove. This means that if we have some delay between two frames, we might be wasting some power.\n\nMaybe let\u0027s keep this VEPU_REG_CLK_GATING_EN set, but investigate proper clock gating using clock API (done in vpu-\u003evariant-\u003eclk_disable and vpu-\u003evariant-\u003eclk_enable callbacks) in a follow up patch.",
+      "parentUuid": "0a192b7a_c49157a9",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54b00a87_e6f08398",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_regs.h",
         "patchSetId": 4

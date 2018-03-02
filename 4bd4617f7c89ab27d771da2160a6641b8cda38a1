@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b7a8e001_d1908683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-02T05:20:24Z",
+      "side": 1,
+      "message": "Resulting code seems to be very different from that patch. Please make sure the code posted upstream and here is the same, with exceptions only for general kernel differences between Chrome OS 4.4 kernel and upstream.",
+      "revId": "4bd4617f7c89ab27d771da2160a6641b8cda38a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d477e2a6_877daace",
         "filename": "drivers/media/i2c/imx258.c",
         "patchSetId": 6

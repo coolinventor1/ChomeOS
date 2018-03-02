@@ -16,6 +16,24 @@
       "revId": "0a65d390496848d08c349e31a175967235ab5535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ee2815d_7baf38bb",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-03-02T06:19:01Z",
+      "side": 1,
+      "message": "Below are the details of the register:\n\nACP_PGFSM:ACP_BT_UART_PAD_SEL  ·  [R/W]  ·  32 bits  ·  Access: 8/16/32  ·  GpuF0MMReg:0x1475c\n\nDESCRIPTION: Bluetooth/UART PAD MUX Select\nField Name\tBits\tDefault\tDescription\nACP_BT_UART_PAD_SEL\t0\t0x0\t0 - UART PAD Select;\n1 - Bluetooth PAD Select\n\n\nWe don\u0027t need this CL as the register setting we are doing in CL:933907, will abandon this CL.\n\nWe have to do in CL:933907 and can\u0027t do in firmware as the default is 0 which get sets during acp reset.\n\nI agree with you and Daniel that we need to get an option from ACPI and on that basis driver can set the register.",
+      "parentUuid": "f1422e60_bd09c73c",
+      "revId": "0a65d390496848d08c349e31a175967235ab5535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

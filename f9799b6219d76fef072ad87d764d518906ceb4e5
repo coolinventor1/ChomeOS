@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a511bef_f6cd24ba",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-02T09:48:00Z",
+      "side": 1,
+      "message": "FYI, an idea for a follow-up cleanup. Instead of open coding this kind of magic, one could simply do:\n\nput_unaligned_be32(val \u003c\u003c (8 * (4 - len)), buf + 2);\n\nThe shift is needed, because the value would be in (len) lowest significant bytes. The header to include is \u003casm/unaligned.h\u003e.",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 32
+      },
+      "revId": "f9799b6219d76fef072ad87d764d518906ceb4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

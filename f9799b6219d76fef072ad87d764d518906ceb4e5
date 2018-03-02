@@ -22,6 +22,30 @@
       "revId": "f9799b6219d76fef072ad87d764d518906ceb4e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02be8732_94dc521f",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1251997
+      },
+      "writtenOn": "2018-03-02T15:04:54Z",
+      "side": 1,
+      "message": "noted and to be addressed the sequential write feature in next CL.",
+      "parentUuid": "9a511bef_f6cd24ba",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 669,
+        "endChar": 32
+      },
+      "revId": "f9799b6219d76fef072ad87d764d518906ceb4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

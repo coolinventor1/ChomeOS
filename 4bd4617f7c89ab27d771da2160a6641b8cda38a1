@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0af430_092d2c2e",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-03-02T05:13:14Z",
+      "side": 1,
+      "message": "From the implementation below, data_len can only be 4 right? Perhaps we should change the function name to reflect that this function is only for writing 16-bit data to a register?",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 680,
+        "endChar": 30
+      },
+      "revId": "4bd4617f7c89ab27d771da2160a6641b8cda38a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bead2737_602b1459",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-03-02T05:13:14Z",
+      "side": 1,
+      "message": "What\u0027s the reason we can\u0027t simply use imx258_write_reg() below? This function is basically calling imx258_write_reg() with len \u003d 2, no?",
+      "revId": "4bd4617f7c89ab27d771da2160a6641b8cda38a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

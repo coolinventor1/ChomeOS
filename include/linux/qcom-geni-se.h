@@ -195,7 +195,7 @@ struct geni_se {
 #define RX_GENI_CANCEL_IRQ		BIT(11)
 #define RX_GENI_GP_IRQ_EXT		GENMASK(13, 12)
 
-#ifdef CONFIG_QCOM_GENI_SE
+#if IS_ENABLED(CONFIG_QCOM_GENI_SE)
 void geni_se_get_qup_hw_version(struct geni_se *se, unsigned int *major,
 				unsigned int *minor, unsigned int *step);
 

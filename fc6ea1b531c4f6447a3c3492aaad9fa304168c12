@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8652f87a_345a7571",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-05T23:40:58Z",
+      "side": 1,
+      "message": "This needs a \u0027b:\u0027 prefix. With no prefix, we assume crbug.com. (Check the link on the gerrit webpage; it doesn\u0027t link to the correct issue currently.)",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "fc6ea1b531c4f6447a3c3492aaad9fa304168c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a0c7b1_1af2c721",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-05T23:40:58Z",
+      "side": 1,
+      "message": "This should be a description of what you actually need to test to \u0027verify\u0027 this CL. e.g., enable KASAN and connect to a Wifi network.\n\nSome of this is covered here:\n\nhttps://www.chromium.org/chromium-os/developer-guide#TOC-Upload-your-changes-and-get-a-code-review",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "fc6ea1b531c4f6447a3c3492aaad9fa304168c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

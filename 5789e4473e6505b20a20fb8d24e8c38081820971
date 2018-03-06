@@ -45,6 +45,29 @@
       "revId": "5789e4473e6505b20a20fb8d24e8c38081820971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc185773_f06d1ea5",
+        "filename": "fs/configfs/inode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-03-06T21:37:19Z",
+      "side": 1,
+      "message": "It may make sense to have this under a kconfig option, since it changes userspace behavior",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "5789e4473e6505b20a20fb8d24e8c38081820971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

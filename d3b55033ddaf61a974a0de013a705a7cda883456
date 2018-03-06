@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a789f52_c4cc806b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-03-06T09:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ff5ad6_3d4eb869",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "d3b55033ddaf61a974a0de013a705a7cda883456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86500b3_3143e1e7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-23T19:57:40Z",
       "side": 1,
       "message": "New feature:\n\n chromeos/scripts/kernelconfig olddefconfig",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "d3b55033ddaf61a974a0de013a705a7cda883456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bc5888f_34f039e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-03-06T09:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86500b3_3143e1e7",
       "range": {
         "startLine": 18,
         "startChar": 0,

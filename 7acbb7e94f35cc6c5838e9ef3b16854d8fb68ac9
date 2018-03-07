@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "763a5f95_750db156",
+        "filename": "fs/configfs/inode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-03-07T23:33:07Z",
+      "side": 1,
+      "message": "looks like a typo here",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "7acbb7e94f35cc6c5838e9ef3b16854d8fb68ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

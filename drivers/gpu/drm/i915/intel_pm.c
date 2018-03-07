@@ -5238,7 +5238,6 @@ void gen6_rps_boost(struct drm_i915_private *dev_priv,
 	if (rps == NULL || list_empty(&rps->link)) {
 		spin_lock_irq(&dev_priv->irq_lock);
 		if (dev_priv->rps.interrupts_enabled) {
-			dev_priv->rps.client_boost = true;
 			schedule_work(&dev_priv->rps.work);
 		}
 		spin_unlock_irq(&dev_priv->irq_lock);

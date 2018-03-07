@@ -455,6 +455,15 @@ config INTEL_RDT
 
 	  Say N if unsure.
 
+config X86_SERIAL_BASE_BAUD
+	int "UART input clock for platform 8250/16550 serial ports"
+	default "115200"
+	help
+	  This specifies the default frequency for the reference clock of the
+	  serial ports.  For many systems this is 1843200 / 16, which is the
+	  default, but may need to be changed to get earlycon to work on
+	  some hardware, such as those that use AMD Carrizo or later SoCs.
+
 if X86_32
 config X86_EXTENDED_PLATFORM
 	bool "Support for extended (non-PC) x86 platforms"

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "682a8f26_351d5148",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2018-03-08T08:12:19Z",
+      "side": 1,
+      "message": "I think that we should not force vout to 0， it may cause USB charger Type detection error.\nI discussed with Jeffy， this patch aimed to fix the usb peripheral connection fail issue on kevin sub-board Type-c port. I guess that it\u0027s because that we force B_sessionvalid to high by software, however， we don\u0027t connect the Type-C cable to the PC at the same time， so the charge detection logic in the usb2 phy driver will detect is as a USB charger and then suspend usb phy.\n\nI will try to find another way to fix this issue.",
+      "range": {
+        "startLine": 711,
+        "startChar": 9,
+        "endLine": 711,
+        "endChar": 10
+      },
+      "revId": "6fec425e9b20fcf70628132facc5c4872f200879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

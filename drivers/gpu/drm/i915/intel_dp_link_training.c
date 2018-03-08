@@ -248,8 +248,13 @@ intel_dp_link_training_channel_equalization(struct intel_dp *intel_dp)
 	int tries;
 	u32 training_pattern;
 	uint8_t link_status[DP_LINK_STATUS_SIZE];
-
+	u8 addr_one, addr_two;
 	training_pattern = intel_dp_training_pattern(intel_dp);
+
+	drm_dp_dpcd_readb(&intel_dp->aux, DP_MAX_LINK_RATE, &addr_one);
+	drm_dp_dpcd_readb(&intel_dp->aux, DP_DP13_MAX_LINK_RATE, &addr_two);
+
+	printk("MSA: addr 0001 reads %x, addr 2201 reads %x\n", addr_one, addr_two);
 
 	/* channel equalization */
 	if (!intel_dp_set_link_train(intel_dp,

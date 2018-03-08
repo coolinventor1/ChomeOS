@@ -776,18 +776,18 @@
 			#size-cells = <1>;
 			ranges;
 
-			clocks = <&clock_gcc GCC_USB3_SEC_PHY_AUX_CLK>,
-				<&clock_gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
-				<&clock_gcc GCC_USB3_SEC_CLKREF_CLK>,
-				<&clock_gcc GCC_USB3_SEC_PHY_COM_AUX_CLK>;
+			clocks = <&gcc GCC_USB3_SEC_PHY_AUX_CLK>,
+				<&gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
+				<&gcc GCC_USB3_SEC_CLKREF_CLK>,
+				<&gcc GCC_USB3_SEC_PHY_COM_AUX_CLK>;
 
 			clock-names = "aux", "cfg_ahb", "ref", "com_aux";
 
 			vdda-phy-supply = <&pm8998_l26>;
 			vdda-pll-supply = <&pm8998_l1>;
 
-			resets = <&clock_gcc GCC_USB3PHY_PHY_SEC_BCR>,
-				<&clock_gcc GCC_USB3_PHY_SEC_BCR>;
+			resets = <&gcc GCC_USB3PHY_PHY_SEC_BCR>,
+				<&gcc GCC_USB3_PHY_SEC_BCR>;
 			reset-names = "phy", "common";
 
 			ssusb_phy_1: lane@88eb200 {
@@ -797,7 +797,7 @@
 					<0x88eb600 0x70>;
 				reg-names = "tx", "rx", "pcs", "pcs_misc";
 				#phy-cells = <0>;
-				clocks = <&clock_gcc GCC_USB3_SEC_PHY_PIPE_CLK>;
+				clocks = <&gcc GCC_USB3_SEC_PHY_PIPE_CLK>;
 				clock-names = "pipe0";
 				clock-output-names = "usb3_uni_phy_pipe_clk_src";
 			};
@@ -809,7 +809,7 @@
 			reg-names = "reg-base";
 			#phy-cells = <0>;
 
-			clocks = <&clock_gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
+			clocks = <&gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
 				<&clock_rpmh RPMH_CXO_CLK>;
 			clock-names = "cfg_ahb", "ref";
 
@@ -817,7 +817,7 @@
 			vdda-pll-supply = <&pm8998_l12>;
 			vdda-phy-dpdm-supply = <&pm8998_l24>;
 
-			resets = <&clock_gcc GCC_QUSB2PHY_SEC_BCR>;
+			resets = <&gcc GCC_QUSB2PHY_SEC_BCR>;
 		};
 
 		usb3_uni: usb@a800000 {
@@ -827,20 +827,20 @@
 			#size-cells = <1>;
 			ranges;
 
-			clocks = <&clock_gcc GCC_CFG_NOC_USB3_SEC_AXI_CLK>,
-				<&clock_gcc GCC_USB30_SEC_MASTER_CLK>,
-				<&clock_gcc GCC_AGGRE_USB3_SEC_AXI_CLK>,
-				<&clock_gcc GCC_USB30_SEC_MOCK_UTMI_CLK>,
-				<&clock_gcc GCC_USB30_SEC_SLEEP_CLK>,
-				<&clock_gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
-				<&clock_gcc GCC_USB3_SEC_CLKREF_CLK>;
+			clocks = <&gcc GCC_CFG_NOC_USB3_SEC_AXI_CLK>,
+				<&gcc GCC_USB30_SEC_MASTER_CLK>,
+				<&gcc GCC_AGGRE_USB3_SEC_AXI_CLK>,
+				<&gcc GCC_USB30_SEC_MOCK_UTMI_CLK>,
+				<&gcc GCC_USB30_SEC_SLEEP_CLK>,
+				<&gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
+				<&gcc GCC_USB3_SEC_CLKREF_CLK>;
 			clock-names = "cfg_noc", "core", "aggr_noc", "utmi", "sleep", "cfg_ahb", "ref";
 
-			assigned-clocks = <&clock_gcc GCC_USB30_SEC_MOCK_UTMI_CLK>,
-					<&clock_gcc GCC_USB30_SEC_MASTER_CLK>;
+			assigned-clocks = <&gcc GCC_USB30_SEC_MOCK_UTMI_CLK>,
+					<&gcc GCC_USB30_SEC_MASTER_CLK>;
 			assigned-clock-rates = <19200000>, <66000000>;
 
-			power-domains = <&clock_gcc USB30_SEC_GDSC>;
+			power-domains = <&gcc USB30_SEC_GDSC>;
 
 			dwc3@a800000 {
 				compatible = "snps,dwc3";
@@ -868,8 +868,8 @@
 		pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off>;
 
 		clock-names = "iface", "core", "xo";
-		clocks = <&clock_gcc GCC_SDCC2_AHB_CLK>,
-		<&clock_gcc GCC_SDCC2_APPS_CLK>,
+		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
+		<&gcc GCC_SDCC2_APPS_CLK>,
 		<&xo_board>;
 		bus-width = <4>;
 	};
@@ -880,5 +880,4 @@
 #include "sdm845-regulator.dtsi"
 /*#include "msm-gdsc-sdm845.dtsi"*/
 #include "sdm845-dpu-pll.dtsi"
-#include "sdm845-qupv3.dtsi"
 #include "sdm845-dpu.dtsi"

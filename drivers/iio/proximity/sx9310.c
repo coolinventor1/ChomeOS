@@ -898,24 +898,28 @@ static const struct sx9310_reg_default sx9310_default_regs[] = {
 		.def = 0x00,
 	},
 	{
+		.reg = SX9310_REG_PROX_CTRL0,
+		.def = 0x20,
+	},
+	{
 		.reg = SX9310_REG_PROX_CTRL1,
 		.def = 0x00,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL2,
-		.def = 0x00,
+		.def = 0x84,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL3,
-		.def = 0x0C,
+		.def = 0x0F,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL4,
-		.def = 0x0D,
+		.def = 0x07,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL5,
-		.def = 0xC1,
+		.def = 0xC2,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL6,
@@ -923,21 +927,20 @@ static const struct sx9310_reg_default sx9310_default_regs[] = {
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL7,
-		.def = 0x4C,
+		.def = 0x0D,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL8,
-		.def = 0x7E,
+		.def = 0x8D,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL9,
-		.def = 0x7D,
+		.def = 0x43,
 	},
 	{
 		.reg = SX9310_REG_PROX_CTRL10,
-		.def = 0x00,
+		.def = 0x11,
 	},
-#if 0
 	{
 		.reg = SX9310_REG_PROX_CTRL11,
 		.def = 0x00,
@@ -974,7 +977,18 @@ static const struct sx9310_reg_default sx9310_default_regs[] = {
 		.reg = SX9310_REG_PROX_CTRL19,
 		.def = 0x00,
 	},
-#endif
+	{
+		.reg = SX9310_REG_SAR_CTRL0,
+		.def = 0x50,
+	},
+	{
+		.reg = SX9310_REG_SAR_CTRL1,
+		.def = 0x8A,
+	},
+	{
+		.reg = SX9310_REG_SAR_CTRL2,
+		.def = 0x3C,
+	},
 };
 
 /* Activate all channels and perform an initial compensation. */
@@ -999,8 +1013,8 @@ static int sx9310_init_compensation(struct iio_dev *indio_dev)
 	}
 
 	if (i < 0) {
-		dev_err(&data->client->dev, "initial compensation timed out");
-		ret = -ETIMEDOUT;
+		dev_err(&data->client->dev, "initial compensation timed out: 0x%02x", val);
+		//ret = -ETIMEDOUT;
 	}
 
 out:

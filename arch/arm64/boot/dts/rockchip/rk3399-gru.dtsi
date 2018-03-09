@@ -612,7 +612,7 @@
 &cru {
 	assigned-clocks =
 		<&cru PLL_GPLL>, <&cru PLL_CPLL>,
-		<&cru PLL_NPLL>,
+		<&cru PLL_NPLL>, <&cru ACLK_VIO>,
 		<&cru ACLK_PERIHP>, <&cru HCLK_PERIHP>,
 		<&cru PCLK_PERIHP>,
 		<&cru ACLK_PERILP0>, <&cru HCLK_PERILP0>,
@@ -620,7 +620,7 @@
 		<&cru HCLK_PERILP1>, <&cru PCLK_PERILP1>;
 	assigned-clock-rates =
 		<600000000>, <800000000>,
-		<1000000000>,
+		<1000000000>, <400000000>,
 		<150000000>, <75000000>,
 		<37500000>,
 		<100000000>, <100000000>,

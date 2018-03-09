@@ -87,6 +87,9 @@ void intel_pipe_update_start(struct intel_crtc *crtc)
 	const struct drm_display_mode *adjusted_mode = &crtc->config->base.adjusted_mode;
 	long timeout = msecs_to_jiffies_timeout(1);
 	int scanline, min, max, vblank_start;
+	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
+	u32 psr_state;
+	bool is_active;
 	wait_queue_head_t *wq = drm_crtc_vblank_waitqueue(&crtc->base);
 	DEFINE_WAIT(wait);
 
@@ -104,6 +107,8 @@ void intel_pipe_update_start(struct intel_crtc *crtc)
 	if (min <= 0 || max <= 0)
 		return;
 
+	psr_state = I915_READ(EDP_PSR_STATUS_CTL);
+	is_active = dev_priv->psr.active;
 	if (WARN_ON(drm_crtc_vblank_get(&crtc->base)))
 		return;
 
@@ -118,9 +123,13 @@ void intel_pipe_update_start(struct intel_crtc *crtc)
 		 * read the scanline.
 		 */
 		prepare_to_wait(wq, &wait, TASK_UNINTERRUPTIBLE);
-
+	//	intel_wait_for_register(dev_priv, EDP_PSR_STATUS_CTL, EDP_PSR_STATUS_STATE_MASK, EDP_PSR_STATUS_STATE_IDLE, 1);
 		scanline = intel_get_crtc_scanline(crtc);
-		if (scanline < min || scanline > max)
+		if((psr_state & EDP_PSR_STATUS_STATE_MASK)) {
+			printk("SCL %d Before: state %x active %d::After: state %x active %d \n", scanline, psr_state, is_active, I915_READ(EDP_PSR_STATUS_CTL), dev_priv->psr.active);
+		}
+
+		if (scanline < min || scanline > max) 
 			break;
 
 		if (timeout <= 0) {

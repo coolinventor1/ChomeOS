@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5c04b67_162e990f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-09T16:12:49Z",
+      "side": 1,
+      "message": "Ironically the CPLL is specified as 800 MHz in the same bit of device tree that you\u0027re changing, so this reasoning is a little confusing.  I probably would have said:\n\nRight now the APLL gets its 400 MHz rate because the BIOS inits it to be parented on the CPLL and sets aclk-vio to be \"divide by 2\".  ...and then we make sure CPLL is 800 MHz.  It\u0027s good not to rely on the BIOS for things like this, so let\u0027s explicitly set it.  NOTE: it\u0027s expected that at least one board may override this list and set the CPLL to 1.6 GHz.  On that board it will be very important to be explicit about aclk-vio being 400 MHz.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "1b24423f990c0278e10678e8ff72002d2389e4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab73aae_898227f6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-09T16:12:49Z",
+      "side": 1,
+      "message": "nit: I probably wouldn\u0027t have grouped this with the PLLs.  Instead I would have just put ACLK_VIO down at the end of the list.",
+      "range": {
+        "startLine": 1341,
+        "startChar": 3,
+        "endLine": 1342,
+        "endChar": 36
+      },
+      "revId": "1b24423f990c0278e10678e8ff72002d2389e4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

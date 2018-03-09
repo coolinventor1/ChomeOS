@@ -12,6 +12,7 @@
 #include <linux/delay.h>
 #include <linux/slab.h>
 #include <linux/init.h>
+#include <linux/fs.h>
 #include <linux/configfs.h>
 #include <linux/dcache.h>
 #include <linux/ctype.h>
@@ -77,6 +78,9 @@ struct hashtable_entry {
 	struct qstr key;
 	atomic_t value;
 };
+
+#define AID_ROOT_UID 656360
+#define AID_ROOT_GID 656360
 
 static unsigned int full_name_case_hash(const unsigned char *name,
 					unsigned int len)
@@ -740,6 +744,10 @@ static struct config_group *extensions_make_group(struct config_group *group,
 
 	config_group_init_type_name(&extensions_value->group, name,
 						&extensions_name_type);
+	extensions_value->group.cg_iattr.ia_valid = ATTR_UID | ATTR_GID;
+	extensions_value->group.cg_iattr.ia_uid.val = AID_ROOT_UID;
+	extensions_value->group.cg_iattr.ia_gid.val = AID_ROOT_GID;
+
 	return &extensions_value->group;
 }
 
@@ -767,6 +775,11 @@ static struct config_group extension_group = {
 	.cg_item = {
 		.ci_namebuf = "extensions",
 		.ci_type = &extensions_type,
+	},
+	.cg_iattr = {
+		.ia_valid = ATTR_UID | ATTR_GID,
+		.ia_uid = {AID_ROOT_UID},
+		.ia_gid = {AID_ROOT_GID},
 	},
 };
 
@@ -890,6 +903,11 @@ static struct packages pkglist_packages = {
 				.ci_type = &packages_type,
 			},
 			.default_groups = sd_default_groups,
+			.cg_iattr = {
+				.ia_valid = ATTR_UID | ATTR_GID,
+				.ia_uid = {AID_ROOT_UID},
+				.ia_gid = {AID_ROOT_GID},
+			},
 		},
 	},
 };

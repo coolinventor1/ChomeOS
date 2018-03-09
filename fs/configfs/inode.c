@@ -62,32 +62,17 @@ int configfs_setattr(struct dentry * dentry, struct iattr * iattr)
 	unsigned int ia_valid = iattr->ia_valid;
 	int error;
 
-	if (!sd)
-		return -EINVAL;
-
-	sd_iattr = sd->s_iattr;
-	if (!sd_iattr) {
-		/* setting attributes for the first time, allocate now */
-		sd_iattr = kzalloc(sizeof(struct iattr), GFP_KERNEL);
-		if (!sd_iattr)
-			return -ENOMEM;
-		/* assign default attributes */
-		sd_iattr->ia_mode = sd->s_mode;
-		sd_iattr->ia_uid = GLOBAL_ROOT_UID;
-		sd_iattr->ia_gid = GLOBAL_ROOT_GID;
-		sd_iattr->ia_atime = sd_iattr->ia_mtime = sd_iattr->ia_ctime = CURRENT_TIME;
-		sd->s_iattr = sd_iattr;
-	}
+	error = configfs_dirent_setattr(sd, iattr);
+	if (error)
+		return error;
 	/* attributes were changed atleast once in past */
 
 	error = simple_setattr(dentry, iattr);
 	if (error)
 		return error;
 
-	if (ia_valid & ATTR_UID)
-		sd_iattr->ia_uid = iattr->ia_uid;
-	if (ia_valid & ATTR_GID)
-		sd_iattr->ia_gid = iattr->ia_gid;
+	sd_iattr = sd->s_iattr;
+
 	if (ia_valid & ATTR_ATIME)
 		sd_iattr->ia_atime = timespec_trunc(iattr->ia_atime,
 						inode->i_sb->s_time_gran);

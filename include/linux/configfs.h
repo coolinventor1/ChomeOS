@@ -41,6 +41,7 @@
 #include <linux/kref.h>
 #include <linux/mutex.h>
 #include <linux/err.h>
+#include <linux/fs.h>
 
 #include <linux/atomic.h>
 
@@ -94,6 +95,7 @@ struct config_group {
 	struct config_item		cg_item;
 	struct list_head		cg_children;
 	struct configfs_subsystem 	*cg_subsys;
+	struct iattr cg_iattr;
 	struct config_group		**default_groups;
 };
 
@@ -192,6 +194,13 @@ static inline struct configfs_subsystem *to_configfs_subsystem(struct config_gro
 	return group ?
 		container_of(group, struct configfs_subsystem, su_group) :
 		NULL;
+}
+
+static inline struct configfs_subsystem *item_to_configfs_subsystem(struct config_item *item)
+{
+	return item ?
+				 (to_config_group(item) ? to_config_group(item)->cg_subsys : NULL ):
+	NULL;
 }
 
 int configfs_register_subsystem(struct configfs_subsystem *subsys);

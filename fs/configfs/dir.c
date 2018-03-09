@@ -221,12 +221,43 @@ static int configfs_dirent_exists(struct configfs_dirent *parent_sd,
 	return 0;
 }
 
+int configfs_dirent_setattr(struct configfs_dirent * sd, struct iattr * iattr)
+{
+  struct iattr * sd_iattr;
+  unsigned int ia_valid = iattr->ia_valid;
+  int error;
+
+  if (!sd)
+    return -EINVAL;
+
+  sd_iattr = sd->s_iattr;
+  if (!sd_iattr) {
+    /* setting attributes for the first time, allocate now */
+    sd_iattr = kzalloc(sizeof(struct iattr), GFP_KERNEL);
+    if (!sd_iattr)
+      return -ENOMEM;
+    /* assign default attributes */
+    sd_iattr->ia_mode = sd->s_mode;
+    sd_iattr->ia_uid = GLOBAL_ROOT_UID;
+    sd_iattr->ia_gid = GLOBAL_ROOT_GID;
+    sd_iattr->ia_atime = sd_iattr->ia_mtime = sd_iattr->ia_ctime = CURRENT_TIME;
+    sd->s_iattr = sd_iattr;
+  }
+
+  if (ia_valid & ATTR_UID)
+    sd_iattr->ia_uid = iattr->ia_uid;
+  if (ia_valid & ATTR_GID)
+    sd_iattr->ia_gid = iattr->ia_gid;
+
+  return error;
+}
 
 int configfs_make_dirent(struct configfs_dirent * parent_sd,
 			 struct dentry * dentry, void * element,
 			 umode_t mode, int type)
 {
 	struct configfs_dirent * sd;
+	struct config_group * group = NULL;
 
 	sd = configfs_new_dirent(parent_sd, element, type);
 	if (IS_ERR(sd))
@@ -236,6 +267,12 @@ int configfs_make_dirent(struct configfs_dirent * parent_sd,
 	sd->s_dentry = dentry;
 	if (dentry)
 		dentry->d_fsdata = configfs_get(sd);
+
+	/* derive base attr from group attr */
+	group = to_config_group(element);
+
+	if(group->cg_iattr.ia_valid)
+			configfs_dirent_setattr(sd, &(group->cg_iattr));
 
 	return 0;
 }

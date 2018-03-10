@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62d9522b_7a1dc984",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-03-10T15:39:06Z",
+      "side": 1,
+      "message": "There will be another warning in line 256 in this case. I think one of them is unnecessary.",
+      "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25372cba_c6cff06a",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-03-12T15:58:20Z",
+      "side": 1,
+      "message": "Ya. I suppose we can remove this dev_warn() and rely on noting the number of attempts.",
+      "parentUuid": "62d9522b_7a1dc984",
+      "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

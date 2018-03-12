@@ -52,6 +52,41 @@
       "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24e9ceb_577cd80b",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-03-12T16:11:03Z",
+      "side": 1,
+      "message": "Your call on the complexity of one vs the other.",
+      "parentUuid": "92ebecba_62f2f7ea",
+      "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec21bd9_e8717a0d",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-03-12T16:11:03Z",
+      "side": 1,
+      "message": "add \u0027first\u0027  so it\u0027s first xfer attempt failed?",
+      "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

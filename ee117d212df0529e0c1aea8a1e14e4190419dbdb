@@ -16,6 +16,24 @@
       "revId": "ee117d212df0529e0c1aea8a1e14e4190419dbdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac32333b_083468dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-12T18:18:49Z",
+      "side": 1,
+      "message": "Good checking, but yes it\u0027s right.  Long story short:\n* When we plug in HDMI then we to use one of the fixed PLLs to make the pixel clock for the internal display (variable PLL goes to the external display).\n* The two fixed PLLs where not able to make a good rate.\n* By bumping one of the fixed PLLs from 800 MHz to 1.6 GHz then we _could_ make a good rate.\n* We had to make sure all child clocks got a bump up in their dividers after bumping up the PLL.",
+      "parentUuid": "cff45aa7_1769bebd",
+      "revId": "ee117d212df0529e0c1aea8a1e14e4190419dbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

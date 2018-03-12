@@ -34,6 +34,24 @@
       "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ebecba_62f2f7ea",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-03-12T16:05:50Z",
+      "side": 1,
+      "message": "That was the intent. I wanted to print the error code for the 1st failed attempt since usually it\u0027s the most telling. Subsequent attempt may fail with different errors since we are stuck in a bad state already.\nAnd I wanted to print the result of the overall operation if a retry happened - was it successful eventually or failed. \nThus two dev_warns - here to print the 1st error, and on line 256 to record how it all ended.\n\nUnlike, for example, the cr50_i2c retries from CL:660692, we don\u0027t have a scenario when even a single retry is expected and normal. So, it will not be adding misleading warnings to the logs when everything WAI.\n\nBut, if you prefer and can store the error code from the first failed attempt in a var, and print out from line 254/line 256 instead. wdyt?",
+      "parentUuid": "25372cba_c6cff06a",
+      "revId": "64e87c1fc1a64f6284837d48d293a31ec84e9553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

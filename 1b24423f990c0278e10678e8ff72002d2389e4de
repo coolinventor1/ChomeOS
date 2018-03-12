@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee4ec7ba_d434380e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-03-12T02:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c04b67_162e990f",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "1b24423f990c0278e10678e8ff72002d2389e4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ab73aae_898227f6",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1b24423f990c0278e10678e8ff72002d2389e4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7559420_a2dd8fa9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-03-12T02:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab73aae_898227f6",
+      "range": {
+        "startLine": 1341,
+        "startChar": 3,
+        "endLine": 1342,
+        "endChar": 36
+      },
+      "revId": "1b24423f990c0278e10678e8ff72002d2389e4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

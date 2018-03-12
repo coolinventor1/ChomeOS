@@ -22,6 +22,30 @@
       "revId": "ace287a86066bcf33fe30ad9dc17062e5c894455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b28b3de_0b59d98a",
+        "filename": "arch/x86/include/asm/serial.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-03-12T23:41:33Z",
+      "side": 1,
+      "message": "No.  It will just cause more churn if/when this patch is rebased.",
+      "parentUuid": "3eca4e63_f31ac2e1",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "ace287a86066bcf33fe30ad9dc17062e5c894455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -13,6 +13,7 @@
  *
  */
 #include <linux/clk.h>
+#include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
@@ -620,6 +621,14 @@ static const struct v4l2_ioctl_ops venc_ioctl_ops = {
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 };
 
+#define VIDC_WORK_MODE_1	1
+#define VIDC_WORK_MODE_2	2
+
+#define VIDC_CORE_ID_DEFAULT	0
+#define VIDC_CORE_ID_1		1	/* 0b01 */
+#define VIDC_CORE_ID_2		2	/* 0b10 */
+#define VIDC_CORE_ID_3		3	/* 0b11 */
+
 static int venc_set_properties(struct venus_inst *inst)
 {
 	struct venc_controls *ctr = &inst->controls.enc;
@@ -630,6 +639,24 @@ static int venc_set_properties(struct venus_inst *inst)
 	struct hfi_idr_period idrp;
 	u32 ptype, rate_control, bitrate, profile = 0, level = 0;
 	int ret;
+
+	/* venus 4xx specific */
+	{
+		struct hfi_video_work_mode wm;
+		struct hfi_videocores_usage_type cu;
+
+		ptype = HFI_PROPERTY_PARAM_WORK_MODE;
+		wm.video_work_mode = VIDC_WORK_MODE_2;
+		ret = hfi_session_set_property(inst, ptype, &wm);
+		if (ret)
+			return ret;
+
+		ptype = HFI_PROPERTY_CONFIG_VIDEOCORES_USAGE;
+		cu.video_core_enable_mask = VIDC_CORE_ID_2;
+		ret = hfi_session_set_property(inst, ptype, &cu);
+		if (ret)
+			return ret;
+	}
 
 	ptype = HFI_PROPERTY_CONFIG_FRAME_RATE;
 	frate.buffer_type = HFI_BUFFER_OUTPUT;
@@ -763,7 +790,7 @@ static int venc_init_session(struct venus_inst *inst)
 	if (ret)
 		goto deinit;
 
-	ret = venus_helper_set_color_format(inst, inst->fmt_out->pixfmt);
+	ret = venus_helper_set_color_format(inst, inst->fmt_out->pixfmt, false);
 	if (ret)
 		goto deinit;
 
@@ -853,6 +880,7 @@ static int venc_queue_setup(struct vb2_queue *q,
 
 static int venc_verify_conf(struct venus_inst *inst)
 {
+	enum hfi_version ver = inst->core->res->hfi_version;
 	struct hfi_buffer_requirements bufreq;
 	int ret;
 
@@ -864,7 +892,7 @@ static int venc_verify_conf(struct venus_inst *inst)
 		return ret;
 
 	if (inst->num_output_bufs < bufreq.count_actual ||
-	    inst->num_output_bufs < bufreq.count_min)
+	    inst->num_output_bufs < HFI_BUFREQ_COUNT_MIN(&bufreq, ver))
 		return -EINVAL;
 
 	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_INPUT, &bufreq);
@@ -872,7 +900,7 @@ static int venc_verify_conf(struct venus_inst *inst)
 		return ret;
 
 	if (inst->num_input_bufs < bufreq.count_actual ||
-	    inst->num_input_bufs < bufreq.count_min)
+	    inst->num_input_bufs < HFI_BUFREQ_COUNT_MIN(&bufreq, ver))
 		return -EINVAL;
 
 	return 0;
@@ -1054,12 +1082,14 @@ static void venc_inst_init(struct venus_inst *inst)
 
 	inst->cap_width.min = 96;
 	inst->cap_width.max = 1920;
-	if (inst->core->res->hfi_version == HFI_VERSION_3XX)
+	if (inst->core->res->hfi_version == HFI_VERSION_3XX ||
+	    inst->core->res->hfi_version == HFI_VERSION_4XX)
 		inst->cap_width.max = 3840;
 	inst->cap_width.step_size = 2;
 	inst->cap_height.min = 64;
 	inst->cap_height.max = ALIGN(1080, 32);
-	if (inst->core->res->hfi_version == HFI_VERSION_3XX)
+	if (inst->core->res->hfi_version == HFI_VERSION_3XX ||
+	    inst->core->res->hfi_version == HFI_VERSION_4XX)
 		inst->cap_height.max = ALIGN(2160, 32);
 	inst->cap_height.step_size = 2;
 	inst->cap_framerate.min = 1;
@@ -1166,9 +1196,6 @@ static const struct v4l2_file_operations venc_fops = {
 	.unlocked_ioctl = video_ioctl2,
 	.poll = v4l2_m2m_fop_poll,
 	.mmap = v4l2_m2m_fop_mmap,
-#ifdef CONFIG_COMPAT
-	.compat_ioctl32 = v4l2_compat_ioctl32,
-#endif
 };
 
 static int venc_probe(struct platform_device *pdev)
@@ -1176,6 +1203,7 @@ static int venc_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct video_device *vdev;
 	struct venus_core *core;
+	enum hfi_version ver;
 	int ret;
 
 	if (!dev->parent)
@@ -1185,10 +1213,18 @@ static int venc_probe(struct platform_device *pdev)
 	if (!core)
 		return -EPROBE_DEFER;
 
-	if (core->res->hfi_version == HFI_VERSION_3XX) {
+	ver = core->res->hfi_version;
+
+	if (ver == HFI_VERSION_3XX || ver == HFI_VERSION_4XX) {
 		core->core1_clk = devm_clk_get(dev, "core");
 		if (IS_ERR(core->core1_clk))
 			return PTR_ERR(core->core1_clk);
+	}
+
+	if (ver == HFI_VERSION_4XX) {
+		core->core1_bus_clk = devm_clk_get(dev, "bus");
+		if (IS_ERR(core->core1_bus_clk))
+			return PTR_ERR(core->core1_bus_clk);
 	}
 
 	platform_set_drvdata(pdev, core);
@@ -1228,6 +1264,54 @@ static int venc_remove(struct platform_device *pdev)
 
 	video_unregister_device(core->vdev_enc);
 	pm_runtime_disable(core->dev_enc);
+	core->core1_bus_clk = NULL;
+	core->core1_clk = NULL;
+
+	return 0;
+}
+
+/* TODO: make this common/helper function for enc and dec */
+static int vcodec_power_enable(struct venus_core *core, bool enable)
+{
+	enum hfi_version ver = core->res->hfi_version;
+	struct device *dev = core->dev;
+	void __iomem *ctrl, *stat;
+	u32 val;
+	int ret;
+
+	if (ver != HFI_VERSION_3XX && ver != HFI_VERSION_4XX)
+		return -EINVAL;
+
+	if (ver == HFI_VERSION_3XX) {
+		ctrl = core->base + WRAPPER_VENC_VCODEC_POWER_CONTROL;
+		if (enable)
+			writel(0, ctrl);
+		else
+			writel(1, ctrl);
+
+		return 0;
+	}
+
+	ctrl = core->base + WRAPPER_VCODEC1_MMCC_POWER_CONTROL;
+	stat = core->base + WRAPPER_VCODEC1_MMCC_POWER_STATUS;
+
+	if (enable) {
+		writel(0, ctrl);
+
+		ret = readl_poll_timeout(stat, val, val & BIT(1), 1, 100);
+		if (ret) {
+			dev_err(dev, "power status timed out\n");
+			return ret;
+		}
+	} else {
+		writel(1, ctrl);
+
+		ret = readl_poll_timeout(stat, val, !(val & BIT(1)), 1, 100);
+		if (ret) {
+			dev_err(dev, "power status timed out\n");
+			return ret;
+		}
+	}
 
 	return 0;
 }
@@ -1235,28 +1319,41 @@ static int venc_remove(struct platform_device *pdev)
 static __maybe_unused int venc_runtime_suspend(struct device *dev)
 {
 	struct venus_core *core = dev_get_drvdata(dev);
+	enum hfi_version ver = core->res->hfi_version;
+	int ret = 0;
 
-	if (core->res->hfi_version == HFI_VERSION_1XX)
+	if (ver == HFI_VERSION_1XX)
 		return 0;
 
-	writel(0, core->base + WRAPPER_VENC_VCODEC_POWER_CONTROL);
-	clk_disable_unprepare(core->core1_clk);
-	writel(1, core->base + WRAPPER_VENC_VCODEC_POWER_CONTROL);
+	ret = vcodec_power_enable(core, true);
 
-	return 0;
+	if (ver == HFI_VERSION_4XX)
+		clk_disable_unprepare(core->core1_bus_clk);
+
+	clk_disable_unprepare(core->core1_clk);
+
+	ret |= vcodec_power_enable(core, false);
+
+	return ret;
 }
 
 static __maybe_unused int venc_runtime_resume(struct device *dev)
 {
 	struct venus_core *core = dev_get_drvdata(dev);
+	enum hfi_version ver = core->res->hfi_version;
 	int ret;
 
-	if (core->res->hfi_version == HFI_VERSION_1XX)
+	if (ver == HFI_VERSION_1XX)
 		return 0;
 
-	writel(0, core->base + WRAPPER_VENC_VCODEC_POWER_CONTROL);
-	ret = clk_prepare_enable(core->core1_clk);
-	writel(1, core->base + WRAPPER_VENC_VCODEC_POWER_CONTROL);
+	ret = vcodec_power_enable(core, true);
+
+	ret |= clk_prepare_enable(core->core1_clk);
+
+	if (ver == HFI_VERSION_4XX)
+		ret |= clk_prepare_enable(core->core1_bus_clk);
+
+	ret |= vcodec_power_enable(core, false);
 
 	return ret;
 }

@@ -19,5 +19,6 @@ struct venus_core;
 
 void venus_hfi_destroy(struct venus_core *core);
 int venus_hfi_create(struct venus_core *core);
+void venus_noc_errors_print(struct venus_core *core);
 
 #endif

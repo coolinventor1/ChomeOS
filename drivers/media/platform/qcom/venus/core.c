@@ -22,6 +22,8 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/pm_runtime.h>
+#include <linux/iommu.h>
+
 #include <media/videobuf2-v4l2.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/v4l2-ioctl.h>
@@ -30,6 +32,7 @@
 #include "vdec.h"
 #include "venc.h"
 #include "firmware.h"
+#include "hfi_venus.h"
 
 static void venus_event_notify(struct venus_core *core, u32 event)
 {
@@ -69,7 +72,7 @@ static void venus_sys_error_handler(struct work_struct *work)
 			container_of(work, struct venus_core, work.work);
 	int ret = 0;
 
-	dev_warn(core->dev, "system error has occurred, starting recovery!\n");
+	dev_dbg(core->dev, "system error has occurred, starting recovery!\n");
 
 	pm_runtime_get_sync(core->dev);
 
@@ -98,8 +101,8 @@ static void venus_sys_error_handler(struct work_struct *work)
 
 	if (ret) {
 		disable_irq_nosync(core->irq);
-		dev_warn(core->dev, "recovery failed (%d)\n", ret);
-		schedule_delayed_work(&core->work, msecs_to_jiffies(10));
+		dev_dbg(core->dev, "recovery failed (%d)\n", ret);
+		schedule_delayed_work(&core->work, msecs_to_jiffies(100));
 		return;
 	}
 
@@ -150,6 +153,17 @@ static void venus_clks_disable(struct venus_core *core)
 
 	while (i--)
 		clk_disable_unprepare(core->clks[i]);
+}
+
+static int venus_iommu_fault_handler(struct iommu_domain *domain,
+				     struct device *dev, unsigned long iova,
+				     int flags, void *token)
+{
+	struct venus_core *core = token;
+
+	venus_noc_errors_print(core);
+
+	return -ENOSYS;
 }
 
 static int venus_probe(struct platform_device *pdev)
@@ -230,7 +244,15 @@ static int venus_probe(struct platform_device *pdev)
 	ret = pm_runtime_put_sync(dev);
 	if (ret)
 		goto err_dev_unregister;
+#if 1
+	core->iommu_domain = iommu_get_domain_for_dev(dev);
+	if (!core->iommu_domain) {
+		goto err_dev_unregister;
+	}
 
+	iommu_set_fault_handler(core->iommu_domain, venus_iommu_fault_handler,
+				core);
+#endif
 	return 0;
 
 err_dev_unregister:
@@ -240,6 +262,7 @@ err_core_deinit:
 err_venus_shutdown:
 	venus_shutdown(dev);
 err_runtime_disable:
+	pm_runtime_put_sync(dev);
 	pm_runtime_set_suspended(dev);
 	pm_runtime_disable(dev);
 	hfi_destroy(core);
@@ -261,10 +284,8 @@ static int venus_remove(struct platform_device *pdev)
 	hfi_destroy(core);
 	venus_shutdown(dev);
 	of_platform_depopulate(dev);
-
 	pm_runtime_put_sync(dev);
 	pm_runtime_disable(dev);
-
 	v4l2_device_unregister(&core->v4l2_dev);
 
 	return ret;
@@ -365,9 +386,31 @@ static const struct venus_resources msm8996_res = {
 	.fwname = "qcom/venus-4.2/venus.mdt",
 };
 
+static const struct freq_tbl sdm845_freq_table[] = {
+	{ 1944000, 380000000 },	/* 4k UHD @ 60 */
+	{  972000, 320000000 },	/* 4k UHD @ 30 */
+	{  489600, 200000000 },	/* 1080p @ 60 */
+	{  244800, 100000000 },	/* 1080p @ 30 */
+};
+
+static const struct venus_resources sdm845_res = {
+	.freq_tbl = sdm845_freq_table,
+	.freq_tbl_size = ARRAY_SIZE(sdm845_freq_table),
+	.clks = {"core", "iface", "bus" },
+	.clks_num = 3,
+	.max_load = 2563200,
+	.hfi_version = HFI_VERSION_4XX,
+	.vmem_id = VIDC_RESOURCE_NONE,
+	.vmem_size = 0,
+	.vmem_addr = 0,
+	.dma_mask = 0xe0000000 - 1,
+	.fwname = "qcom/venus-5.0/venus.mdt",
+};
+
 static const struct of_device_id venus_dt_match[] = {
 	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
 	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
+	{ .compatible = "qcom,sdm845-venus", .data = &sdm845_res, },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, venus_dt_match);

@@ -24,6 +24,7 @@
 #include "core.h"
 #include "helpers.h"
 #include "hfi_helper.h"
+#include "hfi_venus.h"
 
 struct intbuf {
 	struct list_head list;
@@ -82,6 +83,95 @@ bool venus_helper_check_codec(struct venus_inst *inst, u32 v4l2_pixfmt)
 	return false;
 }
 EXPORT_SYMBOL_GPL(venus_helper_check_codec);
+
+int venus_helper_queue_dpb_bufs(struct venus_inst *inst)
+{
+	struct intbuf *buf;
+	int ret = 0;
+
+	list_for_each_entry(buf, &inst->dpbbufs, list) {
+		struct hfi_frame_data fdata;
+
+		memset(&fdata, 0, sizeof(fdata));
+		fdata.alloc_len = buf->size;
+		fdata.device_addr = buf->da;
+		fdata.buffer_type = buf->type;
+
+		ret = hfi_session_process_buf(inst, &fdata);
+		if (ret)
+			goto fail;
+	}
+
+fail:
+	return ret;
+}
+
+int venus_helper_alloc_dpb_bufs(struct venus_inst *inst)
+{
+	struct venus_core *core = inst->core;
+	struct device *dev = core->dev;
+	enum hfi_version ver = core->res->hfi_version;
+	struct hfi_buffer_requirements bufreq;
+	struct intbuf *buf;
+	u32 count, size;
+	unsigned int i;
+	int ret;
+
+	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT, &bufreq);
+	if (ret)
+		return ret;
+
+	dev_dbg(dev, "%s: count_min:%u, size:%u\n", __func__,
+		HFI_BUFREQ_COUNT_MIN(&bufreq, ver),
+		bufreq.size);
+
+	count = HFI_BUFREQ_COUNT_MIN(&bufreq, ver);
+	size = inst->output2_buf_size;
+
+	for (i = 0; i < count; i++) {
+		buf = kzalloc(sizeof(*buf), GFP_KERNEL);
+		if (!buf) {
+			ret = -ENOMEM;
+			goto fail;
+		}
+
+		buf->type = HFI_BUFFER_OUTPUT;
+		buf->size = size;
+		buf->attrs = DMA_ATTR_WRITE_COMBINE |
+			     DMA_ATTR_NO_KERNEL_MAPPING;
+		buf->va = dma_alloc_attrs(dev, buf->size, &buf->da, GFP_KERNEL,
+					  buf->attrs);
+		if (!buf->va) {
+			ret = -ENOMEM;
+			goto fail;
+		}
+
+		list_add_tail(&buf->list, &inst->dpbbufs);
+	}
+
+	return 0;
+
+fail:
+	return ret;
+}
+EXPORT_SYMBOL_GPL(venus_helper_alloc_dpb_bufs);
+
+int venus_helper_release_dpb_bufs(struct venus_inst *inst)
+{
+	struct intbuf *buf, *n;
+
+	list_for_each_entry_safe(buf, n, &inst->dpbbufs, list) {
+		list_del_init(&buf->list);
+		dma_free_attrs(inst->core->dev, buf->size, buf->va, buf->da,
+			       buf->attrs);
+		kfree(buf);
+	}
+
+	INIT_LIST_HEAD(&inst->dpbbufs);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(venus_helper_release_dpb_bufs);
 
 static int intbufs_set_buffer(struct venus_inst *inst, u32 type)
 {
@@ -166,21 +256,37 @@ static int intbufs_unset_buffers(struct venus_inst *inst)
 	return ret;
 }
 
-static const unsigned int intbuf_types[] = {
-	HFI_BUFFER_INTERNAL_SCRATCH,
-	HFI_BUFFER_INTERNAL_SCRATCH_1,
-	HFI_BUFFER_INTERNAL_SCRATCH_2,
+static const unsigned int intbuf_types_1xx[] = {
+	HFI_BUFFER_INTERNAL_SCRATCH(HFI_VERSION_1XX),
+	HFI_BUFFER_INTERNAL_SCRATCH_1(HFI_VERSION_1XX),
+	HFI_BUFFER_INTERNAL_SCRATCH_2(HFI_VERSION_1XX),
+	HFI_BUFFER_INTERNAL_PERSIST,
+	HFI_BUFFER_INTERNAL_PERSIST_1,
+};
+
+static const unsigned int intbuf_types_4xx[] = {
+	HFI_BUFFER_INTERNAL_SCRATCH(HFI_VERSION_4XX),
+	HFI_BUFFER_INTERNAL_SCRATCH_1(HFI_VERSION_4XX),
+	HFI_BUFFER_INTERNAL_SCRATCH_2(HFI_VERSION_4XX),
 	HFI_BUFFER_INTERNAL_PERSIST,
 	HFI_BUFFER_INTERNAL_PERSIST_1,
 };
 
 static int intbufs_alloc(struct venus_inst *inst)
 {
-	unsigned int i;
+	bool is_4xx = inst->core->res->hfi_version == HFI_VERSION_4XX;
+	size_t arr_sz;
+	size_t i;
 	int ret;
 
-	for (i = 0; i < ARRAY_SIZE(intbuf_types); i++) {
-		ret = intbufs_set_buffer(inst, intbuf_types[i]);
+	if (is_4xx)
+		arr_sz = ARRAY_SIZE(intbuf_types_4xx);
+	else
+		arr_sz = ARRAY_SIZE(intbuf_types_1xx);
+
+	for (i = 0; i < arr_sz; i++) {
+		ret = intbufs_set_buffer(inst,
+			    is_4xx ? intbuf_types_4xx[i] : intbuf_types_1xx[i]);
 		if (ret)
 			goto error;
 	}
@@ -256,13 +362,12 @@ static int load_scale_clocks(struct venus_core *core)
 	}
 
 set_freq:
+	ret = clk_set_rate(clk, freq);
 
-	if (core->res->hfi_version == HFI_VERSION_3XX) {
-		ret = clk_set_rate(clk, freq);
+	if (core->res->hfi_version == HFI_VERSION_3XX ||
+	    core->res->hfi_version == HFI_VERSION_4XX) {
 		ret |= clk_set_rate(core->core0_clk, freq);
 		ret |= clk_set_rate(core->core1_clk, freq);
-	} else {
-		ret = clk_set_rate(clk, freq);
 	}
 
 	if (ret) {
@@ -326,6 +431,7 @@ session_process_buf(struct venus_inst *inst, struct vb2_v4l2_buffer *vbuf)
 			fdata.flags |= HFI_BUFFERFLAG_EOS;
 	} else if (type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		fdata.buffer_type = HFI_BUFFER_OUTPUT;
+		fdata.buffer_type = HFI_BUFFER_OUTPUT2;
 		fdata.filled_len = 0;
 		fdata.offset = 0;
 	}
@@ -341,6 +447,10 @@ static inline int is_reg_unreg_needed(struct venus_inst *inst)
 {
 	if (inst->session_type == VIDC_SESSION_TYPE_DEC &&
 	    inst->core->res->hfi_version == HFI_VERSION_3XX)
+		return 0;
+
+	if (inst->session_type == VIDC_SESSION_TYPE_DEC &&
+	    inst->core->res->hfi_version == HFI_VERSION_4XX)
 		return 0;
 
 	if (inst->session_type == VIDC_SESSION_TYPE_DEC &&
@@ -395,6 +505,7 @@ static int session_register_bufs(struct venus_inst *inst)
 int venus_helper_get_bufreq(struct venus_inst *inst, u32 type,
 			    struct hfi_buffer_requirements *req)
 {
+	enum hfi_version ver = inst->core->res->hfi_version;
 	u32 ptype = HFI_PROPERTY_CONFIG_BUFFER_REQUIREMENTS;
 	union hfi_get_property hprop;
 	unsigned int i;
@@ -418,6 +529,13 @@ int venus_helper_get_bufreq(struct venus_inst *inst, u32 type,
 		ret = 0;
 		break;
 	}
+
+	if (!ret)
+		dev_dbg(inst->core->dev,
+			"bufreq: type:%x, sz:%u, min:%u, actual:%u, min_host:%u\n",
+			type, req->size, HFI_BUFREQ_COUNT_MIN(req, ver),
+			req->count_actual,
+			HFI_BUFREQ_COUNT_MIN_HOST(req, ver));
 
 	return ret;
 }
@@ -468,26 +586,38 @@ int venus_helper_set_num_bufs(struct venus_inst *inst, unsigned int input_bufs,
 	buf_count.type = HFI_BUFFER_OUTPUT;
 	buf_count.count_actual = output_bufs;
 
+	ret = hfi_session_set_property(inst, ptype, &buf_count);
+	if (ret)
+		return ret;
+
+	buf_count.type = HFI_BUFFER_OUTPUT2;
+	buf_count.count_actual = output_bufs;
+
 	return hfi_session_set_property(inst, ptype, &buf_count);
 }
 EXPORT_SYMBOL_GPL(venus_helper_set_num_bufs);
 
-int venus_helper_set_color_format(struct venus_inst *inst, u32 pixfmt)
+int venus_helper_set_color_format(struct venus_inst *inst, u32 pixfmt, bool is_output2)
 {
 	struct hfi_uncompressed_format_select fmt;
 	u32 ptype = HFI_PROPERTY_PARAM_UNCOMPRESSED_FORMAT_SELECT;
 	int ret;
 
-	if (inst->session_type == VIDC_SESSION_TYPE_DEC)
+	if (inst->session_type == VIDC_SESSION_TYPE_DEC) {
 		fmt.buffer_type = HFI_BUFFER_OUTPUT;
-	else if (inst->session_type == VIDC_SESSION_TYPE_ENC)
+		if (is_output2)
+			fmt.buffer_type = HFI_BUFFER_OUTPUT2;
+	} else if (inst->session_type == VIDC_SESSION_TYPE_ENC) {
 		fmt.buffer_type = HFI_BUFFER_INPUT;
-	else
+	} else {
 		return -EINVAL;
+	}
 
 	switch (pixfmt) {
 	case V4L2_PIX_FMT_NV12:
-		fmt.format = HFI_COLOR_FORMAT_NV12;
+		fmt.format = HFI_COLOR_FORMAT_NV12_UBWC;
+		if (is_output2)
+			fmt.format = HFI_COLOR_FORMAT_NV12;
 		break;
 	case V4L2_PIX_FMT_NV21:
 		fmt.format = HFI_COLOR_FORMAT_NV21;
@@ -674,6 +804,8 @@ void venus_helper_vb2_stop_streaming(struct vb2_queue *q)
 		if (ret)
 			hfi_session_abort(inst);
 
+		venus_helper_release_dpb_bufs(inst);
+
 		load_scale_clocks(core);
 		INIT_LIST_HEAD(&inst->registeredbufs);
 	}
@@ -711,6 +843,8 @@ int venus_helper_vb2_start_streaming(struct venus_inst *inst)
 	ret = hfi_session_start(inst);
 	if (ret)
 		goto err_unload_res;
+
+	venus_helper_queue_dpb_bufs(inst);
 
 	return 0;
 

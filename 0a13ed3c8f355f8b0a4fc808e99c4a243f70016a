@@ -278,6 +278,24 @@
       "revId": "0a13ed3c8f355f8b0a4fc808e99c4a243f70016a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf13a170_42084c27",
+        "filename": "drivers/watchdog/arm_smc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2018-03-14T22:01:23Z",
+      "side": 1,
+      "message": "Yes. You have that window anyway -- it also takes a while for all drivers to suspend after userspace is frozen (in fact most big delay spikes during suspend probably happen in some driver, and since driver suspend order isn\u0027t very predictable they may also happen before a suspend handler in here would run). I would say that it\u0027s userspace\u0027s obligation to chose a timeout delay big enough to cover the whole suspend process (and in fact it is possible that we get a hard kernel hang during some driver\u0027s suspend handler, and in that case we\u0027d *want* the system to reboot, which is an argument for disabling the watchdog as late as possible and re-enabling it as early as possible).",
+      "parentUuid": "4bd61ce8_5864febe",
+      "revId": "0a13ed3c8f355f8b0a4fc808e99c4a243f70016a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

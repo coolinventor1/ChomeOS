@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e91c042_de6cc728",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-03-15T21:10:22Z",
+      "side": 0,
+      "message": "This was removed in our tree and is thus removed here as well. Not sure if that is correct, though.",
+      "revId": "309d138cb95ab705e7cb06b3a6af642525528c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -232,6 +232,7 @@ KBUILD_CFLAGS += -fno-asynchronous-unwind-tables
 
 # Avoid indirect branches in kernel to deal with Spectre
 ifdef CONFIG_RETPOLINE
+<<<<<<< HEAD   (449c5a CHROMIUM: tpm: cr50_spi: warn about flow control timeout)
     RETPOLINE_CFLAGS_GCC := -mindirect-branch=thunk-extern -mindirect-branch-register
     RETPOLINE_CFLAGS_CLANG := -mretpoline-external-thunk
 
@@ -239,6 +240,11 @@ ifdef CONFIG_RETPOLINE
     ifneq ($(RETPOLINE_CFLAGS),)
         KBUILD_CFLAGS += $(RETPOLINE_CFLAGS) -DRETPOLINE
     endif
+=======
+ifneq ($(RETPOLINE_CFLAGS),)
+  KBUILD_CFLAGS += $(RETPOLINE_CFLAGS) -DRETPOLINE
+endif
+>>>>>>> BRANCH (9b1fb9 Linux 4.14.27)
 endif
 
 archscripts: scripts_basic

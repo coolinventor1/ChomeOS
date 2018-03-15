@@ -24,7 +24,7 @@
 #include "hfi_cmds.h"
 #include "hfi_venus.h"
 
-#define TIMEOUT		msecs_to_jiffies(1000)
+#define TIMEOUT		msecs_to_jiffies(2000)
 
 static u32 to_codec_type(u32 pixfmt)
 {

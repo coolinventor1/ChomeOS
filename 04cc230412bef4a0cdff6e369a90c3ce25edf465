@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bc0a5bd_0c216a94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-03-15T05:16:37Z",
+      "side": 1,
+      "message": "I suspect this is the wrong commmit.\n\nI think this is  from 3b06dee0e04a, but with some other changes squashed into it. I\u0027d appreciate if we could have a paper trail of what patches were squashed...",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "04cc230412bef4a0cdff6e369a90c3ce25edf465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

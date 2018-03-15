@@ -16,6 +16,24 @@
       "revId": "309d138cb95ab705e7cb06b3a6af642525528c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caaa74a3_ca8b82d7",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-03-15T21:31:14Z",
+      "side": 0,
+      "message": "Yes, removal of HOSTCFLAGS is ok.\n\nFor the record, in our tree the flags were removed by:\n\ncommit f3d74cac34035f553d529af8e720243dd6504a47\nAuthor: Nick Desaulniers \u003cnick.desaulniers@gmail.com\u003e\nDate:   Sat Oct 7 13:23:23 2017 -0700\n\n    FROMGIT: kbuild: clang: remove crufty HOSTCFLAGS\n\n    When compiling with `make CC\u003dclang HOSTCC\u003dclang`, I was seeing warnings\n    that clang did not recognize -fno-delete-null-pointer-checks for HOSTCC\n    targets.  These were added in commit 61163efae020 (\"kbuild: LLVMLinux:\n    Add Kbuild support for building kernel with Clang\").\n\n    Clang does not support -fno-delete-null-pointer-checks, so adding it to\n    HOSTCFLAGS if HOSTCC is clang does not make sense.\n\n    It\u0027s not clear why the other warnings were disabled, and just for\n    HOSTCFLAGS, but I can remove them, add -Werror to HOSTCFLAGS and compile\n    with clang just fine.\n\n    Suggested-by: Masahiro Yamada \u003cyamada.masahiro@socionext.com\u003e\n    Signed-off-by: Nick Desaulniers \u003cnick.desaulniers@gmail.com\u003e\n    Signed-off-by: Masahiro Yamada \u003cyamada.masahiro@socionext.com\u003e",
+      "parentUuid": "0e91c042_de6cc728",
+      "revId": "309d138cb95ab705e7cb06b3a6af642525528c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

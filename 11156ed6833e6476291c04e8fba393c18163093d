@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eef5834_6989eb86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T16:03:03Z",
+      "side": 1,
+      "message": "You forgot \u0027\u003dy\u0027, and the full path to the config.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "11156ed6833e6476291c04e8fba393c18163093d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd69927_786ea8e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T16:03:03Z",
+      "side": 1,
+      "message": "You can now do \u0027./chromeos/scripts/kernelconfig olddefconfig\u0027",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "11156ed6833e6476291c04e8fba393c18163093d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc8bc19_d877dd6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T16:03:03Z",
+      "side": 1,
+      "message": "Add here: \"atop an already normalized config\".  That is what you\u0027re missing here.",
+      "revId": "11156ed6833e6476291c04e8fba393c18163093d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

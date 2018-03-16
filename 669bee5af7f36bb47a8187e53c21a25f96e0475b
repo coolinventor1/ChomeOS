@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32e00ebd_89bbaf9d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000221
+      },
+      "writtenOn": "2018-03-16T04:37:14Z",
+      "side": 1,
+      "message": "It would be good to explain where the new numbers came from.",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "669bee5af7f36bb47a8187e53c21a25f96e0475b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

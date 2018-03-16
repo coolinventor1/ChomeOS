@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ff28b2_a5bcd252",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-03-16T20:22:21Z",
+      "side": 1,
+      "message": "Have seen this before. \nOK to drop DEV_COREDUMP and WANT_DEV_COREDUMP on x86,\nall existing users are either gale  (wireless-4.2 stack) and Marvell SDIO BT. Neither is x86.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "72dd671cb8a28acf06347e4d20614b866acd95bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "669bee5af7f36bb47a8187e53c21a25f96e0475b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aebac36_c6650ee1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T16:51:32Z",
+      "side": 1,
+      "message": "I don\u0027t think they all need to be quite this high.  These voltages changed a lot over time as we discovered what was needed for stability, but effectively I think Dominik is trying to revert CL:395811, which needed the errata fix (CL:390895) to work properly.",
+      "parentUuid": "32e00ebd_89bbaf9d",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "669bee5af7f36bb47a8187e53c21a25f96e0475b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "669bee5af7f36bb47a8187e53c21a25f96e0475b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e5cd2e1_b874385a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2018-03-16T18:30:46Z",
+      "side": 1,
+      "message": "Well, I pulled them out of thin air. That is why this is experimental change and we just need it till we have another workaround from ARM. I can try different ones, this was just a quick and dirty fix that made GLBench work for me again.",
+      "parentUuid": "0aebac36_c6650ee1",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "669bee5af7f36bb47a8187e53c21a25f96e0475b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

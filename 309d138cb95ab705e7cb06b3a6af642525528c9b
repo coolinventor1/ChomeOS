@@ -34,6 +34,24 @@
       "revId": "309d138cb95ab705e7cb06b3a6af642525528c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cee416_c096de28",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-03-17T18:07:46Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "caaa74a3_ca8b82d7",
+      "revId": "309d138cb95ab705e7cb06b3a6af642525528c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

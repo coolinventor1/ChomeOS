@@ -144,6 +144,11 @@ main() {
 	local opt
 	local filter
 	local prompt="true"
+
+	if [[ -z "${WIFIVERSION}" ]]; then
+		export WIFIVERSION=-3.8
+	fi
+
 	while getopts "f:hy" opt; do
 		case ${opt} in
 		f) filter=${OPTARG} ;;

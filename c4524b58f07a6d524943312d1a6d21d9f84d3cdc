@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c497d39_f76b96a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-19T20:18:08Z",
+      "side": 1,
+      "message": "The reason is that this only gets enabled by those who \u0027select\u0027 WANT_DEV_COREDUMP. In this CL, you\u0027re removing the only enabled driver that was \u0027select\u0027ing it -- iwl7000.\n\nAnyway, this is fine, as long as it\u0027s fine to disable the driver that \u0027select\u0027ed it. If/when they get re-enabled (e.g., in the next CL), it comes right back.\n\n(Update the commit description if you\u0027d like. I\u0027ll likely +2 this shortly.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "c4524b58f07a6d524943312d1a6d21d9f84d3cdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

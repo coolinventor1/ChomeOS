@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20475c52_959dbfed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-19T05:59:50Z",
+      "side": 1,
+      "message": "Since this is not a cherry pick of the FROMLIST patch, but rather just a new patch containing the differences, it should be called CHROMIUM. Also the subject doesn\u0027t correspond to what the patch does. I\u0027d suggest something like\n\nCHROMIUM: media: imx258: Align code with latest FROMLIST patch",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "6aea6a870dc3b722bbf82d1285bd9de37a97281d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d6d74ce_754322d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-19T05:59:50Z",
+      "side": 1,
+      "message": "Since it\u0027s not really a result of git am, please just make this a normal sentence at the end of the description above, e.g.\n\nThis CL includes all the differences needed to make the code identical to the latest v9 FROMLIST patch:\nhttps://patchwork.linuxtv.org/patch/47945/",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "6aea6a870dc3b722bbf82d1285bd9de37a97281d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78771f8e_ca5adff1",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-19T05:59:50Z",
+      "side": 1,
+      "message": "I think we should rather cherry pick v4l2_find_nearest_size() to our kernel. It\u0027s a trivial patch, which just adds new code, so it should apply cleanly.\n\nFor reference, this is the commit, which we should be able to cherry pick with FROMGIT tag.\n\nhttps://git.linuxtv.org/sailus/media_tree.git/commit/?h\u003dv4l2-common-size\u0026id\u003de50ebb6a6514490663c01c13e8290f0022024efa\n\nPlease see CL:371942 as an example of other FROMGIT CL.",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 0
+      },
+      "revId": "6aea6a870dc3b722bbf82d1285bd9de37a97281d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

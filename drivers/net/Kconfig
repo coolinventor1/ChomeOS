@@ -7,6 +7,11 @@ config WIFIVERSION
 	string
 	option env="WIFIVERSION"
 
+config IWL7000CFG
+	bool "Vendor provided cfg80211"
+	option env="IWL7000CFG"
+        select IWL7000
+
 #
 # Network device configuration
 #

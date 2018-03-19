@@ -516,13 +516,14 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		/* Fill in remaining fields. */
 		calculate_plane_sizes(fmt, pix_fmt_mp);
 
+		/* Padding the plane size to allign cache. */
 		dma_align = dma_get_cache_alignment();
 		for (i = 0; i < fmt->num_planes; i++) {
-			if (!IS_ALIGNED(pix_fmt_mp->plane_fmt[i].sizeimage,
-					dma_align)) {
-				vpu_err("plane size does not match cache alignment\n");
-				return -EINVAL;
-			}
+			pix_fmt_mp->plane_fmt[i].sizeimage = round_up(
+					pix_fmt_mp->plane_fmt[i].sizeimage,
+					dma_align);
+			vpu_debug(0, "After padding, plane %d size: %d\n",
+				  i, pix_fmt_mp->plane_fmt[i].sizeimage);
 		}
 		break;
 

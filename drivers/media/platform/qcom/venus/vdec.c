@@ -13,6 +13,7 @@
  *
  */
 #include <linux/clk.h>
+#include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
@@ -28,7 +29,62 @@
 #include "helpers.h"
 #include "vdec.h"
 
-static u32 get_framesize_uncompressed(unsigned int plane, u32 width, u32 height)
+/* NV12_UBWC, Y_TileWidth=32, Y_TileHeight=8, UV_TileWidth=16, UV_TileHeight=8
+ *
+ * Y_Stride = align(Width, 128)
+ * UV_Stride = align(Width, 128)
+ * Y_Scanlines = align(Height, 32)
+ * UV_Scanlines = align(Height/2, 16)
+ * Y_UBWC_Plane_size = align(Y_Stride * Y_Scanlines, 4096)
+ * UV_UBWC_Plane_size = align(UV_Stride * UV_Scanlines, 4096)
+
+ * Y_Meta_Stride = align(roundup(Width, Y_TileWidth), 64)
+ * Y_Meta_Scanlines = align(roundup(Height, Y_TileHeight), 16)
+ * Y_Meta_Plane_size = align(Y_Meta_Stride * Y_Meta_Scanlines, 4096)
+
+ * UV_Meta_Stride = align(roundup(Width, UV_TileWidth), 64)
+ * UV_Meta_Scanlines = align(roundup(Height, UV_TileHeight), 16)
+ * UV_Meta_Plane_size = align(UV_Meta_Stride * UV_Meta_Scanlines, 4096)
+ * Extradata = 8k
+ *
+ * Total size = align( Y_UBWC_Plane_size + UV_UBWC_Plane_size +
+ *	    Y_Meta_Plane_size + UV_Meta_Plane_size
+ *	    + max(Extradata, Y_Stride * 48), 4096)
+ */
+
+static u32 get_framesize_uncompressed_nv12_ubwc(unsigned int plane,
+					   u32 width, u32 height)
+{
+	u32 y_stride, uv_stride;
+	u32 y_scanlines, uv_scanlines;
+	u32 y_planesize, uv_planesize;
+	u32 y_meta_stride, uv_meta_stride;
+	u32 y_meta_scanlines, uv_meta_scanlines;
+	u32 y_meta_planesize, uv_meta_planesize;
+	u32 extradata = SZ_8K;
+	u32 size;
+
+	y_stride = ALIGN(width, 128);
+	uv_stride = ALIGN(width, 128);
+	y_scanlines = ALIGN(height, 32);
+	uv_scanlines = ALIGN(((height + 1) >> 1), 16);
+	y_planesize = ALIGN(y_stride * y_scanlines, 4096);
+	uv_planesize = ALIGN(uv_stride * uv_scanlines, 4096);
+
+	y_meta_stride = ALIGN(roundup(width, 32), 64);
+	y_meta_scanlines = ALIGN(roundup(height, 8), 16);
+	y_meta_planesize = ALIGN(y_meta_stride * y_meta_scanlines, 4096);
+
+	uv_meta_stride = ALIGN(roundup(width, 16), 64);
+	uv_meta_scanlines = ALIGN(roundup(height, 8), 16);
+	uv_meta_planesize = ALIGN(uv_meta_stride * uv_meta_scanlines, 4096);
+
+	size = ALIGN(y_planesize + uv_planesize + y_meta_planesize +
+		     uv_meta_planesize + max(extradata, y_stride * 48), 4096);
+	return size;
+}
+
+static u32 get_framesize_uncompressed_nv12(unsigned int plane, u32 width, u32 height)
 {
 	u32 y_stride, uv_stride, y_plane;
 	u32 y_sclines, uv_sclines, uv_plane;
@@ -44,6 +100,11 @@ static u32 get_framesize_uncompressed(unsigned int plane, u32 width, u32 height)
 	size = y_plane + uv_plane + SZ_8K;
 
 	return ALIGN(size, SZ_4K);
+}
+
+static u32 get_framesize_uncompressed(unsigned int plane, u32 width, u32 height)
+{
+	return get_framesize_uncompressed_nv12(plane, width, height);
 }
 
 static u32 get_framesize_compressed(unsigned int width, unsigned int height)
@@ -135,18 +196,19 @@ find_format_by_index(struct venus_inst *inst, unsigned int index, u32 type)
 		return NULL;
 
 	for (i = 0; i < size; i++) {
+		bool valid;
+
 		if (fmt[i].type != type)
 			continue;
-		if (k == index)
+		valid = (type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE || venus_helper_check_codec(inst, fmt[i].pixfmt));
+		if (k == index && valid)
 			break;
-		k++;
+		if (valid)
+			k++;
 	}
 
-	if (i == size)
-		return NULL;
 
-	if (type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE &&
-	    !venus_helper_check_codec(inst, fmt[i].pixfmt))
+	if (i == size)
 		return NULL;
 
 	return &fmt[i];
@@ -540,6 +602,14 @@ static const struct v4l2_ioctl_ops vdec_ioctl_ops = {
 	.vidioc_decoder_cmd = vdec_decoder_cmd,
 };
 
+#define VIDC_WORK_MODE_1	1
+#define VIDC_WORK_MODE_2	2
+
+#define VIDC_CORE_ID_DEFAULT	0
+#define VIDC_CORE_ID_1		1	/* 0b01 */
+#define VIDC_CORE_ID_2		2	/* 0b10 */
+#define VIDC_CORE_ID_3		3	/* 0b11 */
+
 static int vdec_set_properties(struct venus_inst *inst)
 {
 	struct vdec_controls *ctr = &inst->controls.dec;
@@ -547,6 +617,23 @@ static int vdec_set_properties(struct venus_inst *inst)
 	struct hfi_enable en = { .enable = 1 };
 	u32 ptype;
 	int ret;
+
+	if (core->res->hfi_version == HFI_VERSION_4XX) {
+		struct hfi_video_work_mode wm;
+		struct hfi_videocores_usage_type cu;
+
+		ptype = HFI_PROPERTY_PARAM_WORK_MODE;
+		wm.video_work_mode = VIDC_WORK_MODE_2;
+		ret = hfi_session_set_property(inst, ptype, &wm);
+		if (ret)
+			return ret;
+
+		ptype = HFI_PROPERTY_CONFIG_VIDEOCORES_USAGE;
+		cu.video_core_enable_mask = VIDC_CORE_ID_1;
+		ret = hfi_session_set_property(inst, ptype, &cu);
+		if (ret)
+			return ret;
+	}
 
 	if (core->res->hfi_version == HFI_VERSION_1XX) {
 		ptype = HFI_PROPERTY_PARAM_VDEC_CONTINUE_DATA_TRANSFER;
@@ -568,13 +655,52 @@ static int vdec_set_properties(struct venus_inst *inst)
 			return ret;
 	}
 
-	if (ctr->post_loop_deb_mode) {
+	if (ctr->post_loop_deb_mode &&
+	    core->res->hfi_version != HFI_VERSION_4XX) {
 		ptype = HFI_PROPERTY_CONFIG_VDEC_POST_LOOP_DEBLOCKER;
 		en.enable = 1;
 		ret = hfi_session_set_property(inst, ptype, &en);
 		if (ret)
 			return ret;
 	}
+
+	return 0;
+}
+
+static int vdec_set_dpb_opb(struct venus_inst *inst)
+{
+	struct hfi_multi_stream multi = {0};
+	struct hfi_framesize fs;
+	u32 ptype;
+	int ret;
+
+	if (inst->core->res->hfi_version != HFI_VERSION_4XX)
+		return 0;
+
+	ptype = HFI_PROPERTY_PARAM_VDEC_MULTI_STREAM;
+	multi.buffer_type = HFI_BUFFER_OUTPUT2;
+	multi.enable = 1;
+
+	ret = hfi_session_set_property(inst, ptype, &multi);
+	if (ret)
+		return ret;
+
+	ptype = HFI_PROPERTY_PARAM_FRAME_SIZE;
+	fs.buffer_type = HFI_BUFFER_OUTPUT2;
+	fs.width = inst->out_width;
+	fs.height = inst->out_height;
+
+	ret = hfi_session_set_property(inst, ptype, &fs);
+	if (ret)
+		return ret;
+
+	ptype = HFI_PROPERTY_PARAM_VDEC_MULTI_STREAM;
+	multi.buffer_type = HFI_BUFFER_OUTPUT;
+	multi.enable = 0;
+
+	ret = hfi_session_set_property(inst, ptype, &multi);
+	if (ret)
+		return ret;
 
 	return 0;
 }
@@ -592,7 +718,15 @@ static int vdec_init_session(struct venus_inst *inst)
 	if (ret)
 		goto deinit;
 
-	ret = venus_helper_set_color_format(inst, inst->fmt_cap->pixfmt);
+	ret = venus_helper_set_color_format(inst, inst->fmt_cap->pixfmt, false);
+	if (ret)
+		goto deinit;
+
+	ret = venus_helper_set_color_format(inst, inst->fmt_cap->pixfmt, true);
+	if (ret)
+		goto deinit;
+
+	ret = vdec_set_dpb_opb(inst);
 	if (ret)
 		goto deinit;
 
@@ -602,8 +736,11 @@ deinit:
 	return ret;
 }
 
-static int vdec_cap_num_buffers(struct venus_inst *inst, unsigned int *num)
+static int vdec_get_num_buffers(struct venus_inst *inst, unsigned int *cap_num,
+				unsigned int *out_num, unsigned int *cap_sz,
+				unsigned int *out_sz)
 {
+	enum hfi_version ver = inst->core->res->hfi_version;
 	struct hfi_buffer_requirements bufreq;
 	int ret;
 
@@ -612,9 +749,28 @@ static int vdec_cap_num_buffers(struct venus_inst *inst, unsigned int *num)
 		return ret;
 
 	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT, &bufreq);
+	if (ret)
+		goto err;
 
-	*num = bufreq.count_actual;
+	if (cap_num)
+		*cap_num = HFI_BUFREQ_COUNT_MIN(&bufreq, ver);
 
+	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2, &bufreq);
+	if (ret)
+		goto err;
+
+	if (cap_sz)
+		*cap_sz = bufreq.size;
+
+	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_INPUT, &bufreq);
+	if (ret)
+		goto err;
+
+	if (out_num)
+		*out_num = HFI_BUFREQ_COUNT_MIN(&bufreq, ver);
+	if (out_sz)
+		*out_sz = bufreq.size;
+err:
 	hfi_session_deinit(inst);
 
 	return ret;
@@ -625,7 +781,7 @@ static int vdec_queue_setup(struct vb2_queue *q,
 			    unsigned int sizes[], struct device *alloc_devs[])
 {
 	struct venus_inst *inst = vb2_get_drv_priv(q);
-	unsigned int p, num;
+	unsigned int p, cap_num, out_num, cap_sz, out_sz;
 	int ret = 0;
 
 	if (*num_planes) {
@@ -651,32 +807,41 @@ static int vdec_queue_setup(struct vb2_queue *q,
 	switch (q->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		*num_planes = inst->fmt_out->num_planes;
-		sizes[0] = get_framesize_compressed(inst->out_width,
-						    inst->out_height);
-		inst->input_buf_size = sizes[0];
-		inst->num_input_bufs = *num_buffers;
 
-		ret = vdec_cap_num_buffers(inst, &num);
+		ret = vdec_get_num_buffers(inst, &cap_num, &out_num, &cap_sz,
+					   &out_sz);
 		if (ret)
 			break;
 
-		inst->num_output_bufs = num;
+		sizes[0] = get_framesize_compressed(inst->out_width,
+						    inst->out_height);
+		sizes[0] = max(sizes[0], out_sz);
+
+		inst->input_buf_size = sizes[0];
+
+		inst->num_input_bufs = max(*num_buffers, out_num);
+		inst->num_output_bufs = cap_num;
 		break;
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
 		*num_planes = inst->fmt_cap->num_planes;
 
-		ret = vdec_cap_num_buffers(inst, &num);
+		ret = vdec_get_num_buffers(inst, &cap_num, &out_num, &cap_sz,
+					   &out_sz);
 		if (ret)
 			break;
 
-		*num_buffers = max(*num_buffers, num);
+		*num_buffers = max(*num_buffers, cap_num);
 
 		for (p = 0; p < *num_planes; p++)
 			sizes[p] = get_framesize_uncompressed(p, inst->width,
 							      inst->height);
 
+		sizes[0] = cap_sz;
 		inst->num_output_bufs = *num_buffers;
 		inst->output_buf_size = sizes[0];
+		inst->output2_buf_size =
+			get_framesize_uncompressed_nv12_ubwc(0, inst->width,
+							     inst->height);
 		break;
 	default:
 		ret = -EINVAL;
@@ -688,6 +853,7 @@ static int vdec_queue_setup(struct vb2_queue *q,
 
 static int vdec_verify_conf(struct venus_inst *inst)
 {
+	enum hfi_version ver = inst->core->res->hfi_version;
 	struct hfi_buffer_requirements bufreq;
 	int ret;
 
@@ -699,14 +865,14 @@ static int vdec_verify_conf(struct venus_inst *inst)
 		return ret;
 
 	if (inst->num_output_bufs < bufreq.count_actual ||
-	    inst->num_output_bufs < bufreq.count_min)
+	    inst->num_output_bufs < HFI_BUFREQ_COUNT_MIN(&bufreq, ver))
 		return -EINVAL;
 
 	ret = venus_helper_get_bufreq(inst, HFI_BUFFER_INPUT, &bufreq);
 	if (ret)
 		return ret;
 
-	if (inst->num_input_bufs < bufreq.count_min)
+	if (inst->num_input_bufs < HFI_BUFREQ_COUNT_MIN(&bufreq, ver))
 		return -EINVAL;
 
 	return 0;
@@ -745,24 +911,35 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ret)
 		goto deinit_sess;
 
-	if (core->res->hfi_version == HFI_VERSION_3XX) {
+	if (core->res->hfi_version == HFI_VERSION_3XX ||
+	    core->res->hfi_version == HFI_VERSION_4XX) {
 		struct hfi_buffer_size_actual buf_sz;
 
 		ptype = HFI_PROPERTY_PARAM_BUFFER_SIZE_ACTUAL;
 		buf_sz.type = HFI_BUFFER_OUTPUT;
-		buf_sz.size = inst->output_buf_size;
+		buf_sz.size = inst->output2_buf_size;
 
 		ret = hfi_session_set_property(inst, ptype, &buf_sz);
 		if (ret)
 			goto deinit_sess;
-	}
 
+		buf_sz.type = HFI_BUFFER_OUTPUT2;
+		buf_sz.size = inst->output_buf_size;
+		ret = hfi_session_set_property(inst, ptype, &buf_sz);
+		if (ret)
+			goto deinit_sess;
+	}
+/*
 	ret = vdec_verify_conf(inst);
 	if (ret)
 		goto deinit_sess;
-
+*/
 	ret = venus_helper_set_num_bufs(inst, inst->num_input_bufs,
 					VB2_MAX_FRAME);
+	if (ret)
+		goto deinit_sess;
+
+	ret = venus_helper_alloc_dpb_bufs(inst);
 	if (ret)
 		goto deinit_sess;
 
@@ -783,6 +960,7 @@ bufs_done:
 	else
 		inst->streamon_cap = 0;
 	mutex_unlock(&inst->lock);
+	dev_err(core->dev, "%s: %d ret=%d\n", __func__, __LINE__, ret);
 	return ret;
 }
 
@@ -809,9 +987,14 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
 	else
 		type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
 
+	dev_dbg(inst->core->dev, "%s: buf_type: %u\n", __func__, buf_type);
+
 	vbuf = venus_helper_find_buf(inst, type, tag);
-	if (!vbuf)
+	if (!vbuf) {
+		dev_dbg(inst->core->dev, "vbuf is NULL (buf_type:%02u, tag:%02u)\n",
+			buf_type, tag);
 		return;
+	}
 
 	vbuf->flags = flags;
 	vbuf->field = V4L2_FIELD_NONE;
@@ -869,8 +1052,12 @@ static void vdec_event_notify(struct venus_inst *inst, u32 event,
 
 			v4l2_event_queue_fh(&inst->fh, &ev);
 
-			dev_dbg(dev, "event not sufficient resources (%ux%u)\n",
+			dev_err(dev, "event not sufficient resources (%ux%u)\n",
 				data->width, data->height);
+			dev_err(dev, "buf_count:%u, %u/%u %ux%u\n", data->buf_count, data->input_crop.left,
+				data->input_crop.top, data->input_crop.width,
+				data->input_crop.height);
+			hfi_session_continue(inst);
 			break;
 		case HFI_EVENT_RELEASE_BUFFER_REFERENCE:
 			venus_helper_release_buf_ref(inst, data->tag);
@@ -903,12 +1090,14 @@ static void vdec_inst_init(struct venus_inst *inst)
 
 	inst->cap_width.min = 64;
 	inst->cap_width.max = 1920;
-	if (inst->core->res->hfi_version == HFI_VERSION_3XX)
+	if (inst->core->res->hfi_version == HFI_VERSION_3XX ||
+	    inst->core->res->hfi_version == HFI_VERSION_4XX)
 		inst->cap_width.max = 3840;
 	inst->cap_width.step_size = 1;
 	inst->cap_height.min = 64;
 	inst->cap_height.max = ALIGN(1080, 32);
-	if (inst->core->res->hfi_version == HFI_VERSION_3XX)
+	if (inst->core->res->hfi_version == HFI_VERSION_3XX ||
+	    inst->core->res->hfi_version == HFI_VERSION_4XX)
 		inst->cap_height.max = ALIGN(2160, 32);
 	inst->cap_height.step_size = 1;
 	inst->cap_framerate.min = 1;
@@ -939,6 +1128,7 @@ static int m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->allow_zero_bytesused = 1;
 	src_vq->min_buffers_needed = 1;
 	src_vq->dev = inst->core->dev;
+	src_vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 	ret = vb2_queue_init(src_vq);
 	if (ret)
 		return ret;
@@ -953,6 +1143,7 @@ static int m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->allow_zero_bytesused = 1;
 	dst_vq->min_buffers_needed = 1;
 	dst_vq->dev = inst->core->dev;
+	dst_vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 	ret = vb2_queue_init(dst_vq);
 	if (ret) {
 		vb2_queue_release(src_vq);
@@ -972,6 +1163,7 @@ static int vdec_open(struct file *file)
 	if (!inst)
 		return -ENOMEM;
 
+	INIT_LIST_HEAD(&inst->dpbbufs);
 	INIT_LIST_HEAD(&inst->registeredbufs);
 	INIT_LIST_HEAD(&inst->internalbufs);
 	INIT_LIST_HEAD(&inst->list);
@@ -1060,9 +1252,6 @@ static const struct v4l2_file_operations vdec_fops = {
 	.unlocked_ioctl = video_ioctl2,
 	.poll = v4l2_m2m_fop_poll,
 	.mmap = v4l2_m2m_fop_mmap,
-#ifdef CONFIG_COMPAT
-	.compat_ioctl32 = v4l2_compat_ioctl32,
-#endif
 };
 
 static int vdec_probe(struct platform_device *pdev)
@@ -1070,6 +1259,7 @@ static int vdec_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct video_device *vdev;
 	struct venus_core *core;
+	enum hfi_version ver;
 	int ret;
 
 	if (!dev->parent)
@@ -1079,10 +1269,18 @@ static int vdec_probe(struct platform_device *pdev)
 	if (!core)
 		return -EPROBE_DEFER;
 
-	if (core->res->hfi_version == HFI_VERSION_3XX) {
+	ver = core->res->hfi_version;
+
+	if (ver == HFI_VERSION_3XX || ver == HFI_VERSION_4XX) {
 		core->core0_clk = devm_clk_get(dev, "core");
 		if (IS_ERR(core->core0_clk))
 			return PTR_ERR(core->core0_clk);
+	}
+
+	if (ver == HFI_VERSION_4XX) {
+		core->core0_bus_clk = devm_clk_get(dev, "bus");
+		if (IS_ERR(core->core0_bus_clk))
+			return PTR_ERR(core->core0_bus_clk);
 	}
 
 	platform_set_drvdata(pdev, core);
@@ -1126,31 +1324,90 @@ static int vdec_remove(struct platform_device *pdev)
 	return 0;
 }
 
+/* TODO: make this common/helper function for enc and dec */
+static int vcodec_power_enable(struct venus_core *core, bool enable)
+{
+	enum hfi_version ver = core->res->hfi_version;
+	struct device *dev = core->dev;
+	void __iomem *ctrl, *stat;
+	u32 val;
+	int ret;
+
+	if (ver != HFI_VERSION_3XX && ver != HFI_VERSION_4XX)
+		return -EINVAL;
+
+	if (ver == HFI_VERSION_3XX) {
+		ctrl = core->base + WRAPPER_VDEC_VCODEC_POWER_CONTROL;
+		if (enable)
+			writel(0, ctrl);
+		else
+			writel(1, ctrl);
+
+		return 0;
+	}
+
+	ctrl = core->base + WRAPPER_VCODEC0_MMCC_POWER_CONTROL;
+	stat = core->base + WRAPPER_VCODEC0_MMCC_POWER_STATUS;
+
+	if (enable) {
+		writel(0, ctrl);
+
+		ret = readl_poll_timeout(stat, val, val & BIT(1), 1, 100);
+		if (ret) {
+			dev_err(dev, "power status timed out\n");
+			return ret;
+		}
+	} else {
+		writel(1, ctrl);
+
+		ret = readl_poll_timeout(stat, val, !(val & BIT(1)), 1, 100);
+		if (ret) {
+			dev_err(dev, "power status timed out\n");
+			return ret;
+		}
+	}
+
+	return 0;
+}
+
 static __maybe_unused int vdec_runtime_suspend(struct device *dev)
 {
 	struct venus_core *core = dev_get_drvdata(dev);
+	enum hfi_version ver = core->res->hfi_version;
+	int ret = 0;
 
-	if (core->res->hfi_version == HFI_VERSION_1XX)
+	if (ver == HFI_VERSION_1XX)
 		return 0;
 
-	writel(0, core->base + WRAPPER_VDEC_VCODEC_POWER_CONTROL);
-	clk_disable_unprepare(core->core0_clk);
-	writel(1, core->base + WRAPPER_VDEC_VCODEC_POWER_CONTROL);
+	ret = vcodec_power_enable(core, true);
 
-	return 0;
+	if (ver == HFI_VERSION_4XX)
+		clk_disable_unprepare(core->core0_bus_clk);
+
+	clk_disable_unprepare(core->core0_clk);
+
+	ret |= vcodec_power_enable(core, false);
+
+	return ret;
 }
 
 static __maybe_unused int vdec_runtime_resume(struct device *dev)
 {
 	struct venus_core *core = dev_get_drvdata(dev);
-	int ret;
+	enum hfi_version ver = core->res->hfi_version;
+	int ret = 0;
 
-	if (core->res->hfi_version == HFI_VERSION_1XX)
+	if (ver == HFI_VERSION_1XX)
 		return 0;
 
-	writel(0, core->base + WRAPPER_VDEC_VCODEC_POWER_CONTROL);
-	ret = clk_prepare_enable(core->core0_clk);
-	writel(1, core->base + WRAPPER_VDEC_VCODEC_POWER_CONTROL);
+	ret = vcodec_power_enable(core, true);
+
+	ret |= clk_prepare_enable(core->core0_clk);
+
+	if (ver == HFI_VERSION_4XX)
+		ret |= clk_prepare_enable(core->core0_bus_clk);
+
+	ret |= vcodec_power_enable(core, false);
 
 	return ret;
 }

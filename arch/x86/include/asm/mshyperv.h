@@ -3,7 +3,7 @@
 
 #include <linux/types.h>
 #include <linux/interrupt.h>
-#include <asm/hyperv.h>
+#include <asm/hyperv-tlfs.h>
 
 /*
  * The below CPUID leaves are present if VersionAndFeatures.HypervisorPresent

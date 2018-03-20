@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cfd3db2_05634182",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-20T20:01:34Z",
+      "side": 1,
+      "message": "Seems like this MALI stuff should be disabled on non-ARM? But that\u0027s not your fault.",
+      "range": {
+        "startLine": 1016,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 16
+      },
+      "revId": "80f97954a06fb3e5cf8717dded406bcc2c6f81af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

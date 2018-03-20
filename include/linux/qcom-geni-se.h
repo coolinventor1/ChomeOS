@@ -309,7 +309,7 @@ struct geni_se_rsc {
 #define RX_GENI_CANCEL_IRQ	(BIT(11))
 #define RX_GENI_GP_IRQ_EXT	(GENMASK(13, 12))
 
-#ifdef CONFIG_QCOM_GENI_SE
+#if IS_ENABLED(CONFIG_QCOM_GENI_SE)
 /**
  * geni_read_reg_nolog() - Helper function to read from a GENI register
  * @base:	Base address of the serial engine's register block.
@@ -772,7 +772,7 @@ static inline int geni_se_tx_dma_prep(struct device *wrapper_dev,
 }
 
 static inline int geni_se_rx_dma_prep(struct device *wrapper_dev,
-				      void __iomem *base, void *rx_buf,
+ 				      void __iomem *base, void *rx_buf,
 				      int rx_len, dma_addr_t *rx_dma)
 {
 	return -ENXIO;

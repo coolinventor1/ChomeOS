@@ -14,9 +14,15 @@
 #ifndef __VENUS_FIRMWARE_H__
 #define __VENUS_FIRMWARE_H__
 
+#define VENUS_PAS_ID			9
+#define VENUS_FW_MEM_SIZE		(6 * SZ_1M)
+#define VENUS_MAX_MEM_REGION 0xE0000000
+
 struct device;
 
 int venus_boot(struct device *dev, const char *fwname);
+int venus_boot_noTZ(struct venus_core *core, const char *fwname);
 int venus_shutdown(struct device *dev);
-
+int venus_shutdown_noTZ(struct venus_core *core);
+void venus_reset_hw(struct venus_core *core);
 #endif

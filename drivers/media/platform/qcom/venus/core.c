@@ -79,7 +79,7 @@ static void venus_sys_error_handler(struct work_struct *work)
 	hfi_core_deinit(core, true);
 	hfi_destroy(core);
 	mutex_lock(&core->lock);
-	venus_shutdown(core->dev);
+	venus_shutdown_noTZ(core);
 
 	pm_runtime_put_sync(core->dev);
 
@@ -87,7 +87,7 @@ static void venus_sys_error_handler(struct work_struct *work)
 
 	pm_runtime_get_sync(core->dev);
 
-	ret |= venus_boot(core->dev, core->res->fwname);
+	ret |= venus_boot_noTZ(core, core->res->fwname);
 
 	ret |= hfi_core_resume(core, true);
 
@@ -211,6 +211,7 @@ static int venus_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+
 	ret = hfi_create(core, &venus_core_ops);
 	if (ret)
 		return ret;
@@ -221,7 +222,7 @@ static int venus_probe(struct platform_device *pdev)
 	if (ret < 0)
 		goto err_runtime_disable;
 
-	ret = venus_boot(dev, core->res->fwname);
+	ret = venus_boot_noTZ(core, core->res->fwname);
 	if (ret)
 		goto err_runtime_disable;
 
@@ -249,7 +250,8 @@ static int venus_probe(struct platform_device *pdev)
 	if (!core->iommu_domain) {
 		goto err_dev_unregister;
 	}
-
+	core->iommu_domain->geometry.aperture_start = VENUS_FW_MEM_SIZE;
+	core->iommu_domain->geometry.aperture_end = VENUS_MAX_MEM_REGION;
 	iommu_set_fault_handler(core->iommu_domain, venus_iommu_fault_handler,
 				core);
 #endif
@@ -260,7 +262,7 @@ err_dev_unregister:
 err_core_deinit:
 	hfi_core_deinit(core, false);
 err_venus_shutdown:
-	venus_shutdown(dev);
+	venus_shutdown_noTZ(core);
 err_runtime_disable:
 	pm_runtime_put_sync(dev);
 	pm_runtime_set_suspended(dev);
@@ -282,7 +284,7 @@ static int venus_remove(struct platform_device *pdev)
 	WARN_ON(ret);
 
 	hfi_destroy(core);
-	venus_shutdown(dev);
+	venus_shutdown_noTZ(core);
 	of_platform_depopulate(dev);
 	pm_runtime_put_sync(dev);
 	pm_runtime_disable(dev);

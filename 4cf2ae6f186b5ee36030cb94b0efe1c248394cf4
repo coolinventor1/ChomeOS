@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91d78be4_4a480a88",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-03-21T08:10:02Z",
+      "side": 1,
+      "message": "Duplicated argument?",
+      "range": {
+        "startLine": 884,
+        "startChar": 31,
+        "endLine": 885,
+        "endChar": 19
+      },
+      "revId": "4cf2ae6f186b5ee36030cb94b0efe1c248394cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

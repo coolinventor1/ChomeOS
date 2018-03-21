@@ -28,7 +28,7 @@
 #include "core.h"
 #include "helpers.h"
 #include "vdec.h"
-
+#include "firmware.h"
 /* NV12_UBWC, Y_TileWidth=32, Y_TileHeight=8, UV_TileWidth=16, UV_TileHeight=8
  *
  * Y_Stride = align(Width, 128)

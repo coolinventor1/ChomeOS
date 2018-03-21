@@ -102,6 +102,8 @@ struct venus_core {
 	struct device *dev_dec;
 	struct device *dev_enc;
 	struct iommu_domain *iommu_domain;
+	struct device *dev_fw;
+	dma_addr_t fw_iova;
 	struct mutex lock;
 	struct list_head instances;
 	atomic_t insts_count;

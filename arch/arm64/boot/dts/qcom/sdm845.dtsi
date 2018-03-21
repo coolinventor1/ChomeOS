@@ -275,11 +275,6 @@
 		method = "smc";
 	};
 
-	firmware {
-		scm {
-			compatible = "qcom,scm-msm8996";
-		};
-	};
 
 	soc: soc {
 		#address-cells = <1>;
@@ -877,7 +872,11 @@
 			clock-names = "core", "iface", "bus";
 			iommus = <&apps_smmu 0x10a0 0x8>,
 				<&apps_smmu 0x10b0 0x0>;
-			memory-region = <&venus_region>;
+			firmware {
+				compatible = "sdm845-venus-noTZ";
+				memory-region = <&venus_region>;
+				iommus = <&apps_smmu 0x10b2 0x0>;
+			};
 
 			video-core0 {
 				compatible = "venus-core0", "venus-decoder";

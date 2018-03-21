@@ -197,7 +197,8 @@ static struct drm_gem_object *vgem_gem_create(struct drm_device *dev,
 					      unsigned long size)
 {
 	struct drm_vgem_gem_object *obj;
-	int ret;
+	struct sg_table *sgt;
+	int npages, ret;
 
 	obj = __vgem_gem_create(dev, size);
 	if (IS_ERR(obj))
@@ -214,8 +215,37 @@ static struct drm_gem_object *vgem_gem_create(struct drm_device *dev,
 	if (ret)
 		goto err;
 
-	return &obj->base;
+	npages = obj->base.size >> PAGE_SHIFT;
+	sgt = drm_prime_pages_to_sg(obj->pages, npages);
 
+	if (IS_ERR(sgt)) {
+		ret = PTR_ERR(sgt);
+		goto err;
+	}
+
+#if defined(CONFIG_ARM) || defined(CONFIG_ARM64)
+	/*
+	 * On ARM devices, DMA map and ummap maintain cache coherency. This
+	 * ensures the pages we get from drm_gem_get_pages are clean.
+	 */
+
+	ret = dma_map_sg(dev->dev, sgt->sgl, sgt->nents, DMA_BIDIRECTIONAL);
+	/* dma_map_sg returns 0 on failure. */
+	if (ret == 0) {
+		ret = -EFAULT;
+		sg_free_table(sgt);
+		kfree(sgt);
+		goto err;
+	}
+
+	dma_unmap_sg(dev->dev, sgt->sgl, sgt->nents, DMA_BIDIRECTIONAL);
+#else
+	drm_clflush_sg(sgt);
+#endif
+
+	sg_free_table(sgt);
+	kfree(sgt);
+	return &obj->base;
 err:
 	__vgem_gem_destroy(obj);
 	return ERR_PTR(ret);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c72f589_2e3ded9b",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-03-21T20:24:16Z",
+      "side": 1,
+      "message": "Note that this was needed for olddefconfig to let me use CONFIG_USB_DWC3_DUAL_ROLE\u003dy.",
+      "range": {
+        "startLine": 812,
+        "startChar": 18,
+        "endLine": 812,
+        "endChar": 19
+      },
+      "revId": "3e99d99d4f9a85abd6227c5c663690864eb33449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

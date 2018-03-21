@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c704a83c_5eef32d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-21T20:41:44Z",
+      "side": 1,
+      "message": "It is customary to include the \"echo\" commands to reproduce this, like CL:966596.  That makes it much easier to deal with the inevitable  merge conflicts later.",
+      "revId": "3e99d99d4f9a85abd6227c5c663690864eb33449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c72f589_2e3ded9b",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 2

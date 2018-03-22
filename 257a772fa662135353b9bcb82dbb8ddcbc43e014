@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80793469_c39f78cb",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-22T16:37:30Z",
+      "side": 1,
+      "message": "I\u0027d move it to the end of the loop.",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 24
+      },
+      "revId": "257a772fa662135353b9bcb82dbb8ddcbc43e014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c1e8a6_2b2c6136",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-22T16:37:30Z",
+      "side": 1,
+      "message": "General comment: do not do that, always return error. Otherwise the program may never know that it is feeding bad pointers to the kernel. And I would not trust anything it\u0027s done thus far if it gets EFAULT.",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 0
+      },
+      "revId": "257a772fa662135353b9bcb82dbb8ddcbc43e014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "126ca86c_701f3b84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-03-22T17:01:50Z",
+      "side": 1,
+      "message": "oh nice!",
+      "parentUuid": "c704a83c_5eef32d8",
+      "revId": "3e99d99d4f9a85abd6227c5c663690864eb33449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c72f589_2e3ded9b",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 2

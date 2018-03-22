@@ -1136,7 +1136,7 @@ config LOCK_TORTURE_TEST
 endmenu # lock debugging
 
 config TRACE_IRQFLAGS
-	bool
+	bool "irqflags"
 	help
 	  Enables hooks to interrupt enabling and disabling for
 	  either tracing or lock debugging.

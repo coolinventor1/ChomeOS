@@ -45,6 +45,45 @@
 #include "trace.h"
 #include "trace_output.h"
 
+void trace_hardirqs_on(void)
+{
+	trace_printk("%s\n", __func__);
+}
+EXPORT_SYMBOL(trace_hardirqs_on);
+
+void trace_hardirqs_off(void)
+{
+	trace_printk("%s\n", __func__);
+}
+EXPORT_SYMBOL(trace_hardirqs_off);
+
+__visible void trace_hardirqs_on_caller(unsigned long caller_addr)
+{
+	trace_printk("%s %lx\n", __func__, caller_addr);
+}
+EXPORT_SYMBOL(trace_hardirqs_on_caller);
+
+__visible void trace_hardirqs_off_caller(unsigned long caller_addr)
+{
+	trace_printk("%s %lx\n", __func__, caller_addr);
+}
+EXPORT_SYMBOL(trace_hardirqs_off_caller);
+
+void trace_softirqs_on(unsigned long ip)
+{
+	trace_printk("%s\n", __func__);
+}
+
+void trace_softirqs_off(unsigned long ip)
+{
+	trace_printk("%s\n", __func__);
+}
+
+void print_irqtrace_events(struct task_struct *curr)
+{
+	trace_printk("%s\n", __func__);
+}
+
 /*
  * On boot up, the ring buffer is set to the minimum size, so that
  * we do not waste memory on systems that are not using tracing.

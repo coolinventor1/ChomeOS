@@ -69,17 +69,23 @@ static inline notrace unsigned long arch_local_save_flags(void)
 
 static inline notrace void arch_local_irq_restore(unsigned long flags)
 {
+	trace_printk("%s before\n", __func__);
 	native_restore_fl(flags);
+	trace_printk("%s after\n", __func__);
 }
 
 static inline notrace void arch_local_irq_disable(void)
 {
+	trace_printk("%s before\n", __func__);
 	native_irq_disable();
+	trace_printk("%s after\n", __func__);
 }
 
 static inline notrace void arch_local_irq_enable(void)
 {
+	trace_printk("%s before\n", __func__);
 	native_irq_enable();
+	trace_printk("%s after\n", __func__);
 }
 
 /*

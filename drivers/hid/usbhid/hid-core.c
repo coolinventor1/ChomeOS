@@ -30,6 +30,8 @@
 #include <linux/workqueue.h>
 #include <linux/string.h>
 
+#include <linux/kernel_stat.h>
+
 #include <linux/usb.h>
 
 #include <linux/hid.h>
@@ -729,9 +731,18 @@ void usbhid_close(struct hid_device *hid)
 	 * data acquistion due to a resumption we no longer
 	 * care about
 	 */
+	trace_printk("%s spin locking %d %d\n", __func__,
+		irqs_disabled(), kstat_cpu_irqs_sum(smp_processor_id()));
 	spin_lock_irq(&usbhid->lock);
+	trace_printk("%s spin locked %d %d\n", __func__,
+		irqs_disabled(), kstat_cpu_irqs_sum(smp_processor_id()));
 	if (!--hid->open) {
+//		trace_printk("%s spin still locked %d %d\n", __func__,
+//			irqs_disabled(), kstat_cpu_irqs_sum(smp_processor_id()));
 		spin_unlock_irq(&usbhid->lock);
+		trace_printk("%s spin unlocked %d %d\n", __func__,
+			irqs_disabled(), kstat_cpu_irqs_sum(smp_processor_id()));
+		tracing_off();
 		hid_cancel_delayed_stuff(usbhid);
 		if (!(hid->quirks & HID_QUIRK_ALWAYS_POLL)) {
 			usb_kill_urb(usbhid->urbin);

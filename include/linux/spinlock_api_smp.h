@@ -160,7 +160,9 @@ static inline void __raw_spin_unlock_irqrestore(raw_spinlock_t *lock,
 	spin_release(&lock->dep_map, 1, _RET_IP_);
 	do_raw_spin_unlock(lock);
 	local_irq_restore(flags);
+	trace_printk("IRQ restored\n");
 	preempt_enable();
+	trace_printk("preempt enabled\n");
 }
 
 static inline void __raw_spin_unlock_irq(raw_spinlock_t *lock)
@@ -168,7 +170,9 @@ static inline void __raw_spin_unlock_irq(raw_spinlock_t *lock)
 	spin_release(&lock->dep_map, 1, _RET_IP_);
 	do_raw_spin_unlock(lock);
 	local_irq_enable();
+	trace_printk("IRQ enabled\n");
 	preempt_enable();
+	trace_printk("preempt enabled\n");
 }
 
 static inline void __raw_spin_unlock_bh(raw_spinlock_t *lock)

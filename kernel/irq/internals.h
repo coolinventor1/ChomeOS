@@ -190,6 +190,7 @@ static inline bool irqd_has_set(struct irq_data *d, unsigned int mask)
 
 static inline void kstat_incr_irqs_this_cpu(struct irq_desc *desc)
 {
+	trace_printk("irq %d %ld\n", desc->irq_data.irq, desc->irq_data.hwirq);
 	__this_cpu_inc(*desc->kstat_irqs);
 	__this_cpu_inc(kstat.irqs_sum);
 }

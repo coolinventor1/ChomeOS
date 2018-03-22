@@ -56,6 +56,7 @@ extern void kstat_incr_irq_this_cpu(unsigned int irq);
 
 static inline void kstat_incr_softirqs_this_cpu(unsigned int irq)
 {
+	trace_printk("soft %d\n", irq);
 	__this_cpu_inc(kstat.softirqs[irq]);
 }
 

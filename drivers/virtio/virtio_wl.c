@@ -464,8 +464,6 @@ static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
 
 		if (read_count >= len)
 			break;
-		if (to_read <= 0)
-			continue;
 		if (qentry->hdr->type != VIRTIO_WL_CMD_VFD_RECV)
 			continue;
 

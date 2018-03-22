@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd9bd745_feb79b13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-03-22T17:22:36Z",
+      "side": 1,
+      "message": "UPSTREAM: ASoC:\n\nFor changes pulled from upstream linux.\n\nThanks",
+      "revId": "f8326335f2f87da44400f6bb95301e84c50b3a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

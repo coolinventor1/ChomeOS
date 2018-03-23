@@ -26,6 +26,8 @@
 #include "hfi_msgs.h"
 #include "hfi_venus.h"
 #include "hfi_venus_io.h"
+#include "firmware.h"
+
 
 #define HFI_MASK_QHDR_TX_TYPE		0xff000000
 #define HFI_MASK_QHDR_RX_TYPE		0x00ff0000
@@ -573,9 +575,14 @@ static int venus_power_off(struct venus_hfi_device *hdev)
 	if (!hdev->power_enabled)
 		return 0;
 
-	ret = qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_SUSPEND, 0);
-	if (ret)
-		return ret;
+	if(qcom_scm_is_available()) {
+		ret = qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_SUSPEND, 0);
+		if (ret)
+			return ret;
+	} else {
+		void __iomem *reg_base = hdev->core->base;
+		writel_relaxed(1, reg_base + WRAPPER_A9SS_SW_RESET);
+	}
 
 	ret = venus_halt_axi(hdev);
 	if (ret)
@@ -593,9 +600,33 @@ static int venus_power_on(struct venus_hfi_device *hdev)
 	if (hdev->power_enabled)
 		return 0;
 
-	ret = qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_RESUME, 0);
-	if (ret)
-		goto err;
+	if(qcom_scm_is_available()) {
+		ret = qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_RESUME, 0);
+		if (ret)
+			goto err;
+	} else {
+		void __iomem *reg_base = hdev->core->base;
+		writel(0, reg_base + WRAPPER_FW_START_ADDR);
+		writel(VENUS_FW_MEM_SIZE, reg_base + WRAPPER_FW_END_ADDR);
+		writel(0, reg_base + WRAPPER_CPA_START_ADDR);
+		writel(VENUS_FW_MEM_SIZE, reg_base + WRAPPER_CPA_END_ADDR);
+		writel(0x0, reg_base + WRAPPER_CPU_CGC_DIS);
+		writel(0x0, reg_base + WRAPPER_CPU_CLOCK_CONFIG);
+		writel(VENUS_FW_MEM_SIZE + 0x10000000, reg_base + WRAPPER_NonPix_START_ADDR);
+		writel(VENUS_FW_MEM_SIZE + 0x20000000, reg_base + WRAPPER_NonPix_END_ADDR);
+
+	    /* Make sure all register writes are committed. */
+	    mb();
+
+		/*
+		 * Need to wait 10 cycles of internal clocks before bringing ARM9
+		 * out of reset.
+		 */
+		udelay(1);
+
+		/* Bring Arm9 out of reset */
+		writel_relaxed(0, reg_base + WRAPPER_A9SS_SW_RESET);
+	}
 
 	ret = venus_run(hdev);
 	if (ret)
@@ -606,7 +637,8 @@ static int venus_power_on(struct venus_hfi_device *hdev)
 	return 0;
 
 err_suspend:
-	qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_SUSPEND, 0);
+	if(qcom_scm_is_available())
+		qcom_scm_set_remote_state(TZBSP_VIDEO_STATE_SUSPEND, 0);
 err:
 	hdev->power_enabled = false;
 	return ret;

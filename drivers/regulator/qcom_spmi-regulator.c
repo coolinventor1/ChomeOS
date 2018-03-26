@@ -1521,6 +1521,14 @@ static int spmi_regulator_of_parse(struct device_node *node,
 	return 0;
 }
 
+static const struct spmi_regulator_data pm8005_regulators[] = {
+	{ "s1", 0x1400, "vdd_s1", },
+	{ "s2", 0x1700, "vdd_s2", },
+	{ "s3", 0x1a00, "vdd_s3", },
+	{ "s4", 0x1d00, "vdd_s4", },
+	{ }
+};
+
 static const struct spmi_regulator_data pm8941_regulators[] = {
 	{ "s1", 0x1400, "vdd_s1", },
 	{ "s2", 0x1700, "vdd_s2", },
@@ -1646,11 +1654,60 @@ static const struct spmi_regulator_data pm8994_regulators[] = {
 	{ }
 };
 
+static const struct spmi_regulator_data pm8998_regulators[] = {
+	{ "s1", 0x1400, "vdd_s1", },
+	{ "s2", 0x1700, "vdd_s2", },
+	{ "s3", 0x1a00, "vdd_s3", },
+	{ "s4", 0x1d00, "vdd_s4", },
+	{ "s5", 0x2000, "vdd_s5", },
+	{ "s6", 0x2300, "vdd_s6", },
+	{ "s7", 0x2600, "vdd_s7", },
+	{ "s8", 0x2900, "vdd_s8", },
+	{ "s9", 0x2c00, "vdd_s9", },
+	{ "s10", 0x2f00, "vdd_s10", },
+	{ "s11", 0x3200, "vdd_s11", },
+	{ "s12", 0x3500, "vdd_s12", },
+	{ "s13", 0x3800, "vdd_s13", },
+	{ "l1", 0x4000, "vdd_l1_l27", },
+	{ "l2", 0x4100, "vdd_l2_l8_l17", },
+	{ "l3", 0x4200, "vdd_l3_l11", },
+	{ "l4", 0x4300, "vdd_l4_l5", },
+	{ "l5", 0x4400, "vdd_l4_l5", },
+	{ "l6", 0x4500, "vdd_l6", },
+	{ "l7", 0x4600, "vdd_l7_l12_l14_l15", },
+	{ "l8", 0x4700, "vdd_l2_l8_l17", },
+	{ "l9", 0x4800, "vdd_l9", },
+	{ "l10", 0x4900, "vdd_l10_l23_l25", },
+	{ "l11", 0x4a00, "vdd_l3_l11", },
+	{ "l12", 0x4b00, "vdd_l7_l12_l14_l15", },
+	{ "l13", 0x4c00, "vdd_l13_l19_l21", },
+	{ "l14", 0x4d00, "vdd_l7_l12_l14_l15", },
+	{ "l15", 0x4e00, "vdd_l7_l12_l14_l15", },
+	{ "l16", 0x4f00, "vdd_l16_l28", },
+	{ "l17", 0x5000, "vdd_l18_l22", },
+	{ "l18", 0x5100, "vdd_l9_l10_l18_l22", },
+	{ "l19", 0x5200, "vdd_l13_l19_l21", },
+	{ "l20", 0x5300, "vdd_l20_l24", },
+	{ "l21", 0x5400, "vdd_l13_l19_l21", },
+	{ "l22", 0x5500, "vdd_l18_l22", },
+	{ "l23", 0x5600, "vdd_l10_l23_l25", },
+	{ "l24", 0x5700, "vdd_l20_l24", },
+	{ "l25", 0x5800, "vdd_l10_l23_l25", },
+	{ "l26", 0x5900, "vdd_l26", },
+	{ "l27", 0x5a00, "vdd_l1_l27", },
+	{ "l28", 0x5b00, "vdd_l16_l28", },
+	{ "lvs1", 0x8000, "vdd_lvs_1_2", },
+	{ "lvs2", 0x8100, "vdd_lvs_1_2", },
+	{ }
+};
+
 static const struct of_device_id qcom_spmi_regulator_match[] = {
+	{ .compatible = "qcom,pm8005-regulators", .data = &pm8005_regulators },
 	{ .compatible = "qcom,pm8841-regulators", .data = &pm8841_regulators },
 	{ .compatible = "qcom,pm8916-regulators", .data = &pm8916_regulators },
 	{ .compatible = "qcom,pm8941-regulators", .data = &pm8941_regulators },
 	{ .compatible = "qcom,pm8994-regulators", .data = &pm8994_regulators },
+	{ .compatible = "qcom,pm8998-regulators", .data = &pm8998_regulators },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, qcom_spmi_regulator_match);

@@ -715,6 +715,7 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(ptrace),
 	SYSCALL_ENTRY(pwrite64),
 	SYSCALL_ENTRY(pwritev),
+        SYSCALL_ENTRY(quotactl),
 	SYSCALL_ENTRY(read),
 	SYSCALL_ENTRY(readahead),
 	SYSCALL_ENTRY(readv),

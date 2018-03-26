@@ -410,6 +410,33 @@ struct ath10k_txq {
 	struct atf_scheduler atf;
 };
 
+#define WMI_PEER_CFR_CAPTURE_ENABLE   1
+#define WMI_PEER_CFR_CAPTURE_DISABLE  0
+
+#define WMI_PEER_CFR_PERIODICITY_MIN  0
+#define WMI_PEER_CFR_PERIODICITY_MAX  (10*60*1000)
+
+enum ath10k_wmi_cfr_capture_bw {
+	WMI_PEER_CFR_CAPTURE_BW_20MHZ = 0,
+	WMI_PEER_CFR_CAPTURE_BW_40MHZ = 1,
+	WMI_PEER_CFR_CAPTURE_BW_80MHZ = 2,
+	WMI_PEER_CFR_CAPTURE_BW_160MHZ   = 3,
+	WMI_PEER_CFR_CAPTURE_BW_80_80MHZ = 4,
+	WMI_PEER_CFR_CAPTURE_BW_MAX,
+};
+
+enum ath10k_wmi_cfr_capture_method {
+	WMI_PEER_CFR_CAPTURE_METHOD_NULL_FRAME = 0,
+	WMI_PEER_CFR_CAPTURE_METHOD_MAX,
+};
+
+struct ath10k_cfr_capture {
+	u32 cfr_enable;
+	u32 cfr_period;
+	u32 cfr_bandwidth;
+	u32 cfr_method;
+};
+
 struct ath10k_sta {
 	struct ath10k_vif *arvif;
 
@@ -434,6 +461,7 @@ struct ath10k_sta {
 	u32 peer_ps_state;
 
 	struct ath10k_smart_ant_sta *smart_ant_sta;
+	struct ath10k_cfr_capture cfr_capture;
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ (5*HZ)
@@ -1101,6 +1129,8 @@ struct ath10k {
 	u32	atf_txq_limit_max;
 	u32	atf_quantum;
 	u32	atf_quantum_mesh;
+	u32	cfr_enable;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };

@@ -22,6 +22,7 @@
 #include <linux/io.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
+#include <linux/of_platform.h>
 #include <linux/qcom_scm.h>
 #include <linux/sizes.h>
 #include <linux/soc/qcom/mdt_loader.h>
@@ -110,6 +111,13 @@ int venus_shutdown(struct device *dev){
 	return qcom_scm_pas_shutdown(VENUS_PAS_ID);
 }
 
+static const struct of_device_id firmware_dt_match[] = {
+	{ .compatible = "sdm845-venus-noTZ" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, firmware_dt_match);
+
+
 int venus_boot_noTZ(struct venus_core *core, const char *fwname) {
 	const struct firmware *mdt;
 	struct device_node *node;
@@ -122,7 +130,16 @@ int venus_boot_noTZ(struct venus_core *core, const char *fwname) {
 	struct iommu_domain *iommu;
 	struct device *dev;
 
+
+	ret = of_platform_populate(core->dev->of_node, firmware_dt_match, NULL, core->dev);
+	if (ret) {
+		printk("%s error %d probing firmware\n", __func__, ret);
+		return ret;
+	}
 	dev = core->dev_fw;
+
+	if (!dev)
+		return -EPROBE_DEFER;
 
 	if (!IS_ENABLED(CONFIG_QCOM_MDT_LOADER) || !qcom_scm_is_available())
 			dev_err(dev, "SCM not available\n");
@@ -232,13 +249,6 @@ static int probe_firmware_noTZ(struct platform_device *pdev)
 
 	return 0;
 }
-
-static const struct of_device_id firmware_dt_match[] = {
-	{ .compatible = "sdm845-venus-noTZ" },
-	{ }
-};
-
-MODULE_DEVICE_TABLE(of, firmware_dt_match);
 
 static struct platform_driver qcom_video_firmware_driver = {
 	.probe = probe_firmware_noTZ,

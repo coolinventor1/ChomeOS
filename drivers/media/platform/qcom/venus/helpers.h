@@ -45,6 +45,8 @@ void venus_helper_release_buf_ref(struct venus_inst *inst, unsigned int idx);
 void venus_helper_init_instance(struct venus_inst *inst);
 
 int venus_helper_alloc_dpb_bufs(struct venus_inst *inst);
+int venus_helper_queue_dpb_bufs(struct venus_inst *inst);
+
 int venus_helper_release_dpb_bufs(struct venus_inst *inst);
 
 #endif

@@ -105,6 +105,7 @@ int venus_helper_queue_dpb_bufs(struct venus_inst *inst)
 fail:
 	return ret;
 }
+EXPORT_SYMBOL_GPL(venus_helper_queue_dpb_bufs);
 
 int venus_helper_alloc_dpb_bufs(struct venus_inst *inst)
 {
@@ -755,9 +756,11 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb)
 
 	v4l2_m2m_buf_queue(m2m_ctx, vbuf);
 
-	if (!(inst->streamon_out & inst->streamon_cap))
+	if (!((inst->streamon_out && vb->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		|| (inst->streamon_cap && vb->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE))) {
+		pr_err("%s Exit %s - Yet to start_stream the Q", __func__, vb->type == 9 ? "FTB":"ETB");
 		goto unlock;
-
+	}
 	ret = is_buf_refed(inst, vbuf);
 	if (ret)
 		goto unlock;
@@ -843,8 +846,6 @@ int venus_helper_vb2_start_streaming(struct venus_inst *inst)
 	ret = hfi_session_start(inst);
 	if (ret)
 		goto err_unload_res;
-
-	venus_helper_queue_dpb_bufs(inst);
 
 	return 0;
 

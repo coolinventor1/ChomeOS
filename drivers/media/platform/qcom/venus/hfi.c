@@ -205,7 +205,7 @@ int hfi_session_create(struct venus_inst *inst, const struct hfi_inst_ops *ops)
 }
 EXPORT_SYMBOL_GPL(hfi_session_create);
 
-int hfi_session_init(struct venus_inst *inst, u32 pixfmt)
+int hfi_session_init(struct venus_inst *inst, u32 pixfmt, bool change_state)
 {
 	struct venus_core *core = inst->core;
 	const struct hfi_ops *ops = core->ops;
@@ -223,7 +223,8 @@ int hfi_session_init(struct venus_inst *inst, u32 pixfmt)
 	if (ret)
 		return ret;
 
-	inst->state = INST_INIT;
+	if (change_state)
+		inst->state = INST_INIT;
 
 	return 0;
 }
@@ -241,7 +242,7 @@ void hfi_session_destroy(struct venus_inst *inst)
 }
 EXPORT_SYMBOL_GPL(hfi_session_destroy);
 
-int hfi_session_deinit(struct venus_inst *inst)
+int hfi_session_deinit(struct venus_inst *inst, bool change_state)
 {
 	const struct hfi_ops *ops = inst->core->ops;
 	int ret;
@@ -262,7 +263,8 @@ int hfi_session_deinit(struct venus_inst *inst)
 	if (ret)
 		return ret;
 
-	inst->state = INST_UNINIT;
+	if (change_state)
+		inst->state = INST_UNINIT;
 
 	return 0;
 }

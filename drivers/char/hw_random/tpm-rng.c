@@ -36,6 +36,11 @@ static struct hwrng tpm_rng = {
 
 static int __init rng_init(void)
 {
+	u8 tmp;
+
+	if (tpm_get_random(TPM_ANY_NUM, &tmp, sizeof(tmp)) != sizeof(tmp))
+		return 0;
+
 	return hwrng_register(&tpm_rng);
 }
 late_initcall(rng_init);

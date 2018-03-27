@@ -118,6 +118,7 @@ enum spmi_regulator_type {
 enum spmi_regulator_subtype {
 	SPMI_REGULATOR_SUBTYPE_GP_CTL		= 0x08,
 	SPMI_REGULATOR_SUBTYPE_RF_CTL		= 0x09,
+	SPMI_REGULATOR_SUBTYPE_HF3		= 0x0a,
 	SPMI_REGULATOR_SUBTYPE_N50		= 0x01,
 	SPMI_REGULATOR_SUBTYPE_N150		= 0x02,
 	SPMI_REGULATOR_SUBTYPE_N300		= 0x03,
@@ -148,11 +149,15 @@ enum spmi_regulator_subtype {
 	SPMI_REGULATOR_SUBTYPE_5V_BOOST		= 0x01,
 	SPMI_REGULATOR_SUBTYPE_FTS_CTL		= 0x08,
 	SPMI_REGULATOR_SUBTYPE_FTS2p5_CTL	= 0x09,
+	SPMI_REGULATOR_SUBTYPE_FTS_426		= 0x0a,
 	SPMI_REGULATOR_SUBTYPE_BB_2A		= 0x01,
 	SPMI_REGULATOR_SUBTYPE_ULT_HF_CTL1	= 0x0d,
 	SPMI_REGULATOR_SUBTYPE_ULT_HF_CTL2	= 0x0e,
 	SPMI_REGULATOR_SUBTYPE_ULT_HF_CTL3	= 0x0f,
 	SPMI_REGULATOR_SUBTYPE_ULT_HF_CTL4	= 0x10,
+	SPMI_REGULATOR_SUBTYPE_N300	= 0x30,
+	SPMI_REGULATOR_SUBTYPE_N600	= 0x31,
+	SPMI_REGULATOR_SUBTYPE_N1200	= 0x32,
 };
 
 enum spmi_common_regulator_registers {
@@ -349,6 +354,18 @@ struct spmi_regulator_data {
 		.logical_type	= SPMI_REGULATOR_LOGICAL_TYPE_##_logical_type, \
 		.ops		= &spmi_##_ops_val##_ops, \
 		.set_points	= &_set_points_val##_set_points, \
+		.hpm_min_load	= _hpm_min_load, \
+	}
+
+#define SPMI_VREG_4(_type, _subtype, _dig_major_min, _dig_major_max, \
+		      _logical_type, _ops_val, _hpm_min_load) \
+	{ \
+		.type		= SPMI_REGULATOR_TYPE_##_type, \
+		.subtype	= SPMI_REGULATOR_SUBTYPE_##_subtype, \
+		.revision_min	= _dig_major_min, \
+		.revision_max	= _dig_major_max, \
+		.logical_type	= SPMI_REGULATOR_LOGICAL_TYPE_##_logical_type, \
+		.ops		= &spmi_##_ops_val##_ops, \
 		.hpm_min_load	= _hpm_min_load, \
 	}
 
@@ -657,6 +674,9 @@ spmi_regulator_find_range(struct spmi_regulator *vreg)
 	u8 range_sel;
 	const struct spmi_voltage_range *range, *end;
 
+	if (!vreg->set_points)
+		return NULL;
+
 	range = vreg->set_points->range;
 	end = range + vreg->set_points->count;
 
@@ -754,6 +774,17 @@ spmi_regulator_common_set_voltage(struct regulator_dev *rdev, unsigned selector)
 	return spmi_vreg_write(vreg, SPMI_COMMON_REG_VOLTAGE_RANGE, buf, 2);
 }
 
+static int
+spmi_regulator_set_voltage_mV(struct regulator_dev *rdev, unsigned selector)
+{
+	struct spmi_regulator *vreg = rdev_get_drvdata(rdev);
+	u8 buf[2];
+
+	buf[0] = selector;
+	buf[1] = selector >> 8;
+	return spmi_vreg_write(vreg, SPMI_COMMON_REG_VOLTAGE_RANGE, buf, 2);
+}
+
 static int spmi_regulator_set_voltage_time_sel(struct regulator_dev *rdev,
 		unsigned int old_selector, unsigned int new_selector)
 {
@@ -766,6 +797,17 @@ static int spmi_regulator_set_voltage_time_sel(struct regulator_dev *rdev,
 		return -EINVAL;
 
 	diff_uV = abs(new_selector - old_selector) * range->step_uV;
+
+	return DIV_ROUND_UP(diff_uV, vreg->slew_rate);
+}
+
+static int spmi_regulator_set_voltage_time_sel_mV(struct regulator_dev *rdev,
+		unsigned int old_selector, unsigned int new_selector)
+{
+	struct spmi_regulator *vreg = rdev_get_drvdata(rdev);
+	int diff_uV;
+
+	diff_uV = abs(new_selector - old_selector) * 1000;
 
 	return DIV_ROUND_UP(diff_uV, vreg->slew_rate);
 }
@@ -783,6 +825,19 @@ static int spmi_regulator_common_get_voltage(struct regulator_dev *rdev)
 		return -EINVAL;
 
 	return spmi_hw_selector_to_sw(vreg, voltage_sel, range);
+}
+
+static int
+spmi_regulator_get_voltage_mV(struct regulator_dev *rdev)
+{
+	struct spmi_regulator *vreg = rdev_get_drvdata(rdev);
+	int mv;
+	u8 buf[2];
+
+	spmi_vreg_read(vreg, SPMI_COMMON_REG_VOLTAGE_SET, buf, 2);
+	mv = buf[1] << 8 | buf[0];
+
+	return mv * 1000;
 }
 
 static int spmi_regulator_single_map_voltage(struct regulator_dev *rdev,
@@ -1076,6 +1131,21 @@ static struct regulator_ops spmi_smps_ops = {
 	.set_pull_down		= spmi_regulator_common_set_pull_down,
 };
 
+static struct regulator_ops spmi_smps_3_ops = {
+	.enable			= spmi_regulator_common_enable,
+	.disable		= spmi_regulator_common_disable,
+	.is_enabled		= spmi_regulator_common_is_enabled,
+	.set_voltage_sel	= spmi_regulator_set_voltage_mV,
+	.set_voltage_time_sel	= spmi_regulator_set_voltage_time_sel_mV,
+	.get_voltage_sel	= spmi_regulator_get_voltage_mV,
+	.map_voltage		= regulator_map_voltage_linear,
+	.list_voltage		= regulator_list_voltage_linear,
+	.set_mode		= spmi_regulator_common_set_mode,
+	.get_mode		= spmi_regulator_common_get_mode,
+	.set_load		= spmi_regulator_common_set_load,
+	.set_pull_down		= spmi_regulator_common_set_pull_down,
+};
+
 static struct regulator_ops spmi_ldo_ops = {
 	.enable			= spmi_regulator_common_enable,
 	.disable		= spmi_regulator_common_disable,
@@ -1136,6 +1206,21 @@ static struct regulator_ops spmi_ftsmps_ops = {
 	.get_voltage_sel	= spmi_regulator_common_get_voltage,
 	.map_voltage		= spmi_regulator_common_map_voltage,
 	.list_voltage		= spmi_regulator_common_list_voltage,
+	.set_mode		= spmi_regulator_common_set_mode,
+	.get_mode		= spmi_regulator_common_get_mode,
+	.set_load		= spmi_regulator_common_set_load,
+	.set_pull_down		= spmi_regulator_common_set_pull_down,
+};
+
+static struct regulator_ops spmi_ftsmps_426_ops = {
+	.enable			= spmi_regulator_common_enable,
+	.disable		= spmi_regulator_common_disable,
+	.is_enabled		= spmi_regulator_common_is_enabled,
+	.set_voltage_sel	= spmi_regulator_set_voltage_mV,
+	.set_voltage_time_sel	= spmi_regulator_set_voltage_time_sel_mV,
+	.get_voltage_sel	= spmi_regulator_get_voltage_mV,
+	.map_voltage		= regulator_map_voltage_linear,
+	.list_voltage		= regulator_list_voltage_linear,
 	.set_mode		= spmi_regulator_common_set_mode,
 	.get_mode		= spmi_regulator_common_get_mode,
 	.set_load		= spmi_regulator_common_set_load,
@@ -1242,6 +1327,11 @@ static const struct spmi_regulator_mapping supported_regulators[] = {
 	SPMI_VREG(ULT_LDO, P600,     0, INF, ULT_LDO, ult_ldo, ult_pldo, 10000),
 	SPMI_VREG(ULT_LDO, P150,     0, INF, ULT_LDO, ult_ldo, ult_pldo, 10000),
 	SPMI_VREG(ULT_LDO, P50,     0, INF, ULT_LDO, ult_ldo, ult_pldo, 5000),
+	SPMI_VREG_4(BUCK, HF3,     0, INF, SMPS, smps_3,       100000),
+	SPMI_VREG_4(FTS, FTS_426, 0, INF, FTSMPS, ftsmps_426, 100000),
+	SPMI_VREG_4(LDO,   N300,     0, INF, LDO,    ldo,    10000),
+	SPMI_VREG_4(LDO,   N600,     0,   0, LDO,    ldo,    10000),
+	SPMI_VREG_4(LDO,   N1200,    0,   0, LDO,    ldo,    10000),
 };
 
 static void spmi_calculate_num_voltages(struct spmi_voltage_set_points *points)
@@ -1310,6 +1400,10 @@ found:
 		if (!mapping->set_points->n_voltages)
 			spmi_calculate_num_voltages(mapping->set_points);
 		vreg->desc.n_voltages = mapping->set_points->n_voltages;
+	} else if (mapping->subtype == SPMI_REGULATOR_SUBTYPE_FTS_426) {
+		vreg->desc.uV_step = 1000;
+		vreg->desc.min_uV = 0;
+		vreg->desc.n_voltages = 4096;
 	}
 
 	return 0;
@@ -1329,34 +1423,35 @@ static int spmi_regulator_init_slew_rate(struct spmi_regulator *vreg)
 	}
 
 	range = spmi_regulator_find_range(vreg);
-	if (!range)
-		return -EINVAL;
+	if (range) {
+		switch (vreg->logical_type) {
+		case SPMI_REGULATOR_LOGICAL_TYPE_FTSMPS:
+			step_delay = SPMI_FTSMPS_STEP_DELAY;
+			break;
+		default:
+			step_delay = SPMI_DEFAULT_STEP_DELAY;
+			break;
+		}
 
-	switch (vreg->logical_type) {
-	case SPMI_REGULATOR_LOGICAL_TYPE_FTSMPS:
-		step_delay = SPMI_FTSMPS_STEP_DELAY;
-		break;
-	default:
-		step_delay = SPMI_DEFAULT_STEP_DELAY;
-		break;
+		step = reg & SPMI_FTSMPS_STEP_CTRL_STEP_MASK;
+		step >>= SPMI_FTSMPS_STEP_CTRL_STEP_SHIFT;
+
+		delay = reg & SPMI_FTSMPS_STEP_CTRL_DELAY_MASK;
+		delay >>= SPMI_FTSMPS_STEP_CTRL_DELAY_SHIFT;
+
+		/* slew_rate has units of uV/us */
+		slew_rate = SPMI_FTSMPS_CLOCK_RATE * range->step_uV * (1 << step);
+		slew_rate /= 1000 * (step_delay << delay);
+		slew_rate *= SPMI_FTSMPS_STEP_MARGIN_NUM;
+		slew_rate /= SPMI_FTSMPS_STEP_MARGIN_DEN;
+
+		/* Ensure that the slew rate is greater than 0 */
+		vreg->slew_rate = max(slew_rate, 1);
+	} else {
+		vreg->slew_rate = 4800; /* 4.8 mV/uS */
 	}
 
-	step = reg & SPMI_FTSMPS_STEP_CTRL_STEP_MASK;
-	step >>= SPMI_FTSMPS_STEP_CTRL_STEP_SHIFT;
-
-	delay = reg & SPMI_FTSMPS_STEP_CTRL_DELAY_MASK;
-	delay >>= SPMI_FTSMPS_STEP_CTRL_DELAY_SHIFT;
-
-	/* slew_rate has units of uV/us */
-	slew_rate = SPMI_FTSMPS_CLOCK_RATE * range->step_uV * (1 << step);
-	slew_rate /= 1000 * (step_delay << delay);
-	slew_rate *= SPMI_FTSMPS_STEP_MARGIN_NUM;
-	slew_rate /= SPMI_FTSMPS_STEP_MARGIN_DEN;
-
-	/* Ensure that the slew rate is greater than 0 */
-	vreg->slew_rate = max(slew_rate, 1);
-
-	return ret;
+	return 0;
 }
 
 static int spmi_regulator_init_registers(struct spmi_regulator *vreg,

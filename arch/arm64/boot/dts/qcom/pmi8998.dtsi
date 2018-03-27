@@ -14,6 +14,210 @@
 #include <dt-bindings/interrupt-controller/irq.h>
 
 &spmi_bus {
+	qcom,pm8998@0 {
+		compatible = "qcom,spmi-pmic";
+		reg = <0x0 SPMI_USID>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+	};
+
+	qcom,pm8998@1 {
+		compatible ="qcom,spmi-pmic";
+		reg = <0x1 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		regulators {
+			compatible = "qcom,pm8998-regulators";
+
+			s1 {
+				status="disabled";
+			};
+
+			s2 {
+				status="disabled";
+			};
+
+			s3 {
+				status="disabled";
+			};
+
+			s4 {
+				status="disabled";
+			};
+
+			s5 {
+				status="disabled";
+			};
+
+			s6 {
+				status="disabled";
+			};
+
+			s7 {
+				status="disabled";
+			};
+
+			s8 {
+				status="disabled";
+			};
+
+			s9 {
+				status="disabled";
+			};
+
+			s10 {
+				status="disabled";
+			};
+
+			s11 {
+				status="disabled";
+			};
+
+			s12 {
+				status="disabled";
+			};
+
+			s13 {
+				status="disabled";
+			};
+
+			l1 {
+				status="disabled";
+			};
+
+			l2 {
+				status="disabled";
+			};
+
+			l3 {
+				status="disabled";
+			};
+
+			l4 {
+				status="disabled";
+			};
+
+			l5 {
+				status="disabled";
+			};
+
+			l6 {
+				status="disabled";
+			};
+
+			l7 {
+				status="disabled";
+			};
+
+			l8 {
+				status="disabled";
+			};
+
+			l9 {
+				status="disabled";
+			};
+
+			l10 {
+				status="disabled";
+			};
+
+			l11 {
+				status="disabled";
+			};
+
+			l12 {
+				status="disabled";
+			};
+
+			l13 {
+				status="disabled";
+			};
+
+			l14 {
+				status="disabled";
+			};
+
+			l15 {
+				status="disabled";
+			};
+
+			l16 {
+				status="disabled";
+			};
+
+			l17 {
+				status="disabled";
+			};
+
+			l18 {
+				status="disabled";
+			};
+
+			l19 {
+				status="disabled";
+			};
+
+			l20 {
+				status="disabled";
+			};
+
+			l21 {
+				status="disabled";
+			};
+
+			l22 {
+				status="disabled";
+			};
+
+			l23 {
+				status="disabled";
+			};
+
+			l24 {
+				status="disabled";
+			};
+
+			l25 {
+				status="disabled";
+			};
+
+			l26 {
+				status="disabled";
+			};
+
+			l27 {
+				status="disabled";
+			};
+
+			l28 {
+				status="disabled";
+			};
+
+			lvs1 {
+				status="disabled";
+			};
+
+			lvs2 {
+				status="disabled";
+			};
+		};
+	};
+	
+	qcom,pm8998@4 {
+		compatible = "qcom,spmi-pmic";
+		reg = <0x4 SPMI_USID>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+	};
+
+	qcom,pm8998@5 {
+		compatible ="qcom,spmi-pmic";
+		reg = <0x5 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
 	pmi8998_lsid0: qcom,pmi8998@2 {
 		compatible = "qcom,spmi-pmic";
 		reg = <0x2 SPMI_USID>;

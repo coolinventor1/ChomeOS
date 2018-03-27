@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc7e2185_9ab0c061",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1261388
+      },
+      "writtenOn": "2018-03-27T00:34:16Z",
+      "side": 1,
+      "message": "We had our custom poll implementation and we could not articulate the reason for that without early console.\n\nWe can switch to the custom poll implementation completely with a comment like you have mentioned here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "3c4cdcd9ef0696cfa6b7e81d32dda4d2e82449c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f850c0_e393565c",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1261388
+      },
+      "writtenOn": "2018-03-27T00:34:16Z",
+      "side": 1,
+      "message": "We can remove this since there is no Rx requirement during early console.\n\nBesides this, the patch that I am planning to upload is pretty much the same except for addressing the kind of comments that has been addressed in the prior uploads.\n\nI am not sure if you are observing any garbled characters. But we are observing it in our internal testing - couple of lines are totally garbled which we are figuring out the root cause.",
+      "range": {
+        "startLine": 1042,
+        "startChar": 30,
+        "endLine": 1042,
+        "endChar": 0
+      },
+      "revId": "3c4cdcd9ef0696cfa6b7e81d32dda4d2e82449c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

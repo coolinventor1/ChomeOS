@@ -84,7 +84,9 @@ bool hwss_wait_for_blank_complete(
 		struct timing_generator *tg)
 {
 	int counter;
-
+	/* Not applicable if the pipe is not primary, save 300ms of boot time */
+	if (!tg->funcs->is_blanked)
+		return true;
 	for (counter = 0; counter < 100; counter++) {
 		if (tg->funcs->is_blanked(tg))
 			break;
@@ -93,7 +95,7 @@ bool hwss_wait_for_blank_complete(
 	}
 
 	if (counter == 100) {
-		dm_error("DC: failed to blank crtc!\n");
+		dm_error("SHIRISH DC: failed to blank crtc!\n");
 		return false;
 	}
 

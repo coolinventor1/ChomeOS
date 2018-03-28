@@ -45,6 +45,30 @@
       "revId": "3c4cdcd9ef0696cfa6b7e81d32dda4d2e82449c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b02712_5f081bb2",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-28T23:29:55Z",
+      "side": 1,
+      "message": "\u003e We can remove this since there is no Rx requirement during early console.\n\nMaybe, maybe not.  Evan pointed out that there\u0027s supposed to be some way to do early kgdb, but I\u0027ve never looked into it.  I wonder if it would need this.\n\n\n\u003e Besides this, the patch that I am planning to upload is pretty much the same except for addressing the kind of comments that has been addressed in the prior uploads.\n\nGreat!\n\n\n\u003e I am not sure if you are observing any garbled characters. But we are observing it in our internal testing - couple of lines are totally garbled which we are figuring out the root cause.\n\nYes, I am seeing that too.  I guess I sorta assume that some clock rate is changing underneath us but I don\u0027t know that for sure.  We might try to take a look at this tomorrow unless you\u0027ve already solved it?  Please let us know.",
+      "parentUuid": "20f850c0_e393565c",
+      "range": {
+        "startLine": 1042,
+        "startChar": 30,
+        "endLine": 1042,
+        "endChar": 0
+      },
+      "revId": "3c4cdcd9ef0696cfa6b7e81d32dda4d2e82449c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

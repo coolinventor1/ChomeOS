@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09178a87_2605e85d",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:45:51Z",
+      "side": 0,
+      "message": "Also, let\u0027s add status \u003d \"disabled\"; in a board-specific file instead of removing this.",
+      "parentUuid": "115f727b_98d30666",
+      "revId": "2cb253ff5c3f198c4254072a98523ffa904805a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "861aa4d8_39d42e39",
         "filename": "drivers/media/platform/qcom/venus/firmware.c",
         "patchSetId": 5

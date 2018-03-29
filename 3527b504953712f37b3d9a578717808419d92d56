@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1617cb3_dec7bbc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-03-29T04:47:48Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "3527b504953712f37b3d9a578717808419d92d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9cfd6f_1fd1ad6a",
+        "filename": "arch/x86/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-03-29T04:47:48Z",
+      "side": 1,
+      "message": "looks like (most) other lines use spaces, not tab",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "3527b504953712f37b3d9a578717808419d92d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

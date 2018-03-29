@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "115f727b_98d30666",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 0,
+      "message": "This is probably a good way to detect whether the TZ loader should be used or not. If this node is not present, this means TZ is inactive and we should use the PIL loader. I see you have already shaped the code in that direction, which looks good.",
+      "revId": "2cb253ff5c3f198c4254072a98523ffa904805a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861aa4d8_39d42e39",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 0,
+      "message": "This macro is not used out of firmware.c, so no need to make it public.",
+      "revId": "2cb253ff5c3f198c4254072a98523ffa904805a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

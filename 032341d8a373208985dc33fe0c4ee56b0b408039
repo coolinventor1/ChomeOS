@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f9fa05_9f821089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "We are aiming upsteam with this patch, so let\u0027s try to follow the conventions. Run :git log -- drivers/media/platform/qcom/venus\" to see what the regular title formatting should be. Probably something like:\n\nvenus: add PIL loader firmware\n\nPIL also needs to be defined.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "decc1545_103801d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "s/gerrit/patch",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d069a7cc_786c47dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Please also add your Signed-off-by line as per kernel conventions.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b7f9be_a7cab8c3",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Kernel does not like the mixing of lower and upper case in names. Also the compatible string should have a qcom prefix. Finally, this firmware is supposed to run on a dedicated arm9 processor, right? If we know the name of that processor, maybe we could insert it in the string, as DT is supposed to represent the hardware. Something like:\n\ncompatible \u003d \"qcom,sdm845-venus-arm\u003csomething\u003e\"",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77287c2a_08818096",
+        "filename": "drivers/media/platform/qcom/venus/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Do we need to make this a separate module? It may not be necessary now that we call of_platform_populate ourselves. On the other hand we define a new driver in firmware.c, so maybe it is. I will try to think about ways to simplify this.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbd3449_62aee143",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Let\u0027s minimize symbol sharing and do this qcom_scm_is_available() in venus_shutdown(), which can then call any of the statically-defined venus_shutdown_tz() and venus_shutdown_notz().",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ce6b5e_1383c89a",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Same thing here and in other instances where this happens. You won\u0027t have to include qcom_scm.h in this file either.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d81a3c_50e8bb16",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Extra blank line.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd7db62_49c584fc",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "This code is executed even when the TZ loader is in use, is that ok?",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631e0451_87cf5bf6",
+        "filename": "drivers/media/platform/qcom/venus/core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Maybe put these two members inside their own structure so we understand that they are part of the ARM9 that runs the fw:\n\nstruct {\n    struct device *dev;\n    dma_addr_t iova;\n} arm9_or_whatever_makes_sense;",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30a5354_d8b51f38",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Indentation is wrong on this block",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2b9391_39ea0da9",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "This function can be static.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6729b6_60e0d9b2",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Indent to the opening parenthesis.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e29e1a_f9e9789f",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "venus_boot can be called several times during the lifetime of this driver (see venus_sys_error_handler()). So this should be moved to only happen during probe time, maybe into a venus_firmware_probe() function called from venus_probe()?",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc54f282_6cd3bc55",
+        "filename": "drivers/media/platform/qcom/venus/firmware.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "As mentioned elsewhere, it would be nice if we could avoid defining a new module just for this. Let\u0027s see whether it is possible to do an of_platform_populate() without this.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a809c80_381f7e2e",
+        "filename": "drivers/media/platform/qcom/venus/hfi_venus.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Extra blank line.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88498f44_9405282a",
+        "filename": "drivers/media/platform/qcom/venus/hfi_venus_io.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "Please make sure the indentation is consistent with the other lines of this file.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b768d6a6_b41de12e",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "This is not needed.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8007541_0ef112f8",
+        "filename": "drivers/soc/qcom/mdt_loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-03-29T06:28:46Z",
+      "side": 1,
+      "message": "I think changes to this file should be in a separate patch, as this not only affects the Venus driver but potentially all firmware users.",
+      "revId": "032341d8a373208985dc33fe0c4ee56b0b408039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

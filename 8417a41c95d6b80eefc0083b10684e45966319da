@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62827778_006ed0d9",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_prime.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2018-03-30T18:33:13Z",
+      "side": 1,
+      "message": "Is this leading space part of the patch, or did it get added in accidentally? I don\u0027t see it in the upstream patch.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 1
+      },
+      "revId": "8417a41c95d6b80eefc0083b10684e45966319da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

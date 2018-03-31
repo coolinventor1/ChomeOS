@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0de3a52b_d82c7306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-03-31T03:32:12Z",
+      "side": 1,
+      "message": "\"UPSTREAM:\"?",
+      "revId": "bb99cfa975fb4f140f71c6434a97cb93b4556476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

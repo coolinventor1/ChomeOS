@@ -59,6 +59,7 @@ struct cros_ec_debugfs {
 	struct mutex log_mutex;
 	wait_queue_head_t log_wq;
 	struct delayed_work log_poll_work;
+	struct notifier_block notifier;
 	/* EC panicinfo */
 	struct debugfs_blob_wrapper panicinfo_blob;
 };
@@ -140,6 +141,25 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 resched:
 	schedule_delayed_work(&debug_info->log_poll_work,
 			      msecs_to_jiffies(LOG_POLL_SEC * 1000));
+}
+
+static int cros_console_log_ec_event(struct notifier_block *nb,
+			unsigned long queued_during_suspend, void *_notify)
+{
+	struct cros_ec_debugfs *debug_info;
+	struct cros_ec_device *ec_dev;
+
+	debug_info = container_of(nb, struct cros_ec_debugfs, notifier);
+	ec_dev = debug_info->ec->ec_dev;
+
+	if (ec_dev->event_data.event_type == EC_MKBP_EVENT_CONSOLE) {
+		/* Reschedule ASAP */
+		cancel_delayed_work(&debug_info->log_poll_work);
+		schedule_delayed_work(&debug_info->log_poll_work, 0);
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
 }
 
 static int cros_ec_console_log_open(struct inode *inode, struct file *file)
@@ -323,6 +343,7 @@ static int cros_ec_create_console_log(struct cros_ec_debugfs *debug_info)
 	char *buf;
 	int read_params_size;
 	int read_response_size;
+	int ret;
 
 	if (!ec_read_version_supported(ec)) {
 		dev_warn(ec->dev,
@@ -364,6 +385,15 @@ static int cros_ec_create_console_log(struct cros_ec_debugfs *debug_info)
 	INIT_DELAYED_WORK(&debug_info->log_poll_work,
 			  cros_ec_console_log_work);
 	schedule_delayed_work(&debug_info->log_poll_work, 0);
+
+	if (ec->ec_dev->mkbp_event_supported) {
+		/* Get MKBP console events from the EC. */
+		debug_info->notifier.notifier_call = cros_console_log_ec_event;
+		ret = blocking_notifier_chain_register(
+			&ec->ec_dev->event_notifier, &debug_info->notifier);
+		if (ret < 0)
+			dev_warn(ec->dev, "failed to register notifier\n");
+	}
 
 	return 0;
 }

@@ -89,7 +89,6 @@
 #include <linux/netfilter_ipv4.h>
 #include <linux/random.h>
 #include <linux/slab.h>
-#include <linux/netfilter/xt_qtaguid.h>
 #include <linux/android_aid.h>
 
 #include <asm/uaccess.h>
@@ -398,15 +397,14 @@ out_rcu_unlock:
 int inet_release(struct socket *sock)
 {
 	struct sock *sk = sock->sk;
-	struct net *net = sock_net(sk);
-	struct qtaguid_net *qtaguid_net = qtaguid_pernet(net);
 
 	if (sk) {
 		long timeout;
 
-#ifdef CONFIG_NETFILTER_XT_MATCH_QTAGUID
-		qtaguid_untag(net, qtaguid_net, sock, true);
-#endif
+		// FIXME: check return value
+		blocking_notifier_call_chain(&inet_release_notifier_chain, 0,
+					     sock);
+
 		/* Applications forget to leave groups before exiting */
 		ip_mc_drop_socket(sk);
 

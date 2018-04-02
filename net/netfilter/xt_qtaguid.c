@@ -18,6 +18,7 @@
 #include <linux/inetdevice.h>
 #include <linux/module.h>
 #include <linux/miscdevice.h>
+#include <linux/notifier.h>
 #include <linux/netfilter/x_tables.h>
 #include <linux/netfilter/xt_qtaguid.h>
 #include <linux/ratelimit.h>
@@ -25,6 +26,7 @@
 #include <linux/skbuff.h>
 #include <linux/workqueue.h>
 #include <net/addrconf.h>
+#include <net/inet_common.h>
 #include <net/net_namespace.h>
 #include <net/netns/generic.h>
 #include <net/sock.h>
@@ -140,6 +142,9 @@ struct qtaguid_net *qtaguid_pernet(const struct net *net)
 {
 	return net_generic(net, qtaguid_net_id);
 }
+
+static int qtaguid_untag(struct net *net, struct qtaguid_net *qtaguid_net,
+			 struct socket *sock, bool kernel);
 
 uint qtaguid_debug_mask = DEFAULT_DEBUG_MASK;
 module_param_named(debug_mask, qtaguid_debug_mask, uint, S_IRUGO | S_IWUSR);
@@ -2548,7 +2553,7 @@ static int ctrl_cmd_untag(struct net *net, const char *input)
 	return res;
 }
 
-int qtaguid_untag(struct net *net, struct qtaguid_net *qtaguid_net,
+static int qtaguid_untag(struct net *net, struct qtaguid_net *qtaguid_net,
 		  struct socket *el_socket, bool kernel)
 {
 	int res;
@@ -2616,6 +2621,26 @@ int qtaguid_untag(struct net *net, struct qtaguid_net *qtaguid_net,
 
 	return 0;
 }
+
+static int qtaguid_untag_on_inet_release(struct notifier_block *nb,
+					  unsigned long action, void *data) {
+	int res;
+	struct socket *sock = data;
+	struct net *net = sock_net(sock->sk);
+	struct qtaguid_net *qtaguid_net = qtaguid_pernet(net);
+
+	res = qtaguid_untag(net, qtaguid_net, sock, false /* not kernel */);
+	// FIXME: what to do if res < 0 ?
+	if (res < 0) ;
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block qtaguid_untag_cb = {
+	.notifier_call = qtaguid_untag_on_inet_release,
+	.next = NULL,
+	.priority = 0,
+};
 
 static ssize_t qtaguid_ctrl_parse(struct net *net,
 				  const char *input,
@@ -3304,12 +3329,21 @@ static int __init qtaguid_mt_init(void)
 		goto out5;
 	}
 
+	ret = blocking_notifier_chain_register(&inet_release_notifier_chain,
+					       &qtaguid_untag_cb);
+	if (ret < 0) {
+		pr_err("qtaguid: failed to register blocking_notifier_chain onto inet_release\n");
+		goto out6;
+
 	ret = misc_register(&qtu_device);
 	if (ret < 0)
-		goto out6;
+		goto out7;
 
 	return 0;
 
+out7:
+	blocking_notifier_chain_unregister(&inet_release_notifier_chain,
+					   &qtaguid_untag_cb);
 out6:
 	unregister_inet6addr_notifier(&iface_inet6addr_notifier_blk);
 out5:

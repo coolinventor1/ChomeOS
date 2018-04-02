@@ -1,6 +1,8 @@
 #ifndef _INET_COMMON_H
 #define _INET_COMMON_H
 
+#include <linux/notifier.h>
+
 extern const struct proto_ops inet_stream_ops;
 extern const struct proto_ops inet_dgram_ops;
 
@@ -44,5 +46,10 @@ static inline void inet_ctl_sock_destroy(struct sock *sk)
 	if (sk)
 		sock_release(sk->sk_socket);
 }
+
+// A notification chain invoked when a socket is release. The action parameter
+// passed to notification callbacks is always 0, the data parameter is the
+// struct socket being released.
+BLOCKING_NOTIFIER_HEAD(inet_release_notifier_chain);
 
 #endif

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a66638c0_c608fa23",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-04-02T17:20:16Z",
+      "side": 1,
+      "message": "This needs to depend on CROS_EC.",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04eda406_c6f1d098",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-04-02T17:20:16Z",
+      "side": 1,
+      "message": "How often does this run?\n\nAny way to avoid this allocation?",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31643bb4_c6180f72",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-04-02T17:20:16Z",
+      "side": 1,
+      "message": "Can this read past the end of the buffer if the ec retuns less than insize data?",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90f82df_ac09db48",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-04-02T17:20:16Z",
+      "side": 1,
+      "message": "Is there anyway we can use regmap with a cutsom EC backend so this codec looks similar to other codec drivers.",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ad28b18_f3e45ba5",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:48:52Z",
+      "side": 1,
+      "message": "space after /*",
+      "range": {
+        "startLine": 605,
+        "startChar": 3,
+        "endLine": 605,
+        "endChar": 6
+      },
+      "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4f6d2c_6e9ed4f8",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:48:52Z",
+      "side": 1,
+      "message": "This should be conditional; not all boards will use BT I2S pads.",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

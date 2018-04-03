@@ -3010,7 +3010,8 @@ static int dm_plane_helper_prepare_fb(struct drm_plane *plane,
 		domain = AMDGPU_GEM_DOMAIN_VRAM;
 
 	r = amdgpu_bo_pin(rbo, domain, &afb->address);
-
+	rbo->preferred_domains = domain;
+	rbo->allowed_domains = domain;
 	amdgpu_bo_unreserve(rbo);
 
 	if (unlikely(r != 0)) {

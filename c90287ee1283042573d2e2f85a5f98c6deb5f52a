@@ -16,6 +16,24 @@
       "revId": "c90287ee1283042573d2e2f85a5f98c6deb5f52a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdfb9dd_14988bb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-04-03T23:00:42Z",
+      "side": 1,
+      "message": "The bug number is 70706497, as listed",
+      "parentUuid": "c87fefea_9379a4f7",
+      "revId": "c90287ee1283042573d2e2f85a5f98c6deb5f52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

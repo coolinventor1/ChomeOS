@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "40a70c48_a498f7b8",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-04-03T03:01:14Z",
+      "side": 1,
+      "message": "This does not happen often.\nOnly several controls to be made for a stream to start/stop.\n\nIf we want to use an allocated buffer serving all the ec commands, it seems hard to avoid contention. E.g. gain control setting from user space can happen anytime, while stream start/stop happens.\n\nIn hotwording use case, we can have a separate buffer dedicated for copying the data from EC, which happens much more often.",
+      "parentUuid": "04eda406_c6f1d098",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31643bb4_c6180f72",
         "filename": "sound/soc/codecs/cros_ec_codec.c",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "28bf2428_8d3fb863",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-04-03T03:01:14Z",
+      "side": 1,
+      "message": "EC should not read less than insize specified in the message.\nIf it fails to read the needed amount, it will return error.\n\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/mfd/cros_ec_spi.c?type\u003dcs\u0026q\u003dcros_ec_spi_receive_response+package:%5Echromeos_public$\u0026l\u003d562\n\nThere is also a checksum check when EC receives response so it will be reliable.\n\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/mfd/cros_ec_spi.c?type\u003dcs\u0026q\u003dcros_ec_spi_receive_response+package:%5Echromeos_public$\u0026l\u003d606\n\nA pity is that we can not check ret \u003e insize here because ret might be number of bytes transferred in another command checking the status:\n\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/platform/chrome/cros_ec_proto.c?q\u003dcros_ec_proto.c+package:%5Echromeos_public$\u0026dr\u0026l\u003d92",
+      "parentUuid": "31643bb4_c6180f72",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a90f82df_ac09db48",
         "filename": "sound/soc/codecs/cros_ec_codec.c",
         "patchSetId": 2
@@ -64,6 +100,24 @@
       "writtenOn": "2018-04-02T17:20:16Z",
       "side": 1,
       "message": "Is there anyway we can use regmap with a cutsom EC backend so this codec looks similar to other codec drivers.",
+      "revId": "5c856183533bb724063328bc8af96811e4fbf180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a4c008_4171acfb",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-04-03T03:01:14Z",
+      "side": 1,
+      "message": "Good suggestion.\nI will look into this.",
+      "parentUuid": "a90f82df_ac09db48",
       "revId": "5c856183533bb724063328bc8af96811e4fbf180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

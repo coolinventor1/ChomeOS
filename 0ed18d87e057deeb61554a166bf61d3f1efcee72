@@ -22,6 +22,30 @@
       "revId": "0ed18d87e057deeb61554a166bf61d3f1efcee72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b407ab3d_5bca2f72",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-04-03T00:15:55Z",
+      "side": 1,
+      "message": "Sure. I do find it a little odd to have to hardcode system_wq here, though:\n\nmod_delayed_work(system_wq, \u0026debug_info-\u003elog_poll_work, 0);",
+      "parentUuid": "d858b745_3e15c3ec",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 0
+      },
+      "revId": "0ed18d87e057deeb61554a166bf61d3f1efcee72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

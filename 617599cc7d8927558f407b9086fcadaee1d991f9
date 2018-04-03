@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d85eaf1_9e0a1b7c",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:36:21Z",
+      "side": 1,
+      "message": "80-cols.  Please run checkpatch before sending patches upstream.",
+      "range": {
+        "startLine": 1010,
+        "startChar": 41,
+        "endLine": 1010,
+        "endChar": 73
+      },
+      "revId": "617599cc7d8927558f407b9086fcadaee1d991f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a0f9833_3afe0d81",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:36:21Z",
+      "side": 1,
+      "message": "As in the other patch, this is mostly just selecting a bunch of constants based on [instance, stream].\n\nPlease store these on rtd to simplify this function to just something like:\n\n\nstatic int acp_dma_prepare(struct snd_pcm_substream *substream)\n{\n\tstruct snd_pcm_runtime *runtime \u003d substream-\u003eruntime;\n\tstruct audio_substream_data *rtd \u003d runtime-\u003eprivate_data;\n\n\tconfig_acp_dma_channel(rtd-\u003eacp_mmio, rtd-\u003ech_num,\n\t\t\t       rtd-\u003estart_dscr_idx,\n\t\t\t       NUM_DSCRS_PER_CHANNEL, 0);\n\tconfig_acp_dma_channel(rtd-\u003eacp_mmio,  rtd-\u003ech2_num,\n\t\t\t       rtd-\u003estart_dscr_idx + 2,\n\t\t\t       NUM_DSCRS_PER_CHANNEL, 0);\n}",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1047,
+        "endChar": 3
+      },
+      "revId": "617599cc7d8927558f407b9086fcadaee1d991f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

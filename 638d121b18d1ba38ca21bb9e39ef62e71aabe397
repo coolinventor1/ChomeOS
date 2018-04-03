@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aae0b2a_034ceb83",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "Ugh.  In almost all other functions in this file, this variable is \"rtd\" not \"adata\".",
+      "range": {
+        "startLine": 699,
+        "startChar": 30,
+        "endLine": 699,
+        "endChar": 35
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdafc811_6e65eace",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you need so many copies of the bytescount.  AFIACT, a single audio_substream_data can only be used for a single direction (PLAY or RECORD) on a single channel (SP or BT).\n\nTherefore, you should only need a single \"adata-\u003ebytescount\"",
+      "range": {
+        "startLine": 714,
+        "startChar": 10,
+        "endLine": 714,
+        "endChar": 32
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5f2721_9461bb6a",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "The indentation is wrong in this patch.\nFor a continuing line, indentation should either be 2 tabs or spaces to align with opening parenthesis.",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 35
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e4c586d_3d19ffcc",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "remove extra blank line.",
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "521807a2_ff0f3050",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "This is pretty flaky.  Should use a ref count for this.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 60
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94589a83_9aef559f",
+        "filename": "sound/soc/amd/acp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-03T21:31:15Z",
+      "side": 1,
+      "message": "Why?  Nothing is being added to this file that requires these.\n\nMove to .c file if required there.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "558c2dc4_aa864a25",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T21:01:53Z",
+      "side": 1,
+      "message": "Dont quite understand this memory management logic. \n Not sue why is this so complex and feels like there is a need for some simplification. I am worried this  complexity could be a potential source for bugs.\n\nAshok,\n  please review the logic carefully .",
+      "range": {
+        "startLine": 2429,
+        "startChar": 0,
+        "endLine": 2461,
+        "endChar": 28
+      },
+      "revId": "640b63dc65d2ecb01814ded1914e433595ac3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e4bbf4d_d995bd25",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T21:01:53Z",
+      "side": 1,
+      "message": "why do we need to test this ?  is this a sanity check ?",
+      "range": {
+        "startLine": 2513,
+        "startChar": 7,
+        "endLine": 2514,
+        "endChar": 25
+      },
+      "revId": "640b63dc65d2ecb01814ded1914e433595ac3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "067dac64_2b352d9f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T21:01:53Z",
+      "side": 1,
+      "message": "why do we need this ?\nthe function is performing the following check (test_bit(WMI_SERVICE_CFR_CAPTURE_SUPPORT, ar-\u003ewmi.svc_map))\nwhich is done again in ath10k_htt_peer_cfr_compl_ind .",
+      "range": {
+        "startLine": 2807,
+        "startChar": 6,
+        "endLine": 2807,
+        "endChar": 37
+      },
+      "revId": "640b63dc65d2ecb01814ded1914e433595ac3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

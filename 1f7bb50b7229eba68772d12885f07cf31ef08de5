@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "babb261e_4d001127",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-04T13:35:14Z",
+      "side": 1,
+      "message": "This comment as well as the history suggest that this is _not_ an upstream commit. There is no commit 3d78e4301157 in the mainline kernel. The UPSTREAM tag is wrong and misleading. I have no idea what is going on, but I don\u0027t really buy that routing in tunnels is broken in v4.4 with no one noticing. Please provide evidence as well as the origin of this patch.",
+      "revId": "1f7bb50b7229eba68772d12885f07cf31ef08de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c121a24a_b3a20bf4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

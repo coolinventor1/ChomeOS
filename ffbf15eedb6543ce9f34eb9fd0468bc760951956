@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f2e6118_e28c84a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-04-04T20:27:51Z",
+      "side": 1,
+      "message": "Other things you may want to test:\n\n1) If you look at the generated .config file in ~/chromiumos/chroot/build/\u003cBOARD\u003e/var/cache/portage/sys-kernel/chromeos-kernel-\u003cVER\u003e does it confirm that these are \u003dy and not \u003dm?  If any of the driver\u0027s dependencies are \u003dm, the driver itself will revert to \u003dm.  This could differ from one kernel tree to the next.\n\n2) Run `test_that -b \u003cBOARD\u003e \u003cIP\u003e network_VPNConnect.l2tpipsec_psk` for a basic sanity check",
+      "revId": "ffbf15eedb6543ce9f34eb9fd0468bc760951956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

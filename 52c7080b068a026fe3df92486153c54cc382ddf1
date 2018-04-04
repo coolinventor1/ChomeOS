@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38279d10_e07f329b",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T18:58:25Z",
+      "side": 1,
+      "message": "typo : should this be peer mac  ?\n\nOnce CFR capture is enabled for a specific peer mac, how is it disabled ? what  would be the command to disable it ?",
+      "range": {
+        "startLine": 1952,
+        "startChar": 34,
+        "endLine": 1952,
+        "endChar": 41
+      },
+      "revId": "52c7080b068a026fe3df92486153c54cc382ddf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "ffbf15eedb6543ce9f34eb9fd0468bc760951956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c03cbc_888b929a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-04-04T21:23:54Z",
+      "side": 1,
+      "message": "#1 is a good idea. Verified it on 3.18 board with \u0027modprobe config\u0027 and zcat, but should do it for the others.\n\nFor #2, this doesn\u0027t really work because the VPN server currently modprobes those modules so even if they remained modules they would still get loaded during the test and it would pass. Come to think of it, for the 3.18 kernel I guess the VPN tests are currently trying to modprobe those modules even though they are compiled in now since we recently landed the config change in 3.18 -- but haven\u0027t yet updated the server side of the VPN test\n\nThanks!",
+      "parentUuid": "8f2e6118_e28c84a6",
+      "revId": "ffbf15eedb6543ce9f34eb9fd0468bc760951956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c37ac798_ae000376",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2018-04-04T18:01:00Z",
+      "side": 1,
+      "message": "b:\u003cpartner-id\u003e\nsame for other gerrit patches in this series",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "cbc4f7fb0d91574c1bd521e1e94fe68afcc7707a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "52c7080b068a026fe3df92486153c54cc382ddf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "380cbd7c_c79ff116",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-05T06:22:30Z",
+      "side": 1,
+      "message": "\u003e typo : should this be peer mac  ?\n\u003e \n\u003e Once CFR capture is enabled for a specific peer mac, how is it disabled ? what  would be the command to disable it ?\n\n\"pee_mac typo can be fixed\"\n\nby using same command with request 0. It will disable particular peer capture.",
+      "parentUuid": "38279d10_e07f329b",
+      "range": {
+        "startLine": 1952,
+        "startChar": 34,
+        "endLine": 1952,
+        "endChar": 41
+      },
+      "revId": "52c7080b068a026fe3df92486153c54cc382ddf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

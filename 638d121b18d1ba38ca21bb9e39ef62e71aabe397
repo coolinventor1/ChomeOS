@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d2f2fafc_34ec7c46",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T10:41:57Z",
+      "side": 1,
+      "message": "We don\u0027t need to have separate copies even based on I2S instance also. \nWe will use only a single \"adata-\u003ebytescount\" .",
+      "parentUuid": "7d103a21_836b8e27",
+      "range": {
+        "startLine": 714,
+        "startChar": 10,
+        "endLine": 714,
+        "endChar": 32
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef5f2721_9461bb6a",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 10

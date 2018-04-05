@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ad8194c_b68988ca",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:10:29Z",
+      "side": 1,
+      "message": "in acp_dma_open( ) we declared adata structure and passing as runtime-\u003eprivate data. Rest of the file we are handling as rtd by queering  runtime-\u003eprivate_data.\nusing rtd as a name for audio_substream_data in acp_dma_open bit confusing as rtd commonly refers to snd pcm runtime structure.Thats the reason we avoided declaration of structure name as rtd.",
+      "parentUuid": "4aae0b2a_034ceb83",
+      "range": {
+        "startLine": 699,
+        "startChar": 30,
+        "endLine": 699,
+        "endChar": 35
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdafc811_6e65eace",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-03T21:31:15Z",
       "side": 1,
       "message": "I don\u0027t understand why you need so many copies of the bytescount.  AFIACT, a single audio_substream_data can only be used for a single direction (PLAY or RECORD) on a single channel (SP or BT).\n\nTherefore, you should only need a single \"adata-\u003ebytescount\"",
+      "range": {
+        "startLine": 714,
+        "startChar": 10,
+        "endLine": 714,
+        "endChar": 32
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d103a21_836b8e27",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:10:29Z",
+      "side": 1,
+      "message": "For Playback \u0026 Capture we can drop two more declarations. But For Channel wise, we require two variables to distinguish bytescount based on I2S instance. \nWe will modify the code .",
+      "parentUuid": "bdafc811_6e65eace",
       "range": {
         "startLine": 714,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0b04f50d_260a5a60",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5f2721_9461bb6a",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 35
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e4c586d_3d19ffcc",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 10
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "ee3ca2b4_7b9bfb03",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e4c586d_3d19ffcc",
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "521807a2_ff0f3050",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 10
@@ -99,6 +189,30 @@
       "writtenOn": "2018-04-03T21:31:15Z",
       "side": 1,
       "message": "This is pretty flaky.  Should use a ref count for this.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 60
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f65716d3_fe082050",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:10:29Z",
+      "side": 1,
+      "message": "This wont break anything. This will disable interrupts when there is no active stream.\nWe don\u0027t think refcount really required in this case.",
+      "parentUuid": "521807a2_ff0f3050",
       "range": {
         "startLine": 1073,
         "startChar": 0,

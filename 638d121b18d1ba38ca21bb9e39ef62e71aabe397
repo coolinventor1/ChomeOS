@@ -245,6 +245,30 @@
       "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a01b769_5ff7ba5c",
+        "filename": "sound/soc/amd/acp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94589a83_9aef559f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "638d121b18d1ba38ca21bb9e39ef62e71aabe397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

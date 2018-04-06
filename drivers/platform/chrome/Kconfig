@@ -65,6 +65,15 @@ config CHROMEOS_TBMC
 	  To compile this driver as a module, choose M here: the
 	  module will be called chromeos_tbmc.
 
+config CONFIG_CROS_EC_CEC
+  tristate "ChromeOS CEC Controller Support"
+  select CEC_CORE
+  select CEC_NOTIFIER
+  default n
+  help
+    If you say Y here, you get support for talking HDMI CEC over
+    the ChromeOS EC.
+
 config CROS_EC_CTL
         tristate
 

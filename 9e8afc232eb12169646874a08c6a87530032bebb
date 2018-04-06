@@ -93,6 +93,30 @@
       "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d83498c_ef0518dc",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-06T04:23:34Z",
+      "side": 1,
+      "message": "No, this isn\u0027t grunt specific, it is for any board configured this way.  For ARM systems we would use .dts, I guess for x86 you\u0027d need some ACPI property for configuring your acp / machine driver.",
+      "parentUuid": "12d107f6_ad36f149",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

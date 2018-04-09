@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "569ba3f3_8f2bdad8",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-09T13:23:28Z",
+      "side": 1,
+      "message": "\u003e why do we need to test this ?  is this a sanity check ?\n\nYes this is sanity check. this WMI service bit is meant to support specific message type which is received from the FW as per the design. As sanity if that WMI service bit supported or not.",
+      "parentUuid": "3e4bbf4d_d995bd25",
+      "range": {
+        "startLine": 2513,
+        "startChar": 7,
+        "endLine": 2514,
+        "endChar": 25
+      },
+      "revId": "640b63dc65d2ecb01814ded1914e433595ac3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "067dac64_2b352d9f",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-04-04T21:01:53Z",
       "side": 1,
       "message": "why do we need this ?\nthe function is performing the following check (test_bit(WMI_SERVICE_CFR_CAPTURE_SUPPORT, ar-\u003ewmi.svc_map))\nwhich is done again in ath10k_htt_peer_cfr_compl_ind .",
+      "range": {
+        "startLine": 2807,
+        "startChar": 6,
+        "endLine": 2807,
+        "endChar": 37
+      },
+      "revId": "640b63dc65d2ecb01814ded1914e433595ac3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc930f7_0754f1b2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-09T13:23:28Z",
+      "side": 1,
+      "message": "\u003e why do we need this ?\n\u003e the function is performing the following check (test_bit(WMI_SERVICE_CFR_CAPTURE_SUPPORT, ar-\u003ewmi.svc_map))\n\u003e which is done again in ath10k_htt_peer_cfr_compl_ind .\n\nSo this is not the same service bit checked in ath10k_htt_peer_cfr_compl_ind. This service bit indicate support of entire CFR feature.",
+      "parentUuid": "067dac64_2b352d9f",
       "range": {
         "startLine": 2807,
         "startChar": 6,

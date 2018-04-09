@@ -22,6 +22,30 @@
       "revId": "50894b9037f56823da70605fea2b0b0a45e9e220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de01e815_c7467ac4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-09T18:01:00Z",
+      "side": 1,
+      "message": "Should this perhaps have been changed to Id8415053f39cb9ce2947586ed2905797008fa279 (CL:997736), which seems to have actually been tested and merged? If so...too late.",
+      "parentUuid": "ab937853_7c4bcf41",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "50894b9037f56823da70605fea2b0b0a45e9e220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

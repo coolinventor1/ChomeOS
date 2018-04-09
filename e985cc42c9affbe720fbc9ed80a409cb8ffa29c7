@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0efbb5d4_4f31bdcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-04-09T20:41:00Z",
+      "side": 1,
+      "message": "If the config was already normalized before the Command DB patches, I probably would have just squashed in CL:985114 with this one.  AKA: do the enable/normalize in one step.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "e985cc42c9affbe720fbc9ed80a409cb8ffa29c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac239f7_5c683eff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-04-09T20:41:00Z",
+      "side": 1,
+      "message": "Just to make things easier to cherry-pick, I\u0027d personally have done the normalization before your Command DB patches.  Then it\u0027d just have this one change.\n\nAlso: please make sure you include people relevant for this patch.  AKA author/reviewer for CL:831812.  Also: gerrit identifies CL:831813 as a conflict, so anyone on that CL should be CCed too.  That CL doesn\u0027t seem to be moving, so I\u0027m OK with doing this normalization now and making them rebase atop it, but if they yell then you could just take this change out.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "e985cc42c9affbe720fbc9ed80a409cb8ffa29c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

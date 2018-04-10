@@ -549,6 +549,10 @@ void intel_psr_enable(struct intel_dp *intel_dp)
 			chicken = PSR2_VSC_ENABLE_PROG_HEADER;
 			if (dev_priv->psr.y_cord_support)
 				chicken |= PSR2_ADD_VERTICAL_LINE_COUNT;
+			/* Display WA #1110: skl,kbl,cfl,bxt */
+			if (IS_GEN9(dev_priv) || IS_BROXTON(dev_priv)) {
+				chicken |= DDI_MASK_INTERRUPTS_PSR;
+			}
 			I915_WRITE(CHICKEN_TRANS(cpu_transcoder), chicken);
 			I915_WRITE(EDP_PSR_DEBUG_CTL,
 				   EDP_PSR_DEBUG_MASK_MEMUP |

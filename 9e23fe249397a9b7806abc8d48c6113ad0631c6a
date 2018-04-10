@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aca34843_cc76d486",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-04-10T22:21:45Z",
+      "side": 1,
+      "message": "Use a host event instead (see related FW CL):\n\nhost_event \u003d cros_ec_get_host_event(ec_device);\nif (host_event \u0026 EC_HOST_EVENT_MASK(EC_HOST_....)\n\nOn a side note, I notice cros_ec_get_host_event is not 64 bit compatible, as it ignores EC_MKBP_EVENT_HOST_EVENT64.",
+      "revId": "9e23fe249397a9b7806abc8d48c6113ad0631c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

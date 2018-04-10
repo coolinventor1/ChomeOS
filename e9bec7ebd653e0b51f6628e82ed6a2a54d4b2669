@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb4ff410_2cc74996",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-10T01:37:20Z",
+      "side": 1,
+      "message": "Please avoid editing original commit messages. If there is anything to add, please add it after the (cherry picked from commit xxx), which should be generated automatically if git cherry-pick -x is used.",
+      "revId": "e9bec7ebd653e0b51f6628e82ed6a2a54d4b2669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff72d70_dd75e386",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-10T01:37:20Z",
+      "side": 1,
+      "message": "Kernel changes require Signed-off-by tags from anyone the patch goes through. Please add yours. (-s switch to git cherry-pick will do the job).\n\nAlso, please add BUG\u003d and TEST\u003d, pointing to the real bug being fixed and the way to test that it is fixed indeed.",
+      "revId": "e9bec7ebd653e0b51f6628e82ed6a2a54d4b2669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "9e23fe249397a9b7806abc8d48c6113ad0631c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25426c00_43926bf4",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-04-10T23:54:17Z",
+      "side": 1,
+      "message": "I first tried host events, and it\u0027s quite messy.\n\nThere is no 64-bit host event support in the kernel (but yes, we can fix that). That also means it\u0027ll be very difficult to port the EC patch to old boards as adding 64-bit host events is quite invasive (but well, if that\u0027s the best way, nevermind about old boards...)\n\nThe bigger problem is that on x86, Coreboot eats the host events, so the kernel never sees them. We can surely add a handler in coreboot to do something like `Notify (CREC, 0x03)`, when it receives an EC log host event. But then the ACPI notify handler is in drivers/platform/chrome/cros_ec_lpc.c, which only has access to a `struct cros_ec_device`, but we\u0027d need `struct cros_ec_dev` (as that\u0027s what contains debug_info we need here).\n\nMKBP, as you can see, was straightforward to implement, and uses the same code path on x86 and ARM...\n\nWDYT?",
+      "parentUuid": "aca34843_cc76d486",
+      "revId": "9e23fe249397a9b7806abc8d48c6113ad0631c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

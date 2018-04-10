@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5079c664_4df1df1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2018-04-10T23:33:01Z",
+      "side": 1,
+      "message": "IIUC the definition of CLOCK_BOOTTIME is \u0027CLOCK_MONOTONIC + time-in-suspend.\u0027 With this change, CLOCK_BOOTTIME result will be *shorter* than CLOCK_MONOTONIC, which I think is very unsual and may break Android and its apps? (esp when they try to figure out time-in-suspend based on the diff of BOOTTIME and MONOTONIC.)\n\nIs that okay??",
+      "revId": "07a9bc035a3c9ec9b4c072834b3e7c472aa29d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

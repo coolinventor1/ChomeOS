@@ -16,6 +16,24 @@
       "revId": "f55d838bedca718b595e36fe00367be6193d3803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd96dce_36433bcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-11T00:53:52Z",
+      "side": 1,
+      "message": "Yes sorry, that\u0027s a bad copy paste. Fixed.",
+      "parentUuid": "86cde3d7_2404e875",
+      "revId": "f55d838bedca718b595e36fe00367be6193d3803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

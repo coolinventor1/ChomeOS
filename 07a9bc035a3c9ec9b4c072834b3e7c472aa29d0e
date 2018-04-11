@@ -16,6 +16,24 @@
       "revId": "07a9bc035a3c9ec9b4c072834b3e7c472aa29d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc75334d_31b1dd99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-04-11T02:27:22Z",
+      "side": 1,
+      "message": "I thought about that, but changing CLOCK_MONOTONIC would also involve mucking around with the vdso for all architectures.\n\nWhile digging into this, I found out that there are a lot of other places where CLOCK_BOOTTIME is exposed that is not directly through the clock_gettime syscall. e.g. timerfd and nanosleep.\n\nSo it might not be as easy as I thought it was originally :/",
+      "parentUuid": "5079c664_4df1df1f",
+      "revId": "07a9bc035a3c9ec9b4c072834b3e7c472aa29d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

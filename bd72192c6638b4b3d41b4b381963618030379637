@@ -46,6 +46,30 @@
       "revId": "bd72192c6638b4b3d41b4b381963618030379637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b44897_0168bd65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-04-12T16:09:11Z",
+      "side": 1,
+      "message": "Ah, I interpreted this as you switching the DEBUG_KMS log messages in the patch to DRM_INFO.\n\nMy reviewing script cuts out context, so I didn\u0027t see the different context between upstream and downstream.\n\nCould you please change those debug messages to INFO level, please?",
+      "parentUuid": "196871a1_355c5c88",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "bd72192c6638b4b3d41b4b381963618030379637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

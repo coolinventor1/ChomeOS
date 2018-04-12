@@ -141,6 +141,30 @@
       "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3084c4f8_f41fc12e",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-12T16:36:46Z",
+      "side": 1,
+      "message": "Hmm, is this something we can just pre-configure in firmware?  Or, will that setting be lost when the ACP is reset?\n\nHaving the machine driver request this from ACP sgtm too, since the machine driver describes the board configuration and therefore has the correct konwledge about whether to configure these pins as I2S or not.",
+      "parentUuid": "8cb63ae9_0a6d79a5",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "9e8afc232eb12169646874a08c6a87530032bebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

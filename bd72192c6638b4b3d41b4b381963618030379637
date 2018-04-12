@@ -22,6 +22,30 @@
       "revId": "bd72192c6638b4b3d41b4b381963618030379637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196871a1_355c5c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1264903
+      },
+      "writtenOn": "2018-04-12T15:46:01Z",
+      "side": 1,
+      "message": "to retain the below line I had to change the patch from the upstream. Hence I have added thsi entry in commit msg.\n\nDRM_INFO(\"HDCP is enabled (%d downstream devices)\\n\", num_downstream);\n\nWhat other msgs you desired to have at INFO level?",
+      "parentUuid": "89063447_9b5925aa",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "bd72192c6638b4b3d41b4b381963618030379637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

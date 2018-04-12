@@ -198,6 +198,7 @@ struct esdfs_sb_info {
 	const char *dl_loc;		/* location of dl folder */
 	uid_t dl_uid;
 	gid_t dl_gid;
+	int ns_fd;
 	unsigned int options;
 };
 

@@ -1248,6 +1248,8 @@ enum ec_feature_code {
 	EC_FEATURE_UNIFIED_WAKE_MASKS = 32,
 	/* EC supports 64-bit host events */
 	EC_FEATURE_HOST_EVENT64 = 33,
+	/* EC MCU exposes CEC */
+	EC_FEATURE_CEC = 35,
 };
 
 #define EC_FEATURE_MASK_0(event_code) (1UL << (event_code % 32))
@@ -3167,6 +3169,9 @@ enum ec_mkbp_event {
 	 */
 	EC_MKBP_EVENT_HOST_EVENT64 = 7,
 
+	/* EC send a CEC event */
+	EC_MKBP_EVENT_CEC = 8,
+
 	/* Number of MKBP events */
 	EC_MKBP_EVENT_COUNT,
 };
@@ -3191,6 +3196,8 @@ union __ec_align_offset1 ec_response_get_next_data {
 	uint32_t fp_events;
 
 	uint32_t sysrq;
+
+	uint32_t cec;
 };
 
 struct __ec_align1 ec_response_get_next_event {
@@ -3245,6 +3252,13 @@ struct __ec_align2 ec_response_keyboard_factory_test {
 #define EC_MKBP_FP_ERR_MATCH_YES_UPDATED       3
 #define EC_MKBP_FP_ERR_MATCH_YES_UPDATE_FAILED 5
 
+
+/* Events from CEC to AP */
+enum mkbp_cec_event {
+	EC_MKBP_CEC_SEND_OK		= 1 << 0,
+	EC_MKBP_CEC_SEND_FAILED		= 1 << 1,
+	EC_MKBP_CEC_HAVE_DATA		= 1 << 2,
+};
 
 /*****************************************************************************/
 /* Temperature sensor commands */
@@ -3815,6 +3829,29 @@ struct __ec_align4 ec_response_charge_state {
 	};
 };
 
+/*****************************************************************************/
+/*
+ * CEC Commands
+ */
+#define MAX_CEC_MSG_LEN 16
+
+/* CEC message from the AP to be written on the CEC bus */
+#define EC_CMD_CEC_WRITE_MSG 0x00B8
+
+/* CEC message from a CEC sink reported back to the AP */
+#define EC_CMD_CEC_READ_MSG 0x00B9
+
+/* Raw CEC data including the CEC header */
+struct __ec_align1 ec_params_cec_msg {
+	uint8_t msg_len;
+	uint8_t msg[MAX_CEC_MSG_LEN];
+};
+
+/* Set CEC logical address */
+#define EC_CMD_CEC_SET_LOGICAL_ADDR 0x00BA
+struct __ec_align1 ec_params_cec_addr {
+	uint8_t logical_addr;
+};
 
 /*
  * Set maximum battery charging current.

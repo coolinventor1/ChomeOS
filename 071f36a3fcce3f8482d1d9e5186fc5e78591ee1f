@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a298989_190ae543",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2018-04-13T08:10:15Z",
+      "side": 1,
+      "message": "why \u003c 4.2 and not \u003c 4.4?",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e539f6f9_c25b6834",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2018-04-13T08:10:15Z",
+      "side": 1,
+      "message": "moving that seems a bit pointless, but whatever :)",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5fd225_1531c107",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2018-04-13T08:10:15Z",
+      "side": 1,
+      "message": "again, why 4.2 vs. 4.4?",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

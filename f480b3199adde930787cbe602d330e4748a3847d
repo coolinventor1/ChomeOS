@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dff0fa5d_ebd659d9",
+        "filename": "net/wireless-4.2/mesh.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1206960
+      },
+      "writtenOn": "2018-04-13T09:52:35Z",
+      "side": 0,
+      "message": "why the existing rssi threshold is removed? This might have already being used by other functions!",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "f480b3199adde930787cbe602d330e4748a3847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

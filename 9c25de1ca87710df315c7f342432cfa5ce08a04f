@@ -16,6 +16,24 @@
       "revId": "9c25de1ca87710df315c7f342432cfa5ce08a04f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8872c3c0_a167955d",
+        "filename": "sound/soc/intel/boards/bxt_da7219_max98357a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-04-13T22:55:11Z",
+      "side": 1,
+      "message": "The same query was raised in upstream and this is addressed in V2(only the modified DAI-links are called for geminilake).\n\nBut v2 isn\u0027t stable as a future dai addition might break broxton devices and as Maintainers suggested i\u0027m working on a common helper function which seems to be the ideal way - https://patchwork.kernel.org/patch/10335293/.\n\nFor now, I suggest this version is stable and GTG, we can modify the patch post v3 upstream and merge in ALSA.",
+      "parentUuid": "69c04e36_19d20218",
+      "revId": "9c25de1ca87710df315c7f342432cfa5ce08a04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

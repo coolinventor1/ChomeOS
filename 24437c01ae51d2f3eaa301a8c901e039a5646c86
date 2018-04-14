@@ -16,6 +16,24 @@
       "revId": "24437c01ae51d2f3eaa301a8c901e039a5646c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc2e38a_44f9f31b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13310,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-04-14T00:36:20Z",
+      "side": 1,
+      "message": "More specifically: b:72731507. Looks like this workaround was successful there too.",
+      "parentUuid": "4ebcdaca_caab9332",
+      "revId": "24437c01ae51d2f3eaa301a8c901e039a5646c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

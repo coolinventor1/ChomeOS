@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b216047_d519f4ee",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-04-14T00:28:47Z",
+      "side": 1,
+      "message": "For whatever reason, the comparison \" CFG80211_VERSION \u003c KERNEL_VERSION(4,4,0)\"\nwas passing for me earlier. I\u0027ve fixed this with the latest patchset.",
+      "parentUuid": "8a298989_190ae543",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e539f6f9_c25b6834",
         "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9b44b0bd_6617842a",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-04-14T00:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e539f6f9_c25b6834",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da5fd225_1531c107",
         "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-04-13T08:10:15Z",
       "side": 1,
       "message": "again, why 4.2 vs. 4.4?",
+      "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ae1718_c1be094c",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-04-14T00:28:47Z",
+      "side": 1,
+      "message": "See reply above, fixed now.",
+      "parentUuid": "da5fd225_1531c107",
       "revId": "071f36a3fcce3f8482d1d9e5186fc5e78591ee1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

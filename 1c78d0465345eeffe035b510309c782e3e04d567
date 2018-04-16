@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f243ff9a_67ea7b71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-16T11:08:38Z",
+      "side": 1,
+      "message": "Some files included in upstream commit are not here. Were there any merge conflicts? If so, the CL should be BACKPORT instead of UPSTREAM and conflicts should be listed, including resolution. (git cherry-pick inserts a comment with conflicts by default, so uncommenting it and addinng few words about resolution would be a good start.)",
+      "revId": "1c78d0465345eeffe035b510309c782e3e04d567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

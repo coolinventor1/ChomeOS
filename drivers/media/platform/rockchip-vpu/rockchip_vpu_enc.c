@@ -280,6 +280,14 @@ static struct rockchip_vpu_control controls[] = {
 		.step = 1,
 		.default_value = 0,
 	},
+	{
+		.id = V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
+		.type = V4L2_CTRL_TYPE_MENU,
+		.minimum = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+		.maximum = V4L2_MPEG_VIDEO_VP9_PROFILE_3,
+		.default_value = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+		.menu_skip_mask = ~0U,
+	},
 };
 
 static inline const void *get_ctrl_ptr(struct rockchip_vpu_ctx *ctx,
@@ -902,6 +910,7 @@ static int rockchip_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
 	case V4L2_CID_MPEG_VIDEO_H264_SPS_PPS_BEFORE_IDR:
 	case V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME:
+	case V4L2_CID_MPEG_VIDEO_VP9_PROFILE:
 		/* Ignore these controls for now. (FIXME?) */
 		break;
 

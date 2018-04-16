@@ -37,6 +37,8 @@
 #include "rockchip_vpu_enc.h"
 #include "rockchip_vpu_hw.h"
 
+// Example
+
 int rockchip_vpu_debug;
 module_param_named(debug, rockchip_vpu_debug, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(debug,

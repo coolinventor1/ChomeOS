@@ -32,6 +32,17 @@ struct cec_notifier;
 #ifdef CONFIG_MEDIA_CEC_NOTIFIER
 
 /**
+ * cec_notifier_get_byname - find a cec_notifier for the given device name.
+ * @name: device name that sends the events.
+ *
+ * If a notifier for device @name exists, then increase the refcount and
+ * return that notifier.
+ *
+ * If it doesn't exist, return NULL
+ */
+struct cec_notifier *cec_notifier_get_byname(const char *name);
+
+/**
  * cec_notifier_get - find or create a new cec_notifier for the given device.
  * @dev: device that sends the events.
  *

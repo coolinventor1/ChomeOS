@@ -16,6 +16,24 @@
       "revId": "246187bfcef0fef9611ddddac3f5316862a65a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4302aa_f8152b52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-17T17:36:52Z",
+      "side": 1,
+      "message": "Kind of a dual-edged sword. It doesn\u0027t matter here, but for the latest release it is better to keep the original subject to give the automated rebase tools a chance to detect the revert.",
+      "parentUuid": "5dac838b_90229f83",
+      "revId": "246187bfcef0fef9611ddddac3f5316862a65a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

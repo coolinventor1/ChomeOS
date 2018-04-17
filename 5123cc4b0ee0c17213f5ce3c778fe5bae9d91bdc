@@ -34,6 +34,24 @@
       "revId": "5123cc4b0ee0c17213f5ce3c778fe5bae9d91bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa22633_df006216",
+        "filename": "drivers/iommu/msm_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-17T08:16:28Z",
+      "side": 0,
+      "message": "Given that current code of ipmmu-vmsa.c in chromeos-4.14 doesn\u0027t have IOMMU_OF_DECLARE and this CL actually removes a part of it, I think there is no reason to do any backporting here? For this one it\u0027s just enough to list it as merge conflict and that the changes were discarded.",
+      "parentUuid": "599dc99f_0f05e860",
+      "revId": "5123cc4b0ee0c17213f5ce3c778fe5bae9d91bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

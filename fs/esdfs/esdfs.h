@@ -160,6 +160,8 @@ struct esdfs_file_info {
 };
 
 struct esdfs_perms {
+	uid_t raw_uid;
+	uid_t raw_gid;
 	uid_t uid;
 	gid_t gid;
 	unsigned short fmask;
@@ -196,8 +198,10 @@ struct esdfs_sb_info {
 	struct dentry *dl_parent;	/* pinned parent of downloads folder */
 	struct qstr dl_name;		/* name of lower downloads folder */
 	const char *dl_loc;		/* location of dl folder */
-	uid_t dl_uid;
-	gid_t dl_gid;
+	uid_t dl_raw_uid;
+	gid_t dl_raw_gid;
+	kuid_t dl_kuid;
+	kgid_t dl_kgid;
 	int ns_fd;
 	unsigned int options;
 };
@@ -494,6 +498,16 @@ static inline void esdfs_copy_attr(struct inode *dest, const struct inode *src)
 	esdfs_set_perms(dest);
 }
 
+static inline uid_t esdfs_from_local_uid(struct esdfs_sb_info *sbi, uid_t uid)
+{
+	return from_kuid(&sbi->base_ns, make_kuid(current_user_ns(), uid));
+}
+
+static inline gid_t esdfs_from_local_gid(struct esdfs_sb_info *sbi, gid_t gid)
+{
+	return from_kgid(&sbi->base_ns, make_kgid(current_user_ns(), gid));
+}
+
 static inline uid_t esdfs_from_kuid(struct esdfs_sb_info *sbi, kuid_t uid)
 {
 	return from_kuid(&sbi->base_ns, uid);
@@ -561,18 +575,20 @@ static inline const struct cred *esdfs_override_creds(
 
 	if (test_opt(sbi, SPECIAL_DOWNLOAD) &&
 			info->tree == ESDFS_TREE_DOWNLOAD) {
-		uid = sbi->dl_uid;
-		gid = sbi->dl_gid;
-	} else if (test_opt(sbi, GID_DERIVATION)) {
-		if (info->tree == ESDFS_TREE_ANDROID_OBB)
-			uid = AID_MEDIA_OBB;
-		else
-			uid = derive_uid(info, sbi->lower_perms.uid);
+		creds->fsuid = sbi->dl_kuid;
+		creds->fsgid = sbi->dl_kgid;
 	} else {
-		uid = sbi->lower_perms.uid;
+		if (test_opt(sbi, GID_DERIVATION)) {
+			if (info->tree == ESDFS_TREE_ANDROID_OBB)
+				uid = AID_MEDIA_OBB;
+			else
+				uid = derive_uid(info, sbi->lower_perms.uid);
+		} else {
+			uid = sbi->lower_perms.uid;
+		}
+		creds->fsuid = esdfs_make_kuid(sbi, uid);
+		creds->fsgid = esdfs_make_kgid(sbi, gid);
 	}
-	creds->fsuid = esdfs_make_kuid(sbi, uid);
-	creds->fsgid = esdfs_make_kgid(sbi, gid);
 
 	/* this installs the new creds into current, which we must destroy */
 	return override_creds(creds);

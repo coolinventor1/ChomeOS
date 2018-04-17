@@ -78,17 +78,23 @@ static match_table_t esdfs_tokens = {
 
 struct esdfs_perms esdfs_perms_table[ESDFS_PERMS_TABLE_SIZE] = {
 	/* ESDFS_PERMS_LOWER_DEFAULT */
-	{ .uid   = AID_MEDIA_RW,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_MEDIA_RW,
 	  .gid   = AID_MEDIA_RW,
 	  .fmask = 0664,
 	  .dmask = 0775 },
 	/* ESDFS_PERMS_UPPER_LEGACY */
-	{ .uid   = AID_ROOT,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_ROOT,
 	  .gid   = AID_SDCARD_RW,
 	  .fmask = 0664,
 	  .dmask = 0775 },
 	/* ESDFS_PERMS_UPPER_DERIVED */
-	{ .uid   = AID_ROOT,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_ROOT,
 	  .gid   = AID_SDCARD_R,
 	  .fmask = 0660,
 	  .dmask = 0771 },
@@ -247,12 +253,12 @@ static int parse_options(struct super_block *sb, char *options)
 		case Opt_gid:
 			if (match_int(&args[0], &option))
 				return -EINVAL;
-			sbi->upper_perms.gid = option;
+			sbi->upper_perms.raw_gid = option;
 			break;
 		case Opt_userid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->upper_perms.uid = option;
+				return -EINVAL;
+			sbi->upper_perms.raw_uid = option;
 			break;
 		case Opt_mask:
 			if (match_int(&args[0], &option))
@@ -262,13 +268,13 @@ static int parse_options(struct super_block *sb, char *options)
 			break;
 		case Opt_fsuid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->lower_perms.uid = option;
+				return -EINVAL;
+			sbi->lower_perms.raw_uid = option;
 			break;
 		case Opt_fsgid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->lower_perms.gid = option;
+				return -EINVAL;
+			sbi->lower_perms.raw_gid = option;
 			break;
 		case Opt_gid_derivation:
 			set_opt(sbi, GID_DERIVATION);
@@ -283,14 +289,14 @@ static int parse_options(struct super_block *sb, char *options)
 		case Opt_dl_uid:
 			set_opt(sbi, SPECIAL_DOWNLOAD);
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->dl_uid = option;
+				return -EINVAL;
+			sbi->dl_raw_uid = option;
 			break;
 		case Opt_dl_gid:
 			set_opt(sbi, SPECIAL_DOWNLOAD);
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->dl_gid = option;
+				return -EINVAL;
+			sbi->dl_raw_gid = option;
 			break;
 		case Opt_ns_fd:
 			if (match_int(&args[0], &option))
@@ -303,6 +309,26 @@ static int parse_options(struct super_block *sb, char *options)
 			  p);
 			return -EINVAL;
 		}
+	}
+	return 0;
+}
+
+static int interpret_perms(struct esdfs_sb_info *sbi, struct esdfs_perms *perms)
+{
+	if (perms->raw_uid == -1) {
+		perms->raw_uid = perms->uid;
+	} else {
+		perms->uid = esdfs_from_local_uid(sbi, perms->raw_uid);
+		if (perms->uid == -1)
+			return -EINVAL;
+	}
+
+	if (perms->raw_gid == -1) {
+		perms->raw_gid = perms->gid;
+	} else {
+		perms->gid = esdfs_from_local_gid(sbi, perms->raw_gid);
+		if (perms->gid == -1)
+			return -EINVAL;
 	}
 	return 0;
 }
@@ -351,8 +377,8 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 
 	/* set defaults and then parse the mount options */
 
-	sbi->dl_uid = -1;
-	sbi->dl_gid = -1;
+	sbi->dl_kuid = INVALID_UID;
+	sbi->dl_kgid = INVALID_GID;
 	sbi->ns_fd = -1;
 	/* make public default */
 	clear_opt(sbi, DERIVE_LEGACY);
@@ -385,6 +411,29 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 			goto out_free;
 		}
 		memcpy(&sbi->base_ns, user_ns, sizeof(sbi->base_ns));
+	}
+	/* interpret all parameters in given namespace */
+	if (interpret_perms(sbi, &sbi->lower_perms)) {
+		pr_err("esdfs: Invalid permissions for lower layer\n");
+		goto out_free;
+	}
+	if (interpret_perms(sbi, &sbi->upper_perms)) {
+		pr_err("esdfs: Invalid permissions for upper layer\n");
+		goto out_free;
+	}
+	if (sbi->dl_raw_uid != -1) {
+		sbi->dl_kuid = make_kuid(current_user_ns(), sbi->dl_raw_uid);
+		if (!uid_valid(sbi->dl_kuid)) {
+			pr_err("esdfs: Invalid permissions for dl_uid");
+			return -EINVAL;
+		}
+	}
+	if (sbi->dl_raw_gid != -1) {
+		sbi->dl_kgid = make_kgid(current_user_ns(), sbi->dl_raw_gid);
+		if (!gid_valid(sbi->dl_kgid)) {
+			pr_err("esdfs: Invalid permissions for dl_gid");
+			return -EINVAL;
+		}
 	}
 
 	/* set the lower superblock field of upper superblock */
@@ -474,10 +523,12 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 		err = esdfs_new_dentry_private_data(sbi->dl_parent);
 		if (err)
 			goto out_dl_freeroot;
-		if (sbi->dl_uid == -1)
-			sbi->dl_uid = sbi->lower_perms.uid;
-		if (sbi->dl_gid == -1)
-			sbi->dl_gid = sbi->lower_perms.gid;
+		if (!uid_valid(sbi->dl_kuid))
+			sbi->dl_kuid =
+				esdfs_make_kuid(sbi, sbi->lower_perms.uid);
+		if (!gid_valid(sbi->dl_kgid))
+			sbi->dl_kgid =
+				esdfs_make_kgid(sbi, sbi->lower_perms.gid);
 
 		/* set lower dentries for dl parent, and name of dl folder */
 		esdfs_set_lower_path(sbi->dl_parent, &lower_dl_parent);

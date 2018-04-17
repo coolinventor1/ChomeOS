@@ -388,7 +388,7 @@ static kuid_t esdfs_get_derived_lower_uid(struct esdfs_sb_info *sbi,
 	switch (perm) {
 	case ESDFS_TREE_DOWNLOAD:
 		if (test_opt(sbi, SPECIAL_DOWNLOAD)) {
-			uid = sbi->dl_uid;
+			return sbi->dl_kuid;
 			break;
 		}
 	case ESDFS_TREE_ROOT:
@@ -422,7 +422,7 @@ static kgid_t esdfs_get_derived_lower_gid(struct esdfs_sb_info *sbi,
 	switch (perm) {
 	case ESDFS_TREE_DOWNLOAD:
 		if (test_opt(sbi, SPECIAL_DOWNLOAD)) {
-			gid = sbi->dl_gid;
+			return sbi->dl_kgid;
 			break;
 		}
 	case ESDFS_TREE_ROOT:

@@ -166,6 +166,7 @@ static bool rt5514_readable_register(struct device *dev, unsigned int reg)
 	case RT5514_PWR_ANA2:
 	case RT5514_I2S_CTRL1:
 	case RT5514_I2S_CTRL2:
+	case RT5514_VAD_CTRL:
 	case RT5514_VAD_CTRL6:
 	case RT5514_EXT_VAD_CTRL:
 	case RT5514_DIG_IO_CTRL:
@@ -446,6 +447,8 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 			msleep(20);
 			regmap_write(rt5514->i2c_regmap, 0x18001028,
 				0x000000ff);
+			regmap_write(rt5514->i2c_regmap, 0x18002020,
+				0x50b40065);
 		} else {
 			regmap_multi_reg_write(rt5514->i2c_regmap,
 				rt5514_i2c_patch, ARRAY_SIZE(rt5514_i2c_patch));

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dac838b_90229f83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-04-17T17:33:24Z",
+      "side": 1,
+      "message": "Suggest changing the summary to: \"CHROMIUM: Remove SIOCKILLADDR and tcp_nuke_addr()\"",
+      "revId": "246187bfcef0fef9611ddddac3f5316862a65a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

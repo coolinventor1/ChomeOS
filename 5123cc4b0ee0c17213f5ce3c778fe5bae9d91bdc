@@ -16,6 +16,24 @@
       "revId": "5123cc4b0ee0c17213f5ce3c778fe5bae9d91bdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599dc99f_0f05e860",
+        "filename": "drivers/iommu/msm_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1257310
+      },
+      "writtenOn": "2018-04-17T06:53:38Z",
+      "side": 0,
+      "message": "Right. I will pick this change. We also need to pick the changes for ipmmu-vmsa.c. But there\u0027s a long list of patches to get to the IOMMU_OF_DECLARE in ipmmu-vmsa. I will take minimal changes that add this macro support.",
+      "parentUuid": "4361f29f_69a73deb",
+      "revId": "5123cc4b0ee0c17213f5ce3c778fe5bae9d91bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

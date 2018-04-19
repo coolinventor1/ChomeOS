@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad4443e_8277db60",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-04-19T20:04:21Z",
+      "side": 1,
+      "message": "c sorts before m.",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "1db6ce64b4e28e0b8c8b196c8fba3895f130d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

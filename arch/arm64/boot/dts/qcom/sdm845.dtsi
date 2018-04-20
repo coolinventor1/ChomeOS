@@ -18,6 +18,9 @@
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
 #include <dt-bindings/msm/msm-bus-ids.h>
 
+#define VENUS_CORE0_GDSC                                       1
+#define VENUS_CORE1_GDSC                                       2
+
 / {
 	interrupt-parent = <&intc>;
 
@@ -295,12 +298,6 @@
 			compatible = "fixed-clock";
 			#clock-cells = <0>;
 			clock-frequency = <32764>;
-		};
-	};
-
-	firmware {
-		scm {
-			compatible = "qcom,scm-msm8996";
 		};
 	};
 
@@ -967,6 +964,36 @@
 			};
 		};
 
+		video-codec@aa00000 {
+			compatible = "qcom,sdm845-venus";
+			reg = <0x0aa00000 0xff000>;
+			interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+			power-domains = <&clock_videocc VENUS_GDSC>;
+			clocks = <&clock_videocc VIDEO_CC_VENUS_CTL_CORE_CLK>,
+				<&clock_videocc VIDEO_CC_VENUS_AHB_CLK>,
+				<&clock_videocc VIDEO_CC_VENUS_CTL_AXI_CLK>;
+			clock-names = "core", "iface", "bus";
+			iommus = <&apps_smmu 0x10a0 0x8>,
+				<&apps_smmu 0x10b0 0x0>;
+			memory-region = <&venus_region>;
+
+			video-core0 {
+				compatible = "venus-core0", "venus-decoder";
+				clocks = <&clock_videocc VIDEO_CC_VCODEC0_CORE_CLK>,
+					<&clock_videocc VIDEO_CC_VCODEC0_AXI_CLK>;
+				clock-names = "core", "bus";
+				power-domains = <&clock_videocc VENUS_CORE0_GDSC>;
+			};
+
+			video-core1 {
+				compatible = "venus-core1", "venus-encoder";
+				clocks = <&clock_videocc VIDEO_CC_VCODEC1_CORE_CLK>,
+					<&clock_videocc VIDEO_CC_VCODEC1_AXI_CLK>;
+				clock-names = "core", "bus";
+				power-domains = <&clock_videocc VENUS_CORE1_GDSC>;
+			};
+		};
+
 		modem-pil@4080000 {
 			compatible = "qcom,sdm845-mss-pil";
 			reg = <0x04080000 0x408>, <0x04180000 0x48>;
@@ -1139,48 +1166,12 @@
 		};
 
 	};
-
-	firmware {
-		scm {
-			compatible = "qcom,scm-msm8996";
-		};
-	};
 };
 
 &apps_rsc {
 	clock_rpmh: qcom,rpmhclk {
 		compatible = "qcom,rpmh-clk-sdm845";
 		#clock-cells = <1>;
-	};
-
-	video-codec@aa00000 {
-		compatible = "qcom,sdm845-venus";
-		reg = <0x0aa00000 0xff000>;
-		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
-		power-domains = <&clock_videocc VENUS_GDSC>;
-		clocks = <&clock_videocc VIDEO_CC_VENUS_CTL_CORE_CLK>,
-			 <&clock_videocc VIDEO_CC_VENUS_AHB_CLK>,
-			 <&clock_videocc VIDEO_CC_VENUS_CTL_AXI_CLK>;
-		clock-names = "core", "iface", "bus";
-		iommus = <&apps_smmu 0x10a0 0x8>,
-			 <&apps_smmu 0x10b0 0x0>;
-		memory-region = <&venus_region>;
-
-		video-core0 {
-			compatible = "venus-core0", "venus-decoder";
-			clocks = <&clock_videocc VIDEO_CC_VCODEC0_CORE_CLK>,
-				 <&clock_videocc VIDEO_CC_VCODEC0_AXI_CLK>;
-			clock-names = "core", "bus";
-			power-domains = <&clock_videocc VENUS_CORE0_GDSC>;
-		};
-
-		video-core1 {
-			compatible = "venus-core1", "venus-encoder";
-			clocks = <&clock_videocc VIDEO_CC_VCODEC1_CORE_CLK>,
-				 <&clock_videocc VIDEO_CC_VCODEC1_AXI_CLK>;
-			clock-names = "core", "bus";
-			power-domains = <&clock_videocc VENUS_CORE1_GDSC>;
-		};
 	};
 };
 

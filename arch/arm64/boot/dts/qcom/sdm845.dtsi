@@ -304,6 +304,50 @@
 		method = "smc";
 	};
 
+	spi-bb-ec {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+
+		gpio-sck = <&tlmm 55 0>;
+		gpio-miso = <&tlmm 53 0>;
+		gpio-mosi = <&tlmm 54 0>;
+		cs-gpios = <&tlmm 56 0>;
+		num-chipselects = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_bb_ec>;
+
+		cros_ec: ec@0 {
+			compatible = "google,cros-ec-spi";
+			reg = <0>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <122 IRQ_TYPE_LEVEL_LOW>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&ec_ap_int_l>;
+			spi-max-frequency = <3000000>;
+		};
+	};
+
+	spi-bb-rom {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+
+		gpio-sck = <&tlmm 95 0>;
+		gpio-miso = <&tlmm 92 0>;
+		gpio-mosi = <&tlmm 91 0>;
+		cs-gpios = <&tlmm 90 0>;
+		num-chipselects = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_bb_rom>;
+
+		flashrom@0 {
+			compatible = "spidev";
+			reg = <0>;
+			spi-max-frequency = <38000000>;
+		};
+	};
+
 	soc: soc {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -372,6 +416,69 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio4", "gpio5";
+				};
+			};
+
+			ec_ap_int_l: ec-ap-int-l {
+				pinmux {
+					function = "gpio";
+					pins = "gpio122";
+					input-enable;
+					bias-pull-up;
+				};
+			};
+
+			spi_bb_ec: spi-bb-ec {
+				pinmux {
+					function = "gpio";
+					pins = "gpio53", "gpio54", "gpio55", "gpio56";
+				};
+				cs {
+					pins = "gpio56";
+					bias-disable;
+					output-high;
+				};
+				clk {
+					pins = "gpio55";
+					bias-pull-down;
+					output-low;
+				};
+				miso {
+					pins = "gpio53";
+					bias-pull-down;
+					input-enable;
+				};
+				mosi {
+					pins = "gpio54";
+					bias-pull-down;
+					output-low;
+				};
+			};
+
+			spi_bb_rom: spi-bb-rom {
+				pinmux {
+					function = "gpio";
+					pins = "gpio90", "gpio91", "gpio92", "gpio95";
+				};
+				cs {
+					pins = "gpio90";
+					bias-disable;
+					output-high;
+				};
+				clk {
+					pins = "gpio95";
+					bias-pull-down;
+					output-low;
+				};
+				miso {
+					pins = "gpio92";
+					bias-pull-down;
+					input-enable;
+				};
+				mosi {
+					pins = "gpio91";
+					bias-pull-down;
+					output-low;
 				};
 			};
 		};

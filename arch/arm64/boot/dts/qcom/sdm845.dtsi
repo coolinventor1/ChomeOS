@@ -795,7 +795,7 @@
 
 &apps_rsc {
 	clock_rpmh: qcom,rpmhclk {
-		compatible = "qcom,rpmh-clk-sdm845";
+		compatible = "qcom,sdm845-rpmh-clk";
 		#clock-cells = <1>;
 	};
 };

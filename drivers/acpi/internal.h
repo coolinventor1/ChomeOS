@@ -81,6 +81,8 @@ void acpi_lpss_init(void);
 
 void acpi_apd_init(void);
 
+void acpi_st_init(void);
+
 acpi_status acpi_hotplug_schedule(struct acpi_device *adev, u32 src);
 bool acpi_queue_hotplug_work(struct work_struct *work);
 void acpi_device_hotplug(struct acpi_device *adev, u32 src);

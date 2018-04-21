@@ -35,6 +35,7 @@
 #include <linux/i2c.h>
 #include <linux/input.h>
 #include <linux/acpi.h>
+#include <linux/platform_data/clk-st.h>
 
 #include "acp.h"
 #include "../codecs/da7219.h"
@@ -46,6 +47,7 @@
 static struct snd_soc_jack cz_jack;
 static struct clk *da7219_dai_clk;
 extern int bt_pad_enable;
+static struct clk *oscout1_clk;
 
 static int cz_da7219_init(struct snd_soc_pcm_runtime *rtd)
 {
@@ -55,6 +57,8 @@ static int cz_da7219_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 
 	dev_info(rtd->dev, "codec dai name = %s\n", codec_dai->name);
+
+	oscout1_clk = st_oscout_clk_get();
 
 	ret = snd_soc_dai_set_sysclk(codec_dai, DA7219_CLKSRC_MCLK,
 				     CZ_PLAT_CLK, SND_SOC_CLOCK_IN);
@@ -102,6 +106,11 @@ static int da7219_clk_enable(struct snd_pcm_substream *substream)
 		dev_err(rtd->dev, "can't enable master clock %d\n", ret);
 		return ret;
 	}
+	ret = clk_prepare_enable(oscout1_clk);
+	if (ret < 0) {
+		dev_err(rtd->dev, "can't enable mux clock %d\n", ret);
+		return ret;
+	}
 
 	return ret;
 }
@@ -109,6 +118,7 @@ static int da7219_clk_enable(struct snd_pcm_substream *substream)
 static void da7219_clk_disable(void)
 {
 	clk_disable_unprepare(da7219_dai_clk);
+	clk_disable_unprepare(oscout1_clk);
 }
 
 static const unsigned int channels[] = {

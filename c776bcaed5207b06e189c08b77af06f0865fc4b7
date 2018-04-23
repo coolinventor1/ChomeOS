@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daa4edbd_c7eadedd",
+        "filename": "net/mac80211-4.2/mesh.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-23T17:36:18Z",
+      "side": 1,
+      "message": "I guess  you need to check if the  meshlink_rssi_threshold  is set before comparing. if the threshold is not set then no need for this check. correct ?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 26,
+        "endLine": 1135,
+        "endChar": 63
+      },
+      "revId": "c776bcaed5207b06e189c08b77af06f0865fc4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

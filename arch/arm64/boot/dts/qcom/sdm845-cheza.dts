@@ -7,7 +7,9 @@
 
 /dts-v1/;
 
+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 #include "sdm845.dtsi"
+#include "pm8998.dtsi"
 
 / {
 	model = "Google Cheza";
@@ -28,6 +30,151 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	ppvar_sys: ppvar-sys-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvar_sys";
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	src_vph_pwr: src-vph-pwr-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "src_vph_pwr";
+
+		/* EC turns on with switchcap_on_l; always on for AP */
+		regulator-always-on;
+		regulator-boot-on;
+
+		/* TODO: What voltage? */
+
+		vin-supply = <&ppvar_sys>;
+	};
+
+	pp3500_a_vbob: pp3500-a-vbob-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "vreg_bob";
+
+		/* Comes on automatically when pp5000_ldo comes on */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3500000>;
+		regulator-max-microvolt = <3500000>;
+
+		vin-supply = <&ppvar_sys>;
+	};
+
+	pp5000_ldo: pp5000-ldo-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "pp5000_ldo";
+
+		/* EC turns on with en_pp5000_a; always on for AP */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+
+		vin-supply = <&ppvar_sys>;
+	};
+
+	src_vreg_bob: src-vreg-bob-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "src_vreg_bob";
+
+		/* EC turns on with vbob_en; always on for AP */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3500000>;
+		regulator-max-microvolt = <3500000>;
+
+		vin-supply = <&pp3500_a_vbob>;
+	};
+
+	/*
+	 * Apparently RPMh does not provide support for PM8998 S4 because it
+	 * is always-on; model it as a fixed regulator.
+	 */
+	src_pp1800_s4a: pm8998-smps4 {
+		compatible = "regulator-fixed";
+		regulator-name = "src_pp1800_s4a";
+
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
+	gpio-restart {
+		compatible = "gpio-restart";
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_rst_req>;
+		priority = <200>;
+	};
+
+	i2c-bb {
+		status = "ok";
+		sn65dsi86_bridge: bridge@2d {
+			#address-cells = <2>;
+			#size-cells = <1>;
+
+			status = "okay";
+
+			compatible = "ti,sn65dsi86";
+			reg = <0x2d>;
+
+			interrupt-parent = <&tlmm>;
+			interrupts = <31 2>;
+
+			sn,irq-gpio = <&tlmm 32 0>;
+			sn,enable-gpio = <&tlmm 43 0>;
+			sn,panel-bklt-en = <&tlmm 37 0>;
+			sn,panel-bklt-ctrl = <&tlmm 9 0>;
+			sn,panel-bias-en = <&tlmm 102 0>;
+
+			vcca-supply = <&src_pp1200_l2a>;
+
+			pinctrl-names = "default","sleep";
+			pinctrl-0 = <&sn65dsi86_active>;
+			pinctrl-1 = <&sn65dsi86_suspend>;
+			#sound-dai-cells = <1>;
+
+			sn,custom-modes {
+				sn,customize-mode-id@0 {
+					sn,mode-h-active = <2160>;
+					sn,mode-h-front-porch = <48>;
+					sn,mode-h-pulse-width = <32>;
+					sn,mode-h-back-porch = <80>;
+					sn,mode-h-active-high;
+					sn,mode-v-active = <1440>;
+					sn,mode-v-front-porch = <3>;
+					sn,mode-v-pulse-width = <10>;
+					sn,mode-v-back-porch = <27>;
+					sn,mode-v-active-high;
+					sn,mode-refresh-rate = <60>;
+					sn,mode-clock-in-khz = <128000>;
+
+				};
+			};
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					sn65dsi86_in: endpoint {
+						remote-endpoint = <&dsi0_out>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+					sn65dsi86_out: endpoint {
+					remote-endpoint = <&edp_con>;
+					};
+				};
+			};
+		};
+	};
 };
 
 &soc {
@@ -37,6 +184,38 @@
 		serial@a84000 {
 			status = "okay";
 		};
+	};
+
+	edp-out {
+		compatible = "edp-connector";
+		type = "a";
+
+		port {
+			edp_con: endpoint {
+				remote-endpoint = <&sn65dsi86_out>;
+			};
+		};
+	};
+
+	ufshc@1d84000 {
+		status = "okay";
+
+		vcc-supply = <&src_pp2950_l20a>;
+		vcc-voltage-level = <2950000 2960000>;
+		vcc-max-microamp = <600000>;
+		vccq2-max-microamp = <600000>;
+
+		qcom,vddp-ref-clk-supply = <&vddpx_10>;
+		qcom,vddp-ref-clk-max-microamp = <100>;
+	};
+
+	ufsphy_mem@1d87000 {
+		status = "okay";
+
+		vdda-phy-supply = <&vdda_ufs1_core>;
+		vdda-pll-supply = <&vdda_ufs1_1p2>;
+		vdda-phy-max-microamp = <62900>;
+		vdda-pll-max-microamp = <18300>;
 	};
 
 	pinctrl@3400000 {
@@ -191,6 +370,19 @@
 				  "RFFE1_DATA",
 				  "RFFE1_CLK";
 
+		ap_rst_req: ap-rst-req {
+			pins = "gpio116";
+			bias-disable;
+		};
+
+		qup-i2c3-default {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
 		qup-uart2-default {
 			pinconf-tx {
 				pins = "gpio4";
@@ -211,5 +403,675 @@
 				bias-pull-down;
 			};
 		};
+
+		sdc2_clk_on: sdc2-clk-on {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <16>;
+			};
+		};
+
+		sdc2_clk_off: sdc2-clk-off {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_cmd_on: sdc2-cmd-on {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_cmd_off: sdc2-cmd-off {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_data_on: sdc2-data-on {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_data_off: sdc2-data-off {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sd_cd_odl: sd-cd-odl {
+			mux {
+				pins = "gpio44";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio44";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+	};
+
+	sdhci@8804000 {
+		status = "okay";
+
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&sdc2_clk_on  &sdc2_cmd_on &sdc2_data_on
+			     &sd_cd_odl>;
+		pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off
+			     &sd_cd_odl>;
+
+		vdd-supply = <&src_pp2950_l21a>;
+		qcom,vdd-voltage-level = <2950000 2960000>;
+		qcom,vdd-current-level = <200 800000>;
+
+		vdd-io-supply = <&vddpx_2>;
+		qcom,vdd-io-voltage-level = <1808000 2960000>;
+		qcom,vdd-io-current-level = <200 22000>;
+
+		cd-gpios = <&tlmm 44 GPIO_ACTIVE_LOW>;
+	};
+
+	phy@88e2000 {
+		status = "okay";
+
+		vdd-supply = <&vdda_usb1_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+	};
+
+	phy@88e3000 {
+		status = "okay";
+
+		vdd-supply = <&vdda_usb2_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+	};
+
+	phy@88e8000 {
+		status = "okay";
+
+		vdda-phy-supply = <&vdda_usb1_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb1_ss_core>;
+	};
+
+	phy@88eb000 {
+		status = "okay";
+
+		vdda-phy-supply = <&vdda_usb2_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb2_ss_core>;
+	};
+
+	usb@a600000 {
+		status = "okay";
+	};
+
+	usb@a800000 {
+		status = "okay";
+	};
+
+	mdss@ae00000 {
+			status = "ok";
+
+			mdp@ae00000 {
+				status = "ok";
+			};
+
+			dsi@ae94000 {
+				status = "ok";
+				vdda-supply = <&vdda_mipi_dsi0_1p2>;
+				ports {
+					port@1 {
+						endpoint {
+							remote-endpoint = <&sn65dsi86_in>;
+							data-lanes = <0 1 2 3>;
+						};
+					};
+				};
+			};
+
+			dsi-phy@ae94400 {
+				status = "okay";
+
+				vdds-supply = <&vdda_mipi_dsi0_pll>;
+			};
+
+	};
+
+	rsc@179c0000 {
+		pm8998-rpmh-regulators {
+			compatible = "qcom,pm8998-rpmh-regulators";
+			qcom,pmic-id = "a";
+
+			vdd-s1-supply = <&src_vph_pwr>;
+			vdd-s2-supply = <&src_vph_pwr>;
+			vdd-s3-supply = <&src_vph_pwr>;
+			vdd-s4-supply = <&src_vph_pwr>;
+			vdd-s5-supply = <&src_vph_pwr>;
+			vdd-s6-supply = <&src_vph_pwr>;
+			vdd-s7-supply = <&src_vph_pwr>;
+			vdd-s8-supply = <&src_vph_pwr>;
+			vdd-s9-supply = <&src_vph_pwr>;
+			vdd-s10-supply = <&src_vph_pwr>;
+			vdd-s11-supply = <&src_vph_pwr>;
+			vdd-s12-supply = <&src_vph_pwr>;
+			vdd-s13-supply = <&src_vph_pwr>;
+			vdd-l1-l27-supply = <&src_pp1025_s7a>;
+			vdd-l2-l8-l17-supply = <&src_pp1350_s3a>;
+			vdd-l3-l11-supply = <&src_pp1025_s7a>;
+			vdd-l4-l5-supply = <&src_pp1025_s7a>;
+			vdd-l6-supply = <&src_vph_pwr>;
+			vdd-l7-l12-l14-l15-supply = <&src_pp2040_s5a>;
+			vdd-l9-supply = <&src_pp2040_s5a>;
+			vdd-l10-l23-l25-supply = <&src_vreg_bob>;
+			vdd-l13-l19-l21-supply = <&src_vreg_bob>;
+			vdd-l16-l28-supply = <&src_vreg_bob>;
+			vdd-l18-l22-supply = <&src_vreg_bob>;
+			vdd-l20-l24-supply = <&src_vreg_bob>;
+			vdd-l26-supply = <&src_pp1350_s3a>;
+			vin-lvs-1-2-supply = <&src_pp1800_s4a>;
+
+			src_pp1125_s2a: smps2 {
+				regulator-min-microvolt = <1100000>;
+				regulator-max-microvolt = <1100000>;
+			};
+
+			src_pp1350_s3a: smps3 {
+				regulator-min-microvolt = <1352000>;
+				regulator-max-microvolt = <1352000>;
+			};
+
+			src_pp2040_s5a: smps5 {
+				regulator-min-microvolt = <1904000>;
+				regulator-max-microvolt = <2040000>;
+			};
+
+			src_pp1025_s7a: smps7 {
+				regulator-min-microvolt = <900000>;
+				regulator-max-microvolt = <1028000>;
+			};
+
+			/* TODO: src_pp750_s10_11_12a_a: smps10 */
+			/* TODO: src_pp750_s10_11_12a_b: smps11 */
+			/* TODO: src_pp750_s10_11_12a_c: smps12 */
+			/* TODO: src_pp750_s13a: smps13 */
+
+			vdd_qusb_hs0:
+			vdda_hp_pcie_core:
+			vdda_mipi_csi0_0p9:
+			vdda_mipi_csi1_0p9:
+			vdda_mipi_csi2_0p9:
+			vdda_mipi_dsi0_pll:
+			vdda_mipi_dsi1_pll:
+			vdda_qlink_lv:
+			vdda_qlink_lv_ck:
+			vdda_qrefs_0p875:
+			vdda_pcie_core:
+			vdda_pll_cc_ebi01:
+			vdda_pll_cc_ebi23:
+			vdda_sp_sensor:
+			vdda_ufs1_core:
+			vdda_ufs2_core:
+			vdda_usb1_ss_core:
+			vdda_usb2_ss_core:
+			src_pp875_l1a: ldo1 {
+				regulator-min-microvolt = <880000>;
+				regulator-max-microvolt = <880000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			vddpx_10:
+			src_pp1200_l2a: ldo2 {
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <30000 500000>;
+				regulator-always-on;
+			};
+
+			pp1000_l3a_sdr845: ldo3 {
+				regulator-min-microvolt = <1000000>;
+				regulator-max-microvolt = <1000000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp800_l5a: ldo5 {
+				regulator-min-microvolt = <800000>;
+				regulator-max-microvolt = <800000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1800_l6a: ldo6 {
+				regulator-min-microvolt = <1856000>;
+				regulator-max-microvolt = <1856000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			pp1800_l7a_wcn3990: ldo7 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1200_l8a: ldo8 {
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1248000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1800_l9a: ldo9 {
+				regulator-min-microvolt = <1704000>;
+				regulator-max-microvolt = <2928000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1800_l10a: ldo10 {
+				regulator-min-microvolt = <1704000>;
+				regulator-max-microvolt = <2928000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			pp1000_l11a_sdr845: ldo11 {
+				regulator-min-microvolt = <1000000>;
+				regulator-max-microvolt = <1048000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			vdd_qfprom:
+			vdd_qfprom_sp:
+			vdda_apc1_cs_1p8:
+			vdda_gfx_cs_1p8:
+			vdda_qrefs_1p8:
+			vdda_qusb_hs0_1p8:
+			vddpx_11:
+			src_pp1800_l12a: ldo12 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			/*
+			 * NOTE: this rail should have been called
+			 * src_pp2950_l13a in the schematic
+			 */
+			vddpx_2:
+			src_pp3300_l13a: ldo13 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			src_pp1800_l14a: ldo14 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1880000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+
+				/* TODO: is below correct? */
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			src_pp1800_l15a: ldo15 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			pp2700_l16a: ldo16 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2704000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1300_l17a: ldo17 {
+				regulator-min-microvolt = <1304000>;
+				regulator-max-microvolt = <1304000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			pp2700_l18a: ldo18 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp3000_l19a: ldo19 {
+				regulator-min-microvolt = <2856000>;
+				regulator-max-microvolt = <3104000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp2950_l20a: ldo20 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			src_pp2950_l21a: ldo21 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			src_pp2850_l22a: ldo22 {
+				regulator-min-microvolt = <2864000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			pp3300_l23a_ch1_wcn3990: ldo23 {
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			vdda_qusb_hs0_3p1:
+			src_pp3075_l24a: ldo24 {
+				regulator-min-microvolt = <3088000>;
+				regulator-max-microvolt = <3088000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <10000 500000>;
+			};
+
+			pp3300_l25a_ch0_wcn3990: ldo25 {
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			vdda_hp_pcie_1p2:
+			vdda_hv_ebi0:
+			vdda_hv_ebi1:
+			vdda_hv_ebi2:
+			vdda_hv_ebi3:
+			vdda_mipi_csi_1p25:
+			vdda_mipi_dsi0_1p2:
+			vdda_mipi_dsi1_1p2:
+			vdda_pcie_1p2:
+			vdda_ufs1_1p2:
+			vdda_ufs2_1p2:
+			vdda_usb1_ss_1p2:
+			vdda_usb2_ss_1p2:
+			src_pp1200_l26a: ldo26 {
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp3300_l28a: ldo28 {
+				regulator-min-microvolt = <2856000>;
+				regulator-max-microvolt = <3008000>;
+				regulator-initial-mode =
+					<RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				regulator-allowed-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					 RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-max-microamps = <1 500000>;
+			};
+
+			src_pp1800_lvs1: lvs1 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+			};
+
+			src_pp1800_lvs2: lvs2 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+			};
+		};
+
+		pm8005-rpmh-regulators {
+			compatible = "qcom,pm8005-rpmh-regulators";
+			qcom,pmic-id = "c";
+
+			src_pp600_s3c: smps3 {
+				regulator-min-microvolt = <600000>;
+				regulator-max-microvolt = <600000>;
+			};
+		};
 	};
 };
+
+&i2c3 {
+	status = "disabled";
+};
+

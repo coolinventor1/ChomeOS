@@ -8,6 +8,7 @@
 /dts-v1/;
 
 #include "sdm845.dtsi"
+#include "pm8998.dtsi"
 
 / {
 	model = "Google Cheza";
@@ -28,6 +29,80 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	gpio-restart {
+		compatible = "gpio-restart";
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_rst_req>;
+		priority = <200>;
+	};
+
+	i2c-bb {
+		status = "ok";
+		sn65dsi86_bridge: bridge@2d {
+			#address-cells = <2>;
+			#size-cells = <1>;
+
+			status = "okay";
+
+			compatible = "ti,sn65dsi86";
+			reg = <0x2d>;
+
+			interrupt-parent = <&tlmm>;
+			interrupts = <31 2>;
+
+			sn,irq-gpio = <&tlmm 32 0>;
+			sn,enable-gpio = <&tlmm 43 0>;
+			sn,panel-bklt-en = <&tlmm 37 0>;
+			sn,panel-bklt-ctrl = <&tlmm 9 0>;
+			sn,panel-bias-en = <&tlmm 102 0>;
+
+			vcca-supply = <&pm8998_l2>;
+
+			pinctrl-names = "default","sleep";
+			pinctrl-0 = <&sn65dsi86_active>;
+			pinctrl-1 = <&sn65dsi86_suspend>;
+			#sound-dai-cells = <1>;
+
+			sn,custom-modes {
+				sn,customize-mode-id@0 {
+					sn,mode-h-active = <2160>;
+					sn,mode-h-front-porch = <48>;
+					sn,mode-h-pulse-width = <32>;
+					sn,mode-h-back-porch = <80>;
+					sn,mode-h-active-high;
+					sn,mode-v-active = <1440>;
+					sn,mode-v-front-porch = <3>;
+					sn,mode-v-pulse-width = <10>;
+					sn,mode-v-back-porch = <27>;
+					sn,mode-v-active-high;
+					sn,mode-refresh-rate = <60>;
+					sn,mode-clock-in-khz = <128000>;
+
+				};
+			};
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					sn65dsi86_in: endpoint {
+						remote-endpoint = <&dsi0_out>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+					sn65dsi86_out: endpoint {
+					remote-endpoint = <&edp_con>;
+					};
+				};
+			};
+		};
+	};
 };
 
 &soc {
@@ -39,7 +114,203 @@
 		};
 	};
 
+	edp-out {
+		compatible = "edp-connector";
+		type = "a";
+
+		port {
+			edp_con: endpoint {
+				remote-endpoint = <&sn65dsi86_out>;
+			};
+		};
+	};
+
+	ufshc@1d84000 {
+		status = "okay";
+
+		vcc-supply = <&pm8998_l20>;
+		vcc-voltage-level = <2950000 2960000>;
+		vcc-max-microamp = <600000>;
+		vccq2-max-microamp = <600000>;
+
+		qcom,vddp-ref-clk-supply = <&pm8998_l2>;
+		qcom,vddp-ref-clk-max-microamp = <100>;
+	};
+
+	ufsphy_mem@1d87000 {
+		status = "okay";
+
+		vdda-phy-supply = <&pm8998_l1>; /* 0.88v */
+		vdda-pll-supply = <&pm8998_l26>; /* 1.2v */
+		vdda-phy-max-microamp = <62900>;
+		vdda-pll-max-microamp = <18300>;
+	};
+
 	pinctrl@3400000 {
+		gpio-line-names = "AP_SPI_FP_MISO",
+				  "AP_SPI_FP_MOSI",
+				  "AP_SPI_FP_CLK",
+				  "AP_SPI_FP_CS_L",
+				  "UART_AP_TX_DBG_RX",
+				  "UART_DBG_TX_AP_RX",
+				  "",
+				  "FP_RST_L",
+				  "FCAM_EN",
+				  "EDP_BKLTCTL",
+				  "EDP_BRIJ_IRQ",
+				  "EC_IN_RW_ODL",
+				  "",
+				  "RCAM_MCLK",
+				  "FCAM_MCLK",
+				  "",
+				  "RCAM_EN",
+				  "CCI0_SDA",
+				  "CCI0_SCL",
+				  "CCI1_SDA",
+				  "CCI1_SCL",
+				  "FCAM_RST_L",
+				  "",
+				  "PEN_RST_L",
+				  "PEN_IRQ_L",
+				  "",
+				  "RCAM_VSYNC",
+				  "ESIM_MISO",
+				  "ESIM_MOSI",
+				  "ESIM_CLK",
+				  "ESIM_CS_L",
+				  "AP_PEN_1V8_SDA",
+				  "AP_PEN_1V8_SCL",
+				  "AP_TS_I2C_SDA",
+				  "AP_TS_I2C_SCL",
+				  "RCAM_RST_L",
+				  "",
+				  "AP_EDP_BKLTEN",
+				  "AP_BRD_ID1",
+				  "BOOT_CONFIG_4",
+				  "AMP_IRQ_L",
+				  "EDP_BRIJ_I2C_SDA",
+				  "EDP_BRIJ_I2C_SCL",
+				  "EN_PP3300_DX_EDP",
+				  "SD_CD_ODL",
+				  "BT_UART_RTS",
+				  "BT_UART_CTS",
+				  "BT_UART_RXD",
+				  "BT_UART_TXD",
+				  "AMP_I2C_SDA",
+				  "AMP_I2C_SCL",
+				  "AP_BRD_ID3",
+				  "",
+				  "AP_EC_SPI_MISO",
+				  "AP_EC_SPI_MOSI",
+				  "AP_EC_SPI_CLK",
+				  "AP_EC_SPI_CS_L",
+				  "FORCED_USB_BOOT",
+				  "AMP_BCLK",
+				  "AMP_LRCLK",
+				  "AMP_DOUT",
+				  "AMP_DIN",
+				  "AP_BRD_ID2",
+				  "PEN_PDCT_L",
+				  "HP_MCLK",
+				  "HP_BCLK",
+				  "HP_LRCLK",
+				  "HP_DOUT",
+				  "HP_DIN",
+				  "",
+				  "",
+				  "",
+				  "",
+				  "BT_SLIMBUS_DATA",
+				  "BT_SLIMBUS_CLK",
+				  "AMP_RESET_L",
+				  "",
+				  "FCAM_VSYNC",
+				  "",
+				  "AP_SKU_ID1",
+				  "EC_WOV_BCLK",
+				  "EC_WOV_LRCLK",
+				  "EC_WOV_DOUT",
+				  "",
+				  "",
+				  "AP_H1_SPI_MISO",
+				  "AP_H1_SPI_MOSI",
+				  "AP_H1_SPI_CLK",
+				  "AP_H1_SPI_CS_L",
+				  "",
+				  "AP_SPI_CS0_L",
+				  "AP_SPI_MOSI",
+				  "AP_SPI_MISO",
+				  "",
+				  "",
+				  "AP_SPI_CLK",
+				  "",
+				  "RFFE6_CLK",
+				  "RFFE6_DATA",
+				  "BOOT_CONFIG_1",
+				  "BOOT_CONFIG_2",
+				  "BOOT_CONFIG_0",
+				  "EDP_BRIJ_EN",
+				  "",
+				  "USB_HS_TX_EN",
+				  "UIM2_DATA",
+				  "UIM2_CLK",
+				  "UIM2_RST",
+				  "UIM2_PRESENT",
+				  "UIM1_DATA",
+				  "UIM1_CLK",
+				  "UIM1_RST",
+				  "",
+				  "AP_SKU_ID2",
+				  "SDM_GRFC_8",
+				  "SDM_GRFC_9",
+				  "AP_RST_REQ",
+				  "HP_IRQ",
+				  "TS_RESET_L",
+				  "PEN_EJECT_ODL",
+				  "HUB_RST_L",
+				  "FP_TO_AP_IRQ",
+				  "AP_EC_INT_L",
+				  "",
+				  "",
+				  "TS_INT_L",
+				  "LTE_PA_THERM2",
+				  "SDM_GRFC_3",
+				  "LTE_PA_THERM1",
+				  "H1_AP_INT_ODL",
+				  "QLINK_REQ",
+				  "QLINK_EN",
+				  "SDM_GRFC_2",
+				  "BOOT_CONFIG_3",
+				  "WMSS_RESET_L",
+				  "SDM_GRFC_0",
+				  "SDM_GRFC_1",
+				  "RFFE3_DATA",
+				  "RFFE3_CLK",
+				  "RFFE4_DATA",
+				  "RFFE4_CLK",
+				  "RFFE5_DATA",
+				  "RFFE5_CLK",
+				  "GNSS_EN",
+				  "WCI2_LTE_COEX_RXD",
+				  "WCI2_LTE_COEX_TXD",
+				  "AP_RAM_ID1",
+				  "AP_RAM_ID2",
+				  "RFFE1_DATA",
+				  "RFFE1_CLK";
+
+		ap_rst_req: ap-rst-req {
+			pins = "gpio116";
+			bias-disable;
+		};
+
+		qup-i2c3-default {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
 		qup-uart2-default {
 			pinconf-tx {
 				pins = "gpio4";
@@ -60,5 +331,120 @@
 				bias-pull-down;
 			};
 		};
+
+		sdc2_clk_on: sdc2-clk-on {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <16>;
+			};
+		};
+
+		sdc2_clk_off: sdc2-clk-off {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_cmd_on: sdc2-cmd-on {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_cmd_off: sdc2-cmd-off {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_data_on: sdc2-data-on {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_data_off: sdc2-data-off {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sd_cd_odl: sd-cd-odl {
+			mux {
+				pins = "gpio44";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio44";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
 	};
+
+	sdhci@8804000 {
+		status = "okay";
+
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&sdc2_clk_on  &sdc2_cmd_on &sdc2_data_on
+			     &sd_cd_odl>;
+		pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off
+			     &sd_cd_odl>;
+
+		vdd-supply = <&pm8998_l21>;
+		qcom,vdd-voltage-level = <2950000 2960000>;
+		qcom,vdd-current-level = <200 800000>;
+
+		vdd-io-supply = <&pm8998_l13>;
+		qcom,vdd-io-voltage-level = <1808000 2960000>;
+		qcom,vdd-io-current-level = <200 22000>;
+
+		cd-gpios = <&tlmm 44 GPIO_ACTIVE_LOW>;
+	};
+
+	mdss@ae00000 {
+			status = "ok";
+
+			mdp@ae00000 {
+				status = "ok";
+			};
+
+			dsi@ae94000 {
+				status = "ok";
+				vdda-supply = <&pm8998_l26>;
+				ports {
+					port@1 {
+						endpoint {
+							remote-endpoint = <&sn65dsi86_in>;
+							data-lanes = <0 1 2 3>;
+						};
+					};
+				};
+			};
+
+			dsi-phy@ae94400 {
+				status = "okay";
+
+				vdds-supply = <&pm8998_l1>;
+			};
+
+	};
+
 };
+
+&i2c3 {
+	status = "disabled";
+};
+

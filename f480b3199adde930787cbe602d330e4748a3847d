@@ -22,6 +22,30 @@
       "revId": "f480b3199adde930787cbe602d330e4748a3847d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ac83b10_244aa485",
+        "filename": "net/wireless-4.2/mesh.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-04-24T09:21:44Z",
+      "side": 0,
+      "message": "The existing rssi_threshold is retained and new variable \"meshlink_rssi_threshold\" is created for checking rssi_threshold.",
+      "parentUuid": "dff0fa5d_ebd659d9",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "f480b3199adde930787cbe602d330e4748a3847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

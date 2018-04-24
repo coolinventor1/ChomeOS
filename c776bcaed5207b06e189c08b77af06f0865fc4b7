@@ -22,6 +22,30 @@
       "revId": "c776bcaed5207b06e189c08b77af06f0865fc4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ef32745_a9b84770",
+        "filename": "net/mac80211-4.2/mesh.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-04-24T09:21:44Z",
+      "side": 1,
+      "message": "If the threshold is not set, meshlink_rssi_threshold will be zero and will not be compared with the received signal strength value to form a mesh link.",
+      "parentUuid": "daa4edbd_c7eadedd",
+      "range": {
+        "startLine": 1135,
+        "startChar": 26,
+        "endLine": 1135,
+        "endChar": 63
+      },
+      "revId": "c776bcaed5207b06e189c08b77af06f0865fc4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5e0a747_6a38d54a",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-04-24T05:55:03Z",
+      "side": 1,
+      "message": "This looks nice, I was going in the path of changing snd_soc framework in kernel side to pass on the mclk to it.\n\nWill give a shot and come back to you.",
+      "parentUuid": "21731bd4_c73603db",
+      "range": {
+        "startLine": 1618,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 26
+      },
+      "revId": "c5379db5fd3dc748773782e15af797b5ca6a854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54574368_172965cb",
         "filename": "sound/soc/codecs/da7219.c",
         "patchSetId": 2

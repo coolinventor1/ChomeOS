@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5615c63_5ff25eb4",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-24T20:10:43Z",
+      "side": 1,
+      "message": "What is this function intended to do? flush / drain the TX queue? If so, if we return from this fuinction withoutdraining the queue, are there buffers left over that may not get freed?",
+      "range": {
+        "startLine": 2290,
+        "startChar": 11,
+        "endLine": 2290,
+        "endChar": 40
+      },
+      "revId": "eefc8dbcbd655475fbc5c79d87e9cfdd5ade4813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9659760e_6c771966",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-24T20:10:43Z",
+      "side": 1,
+      "message": "ENODEV",
+      "range": {
+        "startLine": 2299,
+        "startChar": 10,
+        "endLine": 2299,
+        "endChar": 13
+      },
+      "revId": "eefc8dbcbd655475fbc5c79d87e9cfdd5ade4813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56be936d_96204ab7",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-24T20:10:43Z",
+      "side": 1,
+      "message": "Is this lock needed to access trans_pcie-\u003escheduled_for_removal? If not, may be we can move the change before this?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 1,
+        "endLine": 1178,
+        "endChar": 44
+      },
+      "revId": "eefc8dbcbd655475fbc5c79d87e9cfdd5ade4813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e593a31_594cb8f3",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-24T20:10:43Z",
+      "side": 1,
+      "message": "use -ENOVDEV?",
+      "range": {
+        "startLine": 1182,
+        "startChar": 10,
+        "endLine": 1182,
+        "endChar": 13
+      },
+      "revId": "eefc8dbcbd655475fbc5c79d87e9cfdd5ade4813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b17852a_3ea30db5",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-24T20:10:43Z",
+      "side": 1,
+      "message": "ENODEV may be better.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 10,
+        "endLine": 1950,
+        "endChar": 13
+      },
+      "revId": "eefc8dbcbd655475fbc5c79d87e9cfdd5ade4813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21731bd4_c73603db",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:48:52Z",
+      "side": 1,
+      "message": "How about:\n  Add another property for specifying mclk\u0027s name.\n  Have coreboot fill in \"oscout1\" via ACPI.\n  Then, if mclk_name is provided, use mclk \u003d devm_clk_get(NULL, mclk_name) instead of devm_clk_get(codec-\u003edev, \"mclk\"), below.",
+      "range": {
+        "startLine": 1618,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 26
+      },
+      "revId": "c5379db5fd3dc748773782e15af797b5ca6a854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54574368_172965cb",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:48:52Z",
+      "side": 1,
+      "message": "right here da7219 is looking for its mclk.  We just need to give it oscout1.",
+      "range": {
+        "startLine": 1903,
+        "startChar": 0,
+        "endLine": 1912,
+        "endChar": 2
+      },
+      "revId": "c5379db5fd3dc748773782e15af797b5ca6a854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

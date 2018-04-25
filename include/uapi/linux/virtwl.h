@@ -19,6 +19,8 @@ enum virtwl_ioctl_new_type {
 	VIRTWL_IOCTL_NEW_PIPE_READ,
 	/* create a new virtwl pipe that is writable via the returned fd */
 	VIRTWL_IOCTL_NEW_PIPE_WRITE,
+	/* create a new virtwl dmabuf that is writable via the returned fd */
+	VIRTWL_IOCTL_NEW_DMABUF,
 };
 
 struct virtwl_ioctl_new {
@@ -28,6 +30,15 @@ struct virtwl_ioctl_new {
 	__u32 size; /* size of allocation if type == VIRTWL_IOCTL_NEW_ALLOC */
 };
 
+struct virtwl_ioctl_new_dmabuf {
+	struct virtwl_ioctl_new base;
+	__u32 width; /* width in pixels if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 height; /* height in pixels if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 format; /* format if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 stride[3]; /* return strides if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 offset[3]; /* return offsets if type == VIRTWL_IOCTL_NEW_DMABUF */
+};
+
 struct virtwl_ioctl_txn {
 	int fds[VIRTWL_SEND_MAX_ALLOCS];
 	__u32 len;
@@ -35,6 +46,8 @@ struct virtwl_ioctl_txn {
 };
 
 #define VIRTWL_IOCTL_NEW VIRTWL_IOWR(0x00, struct virtwl_ioctl_new)
+#define VIRTWL_IOCTL_NEW_DMABUF \
+	VIRTWL_IOWR(0x00, struct virtwl_ioctl_new_dmabuf)
 #define VIRTWL_IOCTL_SEND VIRTWL_IOR(0x01, struct virtwl_ioctl_txn)
 #define VIRTWL_IOCTL_RECV VIRTWL_IOW(0x02, struct virtwl_ioctl_txn)
 #define VIRTWL_IOCTL_MAXNR 3

@@ -876,7 +876,9 @@ static int virtwl_open(struct inode *inodep, struct file *filp)
 }
 
 static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
-				 uint32_t size, bool nonblock)
+				 uint32_t size, uint32_t width, uint32_t height,
+				 uint32_t format, bool nonblock,
+				 uint32_t *stride, uint32_t *offset)
 {
 	struct virtio_wl_ctrl_vfd_new *ctrl_new;
 	struct virtwl_vfd *vfd;
@@ -888,7 +890,8 @@ static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
 	if (type != VIRTWL_IOCTL_NEW_CTX &&
 		type != VIRTWL_IOCTL_NEW_ALLOC &&
 		type != VIRTWL_IOCTL_NEW_PIPE_READ &&
-		type != VIRTWL_IOCTL_NEW_PIPE_WRITE)
+		type != VIRTWL_IOCTL_NEW_PIPE_WRITE &&
+		type != VIRTWL_IOCTL_NEW_DMABUF)
 		return ERR_PTR(-EINVAL);
 
 	ctrl_new = kzalloc(sizeof(*ctrl_new), GFP_KERNEL);
@@ -921,22 +924,49 @@ static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
 	case VIRTWL_IOCTL_NEW_CTX:
 		ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_NEW_CTX;
 		ctrl_new->flags = VIRTIO_WL_VFD_WRITE | VIRTIO_WL_VFD_READ;
-		ctrl_new->size = 0;
+		ctrl_new->size = ctrl_new->width = ctrl_new->height =
+			ctrl_new->format = ctrl_new->stride0 =
+			ctrl_new->stride1 = ctrl_new->stride2 =
+			ctrl_new->offset0 = ctrl_new->offset1 =
+			ctrl_new->offset2 = 0;
 		break;
 	case VIRTWL_IOCTL_NEW_ALLOC:
 		ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_NEW;
 		ctrl_new->flags = 0;
 		ctrl_new->size = size;
+		ctrl_new->width = ctrl_new->height = ctrl_new->format =
+			ctrl_new->stride0 = ctrl_new->stride1 =
+			ctrl_new->stride2 = ctrl_new->offset0 =
+			ctrl_new->offset1 = ctrl_new->offset2 = 0;
 		break;
 	case VIRTWL_IOCTL_NEW_PIPE_READ:
 		ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_NEW_PIPE;
 		ctrl_new->flags = VIRTIO_WL_VFD_READ;
-		ctrl_new->size = 0;
+		ctrl_new->size = ctrl_new->width = ctrl_new->height =
+			ctrl_new->format = ctrl_new->stride0 =
+			ctrl_new->stride1 = ctrl_new->stride2 =
+			ctrl_new->offset0 = ctrl_new->offset1 =
+			ctrl_new->offset2 = 0;
 		break;
 	case VIRTWL_IOCTL_NEW_PIPE_WRITE:
 		ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_NEW_PIPE;
 		ctrl_new->flags = VIRTIO_WL_VFD_WRITE;
+		ctrl_new->size = ctrl_new->width = ctrl_new->height =
+			ctrl_new->format = ctrl_new->stride0 =
+			ctrl_new->stride1 = ctrl_new->stride2 =
+			ctrl_new->offset0 = ctrl_new->offset1 =
+			ctrl_new->offset2 = 0;
+		break;
+	case VIRTWL_IOCTL_NEW_DMABUF:
+		ctrl_new->hdr.type = VIRTIO_WL_CMD_VFD_NEW_DMABUF;
+		ctrl_new->flags = 0;
 		ctrl_new->size = 0;
+		ctrl_new->width = width;
+		ctrl_new->height = height;
+		ctrl_new->format = format;
+		ctrl_new->stride0 = ctrl_new->stride1 =
+			ctrl_new->stride2 = ctrl_new->offset0 =
+			ctrl_new->offset1 = ctrl_new->offset2 = 0;
 		break;
 	default:
 		ret = -EINVAL;
@@ -962,6 +992,15 @@ static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
 	vfd->flags = ctrl_new->flags;
 
 	mutex_unlock(&vfd->lock);
+
+	if (type == VIRTWL_IOCTL_NEW_DMABUF) {
+		stride[0] = ctrl_new->stride0;
+		stride[1] = ctrl_new->stride1;
+		stride[2] = ctrl_new->stride2;
+		offset[0] = ctrl_new->offset0;
+		offset[1] = ctrl_new->offset1;
+		offset[2] = ctrl_new->offset2;
+	}
 
 	kfree(ctrl_new);
 	return vfd;
@@ -1073,26 +1112,30 @@ static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 	}
 }
 
-static long virtwl_ioctl_new(struct file *filp, void __user *ptr)
+static long virtwl_ioctl_new(struct file *filp, void __user *ptr,
+			     unsigned int in_size)
 {
 	struct virtwl_info *vi = filp->private_data;
 	struct virtwl_vfd *vfd;
-	struct virtwl_ioctl_new ioctl_new;
+	struct virtwl_ioctl_new_dmabuf ioctl_new;
+	unsigned int size = min_t(unsigned int, in_size, sizeof(ioctl_new));
 	int ret;
 
 	/* Early check for user error. */
-	ret = !access_ok(VERIFY_WRITE, ptr, sizeof(struct virtwl_ioctl_new));
+	ret = !access_ok(VERIFY_WRITE, ptr, size);
 	if (ret)
 		return -EFAULT;
 
-	ret = copy_from_user(&ioctl_new, ptr, sizeof(struct virtwl_ioctl_new));
+	ret = copy_from_user(&ioctl_new, ptr, size);
 	if (ret)
 		return -EFAULT;
 
-	ioctl_new.size = PAGE_ALIGN(ioctl_new.size);
+	ioctl_new.base.size = PAGE_ALIGN(ioctl_new.base.size);
 
-	vfd = do_new(vi, ioctl_new.type, ioctl_new.size,
-		     filp->f_flags & O_NONBLOCK);
+	vfd = do_new(vi, ioctl_new.base.type, ioctl_new.base.size,
+		     ioctl_new.width,  ioctl_new.height, ioctl_new.format,
+		     filp->f_flags & O_NONBLOCK, ioctl_new.stride,
+		     ioctl_new.offset);
 	if (IS_ERR(vfd))
 		return PTR_ERR(vfd);
 
@@ -1103,11 +1146,11 @@ static long virtwl_ioctl_new(struct file *filp, void __user *ptr)
 		return ret;
 	}
 
-	ioctl_new.fd = ret;
-	ret = copy_to_user(ptr, &ioctl_new, sizeof(struct virtwl_ioctl_new));
+	ioctl_new.base.fd = ret;
+	ret = copy_to_user(ptr, &ioctl_new, size);
 	if (ret) {
 		/* The release operation will handle freeing this alloc */
-		sys_close(ioctl_new.fd);
+		sys_close(ioctl_new.base.fd);
 		return -EFAULT;
 	}
 
@@ -1122,7 +1165,8 @@ static long virtwl_ioctl_ptr(struct file *filp, unsigned int cmd,
 
 	switch (cmd) {
 	case VIRTWL_IOCTL_NEW:
-		return virtwl_ioctl_new(filp, ptr);
+	case VIRTWL_IOCTL_NEW_DMABUF:
+		return virtwl_ioctl_new(filp, ptr, _IOC_SIZE(cmd));
 	default:
 		return -ENOTTY;
 	}
@@ -1286,11 +1330,13 @@ static struct virtio_device_id id_table[] = {
 };
 
 static unsigned int features_legacy[] = {
-	VIRTIO_WL_F_TRANS_FLAGS
+	VIRTIO_WL_F_TRANS_FLAGS,
+	VIRTIO_WL_F_DMABUF
 };
 
 static unsigned int features[] = {
-	VIRTIO_WL_F_TRANS_FLAGS
+	VIRTIO_WL_F_TRANS_FLAGS,
+	VIRTIO_WL_F_DMABUF
 };
 
 static struct virtio_driver virtio_wl_driver = {

@@ -428,6 +428,11 @@ camera: &i2c7 {
 &cros_ec {
 	interrupt-parent = <&gpio1>;
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+
+	chromeos_throttling_ec: chromeos-throttling_ec {
+		compatible = "google,chromeos-throttling-ec";
+		#thermal-sensor-cells = <0>;
+	};
 };
 
 &cru {
@@ -836,5 +841,45 @@ camera: &i2c7 {
 	/* Default pull-up, but just to be clear */
 	wlan_rf_kill_1v8_l: wlan-rf-kill-1v8-l {
 		rockchip,pins = <0 5 RK_FUNC_GPIO &pcfg_pull_up>;
+	};
+};
+
+&thermal_zones {
+	discharge-current {
+		polling-delay-passive = <100>; /* milliseconds */
+		polling-delay = <1000>; /* milliseconds */
+		thermal-sensors = <&chromeos_throttling_ec>;
+		thermal-governor = "step_wise";
+
+		trips {
+			high_discharge_current: high-discharge-current {
+				temperature = <100000>;	/* millicelsius */
+				hysteresis = <1>;	/* millicelsius */
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			/* Big cores */
+			map0 {
+				trip = <&high_discharge_current>;
+				/* 1.416 GHz */
+				cooling-device = <&cpu_b0 3 3>;
+			};
+
+			/* Little cores */
+			map1 {
+				trip = <&high_discharge_current>;
+				/* 1.2 GHz */
+				cooling-device = <&cpu_l0 2 2>;
+			};
+
+			/* GPU */
+			map2 {
+				trip = <&high_discharge_current>;
+				/* 600 MHz */
+				cooling-device = <&gpu 1 1>;
+			};
+		};
 	};
 };

@@ -928,6 +928,11 @@ ap_i2c_audio: &i2c8 {
 		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
 		spi-max-frequency = <3000000>;
 
+		keyboard-controller {
+			compatible = "google,cros-ec-keyb";
+			google,no-internal-keyboard;
+		};
+
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
 			google,remote-bus = <4>;
@@ -1081,7 +1086,6 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
-#include "common/cros-ec-keyboard.dtsi"
 #include "common/cros-ec-sbs.dtsi"
 
 /* PINCTRL: always below everything else */

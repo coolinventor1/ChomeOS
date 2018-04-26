@@ -66,6 +66,15 @@ config CHROMEOS_TBMC
 	  To compile this driver as a module, choose M here: the
 	  module will be called chromeos_tbmc.
 
+config CHROMEOS_THROTTLING
+	tristate "Chrome OS non-thermal throttling"
+	depends on THERMAL_OF && THERMAL_GOV_STEP_WISE
+	select CPU_THERMAL
+	select DEVFREQ_THERMAL
+	---help---
+	  This option enables support for non-thermal throttling
+	  (e.g. on high battery discharge current or low battery voltage)
+
 config CROS_EC_CHARDEV
 	tristate "Chrome OS Embedded Controller userspace device interface"
 	depends on MFD_CROS_EC

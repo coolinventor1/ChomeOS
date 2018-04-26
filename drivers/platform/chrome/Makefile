@@ -15,3 +15,5 @@ obj-$(CONFIG_CROS_EC_LPC)       += cros_ec_lpcs.o
 obj-$(CONFIG_CROS_EC_PROTO)	+= cros_ec_proto.o
 obj-$(CONFIG_CROS_EC_SYSFS_USB)	+= cros_ec_sysfs_usb.o
 obj-$(CONFIG_CROS_KBD_LED_BACKLIGHT)	+= cros_kbd_led_backlight.o
+
+obj-$(CONFIG_CHROMEOS_THROTTLING) += chromeos_throttling.o

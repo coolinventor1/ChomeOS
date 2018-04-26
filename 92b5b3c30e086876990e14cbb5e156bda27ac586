@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "727a710d_9001a1a9",
+        "filename": "include/net/sock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2018-04-26T17:58:30Z",
+      "side": 1,
+      "message": "this context looks slightly different from the upstream commit -- was this a clean cherry-pick?",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 19
+      },
+      "revId": "92b5b3c30e086876990e14cbb5e156bda27ac586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

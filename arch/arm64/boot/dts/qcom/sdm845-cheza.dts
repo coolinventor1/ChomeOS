@@ -45,6 +45,8 @@
 
 		serial@a84000 {
 			status = "okay";
+
+			cd-gpios = <&tlmm 44 GPIO_ACTIVE_LOW>;
 		};
 	};
 
@@ -59,6 +61,12 @@
 			pinconf-rx {
 				pins = "gpio5";
 				drive-strength = <2>;
+				bias-pull-up;
+			};
+
+			hack-to-use-cd-gpio {
+				function = "qup9";
+				pins = "gpio44";
 				bias-pull-up;
 			};
 		};

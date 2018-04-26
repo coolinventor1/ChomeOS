@@ -1015,6 +1015,16 @@ static const struct uart_ops qcom_geni_console_pops = {
 	.pm = qcom_geni_serial_cons_pm,
 };
 
+#include <linux/gpio.h>
+#include <linux/gpio/consumer.h>
+#include <linux/interrupt.h>
+#include <linux/kgdb.h>
+static irqreturn_t test_int_handler(int dummy, void *dev_id)
+{
+	kgdb_breakpoint();
+	return IRQ_HANDLED;
+}
+
 static int qcom_geni_serial_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -1022,6 +1032,23 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 	struct qcom_geni_serial_port *port;
 	struct uart_port *uport;
 	struct resource *res;
+
+	{
+		struct gpio_desc *desc;
+		int ret;
+		int irq;
+
+		desc = devm_gpiod_get_index(&pdev->dev, "cd", 0, GPIOD_IN);
+		if (!IS_ERR(desc)) {
+			irq = gpiod_to_irq(desc);
+			if (irq >= 0) {
+				ret = devm_request_irq(&pdev->dev, irq,
+						       test_int_handler,
+							IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING, "debug", NULL);
+				pr_info("DOUG: registered debug trigger: %d\n", ret);
+			}
+		}
+	}
 
 	if (pdev->dev.of_node)
 		line = of_alias_get_id(pdev->dev.of_node, "serial");

@@ -46,6 +46,30 @@
       "revId": "92b5b3c30e086876990e14cbb5e156bda27ac586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616c8cd0_f5a519cd",
+        "filename": "include/net/sock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-04-26T18:41:05Z",
+      "side": 1,
+      "message": "Eric Dumazet shuffled everything around with:\n\ncommit 9115e8cd2a0c6eaaa900c462721f12e1d45f326c\nAuthor: Eric Dumazet \u003cedumazet@google.com\u003e\nDate:   Sat Dec 3 11:14:56 2016 -0800\n\n    net: reorganize struct sock for better data locality",
+      "parentUuid": "e8b655ec_1e53b40d",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 19
+      },
+      "revId": "92b5b3c30e086876990e14cbb5e156bda27ac586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

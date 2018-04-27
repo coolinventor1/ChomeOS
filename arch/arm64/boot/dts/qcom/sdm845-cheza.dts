@@ -23,6 +23,7 @@
 
 	aliases {
 		serial0 = &uart2;
+		hsuart0 = &uart6;
 	};
 
 	chosen {
@@ -48,6 +49,14 @@
 		};
 	};
 
+	geniqup@8c0000 {
+		status = "okay";
+
+		serial@898000 {
+			status = "okay";
+		};
+	};
+
 	pinctrl@3400000 {
 		qup-uart2-default {
 			pinconf-tx {
@@ -67,6 +76,21 @@
 			pinconf {
 				pins = "gpio4", "gpio5";
 				bias-pull-down;
+			};
+		};
+
+		qup-uart6-default {
+			pinconf {
+				pins = "gpio45", "gpio46", "gpio47", "gpio48";
+				drive-strength = <2>;
+				bias-no-pull;
+			};
+		};
+
+		qup-uart6-sleep {
+			pinconf_ctsrx {
+				pins = "gpio45", "gpio46", "gpio47", "gpio48";
+				bias-no-pull;
 			};
 		};
 

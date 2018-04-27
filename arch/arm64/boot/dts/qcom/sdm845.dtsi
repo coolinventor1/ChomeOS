@@ -374,6 +374,20 @@
 					pins = "gpio4", "gpio5";
 				};
 			};
+
+			qup_uart6_default: qup-uart6-default {
+				pinmux {
+					function = "qup6";
+					pins = "gpio45", "gpio46", "gpio47", "gpio48";
+				};
+			};
+
+			qup_uart6_sleep: qup-uart6-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio45", "gpio46", "gpio47", "gpio48";
+				};
+			};
 		};
 
 	apps_rsc: rsc@179e000 {
@@ -541,6 +555,30 @@
 			compatible = "qcom,sdm845-apss-shared";
 			reg = <0x17990000 0x1000>;
 			#mbox-cells = <1>;
+		};
+
+		geniqup@8c0000 {
+			compatible = "qcom,geni-se-qup";
+			reg = <0x8c0000 0x6000>;
+			clock-names = "m-ahb", "s-ahb";
+			clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
+				<&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges;
+			status = "disabled";
+
+			uart6: serial@898000 {
+				compatible = "qcom,geni-uart";
+				reg = <0x898000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP0_S6_CLK>;
+				interrupts = <GIC_SPI 607 IRQ_TYPE_LEVEL_HIGH>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_uart6_default>;
+				pinctrl-1 = <&qup_uart6_sleep>;
+				status = "disabled";
+			};
 		};
 
 		clock_dispcc: qcom,dispcc@af00000 {

@@ -18,7 +18,9 @@
 #include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
+#include <linux/phy/phy.h>
 #include <linux/reset.h>
+#include <soc/rockchip/rockchip_phy_typec.h>
 
 #include "cdn-dp-core.h"
 #include "cdn-dp-reg.h"
@@ -190,7 +192,7 @@ static int cdn_dp_mailbox_send(struct cdn_dp_device *dp, u8 module_id,
 	return 0;
 }
 
-static int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
+int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
 {
 	u8 msg[6];
 
@@ -202,6 +204,35 @@ static int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
 	msg[5] = val & 0xff;
 	return cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_WRITE_REGISTER,
 				   sizeof(msg), msg);
+}
+
+u32 cdn_dp_reg_read(struct cdn_dp_device *dp, u32 addr)
+{
+	u8 msg[2], reg[6];
+	int ret;
+
+	msg[0] = (addr >> 8) & 0xff;
+	msg[1] = addr & 0xff;
+	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_READ_REGISTER,
+				  sizeof(msg), msg);
+	if (ret)
+		goto err_reg_read;
+
+	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
+					      DPTX_READ_REGISTER,
+					      sizeof(reg));
+	if (ret)
+		goto err_reg_read;
+
+	ret = cdn_dp_mailbox_read_receive(dp, reg, sizeof(reg));
+	if (ret)
+		goto err_reg_read;
+
+	return (reg[2] << 24) | (reg[3] << 16) | (reg[4] << 8) | reg[5];
+
+err_reg_read:
+	DRM_DEV_ERROR(dp->dev, "dpcd read failed: %d\n", ret);
+	return ret;
 }
 
 static int cdn_dp_reg_write_bit(struct cdn_dp_device *dp, u16 addr,
@@ -266,8 +297,8 @@ int cdn_dp_dpcd_write(struct cdn_dp_device *dp, u32 addr, u8 *data, u16 len)
 	if (WARN_ON(len > 20) || WARN_ON(len < 1))
 		return -EINVAL;
 
-	msg[0] = (len >> 8) && 0xff;
-	msg[1] = len && 0xff;
+	msg[0] = (len >> 8) & 0xff;
+	msg[1] = len & 0xff;
 	msg[2] = (addr >> 16) & 0xff;
 	msg[3] = (addr >> 8) & 0xff;
 	msg[4] = addr & 0xff;
@@ -593,21 +624,39 @@ err_get_training_status:
 int cdn_dp_train_link(struct cdn_dp_device *dp)
 {
 	int ret;
+	struct cdn_dp_port *port = dp->port[dp->active_port];
+	struct rockchip_typec_phy *tcphy =
+		(struct rockchip_typec_phy *)port->phy->dev.driver_data;
 
-	ret = cdn_dp_training_start(dp);
-	if (ret) {
-		DRM_DEV_ERROR(dp->dev, "Failed to start training %d\n", ret);
-		return ret;
+	/*
+	 * DP firmare use fix phy config value to do training, but some
+	 * board need to adjust these value to fit for their poor hardware
+	 * design, so we use new phy config to do software training to meet
+	 * this situation, if there have new phy config pass from dts, it will
+	 * use software training.
+	 */
+	if (tcphy->need_software_training) {
+		ret = cdn_dp_software_train_link(dp);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev,
+				"Failed to do software training %d\n", ret);
+			goto out;
+		}
+		cdn_dp_reg_write(dp, SOURCE_HDTX_CAR, 0xf);
+	} else {
+		ret = cdn_dp_training_start(dp);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev, "Failed to start training %d\n", ret);
+			goto out;
+		}
+		ret = cdn_dp_get_training_status(dp);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev, "Failed to get training stat %d\n", ret);
+			goto out;
+		}
 	}
 
-	ret = cdn_dp_get_training_status(dp);
-	if (ret) {
-		DRM_DEV_ERROR(dp->dev, "Failed to get training stat %d\n", ret);
-		return ret;
-	}
-
-	DRM_DEV_DEBUG_KMS(dp->dev, "rate:0x%x, lanes:%d\n", dp->link.rate,
-			  dp->link.num_lanes);
+out:
 	return ret;
 }
 

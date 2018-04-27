@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39ab8b7_f85299fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1185509
+      },
+      "writtenOn": "2018-04-27T14:24:16Z",
+      "side": 1,
+      "message": "Should be CL:*610199 for chrome-internal-review",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "94dbd7487f4e17b0e46de3ff3139f8fd47d7c164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1308,11 +1308,24 @@ static void bxt_set_cdclk(struct drm_i915_private *dev_priv,
 		break;
 	}
 
+<<<<<<< HEAD   (b366a3 Merge commit '61eac77e130c1441227dbe2cf6a522354196a4f6' into)
 	/* Inform power controller of upcoming frequency change */
 	mutex_lock(&dev_priv->pcu_lock);
 	ret = sandybridge_pcode_write(dev_priv, HSW_PCODE_DE_WRITE_FREQ_REQ,
 				      0x80000000);
 	mutex_unlock(&dev_priv->pcu_lock);
+=======
+	mutex_lock(&dev_priv->rps.hw_lock);
+	/*
+	 * Inform power controller of upcoming frequency change. BSpec
+	 * requires us to wait up to 150usec, but that leads to timeouts;
+	 * the 2ms used here is based on experiment.
+	 */
+	ret = sandybridge_pcode_write_timeout(dev_priv,
+					      HSW_PCODE_DE_WRITE_FREQ_REQ,
+					      0x80000000, 2000);
+	mutex_unlock(&dev_priv->rps.hw_lock);
+>>>>>>> BRANCH (753be7 Linux 4.14.37)
 
 	if (ret) {
 		DRM_ERROR("PCode CDCLK freq change notify failed (err %d, freq %d)\n",
@@ -1341,10 +1354,24 @@ static void bxt_set_cdclk(struct drm_i915_private *dev_priv,
 		val |= BXT_CDCLK_SSA_PRECHARGE_ENABLE;
 	I915_WRITE(CDCLK_CTL, val);
 
+<<<<<<< HEAD   (b366a3 Merge commit '61eac77e130c1441227dbe2cf6a522354196a4f6' into)
 	mutex_lock(&dev_priv->pcu_lock);
 	ret = sandybridge_pcode_write(dev_priv, HSW_PCODE_DE_WRITE_FREQ_REQ,
 				      cdclk_state->voltage_level);
 	mutex_unlock(&dev_priv->pcu_lock);
+=======
+	mutex_lock(&dev_priv->rps.hw_lock);
+	/*
+	 * The timeout isn't specified, the 2ms used here is based on
+	 * experiment.
+	 * FIXME: Waiting for the request completion could be delayed until
+	 * the next PCODE request based on BSpec.
+	 */
+	ret = sandybridge_pcode_write_timeout(dev_priv,
+					      HSW_PCODE_DE_WRITE_FREQ_REQ,
+					      DIV_ROUND_UP(cdclk, 25000), 2000);
+	mutex_unlock(&dev_priv->rps.hw_lock);
+>>>>>>> BRANCH (753be7 Linux 4.14.37)
 
 	if (ret) {
 		DRM_ERROR("PCode CDCLK freq set failed, (err %d, freq %d)\n",

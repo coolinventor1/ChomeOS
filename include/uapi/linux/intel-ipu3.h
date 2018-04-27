@@ -8,8 +8,8 @@
 
 #define IPU3_UAPI_ISP_VEC_ELEMS				64
 
-#define IMGU_ABI_PAD	__aligned(IPU3_UAPI_ISP_WORD_BYTES)
-#define IPU3_ALIGN	__attribute__((aligned(IPU3_UAPI_ISP_WORD_BYTES)))
+#define IMGU_ABI_PAD   __aligned(IPU3_UAPI_ISP_WORD_BYTES)
+#define IPU3_ALIGN					32
 
 #define IPU3_UAPI_ISP_WORD_BYTES			32
 #define IPU3_UAPI_MAX_STRIPES				2
@@ -75,7 +75,7 @@ struct ipu3_uapi_awb_raw_buffer {
 	struct ipu3_uapi_awb_meta_data meta_data;
 } __packed;
 
-struct IPU3_ALIGN ipu3_uapi_awb_config_s {
+struct ipu3_uapi_awb_config_s {
 	__u16 rgbs_thr_gr;
 	__u16 rgbs_thr_r;
 	__u16 rgbs_thr_gb;
@@ -85,14 +85,14 @@ struct IPU3_ALIGN ipu3_uapi_awb_config_s {
 #define IPU3_UAPI_AWB_RGBS_THR_B_INCL_SAT	(1 << 15)
 
 	struct ipu3_uapi_grid_config grid;
-} __packed;
+} __aligned(IPU3_ALIGN) __packed;
 
 struct ipu3_uapi_ae_raw_buffer {
 	__u32 vals[IPU3_UAPI_AE_BINS * IPU3_UAPI_AE_COLORS];
 } __packed;
 
 struct ipu3_uapi_ae_raw_buffer_aligned {
-	struct ipu3_uapi_ae_raw_buffer buff IPU3_ALIGN;
+	struct ipu3_uapi_ae_raw_buffer buff __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_ae_grid_config {
@@ -170,38 +170,38 @@ struct ipu3_uapi_af_filter_config {
 } __packed;
 
 struct ipu3_uapi_af_meta_data {
-	__u8 y_table[IPU3_UAPI_AF_Y_TABLE_MAX_SIZE] IPU3_ALIGN;
+	__u8 y_table[IPU3_UAPI_AF_Y_TABLE_MAX_SIZE] __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_af_raw_buffer {
-	struct ipu3_uapi_af_meta_data meta_data IPU3_ALIGN;
+	struct ipu3_uapi_af_meta_data meta_data __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_af_config_s {
-	struct ipu3_uapi_af_filter_config filter_config IPU3_ALIGN;
+	struct ipu3_uapi_af_filter_config filter_config __aligned(IPU3_ALIGN);
 	__u8 padding[4];
-	struct ipu3_uapi_grid_config grid_cfg IPU3_ALIGN;
+	struct ipu3_uapi_grid_config grid_cfg __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_awb_fr_meta_data {
-	__u8 bayer_table[IPU3_UAPI_AWB_FR_BAYER_TABLE_MAX_SIZE] IPU3_ALIGN;
+	__u8 bayer_table[IPU3_UAPI_AWB_FR_BAYER_TABLE_MAX_SIZE] __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_awb_fr_raw_buffer {
 	struct ipu3_uapi_awb_fr_meta_data meta_data;
 } __packed;
 
-struct IPU3_ALIGN ipu3_uapi_awb_fr_config_s {
+struct ipu3_uapi_awb_fr_config_s {
 	struct ipu3_uapi_grid_config grid_cfg;
 	__u8 bayer_coeff[6];
 	__u16 __reserved1;
 	__u32 bayer_sign;		/* 11 bits */
 	__u8 bayer_nf;			/* 4 bits */
 	__u8 __reserved2[3];
-} __packed;
+} __aligned(IPU3_ALIGN) __packed;
 
 struct ipu3_uapi_4a_config {
-	struct ipu3_uapi_awb_config_s awb_config IPU3_ALIGN;
+	struct ipu3_uapi_awb_config_s awb_config __aligned(IPU3_ALIGN);
 	struct ipu3_uapi_ae_grid_config ae_grd_config;
 	__u8 padding[20];
 	struct ipu3_uapi_af_config_s af_config;
@@ -209,7 +209,7 @@ struct ipu3_uapi_4a_config {
 } __packed;
 
 struct ipu3_uapi_bubble_info {
-	__u32 num_of_stripes IPU3_ALIGN;
+	__u32 num_of_stripes __aligned(IPU3_ALIGN);
 	__u8 padding[28];
 	__u32 num_sets;
 	__u8 padding1[28];
@@ -226,7 +226,7 @@ struct ipu3_uapi_stats_3a_bubble_info_per_stripe {
 } __packed;
 
 struct ipu3_uapi_ff_status {
-	__u32 awb_en IPU3_ALIGN;
+	__u32 awb_en __aligned(IPU3_ALIGN);
 	__u8 padding[28];
 	__u32 ae_en;
 	__u8 padding1[28];
@@ -237,7 +237,7 @@ struct ipu3_uapi_ff_status {
 } __packed;
 
 struct ipu3_uapi_stats_3a {
-	struct ipu3_uapi_awb_raw_buffer awb_raw_buffer IPU3_ALIGN;
+	struct ipu3_uapi_awb_raw_buffer awb_raw_buffer __aligned(IPU3_ALIGN);
 	struct ipu3_uapi_ae_raw_buffer_aligned
 			ae_raw_buffer[IPU3_UAPI_MAX_STRIPES];
 	struct ipu3_uapi_af_raw_buffer af_raw_buffer;
@@ -429,8 +429,8 @@ struct ipu3_uapi_gamma_corr_lut {
 } __packed;
 
 struct ipu3_uapi_gamma_config {
-	struct ipu3_uapi_gamma_corr_ctrl gc_ctrl IPU3_ALIGN;
-	struct ipu3_uapi_gamma_corr_lut gc_lut IPU3_ALIGN;
+	struct ipu3_uapi_gamma_corr_ctrl gc_ctrl __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_gamma_corr_lut gc_lut __aligned(IPU3_ALIGN);
 } __packed;
 
 /* Color Space Conversion */
@@ -522,8 +522,8 @@ struct ipu3_uapi_shd_lut {
 } __packed;
 
 struct ipu3_uapi_shd_config {
-	struct ipu3_uapi_shd_config_static shd IPU3_ALIGN;
-	struct ipu3_uapi_shd_lut shd_lut IPU3_ALIGN;
+	struct ipu3_uapi_shd_config_static shd __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_shd_lut shd_lut __aligned(IPU3_ALIGN);
 } __packed;
 
 /* Image Enhancement Filter and Denoise */
@@ -1080,8 +1080,8 @@ struct ipu3_uapi_bds_ver {
 } __packed;
 
 struct ipu3_uapi_bds_config {
-	struct ipu3_uapi_bds_hor hor IPU3_ALIGN;
-	struct ipu3_uapi_bds_ver ver IPU3_ALIGN;
+	struct ipu3_uapi_bds_hor hor __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_bds_ver ver __aligned(IPU3_ALIGN);
 	__u32 enabled;
 } __packed;
 
@@ -1167,10 +1167,10 @@ struct ipu3_uapi_anr_tile2strm_config {
 } __packed;
 
 struct ipu3_uapi_anr_config {
-	struct ipu3_uapi_anr_search_config search IPU3_ALIGN;
-	struct ipu3_uapi_anr_transform_config transform IPU3_ALIGN;
-	struct ipu3_uapi_anr_stitch_config stitch IPU3_ALIGN;
-	struct ipu3_uapi_anr_tile2strm_config tile2strm IPU3_ALIGN;
+	struct ipu3_uapi_anr_search_config search __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_anr_transform_config transform __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_anr_stitch_config stitch __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_anr_tile2strm_config tile2strm __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_awb_fr_config {
@@ -1197,10 +1197,10 @@ struct ipu3_uapi_ae_ccm {
 } __packed;
 
 struct ipu3_uapi_ae_config {
-	struct ipu3_uapi_ae_grid_config grid_cfg IPU3_ALIGN;
+	struct ipu3_uapi_ae_grid_config grid_cfg __aligned(IPU3_ALIGN);
 	struct ipu3_uapi_ae_weight_elem weights[IPU3_UAPI_AE_WEIGHTS]
-								IPU3_ALIGN;
-	struct ipu3_uapi_ae_ccm ae_ccm IPU3_ALIGN;
+								__aligned(IPU3_ALIGN);
+	struct ipu3_uapi_ae_ccm ae_ccm __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_af_config {
@@ -1208,28 +1208,28 @@ struct ipu3_uapi_af_config {
 } __packed;
 
 struct ipu3_uapi_awb_config {
-	struct ipu3_uapi_awb_config_s config IPU3_ALIGN;
+	struct ipu3_uapi_awb_config_s config __aligned(IPU3_ALIGN);
 } __packed;
 
 struct ipu3_uapi_acc_param {
 	struct ipu3_uapi_bnr_static_config bnr;
 	struct ipu3_uapi_bnr_static_config_green_disparity green_disparity
-		IPU3_ALIGN;
-	struct ipu3_uapi_dm_config dm IPU3_ALIGN;
-	struct ipu3_uapi_ccm_mat_config ccm IPU3_ALIGN;
-	struct ipu3_uapi_gamma_config gamma IPU3_ALIGN;
-	struct ipu3_uapi_csc_mat_config csc IPU3_ALIGN;
-	struct ipu3_uapi_cds_params cds IPU3_ALIGN;
-	struct ipu3_uapi_shd_config shd IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_iefd_config iefd IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds_c0 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_chnr_config chnr_c0 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_chnr_config chnr IPU3_ALIGN;
-	struct ipu3_uapi_yuvp2_y_tm_lut_static_config ytm IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds2 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp2_tcc_static_config tcc IPU3_ALIGN;
+		__aligned(IPU3_ALIGN);
+	struct ipu3_uapi_dm_config dm __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_ccm_mat_config ccm __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_gamma_config gamma __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_csc_mat_config csc __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_cds_params cds __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_shd_config shd __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_iefd_config iefd __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_yds_config yds_c0 __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_chnr_config chnr_c0 __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_yds_config yds __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_chnr_config chnr __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp2_y_tm_lut_static_config ytm __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp1_yds_config yds2 __aligned(IPU3_ALIGN);
+	struct ipu3_uapi_yuvp2_tcc_static_config tcc __aligned(IPU3_ALIGN);
 	struct ipu3_uapi_bds_config bds;
 	struct ipu3_uapi_anr_config anr;
 	struct ipu3_uapi_awb_fr_config awb_fr;
@@ -1383,7 +1383,7 @@ struct ipu3_uapi_flags {
 
 struct ipu3_uapi_params {
 	/* Flags which of the settings below are to be applied */
-	struct ipu3_uapi_flags use IPU3_ALIGN;
+	struct ipu3_uapi_flags use __aligned(IPU3_ALIGN);
 
 	/* Accelerator cluster parameters */
 	struct ipu3_uapi_acc_param acc_param;

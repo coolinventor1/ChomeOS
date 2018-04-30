@@ -663,6 +663,7 @@ static const struct usb_device_id	products[] = {
 },
 #endif
 
+<<<<<<< HEAD   (45db6e CHROMIUM: arm64: dts: rockchip: scarlet: disable unused USB )
 /* ThinkPad USB-C Dock (based on Realtek RTL8153) */
 {
 	USB_DEVICE_AND_INTERFACE_INFO(LENOVO_VENDOR_ID, 0x3062, USB_CLASS_COMM,
@@ -677,6 +678,8 @@ static const struct usb_device_id	products[] = {
 	.driver_info = 0,
 },
 
+=======
+>>>>>>> BRANCH (34a220 Linux 4.4.130)
 /* Lenovo Thinkpad USB 3.0 Ethernet Adapters (based on Realtek RTL8153) */
 {
 	USB_DEVICE_AND_INTERFACE_INFO(LENOVO_VENDOR_ID, 0x7205, USB_CLASS_COMM,

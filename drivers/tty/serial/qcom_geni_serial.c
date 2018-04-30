@@ -193,6 +193,7 @@ static bool qcom_geni_serial_poll_bit(struct uart_port *uport,
 	 * Use custom implementation instead of readl_poll_atomic since ktimer
 	 * is not ready at the time of early console.
 	 */
+	timeout_us = DIV_ROUND_UP(timeout_us, 10) * 10;
 	while (timeout_us) {
 		reg = readl_relaxed(uport->membase + offset);
 		if ((bool)(reg & field) == set)
@@ -1020,7 +1021,7 @@ static int __init qcom_geni_serial_earlycon_setup(struct earlycon_device *dev,
 	dev->con->setup = NULL;
 	return 0;
 }
-OF_EARLYCON_DECLARE(qcom_serial, "qcom,geni-debug-uart",
+OF_EARLYCON_DECLARE(qcom_geni, "qcom,geni-debug-uart",
 				qcom_geni_serial_earlycon_setup);
 
 static int __init console_register(struct uart_driver *drv)

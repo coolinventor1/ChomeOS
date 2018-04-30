@@ -176,12 +176,12 @@
 
 		storage_cd: storage_cd {
 			mux {
-				pins = "gpio126";
+				pins = "gpio44";
 				function = "gpio";
 			};
 
 			config {
-				pins = "gpio126";
+				pins = "gpio44";
 				bias-pull-up;           /* pull up */
 				drive-strength = <2>;   /* 2 MA */
 			};

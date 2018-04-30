@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e560f5a9_3f9f0ccc",
+        "filename": "sound/soc/qcom/qdsp6/q6dsp-common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-04-30T10:18:00Z",
+      "side": 1,
+      "message": "Is this correct ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "f645d83eac17af962215fda5d59965e8c7d4a6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

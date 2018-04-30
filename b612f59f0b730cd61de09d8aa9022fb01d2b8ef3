@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1141d393_7ef205cc",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-30T17:19:53Z",
+      "side": 1,
+      "message": "Can we try to find a minimum acceptable value for \u0027quality\u0027 ? We should try to submit this upstream, but it seems unlikely for upstream to accept such a high value. And with Kahlee/Grunt being affected we should be able to collect some data.",
+      "revId": "b612f59f0b730cd61de09d8aa9022fb01d2b8ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

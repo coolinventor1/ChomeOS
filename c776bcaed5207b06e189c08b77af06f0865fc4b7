@@ -70,6 +70,30 @@
       "revId": "c776bcaed5207b06e189c08b77af06f0865fc4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c07029fd_7cb11bb1",
+        "filename": "net/mac80211-4.2/mesh.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-04-30T07:25:51Z",
+      "side": 1,
+      "message": "added the changes in patchset 6",
+      "parentUuid": "2ef32745_a9b84770",
+      "range": {
+        "startLine": 1135,
+        "startChar": 26,
+        "endLine": 1135,
+        "endChar": 63
+      },
+      "revId": "c776bcaed5207b06e189c08b77af06f0865fc4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

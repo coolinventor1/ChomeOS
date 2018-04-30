@@ -54,6 +54,16 @@
 
 		serial@898000 {
 			status = "okay";
+
+			bluetooth: bt_wcn3990 {
+				compatible = "qca,wcn3990-bt";
+				vddio-supply = <&pm8998_s3>;
+				vddxtal-supply = <&pm8998_s5>;
+				vddcore-supply = <&pm8998_l7>;
+				vddpa-supply = <&pm8998_l17>;
+				vddldo-supply = <&pm8998_l25>;
+				vddpwd-supply = <&pmi8998_bob>;
+			};
 		};
 	};
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8337ea3e_92423d78",
+        "filename": "Documentation/devicetree/bindings/sound/qcom,q6afe.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-04-30T11:13:33Z",
+      "side": 1,
+      "message": "Redundant \"but\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "4a7adf086d2b87c0877c59eb70965c8882618599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

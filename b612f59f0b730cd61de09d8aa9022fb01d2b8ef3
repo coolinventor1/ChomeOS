@@ -16,6 +16,24 @@
       "revId": "b612f59f0b730cd61de09d8aa9022fb01d2b8ef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f90f95ab_89f15a68",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-04-30T17:27:33Z",
+      "side": 1,
+      "message": "this value can be made configurable (depending on the tpm model and/or just passing/overwriting from the command line)",
+      "parentUuid": "1141d393_7ef205cc",
+      "revId": "b612f59f0b730cd61de09d8aa9022fb01d2b8ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

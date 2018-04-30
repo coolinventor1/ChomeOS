@@ -1265,9 +1265,8 @@ static const struct btqca_vreg_data cherokee_data = {
 		{ "vddcore", 1800000, 1800000,  1 },
 		{ "vddpa",   130400,  1304000,  1 },
 		{ "vddldo",  3000000, 3312000,  1 },
-		{ "vddpwd",  3312000, 3600000,  0 },
 	},
-	.num_vregs = 6,
+	.num_vregs = 5,
 };
 
 int btqca_power_setup(bool on)

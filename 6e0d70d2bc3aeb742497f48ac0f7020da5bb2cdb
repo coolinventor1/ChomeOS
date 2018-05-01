@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b947ca_e8ee29a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-01T21:14:34Z",
+      "side": 1,
+      "message": "The upstream patch looks quite different. It seems unlikely that it applied without conflicts. Please confirm.",
+      "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

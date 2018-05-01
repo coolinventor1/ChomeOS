@@ -52,6 +52,24 @@
       "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e834935b_654439cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2018-05-01T22:39:31Z",
+      "side": 1,
+      "message": "Thanks, while adding the comments I noticed a change in Kbuild that might be necessary. I\u0027ll look into that and update this CL.",
+      "parentUuid": "cb82ac8f_6ced9e79",
+      "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

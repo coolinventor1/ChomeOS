@@ -126,8 +126,7 @@ static int clk_rpmh_send_aggregate_command(struct clk_rpmh *c)
 	for (; state <= RPMH_ACTIVE_ONLY_STATE; state++) {
 		if (has_state_changed(c, state)) {
 			cmd.data = (cmd_state & BIT(state)) ? on_val : 0;
-			ret = rpmh_write_async(c->rpmh_client, state,
-						&cmd, 1);
+			ret = rpmh_write_async(c->dev, state, &cmd, 1);
 			if (ret) {
 				dev_err(c->dev, "set %s state of %s failed: (%d)\n",
 					!state ? "sleep" :
@@ -263,13 +262,6 @@ static int clk_rpmh_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	rpmh_client = rpmh_get_client(pdev);
-	if (IS_ERR(rpmh_client)) {
-		ret = PTR_ERR(rpmh_client);
-		dev_err(dev, "Failed to request RPMh client, ret=%d\n",	ret);
-		return ret;
-	}
-
 	desc = of_device_get_match_data(&pdev->dev);
 	hw_clks = desc->clks;
 	num_clks = desc->num_clks;
@@ -294,8 +286,7 @@ static int clk_rpmh_probe(struct platform_device *pdev)
 		if (!res_addr) {
 			dev_err(dev, "missing RPMh resource address for %s\n",
 					rpmh_clk->res_name);
-			ret = -ENODEV;
-			goto err;
+			return -ENODEV;
 		}
 		rpmh_clk->res_addr += res_addr;
 
@@ -318,10 +309,9 @@ static int clk_rpmh_probe(struct platform_device *pdev)
 
 		clk = devm_clk_register(&pdev->dev, hw_clks[i]);
 		if (IS_ERR(clk)) {
-			ret = PTR_ERR(clk);
 			dev_err(dev, "failed to register %s\n",
 					hw_clks[i]->init->name);
-			goto err;
+			return PTR_ERR(clk);
 		}
 
 		rpmh_clk->dev = &pdev->dev;
@@ -331,27 +321,10 @@ static int clk_rpmh_probe(struct platform_device *pdev)
 				      hw_data);
 	if (ret) {
 		dev_err(dev, "Failed to add clock provider\n");
-		goto err;
+		return ret;
 	}
 
 	dev_dbg(dev, "Registered RPMh clocks\n");
-
-	return 0;
-err:
-	if (rpmh_client)
-		rpmh_release(rpmh_client);
-
-	return ret;
-}
-
-static int clk_rpmh_remove(struct platform_device *pdev)
-{
-	const struct clk_rpmh_desc *desc =
-			of_device_get_match_data(&pdev->dev);
-	struct clk_hw **hw_clks = desc->clks;
-	struct clk_rpmh *rpmh_clk = to_clk_rpmh(hw_clks[0]);
-
-	rpmh_release(rpmh_clk->rpmh_client);
 
 	return 0;
 }
@@ -364,7 +337,6 @@ MODULE_DEVICE_TABLE(of, clk_rpmh_match_table);
 
 static struct platform_driver clk_rpmh_driver = {
 	.probe		= clk_rpmh_probe,
-	.remove		= clk_rpmh_remove,
 	.driver		= {
 		.name	= "clk-rpmh",
 		.of_match_table = clk_rpmh_match_table,

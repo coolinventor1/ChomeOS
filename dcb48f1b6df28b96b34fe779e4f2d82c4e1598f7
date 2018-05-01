@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8cd1418_4872a75a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T14:08:42Z",
+      "side": 1,
+      "message": "#define CDN_AUX_HEADER_SIZE\t5\n#define CDN_AUX_MSG_SIZE\t20",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 20
+      },
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1f9104_17f5e882",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T14:08:42Z",
+      "side": 1,
+      "message": "u8 msg[CDN_AUX_MSG_SIZE + CDN_AUX_HEADER_SIZE];\nu8 response[CDN_AUX_HEADER_SIZE];\n\nAs you have it here, with msg being 20 bytes, you\u0027ll overflow the buffer below if  15 \u003c len \u003c\u003d 20",
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aec91d8_746a82c7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T14:08:42Z",
+      "side": 1,
+      "message": "if (WARN_ON(len \u003e CDN_AUX_MSG_SIZE) || WARN_ON(len \u003c\u003d 0))",
+      "range": {
+        "startLine": 266,
+        "startChar": 19,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42192d31_21de6dc7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T14:08:42Z",
+      "side": 1,
+      "message": "It seems like dpcd_write returns number of bytes_transferred || -errno, and dpcd_read returns 0 || -errno. \n\nThey should be returning the same thing (probably bytes_transferred || -errno), and this should be clear from a comment.",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 76
+      },
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

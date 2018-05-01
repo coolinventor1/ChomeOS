@@ -16,6 +16,24 @@
       "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c3cfa6_0c9ebce0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2018-05-01T21:31:07Z",
+      "side": 1,
+      "message": "Thanks Guenter! Yes, I should have marked this patch as BACKPORT.",
+      "parentUuid": "e4b947ca_e8ee29a8",
+      "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

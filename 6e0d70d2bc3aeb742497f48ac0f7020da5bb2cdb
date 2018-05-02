@@ -70,6 +70,24 @@
       "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39448a84_b70236dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2018-05-02T15:58:18Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL with comments + change in Kbuild, running trybots now.",
+      "parentUuid": "e834935b_654439cc",
+      "revId": "6e0d70d2bc3aeb742497f48ac0f7020da5bb2cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c87d2c64_3df1dbf5",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-05-02T17:42:37Z",
+      "side": 1,
+      "message": "The remove_when_gone check should likely be made in the function. The cntrl check can stay here.",
+      "range": {
+        "startLine": 2097,
+        "startChar": 2,
+        "endLine": 2097,
+        "endChar": 41
+      },
+      "revId": "17a5c0b4e93397bf304db16fcd3667b1e37b5c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -27,6 +27,7 @@
 	aliases {
 		ufshc1 = &ufshc_mem; /* Embedded UFS slot */
 		i2c3 = &i2c3;
+		i2c14 = &i2c14;
 	};
 
 	chosen { };

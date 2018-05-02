@@ -41,8 +41,12 @@
 #define APPEND_STRING(buf, len, str, ...) ((len) += \
 	snprintf((buf) + (len), max(BUF_SIZE - (len), 0), (str), ##__VA_ARGS__))
 
-#define CHARGER_DIR_NAME		"CROS_USB_PD_CHARGER%d"
-#define CHARGER_DIR_NAME_LENGTH		sizeof(CHARGER_DIR_NAME)
+#define CHARGER_USB_PD_DIR_NAME		"CROS_USB_PD_CHARGER%d"
+#define CHARGER_BJ_DIR_NAME		"CROS_BJ_CHARGER%d"
+#define CHARGER_DIR_NAME_LENGTH		sizeof(CHARGER_USB_PD_DIR_NAME) >= \
+					sizeof(CHARGER_BJ_DIR_NAME) ? \
+					sizeof(CHARGER_USB_PD_DIR_NAME) : \
+					sizeof(CHARGER_BJ_DIR_NAME)
 #define DRV_NAME "cros-usb-pd-charger"
 
 #define MANUFACTURER_MODEL_LENGTH	32
@@ -63,6 +67,7 @@ struct port_data {
 	int psy_power_max;
 	struct charger_data *charger;
 	unsigned long last_update;
+	bool is_dedicated;
 };
 
 struct charger_data {
@@ -71,6 +76,8 @@ struct charger_data {
 	struct cros_ec_device *ec_device;
 	int num_charger_ports;
 	int num_registered_psy;
+	int num_bj_psy;
+	int num_usb_pd_psy;
 	struct port_data *ports[EC_USB_PD_MAX_PORTS];
 	struct delayed_work log_work;
 	struct workqueue_struct *log_workqueue;
@@ -150,18 +157,18 @@ static int set_ec_usb_pd_override_ports(struct charger_data *charger,
 static int get_ec_num_ports(struct charger_data *charger, int *num_ports)
 {
 	struct device *dev = charger->dev;
-	struct ec_response_usb_pd_ports *resp =
-	    (struct ec_response_usb_pd_ports *)ec_inbuf;
+	struct ec_response_charge_port_count *resp =
+	    (struct ec_response_charge_port_count *)ec_inbuf;
 	int ret;
 
 	*num_ports = 0;
-	ret = ec_command(charger, 0, EC_CMD_USB_PD_PORTS,
+	ret = ec_command(charger, 0, EC_CMD_CHARGE_PORT_COUNT,
 			 NULL, 0, ec_inbuf, EC_MAX_IN_SIZE);
 	if (ret < 0) {
 		dev_err(dev, "Unable to query PD ports (err:0x%x)\n", ret);
 		return ret;
 	}
-	*num_ports = resp->num_ports;
+	*num_ports = resp->port_count;
 	dev_dbg(dev, "Num ports = %d\n", *num_ports);
 
 	return 0;
@@ -283,6 +290,10 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 		else
 			port->psy_type = POWER_SUPPLY_TYPE_USB_PD;
 		break;
+	case USB_CHG_TYPE_DEDICATED:
+		port->psy_type = POWER_SUPPLY_TYPE_MAINS;
+		port->is_dedicated = true;
+		break;
 	case USB_CHG_TYPE_UNKNOWN:
 		/*
 		 * While the EC is trying to determine the type of charger that
@@ -317,8 +328,8 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	 * and allows user mode apps to react quicker instead of waiting for
 	 * their next poll of power supply status.
 	 */
-	if (last_psy_type != port->psy_type ||
-	    last_psy_status != port->psy_status) {
+	if (port->psy && (last_psy_type != port->psy_type ||
+	    last_psy_status != port->psy_status)) {
 		dev_dbg(dev, "Port %d: Calling power_supply_changed\n",
 			port->port_number);
 		power_supply_changed(port->psy);
@@ -340,7 +351,10 @@ static int get_ec_port_status(struct port_data *port, bool ratelimit)
 	if (ret < 0)
 		return ret;
 
-	ret = get_ec_usb_pd_discovery_info(port);
+	/* USB PD discovery info does not apply to dedicated ports */
+	if (!port->is_dedicated)
+		ret = get_ec_usb_pd_discovery_info(port);
+
 	port->last_update = jiffies;
 
 	return ret;
@@ -698,7 +712,6 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 
 		port->charger = charger;
 		port->port_number = i;
-		sprintf(port->name, CHARGER_DIR_NAME, i);
 
 		psy_desc = &port->psy_desc;
 		psy_desc->name = port->name;
@@ -713,6 +726,18 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 		psy_cfg.drv_data = port;
 		psy_cfg.supplied_to = charger_supplied_to;
 		psy_cfg.num_supplicants = ARRAY_SIZE(charger_supplied_to);
+
+		ret = get_ec_usb_pd_power_info(port);
+		if (ret < 0)
+			dev_warn(dev, "Failed to get USB PD power info for port %d: %d\n",
+						i, ret);
+
+		if (port->is_dedicated)
+			sprintf(port->name, CHARGER_BJ_DIR_NAME,
+				charger->num_bj_psy++);
+		else
+			sprintf(port->name, CHARGER_USB_PD_DIR_NAME,
+				charger->num_usb_pd_psy++);
 
 		psy = power_supply_register_no_ws(dev, psy_desc, &psy_cfg);
 		if (IS_ERR(psy)) {

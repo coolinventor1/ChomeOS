@@ -46,6 +46,30 @@
       "revId": "f03b5de4a54554f6e7db8975f05f83a9310cd5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74be9702_65f10d60",
+        "filename": "include/wireless-4.2/net/cfg80211.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-05-02T15:50:04Z",
+      "side": 1,
+      "message": "ok. good that we caught it. It is a good practice to initialize  any configs/variables to default values without relying on external entities. In general  anytime we add a configurable we need to make sure the existing behaviour is unchanged.",
+      "parentUuid": "acfb75b3_83c1bf3c",
+      "range": {
+        "startLine": 1321,
+        "startChar": 5,
+        "endLine": 1321,
+        "endChar": 29
+      },
+      "revId": "f03b5de4a54554f6e7db8975f05f83a9310cd5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

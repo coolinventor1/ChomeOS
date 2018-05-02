@@ -322,6 +322,8 @@
 		#address-cells = <0x1>;
 		#size-cells = <0x0>;
 
+		status = "disabled";
+
 		gpio-sck = <&tlmm 55 0>;
 		gpio-miso = <&tlmm 53 0>;
 		gpio-mosi = <&tlmm 54 0>;

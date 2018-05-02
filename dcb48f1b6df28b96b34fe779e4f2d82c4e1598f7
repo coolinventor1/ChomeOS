@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2cff4a64_4e4e90c5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-05-02T11:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8cd1418_4872a75a",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 20
+      },
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1f9104_17f5e882",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-05-01T14:08:42Z",
       "side": 1,
       "message": "u8 msg[CDN_AUX_MSG_SIZE + CDN_AUX_HEADER_SIZE];\nu8 response[CDN_AUX_HEADER_SIZE];\n\nAs you have it here, with msg being 20 bytes, you\u0027ll overflow the buffer below if  15 \u003c len \u003c\u003d 20",
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f122f7ed_1afbf9dc",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-05-02T11:56:27Z",
+      "side": 1,
+      "message": "Ha, right, thanks for pointing it.",
+      "parentUuid": "ff1f9104_17f5e882",
       "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8593726b_602633b8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-05-02T11:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aec91d8_746a82c7",
+      "range": {
+        "startLine": 266,
+        "startChar": 19,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "dcb48f1b6df28b96b34fe779e4f2d82c4e1598f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

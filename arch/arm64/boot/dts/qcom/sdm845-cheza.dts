@@ -82,6 +82,14 @@
 			};
 		};
 
+		qup-i2c3-sleep {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
 		ap_rst_req: ap-rst-req {
 			pins = "gpio116";
 			bias-disable;

@@ -22,6 +22,30 @@
       "revId": "17a5c0b4e93397bf304db16fcd3667b1e37b5c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8297116_fb7de802",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-05-02T17:52:08Z",
+      "side": 1,
+      "message": "I have a slight preference for keeping it as is,\nbecause the code with your suggestion would look like - sounding like it definitely removes the device. \n\n\tif (cntrl \u003d\u003d ~0U) {\n\t\t\tiwl_trans_pcie_schedule_removal(trans);\n\t\t} else {\n\t\t\tiwl_write32(trans, CSR_RESET,\n\t\t\t\t    CSR_RESET_REG_FLAG_FORCE_NMI);\n\t\t}",
+      "parentUuid": "c87d2c64_3df1dbf5",
+      "range": {
+        "startLine": 2097,
+        "startChar": 2,
+        "endLine": 2097,
+        "endChar": 41
+      },
+      "revId": "17a5c0b4e93397bf304db16fcd3667b1e37b5c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

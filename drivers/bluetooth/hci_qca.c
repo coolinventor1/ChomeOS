@@ -1056,6 +1056,7 @@ int qca_btsoc_cleanup(struct hci_dev *hdev)
 	host_set_baudrate(hu, 2400);
 	/* send 0xC0 command to btsoc before turning off regulators */
 	qca_send_poweroff_cmd(hdev);
+	hci_dev_set_flag(hdev, HCI_SETUP);
 	/* turn off btsoc */
 	return btqca_power_setup(false);
 }
@@ -1087,7 +1088,7 @@ static int qca_setup(struct hci_uart *hu)
 
 	switch (qcadev->btsoc_type) {
 	case BTQCA_CHEROKEE:
-
+		btqca_power_setup(true);
 		BT_INFO("%s:setting up wcn3990", hdev->name);
 		/* Patch downloading has to be done without IBS mode */
 		clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
@@ -1192,7 +1193,7 @@ static int qca_setup(struct hci_uart *hu)
 
 		/* Setup wcn3990 bdaddr */
 		hu->hdev->set_bdaddr = qca_btsoc_set_bdaddr;
-
+		hu->hdev->shutdown = qca_btsoc_cleanup;
 		return ret;
 
 	default:

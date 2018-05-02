@@ -588,7 +588,7 @@ int qca_uart_setup_cherokee(struct hci_dev *hdev, uint8_t baudrate,
 
 	/* Download rampatch file */
 	config.type = TLV_TYPE_PATCH;
-	snprintf(config.fwname, sizeof(config.fwname), "qca/rampatch_%08x.tlv",
+	snprintf(config.fwname, sizeof(config.fwname), "rampatch_%08x.tlv",
 		*cherokee_ver);
 	err = cherokee_download_firmware(hdev, &config);
 	if (err < 0) {
@@ -598,7 +598,7 @@ int qca_uart_setup_cherokee(struct hci_dev *hdev, uint8_t baudrate,
 
 	/* Download NVM configuration */
 	config.type = TLV_TYPE_NVM;
-	snprintf(config.fwname, sizeof(config.fwname), "qca/nvm_%08x.bin",
+	snprintf(config.fwname, sizeof(config.fwname), "nvm_%08x.bin",
 		*cherokee_ver);
 	err = cherokee_download_firmware(hdev, &config);
 	if (err < 0) {

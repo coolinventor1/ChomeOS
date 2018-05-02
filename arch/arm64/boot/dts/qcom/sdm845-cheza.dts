@@ -39,7 +39,7 @@
 	};
 
 	i2c-bb {
-		status = "ok";
+		status = "disabled";
 	};
 };
 
@@ -115,5 +115,5 @@
 };
 
 &i2c3 {
-	status = "disabled";
+	status = "ok";
 };

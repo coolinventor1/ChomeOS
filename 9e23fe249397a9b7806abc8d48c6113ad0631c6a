@@ -34,6 +34,24 @@
       "revId": "9e23fe249397a9b7806abc8d48c6113ad0631c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066dfebd_80462ea1",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-05-02T08:44:21Z",
+      "side": 1,
+      "message": "Gwendal: Gentle ping for the above ^^",
+      "parentUuid": "25426c00_43926bf4",
+      "revId": "9e23fe249397a9b7806abc8d48c6113ad0631c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

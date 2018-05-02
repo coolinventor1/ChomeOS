@@ -276,6 +276,10 @@ static int clk_rpmh_probe(struct platform_device *pdev)
 	for (i = 0; i < desc->num_clks; i++) {
 		u32 res_addr;
 
+		// HACK: can't conflict with gcc!
+		if (i == RPMH_CXO_CLK || i == RPMH_CXO_CLK_A)
+			continue;
+
 		rpmh_clk = to_clk_rpmh(hw_clks[i]);
 		res_addr = cmd_db_read_addr(rpmh_clk->res_name);
 		if (!res_addr) {

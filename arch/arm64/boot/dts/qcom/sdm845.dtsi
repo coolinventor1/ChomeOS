@@ -442,6 +442,24 @@
 				};
 			};
 
+			qup_i2c14_default: qup-i2c14-default {
+				pinmux {
+					function = "qup14";
+					drive-strength = <2>;
+					pins = "gpio33", "gpio34";
+					bias-pull-up;
+				};
+			};
+
+			qup_i2c14_sleep: qup-i2c14-sleep {
+				pinmux {
+					function = "gpio";
+					drive-strength = <2>;
+					pins = "gpio33", "gpio34";
+					bias-pull-up;
+				};
+			};
+
 			qup_uart2_default: qup-uart2-default {
 				pinmux {
 					function = "qup9";
@@ -700,6 +718,20 @@
 				pinctrl-0 = <&qup_i2c10_default>;
 				pinctrl-1 = <&qup_i2c10_sleep>;
 				interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			i2c14: i2c@a98000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0xa98000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c14_default>;
+				pinctrl-1 = <&qup_i2c14_sleep>;
+				interrupts = <GIC_SPI 359 IRQ_TYPE_LEVEL_HIGH>;
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";

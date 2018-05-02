@@ -86,6 +86,22 @@
 			pins = "gpio116";
 			bias-disable;
 		};
+
+		touch_int_l: touch-int-l {
+			pinmux  {
+				function = "gpio";
+				pins = "gpio125";
+				bias-pull-up;
+			};
+		};
+
+		touch_reset_l: touch-reset-l {
+			pinmux  {
+				function = "gpio";
+				pins = "gpio118";
+				output-high;
+			};
+		};
 	};
 };
 
@@ -116,4 +132,23 @@
 
 &i2c3 {
 	status = "ok";
+};
+
+&i2c14 {
+	status = "ok";
+
+	touchscreen: touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_int_l &touch_reset_l>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <125 IRQ_TYPE_LEVEL_LOW>;
+
+		vcc33-supply = <&pm8998_l28>;
+
+		reset-gpios = <&tlmm 118 1>;
+	};
 };

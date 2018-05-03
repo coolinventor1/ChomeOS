@@ -249,7 +249,8 @@ static int clk_rcg2_determine_floor_rate(struct clk_hw *hw,
 	return _freq_tbl_determine_rate(hw, rcg->freq_tbl, req, FLOOR);
 }
 
-static int clk_rcg2_configure(struct clk_rcg2 *rcg, const struct freq_tbl *f)
+static int clk_rcg2_configure(struct clk_rcg2 *rcg, const struct freq_tbl *f,
+				bool update_rcg_config)
 {
 	u32 cfg, mask;
 	struct clk_hw *hw = &rcg->clkr.hw;
@@ -287,6 +288,9 @@ static int clk_rcg2_configure(struct clk_rcg2 *rcg, const struct freq_tbl *f)
 	if (ret)
 		return ret;
 
+	if (!update_rcg_config)
+		return 0;
+
 	return update_config(rcg);
 }
 
@@ -310,7 +314,7 @@ static int __clk_rcg2_set_rate(struct clk_hw *hw, unsigned long rate,
 	if (!f)
 		return -EINVAL;
 
-	return clk_rcg2_configure(rcg, f);
+	return clk_rcg2_configure(rcg, f, true);
 }
 
 static int clk_rcg2_set_rate(struct clk_hw *hw, unsigned long rate,
@@ -419,7 +423,7 @@ static int clk_edp_pixel_set_rate(struct clk_hw *hw, unsigned long rate,
 		f.m = frac->num;
 		f.n = frac->den;
 
-		return clk_rcg2_configure(rcg, &f);
+		return clk_rcg2_configure(rcg, &f, true);
 	}
 
 	return -EINVAL;
@@ -523,7 +527,7 @@ static int clk_byte_set_rate(struct clk_hw *hw, unsigned long rate,
 
 	f.pre_div = div;
 
-	return clk_rcg2_configure(rcg, &f);
+	return clk_rcg2_configure(rcg, &f, true);
 }
 
 static int clk_byte_set_rate_and_parent(struct clk_hw *hw,
@@ -589,7 +593,7 @@ static int clk_byte2_set_rate(struct clk_hw *hw, unsigned long rate,
 	for (i = 0; i < num_parents; i++) {
 		if (cfg == rcg->parent_map[i].cfg) {
 			f.src = rcg->parent_map[i].src;
-			return clk_rcg2_configure(rcg, &f);
+			return clk_rcg2_configure(rcg, &f, true);
 		}
 	}
 
@@ -682,7 +686,7 @@ static int clk_pixel_set_rate(struct clk_hw *hw, unsigned long rate,
 		f.m = frac->num;
 		f.n = frac->den;
 
-		return clk_rcg2_configure(rcg, &f);
+		return clk_rcg2_configure(rcg, &f, true);
 	}
 	return -EINVAL;
 }
@@ -827,16 +831,19 @@ static int clk_rcg2_clear_force_enable(struct clk_hw *hw)
 }
 
 static int
-clk_rcg2_shared_force_enable_clear(struct clk_hw *hw, unsigned long rate)
+clk_rcg2_shared_force_enable_clear(struct clk_hw *hw, const struct freq_tbl *f)
 {
+	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
 	int ret;
+
+	if (!f)
+		return -EINVAL;
 
 	ret = clk_rcg2_set_force_enable(hw);
 	if (ret)
 		return ret;
 
-	/* set clock rate */
-	ret = __clk_rcg2_set_rate(hw, rate, CEIL);
+	ret = clk_rcg2_configure(rcg, f, true);
 	if (ret)
 		return ret;
 
@@ -847,25 +854,27 @@ static int clk_rcg2_shared_set_rate(struct clk_hw *hw, unsigned long rate,
 				    unsigned long parent_rate)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
-	int ret;
+	const struct freq_tbl *f;
+
+	f = qcom_find_freq(rcg->freq_tbl, rate);
+	if (!f)
+		return -EINVAL;
 
 	/*
-	 * Return if the RCG is currently disabled. This configuration
-	 * update will happen as part of the RCG enable sequence.
+	 * Store freq_tbl corresponding to requested rate in case disable() op
+	 * clears the cached registers - disable() gets call after set_rate().
 	 */
-	if (!__clk_is_enabled(hw->clk)) {
-		rcg->current_freq = rate;
-		return 0;
-	}
+	rcg->current_freq_tbl = f;
 
-	ret = clk_rcg2_shared_force_enable_clear(hw, rate);
-	if (ret)
-		return ret;
+	/*
+	 * In case clock is disabled, update the CFG, M, N and D registers
+	 * and do not hit the update bit of CMD register.
+	 */
+	if (!__clk_is_enabled(hw->clk))
+		/* Skip the configuration update */
+		return clk_rcg2_configure(rcg, rcg->current_freq_tbl, false);
 
-	/* Update current frequency with the requested frequency. */
-	rcg->current_freq = rate;
-
-	return ret;
+	return clk_rcg2_shared_force_enable_clear(hw, rcg->current_freq_tbl);
 }
 
 static int clk_rcg2_shared_set_rate_and_parent(struct clk_hw *hw,
@@ -879,26 +888,43 @@ clk_rcg2_shared_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
 
-	if (!__clk_is_enabled(hw->clk)) {
-		if (!rcg->current_freq)
-			rcg->current_freq = rcg->safe_src_freq_tbl->freq;
+	if (!__clk_is_enabled(hw->clk) && rcg->current_freq_tbl)
+		return rcg->current_freq_tbl->freq;
 
-		return rcg->current_freq;
-	}
-
-	return rcg->current_freq = clk_rcg2_recalc_rate(hw, parent_rate);
+	return clk_rcg2_recalc_rate(hw, parent_rate);
 }
 
 static int clk_rcg2_shared_enable(struct clk_hw *hw)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
+	struct freq_tbl safe_src_tbl = { 0 };
+	int ret;
+	u32 cfg_src;
 
-	if (rcg->current_freq == rcg->safe_src_freq_tbl->freq) {
-		clk_rcg2_set_force_enable(hw);
-		clk_rcg2_configure(rcg, rcg->safe_src_freq_tbl);
-		clk_rcg2_clear_force_enable(hw);
+	regmap_read(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG, &cfg_src);
 
-		return 0;
+	cfg_src = cfg_src & CFG_SRC_SEL_MASK;
+	cfg_src >>= CFG_SRC_SEL_SHIFT;
+
+	if (!rcg->current_freq_tbl) {
+		/*
+		 * In the case where clk_enable() would be called
+		 * without a clk_set_rate(), check for RCG configuration
+		 * if done previously.
+		 */
+
+		if (cfg_src)
+			return 0;
+
+		/*
+		 * Configure RCG to safe_src, if following conditions
+		 * holds true:
+		 * - Bootloader configures the RCG to run from safe_src.
+		 * - RCG's frequency table does not hold entry for
+		 *   safe_src speed.
+		 */
+		safe_src_tbl.src = rcg->safe_src_index;
+		return clk_rcg2_shared_force_enable_clear(hw, &safe_src_tbl);
 	}
 
 	/*
@@ -908,12 +934,33 @@ static int clk_rcg2_shared_enable(struct clk_hw *hw)
 	 * is online. Therefore, the RCG can safely switch its source.
 	 */
 
-	return clk_rcg2_shared_force_enable_clear(hw, rcg->current_freq);
+	if (!cfg_src)
+		/*
+		 * Reconfigure the RCG if cached registers are overwritten
+		 * by clk_disable() after clk_set_rate().
+		 */
+		return clk_rcg2_shared_force_enable_clear(hw,
+						rcg->current_freq_tbl);
+
+	/*
+	 * Set the update bit only as other required configuration has been
+	 * already done inside set_rate().
+	 */
+	ret = clk_rcg2_set_force_enable(hw);
+	if (ret)
+		return ret;
+
+	ret = update_config(rcg);
+	if (ret)
+		return ret;
+
+	return clk_rcg2_clear_force_enable(hw);
 }
 
 static void clk_rcg2_shared_disable(struct clk_hw *hw)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
+	struct freq_tbl safe_src_tbl = { 0 };
 
 	/*
 	 * Park the RCG at a safe configuration - sourced off from safe source.
@@ -923,9 +970,8 @@ static void clk_rcg2_shared_disable(struct clk_hw *hw)
 	 * the safe source is always on while application processor subsystem
 	 * is online. Therefore, the RCG can safely switch its parent.
 	 */
-	clk_rcg2_set_force_enable(hw);
-	clk_rcg2_configure(rcg, rcg->safe_src_freq_tbl);
-	clk_rcg2_clear_force_enable(hw);
+	safe_src_tbl.src = rcg->safe_src_index;
+	clk_rcg2_shared_force_enable_clear(hw, &safe_src_tbl);
 }
 
 const struct clk_ops clk_rcg2_shared_ops = {

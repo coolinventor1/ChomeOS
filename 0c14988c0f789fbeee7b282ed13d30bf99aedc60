@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba7a211_c1a1a990",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-05-03T23:34:59Z",
+      "side": 1,
+      "message": "The trans_pcie-\u003escheduled_for_removal was protected by trans_pcie-\u003ereg_lock. The trans-\u003estatus is not (I think?). Can this result in multiple removal requests being queued? Would it be better to use test_and_set_bit() to do it in one go (And then clear bit if you see failures further below (kzalloc etc)?",
+      "range": {
+        "startLine": 2060,
+        "startChar": 7,
+        "endLine": 2060,
+        "endChar": 15
+      },
+      "revId": "0c14988c0f789fbeee7b282ed13d30bf99aedc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

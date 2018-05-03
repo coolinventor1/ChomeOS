@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "1442e01c_1de11e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-05-03T18:17:49Z",
+      "side": 1,
+      "message": "Add a blink line above and remove the blink line below.",
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9972a776_1f5b289f",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2

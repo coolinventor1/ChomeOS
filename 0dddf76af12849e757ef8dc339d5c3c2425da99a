@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "44ce3896_e8c306ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-05-03T17:21:05Z",
+      "side": 1,
+      "message": "fixes",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9972a776_1f5b289f",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -36,6 +59,30 @@
       "writtenOn": "2018-05-03T15:26:02Z",
       "side": 1,
       "message": "For this delay as well as the other delay that has been added, please add a descriptive comment why this is needed.",
+      "range": {
+        "startLine": 1770,
+        "startChar": 42,
+        "endLine": 1771,
+        "endChar": 0
+      },
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40b7b18_3f577cbd",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-05-03T17:21:05Z",
+      "side": 1,
+      "message": "Drive-by review: Is there a better way to accomplish this? Adding delays is not very robust...could we use a callback or wait on a condition variable?",
+      "parentUuid": "9972a776_1f5b289f",
       "range": {
         "startLine": 1770,
         "startChar": 42,

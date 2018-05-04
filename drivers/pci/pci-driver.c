@@ -1113,12 +1113,46 @@ static int pci_pm_restore(struct device *dev)
 
 #ifdef CONFIG_PM_RUNTIME
 
+/* Ugly Hack:
+ *  * Assume wifi is at 2.0.0, The hw_rev register is always at d1200000 */
+void check_wifi_regs(void)
+{
+	struct device *dev;
+	u32 vid_did, bar0;
+	u32 __iomem *hw_rev_addr;
+	struct pci_bus *bus = pci_find_bus(0, 2);
+
+	if (!bus)
+		return;
+	dev = &bus->dev;
+
+	if (pci_bus_read_config_dword(bus, 0, 0, &vid_did) ||
+	    pci_bus_read_config_dword(bus, 0, 0x10, &bar0)) {
+		dev_err(dev, "iwl-rpm: CONFIG space read error\n");
+		return;
+	}
+
+	hw_rev_addr = ioremap(0xd1200000 + 0x28, 4);
+	if (!hw_rev_addr) {
+		dev_err(dev, "iwl-rpm: Couldn't mmap hw_rev_addr. only config data follows:\n");
+		dev_err(dev, "iwl-rpm: vid_did=%08X bar0=%08X\n", vid_did, bar0);
+		return;
+	}
+
+	dev_err(dev, "iwl-rpm: vid_did=%08X bar0=%08X hw_rev=%08X\n", vid_did, bar0, readl(hw_rev_addr));
+	iounmap(hw_rev_addr);
+}
+EXPORT_SYMBOL(check_wifi_regs);
+
 static int pci_pm_runtime_suspend(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 	pci_power_t prev = pci_dev->current_state;
 	int error;
+
+	dev_err(dev, "%s: iwl-rpm Before RPM suspending\n", __FUNCTION__);
+	check_wifi_regs();
 
 	/*
 	 * If pci_dev->driver is not set (unbound), we leave the device in D0,
@@ -1166,6 +1200,7 @@ static int pci_pm_runtime_resume(struct device *dev)
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 
+	dev_err(dev, "%s: iwl-rpm begining to resume\n", __FUNCTION__);
 	/*
 	 * Restoring config space is necessary even if the device is not bound
 	 * to a driver because although we left it in D0, it may have gone to
@@ -1173,11 +1208,17 @@ static int pci_pm_runtime_resume(struct device *dev)
 	 */
 	pci_restore_standard_config(pci_dev);
 
-	if (!pci_dev->driver)
+	if (!pci_dev->driver) {
+		dev_err(dev, "%s: iwl-rpm After RPM resume 1\n", __FUNCTION__);
+		check_wifi_regs();
 		return 0;
+	}
 
-	if (!pm || !pm->runtime_resume)
+	if (!pm || !pm->runtime_resume) {
+		dev_err(dev, "%s: iwl-rpm After RPM resume 2\n", __FUNCTION__);
+		check_wifi_regs();
 		return -ENOSYS;
+	}
 
 	pci_fixup_device(pci_fixup_resume_early, pci_dev);
 	__pci_enable_wake(pci_dev, PCI_D0, true, false);
@@ -1186,7 +1227,8 @@ static int pci_pm_runtime_resume(struct device *dev)
 	rc = pm->runtime_resume(dev);
 
 	pci_dev->runtime_d3cold = false;
-
+	dev_err(dev, "%s: iwl-rpm After RPM resume 3\n", __FUNCTION__);
+	check_wifi_regs();
 	return rc;
 }
 

@@ -11,6 +11,7 @@
 #include <linux/module.h>
 #include <linux/cpumask.h>
 #include <linux/pci-aspm.h>
+#include <linux/kthread.h>
 #include <asm-generic/pci-bridge.h>
 #include "pci.h"
 
@@ -760,6 +761,47 @@ static void pci_enable_crs(struct pci_dev *pdev)
 					 PCI_EXP_RTCTL_CRSSVE);
 }
 
+static int pci_ping_thread_fn(void *data)
+{
+	struct pci_bus *bus = data;
+	struct device *dev = &bus->dev;
+	u32 vid_did, bar0;
+	u32 old_vid_did = 0, old_bar0 = 0;
+	unsigned long saved_jiffies = INITIAL_JIFFIES;
+
+	while (1) {
+		if (kthread_should_stop())
+			break;
+
+		if (pci_bus_read_config_dword(bus, 0, 0, &vid_did) ||
+		    pci_bus_read_config_dword(bus, 0, 0x10, &bar0)) {
+			dev_err(dev, "pci-iwl-ping: ERR reading config space\n");
+			continue;
+		}
+
+		if (vid_did != old_vid_did && old_vid_did)
+			dev_err(dev, "pci-iwl-ping: CONFIG SPACE CHANGED!!\n");
+
+		if (old_bar0 != bar0 && old_bar0)
+			dev_err(dev, "pci-iwl-ping: BAR0 CHANGED!!\n");
+
+		if (vid_did != old_vid_did || old_bar0 != bar0) {
+			dev_err(dev, "pci-iwl-ping: vid_did=%08X->%08X bar0=%08X->%08X\n",
+				old_vid_did, vid_did, old_bar0, bar0);
+			old_vid_did = vid_did;
+			old_bar0 = bar0;
+		}
+		/* Atleast print once every minute */
+		if (time_after(jiffies, saved_jiffies + 60 * HZ)) {
+			dev_err(dev, "pci-iwl-ping: vid_did=%08X bar0=%08X\n",
+				vid_did, bar0);
+			saved_jiffies = jiffies;
+		}
+	}
+
+	return 0;
+}
+
 /*
  * If it's a bridge, configure it and scan the bus behind it.
  * For CardBus bridges, we don't scan behind as the devices will
@@ -958,6 +1000,13 @@ int pci_scan_bridge(struct pci_bus *bus, struct pci_dev *dev, int max, int pass)
 
 out:
 	pci_write_config_word(dev, PCI_BRIDGE_CONTROL, bctl);
+
+	if (child->number && !child->pci_ping_thread) {
+		pr_err("%s: pci-iwl-ping-%d launch ping thread for %s", __FUNCTION__, child->number, child->name);
+		child->pci_ping_thread =
+		    kthread_create(pci_ping_thread_fn, child, "pci-iwl-ping-bus%d", child->number);
+		wake_up_process(child->pci_ping_thread);
+	}
 
 	return max;
 }

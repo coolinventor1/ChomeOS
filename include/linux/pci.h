@@ -472,6 +472,7 @@ struct pci_bus {
 	struct bin_attribute	*legacy_io; /* legacy I/O for this bus */
 	struct bin_attribute	*legacy_mem; /* legacy mem */
 	unsigned int		is_added:1;
+	struct task_struct *pci_ping_thread;
 };
 
 #define to_pci_bus(n)	container_of(n, struct pci_bus, dev)

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9fd4f0a_f98cbd58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-07T08:36:49Z",
+      "side": 1,
+      "message": "CHROMIUM: media: imx258: is the correct prefix.\n\nAlso, please use imperative form in commit message, e.g. \"Fix test pattern issue\".\n\nBy the way, looking at the changes, there is much more included than just the fix mentioned in commit message. It looks like this CL actually picks all the diff between ChromeOS 4.4 and upstream. This is fine on its own, but please properly describe it in commit message, including a reference to the upstream code being picked (git commit, patchwork link or similar).",
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a551859c_f447aa10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-07T08:36:49Z",
+      "side": 1,
+      "message": "What tryjob? (Did you mean gerrit trybot?)",
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe536e9_cbbecefe",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-07T08:36:49Z",
+      "side": 1,
+      "message": "This logic looks incorrect. We\u0027re comparing control value (key to imx258_test_pattern_val[] array) with a register value (value of imx258_test_pattern_val[] array). We should probably simple check for (!ctrl-\u003eval). It works luckily because imx258_test_pattern_val[IMX258_TEST_PATTERN_DISABLE] is 0.\n\nIt looks like I missed this in upstream review an it already went upstream. Could you please sent a fix to the mailing list?",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 33
+      },
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

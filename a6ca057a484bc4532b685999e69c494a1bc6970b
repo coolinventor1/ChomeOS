@@ -116,6 +116,30 @@
       "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caee05d5_f1ea2f1d",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-08T07:59:01Z",
+      "side": 1,
+      "message": "imx258_test_pattern_val[] contains register values. ctrl-\u003eval contains index into a menu control, i.e. index into imx258_test_pattern_val[]. Moreover, IMX258_TEST_PATTERN_DISABLE is one of the values inside imx258_test_pattern_val[]. Values from several different domains are mixed together. How does it make any sense?",
+      "parentUuid": "223789fc_2a2e0943",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 33
+      },
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

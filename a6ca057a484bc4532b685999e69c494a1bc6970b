@@ -188,6 +188,30 @@
       "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9a8e78_846323fd",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-08T08:26:42Z",
+      "side": 1,
+      "message": "Actually, the values in imx258_test_pattern_val[] are equal to the index, so the whole array can be simply removed and ctrl-\u003eval used directly on line 793 as well.",
+      "parentUuid": "ab7e6e59_ce659228",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 33
+      },
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

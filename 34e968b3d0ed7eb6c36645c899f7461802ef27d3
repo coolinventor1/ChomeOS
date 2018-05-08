@@ -22,6 +22,30 @@
       "revId": "34e968b3d0ed7eb6c36645c899f7461802ef27d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece14590_bb51e6b3",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1256042
+      },
+      "writtenOn": "2018-05-08T07:48:23Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "51fa5c62_9f2bfee3",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 5
+      },
+      "revId": "34e968b3d0ed7eb6c36645c899f7461802ef27d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

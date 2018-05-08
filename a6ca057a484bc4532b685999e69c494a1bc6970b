@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ae7aa4c_fff56088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256042
+      },
+      "writtenOn": "2018-05-08T07:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9fd4f0a_f98cbd58",
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a551859c_f447aa10",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e44850dc_5ebfc344",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1256042
+      },
+      "writtenOn": "2018-05-08T07:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a551859c_f447aa10",
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fe536e9_cbbecefe",
         "filename": "drivers/media/i2c/imx258.c",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2018-05-07T08:36:49Z",
       "side": 1,
       "message": "This logic looks incorrect. We\u0027re comparing control value (key to imx258_test_pattern_val[] array) with a register value (value of imx258_test_pattern_val[] array). We should probably simple check for (!ctrl-\u003eval). It works luckily because imx258_test_pattern_val[IMX258_TEST_PATTERN_DISABLE] is 0.\n\nIt looks like I missed this in upstream review an it already went upstream. Could you please sent a fix to the mailing list?",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 33
+      },
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223789fc_2a2e0943",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1256042
+      },
+      "writtenOn": "2018-05-08T07:48:23Z",
+      "side": 1,
+      "message": "It is an index for test pattern(imx258_test_pattern_val). If sensor use test pattern, it will switch to one kinds of test pattern config.\n\nWe can also use “\nif (!ctrl-\u003eval)\n      imx258_write_reg(imx258, IMX258_REG_TEST_PATTERN,\n                  IMX258_REG_VALUE_08BIT,\n                  REG_CONFIG_MIRROR_FLIP);\nelse \nimx258_write_reg(imx258, IMX258_REG_TEST_PATTERN,\n                  IMX258_REG_VALUE_08BIT,\n                  REG_CONFIG_FLIP_TEST_PATTERN);\n“\n\nBut our original function will be more simplified, isn’t it?",
+      "parentUuid": "3fe536e9_cbbecefe",
       "range": {
         "startLine": 799,
         "startChar": 4,

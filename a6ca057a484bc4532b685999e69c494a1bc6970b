@@ -212,6 +212,30 @@
       "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2cdb6cc_31fb42a9",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-08T08:28:16Z",
+      "side": 1,
+      "message": "Sorry, I mean, can be \"simply made equal to the index\", by reordering imx258_test_pattern_menu[].",
+      "parentUuid": "df9a8e78_846323fd",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 33
+      },
+      "revId": "a6ca057a484bc4532b685999e69c494a1bc6970b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

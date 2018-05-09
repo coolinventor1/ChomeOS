@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44733ae7_d6ea6b71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-05-09T17:02:15Z",
+      "side": 1,
+      "message": "Please tee into chromiumos-x86_64.flavour,config, not common.config.",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "147e2ea8a0356597a180fb3d792ad14c4262247f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc26f91b_95fb3d17",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-05-09T17:31:20Z",
+      "side": 0,
+      "message": "We probably should to keep them functionally isolated.",
+      "parentUuid": "9c98a66e_1e26e7f5",
+      "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

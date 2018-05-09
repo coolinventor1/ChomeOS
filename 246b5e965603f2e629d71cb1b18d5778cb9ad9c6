@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3513d357_612a049d",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-05-09T14:32:12Z",
+      "side": 0,
+      "message": "Is this supposed to go w/ another patch?",
+      "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

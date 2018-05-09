@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "214a6efc_f750c41e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-09T17:08:54Z",
+      "side": 1,
+      "message": "Add:\n\n\tpinctrl-names \u003d \"default\";\n\tpinctrl-0 \u003d \u003c\u0026trackpad_irq\u003e;\n\nhere at \u0026i2c4 level.",
+      "revId": "21c4551690fa4566b6041431c6fb3bb014d298e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd530e4_eb64480e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-09T17:08:54Z",
+      "side": 1,
+      "message": "Remove pinctrl settings from here.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 0
+      },
+      "revId": "21c4551690fa4566b6041431c6fb3bb014d298e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd433ae7_114e9ce1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-09T17:08:54Z",
+      "side": 1,
+      "message": "Remove pinctrl settings from here.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 0
+      },
+      "revId": "21c4551690fa4566b6041431c6fb3bb014d298e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

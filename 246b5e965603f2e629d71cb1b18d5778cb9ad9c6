@@ -70,6 +70,24 @@
       "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "740ff87c_2c972e4a",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-05-09T18:22:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "eb6de0d9_f3e8cc52",
+      "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

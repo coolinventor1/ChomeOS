@@ -16,6 +16,24 @@
       "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c98a66e_1e26e7f5",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-05-09T17:24:51Z",
+      "side": 0,
+      "message": "Yeah, it was supposed to be part of the efivars patch, but I did not want to modify the original CL as they were. Do you want me to move this around anyways?",
+      "parentUuid": "3513d357_612a049d",
+      "revId": "246b5e965603f2e629d71cb1b18d5778cb9ad9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

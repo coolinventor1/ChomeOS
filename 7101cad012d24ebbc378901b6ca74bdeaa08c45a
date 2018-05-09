@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20e14ada_57c0acd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-05-09T23:19:33Z",
+      "side": 1,
+      "message": "Seems like we may be able to cherry-pick this upstream CL for the __poll_t\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d8ced390c2b18364af35e3d3f080e06f8ea96be9a\n\nNot sure if that makes it easier (or worse) to cherry pick more upstream CLs using __poll_t\n\nGuenter and Doug may have some input on that.",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

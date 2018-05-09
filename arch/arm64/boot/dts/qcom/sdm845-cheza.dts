@@ -125,7 +125,6 @@
 		};
 	};
 
-
 	pinctrl@3400000 {
 		ap_rst_req: ap-rst-req {
 			pins = "gpio116";

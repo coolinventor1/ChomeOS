@@ -75,6 +75,16 @@ config CHROMEOS_THROTTLING
 	  This option enables support for non-thermal throttling
 	  (e.g. on high battery discharge current or low battery voltage)
 
+config CHROMEOS_THROTTLING_EC
+	tristate "Chrome OS throttling triggered by the Embedded Controller"
+	depends on CHROMEOS_THROTTLING && MFD_CROS_EC
+	---help---
+	  This driver adds support to throttle the system in reaction to
+	  Chrome OS EC events.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called chromeos_throttling_ec.
+
 config CROS_EC_CHARDEV
 	tristate "Chrome OS Embedded Controller userspace device interface"
 	depends on MFD_CROS_EC

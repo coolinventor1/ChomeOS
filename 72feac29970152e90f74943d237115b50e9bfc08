@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "008233fb_b4201ed6",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-05-10T18:36:34Z",
+      "side": 1,
+      "message": "it is. I can drop resetting it here. in fact, it is left from the intermediate approach, where I had a different timeout initially, and then set it to noirq or irq respectively. but that didn\u0027t make much sense.\n\nso, removing it here - Done.",
+      "parentUuid": "888c66a9_6b8a38d6",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "998fa688_a6eb368f",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

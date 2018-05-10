@@ -899,6 +899,8 @@
 /* PLL tracking mode 2 3 (0x0084)(0x0085)*/
 #define RT5668_FILTER_CLK_SEL_MASK		(0x7 << 12)
 #define RT5668_FILTER_CLK_SEL_SFT		12
+#define RT5668_FILTER_CLK_DIV_MASK		(0xf << 8)
+#define RT5668_FILTER_CLK_DIV_SFT		8
 
 /* ASRC Control 4 (0x0086) */
 #define RT5668_ASRCIN_FTK_N1_MASK		(0x3 << 14)

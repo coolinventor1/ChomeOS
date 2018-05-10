@@ -1210,7 +1210,7 @@ static int set_filter_clk(struct snd_soc_dapm_widget *w,
 		reg = RT5668_PLL_TRACK_2;
 
 	snd_soc_component_update_bits(component, reg,
-		RT5668_FILTER_CLK_SEL_MASK, idx << RT5668_FILTER_CLK_SEL_SFT);
+		RT5668_FILTER_CLK_DIV_MASK, idx << RT5668_FILTER_CLK_DIV_SFT);
 
 	return 0;
 }

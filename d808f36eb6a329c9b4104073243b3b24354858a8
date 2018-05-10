@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82de50f8_5daa06af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-10T13:34:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be 77833177?",
+      "revId": "d808f36eb6a329c9b4104073243b3b24354858a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "888c66a9_6b8a38d6",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2018-05-10T17:57:04Z",
+      "side": 1,
+      "message": "isn\u0027t it already set to this value in the probe() method?",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998fa688_a6eb368f",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

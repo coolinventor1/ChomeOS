@@ -94,6 +94,30 @@
       "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db78b235_ba5729ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-10T19:57:43Z",
+      "side": 1,
+      "message": "Are the patches for that stuff similarly clean / easy to apply?  If so, we could take those too.  I know it sounds like a lot of extra patches, but we end up doing so much backporting in Chrome OS that the chances are high that this will save someone else time.",
+      "parentUuid": "e864ed35_e86f6a77",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -879,6 +879,7 @@
 #define RT5668_PLL_M_BP_SFT			11
 #define RT5668_PLL_K_BP				(0x1 << 10)
 #define RT5668_PLL_K_BP_SFT			10
+#define RT5668_PLL_RST				(0x1 << 1)
 
 /* PLL tracking mode 1 (0x0083) */
 #define RT5668_DA_ASRC_MASK			(0x1 << 13)

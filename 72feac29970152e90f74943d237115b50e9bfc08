@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7af89eb0_d8da788c",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-05-10T17:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "998fa688_a6eb368f",
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86f57947_7afe0a09",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "72feac29970152e90f74943d237115b50e9bfc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5679ccab_f5d8cd26",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-05-10T17:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f57947_7afe0a09",
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

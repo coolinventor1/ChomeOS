@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b7f522_307ce682",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-10T04:47:35Z",
+      "side": 1,
+      "message": "As far as kernel logging practices go, this doesn\u0027t deserve KERN_NOTICE level. Also, it looks like uvc_printk() is used through the driver for logging, so the right way to log this would be uvc_printk(KERN_DEBUG, ...).",
+      "revId": "dd01962f4408dadb29bd03a3296af1a4e20c9eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71194b8_e58f4680",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-10T04:47:35Z",
+      "side": 1,
+      "message": "So the actual change is that we now set the alt setting to 0, even if num_altsetting \u003c\u003d 1? Is that desired?",
+      "revId": "dd01962f4408dadb29bd03a3296af1a4e20c9eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

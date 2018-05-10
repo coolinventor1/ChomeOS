@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d40e029a_2f664a70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-05-10T04:20:47Z",
+      "side": 1,
+      "message": "Currently this patch is applicable only if we have recovery mechanism in place on the controller side for Chrome.",
+      "parentUuid": "4d890ef5_25c4d28c",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44ce3896_e8c306ff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c2ce0ed9_898ec239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-05-10T04:20:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44ce3896_e8c306ff",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1442e01c_1de11e99",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d177cb5_3a3488f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-05-10T04:20:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1442e01c_1de11e99",
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +166,30 @@
       "side": 1,
       "message": "Drive-by review: Is there a better way to accomplish this? Adding delays is not very robust...could we use a callback or wait on a condition variable?",
       "parentUuid": "9972a776_1f5b289f",
+      "range": {
+        "startLine": 1770,
+        "startChar": 42,
+        "endLine": 1771,
+        "endChar": 0
+      },
+      "revId": "0dddf76af12849e757ef8dc339d5c3c2425da99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd0b86d_bd9caf11",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-05-10T04:20:47Z",
+      "side": 1,
+      "message": "For each memory write controller need at least 2 ms to realize the write is complete before it receives one more write.\n\nAlso as memory write command are sync, host is expected to read the event once the memory write command is success. And introducing callback or wait need complete design change of the implementation for FW patch download.",
+      "parentUuid": "c40b7b18_3f577cbd",
       "range": {
         "startLine": 1770,
         "startChar": 42,

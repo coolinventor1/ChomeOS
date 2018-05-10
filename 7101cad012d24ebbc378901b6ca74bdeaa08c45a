@@ -70,6 +70,30 @@
       "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e864ed35_e86f6a77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2018-05-10T00:33:40Z",
+      "side": 1,
+      "message": "OK, but I think that we\u0027d still need a little bit of BACKPORTing because we need to include eventpoll.h for some constants, and eventpoll.h uses some stuff from headers that it doesn\u0027t include as well. :/",
+      "parentUuid": "6a15e8fc_f5d11b20",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

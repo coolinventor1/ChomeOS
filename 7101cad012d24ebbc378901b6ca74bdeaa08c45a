@@ -46,6 +46,30 @@
       "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7853880a_cbae19e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-10T00:33:07Z",
+      "side": 1,
+      "message": "I am fine with applying 8ced390c2b18. __force is used by sparse.",
+      "parentUuid": "6a15e8fc_f5d11b20",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

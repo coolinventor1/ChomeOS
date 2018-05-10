@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "998fa688_a6eb368f",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-10T17:18:24Z",
+      "side": 1,
+      "message": "The data structure was allocated with devm_kzalloc(), so all the 0/false initializations are unnecessary.",
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f57947_7afe0a09",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-10T17:18:24Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "72feac29970152e90f74943d237115b50e9bfc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -142,6 +142,30 @@
       "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8dbb3dc_41c80ee6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2018-05-10T20:41:57Z",
+      "side": 1,
+      "message": "After applying 8ced3902b18 it seems like it compiles with the upstream patch. It still seems fragile to me since e.g. eventpoll.h should include list.h for INIT_LIST_HEAD/list_empty but it also doesn\u0027t look like that patch changed any includes, so I\u0027m not really sure why it failed to compile before.\n\nIn any case I\u0027ll reupload this with the other patch and we can fix the header issues upstream or with a CHROMIUM: patch later.",
+      "parentUuid": "2c058025_f2496608",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "7101cad012d24ebbc378901b6ca74bdeaa08c45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

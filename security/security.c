@@ -33,6 +33,14 @@
 static __initdata char chosen_lsm[SECURITY_NAME_MAX + 1] =
 	CONFIG_DEFAULT_SECURITY;
 
+/*
+ * Bool signifying whether to disable fixups for process management related
+ * routines in the kernel (setuid, setgid, kill). Default value is false. Can
+ * be overridden by 'disable_process_management_policies' flag. Static vars get
+ * initialized to 0 since in BSS.
+ **/
+static bool disable_process_management_policies;
+
 static struct security_operations *security_ops;
 static struct security_operations default_security_ops = {
 	.name	= "default",
@@ -85,6 +93,15 @@ static int __init choose_lsm(char *str)
 	return 1;
 }
 __setup("security=", choose_lsm);
+
+/* Disable process management policies if flag passed */
+static int set_disable_process_management_policies(char *str)
+{
+	disable_process_management_policies = true;
+	return 1;
+}
+__setup("disable_process_management_policies=",
+	set_disable_process_management_policies);
 
 /**
  * security_module_enable - Load given security module on boot ?
@@ -197,7 +214,29 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	int retval;
+
+	if (disable_process_management_policies)
+		return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+
+	retval = security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	if (retval == 0)
+		return 0;
+
+	/* If checking for CAP_SETUID and some process management exception
+	 * exists for user under current |cred|, return 0, which effectively
+	 * gives the current task CAP_SETUID for this syscall (for now). It is
+	 * ok to do this without knowing whether the arg to setuid() is allowed
+	 * by any policy, because we check the arg to setuid() again in
+	 * security_task_fix_setuid below. The only reason we can't do the
+	 * entire check here is that we don't have access to the 'uid' arg
+	 * passed to setuid() until the security_task_fix_setuid hook.
+	 */
+	if (cap == CAP_SETUID && cred &&
+	    chromiumos_security_setuid_exception_exists(cred->uid.val))
+		return 0;
+
+	return retval;
 }
 
 int security_capable_noaudit(const struct cred *cred, struct user_namespace *ns,
@@ -904,7 +943,48 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
-	return security_ops->task_fix_setuid(new, old, flags);
+	if (disable_process_management_policies)
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	/*
+	 * Use of the process management policy whitelist is not compatible
+	 * with use of setreuid, setresuid or setfsuid (which will call this
+	 * hook with flag values other than LSM_SETID_ID). If there is a
+	 * whitelist policy for the current task and this hook was called by
+	 * one of those 3 syscalls, return -1 to cause the syscall to fail. If
+	 * there isn't any whitelist policy for the current task, no need to
+	 * cause a failure. Code below this check will only run when this hook
+	 * is called by setuid.
+	 * TODO(mortonm): It is possible to make use of the whitelist
+	 * compatible with setreuid/setresuid/setfsuid, but it would require
+	 * more processing in this hook. Add this support if there is a
+	 * motivating use case.
+	 */
+	if (flags != LSM_SETID_ID) {
+		if (chromiumos_security_setuid_exception_exists(old->uid.val))
+			return -1;
+		return security_ops->task_fix_setuid(new, old, flags);
+	}
+
+	/* Return 0 if current task truly has CAP_SETUID */
+	if (security_ops->capable(old, old->user_ns, CAP_SETUID,
+				  SECURITY_CAP_AUDIT) == 0) {
+		return 0;
+	}
+
+	/*
+	 * Prevent the syscall if there is no whitelist policy for the user
+	 * under |old| that enables switching to user under |new|.
+	 */
+	if (chromiumos_security_task_fix_setuid(new, old, flags) != 0)
+		return -1;
+
+	/*
+	 * Can only have gotten to this point if the current task doesn't have
+	 * CAP_SETUID but there is a whitelist policy that enables the setuid
+	 * call to go through, so return 0.
+	 */
+	return 0;
 }
 
 int security_task_setpgid(struct task_struct *p, pid_t pgid)

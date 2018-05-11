@@ -15,6 +15,7 @@
 #include <linux/module.h>
 #include <linux/parser.h>
 #include <linux/security.h>
+#include <linux/proc_ns.h>
 
 /*
  * Derived from first generation "ANDROID_EMU" glue in modifed F2FS driver.
@@ -31,6 +32,7 @@ enum {
 	Opt_noconfine,
 	Opt_gid_derivation,
 	Opt_default_normal,
+	Opt_ns_fd,
 
 	/* From sdcardfs */
 	Opt_fsuid,
@@ -56,6 +58,7 @@ static match_table_t esdfs_tokens = {
 	{Opt_noconfine, "noconfine"},
 	{Opt_gid_derivation, "derive_gid"},
 	{Opt_default_normal, "default_normal"},
+	{Opt_ns_fd, "ns_fd=%d"},
 	/* compatibility with sdcardfs options */
 	{Opt_fsuid, "fsuid=%u"},
 	{Opt_fsgid, "fsgid=%u"},
@@ -69,17 +72,23 @@ static match_table_t esdfs_tokens = {
 
 struct esdfs_perms esdfs_perms_table[ESDFS_PERMS_TABLE_SIZE] = {
 	/* ESDFS_PERMS_LOWER_DEFAULT */
-	{ .uid   = AID_MEDIA_RW,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_MEDIA_RW,
 	  .gid   = AID_MEDIA_RW,
 	  .fmask = 0664,
 	  .dmask = 0775 },
 	/* ESDFS_PERMS_UPPER_LEGACY */
-	{ .uid   = AID_ROOT,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_ROOT,
 	  .gid   = AID_SDCARD_RW,
 	  .fmask = 0664,
 	  .dmask = 0775 },
 	/* ESDFS_PERMS_UPPER_DERIVED */
-	{ .uid   = AID_ROOT,
+	{ .raw_uid = -1,
+	  .raw_gid = -1,
+	  .uid   = AID_ROOT,
 	  .gid   = AID_SDCARD_R,
 	  .fmask = 0660,
 	  .dmask = 0771 },
@@ -123,6 +132,30 @@ static int parse_perms(struct esdfs_perms *perms, char *args)
 	return 0;
 }
 
+static inline struct user_namespace *to_user_ns(struct ns_common *ns)
+{
+	return container_of(ns, struct user_namespace, ns);
+}
+
+static struct user_namespace *get_ns_from_fd(int fd)
+{
+	struct file *file;
+	struct ns_common *ns;
+	struct user_namespace *user_ns = ERR_PTR(-EINVAL);
+
+	file = proc_ns_fget(fd);
+	if (IS_ERR(file))
+		return ERR_CAST(file);
+
+	ns = get_proc_ns(file_inode(file));
+#ifdef CONFIG_USER_NS
+	if (ns->ops == &userns_operations)
+		user_ns = to_user_ns(ns);
+#endif
+	fput(file);
+	return user_ns;
+}
+
 static int parse_options(struct super_block *sb, char *options)
 {
 	struct esdfs_sb_info *sbi = ESDFS_SB(sb);
@@ -132,12 +165,6 @@ static int parse_options(struct super_block *sb, char *options)
 
 	if (!options)
 		return 0;
-
-	/* make public default */
-	clear_opt(sbi, DERIVE_LEGACY);
-	set_opt(sbi, DERIVE_UNIFIED);
-	clear_opt(sbi, DERIVE_MULTI);
-	set_opt(sbi, DERIVE_PUBLIC);
 
 	while ((p = strsep(&options, ",")) != NULL) {
 		int token;
@@ -220,12 +247,12 @@ static int parse_options(struct super_block *sb, char *options)
 		case Opt_gid:
 			if (match_int(&args[0], &option))
 				return -EINVAL;
-			sbi->upper_perms.gid = option;
+			sbi->upper_perms.raw_gid = option;
 			break;
 		case Opt_userid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->upper_perms.uid = option;
+				return -EINVAL;
+			sbi->upper_perms.raw_uid = option;
 			break;
 		case Opt_mask:
 			if (match_int(&args[0], &option))
@@ -235,13 +262,13 @@ static int parse_options(struct super_block *sb, char *options)
 			break;
 		case Opt_fsuid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->lower_perms.uid = option;
+				return -EINVAL;
+			sbi->lower_perms.raw_uid = option;
 			break;
 		case Opt_fsgid:
 			if (match_int(&args[0], &option))
-				return 0;
-			sbi->lower_perms.gid = option;
+				return -EINVAL;
+			sbi->lower_perms.raw_gid = option;
 			break;
 		case Opt_gid_derivation:
 			set_opt(sbi, GID_DERIVATION);
@@ -249,12 +276,37 @@ static int parse_options(struct super_block *sb, char *options)
 		case Opt_default_normal:
 			set_opt(sbi, DEFAULT_NORMAL);
 			break;
+		case Opt_ns_fd:
+			if (match_int(&args[0], &option))
+				return -EINVAL;
+			sbi->ns_fd = option;
+			break;
 		default:
 			esdfs_msg(sb, KERN_ERR,
 			  "unrecognized mount option \"%s\" or missing value\n",
 			  p);
 			return -EINVAL;
 		}
+	}
+	return 0;
+}
+
+static int interpret_perms(struct esdfs_sb_info *sbi, struct esdfs_perms *perms)
+{
+	if (perms->raw_uid == -1) {
+		perms->raw_uid = perms->uid;
+	} else {
+		perms->uid = esdfs_from_local_uid(sbi, perms->raw_uid);
+		if (perms->uid == -1)
+			return -EINVAL;
+	}
+
+	if (perms->raw_gid == -1) {
+		perms->raw_gid = perms->gid;
+	} else {
+		perms->gid = esdfs_from_local_gid(sbi, perms->raw_gid);
+		if (perms->gid == -1)
+			return -EINVAL;
 	}
 	return 0;
 }
@@ -271,6 +323,7 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 	struct path lower_path;
 	struct esdfs_sb_info *sbi;
 	struct inode *inode;
+	struct user_namespace *user_ns;
 
 	if (!dev_name) {
 		esdfs_msg(sb, KERN_ERR, "missing dev_name argument\n");
@@ -298,6 +351,15 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 	INIT_LIST_HEAD(&sbi->s_list);
 
 	/* set defaults and then parse the mount options */
+
+	sbi->ns_fd = -1;
+
+	/* make public default */
+	clear_opt(sbi, DERIVE_LEGACY);
+	set_opt(sbi, DERIVE_UNIFIED);
+	clear_opt(sbi, DERIVE_MULTI);
+	set_opt(sbi, DERIVE_PUBLIC);
+
 	memcpy(&sbi->lower_perms,
 	       &esdfs_perms_table[ESDFS_PERMS_LOWER_DEFAULT],
 	       sizeof(struct esdfs_perms));
@@ -309,11 +371,32 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 		memcpy(&sbi->upper_perms,
 		       &esdfs_perms_table[ESDFS_PERMS_UPPER_LEGACY],
 		       sizeof(struct esdfs_perms));
-	memcpy(&sbi->base_ns, current_user_ns(), sizeof(sbi->base_ns));
+
 	err = parse_options(sb, (char *)raw_data);
 	if (err)
 		goto out_free;
 
+	if (sbi->ns_fd == -1) {
+		memcpy(&sbi->base_ns, current_user_ns(), sizeof(sbi->base_ns));
+	} else {
+		user_ns = get_ns_from_fd(sbi->ns_fd);
+		if (IS_ERR(user_ns)) {
+			err = PTR_ERR(user_ns);
+			goto out_free;
+		}
+		memcpy(&sbi->base_ns, user_ns, sizeof(sbi->base_ns));
+	}
+	/* interpret all parameters in given namespace */
+	err = interpret_perms(sbi, &sbi->lower_perms);
+	if (err) {
+		pr_err("esdfs: Invalid permissions for lower layer\n");
+		goto out_free;
+	}
+	err = interpret_perms(sbi, &sbi->upper_perms);
+	if (err) {
+		pr_err("esdfs: Invalid permissions for upper layer\n");
+		goto out_free;
+	}
 	/* set the lower superblock field of upper superblock */
 	lower_sb = lower_path.dentry->d_sb;
 	atomic_inc(&lower_sb->s_active);
@@ -346,7 +429,7 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 	sb->s_root = d_make_root(inode);
 	if (!sb->s_root) {
 		err = -ENOMEM;
-		goto out_iput;
+		goto out_sput;
 	}
 	d_set_d_op(sb->s_root, &esdfs_dops);
 
@@ -422,8 +505,7 @@ static int esdfs_read_super(struct super_block *sb, const char *dev_name,
 
 out_freeroot:
 	dput(sb->s_root);
-out_iput:
-	iput(inode);
+	sb->s_root = NULL;
 out_sput:
 	/* drop refs we took earlier */
 	atomic_dec(&lower_sb->s_active);

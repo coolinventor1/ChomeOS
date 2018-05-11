@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cceb875e_cd79260d",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-05-11T01:14:33Z",
+      "side": 1,
+      "message": "\u003e 1. what does ctl1 stand for? why the 1 suffix?\n\"L1 PM Substates Control 1 Register\"\nThere is also a \"L1 PM Substates Control 2 Register\", as defined in the spec: https://pcisig.com/sites/default/files/specification_documents/ECN_L1_PM_Substates_with_CLKREQ_31_May_2013_Rev10a.pdf\n\n\u003e 2. `git grep 0xDEADBEEF` in the kernel dir shows very few hits. my naive impression is that its used for a very specific \u0027poisoning\u0027 scenario, is that the case here? \n\u003e Or do you intend it just for uninitialized memory?\n\nJust uninitialized memory. I guess I was just trying to make a shortcut while keeping the code simpler. I was hoping to print the value of this register to differentiate between 0xffffffff case or 0xdeadbeef case. (Not that I was very sure that such a case would / could arrive).",
+      "parentUuid": "eeea0063_f0c947cb",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 28
+      },
+      "revId": "21d6aa0e4bdd0ca46420a904078d5894ecbfbb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91ae9c4d_2db0f966",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 2

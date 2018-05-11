@@ -33,6 +33,14 @@
 static __initdata char chosen_lsm[SECURITY_NAME_MAX + 1] =
 	CONFIG_DEFAULT_SECURITY;
 
+/*
+ * Bool signifying whether to disable fixups for process management related
+ * routines in the kernel (setuid, setgid, kill). Default value is false. Can
+ * be overridden by 'disable_process_management_policies' flag. Static vars get
+ * initialized to 0/false since in BSS.
+ **/
+static bool disable_process_management_policies;
+
 static struct security_operations *security_ops;
 static struct security_operations default_security_ops = {
 	.name	= "default",
@@ -85,6 +93,15 @@ static int __init choose_lsm(char *str)
 	return 1;
 }
 __setup("security=", choose_lsm);
+
+/* Disable process management policies if flag passed */
+static int set_disable_process_management_policies(char *str)
+{
+	disable_process_management_policies = true;
+	return 1;
+}
+__setup("disable_process_management_policies=",
+	set_disable_process_management_policies);
 
 /**
  * security_module_enable - Load given security module on boot ?
@@ -197,7 +214,19 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+        int ret;
+
+        if (disable_process_management_policies)
+                return security_ops->capable(cred,
+                                             ns,
+                                             cap,
+                                             SECURITY_CAP_AUDIT);
+
+        ret = chromiumos_security_capable(cred, ns, cap);
+        if (ret)
+                return ret;
+
+        return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
 }
 
 int security_capable_noaudit(const struct cred *cred, struct user_namespace *ns,
@@ -904,7 +933,16 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
-	return security_ops->task_fix_setuid(new, old, flags);
+	int ret;
+
+        if (disable_process_management_policies)
+                return security_ops->task_fix_setuid(new, old, flags);
+
+        ret = chromiumos_security_task_fix_setuid(new, old, flags);
+        if (ret)
+                return ret;
+
+        return security_ops->task_fix_setuid(new, old, flags);
 }
 
 int security_task_setpgid(struct task_struct *p, pid_t pgid)

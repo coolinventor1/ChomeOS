@@ -30,6 +30,9 @@
 #include "inode_mark.h"
 #include "utils.h"
 
+const char buffer[100];
+size_t length = 0;
+
 static void report(const char *origin, struct path *path, char *operation)
 {
 	char *alloced = NULL, *cmdline;
@@ -318,6 +321,31 @@ int chromiumos_security_file_open(
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
+
+
+
+int chromiumos_security_task_fix_setuid(struct cred *new, const struct cred *old, int flags)
+{
+	printk(KERN_EMERG "MICAH chromiumos setuid hook. length: %u", (unsigned int) length);
+	return 0;
+}
+
+int chromiumos_security_task_kill(struct task_struct *p, struct siginfo *info, int sig, u32 secid)
+{
+	printk(KERN_EMERG "MICAH chromiumos kill hook. length: %u", (unsigned int) length);
+	return 0;
+}
+
+int chromiumos_add_process_management_entry(
+	const char __user *buf,
+	size_t len)
+{
+	printk(KERN_EMERG "MICAH in add process management entry");
+	//memcpy((void*)buffer, (const void*)buf, len);
+	length = len;
+	return 0;
+}
+
 
 static int __init chromiumos_security_init(void)
 {

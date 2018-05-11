@@ -19,16 +19,32 @@
 
 #define pr_fmt(fmt) "Chromium OS LSM: " fmt
 
-#include <linux/module.h>
-#include <linux/security.h>
-#include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/fs.h>
 #include <linux/fs_struct.h>
+#include <linux/hashtable.h>
+#include <linux/module.h>
 #include <linux/mount.h>
 #include <linux/path.h>
+#include <linux/sched.h>	/* current and other task related stuff */
+#include <linux/security.h>
 
 #include "inode_mark.h"
+#include "process_management.h"
 #include "utils.h"
+
+#define NUM_BITS 8 // 128 buckets in hash table
+
+DEFINE_HASHTABLE(ht, NUM_BITS);
+
+/*
+ * Hash table entry to store process management policy signifying that 'parent'
+ * user can use 'child' user for process management.
+ */
+struct entry {
+	struct hlist_node next;
+	uid_t parent;
+	uid_t child;
+};
 
 static void report(const char *origin, struct path *path, char *operation)
 {
@@ -317,6 +333,78 @@ int chromiumos_security_file_open(
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
+/* Check whether any process management exceptions exist for user 'parent' */
+bool chromiumos_security_setuid_restriction_exists(uid_t parent)
+{
+	struct entry *entry;
+
+	//printk(KERN_EMERG "MICAH in restriction exists for %u\n", parent);
+
+	hash_for_each_possible(ht, entry, next, parent)
+		if (entry->parent == parent)
+			return true;
+	//printk(KERN_EMERG "MICAH returning false\n");
+	return false;
+}
+
+/*
+ * Check whether there is an exception for user under |old| cred struct to
+ * use user under |new| cred struct for process management.
+ */
+int chromiumos_security_task_fix_setuid(struct cred *new,
+					const struct cred *old, int flags)
+{
+	struct entry *entry;
+
+	hash_for_each_possible(ht, entry, next, old->uid.val)
+		if (entry->parent == old->uid.val &&
+		    entry->child == new->uid.val)
+			return 0;
+	/*
+	 * Emit a warning when no entry found in whitelist. These will show up
+	 * in kernel warning reports collected by the crash reporter, so we
+	 * have some insight regarding failures that need addressing.
+	 */
+	WARN(1,
+	     "UID %u is restricted to using certain whitelisted UIDs for process management, and %u is not in the whitelist.\n",
+	     old->uid.val,
+	     new->uid.val);
+	return -1;
+}
+
+/* Add process management policy to hash table */
+int chromiumos_add_process_management_entry(uid_t parent, uid_t child)
+{
+	struct entry *new;
+	struct entry *entry;
+
+	//printk(KERN_EMERG "MICAH add policy for %u to %u\n", parent, child);
+
+	/* Return if entry already exists */
+	hash_for_each_possible(ht, entry, next, parent)
+		if (entry->parent == parent && entry->child == child)
+			return 0;
+
+	new = kmalloc(sizeof(struct entry), GFP_KERNEL);
+	if (!new)
+		return -ENOMEM;
+	new->parent = parent;
+	new->child = child;
+	hash_add(ht, &(new->next), parent);
+	return 0;
+}
+
+int chromiumos_flush_process_management_entries(void)
+{
+	struct entry *entry;
+	struct hlist_node *hlist_node;
+	unsigned int bkt_loop_cursor;
+
+	hash_for_each_safe(ht, bkt_loop_cursor, hlist_node, entry, next)
+		hash_del(&(entry->next));
+	return 0;
 }
 
 static int __init chromiumos_security_init(void)

@@ -25,6 +25,7 @@
 #include "process_tree_whitelists.h"
 #include "read_write_test_whitelists.h"
 #include "third_party_whitelists.h"
+#include "task_tracking.h"
 
 /* Intercept and log blocked syscalls. */
 static asmlinkage long block_syscall(void)

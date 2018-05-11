@@ -26,6 +26,19 @@
  */
 
 #include "alt-syscall.h"
+#include "task_tracking.h"
+
+static asmlinkage long setuid_wrapper(uid_t uid)
+{
+	long retval;
+
+	chromiumos_task_start_setuid(current);
+	retval = sys_setuid(uid);
+	chromiumos_task_end_setuid(current);
+	return retval;
+}
+
+/* TODO(mortonm): Add wrapper for the other set*uid calls. */
 
 static struct syscall_whitelist_entry process_tree_whitelist[] = {
 	/* Syscalls wired up on ARM32/ARM64 and x86_64. */
@@ -239,7 +252,7 @@ static struct syscall_whitelist_entry process_tree_whitelist[] = {
 	SYSCALL_ENTRY(setsockopt),
 	SYSCALL_ENTRY(set_tid_address),
 	SYSCALL_ENTRY(settimeofday),
-	SYSCALL_ENTRY(setuid),
+	SYSCALL_ENTRY_ALT(setuid, setuid_wrapper),
 	SYSCALL_ENTRY(setxattr),
 	SYSCALL_ENTRY(shmat),
 	SYSCALL_ENTRY(shmctl),

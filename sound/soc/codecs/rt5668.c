@@ -981,7 +981,7 @@ static int rt5668_set_jack_detect(struct snd_soc_component *component,
 	case RT5668_JD1:
 		snd_soc_component_update_bits(component, RT5668_CBJ_CTRL_2,
 			RT5668_EXT_JD_SRC, RT5668_EXT_JD_SRC_MANUAL);
-		snd_soc_component_write(component, RT5668_CBJ_CTRL_1, 0xd002);
+		snd_soc_component_write(component, RT5668_CBJ_CTRL_1, 0xd042);
 		snd_soc_component_update_bits(component, RT5668_CBJ_CTRL_3,
 			RT5668_CBJ_IN_BUF_EN, RT5668_CBJ_IN_BUF_EN);
 		snd_soc_component_update_bits(component, RT5668_SAR_IL_CMD_1,

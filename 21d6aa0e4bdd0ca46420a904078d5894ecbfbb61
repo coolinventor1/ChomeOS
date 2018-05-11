@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "10ee8b28_2d2d8f1c",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-05-11T18:27:33Z",
+      "side": 1,
+      "message": "I am uploading an updated version which uses dev_info instead of IWL_DEBUG_POWER,\nand moves this 0xDEADBEEF to 0x5a5a5a5a since that\u0027s what this driver likes to use for uninitialized memory.",
+      "parentUuid": "cceb875e_cd79260d",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 28
+      },
+      "revId": "21d6aa0e4bdd0ca46420a904078d5894ecbfbb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91ae9c4d_2db0f966",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 2

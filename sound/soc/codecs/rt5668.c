@@ -1888,6 +1888,13 @@ static int rt5668_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 	struct snd_soc_component *component = dai->component;
 	unsigned int val = 0;
 
+	if (tx_mask || rx_mask)
+		snd_soc_component_update_bits(component, RT5668_TDM_ADDA_CTRL_2,
+			RT5668_TDM_EN, RT5668_TDM_EN);
+	else
+		snd_soc_component_update_bits(component, RT5668_TDM_ADDA_CTRL_2,
+			RT5668_TDM_EN, 0);
+
 	switch (slots) {
 	case 4:
 		val |= RT5668_TDM_TX_CH_4;

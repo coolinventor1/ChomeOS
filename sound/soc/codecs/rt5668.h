@@ -796,12 +796,15 @@
 #define RT5668_TDM_ADC_LCA_SFT			4
 #define RT5668_TDM_ADC_DL_SFT			0
 
-/* TDM control 3 (0x007a) */
+/* TDM control 2 (0x007a) */
 #define RT5668_IF1_ADC1_SEL_SFT			14
 #define RT5668_IF1_ADC2_SEL_SFT			12
 #define RT5668_IF1_ADC3_SEL_SFT			10
 #define RT5668_IF1_ADC4_SEL_SFT			8
 #define RT5668_TDM_ADC_SEL_SFT			4
+
+/* TDM control 3 (0x007b) */
+#define RT5668_TDM_EN				(0x1 << 7)
 
 /* TDM/I2S control (0x007e) */
 #define RT5668_TDM_S_BP_MASK			(0x1 << 15)

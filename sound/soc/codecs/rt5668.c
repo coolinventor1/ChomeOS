@@ -1191,8 +1191,9 @@ static int set_filter_clk(struct snd_soc_dapm_widget *w,
 	struct snd_soc_component *component =
 		snd_soc_dapm_to_component(w->dapm);
 	struct rt5668_priv *rt5668 = snd_soc_component_get_drvdata(component);
-	int ref, val, reg, idx = -EINVAL;
-	static const int div[] = {1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48};
+	int ref, val, reg, sft, mask, idx = -EINVAL;
+	static const int div_f[] = {1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48};
+	static const int div_o[] = {1, 2, 4, 6, 8, 12, 16, 24, 32, 48};
 
 	val = snd_soc_component_read32(component, RT5668_GPIO_CTRL_1) &
 		RT5668_GP4_PIN_MASK;
@@ -1202,15 +1203,29 @@ static int set_filter_clk(struct snd_soc_dapm_widget *w,
 	else
 		ref = 256 * rt5668->lrck[RT5668_AIF1];
 
-	idx = rt5668_div_sel(rt5668, ref, div, ARRAY_SIZE(div));
+	idx = rt5668_div_sel(rt5668, ref, div_f, ARRAY_SIZE(div_f));
 
-	if (w->shift == RT5668_PWR_ADC_S1F_BIT)
+	if (w->shift == RT5668_PWR_ADC_S1F_BIT) {
 		reg = RT5668_PLL_TRACK_3;
-	else
+		sft = RT5668_ADC_OSR_SFT;
+		mask = RT5668_ADC_OSR_MASK;
+	} else {
 		reg = RT5668_PLL_TRACK_2;
+		sft = RT5668_DAC_OSR_SFT;
+		mask = RT5668_DAC_OSR_MASK;
+	}
 
 	snd_soc_component_update_bits(component, reg,
 		RT5668_FILTER_CLK_DIV_MASK, idx << RT5668_FILTER_CLK_DIV_SFT);
+
+	/* select over sample rate */
+	for (idx = 0; idx < ARRAY_SIZE(div_o); idx++) {
+		if (rt5668->sysclk <= 12288000 * div_o[idx])
+			break;
+	}
+
+	snd_soc_component_update_bits(component, RT5668_ADDA_CLK_1,
+		mask, idx << sft);
 
 	return 0;
 }

@@ -1886,7 +1886,7 @@ static int rt5668_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 			unsigned int rx_mask, int slots, int slot_width)
 {
 	struct snd_soc_component *component = dai->component;
-	unsigned int val = 0;
+	unsigned int cl, val = 0;
 
 	if (tx_mask || rx_mask)
 		snd_soc_component_update_bits(component, RT5668_TDM_ADDA_CTRL_2,
@@ -1918,17 +1918,26 @@ static int rt5668_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 		RT5668_TDM_TX_CH_MASK | RT5668_TDM_RX_CH_MASK, val);
 
 	switch (slot_width) {
+	case 8:
+		if (tx_mask || rx_mask)
+			return -EINVAL;
+		cl = RT5668_I2S1_TX_CHL_8 | RT5668_I2S1_RX_CHL_8;
+		break;
 	case 16:
 		val = RT5668_TDM_CL_16;
+		cl = RT5668_I2S1_TX_CHL_16 | RT5668_I2S1_RX_CHL_16;
 		break;
 	case 20:
 		val = RT5668_TDM_CL_20;
+		cl = RT5668_I2S1_TX_CHL_20 | RT5668_I2S1_RX_CHL_20;
 		break;
 	case 24:
 		val = RT5668_TDM_CL_24;
+		cl = RT5668_I2S1_TX_CHL_24 | RT5668_I2S1_RX_CHL_24;
 		break;
 	case 32:
 		val = RT5668_TDM_CL_32;
+		cl = RT5668_I2S1_TX_CHL_32 | RT5668_I2S1_RX_CHL_32;
 		break;
 	default:
 		return -EINVAL;
@@ -1936,6 +1945,8 @@ static int rt5668_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 
 	snd_soc_component_update_bits(component, RT5668_TDM_TCON_CTRL,
 		RT5668_TDM_CL_MASK, val);
+	snd_soc_component_update_bits(component, RT5668_I2S1_SDP,
+		RT5668_I2S1_TX_CHL_MASK | RT5668_I2S1_RX_CHL_MASK, cl);
 
 	return 0;
 }

@@ -33,6 +33,14 @@
 static __initdata char chosen_lsm[SECURITY_NAME_MAX + 1] =
 	CONFIG_DEFAULT_SECURITY;
 
+/*
+ * Bool signifying whether to disable fixups for process management related
+ * routines in the kernel (setuid, setgid, kill). Default value is false. Can
+ * be overridden by 'disable_process_management_policies' flag. Static vars get
+ * initialized to 0/false since in BSS.
+ **/
+static bool disable_process_management_policies;
+
 static struct security_operations *security_ops;
 static struct security_operations default_security_ops = {
 	.name	= "default",
@@ -85,6 +93,15 @@ static int __init choose_lsm(char *str)
 	return 1;
 }
 __setup("security=", choose_lsm);
+
+/* Disable process management policies if flag passed */
+static int set_disable_process_management_policies(char *str)
+{
+	disable_process_management_policies = true;
+	return 1;
+}
+__setup("disable_process_management_policies=",
+	set_disable_process_management_policies);
 
 /**
  * security_module_enable - Load given security module on boot ?
@@ -904,7 +921,52 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
-	return security_ops->task_fix_setuid(new, old, flags);
+	/* Do nothing if disabled. */
+	if (disable_process_management_policies)
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	/* Do nothing if there are no whitelist entries for this UID. */
+	if (!chromiumos_security_setuid_restriction_exists(old->uid.val))
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	switch (flags) {
+	case LSM_SETID_RE:
+		/*
+		 * Without explicit whitelist policy, unprivileged users may only
+		 * set the real user ID to the real user ID or the effective user ID.
+		 */
+		if (!uid_eq(old->uid, new->uid) && !uid_eq(old->euid, new->uid))
+			return security_ops->task_fix_setuid(new, old, flags);
+		/*
+		 * Without explicit whitelist policy, unprivileged processes may only
+		 * set the effective user ID to the real user ID, the effective user ID,
+		 * or the saved set-user-ID.
+		 */
+		if (!uid_eq(old->uid, new->euid) && !uid_eq(old->euid, new->euid) && !uid_eq(old->suid, new->euid))
+			return security_ops->task_fix_setuid(new, old, flags);
+		/* Return 0 if neither real or effective UID is being changed. */
+		break;
+	case LSM_SETID_ID:
+		/*
+		 * Prevent the syscall if there is no whitelist policy for the
+		 * user under |old| that enables switching to user under |new|.
+		 * This is enforced for real UID and saved set-user-ID.
+		 */
+		if (!uid_eq(old->uid, new->uid) || !uid_eq(old->suid, new->suid))
+			return security_ops->task_fix_setuid(new, old, flags);
+		break;
+	case LSM_SETID_RES:
+		/* TODO */
+		break;
+	case LSM_SETID_FS:
+		if (!uid_eq(new->fsuid, old->uid)  && !uid_eq(new->fsuid, old->euid)  &&
+			!uid_eq(new->fsuid, old->suid) && !uid_eq(new->fsuid, old->fsuid)) {
+			return chromiumos_security_task_fix_setuid(new, old, flags);
+		}
+		break;
+	}
+	/* If we're not gonna block the syscall from happening, just return 0. */
+	return 0;
 }
 
 int security_task_setpgid(struct task_struct *p, pid_t pgid)

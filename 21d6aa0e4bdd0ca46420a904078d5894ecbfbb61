@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeea0063_f0c947cb",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-05-11T01:00:18Z",
+      "side": 1,
+      "message": "1. what does ctl1 stand for? why the 1 suffix?\n2. `git grep 0xDEADBEEF` in the kernel dir shows very few hits. my naive impression is that its used for a very specific \u0027poisoning\u0027 scenario, is that the case here? \nOr do you intend it just for uninitialized memory?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 28
+      },
+      "revId": "21d6aa0e4bdd0ca46420a904078d5894ecbfbb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ae9c4d_2db0f966",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-05-11T01:00:18Z",
+      "side": 1,
+      "message": "Are you sure IWL_DEBUG_POWER statements are always printed? \nMy understanding is that they might not be, since they check the bits in iwlwifi.debug parameter, and they are 0. \n(That said, the \"L1 Enabled...\" stuff gets printed, so maybe something temporarily turns on the POWER bit in the debug mask and turns it off?)",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 15
+      },
+      "revId": "21d6aa0e4bdd0ca46420a904078d5894ecbfbb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

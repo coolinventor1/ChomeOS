@@ -2588,7 +2588,7 @@ static int rt5668_i2c_probe(struct i2c_client *i2c,
 
 	regmap_update_bits(rt5668->regmap, RT5668_PWR_ANLG_1,
 			RT5668_LDO1_DVO_MASK | RT5668_HP_DRIVER_MASK,
-			RT5668_LDO1_DVO_14 | RT5668_HP_DRIVER_5X);
+			RT5668_LDO1_DVO_12 | RT5668_HP_DRIVER_5X);
 	regmap_write(rt5668->regmap, RT5668_MICBIAS_2, 0x0380);
 	regmap_update_bits(rt5668->regmap, RT5668_GPIO_CTRL_1,
 			RT5668_GP4_PIN_MASK | RT5668_GP5_PIN_MASK,

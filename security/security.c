@@ -197,7 +197,22 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	int retval = security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	if (retval == 0)
+		return 0;
+
+	/* If checking for CAP_SETUID and some process management exception
+	 * exists for user under current |cred|, return 0, which effectively
+	 * gives the current task CAP_SETUID for this syscall (for now). It is
+	 * ok to do this without knowing whether the arg to setuid() is allowed
+	 * by any policy, because we check the arg to setuid() again in
+	 * security_task_fix_setuid below. The only reason we can't do the
+	 * entire check here is that we don't have access to the 'uid' arg
+	 * passed to setuid() until the security_task_fix_setuid hook.
+	 */
+	if (cap == CAP_SETUID && cred && chromiumos_security_setuid_exception_exists(cred->uid.val))
+			return 0;
+	return retval;
 }
 
 int security_capable_noaudit(const struct cred *cred, struct user_namespace *ns,
@@ -904,6 +919,30 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
+	/* Return if handling syscall other than setuid() */
+	if (flags != LSM_SETID_ID)
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	/* 
+	 * Check again whether capable() function will allow setuid() call to
+	 * go through. If so, return 0. If not, give the chromiumos setuid hook
+	 * a chance to allow this setuid() call if there is a corresponding
+	 * process management policy in the whitelist. In this way, tasks that
+	 * truly have CAP_SETUID will not be denied here, and tasks that don't
+	 * have CAP_SETUID will only get special privilege here if they are
+	 * abiding by a policy entry.
+	 */
+	if (security_ops->capable(old, old->user_ns, CAP_SETUID, SECURITY_CAP_AUDIT) == 0) {
+		return 0;
+	}
+
+	/* 
+	 * Prevent the syscall if there is no whitelist policy for the user
+	 * under |old| that enables switching to user under |new|.
+	 */
+	if (chromiumos_security_task_fix_setuid(new, old, flags) != 0)
+		return -1;
+
 	return security_ops->task_fix_setuid(new, old, flags);
 }
 

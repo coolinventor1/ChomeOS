@@ -26,6 +26,8 @@
 
 #include "inode_mark.h"
 
+int chromiumos_add_process_management_entry(uid_t first, uid_t second);
+
 static struct dentry *chromiumos_dir;
 static struct dentry *chromiumos_inode_policy_dir;
 
@@ -37,6 +39,12 @@ struct chromiumos_inode_policy_file_entry {
 	enum chromiumos_inode_security_policy policy;
 	struct dentry *dentry;
 };
+
+struct chromiumos_process_management_file_entry {
+	const char *name;
+	struct dentry *dentry;
+};
+
 
 static int chromiumos_inode_policy_file_write(
 	struct chromiumos_inode_policy_file_entry *file_entry,
@@ -85,6 +93,11 @@ static struct chromiumos_inode_policy_file_entry
 	 .policy = CHROMIUMOS_INODE_POLICY_INHERIT},
 	{.name = "flush_policies",
 	 .handle_write = &chromiumos_inode_policy_file_flush_write},
+};
+
+static struct chromiumos_process_management_file_entry
+		process_management_file = {
+	.name = "process_management",
 };
 
 static int chromiumos_resolve_path(const char __user *buf, size_t len,
@@ -176,9 +189,41 @@ static ssize_t chromiumos_inode_file_write(
 	return ret < 0 ? ret : len;
 }
 
+static ssize_t chromiumos_process_management_file_write(
+	struct file *file,
+	const char __user *buf,
+	size_t len,
+	loff_t *ppos)
+{
+	int ret;
+
+	uid_t first = 123;
+	uid_t second = 456;
+
+	if (!capable(CAP_SYS_ADMIN))
+		return -EPERM;
+
+	if (*ppos != 0)
+		return -EINVAL;
+
+	printk(KERN_EMERG "MICAH in process management file write. going to add key/value");
+
+	// figure out which UIDs/GIDs names map to..
+	ret = chromiumos_add_process_management_entry(first, second);
+
+	return ret < 0 ? ret : len;
+
+}
+
+
 static const struct file_operations chromiumos_inode_policy_file_fops = {
 	.write = chromiumos_inode_file_write,
 };
+
+static const struct file_operations chromiumos_process_management_file_fops = {
+	.write = chromiumos_process_management_file_write,
+};
+
 
 static void chromiumos_shutdown_securityfs(void)
 {
@@ -190,6 +235,9 @@ static void chromiumos_shutdown_securityfs(void)
 		securityfs_remove(entry->dentry);
 		entry->dentry = NULL;
 	}
+
+	securityfs_remove(process_management_file.dentry);
+	process_management_file.dentry = NULL;
 
 	securityfs_remove(chromiumos_inode_policy_dir);
 	chromiumos_inode_policy_dir = NULL;
@@ -228,6 +276,15 @@ static int chromiumos_init_securityfs(void)
 			ret = PTR_ERR(entry->dentry);
 			goto error;
 		}
+	}
+
+
+	process_management_file.dentry = securityfs_create_file(
+		process_management_file.name, 0200, chromiumos_dir,
+		&process_management_file, &chromiumos_process_management_file_fops);
+	if (IS_ERR(process_management_file.dentry)) {
+		ret = PTR_ERR(process_management_file.dentry);
+		goto error;
 	}
 
 	return 0;

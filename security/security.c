@@ -197,13 +197,31 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	int retval = security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	//if (retval == 0)
+	//	return 0; PUT BACK IN!!
+
+	// just give this user CAP_SETUID for now if they're on the list
+	if (cap == CAP_SETUID) {
+		if (cred && chromiumos_security_setuid_exception_exists(cred->uid.val) == 0)
+			return 0;
+	}
+	return retval;
 }
 
 int security_capable_noaudit(const struct cred *cred, struct user_namespace *ns,
 			     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_NOAUDIT);
+	int retval = security_ops->capable(cred, ns, cap, SECURITY_CAP_NOAUDIT);
+	//if (retval == 0)
+	//	return 0; PUT BACK IN!!
+
+	// just give this user CAP_SETUID for now if they're on the list
+	if (cap == CAP_SETUID) {
+		if (cred && chromiumos_security_setuid_exception_exists(cred->uid.val) == 0)
+			return 0;
+	}
+	return retval;
 }
 
 int security_quotactl(int cmds, int type, int id, struct super_block *sb)
@@ -904,6 +922,11 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
+	int ret;
+	printk(KERN_EMERG "MICAH in setuid hook");
+	ret = chromiumos_security_task_fix_setuid(new, old, flags);
+	if (ret)
+		return ret;
 	return security_ops->task_fix_setuid(new, old, flags);
 }
 
@@ -967,6 +990,11 @@ int security_task_movememory(struct task_struct *p)
 int security_task_kill(struct task_struct *p, struct siginfo *info,
 			int sig, u32 secid)
 {
+	int ret;
+	printk(KERN_EMERG "MICAH in task kill hook");
+	ret = chromiumos_security_task_kill(p, info, sig, secid);
+	if (ret)
+		return ret;
 	return security_ops->task_kill(p, info, sig, secid);
 }
 

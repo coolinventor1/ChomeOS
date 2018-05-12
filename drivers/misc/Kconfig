@@ -538,6 +538,14 @@ config FPC1020
 	  Driver for FPC1020 series fingerprint sensor, providing low-level
 	  support to the sensor functionality.
 
+config THROTTLER
+	tristate "Throttler driver"
+	depends on OF
+	select CPU_FREQ
+	select PM_DEVFREQ
+	help
+	  Driver for non-thermal throttling of CPUs and devfreq devices.
+
 source "drivers/misc/c2port/Kconfig"
 source "drivers/misc/eeprom/Kconfig"
 source "drivers/misc/cb710/Kconfig"

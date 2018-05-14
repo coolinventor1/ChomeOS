@@ -72,8 +72,8 @@ static int send_command(struct cros_ec_device *ec_dev,
 		struct cros_ec_command *status_msg;
 		struct ec_response_get_comms_status *status;
 
-		status_msg = kmalloc(sizeof(*status_msg) + sizeof(*status),
-				     GFP_KERNEL);
+		status_msg =
+		    kmalloc(sizeof(*status_msg) + sizeof(*status), GFP_KERNEL);
 		if (!status_msg)
 			return -ENOMEM;
 
@@ -194,7 +194,6 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
  * Get the mask of host events that cause wake from suspend.
  *
  * @ec_dev: EC device to call
- * @msg: message structure to use
  * @mask: result when function returns >=0.
  *
  * LOCKING:
@@ -202,22 +201,75 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
  * no other command in progress.
  */
 static int cros_ec_get_host_event_wake_mask(struct cros_ec_device *ec_dev,
-					    struct cros_ec_command *msg,
-					    uint32_t *mask)
+					    uint64_t *mask)
 {
-	struct ec_response_host_event_mask *r;
+	struct cros_ec_command *msg;
+	struct ec_params_host_event *p;
+	struct ec_response_host_event *uhepi_r;
+	struct ec_response_host_event_mask *host_event_r;
 	int ret;
 
-	msg->command = EC_CMD_HOST_EVENT_GET_WAKE_MASK;
+	if (ec_dev->is_uhepi_supported) {
+		msg = kzalloc(sizeof(*msg) + sizeof(*p) + sizeof(*uhepi_r),
+			      GFP_KERNEL);
+		msg->command = EC_CMD_HOST_EVENT;
+		p = (struct ec_params_host_event *)msg->data;
+		p->action = EC_HOST_EVENT_GET;
+		p->mask_type = EC_HOST_EVENT_ACTIVE_WAKE_MASK;
+		msg->outsize = sizeof(*p);
+		msg->insize = sizeof(*uhepi_r);
+		uhepi_r = (struct ec_response_host_event *)msg->data;
+	} else {
+		msg = kzalloc(sizeof(*msg) + sizeof(*host_event_r), GFP_KERNEL);
+		msg->command = EC_CMD_HOST_EVENT_GET_WAKE_MASK;
+		msg->outsize = 0;
+		msg->insize = sizeof(*host_event_r);
+		host_event_r = (struct ec_response_host_event_mask *)msg->data;
+	}
 	msg->version = 0;
-	msg->outsize = 0;
+	ret = send_command(ec_dev, msg);
+	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
+		dev_warn(ec_dev->dev, "cannot get EC host event wake mask");
+	} else {
+		if (ec_dev->is_uhepi_supported) {
+			*mask = uhepi_r->value;
+			dev_dbg(ec_dev->dev,
+				"EC host event wake mask by uhepi: %llu%\n",
+				*mask);
+		} else {
+			*mask = host_event_r->mask;
+			dev_dbg(
+			    ec_dev->dev,
+			    "EC host event wake mask by normal method: %llu%\n",
+			    *mask);
+		}
+	}
+	kfree(msg);
+	return ret;
+}
+
+static int cros_ec_check_features(struct cros_ec_device *ec_dev,
+				  struct cros_ec_command *msg, int feature)
+{
+	struct ec_response_get_features *r;
+	int ret;
+	bool is_feature_supported = false;
+
+	msg->command = EC_CMD_GET_FEATURES;
 	msg->insize = sizeof(*r);
 
-	r = (struct ec_response_host_event_mask *)msg->data;
+	r = (struct ec_response_get_features *)msg->data;
 	ret = send_command(ec_dev, msg);
-	if (ret > 0)
-		*mask = r->mask;
-	return ret;
+	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
+		dev_warn(ec_dev->dev, "cannot get EC features: %d/%d\n", ret,
+			 msg->result);
+		return is_feature_supported;
+	}
+
+	is_feature_supported =
+	    r->flags[feature / 32] & EC_FEATURE_MASK_0(feature);
+
+	return is_feature_supported;
 }
 
 static int cros_ec_host_command_proto_query(struct cros_ec_device *ec_dev,
@@ -236,7 +288,8 @@ static int cros_ec_host_command_proto_query(struct cros_ec_device *ec_dev,
 		return -EPROTONOSUPPORT;
 
 	memset(msg, 0, sizeof(*msg));
-	msg->command = EC_CMD_PASSTHRU_OFFSET(devidx) | EC_CMD_GET_PROTOCOL_INFO;
+	msg->command =
+	    EC_CMD_PASSTHRU_OFFSET(devidx) | EC_CMD_GET_PROTOCOL_INFO;
 	msg->insize = sizeof(struct ec_response_get_protocol_info);
 
 	ret = send_command(ec_dev, msg);
@@ -313,8 +366,8 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	uint32_t ver_mask = 0;
 	int ret;
 
-	proto_msg = kzalloc(sizeof(*proto_msg) + sizeof(*proto_info),
-			    GFP_KERNEL);
+	proto_msg =
+	    kzalloc(sizeof(*proto_msg) + sizeof(*proto_info), GFP_KERNEL);
 	if (!proto_msg)
 		return -ENOMEM;
 
@@ -401,19 +454,22 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	}
 
 	/* Probe if MKBP event is supported */
-	ret = cros_ec_get_host_command_version_mask(ec_dev, proto_msg,
-						    EC_CMD_GET_NEXT_EVENT,
-						    &ver_mask);
+	ret = cros_ec_get_host_command_version_mask(
+	    ec_dev, proto_msg, EC_CMD_GET_NEXT_EVENT, &ver_mask);
 	if (ret < 0 || ver_mask == 0)
 		ec_dev->mkbp_event_supported = 0;
 	else
 		ec_dev->mkbp_event_supported = 1;
 
+	/* Probe if UHEPI is supported */
+	ec_dev->is_uhepi_supported = cros_ec_check_features(
+	    ec_dev, proto_msg, EC_FEATURE_UNIFIED_WAKE_MASKS);
+
 	/*
 	 * Get host event wake mask, assume all events are wake events
 	 * if unavailable.
 	 */
-	ret = cros_ec_get_host_event_wake_mask(ec_dev, proto_msg,
+	ret = cros_ec_get_host_event_wake_mask(ec_dev,
 					       &ec_dev->host_event_wake_mask);
 	if (ret < 0)
 		ec_dev->host_event_wake_mask = (u32)-1;
@@ -426,8 +482,7 @@ exit:
 }
 EXPORT_SYMBOL(cros_ec_query_all);
 
-int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
-		     struct cros_ec_command *msg)
+int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
 {
 	int ret;
 
@@ -435,8 +490,9 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 	if (ec_dev->proto_version == EC_PROTO_VERSION_UNKNOWN) {
 		ret = cros_ec_query_all(ec_dev);
 		if (ret) {
-			dev_err(ec_dev->dev,
-				"EC version unknown and query failed; aborting command\n");
+			dev_err(
+			    ec_dev->dev,
+			    "EC version unknown and query failed; aborting command\n");
 			mutex_unlock(&ec_dev->lock);
 			return ret;
 		}
@@ -451,8 +507,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		if (msg->outsize > ec_dev->max_request) {
 			dev_err(ec_dev->dev,
 				"request of size %u is too big (max: %u)\n",
-				msg->outsize,
-				ec_dev->max_request);
+				msg->outsize, ec_dev->max_request);
 			mutex_unlock(&ec_dev->lock);
 			return -EMSGSIZE;
 		}
@@ -460,8 +515,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		if (msg->outsize > ec_dev->max_passthru) {
 			dev_err(ec_dev->dev,
 				"passthru rq of size %u is too big (max: %u)\n",
-				msg->outsize,
-				ec_dev->max_passthru);
+				msg->outsize, ec_dev->max_passthru);
 			mutex_unlock(&ec_dev->lock);
 			return -EMSGSIZE;
 		}

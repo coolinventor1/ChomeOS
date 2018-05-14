@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09a0d809_5c55f475",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-14T17:22:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t match schematics",
+      "range": {
+        "startLine": 154,
+        "startChar": 7,
+        "endLine": 154,
+        "endChar": 17
+      },
+      "revId": "874924f2f45d466bb841e5406cc9011814f8c665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -906,7 +906,11 @@ next:
 		} else {
 			z3fold_page_lock(zhdr);
 			clear_bit(UNDER_RECLAIM, &page->private);
+<<<<<<< HEAD   (908eb0 Merge commit '8327c3a62b875491f6bb58644248294ae95b699a' into)
 			 if (kref_put(&zhdr->refcount,
+=======
+			if (kref_put(&zhdr->refcount,
+>>>>>>> BRANCH (13b3d9 Linux 4.14.41-rc1)
 					release_z3fold_page_locked)) {
 				atomic64_dec(&pool->pages_nr);
 				return 0;

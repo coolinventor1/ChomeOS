@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e860fbb_5b8cbb9c",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-14T22:35:35Z",
+      "side": 1,
+      "message": "That should be a separate patch. It has nothing to do with to_cros_ec_dev().",
+      "revId": "1d9a6b677ca83369b4d3ad1a9a494b5fdafcd062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

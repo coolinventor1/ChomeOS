@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3528f8ed_b2a9abe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-15T17:35:52Z",
+      "side": 1,
+      "message": "nit: this should also have a CHROMIUM: prefix",
+      "revId": "5650cf9335926c6ac579dd41967c9b715c6bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c11566b9_415df19a",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 2

@@ -1282,6 +1282,8 @@ static int mtk_vdec_g_v_ctrl(struct v4l2_ctrl *ctrl)
 			ret = -EAGAIN;
 		}
 		break;
+	case V4L2_CID_MPEG_VIDEO_VP9_PROFILE:
+		break;
 	default:
 		ret = -EINVAL;
 	}
@@ -1303,6 +1305,12 @@ int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 				V4L2_CID_MIN_BUFFERS_FOR_CAPTURE,
 				1, 32, 1, 1);
 	ctrl->flags |= V4L2_CTRL_FLAG_VOLATILE;
+	v4l2_ctrl_new_std_menu(&ctx->ctrl_hdl,
+			&mtk_vcodec_dec_ctrl_ops,
+			V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
+			V4L2_MPEG_VIDEO_VP9_PROFILE_3,
+			~(1U << V4L2_MPEG_VIDEO_VP9_PROFILE_0),
+			V4L2_MPEG_VIDEO_VP9_PROFILE_0);
 
 	if (ctx->ctrl_hdl.error) {
 		mtk_v4l2_err("Adding control failed %d",

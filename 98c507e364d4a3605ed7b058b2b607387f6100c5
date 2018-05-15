@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d6617c8_76b88bcb",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-15T17:36:52Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this cause the two streams out of sync by 1 (or 2) frame?",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 23
+      },
+      "revId": "98c507e364d4a3605ed7b058b2b607387f6100c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5429c3c_1bed6f9a",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-15T17:36:52Z",
+      "side": 1,
+      "message": "Why don\u0027t we update_mi() here? Wouldn\u0027t we end up using dummy buffer when we start the stream?\n\nShould we also set other-\u003enext_buf here?",
+      "revId": "98c507e364d4a3605ed7b058b2b607387f6100c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

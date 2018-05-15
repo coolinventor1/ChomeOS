@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c11566b9_415df19a",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-15T17:17:27Z",
+      "side": 1,
+      "message": "BT_SLIMBUS_DATA",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 24
+      },
+      "revId": "5650cf9335926c6ac579dd41967c9b715c6bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0f5497_c4b2b148",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-15T17:17:27Z",
+      "side": 1,
+      "message": "BT_SLIMBUS_CLK",
+      "range": {
+        "startLine": 117,
+        "startChar": 7,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "5650cf9335926c6ac579dd41967c9b715c6bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

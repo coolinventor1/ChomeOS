@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "842c4f10_96c0cd43",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-15T04:52:13Z",
+      "side": 1,
+      "message": "Squashed a fixup of the cmd-db patch in here.  The node changed names.\n\nAlso note that the order here is purposely unsorted to match what\u0027s in upstream so we can keep our history sorta sane (I hope).  Future patch re-sorts.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "fca2500d4ba0c8c9bd2ea4430a6b3927bd81ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

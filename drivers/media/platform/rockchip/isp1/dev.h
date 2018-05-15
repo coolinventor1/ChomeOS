@@ -117,6 +117,7 @@ struct rkisp1_device {
 	struct rkisp1_isp_params_vdev params_vdev;
 	struct rkisp1_pipeline pipe;
 	struct vb2_alloc_ctx *alloc_ctx;
+	spinlock_t vbq_lock;
 };
 
 #endif

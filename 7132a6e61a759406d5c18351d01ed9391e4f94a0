@@ -22,6 +22,99 @@
       "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c420732_fdfa59b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T20:53:07Z",
+      "side": 1,
+      "message": "It looks like they were mostly just context due to HDCP stuff that\u0027s not upstream. There\u0027s also some tiny stuff that I backported in CL:1062722 and CL:1062723 to reduce conflicts. Might as well rebase there.",
+      "parentUuid": "2249f55e_bd9a3db9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce76f6bb_5beb8cac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T20:53:07Z",
+      "side": 1,
+      "message": "I don\u0027t believe these had real conflicts?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bbc119_8cf3e7c7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T20:53:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t match your FROMLIST patch",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 15
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18177b67_24243d7a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T20:53:07Z",
+      "side": 1,
+      "message": "Nor does this",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 52
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

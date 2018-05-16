@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a2763d2a_08b8feeb",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T23:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72bbc119_8cf3e7c7",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 15
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18177b67_24243d7a",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 5
@@ -115,6 +139,30 @@
       "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262534b2_4297de8a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T23:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18177b67_24243d7a",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 52
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

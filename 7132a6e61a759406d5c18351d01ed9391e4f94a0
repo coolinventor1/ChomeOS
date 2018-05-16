@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2249f55e_bd9a3db9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-16T17:59:10Z",
+      "side": 1,
+      "message": "Normally, the point of this is to provide a brief description of what conflicted. e.g., if it\u0027s just unrelated context, say that; if it was something bigger that required a logical change, tell us what. Instead, I have to go back and apply your patch myself to look at the conflicts.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "7132a6e61a759406d5c18351d01ed9391e4f94a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

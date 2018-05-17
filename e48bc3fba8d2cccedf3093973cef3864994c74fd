@@ -46,6 +46,30 @@
       "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a9b9e8_8a49c782",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-17T12:41:16Z",
+      "side": 1,
+      "message": "Yes, this variant inside #if 1 uses stream 0 for committing buffers to given  sequence ID. The one inside #else uses the pad (which determines the value of other-\u003eenabled).",
+      "parentUuid": "3eb5af55_fab134f1",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

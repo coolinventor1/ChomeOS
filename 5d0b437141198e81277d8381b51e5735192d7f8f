@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9884166_92aeae0b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "use an array of instead:\nenum cros_ec_sample_history_index { H_X, H_Y, H_M, H_MAX };\n\ns64 cros_ec_sample_history[H_MAX][TS_HISTORY_SIZE];\n\nAdd definition of x, y and m:\n\nx : time of interrupt in EC time domain in ...unit\ny : delta between time of interrupt form EC and AP domain, in ns\nm : median delta (from past history) at the time interrupt was received.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6044931a_7e259417",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "you will be more efficient with a memcpy, but i think we can use a rolling index/queue instead of inserting at 0, as sorting in cros_ec_ring_ts_median does not care about the history.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3e895f_7224c0e0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "if arg is an array, use memcpy here.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c85264_ecda1915",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d25f9f0_f5daedeb",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "order, maybe rename/describe:\n\na: timestamp of the sensor event, EC time domain, in ns\nb: timestamp of the interrupt, EC time domain, in ns\nc: timestamp of the interrupt, AP time domain, in ns\n\nTheoretically, the timestamp of the sensor event in the AP domain should be c - b + a, but we need to use the median of past history offset to avoid spikes due to variable interrupt processing latencies.\n\nplug comment a line 111 and beyond.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957f0891_03c39fa9",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b5f4e3_a55a47f9",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "why devide by 1000 instead of keeping everything in ns?",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d7b598_a0f1e8f1",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "metion somewhere that we can handle rollover because we use signed integer.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53759f93_3c5ab1fe",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e60ba6f_ce21dbb7",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce4ba7e_39efbf05",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-17T18:16:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

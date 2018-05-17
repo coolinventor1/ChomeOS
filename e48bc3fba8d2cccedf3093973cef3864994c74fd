@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "432427fd_bd540179",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-17T12:23:10Z",
+      "side": 1,
+      "message": "Does this mean userspace need to always qbuf stream 0 after any other bufs in the same request? If we have this assumption/prerequisite, then it seems to me that we don\u0027t even need to toggle pad enable.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

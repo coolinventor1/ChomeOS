@@ -94,6 +94,30 @@
       "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1f7f14_4cb0977a",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2018-05-18T07:05:36Z",
+      "side": 1,
+      "message": "and there is a limitation by using the internal sequence id: buffers from same request ID should be queued before next request\u0027s, can\u0027t be queued across the requests. Fortunately, HAL makes sure of it now.",
+      "parentUuid": "b208f1c4_251e8beb",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

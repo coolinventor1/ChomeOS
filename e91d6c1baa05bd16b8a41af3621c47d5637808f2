@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae2feac_c937149f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-18T18:37:45Z",
+      "side": 1,
+      "message": "Maybe I\u0027ll call this \"batch\" instead. Since it matches the existing terminology of sensors batching up samples and sending them with one irq to the EC.",
+      "range": {
+        "startLine": 361,
+        "startChar": 43,
+        "endLine": 361,
+        "endChar": 48
+      },
+      "revId": "e91d6c1baa05bd16b8a41af3621c47d5637808f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c818ea_0fe84050",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-18T18:37:45Z",
+      "side": 1,
+      "message": "Darn, I overlooked the other sensor samples types. \n\nI need something that looks like:\n\t\t\tif (out-\u003esensor_id !\u003d i)\n\t\t\t\tcontinue;\n\nIn a bunch of places.",
+      "revId": "e91d6c1baa05bd16b8a41af3621c47d5637808f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2723dfbb_3ba12032",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-18T18:37:45Z",
+      "side": 1,
+      "message": "Is it possible a sensor sample burst/batch crosses the boundary of the packet sent to the AP?",
+      "range": {
+        "startLine": 382,
+        "startChar": 29,
+        "endLine": 382,
+        "endChar": 37
+      },
+      "revId": "e91d6c1baa05bd16b8a41af3621c47d5637808f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

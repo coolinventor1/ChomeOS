@@ -70,6 +70,30 @@
       "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b208f1c4_251e8beb",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2018-05-18T06:55:37Z",
+      "side": 1,
+      "message": "here implies stream 0 as master stream, and stream 1 as stream; and i think we should use \"preview\" stream as the master stream. and which is the \"preview\" stream could be decided by\nwhich stream queues the first buffer.",
+      "parentUuid": "f1a9b9e8_8a49c782",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

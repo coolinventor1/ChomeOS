@@ -841,14 +841,22 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 
 	rk3399_devfreq_dmc_profile.initial_freq = data->rate;
 
+	ret = devfreq_add_governor(&rk3399_dfi_governor);
+	if (ret < 0) {
+		dev_err(dev, "Failed to add dfi governor\n");
+		return ret;
+	}
+
 	data->dev = dev;
 	platform_set_drvdata(pdev, data);
 	data->devfreq = devm_devfreq_add_device(dev,
 						&rk3399_devfreq_dmc_profile,
 						"rk3399-dfi",
 						NULL);
-	if (IS_ERR(data->devfreq))
-		return PTR_ERR(data->devfreq);
+	if (IS_ERR(data->devfreq)) {
+		ret = PTR_ERR(data->devfreq);
+		goto governor_remove;
+	}
 
 	/*
 	 * Find the min and max frequency since the rk3399-dfi governor relies
@@ -859,7 +867,8 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	opp = devfreq_recommended_opp(dev, &rate, 0);
 	if (IS_ERR(opp)) {
 		rcu_read_unlock();
-		return PTR_ERR(opp);
+		ret = PTR_ERR(opp);
+		goto governor_remove;
 	}
 	rate = dev_pm_opp_get_freq(opp);
 	data->devfreq->max_freq = rate;
@@ -868,7 +877,8 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 				      DEVFREQ_FLAG_LEAST_UPPER_BOUND);
 	if (IS_ERR(opp)) {
 		rcu_read_unlock();
-		return PTR_ERR(opp);
+		ret = PTR_ERR(opp);
+		goto governor_remove;
 	}
 	rate = dev_pm_opp_get_freq(opp);
 	data->devfreq->min_freq = rate;
@@ -878,7 +888,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 
 	ret = pd_register_dmc_nb(data->devfreq);
 	if (ret < 0)
-		return ret;
+		goto governor_remove;
 
 	ret = rk3399_dmcfreq_init_boost_kthread(data);
 	if (ret < 0)
@@ -911,15 +921,8 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	}
 
 	dev_set_drvdata(&data->edev->dev, data->devfreq);
-	ret = devfreq_add_governor(&rk3399_dfi_governor);
-	if (ret < 0) {
-		dev_err(dev, "Failed to add dfi governor\n");
-		goto cpu_notifier_unregister;
-	}
 
 	return 0;
-cpu_notifier_unregister:
-	unregister_cpu_notifier(&data->cpu_hotplug_nb);
 trans_unregister:
 	cpufreq_unregister_notifier(&data->cpufreq_trans_nb,
 				    CPUFREQ_TRANSITION_NOTIFIER);
@@ -930,7 +933,8 @@ kthread_destroy:
 	rk3399_dmcfreq_stop_boost_kthread(data);
 pd_unregister:
 	pd_unregister_dmc_nb(data->devfreq);
-
+governor_remove:
+	devfreq_remove_governor(&rk3399_dfi_governor);
 
 	return ret;
 }

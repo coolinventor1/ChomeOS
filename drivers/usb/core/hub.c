@@ -3449,8 +3449,6 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 	/* Skip the initial Clear-Suspend step for a remote wakeup */
 	status = hub_port_status(hub, port1, &portstatus, &portchange);
 	if (status == 0 && !port_is_suspended(hub, portstatus)) {
-		if (portchange & USB_PORT_STAT_C_SUSPEND)
-			pm_wakeup_event(&udev->dev, 0);
 		goto SuspendCleared;
 	}
 
@@ -3486,9 +3484,12 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 				usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_PORT_LINK_STATE);
 		} else {
-			if (portchange & USB_PORT_STAT_C_SUSPEND)
+			if (portchange & USB_PORT_STAT_C_SUSPEND) {
 				usb_clear_port_feature(hub->hdev, port1,
 						USB_PORT_FEAT_C_SUSPEND);
+				if (!PMSG_IS_AUTO(msg))
+					pm_wakeup_event(&udev->dev, 0);
+			}
 		}
 	}
 

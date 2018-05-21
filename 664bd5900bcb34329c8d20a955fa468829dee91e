@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ab003a_cf2a0d3b",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 0,
+      "message": "Ideally a separate CL to get rid of the old BB stuff?",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59599fb0_a67659e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "b:74201089",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d33eb85_18f8c435",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "I guess this doesn\u0027t hurt, but I haven\u0027t been specifying it so far.  When do we need it an not need it?",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467cbcbb_0fdc11f8",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "You don\u0027t need to re-specify this, do you?",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b41d92_693d6bd9",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Any evidence that 8 is the number here?",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0599e1b6_8d45ec16",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Any evidence that 6 is the number here?",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b063d540_055e7cb5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 4
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a307a254_23eead50",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Please add a comment about why you\u0027re on SPI0 even though that doesn\u0027t match schematics.  I know it\u0027s in the commit message, but it would be nice to be here too.",
+      "range": {
+        "startLine": 1112,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 7
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d83f7b_0208a6db",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "We should be consistent with \"ok\" vs. \"okay\".  I believe \"okay\" is more common.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 15
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5818febc_2123c5fe",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Drop please.  You\u0027ve already got this in the device below.",
+      "range": {
+        "startLine": 1114,
+        "startChar": 1,
+        "endLine": 1114,
+        "endChar": 53
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a97fa46_f320c756",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "Drop please.",
+      "range": {
+        "startLine": 1129,
+        "startChar": 1,
+        "endLine": 1129,
+        "endChar": 52
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be074801_15b0a14c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:04Z",
+      "side": 1,
+      "message": "I thought you were a fan of not using the label like this and putting things under the soc with:\n\n geniqup@8c0000 {\n   spi@880000 {\n\nDid I get that wrong?  We need to figure out a consistent strategy before this file gets too big.",
+      "range": {
+        "startLine": 1112,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 2
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

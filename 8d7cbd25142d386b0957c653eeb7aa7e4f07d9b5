@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "edb8237c_abd86997",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "I haven\u0027t verified that requesting a GPIO and turning it into an irq makes it mux out to be an input. It would be good to verify that so we don\u0027t run into problems in the future.",
+      "parentUuid": "9d33eb85_18f8c435",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "467cbcbb_0fdc11f8",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-05-21T20:28:04Z",
       "side": 1,
       "message": "You don\u0027t need to re-specify this, do you?",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d2dbb4_1c75898d",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "I put the pinconf parts in here, and there isn\u0027t a pinconf part in the base file so, yes we have to specify it if we want this new pinconf node to do anything.",
+      "parentUuid": "467cbcbb_0fdc11f8",
       "range": {
         "startLine": 397,
         "startChar": 4,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "f4c4adfc_65c53bfc",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "Nope. I just put it higher than normal. If 2 works for you then I suppose that\u0027s fine too.",
+      "parentUuid": "26b41d92_693d6bd9",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0599e1b6_8d45ec16",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "fcce4d68_b8d75b46",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "This is copy/paste from mtp sources. No evidence that 2 won\u0027t work.",
+      "parentUuid": "0599e1b6_8d45ec16",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b063d540_055e7cb5",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -128,6 +224,30 @@
       "writtenOn": "2018-05-21T20:28:04Z",
       "side": 1,
       "message": "Remove this?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 4
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f066b52_f0cfc549",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "This needs to be there so that the pins for qup10 don\u0027t interfere with the pins for qup0 while we connect all of them together.",
+      "parentUuid": "b063d540_055e7cb5",
       "range": {
         "startLine": 411,
         "startChar": 0,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "3dbd9e8f_2a43fc60",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "08d83f7b_0208a6db",
+      "range": {
+        "startLine": 1113,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 15
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5818febc_2123c5fe",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -197,6 +341,30 @@
       "writtenOn": "2018-05-21T20:28:04Z",
       "side": 1,
       "message": "Drop please.  You\u0027ve already got this in the device below.",
+      "range": {
+        "startLine": 1114,
+        "startChar": 1,
+        "endLine": 1114,
+        "endChar": 53
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc51deb_66fa1c35",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "The GENI SPI driver requires this right now.",
+      "parentUuid": "5818febc_2123c5fe",
       "range": {
         "startLine": 1114,
         "startChar": 1,
@@ -275,6 +443,30 @@
       "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3841178_198d022c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24e09f29_91b227fe",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 0
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095ab5b3_b3d4d8fb",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T21:38:00Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "e7ab003a_cf2a0d3b",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 3
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

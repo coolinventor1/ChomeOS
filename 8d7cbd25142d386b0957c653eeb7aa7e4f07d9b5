@@ -252,6 +252,29 @@
       "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e09f29_91b227fe",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:31:41Z",
+      "side": 1,
+      "message": "More to kill.",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 0
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

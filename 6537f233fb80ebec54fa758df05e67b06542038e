@@ -70,6 +70,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03ee6312_01d03460",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:43:29Z",
+      "side": 1,
+      "message": "I thought that the check for the cs_change on the message transfer function was sufficient to keep cs selected or not. Is that not the case? Put another way, I didn\u0027t see why we needed to manually control CS here in this function. Instead I intended to only keep the pin muxed out from the qup the entire time so that the pin doesn\u0027t go into gpio mode and get pulled high by the biasing we have for the pin\u0027s sleep mode.",
+      "parentUuid": "5b64ddbc_1ca543fb",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38f17d15_8bdc6a0f",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-21T15:39:51Z",
+      "side": 1,
+      "message": "With this check I see that one stream always starts before the other, causing the buffers of the two streams to de-sync by at least one frame:\n\n[  154.632809] rkisp1_buf_queue: stream\u003d1, streaming\u003d0, other-\u003estreaming\u003d0, has_bufs_ready\u003d1\n[  154.632828] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d0, sequence_id\u003d1\n[  154.650889] update_mi: stream\u003d1, dummy, sequence_id\u003d0\n[  154.684145] rkisp1_buf_queue: stream\u003d0, streaming\u003d0, other-\u003estreaming\u003d1, has_bufs_ready\u003d0\n[  154.684167] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d0, sequence_id\u003d1\n[  154.685397] update_mi: stream\u003d0, dummy, sequence_id\u003d0\n[  154.686644] rkisp1_buf_queue: stream\u003d1, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.686666] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d1, sequence_id\u003d2\n[  154.687951] rkisp1_buf_queue: stream\u003d0, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.687971] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d1, sequence_id\u003d2\n[  154.689151] rkisp1_buf_queue: stream\u003d1, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.689171] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d2, sequence_id\u003d3\n[  154.692518] rkisp1_buf_queue: stream\u003d0, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.692540] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d2, sequence_id\u003d3\n[  154.693263] rkisp1_buf_queue: stream\u003d1, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.693280] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d3, sequence_id\u003d4\n[  154.695391] rkisp1_buf_queue: stream\u003d0, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.695415] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d3, sequence_id\u003d4\n[  154.699708] rkisp1_buf_queue: stream\u003d1, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.699731] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d4, sequence_id\u003d5\n[  154.701888] rkisp1_buf_queue: stream\u003d0, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.701908] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d4, sequence_id\u003d5\n[  154.708838] rkisp1_buf_queue: stream\u003d1, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.708859] rkisp1_buf_queue: has_bufs_pending\u003d0, index\u003d5, sequence_id\u003d6\n[  154.711665] rkisp1_buf_queue: stream\u003d0, streaming\u003d1, other-\u003estreaming\u003d1, has_bufs_ready\u003d1\n[  154.711684] rkisp1_buf_queue: has_bufs_pending\u003d1, index\u003d5, sequence_id\u003d6\n[  154.804415] rkisp1_mi_isr: mis_val\u003d00000001 mi_streaming\u003d00 mi_ready\u003d00\n[  154.804442] update_mis: Skipping buffer sequence IDs from 0 to 0\n[  154.804452] update_mi: stream\u003d0, index\u003d0, sequence_id\u003d2\n[  154.808314] rkisp1_mi_isr: mis_val\u003d00000002 mi_streaming\u003d01 mi_ready\u003d00\n[  154.837748] rkisp1_mi_isr: mis_val\u003d00000001 mi_streaming\u003d03 mi_ready\u003d02\n[  154.837776] update_mi: stream\u003d0, index\u003d1, sequence_id\u003d3\n[  154.837785] update_mi: stream\u003d1, dummy, sequence_id\u003d3\n[  154.841621] rkisp1_mi_isr: mis_val\u003d00000002 mi_streaming\u003d03 mi_ready\u003d00\n[  154.871048] rkisp1_mi_isr: mis_val\u003d00000001 mi_streaming\u003d03 mi_ready\u003d02\n[  154.871087] update_mi: stream\u003d0, index\u003d2, sequence_id\u003d4\n[  154.871095] update_mi: stream\u003d1, dummy, sequence_id\u003d4\n[  154.874956] rkisp1_mi_isr: mis_val\u003d00000002 mi_streaming\u003d03 mi_ready\u003d00\n[  154.904409] rkisp1_mi_isr: mis_val\u003d00000001 mi_streaming\u003d03 mi_ready\u003d02\n[  154.904437] update_mi: stream\u003d0, index\u003d3, sequence_id\u003d5\n[  154.904445] update_mi: stream\u003d1, dummy, sequence_id\u003d5\n\nWe should perhaps still need to check if the pad is enabled for each node.",
+      "revId": "56a1ebed16db12b17e8babe33aa194bf026629d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf4d557_057822ae",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-21T15:39:51Z",
+      "side": 1,
+      "message": "stream-\u003eid?",
+      "range": {
+        "startLine": 1805,
+        "startChar": 23,
+        "endLine": 1805,
+        "endChar": 24
+      },
+      "revId": "56a1ebed16db12b17e8babe33aa194bf026629d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

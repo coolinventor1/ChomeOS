@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b6f26cd4_a64a602f",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-21T04:51:31Z",
+      "side": 1,
+      "message": "I think this should be\n\n  if (!other-\u003eenabled || list_empty(\u0026other-\u003ebufs_pending) {\n    ispbuf-\u003esequence_id \u003d dev-\u003ebuf_sequence_id_tail;\n    ++dev-\u003ebuf_sequence_id_tail;\n  } else {\n    otherbuf \u003d list_first_entry(\u0026other-\u003ebufs_pending, struct rkisp1_buffer, queue);\n    ispbuf-\u003esequence_id \u003d otherbuf-\u003esequence_id;\n  }\n\nin case one stream queues multiple buffers before the other queues the first one.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 49
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "432427fd_bd540179",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 2

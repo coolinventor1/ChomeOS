@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9af6b9e1_193c759a",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-05-21T04:03:11Z",
+      "side": 1,
+      "message": "We should reset dev-\u003ebuf_sequence_id and dev-\u003ebuf_sequence_id_tail here. Otherwise they may become de-sync after several stream_on/stream_off.",
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "432427fd_bd540179",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 2

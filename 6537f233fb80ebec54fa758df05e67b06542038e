@@ -46,6 +46,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b64ddbc_1ca543fb",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1272180
+      },
+      "writtenOn": "2018-05-21T21:15:12Z",
+      "side": 1,
+      "message": "Hi Doug,\nSure, I am not disagreeing with you. I think the change needs an additional command, let me explain.\n\nRight now, the driver will keep the CS asserted in between transfers of a message and then potentially de-assert.\n\nIf we want to use set_cs to assert/de-assert unconditionally, there needs to be additional change to tell the core to do this (unfortunately as an additional GENI command, as there isn\u0027t a simple register to do this).\n\nI can help with that bit (just wanted to know what was needed).",
+      "parentUuid": "4ba176e3_71f3cab6",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

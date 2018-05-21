@@ -22,6 +22,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ba176e3_71f3cab6",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:36:00Z",
+      "side": 1,
+      "message": "Girish: See \"drivers/mfd/cros_ec_spi.c\".  Specifically note the \"cs_change\" usage.  The cros-ec driver does several small transfers but wants to keep the chip select asserted during the whole time.  It grabs the bus (with spi_bus_lock) the whole time so it knows its the only one using the bus during this who set of transfers.\n\nGrabbing the Runtime PM while the chipselect is asserted has precedence.  See drivers/spi/spi-rockchip.c",
+      "parentUuid": "333c4f62_f8cd7de2",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

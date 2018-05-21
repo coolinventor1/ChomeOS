@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d183ba4d_a03ae218",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-21T10:04:05Z",
+      "side": 1,
+      "message": "Or we can skip across the gap. The gap can happen even in cases when we can\u0027t reset the IDs*, so I went this way in latest patchset.\n\n* Start stream 0, start stream 1, stop stream 0, which would remove the buffers of stream 0 from the list, but we can\u0027t reset the ID, because there are still buffers of stream 1 there.",
+      "parentUuid": "9af6b9e1_193c759a",
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6f26cd4_a64a602f",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "518099ce_151d7a52",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-21T10:04:05Z",
+      "side": 1,
+      "message": "Or we can just do the increment when we propagate the ready buffers to the ready list, which is what I did in latest patchset.",
+      "parentUuid": "b6f26cd4_a64a602f",
+      "range": {
+        "startLine": 1131,
+        "startChar": 1,
+        "endLine": 1131,
+        "endChar": 49
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +224,30 @@
       "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5423bc9_3934bdf9",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-21T10:04:05Z",
+      "side": 1,
+      "message": "Removed this section from latest patchset.",
+      "parentUuid": "8f1798df_a74839ba",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "e48bc3fba8d2cccedf3093973cef3864994c74fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

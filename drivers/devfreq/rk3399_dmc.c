@@ -916,9 +916,6 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		per_cpu(cpufreq_cur, cpu_tmp) = policy.cur;
 	}
 
-	/* The dfi irq won't trigger a frequency update until this is done. */
-	dev_set_drvdata(&data->edev->dev, data);
-
 	return 0;
 
 trans_unregister:

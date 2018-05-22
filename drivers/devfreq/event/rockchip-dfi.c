@@ -22,11 +22,13 @@
 #include <linux/io.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
 #include <linux/list.h>
 #include <linux/of.h>
+#include <linux/workqueue.h>
 #include <soc/rockchip/rk3399_dmc.h>
 
 #include "rockchip-dfi.h"
@@ -76,6 +78,8 @@
 #define TIMER_MS		50
 #define CLK1M_CYCLE_TO_1MS	1000
 
+#define DMCFREQ_WORK_PERIOD	msecs_to_jiffies(10)
+
 enum {
 	DDR3 = 3,
 	LPDDR3 = 6,
@@ -101,6 +105,8 @@ struct rockchip_dfi {
 	void __iomem *regs;
 	struct regmap *regmap_pmu;
 	struct clk *clk;
+	struct rk3399_dmcfreq *dmcfreq;
+	struct delayed_work dmcfreq_work;
 	unsigned int top;
 	unsigned int floor;
 	bool enabled;
@@ -282,8 +288,12 @@ static int rockchip_dfi_get_event(struct devfreq_event_dev *edev,
 static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 {
 	struct rockchip_dfi *info = data;
-	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
-	struct devfreq *devfreq = dmcfreq->devfreq;
+	struct devfreq *devfreq;
+
+	if (!info->dmcfreq)
+		return IRQ_HANDLED;
+
+	devfreq = info->dmcfreq->devfreq;
 
 	mutex_lock(&devfreq->lock);
 	if (info->enabled)
@@ -296,13 +306,15 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 static irqreturn_t ddrmon_isr(int irq, void *dev_id)
 {
 	struct rockchip_dfi *info = dev_id;
-	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
 	void __iomem *dfi_regs = info->regs;
+	struct devfreq *devfreq;
 	irqreturn_t ret = IRQ_NONE;
 	u32 val;
 
-	if (!dmcfreq || !dmcfreq->devfreq)
+	if (!info->dmcfreq)
 		return IRQ_HANDLED;
+
+	devfreq = info->dmcfreq->devfreq;
 
 	val = readl_relaxed(dfi_regs + DDRMON_INT_STATUS);
 	if (val & CH_THRESHOLD_MASK) {
@@ -326,6 +338,35 @@ static const struct of_device_id rockchip_dfi_id_match[] = {
 	{ .compatible = "rockchip,rk3399-dfi" },
 	{ },
 };
+
+static struct rk3399_dmcfreq *
+rockchip_dfi_get_dmcfreq(struct rockchip_dfi *info)
+{
+	struct device_node *node;
+	struct platform_device *pdev;
+
+	node = of_parse_phandle(info->dev->of_node, "dmcfreq", 0);
+	if (!node)
+		return ERR_PTR(-ENODEV);
+
+	pdev = of_find_device_by_node(node);
+	if (!pdev)
+		return NULL;
+
+	return platform_get_drvdata(pdev);
+}
+
+static void rockchip_dfi_dmcfreq_work(struct work_struct *work)
+{
+	struct delayed_work *dwork = container_of(work, struct delayed_work,
+						  work);
+	struct rockchip_dfi *info = container_of(dwork, struct rockchip_dfi,
+						 dmcfreq_work);
+
+	info->dmcfreq = rockchip_dfi_get_dmcfreq(info);
+	if (!info->dmcfreq)
+		schedule_delayed_work(&info->dmcfreq_work, DMCFREQ_WORK_PERIOD);
+}
 
 static int rockchip_dfi_probe(struct platform_device *pdev)
 {
@@ -382,12 +423,26 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 		return irq;
 	}
 
+	data->dmcfreq = rockchip_dfi_get_dmcfreq(data);
+	if (IS_ERR(data->dmcfreq)) {
+		dev_err(&pdev->dev, "failed to get dmcfreq\n");
+		return PTR_ERR(data->dmcfreq);
+	}
+
+	if (!data->dmcfreq) {
+		INIT_DELAYED_WORK(&data->dmcfreq_work,
+				  rockchip_dfi_dmcfreq_work);
+		schedule_delayed_work(&data->dmcfreq_work, DMCFREQ_WORK_PERIOD);
+	}
+
 	platform_set_drvdata(pdev, data);
 	err = devm_request_threaded_irq(&pdev->dev, irq, ddrmon_isr,
 					ddrmon_thread_isr, 0, dev_name(dev),
 					data);
 	if (err) {
 		dev_err(&pdev->dev, "Interrupt request failed\n");
+		if (!data->dmcfreq)
+			cancel_delayed_work_sync(&data->dmcfreq_work);
 		return err;
 	}
 

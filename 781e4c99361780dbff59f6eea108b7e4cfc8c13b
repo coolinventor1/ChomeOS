@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5f25102_04195408",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-05-22T17:12:40Z",
+      "side": 1,
+      "message": "nit: remove the tailing space",
+      "range": {
+        "startLine": 1771,
+        "startChar": 57,
+        "endLine": 1771,
+        "endChar": 58
+      },
+      "revId": "781e4c99361780dbff59f6eea108b7e4cfc8c13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170bcb60_1c78878c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-05-22T17:12:40Z",
+      "side": 1,
+      "message": "nit: remove the tailing space",
+      "range": {
+        "startLine": 1787,
+        "startChar": 11,
+        "endLine": 1787,
+        "endChar": 12
+      },
+      "revId": "781e4c99361780dbff59f6eea108b7e4cfc8c13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

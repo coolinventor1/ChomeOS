@@ -166,6 +166,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e81eabb_6f5ee395",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-22T17:54:08Z",
+      "side": 1,
+      "message": "\u003e \u003eDoes the chipselect pin stay in the non-active state when \u003ein deep sleep?\n\u003e \n\u003e Yes, it is just connected to QUP, which will clamp the state. (this is what the design team recommends).\n\nOk. FWIW, I completely dropped the pin settings for the sleep state on the SPI controller nodes and that caused the bus to hang the system. I\u0027ll have to put an analyzer on this to figure it out.\n\n\u003e \n\u003e \u003eIf auto_runtime_pm can handle keeping everything straight \u003ethen it sounds good to only do the CS stuff in the set_cs\n\u003e \u003e() op. Is that the case? I didn\u0027t read through all the \u003ecode to find out.\n\u003e \n\u003e Correct, based on Mark B\u0027s comment we will use auto-runtime. We technically don\u0027t have to use set_cs() for any transactions. But if needed, we could implement it (for e.g to only select toggle the CS line, if such a usecase exist, though in these cases I\u0027d prefer a \"dummy\" exfer).\n\nIt would need to be implemented for the case where the QUP needs to set the line low for slave devices that have CS_HIGH, unless that\u0027s being handled by the setup path.",
+      "parentUuid": "877252bb_bc01ae68",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

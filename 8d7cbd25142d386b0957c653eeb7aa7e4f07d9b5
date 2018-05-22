@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5356c72e_d3195c08",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-22T16:19:43Z",
+      "side": 1,
+      "message": "From reading the code I can\u0027t see how the pin is forced into GPIO + input mode. I\u0027ll test the theory now to confirm, but most likely we need another pinctrl-msm patch to mux the pin correctly and lock it down as an irq. Unless it was done this way on purpose to allow pin snooping with an irq on a line that isn\u0027t in GPIO mode, which would be quite odd.",
+      "parentUuid": "edb8237c_abd86997",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "467cbcbb_0fdc11f8",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1

@@ -7,6 +7,7 @@
 
 /dts-v1/;
 
+#include <dt-bindings/input/input.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 #include "sdm845.dtsi"
 #include "pm8998.dtsi"
@@ -100,6 +101,21 @@
 
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+	};
+
+	gpio_keys: gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pen_eject_odl>;
+
+		pen-insert {
+			label = "Pen Insert";
+			/* Insert = low, eject = high */
+			gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;
+			linux,code = <SW_PEN_INSERTED>;
+			linux,input-type = <EV_SW>;
+			wakeup-source;
+		};
 	};
 
 	gpio-restart {
@@ -373,6 +389,14 @@
 		ap_rst_req: ap-rst-req {
 			pins = "gpio116";
 			bias-disable;
+		};
+
+		pen_eject_odl: pen-eject-odl {
+			pinmux {
+				function = "gpio";
+				pins = "gpio119";
+				bias-pull-up;
+			};
 		};
 
 		qup-i2c3-default {

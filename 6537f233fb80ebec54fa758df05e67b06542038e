@@ -118,6 +118,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "464277c1_23975fe6",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-22T01:45:28Z",
+      "side": 1,
+      "message": "\u003e Hi Stephen,\n\u003e Understood. Your concern is valid (infact an OEM had specifically asked us not to put the pins in GPIO).\n\u003e On the Android tree I\u0027d set the sleep and active state of these pins as always connected to the QUP, as the power hit was negligible, meaning the SOC can enter deep sleep (XO off), the core clock is off but the pins are clamped to the QUP fn select.\n\u003e Is that acceptable ?\n\nDoes the chipselect pin stay in the non-active state when in deep sleep? I haven\u0027t tested that case, but I\u0027m perfectly happy to go with the approach of always using qup on these pins and never muxing them back and forth between qup and gpio if the deep sleep case maintains the pin settings that the qup is muxing out and the qup can be trusted to maintain the proper cs state across transactions without that line going low at random times. Otherwise, it seems safer to mux out the pin to be exactly what we want when we hit sleep so that lines don\u0027t wiggle here and there and the EC tries to see what\u0027s on the other side.\n\n\u003e \n\u003e Traditionally I think of using set_cs() to manually drive the CS line, which was done in the past to keep CS asserted during the processing of an spi_message, we don\u0027t have to do it on this version of the hardware since we can tell the core to keep CS asserted as part of the transaction.\n\u003e \n\u003e But in general I think we should use set_cs to actually toggle the CS line and not use it to keep the pinmux setting.\n\u003e \n\nIf auto_runtime_pm can handle keeping everything straight then it sounds good to only do the CS stuff in the set_cs() op. Is that the case? I didn\u0027t read through all the code to find out.",
+      "parentUuid": "27522246_2df4cbdc",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

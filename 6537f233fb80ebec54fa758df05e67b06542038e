@@ -190,6 +190,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45888d97_779feace",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1272180
+      },
+      "writtenOn": "2018-05-22T18:20:15Z",
+      "side": 1,
+      "message": "\u003eOk. FWIW, I completely dropped the pin settings for the \u003esleep state on the SPI controller nodes and that caused \u003ethe bus to hang the system. I\u0027ll have to put an analyzer \u003eon this to figure it out.\n\nHmmm ok...I haven\u0027t seen that before, are you doing a \"multi-master\" usecase (2 controllers 1 slave config) ?\n\n\u003eIt would need to be implemented for the case where the QUP \u003eneeds to set the line low for slave devices that have \u003eCS_HIGH, unless that\u0027s being handled by the setup path.\n\nThe core can handle different CS polarities so the setup path should be able to handle this.",
+      "parentUuid": "4e81eabb_6f5ee395",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

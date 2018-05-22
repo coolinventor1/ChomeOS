@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d7243a_ef52192e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-22T02:54:31Z",
+      "side": 1,
+      "message": "Need a few state-\u003elast_batch_len[out-\u003esensor_id] \u003d 0; in strategic places. Every time we change sample rate or restart the sensor (after a long break).\n\nIn this location we also don\u0027t have the state variable accessible (unless we change the signature of this function).",
+      "revId": "e026a072b359fc6510c11f7e682e7fabf3745e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

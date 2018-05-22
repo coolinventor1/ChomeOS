@@ -142,6 +142,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877252bb_bc01ae68",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1272180
+      },
+      "writtenOn": "2018-05-22T15:41:38Z",
+      "side": 1,
+      "message": "\u003eDoes the chipselect pin stay in the non-active state when \u003ein deep sleep?\n\nYes, it is just connected to QUP, which will clamp the state. (this is what the design team recommends).\n\n\u003eIf auto_runtime_pm can handle keeping everything straight \u003ethen it sounds good to only do the CS stuff in the set_cs\n\u003e() op. Is that the case? I didn\u0027t read through all the \u003ecode to find out.\n\nCorrect, based on Mark B\u0027s comment we will use auto-runtime. We technically don\u0027t have to use set_cs() for any transactions. But if needed, we could implement it (for e.g to only select toggle the CS line, if such a usecase exist, though in these cases I\u0027d prefer a \"dummy\" exfer).",
+      "parentUuid": "464277c1_23975fe6",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

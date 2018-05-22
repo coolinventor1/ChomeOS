@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "201efa19_2e147800",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-22T09:40:30Z",
+      "side": 1,
+      "message": "Fixed by setting the number of buffers needed for streaming to 0, as Intel IMGU driver does.",
+      "parentUuid": "444816c1_4d9c3e3d",
+      "revId": "56a1ebed16db12b17e8babe33aa194bf026629d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbf4d557_057822ae",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 3
@@ -81,6 +99,30 @@
       "revId": "56a1ebed16db12b17e8babe33aa194bf026629d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18b74ff_0b1ebd86",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-22T09:40:30Z",
+      "side": 1,
+      "message": "Fixed by using |i| consistently.",
+      "parentUuid": "d1bbe97a_ff83ba71",
+      "range": {
+        "startLine": 1805,
+        "startChar": 23,
+        "endLine": 1805,
+        "endChar": 24
+      },
+      "revId": "56a1ebed16db12b17e8babe33aa194bf026629d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

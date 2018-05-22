@@ -214,6 +214,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802fc85a_28888325",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-22T22:59:14Z",
+      "side": 1,
+      "message": "\u003e Hmmm ok...I haven\u0027t seen that before, are you doing a \"multi-master\" usecase (2 controllers 1 slave config) ?\n\nNo.\n\n\u003e \n\u003e \u003eIt would need to be implemented for the case where the QUP \u003eneeds to set the line low for slave devices that have \u003eCS_HIGH, unless that\u0027s being handled by the setup path.\n\u003e \n\u003e The core can handle different CS polarities so the setup path should be able to handle this.\n\nDoes core send a dummy read to change CS polarity on setup?",
+      "parentUuid": "45888d97_779feace",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

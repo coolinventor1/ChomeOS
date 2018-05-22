@@ -94,6 +94,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27522246_2df4cbdc",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1272180
+      },
+      "writtenOn": "2018-05-22T00:22:12Z",
+      "side": 1,
+      "message": "Hi Stephen,\nUnderstood. Your concern is valid (infact an OEM had specifically asked us not to put the pins in GPIO).\nOn the Android tree I\u0027d set the sleep and active state of these pins as always connected to the QUP, as the power hit was negligible, meaning the SOC can enter deep sleep (XO off), the core clock is off but the pins are clamped to the QUP fn select.\nIs that acceptable ?\n\nTraditionally I think of using set_cs() to manually drive the CS line, which was done in the past to keep CS asserted during the processing of an spi_message, we don\u0027t have to do it on this version of the hardware since we can tell the core to keep CS asserted as part of the transaction.\n\nBut in general I think we should use set_cs to actually toggle the CS line and not use it to keep the pinmux setting.\n\nWhat do you think ?",
+      "parentUuid": "03ee6312_01d03460",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

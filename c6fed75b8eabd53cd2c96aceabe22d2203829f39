@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "338d6bb9_3400e1cc",
+        "filename": "drivers/scsi/ufs/ufshcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-22T20:15:45Z",
+      "side": 1,
+      "message": "Needed?",
+      "range": {
+        "startLine": 3080,
+        "startChar": 3,
+        "endLine": 3080,
+        "endChar": 12
+      },
+      "revId": "c6fed75b8eabd53cd2c96aceabe22d2203829f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4bf9ca_4b80c6b4",
+        "filename": "drivers/scsi/ufs/ufshcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3088,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-22T20:15:45Z",
+      "side": 1,
+      "message": "Need to be updated to account for the fact that this might be a write?",
+      "range": {
+        "startLine": 3088,
+        "startChar": 4,
+        "endLine": 3088,
+        "endChar": 31
+      },
+      "revId": "c6fed75b8eabd53cd2c96aceabe22d2203829f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c16847d_5680d931",
+        "filename": "drivers/scsi/ufs/ufshcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-22T20:15:45Z",
+      "side": 1,
+      "message": "...or writing?",
+      "range": {
+        "startLine": 3094,
+        "startChar": 32,
+        "endLine": 3094,
+        "endChar": 36
+      },
+      "revId": "c6fed75b8eabd53cd2c96aceabe22d2203829f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -116,6 +116,7 @@ struct usb_hcd {
 #define HCD_FLAG_DEAD			6	/* controller has died? */
 #define HCD_FLAG_INTF_AUTHORIZED	7	/* authorize interfaces? */
 #define HCD_FLAG_DEV_AUTHORIZED		8	/* authorize devices? */
+#define HCD_FLAG_RH_SUSPENDED_S0_S3     16      /* root hub suspended for s2idle/S3 */
 
 	/* The flags can be tested using these macros; they are likely to
 	 * be slightly faster than test_bit().
@@ -142,6 +143,9 @@ struct usb_hcd {
 	 */
 #define HCD_DEV_AUTHORIZED(hcd) \
 	((hcd)->flags & (1U << HCD_FLAG_DEV_AUTHORIZED))
+
+#define HCD_RH_SUSPENDED_S0_S3(hcd) \
+	((hcd)->flags & (1U << HCD_FLAG_RH_SUSPENDED_S0_S3))
 
 	/* Flags that get set only during HCD registration or removal. */
 	unsigned		rh_registered:1;/* is root hub registered? */

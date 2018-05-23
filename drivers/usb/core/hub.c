@@ -3446,13 +3446,20 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 
 	usb_lock_port(port_dev);
 
+	if (test_bit(port1, hub->wakeup_bits)) {
+		if (!PMSG_IS_AUTO(msg)) {
+			dev_info(&udev->dev, "port %d caused wakeup from suspend\n", port1);
+			pm_wakeup_event(&udev->dev, 0);
+		}
+
+		if (!hub_is_superspeed(hub->hdev))
+			clear_bit(port1, hub->wakeup_bits);
+	}
+
 	/* Skip the initial Clear-Suspend step for a remote wakeup */
 	status = hub_port_status(hub, port1, &portstatus, &portchange);
-	if (status == 0 && !port_is_suspended(hub, portstatus)) {
-		if (portchange & USB_PORT_STAT_C_SUSPEND)
-			pm_wakeup_event(&udev->dev, 0);
+	if (status == 0 && !port_is_suspended(hub, portstatus))
 		goto SuspendCleared;
-	}
 
 	/* see 7.1.7.7; affects power usage, but not budgeting */
 	if (hub_is_superspeed(hub->hdev))

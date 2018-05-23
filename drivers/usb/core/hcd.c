@@ -2264,6 +2264,8 @@ int hcd_bus_suspend(struct usb_device *rhdev, pm_message_t msg)
 	if (status == 0) {
 		usb_set_device_state(rhdev, USB_STATE_SUSPENDED);
 		hcd->state = HC_STATE_SUSPENDED;
+		if (!PMSG_IS_AUTO(msg))
+			set_bit(HCD_FLAG_RH_SUSPENDED_S0_S3, &hcd->flags);
 
 		/* Did we race with a root-hub wakeup event? */
 		if (rhdev->do_remote_wakeup) {
@@ -2315,6 +2317,8 @@ int hcd_bus_resume(struct usb_device *rhdev, pm_message_t msg)
 	}
 
 	hcd->state = HC_STATE_RESUMING;
+	if (!PMSG_IS_AUTO(msg))
+		clear_bit(HCD_FLAG_RH_SUSPENDED_S0_S3, &hcd->flags);
 	status = hcd->driver->bus_resume(hcd);
 	clear_bit(HCD_FLAG_WAKEUP_PENDING, &hcd->flags);
 	if (status == 0) {

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680f3cb3_caf697fc",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1110931
+      },
+      "writtenOn": "2018-05-23T21:47:41Z",
+      "side": 1,
+      "message": "If it is Soraka specific, could it be better if you use the name of CONFIG rather than \"#if 0\"",
+      "range": {
+        "startLine": 1203,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 5
+      },
+      "revId": "6226b94ef404bc1831b3cfed122e5fdb1a80693a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

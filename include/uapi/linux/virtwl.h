@@ -6,6 +6,15 @@
 
 #define VIRTWL_SEND_MAX_ALLOCS 28
 
+#define VIRTWL_DMABUF_SYNC_READ (1 << 0)
+#define VIRTWL_DMABUF_SYNC_WRITE (2 << 0)
+#define VIRTWL_DMABUF_SYNC_RW \
+	(VIRTWL_DMABUF_SYNC_READ | VIRTWL_DMABUF_SYNC_WRITE)
+#define VIRTWL_DMABUF_SYNC_START (0 << 2)
+#define VIRTWL_DMABUF_SYNC_END (1 << 2)
+#define VIRTWL_DMABUF_SYNC_VALID_FLAGS_MASK \
+	(VIRTWL_DMABUF_SYNC_RW | VIRTWL_DMABUF_SYNC_END)
+
 #define VIRTWL_IOCTL_BASE 'w'
 #define VIRTWL_IO(nr)		_IO(VIRTWL_IOCTL_BASE, nr)
 #define VIRTWL_IOR(nr, type)	_IOR(VIRTWL_IOCTL_BASE, nr, type)
@@ -51,9 +60,15 @@ struct virtwl_ioctl_txn {
 	__u8 data[0];
 };
 
+struct virtwl_ioctl_dmabuf_sync {
+	__u32 flags; /* synchronization flags */
+};
+
 #define VIRTWL_IOCTL_NEW VIRTWL_IOWR(0x00, struct virtwl_ioctl_new)
 #define VIRTWL_IOCTL_SEND VIRTWL_IOR(0x01, struct virtwl_ioctl_txn)
 #define VIRTWL_IOCTL_RECV VIRTWL_IOW(0x02, struct virtwl_ioctl_txn)
-#define VIRTWL_IOCTL_MAXNR 3
+#define VIRTWL_IOCTL_DMABUF_SYNC VIRTWL_IOR(0x03, \
+					    struct virtwl_ioctl_dmabuf_sync)
+#define VIRTWL_IOCTL_MAXNR 4
 
 #endif /* _LINUX_VIRTWL_H */

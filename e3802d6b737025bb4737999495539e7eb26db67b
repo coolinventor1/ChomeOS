@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff14b77e_47a69cfd",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-23T08:10:59Z",
+      "side": 1,
+      "message": "Why do we set firmware version inside the driver? We should have firmware file installed to the sysroot and which version is used should depend on which file is installed.",
+      "revId": "e3802d6b737025bb4737999495539e7eb26db67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

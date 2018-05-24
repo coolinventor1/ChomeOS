@@ -125,6 +125,11 @@ static int dw_i2c_acpi_configure(struct platform_device *pdev)
 		break;
 	}
 
+printk(KERN_WARNING "dw_i2c_acpi_cfg: SSCN %x %x %x\n", dev->ss_hcnt, dev->ss_lcnt, ss_ht);
+printk(KERN_WARNING "dw_i2c_acpi_cfg: FMCN %x %x %x\n", dev->fs_hcnt, dev->fs_lcnt, fs_ht);
+printk(KERN_WARNING "dw_i2c_acpi_cfg: FPCN %x %x %x\n", dev->fp_hcnt, dev->fp_lcnt, fp_ht);
+printk(KERN_WARNING "dw_i2c_acpi_cfg: HSCN %x %x %x\n", dev->hs_hcnt, dev->hs_lcnt, hs_ht);
+
 	id = acpi_match_device(pdev->dev.driver->acpi_match_table, &pdev->dev);
 	if (id && id->driver_data)
 		dev->flags |= (u32)id->driver_data;
@@ -213,6 +218,8 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 
 	if (pdata) {
 		dev->clk_freq = pdata->i2c_scl_freq;
+printk(KERN_WARNING "i2c %s clk_freq %d (from pdata)", pdev->name, dev->clk_freq);
+
 	} else {
 		device_property_read_u32(&pdev->dev, "i2c-sda-hold-time-ns",
 					 &ht);
@@ -222,6 +229,7 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 					 &dev->scl_falling_time);
 		device_property_read_u32(&pdev->dev, "clock-frequency",
 					 &dev->clk_freq);
+printk(KERN_WARNING "i2c %s clk_freq %d (from property)", pdev->name, dev->clk_freq);
 	}
 
 	acpi_speed = i2c_acpi_find_bus_speed(&pdev->dev);
@@ -235,6 +243,9 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 		dev->clk_freq = max(dev->clk_freq, acpi_speed);
 	else
 		dev->clk_freq = 400000;
+
+    dev_info(&pdev->dev, "clk_freq %d, acpi_speed %d\n",
+        dev->clk_freq, acpi_speed);
 
 	if (has_acpi_companion(&pdev->dev))
 		dw_i2c_acpi_configure(pdev);

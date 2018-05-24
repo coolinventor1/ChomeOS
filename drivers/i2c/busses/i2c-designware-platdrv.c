@@ -181,6 +181,9 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 	if (acpi_speed)
 		dev->clk_freq = acpi_speed;
 
+    dev_info(&pdev->dev, "clk_freq %d, acpi_speed %d\n",
+        dev->clk_freq, acpi_speed);
+
 	if (has_acpi_companion(&pdev->dev))
 		dw_i2c_acpi_configure(pdev);
 

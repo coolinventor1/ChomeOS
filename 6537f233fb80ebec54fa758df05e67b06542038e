@@ -238,6 +238,30 @@
       "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9228faaf_aeb93c06",
+        "filename": "drivers/spi/spi-geni-qcom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1272180
+      },
+      "writtenOn": "2018-05-24T16:33:53Z",
+      "side": 1,
+      "message": "\u003e Does core send a dummy read to change CS polarity on \n\u003e setup?\n\nNo, the CS polarity is usually static for a given slave and doesn\u0027t change. \nJust that since the controller can do upto 4 slaves, each slave can potentially have different polarities.",
+      "parentUuid": "802fc85a_28888325",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "6537f233fb80ebec54fa758df05e67b06542038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

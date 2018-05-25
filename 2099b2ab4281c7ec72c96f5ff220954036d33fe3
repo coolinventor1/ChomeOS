@@ -33,6 +33,24 @@
       "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ce122e_03b7fa0d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-25T23:56:03Z",
+      "side": 1,
+      "message": "Modules are by default loaded very late. powerd may miss it, and the UI may want it to go in tablet mode right away, even when the accelerometers did not have the change to calculate a reliable angle.",
+      "parentUuid": "a7861985_99b53096",
+      "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

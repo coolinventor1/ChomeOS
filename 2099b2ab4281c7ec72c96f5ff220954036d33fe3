@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e0c0c68_0e0cad58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-25T23:33:06Z",
+      "side": 1,
+      "message": "CHROMIUM: config: Enable Intel Virtual Button Driver",
+      "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7861985_99b53096",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-25T23:33:06Z",
+      "side": 1,
+      "message": "Hmm, maybe make it a module? It is not essential to have it ready when UI is coming up.",
+      "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

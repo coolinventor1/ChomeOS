@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7fcbf7d_f93821e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59599fb0_a67659e4",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d33eb85_18f8c435",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "c9a95f59_3d5ca567",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "Let\u0027s chat about this.  Certainly there\u0027s a bunch of processing of PIN_CONFIG_INPUT_ENABLE in \"pinctrl-msm.c\".  Ironically one of the places says:\n\n  case PIN_CONFIG_INPUT_ENABLE:\n    /* disable output */\n\nThat seems to contradict the bindings, which say \"enable input on pin (no effect on output, such as...\"  Anyway, I\u0027d just like to understand what we\u0027re specifying and in which cases we need to specify it...",
+      "parentUuid": "5356c72e_d3195c08",
+      "range": {
+        "startLine": 382,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "467cbcbb_0fdc11f8",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "I put the pinconf parts in here, and there isn\u0027t a pinconf part in the base file so, yes we have to specify it if we want this new pinconf node to do anything.",
       "parentUuid": "467cbcbb_0fdc11f8",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 46
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08bc1103_d5a04aa2",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "Oops, yah.",
+      "parentUuid": "66d2dbb4_1c75898d",
       "range": {
         "startLine": 397,
         "startChar": 4,
@@ -190,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "528611a1_6be0e748",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "I\u0027ll leave it at 8 with a comment.",
+      "parentUuid": "f4c4adfc_65c53bfc",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0599e1b6_8d45ec16",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -237,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "6af283b2_7391670e",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO now.  We should probably look at the signals on the next rev and see if it looks good.",
+      "parentUuid": "fcce4d68_b8d75b46",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b063d540_055e7cb5",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -272,6 +392,30 @@
       "side": 1,
       "message": "This needs to be there so that the pins for qup10 don\u0027t interfere with the pins for qup0 while we connect all of them together.",
       "parentUuid": "b063d540_055e7cb5",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 4
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d064a7_aedb84e6",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "Oh I see.  You\u0027re not cutting the wires to qup10, so in essence qup10 is connected to qup0.  I\u0027m going to name it a little different to make this more obvious to me.",
+      "parentUuid": "0f066b52_f0cfc549",
       "range": {
         "startLine": 411,
         "startChar": 0,
@@ -424,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "0a5e160c_08801589",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "As per above.",
+      "parentUuid": "6a97fa46_f320c756",
+      "range": {
+        "startLine": 1129,
+        "startChar": 1,
+        "endLine": 1129,
+        "endChar": 52
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be074801_15b0a14c",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
         "patchSetId": 1
@@ -435,6 +603,30 @@
       "writtenOn": "2018-05-21T20:28:04Z",
       "side": 1,
       "message": "I thought you were a fan of not using the label like this and putting things under the soc with:\n\n geniqup@8c0000 {\n   spi@880000 {\n\nDid I get that wrong?  We need to figure out a consistent strategy before this file gets too big.",
+      "range": {
+        "startLine": 1112,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 2
+      },
+      "revId": "8d7cbd25142d386b0957c653eeb7aa7e4f07d9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a3df7c_086a7b56",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T16:06:50Z",
+      "side": 1,
+      "message": "OK, chatted with Bjorn on this.",
+      "parentUuid": "be074801_15b0a14c",
       "range": {
         "startLine": 1112,
         "startChar": 0,

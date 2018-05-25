@@ -22,6 +22,75 @@
       "revId": "7ee63b518c29a80dad50e389faa3a734c80eacdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b8fcc8_0efe3246",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T21:34:44Z",
+      "side": 1,
+      "message": "Names don\u0027t match schematics",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 339,
+        "endChar": 4
+      },
+      "revId": "7ee63b518c29a80dad50e389faa3a734c80eacdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd6bacf_946d52b1",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T21:34:44Z",
+      "side": 1,
+      "message": "There are definitely externals on 14.",
+      "range": {
+        "startLine": 387,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 4
+      },
+      "revId": "7ee63b518c29a80dad50e389faa3a734c80eacdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff3aeb7_e0ec0921",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-25T21:34:44Z",
+      "side": 1,
+      "message": "Names don\u0027t match schematics",
+      "range": {
+        "startLine": 486,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 4
+      },
+      "revId": "7ee63b518c29a80dad50e389faa3a734c80eacdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

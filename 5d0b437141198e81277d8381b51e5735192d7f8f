@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "89edf8c8_096972a8",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "Yeah, I will soon. I need it for the graphing. Added more comments to the things I need to remove for that.",
+      "parentUuid": "67c85264_ecda1915",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d25f9f0_f5daedeb",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -81,6 +99,24 @@
       "writtenOn": "2018-05-17T18:16:25Z",
       "side": 1,
       "message": "order, maybe rename/describe:\n\na: timestamp of the sensor event, EC time domain, in ns\nb: timestamp of the interrupt, EC time domain, in ns\nc: timestamp of the interrupt, AP time domain, in ns\n\nTheoretically, the timestamp of the sensor event in the AP domain should be c - b + a, but we need to use the median of past history offset to avoid spikes due to variable interrupt processing latencies.\n\nplug comment a line 111 and beyond.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0285c04_7191f173",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "I agree. Needs a big comment block describing all of this.",
+      "parentUuid": "3d25f9f0_f5daedeb",
       "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "f43583b2_2c058624",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "957f0891_03c39fa9",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0b5f4e3_a55a47f9",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -115,6 +169,24 @@
       "writtenOn": "2018-05-17T18:16:25Z",
       "side": 1,
       "message": "why devide by 1000 instead of keeping everything in ns?",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4a8cc2_45046eb2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "It\u0027s a sneaky way to get more precision without increasing M_PRECISION.\nI know that b is always a multiple of 1000.\n\nThis might change if I reorganize this function to use smaller numbers.",
+      "parentUuid": "d0b5f4e3_a55a47f9",
       "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +227,24 @@
     },
     {
       "key": {
+        "uuid": "6de44fa0_39f8a557",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "53759f93_3c5ab1fe",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e60ba6f_ce21dbb7",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -172,6 +262,24 @@
     },
     {
       "key": {
+        "uuid": "c1c8ce5b_db5c2e69",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "soon",
+      "parentUuid": "3e60ba6f_ce21dbb7",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bce4ba7e_39efbf05",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -186,6 +294,24 @@
       "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6820e790_fc7341fb",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "soon",
+      "parentUuid": "bce4ba7e_39efbf05",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

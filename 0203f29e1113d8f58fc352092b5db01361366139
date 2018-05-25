@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dab9f796_e18b92a1",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "I agree. I\u0027ll follow your suggestion from now on (unless I figure out a way to not need this multiplication anymore).",
+      "parentUuid": "2b0b61d7_b7fdf62b",
+      "range": {
+        "startLine": 129,
+        "startChar": 20,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688b6229_1b9872a6",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "0203f29e1113d8f58fc352092b5db01361366139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5e465f_3651449b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688b6229_1b9872a6",
+      "range": {
+        "startLine": 130,
+        "startChar": 24,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -222,6 +270,30 @@
       "side": 1,
       "message": "If you know the maximum delta between samples (or are OK with saturated deltas since they\u0027ll be mostly filtered out with medians), you can store just the n-bit deltas in the ring buffer.  Your approach to calculating medians will change a fair bit, but might result in some optimizations as well.  Saturated deltas will impact the calculated median y-intercepts, though (but maybe it\u0027s acceptable).",
       "parentUuid": "46b41a43_41fc6581",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5b0bad_9c6ab255",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-25T18:26:04Z",
+      "side": 1,
+      "message": "You\u0027re saying I should store (previous_a - a) (aka sample period) in my _history array then do the median of that. What about the y-intercept calculations? That\u0027s the part where I\u0027m most worried about the overflow.\n\nAlso (previous_a - a) is not necessarily guaranteed to be constant, so we\u0027re distorting the timestamps. Though I guess the ideal(without ap irq latency) b-c isn\u0027t guaranteed to be constant either (so we\u0027re already distorting :)",
+      "parentUuid": "ebe8f817_192db74e",
       "range": {
         "startLine": 223,
         "startChar": 2,

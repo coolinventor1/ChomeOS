@@ -69,6 +69,24 @@
       "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9065b670_8d37dc88",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-26T01:02:01Z",
+      "side": 1,
+      "message": "udev-trigger-early.conf loads input devices:\n  udevadm trigger --action\u003dadd --settle \\\n    --subsystem-match\u003d\"input\" --subsystem-match\u003d\"misc\"\n    ...\n\nSo given the VBTN is considered an input device, a module is fine.",
+      "parentUuid": "8964c2e3_b947142d",
+      "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

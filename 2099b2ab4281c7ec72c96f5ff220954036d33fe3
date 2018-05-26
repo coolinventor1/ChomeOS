@@ -51,6 +51,24 @@
       "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8964c2e3_b947142d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-26T00:27:09Z",
+      "side": 1,
+      "message": "I thought powerd monitors for hotplugged devices, such as USB keyboard or mouse plugged in.",
+      "parentUuid": "88ce122e_03b7fa0d",
+      "revId": "2099b2ab4281c7ec72c96f5ff220954036d33fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

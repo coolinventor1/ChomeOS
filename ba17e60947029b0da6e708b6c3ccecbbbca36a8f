@@ -16,6 +16,24 @@
       "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d65b93_886fb4d5",
+        "filename": "drivers/media/platform/rockchip/isp1/common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T07:19:13Z",
+      "side": 1,
+      "message": "Come to think of it, this could also be merged into the following patch. But just standing as-is, it looks a bit dangerous.",
+      "parentUuid": "6e96ad5c_9b5f2075",
+      "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

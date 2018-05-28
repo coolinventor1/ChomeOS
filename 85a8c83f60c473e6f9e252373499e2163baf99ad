@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dab35f8_912f4c02",
+        "filename": "drivers/media/platform/rockchip/isp1/regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T07:30:34Z",
+      "side": 1,
+      "message": "IIUC any value \u003e 1 is invalid. Do we have asserts to make sure that this macro is never called with any invalid value? Because it looks like we are selecting one of the two valid frames randomly in that case. :)",
+      "revId": "85a8c83f60c473e6f9e252373499e2163baf99ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

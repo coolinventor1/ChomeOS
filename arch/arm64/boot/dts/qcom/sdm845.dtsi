@@ -69,6 +69,12 @@
 			compatible = "qcom,cmd-db";
 			reg = <0x0 0x85fe0000 0x0 0x20000>;
 		};
+
+		pil_adsp_mem: adsp_region@0x8b100000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0 0x8b100000 0 0x1a00000>;
+	      };
 	};
 
 	cpus {
@@ -478,6 +484,89 @@
 				mosi {
 					pins = "gpio91";
 					bias-pull-down;
+					output-low;
+				};
+			};
+
+			pri_mi2s_sleep: pri_mi2s_sleep {
+				mux {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					function = "pri_mi2s";
+				};
+
+				config {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					output-low;
+				};
+			};
+
+			pri_mi2s_active: pri_mi2s_active {
+				mux {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					function = "pri_mi2s";
+				};
+
+				config {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					drive-strength = <2>;   /* 2 mA */
+					bias-disable;           /* NO PULL */
+					output-low;
+				};
+			};
+
+			pri_mi2s_ws_sleep: pri_mi2s_ws_sleep {
+				mux {
+					pins = "gpio66";
+					function = "pri_mi2s_ws";
+				};
+
+				config {
+					pins = "gpio66";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					output-low;
+				};
+			};
+
+			pri_mi2s_ws_active: pri_mi2s_ws_active {
+				mux {
+					pins = "gpio66";
+					function = "pri_mi2s_ws";
+				};
+				config {
+					pins = "gpio66";
+					drive-strength = <2>;   /* 2 mA */
+					bias-disable;           /* NO PULL */
+					output-low;
+				};
+			};
+
+			qua_mi2s_sleep: qua_mi2s_sleep {
+				mux {
+					pins = "gpio57";
+					function = "qua_mi2s";
+				};
+
+				config {
+					pins = "gpio57";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					output-low;
+				};
+			};
+
+			qua_mi2s_active: qua_mi2s_active {
+				mux {
+					pins = "gpio57";
+					function = "qua_mi2s";
+				};
+
+				config {
+					pins = "gpio57";
+					drive-strength = <2>;   /* 2 mA */
+					bias-disable;           /* NO PULL */
 					output-low;
 				};
 			};
@@ -1256,3 +1345,4 @@
 #include "sdm845-pinctrl.dtsi"
 #include "sdm845-regulator.dtsi"
 #include "sdm845-bus.dtsi"
+#include "sdm845-audio.dtsi"

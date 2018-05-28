@@ -34,6 +34,24 @@
       "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e90cbb_a47e6289",
+        "filename": "drivers/media/platform/rockchip/isp1/common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-28T08:31:31Z",
+      "side": 1,
+      "message": "Hmm, do you have any users in particular in mind? From my greps, they never refer to the absolute values, but always use these macros, so I couldn\u0027t find any existing code that could be affected by this change.",
+      "parentUuid": "27d65b93_886fb4d5",
+      "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e96ad5c_9b5f2075",
+        "filename": "drivers/media/platform/rockchip/isp1/common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T07:14:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you also reverse the users of these macros in this same patch? Otherwise the code will end up doing something different.",
+      "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

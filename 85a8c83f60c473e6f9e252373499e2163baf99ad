@@ -16,6 +16,24 @@
       "revId": "85a8c83f60c473e6f9e252373499e2163baf99ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff0d011_88aad370",
+        "filename": "drivers/media/platform/rockchip/isp1/regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-28T08:35:23Z",
+      "side": 1,
+      "message": "It\u0027s kind of asserted by ARRAY_SIZE(isp_dev-\u003estream) being 2, but that\u0027s a good point. Any ideas how to assert this in a stronger, but not uglier way?",
+      "parentUuid": "4dab35f8_912f4c02",
+      "revId": "85a8c83f60c473e6f9e252373499e2163baf99ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

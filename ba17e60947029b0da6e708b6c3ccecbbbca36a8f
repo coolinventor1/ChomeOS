@@ -52,6 +52,24 @@
       "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac13e839_3f712a7f",
+        "filename": "drivers/media/platform/rockchip/isp1/common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T08:36:04Z",
+      "side": 1,
+      "message": "Oh, I see now. Since these macros are only used to access entries in dev-\u003estream, changing them alone is ok since this is done consistently. Should have looked more carefully, sorry.",
+      "parentUuid": "45e90cbb_a47e6289",
+      "revId": "ba17e60947029b0da6e708b6c3ccecbbbca36a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

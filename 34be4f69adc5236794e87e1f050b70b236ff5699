@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3de07a1b_02e987fd",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T08:43:46Z",
+      "side": 1,
+      "message": "Is there a way to split that function (maybe at this point) in order to make it more digestible? A few comments would also probably be helpful.",
+      "revId": "34be4f69adc5236794e87e1f050b70b236ff5699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb83373_87282727",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T08:43:46Z",
+      "side": 1,
+      "message": "I\u0027d comment a little bit on what this block does - it took me some time to get that this will process single buffers by themselves if we are not streaming and the other queue is empty, and associate buffers from both queues otherwise. A few comments would make this easier to read.",
+      "revId": "34be4f69adc5236794e87e1f050b70b236ff5699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8ad2ba_adb7810a",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T08:43:46Z",
+      "side": 1,
+      "message": "Is this a tab in the middle of that if statement?",
+      "range": {
+        "startLine": 1814,
+        "startChar": 39,
+        "endLine": 1814,
+        "endChar": 41
+      },
+      "revId": "34be4f69adc5236794e87e1f050b70b236ff5699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "85a8c83f60c473e6f9e252373499e2163baf99ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4934db6_33f972d7",
+        "filename": "drivers/media/platform/rockchip/isp1/regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-05-28T08:41:32Z",
+      "side": 1,
+      "message": "Nothing completely foolproof, but how about making rkisp1_stream::id a one-bit bitfield?\n\nstruct rkisp1_stream {\n        u32 id:1;\n\nI think that the compiler would at least complain if we try to put something bigger than one in there.\n\nAnd since CIF_MI_FRAME is (AFAICT) only used with stream-\u003eid, you can make it take the stream as a parameter and access stream-\u003eid from the macro, making sure you cannot use it with a larger integer and get rid of the \u0026 0x1 in the macro.",
+      "parentUuid": "4ff0d011_88aad370",
+      "revId": "85a8c83f60c473e6f9e252373499e2163baf99ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

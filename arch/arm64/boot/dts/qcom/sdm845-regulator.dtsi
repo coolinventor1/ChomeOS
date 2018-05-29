@@ -95,6 +95,24 @@
 		};
 	};
 
+        rpmh-regulator-ldoa14 {
+                compatible = "qcom,rpmh-vrm-regulator";
+                qcom,resource-name = "ldoa14";
+                qcom,supported-modes =
+                        <RPMH_REGULATOR_MODE_LDO_LPM
+                         RPMH_REGULATOR_MODE_LDO_HPM>;
+                qcom,mode-threshold-currents = <0 10000>;
+                pm8998_l14: regulator-l14 {
+                        regulator-name = "pm8998_l14";
+                        qcom,set = <RPMH_REGULATOR_SET_ALL>;
+                        regulator-min-microvolt = <1800000>;
+                        regulator-max-microvolt = <1880000>;
+                        qcom,init-voltage = <1800000>;
+                        qcom,init-mode = <RPMH_REGULATOR_MODE_LDO_LPM>;
+                        regulator-always-on;
+                };
+        };
+
 	/* PM8998 S9 + S8 = VDD_CX supply */
 	rpmh-regulator-cxlvl {
 		compatible = "qcom,rpmh-arc-regulator";

@@ -447,6 +447,7 @@ static void mt_store_field(struct hid_usage *usage, struct mt_device *td,
 	if (f->length >= HID_MAX_FIELDS)
 		return;
 
+        printk (KERN_ERR "@@ mt_store_field: [%d] %d\n", f->length, usage->hid);
 	f->usages[f->length++] = usage->hid;
 }
 
@@ -495,6 +496,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 					cls->sn_move);
 			}
 
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_GENDESK HID_GD_X\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_GD_Y:
@@ -510,6 +512,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 					cls->sn_move);
 			}
 
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_GENDESK HID_GD_Y\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		}
@@ -524,6 +527,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 				input_set_abs_params(hi->input,
 					ABS_MT_DISTANCE, 0, 1, 0, 0);
 			}
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_INRANGE\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_CONFIDENCE:
@@ -535,14 +539,17 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 					ABS_MT_TOOL_TYPE,
 					MT_TOOL_FINGER, MT_TOOL_PALM, 0, 0);
 			}
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_CONFIDENCE\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_TIPSWITCH:
 			hid_map_usage(hi, usage, bit, max, EV_KEY, BTN_TOUCH);
 			input_set_capability(hi->input, EV_KEY, BTN_TOUCH);
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_TIPSWITCH\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_CONTACTID:
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_CONTACTID\n");
 			mt_store_field(usage, td, hi);
 			td->touches_by_report++;
 			td->mt_report_id = field->report->id;
@@ -553,6 +560,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			if (!(cls->quirks & MT_QUIRK_NO_AREA))
 				set_abs(hi->input, ABS_MT_TOUCH_MAJOR, field,
 					cls->sn_width);
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_WIDTH\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_HEIGHT:
@@ -571,6 +579,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 					input_set_abs_params(hi->input,
 						ABS_MT_ORIENTATION, 0, 1, 0, 0);
 			}
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_HEIGHT\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_TIPPRESSURE:
@@ -578,13 +587,15 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 					EV_ABS, ABS_MT_PRESSURE);
 			set_abs(hi->input, ABS_MT_PRESSURE, field,
 				cls->sn_pressure);
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_TIPPRESSURE\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_SCANTIME:
 			hid_map_usage(hi, usage, bit, max,
 				EV_MSC, MSC_TIMESTAMP);
 			input_set_capability(hi->input, EV_MSC, MSC_TIMESTAMP);
-			mt_store_field(usage, td, hi);
+			/* We don't set td->last_slot_field as scan time is
+			 * global to the report */
 			return 1;
 		case HID_DG_CONTACTCOUNT:
 			/* Ignore if indexes are out of bounds. */
@@ -593,6 +604,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 				return 1;
 			td->cc_index = field->index;
 			td->cc_value_index = usage->usage_index;
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_CONTACTCOUNT\n");
 			return 1;
 		case HID_DG_AZIMUTH:
 			hid_map_usage(hi, usage, bit, max,
@@ -607,15 +619,18 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 				field->logical_maximum / 4,
 				cls->sn_move ?
 				field->logical_maximum / cls->sn_move : 0, 0);
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_AZIMUTH\n");
 			mt_store_field(usage, td, hi);
 			return 1;
 		case HID_DG_CONTACTMAX:
 			/* we don't set td->last_slot_field as contactcount and
 			 * contact max are global to the report */
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_CONTACTMAX\n");
 			return -1;
 		case HID_DG_TOUCH:
 			/* Legacy devices use TIPSWITCH and not TOUCH.
 			 * Let's just ignore this field. */
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_DIGITIZER HID_DG_TIPSWITCH\n");
 			return -1;
 		}
 		/* let hid-input decide for the others */
@@ -625,10 +640,12 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 		code = BTN_MOUSE + ((usage->hid - 1) & HID_USAGE);
 		hid_map_usage(hi, usage, bit, max, EV_KEY, code);
 		input_set_capability(hi->input, EV_KEY, code);
+        printk (KERN_ERR "@@ mt_touch_input_mapping: HID_UP_BUTTON\n");
 		return 1;
 
 	case 0xff000000:
 		/* we do not want to map these: no input-oriented meaning */
+        printk (KERN_ERR "@@ mt_touch_input_mapping: 0xff000000\n");
 		return -1;
 	}
 
@@ -718,6 +735,8 @@ static void mt_complete_slot(struct mt_device *td, struct input_dev *input)
 			if (s->has_azimuth)
 				orientation = s->a;
 
+                        printk (KERN_ERR "@@ orientation: %d: %d %d\n", slotnum, s->has_azimuth, s->a);
+
 			if (unlikely(!s->confidence_state)) {
 				/*
 				 * When reporting palm, set contact to maximum
@@ -797,6 +816,7 @@ static int mt_compute_timestamp(struct mt_device *td, struct hid_field *field,
 {
 	long delta = value - td->dev_time;
 	unsigned long jdelta = jiffies_to_usecs(jiffies - td->jiffies);
+        printk(KERN_ERR "@@ delta: %d -> %d (%d, %d)\n", td->dev_time, value, delta, field->logical_maximum);
 
 	td->jiffies = jiffies;
 	td->dev_time = value;
@@ -807,11 +827,15 @@ static int mt_compute_timestamp(struct mt_device *td, struct hid_field *field,
 	/* HID_DG_SCANTIME is expressed in 100us, we want it in us. */
 	delta *= 100;
 
-	if (jdelta > MAX_TIMESTAMP_INTERVAL)
+
+	if (jdelta > MAX_TIMESTAMP_INTERVAL) {
+                printk(KERN_ERR "@@ ts: %ld -> 0\n", delta);
 		/* No data received for a while, resync the timestamp. */
 		return 0;
-	else
+        } else {
+                printk(KERN_ERR "@@ ts: %ld -> %d\n", delta, td->timestamp + delta);
 		return td->timestamp + delta;
+        }
 }
 
 static int mt_touch_event(struct hid_device *hid, struct hid_field *field,
@@ -849,33 +873,45 @@ static void mt_process_mt_event(struct hid_device *hid, struct hid_field *field,
 				td->curdata.confidence_state = value;
 			if (quirks & MT_QUIRK_VALID_IS_CONFIDENCE)
 				td->curvalid = value;
+                        printk (KERN_ERR "@@ [%d] confidence = %d\n", usage->hid, value);
 			break;
 		case HID_DG_CONTACTID:
 			td->curdata.contactid = value;
+                        printk (KERN_ERR "@@ [%d] id = %d\n", usage->hid, value);
 			break;
 		case HID_DG_TIPPRESSURE:
 			td->curdata.p = value;
+                        printk (KERN_ERR "@@ [%d] pressure = %d\n", usage->hid, value);
 			break;
 		case HID_GD_X:
-			if (usage->code == ABS_MT_TOOL_X)
+			if (usage->code == ABS_MT_TOOL_X) {
 				td->curdata.cx = value;
-			else
+                                printk (KERN_ERR "@@ [%d] cx = %d\n", usage->hid, value);
+                        } else {
 				td->curdata.x = value;
+                                printk (KERN_ERR "@@ [%d] x = %d\n", usage->hid, value);
+                        }
 			break;
 		case HID_GD_Y:
-			if (usage->code == ABS_MT_TOOL_Y)
+			if (usage->code == ABS_MT_TOOL_Y) {
 				td->curdata.cy = value;
-			else
+                                printk (KERN_ERR "@@ [%d] cy = %d\n", usage->hid, value);
+                        } else {
 				td->curdata.y = value;
+                                printk (KERN_ERR "@@ [%d] y = %d\n", usage->hid, value);
+                        }
 			break;
 		case HID_DG_WIDTH:
 			td->curdata.w = value;
+                        printk (KERN_ERR "@@ [%d] w = %d\n", usage->hid, value);
 			break;
 		case HID_DG_HEIGHT:
 			td->curdata.h = value;
+                        printk (KERN_ERR "@@ [%d] h = %d\n", usage->hid, value);
 			break;
 		case HID_DG_SCANTIME:
 			td->timestamp = mt_compute_timestamp(td, field, value);
+                        printk (KERN_ERR "@@ [%d] ts = %d -> %d\n", usage->hid, value, td->timestamp);
 			break;
 		case HID_DG_CONTACTCOUNT:
 			break;
@@ -894,6 +930,7 @@ static void mt_process_mt_event(struct hid_device *hid, struct hid_field *field,
 				value -= field->logical_maximum;
 			td->curdata.a = -value;
 			td->curdata.has_azimuth = true;
+                        printk (KERN_ERR "@@ [%d] azimuth = %d\n", usage->hid, -value);
 			break;
 		case HID_DG_TOUCH:
 			/* do nothing */
@@ -1161,6 +1198,9 @@ static void mt_post_parse(struct mt_device *td)
 	if (td->touches_by_report > 0) {
 		int field_count_per_touch = f->length / td->touches_by_report;
 		td->last_slot_field = f->usages[field_count_per_touch - 1];
+
+                printk (KERN_ERR "@@ --> %d, %d, %d, %d, %d\n", f->length, td->touches_by_report, field_count_per_touch, td->last_slot_field,
+                        f->usages[field_count_per_touch - 1]);
 	}
 
 	if (td->cc_index < 0)

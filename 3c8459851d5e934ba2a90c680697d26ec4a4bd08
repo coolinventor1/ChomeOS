@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd937a38_fd67d97c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-29T22:40:22Z",
+      "side": 1,
+      "message": "I believe this doesn\u0027t match your FROMLIST patch. This came from CL:1069958",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "3c8459851d5e934ba2a90c680697d26ec4a4bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

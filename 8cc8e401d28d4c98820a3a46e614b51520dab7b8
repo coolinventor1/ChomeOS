@@ -289,6 +289,30 @@
     },
     {
       "key": {
+        "uuid": "d0251693_edb83d74",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2018-05-29T20:51:30Z",
+      "side": 1,
+      "message": "You can still union this with m_history_copy to save the memory",
+      "parentUuid": "24673aec_ea2879ee",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4cb0e22_d54bed71",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 14

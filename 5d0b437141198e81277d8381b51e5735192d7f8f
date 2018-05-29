@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab6e37b5_84593020",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "What would combining the arrays achieve?\n\nI agree about the documentation, still todo.",
+      "parentUuid": "d9884166_92aeae0b",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6044931a_7e259417",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64214b68_36d98808",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "Done, but still had to peek in order, since there\u0027s a gap in the circular buffer.",
+      "parentUuid": "6044931a_7e259417",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +240,24 @@
       "writtenOn": "2018-05-17T18:16:25Z",
       "side": 1,
       "message": "metion somewhere that we can handle rollover because we use signed integer.",
+      "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3cbb3cd_55d6b23f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "What do you mean?\nRollover on for the EC timestamp (aka a/b)? I don\u0027t think we can handle it here.",
+      "parentUuid": "60d7b598_a0f1e8f1",
       "revId": "5d0b437141198e81277d8381b51e5735192d7f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "faeb3d87_3e498468",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "Done. The ringbuffer seems to handle stuff pretty well right now.",
+      "parentUuid": "227a79fc_eef0a3c3",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9a48148_a0ad7627",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -163,6 +187,30 @@
       "revId": "0203f29e1113d8f58fc352092b5db01361366139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efeaf23_402d31c4",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a48148_a0ad7627",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "47059aff_4481f94f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "Done. Nothing looks simple enough or worthy enough (remember n\u003d64) to replace what\u0027s here.",
+      "parentUuid": "0d5b3c08_f063d0d3",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 51
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d30a7f3_c6399d41",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -209,6 +281,30 @@
       "revId": "0203f29e1113d8f58fc352092b5db01361366139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22f810c_2ffb95ae",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "It\u0027s probably not worth it to add a 40 line function to do something complicated when n\u003d64, these 2 lines are much easier to understand/debug.\n\nOtherwise I was planning to use something similar to https://github.com/scipy/scipy/blob/master/scipy/signal/medianfilter.c",
+      "parentUuid": "8d30a7f3_c6399d41",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 42
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -303,6 +399,30 @@
       "revId": "0203f29e1113d8f58fc352092b5db01361366139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a5b4cd_742e202c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-29T18:15:42Z",
+      "side": 1,
+      "message": "I think I\u0027m going to keep the a,b,c concept, by coming up with a function that does a\u0027\u003df(a) by feeding it b\u0027s and c\u0027s. We have many sensors, probably at different sample rates, it would be hard to make one common function that does this by just feeding it a\u0027s.",
+      "parentUuid": "8f5b0bad_9c6ab255",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 3
+      },
+      "revId": "0203f29e1113d8f58fc352092b5db01361366139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

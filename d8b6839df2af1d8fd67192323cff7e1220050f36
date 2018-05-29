@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92d1b022_3b48580a",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-29T18:26:50Z",
+      "side": 1,
+      "message": "This is effectively a copy of DMABUF SYNC API specified in include/uapi/linux/dma-buf.h. Maybe we can just include dma-buf.h here? Alternatively, I\u0027m happy to describe the usage here if that makes sense.",
+      "parentUuid": "f00d917f_bc11dcda",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "600d78ff_de9776d2",
         "filename": "include/uapi/linux/virtwl.h",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-05-29T18:14:51Z",
       "side": 1,
       "message": "Will it be possible to expand this later if necessary?",
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaea5f5c_2e824293",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-29T18:26:50Z",
+      "side": 1,
+      "message": "We should be able to use the same mechanism as we used for virtwl_ioctl_new. ie. detect the client version based on the size of the struct. however, it seems likely that this specific ioctl will need to be expanded.",
+      "parentUuid": "600d78ff_de9776d2",
       "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

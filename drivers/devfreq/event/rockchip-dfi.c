@@ -285,9 +285,11 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
 	struct devfreq *devfreq = dmcfreq->devfreq;
 
+	if (!info->enabled)
+		return IRQ_HANDLED;
+
 	mutex_lock(&devfreq->lock);
-	if (info->enabled)
-		update_devfreq(devfreq);
+	update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
 
 	return IRQ_HANDLED;

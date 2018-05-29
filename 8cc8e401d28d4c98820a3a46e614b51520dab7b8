@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a3649e1_04136780",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "Make it more generic: CIRC_INC(ptr, size) [maybe update https://www.kernel.org/doc/Documentation/circular-buffers.txt and circ_buf.h]\n\nptr \u003d CIRC_INC(ptr, size)",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1263f880_1777c2c0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "a and b are overloaded, use const void *ent1, const void *ent2",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7ea920_fd980282",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "document a b and c.",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cb0e22_d54bed71",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "use arguments (_i, _peek) instead of the caller variables.\nLooking at list.h, rename to something like circ_for_each(, define outside the function.",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f60fd47_753c7099",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "no static, define in the ring buffer structure.",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b458d32d_adcae7bb",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "[Learnt for Mike], comments are sentences.",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1682f1_f8d6e90f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "no () needed.",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "738d8003_296cfe8e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-29T19:33:28Z",
+      "side": 1,
+      "message": "where do you call iio_push_to_buffers() when there is only 1 element?",
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

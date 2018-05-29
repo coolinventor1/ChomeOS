@@ -1127,7 +1127,11 @@ int tcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
 	lock_sock(sk);
 
 	flags = msg->msg_flags;
+<<<<<<< HEAD   (befbaf UPSTREAM: PM / devfreq: Remove unnecessary separate _remove_)
 	if (unlikely(flags & MSG_FASTOPEN || inet_sk(sk)->defer_connect)) {
+=======
+	if ((flags & MSG_FASTOPEN) && !tp->repair) {
+>>>>>>> BRANCH (762016 Linux 4.4.133)
 		err = tcp_sendmsg_fastopen(sk, msg, &copied_syn, size);
 		if (err == -EINPROGRESS && copied_syn > 0)
 			goto out;

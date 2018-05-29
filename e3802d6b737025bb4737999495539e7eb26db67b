@@ -34,6 +34,24 @@
       "revId": "e3802d6b737025bb4737999495539e7eb26db67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318ae250_5a85ea36",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-29T08:49:06Z",
+      "side": 1,
+      "message": "I checked upstream code and it doesn\u0027t have any firmware version check. I also checked how this version string is used in our driver and it\u0027s just for comparing with version reported after loading. We should just remove this check to keep the code in sync with upstream and also remove the need to touch kernel code when just updating firmware.\n\nBy the way, normally some sort of versioning is used for firmware if there are interface changes that driver needs to take into account. In such case interface would be versioned and driver would have the maximum supported interface version hardcoded. Firmware would have the interface version bumped only if it affects the driver.\n\n(As for grepping for VERSION in v3.18/drivers, I can see most of those being just used for printing or some internal bookkeeping of maintainers/authors of the drivers.)",
+      "parentUuid": "0ca6cdfc_7495d3c4",
+      "revId": "e3802d6b737025bb4737999495539e7eb26db67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

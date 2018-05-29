@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f00d917f_bc11dcda",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-29T18:14:51Z",
+      "side": 1,
+      "message": "Could you specify semantics? What does start and end mean?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600d78ff_de9776d2",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-29T18:14:51Z",
+      "side": 1,
+      "message": "Will it be possible to expand this later if necessary?",
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

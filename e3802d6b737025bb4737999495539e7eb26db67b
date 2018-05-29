@@ -16,6 +16,24 @@
       "revId": "e3802d6b737025bb4737999495539e7eb26db67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca6cdfc_7495d3c4",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2018-05-29T08:15:59Z",
+      "side": 1,
+      "message": "I grepped \"#define.VERSION\" under kernel/v3.18/drivers and found a lot of instances. Is it the common way to bind components?",
+      "parentUuid": "ff14b77e_47a69cfd",
+      "revId": "e3802d6b737025bb4737999495539e7eb26db67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

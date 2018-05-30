@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d1600a8_0be0b7ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-30T14:34:18Z",
+      "side": 1,
+      "message": "Instead of tacking these on here, please break these out into separate backports/fixups.",
+      "revId": "79d2a547976127d30b3539b872748497e529c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

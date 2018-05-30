@@ -334,6 +334,68 @@ static void config_acp_dma(void __iomem *acp_mmio,
 				       rtd->dma_dscr_idx_2, asic_type);
 }
 
+static void acp_dma_cap_channel(void __iomem *acp_mmio, u16 cap_channel,
+				bool enable)
+{
+	u32 val;
+
+	if (enable) {
+		switch (cap_channel) {
+		case CAP_CHANNEL1:
+			val = acp_reg_read(acp_mmio,
+					   mmACP_I2S_16BIT_RESOLUTION_EN);
+			if (val & ACP_I2S_MIC_16BIT_RESOLUTION_EN) {
+				acp_reg_write(0x0, acp_mmio,
+					      mmACP_I2SMICSP_RER1);
+				/* Set 16bit resolution on capture */
+				acp_reg_write(0x2, acp_mmio,
+					      mmACP_I2SMICSP_RCR1);
+			}
+			val = acp_reg_read(acp_mmio, mmACP_I2SMICSP_IMR1);
+			val &= ~ACP_I2SMICSP_IMR1__I2SMICSP_RXDAM_MASK;
+			val &= ~ACP_I2SMICSP_IMR1__I2SMICSP_RXFOM_MASK;
+			acp_reg_write(val, acp_mmio, mmACP_I2SMICSP_IMR1);
+			acp_reg_write(0x1, acp_mmio, mmACP_I2SMICSP_RER1);
+			break;
+		case CAP_CHANNEL0:
+		default:
+			val = acp_reg_read(acp_mmio,
+					   mmACP_I2S_16BIT_RESOLUTION_EN);
+			if (val & ACP_I2S_MIC_16BIT_RESOLUTION_EN) {
+				acp_reg_write(0x0, acp_mmio,
+					      mmACP_I2SMICSP_RER0);
+				/* Set 16bit resolution on capture */
+				acp_reg_write(0x2, acp_mmio,
+					      mmACP_I2SMICSP_RCR0);
+			}
+			val = acp_reg_read(acp_mmio, mmACP_I2SMICSP_IMR0);
+			val &= ~ACP_I2SMICSP_IMR0__I2SMICSP_RXDAM_MASK;
+			val &= ~ACP_I2SMICSP_IMR0__I2SMICSP_RXFOM_MASK;
+			acp_reg_write(val, acp_mmio, mmACP_I2SMICSP_IMR0);
+			acp_reg_write(0x1, acp_mmio, mmACP_I2SMICSP_RER0);
+			break;
+		}
+	} else {
+		switch (cap_channel) {
+		case CAP_CHANNEL1:
+			val = acp_reg_read(acp_mmio, mmACP_I2SMICSP_IMR1);
+			val |= ACP_I2SMICSP_IMR1__I2SMICSP_RXDAM_MASK;
+			val |= ACP_I2SMICSP_IMR1__I2SMICSP_RXFOM_MASK;
+			acp_reg_write(val, acp_mmio, mmACP_I2SMICSP_IMR1);
+			acp_reg_write(0x0, acp_mmio, mmACP_I2SMICSP_RER1);
+			break;
+		case CAP_CHANNEL0:
+		default:
+			val = acp_reg_read(acp_mmio, mmACP_I2SMICSP_IMR0);
+			val |= ACP_I2SMICSP_IMR0__I2SMICSP_RXDAM_MASK;
+			val |= ACP_I2SMICSP_IMR0__I2SMICSP_RXFOM_MASK;
+			acp_reg_write(val, acp_mmio, mmACP_I2SMICSP_IMR0);
+			acp_reg_write(0x0, acp_mmio, mmACP_I2SMICSP_RER0);
+			break;
+		}
+	}
+}
+
 /* Start a given DMA channel transfer */
 static void acp_dma_start(void __iomem *acp_mmio, u16 ch_num)
 {
@@ -768,7 +830,10 @@ static int acp_dma_hw_params(struct snd_pcm_substream *substream,
 	if (WARN_ON(!rtd))
 		return -EINVAL;
 
-	rtd->i2s_instance = pinfo->i2s_instance;
+	if (pinfo) {
+		rtd->i2s_instance = pinfo->i2s_instance;
+		rtd->capture_channel = pinfo->capture_channel;
+	}
 	if (adata->asic_type == CHIP_STONEY) {
 		val = acp_reg_read(adata->acp_mmio,
 				   mmACP_I2S_16BIT_RESOLUTION_EN);
@@ -984,6 +1049,18 @@ static int acp_dma_trigger(struct snd_pcm_substream *substream, int cmd)
 			acp_dma_start(rtd->acp_mmio, rtd->ch1);
 			acp_dma_start(rtd->acp_mmio, rtd->ch2);
 		} else {
+			if (rtd->capture_channel == CAP_CHANNEL0) {
+				acp_dma_cap_channel(rtd->acp_mmio,
+						    CAP_CHANNEL1, false);
+				acp_dma_cap_channel(rtd->acp_mmio,
+						    CAP_CHANNEL0, true);
+			}
+			if (rtd->capture_channel == CAP_CHANNEL1) {
+				acp_dma_cap_channel(rtd->acp_mmio,
+						    CAP_CHANNEL0, false);
+				acp_dma_cap_channel(rtd->acp_mmio,
+						    CAP_CHANNEL1, true);
+			}
 			acp_dma_start(rtd->acp_mmio, rtd->ch2);
 			acp_dma_start(rtd->acp_mmio, rtd->ch1);
 		}

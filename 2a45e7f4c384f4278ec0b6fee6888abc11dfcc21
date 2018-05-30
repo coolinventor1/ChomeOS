@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57679f09_610539b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-05-30T22:38:27Z",
+      "side": 1,
+      "message": "Should this be landed in upstream? If so, please send it to upstream review and mark this with prefix FROMLIST.\nIf not, please mark this with CHROMIUM.",
+      "revId": "2a45e7f4c384f4278ec0b6fee6888abc11dfcc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

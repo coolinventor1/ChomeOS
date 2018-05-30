@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7b4cfb7a_08249849",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-30T00:15:53Z",
+      "side": 1,
+      "message": "Please do. One less layer of indirection to dig through for information will be helpful.",
+      "parentUuid": "92d1b022_3b48580a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "600d78ff_de9776d2",
         "filename": "include/uapi/linux/virtwl.h",
         "patchSetId": 1
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "We should be able to use the same mechanism as we used for virtwl_ioctl_new. ie. detect the client version based on the size of the struct. however, it seems likely that this specific ioctl will need to be expanded.",
       "parentUuid": "600d78ff_de9776d2",
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e07f61_1a4155bf",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-30T00:15:53Z",
+      "side": 1,
+      "message": "Did you mean to say unlikely?",
+      "parentUuid": "aaea5f5c_2e824293",
       "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

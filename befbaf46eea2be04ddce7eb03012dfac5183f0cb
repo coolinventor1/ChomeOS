@@ -16,6 +16,24 @@
       "revId": "befbaf46eea2be04ddce7eb03012dfac5183f0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa3abfc_6dffba3e",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2018-05-30T06:04:48Z",
+      "side": 0,
+      "message": "ie(image effect process module) has no relationship with measurement at all.",
+      "parentUuid": "d6070441_42def9ea",
+      "revId": "befbaf46eea2be04ddce7eb03012dfac5183f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

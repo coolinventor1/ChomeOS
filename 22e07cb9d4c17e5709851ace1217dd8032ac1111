@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e90cd829_e523c866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-30T16:11:20Z",
+      "side": 1,
+      "message": "linux/sched.h",
+      "revId": "22e07cb9d4c17e5709851ace1217dd8032ac1111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

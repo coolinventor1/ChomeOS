@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dc5114c_1b6950a7",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-30T04:10:03Z",
+      "side": 1,
+      "message": "Hmm, wasn\u0027t \"LSC\" same as \"LS correction\"?",
+      "range": {
+        "startLine": 225,
+        "startChar": 7,
+        "endLine": 225,
+        "endChar": 21
+      },
+      "revId": "6f8370db0c505a7512b18e2d500ed8b2939d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6824c00d_56557819",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-30T04:10:03Z",
+      "side": 1,
+      "message": "Should we mask out the CIF_ISP_DEMOSAIC_BYPASS bit from arg-\u003edemosaic_th, to avoid userspace overwriting it?",
+      "revId": "6f8370db0c505a7512b18e2d500ed8b2939d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137c5b81_0d06323f",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-30T04:10:03Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "6f8370db0c505a7512b18e2d500ed8b2939d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9683eb63_6b032a86",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-30T04:10:03Z",
+      "side": 1,
+      "message": "Do we need this condition? Couldn\u0027t we just write afm_ctrl directly? We don\u0027t seem to be changing any other bits of the AFM_CTRL register in this function.",
+      "revId": "6f8370db0c505a7512b18e2d500ed8b2939d5012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

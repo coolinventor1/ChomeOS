@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "86b437f4_8636529b",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-30T10:53:38Z",
+      "side": 1,
+      "message": "Done. Included it in the .c file where needed for validation. In here I\u0027m just referred to the header in the \"synchronization flags\" comment below and userspace code can include it if needed.",
+      "parentUuid": "7b4cfb7a_08249849",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600d78ff_de9776d2",
         "filename": "include/uapi/linux/virtwl.h",
         "patchSetId": 1
@@ -123,6 +147,24 @@
       "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c196f92_c3550ca2",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-30T10:53:38Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "d9e07f61_1a4155bf",
+      "revId": "d8b6839df2af1d8fd67192323cff7e1220050f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

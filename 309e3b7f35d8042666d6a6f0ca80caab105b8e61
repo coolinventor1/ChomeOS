@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5d3935b3_9bc49e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-05-30T07:26:41Z",
+      "side": 1,
+      "message": "This solution is fine.  You already do platform variations using Kconfig, so no issues here.  I just meant that that\u0027s how we had started implementing this, but it was not a good solution, because we would have to have different Kconfig options set for different kernel versions, not for each different platform (as you\u0027re doing here).",
+      "parentUuid": "1de6729e_c7b8a0e9",
+      "revId": "309e3b7f35d8042666d6a6f0ca80caab105b8e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4745f05_4b31ad89",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/mac80211.c",
         "patchSetId": 1

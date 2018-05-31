@@ -33,6 +33,24 @@
       "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1bd2e1_6267de00",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-31T18:10:07Z",
+      "side": 1,
+      "message": "I can\u0027t see a use for it. I can remove it as part of this CL if zach is ok with it.",
+      "parentUuid": "534d9cf0_677575c6",
+      "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

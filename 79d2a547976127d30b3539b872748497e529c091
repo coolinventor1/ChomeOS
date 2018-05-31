@@ -16,6 +16,24 @@
       "revId": "79d2a547976127d30b3539b872748497e529c091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b53418_79947cac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1275639
+      },
+      "writtenOn": "2018-05-31T14:44:44Z",
+      "side": 1,
+      "message": "Hi,\n\nCan you elaborate ? Do you mean I need to add a patch introducing these files ?\nThey were ommited by the core backport since drivers were not backported, there is no specific patch to backport to add these back.",
+      "parentUuid": "2d1600a8_0be0b7ee",
+      "revId": "79d2a547976127d30b3539b872748497e529c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

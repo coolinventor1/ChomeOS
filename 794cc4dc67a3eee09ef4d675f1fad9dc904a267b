@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56e0025e_cd33fcb7",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T17:16:03Z",
+      "side": 1,
+      "message": "particularly m_history_copy at line 246.",
+      "revId": "794cc4dc67a3eee09ef4d675f1fad9dc904a267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5207f1e_157b0af4",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T17:16:03Z",
+      "side": 1,
+      "message": "you mentioned state-\u003emedian_m * state-\u003ex_history[i] can overflow. \nmedian_m is bounded, as it is based on (dy \u003c\u003c 23) / dx\ndy is in ns, dx is in us: assuming they are most often similar, m ~\u003d 1000 \u003c\u003c 23 ~\u003d 1 \u003c\u003c 33\nTo be safe and allow median_m to handle large sway (1 \u003c\u003c E), x must be less than (1 \u003c\u003c (63 - E - 33)) us.\nIf E \u003d\u003d 15 x must be less than (1 \u003c\u003c 15)us, leaving us only ~ 24h.\nIf E \u003d 7 we have 8 months.\n\nIf we store only dx in x_history, we have to store some sort of delta in y_history as well.",
+      "revId": "794cc4dc67a3eee09ef4d675f1fad9dc904a267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

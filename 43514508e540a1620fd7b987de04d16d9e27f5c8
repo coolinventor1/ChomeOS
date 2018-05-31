@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462cd401_a60c431b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-05-31T03:54:50Z",
+      "side": 1,
+      "message": "Are there any more places I should be doing this? Aka any other places where we could have a long period without samples so we should be discarding the batch immediately after it?\n\nDoes MOTIONSENSE_SENSOR_FLAG_FLUSH cover both changing sample rate and restarting a sensor after a long pause?",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

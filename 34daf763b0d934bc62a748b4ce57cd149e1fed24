@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dacd7c7_e6206922",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-31T16:49:08Z",
+      "side": 1,
+      "message": "I understand that you are following existing pattern in the driver, and would be OK with fixing this in a separate commit, but I wonder if we should not be using wait_event_interruptible_timeout() here. Otherwise if virtwl backend stumbles a bit, our guest will essentially hang, right? Or is there concerns that virtwl operation will timeout over suspend?\n\nI guess it is more question to zachr@",
+      "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534d9cf0_677575c6",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-31T16:49:08Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

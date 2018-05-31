@@ -34,6 +34,24 @@
       "revId": "79d2a547976127d30b3539b872748497e529c091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f84e97_bd420be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-31T14:49:43Z",
+      "side": 1,
+      "message": "You can add them with a separate FIXUP patch preceding this one. \n\nThe FIXUP patch should list the upstream commit shas where they were introduced. Additionally, the commit message should call out the BACKPORT shas that omitted them.",
+      "parentUuid": "e9b53418_79947cac",
+      "revId": "79d2a547976127d30b3539b872748497e529c091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

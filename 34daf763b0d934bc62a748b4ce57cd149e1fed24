@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "41aad1ac_4788e850",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-31T18:23:55Z",
+      "side": 1,
+      "message": "The issue with getting interrupted or timed out here is that it leaves us in an inconsistent state (who frees the ctrl structure, what do we do when/if the operation actually does finish). It could probably be handled, but I didn\u0027t consider it worth the effort. Perhaps I made the wrong value judgement?",
+      "parentUuid": "8dacd7c7_e6206922",
+      "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "534d9cf0_677575c6",
         "filename": "include/uapi/linux/virtwl.h",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "I can\u0027t see a use for it. I can remove it as part of this CL if zach is ok with it.",
       "parentUuid": "534d9cf0_677575c6",
+      "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d00e72ec_9b0ea7d6",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-05-31T18:23:55Z",
+      "side": 1,
+      "message": "It used to be used during ioctl verification, but it looks like there are no users anymore. Go ahead and remove it.",
+      "parentUuid": "0f1bd2e1_6267de00",
       "revId": "34daf763b0d934bc62a748b4ce57cd149e1fed24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

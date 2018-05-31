@@ -22,6 +22,98 @@
       "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49afe23f_34c400b5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T16:33:23Z",
+      "side": 1,
+      "message": "Yes, in cros_ec_ring_fifo_toggle(): when we [re]enable interrupt, we may get a flood of unprocessed events.",
+      "parentUuid": "462cd401_a60c431b",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90dc434b_13239766",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T16:33:23Z",
+      "side": 1,
+      "message": "Set state-\u003elast_batch_len[id] to 0, we lost sensor data.",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c84b5df_cdb0eb19",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T16:33:23Z",
+      "side": 1,
+      "message": "move line 325",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f70873_2c48e9fe",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T16:33:23Z",
+      "side": 1,
+      "message": "You can start the loop at batch_start + 1, assuming batch_len is set to 1 and batch_end is set to batch_start.",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98719dba_85cde32c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-31T16:33:23Z",
+      "side": 1,
+      "message": "batch_len \u003d batch_end - batch_start + 1; outside of the for loop, or ditch this variable and replace batch_len \u003d\u003d 1 with batch_end \u003d\u003d batch_start.",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

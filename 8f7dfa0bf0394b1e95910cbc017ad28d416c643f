@@ -22,6 +22,30 @@
       "revId": "8f7dfa0bf0394b1e95910cbc017ad28d416c643f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5822c0_39d65da4",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-05-31T17:05:03Z",
+      "side": 1,
+      "message": "Yes, the call path for enable/disable() (which acquire the info-\u003elock) is:\n\nrk3399_dfi_event_handler\n  devfreq_event_enable_edev\n    rockchip_dfi_enable\n\ndevfreq-\u003elock is not acquired in this path.\n\nThe event handler itself is called from various code paths in drivers/devfreq/devfreq.c, none of which acquires devfreq-\u003elock.",
+      "parentUuid": "1508148b_fc2fd2bb",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "8f7dfa0bf0394b1e95910cbc017ad28d416c643f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

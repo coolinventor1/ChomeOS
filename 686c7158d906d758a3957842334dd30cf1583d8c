@@ -16,6 +16,24 @@
       "revId": "686c7158d906d758a3957842334dd30cf1583d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f280014d_8b16f433",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-01T17:55:15Z",
+      "side": 1,
+      "message": "Yes, with an explanation that we used F12? instead of proper usage code because of reasons...",
+      "parentUuid": "61cd62db_6dedba50",
+      "revId": "686c7158d906d758a3957842334dd30cf1583d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

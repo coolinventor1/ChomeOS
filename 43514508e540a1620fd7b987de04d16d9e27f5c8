@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e85fb4d9_c0c137f2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:54Z",
+      "side": 1,
+      "message": "Done,\n+       for(int i \u003d 0; i \u003c CROS_EC_SENSOR_MAX; i++)\n+               state-\u003elast_batch_len[i] \u003d 0;",
+      "parentUuid": "49afe23f_34c400b5",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90dc434b_13239766",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -63,6 +87,24 @@
       "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f568879f_974fe53f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90dc434b_13239766",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "cf01d1ba_299ce2fb",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c84b5df_cdb0eb19",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38f70873_2c48e9fe",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -100,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "6088b0ee_ed973b55",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f70873_2c48e9fe",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98719dba_85cde32c",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 8
@@ -114,6 +192,24 @@
       "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b17cce_4449743b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:54Z",
+      "side": 1,
+      "message": "Done, but batch_len is used in more places than just for that if.",
+      "parentUuid": "98719dba_85cde32c",
+      "revId": "43514508e540a1620fd7b987de04d16d9e27f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

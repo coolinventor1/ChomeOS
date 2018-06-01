@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdba2b3_efcb1348",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-01T15:44:52Z",
+      "side": 1,
+      "message": "Test cheets_CTS_N.7.1_r16.arm.CtsHardwareTestCases timestamp jitter is improved.",
+      "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98035f5_1e293afe",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-01T15:44:52Z",
+      "side": 1,
+      "message": "Nit: \nThe original formula is \u0027e \u003d y - m * x / precision\u0027, but the static part of the error ( y_offset - m * x_offset / PRECISION), is added at the very end of the filter calculation to avoid overflow.",
+      "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9613df88_6e23f744",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-01T15:44:52Z",
+      "side": 1,
+      "message": "nit: put state-\u003ey_offset first, this is the data (in ns) we are returning.",
+      "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

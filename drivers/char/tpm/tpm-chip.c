@@ -33,6 +33,14 @@
 DEFINE_IDR(dev_nums_idr);
 static DEFINE_MUTEX(idr_lock);
 
+static short override_rng_quality = -1;
+module_param(override_rng_quality, short, 0644);
+MODULE_PARM_DESC(override_rng_quality,
+		 "If > -1, overrides the rng quality estimates specified by TPM device "
+		 "drivers with this value. If specified, the value should be an "
+		 "estimate of true entropy, in bits per 1024 bits. The same value is "
+		 "applied to all TPM devices.");
+
 struct class *tpm_class;
 struct class *tpmrm_class;
 dev_t tpm_devt;
@@ -405,7 +413,9 @@ static int tpm_add_hwrng(struct tpm_chip *chip)
 		 "tpm-rng-%d", chip->dev_num);
 	chip->hwrng.name = chip->hwrng_name;
 	chip->hwrng.read = tpm_hwrng_read;
-	chip->hwrng.quality = 1000;
+	chip->hwrng.quality =
+			override_rng_quality > -1 ?
+			override_rng_quality : chip->default_rng_quality;
 	return hwrng_register(&chip->hwrng);
 }
 

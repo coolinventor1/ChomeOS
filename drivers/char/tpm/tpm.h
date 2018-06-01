@@ -247,6 +247,11 @@ struct tpm_chip {
 
 	unsigned long is_suspended;
 
+	/*
+	 * The default quality score of this chip. This may be overridden
+	 * later with a parameter in tpm-chip.
+	 */
+	unsigned short default_rng_quality;
 	char hwrng_name[64];
 	struct hwrng hwrng;
 

@@ -8,6 +8,7 @@
 #include <dt-bindings/clock/mt8183-clk.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include "mt8183-pinfunc.h"
 
 / {
 	compatible = "mediatek,mt8183";
@@ -164,6 +165,31 @@
 		#clock-cells = <1>;
 	};
 
+	syscfg_pctl_a: syscfg_pctl_a@10005000 {
+		compatible = "mediatek,pctl-a-syscfg", "syscon";
+		reg = <0 0x10005000 0 0x1000>;
+	};
+
+	pio: pinctrl@1000b000 {
+		compatible = "mediatek,mt8183-pinctrl";
+		reg = <0 0x1000b000 0 0x1000>;
+		mediatek,pctl-regmap = <&syscfg_pctl_a>,
+				       <&syscfg_pctl_0>,
+				       <&syscfg_pctl_1>,
+				       <&syscfg_pctl_2>,
+				       <&syscfg_pctl_3>,
+				       <&syscfg_pctl_4>,
+				       <&syscfg_pctl_5>,
+				       <&syscfg_pctl_6>,
+				       <&syscfg_pctl_7>;
+		pins-are-numbered;
+		gpio-controller;
+		#gpio-cells = <2>;
+		interrupt-controller;
+		#interrupt-cells = <4>;
+		interrupts = <GIC_SPI 177 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
 	apmixedsys: syscon@1000c000 {
 		compatible = "mediatek,mt8183-apmixedsys", "syscon";
 		reg = <0 0x1000c000 0 0x1000>;
@@ -204,6 +230,46 @@
 		compatible = "mediatek,mt8183-audiosys", "syscon";
 		reg = <0 0x11220000 0 0x1000>;
 		#clock-cells = <1>;
+	};
+
+	syscfg_pctl_6: syscfg_pctl_6@11c50000 {
+		compatible = "mediatek,pctl-6-syscfg", "syscon";
+		reg = <0 0x11c50000 0 0x1000>;
+	};
+
+	syscfg_pctl_5: syscfg_pctl_5@11d20000 {
+		compatible = "mediatek,pctl-5-syscfg", "syscon";
+		reg = <0 0x11d20000 0 0x1000>;
+	};
+
+	syscfg_pctl_4: syscfg_pctl_4@11d30000 {
+		compatible = "mediatek,pctl-4-syscfg", "syscon";
+		reg = <0 0x11d30000 0 0x1000>;
+	};
+
+	syscfg_pctl_2: syscfg_pctl_2@11e70000 {
+		compatible = "mediatek,pctl-2-syscfg", "syscon";
+		reg = <0 0x11e70000 0 0x1000>;
+	};
+
+	syscfg_pctl_1: syscfg_pctl_1@11e80000 {
+		compatible = "mediatek,pctl-1-syscfg", "syscon";
+		reg = <0 0x11e80000 0 0x1000>;
+	};
+
+	syscfg_pctl_3: syscfg_pctl_3@11e90000 {
+		compatible = "mediatek,pctl-3-syscfg", "syscon";
+		reg = <0 0x11e90000 0 0x1000>;
+	};
+
+	syscfg_pctl_0: syscfg_pctl_0@11f20000 {
+		compatible = "mediatek,pctl-0-syscfg", "syscon";
+		reg = <0 0x11f20000 0 0x1000>;
+	};
+
+	syscfg_pctl_7: syscfg_pctl_7@11f30000 {
+		compatible = "mediatek,pctl-7-syscfg", "syscon";
+		reg = <0 0x11f30000 0 0x1000>;
 	};
 
 	mfgcfg: syscon@13000000 {

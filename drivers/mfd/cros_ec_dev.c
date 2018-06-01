@@ -814,7 +814,10 @@ static int __init cros_ec_dev_init(void)
 		pr_warn(CROS_EC_DEV_NAME ": can't register driver: %d\n", ret);
 		goto failed_devreg;
 	}
-	return 0;
+
+    printk(KERN_ERR "I want to see this. I really do\n");
+
+    return 0;
 
 failed_devreg:
 	unregister_chrdev_region(MKDEV(ec_major, 0), CROS_MAX_DEV);

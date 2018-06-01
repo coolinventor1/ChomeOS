@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa87cec3_3fb22508",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-01T15:31:24Z",
+      "side": 1,
+      "message": "test again a 4.4 machine without EC changes (eve) that it still pass CTS test cheets_CTS_N.7.1_r16.arm.CtsHardwareTestCases.",
+      "revId": "10cdb0a13644793009a805c2858a825a8e1736db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb34df6b_a394b7b5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-01T15:31:24Z",
+      "side": 1,
+      "message": "you only need to do it when \u0027on\u0027 is true.",
+      "revId": "10cdb0a13644793009a805c2858a825a8e1736db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

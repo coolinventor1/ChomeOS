@@ -242,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "f53758dd_52a5c501",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:44Z",
+      "side": 1,
+      "message": "Done, see latest version and/or next comment.",
+      "parentUuid": "9b6dffa1_796bcc54",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 37
+      },
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b18b2be5_8f8090df",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 14
@@ -310,6 +334,30 @@
       "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a37aef_508bf2a0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:44Z",
+      "side": 1,
+      "message": "Done, see latest version, around:\n\n\ts64 *m_history_copy \u003d state-\u003etemp_buf;\n\ts64 *error \u003d state-\u003etemp_buf;",
+      "parentUuid": "d0251693_edb83d74",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8cc8e401d28d4c98820a3a46e614b51520dab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

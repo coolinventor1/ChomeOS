@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e375421d_091498d4",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:44Z",
+      "side": 1,
+      "message": "x and y are staying unrolled in here.\n\nI avoided changing m to memcpy as well:\n\nright now the loop looks like\nfor() {\nload math store\nload math store\nload store store_same_thing\n}\n\nwith memcpys it\u0027ll look like\nfor() {\nload math store\nload math store\n}\nfor() {\nload store\n}\nfor() {\nload_same_thing_we_loaded_last_loop store\n}\n\nMy belief is that it\u0027s slightly better to do it the former way (also a little easier to read the code).",
+      "parentUuid": "56e0025e_cd33fcb7",
+      "revId": "794cc4dc67a3eee09ef4d675f1fad9dc904a267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5207f1e_157b0af4",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 18
@@ -33,6 +51,24 @@
       "revId": "794cc4dc67a3eee09ef4d675f1fad9dc904a267b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76f0e20_db7c3f47",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-01T00:35:44Z",
+      "side": 1,
+      "message": "Woo! I actually managed to store everything relative to the last irq point. See new version.",
+      "parentUuid": "d5207f1e_157b0af4",
+      "revId": "794cc4dc67a3eee09ef4d675f1fad9dc904a267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -39,12 +39,21 @@ static int esdfs_d_revalidate(struct dentry *dentry, unsigned int flags)
 	}
 	spin_unlock(&dentry->d_lock);
 
+	parent_dentry = dget_parent(dentry);
+
+	/* From what I understand, the lower dentry is pinned (and valid)
+	 * but it's parent is not, so any references to the lower dl
+	 * parent segfault. Hence, we do not revalidate here for the Downloads.
+	 */
+	if (esdfs_is_dl_lookup(dentry, parent_dentry))
+		return 1;
+
 	esdfs_get_lower_path(dentry, &lower_path);
 	lower_dentry = lower_path.dentry;
 	esdfs_get_lower_parent(dentry, lower_dentry, &lower_parent_dentry);
 
-	parent_dentry = dget_parent(dentry);
 	esdfs_get_lower_path(parent_dentry, &lower_parent_path);
+
 
 	if (lower_parent_path.dentry != lower_parent_dentry)
 		goto drop;

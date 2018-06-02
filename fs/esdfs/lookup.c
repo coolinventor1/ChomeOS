@@ -324,7 +324,10 @@ static struct dentry *__esdfs_lookup(struct dentry *dentry,
 	lower_dir_dentry = lower_parent_path->dentry;
 	lower_dir_mnt = lower_parent_path->mnt;
 
-	err = esdfs_lookup_nocase(lower_parent_path, &dname, &lower_path);
+	if (use_dl)
+		esdfs_get_lower_path(ESDFS_SB(dentry->d_sb)->dl_root,  &lower_path);
+	else
+		err = esdfs_lookup_nocase(lower_parent_path, &dname, &lower_path);
 
 	/* no error: handle positive dentries */
 	if (!err) {
@@ -332,6 +335,8 @@ static struct dentry *__esdfs_lookup(struct dentry *dentry,
 		ret_dentry =
 			__esdfs_interpose(dentry, dentry->d_sb,
 						&lower_path, id);
+		if (use_dl)
+			path_put(&lower_path);
 		if (IS_ERR(ret_dentry)) {
 			err = PTR_ERR(ret_dentry);
 			/* path_put underlying underlying path on error */
@@ -382,22 +387,25 @@ out:
 }
 
 struct dentry *esdfs_lookup(struct inode *dir, struct dentry *dentry,
-			    unsigned int flags)
-{
-	int err;
-	struct dentry *ret, *real_parent, *parent;
-	struct path lower_parent_path, old_lower_parent_path;
-	const struct cred *creds;
-	struct esdfs_sb_info *sbi = ESDFS_SB(dir->i_sb);
+                            unsigned int flags) {
+  int err;
+  struct dentry *ret, *real_parent, *parent;
+  struct path lower_parent_path, old_lower_parent_path;
+  const struct cred *creds;
+  struct esdfs_sb_info *sbi = ESDFS_SB(dir->i_sb);
+  int is_dl;
 
-	parent = real_parent = dget_parent(dentry);
+  parent = real_parent = dget_parent(dentry);
 
-	/* allocate dentry private data.  We free it in ->d_release */
-	err = esdfs_new_dentry_private_data(dentry);
-	if (err) {
-		ret = ERR_PTR(err);
-		goto out;
-	}
+  /* allocate dentry private data.  We free it in ->d_release */
+  err = esdfs_new_dentry_private_data(dentry);
+  if (err) {
+    ret = ERR_PTR(err);
+    goto out;
+  }
+
+  /* Check if the lookup corresponds to the Download directory */
+  is_dl = esdfs_is_dl_lookup(dentry, parent);
 
 	if (ESDFS_DERIVE_PERMS(sbi)) {
 		err = esdfs_derived_lookup(dentry, &parent);
@@ -418,8 +426,7 @@ struct dentry *esdfs_lookup(struct inode *dir, struct dentry *dentry,
 
 	ret = __esdfs_lookup(dentry, flags, &lower_parent_path,
 					ESDFS_I(dir)->userid,
-					sbi->dl_parent == parent
-					&& real_parent != parent);
+					is_dl);
 	if (IS_ERR(ret))
 		goto out_cred;
 	if (ret)

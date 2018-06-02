@@ -246,6 +246,11 @@ static int esdfs_rename(struct inode *old_dir, struct dentry *old_dentry,
 			|| ESDFS_I(new_dir)->tree == ESDFS_TREE_DOWNLOAD)
 			&& ESDFS_I(old_dir)->tree != ESDFS_I(new_dir)->tree)
 			return -EXDEV;
+
+		if ((ESDFS_I(old_dir)->tree == ESDFS_TREE_DOWNLOAD_ROOT
+			|| ESDFS_I(new_dir)->tree == ESDFS_TREE_DOWNLOAD_ROOT)
+			&& ESDFS_I(old_dir)->tree != ESDFS_I(new_dir)->tree)
+			return -EXDEV;
 	}
 
 	if (test_opt(sbi, GID_DERIVATION)) {

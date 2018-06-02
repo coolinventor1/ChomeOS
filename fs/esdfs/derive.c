@@ -108,9 +108,13 @@ void esdfs_derive_perms(struct dentry *dentry)
 	case ESDFS_TREE_ROOT:
 		inode_i->tree = ESDFS_TREE_MEDIA;
 		if (qstr_case_eq(&dentry->d_name, &q_Download))
-			inode_i->tree = ESDFS_TREE_DOWNLOAD;
+			inode_i->tree = ESDFS_TREE_DOWNLOAD_ROOT;
 		else if (qstr_case_eq(&dentry->d_name, &q_Android))
 			inode_i->tree = ESDFS_TREE_ANDROID;
+		break;
+
+	case ESDFS_TREE_DOWNLOAD_ROOT:
+		inode_i->tree = ESDFS_TREE_DOWNLOAD;
 		break;
 
 	case ESDFS_TREE_ANDROID:
@@ -198,6 +202,7 @@ void esdfs_set_derived_perms(struct inode *inode)
 		break;
 
 	case ESDFS_TREE_DOWNLOAD:
+	case ESDFS_TREE_DOWNLOAD_ROOT:
 	case ESDFS_TREE_ANDROID:
 	case ESDFS_TREE_ANDROID_DATA:
 	case ESDFS_TREE_ANDROID_OBB:
@@ -253,6 +258,24 @@ static int lookup_link_source(struct dentry *dentry, struct dentry *parent)
 	return err;
 }
 
+int esdfs_is_dl_lookup(struct dentry *dentry, struct dentry *parent)
+{
+	struct esdfs_sb_info *sbi = ESDFS_SB(parent->d_sb);
+	struct esdfs_inode_info *parent_i = ESDFS_I(parent->d_inode);
+	/*
+	 * If this is the Download directory, return the root dl dentry.
+	 */
+	if (test_opt(sbi, SPECIAL_DOWNLOAD) &&
+		parent_i->tree == ESDFS_TREE_ROOT &&
+		ESDFS_DENTRY_NEEDS_DL_LINK(dentry) &&
+		lookup_link_source(dentry, parent) == 0) {
+		BUG_ON(!sbi->dl_root);
+		return 1;
+	}
+
+	return 0;
+}
+
 int esdfs_derived_lookup(struct dentry *dentry, struct dentry **parent)
 {
 	struct esdfs_sb_info *sbi = ESDFS_SB((*parent)->d_sb);
@@ -288,15 +311,14 @@ int esdfs_derived_lookup(struct dentry *dentry, struct dentry **parent)
 			*parent = dget(sbi->obb_parent);
 	}
 	/*
-	 * Repeat for the Download directory, if it is handled specially.
+	 * For descendants of the Downloads directory, set parent to the Downloads root.
 	 */
 	if (test_opt(sbi, SPECIAL_DOWNLOAD) &&
-	    parent_i->tree == ESDFS_TREE_ROOT &&
-	    ESDFS_DENTRY_NEEDS_DL_LINK(dentry) &&
-	    lookup_link_source(dentry, *parent) == 0) {
-		BUG_ON(!sbi->dl_parent);
-		*parent = dget(sbi->dl_parent);
+		parent_i->tree == ESDFS_TREE_DOWNLOAD_ROOT) {
+		BUG_ON(!sbi->dl_root);
+		*parent = dget(sbi->dl_root);
 	}
+
 	return 0;
 }
 
@@ -352,6 +374,7 @@ int esdfs_check_derived_permission(struct inode *inode, int mask)
 	if ((!test_opt(ESDFS_SB(inode->i_sb), DERIVE_UNIFIED) ||
 	     (ESDFS_I(inode)->tree != ESDFS_TREE_ANDROID &&
 	      ESDFS_I(inode)->tree != ESDFS_TREE_DOWNLOAD &&
+	      ESDFS_I(inode)->tree != ESDFS_TREE_DOWNLOAD_ROOT &&
 	      ESDFS_I(inode)->tree != ESDFS_TREE_ANDROID_DATA &&
 	      ESDFS_I(inode)->tree != ESDFS_TREE_ANDROID_OBB &&
 	      ESDFS_I(inode)->tree != ESDFS_TREE_ANDROID_MEDIA &&
@@ -387,6 +410,7 @@ static kuid_t esdfs_get_derived_lower_uid(struct esdfs_sb_info *sbi,
 	perm = info->tree;
 	switch (perm) {
 	case ESDFS_TREE_DOWNLOAD:
+	case ESDFS_TREE_DOWNLOAD_ROOT:
 		if (test_opt(sbi, SPECIAL_DOWNLOAD))
 			return sbi->dl_kuid;
 	case ESDFS_TREE_ROOT:
@@ -419,6 +443,7 @@ static kgid_t esdfs_get_derived_lower_gid(struct esdfs_sb_info *sbi,
 	perm = info->tree;
 	switch (perm) {
 	case ESDFS_TREE_DOWNLOAD:
+	case ESDFS_TREE_DOWNLOAD_ROOT:
 		if (test_opt(sbi, SPECIAL_DOWNLOAD))
 			return sbi->dl_kgid;
 	case ESDFS_TREE_ROOT:
@@ -464,6 +489,9 @@ void esdfs_derive_lower_ownership(struct dentry *dentry, const char *name)
 	kuid_t kuid;
 	kgid_t kgid;
 	struct iattr newattrs;
+
+	if (test_opt(sbi, SPECIAL_DOWNLOAD) && info->tree == ESDFS_TREE_DOWNLOAD)
+		return;
 
 	if (!test_opt(sbi, GID_DERIVATION))
 		return;

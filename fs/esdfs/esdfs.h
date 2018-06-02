@@ -87,6 +87,7 @@ enum {
 	ESDFS_TREE_ROOT,		/* root for a user */
 	ESDFS_TREE_MEDIA,		/* per-user basic permissions */
 	ESDFS_TREE_DOWNLOAD,		/* .../Download */
+	ESDFS_TREE_DOWNLOAD_ROOT,		/* .../Download */
 	ESDFS_TREE_ANDROID,		/* .../Android */
 	ESDFS_TREE_ANDROID_DATA,	/* .../Android/data */
 	ESDFS_TREE_ANDROID_OBB,		/* .../Android/obb */
@@ -145,6 +146,7 @@ extern int esdfs_init_package_list(void);
 extern void esdfs_destroy_package_list(void);
 extern void esdfs_derive_perms(struct dentry *dentry);
 extern void esdfs_set_derived_perms(struct inode *inode);
+extern int esdfs_is_dl_lookup(struct dentry *dentry, struct dentry *parent);
 extern int esdfs_derived_lookup(struct dentry *dentry, struct dentry **parent);
 extern int esdfs_derived_revalidate(struct dentry *dentry,
 				    struct dentry *parent);
@@ -195,7 +197,7 @@ struct esdfs_sb_info {
 	struct esdfs_perms lower_perms;
 	struct esdfs_perms upper_perms;	/* root in derived mode */
 	struct dentry *obb_parent;	/* pinned dentry for obb link parent */
-	struct dentry *dl_parent;	/* pinned parent of downloads folder */
+	struct dentry *dl_root;	/* pinned downloads folder */
 	struct qstr dl_name;		/* name of lower downloads folder */
 	const char *dl_loc;		/* location of dl folder */
 	uid_t dl_raw_uid;
@@ -574,7 +576,7 @@ static inline const struct cred *esdfs_override_creds(
 	}
 
 	if (test_opt(sbi, SPECIAL_DOWNLOAD) &&
-			info->tree == ESDFS_TREE_DOWNLOAD) {
+		(info->tree == ESDFS_TREE_DOWNLOAD || info->tree == ESDFS_TREE_DOWNLOAD_ROOT)) {
 		creds->fsuid = sbi->dl_kuid;
 		creds->fsgid = sbi->dl_kgid;
 	} else {

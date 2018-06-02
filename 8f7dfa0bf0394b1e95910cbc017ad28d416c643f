@@ -46,6 +46,30 @@
       "revId": "8f7dfa0bf0394b1e95910cbc017ad28d416c643f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deeae520_a131e8c8",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2018-06-02T08:10:11Z",
+      "side": 1,
+      "message": "In fact, other code requires that the devfreq lock not be held when the event_handler is called. the devfreq_monitor_suspend/resume code will take the devfreq lock. I\u0027m fine with this. If someone changes it in the future, that just means we\u0027re broken in two places rather than just one.",
+      "parentUuid": "1d5822c0_39d65da4",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "8f7dfa0bf0394b1e95910cbc017ad28d416c643f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

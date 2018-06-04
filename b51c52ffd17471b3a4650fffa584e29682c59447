@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9d7dd9_7efc6690",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-06-04T17:00:25Z",
+      "side": 1,
+      "message": "nit: suffers",
+      "range": {
+        "startLine": 874,
+        "startChar": 18,
+        "endLine": 874,
+        "endChar": 24
+      },
+      "revId": "b51c52ffd17471b3a4650fffa584e29682c59447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ef73e4_2eac6796",
+        "filename": "sound/soc/codecs/max98090.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-06-04T17:00:25Z",
+      "side": 1,
+      "message": "can dmic_used be bool?",
+      "revId": "b51c52ffd17471b3a4650fffa584e29682c59447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

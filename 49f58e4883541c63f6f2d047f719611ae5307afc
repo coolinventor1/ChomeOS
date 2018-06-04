@@ -16,6 +16,24 @@
       "revId": "49f58e4883541c63f6f2d047f719611ae5307afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2267338f_2acec83f",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-04T16:51:25Z",
+      "side": 1,
+      "message": "damn, conflict resolution during rebasing gone wrong :(",
+      "parentUuid": "eb5d839a_f92e6612",
+      "revId": "49f58e4883541c63f6f2d047f719611ae5307afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

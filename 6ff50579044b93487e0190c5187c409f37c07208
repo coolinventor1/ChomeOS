@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c7373b3_865c92e1",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-04T22:38:16Z",
+      "side": 1,
+      "message": "Done, you\u0027re right. It was probably not working.",
+      "parentUuid": "f45adec3_ce610753",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "6ff50579044b93487e0190c5187c409f37c07208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fbf76f5_27c4f39a",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6ff50579044b93487e0190c5187c409f37c07208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d8fa32_6f4a2fea",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-04T22:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fbf76f5_27c4f39a",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "6ff50579044b93487e0190c5187c409f37c07208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

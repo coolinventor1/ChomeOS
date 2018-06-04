@@ -34,6 +34,24 @@
       "revId": "686c7158d906d758a3957842334dd30cf1583d8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645c9939_97866349",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-06-04T02:42:20Z",
+      "side": 1,
+      "message": "Forgot that we use the same keycode for lock on some/most keyboards, so we can\u0027t generally remap the key ,-(",
+      "parentUuid": "f280014d_8b16f433",
+      "revId": "686c7158d906d758a3957842334dd30cf1583d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

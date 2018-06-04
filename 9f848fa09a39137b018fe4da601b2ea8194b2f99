@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca3b1f87_ffb9ef0a",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-04T22:39:59Z",
+      "side": 1,
+      "message": "I would still note the pinctrl for rec_mode_l, which you would normally put here, is in /firmware/chromeos/. Except, as we noted in person: that device isn\u0027t working, so instead, no one is claiming \u0027rec_mode_l\u0027...",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "9f848fa09a39137b018fe4da601b2ea8194b2f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

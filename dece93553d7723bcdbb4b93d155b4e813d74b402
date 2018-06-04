@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96077613_5f3cb1eb",
+        "filename": "drivers/mfd/cros_ec_proto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-06-04T05:00:49Z",
+      "side": 1,
+      "message": "Some extra debug lines in here. Remove please.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "dece93553d7723bcdbb4b93d155b4e813d74b402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

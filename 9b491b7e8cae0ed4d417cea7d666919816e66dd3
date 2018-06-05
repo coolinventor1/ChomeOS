@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f9e2a1c_147261f4",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-06-05T09:39:45Z",
+      "side": 1,
+      "message": "Haridhar, please provide a comment here in the code explaining the need for such check.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 4,
+        "endLine": 1204,
+        "endChar": 16
+      },
+      "revId": "9b491b7e8cae0ed4d417cea7d666919816e66dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

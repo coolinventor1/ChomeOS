@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "716acdb2_af8f288c",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-05T17:44:13Z",
+      "side": 1,
+      "message": "Where did these pcm_new and pcm_free functions come from? Those aren\u0027t in the patch in Linus\u0027 tree.",
+      "revId": "fdf73ce64250e65f980726f0fd541edd5536157e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

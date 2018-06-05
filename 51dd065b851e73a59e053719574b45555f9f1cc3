@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b4bdac7e_524c32b8",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-05T20:23:26Z",
+      "side": 1,
+      "message": "That\u0027s because the error is calculated in the frame of reference of all the math abstration layers (inside the y \u003d c - b * 1000 transform, inside the x and y offset transforms)",
+      "parentUuid": "d98035f5_1e293afe",
+      "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9613df88_6e23f744",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 20
@@ -47,6 +65,24 @@
       "writtenOn": "2018-06-01T15:44:52Z",
       "side": 1,
       "message": "nit: put state-\u003ey_offset first, this is the data (in ns) we are returning.",
+      "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb14e66_69865f7d",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-05T20:23:26Z",
+      "side": 1,
+      "message": "I would prefer to keep it in this order, to match the order of all the math abstrations (even if + is commutative). See comment of this function.",
+      "parentUuid": "9613df88_6e23f744",
       "revId": "51dd065b851e73a59e053719574b45555f9f1cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

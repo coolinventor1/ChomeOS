@@ -350,7 +350,11 @@ static int ec_i2c_probe(struct platform_device *pdev)
 	err = of_property_read_u32(np, "google,remote-bus", &remote_bus);
 	if (err) {
 		dev_err(dev, "Couldn't read remote-bus property\n");
+#if 1
+		remote_bus = 4;
+#else
 		return err;
+#endif
 	}
 	bus->remote_bus = remote_bus;
 

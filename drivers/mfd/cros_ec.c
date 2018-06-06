@@ -278,6 +278,13 @@ static const struct mfd_cell ec_pd_cell = {
 	.platform_data = &pd_p,
 	.pdata_size = sizeof(pd_p),
 };
+#if 1
+static const struct mfd_cell ec_tunnel_cell = {
+	.name = "cros-ec-i2c-tunnel",
+	.platform_data = &ec_p,
+	.pdata_size = sizeof(ec_p),
+};
+#endif
 
 int cros_ec_register(struct cros_ec_device *ec_dev)
 {
@@ -326,6 +333,18 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			err);
 		return err;
 	}
+
+#if 1
+	err = mfd_add_devices(ec_dev->dev, PLATFORM_DEVID_AUTO, &ec_tunnel_cell,
+			      1, NULL, ec_dev->irq, NULL);
+	if (err) {
+		dev_err(dev,
+			"Failed to register Embedded Controller tunnel %d\n",
+			err);
+		return err;
+	}
+#endif
+
 
 	if (ec_dev->max_passthru) {
 		/*

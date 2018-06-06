@@ -22,6 +22,30 @@
       "revId": "4670a1a6f7a1f4076e26c7019f61ee9e4b020da1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa72f319_ab2dd03b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-06-06T00:24:45Z",
+      "side": 1,
+      "message": "Ideally controller takes 6 to 7 ms to recover and to avoid any edge/corner cases during the recovery increased to 5ms. Also please note it may required fine tuning as well, currently 5ms is being testing and so far no issues observed.",
+      "parentUuid": "92bf197f_370a301f",
+      "range": {
+        "startLine": 1679,
+        "startChar": 49,
+        "endLine": 1679,
+        "endChar": 52
+      },
+      "revId": "4670a1a6f7a1f4076e26c7019f61ee9e4b020da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -125,6 +125,9 @@ Optional properties:
 
 - status: Marks the node enabled/disabled.
 
+- opp-throttlers: Array with phandles of throttlers that use this OPP to
+  throttle the corresponding device(s).
+
 Example 1: Single cluster Dual-core ARM cortex A9, switch DVFS states together.
 
 / {

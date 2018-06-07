@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80c13e49_02cad080",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2018-06-07T00:51:55Z",
+      "side": 1,
+      "message": "Should be CHROMIUM:\n\nAlso, please add a link to the patch set that this is based on somewhere in the commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "529d08b48ef7494a3f7409170724aa095c95562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

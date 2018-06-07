@@ -549,7 +549,8 @@ static int dwc2_driver_probe(struct platform_device *dev)
 	 */
 	if (!dev->dev.dma_mask)
 		dev->dev.dma_mask = &dev->dev.coherent_dma_mask;
-	retval = dma_set_coherent_mask(&dev->dev, DMA_BIT_MASK(32));
+	retval = dma_set_coherent_mask(&dev->dev, params->dma_enable > 0 ?
+				       DMA_BIT_MASK(32) : DMA_BIT_MASK(0));
 	if (retval)
 		return retval;
 

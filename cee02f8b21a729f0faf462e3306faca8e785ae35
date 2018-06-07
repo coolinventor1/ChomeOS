@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a581f6ff_57d664c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-06-07T17:38:37Z",
+      "side": 1,
+      "message": "checkpatch flagged this as duplicate - it\u0027s not in the original upstream commit.",
+      "revId": "cee02f8b21a729f0faf462e3306faca8e785ae35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

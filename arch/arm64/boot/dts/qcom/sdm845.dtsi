@@ -7,6 +7,12 @@
 
 #include <dt-bindings/clock/qcom,gcc-sdm845.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/msm/msm-bus-ids.h>
+#include <dt-bindings/phy/phy-qcom-qusb2.h>
+#include <dt-bindings/reset/qcom,sdm845-aoss.h>
+#include <dt-bindings/soc/qcom,rpmh-rsc.h>
+#include <dt-bindings/spmi/spmi.h>
+#include <dt-bindings/soc/qcom,ipa.h>
 
 / {
 	interrupt-parent = <&intc>;
@@ -389,6 +395,125 @@
 				reg = <0x17d10000 0x1000>;
 				status = "disabled";
 			};
+		};
+
+		adsp-smp2p {
+			compatible = "qcom,smp2p";
+			qcom,smem = <443>, <429>;
+			interrupts = <GIC_SPI 158 IRQ_TYPE_EDGE_RISING>;
+			qcom,ipc = <&apcs 0 10>;
+			qcom,local-pid = <0>;
+			qcom,remote-pid = <2>;
+
+			adsp_smp2p_out: master-kernel {
+				qcom,entry-name = "master-kernel";
+				#qcom,smem-state-cells = <1>;
+			};
+
+			adsp_smp2p_in: slave-kernel {
+				qcom,entry-name = "slave-kernel";
+				interrupt-controller;
+				#interrupt-cells = <2>;
+			};
+		};
+
+		cdsp-smp2p {
+			compatible = "qcom,smp2p";
+			qcom,smem = <94>, <432>;
+			interrupts = <GIC_SPI 576 IRQ_TYPE_EDGE_RISING>;
+			qcom,ipc = <&apcs 0 6>;
+			qcom,local-pid = <0>;
+			qcom,remote-pid = <5>;
+
+			cdsp_smp2p_out: master-kernel {
+				qcom,entry-name = "master-kernel";
+				#qcom,smem-state-cells = <1>;
+			};
+
+			cdsp_smp2p_in: slave-kernel {
+				qcom,entry-name = "slave-kernel";
+				interrupt-controller;
+				#interrupt-cells = <2>;
+			};
+		};
+
+		dsps-smp2p {
+			compatible = "qcom,smp2p";
+			qcom,smem = <481>, <430>;
+			interrupts = <GIC_SPI 172 IRQ_TYPE_EDGE_RISING>;
+			qcom,ipc = <&apcs 0 26>;
+			qcom,local-pid = <0>;
+			qcom,remote-pid = <3>;
+
+			dsps_smp2p_out: master-kernel {
+				qcom,entry-name = "master-kernel";
+				#qcom,smem-state-cells = <1>;
+			};
+
+			dsps_smp2p_in: slave-kernel {
+				qcom,entry-name = "slave-kernel";
+				interrupt-controller;
+				#interrupt-cells = <2>;
+			};
+		};
+
+		modem-smp2p {
+			compatible = "qcom,smp2p";
+			qcom,smem = <435>, <428>;
+			interrupts = <GIC_SPI 451 IRQ_TYPE_EDGE_RISING>;
+			qcom,ipc = <&apcs 0 14>;
+			qcom,local-pid = <0>;
+			qcom,remote-pid = <1>;
+
+			modem_smp2p_out: master-kernel {
+				qcom,entry-name = "master-kernel";
+				#qcom,smem-state-cells = <1>;
+			};
+
+			modem_smp2p_in: slave-kernel {
+				qcom,entry-name = "slave-kernel";
+				interrupt-controller;
+				#interrupt-cells = <2>;
+			};
+
+			ipa_smp2p_out: ipa-ap-to-modem {
+				qcom,entry-name = "ipa";
+				#qcom,smem-state-cells = <1>;
+			};
+
+			ipa_smp2p_in: ipa-modem-to-ap {
+				qcom,entry-name = "ipa";
+				interrupt-controller;
+				#interrupt-cells = <2>;
+			};
+		};
+
+		qcom,rmnet-ipa {
+			compatible = "qcom,rmnet-ipa3";
+		};
+
+		ipa_hw: qcom,ipa@01e00000 {
+			compatible = "qcom,ipa";
+
+			qcom,ipa-hw-ver = <QCOM_IPA_HW_VER_v3_5_1>;
+			qcom,ee = <0>;
+
+			reg = <0x1e00000 0x34000>,
+			      <0x1e04000 0x2c000>;
+			reg-names = "ipa-base",
+				    "gsi-base";
+
+			interrupts-extended = <&intc 0 311 0>,
+					      <&intc 0 432 0>,
+					      <&ipa_smp2p_in 0 0>;
+			interrupt-names = "ipa-irq",
+					  "gsi-irq",
+					  "ipa-clock-query";
+
+			qcom,smem-states = <&ipa_smp2p_out 0>,
+					   <&ipa_smp2p_out 1>;
+			qcom,smem-state-names = "ipa-clock-enabled-valid",
+						"ipa-clock-enabled";
 		};
 	};
 };

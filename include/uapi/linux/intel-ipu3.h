@@ -261,7 +261,6 @@ struct ipu3_uapi_stats_3a {
 /* largest grid is 73x56 */
 #define IPU3_UAPI_SHD_MAX_CFG_SETS			28
 
-#define IPU3_UAPI_YUVP2_YTM_LUT_ENTRIES			256
 #define IPU3_UAPI_YUVP2_TCC_MACC_TABLE_ELEMENTS		16
 #define IPU3_UAPI_YUVP2_TCC_INV_Y_LUT_ELEMENTS		14
 #define IPU3_UAPI_YUVP2_TCC_GAIN_PCWL_LUT_ELEMENTS	258
@@ -942,12 +941,6 @@ struct ipu3_uapi_yuvp1_y_ee_nr_config {
 	struct ipu3_uapi_yuvp1_y_ee_nr_fc_coring_config fc_coring;
 } __packed;
 
-/* Y-tone Mapping */
-struct ipu3_uapi_yuvp2_y_tm_lut_static_config {
-	__u16 entries[IPU3_UAPI_YUVP2_YTM_LUT_ENTRIES]; /* 13 significand bits*/
-	__u32 enable;
-} __packed;
-
 /* Total Color Correction */
 struct ipu3_uapi_yuvp2_tcc_gen_control_static_config {
 	__u32 en:1;
@@ -1138,10 +1131,10 @@ struct ipu3_uapi_acc_param {
 	IPU3_ALIGN struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr;
 	IPU3_ALIGN struct ipu3_uapi_yuvp1_yds_config yds;
 	IPU3_ALIGN struct ipu3_uapi_yuvp1_chnr_config chnr;
-	IPU3_ALIGN struct ipu3_uapi_yuvp2_y_tm_lut_static_config ytm;
+	IPU3_ALIGN __u8 __reserved1[516];
 	IPU3_ALIGN struct ipu3_uapi_yuvp1_yds_config yds2;
 	IPU3_ALIGN struct ipu3_uapi_yuvp2_tcc_static_config tcc;
-	__u8 __reserved[1152];
+	__u8 __reserved2[1152];
 	struct ipu3_uapi_anr_config anr;
 	struct ipu3_uapi_awb_fr_config awb_fr;
 	struct ipu3_uapi_ae_config ae;

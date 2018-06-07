@@ -583,6 +583,13 @@ struct imgu_abi_dvs_stat_config {
 	__u8 __reserved1[64];
 } __packed;
 
+/* Y-tone Mapping */
+#define IMGU_ABI_YUVP2_YTM_LUT_ENTRIES			256
+struct imgu_abi_yuvp2_y_tm_lut_static_config {
+	__u16 entries[IMGU_ABI_YUVP2_YTM_LUT_ENTRIES];
+	__u32 enable;
+} __packed;
+
 /* Output formatter related structs */
 
 struct imgu_abi_osys_formatter_params {
@@ -942,7 +949,7 @@ struct imgu_abi_acc_param {
 	struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr IPU3_ALIGN;
 	struct ipu3_uapi_yuvp1_yds_config yds IPU3_ALIGN;
 	struct ipu3_uapi_yuvp1_chnr_config chnr IPU3_ALIGN;
-	struct ipu3_uapi_yuvp2_y_tm_lut_static_config ytm IPU3_ALIGN;
+	struct imgu_abi_yuvp2_y_tm_lut_static_config ytm IPU3_ALIGN;
 	struct ipu3_uapi_yuvp1_yds_config yds2 IPU3_ALIGN;
 	struct ipu3_uapi_yuvp2_tcc_static_config tcc IPU3_ALIGN;
 	struct imgu_abi_dpc_config dpc IPU3_ALIGN;

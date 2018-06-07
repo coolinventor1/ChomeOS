@@ -113,6 +113,22 @@
 		};
 	};
 
+	pinctrl@3400000 {
+		qup-i2c12-default {
+			pinconf {
+				pins = "gpio49", "gpio50";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
+		qup-i2c12-sleep {
+			pinconf {
+				pins = "gpio49", "gpio50";
+			};
+		};
+	};
+
 	snd {
 		compatible = "qcom,sdm845-sndcard";
 		qcom,model = "sdm845-snd-card";
@@ -155,6 +171,10 @@
 			platform {
 				sound-dai = <&q6routing>;
 			};
+
+			codec {
+				sound-dai = <&alc5662 0>;
+			};
 		};
 
 		be@2 {
@@ -166,6 +186,10 @@
 			platform {
 				sound-dai = <&q6routing>;
 			};
+
+			codec {
+				sound-dai = <&alc5662 1>;
+			};
 		};
 
 		be@3 {
@@ -176,6 +200,10 @@
 
 			platform {
 				sound-dai = <&q6routing>;
+			};
+
+			codec {
+				sound-dai = <&max98927_r 0>, <&max98927_l 0>;
 			};
 		};
 
@@ -189,5 +217,44 @@
 				sound-dai = <&q6routing>;
 			};
 		};
+	};
+};
+
+&i2c12{
+	status = "okay";
+	/*
+	 * Right speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 2.
+	 */
+	max98927_r: max98927@39 {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <4>;
+		imon-slot-no = <5>;
+		interleave-mode = <1>;
+		reg = <0x39>;
+		#sound-dai-cells = <1>;
+	};
+
+	/*
+	 * Left speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 1.
+	 */
+	max98927_l: max98927@3a {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <6>;
+		imon-slot-no = <7>;
+		interleave-mode = <1>;
+		reg = <0x3a>;
+		#sound-dai-cells = <1>;
+	};
+
+	/*
+	 * Headset codec.
+	 */
+	alc5662: alc5662@13 {
+		compatible = "realtek,rt5663";
+		reg = <0x13>;
+		interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
+		#sound-dai-cells = <1>;
 	};
 };

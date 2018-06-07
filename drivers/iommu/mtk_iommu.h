@@ -39,11 +39,19 @@ enum mtk_iommu_plat {
 	M4U_MT2701,
 	M4U_MT2712,
 	M4U_MT8173,
+	M4U_MT8183,
 };
 
 struct mtk_iommu_plat_data {
 	enum mtk_iommu_plat m4u_plat;
 	bool has_4gb_mode;
+
+	/*
+	 * The larb-id reported by M4U ISR may be not the real larb-id,
+	 * there may be a remapping relationship in some Socs.
+	 */
+	bool tf_remap_enable;
+	unsigned int tf_remap_larbid[MTK_LARB_NR_MAX];
 };
 
 struct mtk_iommu_domain;

@@ -176,11 +176,22 @@ mtk_smi_larb_bind(struct device *dev, struct device *master, void *data)
 	return -ENODEV;
 }
 
-static void mtk_smi_larb_config_port_mt2712(struct device *dev)
+static void mtk_smi_larb_config_port_gen2_general(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	u32 reg;
 	int i;
+
+	for_each_set_bit(i, (unsigned long *)larb->mmu, 32) {
+		reg = readl_relaxed(larb->base + SMI_LARB_NONSEC_CON(i));
+		reg |= F_MMU_EN;
+		writel(reg, larb->base + SMI_LARB_NONSEC_CON(i));
+	}
+}
+
+static void mtk_smi_larb_config_port_mt2712(struct device *dev)
+{
+	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 
 	/*
 	 * larb 8/9 is the bdpsys larb, the iommu_en is enabled defaultly.
@@ -189,11 +200,7 @@ static void mtk_smi_larb_config_port_mt2712(struct device *dev)
 	if (larb->larbid == 8 || larb->larbid == 9)
 		return;
 
-	for_each_set_bit(i, (unsigned long *)larb->mmu, 32) {
-		reg = readl_relaxed(larb->base + SMI_LARB_NONSEC_CON(i));
-		reg |= F_MMU_EN;
-		writel(reg, larb->base + SMI_LARB_NONSEC_CON(i));
-	}
+	mtk_smi_larb_config_port_gen2_general(dev);
 }
 
 static void mtk_smi_larb_config_port_mt8173(struct device *dev)

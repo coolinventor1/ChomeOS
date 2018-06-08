@@ -1573,7 +1573,7 @@ static int gen8_ppgtt_init(struct i915_hw_ppgtt *ppgtt)
 	 *
 	 * XXX GVT is not honouring the lack of RW in the PTE bits.
 	 */
-	ppgtt->base.has_read_only = !intel_vgpu_active(ppgtt->base.dev);
+	ppgtt->base.has_read_only = !intel_vgpu_active(dev_priv);
 
 	ppgtt->debug_dump = gen8_dump_ppgtt;
 

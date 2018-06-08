@@ -339,6 +339,15 @@ enum uvc_buffer_state {
 	UVC_BUF_STATE_ERROR	= 5,
 };
 
+struct uvc_buffer_header {
+	int size;
+	bool has_pts;
+	bool has_scr;
+	u16 sof;
+	u32 stc;
+	u32 pts;
+};
+
 struct uvc_buffer {
 	struct vb2_buffer buf;
 	struct list_head queue;

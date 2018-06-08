@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bffffdd5_0f5fce8d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-06-08T07:32:28Z",
+      "side": 1,
+      "message": "Please remove the extra line here.",
+      "revId": "797ee4cb6d44703c4d443e0bb8a2db380d9d5e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

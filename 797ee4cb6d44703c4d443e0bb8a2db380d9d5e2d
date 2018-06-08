@@ -16,6 +16,24 @@
       "revId": "797ee4cb6d44703c4d443e0bb8a2db380d9d5e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d253cc_db142c25",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1246570
+      },
+      "writtenOn": "2018-06-08T08:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bffffdd5_0f5fce8d",
+      "revId": "797ee4cb6d44703c4d443e0bb8a2db380d9d5e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

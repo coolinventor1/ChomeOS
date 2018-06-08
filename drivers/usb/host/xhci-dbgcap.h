@@ -48,9 +48,9 @@ struct dbc_info_context {
 
 #define DBC_MAX_PACKET			1024
 #define DBC_MAX_STRING_LENGTH		64
-#define DBC_STRING_MANUFACTURER		"Linux Foundation"
-#define DBC_STRING_PRODUCT		"Linux USB Debug Target"
-#define DBC_STRING_SERIAL		"0001"
+#define DBC_STR_MANUFACTURER		"Linux Foundation"
+#define DBC_STR_PRODUCT			"Linux USB Debug Target"
+#define DBC_STR_SERIAL			"0001"
 #define	DBC_CONTEXT_SIZE		64
 
 /*
@@ -151,6 +151,15 @@ struct xhci_dbc {
 	struct dbc_ep			eps[2];
 
 	struct dbc_port			port;
+};
+
+struct xhci_dbc_sysfs_info {
+	char				dbc_function[32];
+	struct dbc_str_descs		string;
+	unsigned int			protocol;
+	unsigned int			vid;
+	unsigned int			pid;
+	unsigned int			device_rev;
 };
 
 #define dbc_bulkout_ctx(d)		\

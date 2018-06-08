@@ -13,6 +13,8 @@
 #include "xhci-trace.h"
 #include "xhci-dbgcap.h"
 
+static struct xhci_dbc_sysfs_info dbc_info;
+
 static inline void *
 dbc_dma_alloc_coherent(struct xhci_hcd *xhci, size_t size,
 		       dma_addr_t *dma_handle, gfp_t flags)
@@ -41,37 +43,39 @@ static u32 xhci_dbc_populate_strings(struct dbc_str_descs *strings)
 
 	/* Serial string: */
 	s_desc = (struct usb_string_descriptor *)strings->serial;
-	utf8s_to_utf16s(DBC_STRING_SERIAL, strlen(DBC_STRING_SERIAL),
+	utf8s_to_utf16s(dbc_info.string.serial,
+			strlen(dbc_info.string.serial),
 			UTF16_LITTLE_ENDIAN, (wchar_t *)s_desc->wData,
 			DBC_MAX_STRING_LENGTH);
 
-	s_desc->bLength		= (strlen(DBC_STRING_SERIAL) + 1) * 2;
+	s_desc->bLength		= (strlen(dbc_info.string.serial) + 1) * 2;
 	s_desc->bDescriptorType	= USB_DT_STRING;
 	string_length		= s_desc->bLength;
 	string_length		<<= 8;
 
 	/* Product string: */
 	s_desc = (struct usb_string_descriptor *)strings->product;
-	utf8s_to_utf16s(DBC_STRING_PRODUCT, strlen(DBC_STRING_PRODUCT),
+	utf8s_to_utf16s(dbc_info.string.product,
+			strlen(dbc_info.string.product),
 			UTF16_LITTLE_ENDIAN, (wchar_t *)s_desc->wData,
 			DBC_MAX_STRING_LENGTH);
 
-	s_desc->bLength		= (strlen(DBC_STRING_PRODUCT) + 1) * 2;
+	s_desc->bLength		= (strlen(dbc_info.string.product) + 1) * 2;
 	s_desc->bDescriptorType	= USB_DT_STRING;
 	string_length		+= s_desc->bLength;
 	string_length		<<= 8;
 
 	/* Manufacture string: */
 	s_desc = (struct usb_string_descriptor *)strings->manufacturer;
-	utf8s_to_utf16s(DBC_STRING_MANUFACTURER,
-			strlen(DBC_STRING_MANUFACTURER),
+	utf8s_to_utf16s(dbc_info.string.manufacturer,
+			strlen(dbc_info.string.manufacturer),
 			UTF16_LITTLE_ENDIAN, (wchar_t *)s_desc->wData,
 			DBC_MAX_STRING_LENGTH);
 
-	s_desc->bLength		= (strlen(DBC_STRING_MANUFACTURER) + 1) * 2;
+	s_desc->bLength	= (strlen(dbc_info.string.manufacturer) + 1) * 2;
 	s_desc->bDescriptorType	= USB_DT_STRING;
-	string_length		+= s_desc->bLength;
-	string_length		<<= 8;
+	string_length += s_desc->bLength;
+	string_length <<= 8;
 
 	/* String0: */
 	strings->string0[0]	= 4;
@@ -123,10 +127,10 @@ static void xhci_dbc_init_contexts(struct xhci_hcd *xhci, u32 string_length)
 	/* Set DbC context and info registers: */
 	xhci_write_64(xhci, dbc->ctx->dma, &dbc->regs->dccp);
 
-	dev_info = cpu_to_le32((DBC_VENDOR_ID << 16) | DBC_PROTOCOL);
+	dev_info = cpu_to_le32((dbc_info.vid << 16) | dbc_info.protocol);
 	writel(dev_info, &dbc->regs->devinfo1);
 
-	dev_info = cpu_to_le32((DBC_DEVICE_REV << 16) | DBC_PRODUCT_ID);
+	dev_info = cpu_to_le32((dbc_info.device_rev << 16) | dbc_info.pid);
 	writel(dev_info, &dbc->regs->devinfo2);
 }
 
@@ -863,6 +867,175 @@ static int xhci_do_dbc_init(struct xhci_hcd *xhci)
 	return 0;
 }
 
+static ssize_t function_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%s\n", dbc_info.dbc_function);
+}
+
+static ssize_t function_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int ret = -EINVAL;
+
+	if (size >= sizeof(dbc_info.dbc_function))
+		ret = -EINVAL;
+	else if (sscanf(buf, "%s",  dbc_info.dbc_function) == 1)
+		ret = size;
+
+	return ret;
+}
+
+static ssize_t manufacturer_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%s\n", dbc_info.string.manufacturer);
+}
+
+static ssize_t manufacturer_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int ret = -EINVAL;
+
+	if (size >= sizeof(dbc_info.string.manufacturer))
+		ret = -EINVAL;
+	else if (sscanf(buf, "%s",  dbc_info.string.manufacturer) == 1)
+		ret = size;
+
+	return ret;
+}
+
+
+static ssize_t product_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%s\n", dbc_info.string.product);
+}
+
+static ssize_t product_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int ret = -EINVAL;
+
+	if (size >= sizeof(dbc_info.string.product))
+		ret = -EINVAL;
+	else if (sscanf(buf, "%s", dbc_info.string.product) == 1)
+		ret = size;
+
+	return ret;
+}
+
+static ssize_t serial_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%s\n", dbc_info.string.serial);
+}
+
+static ssize_t serial_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int ret = -EINVAL;
+
+	if (size >= sizeof(dbc_info.string.serial))
+		ret = -EINVAL;
+	else if (sscanf(buf, "%s", dbc_info.string.serial) == 1)
+		ret = size;
+
+	return ret;
+}
+
+static ssize_t protocol_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%d\n", dbc_info.protocol);
+}
+
+static ssize_t protocol_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int value;
+	int ret;
+
+	ret = kstrtoint(buf, 0, &value);
+	if (ret)
+		return -EINVAL;
+	dbc_info.protocol = value;
+	return size;
+}
+
+static ssize_t vid_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%d\n", dbc_info.vid);
+}
+
+static ssize_t vid_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int value;
+	int ret;
+
+	ret = kstrtoint(buf, 0, &value);
+	if (ret)
+		return -EINVAL;
+	dbc_info.vid = value;
+	return size;
+}
+
+
+static ssize_t pid_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%d\n", dbc_info.pid);
+}
+
+static ssize_t pid_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int value;
+	int ret;
+
+	ret = kstrtoint(buf, 0, &value);
+	if (ret)
+		return -EINVAL;
+	dbc_info.pid = value;
+	return size;
+}
+
+static ssize_t device_rev_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	return sprintf(buf, "%d\n", dbc_info.device_rev);
+}
+static ssize_t device_rev_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t size)
+{
+	int value;
+	int ret;
+
+	ret = kstrtoint(buf, 0, &value);
+	if (ret)
+		return -EINVAL;
+	dbc_info.device_rev = value;
+	return size;
+}
+
 static ssize_t dbc_show(struct device *dev,
 			struct device_attribute *attr,
 			char *buf)
@@ -921,11 +1094,63 @@ static ssize_t dbc_store(struct device *dev,
 }
 
 static DEVICE_ATTR_RW(dbc);
+static DEVICE_ATTR_RW(function);
+static DEVICE_ATTR_RW(manufacturer);
+static DEVICE_ATTR_RW(product);
+static DEVICE_ATTR_RW(serial);
+
+static DEVICE_ATTR_RW(protocol);
+static DEVICE_ATTR_RW(vid);
+static DEVICE_ATTR_RW(pid);
+static DEVICE_ATTR_RW(device_rev);
+
+static struct attribute *dbc_dev_attributes[] = {
+	&dev_attr_dbc.attr,
+	&dev_attr_function.attr,
+	&dev_attr_manufacturer.attr,
+	&dev_attr_product.attr,
+	&dev_attr_serial.attr,
+	&dev_attr_protocol.attr,
+	&dev_attr_vid.attr,
+	&dev_attr_pid.attr,
+	&dev_attr_device_rev.attr,
+	NULL
+};
+
+static const struct attribute_group dbc_dev_attrib_grp = {
+	.attrs = dbc_dev_attributes,
+};
+
+static int xhci_do_dbc_desc_init(void)
+{
+	int r;
+
+	r = sscanf(DBC_STR_MANUFACTURER, "%s", dbc_info.string.manufacturer);
+	if (r != 1)
+		return -EINVAL;
+	r = sscanf(DBC_STR_PRODUCT, "%s", dbc_info.string.product);
+	if (r != 1)
+		return -EINVAL;
+	r = sscanf(DBC_STR_SERIAL, "%s", dbc_info.string.serial);
+	if (r != 1)
+		return -EINVAL;
+
+	dbc_info.protocol = DBC_PROTOCOL;
+	dbc_info.vid = DBC_VENDOR_ID;
+	dbc_info.pid = DBC_PRODUCT_ID;
+	dbc_info.device_rev = DBC_DEVICE_REV;
+	return 0;
+}
 
 int xhci_dbc_init(struct xhci_hcd *xhci)
 {
 	int			ret;
+
 	struct device		*dev = xhci_to_hcd(xhci)->self.controller;
+
+	ret = xhci_do_dbc_desc_init();
+	if (ret)
+		goto init_err3;
 
 	ret = xhci_do_dbc_init(xhci);
 	if (ret)
@@ -935,7 +1160,7 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	if (ret)
 		goto init_err2;
 
-	ret = device_create_file(dev, &dev_attr_dbc);
+	ret = sysfs_create_group(&dev->kobj, &dbc_dev_attrib_grp);
 	if (ret)
 		goto init_err1;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47594e2a_b649d2af",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-06-10T05:58:25Z",
+      "side": 1,
+      "message": "Maybe we should use this as an opportunity to remove the gpio_keys label. I don\u0027t know who\u0027s going to use that.",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "3948e1250db425bae2582e3ac5a2183ee4d733f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -192,6 +192,24 @@
       "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08088216_417743f5",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-11T12:21:52Z",
+      "side": 1,
+      "message": "I compared the execution time of this early-copy version and one of the version where memcpy is called one time after checking the header size.\n\nI measured total time consumed by uvc_video_decode_start in an execution of uvc_video_decode_isoc.\n\nIn early-copy version, it takes about 11000ns  on average to execute uvc_video_decode_start |urb-\u003enumber_of_packets| times in uvc_video_decode_isoc. The value of |urb-\u003enumber_of_packets| was 32.\n\nIn one-time memcpy version, on the other hand, it takes 17000ns on average in the same setting.\nIn this version, it accesses uncached memory 4 times before memcpy. It makes this difference.\n\nThus, I think this early-copy makes sense.",
+      "parentUuid": "8b8a2a39_04856ede",
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

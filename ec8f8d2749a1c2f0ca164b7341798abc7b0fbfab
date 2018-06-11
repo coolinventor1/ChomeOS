@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbdf80b7_d3986990",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T17:52:50Z",
+      "side": 1,
+      "message": "Should just contain this.  It\u0027s assumed that we want to use newer device trees on newer hardware.",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "ec8f8d2749a1c2f0ca164b7341798abc7b0fbfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02895ec9_4595ce29",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T17:52:50Z",
+      "side": 1,
+      "message": "Stuffed this bit into another change.",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 0
+      },
+      "revId": "ec8f8d2749a1c2f0ca164b7341798abc7b0fbfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

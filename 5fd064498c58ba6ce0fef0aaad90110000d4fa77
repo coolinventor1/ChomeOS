@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6efd2ab2_8fd8d6bb",
+        "filename": "drivers/net/wireless/ath/ath10k/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T18:24:47Z",
+      "side": 1,
+      "message": "Seems like you could also just have this \u0027select\u0027ed from the PCI and SNOC symbols.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "5fd064498c58ba6ce0fef0aaad90110000d4fa77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

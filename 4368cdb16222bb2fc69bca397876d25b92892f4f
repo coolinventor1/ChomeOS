@@ -16,6 +16,24 @@
       "revId": "4368cdb16222bb2fc69bca397876d25b92892f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4218590c_e9135dfd",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-06-11T16:00:33Z",
+      "side": 1,
+      "message": "That is true for the multiplications with M_PRECISION as well, and goes beyond fixing the error. I don\u0027t know why multiply/divide was chosen instead of a bit shift; I can only assume that it might be possible that M_PRECISION will be replaced with a numeric factor at some point. As such, it is not up to me to change the code to use a bit shift instead.",
+      "parentUuid": "dadcf937_d457127b",
+      "revId": "4368cdb16222bb2fc69bca397876d25b92892f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

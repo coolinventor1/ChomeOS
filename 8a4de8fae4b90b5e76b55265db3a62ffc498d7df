@@ -22,6 +22,29 @@
       "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af28315a_663f9936",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T19:52:29Z",
+      "side": 1,
+      "message": "You\u0027re requesting 12 interrupts, but you\u0027ve documented 17 in the net/wireless/qcom,ath10k.txt DT binding doc. You need to update the doc I think.",
+      "range": {
+        "startLine": 292,
+        "startChar": 17,
+        "endLine": 292,
+        "endChar": 25
+      },
+      "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

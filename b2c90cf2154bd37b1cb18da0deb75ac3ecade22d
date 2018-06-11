@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cbe5217_abb6477f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1289044
+      },
+      "writtenOn": "2018-06-11T07:38:00Z",
+      "side": 1,
+      "message": "IPA smp2p entries need to be in modem-smp2p node. Wrongly placed here.",
+      "revId": "b2c90cf2154bd37b1cb18da0deb75ac3ecade22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd51142_7a574175",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1289044
+      },
+      "writtenOn": "2018-06-11T07:38:00Z",
+      "side": 1,
+      "message": "smp2p entries for IPA need to be added here.",
+      "revId": "b2c90cf2154bd37b1cb18da0deb75ac3ecade22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374ca891_01fc7a09",
+        "filename": "arch/arm64/configs/defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1289044
+      },
+      "writtenOn": "2018-06-11T07:38:00Z",
+      "side": 1,
+      "message": "Complete file needs to be removed as we are using qualcomm.flavor config here.",
+      "revId": "b2c90cf2154bd37b1cb18da0deb75ac3ecade22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

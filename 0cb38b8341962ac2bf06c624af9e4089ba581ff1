@@ -210,6 +210,24 @@
       "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c463ab01_7fc65c64",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T12:35:43Z",
+      "side": 1,
+      "message": "I see, thanks. Still, we need to check (len \u003c 2) before the memcpy, otherwise we could run out of bounds.",
+      "parentUuid": "08088216_417743f5",
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

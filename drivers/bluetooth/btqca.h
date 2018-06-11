@@ -127,9 +127,6 @@ struct tlv_type_hdr {
 	__u8   data[0];
 } __packed;
 
-int qca_btsoc_power_setup(struct hci_uart *hu, bool on);
-int qca_btsoc_shutdown(struct hci_dev *hdev);
-
 #if IS_ENABLED(CONFIG_BT_QCA)
 
 int qca_set_bdaddr_rome(struct hci_dev *hdev, const bdaddr_t *bdaddr);

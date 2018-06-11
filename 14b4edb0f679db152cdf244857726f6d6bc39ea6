@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f357f8ed_99189167",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T20:39:41Z",
+      "side": 1,
+      "message": "Is there a good reason you\u0027re stealing definitions from pci.h? Move these into ce.h if they\u0027re really common. But it would be best if snoc.c (or snoc.h) never included pci.h, so you don\u0027t have problems with accidentally using the wrong object, like you did below.",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "790d982b_39ac1f2b",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T20:39:41Z",
+      "side": 1,
+      "message": "Eeek! That\u0027s wrong",
+      "range": {
+        "startLine": 439,
+        "startChar": 8,
+        "endLine": 439,
+        "endChar": 18
+      },
+      "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

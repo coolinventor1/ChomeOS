@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1788f2d4_1972d68e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T16:58:39Z",
+      "side": 1,
+      "message": "Call this \"cache\"?  In my mind prefetch has a very specific connotation of the CPU automatically fetching something ahead of time into its cache.  In this case you\u0027re manually caching something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce48d549_441d66aa",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T16:58:39Z",
+      "side": 1,
+      "message": "Have you tried timing:\n\n  /* Header can be at most 12 bytes */\n  len \u003d min(len, 12);\n\n  /* Cache the header since urb_data is uncached memory */\n  memcpy(data, urb_data, len);\n\nYou end up with a single copy that should be safe.  You might copy more than you need (since some of the headers are smaller), but I\u0027d sorta bet that accessing in a single memcpy will actually be faster.\n\nNOTE: in the above I purposely clobber \"len\" since that\u0027s the number of bytes that will be valid in \"data\" after we run.",
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae7b187_42c888c8",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T16:58:39Z",
+      "side": 1,
+      "message": "Need to check if len \u003c 2",
+      "range": {
+        "startLine": 941,
+        "startChar": 24,
+        "endLine": 941,
+        "endChar": 25
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b2310e_2a764216",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T16:58:39Z",
+      "side": 1,
+      "message": "Should check to make sure that len isn\u0027t too small",
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816db783_7f0b65de",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T16:58:39Z",
+      "side": 1,
+      "message": "This might not be the \"len\" of this data.  It\u0027s only at most 12 bytes big.",
+      "range": {
+        "startLine": 970,
+        "startChar": 36,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

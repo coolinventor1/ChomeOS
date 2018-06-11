@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708338cc_bff200f3",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T19:47:59Z",
+      "side": 1,
+      "message": "Why this? Can\u0027t you just use the default flags, and specify the polarity and edge behavior in the device tree?",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 35
+      },
+      "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

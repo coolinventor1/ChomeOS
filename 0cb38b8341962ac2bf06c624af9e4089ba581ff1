@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05186ddf_d5b91168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T07:29:28Z",
+      "side": 1,
+      "message": "Local (chromium-only) changes should start with CHROMIUM prefix. (http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-What-commit-message-should-I-use-)",
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bbecad2_427840b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T07:29:28Z",
+      "side": 1,
+      "message": "Rather than DMA itself, it\u0027s more about the memory allocation method that is used by USB drivers (dma_alloc_coherent()) and the implications it has on platforms with non-coherent DMA (e.g. ARM) - uncached memory being allocated.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728dc415_1b0dda8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T07:29:28Z",
+      "side": 1,
+      "message": "into local (cached) buffer",
+      "range": {
+        "startLine": 13,
+        "startChar": 66,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903bff7d_dfa78e6b",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T07:29:28Z",
+      "side": 1,
+      "message": "The same code seems to be already present in few other functions, so it would make sense to change them to use this helper too.",
+      "range": {
+        "startLine": 951,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 1
+      },
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8a2a39_04856ede",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-11T07:29:28Z",
+      "side": 1,
+      "message": "We don\u0027t know if there is enough data in urb_data at this point yet. We check |len| only below. We can only make this copy after the check.\n\nHowever, it might be worth checking if this early copy actually gives us any gain. It might be actually faster to copy the whole header at once, since |urb_data| is likely to be aligned nicely, while |urb_data + 2| is likely only aligned to 2 bytes.",
+      "revId": "0cb38b8341962ac2bf06c624af9e4089ba581ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

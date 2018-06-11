@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8587ca_44a3ce3c",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "You haven\u0027t documented these in the DT binding, AFAICT. Please do so.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ade7ff1_4665f3d3",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "This is not currently what the DT binding says. Please update qcom,ath10k.txt",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e75277d_7a6ba768",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "excess space?",
+      "range": {
+        "startLine": 996,
+        "startChar": 9,
+        "endLine": 996,
+        "endChar": 11
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7488b97_77fee7bb",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "We don\u0027t normally print errors for EPROBE_DEFER. This is supposed to be a silent error code.",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 24
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0307077_70b1dcde",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "The error handling here seems wrong. If you don\u0027t decrement \u0027i\u0027, then you might be making an unbalanced regulator_disable() call. But if you want to undo your voltage and load settings, then you need to partially run this error handling.\n\nMaybe each \u0027goto\u0027 should undo the current loop (e.g., failed *_enable() should undo the load and voltage), and then the error loop should start with \u0027i--\u0027?",
+      "range": {
+        "startLine": 1101,
+        "startChar": 0,
+        "endLine": 1101,
+        "endChar": 14
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee4409f_e8ac7433",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "FYI: I think people (dianders@chromium.org?) are looking at fixing up the regulator framework such that you don\u0027t really have to do this -- you should only have to disable the regulator, at which point you lose your \"votes\".\n\nBut this is fine for now I think.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 24
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f920f896_e28bf88d",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-11T22:49:08Z",
+      "side": 1,
+      "message": "This error loop looks wrong. You probably should decrement i first?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 22
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dadcf937_d457127b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2018-06-11T15:36:15Z",
+      "side": 1,
+      "message": "Ideally this would be a sign-extended bit shift...",
+      "revId": "4368cdb16222bb2fc69bca397876d25b92892f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

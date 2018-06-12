@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b025b30c_76119d0b",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T06:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d237da_d0fdf7c4",
+      "range": {
+        "startLine": 366,
+        "startChar": 36,
+        "endLine": 366,
+        "endChar": 39
+      },
+      "revId": "37497844c324c55121b9a7bcaa8a25054796c986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d1675b4_374c9909",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6b462272_341337ff",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T06:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d1675b4_374c9909",
+      "range": {
+        "startLine": 680,
+        "startChar": 34,
+        "endLine": 680,
+        "endChar": 37
+      },
+      "revId": "37497844c324c55121b9a7bcaa8a25054796c986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe1d46f8_502abc7e",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "37497844c324c55121b9a7bcaa8a25054796c986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b01e62_7a5e3a97",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T06:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1d46f8_502abc7e",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 945,
+        "endChar": 35
+      },
+      "revId": "37497844c324c55121b9a7bcaa8a25054796c986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

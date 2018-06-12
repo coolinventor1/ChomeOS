@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acfc37b2_60a657c9",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-12T04:06:09Z",
+      "side": 1,
+      "message": "Yes thanks, this can be done.\nI will raise for review shortly.",
+      "parentUuid": "708338cc_bff200f3",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 35
+      },
+      "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af28315a_663f9936",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32c5dcc_c509a8e9",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-12T04:06:09Z",
+      "side": 1,
+      "message": "FOR WCN3990 only 12 irq\u0027s are documented.\nMay be u refered ipq4019 dt node?\n\nwifi@18000000 {\n\u003e-------\u003e-------compatible \u003d \"qcom,wcn3990-wifi\";\n\u003e-------\u003e-------reg \u003d \u003c0x18800000 0x800000\u003e;\n\u003e-------\u003e-------reg-names \u003d \"membase\";\n\u003e-------\u003e-------qcom,msa-fixed-region \u003d \u003c\u0026wlan_msa_mem\u003e;\n\u003e-------\u003e-------clocks \u003d \u003c\u0026clock_gcc clk_aggre2_noc_clk\u003e;\n\u003e-------\u003e-------clock-names \u003d \"smmu_aggre2_noc_clk\"\n\u003e-------\u003e-------interrupts \u003d\n\u003e-------\u003e-------\u003e-------   \u003c0 130 0 /* CE0 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 131 0 /* CE1 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 132 0 /* CE2 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 133 0 /* CE3 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 134 0 /* CE4 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 135 0 /* CE5 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 136 0 /* CE6 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 137 0 /* CE7 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 138 0 /* CE8 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 139 0 /* CE9 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 140 0 /* CE10 */ \u003e,\n\u003e-------\u003e-------\u003e-------   \u003c0 141 0 /* CE11 */ \u003e;",
+      "parentUuid": "af28315a_663f9936",
+      "range": {
+        "startLine": 292,
+        "startChar": 17,
+        "endLine": 292,
+        "endChar": 25
+      },
+      "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

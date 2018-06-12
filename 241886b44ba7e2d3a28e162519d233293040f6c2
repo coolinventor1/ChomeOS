@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "35633a03_0ba0171a",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think so. I think this |len| should represent the length of whole payload, not that of header. So, It is okay to exceed the length of |data|, which contains header data.\n\nIn my understanding, Doug\u0027s comment says that some change is needed here if I overwrite |len| before memcpy as he suggested.\nSo, I intentionally avoided direct assignment on line 942.",
+      "parentUuid": "8a5ff082_409d1c89",
+      "range": {
+        "startLine": 970,
+        "startChar": 43,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "638f056b_6058fbaa",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 5

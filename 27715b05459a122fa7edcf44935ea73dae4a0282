@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fdfea2c2_d86e852a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1788f2d4_1972d68e",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce48d549_441d66aa",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22fa818_7cf488df",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "I measured the execution time and it was about 11000ns, which is almost same with time of the twice-copy way.\nSince this single-copy way is simpler, I adopt it.",
+      "parentUuid": "ce48d549_441d66aa",
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "281a4a05_9bdd41e7",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae7b187_42c888c8",
+      "range": {
+        "startLine": 941,
+        "startChar": 24,
+        "endLine": 941,
+        "endChar": 25
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99b2310e_2a764216",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 4
@@ -76,6 +142,24 @@
       "writtenOn": "2018-06-11T16:58:39Z",
       "side": 1,
       "message": "Should check to make sure that len isn\u0027t too small",
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d466ca2_9891d20f",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "Which len?",
+      "parentUuid": "99b2310e_2a764216",
       "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -102,6 +186,30 @@
       "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa00cb0_e0a1e69d",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-12T04:51:05Z",
+      "side": 1,
+      "message": "Since I avoid to overwrite \u0027len\u0027 before memcpy, this problem doesn\u0027t occur.",
+      "parentUuid": "816db783_7f0b65de",
+      "range": {
+        "startLine": 970,
+        "startChar": 36,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "27715b05459a122fa7edcf44935ea73dae4a0282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

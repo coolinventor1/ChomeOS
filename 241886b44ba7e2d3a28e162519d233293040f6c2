@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06c31822_9e06f6cb",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-12T04:18:34Z",
+      "side": 1,
+      "message": "Perhaps unsigned, since I don\u0027t think this can be negative. Also |header_size| was originally unsigned.",
+      "range": {
+        "startLine": 937,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 17
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5ff082_409d1c89",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-12T04:18:34Z",
+      "side": 1,
+      "message": "This can be still more than bytes in |data|. We should pass |cache_len| here.\n\nOr actually, could we just assign directly to |len| on line 942? I think Doug suggested something like that and I don\u0027t see the original value of |len| being needed in this function anymore.",
+      "range": {
+        "startLine": 970,
+        "startChar": 43,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638f056b_6058fbaa",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-12T04:18:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 972,
+        "startChar": 38,
+        "endLine": 972,
+        "endChar": 41
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

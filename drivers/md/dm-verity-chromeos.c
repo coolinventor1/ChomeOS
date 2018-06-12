@@ -157,8 +157,8 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 		goto failed_to_alloc_page;
 	}
 
-	if (chromeos_invalidate_kernel_submit(bio, bdev, RQF_SOFTBARRIER,
-					      REQ_OP_READ | REQ_SYNC, page)) {
+	if (chromeos_invalidate_kernel_submit(bio, bdev, REQ_SYNC, REQ_OP_READ,
+					      page)) {
 		ret = -1;
 		goto failed_to_submit_read;
 	}
@@ -192,8 +192,8 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	 */
 	bio_reset(bio);
 
-	if (chromeos_invalidate_kernel_submit(bio, bdev, RQF_SOFTBARRIER,
-					      REQ_OP_WRITE | REQ_SYNC, page)) {
+	if (chromeos_invalidate_kernel_submit(bio, bdev, REQ_SYNC, REQ_OP_WRITE,
+					      page)) {
 		ret = -1;
 		goto failed_to_submit_write;
 	}

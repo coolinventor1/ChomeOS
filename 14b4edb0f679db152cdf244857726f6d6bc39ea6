@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d2b88857_9cc08e78",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-12T23:07:08Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "6bebf5db_8909af5c",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "790d982b_39ac1f2b",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5

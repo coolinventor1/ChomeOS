@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a7d60e4_2c9090fb",
+        "filename": "fs/esdfs/derive.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-06-12T02:15:53Z",
+      "side": 1,
+      "message": "What if we don\u0027t have SPECIAL_DOWNLOAD set? This should not be the case normally. This should also be checking against test_opt(sbi, SPECIAL_DOWNLOAD). You may want that as a separate helper function, or perhaps pass down the inode info for the check.",
+      "range": {
+        "startLine": 584,
+        "startChar": 8,
+        "endLine": 584,
+        "endChar": 44
+      },
+      "revId": "7dbfe260e38333dfed4ef578d4e1f3ac6006607e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a61f2e_06c0a691",
+        "filename": "fs/esdfs/esdfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-06-12T02:15:53Z",
+      "side": 1,
+      "message": "This is not a default. This is always overriding the user provided values with the default. If you want to do this, you should instead get rid of fl_kuid/dl_kgid, and use a struct esdfs_perms there instead named dl_perms or something, and then use that instead if it\u0027s the download directory.",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 57
+      },
+      "revId": "7dbfe260e38333dfed4ef578d4e1f3ac6006607e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

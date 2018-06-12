@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6bebf5db_8909af5c",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-12T04:00:33Z",
+      "side": 1,
+      "message": "Thanks Brian for noting this, I have some plans(to do list) to unify common things b/w PCI and SNOC.\nRight now your submitted change [PATCH 3/4] ath10k: snoc: drop unused WCN3990_CE_ATTR_FLAGS should solve this issue. Remaining to do i will raise for review once base support is in.",
+      "parentUuid": "f357f8ed_99189167",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "790d982b_39ac1f2b",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b0afe9_ee7e99c2",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-12T04:00:33Z",
+      "side": 1,
+      "message": "Thanks for review and catching this.\nYour change [PATCH 1/4] ath10k: snoc: use correct bus-specific pointer in RX retry is addressing the same.",
+      "parentUuid": "790d982b_39ac1f2b",
+      "range": {
+        "startLine": 439,
+        "startChar": 8,
+        "endLine": 439,
+        "endChar": 18
+      },
+      "revId": "14b4edb0f679db152cdf244857726f6d6bc39ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -6,6 +6,7 @@
  */
 
 #include <dt-bindings/clock/mt8183-clk.h>
+#include <dt-bindings/power/mt8183-power.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include "mt8183-pinfunc.h"
@@ -163,6 +164,21 @@
 		compatible = "mediatek,mt8183-infracfg", "syscon";
 		reg = <0 0x10001000 0 0x1000>;
 		#clock-cells = <1>;
+	};
+
+	scpsys: syscon@10006000 {
+		compatible = "mediatek,mt8183-scpsys", "syscon";
+		#power-domain-cells = <1>;
+		reg = <0 0x10006000 0 0x1000>;
+		clocks = <&infracfg CLK_INFRA_AUDIO_26M_BCLK>,
+			 <&topckgen CLK_TOP_MUX_MFG>,
+			 <&topckgen CLK_TOP_MUX_MM>,
+			 <&topckgen CLK_TOP_MUX_CAM>,
+			 <&topckgen CLK_TOP_MUX_IMG>,
+			 <&topckgen CLK_TOP_MUX_IPU_IF>;
+		clock-names = "audio", "mfg", "mm",
+			      "cam", "isp", "vpu";
+		infracfg = <&infracfg>;
 	};
 
 	pio: pinctrl@1000b000 {

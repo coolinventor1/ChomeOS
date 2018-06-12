@@ -93,6 +93,30 @@
       "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df5467c6_dcf2cc63",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-12T23:00:33Z",
+      "side": 1,
+      "message": "https://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/tree/Documentation/devicetree/bindings/net/wireless/qcom,ath10k.txt?h\u003dath-next#n41\n\n- interrupts: List of interrupt lines. Must contain an entry\n\t      for each entry in the interrupt-names property.\n- interrupt-names: Must include the entries for MSI interrupt\n\t\t   names (\"msi0\" to \"msi15\") and legacy interrupt\n\t\t   name (\"legacy\"),\n\nYou\u0027re pointing at the example, which is not really the documentation. You need to update the \"interrupts\"/\"interrupt-names\" section here.",
+      "parentUuid": "e32c5dcc_c509a8e9",
+      "range": {
+        "startLine": 292,
+        "startChar": 17,
+        "endLine": 292,
+        "endChar": 25
+      },
+      "revId": "8a4de8fae4b90b5e76b55265db3a62ffc498d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

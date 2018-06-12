@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "03b20742_19b7e52f",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-12T05:40:18Z",
+      "side": 1,
+      "message": "I think you\u0027re right, uvc_video_stats_decode() seems to expect the original payload size indeed.",
+      "parentUuid": "35633a03_0ba0171a",
+      "range": {
+        "startLine": 970,
+        "startChar": 43,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "638f056b_6058fbaa",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 5
@@ -116,6 +140,30 @@
       "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1720efa7_ea503e35",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-12T05:40:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "638f056b_6058fbaa",
+      "range": {
+        "startLine": 972,
+        "startChar": 38,
+        "endLine": 972,
+        "endChar": 41
+      },
+      "revId": "241886b44ba7e2d3a28e162519d233293040f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

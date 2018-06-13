@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af3eb1e4_b2edee44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1246570
+      },
+      "writtenOn": "2018-06-13T06:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141968c8_4c800a14",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "bef8b2bed49488c4f89a952f26be8f0d4bf0012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d41b6e4e_3a824fc3",
         "filename": "net/bluetooth/hci_request.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "bef8b2bed49488c4f89a952f26be8f0d4bf0012d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf03740d_f80af809",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1246570
+      },
+      "writtenOn": "2018-06-13T06:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41b6e4e_3a824fc3",
+      "range": {
+        "startLine": 2117,
+        "startChar": 5,
+        "endLine": 2117,
+        "endChar": 12
+      },
+      "revId": "bef8b2bed49488c4f89a952f26be8f0d4bf0012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "d37ab4c8_a819e92e",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-13T12:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e75277d_7a6ba768",
+      "range": {
+        "startLine": 996,
+        "startChar": 9,
+        "endLine": 996,
+        "endChar": 11
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7488b97_77fee7bb",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "ee4fe867_87ed12cd",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-13T12:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7488b97_77fee7bb",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 24
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0307077_70b1dcde",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5
@@ -105,6 +153,30 @@
       "writtenOn": "2018-06-11T22:49:08Z",
       "side": 1,
       "message": "The error handling here seems wrong. If you don\u0027t decrement \u0027i\u0027, then you might be making an unbalanced regulator_disable() call. But if you want to undo your voltage and load settings, then you need to partially run this error handling.\n\nMaybe each \u0027goto\u0027 should undo the current loop (e.g., failed *_enable() should undo the load and voltage), and then the error loop should start with \u0027i--\u0027?",
+      "range": {
+        "startLine": 1101,
+        "startChar": 0,
+        "endLine": 1101,
+        "endChar": 14
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9913be_c7c7347b",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-13T12:02:47Z",
+      "side": 1,
+      "message": "yes it sud start with i--. I will fix all of them as part of separate change and submit for review and then i can bring that on top of the chain as FROMLIST.\n\n-               if (ret  \u003d\u003d -EPROBE_DEFER) {\n-                       ath10k_err(ar, \"EPROBE_DEFER for regulator: %s\\n\",\n-                                  vreg_info-\u003ename);\n+               if (ret \u003d\u003d -EPROBE_DEFER)\n                        return ret;\n-               }\n+\n                if (vreg_info-\u003erequired) {\n                        ath10k_err(ar, \"Regulator %s doesn\u0027t exist: %d\\n\",\n                                   vreg_info-\u003ename, ret);\n@@ -1281,7 +1279,7 @@ static int ath10k_wcn3990_vreg_on(struct ath10k *ar)\n                                           \"failed to set regulator %s load: %d\\n\",\n                                           vreg_info-\u003ename,\n                                           vreg_info-\u003eload_ua);\n-                               goto err_reg_config;\n+                               goto err_reg_set_load;\n                        }\n                }\n\n@@ -1289,7 +1287,7 @@ static int ath10k_wcn3990_vreg_on(struct ath10k *ar)\n                if (ret) {\n                        ath10k_err(ar, \"failed to enable regulator %s\\n\",\n                                   vreg_info-\u003ename);\n-                       goto err_reg_config;\n+                       goto err_reg_enable;\n                }\n\n                if (vreg_info-\u003esettle_delay)\n@@ -1298,8 +1296,15 @@ static int ath10k_wcn3990_vreg_on(struct ath10k *ar)\n\n        return 0;\n\n+\n+err_reg_enable:\n+       regulator_set_load(vreg_info-\u003ereg, 0);\n+\n+err_reg_set_load:\n+       regulator_set_voltage(vreg_info-\u003ereg, 0, vreg_info-\u003emax_v);\n+\n err_reg_config:\n-       for (; i \u003e\u003d 0; i--) {\n+       for (i--; i \u003e\u003d 0; i--) {\n                vreg_info \u003d \u0026ar_snoc-\u003evreg[i];\n\n                if (!vreg_info-\u003ereg)\n@@ -1386,7 +1391,7 @@ static int ath10k_wcn3990_clk_init(struct ath10k *ar)\n        return 0;\n\n err_clock_config:\n-       for (; i \u003e\u003d 0; i--) {\n+       for (i--; i \u003e\u003d 0; i--) {\n                clk_info \u003d \u0026ar_snoc-\u003eclk[i];",
+      "parentUuid": "b0307077_70b1dcde",
       "range": {
         "startLine": 1101,
         "startChar": 0,
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "95bba278_a52113eb",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-13T12:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ee4409f_e8ac7433",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 24
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f920f896_e28bf88d",
         "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
         "patchSetId": 5
@@ -160,6 +256,30 @@
       "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d898e2dd_80f58def",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-06-13T12:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f920f896_e28bf88d",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 22
+      },
+      "revId": "8a6cd57d2dd3e07e1d7703727f68184b83487b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

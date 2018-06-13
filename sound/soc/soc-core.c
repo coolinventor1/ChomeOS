@@ -3434,6 +3434,7 @@ static void snd_soc_component_add_unlocked(struct snd_soc_component *component)
 			snd_soc_component_setup_regmap(component);
 	}
 
+	printk(KERN_ERR "@@ snd_soc_component_add_unlocked add component %s", component->name);
 	list_add(&component->list, &component_list);
 	INIT_LIST_HEAD(&component->dobj_list);
 }
@@ -4386,18 +4387,26 @@ int snd_soc_get_dai_name(struct of_phandle_args *args,
 	mutex_lock(&client_mutex);
 	list_for_each_entry(pos, &component_list, list) {
 		component_of_node = pos->dev->of_node;
-		if (!component_of_node && pos->dev->parent)
+		printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, name %s", component_of_node, pos->name);
+		if (!component_of_node && pos->dev->parent) {
 			component_of_node = pos->dev->parent->of_node;
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, use parent", component_of_node);
+		}
 
-		if (component_of_node != args->np)
+		if (component_of_node != args->np) {
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, does not match %p", component_of_node, args->np);
 			continue;
+		}
 
 		if (pos->driver->of_xlate_dai_name) {
 			ret = pos->driver->of_xlate_dai_name(pos,
 							     args,
 							     dai_name);
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, of_xlate_dai_name ret: %d", component_of_node, ret);
 		} else {
 			int id = -1;
+
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, check args_count: %d", component_of_node, args->args_count);
 
 			switch (args->args_count) {
 			case 0:
@@ -4411,6 +4420,8 @@ int snd_soc_get_dai_name(struct of_phandle_args *args,
 				break;
 			}
 
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, check id: %d, num_dai: %d", component_of_node, id, pos->num_dai);
+
 			if (id < 0 || id >= pos->num_dai) {
 				ret = -EINVAL;
 				continue;
@@ -4421,6 +4432,10 @@ int snd_soc_get_dai_name(struct of_phandle_args *args,
 			*dai_name = pos->dai_drv[id].name;
 			if (!*dai_name)
 				*dai_name = pos->name;
+			else
+				printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, got dai_name for id: %s", component_of_node, *dai_name);
+
+			printk(KERN_ERR "@@ snd_soc_get_dai_name component:%p, got dai_name: %s", component_of_node, *dai_name);
 		}
 
 		break;
@@ -4438,10 +4453,13 @@ int snd_soc_of_get_dai_name(struct device_node *of_node,
 
 	ret = of_parse_phandle_with_args(of_node, "sound-dai",
 					 "#sound-dai-cells", 0, &args);
+
+	printk(KERN_ERR "@@ of_parse_phandle_with_args ret:%d", ret);
 	if (ret)
 		return ret;
 
 	ret = snd_soc_get_dai_name(&args, dai_name);
+	printk(KERN_ERR "@@ in snd_soc_of_get_dai_name, snd_soc_get_dai_name ret:%d", ret);
 
 	of_node_put(args.np);
 
@@ -4475,6 +4493,9 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
 	name = "sound-dai";
 	num_codecs = of_count_phandle_with_args(of_node, name,
 						"#sound-dai-cells");
+
+	printk(KERN_ERR "@@ of_count_phandle_with_args return num_codecs:%d", num_codecs);
+
 	if (num_codecs <= 0) {
 		if (num_codecs == -ENOENT)
 			dev_err(dev, "No 'sound-dai' property\n");
@@ -4497,10 +4518,13 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
 		ret = of_parse_phandle_with_args(of_node, name,
 						 "#sound-dai-cells",
 						  index, &args);
+		printk(KERN_ERR "@@ index %d, of_parse_phandle_with_args ret: %d", index, ret);
+
 		if (ret)
 			goto err;
 		component->of_node = args.np;
 		ret = snd_soc_get_dai_name(&args, &component->dai_name);
+		printk(KERN_ERR "@@ index %d, snd_soc_get_dai_name ret: %d", index, ret);
 		if (ret < 0)
 			goto err;
 	}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "486ef8fa_dea1b168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-13T12:41:33Z",
+      "side": 1,
+      "message": "We should also make sure other devices are okay.",
+      "revId": "2f8bb72489884bb793adadbffaacee266afec4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

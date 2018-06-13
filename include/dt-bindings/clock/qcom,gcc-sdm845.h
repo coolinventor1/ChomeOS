@@ -194,6 +194,8 @@
 #define GPLL4							184
 #define GCC_CPUSS_DVM_BUS_CLK					185
 #define GCC_CPUSS_GNOC_CLK					186
+#define GCC_LPASS_Q6_AXI_CLK					187
+#define GCC_LPASS_SWAY_CLK					188
 
 /* GCC Resets */
 #define GCC_MMSS_BCR						0

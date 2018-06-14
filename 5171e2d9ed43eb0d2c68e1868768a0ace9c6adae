@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "349ee02e_c9bf5d3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2018-06-14T23:31:02Z",
+      "side": 1,
+      "message": "nit: 29d99b966d60 (\"cros_ec: Don\u0027t signal wake event for non-wake host events\")\n\nThis is how to refer to the other git commit.\nshort_hash (\"commit message subject\")",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "5171e2d9ed43eb0d2c68e1868768a0ace9c6adae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

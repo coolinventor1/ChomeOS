@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80fa7920_17e4b0ce",
+        "filename": "drivers/i2c/i2c-core-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-06-14T23:09:59Z",
+      "side": 1,
+      "message": "to be consistent with the change in i2c-core-of you might add {} around the else condition.",
+      "revId": "9d732688a84a8c102a6dc76cbde397cd91a5cfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

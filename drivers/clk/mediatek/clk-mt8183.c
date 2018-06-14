@@ -1038,7 +1038,8 @@ static const struct mtk_gate apmixed_clks[] = {
 
 #define PLL_B(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
 			_rst_bar_mask, _pcwbits, _pcwibits, _pd_reg,	\
-			_pd_shift, _tuner_reg, _pcw_reg, _pcw_shift,	\
+			_pd_shift, _tuner_reg,  _tuner_en_reg,		\
+			_tuner_en_bit, _pcw_reg, _pcw_shift,		\
 			_div_table) {					\
 		.id = _id,						\
 		.name = _name,						\
@@ -1054,6 +1055,8 @@ static const struct mtk_gate apmixed_clks[] = {
 		.pd_reg = _pd_reg,					\
 		.pd_shift = _pd_shift,					\
 		.tuner_reg = _tuner_reg,				\
+		.tuner_en_reg = _tuner_en_reg,				\
+		.tuner_en_bit = _tuner_en_bit,				\
 		.pcw_reg = _pcw_reg,					\
 		.pcw_shift = _pcw_shift,				\
 		.div_table = _div_table,				\
@@ -1061,35 +1064,42 @@ static const struct mtk_gate apmixed_clks[] = {
 
 #define PLL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
 			_rst_bar_mask, _pcwbits, _pcwibits, _pd_reg,	\
-			_pd_shift, _tuner_reg, _pcw_reg, _pcw_shift)	\
+			_pd_shift, _tuner_reg, _tuner_en_reg,		\
+			_tuner_en_bit, _pcw_reg, _pcw_shift)		\
 		PLL_B(_id, _name, _reg, _pwr_reg, _en_mask, _flags,	\
 			_rst_bar_mask, _pcwbits, _pcwibits, _pd_reg,	\
-			_pd_shift, _tuner_reg, _pcw_reg, _pcw_shift,	\
-			NULL)
+			_pd_shift, _tuner_reg, _tuner_en_reg,		\
+			_tuner_en_bit, _pcw_reg, _pcw_shift, NULL)
 
 static const struct mtk_pll_data plls[] = {
 	PLL(CLK_APMIXED_ARMPLL_LL, "armpll_ll", 0x0200, 0x020C, 0x00000001,
-		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0204, 24, 0x0, 0x0204, 0),
+		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0204, 24, 0x0, 0x0, 0,
+		0x0204, 0),
 	PLL(CLK_APMIXED_ARMPLL_L, "armpll_l", 0x0210, 0x021C, 0x00000001,
-		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0214, 24, 0x0, 0x0214, 0),
+		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0214, 24, 0x0, 0x0, 0,
+		0x0214, 0),
 	PLL(CLK_APMIXED_CCIPLL, "ccipll", 0x0290, 0x029C, 0x00000001,
-		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0294, 24, 0x0, 0x0294, 0),
+		HAVE_RST_BAR | PLL_AO, 0, 22, 8, 0x0294, 24, 0x0, 0x0, 0,
+		0x0294, 0),
 	PLL(CLK_APMIXED_MAINPLL, "mainpll", 0x0220, 0x022C, 0x00000001,
-		HAVE_RST_BAR, BIT(24), 22, 8, 0x0224, 24, 0x0, 0x0224, 0),
+		HAVE_RST_BAR, BIT(24), 22, 8, 0x0224, 24, 0x0, 0x0, 0,
+		0x0224, 0),
 	PLL(CLK_APMIXED_UNIVPLL, "univpll", 0x0230, 0x023C, 0x00000001,
-		HAVE_RST_BAR, BIT(24), 22, 8, 0x0234, 24, 0x0, 0x0234, 0),
+		HAVE_RST_BAR, BIT(24), 22, 8, 0x0234, 24, 0x0, 0x0, 0,
+		0x0234, 0),
 	PLL(CLK_APMIXED_MFGPLL, "mfgpll", 0x0240, 0x024C, 0x00000001,
-		0, 0, 22, 8, 0x0244, 24, 0x0, 0x0244, 0),
+		0, 0, 22, 8, 0x0244, 24, 0x0, 0x0, 0, 0x0244, 0),
 	PLL(CLK_APMIXED_MSDCPLL, "msdcpll", 0x0250, 0x025C, 0x00000001,
-		0, 0, 22, 8, 0x0254, 24, 0x0, 0x0254, 0),
+		0, 0, 22, 8, 0x0254, 24, 0x0, 0x0, 0, 0x0254, 0),
 	PLL(CLK_APMIXED_TVDPLL, "tvdpll", 0x0260, 0x026C, 0x00000001,
-		0, 0, 22, 8, 0x0264, 24, 0x0, 0x0264, 0),
+		0, 0, 22, 8, 0x0264, 24, 0x0, 0x0, 0, 0x0264, 0),
 	PLL(CLK_APMIXED_MMPLL, "mmpll", 0x0270, 0x027C, 0x00000001,
-		HAVE_RST_BAR, BIT(23), 22, 8, 0x0274, 24, 0x0, 0x0274, 0),
+		HAVE_RST_BAR, BIT(23), 22, 8, 0x0274, 24, 0x0, 0x0, 0,
+		0x0274, 0),
 	PLL(CLK_APMIXED_APLL1, "apll1", 0x02A0, 0x02B0, 0x00000001,
-		0, 0, 32, 8, 0x02A0, 1, 0x0, 0x02A4, 0),
+		0, 0, 32, 8, 0x02A0, 1, 0x02A8, 0x0014, 0, 0x02A4, 0),
 	PLL(CLK_APMIXED_APLL2, "apll2", 0x02b4, 0x02c4, 0x00000001,
-		0, 0, 32, 8, 0x02b4, 1, 0x0, 0x02b8, 0),
+		0, 0, 32, 8, 0x02b4, 1, 0x02BC, 0x0014, 1, 0x02B8, 0),
 };
 
 static int clk_mt8183_apmixed_probe(struct platform_device *pdev)

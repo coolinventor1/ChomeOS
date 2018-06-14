@@ -16,6 +16,24 @@
       "revId": "9d732688a84a8c102a6dc76cbde397cd91a5cfc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b05a0e9_ddcf6796",
+        "filename": "drivers/i2c/i2c-core-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-06-14T23:45:17Z",
+      "side": 1,
+      "message": "that is right. Let me fix that.",
+      "parentUuid": "80fa7920_17e4b0ce",
+      "revId": "9d732688a84a8c102a6dc76cbde397cd91a5cfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

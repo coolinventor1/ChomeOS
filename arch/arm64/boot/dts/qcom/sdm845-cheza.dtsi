@@ -590,22 +590,6 @@
 	vdds-supply = <&vdda_mipi_dsi0_pll>;
 };
 
-&hsusb_phy0 {
-	status = "okay";
-
-	vdd-supply = <&vdda_usb1_ss_core>;
-	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
-	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
-};
-
-&hsusb_phy1 {
-	status = "okay";
-
-	vdd-supply = <&vdda_usb2_ss_core>;
-	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
-	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
-};
-
 edp_brij_i2c: &i2c3 {
 	status = "okay";
 
@@ -804,14 +788,14 @@ ap_ts_i2c: &i2c14 {
 	vdda-pll-max-microamp = <18300>;
 };
 
-&usb3 {
+&usb_1 {
 	status = "okay";
 
 	/* We'll use this as USB 2.0 only */
 	qcom,select-utmi-as-pipe-clk;
 };
 
-&usb3_hc {
+&usb_1_dwc3 {
 	/*
 	 * The hardware design intends this port to be hooked up in peripheral
 	 * mode, so we'll hardcode it here.  Some details:
@@ -848,23 +832,39 @@ ap_ts_i2c: &i2c14 {
 	maximum-speed = "high-speed";
 
 	/*
-	 * We don't need the usb3-phy since we run in USB 2.0 mode always,
-	 * so re-define these properties removing the USB 3 PHY reference.
+	 * We don't need the usb3-phy since we run in highspeed mode always, so
+	 * re-define these properties removing the superspeed USB PHY reference.
 	 */
-	phys = <&hsusb_phy0>;
+	phys = <&usb_1_hsphy>;
 	phy-names = "usb2-phy";
 };
 
-&usb3_uni {
+&usb_1_hsphy {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb1_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
+&usb_2 {
 	status = "okay";
 };
 
-&usb3_uni_hc {
+&usb_2_dwc3 {
 	/* We have this hooked up to a hub and we always use in host mode */
 	dr_mode = "host";
 };
 
-&usb3_uni_phy {
+&usb_2_hsphy {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb2_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
+&usb_2_qmpphy {
 	status = "okay";
 
 	vdda-phy-supply = <&vdda_usb2_ss_1p2>;

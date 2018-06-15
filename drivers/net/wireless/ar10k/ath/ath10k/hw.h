@@ -518,6 +518,8 @@ extern const struct ath10k_hw_ops qca6174_ops;
 
 extern const struct ath10k_hw_clk_params qca6174_clk[];
 
+/* Maximum number of Copy Engine's supported */
+#define CE_COUNT_MAX 12
 /* Number of Copy Engines supported */
 #define CE_COUNT ar->hw_values->ce_count
 
@@ -649,6 +651,7 @@ extern const struct ath10k_hw_clk_params qca6174_clk[];
 #define PCIE_INTR_CLR_ADDRESS			ar->regs->pcie_intr_clr_address
 #define SCRATCH_3_ADDRESS			ar->regs->scratch_3_address
 #define CPU_INTR_ADDRESS			0x0010
+#define FW_RAM_CONFIG_ADDRESS			0x0018
 
 #define CCNT_TO_MSEC(ar, x) ((x) / ar->hw_params.channel_counters_freq_hz)
 

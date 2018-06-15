@@ -22,6 +22,30 @@
       "revId": "53ae5eaa781719a3330d32483ae1c66459b5aee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ccc644_710923b0",
+        "filename": "Documentation/devicetree/bindings/i2c/i2c.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-15T14:42:45Z",
+      "side": 1,
+      "message": "Changing the text is fine by me, that does reflect what it\u0027s actually doing.",
+      "parentUuid": "7468845b_c186152e",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 58
+      },
+      "revId": "53ae5eaa781719a3330d32483ae1c66459b5aee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

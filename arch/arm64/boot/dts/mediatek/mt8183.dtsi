@@ -170,7 +170,7 @@
 	};
 
 	pio: pinctrl@1000b000 {
-		compatible = "mediatek,pinctrl";
+		compatible = "mediatek,mt8183-pinctrl";
 		reg = <0 0x1000b000 0 0x1000>;
 		mediatek,pctl-regmap = <&syscfg_pctl_a>,
 				       <&syscfg_pctl_0>,

@@ -566,22 +566,6 @@
 	vdds-supply = <&vdda_mipi_dsi1_pll>;
 };
 
-&hsusb_phy0 {
-	status = "okay";
-
-	vdd-supply = <&vdda_usb1_ss_core>;
-	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
-	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
-};
-
-&hsusb_phy1 {
-	status = "okay";
-
-	vdd-supply = <&vdda_usb2_ss_core>;
-	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
-	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
-};
-
 &i2c10 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -644,26 +628,34 @@
 	vdda-pll-max-microamp = <18300>;
 };
 
-&usb3 {
+&usb_1 {
 	status = "okay";
 };
 
-&usb3_hc {
+&usb_1_hc {
 	dr_mode = "host";
 };
 
-&usb3_phy {
+&usb_1_hsphy {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb1_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
+&usb_1_qmpphy {
 	status = "okay";
 
 	vdda-phy-supply = <&vdda_usb1_ss_1p2>;
 	vdda-pll-supply = <&vdda_usb1_ss_core>;
 };
 
-&usb3_uni {
+&usb_2 {
 	status = "okay";
 };
 
-&usb3_uni_hc {
+&usb_2_hc {
 	/*
 	 * NOTE: If you've got this hooked up to an OTG connector to a
 	 * non-compliant hub that works without vbus being provided then
@@ -672,11 +664,19 @@
 	dr_mode = "peripheral";
 };
 
-&usb3_uni_phy {
+&usb_2_qmpphy {
 	status = "okay";
 
 	vdda-phy-supply = <&vdda_usb2_ss_1p2>;
 	vdda-pll-supply = <&vdda_usb2_ss_core>;
+};
+
+&usb_2_hsphy {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb2_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
 };
 
 /* PINCTRL - additions to nodes defined in sdm845.dtsi */

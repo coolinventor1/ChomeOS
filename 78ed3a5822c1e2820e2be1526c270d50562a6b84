@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f39996f4_60351106",
+        "filename": "drivers/pkglist/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-16T01:58:38Z",
+      "side": 1,
+      "message": "I decided to remove this for the time being: with this uploaded, config normalization at any point was setting pkglist to m. Without this, pkglist (or esdfs) won\u0027t be enabled till we land the final change. However, I have tested these to compile and work with the config enabled so we should be able to land this patchset quickly.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "78ed3a5822c1e2820e2be1526c270d50562a6b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

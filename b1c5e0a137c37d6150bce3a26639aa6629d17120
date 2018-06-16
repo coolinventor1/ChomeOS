@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "394a2f8e_9d953af3",
+        "filename": "include/linux/cpufreq.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-16T00:46:26Z",
+      "side": 1,
+      "message": "Hmm, I guess upstream made this \u0027void\u0027? Should we backport that?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 3
+      },
+      "revId": "b1c5e0a137c37d6150bce3a26639aa6629d17120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

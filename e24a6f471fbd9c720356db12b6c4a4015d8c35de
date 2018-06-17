@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35c9ab9a_e2dcd6b1",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-06-17T23:15:49Z",
+      "side": 1,
+      "message": "This change broke all kernels \u003c 4.4, since the block below this #if is now dead code. :-/",
+      "range": {
+        "startLine": 1554,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 26
+      },
+      "revId": "e24a6f471fbd9c720356db12b6c4a4015d8c35de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

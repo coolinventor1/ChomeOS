@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4395abc2_1c460244",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-06-18T08:32:29Z",
+      "side": 1,
+      "message": "I did this in our internal tree:\n\n#if CFG80211_VERSION \u003c KERNEL_VERSION(4,4,0) ||\t\t\\\n\t(CFG80211_VERSION \u003e\u003d KERNEL_VERSION(4,5,0) \u0026\u0026\t\\\n\t CFG80211_VERSION \u003c KERNEL_VERSION(4,17,0))\n\nThat\u0027s because in the upstream kernel, only 4.17 got the ETSI stuff.  If you are going to backport ETSI to 4.14 as well, then we should add the \u003e\u003d 4.14 and \u003c 4.15 range here as well.  It\u0027s more complicated, but it will make sure it works if when you take a kernel \u003e\u003d 4.17.",
+      "revId": "25a922225ffa0cebb12ea5fe88c2cfda116b7ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2cae4c1_9fbafd77",
+        "filename": "drivers/char/tpm/cr50.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-06-18T16:26:34Z",
+      "side": 1,
+      "message": "Another unnecessary else.",
+      "revId": "16fa0496bcdc3ce05188108d077f596ac9c09baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

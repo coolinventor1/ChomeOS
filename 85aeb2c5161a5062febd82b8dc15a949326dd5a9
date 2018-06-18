@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce0cf3fb_6bc8cfe0",
+        "filename": "include/linux/security.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-06-18T14:57:56Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong: If I understand correctly the assumption is that we just give processes CAP_SETUID, and this hook artificially restricts what we can switch to? That\u0027d mean that any process which currently holds CAP_SETUID would only be able to exercise it if we declare all allowed target UIDs?",
+      "range": {
+        "startLine": 3281,
+        "startChar": 1,
+        "endLine": 3281,
+        "endChar": 10
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35442f81_889f4f72",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-06-18T14:57:56Z",
+      "side": 1,
+      "message": "This name is somewhat too generic for what the thing actually does.",
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ed304f_07367b74",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-06-18T14:57:56Z",
+      "side": 1,
+      "message": "No way to flush/remove existing policies?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

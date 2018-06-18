@@ -16,6 +16,24 @@
       "revId": "5f6859d6714a65636bd767c460fbb70f580b5005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9fde1a1_76be72e7",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1240537
+      },
+      "writtenOn": "2018-06-18T21:57:41Z",
+      "side": 1,
+      "message": "My mistake, this does fix the problem.",
+      "parentUuid": "846de290_75ca8c1d",
+      "revId": "5f6859d6714a65636bd767c460fbb70f580b5005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "ef4ce45c21e6676b4744a0ae4431c932aebf5365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894b4862_0b06dbb6",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-06-18T23:03:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cfb3798_3d167fbf",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "ef4ce45c21e6676b4744a0ae4431c932aebf5365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

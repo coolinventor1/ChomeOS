@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fc96bc7_2ff1cbb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-18T21:56:15Z",
+      "side": 1,
+      "message": "What is \"all this logic\"? You only need to to do a quick read I2C transaction from the address. Or the concern that firmware does not have support for the I2C controller? In this case I think we should rely on simply doing tests in individual drivers. Note that doing it in i2c core does not work on DT-based systems anyway, as devices are often are still powered down when they are instantiated and need to be powered up/reset (respecting device-specific timings).",
+      "parentUuid": "68768d25_7986af49",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760562cd_df4db56a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-18T20:01:57Z",
       "side": 1,
       "message": "But that binding and driver probing is done statically with HIDs. Are you sure all our drivers will properly fail a probe of \u0027basic ping\u0027 even when two different touch devices have the same i2c address?",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9896c6f6_61e4b2b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-18T21:56:15Z",
+      "side": 1,
+      "message": "They can not touch the same address, all different i2c controllers have _different_ addresses. If they were to have the same address one driver would be disrupting another, and the test that was invoked by \"linux,probe\" would not save us.\n\nAnd yes, they\u0027ll all fail, either gracefully or a bit more loudly, but fail nonetheless.",
+      "parentUuid": "760562cd_df4db56a",
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

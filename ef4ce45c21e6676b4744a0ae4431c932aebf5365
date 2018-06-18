@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfb3798_3d167fbf",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-06-18T21:53:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t SLB be here, since the schematic labels it GPIO\u003c4..1\u003e",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "ef4ce45c21e6676b4744a0ae4431c932aebf5365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

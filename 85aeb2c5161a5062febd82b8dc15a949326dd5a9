@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f58e8673_c4736f81",
+        "filename": "include/linux/security.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-18T15:17:37Z",
+      "side": 1,
+      "message": "Sorry I\u0027ll have to make that clear in the doc and in the comments here. The way I have envisioned/written it we don\u0027t actually give CAP_SETUID and then restrict setuid() calls based on a whitelist, instead we *enable* setuid() calls to go through even when a process doesn\u0027t have CAP_SETUID, as long as the current and target UIDs follow an installed whitelist policy. This way seemed to make more sense to me so we don\u0027t have to chase down any weird side effects of having CAP_SETUID, and we know we\u0027re just altering the behavior of the setuid() syscall and nothing else.",
+      "parentUuid": "ce0cf3fb_6bc8cfe0",
+      "range": {
+        "startLine": 3281,
+        "startChar": 1,
+        "endLine": 3281,
+        "endChar": 10
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35442f81_889f4f72",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 36
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b30551a3_bb6a4b2f",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-18T15:17:37Z",
+      "side": 1,
+      "message": "Agreed, thinking of a better name.",
+      "parentUuid": "35442f81_889f4f72",
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24ed304f_07367b74",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 36
@@ -53,6 +95,30 @@
       "writtenOn": "2018-06-18T14:57:56Z",
       "side": 1,
       "message": "No way to flush/remove existing policies?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b046df4a_c5a47980",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-18T15:17:37Z",
+      "side": 1,
+      "message": "Nope. Good point, I\u0027ll add one. Should just be able to flush entries from the hash table that stores the whitelist.",
+      "parentUuid": "24ed304f_07367b74",
       "range": {
         "startLine": 340,
         "startChar": 0,

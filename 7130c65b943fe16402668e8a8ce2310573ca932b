@@ -339,6 +339,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631fbfb3_5bfdc1ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T23:46:52Z",
+      "side": 1,
+      "message": "Right, so it was indeed Atmel driver that was getting confused between application/bootloader mode and different slave addresses. I have since fixed it up so it handles the case properly and does not wait long for reset to complete if it can\u0027t even ping the device after properly powering it on.\n\nAs far as debugging goes we own the kernel and all the drivers, so as long as devices is on AVL it is our responsibility to tune them properly. Using i2c_new_probed_dveice() might sound attractive but is not really reliable if you do not start with firmware powering up all rails (like we used to do in squawks era).",
+      "parentUuid": "084c754c_eb0fefd8",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

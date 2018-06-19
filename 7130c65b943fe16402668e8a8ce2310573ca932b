@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "0bddb4ec_0559a97e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T22:21:59Z",
+      "side": 1,
+      "message": "\"It\" is i2c_new_probed_device() in i2c-core which calls i2c_default_probe() which is essentially i2c_smbus_xfer(adap, addr, 0, I2C_SMBUS_WRITE, 0, I2C_SMBUS_QUICK, NULL) - a quick dummy write. Note that it does not do any power up, nor does attach device to a power domain, nor reset it, nor handle scenarios where dependent blocks (GPIO, clocks, etc, etc) are not ready yet. It may have been working by pure luck on older x86 platforms, but it is not something we should rely on and solidify in firmware (by the way of these new device properties).",
+      "parentUuid": "05ba069b_8c146e19",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760562cd_df4db56a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -246,6 +264,24 @@
       "side": 1,
       "message": "For being only 2 years ago I have only the faintest of recollection of that conversation.",
       "parentUuid": "62af35f4_41d96fa3",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461ecc8b_a0703dcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T22:21:59Z",
+      "side": 1,
+      "message": "Aaron: we really can not put unrelated I2C devices with the same addresses on the same i2c bus and have it work. This is not how I2C works. Slaves are uniquely identified by their slave addresses on a bus and there can not be any collisions. If 2 slaves have the same address they have to be on separate I2C buses.\n\nAs for why we have i2c_new_probed_device() is because at some point Atmel touch driver was confused (Atmel controllers, among others, change their slave address when switching between application and bootloader mode). Also someone might have been trying to be \"neat\" and hide non-existent devices, but their presence is not really a problem. We ship ARM devices with 2+ touchscreens described in DT and create I2C slaves from DT and then drivers figure it out.\n\nSo my opinion: we should revert this patch, not use the \"linux,probed\" property in ACPI (nor in DT), and rely on the drivers to do full probing sequence, as we do in DT case. And if someone feels that we should not instantiate \"dead\" devices we should implement proper _STA, and have I2C core attache device to power domain and evaluate _STA (I guess we\u0027d need _PRE/_PSE support too) before instantiating the device.",
+      "parentUuid": "f10e8460_68495edc",
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

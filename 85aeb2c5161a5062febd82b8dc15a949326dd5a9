@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "74e9a0e9_dc6c4c5d",
+        "filename": "include/linux/security.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-19T15:17:03Z",
+      "side": 1,
+      "message": "keescook@ agrees that keeping CAP_SETUID and restricting its behavior through the hooks is probably the way to go. I\u0027ll revise the code to do this.",
+      "parentUuid": "f58e8673_c4736f81",
+      "range": {
+        "startLine": 3281,
+        "startChar": 1,
+        "endLine": 3281,
+        "endChar": 10
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35442f81_889f4f72",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 36
@@ -81,6 +105,24 @@
       "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16be6cd_6e0fc2f3",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-19T15:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b30551a3_bb6a4b2f",
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +170,30 @@
       "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b29289_ce5bd894",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-06-19T15:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b046df4a_c5a47980",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "85aeb2c5161a5062febd82b8dc15a949326dd5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

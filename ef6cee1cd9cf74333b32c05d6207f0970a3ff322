@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58211bfc_5da22777",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-19T20:09:49Z",
+      "side": 1,
+      "message": "Why not just return the value from the case body here?",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da5de3d_e4cfa03b",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-19T20:09:49Z",
+      "side": 1,
+      "message": "Is there any reason why we shouldn\u0027t use intel_pmc_s0ix_counter_read() on all platforms? I see that intel_pmc_slp_s0_counter_read() was removed in upstream kernels:\n  https://patchwork.kernel.org/patch/9831229",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c284c27_5c102b7e",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-19T20:09:49Z",
+      "side": 1,
+      "message": "Use /* */ for C comment style?",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

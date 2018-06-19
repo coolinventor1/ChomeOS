@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fb5e391_ed99ef52",
+        "filename": "drivers/gpio/gpiolib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-19T20:11:05Z",
+      "side": 1,
+      "message": "nit: in the upstream commit, this comes _after_ gpiochip_irqchip_init_valid_mask().  Can you match?",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1300,
+        "endChar": 0
+      },
+      "revId": "f7ab63c0241cb7e3987a50150a130ad45197ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -105,6 +105,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fe2c13_bec65ac9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-06-19T08:02:55Z",
+      "side": 1,
+      "message": "There could be another issue here. ACPI turns power on to the devices before instantiating them. If multiple devices are allowed to be instantiated, then during the device to driver binding, if probe for a device fails, PM domain might be detached for that device which could result in power resource for the device being turned off. In the dual-sourcing case, we would have devices sharing the same GPIOs for power/reset lines. This could mean that we disable the power resource for the device resulting in failure to probe for device which was actually present.",
+      "parentUuid": "0dc3e9ef_a6d654e2",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

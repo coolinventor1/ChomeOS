@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1e6ff924_d9355822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T19:30:02Z",
+      "side": 1,
+      "message": "No, it literally does a quick dummy write I2C transaction and if device happens to be powered up and reset properly you will not get an error and i2c core will conclude that there is an alive device at that address. What kind of device (expected vs unexpected, etc) it makes no assumption.",
+      "parentUuid": "2f3fc62a_e7345138",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760562cd_df4db56a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "There could be another issue here. ACPI turns power on to the devices before instantiating them. If multiple devices are allowed to be instantiated, then during the device to driver binding, if probe for a device fails, PM domain might be detached for that device which could result in power resource for the device being turned off. In the dual-sourcing case, we would have devices sharing the same GPIOs for power/reset lines. This could mean that we disable the power resource for the device resulting in failure to probe for device which was actually present.",
       "parentUuid": "0dc3e9ef_a6d654e2",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67578311_d301c30e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T19:30:02Z",
+      "side": 1,
+      "message": "Aaron: there are no such devices. All our dual-sourced components have separate addresses: synaptics vs atmel vs elan. They never share i2c slave address, otherwise we\u0027d never be able to \"probe\" them as we would never know if device returns errors because it is broken or because we are talking to a wrong device.\n\nIt all stems from the fact that I2C bus is neither hot-pluggable nor auto-discoverable. There are no VID/PID query to determine the kind of device attached, so slave address is the device identifier.\n\nFurquan: on DT side we rely on having a reset line (GPIO) arbitrate access to the peripheral in case of dual sourcing. One driver tries to power up/reset the device, tries probing, if device is not there it releases  reset line/powers dowin rails and lets another driver try it. For ACPI power control you\u0027d need proper refcount so for shared rails one actor can not shut off power for other devices. I think it is needed even in absence of dual-sourced components.",
+      "parentUuid": "f8fe2c13_bec65ac9",
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

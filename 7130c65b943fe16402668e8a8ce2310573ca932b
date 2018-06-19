@@ -213,6 +213,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62af35f4_41d96fa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-06-19T21:56:27Z",
+      "side": 1,
+      "message": "At one point we had i2c_new_probed_device by default. But then we ran into issues with H1: https://b.corp.google.com/issues/35579784 which got confused by the probe.",
+      "parentUuid": "d4eca38b_746592e0",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

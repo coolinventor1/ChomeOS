@@ -285,6 +285,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34dad133_a0700313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-06-19T22:32:08Z",
+      "side": 1,
+      "message": "There is a disconnect between ACPI and I2C probing because ACPI _STA can\u0027t issue I2C transactions itself so it can\u0027t probe a device that way.  There would need to be some other signal to know what is present.",
+      "parentUuid": "461ecc8b_a0703dcc",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -321,6 +321,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084c754c_eb0fefd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-06-19T22:59:20Z",
+      "side": 1,
+      "message": "I would say it is an architectural limitation because I2C controllers are a platform implementation detail and there is no common driver possible.  I could see ACPI eventually gaining this feature, but it would have to be done together with the OS implementing a path allowing ACPI to do random transactions on the I2C buses.  And it would probably be a disaster, can you imagine what BIOS might try to do to devices the OS is trying to use??\n\nWe could obviously implement a (messy) driver directly in ASL, but that would conflict with the kernel wanting to use that same controller.  Intel\u0027s legacy SMBUS controller has an \"ownership\" feature (register bits) allowing it to be shared \"safely\" with SMI handlers similar to this idea..\n\nIf you follow through to the bug when the probed call was added (to ACPI) it was to fix an issue resulting in a 1 second boot time hit.  Obviously things have changed in 4+ years time so the behavior in a new kernel may not be the same.  And it is likely that this particular issue could have been fixed in the driver itself.\n\nAdding the (default) probed meant that we didn\u0027t have to spend time debugging slow boot times on partner devices that happen to use different configurations in the future.  Typically the OEM/ODM is less equipped to handle debug in the kernel..",
+      "parentUuid": "f70f7bcd_bdc27ac1",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -303,6 +303,24 @@
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70f7bcd_bdc27ac1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-19T22:37:29Z",
+      "side": 1,
+      "message": "Duncan: is it disallowed by ACPI spec or simply implementation detail?\n\nIf we can\u0027t do proper probe in _STA then let drivers figure it out. The original CL introducing use if i2c_new_probed_device was:\n\n\"    CHROMIUM: i2c / ACPI : use i2c_new_probed_device\n    \n    Currently we describe devices that may or may not exist,\n    but acpi_i2c_add_device always uses i2c_new_device, which\n    results in a call to the driver\u0027s init. This may result\n    in extra sysfs nodes in /sys/bus/i2c/devices for devices\n    that don\u0027t exist on the system, but also may affect boot time\n    as we have to time out in each of the drivers.\"\n\nExtra sysfs nodes is hardly a big issue and as far as probe delays: we use parallel probes for these peripherals so we do not block boot sequence, and it is much safer to let driver properly power up and reset the device instead of hoping it is alive enough when i2c_new_probed_device() is called and does a very basic \"ping\".",
+      "parentUuid": "34dad133_a0700313",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

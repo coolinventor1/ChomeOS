@@ -850,13 +850,17 @@ static int __maybe_unused gpio_keys_suspend(struct device *dev)
 {
 	struct gpio_keys_drvdata *ddata = dev_get_drvdata(dev);
 	struct input_dev *input = ddata->input;
-	int i;
+	int i, error;
 
 	if (device_may_wakeup(dev)) {
 		for (i = 0; i < ddata->pdata->nbuttons; i++) {
 			struct gpio_button_data *bdata = &ddata->data[i];
-			if (bdata->button->wakeup)
-				enable_irq_wake(bdata->irq);
+			if (bdata->button->wakeup && !bdata->suspended) {
+				error = enable_irq_wake(bdata->irq);
+				if (error)
+					return error;
+			}
+
 			bdata->suspended = true;
 		}
 	} else {
@@ -879,8 +883,11 @@ static int __maybe_unused gpio_keys_resume(struct device *dev)
 	if (device_may_wakeup(dev)) {
 		for (i = 0; i < ddata->pdata->nbuttons; i++) {
 			struct gpio_button_data *bdata = &ddata->data[i];
-			if (bdata->button->wakeup)
-				disable_irq_wake(bdata->irq);
+			if (bdata->button->wakeup && bdata->suspended)
+				error = disable_irq_wake(bdata->irq);
+				if (error)
+					return error;
+
 			bdata->suspended = false;
 		}
 	} else {

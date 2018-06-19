@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "05ba069b_8c146e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-06-19T21:47:16Z",
+      "side": 1,
+      "message": "What is \u0027it\u0027 in the situation you described, Dmitry? The core or the driver?",
+      "parentUuid": "1e6ff924_d9355822",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760562cd_df4db56a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "The refcount scheme would work only if the PowerResource for two ACPI objects is the same i.e. ACPI object for ELAN device and ACPI object for Atmel device are sharing the same PowerResource. However, we have seen in practice that different vendors have different requirements w.r.t. timing on power-on and power-off sequence as well as difference in GPIOs i.e. some might have reset/enable whereas others might have reset/enable/stop GPIOs. If we had to rely on the PowerResource refcnt we will have to get a common denominator among the different timings and GPIOs which could mean:\n1. more delay on some components (where it is not required)\n2. enabling of GPIOs which are unused by a particular device.\n\nOne difference between the way DT and ACPI works is that PowerResource is not managed by the probing driver in case of ACPI. Instead the ACPI subsystem ensures that a device is powered and enabled before its driver attempts to talk to it.",
       "parentUuid": "67578311_d301c30e",
+      "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4eca38b_746592e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-06-19T21:47:16Z",
+      "side": 1,
+      "message": "Perhaps I misremembered w.r.t same address. But I think the lack of collisions is largely because we\u0027re not really putting multiple types of devices on the same bus.\n\nlinux,probed was added for a reason. So what exactly is that? i2c_new_probed_device() obviously has different semantics than i2c_new_device() given the existence of this patch. What is your proposal for fixing the problems we have which necessitated this patch to begin with. linux,probed is in fact sw behavior, but it\u0027s a linux kernel software behavior which is the problem. Can we push i2c_new_probed_device() through the core path by default instead of i2c_new_device()?",
+      "parentUuid": "5707178a_1fcfc241",
       "revId": "7130c65b943fe16402668e8a8ce2310573ca932b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

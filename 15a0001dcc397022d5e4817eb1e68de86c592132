@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dda3795b_a3dd4b2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-20T16:19:04Z",
+      "side": 1,
+      "message": "Yet another custom driver abusing min/max_freq ... I guess that comes with poor variable names (these values are technically the limits requested by userspace)",
+      "revId": "15a0001dcc397022d5e4817eb1e68de86c592132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aca91ae3_77632644",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-06-20T05:09:23Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "58211bfc_5da22777",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2da5de3d_e4cfa03b",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "41b1ff9e_380d72b6",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-06-20T05:09:23Z",
+      "side": 1,
+      "message": "Yes, that API is only for Intel Core and not for Atom based. That was removed from mainline because there was no consumer for it in mainline since this framework is not accepted upstream yet.",
+      "parentUuid": "2da5de3d_e4cfa03b",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c284c27_5c102b7e",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2018-06-19T20:09:49Z",
       "side": 1,
       "message": "Use /* */ for C comment style?",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4510e596_b1d537c6",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-06-20T05:09:23Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "3c284c27_5c102b7e",
       "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

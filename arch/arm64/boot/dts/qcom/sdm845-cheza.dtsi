@@ -99,6 +99,20 @@
 		regulator-boot-on;
 	};
 
+
+	hack-deassert-amp-reset-l {
+		compatible = "regulator-fixed";
+		regulator-name = "hack-deassert-amp-reset-";
+		pinctrl-names = "default";
+		pinctrl-0 = <&amp_reset_l>;
+
+		enable-active-high;
+		gpio = <&tlmm 75 GPIO_ACTIVE_HIGH>;
+
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
 	edp_panel_bias: regulator-edp-panel-bias {
@@ -419,6 +433,9 @@
 			regulator-allowed-modes =
 				<RPMH_REGULATOR_MODE_LPM
 				 RPMH_REGULATOR_MODE_HPM>;
+
+			regulator-always-on;
+			regulator-boot-on;
 		};
 
 		src_pp1800_l15a: ldo15 {
@@ -964,6 +981,17 @@ ap_ts_i2c: &i2c14 {
 /* PINCTRL - board-specific pinctrl */
 
 &tlmm {
+	amp_reset_l: amp-reset-l {
+		pinmux {
+			pins = "gpio75";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio75";
+			bias-disable;
+		};
+	};
 	ap_rst_req: ap-rst-req {
 		pinmux {
 			pins = "gpio116";

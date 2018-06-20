@@ -535,6 +535,17 @@
 				status = "disabled";
 			};
 
+		geniqup@8c0000 {
+			compatible = "qcom,geni-se-qup";
+			reg = <0x8c0000 0x6000>;
+			clock-names = "m-ahb", "s-ahb";
+			clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
+				<&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges;
+			status = "disabled";
+		};
 			i2c10: i2c@a88000 {
 				compatible = "qcom,geni-i2c";
 				reg = <0xa88000 0x4000>;

@@ -1039,14 +1039,6 @@ static void virtnet_napi_tx_enable(struct virtnet_info *vi,
 	if (!napi->weight)
 		return;
 
-	/* Tx napi touches cachelines on the cpu handling tx interrupts. Only
-	 * enable the feature if this is likely affine with the transmit path.
-	 */
-	if (!vi->affinity_hint_set) {
-		napi->weight = 0;
-		return;
-	}
-
 	return virtnet_napi_enable(vq, napi);
 }
 

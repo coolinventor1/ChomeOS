@@ -16,6 +16,29 @@
       "revId": "15a0001dcc397022d5e4817eb1e68de86c592132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18185df_2954b02a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-06-20T19:41:39Z",
+      "side": 1,
+      "message": "Can you please file a bug against the actual img driver, and then we can ask IMG to fix.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "15a0001dcc397022d5e4817eb1e68de86c592132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

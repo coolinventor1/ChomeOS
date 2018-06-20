@@ -1193,6 +1193,12 @@ void rkisp1_isp_isr(unsigned int isp_mis, struct rkisp1_device *dev)
 		if (isp_ris & (CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
 				CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY))
 			rkisp1_stats_isr(&dev->stats_vdev, isp_ris);
+
+		/*
+		 * ISP finished outputting the frame to MIs.
+		 * Next MI interrupts are going to be for this frame.
+		 */
+		dev->mi_ready = 0;
 	}
 
 	/*

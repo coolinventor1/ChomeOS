@@ -341,6 +341,17 @@ struct sta_info *sta_info_alloc(struct ieee80211_sub_if_data *sdata,
 	/* Mark TID as unreserved */
 	sta->reserved_tid = IEEE80211_TID_UNRESERVED;
 
+	/* Update the interface multicast and broadcast default RX rate
+	 * to STA RX limit
+	 */
+	sta->mc_rx_limit.rate = sdata->mc_rx_limit_rate;
+	sta->bc_rx_limit.rate = sdata->bc_rx_limit_rate;
+	/* Set the burst size as MTU per rate */
+	sta->mc_rx_limit.burst_size = skblen_to_ns(sta->mc_rx_limit.rate,
+						   IEEE80211_MAX_DATA_LEN);
+	sta->bc_rx_limit.burst_size = skblen_to_ns(sta->bc_rx_limit.rate,
+						   IEEE80211_MAX_DATA_LEN);
+
 	ktime_get_ts(&uptime);
 	sta->last_connected = uptime.tv_sec;
 	ewma_init(&sta->avg_signal, 1024, 8);

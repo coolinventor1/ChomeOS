@@ -104,6 +104,24 @@
       "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9052f498_43152b91",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-06-20T19:39:58Z",
+      "side": 1,
+      "message": "If i return a non zero from this function, the system should abort s2idle and initiate a wake which is not happening right now. s2idle_wake() is not causing the system to wake up. I am debugging that but any pointers are welcome.",
+      "parentUuid": "4510e596_b1d537c6",
+      "revId": "ef6cee1cd9cf74333b32c05d6207f0970a3ff322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

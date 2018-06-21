@@ -150,3 +150,77 @@ You will see below kernel message lines::
 
 The debug device works now. You can use any communication or debugging
 program to talk between the host and the target.
+
+Character Device
+================
+
+The DBC Framework now supports a character Device interface along with
+the Standard Serial TTY interface.
+
+Make sure DBC support is enabled in your kernel by CONFIG_USB_XHCI_DBGCAP.
+A sysfs attribute under the xHCI device node is used to enable or disable DbC.
+By default, DbC is disabled::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# cat dbc
+  disabled
+
+A sysfs attribute under the xHCI device node is used to choose between
+tty and cdev interface. If the value of the attribute dbc_func is 1
+then standard tty interface is configured , if it is 0 a cdev inferface
+is configured. By Default, tty interface is configured::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# cat dbc_func
+  1
+
+Inorder to use cdev interface, first change dbc_func attribute to 0::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# echo 0 > dbc_func
+
+Enable DbC with the following command::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# echo enable > dbc
+
+You can check the DbC state at anytime::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# cat dbc
+  enabled
+
+Connect the debug target to the debug host with a USB 3.0 super-
+speed A-to-A debugging cable. You can see a cdev /dev/dbc_raw created
+on the debug target. You will see below kernel prints::
+
+	root@target:dmesg | grep DbC
+	[    4.298556] xhci_hcd 0000:00:15.0: DbC now attached to /dev/dbc_raw
+	[   19.245658] xhci_hcd 0000:00:15.0: DbC connected
+	[   19.493891] xhci_hcd 0000:00:15.0: DbC configured
+
+Accordingly, the DbC state has been brought up to::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# cat dbc
+  configured
+
+On the debug host, you will see the debug device has been enumerated.
+You will see below kernel prints::
+
+  root@host: tail -f /var/log/kern.log
+  [521246.170380] usb 4-6: new SuperSpeed USB device number 20 using xhci_hcd
+  [521246.190524] usb 4-6: LPM exit latency is zeroed, disabling LPM.
+  [521246.190777] usb 4-6: New USB device found, idVendor=1d6b, idProduct=0010
+  [521246.190780] usb 4-6: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+  [521246.190783] usb 4-6: Product: Linux
+  [521246.190784] usb 4-6: Manufacturer: Linux
+  [521246.190786] usb 4-6: SerialNumber: 0001
+
+The debug device is connected now. You can use the cdev interface
+provided in any framework or application.
+
+To change the interface back to standard tty, first disconnect the debug
+cable if connected. Disable DbC with the following command::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# echo disable > dbc
+
+Change the value of dbc_func attribute corresponding to tty interface::
+
+  root@target:/sys/bus/pci/devices/0000:00:14.0# echo 1 > dbc_func
+
+You can follow doc on Serial TTY to get a tty interface activated.

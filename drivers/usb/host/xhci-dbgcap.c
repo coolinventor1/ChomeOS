@@ -1191,7 +1191,7 @@ static int xhci_do_dbc_desc_init(void)
 	dbc_info.vid = DBC_VENDOR_ID;
 	dbc_info.pid = DBC_PRODUCT_ID;
 	dbc_info.device_rev = DBC_DEVICE_REV;
-	dbc_info.func = DBC_FUNC_TTY;
+	dbc_info.func = DBC_FUNC_RAW; //DBC_FUNC_TTY;
 	return 0;
 }
 

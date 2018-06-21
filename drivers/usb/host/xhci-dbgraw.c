@@ -148,6 +148,8 @@ static ssize_t dbc_read(struct file *fp, char __user *buf,
 
 	if (!_dbc_dev)
 		return -ENODEV;
+	while (dbc->state != DS_CONFIGURED )
+		msleep(1000);
 
 	if (dbc_lock(&dev->read_excl))
 		return -EBUSY;

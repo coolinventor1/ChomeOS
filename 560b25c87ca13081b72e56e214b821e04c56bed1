@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74295ef7_18425e05",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T04:56:28Z",
+      "side": 1,
+      "message": "It seems that this assignment is not needed?",
+      "range": {
+        "startLine": 978,
+        "startChar": 21,
+        "endLine": 978,
+        "endChar": 48
+      },
+      "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92e3294_f8906ebb",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T04:56:28Z",
+      "side": 1,
+      "message": "Can we simply continue the execution here without returning -EAGAIN?",
+      "range": {
+        "startLine": 1030,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 17
+      },
+      "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

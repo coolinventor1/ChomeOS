@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "effc86a3_a4623604",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T08:47:59Z",
+      "side": 1,
+      "message": "I see. I suppose we won\u0027t have cases where isp_dev-\u003ebuf_sequence_id wraps around before buf-\u003esequence_id does?",
+      "parentUuid": "fe52b191_4c87f8b8",
+      "range": {
+        "startLine": 1001,
+        "startChar": 3,
+        "endLine": 1001,
+        "endChar": 21
+      },
+      "revId": "56a6d4a06bd583fec98d05ec9f84c79c48ec3369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be5d0816_fc4335ea",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 8

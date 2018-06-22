@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f49b1eb5_688a6bad",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-22T02:39:45Z",
+      "side": 1,
+      "message": "Looks like the latest FROMLIST v5 is still missing it. How was this tested for upstream submission?",
+      "revId": "d2f2a8cf28d6f11e2a4fd57a1942d1794429ef34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

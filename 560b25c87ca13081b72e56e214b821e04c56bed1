@@ -117,6 +117,30 @@
       "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a7f319_202d0278",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-22T06:14:24Z",
+      "side": 1,
+      "message": "Yes, that\u0027s roughly what I had in mind with the alternative approach in my reply. Actually it looks quite good, so will upload it soon.",
+      "parentUuid": "629dc364_3f00e20f",
+      "range": {
+        "startLine": 1030,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 17
+      },
+      "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

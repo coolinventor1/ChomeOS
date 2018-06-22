@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc1d5c20_14aa6654",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T08:25:09Z",
+      "side": 1,
+      "message": "Do you mean \"the old ones\" here?",
+      "range": {
+        "startLine": 999,
+        "startChar": 48,
+        "endLine": 999,
+        "endChar": 52
+      },
+      "revId": "56a6d4a06bd583fec98d05ec9f84c79c48ec3369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e9d686_ba97ad76",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T08:25:09Z",
+      "side": 1,
+      "message": "Perhaps we can record the min sequence id directly?\n\n  min_sequence_id \u003d -1ULL;\n\n  \u003c...\u003e\n\n  if (buf-\u003esequence_id \u003c min_sequence_id) {\n    min_sequence_id \u003d buf-\u003esequence_id;\n    have_buffers \u003d 0;\n  }\n\nBy the way, we don\u0027t seem to consider the case where the sequence id wraps around, but I guess it\u0027s technically impossible to happen if we use u64 as sequence id.",
+      "range": {
+        "startLine": 1001,
+        "startChar": 3,
+        "endLine": 1001,
+        "endChar": 21
+      },
+      "revId": "56a6d4a06bd583fec98d05ec9f84c79c48ec3369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5d0816_fc4335ea",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T08:25:09Z",
+      "side": 1,
+      "message": "And we can check (buf-\u003esequence_id \u003d\u003d min_sequence_id) here.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 6,
+        "endLine": 1005,
+        "endChar": 24
+      },
+      "revId": "56a6d4a06bd583fec98d05ec9f84c79c48ec3369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba02c202_f64e18ec",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-06-22T08:25:09Z",
+      "side": 1,
+      "message": "And I think we should also set |isp_dev-\u003ebuf_sequence_id| to |min_sequence_id| here.",
+      "revId": "56a6d4a06bd583fec98d05ec9f84c79c48ec3369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,29 @@
       "revId": "d2f2a8cf28d6f11e2a4fd57a1942d1794429ef34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bec1ac0_a26a9597",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2018-06-22T03:29:32Z",
+      "side": 1,
+      "message": "As Tomasz said, this should be aligned to FROMLIST v5 change, use new compatible string - \u0027asahi-kasei,ak7375\u0027 and the coreboot need also do corresponding update.",
+      "range": {
+        "startLine": 263,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 32
+      },
+      "revId": "d2f2a8cf28d6f11e2a4fd57a1942d1794429ef34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

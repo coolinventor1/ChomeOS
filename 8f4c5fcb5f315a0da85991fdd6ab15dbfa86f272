@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "877d9a9d_33d96937",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-06-22T00:04:39Z",
+      "side": 1,
+      "message": "Eventually we should be able to put our finger on the PMIC and see some change in sysfs for the thermal zone.",
+      "revId": "8f4c5fcb5f315a0da85991fdd6ab15dbfa86f272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a88748a_b7390978",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-22T05:53:29Z",
+      "side": 1,
+      "message": "Right, let me remove it.",
+      "parentUuid": "74295ef7_18425e05",
+      "range": {
+        "startLine": 978,
+        "startChar": 21,
+        "endLine": 978,
+        "endChar": 48
+      },
+      "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c92e3294_f8906ebb",
         "filename": "drivers/media/platform/rockchip/isp1/capture.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-22T04:56:28Z",
       "side": 1,
       "message": "Can we simply continue the execution here without returning -EAGAIN?",
+      "range": {
+        "startLine": 1030,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 17
+      },
+      "revId": "560b25c87ca13081b72e56e214b821e04c56bed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2e3912_6f057db1",
+        "filename": "drivers/media/platform/rockchip/isp1/capture.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-22T05:53:29Z",
+      "side": 1,
+      "message": "We would have to restart from the top to pick the buffers matching next_sequence_id. To avoid goto or further indenting the code with a loop, we return -EAGAIN here and the caller calls us again.\n\nWe could technically save the buffers in a local array variable and index valid entries using have_matching_buffers. Let me give it a try and see if it simplifies or complicates things.",
+      "parentUuid": "c92e3294_f8906ebb",
       "range": {
         "startLine": 1030,
         "startChar": 2,

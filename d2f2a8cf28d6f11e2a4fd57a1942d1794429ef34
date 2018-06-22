@@ -16,6 +16,24 @@
       "revId": "d2f2a8cf28d6f11e2a4fd57a1942d1794429ef34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79165ae2_1084dde6",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-22T03:14:18Z",
+      "side": 1,
+      "message": "Actually, this shouldn\u0027t be needed, according to https://www.kernel.org/doc/Documentation/acpi/enumeration.txt. According to the same documentation, related coreboot CL (https://review.coreboot.org/c/coreboot/+/26283/9) is buggy and I posted comments there.",
+      "parentUuid": "f49b1eb5_688a6bad",
+      "revId": "d2f2a8cf28d6f11e2a4fd57a1942d1794429ef34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

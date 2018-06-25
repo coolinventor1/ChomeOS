@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84be1341_e86344d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-25T11:52:21Z",
+      "side": 1,
+      "message": "This should be the line separating the original commit message from our additions.",
+      "revId": "8e4f4eb131d8a905467916b1dd359725242a6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2513690_164fc6c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-25T11:52:21Z",
+      "side": 1,
+      "message": "These sign-offs seems to belong to original commit message.\n\nJust in case, there is no need to duplicate the sign-off of the person cherry picking here, if it\u0027s already included in original patch/commit.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "8e4f4eb131d8a905467916b1dd359725242a6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

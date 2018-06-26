@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "277fb4ae_70e902a4",
+        "filename": "Documentation/devicetree/bindings/iio/proximity/sx9310.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "expand",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41115855_d71a358d",
+        "filename": "drivers/iio/proximity/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "should go before SX9500, alpha order",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e093d439_36ab211f",
+        "filename": "drivers/iio/proximity/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "alphabetic order.",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e341aab0_82748a4d",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "To avoid spelling mistake and reduce the number of line, define a macro:\n## could not find a way to uppercase, so both name and ref are needed.\nSX9310_REG_CONFIG(_name, _reg, _def) \\         \n{ \\\n  .acpi_register_name \u003d SX9310_ACPI_DRIVER_NAME \", reg_\" #_name,\n  .reg \u003d SX9310_REG_##_reg,\n  .def \u003d _def,\n}",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ae4a1f_b5ece4dc",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "When we talked with Semtech, 0x12 was wrong as we set that register too early.",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82cc48fa_96374888",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "dev_error, this is not expected to get anything but int.",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf5775b_278ee218",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "dev_dbg: we can image to omit default values.",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49837cfe_564d9d8c",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "use devm_iio_triggered_buffer_setup, no need to cleanup. [I pulled devm_ functions from upstream CL:389791, it will make porting to 4.14 or upstrean easier]. [And I am flip floping from a previous comment]",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0cb62c_eec70532",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "nit: replace CONFIG_PM_SLEEP by static int __maybe_unused ...._suspend/_resume",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334384ab_fbc1a834",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d0b51d_7acf1a53",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "define and use SX9310_ACPI_DRIVER_NAME",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d5b5c4_a6c614f7",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "use SX9310_DRIVER_NAME",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adc9caa_bcbe1797",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "use SX9310_DRIVER_NAME",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e3d6009_244f638d",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-26T21:37:11Z",
+      "side": 1,
+      "message": "ident",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

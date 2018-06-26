@@ -16,6 +16,24 @@
       "revId": "7d355f5ea84aca89bcf3c06f328a1921c066b96e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f043745_e475376e",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Moved at the end and set default value to 0x10.",
+      "parentUuid": "2b505c91_cf187b71",
+      "revId": "7d355f5ea84aca89bcf3c06f328a1921c066b96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

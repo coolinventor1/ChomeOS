@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1e9b258c_ec051988",
+        "filename": "drivers/iio/proximity/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41115855_d71a358d",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e093d439_36ab211f",
         "filename": "drivers/iio/proximity/Makefile",
         "patchSetId": 8
@@ -50,6 +68,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03d61ba_e37c6ef2",
+        "filename": "drivers/iio/proximity/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e093d439_36ab211f",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "2887a48e_87a2e3db",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e341aab0_82748a4d",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2ae4a1f_b5ece4dc",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -84,6 +138,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ce0dd8_ba291625",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ae4a1f_b5ece4dc",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "dabbd3b9_8f157def",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82cc48fa_96374888",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adf5775b_278ee218",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -118,6 +208,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5de381_1004c529",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf5775b_278ee218",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "2ed57877_8876740b",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49837cfe_564d9d8c",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a0cb62c_eec70532",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -152,6 +278,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290d42a0_3c03ef4b",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0cb62c_eec70532",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "9df19059_ce1d08f4",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334384ab_fbc1a834",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0d0b51d_7acf1a53",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -186,6 +348,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebeec4c5_beaa58f8",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d0b51d_7acf1a53",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "2bc8d92f_7271996f",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d5b5c4_a6c614f7",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adc9caa_bcbe1797",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "7c5fdd24_bf9ce61f",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3adc9caa_bcbe1797",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e3d6009_244f638d",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 8
@@ -237,6 +453,24 @@
       "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a18e786_731b88aa",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-06-26T22:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3d6009_244f638d",
+      "revId": "926751a09c15d978ef6f1ab9410a5c042dc1eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

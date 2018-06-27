@@ -492,6 +492,11 @@
 		status = "disabled";
 	};
 
+	efuse: efuse@11f10000 {
+		compatible = "mediatek,efuse";
+		reg = <0 0x11f10000 0 0x1000>;
+	};
+
 	u3phy: usb-phy@11f40000 {
 		compatible = "mediatek,generic-tphy-v2";
 		clocks = <&clk26m>;

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "67065c69_320be6da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-27T19:54:19Z",
+      "side": 1,
+      "message": "\u003e Should we (or I specifically) add fromupstream as an alternative?\n\nProbably makes sense.\n\nBTW, fromupstream may not be useful for these specific cases actually, because the ar10k driver isn\u0027t a path-accurate version of upstream -- it\u0027s shifted to a custom directory.",
+      "parentUuid": "ec480acd_83246d1e",
+      "revId": "8e21ad4a9a9afe69f75fb65f85bdea50b7db0936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a34c3649_f3a7f2c3",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/debug.c",
         "patchSetId": 1

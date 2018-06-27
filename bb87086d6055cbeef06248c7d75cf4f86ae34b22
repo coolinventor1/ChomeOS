@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e0754d_14b09ad0",
+        "filename": "drivers/gpu/drm/amd/display/dc/dce110/dce110_compressor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-06-27T16:22:42Z",
+      "side": 1,
+      "message": "Please use standard iopoll for polling loops rather than rolling your own\n\nhttps://github.com/torvalds/linux/blob/master/include/linux/iopoll.h",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "bb87086d6055cbeef06248c7d75cf4f86ae34b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

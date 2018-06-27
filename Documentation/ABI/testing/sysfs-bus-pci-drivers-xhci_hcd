@@ -23,3 +23,28 @@ Description:
 		Reading this attribute gives the state of the DbC. It
 		can be one of the following states: disabled, enabled,
 		initialized, connected, configured and stalled.
+
+What:		/sys/bus/pci/drivers/xhci_hcd/.../dbc_func
+Date:		June 2018
+Contact:	Rajaram Regupathy <rajaram.regupathy@intel.com>
+Description:
+		xHCI USB host controllers provide Debug Capability (Dbc)
+		as an extended feature. When configured Dbc present a
+		debug device which is fully compliant with the USB
+		framework.
+
+		This framework can be utilized to provide various interfaces.
+		By Default, it is configured to provide a serial Interface.
+
+		This attribute lets us configure the interface provided
+		by Dbc functionality. By Default, this attribute value
+		is "1" corresponding the the serial Interface.
+
+		Writing "0" to this attribute configures the character
+		device Interface. Writing "1" configures the serial
+		Interface.
+
+		Reading this attribute gives the interface which is
+		currently configured with DbC. If it is "1" then serial
+		interface is configured whereas if it is "0" then
+		cdev interface is configured currently.

@@ -166,12 +166,19 @@ static void xhci_dbc_giveback(struct dbc_request *req, int status)
 static void xhci_dbc_flush_single_request(struct dbc_request *req)
 {
 	union xhci_trb	*trb = req->trb;
+	struct dbc_ep		*dep = req->dep;
+	struct xhci_ring	*ring = dep->ring;
+
+	if (trb == NULL)
+		return;
 
 	trb->generic.field[0]	= 0;
 	trb->generic.field[1]	= 0;
 	trb->generic.field[2]	= 0;
 	trb->generic.field[3]	&= cpu_to_le32(TRB_CYCLE);
 	trb->generic.field[3]	|= cpu_to_le32(TRB_TYPE(TRB_TR_NOOP));
+
+	ring->num_trbs_free++;
 
 	xhci_dbc_giveback(req, -ESHUTDOWN);
 }
@@ -180,11 +187,14 @@ static void xhci_dbc_flush_endpoint_requests(struct dbc_ep *dep)
 {
 	struct dbc_request	*req, *tmp;
 
+	if (list_empty(&dep->list_pending))
+		return;
+
 	list_for_each_entry_safe(req, tmp, &dep->list_pending, list_pending)
 		xhci_dbc_flush_single_request(req);
 }
 
-static void xhci_dbc_flush_reqests(struct xhci_dbc *dbc)
+void xhci_dbc_flush_reqests(struct xhci_dbc *dbc)
 {
 	xhci_dbc_flush_endpoint_requests(&dbc->eps[BULK_OUT]);
 	xhci_dbc_flush_endpoint_requests(&dbc->eps[BULK_IN]);
@@ -552,8 +562,10 @@ static void xhci_dbc_stop(struct xhci_hcd *xhci)
 
 	cancel_delayed_work_sync(&dbc->event_work);
 
-	if (port->registered)
-		xhci_dbc_tty_unregister_device(xhci);
+	if (dbc_info.func ==  DBC_FUNC_TTY) {
+		if (port->registered)
+			xhci_dbc_tty_unregister_device(xhci);
+	}
 
 	spin_lock(&dbc->lock);
 	xhci_do_dbc_stop(xhci);
@@ -780,7 +792,7 @@ static enum evtreturn xhci_dbc_do_handle_events(struct xhci_dbc *dbc)
 
 static void xhci_dbc_handle_events(struct work_struct *work)
 {
-	int			ret;
+	int			ret = 0;
 	enum evtreturn		evtr;
 	struct xhci_dbc		*dbc;
 	struct xhci_hcd		*xhci;
@@ -794,16 +806,20 @@ static void xhci_dbc_handle_events(struct work_struct *work)
 
 	switch (evtr) {
 	case EVT_GSER:
-		ret = xhci_dbc_tty_register_device(xhci);
-		if (ret) {
-			xhci_err(xhci, "failed to alloc tty device\n");
-			break;
-		}
+		if (dbc_info.func ==  DBC_FUNC_TTY) {
+			ret = xhci_dbc_tty_register_device(xhci);
 
-		xhci_info(xhci, "DbC now attached to /dev/ttyDBC0\n");
+			if (ret) {
+				xhci_err(xhci, "failed to alloc tty device\n");
+				break;
+			}
+
+			xhci_info(xhci, "DbC now attached to /dev/ttyDBC0\n");
+		}
 		break;
 	case EVT_DISC:
-		xhci_dbc_tty_unregister_device(xhci);
+		if (dbc_info.func ==  DBC_FUNC_TTY)
+			xhci_dbc_tty_unregister_device(xhci);
 		break;
 	case EVT_DONE:
 		break;
@@ -865,6 +881,27 @@ static int xhci_do_dbc_init(struct xhci_hcd *xhci)
 	spin_lock_init(&dbc->lock);
 
 	return 0;
+}
+
+static ssize_t dbc_func_show(struct device *dev,
+		struct device_attribute *attr,
+		char *buf)
+{
+	return sprintf(buf, "%d\n", dbc_info.func);
+}
+
+static ssize_t dbc_func_store(struct device *dev,
+			struct device_attribute *attr,
+			const char *buf, size_t size)
+{
+	int value;
+	int ret;
+
+	ret = kstrtoint(buf, 0, &value);
+	if (ret)
+		return -EINVAL;
+	dbc_info.func = value;
+	return size;
 }
 
 static ssize_t function_show(struct device *dev,
@@ -1079,15 +1116,28 @@ static ssize_t dbc_store(struct device *dev,
 {
 	struct xhci_dbc		*dbc;
 	struct xhci_hcd		*xhci;
+	int ret;
 
 	xhci = hcd_to_xhci(dev_get_drvdata(dev));
 	dbc = xhci->dbc;
 
-	if (!strncmp(buf, "enable", 6))
+	if (!strncmp(buf, "enable", 6)) {
+		if (dbc_info.func == DBC_FUNC_TTY) {
+			ret = xhci_dbc_tty_register_driver(xhci);
+		} else {
+			ret = dbc_raw_register_device(xhci);
+			xhci_info(xhci, "DbC now attached to /dev/dbc_raw\n");
+		}
+		if (ret < 0)
+			return -EINVAL;
 		xhci_dbc_start(xhci);
-	else if (!strncmp(buf, "disable", 7))
+	} else if (!strncmp(buf, "disable", 7)) {
+		if (dbc_info.func == DBC_FUNC_TTY)
+			xhci_dbc_tty_unregister_driver();
+		else
+			raw_unregister_device(xhci);
 		xhci_dbc_stop(xhci);
-	else
+	} else
 		return -EINVAL;
 
 	return count;
@@ -1103,6 +1153,7 @@ static DEVICE_ATTR_RW(protocol);
 static DEVICE_ATTR_RW(vid);
 static DEVICE_ATTR_RW(pid);
 static DEVICE_ATTR_RW(device_rev);
+static DEVICE_ATTR_RW(dbc_func);
 
 static struct attribute *dbc_dev_attributes[] = {
 	&dev_attr_dbc.attr,
@@ -1114,6 +1165,7 @@ static struct attribute *dbc_dev_attributes[] = {
 	&dev_attr_vid.attr,
 	&dev_attr_pid.attr,
 	&dev_attr_device_rev.attr,
+	&dev_attr_dbc_func.attr,
 	NULL
 };
 
@@ -1139,6 +1191,7 @@ static int xhci_do_dbc_desc_init(void)
 	dbc_info.vid = DBC_VENDOR_ID;
 	dbc_info.pid = DBC_PRODUCT_ID;
 	dbc_info.device_rev = DBC_DEVICE_REV;
+	dbc_info.func = DBC_FUNC_TTY;
 	return 0;
 }
 
@@ -1150,13 +1203,10 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 
 	ret = xhci_do_dbc_desc_init();
 	if (ret)
-		goto init_err3;
+		goto init_err2;
 
 	ret = xhci_do_dbc_init(xhci);
-	if (ret)
-		goto init_err3;
 
-	ret = xhci_dbc_tty_register_driver(xhci);
 	if (ret)
 		goto init_err2;
 
@@ -1167,10 +1217,8 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	return 0;
 
 init_err1:
-	xhci_dbc_tty_unregister_driver();
-init_err2:
 	xhci_do_dbc_exit(xhci);
-init_err3:
+init_err2:
 	return ret;
 }
 
@@ -1182,7 +1230,6 @@ void xhci_dbc_exit(struct xhci_hcd *xhci)
 		return;
 
 	device_remove_file(dev, &dev_attr_dbc);
-	xhci_dbc_tty_unregister_driver();
 	xhci_dbc_stop(xhci);
 	xhci_do_dbc_exit(xhci);
 }

@@ -11,6 +11,8 @@
 
 #include <linux/tty.h>
 #include <linux/kfifo.h>
+#include <linux/ioctl.h>
+
 
 struct dbc_regs {
 	__le32	capability;
@@ -74,6 +76,12 @@ struct dbc_str_descs {
 #define DBC_VENDOR_ID			0x1d6b	/* Linux Foundation 0x1d6b */
 #define DBC_PRODUCT_ID			0x0010	/* device 0010 */
 #define DBC_DEVICE_REV			0x0010	/* 0.10 */
+
+enum dbc_func {
+	DBC_FUNC_TTY = 1,
+	DBC_FUNC_RAW,
+};
+
 
 enum dbc_state {
 	DS_DISABLED = 0,
@@ -160,6 +168,7 @@ struct xhci_dbc_sysfs_info {
 	unsigned int			vid;
 	unsigned int			pid;
 	unsigned int			device_rev;
+	unsigned int      func;
 };
 
 #define dbc_bulkout_ctx(d)		\
@@ -209,8 +218,11 @@ void xhci_dbc_tty_unregister_driver(void);
 int xhci_dbc_tty_register_device(struct xhci_hcd *xhci);
 void xhci_dbc_tty_unregister_device(struct xhci_hcd *xhci);
 struct dbc_request *dbc_alloc_request(struct dbc_ep *dep, gfp_t gfp_flags);
+void xhci_dbc_flush_reqests(struct xhci_dbc *dbc);
 void dbc_free_request(struct dbc_ep *dep, struct dbc_request *req);
 int dbc_ep_queue(struct dbc_ep *dep, struct dbc_request *req, gfp_t gfp_flags);
+int dbc_raw_register_device(struct xhci_hcd *xhci);
+void raw_unregister_device(struct xhci_hcd *xhci);
 #ifdef CONFIG_PM
 int xhci_dbc_suspend(struct xhci_hcd *xhci);
 int xhci_dbc_resume(struct xhci_hcd *xhci);
@@ -224,6 +236,7 @@ static inline int xhci_dbc_init(struct xhci_hcd *xhci)
 static inline void xhci_dbc_exit(struct xhci_hcd *xhci)
 {
 }
+
 
 static inline int xhci_dbc_suspend(struct xhci_hcd *xhci)
 {

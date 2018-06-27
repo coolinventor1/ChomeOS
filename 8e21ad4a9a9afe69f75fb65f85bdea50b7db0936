@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63008067_c45ea24c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-27T18:41:07Z",
+      "side": 1,
+      "message": "It\u0027s possible this is the fault of \u0027fromupstream\u0027? I fixed that here:\n\nhttps://chromium-review.googlesource.com/1082924",
+      "parentUuid": "80c89d3a_96a8bf25",
+      "revId": "8e21ad4a9a9afe69f75fb65f85bdea50b7db0936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a34c3649_f3a7f2c3",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/debug.c",
         "patchSetId": 1

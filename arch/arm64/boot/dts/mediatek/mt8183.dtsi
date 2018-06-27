@@ -319,6 +319,11 @@
 		reg = <0 0x11e90000 0 0x1000>;
 	};
 
+	efuse: efuse@11f10000 {
+		compatible = "mediatek,efuse";
+		reg = <0 0x11f10000 0 0x1000>;
+	};
+
 	syscfg_pctl_0: syscfg_pctl_0@11f20000 {
 		compatible = "mediatek,pctl-0-syscfg", "syscon";
 		reg = <0 0x11f20000 0 0x1000>;

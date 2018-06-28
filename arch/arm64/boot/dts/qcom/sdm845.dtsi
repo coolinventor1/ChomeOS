@@ -84,6 +84,14 @@
 			reg = <0 0x86200000 0 0x2d00000>;
 			no-map;
 		};
+
+		rmtfs@88f00000 {
+			compatible = "qcom,rmtfs-mem";
+			reg = <0x0 0x88f00000 0x0 0x200000>;
+			no-map;
+
+			qcom,client-id = <1>;
+		};
 	};
 
 	cpus {

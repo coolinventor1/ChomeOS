@@ -47,6 +47,9 @@
 
 #include "sch_arl.h"
 
+#define CREATE_TRACE_POINTS
+#include "trace.h"
+
 #define ARL_SCALE	7	/* 128B per sec, approximatly 1kbps */
 #define ARL_BW_UNIT	BIT(7) /* 128B per sec, approximatly 1kbps */
 
@@ -444,6 +447,25 @@ static void arl_update_phase(struct arl_sched_data *q)
 	arl_apply_new_rate(q, next_rate);
 }
 
+static void arl_update_state(struct Qdisc *sch)
+{
+	struct arl_sched_data *q = qdisc_priv(sch);
+	struct arl_vars *vars = &q->vars;
+
+	/* debug only */
+	int mode = vars->mode;
+	int phase = vars->phase;
+	u64 rate = vars->rate.rate_bytes_ps;
+
+	/* advance phase and possibly change mode */
+	arl_update_phase(q); //move this to update() later;
+
+	/* debug only */
+	if ((mode != vars->mode) || (phase != vars->phase)) {
+		trace_arl_update_state(q, mode, phase, rate);
+	}
+}
+
 static void arl_update(struct Qdisc *sch)
 {
 	struct arl_sched_data *q = qdisc_priv(sch);
@@ -452,7 +474,7 @@ static void arl_update(struct Qdisc *sch)
 	    q->vars.phase_dur)
 		return;
 
-	arl_update_phase(q);
+	arl_update_state(sch);
 }
 
 static void arl_params_init(struct arl_params *params)
@@ -751,6 +773,12 @@ static void arl_latency_sample_egress(struct arl_sched_data *q,
 			   ARL_SAMPLE_STATE_UPDATING) != ARL_SAMPLE_STATE_IDLE)
 		goto exit;
 
+	{
+		struct	nf_conntrack_tuple *tuple;
+		tuple = &ct->tuplehash[IP_CT_DIR_ORIGINAL].tuple;
+		trace_arl_latency_sample_egress(skb, tcp_lat, tcph, tuple);
+	}
+
 	atomic_set(&tcp_lat->sampling_state,
 		   ARL_SAMPLE_STATE_SAMPLING);
 	arl_egress_mark_pkt(skb, ntohl(tcph->seq), ct);
@@ -882,6 +910,8 @@ void arl_latency_sample_ingress_v6(struct sk_buff *skb, struct ipv6hdr *ipv6h,
 
 	if (arl_get_hrtt(skb, ntohl(tcph->ack_seq), tcp_lat))
 		goto exit;
+
+	trace_arl_latency_sample_ingress(skb, &ct->proto.tcp.latency_sample, tcph);
 
 exit:
 	nf_ct_put(ct);
@@ -1027,10 +1057,12 @@ static struct sk_buff *arl_dequeue(struct Qdisc *sch)
 			q->vars.tokens = toks;
 			qdisc_unthrottled(sch);
 			qdisc_bstats_update(sch, skb);
+			trace_arl_dequeue(sch, skb, toks);
 			q->vars.bw_est_bytes_sent += len;
 			arl_latency_sample_egress(q, skb);
 			return skb;
 		}
+		trace_arl_dequeue(sch, skb, toks);
 		qdisc_watchdog_schedule_ns(&q->wtd, now + (-toks), true);
 
 		qdisc_qstats_overlimit(sch);

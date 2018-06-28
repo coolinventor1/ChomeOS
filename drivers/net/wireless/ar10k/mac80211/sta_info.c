@@ -1920,17 +1920,18 @@ static void sta_set_rate_info_rx(struct sta_info *sta, struct rate_info *rinfo)
 		rinfo->flags |= RATE_INFO_FLAGS_SHORT_GI;
 
 	if (sta->rx_stats.last_rate_flag & RX_FLAG_5MHZ)
-		rinfo->bw = RATE_INFO_BW_5;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_5);
 	else if (sta->rx_stats.last_rate_flag & RX_FLAG_10MHZ)
-		rinfo->bw = RATE_INFO_BW_10;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_10);
 	else if (sta->rx_stats.last_rate_flag & RX_FLAG_40MHZ)
-		rinfo->bw = RATE_INFO_BW_40;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_40);
 	else if (sta->rx_stats.last_rate_vht_flag & RX_VHT_FLAG_80MHZ)
-		rinfo->bw = RATE_INFO_BW_80;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_80);
 	else if (sta->rx_stats.last_rate_vht_flag & RX_VHT_FLAG_160MHZ)
-		rinfo->bw = RATE_INFO_BW_160;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_160);
 	else
-		rinfo->bw = RATE_INFO_BW_20;
+		set_rate_info_bw(rinfo, RATE_INFO_BW_20);
+
 }
 
 void sta_set_sinfo(struct sta_info *sta, struct station_info *sinfo)
@@ -1950,8 +1951,10 @@ void sta_set_sinfo(struct sta_info *sta, struct station_info *sinfo)
 	 * chance to e.g. just add the number of filtered beacons
 	 * (or just modify the value entirely, of course)
 	 */
+#if CFG80211_VERSION >= KERNEL_VERSION(4,4,0)
 	if (sdata->vif.type == NL80211_IFTYPE_STATION)
 		sinfo->rx_beacon = sdata->u.mgd.count_beacon_signal;
+#endif
 
 	drv_sta_statistics(local, sdata, &sta->sta, sinfo);
 
@@ -2012,7 +2015,9 @@ void sta_set_sinfo(struct sta_info *sta, struct station_info *sinfo)
 	    !(sdata->vif.driver_flags & IEEE80211_VIF_BEACON_FILTER)) {
 		sinfo->filled |= BIT(NL80211_STA_INFO_BEACON_RX) |
 				 BIT(NL80211_STA_INFO_BEACON_SIGNAL_AVG);
+#if CFG80211_VERSION >= KERNEL_VERSION(4,4,0)
 		sinfo->rx_beacon_signal_avg = ieee80211_ave_rssi(&sdata->vif);
+#endif
 	}
 
 	if (ieee80211_hw_check(&sta->local->hw, SIGNAL_DBM) ||
@@ -2057,6 +2062,7 @@ void sta_set_sinfo(struct sta_info *sta, struct station_info *sinfo)
 
 	sinfo->filled |= BIT(NL80211_STA_INFO_TID_STATS);
 	for (i = 0; i < IEEE80211_NUM_TIDS + 1; i++) {
+#if CFG80211_VERSION >= KERNEL_VERSION(4,4,0)
 		struct cfg80211_tid_stats *tidstats = &sinfo->pertid[i];
 
 		if (!(tidstats->filled & BIT(NL80211_TID_STATS_RX_MSDU))) {
@@ -2086,6 +2092,7 @@ void sta_set_sinfo(struct sta_info *sta, struct station_info *sinfo)
 			tidstats->tx_msdu_failed =
 				sta->status_stats.msdu_failed[i];
 		}
+#endif
 	}
 
 	if (ieee80211_vif_is_mesh(&sdata->vif)) {

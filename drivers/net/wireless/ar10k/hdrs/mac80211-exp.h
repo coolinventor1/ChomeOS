@@ -137,4 +137,10 @@
 #define ieee80211_tdls_oper_request __ar10k_ieee80211_tdls_oper_request
 #define ieee80211_iterate_interfaces __ar10k_ieee80211_iterate_interfaces
 #define ieee80211_reserve_tid __ar10k_ieee80211_reserve_tid
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,1,0)
+#define ieee80211_ie_split_ric __ar10k_ieee80211_ie_split_ric
+#define ieee80211_ie_split __ar10k_ieee80211_ie_split
+#endif
+
 #endif

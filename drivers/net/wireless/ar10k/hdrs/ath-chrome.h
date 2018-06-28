@@ -12,6 +12,8 @@
 /* get the CPTCFG_* preprocessor symbols */
 #include <hdrs/config.h>
 
+#include <hdrs/average.h>
+
 #ifdef CONFIG_NL80211_TESTMODE
 #define CPTCFG_NL80211_TESTMODE 1
 #endif

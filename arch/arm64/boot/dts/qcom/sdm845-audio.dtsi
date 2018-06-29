@@ -198,7 +198,7 @@
 			};
 
 			codec {
-				sound-dai = <&alc5662 1>;
+				sound-dai = <&alc5662 0>;
 			};
 		};
 

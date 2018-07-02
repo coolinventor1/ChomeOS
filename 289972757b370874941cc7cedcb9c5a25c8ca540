@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "afb8130e_1eae8767",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf79df6_1d647caa",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ece4670_ae7aa26f",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1089cb83_feffd363",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ece4670_ae7aa26f",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3b35bd4_be66c3c7",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145993cf_18b5a922",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 13
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b38a26f_50285f94",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9700e722_bf76448c",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b38a26f_50285f94",
+      "range": {
+        "startLine": 277,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 14
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "72fee06c_1effb248",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "i++ is more common in the kernel code:\ngwendal:v4.4(sx9310) gwendal$ find . -name \\*.c -exec grep \"i++\" {} \\+ | wc -l\n46985\ngwendal:v4.4(sx9310) gwendal$ find . -name \\*.c -exec grep \"++i\" {} \\+ | wc -l\n4655",
+      "parentUuid": "1bc0d076_cb04e10e",
+      "range": {
+        "startLine": 474,
+        "startChar": 53,
+        "endLine": 474,
+        "endChar": 56
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6501b91_5ba6ae3c",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 14
@@ -128,6 +248,30 @@
       "writtenOn": "2018-06-30T18:16:46Z",
       "side": 1,
       "message": "nit: --i",
+      "range": {
+        "startLine": 933,
+        "startChar": 23,
+        "endLine": 933,
+        "endChar": 26
+      },
+      "revId": "289972757b370874941cc7cedcb9c5a25c8ca540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f99a3f_2b256a16",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-02T07:17:15Z",
+      "side": 1,
+      "message": "see above.",
+      "parentUuid": "a6501b91_5ba6ae3c",
       "range": {
         "startLine": 933,
         "startChar": 23,

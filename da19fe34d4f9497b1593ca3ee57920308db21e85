@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7826c17_35579584",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-07-03T23:21:10Z",
+      "side": 1,
+      "message": "Normally I don\u0027t care a whole lot about FROMGIT vs. UPSTREAM, but it appears that this changed git hashes.  Re-picking...",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "da19fe34d4f9497b1593ca3ee57920308db21e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

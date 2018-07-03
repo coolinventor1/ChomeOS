@@ -69,8 +69,10 @@ static int ieee80211_change_iface(struct wiphy *wiphy,
 	    params && params->use_4addr == 0)
 		RCU_INIT_POINTER(sdata->u.vlan.sta, NULL);
 	else if (type == NL80211_IFTYPE_STATION &&
-		 params && params->use_4addr >= 0)
+		 params && params->use_4addr >= 0) {
 		sdata->u.mgd.use_4addr = params->use_4addr;
+		sdata->u.mgd.map_enabled = params->map_enabled;
+	}
 
 	if (sdata->vif.type == NL80211_IFTYPE_MONITOR && flags) {
 		struct ieee80211_local *local = sdata->local;

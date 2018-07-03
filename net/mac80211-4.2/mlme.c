@@ -113,6 +113,21 @@ static void run_again(struct ieee80211_sub_if_data *sdata,
 		mod_timer(&sdata->u.mgd.timer, timeout);
 }
 
+u8 *ieee80211_add_map_info_ie(u8 *buf)
+{
+	*buf++ = WLAN_EID_VENDOR_SPECIFIC;
+	*buf++ = 7; /* len */
+	*buf++ = 0x50;/* Wi-Fi Alliance specific OUI 50-6F-9A */
+	*buf++ = 0x6F;
+	*buf++ = 0x9A;
+	*buf++ = MAP_OUI_TYPE;
+	*buf++ = MAP_SUB_ELEM_TYPE;
+	*buf++ = 0x01;/* sub element len */
+	*buf++ = IEEE80211_MAP_BACKHAUL_STA;
+
+	return buf;
+}
+
 void ieee80211_sta_reset_beacon_monitor(struct ieee80211_sub_if_data *sdata)
 {
 	if (sdata->vif.driver_flags & IEEE80211_VIF_BEACON_FILTER)
@@ -874,6 +889,9 @@ static void ieee80211_send_assoc(struct ieee80211_sub_if_data *sdata)
 
 		pos = ieee80211_add_wmm_info_ie(skb_put(skb, 9), qos_info);
 	}
+
+	if (ifmgd->map_enabled)
+		pos = ieee80211_add_map_info_ie(skb_put(skb, 9));
 
 	/* add any remaining custom (i.e. vendor specific here) IEs */
 	if (assoc_data->ie_len) {
@@ -2986,6 +3004,12 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
 		ret = false;
 		goto out;
 	}
+	if (ifmgd->map_enabled && !elems.map) {
+		 sdata_info(sdata,
+			    "AP is missing Multi-AP capability/operation\n");
+		ret = false;
+		goto out;
+	}
 
 	mutex_lock(&sdata->local->sta_mtx);
 	/*
@@ -3083,7 +3107,7 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
 	 * If we're using 4-addr mode, let the AP know that we're
 	 * doing so, so that it can create the STA VLAN on its side
 	 */
-	if (ifmgd->use_4addr)
+	if (ifmgd->use_4addr && !ifmgd->map_enabled)
 		ieee80211_send_4addr_nullfunc(local, sdata);
 
 	/*

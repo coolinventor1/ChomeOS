@@ -948,6 +948,18 @@ u32 ieee802_11_parse_elems_crc(const u8 *start, size_t len, bool action,
 						elems->wmm_param_len = elen;
 					}
 				}
+			} else if (elen >=4 && pos[0] == 0x50 &&
+				   pos[1] == 0x6F && pos[2] == 0x9A) {
+				/* Wi-Fi Alliance specific OUI */
+
+				if (calc_crc)
+					crc = crc32_be(crc, pos - 2, elen + 2);
+
+				if (elen >= 5 && pos[3] == 0x1B) {
+					/* Multi-AP OUI TYPE */
+					elems->map = pos;
+					elems->map_len = elen;
+				}
 			}
 			break;
 		case WLAN_EID_RSN:

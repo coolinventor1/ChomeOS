@@ -11,6 +11,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/memory/mt8183-larb-port.h>
 #include <dt-bindings/phy/phy.h>
+#include <dt-bindings/gce/mt8183-gce.h>
 #include "mt8183-pinfunc.h"
 
 / {
@@ -255,6 +256,16 @@
 		#iommu-cells = <1>;
 	};
 
+	gce: gce@10238000 {
+		compatible = "mediatek,mt8183-gce", "mediatek,mt8173-gce";
+		reg = <0 10238000 0 0x4000>;
+		interrupts = <GIC_SPI 162 IRQ_TYPE_LEVEL_LOW>;
+		thread-num = <CMDQ_THR_MAX_COUNT>;
+		#mbox-cells = <4>;
+		clocks = <&infracfg CLK_INFRA_GCE>;
+		clock-names = "gce";
+	};
+
 	vpu: vpu@10500000 {
 		compatible = "mediatek,mt8183-vpu", "mediatek,mt8173-vpu";
 		reg = <0 0x10500000 0 0x80000>,
@@ -263,7 +274,7 @@
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 		clocks = <&topckgen CLK_TOP_MUX_SCP>;
 		clock-names = "main";
-	};
+        };
 
 	auxadc: auxadc@11001000 {
 		compatible = "mediatek,mt8183-auxadc", "mediatek,mt8173-auxadc";

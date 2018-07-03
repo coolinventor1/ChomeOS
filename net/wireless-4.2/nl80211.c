@@ -400,6 +400,7 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
 	[NL80211_ATTR_NETNS_FD] = { .type = NLA_U32 },
 	[NL80211_ATTR_SCHED_SCAN_DELAY] = { .type = NLA_U32 },
 	[NL80211_ATTR_REG_INDOOR] = { .type = NLA_FLAG },
+	[NL80211_ATTR_MAP] = { .type = NLA_U8},
 };
 
 /* policy for the key attributes */
@@ -2581,6 +2582,15 @@ static int nl80211_set_interface(struct sk_buff *skb, struct genl_info *info)
 			return err;
 	} else {
 		params.use_4addr = -1;
+	}
+
+	if (info->attrs[NL80211_ATTR_MAP]) {
+		params.map_enabled = !!nla_get_u8(info->attrs[NL80211_ATTR_MAP]);
+		params.use_4addr = 1;
+		change = true;
+		err = nl80211_valid_4addr(rdev, dev, params.use_4addr, ntype);
+		if (err)
+			return err;
 	}
 
 	if (info->attrs[NL80211_ATTR_MNTR_FLAGS]) {

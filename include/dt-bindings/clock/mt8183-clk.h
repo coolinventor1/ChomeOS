@@ -381,7 +381,8 @@
 #define CLK_AUDIO_I2S2			11
 #define CLK_AUDIO_I2S1			12
 #define CLK_AUDIO_PDN_ADDA6_ADC		13
-#define CLK_AUDIO_NR_CLK		14
+#define CLK_AUDIO_TDM			14
+#define CLK_AUDIO_NR_CLK		15
 
 /* IPU_CONN */
 #define CLK_IPU_CONN_IPU		0

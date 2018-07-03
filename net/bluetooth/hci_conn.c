@@ -756,6 +756,11 @@ static void hci_req_add_le_create_conn(struct hci_request *req,
 	struct hci_dev *hdev = conn->hdev;
 	u8 own_addr_type;
 
+<<<<<<< HEAD   (cc04ac UPSTREAM: Bluetooth: Fix connection if directed advertising )
+=======
+	memset(&cp, 0, sizeof(cp));
+
+>>>>>>> BRANCH (16af09 Linux 4.4.139)
 	/* If direct address was provided we use it instead of current
 	 * address.
 	 */
@@ -770,12 +775,18 @@ static void hci_req_add_le_create_conn(struct hci_request *req,
 		/* Update random address, but set require_privacy to false so
 		 * that we never connect with an non-resolvable address.
 		 */
+<<<<<<< HEAD   (cc04ac UPSTREAM: Bluetooth: Fix connection if directed advertising )
 		if (hci_update_random_address(req, false, conn_use_rpa(conn),
 					      &own_addr_type))
 			return;
 	}
 
 	memset(&cp, 0, sizeof(cp));
+=======
+		if (hci_update_random_address(req, false, &own_addr_type))
+			return;
+	}
+>>>>>>> BRANCH (16af09 Linux 4.4.139)
 
 	/* Set window to be the same value as the interval to enable
 	 * continuous scanning.

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49228539_d4fe2612",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-03T18:37:25Z",
+      "side": 1,
+      "message": "This is incorrect, you need to use sensor_mask:\n\nImagine both accel and gyro at 200Hz and EC had to batch, you will have:\n\n[ACCEL : batch_timestamp ]\n[GYRO : batch_timestamp ]\n[ACCEL : batch_timestamp ]\n[GYRO : batch_timestamp ]\n\nbecause each datum will be separated, we will push all samples ate line 337 with the same timestamp.",
+      "revId": "3af8b8cf0907468b72011984d08431132c35d949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

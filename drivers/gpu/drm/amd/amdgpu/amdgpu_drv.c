@@ -604,6 +604,9 @@ static int amdgpu_pci_probe(struct pci_dev *pdev,
 	if (supports_atomic)
 		kms_driver.driver_features |= DRIVER_ATOMIC;
 
+    /* Ensure DRIVER_ATOMIC is disabled until atomic support is stable. */
+	kms_driver.driver_features &= ~DRIVER_ATOMIC;
+
 	dev = drm_dev_alloc(&kms_driver, &pdev->dev);
 	if (IS_ERR(dev))
 		return PTR_ERR(dev);

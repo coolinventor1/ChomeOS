@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d53a3fdd_7e807101",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-07-03T17:32:47Z",
+      "side": 1,
+      "message": "Missing interrupt-parent? Maybe you can use interrupts-extended instead on all these things so that it\u0027s all one line.",
+      "revId": "7c73588fd13f9e3206713a8db5c87677c522faa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

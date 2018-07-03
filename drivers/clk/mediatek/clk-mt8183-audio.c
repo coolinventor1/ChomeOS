@@ -62,6 +62,8 @@ static const struct mtk_gate audio_clks[] = {
 		18),
 	GATE_AUDIO0(CLK_AUDIO_APLL_TUNER, "aud_apll_tuner", "aud_eng1_sel",
 		19),
+	GATE_AUDIO0(CLK_AUDIO_TDM, "aud_tdm", "apll12_divb",
+		20),
 	GATE_AUDIO0(CLK_AUDIO_ADC, "aud_adc", "audio_sel",
 		24),
 	GATE_AUDIO0(CLK_AUDIO_DAC, "aud_dac", "audio_sel",

@@ -2275,6 +2275,7 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device_node *np,
 
 	if (ret)
 		genpd_remove_device(pd, dev);
+<<<<<<< HEAD   (ce7f7e FROMLIST: drm/amd/display: release spinlock before committin)
 
 	return ret ? -EPROBE_DEFER : 1;
 }
@@ -2306,6 +2307,10 @@ int genpd_dev_pm_attach(struct device *dev)
 		return 0;
 
 	return __genpd_dev_pm_attach(dev, dev->of_node, 0);
+=======
+out:
+	return ret ? -EPROBE_DEFER : 0;
+>>>>>>> BRANCH (fa745a Linux 4.14.53)
 }
 EXPORT_SYMBOL_GPL(genpd_dev_pm_attach);
 

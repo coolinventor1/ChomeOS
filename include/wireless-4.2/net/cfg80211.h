@@ -352,6 +352,7 @@ struct ieee80211_supported_band {
 /**
  * struct vif_params - describes virtual interface parameters
  * @use_4addr: use 4-address frames
+ * @map_enabled: enable Multi-AP.
  * @macaddr: address to use for this virtual interface.
  *	If this parameter is set to zero address the driver may
  *	determine the address as needed.
@@ -361,6 +362,7 @@ struct ieee80211_supported_band {
  */
 struct vif_params {
        int use_4addr;
+       int map_enabled;
        u8 macaddr[ETH_ALEN];
 };
 

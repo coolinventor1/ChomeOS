@@ -493,6 +493,8 @@ struct ieee80211_if_managed {
 
 	u8 use_4addr;
 
+	u8 map_enabled;
+
 	s16 p2p_noa_index;
 
 	/* Signal strength from the last Beacon frame in the current BSS. */
@@ -1467,6 +1469,7 @@ struct ieee802_11_elems {
 	const u8 *opmode_notif;
 	const struct ieee80211_sec_chan_offs_ie *sec_chan_offs;
 	const struct ieee80211_mesh_chansw_params_ie *mesh_chansw_params_ie;
+	const u8 *map;
 
 	/* length of them, respectively */
 	u8 ext_capab_len;
@@ -1484,6 +1487,7 @@ struct ieee802_11_elems {
 	u8 prep_len;
 	u8 perr_len;
 	u8 country_elem_len;
+	u8 map_len;
 
 	/* whether a parse error occurred while retrieving these elements */
 	bool parse_error;

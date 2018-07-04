@@ -34,10 +34,14 @@
 static int napi_weight = NAPI_POLL_WEIGHT;
 module_param(napi_weight, int, 0444);
 
-static bool csum = true, gso = true, napi_tx;
+/* napi_tx has no effect for a queue if its affinity_hint_set is false
+ * unless no_disable_napi_tx is true.
+ */
+static bool csum = true, gso = true, napi_tx, no_disable_napi_tx;
 module_param(csum, bool, 0444);
 module_param(gso, bool, 0444);
 module_param(napi_tx, bool, 0644);
+module_param(no_disable_napi_tx, bool, 0644);
 
 /* FIXME: MTU in config. */
 #define GOOD_PACKET_LEN (ETH_HLEN + VLAN_HLEN + ETH_DATA_LEN)
@@ -1039,13 +1043,15 @@ static void virtnet_napi_tx_enable(struct virtnet_info *vi,
 	if (!napi->weight)
 		return;
 
-	/* Tx napi touches cachelines on the cpu handling tx interrupts. Only
-	 * enable the feature if this is likely affine with the transmit path.
-	 */
-	if (!vi->affinity_hint_set) {
-		napi->weight = 0;
-		return;
-	}
+        if (!no_disable_napi_tx) {
+          /* Tx napi touches cachelines on the cpu handling tx interrupts. Only
+           * enable the feature if this is likely affine with the transmit path.
+           */
+          if (!vi->affinity_hint_set) {
+                  napi->weight = 0;
+                  return;
+          }
+        }
 
 	return virtnet_napi_enable(vq, napi);
 }

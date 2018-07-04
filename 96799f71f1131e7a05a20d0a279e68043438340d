@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a082443f_f1d0dbbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2018-07-04T00:40:36Z",
+      "side": 1,
+      "message": "please follow guidelines at https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-How-do-I-check-my-patches-are-correct-\n(these need \u0027CHROMIUM:\u0027 prefix).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "96799f71f1131e7a05a20d0a279e68043438340d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

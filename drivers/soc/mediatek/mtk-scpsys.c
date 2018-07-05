@@ -89,6 +89,9 @@ enum clk_id {
 	CLK_AUDIO,
 	CLK_CAM,
 	CLK_VPU,
+	CLK_VPU1,
+	CLK_VPU2,
+	CLK_VPU3,
 	CLK_MAX,
 };
 
@@ -105,6 +108,9 @@ static const char * const clk_names[] = {
 	"audio",
 	"cam",
 	"vpu",
+	"vpu1",
+	"vpu2",
+	"vpu3",
 	NULL,
 };
 
@@ -926,7 +932,7 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0324,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.clk_id = {CLK_VPU},
+		.clk_id = {CLK_VPU, CLK_VPU1},
 	},
 	[MT8183_POWER_DOMAIN_VPU_CORE0] = {
 		.name = "vpu_core0",
@@ -934,7 +940,7 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x33c,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.clk_id = {CLK_NONE},
+		.clk_id = {CLK_VPU2},
 	},
 	[MT8183_POWER_DOMAIN_VPU_CORE1] = {
 		.name = "vpu_core1",
@@ -942,7 +948,7 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0340,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.clk_id = {CLK_NONE},
+		.clk_id = {CLK_VPU3},
 	},
 };
 

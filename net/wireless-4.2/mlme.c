@@ -755,7 +755,7 @@ static bool cfg80211_5ghz_is_wiphy_oper_chan(struct wiphy *wiphy,
 
 	ASSERT_RTNL();
 
-	list_for_each_entry(wdev, &rdev->wdev_list, list) {
+	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
 		if (!cfg80211_beaconing_iface_active(wdev))
 			continue;
 

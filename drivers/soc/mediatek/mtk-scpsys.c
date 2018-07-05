@@ -840,14 +840,6 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.sram_pdn_ack_bits = 0,
 		.clk_id = {CLK_NONE},
 	},
-	[MT8183_POWER_DOMAIN_MD1] = {
-		.name = "md1",
-		.sta_mask = BIT(0),
-		.ctl_offs = 0x0320,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = 0,
-		.clk_id = {CLK_NONE},
-	},
 	[MT8183_POWER_DOMAIN_MFG_ASYNC] = {
 		.name = "mfg_async",
 		.sta_mask = PWR_STATUS_MFG_ASYNC,

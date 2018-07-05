@@ -182,9 +182,13 @@
 			 <&topckgen CLK_TOP_MUX_MM>,
 			 <&topckgen CLK_TOP_MUX_CAM>,
 			 <&topckgen CLK_TOP_MUX_IMG>,
-			 <&topckgen CLK_TOP_MUX_IPU_IF>;
+			 <&topckgen CLK_TOP_MUX_IPU_IF>,
+			 <&topckgen CLK_TOP_MUX_DSP>,
+			 <&topckgen CLK_TOP_MUX_DSP1>,
+			 <&topckgen CLK_TOP_MUX_DSP2>;
 		clock-names = "audio", "mfg", "mm",
-			      "cam", "isp", "vpu";
+			      "cam", "isp", "vpu",
+			      "vpu1", "vpu2", "vpu3";
 		infracfg = <&infracfg>;
 	};
 

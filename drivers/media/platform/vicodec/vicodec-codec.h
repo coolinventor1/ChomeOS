@@ -43,11 +43,24 @@ struct raw_frame {
 	u8 *luma, *cb, *cr;
 };
 
+/* Set if this is an interlaced format */
+#define VICODEC_FL_IS_INTERLACED	BIT(0)
+/* Set if this is a bottom-first (NTSC) interlaced format */
+#define VICODEC_FL_IS_BOTTOM_FIRST	BIT(1)
+/* Set if each 'frame' contains just one field */
+#define VICODEC_FL_IS_ALTERNATE		BIT(2)
+/*
+ * If VICODEC_FL_IS_ALTERNATE was set, then this is set if this
+ * 'frame' is the bottom field, else it is the top field.
+ */
+#define VICODEC_FL_IS_BOTTOM_FIELD	BIT(3)
+
 struct cframe_hdr {
 	u32 magic1;
 	u32 magic2;
 	u32 version;
 	u32 width, height;
+	u32 flags;
 	u32 colorspace;
 	u32 xfer_func;
 	u32 ycbcr_enc;

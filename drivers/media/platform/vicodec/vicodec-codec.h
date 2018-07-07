@@ -58,14 +58,14 @@ struct raw_frame {
 struct cframe_hdr {
 	u32 magic1;
 	u32 magic2;
-	u32 version;
-	u32 width, height;
-	u32 flags;
-	u32 colorspace;
-	u32 xfer_func;
-	u32 ycbcr_enc;
-	u32 quantization;
-	u32 size;
+	__be32 version;
+	__be32 width, height;
+	__be32 flags;
+	__be32 colorspace;
+	__be32 xfer_func;
+	__be32 ycbcr_enc;
+	__be32 quantization;
+	__be32 size;
 };
 
 struct cframe {

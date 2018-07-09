@@ -34,6 +34,9 @@
 /* max. number of iterations after I2C NAK */
 #define MAX_COUNT 3
 
+/* max. length of I2C message */
+#define MAX_I2C_MSG_LEN 256
+
 #define SLEEP_DURATION_LOW 55
 #define SLEEP_DURATION_HI 65
 
@@ -113,7 +116,7 @@ static int iic_tpm_read(u8 addr, u8 *buffer, size_t len)
 
 	int rc = 0;
 	int count;
-	unsigned int adapterlimit = len;
+	unsigned int adapterlimit = MAX_I2C_MSG_LEN;
 
 	if (work_pending(&tpm_dev.init_work))
 		flush_work(&tpm_dev.init_work);

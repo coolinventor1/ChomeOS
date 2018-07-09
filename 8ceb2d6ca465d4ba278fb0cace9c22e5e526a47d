@@ -16,6 +16,24 @@
       "revId": "8ceb2d6ca465d4ba278fb0cace9c22e5e526a47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420137bc_06857e29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-07-09T05:40:52Z",
+      "side": 1,
+      "message": "Satin. I wouldn\u0027t settle for less.",
+      "parentUuid": "0bd292ef_fea4af3f",
+      "revId": "8ceb2d6ca465d4ba278fb0cace9c22e5e526a47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

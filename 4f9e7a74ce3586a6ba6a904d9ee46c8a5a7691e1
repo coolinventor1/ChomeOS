@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be526946_9295bc09",
+        "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-10T21:51:36Z",
+      "side": 1,
+      "message": "I believe the original kernel code used these Linux-unique\ntypedefs (u64, u32, etc.) but the rest of this file appears\nto be moving in the direction of more POSIX-like typedefs.\nConsider adopting the newer typedef names for better\nconsistency with existing code in this file.\n\nI\u0027m guessing either style is ok so whatever your prefer\nis fine.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d78ac1_e1da3a9b",
+        "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-10T21:51:36Z",
+      "side": 1,
+      "message": "Ideally I think should explicitly #include \u003clinux/atomic.h\u003e.\nIWYU.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99f7f41_dd3b4bb6",
+        "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-10T21:51:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the structure field alignment guidelines\nfor the Linux kernel code.  For the existing \u0027seen\u0027 field\nwhere the type name was already too long for the field name\nto align the author skipped hard tab and just inserted a\nsingle space between the type and field name.\n\nI\u0027m guessing either style is ok so whatever your prefer\nis fine.",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

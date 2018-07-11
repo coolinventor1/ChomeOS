@@ -16,6 +16,24 @@
       "revId": "5ba371f69aa65178d386cd0b7052224ed7757561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "239a53fd_89ac6540",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:36:07Z",
+      "side": 1,
+      "message": "I already use hack in mmc_utils as well.",
+      "parentUuid": "77acba9b_542a0fef",
+      "revId": "5ba371f69aa65178d386cd0b7052224ed7757561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

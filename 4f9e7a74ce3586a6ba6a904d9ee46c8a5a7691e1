@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce882d00_b8a0a092",
+        "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-11T01:27:20Z",
+      "side": 1,
+      "message": "Done\nGood point. Fixed to make it consistent with the rest of file.",
+      "parentUuid": "be526946_9295bc09",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06d78ac1_e1da3a9b",
         "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da6ec38d_4548323c",
+        "filename": "include/linux/netfilter/nf_conntrack_tcp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-11T01:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99f7f41_dd3b4bb6",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "4f9e7a74ce3586a6ba6a904d9ee46c8a5a7691e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

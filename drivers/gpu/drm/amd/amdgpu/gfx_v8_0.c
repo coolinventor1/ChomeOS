@@ -5007,6 +5007,7 @@ static int gfx_v8_0_hw_init(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	gfx_v8_0_init_golden_registers(adev);
 	gfx_v8_0_gpu_init(adev);
 
@@ -5016,6 +5017,7 @@ static int gfx_v8_0_hw_init(void *handle)
 
 	r = gfx_v8_0_cp_resume(adev);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return r;
 }
 
@@ -5075,6 +5077,7 @@ static int gfx_v8_0_hw_fini(void *handle)
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 	int i;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	amdgpu_irq_put(adev, &adev->gfx.priv_reg_irq, 0);
 	amdgpu_irq_put(adev, &adev->gfx.priv_inst_irq, 0);
 
@@ -5092,6 +5095,7 @@ static int gfx_v8_0_hw_fini(void *handle)
 	amdgpu_set_powergating_state(adev,
 			AMD_IP_BLOCK_TYPE_GFX, AMD_PG_STATE_UNGATE);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 

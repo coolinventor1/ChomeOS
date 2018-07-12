@@ -1647,7 +1647,7 @@ static void amdgpu_late_init_func_handler(struct work_struct *work)
 int amdgpu_suspend(struct amdgpu_device *adev)
 {
 	int i, r;
-
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_request_full_gpu(adev, false);
 
@@ -1682,6 +1682,7 @@ int amdgpu_suspend(struct amdgpu_device *adev)
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_release_full_gpu(adev, false);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -1751,6 +1752,7 @@ static int amdgpu_resume_phase1(struct amdgpu_device *adev)
 {
 	int i, r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	for (i = 0; i < adev->num_ip_blocks; i++) {
 		if (!adev->ip_blocks[i].status.valid)
 			continue;
@@ -1767,6 +1769,7 @@ static int amdgpu_resume_phase1(struct amdgpu_device *adev)
 		}
 	}
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -2233,14 +2236,18 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 	struct drm_connector *connector;
 	int r;
 
+	printk(KERN_INFO"ENTER amdgpu_device_suspend\n");
 	if (dev == NULL || dev->dev_private == NULL) {
+	printk(KERN_INFO"EXIT amdgpu_device_suspend 1\n");
 		return -ENODEV;
 	}
 
 	adev = dev->dev_private;
 
-	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF) {
+	printk(KERN_INFO"EXIT amdgpu_device_suspend 2\n");
 		return 0;
+	}
 
 	drm_kms_helper_poll_disable(dev);
 
@@ -2312,6 +2319,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 		amdgpu_fbdev_set_suspend(adev, 1);
 		console_unlock();
 	}
+	printk(KERN_INFO"EXIT amdgpu_device_suspend\n");
 	return 0;
 }
 
@@ -2330,14 +2338,18 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 	struct amdgpu_device *adev = dev->dev_private;
 	struct drm_crtc *crtc;
 	int r = 0;
-
-	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+	printk(KERN_INFO"ENTER amdgpu_device_resume\n");
+	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF) {
+		printk(KERN_INFO"EXIT amdgpu_device_resume 1\n");
 		return 0;
+	}
 
 	if (fbcon)
 		console_lock();
 
+	printk(KERN_INFO"ENTER amdgpu_device_resume %d\n",__LINE__);
 	if (resume) {
+		printk(KERN_INFO"ENTER amdgpu_device_resume %d\n",__LINE__);
 		pci_set_power_state(dev->pdev, PCI_D0);
 		pci_restore_state(dev->pdev);
 		r = pci_enable_device(dev->pdev);
@@ -2347,11 +2359,13 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 
 	/* post card */
 	if (amdgpu_need_post(adev)) {
+		printk(KERN_INFO"ENTER amdgpu_device_resume %d\n",__LINE__);
 		r = amdgpu_atom_asic_init(adev->mode_info.atom_context);
 		if (r)
 			DRM_ERROR("amdgpu asic init failed\n");
 	}
 
+	printk(KERN_INFO"ENTER amdgpu_device_resume %d\n",__LINE__);
 	r = amdgpu_resume(adev);
 	if (r) {
 		DRM_ERROR("amdgpu_resume failed (%d).\n", r);
@@ -2382,8 +2396,10 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 		}
 	}
 	r = amdgpu_amdkfd_resume(adev);
-	if (r)
+	if (r) {
+		printk(KERN_INFO"EXIT amdgpu_device_resume 2\n");
 		return r;
+	}
 
 	/* blat the mode back in */
 	if (fbcon) {
@@ -2429,7 +2445,6 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 #ifdef CONFIG_PM
 	dev->dev->power.disable_depth--;
 #endif
-
 	if (fbcon)
 		amdgpu_fbdev_set_suspend(adev, 0);
 
@@ -2437,6 +2452,7 @@ unlock:
 	if (fbcon)
 		console_unlock();
 
+	printk(KERN_INFO"EXIT amdgpu_device_resume\n");
 	return r;
 }
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3249f84c_605c31ef",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-07-13T11:12:32Z",
+      "side": 1,
+      "message": "lru_base can be removed by using global_node_page_state(NR_INACTIVE_ANON) directly.",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "bbeac583681677156a4fb5d12472db64e261294a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

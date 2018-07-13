@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "7fc44cde_76f2f70b",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-13T22:45:38Z",
+      "side": 1,
+      "message": "Odd \"warning\".",
+      "revId": "31b52e43d16b2cdb2d829bf37af2bda296ec4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9645dfe7_8cb1a217",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 7

@@ -77,6 +77,14 @@
 #define TEMP_SPARE0		0x0f0
 
 #define PTPCORESEL		0x400
+#define TEMP_ADCPNP0_1		0x148
+#define TEMP_ADCPNP1_1		0x14c
+#define TEMP_ADCPNP2_1		0x150
+#define TEMP_MSR0_1		0x190
+#define TEMP_MSR1_1		0x194
+#define TEMP_MSR2_1		0x198
+#define TEMP_ADCPNP3_1		0x1b4
+#define TEMP_MSR3_1		0x1B8
 
 #define TEMP_MONCTL1_PERIOD_UNIT(x)	((x) & 0x3ff)
 

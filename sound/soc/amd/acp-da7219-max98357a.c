@@ -31,7 +31,10 @@
 #include <sound/jack.h>
 #include <linux/clk.h>
 #include <linux/gpio.h>
+#include <linux/platform_device.h>
 #include <linux/module.h>
+#include <linux/regulator/fixed.h>
+#include <linux/regulator/machine.h>
 #include <linux/i2c.h>
 #include <linux/input.h>
 #include <linux/acpi.h>
@@ -320,11 +323,60 @@ static struct snd_soc_card cz_card = {
 	.num_controls = ARRAY_SIZE(cz_mc_controls),
 };
 
+static struct regulator_consumer_supply acp_da7219_supply = {
+	.dev_name		= "i2c-DLGS7219:00",
+	.supply			= "VDDIO",
+};
+
+static struct regulator_init_data acp_da7219_data = {
+	.constraints = {
+		.valid_ops_mask		= REGULATOR_CHANGE_STATUS,
+	},
+	.num_consumer_supplies	= 1,
+	.consumer_supplies	= &acp_da7219_supply,
+};
+
+static struct fixed_voltage_config acp_da7219 = {
+	.supply_name		= "VDDIO",
+	.microvolts		= 1800000,		/* 1.8V */
+	.startup_delay		= 250 * 1000,		/* 250ms */
+	.enable_high		= 1,			/* active high */
+	.enabled_at_boot	= 0,			/* disabled at boot */
+	.init_data		= &acp_da7219_data,
+};
+
+static struct platform_device acp_da7219_regulator = {
+	.name		= "reg-fixed-voltage",
+	.id		= PLATFORM_DEVID_AUTO,
+	.dev = {
+		.platform_data	= &acp_da7219,
+	},
+};
+
+static int acp_regulator_register(void)
+{
+	int ret;
+
+	ret = platform_device_register(&acp_da7219_regulator);
+	if (ret) {
+		pr_err("%s: acp da7219 regulator register failed\n", __func__);
+		return ret;
+	}
+
+	return 0;
+}
+
 static int cz_probe(struct platform_device *pdev)
 {
 	int ret;
 	struct snd_soc_card *card;
 	struct acp_platform_info *machine;
+
+	ret = acp_regulator_register();
+	if (ret) {
+		dev_err(&pdev->dev, "regulator failed: %d\n", ret);
+		return ret;
+	}
 
 	machine = devm_kzalloc(&pdev->dev, sizeof(struct acp_platform_info),
 			       GFP_KERNEL);
@@ -342,6 +394,7 @@ static int cz_probe(struct platform_device *pdev)
 		return ret;
 	}
 	bt_uart_enable = !device_property_read_bool(&pdev->dev, "bt-pad-enable");
+
 	return 0;
 }
 

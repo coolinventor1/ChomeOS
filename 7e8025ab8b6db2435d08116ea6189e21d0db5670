@@ -16,6 +16,24 @@
       "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a3e4a1_0ca24a58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-07-16T18:36:18Z",
+      "side": 1,
+      "message": "Yeah, good point. That was my initial idea as well, although after discussion with jorgelo@ and mnissler@ we felt that implementation would essentially be a blacklist, and the conclusion from that was basically \"blacklists are harder to reason about than whitelists\", especially when these lists may be used for security-related features in the future. But it does come at the cost of maintainability if new syscalls are added/removed in newer kernels. Maybe its worthwhile to check in a script that can actually output this table in a nice format for a given kernel version? Although that in itself may be hard to maintain. Hmmm, I\u0027ll have to give this some more thought. jorgelo@, do you have any comment here?",
+      "parentUuid": "9d3b6790_2b74eccb",
+      "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

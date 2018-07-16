@@ -52,6 +52,24 @@
       "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d61f91_9c4dd26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-07-16T19:11:26Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be any problem if this whitelist is missing any added syscalls in the future -- that shouldn\u0027t break anything, but would just trigger a warn_syscall()/block_syscall() invocation like what happens currently if Android programs call a syscall thats not in the list.",
+      "parentUuid": "4e6d49d9_d26b3105",
+      "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

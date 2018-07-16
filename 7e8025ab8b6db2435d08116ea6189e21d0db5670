@@ -70,6 +70,24 @@
       "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306259ab_ad2b1da9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2018-07-16T19:13:01Z",
+      "side": 1,
+      "message": "In that case I don\u0027t think a whitelist is a bad idea. It\u0027s no different from seccomp.",
+      "parentUuid": "b0d61f91_9c4dd26c",
+      "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

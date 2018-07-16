@@ -34,6 +34,24 @@
       "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6d49d9_d26b3105",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2018-07-16T18:40:11Z",
+      "side": 1,
+      "message": "I probably would have made the same comment: ideally this would stay a whitelist.\n\nMy argument for why a whitelist is OK is that we haven\u0027t really bothered to add new syscalls to our several seccomp filters... and nothing bad has happened (and recall that our filters kill the process on a disallowed syscall, they don\u0027t even SIGSYS.) So, clearly the newly added syscalls are not that useful most of the time.\n\nOf course the big question is: do we need to add the new syscalls anyway to make the kernel compile? If the answer is yes, then we have a maintainability problem. If the answer is no, I don\u0027t see this as different than all our existing seccomp filters.",
+      "parentUuid": "55a3e4a1_0ca24a58",
+      "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

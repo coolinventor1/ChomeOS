@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d3b6790_2b74eccb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-07-16T17:23:11Z",
+      "side": 1,
+      "message": "Would it be easier to maintain if we added a feature that defaulted all syscalls to be allowed except those overridden in the table?\n\nWhen the syscall table is installed, we could have an option to default to \"pass it through\" mode except those given in the list.",
+      "revId": "7e8025ab8b6db2435d08116ea6189e21d0db5670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

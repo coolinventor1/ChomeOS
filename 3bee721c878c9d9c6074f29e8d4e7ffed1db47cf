@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6bee9b_eda82dcf",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-07-17T19:52:51Z",
+      "side": 1,
+      "message": "This function seems to be duplicating most of the code from telem_soc_states_show. Is there a reason why we are not using that function itself? Can we re-factor the function to make it more modular and re-use it?",
+      "range": {
+        "startLine": 544,
+        "startChar": 4,
+        "endLine": 544,
+        "endChar": 28
+      },
+      "revId": "3bee721c878c9d9c6074f29e8d4e7ffed1db47cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346d283b_e6dec243",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-07-17T19:52:51Z",
+      "side": 1,
+      "message": "Why? dev should be set by for_each_pci_dev before it is used.",
+      "range": {
+        "startLine": 550,
+        "startChar": 21,
+        "endLine": 550,
+        "endChar": 27
+      },
+      "revId": "3bee721c878c9d9c6074f29e8d4e7ffed1db47cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

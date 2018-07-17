@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c2a9f0d_6db51e6a",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-17T09:05:30Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "d3d75b22_0205c342",
+      "revId": "31b52e43d16b2cdb2d829bf37af2bda296ec4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fc44cde_76f2f70b",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0357f6fd_93a981f7",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-17T09:05:30Z",
+      "side": 1,
+      "message": "Yes, i explained this in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1106584/6/drivers/idle/intel_idle.c#989 \n\nI am OK to remove this if you dont agree with the justification above.",
+      "parentUuid": "7fc44cde_76f2f70b",
+      "revId": "31b52e43d16b2cdb2d829bf37af2bda296ec4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9645dfe7_8cb1a217",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2018-07-13T22:39:29Z",
       "side": 1,
       "message": "instead of initial check, say before s2idle attempt?",
+      "revId": "31b52e43d16b2cdb2d829bf37af2bda296ec4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3c99d2_b2421ac4",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-17T09:05:30Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "9645dfe7_8cb1a217",
       "revId": "31b52e43d16b2cdb2d829bf37af2bda296ec4dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

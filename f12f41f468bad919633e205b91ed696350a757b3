@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae31f38_ba0c0e4c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2018-07-17T18:53:34Z",
+      "side": 1,
+      "message": "This condition does not allow to disable FTM dynamically.",
+      "range": {
+        "startLine": 3552,
+        "startChar": 5,
+        "endLine": 3552,
+        "endChar": 28
+      },
+      "revId": "f12f41f468bad919633e205b91ed696350a757b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

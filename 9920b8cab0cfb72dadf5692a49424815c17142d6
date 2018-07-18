@@ -22,6 +22,30 @@
       "revId": "9920b8cab0cfb72dadf5692a49424815c17142d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96f7d6c_c4eb91b2",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-18T09:21:14Z",
+      "side": 1,
+      "message": "Yes, slightly changed the logic in next set, thanks for catching this.",
+      "parentUuid": "b2e628da_03df2fc0",
+      "range": {
+        "startLine": 1032,
+        "startChar": 2,
+        "endLine": 1033,
+        "endChar": 28
+      },
+      "revId": "9920b8cab0cfb72dadf5692a49424815c17142d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

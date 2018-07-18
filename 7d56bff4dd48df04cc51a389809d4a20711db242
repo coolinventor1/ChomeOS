@@ -16,6 +16,24 @@
       "revId": "7d56bff4dd48df04cc51a389809d4a20711db242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c583314_a4475680",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-07-18T00:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4b64e4_fcbbf400",
+      "revId": "7d56bff4dd48df04cc51a389809d4a20711db242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

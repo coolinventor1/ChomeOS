@@ -777,6 +777,7 @@ static int da7219_dai_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
+		dev_err(codec->dev, "da7219 enable DAI clks\n");
 		if (da7219->master)
 			/* Enable DAI clks for master mode */
 			snd_soc_update_bits(codec, DA7219_DAI_CLK_MODE,
@@ -797,6 +798,7 @@ static int da7219_dai_event(struct snd_soc_dapm_widget *w,
 			pll_status = snd_soc_read(codec, DA7219_PLL_SRM_STS);
 			if (pll_status & DA7219_PLL_SRM_STS_SRM_LOCK) {
 				srm_lock = true;
+				dev_warn(codec->dev, "SRM lock done\n");
 			} else {
 				++i;
 				msleep(50);
@@ -862,7 +864,7 @@ static int da7219_mixout_event(struct snd_soc_dapm_widget *w,
 		/* Enable minimum gain on HP to avoid pops */
 		snd_soc_update_bits(codec, hp_ctrl, min_gain_mask,
 				    min_gain_mask);
-
+		dev_err(codec->dev, "delay for HP pop\n");
 		msleep(DA7219_MIN_GAIN_DELAY);
 
 		break;

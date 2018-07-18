@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3703ff5f_703c8dd4",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-18T12:16:27Z",
+      "side": 1,
+      "message": "Except the raw API call since the other version takes a mutex which cant be called from sleeping context. This is safe as the framework checks only on one CPU and that too read access and not any IPC write. This is aligned with the Soraka patches for PMC driver since its CHROMIUM only. There are efforts going on to make the IPC / Telem driver modular so this implementation should be fine as to keep the overhead minimum and get the main job done i.e. debug.",
+      "parentUuid": "3c6bee9b_eda82dcf",
+      "range": {
+        "startLine": 544,
+        "startChar": 4,
+        "endLine": 544,
+        "endChar": 28
+      },
+      "revId": "3bee721c878c9d9c6074f29e8d4e7ffed1db47cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "346d283b_e6dec243",
         "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-17T19:52:51Z",
       "side": 1,
       "message": "Why? dev should be set by for_each_pci_dev before it is used.",
+      "range": {
+        "startLine": 550,
+        "startChar": 21,
+        "endLine": 550,
+        "endChar": 27
+      },
+      "revId": "3bee721c878c9d9c6074f29e8d4e7ffed1db47cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7b8ed0_9c58bbf9",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-18T12:16:27Z",
+      "side": 1,
+      "message": "Kept is same as its original implementation in the upstream driver.",
+      "parentUuid": "346d283b_e6dec243",
       "range": {
         "startLine": 550,
         "startChar": 21,

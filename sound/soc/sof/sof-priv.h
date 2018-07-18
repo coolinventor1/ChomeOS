@@ -63,11 +63,6 @@ struct snd_soc_component;
 struct sof_intel_hda_dev;
 struct snd_sof_pdata;
 
-struct snd_sof_dai_drv {
-	struct snd_soc_dai_driver *drv;
-	int num_drv;
-};
-
 /*
  * SOF DSP HW abstraction operations.
  * Used to abstract DSP HW architecture and any IO busses between host CPU
@@ -156,7 +151,8 @@ struct snd_sof_dsp_ops {
 	int (*trace_trigger)(struct snd_sof_dev *sdev, int cmd);
 
 	/* DAI ops */
-	struct snd_sof_dai_drv *dai_drv;
+	struct snd_soc_dai_driver *drv;
+	int num_drv;
 };
 
 /* DSP architecture specific callbacks for oops and stack dumps */
@@ -231,7 +227,7 @@ struct snd_sof_pcm {
 	struct snd_soc_tplg_pcm pcm;
 	struct snd_sof_pcm_stream stream[2];
 	u32 posn_offset[2];
-	struct mutex mutex;
+	struct mutex mutex;	/* access mutex */
 	struct list_head list;	/* list in sdev pcm list */
 };
 
@@ -246,7 +242,7 @@ struct snd_sof_control {
 	enum sof_ipc_ctrl_cmd cmd;
 	u32 *volume_table; /* volume table computed from tlv data*/
 
-	struct mutex mutex;
+	struct mutex mutex;	/* access mutex */
 	struct list_head list;	/* list in sdev control list */
 };
 
@@ -259,7 +255,7 @@ struct snd_sof_widget {
 	int id;
 
 	struct snd_soc_dapm_widget *widget;
-	struct mutex mutex;
+	struct mutex mutex;	/* access mutex */
 	struct list_head list;	/* list in sdev widget list */
 
 	void *private;		/* core does not touch this */

@@ -22,6 +22,30 @@
       "revId": "0caa63c5f740f3c497e2e468022cbc1a69bc688e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8df99e3_f230ab7d",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-18T12:17:53Z",
+      "side": 1,
+      "message": "Yes but i dont intend to do so because that would never be upstreamed due to a hard dependency on Derek\u0027s original patches. Besides, its tested and tried on Soraka for production systems.",
+      "parentUuid": "59912857_534eff52",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "0caa63c5f740f3c497e2e468022cbc1a69bc688e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

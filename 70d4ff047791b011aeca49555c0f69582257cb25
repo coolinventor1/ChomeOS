@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637376d1_b5d7fe70",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-18T21:01:13Z",
+      "side": 1,
+      "message": "static const struct",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 13
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416e001a_598cf19f",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-18T21:01:13Z",
+      "side": 1,
+      "message": "just call platform_device_register directly from cz_probe?",
+      "range": {
+        "startLine": 356,
+        "startChar": 11,
+        "endLine": 356,
+        "endChar": 33
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effe2f1c_32226e5a",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-18T21:01:13Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

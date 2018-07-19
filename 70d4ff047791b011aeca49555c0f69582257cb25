@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53bfa0b5_69c1603d",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1391067c_24f86c2b",
+      "range": {
+        "startLine": 327,
+        "startChar": 10,
+        "endLine": 327,
+        "endChar": 12
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637376d1_b5d7fe70",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f668b584_abaed1f4",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc49ff3_450b07cc",
+      "range": {
+        "startLine": 333,
+        "startChar": 18,
+        "endLine": 333,
+        "endChar": 19
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf5644d_c237f82a",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -91,6 +139,30 @@
       "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53bb5b0_fd9191a2",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf5644d_c237f82a",
+      "range": {
+        "startLine": 335,
+        "startChar": 23,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "a1fa5982_e4c8cbcb",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43020e8_f903ef18",
+      "range": {
+        "startLine": 340,
+        "startChar": 18,
+        "endLine": 340,
+        "endChar": 23
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ced8c18_da64e4b9",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8985f639_85e7c4fe",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ced8c18_da64e4b9",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 43
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "105f5a1e_a952b6db",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0cbdfb_b6a18462",
+      "range": {
+        "startLine": 344,
+        "startChar": 20,
+        "endLine": 344,
+        "endChar": 22
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "416e001a_598cf19f",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "d305887c_7e913838",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416e001a_598cf19f",
+      "range": {
+        "startLine": 356,
+        "startChar": 11,
+        "endLine": 356,
+        "endChar": 33
+      },
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa61096f_5b0169ce",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -197,6 +365,24 @@
       "writtenOn": "2018-07-18T21:07:38Z",
       "side": 1,
       "message": "Alternatively, we can just open-code the regulator config, like in regulator_register_always_on:\n\n\tstruct fixed_regulator_data *data;\n\n\tdata \u003d kzalloc(sizeof(*data), GFP_KERNEL);\n\tif (!data)\n\t\treturn NULL;\n\n\tdata-\u003ecfg.supply_name \u003d kstrdup(name, GFP_KERNEL);\n\tif (!data-\u003ecfg.supply_name) {\n\t\tkfree(data);\n\t\treturn NULL;\n\t}\n\n\tdata-\u003ecfg.microvolts \u003d uv;\n\tdata-\u003ecfg.gpio \u003d -EINVAL;\n\tdata-\u003ecfg.enabled_at_boot \u003d 1;\n\tdata-\u003ecfg.init_data \u003d \u0026data-\u003einit_data;\n\n\tdata-\u003einit_data.constraints.always_on \u003d 1;\n\tdata-\u003einit_data.consumer_supplies \u003d supplies;\n\tdata-\u003einit_data.num_consumer_supplies \u003d num_supplies;\n\n\tdata-\u003epdev.name \u003d \"reg-fixed-voltage\";\n\tdata-\u003epdev.id \u003d id;\n\tdata-\u003epdev.dev.platform_data \u003d \u0026data-\u003ecfg;\n\tdata-\u003epdev.dev.release \u003d regulator_fixed_release;\n\n\tplatform_device_register(\u0026data-\u003epdev);",
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f0f2fd_b8c6549e",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "currently, using the earlier method only",
+      "parentUuid": "aa61096f_5b0169ce",
       "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -217,6 +403,24 @@
       "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9fc85e_9a5c614e",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-19T10:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "effe2f1c_32226e5a",
+      "revId": "70d4ff047791b011aeca49555c0f69582257cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

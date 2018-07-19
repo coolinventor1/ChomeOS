@@ -374,7 +374,7 @@ int msm_dss_clk_set_rate(struct dss_clk *clk_arry, int num_clk)
 	for (i = 0; i < num_clk; i++) {
 		if (clk_arry[i].clk) {
 			if (clk_arry[i].type != DSS_CLK_AHB) {
-				DEV_DBG("%pS->%s: '%s' rate %ld\n",
+				DEV_ERR("%pS->%s: '%s' rate %ld\n",
 					__builtin_return_address(0), __func__,
 					clk_arry[i].clk_name,
 					clk_arry[i].rate);

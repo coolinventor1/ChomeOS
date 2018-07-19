@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f0db13_3a913aa2",
+        "filename": "security/chromiumos/third_party_whitelists.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1003166
+      },
+      "writtenOn": "2018-07-19T15:44:13Z",
+      "side": 1,
+      "message": "Can you be consistent with adding the end markers of all arrays and spacing around braces for the arrays across all headers? Not sure what the right one is, but consistency ftw.",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 2
+      },
+      "revId": "79c85e2746e3b85669f89e400198c8f77d1950f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

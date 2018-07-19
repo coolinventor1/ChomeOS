@@ -182,6 +182,9 @@ struct esdfs_inode_info {
 	bool under_obb;
 };
 
+extern void esdfs_derive_perms_parent(struct esdfs_inode_info *parent_i,
+				struct dentry *dentry);
+
 /* esdfs dentry data in memory */
 struct esdfs_dentry_info {
 	spinlock_t lock;	/* protects lower_path and lower_stub_path */
@@ -215,6 +218,9 @@ void esdfs_add_super(struct esdfs_sb_info *, struct super_block *);
 void esdfs_truncate_share(struct super_block *, struct inode *, loff_t newsize);
 
 void esdfs_derive_lower_ownership(struct dentry *dentry, const char *name);
+int esdfs_fixup_lower_recursive(struct esdfs_sb_info *sbi,
+				struct esdfs_inode_info *info,
+				struct path *parent, const char *name);
 
 static inline bool is_obb(struct qstr *name)
 {

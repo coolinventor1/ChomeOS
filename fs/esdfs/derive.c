@@ -66,13 +66,9 @@ void esdfs_destroy_package_list(void)
 	pkglist_unregister_update_listener(&esdfs_pkg_list);
 }
 
-/*
- * Derive an entry's premissions tree position based on its parent.
- */
-void esdfs_derive_perms(struct dentry *dentry)
-{
-	struct esdfs_inode_info *inode_i = ESDFS_I(dentry->d_inode);
-	bool is_root;
+static void esdfs_init_info(struct esdfs_sb_info *sbi,
+		const struct esdfs_inode_info *parent_i,
+		struct esdfs_inode_info *inode_i, const struct qstr *name) {
 	int ret;
 	kuid_t appid;
 	struct qstr q_Download = QSTR_LITERAL("Download");
@@ -82,13 +78,6 @@ void esdfs_derive_perms(struct dentry *dentry)
 	struct qstr q_media = QSTR_LITERAL("media");
 	struct qstr q_cache = QSTR_LITERAL("cache");
 	struct qstr q_user = QSTR_LITERAL("user");
-	struct esdfs_inode_info *parent_i = ESDFS_I(dentry->d_parent->d_inode);
-
-	spin_lock(&dentry->d_lock);
-	is_root = IS_ROOT(dentry);
-	spin_unlock(&dentry->d_lock);
-	if (is_root)
-		return;
 
 	/* Inherit from the parent to start */
 	inode_i->tree = parent_i->tree;
@@ -102,29 +91,31 @@ void esdfs_derive_perms(struct dentry *dentry)
 	switch (inode_i->tree) {
 	case ESDFS_TREE_ROOT_LEGACY:
 		inode_i->tree = ESDFS_TREE_ROOT;
-		ret = kstrtou32(dentry->d_name.name, 0, &inode_i->userid);
-		if (qstr_case_eq(&dentry->d_name, &q_obb))
+		ret = kstrtou32(name->name, 0, &inode_i->userid);
+		if (ret)
+			inode_i->userid = 0;
+		if (qstr_case_eq(name, &q_obb))
 			inode_i->tree = ESDFS_TREE_ANDROID_OBB;
 		break;
 
 	case ESDFS_TREE_ROOT:
 		inode_i->tree = ESDFS_TREE_MEDIA;
-		if (qstr_case_eq(&dentry->d_name, &q_Download))
+		if (qstr_case_eq(name, &q_Download))
 			inode_i->tree = ESDFS_TREE_DOWNLOAD;
-		else if (qstr_case_eq(&dentry->d_name, &q_Android))
+		else if (qstr_case_eq(name, &q_Android))
 			inode_i->tree = ESDFS_TREE_ANDROID;
 		break;
 
 	case ESDFS_TREE_ANDROID:
-		if (qstr_case_eq(&dentry->d_name, &q_data)) {
+		if (qstr_case_eq(name, &q_data)) {
 			inode_i->tree = ESDFS_TREE_ANDROID_DATA;
-		} else if (qstr_case_eq(&dentry->d_name, &q_obb)) {
+		} else if (qstr_case_eq(name, &q_obb)) {
 			inode_i->tree = ESDFS_TREE_ANDROID_OBB;
 			inode_i->under_obb = true;
-		} else if (qstr_case_eq(&dentry->d_name, &q_media)) {
+		} else if (qstr_case_eq(name, &q_media)) {
 			inode_i->tree = ESDFS_TREE_ANDROID_MEDIA;
-		} else if (ESDFS_RESTRICT_PERMS(ESDFS_SB(dentry->d_sb)) &&
-			 qstr_case_eq(&dentry->d_name, &q_user)) {
+		} else if (ESDFS_RESTRICT_PERMS(sbi) &&
+			 qstr_case_eq(name, &q_user)) {
 			inode_i->tree = ESDFS_TREE_ANDROID_USER;
 		}
 		break;
@@ -132,25 +123,50 @@ void esdfs_derive_perms(struct dentry *dentry)
 	case ESDFS_TREE_ANDROID_DATA:
 	case ESDFS_TREE_ANDROID_OBB:
 	case ESDFS_TREE_ANDROID_MEDIA:
-		appid = pkglist_get_allowed_appid(dentry->d_name.name,
+		appid = pkglist_get_allowed_appid(name->name,
 						inode_i->userid);
 		if (uid_valid(appid))
-			inode_i->appid = esdfs_from_kuid(
-					ESDFS_SB(dentry->d_sb), appid);
+			inode_i->appid = esdfs_from_kuid(sbi, appid);
 		else
 			inode_i->appid = 0;
 		inode_i->tree = ESDFS_TREE_ANDROID_APP;
 		break;
 	case ESDFS_TREE_ANDROID_APP:
-		if (qstr_case_eq(&dentry->d_name, &q_cache))
+		if (qstr_case_eq(name, &q_cache))
 			inode_i->tree = ESDFS_TREE_ANDROID_APP_CACHE;
 		break;
 	case ESDFS_TREE_ANDROID_USER:
 		/* Another user, so start over */
 		inode_i->tree = ESDFS_TREE_ROOT;
-		ret = kstrtou32(dentry->d_name.name, 0, &inode_i->userid);
+		ret = kstrtou32(name->name, 0, &inode_i->userid);
+		if (ret)
+			inode_i->userid = 0;
 		break;
 	}
+}
+
+/*
+ * Derive an entry's premissions tree position based on its parent.
+ */
+void esdfs_derive_perms(struct dentry *dentry)
+{
+	esdfs_derive_perms_parent(ESDFS_I(d_inode(dentry->d_parent)), dentry);
+}
+
+void esdfs_derive_perms_parent(struct esdfs_inode_info *parent_i,
+				struct dentry *dentry)
+{
+	struct esdfs_inode_info *inode_i = ESDFS_I(dentry->d_inode);
+	bool is_root;
+
+	spin_lock(&dentry->d_lock);
+	is_root = IS_ROOT(dentry);
+	spin_unlock(&dentry->d_lock);
+	if (is_root)
+		return;
+
+	esdfs_init_info(ESDFS_SB(dentry->d_sb), parent_i, inode_i,
+					&dentry->d_name);
 }
 
 /* Apply tree position-specific permissions */
@@ -381,9 +397,19 @@ int esdfs_check_derived_permission(struct inode *inode, int mask)
 	return -EACCES;
 }
 
-static gid_t get_type(struct esdfs_sb_info *sbi, const char *name)
+static char *strnrchr(const char *s, size_t count, int c)
 {
-	const char *ext = strrchr(name, '.');
+	char *ret = NULL;
+
+	for (; count-- && *s != '\0'; ++s)
+		if (*s == (char)c)
+			ret = (char *)s;
+	return ret;
+}
+
+static gid_t get_type(struct esdfs_sb_info *sbi, const struct qstr *name)
+{
+	const char *ext = strnrchr(name->name, name->len, '.');
 	kgid_t id;
 
 	if (ext && ext[0]) {
@@ -429,7 +455,7 @@ static kuid_t esdfs_get_derived_lower_uid(struct esdfs_sb_info *sbi,
 }
 
 static kgid_t esdfs_get_derived_lower_gid(struct esdfs_sb_info *sbi,
-				struct esdfs_inode_info *info, const char *name)
+			struct esdfs_inode_info *info, const struct qstr *name)
 {
 	gid_t gid = sbi->lower_perms.gid;
 	uid_t upper_uid;
@@ -477,14 +503,14 @@ static kgid_t esdfs_get_derived_lower_gid(struct esdfs_sb_info *sbi,
 	return esdfs_make_kgid(sbi, gid);
 }
 
-void esdfs_derive_lower_ownership(struct dentry *dentry, const char *name)
+static void esdfs_derive_lower_ownership_helper(struct esdfs_sb_info *sbi,
+					struct esdfs_inode_info *info,
+					struct path *path,
+					const struct qstr *name, bool need_lock)
 {
-	struct path path;
 	struct inode *inode;
 	struct inode *delegated_inode = NULL;
 	int error;
-	struct esdfs_sb_info *sbi = ESDFS_SB(dentry->d_sb);
-	struct esdfs_inode_info *info = ESDFS_I(dentry->d_inode);
 	kuid_t kuid;
 	kgid_t kgid;
 	struct iattr newattrs;
@@ -492,12 +518,12 @@ void esdfs_derive_lower_ownership(struct dentry *dentry, const char *name)
 	if (!test_opt(sbi, GID_DERIVATION))
 		return;
 
-	esdfs_get_lower_path(dentry, &path);
-	inode = path.dentry->d_inode;
+	inode = path->dentry->d_inode;
 	kuid = esdfs_get_derived_lower_uid(sbi, info);
 	kgid = esdfs_get_derived_lower_gid(sbi, info, name);
-	if (!gid_eq(path.dentry->d_inode->i_gid, kgid)
-		|| !uid_eq(path.dentry->d_inode->i_uid, kuid)) {
+
+	if (!gid_eq(path->dentry->d_inode->i_gid, kgid)
+		|| !uid_eq(path->dentry->d_inode->i_uid, kuid)) {
 retry_deleg:
 		newattrs.ia_valid = ATTR_GID | ATTR_UID | ATTR_FORCE;
 		newattrs.ia_uid = kuid;
@@ -505,11 +531,12 @@ retry_deleg:
 		if (!S_ISDIR(inode->i_mode))
 			newattrs.ia_valid |= ATTR_KILL_SUID | ATTR_KILL_SGID
 						| ATTR_KILL_PRIV;
+
 		mutex_lock(&inode->i_mutex);
-		error = security_path_chown(&path, newattrs.ia_uid,
+		error = security_path_chown(path, newattrs.ia_uid,
 						newattrs.ia_gid);
 		if (!error)
-			error = notify_change(path.dentry, &newattrs,
+			error = notify_change(path->dentry, &newattrs,
 						&delegated_inode);
 		mutex_unlock(&inode->i_mutex);
 		if (delegated_inode) {
@@ -518,8 +545,112 @@ retry_deleg:
 				goto retry_deleg;
 		}
 		if (error)
-			pr_debug("esdfs: Failed to touch up lower fs gid/uid for %s\n", name);
+			pr_debug("esdfs: Failed to touch up lower fs gid/uid for %s\n",
+								name->name);
 	}
+}
+
+struct esdfs_fixup_data {
+	struct dir_context ctx;
+	int depth;
+	struct esdfs_sb_info *sbi;
+	struct path *parent;
+	struct esdfs_inode_info *parent_info;
+};
+
+#define ESDFS_MAX_DEPTH 15
+
+/* recurses over directories to fix permissions on lower filesystem */
+static int esdfs_fixup_r(struct dir_context *ctx, const char *name, int namelen,
+		loff_t offset, u64 ino, unsigned int d_type)
+{
+	struct esdfs_fixup_data *data =
+			container_of(ctx, struct esdfs_fixup_data, ctx);
+	struct qstr qname = QSTR_INIT(name, namelen);
+	const struct cred *cred = current_cred();
+	struct dentry *child;
+	struct file *file;
+	int err;
+	struct path child_path;
+	struct esdfs_inode_info child_info;
+	struct esdfs_fixup_data child_data = {
+		.ctx.actor = esdfs_fixup_r,
+		.depth = data->depth + 1,
+		.parent = &child_path,
+		.parent_info = &child_info,
+		.sbi = data->sbi,
+	};
+
+	if ((namelen == 1 && !strncmp(name, ".", 1))
+		|| (namelen == 2 && !strncmp(name, "..", 2))) {
+		return 0;
+	}
+
+	child = lookup_one_len(name, data->parent->dentry, namelen);
+	if (!IS_ERR_OR_NULL(child)) {
+		/* Setup child data */
+		pathcpy(child_data.parent, data->parent);
+		child_data.parent->dentry = child;
+		esdfs_init_info(data->sbi, data->parent_info,
+				child_data.parent_info, &qname);
+		child_info.vfs_inode.i_sb = data->sbi->s_sb;
+		child_info.vfs_inode.i_private = child_data.parent_info;
+		esdfs_set_derived_perms(&child_info.vfs_inode);
+
+		esdfs_derive_lower_ownership_helper(child_data.sbi,
+					child_data.parent_info,
+					child_data.parent, &qname, false);
+
+		if (d_is_dir(child) && child_data.depth < ESDFS_MAX_DEPTH) {
+			file = dentry_open(child_data.parent,
+						O_RDONLY | O_DIRECTORY, cred);
+			if (IS_ERR(file))
+				return PTR_ERR(file);
+			err = iterate_dir(file, &child_data.ctx);
+			fput(file);
+			if (err)
+				return err;
+		}
+	}
+	dput(child);
+	return 0;
+}
+
+int esdfs_fixup_lower_recursive(struct esdfs_sb_info *sbi,
+				struct esdfs_inode_info *info,
+				struct path *parent, const char *name) {
+	struct file *file;
+	const struct cred *cred = current_cred();
+	int err;
+	struct qstr qname = QSTR_INIT(name, strlen(name));
+
+	struct esdfs_fixup_data data = {
+		.ctx.actor = esdfs_fixup_r,
+		.depth = 0,
+		.parent = parent,
+		.parent_info = info,
+		.sbi = sbi,
+	};
+	esdfs_derive_lower_ownership_helper(data.sbi,
+			data.parent_info,
+			data.parent, &qname, true);
+	file = dentry_open(parent, O_RDONLY | O_DIRECTORY, cred);
+	if (IS_ERR(file))
+		return PTR_ERR(file);
+	err = iterate_dir(file, &data.ctx);
+	fput(file);
+	return err;
+}
+
+void esdfs_derive_lower_ownership(struct dentry *dentry, const char *name)
+{
+	struct path path;
+	struct esdfs_inode_info *info = ESDFS_I(d_inode(dentry));
+	struct esdfs_sb_info *sbi = ESDFS_SB(dentry->d_sb);
+	struct qstr qname = QSTR_INIT(name, strlen(name));
+
+	esdfs_get_lower_path(dentry, &path);
+	esdfs_derive_lower_ownership_helper(sbi, info, &path, &qname, true);
 	esdfs_put_lower_path(dentry, &path);
 }
 

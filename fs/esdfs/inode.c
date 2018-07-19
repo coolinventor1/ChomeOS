@@ -240,21 +240,6 @@ static int esdfs_rename(struct inode *old_dir, struct dentry *old_dentry,
 	int mask;
 	const struct cred *creds;
 
-	if (test_opt(sbi, SPECIAL_DOWNLOAD)) {
-		if ((ESDFS_I(old_dir)->tree == ESDFS_TREE_DOWNLOAD
-			|| ESDFS_I(new_dir)->tree == ESDFS_TREE_DOWNLOAD)
-			&& ESDFS_I(old_dir)->tree != ESDFS_I(new_dir)->tree)
-			return -EXDEV;
-	}
-
-	if (test_opt(sbi, GID_DERIVATION)) {
-		if (ESDFS_I(old_dir)->userid != ESDFS_I(new_dir)->userid
-			|| ((ESDFS_I(old_dir)->under_obb
-			|| ESDFS_I(new_dir)->under_obb)
-			&& ESDFS_I(old_dir)->under_obb
-				!= ESDFS_I(new_dir)->under_obb))
-			return -EXDEV;
-	}
 	creds = esdfs_override_creds(sbi, ESDFS_I(new_dir), &mask);
 	if (!creds)
 		return -ENOMEM;
@@ -312,7 +297,13 @@ static int esdfs_rename(struct inode *old_dir, struct dentry *old_dentry,
 		d_drop(old_dentry);
 	if (ESDFS_DENTRY_HAS_STUB(new_dentry))
 		d_drop(new_dentry);
+
+	esdfs_derive_perms_parent(ESDFS_I(new_dir), old_dentry);
 	esdfs_derive_lower_ownership(old_dentry, new_dentry->d_name.name);
+	if (d_is_dir(lower_old_path.dentry))
+		esdfs_fixup_lower_recursive(sbi, ESDFS_I(d_inode(old_dentry)),
+				&lower_old_path, new_dentry->d_name.name);
+
 out:
 	unlock_rename(lower_old_dir_dentry, lower_new_dir_dentry);
 	esdfs_put_lower_parent(old_dentry, &lower_old_dir_dentry);

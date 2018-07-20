@@ -46,6 +46,30 @@
       "revId": "1f5844475e67e73b93e4060afe383f092d05e3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91fbacc_2ce78196",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-20T01:26:34Z",
+      "side": 1,
+      "message": "But the point to register regulator before the call for devm_snd_soc_register_card should ensure that da7219 gets called after regulator get registered.",
+      "parentUuid": "c319ff77_136b2a95",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 35
+      },
+      "revId": "1f5844475e67e73b93e4060afe383f092d05e3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

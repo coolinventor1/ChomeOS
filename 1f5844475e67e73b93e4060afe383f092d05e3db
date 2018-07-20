@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff359b29_eee2ce2e",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-20T01:21:16Z",
+      "side": 1,
+      "message": "This is super hacky .... and it points out that we are now relying the following timing:\n\n (a) this driver to probe first, register regulators, and then probe defer b/c da7219 isn\u0027t probed yet.\n (b) da7219 to probe\n (c) this driver to try again and succeed.\n\n\nThat... is not good.  What happens if (b) goes before (a)? Then the regulators won\u0027t be set up yet.",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 35
+      },
+      "revId": "1f5844475e67e73b93e4060afe383f092d05e3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "429f79f1_30c23903",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-20T01:17:49Z",
+      "side": 1,
+      "message": "You end up double-registering the regulators if this probe defers.",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 0
+      },
+      "revId": "77481a787d7ce0803993ab7e3ca8d443dd51e1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

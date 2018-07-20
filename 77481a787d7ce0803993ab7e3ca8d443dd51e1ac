@@ -22,6 +22,30 @@
       "revId": "77481a787d7ce0803993ab7e3ca8d443dd51e1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e649511_f0660591",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-07-20T01:22:48Z",
+      "side": 1,
+      "message": "Since, I was using PLATFORM_DEVID_AUTO, I thought multiple registration will be OK.",
+      "parentUuid": "429f79f1_30c23903",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 0
+      },
+      "revId": "77481a787d7ce0803993ab7e3ca8d443dd51e1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

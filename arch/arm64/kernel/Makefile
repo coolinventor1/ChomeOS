@@ -54,7 +54,11 @@ arm64-obj-$(CONFIG_KEXEC)		+= machine_kexec.o relocate_kernel.o	\
 arm64-obj-$(CONFIG_ARM64_RELOC_TEST)	+= arm64-reloc-test.o
 arm64-reloc-test-y := reloc_test_core.o reloc_test_syms.o
 arm64-obj-$(CONFIG_CRASH_DUMP)		+= crash_dump.o
+<<<<<<< HEAD   (4f0d65 UPSTREAM: drm/amd/display: Fixed read wrong reg to get bot_s)
 arm64-obj-$(CONFIG_ALT_SYSCALL)		+= alt-syscall.o
+=======
+arm64-obj-$(CONFIG_ARM64_SSBD)		+= ssbd.o
+>>>>>>> BRANCH (ecc160 Linux 4.14.57)
 
 ifeq ($(CONFIG_KVM),y)
 arm64-obj-$(CONFIG_HARDEN_BRANCH_PREDICTOR)	+= bpi.o

@@ -22,6 +22,30 @@
       "revId": "1deb5a28d4820c37fc51d7a4cb158f0e8a0053bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ea02d9_0cbb53cb",
+        "filename": "security/chromiumos/alt-syscall.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-07-23T14:50:13Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "acca83ea_6e7706a9",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "1deb5a28d4820c37fc51d7a4cb158f0e8a0053bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "215c57d5_9953311b",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-07-23T20:36:01Z",
+      "side": 0,
+      "message": "This is probably a n00b question, but is the intent that this just be made \u003dm for all x86_64, and thus removed from the several flavors?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "3bff20548b6157428e0b2922a9c8e7aad5fab6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

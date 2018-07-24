@@ -16,6 +16,24 @@
       "revId": "90a83cbfbedfdc93a70b9c915a8b5800cbf73809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59587ecc_88e6c1ae",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-24T11:52:57Z",
+      "side": 1,
+      "message": "Right, this was intentional but i see value in original logic so i will revert it to original form.",
+      "parentUuid": "6c609d3f_23945662",
+      "revId": "90a83cbfbedfdc93a70b9c915a8b5800cbf73809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

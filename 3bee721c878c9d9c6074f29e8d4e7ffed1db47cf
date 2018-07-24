@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b98e9727_abb0c9fb",
+        "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-07-24T02:23:12Z",
+      "side": 1,
+      "message": "okay sg.",
+      "parentUuid": "3703ff5f_703c8dd4",
+      "range": {
+        "startLine": 544,
+        "startChar": 4,
+        "endLine": 544,
+        "endChar": 28
+      },
+      "revId": "3bee721c878c9d9c6074f29e8d4e7ffed1db47cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "346d283b_e6dec243",
         "filename": "drivers/platform/x86/intel_telemetry_debugfs.c",
         "patchSetId": 7

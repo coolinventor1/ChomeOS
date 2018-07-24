@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c609d3f_23945662",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-07-24T01:04:32Z",
+      "side": 1,
+      "message": "Just a note: This is changing the behavior:\n1. Earlier if reading slp_s0_counter failed, this function would  still attempt to enter S0ix.\n2. Now, if the read fails, this function would return without attempting to enter S0ix.\n\nIs that change intentional?",
+      "revId": "90a83cbfbedfdc93a70b9c915a8b5800cbf73809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

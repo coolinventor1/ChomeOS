@@ -34,6 +34,24 @@
       "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fae3f6_253c2075",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-07-24T03:32:53Z",
+      "side": 1,
+      "message": "Right, but it\u0027s set on every single other platform. It appears we\u0027ll need it for recovery and factory shim.\n\nPlease do not disable it (should not cause issues if we leave it enabled and don\u0027t provide an image).",
+      "parentUuid": "112574d1_45680b5d",
+      "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

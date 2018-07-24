@@ -16,6 +16,24 @@
       "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112574d1_45680b5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-07-24T02:43:17Z",
+      "side": 1,
+      "message": "Because we don\u0027t use ramdisk and boot from rootfs on EMMC directly on MT8183 EVB",
+      "parentUuid": "df3a53e5_87595125",
+      "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

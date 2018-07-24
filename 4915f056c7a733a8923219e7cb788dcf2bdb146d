@@ -52,6 +52,24 @@
       "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95f0ffe_ef5ec852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-07-24T08:14:07Z",
+      "side": 1,
+      "message": "If that is the case, we need add \"skip_initramfs\" parameter in boot arguments. If not, kernel will boot to shell fail if rootfs on EMMC. I will ask Ben to generate new loader with \"skip_initramfs\", then remove \"# CONFIG_BLK_DEV_INITRD is not set\"",
+      "parentUuid": "65fae3f6_253c2075",
+      "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

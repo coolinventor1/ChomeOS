@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efbd9f4c_dfd43b5d",
+        "filename": "drivers/clk/mediatek/clk-mt8183.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2018-07-24T06:44:10Z",
+      "side": 1,
+      "message": "These can be fit into one line (the longest line has 79 chars). no need to split.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 6
+      },
+      "revId": "f0ec48a15a098460bd8a97f788841d58cb37d025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

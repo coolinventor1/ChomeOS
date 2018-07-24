@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d3ca8ab_fc431a80",
+        "filename": "drivers/clk/mediatek/clkdbg-mt8183.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2018-07-24T10:57:03Z",
+      "side": 1,
+      "message": "one space around the operator",
+      "range": {
+        "startLine": 286,
+        "startChar": 51,
+        "endLine": 286,
+        "endChar": 52
+      },
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedbe4bb_1c809451",
+        "filename": "drivers/clk/mediatek/clkdbg-mt8183.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2018-07-24T10:57:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 286,
+        "startChar": 61,
+        "endLine": 286,
+        "endChar": 62
+      },
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b600f0f6_1bb626e8",
+        "filename": "drivers/clk/mediatek/clkdbg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2018-07-24T10:57:03Z",
+      "side": 1,
+      "message": "why not just call clkop_int_ckname and throw away its return value.",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 12
+      },
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a2febe_720bdd57",
+        "filename": "drivers/clk/mediatek/clkdbg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2018-07-24T10:57:03Z",
+      "side": 1,
+      "message": "align this line.",
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

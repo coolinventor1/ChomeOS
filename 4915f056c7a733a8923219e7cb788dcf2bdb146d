@@ -70,6 +70,24 @@
       "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab4b252_a5b69532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-07-24T10:45:35Z",
+      "side": 1,
+      "message": "That\u0027d odd. Yes, skip_initramfs seems like a good workaround for now. I don\u0027t think we\u0027ll have this issue with depthcharge (as, again, the option is set on every single other board).\n\nThanks!",
+      "parentUuid": "b95f0ffe_ef5ec852",
+      "revId": "4915f056c7a733a8923219e7cb788dcf2bdb146d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

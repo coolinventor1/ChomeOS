@@ -16,6 +16,24 @@
       "revId": "b3f997e6a332295831ced20c7a4c26cbc2447762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24fe663d_9b1a0736",
+        "filename": "arch/x86/include/asm/intel_telemetry.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-25T04:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239c7729_40f34ffc",
+      "revId": "b3f997e6a332295831ced20c7a4c26cbc2447762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

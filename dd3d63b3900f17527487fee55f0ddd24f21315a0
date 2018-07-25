@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30b96eee_12d3a78e",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "I am not sure extra #ifdef is desirable. This is just forward declaration.",
+      "parentUuid": "0b70919d_3d2b2a27",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0d210c6_70613ea9",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-17T23:41:50Z",
       "side": 1,
       "message": "Is there an advantage to placing the IS_ENABLED within\nthe \u0027if\u0027 statement vs. referencing it in an #ifdef\nsurrounding the \u0027if\u0027 statement only checking the\nTCP ACK flag?  I don\u0027t have a very extensive experience\nwith Linux kernel coding conventions but the little\nI\u0027ve seen it seems most typical for the CONFIG flags\nto drive #ifdef conditional compilation.",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ecda7e_0e05e79f",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "According to linux code style:\nhttps://www.kernel.org/doc/Documentation/process/coding-style.rst\nWithin code, where possible, use the IS_ENABLED macro to convert a Kconfig\nsymbol into a C boolean expression, and use it in a normal C conditional:",
+      "parentUuid": "c0d210c6_70613ea9",
       "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1ac345_a9540327",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b2c74e_6b0a2d64",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "4a72e710_e0c11b67",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5954c373_2f43f73e",
+      "range": {
+        "startLine": 1772,
+        "startChar": 7,
+        "endLine": 1772,
+        "endChar": 15
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "984e386d_ed535426",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
         "patchSetId": 7
@@ -87,6 +165,30 @@
       "writtenOn": "2018-07-17T23:41:50Z",
       "side": 1,
       "message": "It\u0027s not obvious to me why sampling is skipped for\npackets with the XLATE_DEST flag set?  Is this because\nNAT address modifications make it impossible to index\ninto data structures accessed within\narl_latency_sample_ingress_v4(), or is it being used to\nderive WAN upstream vs. downstream based on whether NAT\nis enabled, or ???  Consider adding an explanatory comment.\n\nI don\u0027t really understand the SFE and ARL code at this\ntime.  If the reason is obvious to others then consider\nrequest Optional.",
+      "range": {
+        "startLine": 1773,
+        "startChar": 6,
+        "endLine": 1773,
+        "endChar": 47
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dedb9430_a9589b92",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "The purpose is to sample routed traffic for latency, which is the traffic that go through the NAT, i.e. with XLATE_DEST flag set.\nIt will allow LAN/WLAN traffic be skipped.",
+      "parentUuid": "984e386d_ed535426",
       "range": {
         "startLine": 1773,
         "startChar": 6,
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "ebccb133_b7a68ee5",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv6.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f9425c_e8ab0d99",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4335d3_5d309bef",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv6.c",
         "patchSetId": 7
@@ -130,6 +250,24 @@
       "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0933e320_242d0930",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv6.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-25T01:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4335d3_5d309bef",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

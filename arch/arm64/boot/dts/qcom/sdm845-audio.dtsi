@@ -56,6 +56,7 @@
 					compatible = "qcom,q6afe";
 					reg = <APR_SVC_AFE>;
 					q6afedai: dais {
+						compatible = "qcom,q6afe-dais";
 						#sound-dai-cells = <1>;
 						#address-cells = <1>;
 						#size-cells = <0>;
@@ -97,6 +98,7 @@
 					compatible = "qcom,q6asm";
 					reg = <APR_SVC_ASM>;
 					q6asmdai: dais {
+						compatible = "qcom,q6asm-dais";
 						iommus = <&apps_smmu 0x1821 0x0>;
 						#sound-dai-cells = <1>;
 					};
@@ -106,6 +108,7 @@
 					compatible = "qcom,q6adm";
 					reg = <APR_SVC_ADM>;
 					q6routing: routing {
+						compatible = "qcom,q6adm-routing";
 						#sound-dai-cells = <0>;
 					};
 				};
@@ -120,6 +123,11 @@
 				drive-strength = <2>;
 				bias-disable;
 			};
+
+			pinmux {
+				pins = "gpio49", "gpio50";
+				function = "qup12";
+			};
 		};
 
 		qup-i2c12-sleep {
@@ -131,12 +139,12 @@
 
 	snd {
 		compatible = "qcom,sdm845-sndcard";
-		qcom,model = "sdm845-snd-card";
+		model = "sdm845-snd-card";
 		pinctrl-names = "default", "sleep";
 		pinctrl-0 = <&pri_mi2s_active &pri_mi2s_ws_active &qua_mi2s_active>;
 		pinctrl-1 = <&pri_mi2s_sleep &pri_mi2s_ws_sleep &qua_mi2s_sleep>;
-		cdc-vdd-supply = <&pm8998_l14>;
-		qcom,audio-routing =
+
+		audio-routing =
 			"Headphone Jack", "HPOL",
 			"Headphone Jack", "HPOR",
 			"Left Spk", "Left BE_OUT",
@@ -154,20 +162,12 @@
 			cpu {
 				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA1>;
 			};
-
-			platform {
-				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA1>;
-			};
 		};
 
 		fe@2 {
 			is-fe;
 			link-name = "MultiMedia2";
 			cpu {
-				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA2>;
-			};
-
-			platform {
 				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA2>;
 			};
 		};
@@ -226,6 +226,10 @@
 			platform {
 				sound-dai = <&q6routing>;
 			};
+
+			codec {
+				sound-dai = <&max98927_r 0>, <&max98927_l 0>;
+			};
 		};
 	};
 };
@@ -264,6 +268,7 @@
 	alc5662: alc5662@13 {
 		compatible = "realtek,rt5663";
 		reg = <0x13>;
+		interrupt-parent = <&tlmm>;
 		interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
 		#sound-dai-cells = <1>;
 	};

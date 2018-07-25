@@ -1,0 +1,7 @@
+config SECURITY_CONTAINER_MONITOR
+	bool "Support container security monitor (EXPERIMENTAL)"
+	depends on SECURITY
+	depends on VIRTIO_VSOCKETS
+	select SECURITYFS
+	help
+	  TODO

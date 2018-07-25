@@ -1,0 +1,2 @@
+obj-$(CONFIG_SECURITY_CONTAINER_MONITOR) += monitor.o
+

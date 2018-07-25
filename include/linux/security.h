@@ -1753,5 +1753,11 @@ static inline void free_secdata(void *secdata)
 { }
 #endif /* CONFIG_SECURITY */
 
+#ifdef CONFIG_SECURITY_CONTAINER_MONITOR
+void csm_task_exit(struct task_struct *task);
+#else
+static inline void csm_task_exit(struct task_struct *task) {}
+#endif /* CONFIG_SECURITY_CONTAINER_MONITOR */
+
 #endif /* ! __LINUX_SECURITY_H */
 

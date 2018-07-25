@@ -1673,6 +1673,8 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 				lane_count <<= 1) {
 
 				link_clock = common_rates[clock];
+				if (link_clock < 270000)
+					continue;
 				link_avail = intel_dp_max_data_rate(link_clock,
 								    lane_count);
 

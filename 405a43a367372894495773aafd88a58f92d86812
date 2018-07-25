@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "f30092c0_f8d3e705",
+        "filename": "drivers/clk/mediatek/clkdbg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2018-07-25T11:51:31Z",
+      "side": 1,
+      "message": "static int clkop_int_ckname(int (*clkop)(struct clk *clk),\nstatic void clkop_void_ckname(void (*clkop)(struct clk *clk),\n\nfor different return data type of clkop. We\u0027d like to keep no compile warning",
+      "parentUuid": "b600f0f6_1bb626e8",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 12
+      },
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0a2febe_720bdd57",
         "filename": "drivers/clk/mediatek/clkdbg.c",
         "patchSetId": 2
@@ -82,6 +106,24 @@
       "writtenOn": "2018-07-24T10:57:03Z",
       "side": 1,
       "message": "align this line.",
+      "revId": "405a43a367372894495773aafd88a58f92d86812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd64f723_ef10a0be",
+        "filename": "drivers/clk/mediatek/clkdbg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2018-07-25T11:51:31Z",
+      "side": 1,
+      "message": "name is the member of driver, would it be better to keep the current alignment?",
+      "parentUuid": "e0a2febe_720bdd57",
       "revId": "405a43a367372894495773aafd88a58f92d86812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

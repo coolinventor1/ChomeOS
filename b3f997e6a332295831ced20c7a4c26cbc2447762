@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "239c7729_40f34ffc",
+        "filename": "arch/x86/include/asm/intel_telemetry.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2018-07-25T00:21:04Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this was the cause of the last CQ failure:\n\nchromeos-kernel-4_14-4.14.56-r399: In file included from ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_14-4.14.56-r399/work/chromeos-kernel-4_14-4.14.56/drivers/idle/intel_idle.c:71:0:\nchromeos-kernel-4_14-4.14.56-r399: ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_14-4.14.56-r399/work/chromeos-kernel-4_14-4.14.56/arch/x86/include/asm/intel_telemetry.h:149:79: error: return type defaults to \u0027int\u0027 [-Werror\u003dreturn-type]\nchromeos-kernel-4_14-4.14.56-r399:  static inline telem_soc_states_display(void) { return -EPERM; }",
+      "revId": "b3f997e6a332295831ced20c7a4c26cbc2447762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

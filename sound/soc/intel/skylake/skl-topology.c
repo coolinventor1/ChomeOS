@@ -912,12 +912,14 @@ static int skl_tplg_set_module_bind_params(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
-
 static int skl_tplg_module_add_deferred_bind(struct skl *skl,
 	struct skl_module_cfg *src, struct skl_module_cfg *dst)
 {
 	struct skl_module_deferred_bind *m_list, *modules;
 	int i;
+
+	if (!dst->module)
+		return -EINVAL;
 
 	/* only supported for module with static pin connection */
 	for (i = 0; i < dst->module->max_input_pins; i++) {

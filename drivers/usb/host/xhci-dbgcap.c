@@ -851,8 +851,10 @@ static int xhci_do_dbc_init(struct xhci_hcd *xhci)
 
 	base = &xhci->cap_regs->hc_capbase;
 	dbc_cap_offs = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_DEBUG);
-	if (!dbc_cap_offs)
+	if (!dbc_cap_offs) {
+		xhci_err(xhci, "debug capability extension not enabled\n");
 		return -ENODEV;
+	}
 
 	dbc = kzalloc(sizeof(*dbc), GFP_KERNEL);
 	if (!dbc)

@@ -107,6 +107,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
  * @id:		IPI ID
  * @buf:	the data buffer
  * @len:	the data buffer length
+ * @wait:	1: need ack
  *
  * This function is thread-safe. When this function returns,
  * VPU has received the data and starts the processing.
@@ -117,7 +118,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
  **/
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
-		 unsigned int len);
+		 unsigned int len, unsigned int wait);
 
 /**
  * vpu_get_plat_device - get VPU's platform device

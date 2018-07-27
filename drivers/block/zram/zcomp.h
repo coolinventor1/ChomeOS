@@ -10,6 +10,10 @@
 #ifndef _ZCOMP_H_
 #define _ZCOMP_H_
 
+#include <asm/page.h>
+
+#define ZCOMP_STRM_BUFFER_SIZE (PAGE_SIZE << 1)
+
 struct zcomp_strm {
 	/* compression/decompression buffer */
 	void *buffer;

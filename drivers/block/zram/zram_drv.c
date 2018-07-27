@@ -655,6 +655,7 @@ compress_again:
 	}
 
 	zstrm = zcomp_strm_find(zram->comp);
+	clen = ZCOMP_STRM_BUFFER_SIZE;
 	ret = zcomp_compress(zram->comp, zstrm, uncmem, &clen);
 	if (!is_partial_io(bvec)) {
 		kunmap_atomic(user_mem);

@@ -761,6 +761,7 @@ static int venc_set_properties(struct venus_inst *inst)
 	else
 		bitrate = ctr->bitrate_peak;
 
+	/*
 	ptype = HFI_PROPERTY_CONFIG_VENC_MAX_BITRATE;
 	brate.bitrate = bitrate;
 	brate.layer_id = 0;
@@ -768,6 +769,7 @@ static int venc_set_properties(struct venus_inst *inst)
 	ret = hfi_session_set_property(inst, ptype, &brate);
 	if (ret)
 		return ret;
+	*/
 
 	if (inst->fmt_cap->pixfmt == V4L2_PIX_FMT_H264) {
 		profile = venc_v4l2_to_hfi(V4L2_CID_MPEG_VIDEO_H264_PROFILE,

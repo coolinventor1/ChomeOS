@@ -22,6 +22,30 @@
       "revId": "517d33d821f439fe96b10824c34e7c3739228bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68791be1_f89d58ec",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-07-29T02:34:42Z",
+      "side": 1,
+      "message": "Nope - probably make oldconfig added it here.",
+      "parentUuid": "39cb6874_0c37d0d2",
+      "range": {
+        "startLine": 2730,
+        "startChar": 0,
+        "endLine": 2730,
+        "endChar": 35
+      },
+      "revId": "517d33d821f439fe96b10824c34e7c3739228bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

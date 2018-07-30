@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6cde0a_221ec65a",
+        "filename": "drivers/misc/throttler/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-07-30T19:42:21Z",
+      "side": 1,
+      "message": "The throttler can also be useful without devfreq. This fixup is ok for Chrome OS, if I pursue the upstream route I\u0027ll probably add #ifdef CONFIG_PM_DEVFREQ to the devfreq specific code in the throttler.",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 22
+      },
+      "revId": "f141704d352706cd01071f3954c6ba0ef671d822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

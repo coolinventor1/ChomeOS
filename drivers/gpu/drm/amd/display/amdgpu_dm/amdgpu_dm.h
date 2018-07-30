@@ -168,6 +168,7 @@ struct amdgpu_display_manager {
 #if defined(CONFIG_DRM_AMD_DC_FBC)
 	struct dm_comressor_info compressor;
 #endif
+	bool mode_set;
 };
 
 struct amdgpu_dm_connector {

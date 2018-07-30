@@ -4019,7 +4019,8 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
 		}
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 
-		if (!pflip_needed || plane->type == DRM_PLANE_TYPE_OVERLAY) {
+		if ((!pflip_needed && dm->mode_set) ||
+		     plane->type == DRM_PLANE_TYPE_OVERLAY) {
 			WARN_ON(!dm_new_plane_state->dc_state);
 
 			plane_states_constructed[planes_count] = dm_new_plane_state->dc_state;
@@ -4679,6 +4680,8 @@ static int dm_update_planes_state(struct dc *dc,
 				  bool enable,
 				  bool *lock_and_validation_needed)
 {
+	struct amdgpu_device *adev = state->dev->dev_private;
+	struct amdgpu_display_manager *dm = &adev->dm;
 	struct drm_crtc *new_plane_crtc, *old_plane_crtc;
 	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
 	struct drm_plane *plane;
@@ -4691,7 +4694,6 @@ static int dm_update_planes_state(struct dc *dc,
 	bool pflip_needed  = !state->allow_modeset;
 	int ret = 0;
 
-
 	/* Add new planes, in reverse order as DC expectation */
 	for_each_oldnew_plane_in_state_reverse(state, plane, old_plane_state, new_plane_state, i) {
 		new_plane_crtc = new_plane_state->crtc;
@@ -4700,8 +4702,12 @@ static int dm_update_planes_state(struct dc *dc,
 		dm_old_plane_state = to_dm_plane_state(old_plane_state);
 
 		/*TODO Implement atomic check for cursor plane */
-		if (plane->type == DRM_PLANE_TYPE_CURSOR)
+		if (plane->type == DRM_PLANE_TYPE_CURSOR) {
+			pflip_needed = 1;
+			dm->mode_set = false;
 			continue;
+		} else if (!pflip_needed)
+			dm->mode_set = true;
 
 		/* Remove any changed/removed planes */
 		if (!enable) {
@@ -4806,7 +4812,6 @@ static int dm_update_planes_state(struct dc *dc,
 			*lock_and_validation_needed = true;
 		}
 	}
-
 
 	return ret;
 }

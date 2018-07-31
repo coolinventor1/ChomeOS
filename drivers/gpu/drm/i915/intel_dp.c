@@ -96,8 +96,7 @@ static const struct dp_link_dpll chv_dpll[] = {
 
 static const int bxt_rates[] = { 162000, 216000, 243000, 270000,
 				  324000, 432000, 540000 };
-static const int skl_rates[] = { 162000, 216000, 270000,
-				  324000, 432000, 540000 };
+static const int skl_rates[] = { 162000, 270000, 324000, 540000 };
 static const int default_rates[] = { 162000, 270000, 540000 };
 
 /**

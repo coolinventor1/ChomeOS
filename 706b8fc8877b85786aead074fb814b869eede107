@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1927c326_379484f5",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-31T00:54:39Z",
+      "side": 1,
+      "message": "I guess the \u0027likely\u0027 is appropriate for our kernel where\nwe expect to have this feature enabled.  But for eventually\nupstreaming for use on a random Linux system I don\u0027t think\nit\u0027s possible to predict whether ARL is compiled into the\nkernel.  So I guess my recommendation is if this is intended\nGoogle Jetstream specific then \u0027likely\u0027 is reasonable, otherwise\nI\u0027d probably leave it out.  We\u0027re already inside an \u0027unlikely\u0027\nblock (line 1506) so this is not expected to be common path.",
+      "range": {
+        "startLine": 1507,
+        "startChar": 6,
+        "endLine": 1507,
+        "endChar": 12
+      },
+      "revId": "706b8fc8877b85786aead074fb814b869eede107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdca64d_5780b117",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-31T00:54:39Z",
+      "side": 1,
+      "message": "Does this fit on the previous line?  I just noticed in the\nIPv6 file that the IS_ENABLED() and flags check were on\none line.",
+      "revId": "706b8fc8877b85786aead074fb814b869eede107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

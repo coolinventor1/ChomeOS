@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "1ae44a4d_3f9a254d",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-31T00:54:39Z",
+      "side": 1,
+      "message": "I had quickly scanned the kernel style guide sometime back\nbut didn\u0027t recollect that recommendation.  Thanks for pointing\nme back there; makes sense to me.",
+      "parentUuid": "e8ecda7e_0e05e79f",
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48b2c74e_6b0a2d64",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
         "patchSetId": 7
@@ -104,6 +122,29 @@
       "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a19a0_892c01de",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-31T00:54:39Z",
+      "side": 1,
+      "message": "I looked at CL/1121778 and see sch_arl.c exports this\nfunction when sch_arl.o is compiled, but when\nCONFIG_NET_SCH_ARL\u003dn and that file is not compiled\nthen isn\u0027t this going to be an undefined symbol?",
+      "range": {
+        "startLine": 1509,
+        "startChar": 3,
+        "endLine": 1509,
+        "endChar": 32
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -189,6 +230,30 @@
       "side": 1,
       "message": "The purpose is to sample routed traffic for latency, which is the traffic that go through the NAT, i.e. with XLATE_DEST flag set.\nIt will allow LAN/WLAN traffic be skipped.",
       "parentUuid": "984e386d_ed535426",
+      "range": {
+        "startLine": 1773,
+        "startChar": 6,
+        "endLine": 1773,
+        "endChar": 47
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d33724_4d46f95c",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-31T00:54:39Z",
+      "side": 1,
+      "message": "So this is making assumption about Google Jetstream deployment /\nuse case?  If so I\u0027d consider adding a bit of explanation\ncomment.  I\u0027m assuming we would not want to upstream this?\n\nChange is optional.",
+      "parentUuid": "dedb9430_a9589b92",
       "range": {
         "startLine": 1773,
         "startChar": 6,

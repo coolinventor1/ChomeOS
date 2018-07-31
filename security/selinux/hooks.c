@@ -1122,9 +1122,9 @@ static int selinux_parse_opts_str(char *options,
 		case Opt_labelsupport:
 			break;
 		default:
-			rc = -EINVAL;
-			printk(KERN_WARNING "SELinux:  unknown mount option\n");
-			goto out_err;
+			//rc = -EINVAL;
+			printk(KERN_EMERG "SELinux:  unknown mount option\n");
+			//goto out_err;
 
 		}
 	}
@@ -2694,6 +2694,8 @@ static int selinux_sb_copy_data(char *orig, char *copy)
 	in_curr = orig;
 	sec_curr = copy;
 
+	printk(KERN_EMERG "MICAH in selinux_sb_copy_data. orig: %s, copy: %s\n", orig, copy);
+
 	nosec = (char *)get_zeroed_page(GFP_KERNEL);
 	if (!nosec) {
 		rc = -ENOMEM;
@@ -2815,6 +2817,8 @@ static int selinux_sb_kern_mount(struct super_block *sb, int flags, void *data)
 	struct common_audit_data ad;
 	int rc;
 
+	printk(KERN_EMERG "MICAH in selinux_sb_kern_mount\n");
+
 	rc = superblock_doinit(sb, data);
 	if (rc)
 		return rc;
@@ -2845,6 +2849,8 @@ static int selinux_mount(const char *dev_name,
 			 void *data)
 {
 	const struct cred *cred = current_cred();
+
+	printk(KERN_EMERG "MICAH in selinux_mount\n");
 
 	if (flags & MS_REMOUNT)
 		return superblock_has_perm(cred, path->dentry->d_sb,

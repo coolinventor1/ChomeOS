@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5475ada9_8547e332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-07-31T21:55:31Z",
+      "side": 1,
+      "message": "Why\u0027d you change the ChangeId? Would be nice to have the same ID as the original (I2a31efee6555f0c5baf9fe4bc8badeeebef6c7c0), so it\u0027s easier to track the cherry-picks in Gerrit.",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "1f93d166057ffd38897814b3d97bfbe2ae0f4aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd9bd11_2b63d35d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-07-31T21:55:31Z",
+      "side": 1,
+      "message": "This is a spurious bit of context from ToT. It should be removed.",
+      "range": {
+        "startLine": 1734,
+        "startChar": 0,
+        "endLine": 1735,
+        "endChar": 0
+      },
+      "revId": "1f93d166057ffd38897814b3d97bfbe2ae0f4aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

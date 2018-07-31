@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dd5c815_6a83471a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "This should be sent to upstream for reviewing. Please pick it as a FROMLIST after sending it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73fe24d_c0b729a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "BUG\u003db:79233533",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7c960c_73b9c08c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "What is Sx sanity test? Please also run BT AVL test.",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a004b1_e7f2e559",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "nit: HCI",
+      "range": {
+        "startLine": 2365,
+        "startChar": 47,
+        "endLine": 2365,
+        "endChar": 50
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690d1347_f56ac88c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "software rfkill?",
+      "range": {
+        "startLine": 2366,
+        "startChar": 27,
+        "endLine": 2366,
+        "endChar": 37
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86fb17b0_c988c58d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2369,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "Please use HCI_OP_RESET instead.",
+      "range": {
+        "startLine": 2369,
+        "startChar": 28,
+        "endLine": 2369,
+        "endChar": 34
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7703bdb9_80898dd4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-07-31T18:13:15Z",
+      "side": 1,
+      "message": "nit: \"HCI reset failed\"",
+      "range": {
+        "startLine": 2372,
+        "startChar": 28,
+        "endLine": 2372,
+        "endChar": 45
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d84b927b_ee9ba441",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1246570
+      },
+      "writtenOn": "2018-08-01T06:35:01Z",
+      "side": 1,
+      "message": "I have upstream the patch in bluetooth-next. Once its merged I will let you know.\nYou can take that and merge in chrome.",
+      "parentUuid": "0dd5c815_6a83471a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "c2d833335abf6d585b492cb6d6d9a686bcfc4d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c73fe24d_c0b729a4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

@@ -1667,7 +1667,7 @@ signal_fence_array(struct i915_execbuffer *eb,
 static inline bool eb_use_cmdparser(const struct i915_execbuffer *eb)
 {
 	return eb->engine->requires_cmd_parser ||
-	       (eb->engine->using_cmd_parser && eb->batch_len &&
+	       (eb->engine->using_cmd_parser && eb->args->batch_len &&
 		USES_PPGTT(eb->engine->dev));
 }
 
@@ -1810,6 +1810,9 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 		goto err;
 	}
 
+	if (eb.batch_len == 0)
+		eb.batch_len = eb.batch->size - eb.batch_start_offset;
+
 	if (eb_use_cmdparser(&eb)) {
 		struct i915_vma *vma;
 
@@ -1821,8 +1824,6 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 	}
 
 	eb.batch->obj->base.pending_read_domains |= I915_GEM_DOMAIN_COMMAND;
-	if (eb.batch_len == 0)
-		eb.batch_len = eb.batch->size - eb.batch_start_offset;
 
 	/* snb/ivb/vlv conflate the "batch in ppgtt" bit with the "non-secure
 	 * batch" bit. Hence we need to pin secure batches into the global gtt.

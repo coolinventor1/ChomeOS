@@ -16,6 +16,41 @@
       "revId": "d69f482ca252fde60b4587191d612562ee002534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9febca42_d6d61d8f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-01T18:39:22Z",
+      "side": 1,
+      "message": "Lockdep works on lock classes, not instances. I.e. it considers vfd-\u003elock being the same across all vfds (it was done in the name of analysis complexity, tracking all locks individually is way too costly). So the fact that it is a brand new vfd is lost on lockdep.",
+      "parentUuid": "845d094a_64808715",
+      "revId": "d69f482ca252fde60b4587191d612562ee002534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caaa1fd8_ad318013",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-01T18:39:22Z",
+      "side": 1,
+      "message": "We are leaking vfd-\u003elock here.",
+      "revId": "d69f482ca252fde60b4587191d612562ee002534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

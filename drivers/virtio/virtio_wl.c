@@ -681,13 +681,12 @@ static ssize_t virtwl_vfd_recv(struct file *filp, char __user *user_buffer,
 			force_to_wait = true;
 	}
 
-	if (vfd_count)
-		*vfd_count = vfd_read_count;
-
 out_unlock:
 	mutex_unlock(&vfd->lock);
 	mutex_unlock(&vi->vfds_lock);
 out_free:
+	if (vfd_count)
+		*vfd_count = vfd_read_count;
 	if (read_count > 0 && copy_to_user(user_buffer, buffer, read_count))
 		read_count = -EFAULT;
 	kvfree(buffer);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845d094a_64808715",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-08-01T17:17:04Z",
+      "side": 1,
+      "message": "Seeing as vfd-\u003elock is brand new, I don\u0027t understand how reordering these locks could possible have an effect.",
+      "revId": "d69f482ca252fde60b4587191d612562ee002534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

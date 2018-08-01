@@ -1628,6 +1628,13 @@ signal_fence_array(struct i915_execbuffer *eb,
 	}
 }
 
+static inline bool eb_use_cmdparser(const struct i915_execbuffer *eb)
+{
+	return eb->engine->requires_cmd_parser ||
+	       (eb->engine->using_cmd_parser && eb->batch_len &&
+		USES_PPGTT(eb->engine->dev));
+}
+
 static int
 i915_gem_do_execbuffer(struct drm_device *dev,
 		       struct drm_file *file,
@@ -1767,7 +1774,7 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 		goto err;
 	}
 
-	if (eb.engine->needs_cmd_parser && eb.batch_len) {
+	if (eb_use_cmdparser(&eb)) {
 		struct i915_vma *vma;
 
 		vma = eb_parse(&eb);

@@ -22,6 +22,30 @@
       "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded11807_bbc50bbc",
+        "filename": "drivers/gpu/drm/ttm/ttm_page_alloc_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-02T23:36:36Z",
+      "side": 1,
+      "message": "7ca34ddc786623 drm/ttm: Simplify ttm_dma_page_put()",
+      "parentUuid": "4ff4a35c_61bbfa4a",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 0
+      },
+      "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

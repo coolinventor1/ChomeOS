@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "527943d0_57747a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-02T18:27:26Z",
+      "side": 1,
+      "message": "I still see ~16% CPU with the modetest and this patch set.\n\n 4235 root      20   0   17808   1924   1788 S  15.9   0.1   0:05.48 modetest -C -s 43@39:1366x768",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "2163b4ca727e80db5d6e441169b6c7e3acf5fad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

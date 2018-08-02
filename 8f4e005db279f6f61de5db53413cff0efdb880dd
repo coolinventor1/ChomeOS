@@ -16,6 +16,24 @@
       "revId": "8f4e005db279f6f61de5db53413cff0efdb880dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fa96b8_495197e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2018-08-02T19:54:08Z",
+      "side": 1,
+      "message": "Done, and added s-o-b tags.",
+      "parentUuid": "a09a901f_450a0157",
+      "revId": "8f4e005db279f6f61de5db53413cff0efdb880dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -70,6 +70,30 @@
       "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec7f30d_d180f7e2",
+        "filename": "drivers/gpu/drm/ttm/ttm_page_alloc_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-02T23:48:57Z",
+      "side": 1,
+      "message": "Yes.  It is a small patch which will make the rest of these patches apply cleanly.",
+      "parentUuid": "ea9eeda7_fcb1d27e",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 0
+      },
+      "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

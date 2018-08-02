@@ -774,6 +774,7 @@ ath10k_get_skipped_rate_ctrl(struct ath10k_hw_params *hw, u8 flags)
 #define TARGET_TLV_NUM_MSDU_DESC		(1024 + 32)
 #define TARGET_TLV_NUM_WOW_PATTERNS		22
 #define TARGET_TLV_MGMT_NUM_MSDU_DESC		(50)
+#define TARGET_TLV_NUM_SAPS			3
 
 /* Target specific defines for WMI-HL-1.0 firmware */
 #define TARGET_HL_10_TLV_NUM_PEERS		14

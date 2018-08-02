@@ -87,6 +87,24 @@
       "revId": "d69f482ca252fde60b4587191d612562ee002534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25afcfe0_5459bdbd",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-02T03:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9160e678_8ed027fa",
+      "revId": "d69f482ca252fde60b4587191d612562ee002534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

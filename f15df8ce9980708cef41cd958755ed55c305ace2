@@ -46,6 +46,30 @@
       "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9eeda7_fcb1d27e",
+        "filename": "drivers/gpu/drm/ttm/ttm_page_alloc_dma.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2018-08-02T23:47:16Z",
+      "side": 1,
+      "message": "Is it? \n\ngit show c7bb1e57e20a7f43b52df183d1a5a1aa936acc2d\n...\n static int ttm_set_pages_caching(struct dma_pool *pool,\n                                 struct page **pages, unsigned cpages)\n {\n@@ -315,7 +275,7 @@ static int ttm_set_pages_caching(struct dma_pool *pool,\n                               pool-\u003edev_name, cpages);\n        }\n        if (pool-\u003etype \u0026 IS_WC) {\n-               r \u003d set_pages_array_wc(pages, cpages);\n+               r \u003d ttm_set_pages_array_wc(pages, cpages);\n                if (r)\n...\n\nThe patch and difference you refer to is about ttm_dma_page_put. I thought it was unrelated so did not include it. Do you want me to?",
+      "parentUuid": "ded11807_bbc50bbc",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 0
+      },
+      "revId": "f15df8ce9980708cef41cd958755ed55c305ace2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

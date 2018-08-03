@@ -81,6 +81,24 @@
       "revId": "706b8fc8877b85786aead074fb814b869eede107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae75ad1_f7c0f588",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-08-03T20:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f770a3b_646f3239",
+      "revId": "706b8fc8877b85786aead074fb814b869eede107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -172,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "1b7b3e08_ad9c39fa",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-08-03T20:34:15Z",
+      "side": 1,
+      "message": "I went back to the Kernel coding-style document you pointed to\nearlier and I think I was misreading the\n\"20) Conditional Compilation\" section.\n\nI saw mention of \"the C compiler sees the code inside the\nblock ... Thus, you still have to use an #ifdef if the code\ninside the block references symbols that will not exist if the\ncondition is not met.\"  I was thinking that meant the\narl_latency_sample_ingress_v4() function will need to exist,\nbut now I believe compile only requires the function forward\ndeclaration you placed in sfe_cm.h.\n\nIn coding-style I also saw mention \"The compiler will\nconstant-fold the conditional away, and include or exclude\nthe block of code just as with an #ifdef\".  That seems inline\nwith your description, and implies there will be no\nattempt to resolve / link to arl_latency_sample_ingress_v4().\n\nThanks for taking the time to educate me.",
+      "parentUuid": "57673321_37fd08b9",
+      "range": {
+        "startLine": 1509,
+        "startChar": 3,
+        "endLine": 1509,
+        "endChar": 32
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5954c373_2f43f73e",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
         "patchSetId": 7

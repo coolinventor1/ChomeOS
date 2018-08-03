@@ -148,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "57673321_37fd08b9",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-08-03T02:09:04Z",
+      "side": 1,
+      "message": "The compiler will remove the block inside if (0), so it should be ok.",
+      "parentUuid": "837a19a0_892c01de",
+      "range": {
+        "startLine": 1509,
+        "startChar": 3,
+        "endLine": 1509,
+        "endChar": 32
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5954c373_2f43f73e",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
         "patchSetId": 7
@@ -254,6 +278,30 @@
       "side": 1,
       "message": "So this is making assumption about Google Jetstream deployment /\nuse case?  If so I\u0027d consider adding a bit of explanation\ncomment.  I\u0027m assuming we would not want to upstream this?\n\nChange is optional.",
       "parentUuid": "dedb9430_a9589b92",
+      "range": {
+        "startLine": 1773,
+        "startChar": 6,
+        "endLine": 1773,
+        "endChar": 47
+      },
+      "revId": "dd3d63b3900f17527487fee55f0ddd24f21315a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3472fd05_efd3b8e2",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-08-03T02:09:04Z",
+      "side": 1,
+      "message": "Comment added. Yes, I am working a generic version for the upstream effort.",
+      "parentUuid": "d7d33724_4d46f95c",
       "range": {
         "startLine": 1773,
         "startChar": 6,

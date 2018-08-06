@@ -921,6 +921,10 @@ int skl_ipc_set_large_config(struct sst_generic_ipc *ipc,
 
 	sz_remaining = msg->param_data_size;
 	data_offset = 0;
+
+	print_hex_dump_debug("Setlarge params:", DUMP_PREFIX_OFFSET, 8, 4,
+			(void * )param, msg->param_data_size, false);
+
 	while (sz_remaining != 0) {
 		tx_size = sz_remaining > SKL_ADSP_W1_SZ
 				? SKL_ADSP_W1_SZ : sz_remaining;

@@ -38,6 +38,8 @@
 	mmc-hs200-1_8v;
 	mmc-hs400-1_8v;
 	cap-mmc-hw-reset;
+	no-sdio;
+	no-sd;
 	hs400-ds-delay = <0x12814>;
 	vmmc-supply = <&mt6358_vemc_reg>;
 	vqmmc-supply = <&mt6358_vio18_reg>;

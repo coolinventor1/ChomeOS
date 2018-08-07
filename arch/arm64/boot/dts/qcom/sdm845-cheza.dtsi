@@ -490,6 +490,7 @@ amp_i2c: &i2c12 {
 		interleave-mode = <1>;
 		reg = <0x39>;
 		#sound-dai-cells = <1>;
+		reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 	};
 
 	/*
@@ -503,6 +504,7 @@ amp_i2c: &i2c12 {
 		interleave-mode = <1>;
 		reg = <0x3a>;
 		#sound-dai-cells = <1>;
+		reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 	};
 
 	/*

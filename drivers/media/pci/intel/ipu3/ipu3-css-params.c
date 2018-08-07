@@ -285,8 +285,9 @@ static int ipu3_css_osys_out_stripe_width(int stripe_width_inp, int fir_phases,
 				pad_right - column_offset) * phase_step;
 
 	stripe_width_out = (stripe_width_out + phase_init) / fir_phases;
+	stripe_width_out -= fir_taps - 1;
 
-	return stripe_width_out - (fir_taps - 1);
+	return stripe_width_out;
 }
 
 struct ipu3_css_reso {
@@ -364,13 +365,15 @@ static int ipu3_css_osys_calc_frame_and_stripe_params(
 		struct ipu3_css_frame_params frame_params[],
 		struct ipu3_css_stripe_params stripe_params[])
 {
-	u32 input_width = css->rect[IPU3_CSS_RECT_GDC].width;
-	u32 input_height = css->rect[IPU3_CSS_RECT_GDC].height;
-	u32 target_width = css->queue[IPU3_CSS_QUEUE_VF].fmt.mpix.width;
-	u32 target_height = css->queue[IPU3_CSS_QUEUE_VF].fmt.mpix.height;
-	unsigned int procmode = 0;
 	struct ipu3_css_reso reso;
 	unsigned int output_width, pin, s;
+	u32 input_width, input_height, target_width, target_height;
+	unsigned int procmode = 0;
+
+	input_width = css->rect[IPU3_CSS_RECT_GDC].width;
+	input_height = css->rect[IPU3_CSS_RECT_GDC].height;
+	target_width = css->queue[IPU3_CSS_QUEUE_VF].fmt.mpix.width;
+	target_height = css->queue[IPU3_CSS_QUEUE_VF].fmt.mpix.height;
 
 	/* Frame parameters */
 
@@ -1025,7 +1028,7 @@ static void ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 				osys->stripe[s].crop_left[pin] = 0;
 				osys->stripe[s].output_offset[pin] =
 					(stripe_params[s].output_offset[pin] -
-					 osys->stripe[0].crop_left[pin]);
+					osys->stripe[0].crop_left[pin]);
 			}
 
 			if (!frame_params[pin].enable)
@@ -1179,8 +1182,9 @@ static void ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
 	} else {
 		struct imgu_fw_info *bi =
 				&css->fwp->binary_header[css->current_binary];
-		unsigned int sp_block_width = IPU3_UAPI_ISP_VEC_ELEMS *
-				bi->info.isp.sp.block.block_width;
+		unsigned int sp_block_width =
+				bi->info.isp.sp.block.block_width *
+				IPU3_UAPI_ISP_VEC_ELEMS;
 
 		block_stripes[0].width = roundup(stripe_params[0].input_width,
 						 sp_block_width);
@@ -1235,7 +1239,6 @@ static void ipu3_css_osys_calc(struct ipu3_css *css, unsigned int stripes,
  * --> ack (3)
  *	do nothing
  */
-
 static int
 ipu3_css_shd_ops_calc(struct imgu_abi_shd_intra_frame_operations_data *ops,
 		      const struct ipu3_uapi_shd_grid_config *grid,
@@ -1248,7 +1251,7 @@ ipu3_css_shd_ops_calc(struct imgu_abi_shd_intra_frame_operations_data *ops,
 	/* We currently support only abs(y_start) > grid_height_per_slice */
 	unsigned int positive_y_start = (unsigned int)-grid->y_start;
 	unsigned int first_process_lines =
-				set_height - (positive_y_start % set_height);
+		set_height - (positive_y_start % set_height);
 	unsigned int last_set_height;
 	unsigned int num_of_sets;
 
@@ -1713,9 +1716,9 @@ static void ipu3_css_cfg_acc_stripe(struct ipu3_css *css,
 {
 	const struct imgu_fw_info *bi =
 		&css->fwp->binary_header[css->current_binary];
-	const unsigned int stripes = bi->info.isp.sp.iterator.num_stripes;
-	const unsigned int F = IPU3_UAPI_ISP_VEC_ELEMS * 2;
 	struct ipu3_css_scaler_info scaler_luma, scaler_chroma;
+	const unsigned int stripes = bi->info.isp.sp.iterator.num_stripes;
+	const unsigned int f = IPU3_UAPI_ISP_VEC_ELEMS * 2;
 	unsigned int bds_ds, i;
 
 	memset(acc, 0, sizeof(*acc));
@@ -1750,28 +1753,28 @@ static void ipu3_css_cfg_acc_stripe(struct ipu3_css *css,
 	acc->stripe.bds_out_stripes[0].offset = 0;
 	if (stripes <= 1) {
 		acc->stripe.bds_out_stripes[0].width =
-			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, F);
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, f);
 	} else {
 		/* Image processing is divided into two stripes */
 		acc->stripe.bds_out_stripes[0].width =
 			acc->stripe.bds_out_stripes[1].width =
-			(css->rect[IPU3_CSS_RECT_BDS].width / 2 & ~(F - 1)) + F;
+			(css->rect[IPU3_CSS_RECT_BDS].width / 2 & ~(f - 1)) + f;
 		/*
 		 * Sum of width of the two stripes should not be smaller
 		 * than output width and must be even times of overlapping
 		 * unit f.
 		 */
-		if ((css->rect[IPU3_CSS_RECT_BDS].width / F & 1) !=
-		    !!(css->rect[IPU3_CSS_RECT_BDS].width & (F - 1)))
-			acc->stripe.bds_out_stripes[0].width += F;
-		if ((css->rect[IPU3_CSS_RECT_BDS].width / F & 1) &&
-		    (css->rect[IPU3_CSS_RECT_BDS].width & (F - 1))) {
-			acc->stripe.bds_out_stripes[0].width += F;
-			acc->stripe.bds_out_stripes[1].width += F;
+		if ((css->rect[IPU3_CSS_RECT_BDS].width / f & 1) !=
+		    !!(css->rect[IPU3_CSS_RECT_BDS].width & (f - 1)))
+			acc->stripe.bds_out_stripes[0].width += f;
+		if ((css->rect[IPU3_CSS_RECT_BDS].width / f & 1) &&
+		    (css->rect[IPU3_CSS_RECT_BDS].width & (f - 1))) {
+			acc->stripe.bds_out_stripes[0].width += f;
+			acc->stripe.bds_out_stripes[1].width += f;
 		}
 		/* Overlap between stripes is IPU3_UAPI_ISP_VEC_ELEMS * 4 */
 		acc->stripe.bds_out_stripes[1].offset =
-			acc->stripe.bds_out_stripes[0].width - 2 * F;
+			acc->stripe.bds_out_stripes[0].width - 2 * f;
 	}
 
 	acc->stripe.effective_stripes[0].height =
@@ -1793,7 +1796,7 @@ static void ipu3_css_cfg_acc_stripe(struct ipu3_css *css,
 		acc->stripe.effective_stripes[0].width =
 				css->rect[IPU3_CSS_RECT_EFFECTIVE].width;
 		acc->stripe.bds_out_stripes_no_overlap[0].width =
-			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, F);
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, f);
 
 		acc->stripe.output_stripes[0].width =
 			css->queue[IPU3_CSS_QUEUE_OUT].fmt.mpix.width;
@@ -1806,15 +1809,16 @@ static void ipu3_css_cfg_acc_stripe(struct ipu3_css *css,
 			acc->stripe.bds_out_stripes[0];
 		acc->stripe.down_scaled_stripes[1] =
 			acc->stripe.bds_out_stripes[1];
-		if (!IS_ALIGNED(css->rect[IPU3_CSS_RECT_BDS].width, F))
-			acc->stripe.down_scaled_stripes[1].width += -F +
-				(css->rect[IPU3_CSS_RECT_BDS].width & (F - 1));
+		if (!IS_ALIGNED(css->rect[IPU3_CSS_RECT_BDS].width, f))
+			acc->stripe.down_scaled_stripes[1].width +=
+				(css->rect[IPU3_CSS_RECT_BDS].width
+				& (f - 1)) - f;
 
 		acc->stripe.effective_stripes[0].width = bds_ds *
 			acc->stripe.down_scaled_stripes[0].width /
 			IMGU_BDS_GRANULARITY;
 		acc->stripe.effective_stripes[1].width = bds_ds *
-			acc->stripe.down_scaled_stripes[1].width /
+			acc->stripe.down_scaled_stripes[1].width  /
 			IMGU_BDS_GRANULARITY;
 		acc->stripe.effective_stripes[1].height =
 			css->rect[IPU3_CSS_RECT_EFFECTIVE].height;
@@ -1824,17 +1828,17 @@ static void ipu3_css_cfg_acc_stripe(struct ipu3_css *css,
 
 		acc->stripe.bds_out_stripes_no_overlap[0].width =
 		acc->stripe.bds_out_stripes_no_overlap[1].offset =
-			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, 2 * F) / 2;
+			ALIGN(css->rect[IPU3_CSS_RECT_BDS].width, 2 * f) / 2;
 		acc->stripe.bds_out_stripes_no_overlap[1].width =
-			DIV_ROUND_UP(css->rect[IPU3_CSS_RECT_BDS].width, F) /
-			2 * F;
+			DIV_ROUND_UP(css->rect[IPU3_CSS_RECT_BDS].width, f)
+			/ 2 * f;
 		acc->stripe.bds_out_stripes_no_overlap[1].height =
 			css->rect[IPU3_CSS_RECT_BDS].height;
 
 		acc->stripe.output_stripes[0].width =
-			acc->stripe.down_scaled_stripes[0].width - F;
+			acc->stripe.down_scaled_stripes[0].width - f;
 		acc->stripe.output_stripes[1].width =
-			acc->stripe.down_scaled_stripes[1].width - F;
+			acc->stripe.down_scaled_stripes[1].width - f;
 		acc->stripe.output_stripes[1].height =
 			css->queue[IPU3_CSS_QUEUE_OUT].fmt.mpix.height;
 		acc->stripe.output_stripes[1].offset =
@@ -2104,7 +2108,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 	acc->shd.shd.general.init_set_vrt_offst_ul =
 				(-acc->shd.shd.grid.y_start >>
-				 acc->shd.shd.grid.block_height_log2) %
+				acc->shd.shd.grid.block_height_log2) %
 				acc->shd.shd.grid.grid_height_per_slice;
 
 	if (ipu3_css_shd_ops_calc(&acc->shd.shd_ops, &acc->shd.shd.grid,
@@ -2365,8 +2369,8 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 		u16 end; /* width for grid end */
 
 		acc->awb_fr.stripes[0].grid_cfg.width =
-			(acc->stripe.bds_out_stripes[0].width - min_overlap -
-			 acc->awb_fr.config.grid_cfg.x_start + 1) >>
+			(acc->stripe.bds_out_stripes[0].width - min_overlap
+			- acc->awb_fr.config.grid_cfg.x_start + 1) >>
 			acc->awb_fr.config.grid_cfg.block_width_log2;
 		acc->awb_fr.stripes[1].grid_cfg.width =
 			acc->awb_fr.config.grid_cfg.width -
@@ -2380,7 +2384,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->awb_fr.stripes[1].grid_cfg.x_start =
 			(acc->awb_fr.stripes[0].grid_cfg.x_end + 1 -
-			 acc->stripe.down_scaled_stripes[1].offset) &
+			acc->stripe.down_scaled_stripes[1].offset) &
 			IPU3_UAPI_GRID_START_MASK;
 		b_w_log2 = acc->awb_fr.stripes[1].grid_cfg.block_width_log2;
 		end = ipu3_css_grid_end(acc->awb_fr.stripes[1].grid_cfg.x_start,
@@ -2451,7 +2455,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->ae.stripes[0].grid.width =
 			(acc->stripe.bds_out_stripes[0].width -
-			 acc->ae.grid_cfg.x_start + 1) >>
+			acc->ae.grid_cfg.x_start + 1) >>
 			acc->ae.grid_cfg.block_width_log2;
 
 		acc->ae.stripes[1].grid.width =
@@ -2464,9 +2468,9 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 					  b_w_log2);
 
 		acc->ae.stripes[1].grid.x_start =
-			(acc->ae.stripes[0].grid.x_end + 1 -
-			 acc->stripe.down_scaled_stripes[1].offset) &
-			IPU3_UAPI_GRID_START_MASK;
+				(acc->ae.stripes[0].grid.x_end + 1 -
+				acc->stripe.down_scaled_stripes[1].offset) &
+				IPU3_UAPI_GRID_START_MASK;
 		b_w_log2 = acc->ae.stripes[1].grid.block_width_log2;
 		acc->ae.stripes[1].grid.x_end =
 			ipu3_css_grid_end(acc->ae.stripes[1].grid.x_start,
@@ -2529,7 +2533,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->af.stripes[0].grid_cfg.width =
 			(acc->stripe.bds_out_stripes[0].width - min_overlap -
-			 acc->af.config.grid_cfg.x_start + 1) >>
+			acc->af.config.grid_cfg.x_start + 1) >>
 			acc->af.config.grid_cfg.block_width_log2;
 		acc->af.stripes[1].grid_cfg.width =
 			acc->af.config.grid_cfg.width -
@@ -2543,7 +2547,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->af.stripes[1].grid_cfg.x_start =
 			(acc->af.stripes[0].grid_cfg.x_end + 1 -
-			 acc->stripe.down_scaled_stripes[1].offset) &
+			acc->stripe.down_scaled_stripes[1].offset) &
 			IPU3_UAPI_GRID_START_MASK;
 
 		b_w_log2 = acc->af.stripes[1].grid_cfg.block_width_log2;
@@ -2599,7 +2603,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->awb.stripes[0].grid.width =
 			(acc->stripe.bds_out_stripes[0].width -
-			 acc->awb.config.grid.x_start + 1) >>
+			acc->awb.config.grid.x_start + 1) >>
 			acc->awb.config.grid.block_width_log2;
 		acc->awb.stripes[1].grid.width = acc->awb.config.grid.width -
 				acc->awb.stripes[0].grid.width;
@@ -2612,7 +2616,7 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, struct ipu3_uapi_flags *use,
 
 		acc->awb.stripes[1].grid.x_start =
 			(acc->awb.stripes[0].grid.x_end + 1 -
-			 acc->stripe.down_scaled_stripes[1].offset) &
+			acc->stripe.down_scaled_stripes[1].offset) &
 			IPU3_UAPI_GRID_START_MASK;
 
 		b_w_log2 = acc->awb.stripes[1].grid.block_width_log2;
@@ -2810,7 +2814,7 @@ void ipu3_css_cfg_gdc_table(struct imgu_abi_gdc_warp_param *gdc,
 			    int frame_out_x, int frame_out_y,
 			    int env_w, int env_h)
 {
-	static const unsigned int FRAC_BITS = IMGU_ABI_GDC_FRAC_BITS;
+	static const unsigned int S = IMGU_ABI_GDC_FRAC_BITS;
 	static const unsigned int XMEM_ALIGN = 1 << 4;
 	const unsigned int XMEM_ALIGN_MASK = ~(XMEM_ALIGN - 1);
 	static const unsigned int BCI_ENV = 4;
@@ -2828,12 +2832,12 @@ void ipu3_css_cfg_gdc_table(struct imgu_abi_gdc_warp_param *gdc,
 	/* Global luma settings */
 	gdc_luma.origin_x = 0;
 	gdc_luma.origin_y = 0;
-	gdc_luma.p0_x = (OFFSET_X - (OFFSET_X & XMEM_ALIGN_MASK)) << FRAC_BITS;
+	gdc_luma.p0_x = (OFFSET_X - (OFFSET_X & XMEM_ALIGN_MASK)) << S;
 	gdc_luma.p0_y = 0;
-	gdc_luma.p1_x = gdc_luma.p0_x + (IMGU_DVS_BLOCK_W << FRAC_BITS);
+	gdc_luma.p1_x = gdc_luma.p0_x + (IMGU_DVS_BLOCK_W << S);
 	gdc_luma.p1_y = gdc_luma.p0_y;
 	gdc_luma.p2_x = gdc_luma.p0_x;
-	gdc_luma.p2_y = gdc_luma.p0_y + (IMGU_DVS_BLOCK_H << FRAC_BITS);
+	gdc_luma.p2_y = gdc_luma.p0_y + (IMGU_DVS_BLOCK_H << S);
 	gdc_luma.p3_x = gdc_luma.p1_x;
 	gdc_luma.p3_y = gdc_luma.p2_y;
 
@@ -2850,13 +2854,13 @@ void ipu3_css_cfg_gdc_table(struct imgu_abi_gdc_warp_param *gdc,
 	/* Global chroma settings */
 	gdc_chroma.origin_x = 0;
 	gdc_chroma.origin_y = 0;
-	gdc_chroma.p0_x = (OFFSET_X / 2 - (OFFSET_X / 2 & XMEM_ALIGN_MASK)) <<
-			   FRAC_BITS;
+	gdc_chroma.p0_x = OFFSET_X / 2 - (OFFSET_X / 2 & XMEM_ALIGN_MASK);
+	gdc_chroma.p0_x <<= S;
 	gdc_chroma.p0_y = 0;
-	gdc_chroma.p1_x = gdc_chroma.p0_x + (IMGU_DVS_BLOCK_W << FRAC_BITS);
+	gdc_chroma.p1_x = gdc_chroma.p0_x + (IMGU_DVS_BLOCK_W << S);
 	gdc_chroma.p1_y = gdc_chroma.p0_y;
 	gdc_chroma.p2_x = gdc_chroma.p0_x;
-	gdc_chroma.p2_y = gdc_chroma.p0_y + (IMGU_DVS_BLOCK_H / 2 << FRAC_BITS);
+	gdc_chroma.p2_y = gdc_chroma.p0_y + (IMGU_DVS_BLOCK_H / 2 << S);
 	gdc_chroma.p3_x = gdc_chroma.p1_x;
 	gdc_chroma.p3_y = gdc_chroma.p2_y;
 

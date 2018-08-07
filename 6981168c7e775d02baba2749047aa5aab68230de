@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cbd6089_52b1ef18",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5020,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-07T16:56:02Z",
+      "side": 1,
+      "message": "The .data field is used, so if that works today it accidental.",
+      "revId": "6981168c7e775d02baba2749047aa5aab68230de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

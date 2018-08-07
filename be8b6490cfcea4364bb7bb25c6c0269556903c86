@@ -22,6 +22,30 @@
       "revId": "be8b6490cfcea4364bb7bb25c6c0269556903c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145be1f0_c6423a8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-07T14:57:45Z",
+      "side": 1,
+      "message": "uvc_video_enable() is called from uvc_queue_{start,stop}_streaming(), so it\u0027s naturally tested by just trying to use the camera.",
+      "parentUuid": "58ec8941_db0af76f",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "be8b6490cfcea4364bb7bb25c6c0269556903c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

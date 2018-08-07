@@ -13,19 +13,27 @@
 
 static int ipu3_subdev_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
 	struct v4l2_rect try_crop = {
 		.top = 0,
 		.left = 0,
-		.height = imgu->nodes[IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.height,
-		.width = imgu->nodes[IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.width,
 	};
 	unsigned int i;
+
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
+	unsigned pipe = imgu_sd->pipe;
+
+	try_crop.width =
+		imgu->nodes[pipe][IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.width;
+	try_crop.height =
+		imgu->nodes[pipe][IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.height;
 
 	/* Initialize try_fmt */
 	for (i = 0; i < IMGU_NODE_NUM; i++)
 		*v4l2_subdev_get_try_format(sd, fh->pad, i) =
-			imgu->nodes[i].pad_fmt;
+			imgu->nodes[pipe][i].pad_fmt;
 
 	*v4l2_subdev_get_try_crop(sd, fh->pad, IMGU_NODE_IN) = try_crop;
 
@@ -34,26 +42,101 @@ static int ipu3_subdev_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 
 static int ipu3_subdev_s_stream(struct v4l2_subdev *sd, int enable)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
+	int i;
+	unsigned int node;
 	int r = 0;
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
+	int pipe = imgu_sd->pipe;
+	struct device *dev = &imgu->pci_dev->dev;
+	struct v4l2_pix_format_mplane *fmts[IPU3_CSS_QUEUES] = { NULL };
+	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
+	struct ipu3_css_pipe *css_pipe = &imgu->css.pipes[pipe];
 
-	r = imgu_s_stream(imgu, enable);
-	if (!r)
-		imgu->streaming = enable;
+	dev_dbg(dev, "%s set %d for pipe %d", __func__, enable, pipe);
+	/* grab ctrl after streamon and return after off */
+	v4l2_ctrl_grab(imgu_sd->ctrl, enable);
 
-	return r;
+	if (!enable) {
+		imgu_sd->active = false;
+		return 0;
+	}
+
+	for (i = 0; i < IMGU_NODE_NUM; i++)
+		imgu->queue_enabled[pipe][i] = imgu->nodes[pipe][i].enabled;
+
+	/*
+	 * CSS library expects that the following queues are
+	 * always enabled; if buffers are not provided to some of the
+	 * queues, it stalls due to lack of buffers.
+	 * Force the queues to be enabled and if the user really hasn't
+	 * enabled them, use dummy buffers.
+	 */
+	imgu->queue_enabled[pipe][IMGU_NODE_OUT] = true;
+	imgu->queue_enabled[pipe][IMGU_NODE_VF] = true;
+	imgu->queue_enabled[pipe][IMGU_NODE_STAT_3A] = true;
+
+	/* This is handled specially */
+	imgu->queue_enabled[pipe][IPU3_CSS_QUEUE_PARAMS] = false;
+
+	/* Initialize CSS formats */
+	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
+		node = imgu_map_node(imgu, i, pipe);
+		/* No need to reconfig meta nodes */
+		if (node == IMGU_NODE_STAT_3A || node == IMGU_NODE_PARAMS)
+			continue;
+		fmts[i] = imgu->queue_enabled[pipe][node] ?
+			&imgu->nodes[pipe][node].vdev_fmt.fmt.pix_mp : NULL;
+	}
+
+	/* Enable VF output only when VF queue requested by user */
+	css_pipe->vf_output_en = IPU3_NODE_VF_DISABLED;
+	if (imgu->nodes[pipe][IMGU_NODE_VF].enabled)
+		css_pipe->vf_output_en = IPU3_NODE_VF_ENABLED;
+
+	if (imgu_sd->running_mode == IPU3_RUNNING_MODE_VIDEO)
+		css_pipe->pipe_id = IPU3_CSS_PIPE_ID_VIDEO;
+	else if (imgu_sd->running_mode == IPU3_RUNNING_MODE_STILL)
+		css_pipe->pipe_id = IPU3_CSS_PIPE_ID_CAPTURE;
+	else {
+		dev_err(dev, "failed to set pipe id for pipe %d", pipe);
+		return -EINVAL;
+	}
+
+	dev_dbg(dev, "IPU3 pipe %d pipe_id %d", pipe, css_pipe->pipe_id);
+
+	rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu_sd->rect.eff;
+	rects[IPU3_CSS_RECT_BDS] = &imgu_sd->rect.bds;
+	rects[IPU3_CSS_RECT_GDC] = &imgu_sd->rect.gdc;
+
+	r = ipu3_css_fmt_set(&imgu->css, fmts, rects, pipe);
+	if (r) {
+		dev_err(dev, "failed to set initial formats pipe %d with (%d)",
+			pipe, r);
+		return r;
+	}
+
+	imgu_sd->active = true;
+
+	return 0;
 }
 
 static int ipu3_subdev_get_fmt(struct v4l2_subdev *sd,
 			       struct v4l2_subdev_pad_config *cfg,
 			       struct v4l2_subdev_format *fmt)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
 	struct v4l2_mbus_framefmt *mf;
 	u32 pad = fmt->pad;
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
+	unsigned pipe = imgu_sd->pipe;
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
-		fmt->format = imgu->nodes[pad].pad_fmt;
+		fmt->format = imgu->nodes[pipe][pad].pad_fmt;
 	} else {
 		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
 		fmt->format = *mf;
@@ -66,18 +149,27 @@ static int ipu3_subdev_set_fmt(struct v4l2_subdev *sd,
 			       struct v4l2_subdev_pad_config *cfg,
 			       struct v4l2_subdev_format *fmt)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
+
 	struct v4l2_mbus_framefmt *mf;
 	u32 pad = fmt->pad;
+	u8 pipe = imgu_sd->pipe;
+
+	dev_info(&imgu->pci_dev->dev, "set subdev %d pad %d fmt to [%dx%d]",
+		pipe, pad,
+		fmt->format.width, fmt->format.height);
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
 	else
-		mf = &imgu->nodes[pad].pad_fmt;
+		mf = &imgu->nodes[pipe][pad].pad_fmt;
 
 	fmt->format.code = mf->code;
 	/* Clamp the w and h based on the hardware capabilities */
-	if (imgu->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
+	if (imgu_sd->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
 		fmt->format.width = clamp(fmt->format.width,
 					  IPU3_OUTPUT_MIN_WIDTH,
 					  IPU3_OUTPUT_MAX_WIDTH);
@@ -102,8 +194,10 @@ static int ipu3_subdev_get_selection(struct v4l2_subdev *sd,
 				     struct v4l2_subdev_pad_config *cfg,
 				     struct v4l2_subdev_selection *sel)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
 	struct v4l2_rect *try_sel, *r;
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
 
 	if (sel->pad != IMGU_NODE_IN)
 		return -EINVAL;
@@ -111,11 +205,11 @@ static int ipu3_subdev_get_selection(struct v4l2_subdev *sd,
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
 		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
-		r = &imgu->rect.eff;
+		r = &imgu_sd->rect.eff;
 		break;
 	case V4L2_SEL_TGT_COMPOSE:
 		try_sel = v4l2_subdev_get_try_compose(sd, cfg, sel->pad);
-		r = &imgu->rect.bds;
+		r = &imgu_sd->rect.bds;
 		break;
 	default:
 		return -EINVAL;
@@ -133,8 +227,16 @@ static int ipu3_subdev_set_selection(struct v4l2_subdev *sd,
 				     struct v4l2_subdev_pad_config *cfg,
 				     struct v4l2_subdev_selection *sel)
 {
-	struct imgu_device *imgu = container_of(sd, struct imgu_device, subdev);
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
 	struct v4l2_rect *rect, *try_sel;
+
+	dev_info(&imgu->pci_dev->dev,
+		 "set subdev %d sel which %d target 0x%4x rect [%dx%d]",
+		 imgu_sd->pipe, sel->which, sel->target,
+		 sel->r.width, sel->r.height);
 
 	if (sel->pad != IMGU_NODE_IN)
 		return -EINVAL;
@@ -142,11 +244,11 @@ static int ipu3_subdev_set_selection(struct v4l2_subdev *sd,
 	switch (sel->target) {
 	case V4L2_SEL_TGT_CROP:
 		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
-		rect = &imgu->rect.eff;
+		rect = &imgu_sd->rect.eff;
 		break;
 	case V4L2_SEL_TGT_COMPOSE:
 		try_sel = v4l2_subdev_get_try_compose(sd, cfg, sel->pad);
-		rect = &imgu->rect.bds;
+		rect = &imgu_sd->rect.bds;
 		break;
 	default:
 		return -EINVAL;
@@ -166,13 +268,28 @@ static int ipu3_link_setup(struct media_entity *entity,
 			   const struct media_pad *local,
 			   const struct media_pad *remote, u32 flags)
 {
-	struct imgu_device *imgu = container_of(entity, struct imgu_device,
-						subdev.entity);
+	struct v4l2_subdev *sd = container_of(entity, struct v4l2_subdev,
+					      entity);
+	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
+	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
+							struct imgu_v4l2_subdev,
+							subdev);
+	unsigned pipe = imgu_sd->pipe;
 	u32 pad = local->index;
 
+	WARN_ON(entity->type != MEDIA_ENT_T_V4L2_SUBDEV);
 	WARN_ON(pad >= IMGU_NODE_NUM);
 
-	imgu->nodes[pad].enabled = flags & MEDIA_LNK_FL_ENABLED;
+	imgu->nodes[pipe][pad].enabled = flags & MEDIA_LNK_FL_ENABLED;
+
+	/* enable any source pad link to enable the pipe */
+	if (flags & MEDIA_LNK_FL_ENABLED)
+		__set_bit(pipe, imgu->css.enabled_pipes);
+	else
+		__clear_bit(pipe, imgu->css.enabled_pipes);
+
+	dev_dbg(&imgu->pci_dev->dev, "pipe %d is %s", pipe,
+		 flags & MEDIA_LNK_FL_ENABLED ? "enabled" : "not enabled");
 
 	return 0;
 }
@@ -187,7 +304,7 @@ static int ipu3_vb2_buf_init(struct vb2_buffer *vb)
 		struct imgu_buffer, vid_buf.vbb.vb2_buf);
 	struct imgu_video_device *node =
 		container_of(vb->vb2_queue, struct imgu_video_device, vbq);
-	unsigned int queue = imgu_node_to_queue(node - imgu->nodes);
+	unsigned int queue = imgu_node_to_queue(node->id);
 
 	if (queue == IPU3_CSS_QUEUE_PARAMS)
 		return 0;
@@ -203,7 +320,7 @@ static void ipu3_vb2_buf_cleanup(struct vb2_buffer *vb)
 		struct imgu_buffer, vid_buf.vbb.vb2_buf);
 	struct imgu_video_device *node =
 		container_of(vb->vb2_queue, struct imgu_video_device, vbq);
-	unsigned int queue = imgu_node_to_queue(node - imgu->nodes);
+	unsigned int queue = imgu_node_to_queue(node->id);
 
 	if (queue == IPU3_CSS_QUEUE_PARAMS)
 		return;
@@ -217,8 +334,9 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 	struct imgu_device *imgu = vb2_get_drv_priv(vb->vb2_queue);
 	struct imgu_video_device *node =
 		container_of(vb->vb2_queue, struct imgu_video_device, vbq);
-	unsigned int queue = imgu_node_to_queue(node - imgu->nodes);
+	unsigned int queue = imgu_node_to_queue(node->id);
 	unsigned long need_bytes;
+	unsigned int pipe = node->id / IMGU_NODE_NUM;
 
 	if (vb->vb2_queue->type == V4L2_BUF_TYPE_META_CAPTURE ||
 	    vb->vb2_queue->type == V4L2_BUF_TYPE_META_OUTPUT)
@@ -237,7 +355,7 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 			vb2_set_plane_payload(vb, 0, payload);
 		}
 		if (payload >= need_bytes)
-			r = ipu3_css_set_parameters(&imgu->css,
+			r = ipu3_css_set_parameters(&imgu->css, pipe,
 						    vb2_plane_vaddr(vb, 0));
 		buf->flags = V4L2_BUF_FLAG_DONE;
 		vb2_buffer_done(vb, r == 0 ? VB2_BUF_STATE_DONE
@@ -250,20 +368,23 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 		mutex_lock(&imgu->lock);
 		ipu3_css_buf_init(&buf->css_buf, queue, buf->map.daddr);
 		list_add_tail(&buf->vid_buf.list,
-			      &imgu->nodes[node - imgu->nodes].buffers);
+			      &node->buffers);
 		mutex_unlock(&imgu->lock);
 
 		vb2_set_plane_payload(&buf->vid_buf.vbb.vb2_buf, 0, need_bytes);
 		if (imgu->streaming)
-			imgu_queue_buffers(imgu, false);
+			imgu_queue_buffers(imgu, false, pipe);
 	}
+
+	dev_dbg(&imgu->pci_dev->dev, "%s for node %d queue %d", __func__,
+		node->id, queue);
+
 }
 
 static int ipu3_vb2_queue_setup(struct vb2_queue *vq, const void *parg,
 				unsigned int *num_buffers,
 				unsigned int *num_planes,
-				unsigned int sizes[],
-				void *alloc_ctxs[])
+				unsigned int sizes[], void *alloc_ctxs[])
 {
 	struct imgu_device *imgu = vb2_get_drv_priv(vq);
 	struct imgu_video_device *node =
@@ -290,17 +411,44 @@ static int ipu3_vb2_queue_setup(struct vb2_queue *vq, const void *parg,
 static bool ipu3_all_nodes_streaming(struct imgu_device *imgu,
 				     struct imgu_video_device *except)
 {
-	unsigned int i;
+	unsigned int i, pipe, p;
 
+	pipe = except->id / IMGU_NODE_NUM;
+	if (!test_bit(pipe, imgu->css.enabled_pipes)) {
+		dev_warn(&imgu->pci_dev->dev,
+			 "pipe %d link is not ready yet", pipe);
+		 return false;
+	}
+
+	/* get the node group */
 	for (i = 0; i < IMGU_NODE_NUM; i++) {
-		struct imgu_video_device *node = &imgu->nodes[i];
+		struct imgu_video_device *node = &imgu->nodes[pipe][i];
 
+		dev_dbg(&imgu->pci_dev->dev,
+			 "%s pipe %u queue %u name %s enabled = %u",
+			 __func__, pipe, i, node->name, node->enabled);
 		if (node == except)
 			continue;
 		if (node->enabled && !vb2_start_streaming_called(&node->vbq))
 			return false;
 	}
 
+	/* other pipes */
+	for_each_set_bit(p, imgu->css.enabled_pipes, IMGU_MAX_PIPE_NUM) {
+		if ((p == pipe) || !test_bit(p, imgu->css.enabled_pipes))
+			continue;
+		for (i = 0; i < IMGU_NODE_NUM; i++) {
+			struct imgu_video_device *node = &imgu->nodes[p][i];
+
+			dev_dbg(&imgu->pci_dev->dev,
+				"%s pipe %u queue %u name %s enabled = %u",
+				__func__, p, i, node->name, node->enabled);
+			if (node->enabled && !vb2_start_streaming_called(&node->vbq))
+				return false;
+		}
+	}
+
+	dev_dbg(&imgu->pci_dev->dev, "%s exit", __func__);
 	return true;
 }
 
@@ -322,31 +470,45 @@ static void ipu3_return_all_buffers(struct imgu_device *imgu,
 static int ipu3_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
 	struct imgu_device *imgu = vb2_get_drv_priv(vq);
+	struct device *dev = &imgu->pci_dev->dev;
 	struct imgu_video_device *node =
 		container_of(vq, struct imgu_video_device, vbq);
 	int r;
+	unsigned int pipe;
+
+	dev_dbg(dev, "%s node name %s id %u vq_buf_type %u",
+		__func__, node->name, node->id, vq->type);
 
 	if (imgu->streaming) {
+		dev_err(dev, "IMGU is already streaming");
 		r = -EBUSY;
 		goto fail_return_bufs;
 	}
 
 	if (!node->enabled) {
+		dev_err(dev, "IMGU node is not enabled");
 		r = -EINVAL;
 		goto fail_return_bufs;
 	}
-	r = media_entity_pipeline_start(&node->vdev.entity, &imgu->pipeline);
+
+	pipe = node->id / IMGU_NODE_NUM;
+	r = media_entity_pipeline_start(&node->vdev.entity, &imgu->pipeline[pipe]);
 	if (r < 0)
 		goto fail_return_bufs;
+
+
+	r = v4l2_subdev_call(&imgu->imgu_sd[pipe].subdev, video, s_stream, 1);
+	if (r < 0)
+		goto fail_stop_pipeline;
 
 	if (!ipu3_all_nodes_streaming(imgu, node))
 		return 0;
 
 	/* Start streaming of the whole pipeline now */
-
-	r = v4l2_subdev_call(&imgu->subdev, video, s_stream, 1);
-	if (r < 0)
-		goto fail_stop_pipeline;
+	dev_dbg(dev, "IMGU streaming is ready to start");
+	r = imgu_s_stream(imgu, true);
+	if (!r)
+		imgu->streaming = true;
 
 	return 0;
 
@@ -358,22 +520,42 @@ fail_return_bufs:
 	return r;
 }
 
+static bool all_subdevs_inactive(struct imgu_device *imgu)
+{
+	int i;
+
+	for (i = 0; i < IMGU_MAX_PIPE_NUM; i++) {
+		if (imgu->imgu_sd[i].active)
+			return false;
+		continue;
+	}
+	return true;
+}
+
 static void ipu3_vb2_stop_streaming(struct vb2_queue *vq)
 {
 	struct imgu_device *imgu = vb2_get_drv_priv(vq);
+	struct device *dev = &imgu->pci_dev->dev;
 	struct imgu_video_device *node =
 		container_of(vq, struct imgu_video_device, vbq);
 	int r;
+	unsigned int pipe;
 
 	WARN_ON(!node->enabled);
 
-	/* Was this the first node with streaming disabled? */
-	if (ipu3_all_nodes_streaming(imgu, node)) {
+	pipe = node->id / IMGU_NODE_NUM;
+	dev_dbg(dev, "Try to stream off pipe %d", pipe);
+	r = v4l2_subdev_call(&imgu->imgu_sd[pipe].subdev, video, s_stream, 0);
+	if (r)
+		dev_err(&imgu->pci_dev->dev,
+			"failed to stop subdev streaming\n");
+
+	if (all_subdevs_inactive(imgu) && imgu->streaming) {
 		/* Yes, really stop streaming now */
-		r = v4l2_subdev_call(&imgu->subdev, video, s_stream, 0);
-		if (r)
-			dev_err(&imgu->pci_dev->dev,
-				"failed to stop streaming\n");
+		dev_dbg(dev, "IMGU streaming is ready to stop");
+		r = imgu_s_stream(imgu, false);
+		if (!r)
+			imgu->streaming = false;
 	}
 
 	ipu3_return_all_buffers(imgu, node, VB2_BUF_STATE_ERROR);
@@ -484,59 +666,69 @@ static int ipu3_vidioc_g_fmt(struct file *file, void *fh,
 static int imgu_fmt(struct imgu_device *imgu, int node,
 		    struct v4l2_format *f, bool try)
 {
+	struct device *dev = &imgu->pci_dev->dev;
 	struct v4l2_pix_format_mplane try_fmts[IPU3_CSS_QUEUES];
 	struct v4l2_pix_format_mplane *fmts[IPU3_CSS_QUEUES] = { NULL };
 	struct v4l2_rect *rects[IPU3_CSS_RECTS] = { NULL };
 	struct v4l2_mbus_framefmt pad_fmt;
 	unsigned int i, css_q;
 	int r;
+	unsigned int pipe = node / IMGU_NODE_NUM;
+	struct ipu3_css_pipe *css_pipe = &imgu->css.pipes[pipe];
+	struct imgu_v4l2_subdev *imgu_sd = &imgu->imgu_sd[pipe];
 
-	if (imgu->nodes[IMGU_NODE_PV].enabled &&
-	    imgu->nodes[IMGU_NODE_VF].enabled) {
-		dev_err(&imgu->pci_dev->dev,
-			"Postview and vf are not supported simultaneously\n");
+	node %= IMGU_NODE_NUM;
+	dev_dbg(dev, "set fmt node [%u][%u](try = %d)", pipe, node, try);
+
+	for (i = 0; i < IMGU_NODE_NUM; i++)
+		dev_dbg(dev, "IMGU pipe %d node %d enabled = %d",
+			pipe, i, imgu->nodes[pipe][i].enabled);
+
+	if (imgu->nodes[pipe][IMGU_NODE_VF].enabled)
+		css_pipe->vf_output_en = IPU3_NODE_VF_ENABLED;
+
+	if (imgu_sd->running_mode == IPU3_RUNNING_MODE_VIDEO)
+		css_pipe->pipe_id = IPU3_CSS_PIPE_ID_VIDEO;
+	else if (imgu_sd->running_mode == IPU3_RUNNING_MODE_STILL)
+		css_pipe->pipe_id = IPU3_CSS_PIPE_ID_CAPTURE;
+	else {
+		dev_err(dev, "Failed to set pipe id for pipe %d", pipe);
 		return -EINVAL;
 	}
-	/*
-	 * Tell css that the vf q is used for PV
-	 */
-	if (imgu->nodes[IMGU_NODE_PV].enabled)
-		imgu->css.vf_output_en = IPU3_NODE_PV_ENABLED;
-	else if (imgu->nodes[IMGU_NODE_VF].enabled)
-		imgu->css.vf_output_en = IPU3_NODE_VF_ENABLED;
+
+	dev_dbg(dev, "IPU3 pipe %d pipe_id = %d", pipe, css_pipe->pipe_id);
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
-		unsigned int inode = imgu_map_node(imgu, i);
+		unsigned int inode = imgu_map_node(imgu, i, pipe);
 
 		/* Skip the meta node */
 		if (inode == IMGU_NODE_STAT_3A || inode == IMGU_NODE_PARAMS)
 			continue;
-		/* imgu_map_node defauls to PV if VF not enabled */
-		if (inode == IMGU_NODE_PV && node == IMGU_NODE_VF &&
-		    imgu->css.vf_output_en == IPU3_NODE_VF_DISABLED)
-			inode = node;
 
 		if (try) {
-			try_fmts[i] = imgu->nodes[inode].vdev_fmt.fmt.pix_mp;
+			try_fmts[i] =
+				imgu->nodes[pipe][inode].vdev_fmt.fmt.pix_mp;
 			fmts[i] = &try_fmts[i];
 		} else {
-			fmts[i] = &imgu->nodes[inode].vdev_fmt.fmt.pix_mp;
+			fmts[i] = &imgu->nodes[pipe][inode].vdev_fmt.fmt.pix_mp;
 		}
 
 		/* CSS expects some format on OUT queue */
 		if (i != IPU3_CSS_QUEUE_OUT &&
-		    !imgu->nodes[inode].enabled && inode != node)
+		    !imgu->nodes[pipe][inode].enabled)
 			fmts[i] = NULL;
 	}
 
 	if (!try) {
 		/* eff and bds res got by imgu_s_sel */
-		rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu->rect.eff;
-		rects[IPU3_CSS_RECT_BDS] = &imgu->rect.bds;
-		rects[IPU3_CSS_RECT_GDC] = &imgu->rect.gdc;
+		struct imgu_v4l2_subdev *imgu_sd = &imgu->imgu_sd[pipe];
+
+		rects[IPU3_CSS_RECT_EFFECTIVE] = &imgu_sd->rect.eff;
+		rects[IPU3_CSS_RECT_BDS] = &imgu_sd->rect.bds;
+		rects[IPU3_CSS_RECT_GDC] = &imgu_sd->rect.gdc;
 
 		/* suppose that pad fmt was set by subdev s_fmt before */
-		pad_fmt = imgu->nodes[IMGU_NODE_IN].pad_fmt;
+		pad_fmt = imgu->nodes[pipe][IMGU_NODE_IN].pad_fmt;
 		rects[IPU3_CSS_RECT_GDC]->width = pad_fmt.width;
 		rects[IPU3_CSS_RECT_GDC]->height = pad_fmt.height;
 	}
@@ -552,9 +744,9 @@ static int imgu_fmt(struct imgu_device *imgu, int node,
 		return -EINVAL;
 
 	if (try)
-		r = ipu3_css_fmt_try(&imgu->css, fmts, rects);
+		r = ipu3_css_fmt_try(&imgu->css, fmts, rects, pipe);
 	else
-		r = ipu3_css_fmt_set(&imgu->css, fmts, rects);
+		r = ipu3_css_fmt_set(&imgu->css, fmts, rects, pipe);
 
 	/* r is the binary number in the firmware blob */
 	if (r < 0)
@@ -563,7 +755,7 @@ static int imgu_fmt(struct imgu_device *imgu, int node,
 	if (try)
 		f->fmt.pix_mp = *fmts[css_q];
 	else
-		f->fmt = imgu->nodes[node].vdev_fmt.fmt;
+		f->fmt = imgu->nodes[pipe][node].vdev_fmt.fmt;
 
 	return 0;
 }
@@ -592,27 +784,37 @@ static int ipu3_vidioc_try_fmt(struct file *file, void *fh,
 			       struct v4l2_format *f)
 {
 	struct imgu_device *imgu = video_drvdata(file);
+	struct device *dev = &imgu->pci_dev->dev;
 	struct imgu_video_device *node = file_to_intel_ipu3_node(file);
+	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
 	int r;
+
+	dev_dbg(dev, "%s [%ux%u] for node %d\n", __func__,
+		pix_mp->width, pix_mp->height, node->id);
 
 	r = ipu3_try_fmt(file, fh, f);
 	if (r)
 		return r;
 
-	return imgu_fmt(imgu, node - imgu->nodes, f, true);
+	return imgu_fmt(imgu, node->id, f, true);
 }
 
 static int ipu3_vidioc_s_fmt(struct file *file, void *fh, struct v4l2_format *f)
 {
 	struct imgu_device *imgu = video_drvdata(file);
+	struct device *dev = &imgu->pci_dev->dev;
 	struct imgu_video_device *node = file_to_intel_ipu3_node(file);
+	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
 	int r;
+
+	dev_dbg(dev, "%s [%ux%u] for node %d\n", __func__,
+		pix_mp->width, pix_mp->height, node->id);
 
 	r = ipu3_try_fmt(file, fh, f);
 	if (r)
 		return r;
 
-	return imgu_fmt(imgu, node - imgu->nodes, f, false);
+	return imgu_fmt(imgu, node->id, f, false);
 }
 
 static int ipu3_meta_enum_format(struct file *file, void *fh,
@@ -802,6 +1004,43 @@ static const struct v4l2_ioctl_ops ipu3_v4l2_meta_ioctl_ops = {
 	.vidioc_expbuf = vb2_ioctl_expbuf,
 };
 
+static int ipu3_sd_s_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct imgu_v4l2_subdev *imgu_sd =
+		container_of(ctrl->handler, struct imgu_v4l2_subdev, ctrl_handler);
+	struct imgu_device *imgu = v4l2_get_subdevdata(&imgu_sd->subdev);
+	struct device *dev = &imgu->pci_dev->dev;
+
+	dev_dbg(dev, "set val %d to ctrl 0x%8.8x for subdev %d",
+		ctrl->val, ctrl->id, imgu_sd->pipe);
+
+	switch (ctrl->id) {
+	case V4L2_CID_INTEL_IPU3_MODE:
+		if ((ctrl->val != IPU3_RUNNING_MODE_VIDEO) &&
+		    (ctrl->val != IPU3_RUNNING_MODE_STILL))
+			return -EINVAL;
+		imgu_sd->running_mode = ctrl->val;
+		return 0;
+	default:
+		return -EINVAL;
+	}
+}
+
+static const struct v4l2_ctrl_ops ipu3_subdev_ctrl_ops = {
+	.s_ctrl = ipu3_sd_s_ctrl,
+};
+
+static const struct v4l2_ctrl_config ipu3_subdev_ctrl_mode = {
+	.ops = &ipu3_subdev_ctrl_ops,
+	.id = V4L2_CID_INTEL_IPU3_MODE,
+	.name = "IPU3 Pipe Mode",
+	.type = V4L2_CTRL_TYPE_INTEGER,
+	.min = IPU3_RUNNING_MODE_VIDEO,
+	.max = IPU3_RUNNING_MODE_STILL,
+	.step = 1,
+	.def = IPU3_RUNNING_MODE_VIDEO,
+};
+
 /******************** Framework registration ********************/
 
 /* helper function to config node's video properties */
@@ -842,12 +1081,74 @@ static void ipu3_node_to_v4l2(u32 node, struct video_device *vdev,
 	vdev->device_caps = V4L2_CAP_STREAMING | cap;
 }
 
+static int ipu3_v4l2_subdev_register(struct imgu_device *imgu,
+				     struct imgu_v4l2_subdev *imgu_sd,
+				     unsigned int pipe)
+{
+	int i, r;
+	struct v4l2_ctrl_handler *hdl = &imgu_sd->ctrl_handler;
+
+	/* Initialize subdev media entity */
+	imgu_sd->subdev_pads = kzalloc(sizeof(*imgu_sd->subdev_pads) *
+					IMGU_NODE_NUM, GFP_KERNEL);
+	if (!imgu_sd->subdev_pads) {
+		r = -ENOMEM;
+		goto fail_subdev_pads;
+	}
+	r = media_entity_init(&imgu_sd->subdev.entity, IMGU_NODE_NUM,
+			      imgu_sd->subdev_pads, 0);
+	if (r) {
+		dev_err(&imgu->pci_dev->dev,
+			"failed initialize subdev media entity (%d)\n", r);
+		goto fail_media_entity;
+	}
+	imgu_sd->subdev.entity.ops = &ipu3_media_ops;
+	for (i = 0; i < IMGU_NODE_NUM; i++) {
+		imgu_sd->subdev_pads[i].flags = imgu->nodes[pipe][i].output ?
+			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
+	}
+
+	/* Initialize subdev */
+	v4l2_subdev_init(&imgu_sd->subdev, &ipu3_subdev_ops);
+	imgu_sd->subdev.internal_ops = &ipu3_subdev_internal_ops;
+	imgu_sd->subdev.flags = V4L2_SUBDEV_FL_HAS_DEVNODE;
+	snprintf(imgu_sd->subdev.name, sizeof(imgu_sd->subdev.name),
+		 "%s %d", IMGU_NAME, pipe);
+	v4l2_set_subdevdata(&imgu_sd->subdev, imgu);
+	imgu_sd->running_mode = IPU3_RUNNING_MODE_VIDEO;
+	v4l2_ctrl_handler_init(hdl, 1);
+	imgu_sd->ctrl = v4l2_ctrl_new_custom(hdl, &ipu3_subdev_ctrl_mode, NULL);
+	if (!imgu_sd->ctrl) {
+		dev_err(&imgu->pci_dev->dev,
+			"failed to create subdev v4l2 ctrl");
+	}
+	imgu_sd->subdev.ctrl_handler = hdl;
+	r = v4l2_device_register_subdev(&imgu->v4l2_dev, &imgu_sd->subdev);
+	if (r) {
+		dev_err(&imgu->pci_dev->dev,
+			"failed initialize subdev (%d)\n", r);
+		goto fail_subdev;
+	}
+
+	imgu_sd->pipe = pipe;
+	return 0;
+
+fail_subdev:
+	media_entity_cleanup(&imgu_sd->subdev.entity);
+fail_media_entity:
+	kfree(imgu_sd->subdev_pads);
+fail_subdev_pads:
+	v4l2_device_unregister(&imgu->v4l2_dev);
+
+	return r;
+}
+
 int ipu3_v4l2_register(struct imgu_device *imgu)
 {
 	struct v4l2_mbus_framefmt def_bus_fmt = { 0 };
 	struct v4l2_pix_format_mplane def_pix_fmt = { 0 };
 
-	int i, r;
+	int i, j, r;
 
 	/* Initialize miscellaneous variables */
 	imgu->streaming = false;
@@ -869,7 +1170,7 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 
 	/* Set up v4l2 device */
 	imgu->v4l2_dev.mdev = &imgu->media_dev;
-	imgu->v4l2_dev.ctrl_handler = imgu->ctrl_handler;
+	imgu->v4l2_dev.ctrl_handler = NULL;
 	r = v4l2_device_register(&imgu->pci_dev->dev, &imgu->v4l2_dev);
 	if (r) {
 		dev_err(&imgu->pci_dev->dev,
@@ -877,39 +1178,15 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 		goto fail_v4l2_dev;
 	}
 
-	/* Initialize subdev media entity */
-	imgu->subdev_pads = kzalloc(sizeof(*imgu->subdev_pads) *
-					IMGU_NODE_NUM, GFP_KERNEL);
-	if (!imgu->subdev_pads) {
-		r = -ENOMEM;
-		goto fail_subdev_pads;
-	}
-	r = media_entity_init(&imgu->subdev.entity, IMGU_NODE_NUM,
-			      imgu->subdev_pads, 0);
-	if (r) {
-		dev_err(&imgu->pci_dev->dev,
-			"failed initialize subdev media entity (%d)\n", r);
-		goto fail_media_entity;
-	}
-	imgu->subdev.entity.ops = &ipu3_media_ops;
-	for (i = 0; i < IMGU_NODE_NUM; i++) {
-		imgu->subdev_pads[i].flags = imgu->nodes[i].output ?
-			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
+	for (j = 0; j < IMGU_MAX_PIPE_NUM; j++) {
+		r = ipu3_v4l2_subdev_register(imgu, &imgu->imgu_sd[j], j);
+		if (r) {
+			dev_err(&imgu->pci_dev->dev,
+				"failed to register subdev%d ret (%d)\n", j, r);
+			return r;
+		}
 	}
 
-	/* Initialize subdev */
-	v4l2_subdev_init(&imgu->subdev, &ipu3_subdev_ops);
-	imgu->subdev.internal_ops = &ipu3_subdev_internal_ops;
-	imgu->subdev.flags = V4L2_SUBDEV_FL_HAS_DEVNODE;
-	strlcpy(imgu->subdev.name, IMGU_NAME, sizeof(imgu->subdev.name));
-	v4l2_set_subdevdata(&imgu->subdev, imgu);
-	imgu->subdev.ctrl_handler = imgu->ctrl_handler;
-	r = v4l2_device_register_subdev(&imgu->v4l2_dev, &imgu->subdev);
-	if (r) {
-		dev_err(&imgu->pci_dev->dev,
-			"failed initialize subdev (%d)\n", r);
-		goto fail_subdev;
-	}
 	r = v4l2_device_register_subdev_nodes(&imgu->v4l2_dev);
 	if (r) {
 		dev_err(&imgu->pci_dev->dev,
@@ -941,110 +1218,126 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 	def_pix_fmt.xfer_func = def_bus_fmt.xfer_func;
 
 	/* Create video nodes and links */
-	for (i = 0; i < IMGU_NODE_NUM; i++) {
-		struct imgu_video_device *node = &imgu->nodes[i];
-		struct video_device *vdev = &node->vdev;
-		struct vb2_queue *vbq = &node->vbq;
-		u32 flags;
+	for (j = 0; j < IMGU_MAX_PIPE_NUM; j++) {
+		struct v4l2_subdev *sd = &imgu->imgu_sd[j].subdev;
 
-		/* Initialize miscellaneous variables */
-		mutex_init(&node->lock);
-		INIT_LIST_HEAD(&node->buffers);
+		for (i = 0; i < IMGU_NODE_NUM; i++) {
+			struct imgu_video_device *node = &imgu->nodes[j][i];
+			struct video_device *vdev = &node->vdev;
+			struct vb2_queue *vbq = &node->vbq;
+			u32 flags;
 
-		/* Initialize formats to default values */
-		node->pad_fmt = def_bus_fmt;
-		ipu3_node_to_v4l2(i, vdev, &node->vdev_fmt);
-		if (node->vdev_fmt.type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE ||
-		    node->vdev_fmt.type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-			def_pix_fmt.pixelformat = node->output ?
-						V4L2_PIX_FMT_IPU3_SGRBG10 :
-						V4L2_PIX_FMT_NV12;
-			node->vdev_fmt.fmt.pix_mp = def_pix_fmt;
-		}
-		/* Initialize media entities */
-		r = media_entity_init(&vdev->entity, 1, &node->vdev_pad, 0);
-		if (r) {
-			dev_err(&imgu->pci_dev->dev,
-				"failed initialize media entity (%d)\n", r);
-			goto fail_vdev_media_entity;
-		}
-		node->vdev_pad.flags = node->output ?
-			MEDIA_PAD_FL_SOURCE : MEDIA_PAD_FL_SINK;
-		vdev->entity.ops = NULL;
+			/* Initialize miscellaneous variables */
+			mutex_init(&node->lock);
+			INIT_LIST_HEAD(&node->buffers);
 
-		/* Initialize vbq */
-		vbq->type = node->vdev_fmt.type;
-		vbq->io_modes = VB2_USERPTR | VB2_MMAP | VB2_DMABUF;
-		vbq->ops = &ipu3_vb2_ops;
-		vbq->mem_ops = &vb2_dma_sg_memops;
-		if (imgu->buf_struct_size <= 0)
-			imgu->buf_struct_size = sizeof(struct ipu3_vb2_buffer);
-		vbq->buf_struct_size = imgu->buf_struct_size;
-		vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
-		vbq->min_buffers_needed = 0;	/* Can streamon w/o buffers */
-		vbq->drv_priv = imgu;
-		vbq->lock = &node->lock;
-		r = vb2_queue_init(vbq);
-		if (r) {
-			dev_err(&imgu->pci_dev->dev,
-				"failed to initialize video queue (%d)\n", r);
-			goto fail_vdev;
-		}
+			/* Initialize formats to default values */
+			node->pad_fmt = def_bus_fmt;
+			node->id = i + j * IMGU_NODE_NUM;
+			ipu3_node_to_v4l2(i, vdev, &node->vdev_fmt);
+			if (node->vdev_fmt.type ==
+			    V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE ||
+			    node->vdev_fmt.type ==
+			    V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+				def_pix_fmt.pixelformat = node->output ?
+					V4L2_PIX_FMT_IPU3_SGRBG10 :
+					V4L2_PIX_FMT_NV12;
+				node->vdev_fmt.fmt.pix_mp = def_pix_fmt;
+			}
 
-		/* Initialize vdev */
-		snprintf(vdev->name, sizeof(vdev->name), "%s %s",
-			IMGU_NAME, node->name);
-		vdev->release = video_device_release_empty;
-		vdev->fops = &ipu3_v4l2_fops;
-		vdev->lock = &node->lock;
-		vdev->v4l2_dev = &imgu->v4l2_dev;
-		vdev->queue = &node->vbq;
-		vdev->vfl_dir = node->output ? VFL_DIR_TX : VFL_DIR_RX;
-		video_set_drvdata(vdev, imgu);
-		r = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
-		if (r) {
-			dev_err(&imgu->pci_dev->dev,
-				"failed to register video device (%d)\n", r);
-			goto fail_vdev;
-		}
+			/* Initialize media entities */
+			r = media_entity_init(&vdev->entity, 1, &node->vdev_pad,
+					      0);
+			if (r) {
+				dev_err(&imgu->pci_dev->dev,
+					"failed initialize media entity (%d)\n",
+					r);
+				goto fail_vdev_media_entity;
+			}
+			node->vdev_pad.flags = node->output ?
+				MEDIA_PAD_FL_SOURCE : MEDIA_PAD_FL_SINK;
+			vdev->entity.ops = NULL;
 
-		/* Create link between video node and the subdev pad */
-		flags = 0;
-		if (node->enabled)
-			flags |= MEDIA_LNK_FL_ENABLED;
-		if (node->immutable)
-			flags |= MEDIA_LNK_FL_IMMUTABLE;
-		if (node->output) {
-			r = media_entity_create_link(&vdev->entity, 0,
-						     &imgu->subdev.entity,
-						     i, flags);
-		} else {
-			r = media_entity_create_link(&imgu->subdev.entity,
-						     i, &vdev->entity, 0,
-						     flags);
-		}
-		if (r)
-			goto fail_link;
+			/* Initialize vbq */
+			vbq->type = node->vdev_fmt.type;
+			vbq->io_modes = VB2_USERPTR | VB2_MMAP | VB2_DMABUF;
+			vbq->ops = &ipu3_vb2_ops;
+			vbq->mem_ops = &vb2_dma_sg_memops;
+			if (imgu->buf_struct_size <= 0)
+				imgu->buf_struct_size =
+					sizeof(struct ipu3_vb2_buffer);
+			vbq->buf_struct_size = imgu->buf_struct_size;
+			vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+			/* can streamon w/o buffers */
+			vbq->min_buffers_needed = 0;
+			vbq->drv_priv = imgu;
+			vbq->lock = &node->lock;
+			r = vb2_queue_init(vbq);
+			if (r) {
+				dev_err(&imgu->pci_dev->dev,
+					"failed to initialize video queue (%d)",
+					r);
+				goto fail_vdev;
+			}
+
+			/* Initialize vdev */
+			snprintf(vdev->name, sizeof(vdev->name), "%s %d %s",
+				 IMGU_NAME, j, node->name);
+			vdev->release = video_device_release_empty;
+			vdev->fops = &ipu3_v4l2_fops;
+			vdev->lock = &node->lock;
+			vdev->v4l2_dev = &imgu->v4l2_dev;
+			vdev->queue = &node->vbq;
+			vdev->vfl_dir = node->output ? VFL_DIR_TX : VFL_DIR_RX;
+			video_set_drvdata(vdev, imgu);
+			r = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
+			if (r) {
+				dev_err(&imgu->pci_dev->dev,
+					"failed to register video device (%d)",
+					r);
+				goto fail_vdev;
+			}
+
+			/* Create link between video node and the subdev pad */
+			flags = 0;
+			if (node->enabled)
+				flags |= MEDIA_LNK_FL_ENABLED;
+			if (node->immutable)
+				flags |= MEDIA_LNK_FL_IMMUTABLE;
+			if (node->output) {
+				r = media_entity_create_link(
+						&vdev->entity, 0,
+						&sd->entity,
+						i, flags);
+					} else {
+					r = media_entity_create_link(
+							&sd->entity,
+							i, &vdev->entity, 0,
+							flags);
+						}
+					if (r)
+						goto fail_link;
+				}
 	}
 
 	return 0;
 
-	for (; i >= 0; i--) {
+	for (; j >= 0; j--) {
+		for (; i >= 0; i--) {
 fail_link:
-		video_unregister_device(&imgu->nodes[i].vdev);
+			video_unregister_device(&imgu->nodes[j][i].vdev);
 fail_vdev:
-		media_entity_cleanup(&imgu->nodes[i].vdev.entity);
+			media_entity_cleanup(&imgu->nodes[j][i].vdev.entity);
 fail_vdev_media_entity:
-		mutex_destroy(&imgu->nodes[i].lock);
+			mutex_destroy(&imgu->nodes[j][i].lock);
+		}
 	}
 fail_subdevs:
-	v4l2_device_unregister_subdev(&imgu->subdev);
-fail_subdev:
-	media_entity_cleanup(&imgu->subdev.entity);
-fail_media_entity:
-	kfree(imgu->subdev_pads);
-fail_subdev_pads:
-	v4l2_device_unregister(&imgu->v4l2_dev);
+	for (j = 0; j < IMGU_MAX_PIPE_NUM; j++) {
+		v4l2_device_unregister_subdev(&imgu->imgu_sd[j].subdev);
+		media_entity_cleanup(&imgu->imgu_sd[j].subdev.entity);
+		kfree(imgu->imgu_sd[j].subdev_pads);
+	}
 fail_v4l2_dev:
 	media_device_unregister(&imgu->media_dev);
 
@@ -1054,17 +1347,22 @@ EXPORT_SYMBOL_GPL(ipu3_v4l2_register);
 
 int ipu3_v4l2_unregister(struct imgu_device *imgu)
 {
-	unsigned int i;
+	unsigned int i, j;
 
-	for (i = 0; i < IMGU_NODE_NUM; i++) {
-		video_unregister_device(&imgu->nodes[i].vdev);
-		media_entity_cleanup(&imgu->nodes[i].vdev.entity);
-		mutex_destroy(&imgu->nodes[i].lock);
+	for (j = 0; j < IMGU_MAX_PIPE_NUM; j++) {
+		for (i = 0; i < IMGU_NODE_NUM; i++) {
+			video_unregister_device(&imgu->nodes[j][i].vdev);
+			media_entity_cleanup(&imgu->nodes[j][i].vdev.entity);
+			mutex_destroy(&imgu->nodes[j][i].lock);
+		}
 	}
 
-	v4l2_device_unregister_subdev(&imgu->subdev);
-	media_entity_cleanup(&imgu->subdev.entity);
-	kfree(imgu->subdev_pads);
+	for (j = 0; j < IMGU_MAX_PIPE_NUM; j++) {
+		v4l2_ctrl_handler_free(imgu->imgu_sd[j].subdev.ctrl_handler);
+		v4l2_device_unregister_subdev(&imgu->imgu_sd[j].subdev);
+		media_entity_cleanup(&imgu->imgu_sd[j].subdev.entity);
+		kfree(imgu->imgu_sd[j].subdev_pads);
+	}
 	v4l2_device_unregister(&imgu->v4l2_dev);
 	media_device_unregister(&imgu->media_dev);
 

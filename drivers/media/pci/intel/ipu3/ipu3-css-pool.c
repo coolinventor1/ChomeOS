@@ -10,8 +10,8 @@
 int ipu3_css_dma_buffer_resize(struct imgu_device *imgu,
 			       struct ipu3_css_map *map, size_t size)
 {
-	if (map->size < size && map->vaddr) {
-		dev_warn(&imgu->pci_dev->dev, "dma buf resized from %zu to %zu",
+	if ((map->size < size) && map->vaddr) {
+		dev_warn(&imgu->pci_dev->dev, "dma buffer resized from %zu to %zu",
 			 map->size, size);
 
 		ipu3_dmamap_free(imgu, map);

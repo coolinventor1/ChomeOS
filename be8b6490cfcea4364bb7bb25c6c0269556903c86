@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ec8941_db0af76f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-08-07T10:18:09Z",
+      "side": 1,
+      "message": "uvc_uninit_video is also called when uvc_video_enable is called with |enable| \u003d\u003d 0.\nDo we need to test it in this scenario?",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "be8b6490cfcea4364bb7bb25c6c0269556903c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

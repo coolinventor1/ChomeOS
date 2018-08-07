@@ -25,7 +25,7 @@ static int ipu3_subdev_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	/* Initialize try_fmt */
 	for (i = 0; i < IMGU_NODE_NUM; i++)
 		*v4l2_subdev_get_try_format(sd, fh->pad, i) =
-				imgu->nodes[i].pad_fmt;
+			imgu->nodes[i].pad_fmt;
 
 	*v4l2_subdev_get_try_crop(sd, fh->pad, IMGU_NODE_IN) = try_crop;
 
@@ -192,8 +192,7 @@ static int ipu3_vb2_buf_init(struct vb2_buffer *vb)
 	if (queue == IPU3_CSS_QUEUE_PARAMS)
 		return 0;
 
-	return ipu3_dmamap_map_sg(&imgu->pci_dev->dev, sg->sgl, sg->nents,
-				  &buf->map);
+	return ipu3_dmamap_map_sg(imgu, sg->sgl, sg->nents, &buf->map);
 }
 
 /* Called when each buffer is freed */
@@ -209,7 +208,7 @@ static void ipu3_vb2_buf_cleanup(struct vb2_buffer *vb)
 	if (queue == IPU3_CSS_QUEUE_PARAMS)
 		return;
 
-	ipu3_dmamap_unmap(&imgu->pci_dev->dev, &buf->map);
+	ipu3_dmamap_unmap(imgu, &buf->map);
 }
 
 /* Transfer buffer ownership to me */
@@ -255,7 +254,6 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 		mutex_unlock(&imgu->lock);
 
 		vb2_set_plane_payload(&buf->vid_buf.vbb.vb2_buf, 0, need_bytes);
-
 		if (imgu->streaming)
 			imgu_queue_buffers(imgu, false);
 	}
@@ -513,11 +511,10 @@ static int imgu_fmt(struct imgu_device *imgu, int node,
 		/* Skip the meta node */
 		if (inode == IMGU_NODE_STAT_3A || inode == IMGU_NODE_PARAMS)
 			continue;
-
 		/* imgu_map_node defauls to PV if VF not enabled */
-		if (inode == IMGU_NODE_PV && node == IMGU_NODE_VF)
-			if (imgu->css.vf_output_en == IPU3_NODE_VF_DISABLED)
-				inode = node;
+		if (inode == IMGU_NODE_PV && node == IMGU_NODE_VF &&
+		    imgu->css.vf_output_en == IPU3_NODE_VF_DISABLED)
+			inode = node;
 
 		if (try) {
 			try_fmts[i] = imgu->nodes[inode].vdev_fmt.fmt.pix_mp;
@@ -861,6 +858,7 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 		sizeof(imgu->media_dev.model));
 	snprintf(imgu->media_dev.bus_info, sizeof(imgu->media_dev.bus_info),
 		 "%s", dev_name(&imgu->pci_dev->dev));
+	imgu->media_dev.driver_version = LINUX_VERSION_CODE;
 	imgu->media_dev.hw_revision = 0;
 	r = media_device_register(&imgu->media_dev);
 	if (r) {
@@ -995,7 +993,7 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 
 		/* Initialize vdev */
 		snprintf(vdev->name, sizeof(vdev->name), "%s %s",
-			 IMGU_NAME, node->name);
+			IMGU_NAME, node->name);
 		vdev->release = video_device_release_empty;
 		vdev->fops = &ipu3_v4l2_fops;
 		vdev->lock = &node->lock;

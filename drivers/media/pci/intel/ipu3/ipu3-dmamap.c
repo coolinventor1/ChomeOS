@@ -181,11 +181,11 @@ void ipu3_dmamap_free(struct imgu_device *imgu, struct ipu3_css_map *map)
 {
 	struct vm_struct *area = map->vma;
 
-	dev_dbg(&imgu->pci_dev->dev, "%s: freeing %zu @ IOVA %pad @ VA %p\n",
-		__func__, map->size, &map->daddr, map->vaddr);
-
 	if (!map->vaddr)
 		return;
+
+	dev_dbg(&imgu->pci_dev->dev, "%s: freeing %zu @ IOVA %pad @ VA %p\n",
+		__func__, map->size, &map->daddr, map->vaddr);
 
 	ipu3_dmamap_unmap(imgu, map);
 

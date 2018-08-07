@@ -26,7 +26,7 @@ enum imgu_fw_acc_type {
 };
 
 struct imgu_fw_isp_parameter {
-	u32 offset;		/* Offset in isp_<mem> config, params, etc. */
+	u32 offset;		/* Offset in isp_<mem> config, parameters, etc. */
 	u32 size;		/* Disabled if 0 */
 };
 
@@ -83,12 +83,12 @@ struct imgu_fw_binary_xinfo {
 	u32 type;	/* enum imgu_fw_acc_type */
 
 	u32 num_output_formats __aligned(8);
-	u32 output_formats[IMGU_ABI_FRAME_FORMAT_NUM];	/* enum frame_format */
+	u32 output_formats[IMGU_ABI_FRAME_FORMAT_NUM];	/* enum frame format */
 
 	/* number of supported vf formats */
 	u32 num_vf_formats __aligned(8);
 	/* types of supported vf formats */
-	u32 vf_formats[IMGU_ABI_FRAME_FORMAT_NUM];	/* enum frame_format */
+	u32 vf_formats[IMGU_ABI_FRAME_FORMAT_NUM];	/* enum frame format */
 	u8 num_output_pins;
 	imgu_fw_ptr xmem_addr;
 
@@ -97,12 +97,6 @@ struct imgu_fw_binary_xinfo {
 	union imgu_fw_all_memory_offsets mem_offsets __aligned(8);
 	struct imgu_fw_binary_xinfo *next __aligned(8);
 };
-
-/* Scalar processor sw state */
-#define IMGU_ABI_SP_SWSTATE_TERMINATED	0
-#define IMGU_ABI_SP_SWSTATE_INITIALIZED	1
-#define IMGU_ABI_SP_SWSTATE_CONNECTED	2
-#define IMGU_ABI_SP_SWSTATE_RUNNING	3
 
 struct imgu_fw_sp_info {
 	u32 init_dmem_data;	/* data sect config, stored to dmem */
@@ -113,11 +107,16 @@ struct imgu_fw_sp_info {
 	u32 host_sp_com;	/* Host <-> SP commands */
 	u32 isp_started;	/* P'ed from sensor thread, csim only */
 	u32 sw_state;		/* Polled from css */
+#define IMGU_ABI_SP_SWSTATE_TERMINATED	0
+#define IMGU_ABI_SP_SWSTATE_INITIALIZED	1
+#define IMGU_ABI_SP_SWSTATE_CONNECTED	2
+#define IMGU_ABI_SP_SWSTATE_RUNNING	3
 	u32 host_sp_queues_initialized;	/* Polled from the SP */
 	u32 sleep_mode;		/* different mode to halt SP */
 	u32 invalidate_tlb;	/* inform SP to invalidate mmu TLB */
-	u32 debug_buffer_ddr_address;	/* the addr of DDR debug queue */
-
+	u32 debug_buffer_ddr_address;	/* inform SP the addr of DDR debug
+					 * queue
+					 */
 	/* input system perf count array */
 	u32 perf_counter_input_system_error;
 	u32 threads_stack;	/* sp thread's stack pointers */
@@ -131,15 +130,14 @@ struct imgu_fw_sp_info {
 	u32 tagger_frames_addr;	/* Base address of tagger state */
 };
 
-/* Boot loader sw state */
-#define IMGU_ABI_BL_SWSTATE_OK		0x100
-#define IMGU_ABI_BL_SWSTATE_BUSY	(IMGU_ABI_BL_SWSTATE_OK + 1)
-#define IMGU_ABI_BL_SWSTATE_ERR		(IMGU_ABI_BL_SWSTATE_OK + 2)
-
 struct imgu_fw_bl_info {
 	u32 num_dma_cmds;	/* Number of cmds sent by CSS */
 	u32 dma_cmd_list;	/* Dma command list sent by CSS */
 	u32 sw_state;		/* Polled from css */
+#define IMGU_ABI_BL_SWSTATE_OK		0x100
+#define IMGU_ABI_BL_SWSTATE_BUSY	(IMGU_ABI_BL_SWSTATE_OK + 1)
+#define IMGU_ABI_BL_SWSTATE_ERR		(IMGU_ABI_BL_SWSTATE_OK + 2)
+	/* Entry functions */
 	u32 bl_entry;		/* The SP entry function */
 };
 
@@ -190,8 +188,8 @@ void ipu3_css_fw_cleanup(struct ipu3_css *css);
 
 unsigned int ipu3_css_fw_obgrid_size(const struct imgu_fw_info *bi);
 void *ipu3_css_fw_pipeline_params(struct ipu3_css *css,
-				  enum imgu_abi_param_class cls,
-				  enum imgu_abi_memories mem,
+				  enum imgu_abi_param_class c,
+				  enum imgu_abi_memories m,
 				  struct imgu_fw_isp_parameter *par,
 				  size_t par_size, void *binary_params);
 

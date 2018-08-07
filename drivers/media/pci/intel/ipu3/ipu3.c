@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (C) 2017 Intel Corporation
- * Copyright (C) 2017 Google, Inc.
+ * Copyright (C) 2018 Intel Corporation
+ * Copyright (C) 2018 Google, Inc.
  *
  * Based on Intel IPU4 driver.
  *
@@ -13,8 +13,8 @@
 #include <linux/pm_runtime.h>
 
 #include "ipu3.h"
-#include "ipu3-dmamap.h"
 #include "ipu3-mmu.h"
+#include "ipu3-dmamap.h"
 
 #define IMGU_PCI_ID			0x1919
 #define IMGU_PCI_BAR			0
@@ -76,7 +76,7 @@ static void imgu_dummybufs_cleanup(struct imgu_device *imgu)
 	unsigned int i;
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++)
-		ipu3_dmamap_free(&imgu->pci_dev->dev, &imgu->queues[i].dmap);
+		ipu3_dmamap_free(imgu, &imgu->queues[i].dmap);
 }
 
 static int imgu_dummybufs_preallocate(struct imgu_device *imgu)
@@ -94,8 +94,7 @@ static int imgu_dummybufs_preallocate(struct imgu_device *imgu)
 		if (i == IMGU_QUEUE_MASTER || size == 0)
 			continue;
 
-		if (!ipu3_dmamap_alloc(&imgu->pci_dev->dev,
-				       &imgu->queues[i].dmap, size)) {
+		if (!ipu3_dmamap_alloc(imgu, &imgu->queues[i].dmap, size)) {
 			imgu_dummybufs_cleanup(imgu);
 			return -ENOMEM;
 		}
@@ -134,8 +133,8 @@ static int imgu_dummybufs_init(struct imgu_device *imgu)
 		else
 			size = mpix->plane_fmt[0].sizeimage;
 
-		if (ipu3_css_dma_buffer_resize(&imgu->pci_dev->dev,
-					       &imgu->queues[i].dmap, size)) {
+		if (ipu3_css_dma_buffer_resize(imgu, &imgu->queues[i].dmap,
+					       size)) {
 			imgu_dummybufs_cleanup(imgu);
 			return -ENOMEM;
 		}
@@ -149,8 +148,8 @@ static int imgu_dummybufs_init(struct imgu_device *imgu)
 }
 
 /* May be called from atomic context */
-static struct ipu3_css_buffer *imgu_dummybufs_get(struct imgu_device *imgu,
-						  int queue)
+static struct ipu3_css_buffer * imgu_dummybufs_get(struct imgu_device *imgu,
+						   int queue)
 {
 	unsigned int i;
 
@@ -212,8 +211,7 @@ static struct ipu3_css_buffer *imgu_queue_getbuf(struct imgu_device *imgu,
 	}
 
 	/* There were no free buffers, try to return a dummy buffer */
-
-	return imgu_dummybufs_get(imgu,  imgu_node_map[node].css_queue);
+	return imgu_dummybufs_get(imgu, imgu_node_map[node].css_queue);
 }
 
 /*
@@ -565,6 +563,10 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 						    IPU3_CSS_BUFFER_DONE ?
 						    VB2_BUF_STATE_DONE :
 						    VB2_BUF_STATE_ERROR);
+		mutex_lock(&imgu->lock);
+		if (ipu3_css_queue_empty(&imgu->css))
+			wake_up_all(&imgu->buf_drain_wq);
+		mutex_unlock(&imgu->lock);
 	} while (1);
 
 	/*
@@ -666,6 +668,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 
 	mutex_init(&imgu->lock);
 	atomic_set(&imgu->qbuf_barrier, 0);
+	init_waitqueue_head(&imgu->buf_drain_wq);
 
 	r = ipu3_css_set_powerup(&pci_dev->dev, imgu->base);
 	if (r) {
@@ -681,7 +684,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		goto out_css_powerdown;
 	}
 
-	r = ipu3_dmamap_init(&pci_dev->dev);
+	r = ipu3_dmamap_init(imgu);
 	if (r) {
 		dev_err(&pci_dev->dev,
 			"failed to initialize DMA mapping (%d)\n", r);
@@ -721,7 +724,7 @@ out_video_exit:
 out_css_cleanup:
 	ipu3_css_cleanup(&imgu->css);
 out_dmamap_exit:
-	ipu3_dmamap_exit(&pci_dev->dev);
+	ipu3_dmamap_exit(imgu);
 out_mmu_exit:
 	ipu3_mmu_exit(imgu->mmu);
 out_css_powerdown:
@@ -742,7 +745,7 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 	imgu_video_nodes_exit(imgu);
 	ipu3_css_cleanup(&imgu->css);
 	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
-	ipu3_dmamap_exit(&pci_dev->dev);
+	ipu3_dmamap_exit(imgu);
 	ipu3_mmu_exit(imgu->mmu);
 	mutex_destroy(&imgu->lock);
 }
@@ -751,7 +754,6 @@ static int __maybe_unused imgu_suspend(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
-	unsigned long expire;
 
 	dev_dbg(dev, "enter %s\n", __func__);
 	imgu->suspend_in_stream = ipu3_css_is_streaming(&imgu->css);
@@ -764,14 +766,12 @@ static int __maybe_unused imgu_suspend(struct device *dev)
 	 * no new buffers will be queued to fw later.
 	 */
 	synchronize_irq(pci_dev->irq);
+
 	/* Wait until all buffers in CSS are done. */
-	expire = jiffies + msecs_to_jiffies(1000);
-	while (!ipu3_css_queue_empty(&imgu->css)) {
-		if (time_is_before_jiffies(expire)) {
-			dev_err(dev, "wait buffer drain timeout.\n");
-			break;
-		}
-	}
+	if (!wait_event_timeout(imgu->buf_drain_wq,
+	    ipu3_css_queue_empty(&imgu->css), msecs_to_jiffies(1000)))
+		dev_err(dev, "wait buffer drain timeout.\n");
+
 	ipu3_css_stop_streaming(&imgu->css);
 	atomic_set(&imgu->qbuf_barrier, 0);
 	imgu_powerdown(imgu);

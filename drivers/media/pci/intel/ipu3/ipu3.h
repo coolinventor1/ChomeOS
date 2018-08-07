@@ -103,6 +103,9 @@ struct imgu_device {
 	bool queue_enabled[IMGU_NODE_NUM];
 
 	/* Public fields, fill before registering */
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
+	void *alloc_ctx;
+#endif
 	unsigned int buf_struct_size;
 	bool streaming;		/* Public read only */
 	struct v4l2_ctrl_handler *ctrl_handler;
@@ -137,6 +140,8 @@ struct imgu_device {
 	} rect;
 	/* Indicate if system suspend take place while imgu is streaming. */
 	bool suspend_in_stream;
+	/* Used to wait for FW buffer queue drain. */
+	wait_queue_head_t buf_drain_wq;
 };
 
 unsigned int imgu_node_to_queue(unsigned int node);

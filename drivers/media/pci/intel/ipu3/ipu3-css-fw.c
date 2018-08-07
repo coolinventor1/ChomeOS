@@ -70,15 +70,15 @@ unsigned int ipu3_css_fw_obgrid_size(const struct imgu_fw_info *bi)
 }
 
 void *ipu3_css_fw_pipeline_params(struct ipu3_css *css,
-				  enum imgu_abi_param_class cls,
-				  enum imgu_abi_memories mem,
+				  enum imgu_abi_param_class c,
+				  enum imgu_abi_memories m,
 				  struct imgu_fw_isp_parameter *par,
 				  size_t par_size, void *binary_params)
 {
 	struct imgu_fw_info *bi = &css->fwp->binary_header[css->current_binary];
 
 	if (par->offset + par->size >
-	    bi->info.isp.sp.mem_initializers.params[cls][mem].size)
+	    bi->info.isp.sp.mem_initializers.params[c][m].size)
 		return NULL;
 
 	if (par->size != par_size)
@@ -92,11 +92,13 @@ void *ipu3_css_fw_pipeline_params(struct ipu3_css *css,
 
 void ipu3_css_fw_cleanup(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
+
 	if (css->binary) {
-		unsigned int i;
+		int i;
 
 		for (i = 0; i < css->fwp->file_header.binary_nr; i++)
-			ipu3_dmamap_free(css->dev, &css->binary[i]);
+			ipu3_dmamap_free(imgu, &css->binary[i]);
 		kfree(css->binary);
 	}
 	if (css->fw)
@@ -108,8 +110,8 @@ void ipu3_css_fw_cleanup(struct ipu3_css *css)
 
 int ipu3_css_fw_init(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 	static const u32 BLOCK_MAX = 65536;
-	struct device *dev = css->dev;
 	unsigned int i, j, binary_nr;
 	int r;
 
@@ -128,7 +130,8 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 	    css->fw->size)
 		goto bad_fw;
 
-	dev_info(dev, "loaded firmware version %.64s, %u binaries, %zu bytes\n",
+	dev_info(css->dev,
+		 "loaded firmware version %.64s, %u binaries, %zu bytes\n",
 		 css->fwp->file_header.version, css->fwp->file_header.binary_nr,
 		 css->fw->size);
 
@@ -223,7 +226,7 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 		    css->fw->size)
 			goto bad_fw;
 
-		ipu3_css_fw_show_binary(dev, bi, name);
+		ipu3_css_fw_show_binary(css->dev, bi, name);
 	}
 
 	if (css->fw_bl == -1 || css->fw_sp[0] == -1 || css->fw_sp[1] == -1)
@@ -242,7 +245,7 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 		void *blob = (void *)css->fwp + bi->blob.offset;
 		size_t size = bi->blob.size;
 
-		if (!ipu3_dmamap_alloc(css->dev, &css->binary[i], size)) {
+		if (!ipu3_dmamap_alloc(imgu, &css->binary[i], size)) {
 			r = -ENOMEM;
 			goto error_out;
 		}
@@ -252,7 +255,8 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 	return 0;
 
 bad_fw:
-	dev_err(dev, "invalid firmware binary, size %u\n", (int)css->fw->size);
+	dev_err(css->dev, "invalid firmware binary, size %u\n",
+		(int)css->fw->size);
 	r = -ENODEV;
 
 error_out:

@@ -187,7 +187,8 @@ static u32 *ipu3_mmu_get_l2pt(struct ipu3_mmu *mmu, u32 l1pt_idx)
 
 	spin_lock_irqsave(&mmu->lock, flags);
 
-	dev_dbg(mmu->dev, "allocated page table %p for l1pt_idx %u\n",
+	dev_dbg(mmu->dev,
+		"allocated page table %p for l1pt_idx %u\n",
 		new_l2pt, l1pt_idx);
 
 	l2pt = mmu->l2pts[l1pt_idx];

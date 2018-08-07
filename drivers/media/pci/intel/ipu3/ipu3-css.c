@@ -37,14 +37,6 @@
 #define CSS_BDS_SIZE    (4480 * 3200 * 3)
 #define CSS_GDC_SIZE    (4224 * 3200 * 12 / 8)
 
-#define IPU3_CSS_QUEUE_TO_FLAGS(q)	(1 << (q))
-#define IPU3_CSS_FORMAT_FL_IN		\
-			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_IN)
-#define IPU3_CSS_FORMAT_FL_OUT		\
-			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_OUT)
-#define IPU3_CSS_FORMAT_FL_VF		\
-			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_VF)
-
 /* Formats supported by IPU3 Camera Sub System */
 static const struct ipu3_css_format ipu3_css_formats[] = {
 	{
@@ -185,17 +177,13 @@ static bool ipu3_css_queue_enabled(struct ipu3_css_queue *q)
 
 /******************* css hw *******************/
 
-/* In the style of writesl() defined in include/asm-generic/io.h */
-static inline void writes(const void *mem, ssize_t count, void __iomem *addr)
+static void writes(void *mem, ssize_t len, void __iomem *reg)
 {
-	if (count >= 4) {
-		const u32 *buf = mem;
-
-		count /= 4;
-		do {
-			writel(*buf++, addr);
-			addr += 4;
-		} while (--count);
+	while (len >= 4) {
+		writel(*(u32 *)mem, reg);
+		mem += 4;
+		reg += 4;
+		len -= 4;
 	}
 }
 
@@ -303,6 +291,7 @@ fail:
 void ipu3_css_set_powerdown(struct device *dev, void __iomem *base)
 {
 	dev_dbg(dev, "%s\n", __func__);
+
 	/* wait for cio idle signal */
 	if (ipu3_hw_wait(base, IMGU_REG_CIO_GATE_BURST_STATE,
 			 IMGU_CIO_GATE_BURST_MASK, 0))
@@ -624,16 +613,16 @@ static void ipu3_css_hw_stop(struct ipu3_css *css)
 
 	/* Stop fw */
 	writel(IMGU_ABI_SP_COMM_COMMAND_TERMINATE,
-	       base + IMGU_REG_SP_DMEM_BASE(0) +
-	       bi->info.sp.host_sp_com + IMGU_ABI_SP_COMM_COMMAND);
+		base + IMGU_REG_SP_DMEM_BASE(0) +
+		bi->info.sp.host_sp_com + IMGU_ABI_SP_COMM_COMMAND);
 	if (ipu3_hw_wait(css->base, IMGU_REG_SP_CTRL(0),
-			 IMGU_CTRL_IDLE, IMGU_CTRL_IDLE))
+		IMGU_CTRL_IDLE, IMGU_CTRL_IDLE))
 		dev_err(css->dev, "wait sp0 idle timeout.\n");
 	if (readl(base + IMGU_REG_SP_DMEM_BASE(0) + bi->info.sp.sw_state) !=
-		  IMGU_ABI_SP_SWSTATE_TERMINATED)
+		IMGU_ABI_SP_SWSTATE_TERMINATED)
 		dev_err(css->dev, "sp0 is not terminated.\n");
 	if (ipu3_hw_wait(css->base, IMGU_REG_ISP_CTRL,
-			 IMGU_CTRL_IDLE, IMGU_CTRL_IDLE))
+		IMGU_CTRL_IDLE, IMGU_CTRL_IDLE))
 		dev_err(css->dev, "wait isp idle timeout\n");
 }
 
@@ -661,14 +650,16 @@ static void ipu3_css_hw_cleanup(struct ipu3_css *css)
 
 static void ipu3_css_pipeline_cleanup(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 	unsigned int i;
 
-	ipu3_css_pool_cleanup(css->dev, &css->pool.parameter_set_info);
-	ipu3_css_pool_cleanup(css->dev, &css->pool.acc);
-	ipu3_css_pool_cleanup(css->dev, &css->pool.gdc);
-	ipu3_css_pool_cleanup(css->dev, &css->pool.obgrid);
+	ipu3_css_pool_cleanup(imgu, &css->pool.parameter_set_info);
+	ipu3_css_pool_cleanup(imgu, &css->pool.acc);
+	ipu3_css_pool_cleanup(imgu, &css->pool.gdc);
+	ipu3_css_pool_cleanup(imgu, &css->pool.obgrid);
+
 	for (i = 0; i < IMGU_ABI_NUM_MEMORIES; i++)
-		ipu3_css_pool_cleanup(css->dev, &css->pool.binary_params_p[i]);
+		ipu3_css_pool_cleanup(imgu, &css->pool.binary_params_p[i]);
 }
 
 /*
@@ -714,6 +705,8 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 	const enum imgu_abi_memories m0 = IMGU_ABI_MEM_ISP_DMEM0;
 	enum imgu_abi_param_class cfg = IMGU_ABI_PARAM_CLASS_CONFIG;
 	void *vaddr = css->binary_params_cs[cfg - 1][m0].vaddr;
+
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 
 	/* Configure iterator */
 
@@ -1060,21 +1053,21 @@ static int ipu3_css_pipeline_init(struct ipu3_css *css)
 
 	/* Initialize parameter pools */
 
-	if (ipu3_css_pool_init(css->dev, &css->pool.parameter_set_info,
+	if (ipu3_css_pool_init(imgu, &css->pool.parameter_set_info,
 			       sizeof(struct imgu_abi_parameter_set_info)) ||
-	    ipu3_css_pool_init(css->dev, &css->pool.acc,
+	    ipu3_css_pool_init(imgu, &css->pool.acc,
 			       sizeof(struct imgu_abi_acc_param)) ||
-	    ipu3_css_pool_init(css->dev, &css->pool.gdc,
+	    ipu3_css_pool_init(imgu, &css->pool.gdc,
 			       sizeof(struct imgu_abi_gdc_warp_param) *
 			       3 * cfg_dvs->num_horizontal_blocks / 2 *
 			       cfg_dvs->num_vertical_blocks) ||
-	    ipu3_css_pool_init(css->dev, &css->pool.obgrid,
+	    ipu3_css_pool_init(imgu, &css->pool.obgrid,
 			       ipu3_css_fw_obgrid_size(
 			       &css->fwp->binary_header[css->current_binary])))
 		goto out_of_memory;
 
 	for (i = 0; i < IMGU_ABI_NUM_MEMORIES; i++)
-		if (ipu3_css_pool_init(css->dev, &css->pool.binary_params_p[i],
+		if (ipu3_css_pool_init(imgu, &css->pool.binary_params_p[i],
 				       bi->info.isp.sp.mem_initializers.params
 				       [IMGU_ABI_PARAM_CLASS_PARAM][i].size))
 			goto out_of_memory;
@@ -1191,44 +1184,46 @@ static int ipu3_css_dequeue_data(struct ipu3_css *css, int queue, u32 *data)
 /* Free binary-specific resources */
 static void ipu3_css_binary_cleanup(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 	unsigned int i, j;
 
 	for (j = 0; j < IMGU_ABI_PARAM_CLASS_NUM - 1; j++)
 		for (i = 0; i < IMGU_ABI_NUM_MEMORIES; i++)
-			ipu3_dmamap_free(css->dev,
-					 &css->binary_params_cs[j][i]);
+			ipu3_dmamap_free(imgu, &css->binary_params_cs[j][i]);
 
 	j = IPU3_CSS_AUX_FRAME_REF;
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		ipu3_dmamap_free(css->dev, &css->aux_frames[j].mem[i]);
+		ipu3_dmamap_free(imgu, &css->aux_frames[j].mem[i]);
 
 	j = IPU3_CSS_AUX_FRAME_TNR;
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		ipu3_dmamap_free(css->dev, &css->aux_frames[j].mem[i]);
+		ipu3_dmamap_free(imgu, &css->aux_frames[j].mem[i]);
 }
 
 static int ipu3_css_binary_preallocate(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 	unsigned int i, j;
 
-	for (j = IMGU_ABI_PARAM_CLASS_CONFIG; j < IMGU_ABI_PARAM_CLASS_NUM; j++)
+	for (j = IMGU_ABI_PARAM_CLASS_CONFIG;
+	     j < IMGU_ABI_PARAM_CLASS_NUM; j++)
 		for (i = 0; i < IMGU_ABI_NUM_MEMORIES; i++) {
-			if (!ipu3_dmamap_alloc(css->dev,
-					       &css->binary_params_cs[j - 1][i],
-					       CSS_ABI_SIZE))
+			if (!ipu3_dmamap_alloc(imgu,
+				&css->binary_params_cs[j - 1][i],
+				CSS_ABI_SIZE))
 				goto out_of_memory;
 		}
 
-	j = IPU3_CSS_AUX_FRAME_REF;
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		if (!ipu3_dmamap_alloc(css->dev, &css->aux_frames[j].mem[i],
-				       CSS_BDS_SIZE))
+		if (!ipu3_dmamap_alloc(imgu,
+			&css->aux_frames[IPU3_CSS_AUX_FRAME_REF].mem[i],
+			CSS_BDS_SIZE))
 			goto out_of_memory;
 
-	j = IPU3_CSS_AUX_FRAME_TNR;
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		if (!ipu3_dmamap_alloc(css->dev, &css->aux_frames[j].mem[i],
-				       CSS_GDC_SIZE))
+		if (!ipu3_dmamap_alloc(imgu,
+			&css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].mem[i],
+			CSS_GDC_SIZE))
 			goto out_of_memory;
 
 	return 0;
@@ -1241,58 +1236,62 @@ out_of_memory:
 /* allocate binary-specific resources */
 static int ipu3_css_binary_setup(struct ipu3_css *css)
 {
-	const struct imgu_abi_binary_info *sp =
-		&css->fwp->binary_header[css->current_binary].info.isp.sp;
+	struct imgu_fw_info *bi = &css->fwp->binary_header[css->current_binary];
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
+	int i, j, size;
 	static const int BYPC = 2;	/* Bytes per component */
-	unsigned int w, h, size, i, j;
+	unsigned int w, h;
 
 	/* Allocate parameter memory blocks for this binary */
-
 	for (j = IMGU_ABI_PARAM_CLASS_CONFIG; j < IMGU_ABI_PARAM_CLASS_NUM; j++)
 		for (i = 0; i < IMGU_ABI_NUM_MEMORIES; i++) {
 			if (ipu3_css_dma_buffer_resize(
-				css->dev, &css->binary_params_cs[j - 1][i],
-				sp->mem_initializers.params[j][i].size))
+			    imgu,
+			    &css->binary_params_cs[j - 1][i],
+			    bi->info.isp.sp.mem_initializers.params[j][i].size))
 				goto out_of_memory;
 		}
 
 	/* Allocate internal frame buffers */
 
 	/* Reference frames for DVS, FRAME_FORMAT_YUV420_16 */
-	j = IPU3_CSS_AUX_FRAME_REF;
-	css->aux_frames[j].bytesperpixel = BYPC;
-	css->aux_frames[j].width = css->rect[IPU3_CSS_RECT_BDS].width;
-	css->aux_frames[j].height = ALIGN(css->rect[IPU3_CSS_RECT_BDS].height,
-					  IMGU_DVS_BLOCK_H) +
-					2 * IMGU_GDC_BUF_Y;
-	h = css->aux_frames[j].height;
+	css->aux_frames[IPU3_CSS_AUX_FRAME_REF].bytesperpixel = BYPC;
+	css->aux_frames[IPU3_CSS_AUX_FRAME_REF].width =
+					css->rect[IPU3_CSS_RECT_BDS].width;
+	css->aux_frames[IPU3_CSS_AUX_FRAME_REF].height =
+				ALIGN(css->rect[IPU3_CSS_RECT_BDS].height,
+				      IMGU_DVS_BLOCK_H) + 2 * IMGU_GDC_BUF_Y;
+	h = css->aux_frames[IPU3_CSS_AUX_FRAME_REF].height;
 	w = ALIGN(css->rect[IPU3_CSS_RECT_BDS].width,
 		  2 * IPU3_UAPI_ISP_VEC_ELEMS) + 2 * IMGU_GDC_BUF_X;
-	css->aux_frames[j].bytesperline = css->aux_frames[j].bytesperpixel * w;
+	css->aux_frames[IPU3_CSS_AUX_FRAME_REF].bytesperline =
+		css->aux_frames[IPU3_CSS_AUX_FRAME_REF].bytesperpixel * w;
 	size = w * h * BYPC + (w / 2) * (h / 2) * BYPC * 2;
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
-		if (ipu3_css_dma_buffer_resize(css->dev,
-					       &css->aux_frames[j].mem[i],
-					       size))
+		if (ipu3_css_dma_buffer_resize(
+				imgu,
+				&css->aux_frames[IPU3_CSS_AUX_FRAME_REF].mem[i],
+				size))
 			goto out_of_memory;
 
 	/* TNR frames for temporal noise reduction, FRAME_FORMAT_YUV_LINE */
 	css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperpixel = 1;
 	css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].width =
 			roundup(css->rect[IPU3_CSS_RECT_GDC].width,
-				sp->block.block_width *
+				bi->info.isp.sp.block.block_width *
 				IPU3_UAPI_ISP_VEC_ELEMS);
 	css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].height =
 			roundup(css->rect[IPU3_CSS_RECT_GDC].height,
-				sp->block.output_block_height);
+				bi->info.isp.sp.block.output_block_height);
 
 	w = css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].width;
 	css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].bytesperline = w;
 	h = css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].height;
 	size = w * ALIGN(h * 3 / 2 + 3, 2);	/* +3 for vf_pp prefetch */
+
 	for (i = 0; i < IPU3_CSS_AUX_FRAMES; i++)
 		if (ipu3_css_dma_buffer_resize(
-			css->dev,
+			imgu,
 			&css->aux_frames[IPU3_CSS_AUX_FRAME_TNR].mem[i], size))
 			goto out_of_memory;
 
@@ -1403,7 +1402,6 @@ bool ipu3_css_queue_empty(struct ipu3_css *css)
 		if (!list_empty(&css->queue[q].bufs))
 			break;
 	spin_unlock(&css->qlock);
-
 	return (q == IPU3_CSS_QUEUES);
 }
 
@@ -1414,6 +1412,7 @@ bool ipu3_css_is_streaming(struct ipu3_css *css)
 
 void ipu3_css_cleanup(struct ipu3_css *css)
 {
+	struct imgu_device *imgu = dev_get_drvdata(css->dev);
 	unsigned int p, q, i;
 
 	ipu3_css_stop_streaming(css);
@@ -1421,18 +1420,16 @@ void ipu3_css_cleanup(struct ipu3_css *css)
 
 	for (q = 0; q < IPU3_CSS_QUEUES; q++)
 		for (i = 0; i < ARRAY_SIZE(css->abi_buffers[q]); i++)
-			ipu3_dmamap_free(css->dev, &css->abi_buffers[q][i]);
+			ipu3_dmamap_free(imgu, &css->abi_buffers[q][i]);
 
 	for (p = 0; p < IPU3_CSS_PIPE_ID_NUM; p++)
 		for (i = 0; i < IMGU_ABI_MAX_STAGES; i++) {
-			ipu3_dmamap_free(css->dev,
-					 &css->xmem_sp_stage_ptrs[p][i]);
-			ipu3_dmamap_free(css->dev,
-					 &css->xmem_isp_stage_ptrs[p][i]);
+			ipu3_dmamap_free(imgu, &css->xmem_sp_stage_ptrs[p][i]);
+			ipu3_dmamap_free(imgu, &css->xmem_isp_stage_ptrs[p][i]);
 		}
 
-	ipu3_dmamap_free(css->dev, &css->sp_ddr_ptrs);
-	ipu3_dmamap_free(css->dev, &css->xmem_sp_group_ptrs);
+	ipu3_dmamap_free(imgu, &css->sp_ddr_ptrs);
+	ipu3_dmamap_free(imgu, &css->xmem_sp_group_ptrs);
 
 	ipu3_css_fw_cleanup(css);
 }
@@ -1440,6 +1437,7 @@ void ipu3_css_cleanup(struct ipu3_css *css)
 int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 		  void __iomem *base, int length)
 {
+	struct imgu_device *imgu = dev_get_drvdata(dev);
 	int r, p, q, i;
 
 	/* Initialize main data structure */
@@ -1465,28 +1463,28 @@ int ipu3_css_init(struct device *dev, struct ipu3_css *css,
 
 	for (p = 0; p < IPU3_CSS_PIPE_ID_NUM; p++)
 		for (i = 0; i < IMGU_ABI_MAX_STAGES; i++) {
-			if (!ipu3_dmamap_alloc(dev,
-				       &css->xmem_sp_stage_ptrs[p][i],
-				       sizeof(struct imgu_abi_sp_stage)))
+			if (!ipu3_dmamap_alloc(imgu,
+					&css->xmem_sp_stage_ptrs[p][i],
+					sizeof(struct imgu_abi_sp_stage)))
 				goto error_no_memory;
-			if (!ipu3_dmamap_alloc(dev,
-				       &css->xmem_isp_stage_ptrs[p][i],
-				       sizeof(struct imgu_abi_isp_stage)))
+			if (!ipu3_dmamap_alloc(imgu,
+					&css->xmem_isp_stage_ptrs[p][i],
+					sizeof(struct imgu_abi_isp_stage)))
 				goto error_no_memory;
 		}
 
-	if (!ipu3_dmamap_alloc(dev, &css->sp_ddr_ptrs,
+	if (!ipu3_dmamap_alloc(imgu, &css->sp_ddr_ptrs,
 			       ALIGN(sizeof(struct imgu_abi_ddr_address_map),
 				     IMGU_ABI_ISP_DDR_WORD_BYTES)))
 		goto error_no_memory;
 
-	if (!ipu3_dmamap_alloc(dev, &css->xmem_sp_group_ptrs,
+	if (!ipu3_dmamap_alloc(imgu, &css->xmem_sp_group_ptrs,
 			       sizeof(struct imgu_abi_sp_group)))
 		goto error_no_memory;
 
 	for (q = 0; q < IPU3_CSS_QUEUES; q++)
 		for (i = 0; i < ARRAY_SIZE(css->abi_buffers[q]); i++)
-			if (!ipu3_dmamap_alloc(dev, &css->abi_buffers[q][i],
+			if (!ipu3_dmamap_alloc(imgu, &css->abi_buffers[q][i],
 					       sizeof(struct imgu_abi_buffer)))
 				goto error_no_memory;
 
@@ -1518,15 +1516,18 @@ static int ipu3_css_find_binary(struct ipu3_css *css,
 	const int binary_nr = css->fwp->file_header.binary_nr;
 	unsigned int binary_mode = (css->pipe_id == IPU3_CSS_PIPE_ID_CAPTURE) ?
 		IA_CSS_BINARY_MODE_PRIMARY : IA_CSS_BINARY_MODE_VIDEO;
+	const char *name;
+
 	const struct v4l2_pix_format_mplane *in =
 					&queue[IPU3_CSS_QUEUE_IN].fmt.mpix;
 	const struct v4l2_pix_format_mplane *out =
 					&queue[IPU3_CSS_QUEUE_OUT].fmt.mpix;
 	const struct v4l2_pix_format_mplane *vf =
 					&queue[IPU3_CSS_QUEUE_VF].fmt.mpix;
-	u32 stripe_w = 0, stripe_h = 0;
-	const char *name;
+
 	int i, j;
+	u32 stripe_w = 0;
+	u32 stripe_h = 0;
 
 	if (!ipu3_css_queue_enabled(&queue[IPU3_CSS_QUEUE_IN]))
 		return -EINVAL;
@@ -2037,8 +2038,7 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 	static const unsigned int queue_id = IMGU_ABI_QUEUE_A_ID;
 	const int stage = 0, thread = 0;
 	const struct imgu_fw_info *bi;
-	int obgrid_size;
-	unsigned int stripes, i;
+	unsigned int obgrid_size, stripes, i;
 	struct ipu3_uapi_flags *use = set_params ? &set_params->use : NULL;
 
 	/* Destination buffers which are filled here */
@@ -2069,43 +2069,43 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 		goto fail_no_put;
 	param_set = ipu3_css_pool_last(&css->pool.parameter_set_info, 0)->vaddr;
 
-	map = ipu3_css_pool_last(&css->pool.acc, 0);
 	/* Get a new acc only if new parameters given, or none yet */
-	if (set_params || !map->vaddr) {
+	if (set_params || !ipu3_css_pool_last(&css->pool.acc, 0)->vaddr) {
 		if (ipu3_css_pool_get(&css->pool.acc, css->frame) < 0)
 			goto fail;
-		map = ipu3_css_pool_last(&css->pool.acc, 0);
-		acc = map->vaddr;
+		acc = ipu3_css_pool_last(&css->pool.acc, 0)->vaddr;
 	}
 
 	/* Get new VMEM0 only if needed, or none yet */
 	m = IMGU_ABI_MEM_ISP_VMEM0;
-	map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 0);
-	if (!map->vaddr || (set_params && (set_params->use.lin_vmem_params ||
-					   set_params->use.tnr3_vmem_params ||
-					   set_params->use.xnr3_vmem_params))) {
+	if (!ipu3_css_pool_last(&css->pool.binary_params_p[m], 0)->vaddr ||
+	    (set_params && (set_params->use.lin_vmem_params ||
+			    set_params->use.tnr3_vmem_params ||
+			    set_params->use.xnr3_vmem_params))) {
 		if (ipu3_css_pool_get(&css->pool.binary_params_p[m],
 				      css->frame) < 0)
 			goto fail;
-		map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 0);
-		vmem0 = map->vaddr;
+		vmem0 = ipu3_css_pool_last(&css->pool.binary_params_p[m],
+					   0)->vaddr;
 	}
 
 	/* Get new DMEM0 only if needed, or none yet */
 	m = IMGU_ABI_MEM_ISP_DMEM0;
-	map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 0);
-	if (!map->vaddr || (set_params && (set_params->use.tnr3_dmem_params ||
-					   set_params->use.xnr3_dmem_params))) {
+	if (!ipu3_css_pool_last(&css->pool.binary_params_p[m], 0)->vaddr ||
+	    (set_params && (set_params->use.tnr3_dmem_params ||
+			    set_params->use.xnr3_dmem_params))) {
 		if (ipu3_css_pool_get(&css->pool.binary_params_p[m],
 				      css->frame) < 0)
 			goto fail;
-		map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 0);
-		dmem0 = map->vaddr;
+		dmem0 = ipu3_css_pool_last(&css->pool.binary_params_p[m],
+					   0)->vaddr;
 	}
 
 	/* Configure acc parameter cluster */
 	if (acc) {
+		/* get acc_old */
 		map = ipu3_css_pool_last(&css->pool.acc, 1);
+		/* user acc */
 		r = ipu3_css_cfg_acc(css, use, acc, map->vaddr, set_params ?
 				     &set_params->acc_param : NULL);
 		if (r < 0)
@@ -2114,6 +2114,7 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 
 	/* Configure late binding parameters */
 	if (vmem0) {
+		/* get vmem0_old */
 		m = IMGU_ABI_MEM_ISP_VMEM0;
 		map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 1);
 		r = ipu3_css_cfg_vmem0(css, use, vmem0, map->vaddr, set_params);
@@ -2122,6 +2123,7 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 	}
 
 	if (dmem0) {
+		/* get dmem0_old */
 		m = IMGU_ABI_MEM_ISP_DMEM0;
 		map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 1);
 		r = ipu3_css_cfg_dmem0(css, use, dmem0, map->vaddr, set_params);
@@ -2141,7 +2143,7 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 				goto fail;
 			map = ipu3_css_pool_last(&css->pool.gdc, 0);
 			gdc = map->vaddr;
-			ipu3_css_cfg_gdc_table(gdc,
+			ipu3_css_cfg_gdc_table(map->vaddr,
 					       css->aux_frames[a].bytesperline /
 					       css->aux_frames[a].bytesperpixel,
 					       css->aux_frames[a].height,
@@ -2154,39 +2156,42 @@ int ipu3_css_set_parameters(struct ipu3_css *css,
 	}
 
 	/* Get a new obgrid only if a new obgrid is given, or none yet */
-	map = ipu3_css_pool_last(&css->pool.obgrid, 0);
-	if (!map->vaddr || (set_params && set_params->use.obgrid_param)) {
+	if ((set_params && set_params->use.obgrid_param) ||
+	    !ipu3_css_pool_last(&css->pool.obgrid, 0)->vaddr) {
 		if (ipu3_css_pool_get(&css->pool.obgrid, css->frame) < 0)
 			goto fail;
 		map = ipu3_css_pool_last(&css->pool.obgrid, 0);
 		obgrid = map->vaddr;
 
 		/* Configure optical black level grid (obgrid) */
-		if (set_params && set_params->use.obgrid_param)
+		if (set_params && set_params->use.obgrid_param) {
 			for (i = 0; i < obgrid_size / sizeof(*obgrid); i++)
 				obgrid[i] = set_params->obgrid_param;
-		else
+		} else {
 			memset(obgrid, 0, obgrid_size);
+		}
 	}
 
 	/* Configure parameter set info, queued to `queue_id' */
 
 	memset(param_set, 0, sizeof(*param_set));
-	map = ipu3_css_pool_last(&css->pool.acc, 0);
-	param_set->mem_map.acc_cluster_params_for_sp = map->daddr;
 
-	map = ipu3_css_pool_last(&css->pool.gdc, 0);
-	param_set->mem_map.dvs_6axis_params_y = map->daddr;
+	param_set->mem_map.acc_cluster_params_for_sp =
+				ipu3_css_pool_last(&css->pool.acc, 0)->daddr;
 
-	map = ipu3_css_pool_last(&css->pool.obgrid, 0);
+	param_set->mem_map.dvs_6axis_params_y =
+				ipu3_css_pool_last(&css->pool.gdc, 0)->daddr;
+
 	for (i = 0; i < stripes; i++)
 		param_set->mem_map.obgrid_tbl[i] =
-				map->daddr + (obgrid_size / stripes) * i;
+			ipu3_css_pool_last(&css->pool.obgrid, 0)->daddr +
+			(obgrid_size / stripes) * i;
 
-	for (m = 0; m < IMGU_ABI_NUM_MEMORIES; m++) {
-		map = ipu3_css_pool_last(&css->pool.binary_params_p[m], 0);
-		param_set->mem_map.isp_mem_param[stage][m] = map->daddr;
-	}
+	for (m = 0; m < IMGU_ABI_NUM_MEMORIES; m++)
+		param_set->mem_map.isp_mem_param[stage][m] =
+			ipu3_css_pool_last(&css->pool.binary_params_p[m],
+					   0)->daddr;
+
 	/* Then queue the new parameter buffer */
 	map = ipu3_css_pool_last(&css->pool.parameter_set_info, 0);
 	r = ipu3_css_queue_data(css, queue_id, thread, map->daddr);

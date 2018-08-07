@@ -28,11 +28,11 @@
 #define IPU3_CSS_QUEUE_STAT_3A		4
 #define IPU3_CSS_QUEUES			5
 
-#define IPU3_CSS_RECT_EFFECTIVE		0	/* Effective resolution */
-#define IPU3_CSS_RECT_BDS		1	/* Resolution after BDS */
-#define IPU3_CSS_RECT_ENVELOPE		2	/* DVS envelope size */
-#define IPU3_CSS_RECT_GDC		3	/* gdc output res */
-#define IPU3_CSS_RECTS			4	/* number of rects */
+#define IPU3_CSS_RECT_EFFECTIVE		0       /* Effective resolution */
+#define IPU3_CSS_RECT_BDS		1       /* Resolution after BDS */
+#define IPU3_CSS_RECT_ENVELOPE		2       /* DVS envelope size */
+#define IPU3_CSS_RECT_GDC		3       /* gdc output res */
+#define IPU3_CSS_RECTS			4       /* number of rects */
 
 #define IA_CSS_BINARY_MODE_PRIMARY	2
 #define IA_CSS_BINARY_MODE_VIDEO	3
@@ -91,6 +91,13 @@ struct ipu3_css_format {
 	u8 chroma_decim;	/* Chroma plane decimation, 0=no chroma plane */
 	u8 width_align;		/* Alignment requirement for width_pad */
 	u8 flags;
+#define IPU3_CSS_QUEUE_TO_FLAGS(q)	(1 << (q))
+#define IPU3_CSS_FORMAT_FL_IN		\
+			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_IN)
+#define IPU3_CSS_FORMAT_FL_OUT		\
+			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_OUT)
+#define IPU3_CSS_FORMAT_FL_VF		\
+			IPU3_CSS_QUEUE_TO_FLAGS(IPU3_CSS_QUEUE_VF)
 };
 
 struct ipu3_css_queue {
@@ -100,7 +107,7 @@ struct ipu3_css_queue {
 
 	} fmt;
 	const struct ipu3_css_format *css_fmt;
-	unsigned int width_pad;
+	unsigned int width_pad;	/* bytesperline / byp */
 	struct list_head bufs;
 };
 
@@ -126,10 +133,8 @@ struct ipu3_css {
 	struct ipu3_css_map sp_ddr_ptrs;
 	struct ipu3_css_map xmem_sp_group_ptrs;
 
-	/*
-	 * Data structures shared with IMGU and driver, binary specific.
-	 * PARAM_CLASS_CONFIG and PARAM_CLASS_STATE parameters.
-	 */
+	/* Data structures shared with IMGU and driver, binary specific */
+	/* PARAM_CLASS_CONFIG and PARAM_CLASS_STATE parameters */
 	struct ipu3_css_map binary_params_cs[IMGU_ABI_PARAM_CLASS_NUM - 1]
 					    [IMGU_ABI_NUM_MEMORIES];
 
@@ -156,7 +161,6 @@ struct ipu3_css {
 	} pool;
 
 	enum ipu3_css_vf_status vf_output_en;
-	/* Protect access to css->queue[] */
 	spinlock_t qlock;
 };
 
@@ -187,7 +191,7 @@ int ipu3_css_irq_ack(struct ipu3_css *css);
 int ipu3_css_set_parameters(struct ipu3_css *css,
 			    struct ipu3_uapi_params *set_params);
 
-/******************* auxiliary helpers *******************/
+/******************* css misc *******************/
 static inline enum ipu3_css_buffer_state
 ipu3_css_buf_state(struct ipu3_css_buffer *b)
 {

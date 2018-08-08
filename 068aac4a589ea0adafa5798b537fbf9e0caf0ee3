@@ -22,6 +22,30 @@
       "revId": "068aac4a589ea0adafa5798b537fbf9e0caf0ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b98305a_5a3f5a1a",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-08T18:29:18Z",
+      "side": 1,
+      "message": "Ugh, never mind, here be dragons...  (even that simple \"add doc\" change has many other conflicts...)",
+      "parentUuid": "041b34a9_e343ccad",
+      "range": {
+        "startLine": 1531,
+        "startChar": 0,
+        "endLine": 1531,
+        "endChar": 3
+      },
+      "revId": "068aac4a589ea0adafa5798b537fbf9e0caf0ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

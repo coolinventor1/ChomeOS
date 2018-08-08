@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d17a549e_8baa7f92",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-08T23:34:09Z",
+      "side": 1,
+      "message": "Spare a few empty lines, please.",
+      "revId": "c974e59c40c8dd62a239e11838381542383c7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52e533b8_adf6e13a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-08T23:34:09Z",
+      "side": 1,
+      "message": "Do not hard code trigger please. Have it come from ACPI/device tree.\n\nIRQF_ONESHOT does not make sense for non-threaded interrupts, or edge triggered interrupts for that matter.",
+      "revId": "c974e59c40c8dd62a239e11838381542383c7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

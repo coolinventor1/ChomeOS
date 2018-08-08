@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041b34a9_e343ccad",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-08T18:24:18Z",
+      "side": 1,
+      "message": "If you pick e3ecdffac9ccdbb201a6daf158faae1060e1b565 too, does that resolve the merge conflicts?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 0,
+        "endLine": 1531,
+        "endChar": 3
+      },
+      "revId": "068aac4a589ea0adafa5798b537fbf9e0caf0ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

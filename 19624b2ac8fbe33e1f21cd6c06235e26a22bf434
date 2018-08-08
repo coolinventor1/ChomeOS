@@ -16,6 +16,24 @@
       "revId": "19624b2ac8fbe33e1f21cd6c06235e26a22bf434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3631b3ed_f8d21009",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-08-08T06:52:45Z",
+      "side": 1,
+      "message": "In the driver, we calculate the pixel rate based on MIPI clock. While using dual pll mode, MIPI clock is in a different clock domain from signal processing. We cannot calculate pixel rate from MIPI clock. So we change to use single pll mode which is also recommended in imx319 datasheet.",
+      "parentUuid": "f680d197_3fc145a4",
+      "revId": "19624b2ac8fbe33e1f21cd6c06235e26a22bf434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

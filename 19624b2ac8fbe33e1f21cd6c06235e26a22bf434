@@ -34,6 +34,24 @@
       "revId": "19624b2ac8fbe33e1f21cd6c06235e26a22bf434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7916572e_ac353142",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-08T07:14:27Z",
+      "side": 1,
+      "message": "I mean, a commit message should always mention the rationale for the changes. Please add it there. Also, I didn\u0027t mean just this particular change. All the changes included in this CL. Thanks.",
+      "parentUuid": "3631b3ed_f8d21009",
+      "revId": "19624b2ac8fbe33e1f21cd6c06235e26a22bf434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

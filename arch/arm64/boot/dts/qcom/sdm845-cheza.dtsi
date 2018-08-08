@@ -733,17 +733,17 @@ ap_ts_i2c: &i2c14 {
 };
 
 &spi0 {
-	status = "okay";
+	//status = "okay";
 	spi-max-frequency = <3000000>;  /* TODO: Drop this? */
 };
 
 &spi10 {
-	status = "okay";
+	//status = "okay";
 	spi-max-frequency = <3000000>;  /* TODO: Drop this? */
 };
 
 &spi5 {
-	status = "okay";
+	//status = "okay";
 	spi-max-frequency = <800000>; /* TODO: Drop this */
 	cr50@0 {
 		compatible = "google,cr50";

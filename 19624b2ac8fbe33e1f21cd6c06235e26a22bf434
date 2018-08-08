@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f680d197_3fc145a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-08T06:44:00Z",
+      "side": 1,
+      "message": "Could you explain the reasons for the changes?",
+      "revId": "19624b2ac8fbe33e1f21cd6c06235e26a22bf434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a96c11c_a89acb8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-09T06:24:56Z",
+      "side": 1,
+      "message": "Please keep all the original tags (Signed-off-by, Reviewed-by) here. By the way, there is no need to add Signed-off-by: after Change-Id:, if the same is already present in original patch.",
+      "revId": "21ab293000bd53f484a9cdda904b42ff92b4c5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -467,10 +467,6 @@
 	};
 };
 
-&apps_smmu {
-	status = "okay";
-};
-
 &i2c10 {
 	status = "okay";
 	clock-frequency = <400000>;

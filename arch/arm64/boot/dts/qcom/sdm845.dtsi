@@ -1522,10 +1522,6 @@
 			resets = <&aoss_reset AOSS_CC_MSS_RESTART>;
 			reset-names = "mss_restart";
 
-			cx-supply = <&pm8998_s9_level>;
-			mx-supply = <&pm8998_s6_level>;
-			mss-supply = <&pm8005_s2_level>;
-
 			qcom,halt-regs = <&tcsr_mutex_regs
 						0x23000 0x25000 0x24000>;
 
@@ -2492,5 +2488,4 @@
  * TODO: the below isn't the right way to do this; this is all just hacks
  * until we have patches to do this right.
  */
-#include "sdm845-regulator.dtsi"
 #include "sdm845-bus.dtsi"

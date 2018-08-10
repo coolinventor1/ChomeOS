@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec942562_4603fff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-10T18:22:58Z",
+      "side": 1,
+      "message": "Probably should be WIP since this is something that would be sent upstream before landing.  Generally the CHROMIUM prefix is reserved for things that (for whatever reason) have no relevance to upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "90b19000223cc1856c24a63ddb57e0572b86f5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e96957b_2f6e1ed5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-10T18:22:58Z",
+      "side": 1,
+      "message": "nit that this should have been sorted alphabetically unless there is some reason not to.  \u0027power\u0027 should come right after \u0027phy\u0027.  Sorting reduces merge conflicts.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "90b19000223cc1856c24a63ddb57e0572b86f5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

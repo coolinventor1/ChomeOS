@@ -20,6 +20,15 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 
+	aliases {
+		ovl0 = &ovl0;
+		ovl1 = &ovl0_2l;
+		ovl2 = &ovl1_2l;
+		rdma0 = &rdma0;
+		rdma1 = &rdma1;
+		dsi0 = &dsi0;
+	};
+
 	cpus {
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -659,6 +668,120 @@
 		#clock-cells = <1>;
 	};
 
+	display_components: dispsys@14000000 {
+		compatible = "mediatek,mt8183-display";
+		reg = <0 0x14000000 0 0x1000>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		mediatek,gce = <&gce>;
+		mboxes = <&gce 0 2000 CMDQ_THR_PRIO_HIGHEST 1>,
+			 <&gce 1 2000 CMDQ_THR_PRIO_HIGHEST 1>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+		mutex-event-eof = <CMDQ_EVENT_MUTEX_STREAM_DONE0
+				CMDQ_EVENT_MUTEX_STREAM_DONE1>;
+	};
+
+	ovl0: ovl@14008000 {
+		compatible = "mediatek,mt8183-disp-ovl";
+		reg = <0 0x14008000 0 0x1000>;
+		interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_OVL0>;
+		iommus = <&iommu M4U_PORT_DISP_OVL0>;
+		mediatek,larb = <&larb0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	ovl0_2l: ovl@14009000 {
+		compatible = "mediatek,mt8183-disp-ovl-2l";
+		reg = <0 0x14009000 0 0x1000>;
+		interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_OVL0_2L>;
+		iommus = <&iommu M4U_PORT_DISP_2L_OVL0_LARB0>;
+		mediatek,larb = <&larb0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	ovl1_2l: ovl@1400a000 {
+		compatible = "mediatek,mt8183-disp-ovl-2l";
+		reg = <0 0x1400a000 0 0x1000>;
+		interrupts = <GIC_SPI 227 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_OVL1_2L>;
+		iommus = <&iommu M4U_PORT_DISP_2L_OVL1_LARB0>;
+		mediatek,larb = <&larb0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	rdma0: rdma@1400b000 {
+		compatible = "mediatek,mt8183-disp-rdma";
+		reg = <0 0x1400b000 0 0x1000>;
+		interrupts = <GIC_SPI 228 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
+		iommus = <&iommu M4U_PORT_DISP_RDMA0>;
+		mediatek,larb = <&larb0>;
+	};
+
+	rdma1: rdma@1400c000 {
+		compatible = "mediatek,mt8183-disp-rdma";
+		reg = <0 0x1400c000 0 0x1000>;
+		interrupts = <GIC_SPI 229 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA1>;
+		iommus = <&iommu M4U_PORT_DISP_RDMA1>;
+		mediatek,larb = <&larb0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	color0: color@1400e000 {
+		compatible = "mediatek,mt8183-disp-color",
+			     "mediatek,mt8173-disp-color";
+		reg = <0 0x1400e000 0 0x1000>;
+		interrupts = <GIC_SPI 231 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_COLOR0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	ccorr0: ccorr@1400f000 {
+		compatible = "mediatek,mt8183-disp-ccorr";
+		reg = <0 0x1400f000 0 0x1000>;
+		interrupts = <GIC_SPI 232 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_CCORR0>;
+		gce-subsys = <SUBSYS_1400XXXX>;
+	};
+
+	aal0: aal@14010000 {
+		compatible = "mediatek,mt8183-disp-aal",
+			     "mediatek,mt8173-disp-aal";
+		reg = <0 0x14010000 0 0x1000>;
+		interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_AAL0>;
+		gce-subsys = <SUBSYS_1401XXXX>;
+	};
+
+	gamma0: gamma@14011000 {
+		compatible = "mediatek,mt8183-disp-gamma",
+			     "mediatek,mt8173-disp-gamma";
+		reg = <0 0x14011000 0 0x1000>;
+		interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_GAMMA0>;
+		gce-subsys = <SUBSYS_1401XXXX>;
+	};
+
+	dither0: dither@14012000 {
+		compatible = "mediatek,mt8183-disp-dither";
+		reg = <0 0x14012000 0 0x1000>;
+		interrupts = <GIC_SPI 235 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		clocks = <&mmsys CLK_MM_DISP_DITHER0>;
+		gce-subsys = <SUBSYS_1401XXXX>;
+	};
+
 	dsi0: dsi@14014000 {
 		compatible = "mediatek,mt8173-dsi",
 			"mediatek,mt8183-dsi";
@@ -671,6 +794,14 @@
 		clock-names = "engine", "digital", "hs";
 		phys = <&mipi_tx0>;
 		phy-names = "dphy";
+	};
+
+	mutex: mutex@14016000 {
+		compatible = "mediatek,mt8183-disp-mutex";
+		reg = <0 0x14016000 0 0x1000>;
+		interrupts = <GIC_SPI 217 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		gce-subsys = <SUBSYS_1401XXXX>;
 	};
 
 	larb0: larb@14017000 {

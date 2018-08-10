@@ -22,6 +22,30 @@
       "revId": "f5ecc2fea4b6ea7b1cc4f8a0461b8eb5847f00f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677a8c35_b676f257",
+        "filename": "drivers/net/wireless/ath/ath10k/ce.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-08-10T15:55:15Z",
+      "side": 1,
+      "message": "Yes this is being unused now, only HW shadow block is being used(shadow_dst_wr_ind_addr/shadow_sr_wr_ind_addr).\nWe are still evaluating if we need to use shadow copy of CE descriptor in low power cases(WOW).\nI will remove shadow_base/shadow_base_unaligned if not required as part of in progress WOW patch series.",
+      "parentUuid": "6cd7018d_edc84320",
+      "range": {
+        "startLine": 1355,
+        "startChar": 11,
+        "endLine": 1355,
+        "endChar": 22
+      },
+      "revId": "f5ecc2fea4b6ea7b1cc4f8a0461b8eb5847f00f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

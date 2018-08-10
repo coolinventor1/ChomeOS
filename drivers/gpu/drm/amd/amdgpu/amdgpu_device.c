@@ -1542,7 +1542,7 @@ static void amdgpu_device_ip_late_init_func_handler(struct work_struct *work)
 static int amdgpu_device_ip_suspend_phase1(struct amdgpu_device *adev)
 {
 	int i, r;
-
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_request_full_gpu(adev, false);
 
@@ -1561,18 +1561,21 @@ static int amdgpu_device_ip_suspend_phase1(struct amdgpu_device *adev)
 				}
 			}
 			/* XXX handle errors */
+	printk(KERN_CRIT"%s ENTER SUSPEND\n",adev->ip_blocks[i].version->funcs->name);
 			r = adev->ip_blocks[i].version->funcs->suspend(adev);
 			/* XXX handle errors */
 			if (r) {
 				DRM_ERROR("suspend of IP block <%s> failed %d\n",
 					  adev->ip_blocks[i].version->funcs->name, r);
 			}
+	printk(KERN_CRIT"%s EXIT SUSPEND\n",adev->ip_blocks[i].version->funcs->name);
 		}
 	}
 
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_release_full_gpu(adev, false);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -1591,6 +1594,7 @@ static int amdgpu_device_ip_suspend_phase2(struct amdgpu_device *adev)
 {
 	int i, r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_request_full_gpu(adev, false);
 
@@ -1616,6 +1620,7 @@ static int amdgpu_device_ip_suspend_phase2(struct amdgpu_device *adev)
 					  adev->ip_blocks[i].version->funcs->name, r);
 			}
 		}
+	printk(KERN_CRIT"%s ENTER SUSPEND\n",adev->ip_blocks[i].version->funcs->name);
 		/* XXX handle errors */
 		r = adev->ip_blocks[i].version->funcs->suspend(adev);
 		/* XXX handle errors */
@@ -1623,11 +1628,13 @@ static int amdgpu_device_ip_suspend_phase2(struct amdgpu_device *adev)
 			DRM_ERROR("suspend of IP block <%s> failed %d\n",
 				  adev->ip_blocks[i].version->funcs->name, r);
 		}
+	printk(KERN_CRIT"%s EXIT SUSPEND\n",adev->ip_blocks[i].version->funcs->name);
 	}
 
 	if (amdgpu_sriov_vf(adev))
 		amdgpu_virt_release_full_gpu(adev, false);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -1720,6 +1727,7 @@ static int amdgpu_device_ip_resume_phase1(struct amdgpu_device *adev)
 {
 	int i, r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	for (i = 0; i < adev->num_ip_blocks; i++) {
 		if (!adev->ip_blocks[i].status.valid)
 			continue;
@@ -1727,15 +1735,18 @@ static int amdgpu_device_ip_resume_phase1(struct amdgpu_device *adev)
 				adev->ip_blocks[i].version->type == AMD_IP_BLOCK_TYPE_GMC ||
 				adev->ip_blocks[i].version->type ==
 				AMD_IP_BLOCK_TYPE_IH) {
+	printk(KERN_CRIT"%s ENTER RESUME\n",adev->ip_blocks[i].version->funcs->name);
 			r = adev->ip_blocks[i].version->funcs->resume(adev);
 			if (r) {
 				DRM_ERROR("resume of IP block <%s> failed %d\n",
 					  adev->ip_blocks[i].version->funcs->name, r);
 				return r;
 			}
+	printk(KERN_CRIT"%s EXIT RESUME\n",adev->ip_blocks[i].version->funcs->name);
 		}
 	}
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -1743,6 +1754,7 @@ static int amdgpu_device_ip_resume_phase2(struct amdgpu_device *adev)
 {
 	int i, r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	for (i = 0; i < adev->num_ip_blocks; i++) {
 		if (!adev->ip_blocks[i].status.valid)
 			continue;
@@ -1750,14 +1762,17 @@ static int amdgpu_device_ip_resume_phase2(struct amdgpu_device *adev)
 				adev->ip_blocks[i].version->type == AMD_IP_BLOCK_TYPE_GMC ||
 				adev->ip_blocks[i].version->type == AMD_IP_BLOCK_TYPE_IH )
 			continue;
+	printk(KERN_CRIT"%s ENTER RESUME\n",adev->ip_blocks[i].version->funcs->name);
 		r = adev->ip_blocks[i].version->funcs->resume(adev);
 		if (r) {
 			DRM_ERROR("resume of IP block <%s> failed %d\n",
 				  adev->ip_blocks[i].version->funcs->name, r);
 			return r;
 		}
+	printk(KERN_CRIT"%s EXIT RESUME\n",adev->ip_blocks[i].version->funcs->name);
 	}
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	return 0;
 }
 
@@ -2205,14 +2220,18 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 	struct drm_connector *connector;
 	int r;
 
+	printk(KERN_INFO"ENTER amdgpu_device_suspend\n");
 	if (dev == NULL || dev->dev_private == NULL) {
+	printk(KERN_INFO"EXIT amdgpu_device_suspend 1\n");
 		return -ENODEV;
 	}
 
 	adev = dev->dev_private;
 
-	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF) {
+	printk(KERN_INFO"EXIT amdgpu_device_suspend 2\n");
 		return 0;
+	}
 
 	drm_kms_helper_poll_disable(dev);
 
@@ -2262,6 +2281,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 
 	/* evict vram memory */
 	amdgpu_bo_evict_vram(adev);
+	printk(KERN_CRIT"%s EVICT VRAM 1\n",__func__);
 
 	amdgpu_fence_driver_suspend(adev);
 
@@ -2272,6 +2292,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 	 * using the CPU.
 	 */
 	amdgpu_bo_evict_vram(adev);
+	printk(KERN_CRIT"%s EVICT VRAM 2\n",__func__);
 
 	pci_save_state(dev->pdev);
 	if (suspend) {
@@ -2284,6 +2305,7 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 			DRM_ERROR("amdgpu asic reset failed\n");
 	}
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -2353,8 +2375,10 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 		}
 	}
 	r = amdgpu_amdkfd_resume(adev);
-	if (r)
+	if (r) {
+		printk(KERN_INFO"EXIT amdgpu_device_resume 2\n");
 		return r;
+	}
 
 	/* Make sure IB tests flushed */
 	flush_delayed_work(&adev->late_init_work);
@@ -2612,6 +2636,7 @@ out:
 			(*reset_flags) |= AMDGPU_RESET_INFO_FULLRESET;
 	}
 
+	printk(KERN_INFO"EXIT amdgpu_device_resume\n");
 	return r;
 }
 

@@ -273,6 +273,11 @@
 	regulator-always-on;
 };
 
+
+&scpsys {
+	mfg-supply = <&mt6358_vgpu_reg>;
+};
+
 &ssusb {
 	dr_mode = "host";
 	vbus33-supply = <&mt6358_vusb_reg>;

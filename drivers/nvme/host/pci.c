@@ -3129,7 +3129,7 @@ static int nvme_dev_add(struct nvme_dev *dev)
 
 	dev->npss = ctrl->npss;
 	prev_apsta = dev->apsta;
-	dev->apsta = ctrl->apsta;
+	dev->apsta = (dev->quirks & NVME_QUIRK_NO_APST) ? 0 : ctrl->apsta;
 	memcpy(dev->psd, ctrl->psd, sizeof(ctrl->psd));
 	dev->hmpre = le32_to_cpu(ctrl->hmpre);
 	dev->hmmin = le32_to_cpu(ctrl->hmmin);
@@ -4120,6 +4120,8 @@ static const struct pci_error_handlers nvme_err_handler = {
 static const struct pci_device_id nvme_id_table[] = {
 	{ PCI_VDEVICE(INTEL, 0x0953),
 		.driver_data = NVME_QUIRK_STRIPE_SIZE, },
+	{ PCI_VDEVICE(MARVELL_EXT, 0x1160),
+		.driver_data = NVME_QUIRK_NO_APST, },
 	{ PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_EXPRESS, 0xffffff) },
 	{ PCI_DEVICE(PCI_VENDOR_ID_APPLE, 0x2001) },
 	{ 0, }

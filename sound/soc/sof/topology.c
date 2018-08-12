@@ -1339,10 +1339,10 @@ static int sof_widget_ready(struct snd_soc_component *scomp, int index,
 	swidget->private = NULL;
 	memset(&reply, 0, sizeof(reply));
 
-	dev_dbg(sdev->dev, "tplg: ready widget id %d pipe %d type %d name : %s stream %s\n",
+/*	dev_dbg(sdev->dev, "tplg: ready widget id %d pipe %d type %d name : %s stream %s\n",
 		swidget->comp_id, index, swidget->id, tw->name,
 		tw->sname ? tw->sname : "none");
-
+*/
 	/* handle any special case widgets */
 	switch (w->id) {
 	case snd_soc_dapm_dai_in:
@@ -1411,10 +1411,10 @@ static int sof_widget_ready(struct snd_soc_component *scomp, int index,
 
 	/* check IPC reply */
 	if (ret < 0 || reply.rhdr.error < 0) {
-		dev_err(sdev->dev,
+/*		dev_err(sdev->dev,
 			"error: DSP failed to add widget id %d type %d name : %s stream %s reply %d\n",
 			tw->shift, swidget->id, tw->name,
-			tw->sname ? tw->sname : "none", reply.rhdr.error);
+			tw->sname ? tw->sname : "none", reply.rhdr.error);*/
 		kfree(swidget);
 		return ret;
 	}

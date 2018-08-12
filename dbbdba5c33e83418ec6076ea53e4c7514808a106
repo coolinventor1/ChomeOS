@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8bfd1b4_f9db6714",
+        "filename": "include/uapi/sound/sof-topology.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-08-12T07:01:53Z",
+      "side": 1,
+      "message": "Fix for this Typo is available here, presently this is causing a build issue.\nhttps://github.com/thesofproject/linux/commit/cd9a20447193c3996616a7b24c06f873d7ea2920\n\nIn file included from /mnt/host/source/src/third_party/kernel/v4.14/sound/soc/sof/topology.c:26:\n^[[1m/mnt/host/source/src/third_party/kernel/v4.14/include/uapi/sound/sof-topology.h:18:9: ^[[0m^[[0;1;31merror: ^[[0m^[[1m\n      \u0027__INCLUDE_UAPI_SOF_TOPOLGOY_H__\u0027 is used as a header guard here, followed\n      by #define of a different macro [-Werror,-Wheader-guard]^[[0m\n#ifndef __INCLUDE_UAPI_SOF_TOPOLGOY_H__\n^[[0;1;32m        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n^[[0m^[[1m/mnt/host/source/src/third_party/kernel/v4.14/include/uapi/sound/sof-topology.h:19:9: ^[[0m^[[0;1;30mnote: ^[[0m\n      \u0027__INCLUDE_UAPI_SOF_TOPOLOGY_H__\u0027 is defined here; did you mean\n      \u0027__INCLUDE_UAPI_SOF_TOPOLGOY_H__\u0027?^[[0m",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "dbbdba5c33e83418ec6076ea53e4c7514808a106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

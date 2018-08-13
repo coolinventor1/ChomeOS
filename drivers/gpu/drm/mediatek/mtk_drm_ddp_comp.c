@@ -367,6 +367,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	enum mtk_ddp_comp_type type;
 	struct device_node *larb_node;
 	struct platform_device *larb_pdev;
+        struct resource res;
 
 	if (comp_id < 0 || comp_id >= DDP_COMPONENT_ID_MAX)
 		return -EINVAL;
@@ -395,6 +396,9 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	comp->clk = of_clk_get(node, 0);
 	if (IS_ERR(comp->clk))
 		comp->clk = NULL;
+
+        of_address_to_resource(node, 0, &res);
+        comp->regs_base = res.start;
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;

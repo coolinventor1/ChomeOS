@@ -50,20 +50,21 @@ static struct rk3288_vpu_fmt formats[] = {
 		.name = "4:2:0 1 plane Y/CbCr",
 		.fourcc = V4L2_PIX_FMT_NV12,
 		.codec_mode = RK_VPU_CODEC_NONE,
-		.num_planes = 1,
-		.depth = { 12 },
+		.num_mplanes = 1,
+		.num_cplanes = 2,
+		.depth = { 8, 8 },
 	},
 	{
 		.name = "Slices of H264 Encoded Stream",
 		.fourcc = V4L2_PIX_FMT_H264_SLICE,
 		.codec_mode = RK_VPU_CODEC_H264D,
-		.num_planes = 1,
+		.num_mplanes = 1,
 	},
 	{
 		.name = "Frames of VP8 Encoded Stream",
 		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
 		.codec_mode = RK_VPU_CODEC_VP8D,
-		.num_planes = 1,
+		.num_mplanes = 1,
 	},
 };
 
@@ -320,7 +321,7 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			pix_fmt_mp->pixelformat = fmt->fourcc;
 		}
 
-		pix_fmt_mp->num_planes = fmt->num_planes;
+		pix_fmt_mp->num_planes = fmt->num_mplanes;
 
 		/* Limit to hardware min/max. */
 		pix_fmt_mp->width = clamp(pix_fmt_mp->width,
@@ -350,7 +351,6 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	unsigned int mb_width, mb_height;
 	struct rk3288_vpu_fmt *fmt;
 	int ret = 0;
-	int i;
 
 	vpu_debug_enter();
 
@@ -416,20 +416,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			  pix_fmt_mp->width, pix_fmt_mp->height,
 			  mb_width, mb_height);
 
-		for (i = 0; i < fmt->num_planes; ++i) {
-			pix_fmt_mp->plane_fmt[i].bytesperline =
-				mb_width * MB_DIM * fmt->depth[i] / 8;
-			pix_fmt_mp->plane_fmt[i].sizeimage =
-				pix_fmt_mp->plane_fmt[i].bytesperline
-				* mb_height * MB_DIM;
-			/*
-			 * All of multiplanar formats we support have chroma
-			 * planes subsampled by 2.
-			 */
-			if (i != 0)
-				pix_fmt_mp->plane_fmt[i].sizeimage /= 2;
-		}
-
+		rk3288_vpu_update_planes(fmt, pix_fmt_mp);
 		ctx->dst_fmt = *pix_fmt_mp;
 		break;
 
@@ -827,7 +814,7 @@ static int rk3288_vpu_queue_setup(struct vb2_queue *vq,
 
 	switch (vq->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		*plane_count = ctx->vpu_src_fmt->num_planes;
+		*plane_count = ctx->vpu_src_fmt->num_mplanes;
 
 		if (*buf_count < 1)
 			*buf_count = 1;
@@ -841,7 +828,7 @@ static int rk3288_vpu_queue_setup(struct vb2_queue *vq,
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		*plane_count = ctx->vpu_dst_fmt->num_planes;
+		*plane_count = ctx->vpu_dst_fmt->num_mplanes;
 
 		if (*buf_count < 1)
 			*buf_count = 1;
@@ -921,7 +908,7 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		for (i = 0; i < ctx->vpu_dst_fmt->num_planes; ++i) {
+		for (i = 0; i < ctx->vpu_dst_fmt->num_mplanes; ++i) {
 			vpu_debug(4, "plane %d size: %ld, sizeimage: %u\n", i,
 					vb2_plane_size(vb, i),
 					ctx->dst_fmt.plane_fmt[i].sizeimage);
@@ -934,7 +921,7 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 			}
 		}
 
-		if (i != ctx->vpu_dst_fmt->num_planes)
+		if (i != ctx->vpu_dst_fmt->num_mplanes)
 			ret = -EINVAL;
 		break;
 

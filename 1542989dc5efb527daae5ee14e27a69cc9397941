@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afc19bec_7af4337a",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2018-08-14T20:41:12Z",
+      "side": 1,
+      "message": "Move this new comment to right above the two lines of code that are getting commented out, and maybe add a FIXME: in there to update the code once a similar patch is available upstream. \nThis would be useful so that a future backport will not accidentally revert this change in chromeos-4.4 when doing a conflict resolution.",
+      "range": {
+        "startLine": 1656,
+        "startChar": 0,
+        "endLine": 1658,
+        "endChar": 21
+      },
+      "revId": "1542989dc5efb527daae5ee14e27a69cc9397941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

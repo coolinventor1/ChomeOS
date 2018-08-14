@@ -332,6 +332,8 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		/* Round up to macroblocks. */
 		pix_fmt_mp->width = round_up(pix_fmt_mp->width, MB_DIM);
 		pix_fmt_mp->height = round_up(pix_fmt_mp->height, MB_DIM);
+
+		rk3288_vpu_update_planes(fmt, pix_fmt_mp);
 		break;
 
 	default:
@@ -416,7 +418,6 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			  pix_fmt_mp->width, pix_fmt_mp->height,
 			  mb_width, mb_height);
 
-		rk3288_vpu_update_planes(fmt, pix_fmt_mp);
 		ctx->dst_fmt = *pix_fmt_mp;
 		break;
 

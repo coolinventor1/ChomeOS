@@ -2489,12 +2489,23 @@ static void hci_cmd_timeout(struct work_struct *work)
 		u16 opcode = __le16_to_cpu(sent->opcode);
 
 		BT_ERR("%s command 0x%4.4x tx timeout", hdev->name, opcode);
+
+		hdev->cmd_timeout_cnt++;
+		BT_DBG("command timeout count = [%0x]", hdev->cmd_timeout_cnt);
 	} else {
 		BT_ERR("%s command tx timeout", hdev->name);
 	}
 
 	atomic_set(&hdev->cmd_cnt, 1);
 	queue_work(hdev->workqueue, &hdev->cmd_work);
+
+	if (hdev->cmd_timeout_cnt >= 5) {
+		hdev->cmd_timeout_cnt = 0;
+		if (hdev->hw_reset) {
+			BT_DBG("Initiate BT chip reset");
+			hdev->hw_reset(hdev);
+		}
+	}
 }
 
 struct oob_data *hci_find_remote_oob_data(struct hci_dev *hdev,

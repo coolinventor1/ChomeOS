@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "610db8fd_aafa42c7",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-08-15T07:41:47Z",
+      "side": 1,
+      "message": "Make the message one line to fix checkpatch WARNING: quoted string split across lines.",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 107
+      },
+      "revId": "fd8a8c95b6d05d47c48619b6cb762c85f58e963b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

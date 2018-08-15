@@ -1065,6 +1065,19 @@ ap_ts_i2c: &i2c14 {
 		};
 	};
 
+	ap_fw_wp: ap_fw_wp {
+		pinmux {
+			pins = "gpio128";
+			function = "gpio";
+			input-enable;
+		};
+
+		pinconf {
+			pins = "gpio128";
+			bias-disable;
+		};
+	};
+
 	ap_rst_req: ap-rst-req {
 		pinmux {
 			pins = "gpio116";

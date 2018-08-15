@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c1fb40_37f7874e",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-15T03:25:14Z",
+      "side": 0,
+      "message": "I see these 2 being removed, but not added in the local header.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 49
+      },
+      "revId": "8b81382e52060bf1390afdded74f74921f03ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

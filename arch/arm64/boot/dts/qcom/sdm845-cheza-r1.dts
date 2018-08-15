@@ -24,6 +24,10 @@
 	};
 };
 
+&firmware {
+	/delete-node/ chromeos;
+};
+
 /* TODO: move this to main dtsi once -rev0 is gone */
 &spi10 {
 	cros_ec: ec@0 {

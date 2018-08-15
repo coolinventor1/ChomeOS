@@ -24,6 +24,13 @@
 		stdout-path = "serial0:115200n8";
 	};
 
+	firmware: firmware {
+		chromeos {
+			pinctrl-names = "default";
+			pinctrl-0 = <&bios_flash_wp_r_l>;
+			write-protect-gpio = <&tlmm 128 GPIO_ACTIVE_LOW>;
+		};
+	};
 	/* FIXED REGULATORS - parents above childeren */
 
 	ppvar_sys: ppvar-sys-regulator {
@@ -1061,6 +1068,19 @@ ap_ts_i2c: &i2c14 {
 		pinconf {
 			pins = "gpio37";
 			drive-strength = <8>; /* TODO: why? */
+			bias-disable;
+		};
+	};
+
+	bios_flash_wp_r_l: bios-flash-wp-r-l {
+		pinmux {
+			pins = "gpio128";
+			function = "gpio";
+			input-enable;
+		};
+
+		pinconf {
+			pins = "gpio128";
 			bias-disable;
 		};
 	};

@@ -27,6 +27,10 @@
 	/delete-property/clock-names;
 };
 
+&firmware {
+	/delete-node/ chromeos;
+};
+
 &panel {
 	/*
 	 * NOTE: this is really the backlight enable, but we'll hack it in

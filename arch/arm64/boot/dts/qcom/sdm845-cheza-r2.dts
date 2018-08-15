@@ -31,6 +31,10 @@
 	};
 };
 
+&firmware {
+	/delete-node/ chromeos;
+};
+
 /* TODO: move this to main dtsi once -rev0 is gone */
 &spi10 {
 	cros_ec: ec@0 {
@@ -190,7 +194,7 @@
 			  "TS_INT_L",
 			  "AP_SUSPEND_L",
 			  "SDM_GRFC_3",
-			  "",
+			  "BIOS_FLASH_WP_R_L",
 			  "H1_AP_INT_ODL",
 			  "QLINK_REQ",
 			  "QLINK_EN",

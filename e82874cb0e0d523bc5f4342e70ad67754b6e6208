@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da584f3a_1e0d4d17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-15T03:23:52Z",
+      "side": 1,
+      "message": "We can just add a CQ-DEPEND on respective CL for linux-headers (and vice versa) and avoid adding this reserved field at all.",
+      "revId": "e82874cb0e0d523bc5f4342e70ad67754b6e6208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

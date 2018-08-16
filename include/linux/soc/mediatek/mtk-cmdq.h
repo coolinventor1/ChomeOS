@@ -18,6 +18,16 @@
 
 struct cmdq_pkt;
 
+struct cmdq_subsys {
+	u32 base;
+	u8 id;
+};
+
+struct cmdq_base {
+	struct cmdq_subsys subsys[32];
+	u8 count;
+};
+
 struct cmdq_client {
 	spinlock_t lock;
 	u32 pkt_cnt;
@@ -63,28 +73,12 @@ int cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt **pkt_ptr,
 void cmdq_pkt_destroy(struct cmdq_pkt *pkt);
 
 /**
- * cmdq_pkt_write() - append write command to the CMDQ packet
+ * cmdq_pkt_realloc_cmd_buffer() - reallocate command buffer for CMDQ packet
  * @pkt:	the CMDQ packet
- * @value:	the specified target register value
- * @subsys:	the CMDQ sub system code
- * @offset:	register offset from CMDQ sub system
- *
+ * @size:	the request size
  * Return: 0 for success; else the error code is returned
  */
-int cmdq_pkt_write(struct cmdq_pkt *pkt, u32 value, u32 subsys, u32 offset);
-
-/**
- * cmdq_pkt_write_mask() - append write command with mask to the CMDQ packet
- * @pkt:	the CMDQ packet
- * @value:	the specified target register value
- * @subsys:	the CMDQ sub system code
- * @offset:	register offset from CMDQ sub system
- * @mask:	the specified target register mask
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u32 value,
-			u32 subsys, u32 offset, u32 mask);
+int cmdq_pkt_realloc_cmd_buffer(struct cmdq_pkt *pkt, size_t size);
 
 /**
  * cmdq_pkt_wfe() - append wait for event command to the CMDQ packet
@@ -131,5 +125,15 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt);
  */
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 			 void *data);
+
+struct cmdq_base *cmdq_register_device(struct device *dev);
+s8 cmdq_subsys_base_to_id(struct cmdq_base *clt_base, u32 base);
+int cmdq_pkt_wait_no_clear(struct cmdq_pkt *pkt, u16 event);
+int cmdq_pkt_poll(struct cmdq_pkt *pkt, struct cmdq_base *clt_base,
+		  u32 value, u32 addr, u32 mask, u8 reg_gpr);
+s32 cmdq_pkt_write(struct cmdq_pkt *pkt, struct cmdq_base *clt_base,
+		   dma_addr_t addr, u32 value, u32 mask);
+s32 cmdq_dev_get_event(struct device *dev, const char *name);
+void cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt);
 
 #endif	/* __MTK_CMDQ_H__ */

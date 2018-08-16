@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "587b9171_d5a66855",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 54
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Good catch. Thanks",
+      "parentUuid": "b03d06da_76884831",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f925d37_eadae66a",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 54
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c97ba5fd_f719173c",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f925d37_eadae66a",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0afcfa26_01676d09",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 54
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-16T13:14:55Z",
       "side": 1,
       "message": "This works, but is there perhaps a way to attach a bit to task_struct somehow?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 0
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55159ef_57b49185",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "There maybe (probably) is a way to do that, but I couldn\u0027t figure it out with my limited kernel data structure knowledge. We could have some hack where we repossess some unused flag bit in the task_struct (e.g. https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.14/include/linux/sched.h?rcl\u003df99ec59bed88b503ebffb9def74b4a21aa322f50\u0026l\u003d1333), but I couldn\u0027t come up with a maintainable way of doing this -- aka finding some bit in the task_struct that we know is never used -- or finding some way to attach an arbitrary data structure. Want me to keep exploring that option?",
+      "parentUuid": "0afcfa26_01676d09",
       "range": {
         "startLine": 189,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ee1cdf71_e6ce2356",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Its only modified during chromeos_startup (policies synchronously added one after another by writing to securityfs) but I agree if theres an issue with concurrent readers when the hash table is being written then that could be an issue if some other process on the system calls set*uid() while chromeos_startup is running. I\u0027ll either ensure reading while its being written is fine or I\u0027ll add some locking -- TBD.",
+      "parentUuid": "d17fbd82_7906055b",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 36
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "614527b7_1ff19fdf",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 54
@@ -114,6 +210,30 @@
       "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcb0a07_6cba2d55",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614527b7_1ff19fdf",
+      "range": {
+        "startLine": 228,
+        "startChar": 9,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "366f6504_cd6e1aa3",
+        "filename": "security/security.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f30d8b_baef158d",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 66
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068602c0_6f422034",
         "filename": "security/security.c",
         "patchSetId": 54
@@ -160,6 +304,30 @@
       "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba00855a_103fb6dd",
+        "filename": "security/security.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-16T16:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068602c0_6f422034",
+      "range": {
+        "startLine": 1030,
+        "startChar": 0,
+        "endLine": 1034,
+        "endChar": 10
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

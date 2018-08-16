@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e73853f_f46e198b",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-16T09:10:47Z",
+      "side": 1,
+      "message": "This is missing min and max initializers, so they end up both 0.",
+      "revId": "ff9725dc611f67b2676082ef0c2f606f02b8fa90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a85e48_db7f7f37",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-16T09:10:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "ff9725dc611f67b2676082ef0c2f606f02b8fa90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

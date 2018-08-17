@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73060c8b_5369e876",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "I think you want to track kuid_t so in case of separate namespaces you are not confused.",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2edf7b1_4b5ef5a3",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "What stops another thread from adding entry here?",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa760c1_ee23b78a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "sizeof(*new)",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

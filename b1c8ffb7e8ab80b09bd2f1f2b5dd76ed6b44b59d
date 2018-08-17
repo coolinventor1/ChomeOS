@@ -214,6 +214,47 @@
     },
     {
       "key": {
+        "uuid": "7c2d7537_04e02664",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "Umm, no, simply changing to *_rcu() and calling it a day is not going to do work. Readers should use rcu_read_lock()/rcu_read_unlock() pairs, writers should be mutually exclusive (this includes adding and removing entries) and call synchronize_rcu() when update is done.",
+      "parentUuid": "61d223af_7daae053",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 36
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c8a920_a3ff9218",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "I\u0027d rather we did not do gratuitous initializations as this actually hides cases when variable might be used without properly setting it.",
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "614527b7_1ff19fdf",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 54
@@ -258,6 +299,57 @@
       "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1880a56_ac760de9",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "Leaking kern_buf?",
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957cc343_3ab9cb8a",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "Leak?",
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d31ca44_c1bc809a",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T17:19:16Z",
+      "side": 1,
+      "message": "Should we care of namespaces?",
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

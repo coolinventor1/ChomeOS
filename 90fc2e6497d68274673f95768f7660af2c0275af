@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee726b5a_3904e2cd",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-17T20:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73060c8b_5369e876",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2edf7b1_4b5ef5a3",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 56
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-17T17:19:16Z",
       "side": 1,
       "message": "What stops another thread from adding entry here?",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed87a36_224dc565",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-17T20:02:50Z",
+      "side": 1,
+      "message": "Nothing, besides how we trigger this code. I explained a bit above this function. Let me know if you think adding concurrent update protections is necessary.",
+      "parentUuid": "c2edf7b1_4b5ef5a3",
       "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58321ff_1a53e324",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-17T20:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa760c1_ee23b78a",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

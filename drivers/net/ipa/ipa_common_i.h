@@ -656,7 +656,7 @@ struct ipa_ep_cfg_ctrl {
 };
 
 #define ipa_debug(fmt, args...) \
-		pr_debug(fmt, ## args)
+		pr_err(fmt, ## args)
 
 #define ipa_debug_low(fmt, args...) \
 		pr_debug(fmt, ## args)

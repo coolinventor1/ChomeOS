@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8440da9_9128b9c0",
+        "filename": "drivers/remoteproc/qcom_q6v5_pil.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-08-17T18:57:30Z",
+      "side": 1,
+      "message": "I can\u0027t tell if it\u0027s the genpd framework\u0027s problem, or your driver\u0027s problem... I think you need to tear down this device in remove() somewhere? See b:112766539.",
+      "range": {
+        "startLine": 1191,
+        "startChar": 13,
+        "endLine": 1191,
+        "endChar": 38
+      },
+      "revId": "8e0914fc0d63ecfe002f89d5dd5383e8643927b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

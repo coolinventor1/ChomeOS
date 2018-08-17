@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "654fd2cb_2ae4c9cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-17T02:32:50Z",
+      "side": 1,
+      "message": "UPSTREAM! Great news!",
+      "revId": "80ee476e63dce935f83cca92846a95c0ef279198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c53dcd_7c90cf8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-17T02:32:50Z",
+      "side": 1,
+      "message": "This should be cherry-picked from. Also, I think this is not in mainline (yet), so please say, instead:\n\nFROMGIT: ...\n\n(cherry picked from commit ...\ngit://git.linaro.org/landing-teams/working/fujitsu/integration.git\ntags/mailbox-v4.19)\n\n(see https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq)",
+      "revId": "80ee476e63dce935f83cca92846a95c0ef279198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -87,8 +87,12 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
 	unsigned long voltage;
+	unsigned long svoltage;
+	unsigned long tvolt;
+	unsigned long tsvolt;
 	int err;
 	u64 core_mask;
+	struct mfg_base *mfg = kbdev->platform_context;
 
 	freq = *target_freq;
 
@@ -119,16 +123,45 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	freq = opp_translate(kbdev, nominal_freq, &core_mask);
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq < freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to increase voltage (%d)\n", err);
-			return err;
+	svoltage = ((voltage + MIN_VOLT_BIAS) >= VSRAM_GPU_MIN_VOLT) ? (voltage + MIN_VOLT_BIAS) : VSRAM_GPU_MIN_VOLT;
+
+	tvolt = kbdev->current_voltage;
+	tsvolt = mfg->gpusram_volt;
+	do
+	{
+		if((svoltage-tvolt) > MAX_VOLT_BIAS)
+		{
+			tvolt = min(max((int)tvolt+MIN_VOLT_BIAS,VGPU_MIN_VOLT),VGPU_MAX_VOLT);
+			tsvolt = min(max((int)tvolt+MIN_VOLT_BIAS,VSRAM_GPU_MIN_VOLT),VSRAM_GPU_MAX_VOLT);
 		}
-	}
+		else
+		{
+			tvolt = voltage;
+			tsvolt = svoltage;
+		}
+
+		if (mfg->vsram_gpu_regulator && mfg->gpusram_volt != tsvolt
+				&& kbdev->current_freq < freq) {
+			err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+				tsvolt, tsvolt + VOLT_TOL);
+			if (err) {
+				dev_err(dev,
+			"Failed to increase Vsram_gpu voltage (%d)\n", err);
+				return err;
+			}
+		}
+
+#ifdef CONFIG_REGULATOR
+		if (kbdev->regulator && kbdev->current_voltage != tvolt
+			&& kbdev->current_freq < freq) {
+			err = regulator_set_voltage(kbdev->regulator, tvolt, tvolt + VOLT_TOL);
+			if (err) {
+				dev_err(dev, "Failed to increase voltage (%d)\n", err);
+				return err;
+			}
+		}
 #endif
+	}while(tvolt != voltage || tsvolt != svoltage);
 
 	err = clk_set_rate(kbdev->clock, freq);
 	if (err) {
@@ -137,22 +170,50 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		return err;
 	}
 
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq > freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to decrease voltage (%d)\n", err);
-			return err;
+	tvolt = kbdev->current_voltage;
+	tsvolt = mfg->gpusram_volt;
+	do
+	{
+		if((tsvolt-voltage) > MAX_VOLT_BIAS)
+		{
+			tvolt = min(max((int)tvolt-MIN_VOLT_BIAS,VGPU_MIN_VOLT),VGPU_MAX_VOLT);
+			tsvolt = min(max((int)tvolt+MIN_VOLT_BIAS,VSRAM_GPU_MIN_VOLT),VSRAM_GPU_MAX_VOLT);
 		}
-	}
+		else
+		{
+			tvolt = voltage;
+			tsvolt = svoltage;
+		}
+
+#ifdef CONFIG_REGULATOR
+		if (kbdev->regulator && kbdev->current_voltage != tvolt
+			&& kbdev->current_freq > freq) {
+			err = regulator_set_voltage(kbdev->regulator, tvolt, tvolt + VOLT_TOL);
+			if (err) {
+				dev_err(dev, "Failed to decrease voltage (%d)\n", err);
+				return err;
+			}
+		}
 #endif
+
+		if (mfg->vsram_gpu_regulator && mfg->gpusram_volt != tsvolt
+				&& kbdev->current_freq > freq) {
+			err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+				tsvolt, tsvolt + VOLT_TOL);
+			if (err) {
+				dev_err(dev,
+				"Failed to decrease Vsram_gpu voltage (%d)\n", err);
+				return err;
+			}
+		}
+	}while(tvolt != voltage || tsvolt != svoltage);
 
 	if (kbdev->pm.backend.ca_current_policy->id ==
 			KBASE_PM_CA_POLICY_ID_DEVFREQ)
 		kbase_devfreq_set_core_mask(kbdev, core_mask);
 
 	*target_freq = nominal_freq;
+	mfg->gpusram_volt= svoltage;
 	kbdev->current_voltage = voltage;
 	kbdev->current_nominal_freq = nominal_freq;
 	kbdev->current_freq = freq;

@@ -99,6 +99,7 @@
 #define GPU_IRQ_TAG	2
 
 static int kbase_dev_nr;
+static struct opp_table *opp_table = NULL;
 
 static DEFINE_MUTEX(kbase_dev_list_lock);
 static LIST_HEAD(kbase_dev_list);
@@ -3213,6 +3214,7 @@ static int power_control_init(struct platform_device *pdev)
 {
 	struct kbase_device *kbdev = to_kbase_device(&pdev->dev);
 	int err = 0;
+	const char *reg_names[] = {"mali","mali_sram"};
 
 	if (!kbdev)
 		return -ENODEV;
@@ -3257,6 +3259,17 @@ static int power_control_init(struct platform_device *pdev)
 	/* Register the OPPs if they are available in device tree */
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 4, 0)) \
 	|| defined(LSK_OPPV2_BACKPORT)
+	if(opp_table != NULL)
+	{
+		/* Remove previous created opp table due to probe deferral */
+		dev_pm_opp_put_regulators(opp_table);
+	}
+	opp_table = dev_pm_opp_set_regulators(kbdev->dev, reg_names, 2);
+	if (IS_ERR(opp_table)) {
+		err = PTR_ERR(opp_table);
+		dev_err(kbdev->dev, "Failed to set regulators for GPU err: %d\n",
+			err);
+	}
 	err = dev_pm_opp_of_add_table(kbdev->dev);
 #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 7, 0))
 	err = of_init_opp_table(kbdev->dev);

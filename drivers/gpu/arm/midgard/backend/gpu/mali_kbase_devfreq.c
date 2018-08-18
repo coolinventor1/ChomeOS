@@ -79,16 +79,35 @@ static unsigned long opp_translate(struct kbase_device *kbdev,
 	return freq;
 }
 
+static void voltage_range_check(unsigned long *voltage)
+{
+	voltage[1] = ((voltage[1] - voltage[0]) < MIN_VOLT_BIAS) ?
+		(voltage[0] + MIN_VOLT_BIAS) : voltage[1];
+	voltage[1] = ((voltage[1] - voltage[0]) > MAX_VOLT_BIAS) ?
+		(voltage[0] + MIN_VOLT_BIAS) : voltage[1];
+	voltage[1] = min(max(voltage[1], (unsigned long)VSRAM_GPU_MIN_VOLT),
+		(unsigned long) VSRAM_GPU_MAX_VOLT);
+}
+
 static int
-kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
+kbase_devfreq_target(struct device *dev,
+unsigned long *target_freq, u32 flags)
 {
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 	struct dev_pm_opp *opp;
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
-	unsigned long voltage;
+	unsigned long voltage[REGULATOR_NUM];
+#ifdef CONFIG_REGULATOR
+	unsigned long tvolt[REGULATOR_NUM];
+	int i;
+	bool check_flag;
+	unsigned long regulator_min_volt;
+	unsigned long regulator_max_volt;
+#endif
 	int err;
 	u64 core_mask;
+	struct mfg_base *mfg = kbdev->platform_context;
 
 	freq = *target_freq;
 
@@ -96,7 +115,9 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	rcu_read_lock();
 #endif
 	opp = devfreq_recommended_opp(dev, &freq, flags);
-	voltage = dev_pm_opp_get_voltage(opp);
+	for (i = 0; i < REGULATOR_NUM; i++)
+		voltage[i] = dev_pm_opp_get_voltage_supply(opp,
+			kbdev->dev_opp_table, i);
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
 	rcu_read_unlock();
 #endif
@@ -119,16 +140,44 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	freq = opp_translate(kbdev, nominal_freq, &core_mask);
+	voltage_range_check(&voltage[0]);
+
 #ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq < freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to increase voltage (%d)\n", err);
-			return err;
+	check_flag = true;
+	for (i = 0; i < REGULATOR_NUM; i++)
+		tvolt[i] = kbdev->current_voltage[i];
+	do {
+		for (i = REGULATOR_NUM - 1; i >= 0; i--) {
+			regulator_min_volt = (0 == i) ? VGPU_MIN_VOLT : VSRAM_GPU_MIN_VOLT;
+			regulator_max_volt = (0 == i) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+			if ((voltage[1] - tvolt[0]) > MAX_VOLT_BIAS) {
+				tvolt[i] = min(max(tvolt[0] + MIN_VOLT_BIAS,
+					regulator_min_volt), regulator_max_volt);
+			}
+			else {
+				tvolt[i] = voltage[i];
+				check_flag = false;
+			}
+
+			if (kbdev->regulator[i] && kbdev->current_voltage[i] != tvolt[i]
+				&& kbdev->current_freq < freq) {
+				err = regulator_set_voltage(kbdev->regulator[i],
+					tvolt[i], tvolt[i] + VOLT_TOL);
+				if (err) {
+					dev_err(dev,
+						"Failed to increase reg %d voltage err:(%d)\n", i, err);
+					return err;
+				}
+			}
 		}
-	}
+	}while(check_flag);
 #endif
+
+	err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
+	if (err) {
+		dev_err(kbdev->dev, "Failed to select sub clock src\n");
+		return err;
+	}
 
 	err = clk_set_rate(kbdev->clock, freq);
 	if (err) {
@@ -137,15 +186,41 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		return err;
 	}
 
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq > freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to decrease voltage (%d)\n", err);
-			return err;
-		}
+	err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
+	if (err) {
+		dev_err(kbdev->dev, "Failed to select main clock src\n");
+		return err;
 	}
+
+#ifdef CONFIG_REGULATOR
+	check_flag = true;
+	for (i = 0; i < REGULATOR_NUM; i++)
+		tvolt[i] = kbdev->current_voltage[i];
+	do {
+		for (i = 0; i < REGULATOR_NUM; i++) {
+			regulator_min_volt = (0 == i) ? VGPU_MIN_VOLT : VSRAM_GPU_MIN_VOLT;
+			regulator_max_volt = (0 == i) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+			if ((tvolt[1] - voltage[0]) > MAX_VOLT_BIAS) {
+				tvolt[i] = min(max(tvolt[0] - MIN_VOLT_BIAS,
+					regulator_min_volt), regulator_max_volt);
+			}
+			else {
+				tvolt[i] = voltage[i];
+				check_flag = false;
+			}
+
+			if (kbdev->regulator[i] && kbdev->current_voltage[i] != tvolt[i]
+				&& kbdev->current_freq > freq) {
+				err = regulator_set_voltage(kbdev->regulator[i],
+					tvolt[i], tvolt[i] + VOLT_TOL);
+				if (err) {
+					dev_err(dev,
+						"Failed to decrease reg %d voltage err:(%d)\n", i, err);
+					return err;
+				}
+			}
+		}
+	}while(check_flag);
 #endif
 
 	if (kbdev->pm.backend.ca_current_policy->id ==
@@ -153,7 +228,8 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		kbase_devfreq_set_core_mask(kbdev, core_mask);
 
 	*target_freq = nominal_freq;
-	kbdev->current_voltage = voltage;
+	for (i = 0; i < REGULATOR_NUM; i++)
+		kbdev->current_voltage[i] = voltage[i];
 	kbdev->current_nominal_freq = nominal_freq;
 	kbdev->current_freq = freq;
 	kbdev->current_core_mask = core_mask;
@@ -174,7 +250,8 @@ kbase_devfreq_cur_freq(struct device *dev, unsigned long *freq)
 }
 
 static int
-kbase_devfreq_status(struct device *dev, struct devfreq_dev_status *stat)
+kbase_devfreq_status(struct device *dev,
+struct devfreq_dev_status *stat)
 {
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 	struct kbasep_pm_metrics diff;
@@ -238,7 +315,8 @@ static int kbase_devfreq_init_freq_table(struct kbase_device *kbdev,
 	return 0;
 }
 
-static void kbase_devfreq_term_freq_table(struct kbase_device *kbdev)
+static void
+kbase_devfreq_term_freq_table(struct kbase_device *kbdev)
 {
 	struct devfreq_dev_profile *dp = kbdev->devfreq->profile;
 
@@ -252,7 +330,8 @@ static void kbase_devfreq_exit(struct device *dev)
 	kbase_devfreq_term_freq_table(kbdev);
 }
 
-static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
+static int
+kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 {
 	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
 			"operating-points-v2", 0);
@@ -315,8 +394,9 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		kbdev->opp_table[i].real_freq = real_freq;
 		kbdev->opp_table[i].core_mask = core_mask;
 
-		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu real_freq=%llu core_mask=%llx\n",
-				i, opp_freq, real_freq, core_mask);
+		dev_info(kbdev->dev,
+			"OPP %d : opp_freq=%llu real_freq=%llu core_mask=%llx\n",
+			i, opp_freq, real_freq, core_mask);
 
 		i++;
 	}

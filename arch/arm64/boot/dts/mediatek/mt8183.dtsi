@@ -654,6 +654,39 @@
 		#clock-cells = <1>;
 	};
 
+	gpu: mali@13040000 {
+                compatible = "arm,mali-midgard";
+                reg = <0 0x13040000 0 0x4000>;
+                interrupts =
+                        <GIC_SPI 278 IRQ_TYPE_LEVEL_LOW>,
+                        <GIC_SPI 279 IRQ_TYPE_LEVEL_LOW>,
+                        <GIC_SPI 280 IRQ_TYPE_LEVEL_LOW>;
+                interrupt-names = "GPU", "MMU", "JOB";
+
+                clocks =
+                        <&topckgen CLK_TOP_MFGPLL_CK>,
+                        <&topckgen CLK_TOP_MUX_MFG>,
+                        <&clk26m>,
+                        <&mfgcfg CLK_MFG_BG3D>;
+                clock-names =
+                        "clk_main_parent",
+                        "clk_mux",
+                        "clk_sub_parent",
+                        "subsys_mfg_cg";
+
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE0>;
+        };
+
+	gpu_core1: mali_gpu_core1 {
+                compatible = "mediatek,gpu_core1";
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE1>;
+        };
+
+        gpu_core2: mali_gpu_core2 {
+                compatible = "mediatek,gpu_core2";
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_2D>;
+        };
+
 	mmsys: syscon@14000000 {
 		compatible = "mediatek,mt8183-mmsys", "syscon";
 		reg = <0 0x14000000 0 0x1000>;

@@ -328,6 +328,41 @@
 	};
 };
 
+&gpu {
+	Vgpu-supply = <&mt6358_vgpu_reg>;
+	Vsram_gpu-supply = <&mt6358_vsram_gpu_reg>;
+	operating-points = <
+		/* kHz  uV */
+		800000 825000
+		743000 793750
+		698000 768750
+		653000 743750
+		620000 725000
+		580000 712500
+		540000 700000
+		500000 687500
+		460000 675000
+		420000 662500
+		400000 656250
+		380000 650000
+		360000 643750
+		340000 637500
+		320000 631250
+		300000 625000
+	>;
+	power_model@0 {
+		compatible = "arm,mali-simple-power-model";
+		static-coefficient = <2427750>;
+		dynamic-coefficient = <4687>;
+		ts = <20000 2000 (-20) 2>;
+		thermal-zone = "cpu_thermal";
+	};
+	power_model@1 {
+		compatible = "arm,mali-g72-power-model";
+		scale = <15000>;
+	};
+};
+
 &scpsys {
 	mfg-supply = <&mt6358_vgpu_reg>;
 };

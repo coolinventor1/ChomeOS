@@ -32,8 +32,7 @@ static int mtk_reset_assert(struct reset_controller_dev *rcdev,
 {
 	struct mtk_reset *data = container_of(rcdev, struct mtk_reset, rcdev);
 
-	return regmap_update_bits(data->regmap, data->regofs + ((id / 32) << 2),
-			BIT(id % 32), ~0);
+	return regmap_write(data->regmap, data->regofs + ((id / 32) << 4), 1);
 }
 
 static int mtk_reset_deassert(struct reset_controller_dev *rcdev,
@@ -41,8 +40,8 @@ static int mtk_reset_deassert(struct reset_controller_dev *rcdev,
 {
 	struct mtk_reset *data = container_of(rcdev, struct mtk_reset, rcdev);
 
-	return regmap_update_bits(data->regmap, data->regofs + ((id / 32) << 2),
-			BIT(id % 32), 0);
+	return regmap_write(data->regmap,
+		data->regofs + ((id / 32) << 4) + 0x4, 1);
 }
 
 static int mtk_reset(struct reset_controller_dev *rcdev,

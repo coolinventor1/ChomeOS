@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "15a50eed_fff75c3b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-20T16:43:32Z",
+      "side": 1,
+      "message": "Yes, because unless you enforce protection then you rely on external entity to not screw you over.",
+      "parentUuid": "9ed87a36_224dc565",
+      "revId": "90fc2e6497d68274673f95768f7660af2c0275af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa760c1_ee23b78a",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 56

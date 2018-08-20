@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e67ee1c_18d03a49",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-20T12:03:48Z",
+      "side": 1,
+      "message": "nit: still to generic, in particular given that we are already using the term \"policy\" with the inode security policy stuff. I suggest process_setuid_policy_hashtable to make it obvious to the reader what this is (and isn\u0027t!).",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd668121_ce9214f8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-20T12:03:48Z",
+      "side": 1,
+      "message": "nit: should probably mention setuid somewhere in this sentence.",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b23c52_3bb2d25e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-20T12:03:48Z",
+      "side": 1,
+      "message": "If syscall_get_nr() doesn\u0027t work out, please rename these to be more specific (i.e. what is this task list used for).",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b49632_22108988",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-20T12:03:48Z",
+      "side": 1,
+      "message": "This already exists above, and a slightly different third version in chromiumos_security_setuid_restriction_exists that only checks parent. Is there a way we can unify (using a known-invalid child value that we can pass  to indicate \"only check parent\")?",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 19
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f474bf5_640b7236",
+        "filename": "security/security.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-20T12:03:48Z",
+      "side": 1,
+      "message": "here and below: Is it OK to not invoke securiyt_ops-\u003etask_fix_setuid() for cases where we do allow? At least in theory, other LSMs might disallow?",
+      "range": {
+        "startLine": 971,
+        "startChar": 10,
+        "endLine": 971,
+        "endChar": 45
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

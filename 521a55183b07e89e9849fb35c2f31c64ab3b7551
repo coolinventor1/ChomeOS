@@ -71,6 +71,74 @@
     },
     {
       "key": {
+        "uuid": "8b33b086_633ad599",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-20T17:10:24Z",
+      "side": 1,
+      "message": "Why do you believe that current_user_ns() is the right namespace for the parent at this point? You should convert from uid_t to kuid_t at the point where you read uids from userspace, and then keep operating on kuid_t throughout the code.",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fa84a1_d536bb55",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-20T17:10:24Z",
+      "side": 1,
+      "message": "This is broken (state can change after returning) or you need to document why you OK with allowing/refusing task based on stale data.",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8412f5_e078a07c",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-20T17:10:24Z",
+      "side": 1,
+      "message": "We do not use \"|blah|\" style comments in kernel. For external APIs you should use kernel-doc style.",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36664dc3_037d3666",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-20T17:10:24Z",
+      "side": 1,
+      "message": "Do not reach into kuid_t structure. Use proper API from uidgid.h, such as uid_eq().",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8b49632_22108988",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 58

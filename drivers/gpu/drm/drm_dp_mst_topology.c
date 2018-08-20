@@ -28,6 +28,7 @@
 #include <linux/seq_file.h>
 #include <linux/i2c.h>
 #include <linux/iopoll.h>
+#include <media/cec.h>
 #include <drm/drm_dp_mst_helper.h>
 #include <drm/drm_print.h>
 #include <drm/drmP.h>
@@ -3401,6 +3402,8 @@ enum drm_connector_status drm_dp_mst_detect_port(struct drm_connector *connector
 		break;
 	}
 out:
+	if (status != connector_status_connected)
+		drm_dp_cec_unset_edid(&port->aux);
 	drm_dp_mst_topology_put_port(port);
 	return status;
 }
@@ -3453,6 +3456,7 @@ struct edid *drm_dp_mst_get_edid(struct drm_connector *connector, struct drm_dp_
 		drm_connector_set_tile_property(connector);
 	}
 	port->has_audio = drm_detect_monitor_audio(edid);
+	drm_dp_cec_set_edid(&port->aux, edid);
 	drm_dp_mst_topology_put_port(port);
 	return edid;
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9fd35e3_f55d207e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e67ee1c_18d03a49",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd668121_ce9214f8",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 58
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "108f2642_1d283d63",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd668121_ce9214f8",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b23c52_3bb2d25e",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 58
@@ -68,6 +116,30 @@
       "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca698704_f2e0e34e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Did that for now. Still trying to come to a conclusion on syscall_get_nr()",
+      "parentUuid": "43b23c52_3bb2d25e",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "b675934c_18a6b976",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Done. Added a helper function that takes in a boolean to indicate \"only check parent\".",
+      "parentUuid": "b8b49632_22108988",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 19
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f474bf5_640b7236",
         "filename": "security/security.c",
         "patchSetId": 58
@@ -182,6 +278,30 @@
       "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257e3cae_3c5cf888",
+        "filename": "security/security.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Good point. Just missed these. Thanks.",
+      "parentUuid": "2f474bf5_640b7236",
+      "range": {
+        "startLine": 971,
+        "startChar": 10,
+        "endLine": 971,
+        "endChar": 45
+      },
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "e0d6c299_10bd7494",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-20T22:23:14Z",
+      "side": 1,
+      "message": "Done. I\u0027ll give my critical thinking a score of 0 out of 10 on that one.",
+      "parentUuid": "a6d37a02_f789308c",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 36
+      },
+      "revId": "b1c8ffb7e8ab80b09bd2f1f2b5dd76ed6b44b59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03c8a920_a3ff9218",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 54

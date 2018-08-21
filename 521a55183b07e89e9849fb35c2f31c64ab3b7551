@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "e346cbc6_0d992609",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-21T17:40:11Z",
+      "side": 1,
+      "message": "Done. The conversion is now only done in chromiumos_parse_process_management_policy() and chromiumos_security_setuid_restriction_exists() since those are the 2 functions that need to read uids from userspace.",
+      "parentUuid": "8b33b086_633ad599",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12fa84a1_d536bb55",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 58
@@ -174,6 +192,24 @@
       "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec38fc14_a4eaa576",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-21T17:40:11Z",
+      "side": 1,
+      "message": "Documented in chromiumos_check_process_setuid_policy_hashtable().",
+      "parentUuid": "12fa84a1_d536bb55",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -194,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "4669ce89_b012710e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-21T17:40:11Z",
+      "side": 1,
+      "message": "Took the \"|\"s out. Is it the case that we run the kernel-doc tool on this file to generate documentation? This would be news to me but I\u0027m happy to write kernel-doc comments for the functions in this file if you think its worth the time.",
+      "parentUuid": "7d8412f5_e078a07c",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36664dc3_037d3666",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 58
@@ -208,6 +262,24 @@
       "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52d231e_c75efc8d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-21T17:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36664dc3_037d3666",
+      "revId": "521a55183b07e89e9849fb35c2f31c64ab3b7551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

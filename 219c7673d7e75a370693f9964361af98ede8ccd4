@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea2df524_173680c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-21T14:08:23Z",
+      "side": 1,
+      "message": "FROM_LIST: [See https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-How-do-I-backport-an-upstream-patch-",
+      "revId": "219c7673d7e75a370693f9964361af98ede8ccd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e7a09f_f4c52c0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-21T14:08:23Z",
+      "side": 1,
+      "message": "Given it is not upstream yet, add link: for instance: https://lore.kernel.org/patchwork/patch/964101/",
+      "revId": "219c7673d7e75a370693f9964361af98ede8ccd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

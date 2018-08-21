@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6fafc87_5719ddb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1243020
+      },
+      "writtenOn": "2018-08-21T16:52:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea2df524_173680c9",
+      "revId": "219c7673d7e75a370693f9964361af98ede8ccd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e7a09f_f4c52c0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "219c7673d7e75a370693f9964361af98ede8ccd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0586f5d9_598783a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1243020
+      },
+      "writtenOn": "2018-08-21T16:52:03Z",
+      "side": 1,
+      "message": "I believe it is upstreamed recently. See:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d39a8883a2b989d1d21bd8dd99f5557f0c5e89694",
+      "parentUuid": "56e7a09f_f4c52c0c",
+      "revId": "219c7673d7e75a370693f9964361af98ede8ccd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

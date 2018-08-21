@@ -54,6 +54,10 @@
 #include <linux/module.h>
 #include <linux/stringify.h>
 #include "iwl-config.h"
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
+=======
+#include "iwl-agn-hw.h"
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 #include "fw/file.h"
 
 /* Highest firmware API version supported */
@@ -155,7 +159,10 @@ static const struct iwl_tt_params iwl9000_tt_params = {
 	.nvm_type = IWL_NVM_EXT,					\
 	.dbgc_supported = true,						\
 	.min_umac_error_event_table = 0x800000,				\
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	.csr = &iwl_csr_v1,						\
+=======
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 	.d3_debug_data_base_addr = 0x401000,				\
 	.d3_debug_data_length = 92 * 1024
 

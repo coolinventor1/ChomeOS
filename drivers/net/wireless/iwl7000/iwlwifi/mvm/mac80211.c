@@ -1618,9 +1618,6 @@ static int iwl_mvm_mac_add_interface(struct ieee80211_hw *hw,
 
 	iwl_mvm_tcm_add_vif(mvm, vif);
 
-	if (vif->type == NL80211_IFTYPE_MONITOR)
-		mvm->monitor_on = true;
-
 	iwl_mvm_vif_dbgfs_register(mvm, vif);
 	goto out_unlock;
 

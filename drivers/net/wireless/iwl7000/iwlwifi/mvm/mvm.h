@@ -482,7 +482,10 @@ struct iwl_mvm_vif {
 
 	bool ftm_responder;
 
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	struct iwl_probe_resp_data __rcu *probe_resp_data;
+=======
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 	struct ieee80211_key_conf *ap_wep_key;
 };
 

@@ -93,6 +93,30 @@
       "revId": "684892616eca87d64464fd4830d38cbc324286e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14898f07_f6eb6c63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2018-08-21T19:29:21Z",
+      "side": 1,
+      "message": "I think amdgpu_emu_mode was added in the other patch, not this one. But in this patch the removal of those lines likely just caused rebase conflicts\n\nhttps://cgit.freedesktop.org/drm/drm/commit/?id\u003d916ac57ffbe952c02fcd883dee28970e39366eca",
+      "parentUuid": "5aa437be_3f9e05d5",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "684892616eca87d64464fd4830d38cbc324286e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

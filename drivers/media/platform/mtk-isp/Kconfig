@@ -68,5 +68,18 @@ config MTK_SENINF
 	    MT8183 SOCs. It is able to handle multiple cameras
 	    simultaneously.
 
+
 	    To compile this driver as a module, choose M here: the
 	    module will be called mtk_seninf.
+
+	    Choose y if you want to use Mediatek SoCs to create image
+	    capture application such as video recording and still image
+	    capture.
+
+config VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT
+	bool "Mediatek CamSV function"
+	default n
+	help
+	    CamSV driver provide TG info and output image or statistic data.
+	    It can support 2 or more output with
+	    different effect at the same time.

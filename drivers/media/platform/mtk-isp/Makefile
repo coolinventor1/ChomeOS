@@ -30,9 +30,10 @@ $(mtk_isp_common)/mtk_isp-dev-ctx-core.o
 
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/common/
 
+obj-y += isp_50/
+
 ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_DIP_SUPPORT),y)
 mtk_isp_sys-objs += $(mtk_isp_common)/mtk_isp-dev-ctx-dip.o
-obj-y += isp_50/
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-mdp3/
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/isp_50/dip/
 endif

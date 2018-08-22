@@ -239,7 +239,7 @@ int mtk_isp_ctx_core_job_finish(struct mtk_isp_ctx *dev_ctx,
 
 	isp_dev = mtk_isp_ctx_to_dev(dev_ctx);
 
-	if(fram_param != NULL) {
+	if (fram_param != NULL) {
 		dev_info(&isp_dev->pdev->dev,
 			"CB recvied from ctx(%d), frame(%d), state(%d), isp_dev(%llx)\n",
 			ctx_id, fram_param->frame_id,

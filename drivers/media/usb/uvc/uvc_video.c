@@ -1383,8 +1383,8 @@ static void uvc_video_complete(struct urb *urb)
 		return;
 	}
 
-	INIT_WORK(&uvc_urb->work, uvc_video_copy_data_work);
-	queue_work(stream->async_wq, &uvc_urb->work);
+	/* Direct call */
+	uvc_video_copy_data_work(&uvc_urb->work);
 }
 
 /*

@@ -1,0 +1,50 @@
+Mediatek ISP V4L2 Shared Memory binding
+
+This binding describes the V4L2 shared memory, which serves the
+purpose of describing the shared memory region used for Mediatek
+ISP sub system to access shared data among CPU (ISP V4L2 kernel
+driver), co-processor and ISP IP.
+
+The ISP co-processor may not have the iommu so we need the
+phyiscal continous memory as the shared buffer.
+The memory region will be managed by camera_v4l2_smem driver
+as a memory allocation context through CMA framework.
+The private CMA context serves all Mediatek v4l2 isp derivers
+such as Pass1, DIP, and face detection. The memory buffer is
+allocated in kernel side and will be read or write on ISP
+co-processor and IPs.
+
+
+Required properties:
+
+- compatible:  must be "mediatek,reserve-memory-camera_v4l2_smem"
+
+- reg: required for static allocation (see reserved-memory.txt for
+  the detailed usage)
+
+- alloc-range: required for dynamic allocation. The range must
+  between 0x00000400 and 0x100000000 due to the co-processer's
+  addressing limitation
+
+- size: required for required for dynamic allocation. The unit
+  is bytes. If you want to enable the basic ISP bath (ISP Pass 1
+  and DIP), you need 20 MB at least.
+
+
+Example:
+
+The following example shows the Mediatek ISP V4L2 Shared Memory
+setup for MT8183.
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		/* Mediatek ISP system shared memory common pool*/
+		reserve-memory-camera_v4l2_smem {
+			compatible = "mediatek,reserve-memory-camera_v4l2_smem";
+			size = <0 0x1400000>;
+			alignment = <0 0x1000>; /* Page alignment */
+			alloc-ranges = <0 0x40000000 0 0x50000000>;
+		};
+	};

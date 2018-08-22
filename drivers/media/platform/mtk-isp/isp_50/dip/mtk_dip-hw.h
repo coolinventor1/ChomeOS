@@ -19,6 +19,8 @@
 #include <linux/clk.h>
 #include "mtk-img-ipi.h"
 
+#define MTK_DIP_CLK_NUM 2
+
 enum STREAM_TYPE_ENUM {
 	STREAM_UNKNOWN,
 	STREAM_BITBLT,
@@ -37,6 +39,7 @@ enum STREAM_TYPE_ENUM {
 
 enum mtk_dip_hw_user_state {
 	DIP_STATE_INIT	= 0,
+	DIP_STATE_OPENED,
 	DIP_STATE_STREAMON,
 	DIP_STATE_STREAMOFF
 };
@@ -111,7 +114,7 @@ enum frame_state {
 };
 
 struct mtk_dip_hw {
-	struct mtk_dip_hw_clk dip_clk;
+	struct clk_bulk_data clks[MTK_DIP_CLK_NUM];
 	struct device *larb_dev;
 	struct mtk_dip_hw_joblist dip_gcejoblist;
 	struct mtk_dip_hw_queue dip_freebufferlist;
@@ -120,7 +123,6 @@ struct mtk_dip_hw {
 	struct mtk_dip_hw_queue dip_useridlist;
 	struct mtk_dip_hw_queue dip_worklist;
 	struct workqueue_struct *composer_wq;
-	struct mtk_dip_hw_submit_work submit_work;
 	wait_queue_head_t composing_wq;
 	wait_queue_head_t flushing_wq;
 	atomic_t num_composing;	/* increase after ipi */
@@ -130,16 +132,20 @@ struct mtk_dip_hw {
 	struct workqueue_struct *mdpcb_workqueue;
 	/* for MDP driver  */
 	struct platform_device *mdp_pdev;
-	/* for VPU driver  */
-	struct platform_device *vpu_pdev;
+	/* for SCP driver  */
+	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
 	dma_addr_t scp_workingbuf_addr;
 	/* increase after enqueue */
 	atomic_t dip_enque_cnt;
-	/* increase after Stream ON, decrease when Stream OFF */
+	/* increase after stream on, decrease when stream off */
 	atomic_t dip_stream_cnt;
 	/* increase after open, decrease when close */
 	atomic_t dip_user_cnt;
+	/* driver internal state */
+	atomic_t dip_state;
+	/* To serialize request opertion to DIP co-procrosser and hadrware */
+	struct mutex hw_op_lock;
 };
 
 int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,

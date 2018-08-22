@@ -26,6 +26,8 @@
 
 #include "uvcvideo.h"
 
+#define CONFIG_DMA_NONCOHERENT
+
 /* ------------------------------------------------------------------------
  * UVC Controls
  */

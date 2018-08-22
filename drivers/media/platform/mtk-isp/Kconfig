@@ -1,0 +1,66 @@
+config VIDEO_MEDIATEK_ISP_COMMON
+	bool "Mediatek camera subsystem driver"
+	select DMA_SHARED_BUFFER
+	select VIDEO_V4L2_SUBDEV_API
+	select V4L2_MEM2MEM_DEV
+	select VIDEOBUF2_DMA_CONTIG
+	select VIDEOBUF2_DMA_SG
+	select VIDEOBUF2_CORE
+	select VIDEOBUF2_V4L2
+	select VIDEOBUF2_MEMOPS
+	select VIDEOBUF2_VMALLOC
+	select MEDIA_CONTROLLER
+
+	default n
+	---help---
+	    Generic helpers for Mediatek SoCs ISP drivers. Mediatek
+	    SoCs ISP drivers have similar image handling flow. For
+	    example, Mediatek's ISP IPs may accept multiple input
+	    buffers of a frame and generate multiple output buffers
+	    of different format, size and effect. The helpers
+	    provide the functions to create the common flow.
+
+	    This feature will be removed in the upstream version
+	    of Mediatek SoCs ISP drivers. Please don't use this
+	    feature in upstream drivers.
+
+config VIDEO_MEDIATEK_ISP_DIP_SUPPORT
+	bool "Mediatek digital image processing function"
+	select DMA_SHARED_BUFFER
+	select VIDEO_V4L2_SUBDEV_API
+	select VIDEOBUF2_DMA_CONTIG
+	select VIDEOBUF2_CORE
+	select VIDEOBUF2_V4L2
+	select VIDEOBUF2_MEMOPS
+	select VIDEOBUF2_VMALLOC
+	select MEDIA_CONTROLLER
+
+	default n
+	---help---
+	    Support the basic digital image processing feature.
+
+	    DIP driver provide image format, resize, and rotate through
+	    low power hardware. It can support 2 or more output with
+	    different effect at the same time.
+
+config VIDEO_MEDIATEK_ISP_PASS1_SUPPORT
+	bool "Mediatek pass 1 image processing function"
+
+	select DMA_SHARED_BUFFER
+	select VIDEO_V4L2_SUBDEV_API
+	select VIDEOBUF2_DMA_CONTIG
+	select VIDEOBUF2_CORE
+	select VIDEOBUF2_V4L2
+	select VIDEOBUF2_MEMOPS
+	select VIDEOBUF2_VMALLOC
+	select MEDIA_CONTROLLER
+
+	default n
+	---help---
+	    Pass 1 driver controls 3A (autofocus, exposure,
+	    and white balance) with tuning feature and output
+	    the first capture image buffer in Mediatek's camera system.
+
+	    Choose y if you want to use Mediatek SoCs to create image
+	    capture application such as video recording and still image
+	    capture.

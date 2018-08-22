@@ -27,6 +27,7 @@ struct mtk_dip_smem_dev {
 	phys_addr_t smem_base;
 	dma_addr_t smem_dma_base;
 	int smem_size;
+	struct dma_map_ops smem_dma_ops;
 };
 
 phys_addr_t mtk_dip_smem_iova_to_phys(struct mtk_dip_smem_dev *smem_dev,

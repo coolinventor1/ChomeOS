@@ -11,8 +11,6 @@
 # GNU General Public License for more details.
 #
 
-obj-$(CONFIG_VIDEO_MEDIATEK_ISP_COMMON) += common/
-
 obj-y += isp_50/
 
 obj-$(CONFIG_VIDEO_MEDIATEK_ISP_FD_SUPPORT) += fd/

@@ -13,14 +13,9 @@
  * GNU General Public License for more details.
  */
 
-#include <linux/module.h>
-#include <linux/device.h>
-#include <linux/platform_device.h>
-#include <media/videobuf2-dma-contig.h>
-#include <linux/device.h>
-#include <linux/platform_device.h>
-#include <media/videobuf2-dma-contig.h>
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
+#include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
 #include "mtk_dip-smem.h"
@@ -360,14 +355,14 @@ static void mtk_dip_dev_buf_fill_info(struct mtk_dip_pipe *dip_pipe,
 	}
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"%s:%s: buf type(%d), idx(%d), mem(%d), isp_daddr(%p), scp_daddr(%p)\n",
+		"%s:%s: buf type(%d), idx(%d), mem(%d), isp_daddr(%pad), scp_daddr(%pad)\n",
 		dip_pipe->desc->name,
 		desc->name,
 		b->vb2_buf.type,
 		b->vb2_buf.index,
 		b->vb2_buf.memory,
-		dev_buf->isp_daddr,
-		dev_buf->scp_daddr);
+		&dev_buf->isp_daddr,
+		&dev_buf->scp_daddr);
 }
 
 int mtk_dip_pipe_queue_buffers(struct media_request *req,
@@ -477,6 +472,117 @@ int mtk_dip_pipe_release(struct mtk_dip_pipe *dip_pipe)
 	return 0;
 }
 
+enum {
+	mtk_dip_pixel_mode_default = 0,
+	mtk_dip_pixel_mode_1, /* 1 pixel mode */
+	mtk_dip_pixel_mode_2, /* 2 pixel mode */
+	mtk_dip_pixel_mode_4, /* 4 pixel mode */
+	pixel_mode_num,
+};
+
+static __u32 get_pixel_byte_by_fmt(__u32 pix_fmt)
+{
+	switch (pix_fmt) {
+	case V4L2_PIX_FMT_MTISP_B8:
+	case V4L2_PIX_FMT_MTISP_F8:
+		return 8;
+	case V4L2_PIX_FMT_MTISP_B10:
+	case V4L2_PIX_FMT_MTISP_F10:
+		return 10;
+	case V4L2_PIX_FMT_MTISP_B12:
+	case V4L2_PIX_FMT_MTISP_F12:
+		return 12;
+	case V4L2_PIX_FMT_MTISP_B14:
+	case V4L2_PIX_FMT_MTISP_F14:
+		return 14;
+	case V4L2_PIX_FMT_MTISP_U8:
+	case V4L2_PIX_FMT_MTISP_U10:
+	case V4L2_PIX_FMT_MTISP_U12:
+	case V4L2_PIX_FMT_MTISP_U14:
+		return 16;
+	default:
+		return 0;
+	}
+}
+
+static __u32
+mtk_dip_pass1_align_main_size(__u32 size, unsigned int pix_mode)
+{
+	switch (pix_mode) {
+	case mtk_dip_pixel_mode_default:
+	case mtk_dip_pixel_mode_4:
+		return ALIGN(size, 8);
+	case mtk_dip_pixel_mode_2:
+		return ALIGN(size, 4);
+	case mtk_dip_pixel_mode_1:
+		return ALIGN(size, 2);
+	default:
+		break;
+	}
+	return 0;
+}
+
+static unsigned int
+mtk_dip_pass1_align_pack_size(__u32 size,
+			      unsigned int pix_mode,
+				     __u32 fmt)
+{
+	switch (pix_mode) {
+	case mtk_dip_pixel_mode_default:
+	case mtk_dip_pixel_mode_4:
+		return ALIGN(size, 16);
+	case mtk_dip_pixel_mode_2:
+		return ALIGN(size, 8);
+	case mtk_dip_pixel_mode_1:
+		if (fmt == V4L2_PIX_FMT_MTISP_F10)
+			return ALIGN(size, 4);
+		else
+			return ALIGN(size, 8);
+	default:
+		return ALIGN(size, 16);
+	}
+	return 0;
+}
+
+static __u32
+mtk_dip_pass1_cal_main_stride(__u32 width,
+			      __u32 pix_fmt, __u32 pix_mode)
+{
+	__u32 stride;
+	__u32 pixel_byte = get_pixel_byte_by_fmt(pix_fmt);
+
+	width = ALIGN(width, 4);
+	stride = ALIGN(DIV_ROUND_UP(width * pixel_byte, 8), 2);
+	/* expand stride, instead of shrink width */
+	stride = mtk_dip_pass1_align_main_size(stride,
+					       pix_mode);
+
+	pr_debug("main width:%d, pix_mode:%d, stride:%d\n",
+		 width, pix_mode, stride);
+	return stride;
+}
+
+static __u32
+mtk_dip_pass1_cal_pack_stride(__u32 width,
+			      __u32 pix_fmt, __u32 pix_mode)
+{
+	__u32 stride;
+	__u32 pixel_byte = get_pixel_byte_by_fmt(pix_fmt);
+
+	width = ALIGN(width, 4);
+	stride = DIV_ROUND_UP(width * 3, 2);
+	stride = DIV_ROUND_UP(stride * pixel_byte, 8);
+	/* expand stride, instead of shrink width */
+	stride = mtk_dip_pass1_align_pack_size(stride,
+					       pix_mode,
+						      pix_fmt);
+
+	pr_debug("packed width:%d, pix_mode:%d, stride:%d\n",
+		 width, pix_mode, stride);
+
+	return stride;
+}
+
 static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 			struct mtk_dip_dev_format *dev_fmt)
 {
@@ -498,13 +604,34 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 		 mfmt_to_fill->field);
 
 	for (i = 0 ; i < mfmt_to_fill->num_planes; ++i) {
-		int bpl = (mfmt_to_fill->width *
-			dev_fmt->fmt.img.row_depth[i]) / 8;
-		int sizeimage = (mfmt_to_fill->width * mfmt_to_fill->height *
-			dev_fmt->fmt.img.depth[i]) / 8;
+		int bpl;
+		int sizeimage;
 
+		if (mfmt_to_fill->pixelformat ==
+			V4L2_PIX_FMT_MTISP_B10) {
+			bpl = mtk_dip_pass1_cal_main_stride
+				(mfmt_to_fill->width,
+				 mfmt_to_fill->pixelformat,
+				 mtk_dip_pixel_mode_1);
+			bpl = ALIGN(bpl, 4);
+		} else if (mfmt_to_fill->pixelformat ==
+			V4L2_PIX_FMT_MTISP_F10) {
+			bpl = mtk_dip_pass1_cal_pack_stride
+				(mfmt_to_fill->width,
+				 mfmt_to_fill->pixelformat,
+				 mtk_dip_pixel_mode_1);
+			bpl = ALIGN(bpl, 4);
+
+		} else {
+			bpl = (mfmt_to_fill->width *
+				dev_fmt->fmt.img.row_depth[i]) / 8;
+		}
+
+		sizeimage = (mfmt_to_fill->width * mfmt_to_fill->height *
+			     dev_fmt->fmt.img.depth[i]) / 8;
 		mfmt_to_fill->plane_fmt[i].bytesperline = bpl;
 		mfmt_to_fill->plane_fmt[i].sizeimage = sizeimage;
+
 		memset(mfmt_to_fill->plane_fmt[i].reserved,
 		       0, sizeof(mfmt_to_fill->plane_fmt[i].reserved));
 
@@ -857,7 +984,7 @@ static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 						   pix_mp->height, i);
 		b->iova[i] = dev_buf->isp_daddr;
 		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-			"Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%p)",
+			"Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%llx)",
 			i,
 			b->format.plane_fmt[i].stride,
 			b->format.plane_fmt[i].size,
@@ -876,7 +1003,7 @@ static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 						   pix_mp->height, i);
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-			"Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%p)",
+			"Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%llx)",
 			i,
 			b->format.plane_fmt[i].stride,
 			b->format.plane_fmt[i].size,
@@ -900,6 +1027,8 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 			      struct mtk_dip_dev_buffer *dev_buf,
 			      char *buf_name)
 {
+	int bpl;
+
 	img->format.width = dev_buf->fmt.fmt.pix_mp.width;
 	img->format.height = dev_buf->fmt.fmt.pix_mp.height;
 
@@ -922,9 +1051,26 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 		img->format.colorformat);
 
 	img->format.plane_fmt[0].size =
-		dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
-	img->format.plane_fmt[0].stride =
-		dev_buf->fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
+			dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
+
+	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10) {
+		bpl = mtk_dip_pass1_cal_main_stride
+			(img->format.width,
+			 dev_buf->fmt.fmt.pix_mp.pixelformat,
+			 mtk_dip_pixel_mode_1);
+		bpl = ALIGN(bpl, 4);
+	} else if (dev_buf->fmt.fmt.pix_mp.pixelformat ==
+		V4L2_PIX_FMT_MTISP_F10) {
+		bpl = mtk_dip_pass1_cal_pack_stride
+			(img->format.width,
+			 dev_buf->fmt.fmt.pix_mp.pixelformat,
+			 mtk_dip_pixel_mode_1);
+		bpl = ALIGN(bpl, 4);
+	} else {
+		bpl = dev_buf->fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
+	}
+
+	img->format.plane_fmt[0].stride = bpl;
 	img->iova[0] = dev_buf->isp_daddr;
 	img->usage = dev_buf->buffer_usage;
 
@@ -1054,10 +1200,10 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_TUNING_OUT];
 	if (dev_buf_tuning) {
 		dev_dbg(&pdev->dev,
-			"Tuning buf queued: pa(%p),va(%p),iova(%p)\n",
-			dev_buf_tuning->scp_daddr,
+			"Tuning buf queued: scp_daddr(%pad),va(%p),isp_daddr(%pad)\n",
+			&dev_buf_tuning->scp_daddr,
 			dev_buf_tuning->vaddr,
-			dev_buf_tuning->isp_daddr);
+			&dev_buf_tuning->isp_daddr);
 		dip_param.tuning_data.pa = (uint32_t)dev_buf_tuning->scp_daddr;
 		dip_param.tuning_data.va = (uint64_t)dev_buf_tuning->vaddr;
 		dip_param.tuning_data.iova =

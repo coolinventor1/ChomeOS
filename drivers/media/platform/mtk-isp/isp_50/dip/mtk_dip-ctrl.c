@@ -13,7 +13,6 @@
  * GNU General Public License for more details.
  */
 
-#include <linux/device.h>
 #include <linux/platform_device.h>
 #include "mtk_dip-dev.h"
 

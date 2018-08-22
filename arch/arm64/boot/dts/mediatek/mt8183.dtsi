@@ -1780,6 +1780,26 @@
 		smem_device = <&cam_smem>;
 	};
 
+	camsv: camsv@1a000000 {
+		compatible = "mediatek,mt8183-camsv", "syscon";
+		reg = <0 0x1a000000 0 0x1000>;
+		#clock-cells = <1>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+		mediatek,smi = <&smi_common>;
+		clocks = <&camsys CLK_CAM_CAM>,
+				<&camsys CLK_CAM_CAMTG>,
+				<&camsys CLK_CAM_CAMSV0>,
+				<&camsys CLK_CAM_CAMSV1>,
+				<&camsys CLK_CAM_CAMSV2>;
+		clock-names = "CAMSYS_CAM_CGPDN",
+				"CAMSYS_CAMTG_CGPDN",
+				"CAMSYS_CAMSV0_CGPDN",
+				"CAMSYS_CAMSV1_CGPDN",
+				"CAMSYS_CAMSV2_CGPDN";
+		mediatek,larb = <&larb3>,
+				<&larb6>;
+	};
+
 	larb6: larb@1a001000 {
 		compatible = "mediatek,mt8183-smi-larb";
 		reg = <0 0x1a001000 0 0x1000>;

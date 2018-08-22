@@ -22,6 +22,30 @@
       "revId": "7a0f734171ad350581d4821ca59d443e611bfe22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b4b506_5db82dbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-22T01:44:15Z",
+      "side": 1,
+      "message": "Technically linux-next commit ID could still change.\n\nPlease do:\n\nFROMGIT: ...\n\n..\n\n(cherry picked from commit 50fa3cd33f9ddcd870dd367381c514a2ef038444 git://git.kernel.org/pub/scm/linux/kernel/git/matthias.bgg/linux.git v4.18-next/dts64)",
+      "parentUuid": "c0f4a3d8_f34fea55",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "7a0f734171ad350581d4821ca59d443e611bfe22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

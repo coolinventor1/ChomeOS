@@ -12,11 +12,10 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-#include <linux/device.h>
 #include <linux/platform_device.h>
 #include <linux/videodev2.h>
-#include <media/v4l2-ioctl.h>
 #include <media/videobuf2-dma-contig.h>
+#include <media/v4l2-ioctl.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
@@ -166,6 +165,7 @@ static int mtk_dip_vb2_queue_setup(struct vb2_queue *vq,
 	}
 
 	alloc_devs[0] = buf_alloc_ctx;
+	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 
 	if (vq->type == V4L2_BUF_TYPE_META_CAPTURE ||
 	    vq->type == V4L2_BUF_TYPE_META_OUTPUT)
@@ -927,11 +927,11 @@ void mtk_dip_v4l2_buffer_done(struct vb2_buffer *vb,
 static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_out_ioctl_ops = {
 	.vidioc_querycap = mtk_dip_videoc_querycap,
 	.vidioc_enum_framesizes = mtk_dip_videoc_enum_framesizes,
-	.vidioc_enum_fmt_vid_cap_mplane = mtk_dip_videoc_enum_fmt,
+	.vidioc_enum_fmt_vid_cap = mtk_dip_videoc_enum_fmt,
 	.vidioc_g_fmt_vid_cap_mplane = mtk_dip_videoc_g_fmt,
 	.vidioc_s_fmt_vid_cap_mplane = mtk_dip_videoc_s_fmt,
 	.vidioc_try_fmt_vid_cap_mplane = mtk_dip_videoc_try_fmt,
-	.vidioc_enum_fmt_vid_out_mplane = mtk_dip_videoc_enum_fmt,
+	.vidioc_enum_fmt_vid_out = mtk_dip_videoc_enum_fmt,
 	.vidioc_g_fmt_vid_out_mplane = mtk_dip_videoc_g_fmt,
 	.vidioc_s_fmt_vid_out_mplane = mtk_dip_videoc_s_fmt,
 	.vidioc_try_fmt_vid_out_mplane = mtk_dip_videoc_try_fmt,
@@ -952,11 +952,11 @@ static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_out_ioctl_ops = {
 static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_cap_ioctl_ops = {
 	.vidioc_querycap = mtk_dip_videoc_querycap,
 	.vidioc_enum_framesizes = mtk_dip_videoc_enum_framesizes,
-	.vidioc_enum_fmt_vid_cap_mplane = mtk_dip_videoc_enum_fmt,
+	.vidioc_enum_fmt_vid_cap = mtk_dip_videoc_enum_fmt,
 	.vidioc_g_fmt_vid_cap_mplane = mtk_dip_videoc_g_fmt,
 	.vidioc_s_fmt_vid_cap_mplane = mtk_dip_videoc_s_fmt,
 	.vidioc_try_fmt_vid_cap_mplane = mtk_dip_videoc_try_fmt,
-	.vidioc_enum_fmt_vid_out_mplane = mtk_dip_videoc_enum_fmt,
+	.vidioc_enum_fmt_vid_out = mtk_dip_videoc_enum_fmt,
 	.vidioc_g_fmt_vid_out_mplane = mtk_dip_videoc_g_fmt,
 	.vidioc_s_fmt_vid_out_mplane = mtk_dip_videoc_s_fmt,
 	.vidioc_try_fmt_vid_out_mplane = mtk_dip_videoc_try_fmt,
@@ -1002,7 +1002,7 @@ static struct mtk_dip_dev_format fw_param_fmts[] = {
 	{
 		.fmt.meta = {
 			.dataformat = V4L2_META_FMT_MTISP_PARAMS,
-			.max_buffer_size = 1024 * 30,
+			.max_buffer_size = 1024 * (128 + 288),
 		},
 	},
 };
@@ -1217,7 +1217,7 @@ static struct mtk_dip_video_device_desc
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
 		.dynamic = 1,
 		.smem_alloc = 0,
-		.default_enable = 1,
+		.default_enable = 0,
 		.fmts = out_fmts,
 		.num_fmts = ARRAY_SIZE(out_fmts),
 		.default_fmt_idx = 1,

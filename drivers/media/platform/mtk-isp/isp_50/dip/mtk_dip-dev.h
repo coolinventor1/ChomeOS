@@ -17,7 +17,6 @@
 #define _MTK_DIP_DEV_H_
 
 #include <linux/types.h>
-#include <linux/device.h>
 #include <linux/platform_device.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-subdev.h>

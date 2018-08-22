@@ -145,6 +145,14 @@
 			alignment = <0 0x1000000>;
 			alloc-ranges = <0 0x40000000 0 0x50000000>;
 		};
+		/* Mediatek ISP system shared memory common pool*/
+		reserve-memory-camera_v4l2_smem {
+			compatible = "mediatek,reserve-memory-camera_v4l2_smem";
+			no-map;
+			size = <0 0x400000>;
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x50000000>;
+		};
 	};
 
 	timer: timer {
@@ -1063,6 +1071,21 @@
 		compatible = "mediatek,mt8183-imgsys", "syscon";
 		reg = <0 0x15020000 0 0x1000>;
 		#clock-cells = <1>;
+	};
+	camera_v4l2_smem: camera_v4l2_smem {
+		compatible = "mediatek,camera_v4l2_smem";
+		mediatek,larb = <&larb5>;
+		iommus = <&iommu M4U_PORT_CAM_IMGI>;
+	};
+
+	camera_v4l2_common {
+		compatible = "mediatek,camera_v4l2_common";
+		mediatek,larb = <&larb5>;
+		iommus = <&iommu M4U_PORT_CAM_IMGI>;
+		/* Shared memory allocation context device */
+		smem_device = <&camera_v4l2_smem>;
+		/* Device of camera system pass 1 hardware */
+		proc_device_camsys = <&camsys>;
 	};
 
 	larb5: larb@15021000 {

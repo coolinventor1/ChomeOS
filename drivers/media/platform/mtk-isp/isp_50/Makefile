@@ -11,5 +11,10 @@
 # GNU General Public License for more details.
 #
 
+ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_DIP_SUPPORT),y)
 obj-y += dip/
+endif
+ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT),y)
+obj-y += camSV/
+endif
 

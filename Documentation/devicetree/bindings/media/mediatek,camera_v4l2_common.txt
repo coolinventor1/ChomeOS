@@ -1,0 +1,48 @@
+Mediatek Camera ISP Common Data Path
+
+Mediatek Camera ISP Common Data Path connect IPs such
+as ISP Pass 1, DIP and face detection and provide the
+consistent controlling interface to the hardware.
+
+Required properties:
+- compatible: Should be "mediatek,camera_v4l2_common"
+
+- iommus: should point to the respective IOMMU block with master port
+	as argument. Please set the ports which may be accessed
+	through the common path. You can see
+	Documentation/devicetree/bindings/iommu/mediatek,iommu.txt
+  for the detail.
+  
+- mediatek,larb: must contain the local arbiters in the current SoCs.
+  Please set the larb of camsys for P1 and imgsys for DIP, or both if
+  you are using all the camera function. You can see
+  Documentation/devicetree/bindings/memory-controllers/mediatek,
+  smi-larb.txt for the detail.
+
+- smem_device: set the phandle to the smem device which providing the
+  private CMA context for the ISP system. Please see Documentation/
+  devicetree/bindings/media/mediatek,camera_v4l2_smem.txt
+  for the detail.
+
+Optional properties:
+
+- proc_device_camsys: set the phandle to the camsys device providing
+  the isp pass 1 function (image capture, 3A tunning, etc)
+
+- proc_device_dip: set the phandle to the imgsys device providing
+  the digital image processing function (color conversion, resize,
+  etc)
+
+Example:
+
+	camera_v4l2_common {
+		compatible = "mediatek,camera_v4l2_common";
+		mediatek,larb = <&larb5>;
+		iommus = <&iommu M4U_PORT_CAM_IMGI>;
+		/* Shared memory allocation context device */
+		smem_device = <&camera_v4l2_smem>;
+		/* Device of camera system pass 1 hardware */
+		proc_device_camsys = <&camsys>;
+		/* Device of image processing hardware */
+		proc_device_dip = <&dip>;
+	};

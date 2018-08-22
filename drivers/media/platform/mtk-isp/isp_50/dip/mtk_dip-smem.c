@@ -13,24 +13,18 @@
  * GNU General Public License for more details.
  */
 
+#include <asm/cacheflush.h>
+#include <linux/iommu.h>
 #include <linux/module.h>
-#include <linux/device.h>
-#include <linux/platform_device.h>
-#include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
-#include <linux/dma-contiguous.h>
-#include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
 #include <linux/slab.h>
-#include <linux/err.h>
-#include <linux/iommu.h>
-#include <asm/cacheflush.h>
+#include <media/videobuf2-dma-contig.h>
 #include "mtk_dip-smem.h"
 
 #define MTK_DIP_SMEM_DEV_NAME "MTK-DIP-SMEM"
-
-static struct reserved_mem *dip_reserved_smem;
-static struct dma_map_ops smem_dma_ops;
 
 struct dma_coherent_mem {
 	void		*virt_base;
@@ -60,7 +54,7 @@ phys_addr_t mtk_dip_smem_iova_to_phys(struct mtk_dip_smem_dev *smem_dev,
 		if (!smem_dev)
 			return 0;
 
-		smem_dom = iommu_get_domain_for_dev(smem_dev->dev.parent);
+		smem_dom = iommu_get_domain_for_dev(&smem_dev->dev);
 
 		if (!smem_dom)
 			return 0;
@@ -100,18 +94,18 @@ static int mtk_dip_smem_get_sgtable(struct device *dev,
 	offset_p = (unsigned long long)paddr -
 		(unsigned long long)smem_dev->smem_base;
 
-	dev_dbg(dev, "%s: dma_addr(%p), cpu_addr(%p), pa(%p), size(%d)\n",
-		__func__, dma_addr, cpu_addr, paddr, size);
+	dev_dbg(dev, "%s: dma_addr(%pad), cpu_addr(%p), pa(%pa), size(%d)\n",
+		__func__, &dma_addr, cpu_addr, &paddr, size);
 
 	size_align = round_up(size, PAGE_SIZE);
 	n_pages_align = size_align >> PAGE_SHIFT;
 	page_start = offset_p >> PAGE_SHIFT;
 
-	dev_dbg(dev, "%s: page_start(%d), page pa(%p), pa(%p), aligned size(%d)\n",
+	dev_dbg(dev, "%s: page_start(%d), page pa(%llx), pa(%pa), aligned size(%d)\n",
 		__func__,
 		page_start,
 		page_to_phys(*(smem_dev->smem_pages + page_start)),
-		paddr,
+		&paddr,
 		size_align
 		);
 
@@ -140,7 +134,8 @@ static void *mtk_dip_smem_get_cpu_addr(struct mtk_dip_smem_dev *smem_dev,
 
 	if (addr < smem_dev->smem_base ||
 	    addr > smem_dev->smem_base + smem_dev->smem_size) {
-		dev_err(dev, "%s: Invalid paddr %p from sg\n", __func__, addr);
+		dev_err(dev, "%s: Invalid paddr %pa from sg\n",
+			__func__, &addr);
 		return NULL;
 	}
 
@@ -183,22 +178,21 @@ static void mtk_dip_smem_sync_sg_for_device(struct device *dev,
 		__dma_map_area(cpu_addr, sgl->length, dir);
 }
 
-static int mtk_dip_smem_setup_dma_ops(struct device *dev,
-				      struct device *default_alloc_dev)
+static int mtk_dip_smem_setup_dma_ops(struct mtk_dip_smem_dev *smem_dev)
 {
-	memcpy((void *)&smem_dma_ops, default_alloc_dev->dma_ops,
-	       sizeof(smem_dma_ops));
+	memcpy((void *)&smem_dev->smem_dma_ops, smem_dev->dev.parent->dma_ops,
+	       sizeof(smem_dev->smem_dma_ops));
 
-	smem_dma_ops.get_sgtable =
+	smem_dev->smem_dma_ops.get_sgtable =
 		mtk_dip_smem_get_sgtable;
-	smem_dma_ops.sync_sg_for_device =
+	smem_dev->smem_dma_ops.sync_sg_for_device =
 		mtk_dip_smem_sync_sg_for_device;
-	smem_dma_ops.sync_sg_for_cpu =
+	smem_dev->smem_dma_ops.sync_sg_for_cpu =
 		mtk_dip_smem_sync_sg_for_cpu;
+	smem_dev->dev.dma_ops = &smem_dev->smem_dma_ops;
 
-	dev->dma_ops = &smem_dma_ops;
-
-	dev_dbg(dev, "setup smem_dma_ops: %p\n", dev->dma_ops);
+	dev_dbg(&smem_dev->dev, "setup smem_dma_ops: %p\n",
+		smem_dev->dev.dma_ops);
 
 	return 0;
 }
@@ -211,84 +205,102 @@ void mtk_dip_smem_alloc_dev_release(struct mtk_dip_smem_dev *smem_dev)
 int mtk_dip_smem_alloc_dev_init(struct mtk_dip_smem_dev *smem_dev,
 				struct device *parent)
 {
+	int i;
 	int ret;
-	struct device *dev = &smem_dev->dev;
+	struct device *dev;
+	struct device_node *node;
+	struct iommu_domain *smem_dom;
+	struct resource r;
+	phys_addr_t reserved_mem_base;
+	phys_addr_t addr;
+	int reserved_mem_size;
+	dma_addr_t dma_addr;
+	int size_align;
+	struct page **pages;
+	int n_pages;
+	struct sg_table *sgt;
 
-	dev->parent  = parent;
+	dev = &smem_dev->dev;
+	dev->parent = parent;
+	dev->iommu_group = parent->iommu_group;
 	dev_set_name(&smem_dev->dev, "dip-smem");
+	set_dma_ops(dev, get_dma_ops(parent));
+
+	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+	if (ret)
+		dev_warn(dev, "No suitable DMA available\n");
+
+	vb2_dma_contig_set_max_seg_size(dev, DMA_BIT_MASK(32));
 
 	ret = device_register(dev);
-
 	if (ret)
 		dev_err(parent, "Failed to register smem device\n");
 
 	dev_dbg(dev, "init alloc dev(%p), parent(%p)\n", dev, dev->parent);
 
 	dev_set_drvdata(dev, smem_dev);
-
-	if (dip_reserved_smem) {
-		dma_addr_t dma_addr;
-		phys_addr_t addr;
-		struct iommu_domain *smem_dom;
-		int i;
-		int size_align;
-		struct page **pages;
-		int n_pages;
-		struct sg_table *sgt = &smem_dev->sgt;
-
-		size_align = round_down(dip_reserved_smem->size, PAGE_SIZE);
-		n_pages = size_align >> PAGE_SHIFT;
-		pages = kmalloc_array(n_pages, sizeof(struct page *),
-				      GFP_KERNEL);
-
-		if (!pages)
-			return -ENOMEM;
-
-		for (i = 0; i < n_pages; i++)
-			pages[i] = phys_to_page(dip_reserved_smem->base
-						+ i * PAGE_SIZE);
-
-		ret = sg_alloc_table_from_pages(sgt, pages, n_pages, 0,
-						size_align, GFP_KERNEL);
-
-		if (ret) {
-			dev_err(dev, "failed to get alloca sg table\n");
-			return -ENOMEM;
-		}
-
-		dma_map_sg_attrs(parent, sgt->sgl, sgt->nents,
-				 DMA_BIDIRECTIONAL,
-				 DMA_ATTR_SKIP_CPU_SYNC);
-
-		dma_addr = sg_dma_address(sgt->sgl);
-		smem_dom = iommu_get_domain_for_dev(parent);
-		addr = iommu_iova_to_phys(smem_dom, dma_addr);
-
-		if (addr != dip_reserved_smem->base)
-			dev_warn(dev,
-				 "incorrect pa(%p) from iommu_iova_to_phys, should be %p\n",
-				 addr, dip_reserved_smem->base);
-
-		ret = dma_declare_coherent_memory(dev,
-						  dip_reserved_smem->base,
-						  dma_addr, size_align,
-						  DMA_MEMORY_EXCLUSIVE);
-
-		dev_dbg(dev, "Coherent mem base(%p,%p),size(%lx),ret(%d)\n",
-			dip_reserved_smem->base, dma_addr, size_align, ret);
-
-		smem_dev->smem_base = dip_reserved_smem->base;
-		smem_dev->smem_size = size_align;
-		smem_dev->smem_pages = pages;
-		smem_dev->num_smem_pages = n_pages;
-		smem_dev->smem_dma_base = dma_addr;
-
-		dev_dbg(dev, "smem_dev setting (%p,%lx,%p,%d)\n",
-			smem_dev->smem_base, smem_dev->smem_size,
-			smem_dev->smem_pages, smem_dev->num_smem_pages);
+	node = of_parse_phandle(parent->of_node, "memory-region", 0);
+	if (!node) {
+		dev_err(parent, "no memory-region specified\n");
+		return -EINVAL;
 	}
 
-	ret = mtk_dip_smem_setup_dma_ops(dev, parent);
+	ret = of_address_to_resource(node, 0, &r);
+	if (ret)
+		return ret;
+
+	reserved_mem_base = r.start;
+	reserved_mem_size = resource_size(&r);
+	sgt = &smem_dev->sgt;
+	size_align = round_down(reserved_mem_size, PAGE_SIZE);
+	n_pages = size_align >> PAGE_SHIFT;
+	pages = kmalloc_array(n_pages, sizeof(struct page *),
+			      GFP_KERNEL);
+	if (!pages)
+		return -ENOMEM;
+
+	for (i = 0; i < n_pages; i++)
+		pages[i] = phys_to_page(reserved_mem_base
+					+ i * PAGE_SIZE);
+
+	ret = sg_alloc_table_from_pages(sgt, pages, n_pages, 0,
+					size_align, GFP_KERNEL);
+
+	if (ret) {
+		dev_err(dev, "failed to get alloc sg table\n");
+		return -ENOMEM;
+	}
+
+	dma_map_sg_attrs(dev, sgt->sgl, sgt->nents,
+			 DMA_BIDIRECTIONAL,
+			 DMA_ATTR_SKIP_CPU_SYNC);
+	dma_addr = sg_dma_address(sgt->sgl);
+	smem_dom = iommu_get_domain_for_dev(dev);
+	addr = iommu_iova_to_phys(smem_dom, dma_addr);
+	if (addr != reserved_mem_base)
+		dev_warn(dev,
+			 "incorrect pa(%pa) of smem_dma_base, should be %pa\n",
+			 &addr, &reserved_mem_base);
+
+	ret = dma_declare_coherent_memory(dev,
+					  reserved_mem_base,
+					  dma_addr, size_align,
+					  DMA_MEMORY_EXCLUSIVE);
+
+	dev_dbg(dev, "Coherent mem base(%pa,%pad),size(%ld),ret(%d)\n",
+		&reserved_mem_base, &dma_addr, size_align, ret);
+
+	smem_dev->smem_base = reserved_mem_base;
+	smem_dev->smem_size = size_align;
+	smem_dev->smem_pages = pages;
+	smem_dev->num_smem_pages = n_pages;
+	smem_dev->smem_dma_base = dma_addr;
+
+	dev_dbg(dev, "smem_dev setting (%pa,%d,%p,%d)\n",
+		&smem_dev->smem_base, smem_dev->smem_size,
+		smem_dev->smem_pages, smem_dev->num_smem_pages);
+
+	ret = mtk_dip_smem_setup_dma_ops(smem_dev);
 
 	return ret;
 }
@@ -305,15 +317,13 @@ static int __init mtk_dip_smem_dma_setup(struct reserved_mem *rmem)
 		return -EINVAL;
 	}
 
-	dip_reserved_smem = rmem;
-
 	pr_debug("Reserved memory: created DMA memory pool at %pa, size %ld MiB\n",
 		 &rmem->base, (unsigned long)rmem->size / SZ_1M);
 	return 0;
 }
 
 RESERVEDMEM_OF_DECLARE(mtk_dip_smem,
-		       "mediatek,reserve-memory-dip_smem",
+		       "mediatek,reserve-memory-dip-smem",
 		       mtk_dip_smem_dma_setup);
 
 MODULE_AUTHOR("Frederic Chen <frederic.chen@mediatek.com>");

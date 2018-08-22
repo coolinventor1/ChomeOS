@@ -17,6 +17,14 @@ config VIDEO_MEDIATEK_FD_SUPPORT
 		faces of Rotation-in-Plane from -180 degrees to +180 degrees
 		and Rotation-off-Plane from -90 degrees to +90 degrees.
 
+config VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT
+	bool "Mediatek CamSV function"
+	default n
+	help
+	    CamSV driver provide TG info and output image or statistic data.
+	    It can support 2 or more output with
+	    different effect at the same time.
+
 config VIDEO_MEDIATEK_ISP_DIP_SUPPORT
 	bool "Mediatek Digital Image Processing function"
 	select DMA_SHARED_BUFFER

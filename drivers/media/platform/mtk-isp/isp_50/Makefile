@@ -19,3 +19,7 @@ ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_DIP_SUPPORT),y)
 obj-y += dip/
 endif
 
+ifeq ($(CONFIG_MTK_SENINF),y)
+obj-y += seninf/
+endif
+

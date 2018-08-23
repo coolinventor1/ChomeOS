@@ -39,6 +39,30 @@
       "revId": "a4cab242755c2312cf80adc3c2d3baea15cde255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41599d5f_02be92f5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-23T08:18:45Z",
+      "side": 1,
+      "message": "Yes please adjust the code, just did a simple cherry-pick without compiling ,-)",
+      "parentUuid": "b0bb1dd4_47c77f82",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 35
+      },
+      "revId": "a4cab242755c2312cf80adc3c2d3baea15cde255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

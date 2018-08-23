@@ -1209,6 +1209,7 @@ static int uvc_video_decode_start(struct uvc_streaming *stream,
 static void uvc_video_copy_data_work(struct work_struct *work)
 {
 	struct uvc_urb *uvc_urb = container_of(work, struct uvc_urb, work);
+	struct uvc_streaming *stream = uvc_urb->stream;
 	ktime_t now;
 	unsigned int i;
 	int ret;
@@ -1236,6 +1237,9 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 	/* measure 'full urb processing time' */
 	uvc_stats_add(&uvc_urb->stream->stats.urbstat.urb,
 		      uvc_urb->received, now);
+
+	dma_map_single(&stream->dev->udev->dev, uvc_urb->buffer,
+		       stream->urb_size, DMA_FROM_DEVICE);
 
 	ret = usb_submit_urb(uvc_urb->urb, GFP_ATOMIC);
 	if (ret < 0)
@@ -1533,6 +1537,9 @@ static void uvc_video_complete(struct urb *urb)
 	/* Re-initialise the URB async work. */
 	uvc_urb->async_operations = 0;
 
+	dma_unmap_single(&stream->dev->udev->dev, uvc_urb->dma,
+			 stream->urb_size, DMA_FROM_DEVICE);
+
 	/*
 	 * Process the URB headers, and optionally queue expensive memcpy tasks
 	 * to be deferred to a work queue.
@@ -1541,6 +1548,9 @@ static void uvc_video_complete(struct urb *urb)
 
 	/* If no async work is needed, resubmit the URB immediately. */
 	if (!uvc_urb->async_operations) {
+		dma_map_single(&stream->dev->udev->dev, uvc_urb->buffer,
+			       stream->urb_size, DMA_FROM_DEVICE);
+
 		ret = usb_submit_urb(uvc_urb->urb, GFP_ATOMIC);
 		if (ret < 0)
 			uvc_printk(KERN_ERR,
@@ -1567,12 +1577,9 @@ static void uvc_free_urb_buffers(struct uvc_streaming *stream)
 		struct uvc_urb *uvc_urb = &stream->uvc_urb[i];
 
 		if (uvc_urb->buffer) {
-#ifndef CONFIG_DMA_NONCOHERENT
-			usb_free_coherent(stream->dev->udev, stream->urb_size,
-					uvc_urb->buffer, uvc_urb->dma);
-#else
+			dma_unmap_single(&stream->dev->udev->dev, uvc_urb->dma,
+					 stream->urb_size, DMA_FROM_DEVICE);
 			kfree(uvc_urb->buffer);
-#endif
 			uvc_urb->buffer = NULL;
 		}
 	}
@@ -1591,6 +1598,25 @@ static void uvc_free_urb_buffers(struct uvc_streaming *stream)
  *
  * Return the number of allocated packets on success or 0 when out of memory.
  */
+
+static void *uvc_alloc_urb_buffers_manual_dma(struct device *dev, size_t size,
+					      gfp_t gfp_flags,
+					      dma_addr_t *dma_handle)
+{
+	void *buffer = kmalloc(size, gfp_flags);
+
+	if (!buffer)
+		return NULL;
+
+	*dma_handle = dma_map_single(dev, buffer, size, DMA_FROM_DEVICE);
+	if (dma_mapping_error(dev, *dma_handle)) {
+		kfree(buffer);
+		return NULL;
+	}
+
+	return buffer;
+}
+
 static int uvc_alloc_urb_buffers(struct uvc_streaming *stream,
 	unsigned int size, unsigned int psize, gfp_t gfp_flags)
 {
@@ -1614,14 +1640,14 @@ static int uvc_alloc_urb_buffers(struct uvc_streaming *stream,
 			struct uvc_urb *uvc_urb = &stream->uvc_urb[i];
 
 			stream->urb_size = psize * npackets;
-#ifndef CONFIG_DMA_NONCOHERENT
-			uvc_urb->buffer = usb_alloc_coherent(
-				stream->dev->udev, stream->urb_size,
-				gfp_flags | __GFP_NOWARN, &uvc_urb->dma);
-#else
+
 			uvc_urb->buffer =
-			    kmalloc(stream->urb_size, gfp_flags | __GFP_NOWARN);
-#endif
+				uvc_alloc_urb_buffers_manual_dma(
+					&stream->dev->udev->dev,
+					stream->urb_size,
+					gfp_flags | __GFP_NOWARN,
+					&uvc_urb->dma);
+
 			if (!uvc_urb->buffer) {
 				uvc_free_urb_buffers(stream);
 				break;
@@ -1728,12 +1754,9 @@ static int uvc_init_video_isoc(struct uvc_streaming *stream,
 		urb->context = uvc_urb;
 		urb->pipe = usb_rcvisocpipe(stream->dev->udev,
 				ep->desc.bEndpointAddress);
-#ifndef CONFIG_DMA_NONCOHERENT
+
 		urb->transfer_flags = URB_ISO_ASAP | URB_NO_TRANSFER_DMA_MAP;
 		urb->transfer_dma = uvc_urb->dma;
-#else
-		urb->transfer_flags = URB_ISO_ASAP;
-#endif
 		urb->interval = ep->desc.bInterval;
 		urb->transfer_buffer = uvc_urb->buffer;
 		urb->complete = uvc_video_complete;
@@ -1794,10 +1817,9 @@ static int uvc_init_video_bulk(struct uvc_streaming *stream,
 
 		usb_fill_bulk_urb(urb, stream->dev->udev, pipe,	uvc_urb->buffer,
 				  size, uvc_video_complete, uvc_urb);
-#ifndef CONFIG_DMA_NONCOHERENT
+
 		urb->transfer_flags = URB_NO_TRANSFER_DMA_MAP;
 		urb->transfer_dma = uvc_urb->dma;
-#endif
 
 		uvc_urb->urb = urb;
 	}

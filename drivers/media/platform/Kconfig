@@ -213,6 +213,20 @@ config VIDEO_MEDIATEK_JPEG
 	  To compile this driver as a module, choose M here: the
 	  module will be called mtk-jpeg
 
+config MTK_SENINF
+	tristate "Mediatek mipi csi2 driver"
+	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	depends on MEDIA_CAMERA_SUPPORT
+	select V4L2_FWNODE
+	---help---
+	  This driver provides a mipi-csi2 host driver used as a
+	  interface to connect camera with Mediatek's
+	  MT8183 SOCs. It is able to handle multiple cameras
+	  simultaneously.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called mtk_seninf.
+
 config VIDEO_MEDIATEK_VPU
 	tristate "Mediatek Video Processor Unit"
 	depends on VIDEO_DEV && VIDEO_V4L2 && HAS_DMA

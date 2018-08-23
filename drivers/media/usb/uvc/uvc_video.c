@@ -1535,6 +1535,11 @@ static void uvc_video_complete(struct urb *urb)
 	/* Re-initialise the URB async work. */
 	uvc_urb->async_operations = 0;
 
+	dma_sync_single_for_cpu(&urb->dev->dev,
+				urb->transfer_dma,
+				urb->transfer_buffer_length,
+				DMA_FROM_DEVICE);
+
 	/*
 	 * Process the URB headers, and optionally queue expensive memcpy tasks
 	 * to be deferred to a work queue.
@@ -1561,7 +1566,8 @@ static void uvc_video_complete(struct urb *urb)
 /*
  * Free transfer buffers.
  */
-static void uvc_free_urb_buffers(struct uvc_streaming *stream)
+static void uvc_free_urb_buffers(struct uvc_streaming *stream,
+				 dma_addr_t dma_handle)
 {
 	unsigned int i;
 
@@ -1571,8 +1577,11 @@ static void uvc_free_urb_buffers(struct uvc_streaming *stream)
 		if (uvc_urb->buffer) {
 #ifndef CONFIG_DMA_NONCOHERENT
 			usb_free_coherent(stream->dev->udev, stream->urb_size,
-					uvc_urb->buffer, uvc_urb->dma);
+					  uvc_urb->buffer, uvc_urb->dma);
 #else
+			dma_unmap_single(&uvc_urb->urb->dev->dev,
+					 dma_handle, stream->urb_size,
+					 DMA_FROM_DEVICE);
 			kfree(uvc_urb->buffer);
 #endif
 			uvc_urb->buffer = NULL;
@@ -1593,8 +1602,28 @@ static void uvc_free_urb_buffers(struct uvc_streaming *stream)
  *
  * Return the number of allocated packets on success or 0 when out of memory.
  */
+
+static void *uvc_alloc_urb_buffers_manual_dma(struct device *dev, size_t size,
+					      gfp_t gfp_flags,
+					      dma_addr_t *dma_handle)
+{
+	void *buffer = kmalloc(size, gfp_flags);
+
+	if (!buffer)
+		return NULL;
+
+	*dma_handle = dma_map_single(dev, buffer, size, DMA_FROM_DEVICE);
+	if (dma_mapping_error(dev, *dma_handle)) {
+		kfree(buffer);
+		return NULL;
+	}
+
+	return buffer;
+}
+
 static int uvc_alloc_urb_buffers(struct uvc_streaming *stream,
-	unsigned int size, unsigned int psize, gfp_t gfp_flags)
+				 unsigned int size, unsigned int psize,
+				 gfp_t gfp_flags)
 {
 	unsigned int npackets;
 	unsigned int i;
@@ -1622,10 +1651,16 @@ static int uvc_alloc_urb_buffers(struct uvc_streaming *stream,
 				gfp_flags | __GFP_NOWARN, &uvc_urb->dma);
 #else
 			uvc_urb->buffer =
-			    kmalloc(stream->urb_size, gfp_flags | __GFP_NOWARN);
+				uvc_alloc_urb_buffers_manual_dma(
+					&stream->dev->udev->dev,
+					stream->urb_size,
+					gfp_flags | __GFP_NOWARN,
+					&uvc_urb->urb->transfer_dma);
 #endif
 			if (!uvc_urb->buffer) {
-				uvc_free_urb_buffers(stream);
+				uvc_free_urb_buffers(
+					stream,
+					uvc_urb->urb->transfer_dma);
 				break;
 			}
 
@@ -1670,7 +1705,7 @@ static void uvc_uninit_video(struct uvc_streaming *stream, int free_buffers)
 	}
 
 	if (free_buffers) {
-		uvc_free_urb_buffers(stream);
+		uvc_free_urb_buffers(stream, uvc_urb->urb->transfer_dma);
 		destroy_workqueue(stream->async_wq);
 		stream->async_wq = NULL;
 	}
@@ -1730,11 +1765,10 @@ static int uvc_init_video_isoc(struct uvc_streaming *stream,
 		urb->context = uvc_urb;
 		urb->pipe = usb_rcvisocpipe(stream->dev->udev,
 				ep->desc.bEndpointAddress);
-#ifndef CONFIG_DMA_NONCOHERENT
+
 		urb->transfer_flags = URB_ISO_ASAP | URB_NO_TRANSFER_DMA_MAP;
+#ifndef CONFIG_DMA_NONCOHERENT
 		urb->transfer_dma = uvc_urb->dma;
-#else
-		urb->transfer_flags = URB_ISO_ASAP;
 #endif
 		urb->interval = ep->desc.bInterval;
 		urb->transfer_buffer = uvc_urb->buffer;

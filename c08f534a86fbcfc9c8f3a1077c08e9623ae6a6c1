@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47c11722_73965587",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Right, exactly because we have to share input device there is no point in allocating driver-specific memory for what is essentially a singleton.",
+      "parentUuid": "634ecccb_4e554575",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b7c4c9_390762e0",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bae74a_45baa0cc",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b7c4c9_390762e0",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "10e1c0ef_1c0baf36",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35705ee_0c8c647b",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "256077a9_c55d0352",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5fc8c7_2cdda8bf",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256077a9_c55d0352",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "133c15c9_b5823331",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9dd395_87c35a33",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6a38bf_9d32822b",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 3
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "078a5ca6_29f447b7",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "It should not unless someone creates multiple GOOG000B devices in DSDT. If that happens upper layers will show us error message.",
+      "parentUuid": "2d6a38bf_9d32822b",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94e27174_7419e145",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78fa19af_0b0e8586",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-23T18:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e27174_7419e145",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

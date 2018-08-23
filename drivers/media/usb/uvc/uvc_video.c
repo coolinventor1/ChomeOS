@@ -1533,10 +1533,10 @@ static void uvc_video_complete(struct urb *urb)
 	/* Re-initialise the URB async work. */
 	uvc_urb->async_operations = 0;
 
-	dma_sync_single_for_cpu(&urb->dev->dev,
-				urb->transfer_dma,
-				urb->transfer_buffer_length,
-				DMA_FROM_DEVICE);
+	dma_unmap_single(&stream->dev->udev->dev, uvc_urb->dma,
+			 stream->urb_size, DMA_FROM_DEVICE);
+	dma_map_single(&stream->dev->udev->dev, uvc_urb->buffer,
+		       stream->urb_size, DMA_FROM_DEVICE);
 
 	/*
 	 * Process the URB headers, and optionally queue expensive memcpy tasks

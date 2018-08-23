@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bcee4be_03d233bf",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_common.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "connects",
+      "range": {
+        "startLine": 3,
+        "startChar": 37,
+        "endLine": 3,
+        "endChar": 44
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc4541f_139846d3",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_common.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "Indent with space for consistency with below?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2499b892_644a3f7f",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_common.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "Trailing white space.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37bd02fd_c8c0622e",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_smem.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "manage",
+      "range": {
+        "startLine": 3,
+        "startChar": 45,
+        "endLine": 3,
+        "endChar": 52
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cfdd36_82bf4e63",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_smem.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "extra and",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb024dc_2e1565f2",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_smem.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "The other docs indent this with tab.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87062292_40f5efed",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "continuous",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c613a0a_fbb1dff4",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-08-23T07:01:49Z",
+      "side": 1,
+      "message": "ISP for consistency?",
+      "range": {
+        "startLine": 12,
+        "startChar": 49,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "875134980b5654f8d2313b5fb9da00528d6e6245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

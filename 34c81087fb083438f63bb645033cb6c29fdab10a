@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "809f7e87_ceb277eb",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-23T15:21:23Z",
+      "side": 1,
+      "message": "mnissler@, are you OK with putting a TODO in here regarding investigating the possibility of replacing this bookkeeping with syscall_get_nr()? Or would you be more comfortable if we got to the bottom of this before landing any of the code in this CL?",
+      "revId": "34c81087fb083438f63bb645033cb6c29fdab10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

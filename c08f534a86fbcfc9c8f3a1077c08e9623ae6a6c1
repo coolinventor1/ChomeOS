@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "634ecccb_4e554575",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "Is it necessary to make it a global or just convenient?\nBeside checking for whiskers_ec-\u003einput, other fields are moot after _remove().",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b7c4c9_390762e0",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "use cros_ec_cmd_xfer_status(), save some boiler plate code.",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35705ee_0c8c647b",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "make a macro of these 2 lines, reused line 92.",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256077a9_c55d0352",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "use if() for single switch case.",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b9dd395_87c35a33",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 3
@@ -13,6 +81,40 @@
       "writtenOn": "2018-08-22T00:55:34Z",
       "side": 1,
       "message": "debug code?",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6a38bf_9d32822b",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "can _probe() be called several time? __.._probe() is the only place we case whiskers_ec_set_input().\nShall we have a dev_err when it happens?",
+      "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e27174_7419e145",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-08-23T11:26:53Z",
+      "side": 1,
+      "message": "hid_dbg instead.",
       "revId": "c08f534a86fbcfc9c8f3a1077c08e9623ae6a6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

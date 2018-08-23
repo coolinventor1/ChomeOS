@@ -83,3 +83,17 @@ config VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT
 	    CamSV driver provide TG info and output image or statistic data.
 	    It can support 2 or more output with
 	    different effect at the same time.
+
+config MTK_SENINF
+	tristate "Mediatek mipi csi2 driver"
+	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	depends on MEDIA_CAMERA_SUPPORT
+	select V4L2_FWNODE
+	---help---
+	    This driver provides a mipi-csi2 host driver used as a
+	    interface to connect camera with Mediatek's
+	    MT8183 SOCs. It is able to handle multiple cameras
+	    simultaneously.
+
+	    To compile this driver as a module, choose M here: the
+	    module will be called mtk_seninf.

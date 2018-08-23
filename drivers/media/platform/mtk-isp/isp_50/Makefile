@@ -17,4 +17,7 @@ endif
 ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT),y)
 obj-y += camSV/
 endif
+ifeq ($(CONFIG_MTK_SENINF),y)
+obj-y += seninf/
+endif
 

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f6544d6b_ef695089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T22:46:24Z",
+      "side": 1,
+      "message": "Heh, I couldn\u0027t find anything better!",
+      "parentUuid": "6a4712f0_66561935",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "fe3b41787948e7a6847f4615b667bb69625777a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54728030_d750d854",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1

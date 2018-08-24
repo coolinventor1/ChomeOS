@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0855decc_66a13806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea3ebe55_cfb417ca",
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eaec9ff_d27253a3",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -90,6 +108,53 @@
     },
     {
       "key": {
+        "uuid": "76da41d4_c56102d7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:30:43Z",
+      "side": 1,
+      "message": "I\u0027ll just keep the color as-is then.  Less work changing all the existing patches.",
+      "parentUuid": "8cec7566_23da2709",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 39
+      },
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "635b37ec_fe331eb1",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:30:43Z",
+      "side": 1,
+      "message": "We don\u0027t use this for anything I guess?  Still fine to have it here, just weird.",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 797,
+        "endChar": 3
+      },
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afac3418_8e5139ef",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -101,6 +166,24 @@
       "writtenOn": "2018-08-24T01:08:54Z",
       "side": 1,
       "message": "Maybe we should bias-pull-up instead? And then driver will drive it low or high if it wants? Not sure it makes a big difference.",
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b5464f_ff1697fa",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:30:43Z",
+      "side": 1,
+      "message": "Oh!  I see what\u0027s happening here.  This isn\u0027t just some default state.  The pen driver isn\u0027t actually controlling this.  ...so we\u0027re taking advantage of the fact that it\u0027s default pull low to reset it and then we set it high here to un-reset it.  I guess that\u0027s OK.  I\u0027m going to disable the pull though since we\u0027re actively fighting it (IIUC pulls still take effect for outputs so that just burns juice).  I\u0027ll add a comment explaining.\n\nNOTE that IMO in general input vs. output and the actual state is more of a GPIO concept than a pinctrl concept.  You call a GPIO API (not a pinctrl one) to switch between input and output and set things high vs. low.  ...so IMO doing output high here is a bit of a hack, but it does work and it is in the bindings (and I\u0027ve done similar hacks before) so I guess it\u0027s OK.\n\n\nNOTE: I will remove the output-high from the previous patch which actually _does_ control this reset.\n\nComparing before and after with this patch and the next one.  Before (AKA patch set #1 here):\n\n # grep \u0027gpio23\\|gpio118\u0027 /sys/kernel/debug/pinctrl/3400000.pinctrl/pinconf-groups\n 23 (gpio23): input bias pull down, output drive strength (2 mA), pin output (1 level)\n 118 (gpio118): input bias pull down, output drive strength (2 mA), pin output (1 level)\n\nAfter:\n\n # grep \u0027gpio23\\|gpio118\u0027 /sys/kernel/debug/pinctrl/3400000.pinctrl/pinconf-groups\n 23 (gpio23): input bias disabled, output drive strength (2 mA), pin output (1 level)\n 118 (gpio118): input bias disabled, output drive strength (2 mA), pin output (1 level)\n\nSo the only difference is that now the pull is disabled.",
+      "parentUuid": "afac3418_8e5139ef",
       "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

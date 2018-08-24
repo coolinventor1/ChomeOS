@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "415f61a0_53884e02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-08-24T05:07:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd96996_9f682536",
+      "revId": "a4cab242755c2312cf80adc3c2d3baea15cde255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0bb1dd4_47c77f82",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
         "patchSetId": 1

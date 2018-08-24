@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b0d026_d4647d08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:08:15Z",
+      "side": 1,
+      "message": "i2cdetect -y -r 12",
+      "revId": "607317a3c274e1e305b57ac71ef3ca0ba3efa120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

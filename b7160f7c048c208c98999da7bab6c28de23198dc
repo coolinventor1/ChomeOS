@@ -16,6 +16,24 @@
       "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f392319_1fba511c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T02:48:44Z",
+      "side": 1,
+      "message": "In other words we should change to drive strength 2?  ...or keep at 6?  ...or just stop specifying drive strength everywhere?",
+      "parentUuid": "064c5c7b_8400b1d1",
+      "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

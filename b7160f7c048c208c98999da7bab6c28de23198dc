@@ -52,6 +52,24 @@
       "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7a77a2_4872e2d1",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T16:35:21Z",
+      "side": 1,
+      "message": "Furthermore, we may want to always specify drive and bias so that we don\u0027t get any unexpected situations in active or sleep modes.",
+      "parentUuid": "4916ec64_963b179a",
+      "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

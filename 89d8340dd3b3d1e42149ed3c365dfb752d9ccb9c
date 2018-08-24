@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ea3ebe55_cfb417ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:08:54Z",
+      "side": 1,
+      "message": "Definitely b:110260616",
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6eaec9ff_d27253a3",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -19,6 +36,47 @@
         "endLine": 434,
         "endChar": 39
       },
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cec7566_23da2709",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:08:54Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter. Whatever paint color you prefer.",
+      "parentUuid": "6eaec9ff_d27253a3",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 39
+      },
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afac3418_8e5139ef",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:08:54Z",
+      "side": 1,
+      "message": "Maybe we should bias-pull-up instead? And then driver will drive it low or high if it wants? Not sure it makes a big difference.",
       "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

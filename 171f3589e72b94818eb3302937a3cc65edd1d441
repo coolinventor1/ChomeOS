@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c3a679_fa6eddf2",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-08-24T02:59:49Z",
+      "side": 1,
+      "message": "CONFIG_ZRAM_LZ4_COMPRESS\u003dy implies CONFIG_LZ4_COMPRESS\u003dy, CONFIG_LZ4_COMPRESS\u003dy.\nCONFIG_LZ4_COMPRESS\u003dm may be confusing, it\u0027s better to set these 2 configs to y.",
+      "range": {
+        "startLine": 1213,
+        "startChar": 0,
+        "endLine": 1214,
+        "endChar": 23
+      },
+      "revId": "171f3589e72b94818eb3302937a3cc65edd1d441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

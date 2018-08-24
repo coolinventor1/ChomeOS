@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eaec9ff_d27253a3",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-08-24T00:14:26Z",
+      "side": 1,
+      "message": "Would it be better to just use interrupts-extended?",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 39
+      },
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

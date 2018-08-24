@@ -205,6 +205,24 @@
       "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f83c096f_8b72fed3",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T22:42:32Z",
+      "side": 1,
+      "message": "Right that we could use the \"init\" state to really make sure we avoid glitches, but without extra driver code we couldn\u0027t have \"init\" be pulled down, it would need to be pulled up.\n\nSpecifically if \"init\" is present then \"default\" won\u0027t be automatically applied until _after_ probe.  I don\u0027t think the driver would be too happy if reset was applied for the whole probe.\n\nI\u0027m not convinced that we need to make the driver change for this (we\u0027ve had a similar glitch on many previous projects), but we can kick off that work if we need to.  We can also simply avoid the \"glitch\" w/out any driver work with an initial pullup (which would get overridden by the driver driving this low) and then we could save the power and disable the pullup in default.  That relies on the default state of the pin doing the reset but is the best we could do without adding reset support to the driver.  That doesn\u0027t seem like a terrible idea actually...  Maybe in a followup patch?",
+      "parentUuid": "c6131f91_40e80d22",
+      "revId": "89d8340dd3b3d1e42149ed3c365dfb752d9ccb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

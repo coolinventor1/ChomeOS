@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "223d1f8d_e5fdee22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-08-24T23:14:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b45e413c_b6e70635",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "8b81382e52060bf1390afdded74f74921f03ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2b6fff4_22e8418a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-15T03:19:52Z",
       "side": 1,
       "message": "We need a bug for this. It could be a cumulative bug for the feature being added by this whole series.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "8b81382e52060bf1390afdded74f74921f03ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f4dc34_97f383d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-08-24T23:14:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2b6fff4_22e8418a",
       "range": {
         "startLine": 11,
         "startChar": 4,

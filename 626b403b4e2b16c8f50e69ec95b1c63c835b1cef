@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5727a5bf_7deb7b1b",
+        "filename": "drivers/media/platform/mtk-seninf/seninf_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-08-24T09:04:26Z",
+      "side": 1,
+      "message": "The union of the series (TG1 ~ TG5) is exactly the same, don\u0027t duplicate it. Just use one.",
+      "range": {
+        "startLine": 2174,
+        "startChar": 0,
+        "endLine": 2245,
+        "endChar": 26
+      },
+      "revId": "626b403b4e2b16c8f50e69ec95b1c63c835b1cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9247cf3e_71c9da31",
         "filename": "drivers/media/platform/mtk-seninf/seninf_reg.h",
         "patchSetId": 2

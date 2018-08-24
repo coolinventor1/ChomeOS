@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7fd96996_9f682536",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-24T05:02:25Z",
+      "side": 1,
+      "message": "Pi-Hsun: Can you update these 2 lines (use some generic kukui bug if there isn\u0027t anything too specific)?",
+      "parentUuid": "feec1e5f_0e07031c",
+      "revId": "a4cab242755c2312cf80adc3c2d3baea15cde255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0bb1dd4_47c77f82",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
         "patchSetId": 1

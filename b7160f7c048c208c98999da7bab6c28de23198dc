@@ -70,6 +70,24 @@
       "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c8d23b_2ed43245",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:29:27Z",
+      "side": 1,
+      "message": "Switching to 2 until sometime tells me that it doesn\u0027t work or they tell me our signals look bad.  I\u0027ll try to remember to set this actively on all pins that are outputs (it doesn\u0027t matter for inputs, right?)",
+      "parentUuid": "6f392319_1fba511c",
+      "revId": "b7160f7c048c208c98999da7bab6c28de23198dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

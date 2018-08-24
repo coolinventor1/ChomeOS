@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6c1ea63_d76ef0bb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-08-24T06:35:12Z",
+      "side": 1,
+      "message": "Please put node according base address order",
+      "revId": "f0dd10dad7f098848fe74c33fea24eff11bd1cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7e69c9_35e7942c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-08-24T06:35:12Z",
+      "side": 1,
+      "message": "Move regulator property to board dts",
+      "range": {
+        "startLine": 909,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 59
+      },
+      "revId": "f0dd10dad7f098848fe74c33fea24eff11bd1cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

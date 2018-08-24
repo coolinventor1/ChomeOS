@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "360e2405_e32cdfbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:27:48Z",
+      "side": 1,
+      "message": "Oops, forgot BUG\u003d and TEST\u003d.  It\u0027s already in the CQ though so not fixing.\n\n...there were too many useless warnings (like duplicate signature and compatible strings not being documented) in my pre-upload hook that I missed this one.",
+      "revId": "99a5c17dcc4e6b1bdf4f40d7dff9ebb8009cf68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9239ae_24a47106",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:27:48Z",
+      "side": 1,
+      "message": "Fixing this in a followup patch.  Specifically CL:I592b70b6d7b4aaa709eaa2681d55011d8decde35",
+      "range": {
+        "startLine": 577,
+        "startChar": 3,
+        "endLine": 577,
+        "endChar": 41
+      },
+      "revId": "99a5c17dcc4e6b1bdf4f40d7dff9ebb8009cf68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

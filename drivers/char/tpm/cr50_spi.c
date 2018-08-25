@@ -353,7 +353,7 @@ static int cr50_spi_probe(struct spi_device *dev)
 	init_completion(&phy->tpm_ready);
 	if (dev->irq > 0) {
 		rc = devm_request_irq(&dev->dev, dev->irq, cr50_spi_irq_handler,
-				      IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+				      IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				      "cr50_spi", phy);
 		if (rc < 0) {
 			if (rc == -EPROBE_DEFER)

@@ -123,6 +123,10 @@
 	};
 };
 
+&gcc {
+	qcom,lpass-protected;
+};
+
 &apps_rsc {
 	pm8998-rpmh-regulators {
 		compatible = "qcom,pm8998-rpmh-regulators";

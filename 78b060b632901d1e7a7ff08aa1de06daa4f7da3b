@@ -16,6 +16,24 @@
       "revId": "78b060b632901d1e7a7ff08aa1de06daa4f7da3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fa8892_c0c5fc62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-08-27T16:18:05Z",
+      "side": 1,
+      "message": "Ack.\nThanks Tomasz.\nSince we have an internal requirement of upstream changes to be posted to OTM, before posting upstream, these changes were in OTM, which led to the use of these patches as baseline.\nWe will see how to fix this going forward.\nWhen posting v7, IMGU_ABI_PAD will be replaced with __aligned(IPU3_ALIGN). Please reserve your comments for v7.",
+      "parentUuid": "64694d35_eecb7b29",
+      "revId": "78b060b632901d1e7a7ff08aa1de06daa4f7da3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

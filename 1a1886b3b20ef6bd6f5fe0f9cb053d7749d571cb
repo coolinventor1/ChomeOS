@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "108f6089_edb21d57",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-08-27T16:32:47Z",
+      "side": 1,
+      "message": "Thanks for catching.",
+      "parentUuid": "fbc769c3_ce4cb892",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 0
+      },
+      "revId": "1a1886b3b20ef6bd6f5fe0f9cb053d7749d571cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3215cf6_92eef960",
         "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-27T06:02:16Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 214,
+        "startChar": 33,
+        "endLine": 214,
+        "endChar": 34
+      },
+      "revId": "1a1886b3b20ef6bd6f5fe0f9cb053d7749d571cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f40c42b_73d12265",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-08-27T16:32:47Z",
+      "side": 1,
+      "message": "Wanted to minimize the stylistic changes on this CL and had decided to fix in a future style fix  / v7 sync up CL.",
+      "parentUuid": "a3215cf6_92eef960",
       "range": {
         "startLine": 214,
         "startChar": 33,

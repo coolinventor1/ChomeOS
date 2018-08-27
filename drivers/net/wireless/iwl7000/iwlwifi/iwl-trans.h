@@ -806,9 +806,13 @@ struct iwl_trans {
 	const struct iwl_fw_dbg_conf_tlv *dbg_conf_tlv[FW_DBG_CONF_MAX];
 	struct iwl_fw_dbg_trigger_tlv * const *dbg_trigger_tlv;
 	u32 dbg_dump_mask;
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	u8 dbg_n_dest_reg;
 	int num_blocks;
 	struct iwl_dram_data fw_mon[IWL_MAX_DEBUG_ALLOCATIONS];
+=======
+	u8 dbg_dest_reg_num;
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 
 	enum iwl_plat_pm_mode system_pm_mode;
 	enum iwl_plat_pm_mode runtime_pm_mode;

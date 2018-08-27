@@ -456,6 +456,7 @@ struct iwl_cfg {
 	u32 extra_phy_cfg_flags;
 	u32 d3_debug_data_base_addr;
 	u32 d3_debug_data_length;
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 };
 
 static const struct iwl_csr_params iwl_csr_v1 = {
@@ -486,6 +487,8 @@ static const struct iwl_csr_params iwl_csr_v2 = {
 	.mac_addr1_otp = 0x34,
 	.mac_addr0_strap = 0x38,
 	.mac_addr1_strap = 0x3C
+=======
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 };
 
 /*
@@ -536,18 +539,26 @@ extern const struct iwl_cfg iwl22000_2ac_cfg_hr;
 extern const struct iwl_cfg iwl22000_2ac_cfg_hr_cdb;
 extern const struct iwl_cfg iwl22000_2ac_cfg_jf;
 extern const struct iwl_cfg iwl22000_2ax_cfg_hr;
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 extern const struct iwl_cfg iwl9461_2ac_cfg_qu_b0_jf_b0;
 extern const struct iwl_cfg iwl9462_2ac_cfg_qu_b0_jf_b0;
 extern const struct iwl_cfg iwl9560_2ac_cfg_qu_b0_jf_b0;
 extern const struct iwl_cfg killer1550i_2ac_cfg_qu_b0_jf_b0;
 extern const struct iwl_cfg killer1550s_2ac_cfg_qu_b0_jf_b0;
 extern const struct iwl_cfg iwl22000_2ax_cfg_jf;
+=======
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 extern const struct iwl_cfg iwl22000_2ax_cfg_qnj_hr_a0_f0;
 extern const struct iwl_cfg iwl22000_2ax_cfg_qnj_hr_b0_f0;
 extern const struct iwl_cfg iwl22000_2ax_cfg_qnj_hr_b0;
 extern const struct iwl_cfg iwl22000_2ax_cfg_qnj_jf_b0;
 extern const struct iwl_cfg iwl22000_2ax_cfg_qnj_hr_a0;
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 extern const struct iwl_cfg iwl22560_2ax_cfg_su_cdb;
 #endif /* CPTCFG_IWLMVM || CPTCFG_IWLFMAC */
+=======
+extern const struct iwl_cfg iwl22000_2ax_cfg_hr_cdb;
+#endif /* CPTCFG_IWLMVM */
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 
 #endif /* __IWL_CONFIG_H__ */

@@ -158,8 +158,12 @@ static const struct iwl_tt_params iwl8000_tt_params = {
 	.apmg_not_supported = true,					\
 	.nvm_type = IWL_NVM_EXT,					\
 	.dbgc_supported = true,						\
+<<<<<<< HEAD   (879f74 CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	.min_umac_error_event_table = 0x800000,				\
 	.csr = &iwl_csr_v1
+=======
+	.min_umac_error_event_table = 0x800000
+>>>>>>> BRANCH (f0187b CHROMIUM: low_mem: log low memory notification with rate lim)
 
 #define IWL_DEVICE_8000							\
 	IWL_DEVICE_8000_COMMON,						\

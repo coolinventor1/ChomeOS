@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64694d35_eecb7b29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-27T08:03:36Z",
+      "side": 1,
+      "message": "The recommendation was also to get rid of IMGU_ABI_PAD and use __aligned(IPU3_ALIGN) there as well. Anyway, I\u0027m going to post further comments to the mailing lists and let\u0027s keep this as is to avoid introducing unnecessary changes and further delaying the main CL (which should have been submitted without this kind of dependencies first of all).",
+      "revId": "78b060b632901d1e7a7ff08aa1de06daa4f7da3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

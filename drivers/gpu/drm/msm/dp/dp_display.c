@@ -722,6 +722,13 @@ static int dp_display_enable(struct msm_dp *dp_display)
 	dp->aux->init(dp->aux, dp->parser->aux_cfg);
 
 	rc = dp->ctrl->on(dp->ctrl);
+
+	msleep(5000);
+	if (dp->panel->tpg_config) {
+		pr_err("%s: calling tpg_config\n", __func__);
+		dp->panel->tpg_config(dp->panel, true);
+		msleep(5000);
+	}
 	if (!rc)
 		dp->power_on = true;
 error:

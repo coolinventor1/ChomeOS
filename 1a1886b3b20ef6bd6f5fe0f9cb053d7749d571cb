@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc769c3_ce4cb892",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-08-27T06:02:16Z",
+      "side": 1,
+      "message": "duplicated",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 0
+      },
+      "revId": "1a1886b3b20ef6bd6f5fe0f9cb053d7749d571cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3215cf6_92eef960",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-08-27T06:02:16Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 214,
+        "startChar": 33,
+        "endLine": 214,
+        "endChar": 34
+      },
+      "revId": "1a1886b3b20ef6bd6f5fe0f9cb053d7749d571cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

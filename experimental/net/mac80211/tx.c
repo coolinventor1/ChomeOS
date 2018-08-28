@@ -1521,6 +1521,11 @@ static bool ieee80211_queue_skb(struct ieee80211_local *local,
 	if (!txqi)
 		return false;
 
+	if (local->txqs_stopped) {
+		kfree_skb(skb);
+		return true;
+	}
+
 	spin_lock_bh(&fq->lock);
 	ieee80211_txq_enqueue(local, txqi, skb);
 	spin_unlock_bh(&fq->lock);

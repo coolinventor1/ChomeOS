@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a439ff4_1a6df16b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-28T17:30:23Z",
+      "side": 1,
+      "message": "nit: this is strange formatting; we\u0027re not amazingly standard here but especially the extra carriage return seems strange.\n\nMaybe just use \"src/platform/dev/contrib/fromupstream.py\" which should put it in a pretty standard format, AKA \u0027(cherry picked from commit %s\\n %s %s)\u0027",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "37964064631d167fbbf45d3ec64c7181263c42c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

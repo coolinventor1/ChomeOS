@@ -1493,9 +1493,14 @@ static void sdhci_msm_set_clock(struct sdhci_host *host, unsigned int clock)
 		goto out;
 	}
 
+//#define FIX_MMC_CLOCK_ISSUE
+#ifdef FIX_MMC_CLOCK_ISSUE
 	sdhci_msm_hc_select_mode(host);
-
 	msm_set_clock_rate_for_bus_mode(host, clock);
+#else
+	sdhci_set_clock(host, clock);
+    return;
+#endif
 out:
 	__sdhci_msm_set_clock(host, clock);
 }

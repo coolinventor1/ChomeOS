@@ -237,6 +237,8 @@ static struct clk_branch gcc_audio_pwm_clk = {
 
 static const struct freq_tbl ftbl_gcc_blsp1_qup1_2_i2c_apps_clk[] = {
 	F(19050000, P_FEPLL200, 10.5, 1, 1),
+	F(19200000, P_XO, 1, 2, 5),
+	F(24000000, P_XO, 1, 1, 2),
 	{ }
 };
 
@@ -556,7 +558,8 @@ static const struct freq_tbl ftbl_gcc_sdcc1_apps_clk[] = {
 	F(25000000,  P_FEPLL500,		1,  1, 20),
 	F(50000000,  P_FEPLL500,		1,  1, 10),
 	F(100000000, P_FEPLL500,		1,  1, 5),
-	F(192000000, P_DDRPLL,			1,  0, 0),
+	F(167000000, P_FEPLL500,    3,  0, 0),
+	F(192000000, P_DDRPLL,		1,  0, 0),
 	{ }
 };
 
@@ -588,7 +591,7 @@ static const struct freq_tbl ftbl_gcc_apps_clk[] = {
 	F(597000000, P_DDRPLLAPSS, 1, 0, 0),
 	F(632000000, P_DDRPLLAPSS, 1, 0, 0),
 	F(672000000, P_DDRPLLAPSS, 1, 0, 0),
-	F(716000000, P_DDRPLLAPSS, 1, 0, 0),
+	F(716000000, P_DDRPLLAPSS, 2, 0, 0),
 	{ }
 };
 
@@ -698,6 +701,7 @@ static struct clk_branch gcc_crypto_ahb_clk = {
 	.halt_check = BRANCH_HALT_VOTED,
 	.clkr = {
 		.enable_reg = 0x6000,
+		.enable_reg = 0x16024,	
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "gcc_crypto_ahb_clk",
@@ -1718,6 +1722,7 @@ static const struct qcom_reset_map gcc_ipq4019_resets[] = {
 	[GCC_TCSR_BCR] = {0x22000, 0},
 	[GCC_MPM_BCR] = {0x24000, 0},
 	[GCC_SPDM_BCR] = {0x25000, 0},
+	[GCC_SDHCI_DDR_PLL_RESET] = {0x2E020, 8},
 };
 
 static const struct regmap_config gcc_ipq4019_regmap_config = {

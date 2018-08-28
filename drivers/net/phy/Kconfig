@@ -158,6 +158,13 @@ config MDIO_XGENE
 	  This module provides a driver for the MDIO busses found in the
 	  APM X-Gene SoC's.
 
+config MDIO_IPQ40XX
+        tristate "Qualcomm Atheros ipq40xx MDIO interface"
+        depends on HAS_IOMEM && OF
+        help
+          This driver supports the MDIO interface found in Qualcomm
+          Atheros ipq40xx Soc chip.
+
 endif
 
 config PHYLINK
@@ -197,6 +204,16 @@ config LED_TRIGGER_PHY
 	  Where speed is in the form:
 		<Speed in megabits>Mbps or <Speed in gigabits>Gbps
 
+comment "Switch configuration API + drivers"
+config SWCONFIG
+        tristate "Switch configuration API"
+        ---help---
+          Switch configuration API using netlink. This allows
+          you to configure the VLAN features of certain switches.
+
+config SWCONFIG_LEDS
+        bool "Switch LED trigger support"
+        depends on (SWCONFIG && LEDS_TRIGGERS)
 
 comment "MII PHY device drivers"
 
@@ -398,6 +415,12 @@ config XILINX_GMII2RGMII
 	  the Reduced Gigabit Media Independent Interface(RGMII) between
 	  Ethernet physical media devices and the Gigabit Ethernet controller.
 
+config AR40XX_PHY
+        tristate "Driver for Qualcomm Atheros IPQ40XX switches"
+        depends on HAS_IOMEM && OF
+        select SWCONFIG
+        ---help---
+          This is the driver for Qualcomm Atheros IPQ40XX ESS switches.
 endif # PHYLIB
 
 config MICREL_KS8995MA

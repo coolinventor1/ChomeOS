@@ -81,11 +81,13 @@ struct msm_pingroup {
 	unsigned mux_bit:5;
 
 	unsigned pull_bit:5;
+        unsigned pull_up_res_bit:5;
 	unsigned drv_bit:5;
 
 	unsigned oe_bit:5;
 	unsigned in_bit:5;
 	unsigned out_bit:5;
+	unsigned od_bit:5;
 
 	unsigned intr_enable_bit:5;
 	unsigned intr_status_bit:5;

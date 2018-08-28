@@ -133,6 +133,21 @@
 /* Max timeout in ms for 32k bytes */
 #define TOUT_MAX			300
 
+#define SCL_NOISE_REJECT		24
+#define SCL_NOISE_REJECT_MASK		0x3
+#define SDA_NOISE_REJECT		26
+#define SDA_NOISE_REJECT_MASK		0x3
+#define QUP_CLK_NOISE_REJECT_ENABLE	0x2
+
+#define I2C_SCL_NOISE_REJECTION(reg_val, noise_rej_val) \
+		(((reg_val) & ~(SCL_NOISE_REJECT_MASK << SCL_NOISE_REJECT)) | \
+		(((noise_rej_val) & SCL_NOISE_REJECT_MASK) << SCL_NOISE_REJECT))
+
+#define I2C_SDA_NOISE_REJECTION(reg_val, noise_rej_val) \
+		(((reg_val) & ~(SDA_NOISE_REJECT_MASK << SDA_NOISE_REJECT)) | \
+		(((noise_rej_val) & SDA_NOISE_REJECT_MASK) << SDA_NOISE_REJECT))
+
+
 /* Default values. Use these if FW query fails */
 #define DEFAULT_CLK_FREQ 100000
 #define DEFAULT_SRC_CLK 20000000
@@ -166,6 +181,7 @@ struct qup_i2c_dev {
 	struct i2c_adapter	adap;
 
 	int			clk_ctl;
+	u32			mstr_cfg;
 	int			out_fifo_sz;
 	int			in_fifo_sz;
 	int			out_blk_sz;
@@ -317,7 +333,6 @@ static int qup_i2c_wait_ready(struct qup_i2c_dev *qup, int op, bool val,
 	u32 opflags;
 	u32 status;
 	u32 shift = __ffs(op);
-	int ret = 0;
 
 	len *= qup->one_byte_t;
 	/* timeout after a wait of twice the max time */
@@ -329,28 +344,19 @@ static int qup_i2c_wait_ready(struct qup_i2c_dev *qup, int op, bool val,
 
 		if (((opflags & op) >> shift) == val) {
 			if ((op == QUP_OUT_NOT_EMPTY) && qup->is_last) {
-				if (!(status & I2C_STATUS_BUS_ACTIVE)) {
-					ret = 0;
-					goto done;
-				}
+				if (!(status & I2C_STATUS_BUS_ACTIVE))
+					return 0;
 			} else {
-				ret = 0;
-				goto done;
+				return 0;
 			}
 		}
 
 		if (time_after(jiffies, timeout)) {
-			ret = -ETIMEDOUT;
-			goto done;
+			dev_err(qup->dev, "%s:Timed out\n", __func__);
+			return -ETIMEDOUT;
 		}
 		usleep_range(len, len * 2);
 	}
-
-done:
-	if (qup->bus_err || qup->qup_err)
-		ret =  (qup->bus_err & QUP_I2C_NACK_FLAG) ? -ENXIO : -EIO;
-
-	return ret;
 }
 
 static void qup_i2c_set_write_mode_v2(struct qup_i2c_dev *qup,
@@ -844,6 +850,12 @@ static int qup_i2c_bam_do_xfer(struct qup_i2c_dev *qup, struct i2c_msg *msg,
 	}
 
 	if (ret || qup->bus_err || qup->qup_err) {
+		if (qup->bus_err & QUP_I2C_NACK_FLAG) {
+			dev_err(qup->dev, "%s:NACK from %x\n", __func__, msg->addr);
+			ret = -EAGAIN;
+		} else {
+			ret = -EIO;
+		}
 		if (qup_i2c_change_state(qup, QUP_RUN_STATE)) {
 			dev_err(qup->dev, "change to run state timed out");
 			goto desc_err;
@@ -862,8 +874,6 @@ static int qup_i2c_bam_do_xfer(struct qup_i2c_dev *qup, struct i2c_msg *msg,
 			dev_err(qup->dev, "flush timed out\n");
 
 		qup_i2c_rel_dma(qup);
-
-		ret =  (qup->bus_err & QUP_I2C_NACK_FLAG) ? -ENXIO : -EIO;
 	}
 
 desc_err:
@@ -925,8 +935,14 @@ static int qup_i2c_wait_for_complete(struct qup_i2c_dev *qup,
 		ret = -ETIMEDOUT;
 	}
 
-	if (qup->bus_err || qup->qup_err)
-		ret =  (qup->bus_err & QUP_I2C_NACK_FLAG) ? -ENXIO : -EIO;
+	if (qup->bus_err || qup->qup_err) {
+		if (qup->bus_err & QUP_I2C_NACK_FLAG) {
+			dev_err(qup->dev, "NACK from %x\n", msg->addr);
+			ret = -EAGAIN;
+		} else {
+			ret = -EIO;
+		}
+	}
 
 	return ret;
 }
@@ -1311,7 +1327,8 @@ static int qup_i2c_xfer_v2(struct i2c_adapter *adap,
 
 	/* Configure QUP as I2C mini core */
 	writel(I2C_MINI_CORE | I2C_N_VAL_V2, qup->base + QUP_CONFIG);
-	writel(QUP_V2_TAGS_EN, qup->base + QUP_I2C_MASTER_GEN);
+
+	writel(qup->mstr_cfg | QUP_V2_TAGS_EN, qup->base + QUP_I2C_MASTER_GEN);
 
 	if ((qup->is_dma)) {
 		/* All i2c_msgs should be transferred using either dma or cpu */
@@ -1425,10 +1442,12 @@ static int qup_i2c_probe(struct platform_device *pdev)
 	unsigned long one_bit_t;
 	struct resource *res;
 	u32 io_mode, hw_ver, size;
-	int ret, fs_div, hs_div;
+	int ret, fs_div, hs_div, ht_div, duty_cycle;
 	u32 src_clk_freq = DEFAULT_SRC_CLK;
 	u32 clk_freq = DEFAULT_CLK_FREQ;
+        u32 qup_clk_freq;
 	int blocks;
+	u32 noise_rej_scl, noise_rej_sda;
 
 	qup = devm_kzalloc(&pdev->dev, sizeof(*qup), GFP_KERNEL);
 	if (!qup)
@@ -1542,6 +1561,15 @@ nodma:
 		src_clk_freq = clk_get_rate(qup->clk);
 	}
 
+        if (!device_property_read_u32(qup->dev, "qup-clock-frequency",
+                                 &qup_clk_freq)) {
+                ret = clk_set_rate(qup->clk, qup_clk_freq);
+                if (ret) {
+                        dev_err(qup->dev, "Set qup clock frequency failed\n");
+                        goto fail;
+                }
+        }
+
 	/*
 	 * Bootloaders might leave a pending interrupt on certain QUP's,
 	 * so we reset the core before registering for interrupts.
@@ -1588,9 +1616,66 @@ nodma:
 	size = QUP_INPUT_FIFO_SIZE(io_mode);
 	qup->in_fifo_sz = qup->in_blk_sz * (2 << size);
 
-	fs_div = ((src_clk_freq / clk_freq) / 2) - 3;
-	hs_div = 3;
-	qup->clk_ctl = (hs_div << 8) | (fs_div & 0xff);
+        if (!device_property_read_u32(qup->dev, "duty-cycle", &duty_cycle)) {
+		fs_div = duty_cycle & 0xff;
+		hs_div = 0;
+		ht_div = (duty_cycle >> 8) & 0xff;
+	} else {
+		fs_div = (((src_clk_freq / clk_freq) / 2) - 3) & 0xff;
+		hs_div = 3;	/* min value is 3 */
+		ht_div = 0;	/* 0 means "legacy mode"; 50/50 duty cycle */
+	}
+	dev_dbg(qup->dev, "fs_div = 0x%x hs_div = 0x%x\n", fs_div, hs_div);
+
+	/* 80-NG347-3BX, page 24: bits 7:0  min value is 7 */
+	if (fs_div < 7)
+		fs_div = 7;
+
+	qup->clk_ctl = ht_div << 16 | hs_div << 8 | fs_div;
+
+	if (!device_property_read_u32(qup->dev, "noise-reject-scl", &noise_rej_scl)) {
+		if (noise_rej_scl > 3) {
+			dev_info(qup->dev,
+				"noise-reject-scl = %d, setting to 3\n",
+				noise_rej_scl);
+			noise_rej_scl = 3;
+		} else {
+			dev_info(qup->dev, "noise-reject-scl = %d\n",
+					noise_rej_scl);
+		}
+		qup->mstr_cfg = QUP_CLK_NOISE_REJECT_ENABLE;
+		/*
+		 * Enable the noise rejection
+		 */
+		writel(qup->mstr_cfg, qup->base + QUP_I2C_MASTER_GEN);
+		/*
+		 * Set SCL noise rejection values
+		 */
+		qup->clk_ctl = I2C_SCL_NOISE_REJECTION(qup->clk_ctl,
+							noise_rej_scl);
+	}
+
+	if (!device_property_read_u32(qup->dev, "noise-reject-sda", &noise_rej_sda)) {
+		if (noise_rej_sda > 3) {
+			dev_info(qup->dev,
+				"noise-reject-sda = %d, setting to 3\n",
+				noise_rej_sda);
+			noise_rej_sda = 3;
+		} else {
+			dev_info(qup->dev, "noise-reject-sda = %d\n",
+				noise_rej_sda);
+		}
+		qup->mstr_cfg = QUP_CLK_NOISE_REJECT_ENABLE;
+		/*
+		 * Enable the noise rejection
+		 */
+		writel(qup->mstr_cfg, qup->base + QUP_I2C_MASTER_GEN);
+		/*
+		 * Set SDA noise rejection values
+		 */
+		qup->clk_ctl = I2C_SDA_NOISE_REJECTION(qup->clk_ctl,
+							noise_rej_sda);
+	}
 
 	/*
 	 * Time it takes for a byte to be clocked out on the bus.
@@ -1602,6 +1687,7 @@ nodma:
 	dev_dbg(qup->dev, "IN:block:%d, fifo:%d, OUT:block:%d, fifo:%d\n",
 		qup->in_blk_sz, qup->in_fifo_sz,
 		qup->out_blk_sz, qup->out_fifo_sz);
+	qup->adap.retries = 3;
 
 	i2c_set_adapdata(&qup->adap, qup);
 	qup->adap.dev.parent = qup->dev;

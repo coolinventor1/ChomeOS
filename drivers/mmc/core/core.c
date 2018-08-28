@@ -1462,7 +1462,7 @@ u32 mmc_select_voltage(struct mmc_host *host, u32 ocr)
 		bit = fls(ocr) - 1;
 		ocr &= 3 << bit;
 		if (bit != host->ios.vdd)
-			dev_warn(mmc_dev(host), "exceeding card's volts\n");
+			dev_warn(mmc_dev(host), "exceeding card's volts:%d %d 0x%x\n", bit, host->ios.vdd, ocr);
 	}
 
 	return ocr;

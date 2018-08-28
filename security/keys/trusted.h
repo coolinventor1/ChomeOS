@@ -36,7 +36,7 @@ enum {
 	SRK_keytype = 4
 };
 
-#define TPM_DEBUG 0
+#define TPM_DEBUG 1
 
 #if TPM_DEBUG
 static inline void dump_options(struct trusted_key_options *o)

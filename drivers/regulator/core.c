@@ -46,9 +46,9 @@
 #define rdev_warn(rdev, fmt, ...)					\
 	pr_warn("%s: " fmt, rdev_get_name(rdev), ##__VA_ARGS__)
 #define rdev_info(rdev, fmt, ...)					\
-	pr_info("%s: " fmt, rdev_get_name(rdev), ##__VA_ARGS__)
-#define rdev_dbg(rdev, fmt, ...)					\
 	pr_debug("%s: " fmt, rdev_get_name(rdev), ##__VA_ARGS__)
+#define rdev_dbg(rdev, fmt, ...)					\
+	pr_info("%s: " fmt, rdev_get_name(rdev), ##__VA_ARGS__)
 
 static DEFINE_MUTEX(regulator_list_mutex);
 static LIST_HEAD(regulator_map_list);
@@ -3224,8 +3224,9 @@ static int _regulator_get_voltage(struct regulator_dev *rdev)
 		return -EINVAL;
 	}
 
-	if (ret < 0)
+	if (ret < 0) {
 		return ret;
+        }
 	return ret - rdev->constraints->uV_offset;
 }
 
@@ -4093,6 +4094,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	else if (regulator_desc->supply_name)
 		rdev->supply_name = regulator_desc->supply_name;
 
+        if (rdev->supply_name) {
 	/*
 	 * Attempt to resolve the regulator supply, if specified,
 	 * but don't return an error if we fail because we will try
@@ -4100,6 +4102,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	 */
 	if (regulator_resolve_supply(rdev))
 		rdev_dbg(rdev, "unable to resolve supply\n");
+        }
 
 	ret = set_machine_constraints(rdev, constraints);
 	if (ret < 0)

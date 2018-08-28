@@ -217,6 +217,10 @@ static int msm_config_reg(struct msm_pinctrl *pctrl,
 		*bit = g->pull_bit;
 		*mask = 3;
 		break;
+        case PIN_CONFIG_PULL_UP_RES:
+		*bit = g->pull_up_res_bit;
+		*mask = 3;
+		break;
 	case PIN_CONFIG_DRIVE_STRENGTH:
 		*bit = g->drv_bit;
 		*mask = 7;
@@ -226,6 +230,10 @@ static int msm_config_reg(struct msm_pinctrl *pctrl,
 		*bit = g->oe_bit;
 		*mask = 1;
 		break;
+        case PIN_CONFIG_DRIVE_OPEN_DRAIN:
+                *bit = g->od_bit;
+                *mask = 1;
+                break;
 	default:
 		return -ENOTSUPP;
 	}
@@ -303,6 +311,11 @@ static int msm_config_group_get(struct pinctrl_dev *pctldev,
 			return -EINVAL;
 		arg = 1;
 		break;
+       case PIN_CONFIG_DRIVE_OPEN_DRAIN:
+                arg = (arg == 1);
+                break;
+        case PIN_CONFIG_PULL_UP_RES:
+                break;
 	default:
 		return -ENOTSUPP;
 	}
@@ -383,6 +396,13 @@ static int msm_config_group_set(struct pinctrl_dev *pctldev,
 			/* disable output */
 			arg = 0;
 			break;
+                case PIN_CONFIG_DRIVE_OPEN_DRAIN:
+                        arg = 1;
+                        break;
+                case PIN_CONFIG_PULL_UP_RES:
+                        if (arg > 3 || arg < 0)
+                          arg = -1;
+		        break;
 		default:
 			dev_err(pctrl->dev, "Unsupported config parameter: %x\n",
 				param);

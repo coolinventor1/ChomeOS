@@ -36,7 +36,6 @@ static void of_get_regulation_constraints(struct device_node *np,
 	u32 pval;
 
 	constraints->name = of_get_property(np, "regulator-name", NULL);
-
 	if (!of_property_read_u32(np, "regulator-min-microvolt", &pval))
 		constraints->min_uV = pval;
 
@@ -47,11 +46,12 @@ static void of_get_regulation_constraints(struct device_node *np,
 	if (constraints->min_uV != constraints->max_uV)
 		constraints->valid_ops_mask |= REGULATOR_CHANGE_VOLTAGE;
 
-	/* Do we have a voltage range, if so try to apply it? */
-	if (constraints->min_uV && constraints->max_uV)
-		constraints->apply_uV = true;
+        /* Only one voltage?  Then make sure it's set. */
+        if (constraints->min_uV && constraints->max_uV &&
+            constraints->min_uV == constraints->max_uV)
+                constraints->apply_uV = true;
 
-	if (!of_property_read_u32(np, "regulator-microvolt-offset", &pval))
+        if (!of_property_read_u32(np, "regulator-microvolt-offset", &pval))
 		constraints->uV_offset = pval;
 	if (!of_property_read_u32(np, "regulator-min-microamp", &pval))
 		constraints->min_uA = pval;

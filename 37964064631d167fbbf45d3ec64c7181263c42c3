@@ -22,6 +22,30 @@
       "revId": "37964064631d167fbbf45d3ec64c7181263c42c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd97dd4b_61785600",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-08-28T17:49:48Z",
+      "side": 1,
+      "message": "It\u0027s not really an extra carriage return, that\u0027s just like gerrit displays it.\n\nChanged it to the fromupstream.py format.",
+      "parentUuid": "6a439ff4_1a6df16b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "37964064631d167fbbf45d3ec64c7181263c42c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -69,6 +69,24 @@
       "revId": "1f95d10d238246cc05ade34e3520fd2782278292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4756e0c_55526eb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-29T08:57:54Z",
+      "side": 1,
+      "message": "Generally we should try to minimize the number of CLs needed in CQ at the same time, to reduce the risk of conflicts, make sheriffs\u0027 lifes easier when chasing failures and just in case we need to withdraw one CL for a moment for various reasons.\n\nLet\u0027s just keep it this time, but generally let\u0027s avoid unnecessary dependencies in the future.",
+      "parentUuid": "44f2ade3_e72ff7a7",
+      "revId": "1f95d10d238246cc05ade34e3520fd2782278292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

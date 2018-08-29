@@ -70,8 +70,16 @@ struct drm_virtgpu_getparam {
 /* NO_BO flags? NO resource flag? */
 /* resource flag for y_0_top */
 struct drm_virtgpu_resource_create {
-	uint32_t target;
-	uint32_t format;
+	union {
+		struct {
+			uint32_t target;
+			uint32_t format;
+		};
+		struct {
+			uint32_t main_res; /* unused */
+			uint32_t offset;
+		} plane;
+	};
 	uint32_t bind;
 	uint32_t width;
 	uint32_t height;
@@ -90,7 +98,13 @@ struct drm_virtgpu_resource_info {
 	uint32_t bo_handle;
 	uint32_t res_handle;
 	uint32_t size;
-	uint32_t stride;
+	uint32_t offset;
+};
+
+struct drm_virtgpu_resource_plane_info {
+	uint32_t bo_handle;
+	uint32_t res_handle;
+	uint32_t offset;
 };
 
 struct drm_virtgpu_3d_box {
@@ -164,5 +178,9 @@ struct drm_virtgpu_get_caps {
 #define DRM_IOCTL_VIRTGPU_GET_CAPS \
 	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_GET_CAPS, \
 	struct drm_virtgpu_get_caps)
+
+#define DRM_IOCTL_VIRTGPU_RESOURCE_PLANE_INFO			\
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_PLANE_INFO,	\
+	struct drm_virtgpu_resource_plane_info)
 
 #endif

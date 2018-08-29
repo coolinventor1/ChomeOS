@@ -52,6 +52,13 @@
 int drm_virtio_set_busid(struct drm_device *dev, struct drm_master *master);
 int drm_virtio_init(struct drm_driver *driver, struct virtio_device *vdev);
 
+struct virtio_gpu_object_plane {
+  struct list_head list;
+  uint32_t hw_res_handle;
+  uint32_t stride;
+  uint32_t offset;
+};
+
 struct virtio_gpu_object {
 	struct drm_gem_object gem_base;
 	uint32_t hw_res_handle;
@@ -64,6 +71,7 @@ struct virtio_gpu_object {
 	struct ttm_buffer_object	tbo;
 	struct ttm_bo_kmap_obj		kmap;
 	struct ttm_bo_kmap_obj		dma_buf_vmap;
+	struct list_head planes;
 };
 #define gem_to_virtio_gpu_obj(gobj) \
 	container_of((gobj), struct virtio_gpu_object, gem_base)

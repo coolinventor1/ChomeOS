@@ -28,6 +28,7 @@
 #include <drm/drmP.h>
 #include "virtgpu_drv.h"
 #include <drm/virtgpu_drm.h>
+#include <uapi/linux/virtio_gpu.h>
 #include "ttm/ttm_execbuf_util.h"
 
 static void convert_to_hw_box(struct virtio_gpu_box *dst,
@@ -220,6 +221,63 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
 	return 0;
 }
 
+static int virtio_gpu_resource_plane_create(struct virtio_gpu_device *vgdev,
+					    struct drm_virtgpu_resource_create
+					    *rc, struct drm_file *file_priv)
+{
+	struct drm_gem_object *gobj = NULL;
+	struct virtio_gpu_object *qobj = NULL;
+	struct virtio_gpu_object_plane *plane = NULL;
+	int ret = -EINVAL;
+	uint32_t res_id;
+	struct virtio_gpu_resource_create_3d rc_3d;
+
+	if (!vgdev->has_virgl_3d)
+		return -ENOSYS;
+
+	if (rc->plane.offset == 0 || rc->size == 0)
+		return -EINVAL;
+
+	gobj = drm_gem_object_lookup(file_priv, rc->bo_handle);
+	if (gobj == NULL)
+		return -ENOENT;
+
+	qobj = gem_to_virtio_gpu_obj(gobj);
+	if (rc->plane.offset + rc->size > qobj->gem_base.size)
+		goto out;
+
+	/* Only allow adding planes in orders to make things simple */
+	list_for_each_entry(plane, &qobj->planes, list) {
+		if (rc->plane.offset <= plane->offset)
+			goto out;
+	}
+
+
+	virtio_gpu_resource_id_get(vgdev, &res_id);
+
+	rc_3d.resource_id = cpu_to_le32(res_id);
+        rc_3d.plane.main_res = cpu_to_le32(qobj->hw_res_handle);
+	rc_3d.plane.offset = cpu_to_le32(rc->plane.offset);
+	rc_3d.bind = cpu_to_le32(rc->bind);
+	rc_3d.width = cpu_to_le32(rc->width);
+	rc_3d.height = cpu_to_le32(rc->height);
+	rc_3d.depth = cpu_to_le32(rc->depth);
+	rc_3d.array_size = cpu_to_le32(rc->array_size);
+	rc_3d.last_level = cpu_to_le32(rc->last_level);
+	rc_3d.nr_samples = cpu_to_le32(rc->nr_samples);
+	rc_3d.flags = cpu_to_le32(rc->flags);
+	virtio_gpu_cmd_resource_create_3d(vgdev, &rc_3d, NULL);
+
+	plane = kmalloc(sizeof(*plane), GFP_KERNEL);
+        plane->hw_res_handle = res_id;
+	plane->offset = rc->plane.offset;
+	list_add(&plane->list, &qobj->planes);
+	ret = 0;
+out:
+	drm_gem_object_unreference_unlocked(gobj);
+	return ret;
+}
+
 static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 					    struct drm_file *file_priv)
 {
@@ -236,6 +294,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 	struct virtio_gpu_fence *fence = NULL;
 	struct ww_acquire_ctx ticket;
 	struct virtio_gpu_resource_create_3d rc_3d;
+
+	if (rc->flags & VIRTIO_GPU_RESOURCE_PLANE)
+		return virtio_gpu_resource_plane_create(vgdev, rc, file_priv);
 
 	if (vgdev->has_virgl_3d == false) {
 		if (rc->depth > 1)
@@ -346,6 +407,8 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 	struct drm_virtgpu_resource_info *ri = data;
 	struct drm_gem_object *gobj = NULL;
 	struct virtio_gpu_object *qobj = NULL;
+	struct virtio_gpu_object_plane * plane = NULL;
+	uint32_t offset = 0;
 
 	gobj = drm_gem_object_lookup(file_priv, ri->bo_handle);
 	if (gobj == NULL)
@@ -353,8 +416,17 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 
 	qobj = gem_to_virtio_gpu_obj(gobj);
 
-	ri->size = qobj->gem_base.size;
 	ri->res_handle = qobj->hw_res_handle;
+
+	list_for_each_entry(plane, &qobj->planes, list) {
+		if (ri->offset >= plane->offset) {
+			offset = plane->offset;
+			ri->res_handle = plane->hw_res_handle;
+			break;
+		}
+	}
+	ri->size = qobj->gem_base.size - offset;
+	ri->offset = offset;
 	drm_gem_object_unreference_unlocked(gobj);
 	return 0;
 }

@@ -28,6 +28,7 @@
 static void virtio_gpu_ttm_bo_destroy(struct ttm_buffer_object *tbo)
 {
 	struct virtio_gpu_object *bo;
+	struct virtio_gpu_object_plane *plane, *tmp;
 	struct virtio_gpu_device *vgdev;
 
 	bo = container_of(tbo, struct virtio_gpu_object, tbo);
@@ -35,6 +36,11 @@ static void virtio_gpu_ttm_bo_destroy(struct ttm_buffer_object *tbo)
 
 	if (bo->hw_res_handle)
 		virtio_gpu_cmd_unref_resource(vgdev, bo->hw_res_handle);
+	list_for_each_entry_safe(plane, tmp, &bo->planes, list) {
+		virtio_gpu_cmd_unref_resource(vgdev, plane->hw_res_handle);
+		kfree(plane);
+	}
+
 	if (bo->pages)
 		virtio_gpu_object_free_sg_table(bo);
 	drm_gem_object_release(&bo->gem_base);
@@ -86,6 +92,7 @@ int virtio_gpu_object_create(struct virtio_gpu_device *vgdev,
 		return ret;
 	}
 	bo->dumb = false;
+	INIT_LIST_HEAD(&bo->planes);
 	virtio_gpu_init_ttm_placement(bo, pinned);
 
 	ret = ttm_bo_init(&vgdev->mman.bdev, &bo->tbo, size, type,

@@ -216,11 +216,20 @@ struct virtio_gpu_transfer_host_3d {
 
 /* VIRTIO_GPU_CMD_RESOURCE_CREATE_3D */
 #define VIRTIO_GPU_RESOURCE_FLAG_Y_0_TOP (1 << 0)
+#define VIRTIO_GPU_RESOURCE_PLANE (1 << 1)
 struct virtio_gpu_resource_create_3d {
 	struct virtio_gpu_ctrl_hdr hdr;
 	__le32 resource_id;
-	__le32 target;
-	__le32 format;
+	union {
+		struct {
+			__le32 target;
+			__le32 format;
+		};
+		struct {
+			__le32 main_res;
+			__le32 offset;
+		} plane;
+	};
 	__le32 bind;
 	__le32 width;
 	__le32 height;

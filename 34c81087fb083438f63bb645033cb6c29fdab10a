@@ -34,6 +34,24 @@
       "revId": "34c81087fb083438f63bb645033cb6c29fdab10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695c1f80_396af4e2",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-08-29T18:03:53Z",
+      "side": 1,
+      "message": "Ok, I looked into this a bit more deeply and I don\u0027t think we want to use syscall_get_nr() here, for the following reasons. Linux saves the syscall number (that was given when the syscall was invoked by userspace) on the stack. For x86/arm64, the \"pt_regs\" struct defines how the registers are saved on the stack during a syscall/exception -- and the saved syscall number is in \"orig_ax\"(x86) or \"syscallno\"(arm64) within \"pt_regs\". For arm32, this value can be accessed through the \"syscall\" field off of the struct thread_info \"stack\" member of the task_struct. Regardless of how this stack value is accessed, it seems to only be guaranteed to be valid during the start of a syscall/exception or when a task is blocked by the scheduler. In fact, there are only 3 places in the kernel that call syscall_get_nr:\n\n1) https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/lib/syscall.c?rcl\u003db232ebed4d57a8119af30a101551255eb9e02b0c\u0026l\u003d17 is called by task_current_syscall(), which is invoked to \"Discover what a blocked task is doing\", so clearly the task in question is blocked and its valid to call syscall_get_nr\n2/3) during syscall tracing https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/kernel/trace/trace_syscalls.c?rcl\u003db232ebed4d57a8119af30a101551255eb9e02b0c\u0026l\u003d75 and seccomp https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/kernel/seccomp.c?rcl\u003db232ebed4d57a8119af30a101551255eb9e02b0c\u0026l\u003d707 , presumably, since both are executed at the entry of a syscall, they can know that nothing has changed the saved syscall field on the stack yet.\n\nIt looks like this saved syscall number gets set to special values 0/-1 to signal certain events during syscall execution (https://cs.corp.google.com/search/?q\u003d%22orig_ax+%3D%22+file:%5Esrc/third_party/kernel/v3%5C.18/+package:%5Echromeos_public$\u0026m\u003d100\u0026type\u003dcs / https://cs.corp.google.com/search/?q\u003d%22syscallno+%3D%22+file:%5Esrc/third_party/kernel/v3%5C.18/+package:%5Echromeos_public$\u0026m\u003d100\u0026type\u003dcs). So at certain times during syscall execution, the saved syscall number may be equal to 0 or -1, instead of reflecting the number provided by userspace.\n\nGranted, it doesn\u0027t seem like any of the times that ns_capable(ns, CAP_SETUID) is queried in the kernel (https://cs.corp.google.com/search/?q\u003d%22CAP_SETUID%22+file:%5Esrc/third_party/kernel/v3%5C.18/+package:%5Echromeos_public$\u0026m\u003d100\u0026type\u003dcs) would coincide with times that this variable on the stack is being set to a special value for bookkeeping in the kernel. If this is the case for sure, we could get away with calling syscall_get_nr inside ns_capable(ns, CAP_SETUID), but I don\u0027t see us having that guarantee.\n\nIf you think we have that guarantee, then I\u0027ll go ahead and use syscall_get_nr. For now I was just thinking to err on the safe side and follow the letter of the law laid out here: https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/include/asm-generic/syscall.h?rcl\u003db232ebed4d57a8119af30a101551255eb9e02b0c\u0026l\u003d27",
+      "parentUuid": "734a7336_01cfe170",
+      "revId": "34c81087fb083438f63bb645033cb6c29fdab10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

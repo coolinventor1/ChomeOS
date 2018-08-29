@@ -88,7 +88,7 @@ struct cros_ec_sensors_ec_overflow_state {
 };
 
 /* Precision of fixed point for the m values from the filter */
-#define M_PRECISION (1 << 23)
+#define M_PRECISION (1 << 16)
 
 /* Length of the filter, how long to remember entries for */
 #define TS_HISTORY_SIZE 64
@@ -111,8 +111,8 @@ struct cros_ec_sensors_ts_filter_state {
 
 	s64 temp_buf[TS_HISTORY_SIZE];
 
-	s64 median_m;
-	s64 median_error;
+	s64 m;
+	s64 error;
 };
 
 /* State data for ec_sensors iio driver. */
@@ -205,27 +205,6 @@ static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
 	return ret;
 }
 
-static int cros_ec_ring_median_cmp(const void *ts1, const void *ts2)
-{
-	return *(s64 *)ts1 - *(s64 *)ts2;
-}
-
-/*
- * cros_ec_ring_median: Gets median of an array of numbers
- *
- * For now it's implemented using an inefficient > O(n) sort then return
- * the middle element. A more optimal method would be something like
- * quickselect, but given that n = 64 we can probably live with it in the
- * name of clarity.
- *
- * Warning: the input array gets modified (sorted)!
- */
-static s64 cros_ec_ring_median(s64 *array, size_t length)
-{
-	sort(array, length, sizeof(s64), cros_ec_ring_median_cmp, NULL);
-	return array[length / 2];
-}
-
 /*
  * IRQ Timestamp Filtering
  *
@@ -259,10 +238,10 @@ static s64 cros_ec_ring_median(s64 *array, size_t length)
  *   dx[n] = x[n-1] - x[n]
  *   dy[n] = x[n-1] - x[n]
  *   m[n] = dy[n] / dx[n]
- *   median_m = median(m[n-k:n])
- *   error[i] = y[n-i] - median_m * x[n-i]
- *   median_error = median(error[:k])
- *   predicted_y = median_m * x + median_error
+ *   m = median(m[n-k:n])
+ *   error[i] = y[n-i] - m * x[n-i]
+ *   error = median(error[:k])
+ *   predicted_y = m * x + error
  *
  * Implementation differences from above:
  * - Redefined y to be actually c - b, this gives us a lot more precision
@@ -287,10 +266,13 @@ static void cros_ec_ring_ts_filter_update(
 {
 	s64 x, y;
 	s64 dx, dy;
-	s64 m; /* stored as *M_PRECISION */
-	s64 *m_history_copy = state->temp_buf;
-	s64 *error = state->temp_buf;
 	int i;
+
+	s64 sumx = 0;
+	s64 sumy = 0;
+	s64 sumxy = 0;
+	s64 sumxx = 0;
+	s64 denom;
 
 	/* we trust b the most, that'll be our independent variable */
 	x = b;
@@ -301,23 +283,11 @@ static void cros_ec_ring_ts_filter_update(
 	if (dx == 0)
 		return; /* we already have this irq in the history */
 	dy = (state->y_history[0] + state->y_offset) - y;
-	m = div64_s64(dy * M_PRECISION, dx);
-
-	/* Empty filter if we haven't seen any action in a while. */
-	if (-dx < TS_HISTORY_BORED_US)
-		state->history_len = 0;
 
 	/* Move everything over, also update offset to all absolute coords .*/
 	for (i = state->history_len - 1; i >= 1; i--) {
 		state->x_history[i] = state->x_history[i-1] + dx;
 		state->y_history[i] = state->y_history[i-1] + dy;
-
-		state->m_history[i] = state->m_history[i-1];
-		/*
-		 * Also use the same loop to copy m_history for future
-		 * median extraction.
-		 */
-		m_history_copy[i] = state->m_history[i-1];
 	}
 
 	/* Store the x and y, but remember offset is actually last sample. */
@@ -326,31 +296,33 @@ static void cros_ec_ring_ts_filter_update(
 	state->x_history[0] = 0;
 	state->y_history[0] = 0;
 
-	state->m_history[0] = m;
-	m_history_copy[0] = m;
 
 	if (state->history_len < TS_HISTORY_SIZE)
 		state->history_len++;
 
 	/* Precalculate things for the filter. */
 	if (state->history_len > TS_HISTORY_THRESHOLD) {
-		state->median_m =
-		    cros_ec_ring_median(m_history_copy, state->history_len - 1);
+		for (i = 0; i < state->history_len; i++) {
+			sumx  += state->x_history[i];
+			sumy  += state->y_history[i];
+			sumxy += state->x_history[i] * state->y_history[i];
+			sumxx += state->x_history[i] * state->x_history[i];
+		}
 
-		/*
-		 * Calculate y-intercepts as if m_median is the slope and
-		 * points in the history are on the line. median_error will
-		 * still be in the offset coordinate system.
-		 */
-		for (i = 0; i < state->history_len; i++)
-			error[i] = state->y_history[i] -
-				div_s64(state->median_m * state->x_history[i],
-					M_PRECISION);
-		state->median_error =
-			cros_ec_ring_median(error, state->history_len);
+		denom = state->history_len * sumxx - sumx * sumx;
+		if (denom == 0) {
+			state->m = 0;
+			state->error = 0;
+			printk(KERN_ERR "denom is zero\n");
+		}
+
+		state->m = div_s64((state->history_len * sumxy - sumx * sumy) * M_PRECISION,
+				   denom);
+		state->error = sumxx / denom * sumy - sumxy / denom * sumx;
 	} else {
-		state->median_m = 0;
-		state->median_error = 0;
+		state->m = 0;
+		state->error = 0;
+		printk(KERN_ERR "state->history_len is too low %d\n", state->history_len);
 	}
 }
 
@@ -370,18 +342,17 @@ static void cros_ec_ring_ts_filter_update(
  * transform.
  *
  * How to derive the formula, starting from:
- *   f(x) = median_m * x + median_error
+ *   f(x) = m * x + error
  * That's the calculated AP - EC offset (at the x point in time)
  * Undo the coordinate system transform:
- *   f(x) = median_m * (x - x_offset) + median_error + y_offset
- * Remember to undo the "y = c - b * 1000" modification:
- *   f(x) = median_m * (x - x_offset) + median_error + y_offset + x * 1000
+ *   f(x) = m * (x - x_offset) + error + y_offset
  */
 static s64 cros_ec_ring_ts_filter(struct cros_ec_sensors_ts_filter_state *state,
 				  s64 x)
 {
-	return div_s64(state->median_m * (x - state->x_offset), M_PRECISION)
-	       + state->median_error + state->y_offset + x * 1000;
+	return div_s64(state->m * (x - state->x_offset), M_PRECISION)
+	       + state->error + state->y_offset;
+
 }
 
 /*

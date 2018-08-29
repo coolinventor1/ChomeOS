@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7d05833d_fb20467b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-08-29T06:47:51Z",
+      "side": 1,
+      "message": "Yes, if readout time is too short, the flicker detection algo will crash.",
+      "parentUuid": "f3f80b0f_51a212ff",
+      "revId": "1f95d10d238246cc05ade34e3520fd2782278292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b6188bf_79d8612e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-29T06:42:15Z",
       "side": 1,
       "message": "I don\u0027t think this depends on kernel header update. Does it depend on any HAL or configuration change?",
+      "revId": "1f95d10d238246cc05ade34e3520fd2782278292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44f2ade3_e72ff7a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-08-29T06:47:51Z",
+      "side": 1,
+      "message": "no hard dependencies actually. But if approved, it will become the head of the kernel patch list.",
+      "parentUuid": "1b6188bf_79d8612e",
       "revId": "1f95d10d238246cc05ade34e3520fd2782278292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

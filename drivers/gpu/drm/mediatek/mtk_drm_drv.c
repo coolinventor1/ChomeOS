@@ -478,6 +478,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	ext_config_regs = private->config_regs;
 	/* Iterate over sibling DISP function blocks */
 	for_each_child_of_node(dev->of_node->parent, node) {
 		const struct of_device_id *of_id;

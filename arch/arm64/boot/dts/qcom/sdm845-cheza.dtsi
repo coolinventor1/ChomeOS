@@ -506,6 +506,12 @@ ap_ts_i2c: &i2c14 {
 &spi0 {
 	status = "okay";
 	spi-max-frequency = <3000000>;  /* TODO: Drop this? */
+
+	dumb@0 {
+		compatible = "a_fake_compatible_string_to_get_spidev";
+		reg = <0>;
+		spi-max-frequency = <3000000>;
+	};
 };
 
 &spi5 {

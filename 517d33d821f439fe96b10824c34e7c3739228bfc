@@ -46,6 +46,30 @@
       "revId": "517d33d821f439fe96b10824c34e7c3739228bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86810854_f5eeb790",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-30T04:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68791be1_f89d58ec",
+      "range": {
+        "startLine": 2730,
+        "startChar": 0,
+        "endLine": 2730,
+        "endChar": 35
+      },
+      "revId": "517d33d821f439fe96b10824c34e7c3739228bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

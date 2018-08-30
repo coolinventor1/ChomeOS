@@ -193,6 +193,9 @@ static int dp_extcon_connect(struct dp_usbpd *dp_usbpd, bool hpd)
 	dp_usbpd->hpd_high = hpd;
 	dp_usbpd->forced_disconnect = !hpd;
 
+	pr_err("%s: forcing the orientation to CC2\n", __func__);
+	extcon->dp_usbpd.orientation = ORIENTATION_CC2;
+
 	if (hpd)
 		extcon->dp_cb->configure(extcon->dev);
 	else

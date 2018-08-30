@@ -363,6 +363,9 @@ static void dp_display_host_init(struct dp_display_private *dp)
 	if (dp->usbpd->orientation == ORIENTATION_CC2)
 		flip = true;
 
+	if (flip)
+		pr_err("%s: DP in flip orientation\n", __func__);
+
 	dp->power->init(dp->power, flip);
 	dp->ctrl->init(dp->ctrl, flip);
 	enable_irq(dp->irq);

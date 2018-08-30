@@ -52,6 +52,24 @@
       "revId": "34c81087fb083438f63bb645033cb6c29fdab10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6973b4_8a55457f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-08-30T13:25:44Z",
+      "side": 1,
+      "message": "Here\u0027s my thinking. We only ever try to get current\u0027s current syscall number. There are basically two cases:\n\n1. We\u0027re actually servicing a syscall (setuid + friends) from a userspace thread. That thread is currently executing our code, so by definition the syscall_nr value is present and won\u0027t go away under us (saved syscall field gets reset only upon return from the syscall or when handling a signal and aborting the syscall). I\u0027m not sure whether this technically meets the \"task must be blocked\" requirement in the scheduler sense, but it\u0027s the same situation as for seccomp so I don\u0027t see why we\u0027d have to be more careful than seccomp.\n\nYou mention seccomp \"can know that nothing has changed the saved syscall field on the stack yet\". What is the change you\u0027re referring to? IIUC, the saved syscall field will only be changed (reset) when exiting the syscall, and the code search query for orig_ax being set to 0/-1/~0 seems to agree with that - or do you see a case where it doesn\u0027t or you\u0027re unsure?\n\n2. We\u0027re running a kernel thread. Note sure whether the saved syscall field has a well defined value, but in case that isn\u0027t guaranteed, we can always check whether current refers to a userspace process (I guess, haven\u0027t checked how that is done).\n\n\nI don\u0027t follow your considerations regarding ns_capable(ns, CAP_SETUID), can you elaborate why that is a factor?\n\nMy main concern is that erring on the safe side implies an increase in maintenance cost due to the additional changes in alt-syscall. It is also kinda hacky in the sense that we\u0027re tracking syscall information for other parts of the kernel, which isn\u0027t alt-syscall\u0027s purpose.",
+      "parentUuid": "695c1f80_396af4e2",
+      "revId": "34c81087fb083438f63bb645033cb6c29fdab10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

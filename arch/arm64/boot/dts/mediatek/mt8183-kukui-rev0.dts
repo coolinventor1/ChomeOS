@@ -78,7 +78,7 @@
 	status = "okay";
 	#address-cells = <1>;
 	#size-cells = <0>;
-	panel@0 {
+	panel: panel@0 {
 		compatible = "innolux,p079zca";
 		reg = <0>;
 		enable-gpios = <&pio 45 0>;

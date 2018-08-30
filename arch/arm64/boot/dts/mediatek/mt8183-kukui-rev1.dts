@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (c) 2018 Google LLC
+ */
+
+#include "mt8183-kukui-rev0.dts"
+
+&panel {
+	enable-gpios = <&pio 45 1>;
+};

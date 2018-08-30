@@ -262,7 +262,7 @@ static const struct regmap_config sx9310_regmap_config = {
 	.val_bits = 8,
 
 	.max_register = SX9310_REG_RESET,
-	.cache_type = REGCACHE_RBTREE,
+	.cache_type = REGCACHE_NONE,
 
 	.wr_table = &sx9310_writeable_regs,
 	.rd_table = &sx9310_readable_regs,
@@ -545,6 +545,8 @@ static void sx9310_push_events(struct iio_dev *indio_dev)
 	if (ret < 0) {
 		dev_err(&data->client->dev, "i2c transfer error in irq\n");
 		return;
+	} else {
+		dev_err(&data->client->dev, "stat0 = 0x%x", val);
 	}
 
 	for (chan = 0; chan < SX9310_NUM_CHANNELS; chan++) {
@@ -552,11 +554,18 @@ static void sx9310_push_events(struct iio_dev *indio_dev)
 		u64 ev;
 		bool new_prox = val & BIT(chan);
 
-		if (!data->event_enabled[chan])
+		if (!data->event_enabled[chan]) {
+			dev_err(&data->client->dev, "event on disabled chan %u", chan);
 			continue;
-		if (new_prox == data->prox_stat[chan])
+		}
+		if (new_prox == data->prox_stat[chan]) {
+			dev_err(&data->client->dev, "event on chan %u brings no new info %d", chan, new_prox);
 			/* No change on this channel. */
 			continue;
+		}
+
+		dev_err(&data->client->dev, "irq: new_prox = %s, chan = %u\n",
+			new_prox ? "close" : "far", chan);
 
 		dir = new_prox ? IIO_EV_DIR_FALLING : IIO_EV_DIR_RISING;
 		ev = IIO_UNMOD_EVENT_CODE(IIO_PROXIMITY, chan,
@@ -638,6 +647,8 @@ static int sx9310_write_event_config(struct iio_dev *indio_dev,
 			goto out_undo_chan;
 	}
 
+	dev_err(&indio_dev->dev, "channel %u to state %u", sx_channel, state);
+
 	data->event_enabled[sx_channel] = state;
 	goto out_unlock;
 
@@ -680,11 +691,46 @@ static ssize_t sx9310_uid_show(struct device *dev,
 		return sprintf(buf, "%s\n", acpi_device_uid(adev));
 }
 
+static ssize_t sx9310_config_show(struct device *dev,
+								  struct device_attribute *attr,
+								  char *buf)
+{
+	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
+	struct sx9310_data *data = iio_priv(indio_dev);
+
+	int ret;
+	unsigned int prox_ctrl_3;
+	unsigned int prox_ctrl_7;
+	unsigned int prox_ctrl_9;
+
+	mutex_lock(&data->mutex);
+	ret = regmap_read(data->regmap, SX9310_REG_PROX_CTRL3, &prox_ctrl_3);
+	if (ret < 0) goto out;
+	ret = regmap_read(data->regmap, SX9310_REG_PROX_CTRL7, &prox_ctrl_7);
+	if (ret < 0) goto out;
+	ret = regmap_read(data->regmap, SX9310_REG_PROX_CTRL9, &prox_ctrl_9);
+
+out:
+	mutex_unlock(&data->mutex);
+
+	if (ret < 0)
+		return 0;
+	return sprintf(buf,
+					"PROX_CTRL_3 = 0x%x\n"
+					"PROX_CTRL_7 = 0x%x\n"
+					"PROX_CTRL_9 = 0x%x\n",
+					prox_ctrl_3,
+					prox_ctrl_7,
+					prox_ctrl_9);
+}
+
 static IIO_DEVICE_ATTR(uid, 0444, sx9310_uid_show, NULL, 0);
+static IIO_DEVICE_ATTR(config, 0444, sx9310_config_show, NULL, 0);
 
 static struct attribute *sx9310_attributes[] = {
 	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
 	&iio_dev_attr_uid.dev_attr.attr,
+	&iio_dev_attr_config.dev_attr.attr,
 	NULL,
 };
 
@@ -819,13 +865,23 @@ struct sx9310_reg_config {
 	const char *register_name;
 	u8 reg;
 	u8 def;
+	int force_default;
 };
 
 #define SX9310_REG_CONFIG(_name, _reg, _def) \
 { \
 	.register_name = SX9310_ACPI_NAME ",reg_" _name, \
 	.reg = SX9310_REG_##_reg, \
-	.def = _def \
+	.def = _def, \
+	.force_default = 0, \
+}
+
+#define SX9310_REG_NOACPI_CONFIG(_name, _reg, _def) \
+{ \
+	.register_name = SX9310_ACPI_NAME ",reg_" _name, \
+	.reg = SX9310_REG_##_reg, \
+	.def = _def, \
+	.force_default = 1, \
 }
 
 static const struct sx9310_reg_config sx9310_default_regs[] = {
@@ -844,26 +900,26 @@ static const struct sx9310_reg_config sx9310_default_regs[] = {
 	 * Turning the detection on before the configuration values are set to
 	 * good values can cause the device to return erroneous readings.
 	 */
-	SX9310_REG_CONFIG("prox_ctrl0",  PROX_CTRL0,  0x10),
-	SX9310_REG_CONFIG("prox_ctrl1",  PROX_CTRL1,  0x00),
-	SX9310_REG_CONFIG("prox_ctrl2",  PROX_CTRL2,  0x84),
-	SX9310_REG_CONFIG("prox_ctrl3",  PROX_CTRL3,  0x0F),
-	SX9310_REG_CONFIG("prox_ctrl4",  PROX_CTRL4,  0x07),
-	SX9310_REG_CONFIG("prox_ctrl5",  PROX_CTRL5,  0xC2),
-	SX9310_REG_CONFIG("prox_ctrl6",  PROX_CTRL6,  0x20),
-	SX9310_REG_CONFIG("prox_ctrl7",  PROX_CTRL7,  0x0D),
-	SX9310_REG_CONFIG("prox_ctrl8",  PROX_CTRL8,  0x8D),
-	SX9310_REG_CONFIG("prox_ctrl9",  PROX_CTRL9,  0x43),
-	SX9310_REG_CONFIG("prox_ctrl10", PROX_CTRL10, 0x11),
-	SX9310_REG_CONFIG("prox_ctrl11", PROX_CTRL11, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl12", PROX_CTRL12, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl13", PROX_CTRL13, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl14", PROX_CTRL14, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl15", PROX_CTRL15, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl16", PROX_CTRL16, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl17", PROX_CTRL17, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl18", PROX_CTRL18, 0x00),
-	SX9310_REG_CONFIG("prox_ctrl19", PROX_CTRL19, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl0",  PROX_CTRL0,  0x42),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl1",  PROX_CTRL1,  0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl2",  PROX_CTRL2,  0x84),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl3",  PROX_CTRL3,  0x0F),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl4",  PROX_CTRL4,  0x3F),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl5",  PROX_CTRL5,  0xC7),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl6",  PROX_CTRL6,  0x20),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl7",  PROX_CTRL7,  0x0D),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl8",  PROX_CTRL8,  0x8D),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl9",  PROX_CTRL9,  0x1B),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl10", PROX_CTRL10, 0x1E),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl11", PROX_CTRL11, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl12", PROX_CTRL12, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl13", PROX_CTRL13, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl14", PROX_CTRL14, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl15", PROX_CTRL15, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl16", PROX_CTRL16, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl17", PROX_CTRL17, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl18", PROX_CTRL18, 0x00),
+	SX9310_REG_NOACPI_CONFIG("prox_ctrl19", PROX_CTRL19, 0x00),
 	SX9310_REG_CONFIG("sar_ctrl0",   SAR_CTRL0,   0x50),
 	SX9310_REG_CONFIG("sar_ctrl1",   SAR_CTRL1,   0x8A),
 	SX9310_REG_CONFIG("sar_ctrl2",   SAR_CTRL2,   0x3C),
@@ -882,17 +938,22 @@ static int sx9310_read_register_property(struct acpi_device *adev,
 		return 0;
 	}
 
-	ret = acpi_dev_get_property(adev, cfg->register_name,
-				    ACPI_TYPE_INTEGER, &acpi_value);
-	switch (ret) {
-	case -EPROTO:
-		dev_err(&adev->dev, "ACPI property %s typed incorrectly\n",
-			cfg->register_name);
-		break;
-	case -EINVAL:
-		dev_dbg(&adev->dev, "property %s missing from ACPI\n",
-			cfg->register_name);
-		break;
+	if (!cfg->force_default) {
+		ret = acpi_dev_get_property(adev, cfg->register_name,
+					    ACPI_TYPE_INTEGER, &acpi_value);
+		switch (ret) {
+		case -EPROTO:
+			dev_err(&adev->dev, "ACPI property %s typed incorrectly\n",
+				cfg->register_name);
+			break;
+		case -EINVAL:
+			dev_dbg(&adev->dev, "property %s missing from ACPI\n",
+				cfg->register_name);
+			break;
+		}
+	} else {
+		dev_warn(&adev->dev, "register %s will be set to default value %x\n",
+			 cfg->register_name, cfg->def);
 	}
 
 	*value = acpi_value ? (u8)acpi_value->integer.value : cfg->def;

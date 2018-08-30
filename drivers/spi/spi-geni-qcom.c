@@ -147,7 +147,7 @@ static int setup_fifo_params(struct spi_device *spi_slv,
 	u32 cpol = readl(se->base + SE_SPI_CPOL);
 	u32 cpha = readl(se->base + SE_SPI_CPHA);
 	u32 demux_sel, clk_sel, m_clk_cfg, idx, div;
-	int ret = 0;
+	int ret;
 	u32 demux_output_inv = 0;
 
 	loopback_cfg &= ~LOOPBACK_MSK;
@@ -214,7 +214,7 @@ static int spi_geni_prepare_transfer_hardware(struct spi_master *spi)
 
 	if (!mas->setup) {
 		unsigned int proto = geni_se_read_proto(se);
-		unsigned int major, minor, step, ver;
+		unsigned int major, minor, ver;
 
 		if (proto != GENI_SE_SPI) {
 			dev_err(mas->dev, "Invalid proto %d\n", proto);
@@ -235,7 +235,6 @@ static int spi_geni_prepare_transfer_hardware(struct spi_master *spi)
 		ver = geni_se_get_qup_hw_version(se);
 		major = GENI_SE_VERSION_MAJOR(ver);
 		minor = GENI_SE_VERSION_MINOR(ver);
-		step = GENI_SE_VERSION_STEP(ver);
 
 		if (major == 1 && minor == 0)
 			mas->oversampling = 2;
@@ -252,7 +251,7 @@ static void setup_fifo_xfer(struct spi_transfer *xfer,
 	u32 m_param = 0;
 	struct geni_se *se = &mas->se;
 	u32 spi_tx_cfg = readl(se->base + SE_SPI_TRANS_CFG);
-	u32 trans_len = 0;
+	u32 trans_len;
 
 	if (xfer->bits_per_word != mas->cur_word_len) {
 		spi_setup_word_len(mas, mode, xfer->bits_per_word);

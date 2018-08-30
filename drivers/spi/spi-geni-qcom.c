@@ -66,7 +66,7 @@ static irqreturn_t geni_spi_isr(int irq, void *data);
 
 struct spi_geni_master {
 	struct geni_se se;
-	unsigned int irq;
+	int irq;
 	struct device *dev;
 	unsigned int rx_fifo_depth;
 	unsigned int tx_fifo_depth;

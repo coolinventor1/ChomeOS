@@ -428,22 +428,22 @@ camera: &i2c7 {
 	interrupt-parent = <&gpio1>;
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
 
-	throttler-opps = <&cl0_opp03    /* little cores: 1.008 GHz */
-			  &cl1_opp05    /* big cores: 1.416 GHz */
-			  &gpu_opp03>;  /* GPU: 500 MHz */
+	throttler-opps = <&cl0_opp02    /* little cores: 816 MHz */
+			  &cl1_opp03    /* big cores: 1.008 GHz */
+			  &gpu_opp02>;  /* GPU: 400 MHz */
 };
 
 /* add labels to OPPs used for throttling */
 &cluster0_opp {
-	cl0_opp03: opp03 {};
+	cl0_opp02: opp02 {};
 };
 
 &cluster1_opp {
-	cl1_opp05: opp05 {};
+	cl1_opp03: opp03 {};
 };
 
 &gpu_opp_table {
-	gpu_opp03: opp03 {};
+	gpu_opp02: opp02 {};
 };
 
 &cru {

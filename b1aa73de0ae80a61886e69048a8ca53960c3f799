@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b827e31_4aadf7e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-31T03:30:49Z",
+      "side": 1,
+      "message": "https://cros-goldeneye.corp.google.com/chromeos/healthmonitoring/buildDetails?buildbucketId\u003d8936789700372616048",
+      "revId": "b1aa73de0ae80a61886e69048a8ca53960c3f799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

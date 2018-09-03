@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6901cd4_782e6f4c",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-03T11:15:55Z",
+      "side": 1,
+      "message": "Is it safe to allow this for non-initial user namespaces? The entries in the hashtable are global, so would take effect outside the user namespace as well?",
+      "range": {
+        "startLine": 272,
+        "startChar": 17,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243c5e83_6cc0a7a2",
+        "filename": "security/security.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-03T11:15:55Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be in the LSM hook function, which merely gets invoked here?",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7f50d9_ae48415d",
+        "filename": "security/security.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-03T11:15:55Z",
+      "side": 1,
+      "message": "Same here: You don\u0027t want security/security.c know anything about the specific business logic for a specific LSM, but merely invoke a hook function. The point is that LSMs should be cleanly separated from the core kernel.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 1066,
+        "endChar": 0
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

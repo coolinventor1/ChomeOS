@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebbc39b9_14daa30e",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-04T07:56:01Z",
+      "side": 1,
+      "message": "In other cases, you only touch host-\u003ebase + tune_reg in the else branch.\n\nShould it be:\nif (host-\u003etop_base !\u003d NULL) {\n...\n} else {\n   writel(0, host-\u003ebase + tune_reg);\n}\n\n?",
+      "revId": "f757d75474bb752ebb8fd4fd8adc5c5425745d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "136f76bc_d6f0112a",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-04T07:56:01Z",
+      "side": 1,
+      "message": "We want to keep top_base NULL if the resource if not present, but we should still fail on ioremap error. Something like this?\n\nres \u003d platform_get_resource(pdev, IORESOURCE_MEM, 1);\nif (res) {\n  host-\u003etop_base \u003d devm_ioremap_resource(\u0026pdev-\u003edev, res);\n  if (IS_ERR(host-\u003etop_base)) {\n     ret \u003d PTR_ERR(host-\u003etop_base);\n     goto host_free;\n  }\n}\n\n(setting host-\u003etop_base \u003d NULL should not be needed as host is kzalloc\u0027ed by mmc_alloc_host)",
+      "revId": "f757d75474bb752ebb8fd4fd8adc5c5425745d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

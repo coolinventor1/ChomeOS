@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a66536_45930b00",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-04T17:21:19Z",
+      "side": 0,
+      "message": "These are concerning.\n\nHugo: PTAL",
+      "revId": "9da6f4f38d2caa1cab12e1fe27ccdb656d28d6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

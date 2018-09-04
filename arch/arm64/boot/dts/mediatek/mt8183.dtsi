@@ -244,11 +244,13 @@
 	};
 
 	gce: gce@10238000 {
-		compatible = "mediatek,mt8183-gce", "mediatek,mt8173-gce";
-		reg = <0 10238000 0 0x4000>;
+		compatible = "mediatek,mt8183-gce";
+		reg = <0 0x10238000 0 0x4000>;
 		interrupts = <GIC_SPI 162 IRQ_TYPE_LEVEL_LOW>;
 		thread-num = <CMDQ_THR_MAX_COUNT>;
-		#mbox-cells = <4>;
+		#mbox-cells = <3>;
+		#gce-event-cells = <1>;
+		#gce-subsys-cells = <2>;
 		clocks = <&infracfg CLK_INFRA_GCE>;
 		clock-names = "gce";
 	};

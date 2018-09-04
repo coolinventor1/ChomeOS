@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "32acabdf_ffb63c09",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-04T08:13:24Z",
+      "side": 1,
+      "message": "host-\u003etop_base !\u003d NULL for consistency",
+      "revId": "f757d75474bb752ebb8fd4fd8adc5c5425745d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b612e302_14b21c1d",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-04T08:13:24Z",
+      "side": 1,
+      "message": "ditto, either host-\u003etop_base !\u003d NULL or host-\u003etop_base, but be consistent within the file.",
+      "revId": "f757d75474bb752ebb8fd4fd8adc5c5425745d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "136f76bc_d6f0112a",
         "filename": "drivers/mmc/host/mtk-sd.c",
         "patchSetId": 11

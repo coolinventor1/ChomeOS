@@ -809,6 +809,7 @@
 		reg = <0 0x14014000 0 0x1000>;
 		interrupts = <GIC_SPI 236 IRQ_TYPE_LEVEL_LOW 0>;
 		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		mediatek,syscon-dsi = <&mmsys 0x140>;
 		clocks = <&mmsys CLK_MM_DSI0_MM>,
 			<&mmsys CLK_MM_DSI0_IF>,
 			<&mipi_tx0>;

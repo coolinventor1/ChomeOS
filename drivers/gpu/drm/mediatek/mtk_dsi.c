@@ -1243,7 +1243,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to ioremap memory: %d\n", ret);
 		goto err_unregister_host;
 	}
-
+	ext_dsi_regs = dsi->regs;
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy)) {
 		ret = PTR_ERR(dsi->phy);
@@ -1306,6 +1306,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	if (ret) {
 		ret = -EPROBE_DEFER;
 		goto err_unregister_host;
+	}
+
+	ret = mtk_drm_dsi_debugfs_init();
+	if (ret) {
+		dev_err(dev, "Failed to initialize dsi debugfs\n");
+		return ret;
 	}
 
 	return 0;

@@ -687,6 +687,7 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_dpi_driver,
 	&mtk_drm_platform_driver,
 	&mtk_mipi_tx_driver,
+	&mtk_mt8183_mipi_tx_driver,
 	&mtk_dsi_driver,
 };
 

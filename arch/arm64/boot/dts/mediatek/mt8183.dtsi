@@ -681,7 +681,7 @@
 	mipi_tx0: mipi-dphy@11e50000 {
 		compatible = "mediatek,mt8183-mipi-tx";
 		reg = <0 0x11e50000 0 0x1000>;
-		clocks = <&infracfg CLK_APMIXED_MIPID0_26M>;
+		clocks = <&apmixedsys CLK_APMIXED_MIPID0_26M>;
 		clock-names = "ref_clk";
 		#clock-cells = <0>;
 		#phy-cells = <0>;

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f24b50e_0f882f27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T09:50:50Z",
+      "side": 1,
+      "message": "V4L2_BUF_TYPE_META_OUTPUT is added by a patch on the mailing list (https://patchwork.kernel.org/patch/9976295/), please apply it instead and isolate Mediatek-specific changes from generic ones.",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "5a48ecd830ebb59a5c512891a32f6b2a9f7a611c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e5b7a8_944c238d",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T09:50:50Z",
+      "side": 1,
+      "message": "What kind of data is stored using these formats? RAW frames, YUV frames, metadata? Please provide a bit more information about them.",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 76
+      },
+      "revId": "5a48ecd830ebb59a5c512891a32f6b2a9f7a611c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

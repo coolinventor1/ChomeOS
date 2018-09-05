@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb93d29c_1820707d",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_common.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T09:45:57Z",
+      "side": 1,
+      "message": "DeviceTree bindings should describe particular hardware blocks. V4L2 is just a Linux implementation detail, not related to the hardware in the SoC. The bindings should be defined in a generic way, so a system not using V4L2, possibly not even Linux, could enumerate and use the hardware, with appropriate drivers.",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34cd093_02abc89d",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T09:45:57Z",
+      "side": 1,
+      "message": "Why do we need this? We have IOMMU, so we shouldn\u0027t need to allocate contiguous memory.\n\nGenerally we don\u0027t use CMA on Chrome OS, so we would prefer to eliminate the need for this.",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

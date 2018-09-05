@@ -52,6 +52,24 @@
       "revId": "9da6f4f38d2caa1cab12e1fe27ccdb656d28d6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2deaf22c_f87a75c8",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-05T04:18:57Z",
+      "side": 0,
+      "message": "I\u0027m not sure you did quite enough research here, or if you did you didn\u0027t document it.  PPPOLAC is not an upstream config.  Do a \u0027git grep\u0027 on v4.4 and then a \u0027git blame\u0027 on the config option.  You\u0027ll see it came from commit 224e3d846f97 (\"net: add PPP on L2TP Access Concentrator (PPPoLAC) driver.\").  AKA \u003chttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/224e3d846f97\u003e.  That\u0027s an Android change.\n\nNow it\u0027s possible that the Android tree has changed and this option is no longer relevant, but it would be good to spend the time to dig through the history and see if possibly we just forgot to pick some change?\n\nAnyway, I\u0027ll shut up now and let you folks figure out what the right options are.",
+      "parentUuid": "9572eb8c_a32da394",
+      "revId": "9da6f4f38d2caa1cab12e1fe27ccdb656d28d6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

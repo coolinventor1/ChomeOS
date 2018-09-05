@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8920db2_c0898b25",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-05T17:23:48Z",
+      "side": 1,
+      "message": "Not sure I understand. The way we\u0027re doing it is to always convert from the UID as seen in a specific namespace to a kernel UID. This conversion happens in lines 251/252. That way for all the bookkeeping and checking we do we are working off of kernel UIDs (aka the user UIDs have been *de-namespaced*). Since we enforce that the translation always happens before writing hash table entries, I dont think theres any way a process in a non-init user namespace should be able to do what you\u0027re saying. We also do the conversion before checking the list (in lsm.c).",
+      "parentUuid": "a6901cd4_782e6f4c",
+      "range": {
+        "startLine": 272,
+        "startChar": 17,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "243c5e83_6cc0a7a2",
         "filename": "security/security.c",
         "patchSetId": 65
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cd203995_154a94d2",
+        "filename": "security/security.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-05T17:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243c5e83_6cc0a7a2",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 2
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d7f50d9_ae48415d",
         "filename": "security/security.c",
         "patchSetId": 65
@@ -68,6 +116,30 @@
       "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5448141_69f37b07",
+        "filename": "security/security.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-05T17:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7f50d9_ae48415d",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 1066,
+        "endChar": 0
+      },
+      "revId": "0e60c96b24265588bd7f91baf0681041dd705200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

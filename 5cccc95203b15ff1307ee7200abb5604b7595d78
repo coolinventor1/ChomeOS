@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2c0cf9f_d1e614c7",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-09-05T21:25:19Z",
+      "side": 1,
+      "message": "This wasn\u0027t done earlier in qcom_geni_serial_startup() (but it was in qcom_geni_console_setup()). I guess this extra stop of RX for the \u0027uart\u0027 shouldn\u0027t do any harm.",
+      "range": {
+        "startLine": 868,
+        "startChar": 1,
+        "endLine": 868,
+        "endChar": 33
+      },
+      "revId": "5cccc95203b15ff1307ee7200abb5604b7595d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

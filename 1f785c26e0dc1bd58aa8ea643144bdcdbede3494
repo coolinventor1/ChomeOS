@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac85f73b_0bc3aa2a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T07:26:06Z",
+      "side": 1,
+      "message": "Having two nodes with the same register addresses suggests that there is some design issue, either in the bindings or actual driver. If there is a hardware block with registers at 0x14000000, with multiple functions, it should likely be modeled as one DT node, with sub-nodes for those different functions.",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 3
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a7ddbf_20bc11ca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T07:26:06Z",
+      "side": 1,
+      "message": "Same comment as for mdp-camin*.",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 3
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0572591a_4300d1f8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T07:26:06Z",
+      "side": 1,
+      "message": "Same comment as for mdp-camin*.",
+      "range": {
+        "startLine": 932,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 3
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fac3d3_05bf277d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-05T07:26:06Z",
+      "side": 1,
+      "message": "Same comment as for mdp-camin*.",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 956,
+        "endChar": 3
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

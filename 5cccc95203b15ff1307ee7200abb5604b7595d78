@@ -22,6 +22,30 @@
       "revId": "5cccc95203b15ff1307ee7200abb5604b7595d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4760c3ff_f9a73b38",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-05T21:31:54Z",
+      "side": 1,
+      "message": "That was my assumption.",
+      "parentUuid": "f2c0cf9f_d1e614c7",
+      "range": {
+        "startLine": 868,
+        "startChar": 1,
+        "endLine": 868,
+        "endChar": 33
+      },
+      "revId": "5cccc95203b15ff1307ee7200abb5604b7595d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

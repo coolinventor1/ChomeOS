@@ -70,6 +70,24 @@
       "revId": "9da6f4f38d2caa1cab12e1fe27ccdb656d28d6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3876c0ad_d962327c",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-05T17:36:09Z",
+      "side": 0,
+      "message": "Doug, I didn\u0027t research any further since if I had noticed the option wasn\u0027t available in 4.14, I would have raised a red flag on that review. My assumption is regardless of why, if a config option isn\u0027t present in a kernel, whatever functionality it represents isn\u0027t going to be present either (since the \"enable\" is a NOP).\n\nAnd thank you again for pointing this out - at least Hugo can figure out now what is missing from 4.14 in order to make sure devices running 4.14 kernel will pass CTS.",
+      "parentUuid": "2deaf22c_f87a75c8",
+      "revId": "9da6f4f38d2caa1cab12e1fe27ccdb656d28d6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

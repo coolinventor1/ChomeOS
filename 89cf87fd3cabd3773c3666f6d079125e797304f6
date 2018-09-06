@@ -16,6 +16,24 @@
       "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a082f99_e0e37323",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297743
+      },
+      "writtenOn": "2018-09-06T10:46:24Z",
+      "side": 1,
+      "message": "Ok, we would confirm with VPU owner. If it is not mandatory, we would remove it later.",
+      "parentUuid": "28f5ef39_35511c35",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

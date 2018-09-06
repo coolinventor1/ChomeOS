@@ -234,20 +234,34 @@ static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
 	return cnt;
 }
 
+static void cros_ec_lpc_call_notifier_chains(struct cros_ec_device *ec_dev) {
+	if (ec_dev->mkbp_event_supported) {
+		blocking_notifier_call_chain(&ec_dev->timestamp_notifier,
+					     0, ec_dev);
+
+		if (cros_ec_get_next_event(ec_dev) > 0)
+			blocking_notifier_call_chain(&ec_dev->event_notifier,
+						     0, ec_dev);
+	}
+}
+
 static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
-
-	if (ec_dev->mkbp_event_supported &&
-	    cros_ec_get_next_event(ec_dev) > 0)
-		blocking_notifier_call_chain(&ec_dev->event_notifier,
-					     0, ec_dev);
+	cros_ec_lpc_call_notifier_chains(ec_dev);
 }
 
 static irqreturn_t cros_ec_lpc_sync_irq_handler(int dummy, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
 	ec_dev->last_event_time = cros_ec_get_time_ns();
+	return IRQ_WAKE_THREAD;
+}
+
+static irqreturn_t cros_ec_lpc_sync_irq_thread(int irq, void *data)
+{
+	struct cros_ec_device *ec_dev = data;
+	cros_ec_lpc_call_notifier_chains(ec_dev);
 	return IRQ_HANDLED;
 }
 
@@ -299,7 +313,9 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 
 	irq = platform_get_irq(pdev, 0);
 	if (irq > 0) {
-		ret = devm_request_irq(dev, irq, cros_ec_lpc_sync_irq_handler,
+		ret = devm_request_threaded_irq(dev, irq,
+				       cros_ec_lpc_sync_irq_handler,
+				       cros_ec_lpc_sync_irq_thread,
 				       IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				       dev->driver->name, ec_dev);
 		if (ret < 0) {

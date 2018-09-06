@@ -118,6 +118,8 @@ struct cros_ec_sensors_ring_state {
 	/* Notifier to kick to the interrupt */
 	struct notifier_block notifier;
 
+	struct notifier_block timestamp_notifier;
+
 	/* Preprocessed ring to send to kfifo */
 	struct cros_ec_sensors_ring_sample *ring;
 
@@ -298,9 +300,11 @@ static void cros_ec_ring_ts_filter_update(
 	dy = (state->y_history[0] + state->y_offset) - y;
 	m = div64_s64(dy * M_PRECISION, dx);
 
+#if 0
 	/* Empty filter if we haven't seen any action in a while. */
 	if (-dx < TS_HISTORY_BORED_US)
 		state->history_len = 0;
+#endif
 
 	/* Move everything over, also update offset to all absolute coords .*/
 	for (i = state->history_len - 1; i >= 1; i--) {
@@ -837,6 +841,18 @@ ring_handler_end:
 	state->fifo_timestamp[LAST_TS] = current_timestamp;
 }
 
+static int cros_ec_timestamp_save(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct cros_ec_sensors_ring_state *state = container_of(nb,
+		struct cros_ec_sensors_ring_state,
+		timestamp_notifier);
+	struct cros_ec_device *ec = state->core.ec;
+
+	state->fifo_timestamp[NEW_TS] = ec->last_event_time;
+	return NOTIFY_OK;
+}
+
 static int cros_ec_ring_event(struct notifier_block *nb,
 	unsigned long queued_during_suspend, void *_notify)
 {
@@ -858,7 +874,6 @@ static int cros_ec_ring_event(struct notifier_block *nb,
 		return NOTIFY_OK;
 
 	state->fifo_info.info = ec->event_data.data.sensor_fifo.info;
-	state->fifo_timestamp[NEW_TS] = ec->last_event_time;
 	cros_ec_ring_handler(state);
 	return NOTIFY_OK;
 }
@@ -1010,11 +1025,14 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 
 	/* register the notifier that will act as a top half interrupt. */
 	state->notifier.notifier_call = cros_ec_ring_event;
+	state->timestamp_notifier.notifier_call = cros_ec_timestamp_save;
 	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
 					       &state->notifier);
 	if (ret < 0) {
 		dev_warn(&indio_dev->dev, "failed to register notifier\n");
 	}
+	ret = blocking_notifier_chain_register(&ec_device->timestamp_notifier,
+					       &state->timestamp_notifier);
 	return ret;
 }
 

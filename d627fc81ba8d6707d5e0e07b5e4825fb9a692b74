@@ -22,6 +22,30 @@
       "revId": "d627fc81ba8d6707d5e0e07b5e4825fb9a692b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ebd510_e1d611e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-09-06T00:30:21Z",
+      "side": 1,
+      "message": "Hmm ... maybe I should add a \"--subject\" option to my merge script. I\u0027ll look into it.",
+      "parentUuid": "6c824c9b_2eaa7906",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 64
+      },
+      "revId": "d627fc81ba8d6707d5e0e07b5e4825fb9a692b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

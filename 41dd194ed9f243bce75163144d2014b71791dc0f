@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe1abece_cdc6d56b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-seninf.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T09:42:03Z",
+      "side": 1,
+      "message": "There are only 2 entries and all are required, so there is no value in having reg-names.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "41dd194ed9f243bce75163144d2014b71791dc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7550231_7630e4d0",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-seninf.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T09:42:03Z",
+      "side": 1,
+      "message": "Please use high level names, which represent the meaning of clock inputs to this hardware block, without referring to names specific to the SoC clock controller.",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "41dd194ed9f243bce75163144d2014b71791dc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b3a6b6_207ca8c4",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-seninf.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T09:42:03Z",
+      "side": 1,
+      "message": "With this hardware block modeled using the PHY subsystem, sensors would be directly linked to respective capture devices (camSV or P1) and PHY would be just an auxiliary device, linked from camSV/P1 using PHY bindings.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "41dd194ed9f243bce75163144d2014b71791dc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

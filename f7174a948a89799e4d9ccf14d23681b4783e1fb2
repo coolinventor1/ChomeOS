@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "414eb72b_3c424613",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2018-09-06T20:10:57Z",
+      "side": 1,
+      "message": "My feeling is that since there is already an api to do wait, then no need to introduce some custom logic/data to do wait in code again. Any way, I don\u0027t have a strong feeling about that. Not a big issue.",
+      "parentUuid": "02a79dd8_12b9d175",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 20
+      },
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebfc1b16_99d21ca8",
         "filename": "include/uapi/drm/virtgpu_drm.h",
         "patchSetId": 1

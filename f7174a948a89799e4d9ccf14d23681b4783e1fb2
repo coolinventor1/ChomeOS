@@ -16,6 +16,24 @@
       "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b04d1e_88580414",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-09-06T19:43:17Z",
+      "side": 1,
+      "message": "This is allowed because the drm_ioctl function handles mismatches between userspace size (as encoded in the ioctl number) and kernelspace size: https://elixir.bootlin.com/linux/v4.4.154/source/drivers/gpu/drm/drm_ioctl.c#L715\n\nIf they disagree on the size, only the smaller amount of bytes gets copied to userspace. This means that existing parts of the structure must not be changed, but appending more bytes is fine, which is why I used the union. The hi/lo bytes for format_modifiers was also done due to alignment.",
+      "parentUuid": "ebfc1b16_99d21ca8",
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

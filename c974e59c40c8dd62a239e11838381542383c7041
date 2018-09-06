@@ -33,6 +33,24 @@
       "revId": "c974e59c40c8dd62a239e11838381542383c7041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2f340c_d38e9b65",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-06T01:33:33Z",
+      "side": 1,
+      "message": "This IRQ will be threaded, so I suspect _ONESHOT is fine?\n\nAs for \"Do not hard code trigger please. Have it come from ACPI/device tree\", can you provide any pointers as to how to collect that information? I took a look around usages of request_threaded_irq and it looks like the trigger is hardcoded for basically all the instances I looked at.",
+      "parentUuid": "52e533b8_adf6e13a",
+      "revId": "c974e59c40c8dd62a239e11838381542383c7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

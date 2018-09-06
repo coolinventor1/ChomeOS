@@ -247,7 +247,45 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 static irqreturn_t cros_ec_lpc_sync_irq_handler(int dummy, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
+#if 0
+	static s64 last_ktime = 0;
+	s64 now = ktime_to_ms(ktime_get());
+
+	if (now - last_ktime > 1000) {
+		last_ktime = now;
+		dev_err(ec_dev->dev, "in GPIO hard IRQ");
+	}
+#endif
 	ec_dev->last_event_time = cros_ec_get_time_ns();
+	return IRQ_WAKE_THREAD;
+}
+
+static irqreturn_t cros_ec_lpc_sync_irq_thread(int irq, void *data)
+{
+	struct cros_ec_device *ec_dev = data;
+	int ret;
+
+#if 0
+	s64 now = ktime_to_ms(ktime_get());
+	static s64 last_ktime = 0;
+#endif
+
+	if (ec_dev->mkbp_event_supported) {
+#if 0
+		if (now - last_ktime > 1000) {
+			last_ktime = now;
+			dev_err(ec_dev->dev, "handling GPIO chain");
+		}
+#endif
+		blocking_notifier_call_chain(&ec_dev->timestamp_notifier,
+					     0, ec_dev);
+
+		ret = cros_ec_get_next_event(ec_dev);
+		if (ret > 0)
+			blocking_notifier_call_chain(&ec_dev->event_notifier,
+						     0, ec_dev);
+	}
+
 	return IRQ_HANDLED;
 }
 
@@ -299,7 +337,9 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 
 	irq = platform_get_irq(pdev, 0);
 	if (irq > 0) {
-		ret = devm_request_irq(dev, irq, cros_ec_lpc_sync_irq_handler,
+		ret = devm_request_threaded_irq(dev, irq,
+				       cros_ec_lpc_sync_irq_handler,
+				       cros_ec_lpc_sync_irq_thread,
 				       IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				       dev->driver->name, ec_dev);
 		if (ret < 0) {

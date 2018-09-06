@@ -222,6 +222,8 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	int wake_event = 1;
 	u32 host_event;
 	int ret;
+	s64 now;
+	static s64 last_ktime = 0;
 
 	if (ec_dev->mkbp_event_supported) {
 		ret = cros_ec_get_next_event(ec_dev);
@@ -238,9 +240,15 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	if (device_may_wakeup(ec_dev->dev) && wake_event)
 		pm_wakeup_event(ec_dev->dev, 0);
 
-	if (ret > 0)
+	if (ret > 0) {
+		now = ktime_to_ms(ktime_get());
+		if (now - last_ktime > 1000) {
+			last_ktime = now;
+			dev_err(ec_dev->dev, "handling eSPI chain");
+		}
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     0, ec_dev);
+	}
 	return IRQ_HANDLED;
 }
 

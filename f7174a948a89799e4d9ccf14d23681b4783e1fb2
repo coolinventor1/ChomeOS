@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebfc1b16_99d21ca8",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2018-09-06T18:44:10Z",
+      "side": 1,
+      "message": "I think upstream won\u0027t accept this since it changed size of this structure.\nThat means old user space code won\u0027t work with new kernel.",
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

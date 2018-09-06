@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7062e97b_23334bb5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/seninf_reg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T09:36:14Z",
+      "side": 1,
+      "message": "This is a very bad practice. Normally just a standard writel() or even writel_relaxed() should be okay. For the special case of when you need to synchronize the writes, it needs to be done explicitly with a comment explaining why for that particular case it\u0027s needed.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "57c7d3d9cf0615ea2c11fa718a3e73d390df92e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a54b9c_f28ea87b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/seninf_reg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T09:36:14Z",
+      "side": 1,
+      "message": "Please don\u0027t use structs/unions for registers. In Linux, we normally define register offsets and then masks and/or shifts of particular registers depending on the need (sometimes only a mask or only a shift is needed).",
+      "revId": "57c7d3d9cf0615ea2c11fa718a3e73d390df92e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

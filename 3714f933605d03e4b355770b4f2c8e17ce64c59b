@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93b12c83_df70b30b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek,camera_v4l2_common.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2018-09-06T11:25:59Z",
+      "side": 1,
+      "message": "I see. I will check if we can re-design the \"mediatek camera v4l2 common driver\" as a helper utility so that I can remove the binding.",
+      "parentUuid": "eb93d29c_1820707d",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d34cd093_02abc89d",
         "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-05T09:45:57Z",
       "side": 1,
       "message": "Why do we need this? We have IOMMU, so we shouldn\u0027t need to allocate contiguous memory.\n\nGenerally we don\u0027t use CMA on Chrome OS, so we would prefer to eliminate the need for this.",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba57e6e7_b6a7506d",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2018-09-06T11:25:59Z",
+      "side": 1,
+      "message": "Mediatek\u0027s co-processor(scp) doesn\u0027t have MMU. We allocate contiguous memory for the shared buffers (between CPU and scp).",
+      "parentUuid": "d34cd093_02abc89d",
       "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

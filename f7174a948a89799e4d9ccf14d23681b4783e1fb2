@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9da717b2_975455ce",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-09-06T20:26:01Z",
+      "side": 1,
+      "message": "Are you referring to virtio_gpu_object_wait as called by DRM_IOCTL_VIRTGPU_WAIT? I think that does a ttm_bo_wait, which is waits for a different kind of event.",
+      "parentUuid": "414eb72b_3c424613",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 20
+      },
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebfc1b16_99d21ca8",
         "filename": "include/uapi/drm/virtgpu_drm.h",
         "patchSetId": 1

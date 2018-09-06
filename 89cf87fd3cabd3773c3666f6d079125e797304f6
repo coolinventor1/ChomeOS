@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f5ef39_35511c35",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T06:55:34Z",
+      "side": 1,
+      "message": "Could we please separate this from VPU? If we really need to handle some things in firmware, I\u0027d suggest having a separate blob for each hardware block.",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

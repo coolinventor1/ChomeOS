@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ec1180_d46bc05d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/camera_dip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:45:28Z",
+      "side": 1,
+      "message": "Please use dev_err/warn/dbg(). Also it automatically adds a tag based on the struct device name, so no need for your own.",
+      "revId": "d533c915c9ec0eedbb48fd7ae11d3ef97adafd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417d4c79_7a1719f0",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/camera_dip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:45:28Z",
+      "side": 1,
+      "message": "Please avoid explicit inline. The compiler knows better which function is worth to be inlined.",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "d533c915c9ec0eedbb48fd7ae11d3ef97adafd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5298fc_631cd8d3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/camera_dip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:45:28Z",
+      "side": 1,
+      "message": "Mixed case for function names is not allowed in kernel coding style.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "d533c915c9ec0eedbb48fd7ae11d3ef97adafd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "b252eea166803369412ba829df2776842db9d7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c7e936_09ebf04c",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1243020
+      },
+      "writtenOn": "2018-09-07T03:30:35Z",
+      "side": 1,
+      "message": "Yes, this is just for clarity. If upstream maintainer prefer to remove this redudant code, I\u0027ll make the change in both the upstream patch and get it to ChromiumOS kernel :)",
+      "parentUuid": "f98d21b1_9f62d85b",
+      "range": {
+        "startLine": 2972,
+        "startChar": 2,
+        "endLine": 2972,
+        "endChar": 27
+      },
+      "revId": "b252eea166803369412ba829df2776842db9d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

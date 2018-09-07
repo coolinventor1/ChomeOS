@@ -160,6 +160,7 @@ struct audio_drv_data {
 struct acp_platform_info {
 	u16 i2s_instance;
 	u16 capture_channel;
+	struct mutex instance_lock;
 };
 
 union acp_dma_count {

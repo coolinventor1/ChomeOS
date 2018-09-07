@@ -843,6 +843,7 @@ static int acp_dma_hw_params(struct snd_pcm_substream *substream,
 	if (pinfo) {
 		rtd->i2s_instance = pinfo->i2s_instance;
 		rtd->capture_channel = pinfo->capture_channel;
+		mutex_unlock(&pinfo->instance_lock);
 	}
 	if (adata->asic_type == CHIP_STONEY) {
 		val = acp_reg_read(adata->acp_mmio,

@@ -69,6 +69,24 @@
       "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297327bf_0a1be7be",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-07T00:33:28Z",
+      "side": 1,
+      "message": "Could you rework the firmware to not require contiguous memory, please? For example, you could split the data into single pages and have a scatter-gather-like structure, with a list of pages containing the data.",
+      "parentUuid": "ba57e6e7_b6a7506d",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

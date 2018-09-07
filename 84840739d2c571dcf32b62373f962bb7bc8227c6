@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "447a5735_84560698",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T16:24:31Z",
+      "side": 1,
+      "message": "Please use iopoll instead of rolling your own polling loop.\nhttps://github.com/torvalds/linux/blob/master/include/linux/iopoll.h",
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d21138c_9f6f4a64",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T16:24:31Z",
+      "side": 1,
+      "message": "there is almost no reason to use udelay in a loop like this, all it does is burn exta cpu busy waiting unnecessarily.\n\nAlso, isn\u0027t this happening inside an interrupt handler?!?!  Is it really necessary to reset and busy wait like this in hard irq context?\n\nHow long is it expected to take for this register to clear?",
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a1ef29_c560a445",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T16:24:31Z",
+      "side": 1,
+      "message": "I think this would work better refactored into a helper function.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

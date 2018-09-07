@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ca1dac8_b68ab073",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-07T13:57:56Z",
+      "side": 1,
+      "message": "nit: space after ,",
+      "range": {
+        "startLine": 321,
+        "startChar": 28,
+        "endLine": 321,
+        "endChar": 30
+      },
+      "revId": "985853f87d74e562d43510a1bae504081cdbeb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

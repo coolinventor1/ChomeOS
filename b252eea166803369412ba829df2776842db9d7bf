@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "46bc0088_9e7a1753",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1110469
+      },
+      "writtenOn": "2018-09-07T08:31:58Z",
+      "side": 1,
+      "message": "the fact rot means non-rotational is braindead...",
+      "range": {
+        "startLine": 2968,
+        "startChar": 5,
+        "endLine": 2968,
+        "endChar": 8
+      },
+      "revId": "b252eea166803369412ba829df2776842db9d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bca42bb0_5b215028",
         "filename": "drivers/scsi/sd.c",
         "patchSetId": 1

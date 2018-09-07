@@ -87,6 +87,24 @@
       "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b079ae_2ed3910e",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/mediatek,reserve-memory-camera_v4l2_smem.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-07T01:01:30Z",
+      "side": 1,
+      "message": "Actually, please explain the data that needs to be accessed by SCP. What kind of data structures, how big are they, how often they need to be exchanged, etc. Depending on that, the best way to manage the memory might be different (for example a bigger circular queue preallocated at boot time could be considered too, but there are more ways).",
+      "parentUuid": "297327bf_0a1be7be",
+      "revId": "3714f933605d03e4b355770b4f2c8e17ce64c59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

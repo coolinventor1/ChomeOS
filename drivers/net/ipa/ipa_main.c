@@ -1284,6 +1284,8 @@ static int ipa_plat_drv_probe(struct platform_device *pdev)
 		ipa_post_init();
 	}
 
+	dev_info(dev, "first stage initialization complete");
+
 	return 0;	/* Success */
 
 err_clear_dev:

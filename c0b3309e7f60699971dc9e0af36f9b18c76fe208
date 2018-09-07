@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "43b51812_c7984bc8",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-07T14:13:00Z",
+      "side": 1,
+      "message": "I\u0027d just stop the actual register offset here, e.g. 0x3a",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030293f0_c22a70f2",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-07T14:13:00Z",
+      "side": 1,
+      "message": "And 0x3c here.",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef8add89_af9750f7",
         "filename": "drivers/mfd/mt6397-core.c",
         "patchSetId": 2

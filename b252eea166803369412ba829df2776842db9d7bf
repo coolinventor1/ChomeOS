@@ -22,6 +22,30 @@
       "revId": "b252eea166803369412ba829df2776842db9d7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98d21b1_9f62d85b",
+        "filename": "drivers/scsi/sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-09-07T03:19:49Z",
+      "side": 1,
+      "message": "I assumed it is for clarity, just like clearing QUEUE_FLAG_ADD_RANDOM above (which I think is also cleared by default).",
+      "parentUuid": "bca42bb0_5b215028",
+      "range": {
+        "startLine": 2972,
+        "startChar": 2,
+        "endLine": 2972,
+        "endChar": 27
+      },
+      "revId": "b252eea166803369412ba829df2776842db9d7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

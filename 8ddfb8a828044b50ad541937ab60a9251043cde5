@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6170d4af_ad416513",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "2018, and you probably want a SPDX header instead",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c00f18_e3edc27d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "You always set it to 0, and don\u0027t do anything with it.",
+      "range": {
+        "startLine": 90,
+        "startChar": 29,
+        "endLine": 90,
+        "endChar": 35
+      },
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b62cbe_889c342f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "It looks like txdiv \u003d 1 \u003c\u003c txdiv0; And of course txdiv1 \u003d 0; That should allow to simplify this code quite a bit.",
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d427f1a4_2cd1d734",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "What are those 2 bits?",
+      "range": {
+        "startLine": 126,
+        "startChar": 50,
+        "endLine": 126,
+        "endChar": 67
+      },
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1476e0_d5113678",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "just do \u003c\u003c txdiv0, and you can get rid of txdiv above.",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79715ccc_6f0f4c7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T05:27:46Z",
+      "side": 1,
+      "message": "PWR_ON?\n\nIn any case, the comment isn\u0027t very useful IMHO.",
+      "range": {
+        "startLine": 148,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "8ddfb8a828044b50ad541937ab60a9251043cde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

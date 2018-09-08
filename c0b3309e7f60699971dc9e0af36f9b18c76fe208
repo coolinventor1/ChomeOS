@@ -151,6 +151,24 @@
       "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5e7ef8_e9ff4987",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T04:55:53Z",
+      "side": 1,
+      "message": "Ok, but it\u0027s just that CL:1143624 does not set it up properly in the first place, so I\u0027d fix it there. Or as I suggested earlier, I\u0027d squash the 2 patches together.",
+      "parentUuid": "024277f9_aa1e744b",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

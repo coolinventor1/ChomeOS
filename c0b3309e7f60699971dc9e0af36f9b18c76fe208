@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76a63e52_ff458348",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:49:10Z",
+      "side": 1,
+      "message": "Will change it later.",
+      "parentUuid": "43b51812_c7984bc8",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "030293f0_c22a70f2",
         "filename": "drivers/mfd/mt6397-core.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-07T14:13:00Z",
       "side": 1,
       "message": "And 0x3c here.",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54000a6_5cda61c5",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:49:10Z",
+      "side": 1,
+      "message": "Will change it later.",
+      "parentUuid": "030293f0_c22a70f2",
       "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "067a4040_cad653cf",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:49:10Z",
+      "side": 1,
+      "message": "Using mt6397-rtc compatible driver. If using mt6358-rtc, the driver will not probe properly.",
+      "parentUuid": "ef8add89_af9750f7",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de45e990_181e4795",
         "filename": "drivers/mfd/mt6397-core.c",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2018-09-07T14:04:55Z",
       "side": 1,
       "message": "I don\u0027t think these 2 changes belong in this patch",
+      "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024277f9_aa1e744b",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:49:10Z",
+      "side": 1,
+      "message": "Related to rtc interrupt. rtc module was part of mt6358 chip and share same irq pin.",
+      "parentUuid": "de45e990_181e4795",
       "revId": "c0b3309e7f60699971dc9e0af36f9b18c76fe208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

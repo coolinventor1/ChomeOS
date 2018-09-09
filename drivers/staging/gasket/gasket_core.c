@@ -1294,7 +1294,7 @@ static int gasket_release(struct inode *inode, struct file *file)
 			ownership->owner = 0;
 
 			/* Forces chip reset before we unmap the page tables. */
-			driver_desc->device_reset_cb(gasket_dev);
+			driver_desc->device_reset_cb(gasket_dev, 0);
 
 			for (i = 0; i < driver_desc->num_page_tables; ++i) {
 				gasket_page_table_unmap_all(gasket_dev->page_table[i]);
@@ -1622,18 +1622,18 @@ const char *gasket_num_name_lookup(uint num,
 }
 EXPORT_SYMBOL(gasket_num_name_lookup);
 
-int gasket_reset(struct gasket_dev *gasket_dev)
+int gasket_reset(struct gasket_dev *gasket_dev, uint reset_type)
 {
 	int ret;
 
 	mutex_lock(&gasket_dev->mutex);
-	ret = gasket_reset_nolock(gasket_dev);
+	ret = gasket_reset_nolock(gasket_dev, reset_type);
 	mutex_unlock(&gasket_dev->mutex);
 	return ret;
 }
 EXPORT_SYMBOL(gasket_reset);
 
-int gasket_reset_nolock(struct gasket_dev *gasket_dev)
+int gasket_reset_nolock(struct gasket_dev *gasket_dev, uint reset_type)
 {
 	int ret;
 	int i;
@@ -1643,7 +1643,8 @@ int gasket_reset_nolock(struct gasket_dev *gasket_dev)
 	if (!driver_desc->device_reset_cb)
 		return 0;
 
-	ret = driver_desc->device_reset_cb(gasket_dev);
+	/* Perform a device reset of the requested type. */
+	ret = driver_desc->device_reset_cb(gasket_dev, reset_type);
 	if (ret) {
 		dev_dbg(gasket_dev->dev, "Device reset cb returned %d.\n",
 			ret);

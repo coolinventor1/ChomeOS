@@ -52,6 +52,24 @@
       "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba221d0_26b04f7b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-10T11:49:36Z",
+      "side": 1,
+      "message": "That\u0027s not what I mean. We want to have completely isolated firmware instances for each single hardware block. One \"VPU\" dedicated only for DIP, one more \"VPU\" dedicated for P1, yet another \"VPU\" for CamSV and so on. This is needed to be able to update firmware that handles one block, without affecting other blocks. Otherwise we\u0027re going to have really hard time maintaining this.",
+      "parentUuid": "ac092003_8d28acb6",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

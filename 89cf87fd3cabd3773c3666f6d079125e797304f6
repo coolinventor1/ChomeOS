@@ -70,6 +70,24 @@
       "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218a7e43_c49fdad4",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297743
+      },
+      "writtenOn": "2018-09-10T12:24:19Z",
+      "side": 1,
+      "message": "Let me make sure again.\nYou mean that whole firmware instances are separated into sub-instance responsible for different hardware blocks(DIP/P1). The first is dedicated for P1 and the second is dedicated for DIP and so on. So it should NOT handle all hardware blocks(DIP/P1) in a single firmware instance.",
+      "parentUuid": "5ba221d0_26b04f7b",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

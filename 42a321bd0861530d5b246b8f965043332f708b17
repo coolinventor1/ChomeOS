@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3838602c_e9eaed62",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-10T15:14:49Z",
+      "side": 1,
+      "message": "nit is that this isn\u0027t quite right.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c604a6b_4d6353a4",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-10T15:14:49Z",
+      "side": 1,
+      "message": "Should you have a vin-supply somewhere?",
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88338881_f1238027",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-10T15:14:49Z",
+      "side": 1,
+      "message": "Should we change this back to 3.0 V so we can get rid of the overrides in -rev1 and -rev2?  ...especially if we can\u0027t make 3.3 V anyway...",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 4
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48da5550_4fe1e944",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-10T15:14:49Z",
+      "side": 1,
+      "message": "Comments needs to be removed now.",
+      "range": {
+        "startLine": 1025,
+        "startChar": 1,
+        "endLine": 1025,
+        "endChar": 72
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

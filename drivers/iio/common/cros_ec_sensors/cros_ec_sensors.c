@@ -178,6 +178,10 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
 	}
 
 	mutex_unlock(&st->core.cmd_lock);
+	if ((ret == 0) &&
+	    ((mask == IIO_CHAN_INFO_FREQUENCY) ||
+	     (mask == IIO_CHAN_INFO_SAMP_FREQ)))
+		msleep(200);
 	return ret;
 }
 

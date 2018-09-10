@@ -106,6 +106,24 @@
       "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23055a90_8a8e105b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297743
+      },
+      "writtenOn": "2018-09-10T12:48:38Z",
+      "side": 1,
+      "message": "Thanks for your feedback. We would discuss internally first and update as soon as possible.",
+      "parentUuid": "ae8d2719_d0108b77",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

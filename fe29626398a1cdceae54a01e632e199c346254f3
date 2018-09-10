@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351aaed5_0f258813",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-09-10T03:49:34Z",
+      "side": 1,
+      "message": "This node is define in patch of \u0027WIP: arm64: dts: mediatek: Add dsi pwm panel node\u0027, so you could just merge this patch into that patch.",
+      "range": {
+        "startLine": 681,
+        "startChar": 1,
+        "endLine": 689,
+        "endChar": 3
+      },
+      "revId": "fe29626398a1cdceae54a01e632e199c346254f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

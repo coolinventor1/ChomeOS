@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "827e3580_ca26c80b",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-09-10T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447a5735_84560698",
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d21138c_9f6f4a64",
         "filename": "sound/soc/amd/acp-pcm-dma.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-07T16:24:31Z",
       "side": 1,
       "message": "there is almost no reason to use udelay in a loop like this, all it does is burn exta cpu busy waiting unnecessarily.\n\nAlso, isn\u0027t this happening inside an interrupt handler?!?!  Is it really necessary to reset and busy wait like this in hard irq context?\n\nHow long is it expected to take for this register to clear?",
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd8a121_83fff751",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-09-10T08:16:33Z",
+      "side": 1,
+      "message": "This was wrong place to clear and test reset bit. It should have been done in prepare context. Thus will not be called from interrupt handler. Fixed that in patchset 2.\nThough it is not documented that how much time it takes to clear, but in my experiment I have seen it not taking more than 500usec.",
+      "parentUuid": "8d21138c_9f6f4a64",
       "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +92,30 @@
       "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5287d6a4_8bddbf6b",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-09-10T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a1ef29_c560a445",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "84840739d2c571dcf32b62373f962bb7bc8227c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

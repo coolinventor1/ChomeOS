@@ -34,6 +34,24 @@
       "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac092003_8d28acb6",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-dip.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297743
+      },
+      "writtenOn": "2018-09-10T11:05:34Z",
+      "side": 1,
+      "message": "We have confirmed with VPU owner as below patch(1180946).\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1180946\nIf we want to use vpu_ipi_register()/vpu_ipi_send() to communicate with VPU, we should get VPU device first by calling vpu_get_plat_device(). Thus, we should add this here.\nBut, DIP driver would not need to handle some things in firmware. It just only wants to send/receive messages to VPU. The firmware should be handled by VPU driver itself.",
+      "parentUuid": "1a082f99_e0e37323",
+      "revId": "89cf87fd3cabd3773c3666f6d079125e797304f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

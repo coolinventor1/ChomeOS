@@ -217,6 +217,30 @@
       "revId": "42a321bd0861530d5b246b8f965043332f708b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68fa2672_17faa937",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T04:52:50Z",
+      "side": 1,
+      "message": "I fixed it on master, o well",
+      "parentUuid": "1df1fa2e_858547b4",
+      "range": {
+        "startLine": 1025,
+        "startChar": 1,
+        "endLine": 1025,
+        "endChar": 72
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

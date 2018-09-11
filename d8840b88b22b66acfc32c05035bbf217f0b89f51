@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1aa1c561_fca07c63",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03daa4e4_27228fa6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ef20774_6666fed4",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
         "patchSetId": 4
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "5537d3c6_1fce7da0",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef20774_6666fed4",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ff5138_3d5e800f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04dc55b9_b358fbb3",
+      "range": {
+        "startLine": 40,
+        "startChar": 33,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f859a80_28421d6f",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8aecfe60_fd930803",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f859a80_28421d6f",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db52a75f_2cd18380",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f053d07f_5896542e",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db52a75f_2cd18380",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 68
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +355,54 @@
     },
     {
       "key": {
+        "uuid": "3d373067_f9e16086",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d9b887a_db94a567",
+      "range": {
+        "startLine": 162,
+        "startChar": 32,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf125db_79259dc3",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_jpege.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12f73d1_e129c395",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b00a87_e6f08398",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_regs.h",
         "patchSetId": 4
@@ -258,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "b4c6ebb8_a2f7f183",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_regs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b00a87_e6f08398",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e285ba88_0d71b444",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
         "patchSetId": 4
@@ -269,6 +461,30 @@
       "writtenOn": "2018-02-26T10:00:00Z",
       "side": 1,
       "message": "I think we should make v4l2_ctrl_fill() do this automatically, since this is a generic control.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ea84fe_b04aa376",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "v4l2_ctrl_fill() doesn\u0027t take the dims as parameters, do you mean to add it?\nAnd CID with .type \u003d V4L2_CTRL_TYPE_U8 is not \"standard non-menu control\" as in  v4l2_ctrl_new_std(), so in the patchset 10, I add this ctrl using v4l2_ctrl_new_custom(), see rockchip_vpu.c",
+      "parentUuid": "e285ba88_0d71b444",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -324,6 +540,30 @@
       "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac9294a_4fd7acec",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2018-09-11T10:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16933c92_bc5c3a53",
+      "range": {
+        "startLine": 1201,
+        "startChar": 2,
+        "endLine": 1202,
+        "endChar": 44
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1349bc3c_accc10e9",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T02:31:05Z",
+      "side": 1,
+      "message": "Ok. I\u0027ll remove the comment here in main file.",
+      "parentUuid": "3838602c_e9eaed62",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c604a6b_4d6353a4",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-09-10T15:14:49Z",
       "side": 1,
       "message": "Should you have a vin-supply somewhere?",
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9585ee3_3bf898f9",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T02:31:05Z",
+      "side": 1,
+      "message": "Do we care? We\u0027re not modeling it right now so I took the easy route and didn\u0027t add anything here.",
+      "parentUuid": "3c604a6b_4d6353a4",
       "revId": "42a321bd0861530d5b246b8f965043332f708b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -85,6 +127,30 @@
       "revId": "42a321bd0861530d5b246b8f965043332f708b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df1fa2e_858547b4",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T02:31:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48da5550_4fe1e944",
+      "range": {
+        "startLine": 1025,
+        "startChar": 1,
+        "endLine": 1025,
+        "endChar": 72
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

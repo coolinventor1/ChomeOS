@@ -16,6 +16,24 @@
       "revId": "f7d10f6843549cdae1ae4a0636dac2fa73a7ffb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaed6540_b0bb0418",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-09-11T01:10:05Z",
+      "side": 1,
+      "message": "To clarify, the name is \"CQ-DEPEND\".\n\nFor example, \"CQ-DEPEND\u003dCL:xxxxxx\".  Replace the \"xxxxxx\" to the corresponding CL ID.",
+      "parentUuid": "15efce6f_be7d1f34",
+      "revId": "f7d10f6843549cdae1ae4a0636dac2fa73a7ffb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

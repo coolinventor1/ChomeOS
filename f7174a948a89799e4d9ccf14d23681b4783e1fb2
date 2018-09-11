@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5e4f5e59_2a17763c",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-11T04:15:58Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any reference to completed_response in the code.",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b030e5a_2dbcd039",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 1
@@ -109,6 +132,30 @@
       "side": 1,
       "message": "From the code, after virtio_gpu_cmd_resource_create_3d, it send another command virtio_gpu_object_attach which is using a fence and add that fence with ttm_eu_fence_buffer_objects, so I think VIRTGPU_WAIT will wail until virtio_gpu_object_attach\nfinish. Which means virtio_gpu_cmd_resource_create_3d finish, or I am wrong on something?\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/drivers/gpu/drm/virtio/virtgpu_ioctl.c#306",
       "parentUuid": "9da717b2_975455ce",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 20
+      },
+      "revId": "f7174a948a89799e4d9ccf14d23681b4783e1fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c33f589_483e2547",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-11T04:15:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to impose such sequence requirement on userspace, since that\u0027s just asking for synchronization problems. This is just waiting for the allocation call to return, since it was done asynchronously (to minimize allocation cost I suppose).",
+      "parentUuid": "8078c911_0471ccf7",
       "range": {
         "startLine": 348,
         "startChar": 2,

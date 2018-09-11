@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e29336d2_a77a0407",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T04:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1349bc3c_accc10e9",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c604a6b_4d6353a4",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -113,6 +137,30 @@
       "writtenOn": "2018-09-10T15:14:49Z",
       "side": 1,
       "message": "Should we change this back to 3.0 V so we can get rid of the overrides in -rev1 and -rev2?  ...especially if we can\u0027t make 3.3 V anyway...",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 4
+      },
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a0ce80_4e8da9c7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-11T04:38:54Z",
+      "side": 1,
+      "message": "I think it\u0027s fine if we leave this as is because it\u0027s intended to be this way in the end. Do you see any problems?",
+      "parentUuid": "88338881_f1238027",
       "range": {
         "startLine": 372,
         "startChar": 2,

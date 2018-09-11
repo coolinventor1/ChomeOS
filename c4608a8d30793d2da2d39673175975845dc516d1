@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "738fb1ab_a328f2c0",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 4195,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "It would be nice if there was some simple way of telling if the skb should be freed or not, without having to follow the logic.  It would take me a long time to prove that this change is correct.",
+      "range": {
+        "startLine": 4195,
+        "startChar": 3,
+        "endLine": 4195,
+        "endChar": 18
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd6e218a_5041b097",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 16
@@ -19,6 +42,52 @@
     },
     {
       "key": {
+        "uuid": "7e84b748_184f5db5",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "Does having this outside the critical section deserve a comment since it was mistakenly left inside?",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 0
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3d1b4a_2ebbf380",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "is this comment still valid?  Also unclear that \"file close(d)\" and \"user connected\" are equivalent.  Also, does the first comment refer to the line before it, and the second to the line after it?  And \"reset it\" means \"reset the chip\"?  And that\u0027s done just by setting dev_id to cur_dev-\u003eid?\n\nThese comments could be improved.",
+      "range": {
+        "startLine": 364,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 63
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6f26951_7845542d",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 16
@@ -30,6 +99,98 @@
       "writtenOn": "2018-09-11T22:01:25Z",
       "side": 1,
       "message": "Space between \"if\" and \"(\" please.",
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2d38b9_7ec88502",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 365,
+        "startChar": 2,
+        "endLine": 365,
+        "endChar": 5
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fff0318_28ae845b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "If this doesn\u0027t matter, why are we doing it?",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 27
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd81cde4_76b54b0b",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "How does bluetoothd get restarted?  This comment seems like a desperate plea with nobody listening.",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 79
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "893d9b43_a74936a2",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "Why?  I am guessing skb_peek has no side effects, and you\u0027re locking around it.\nBut since it\u0027s bad, can we at least detect it?",
+      "range": {
+        "startLine": 388,
+        "startChar": 17,
+        "endLine": 388,
+        "endChar": 68
+      },
       "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -81,6 +242,75 @@
       "writtenOn": "2018-09-11T22:01:25Z",
       "side": 1,
       "message": "Weird indent. Please use tabs @8.",
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4c3afc_4be3b632",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "indent with tabs",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 925,
+        "endChar": 14
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afef061_60bb322f",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "Does this free the packet?  Does it have the same comment?",
+      "range": {
+        "startLine": 951,
+        "startChar": 9,
+        "endLine": 951,
+        "endChar": 50
+      },
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed56d4f_1b1c3ece",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-09-11T22:13:05Z",
+      "side": 1,
+      "message": "same questions as above",
+      "range": {
+        "startLine": 966,
+        "startChar": 4,
+        "endLine": 966,
+        "endChar": 30
+      },
       "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

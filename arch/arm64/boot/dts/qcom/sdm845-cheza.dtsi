@@ -306,14 +306,13 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		pp1800_a_alc5662:
 		src_pp1800_l14a: ldo14 {
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1800000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 			regulator-allow-set-load;
-			regulator-allowed-modes =
-				<RPMH_REGULATOR_MODE_LPM
-				 RPMH_REGULATOR_MODE_HPM>;
+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
 		src_pp1800_l15a: ldo15 {
@@ -516,6 +515,8 @@ amp_i2c: &i2c12 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
 		#sound-dai-cells = <1>;
+		avdd-supply = <&pp1800_a_alc5662>;
+		cpvdd-supply = <&pp3500_a_alc5662>;
 	};
 };
 

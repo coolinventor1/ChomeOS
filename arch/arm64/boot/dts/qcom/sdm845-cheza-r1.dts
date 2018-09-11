@@ -23,6 +23,7 @@
 	 * control pp3500_a via "en_pp3300_a"), but from the AP's point of
 	 * view they are the same.
 	 */
+	pp3500_a_alc5662:
 	pp3500_a:
 	pp3500_a_vbob: pp3500-a-vbob-regulator {
 		compatible = "regulator-fixed";

@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "7004fd81_c40efcef",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-11T04:04:26Z",
+      "side": 1,
+      "message": "We don\u0027t really care and it doesn\u0027t add tons of value software-wise, but it can be nice to help visualize the power tree...  Anyway, I won\u0027t push it and we can always add it later.  \n\nBasically it comes from pp3300_a which comes from pp3300_a_l which comes from ppvar_sys.  pp3300_a_l is always on whenever ppvar_sys is on and pp3300_a is controlled by the EC via EN_PP3300_A and presumably always on from the AP perspective...",
+      "parentUuid": "f9585ee3_3bf898f9",
+      "revId": "42a321bd0861530d5b246b8f965043332f708b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88338881_f1238027",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1

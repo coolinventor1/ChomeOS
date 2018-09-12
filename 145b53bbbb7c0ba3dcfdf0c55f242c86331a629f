@@ -16,6 +16,24 @@
       "revId": "145b53bbbb7c0ba3dcfdf0c55f242c86331a629f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da13aa8_4bf4df8e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2018-09-12T13:54:29Z",
+      "side": 1,
+      "message": "a version with the SPS clock rate problem fix is going to be released in a few weeks. 1.5MHz could be safer until then.",
+      "parentUuid": "17e26649_f55fc810",
+      "revId": "145b53bbbb7c0ba3dcfdf0c55f242c86331a629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

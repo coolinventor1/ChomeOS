@@ -436,6 +436,24 @@
     },
     {
       "key": {
+        "uuid": "449c944c_a64f5f0e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-12T02:32:11Z",
+      "side": 1,
+      "message": "I did not ask to change lock ordering. I was wondering if you could do:\n\n\t\tmutex_unlock(\u0026usr_msg_q_lock);\n\t\thci_le_splitter_usr_purge_rx_q();\n\t\twake_up_interruptible(\u0026usr_msg_wait_q);\n\t\twake_up_interruptible(\u0026tx_has_room_wait_q);\n\t\tatomic_set(\u0026chip_ready_for_second_stack, 0);\n\t\tmutex_unlock(\u0026usr_msg_q_lock);\n\nI.e. take the queue lock inside the \"if\" body. This way you would not need to release it in \"else\" clause.",
+      "parentUuid": "1fd94f5a_cd62a615",
+      "revId": "c4608a8d30793d2da2d39673175975845dc516d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17df9b79_fe9eacab",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 16

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17e26649_f55fc810",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-12T13:18:29Z",
+      "side": 1,
+      "message": "Vadim: is 1MHz ok for cr50? Or do we need more/less?",
+      "revId": "145b53bbbb7c0ba3dcfdf0c55f242c86331a629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

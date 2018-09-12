@@ -34,6 +34,24 @@
       "revId": "145b53bbbb7c0ba3dcfdf0c55f242c86331a629f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83dd2df_a5d3ebef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-12T14:37:48Z",
+      "side": 1,
+      "message": "Err, to clarify, 1.5Mhz is safer than 1Mhz? Or anything below 1.5Mhz is safe?",
+      "parentUuid": "5da13aa8_4bf4df8e",
+      "revId": "145b53bbbb7c0ba3dcfdf0c55f242c86331a629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

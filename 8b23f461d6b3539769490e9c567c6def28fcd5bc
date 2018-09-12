@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cce92de6_555b6dc4",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-12T23:28:06Z",
+      "side": 1,
+      "message": "Nit: you need to adjust your editor settings to keep tabs @8 for kernel sources. Otherwise +2",
+      "revId": "8b23f461d6b3539769490e9c567c6def28fcd5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

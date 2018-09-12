@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5964bc9_5259cd2b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-12T13:46:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed (no PWM controlled by EC, at least currently).",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 4
+      },
+      "revId": "e03206bc1b56e694a1b86c2be6613fcf6677f7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

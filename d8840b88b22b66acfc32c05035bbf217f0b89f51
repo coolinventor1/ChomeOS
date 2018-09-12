@@ -497,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "4a2aac44_1b789b97",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-12T10:21:39Z",
+      "side": 1,
+      "message": "I meant that minimum \u003d 0, maximum \u003d 255, step \u003d 1 and .dims \u003d { 8, 8 } are standard values that are not specific to this driver. However, you\u0027re right that current code in control framework considers U8 controls as custom. \n\nAlso, we actually had to change the definition of the control in upstream (https://patchwork.kernel.org/patch/10589557/), so keeping this in the driver for now is okay.",
+      "parentUuid": "46ea84fe_b04aa376",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "d8840b88b22b66acfc32c05035bbf217f0b89f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15965b3b_c4fa23df",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
         "patchSetId": 4

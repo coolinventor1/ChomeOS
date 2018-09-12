@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f245b0_05cae983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-12T20:20:10Z",
+      "side": 1,
+      "message": "It\u0027d probably make sense to split this into a dedicated LSM as well? Seems pretty useful for other projects to pick up.",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d44d83_d2802fbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-12T20:20:10Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d740611d_383e042e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-12T20:20:10Z",
+      "side": 1,
+      "message": "would probably be better to use an RCU hash table for this to minimize the performance hit.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 66
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2fa316_b8c2bfa4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-12T20:20:10Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a pretty nasty hack - a bit too far across the line if you ask me, in particular the mount option ordering requirement. I guess we should at least properly strip the option from orig (i.e. parse the comma-separated list, strip the option when we find it). Communicating the presence/absence of the option to sb_kern_mount is an interesting aspect - it seems like with stacked LSMs, selinux should ignore mount options belonging to other LSMs in sb_kern_mount, but fails to do so? Anyhow, is there any other channel we can come up with? Maybe remembering the copy pointer so we can match it in sb_kern_mount? Thread local storage?\n\nIf we can\u0027t make this work reasonably cleanly, I guess I\u0027d prefer some other means to enable, e.g. securityfs.",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ce1d6e_68b96b94",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-09-12T20:20:10Z",
+      "side": 1,
+      "message": "Might use \"nosymfollow\" instead - this is already supported by some BSDs (I forget which). Note that I\u0027ve proposed to add the option to Linux as well here: https://patchwork.kernel.org/patch/9434587/",
+      "range": {
+        "startLine": 419,
+        "startChar": 34,
+        "endLine": 419,
+        "endChar": 43
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

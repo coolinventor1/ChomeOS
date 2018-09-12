@@ -106,7 +106,8 @@ msm-$(CONFIG_DRM_MSM_DP)+= dp/dp_extcon.o \
 	dp/dp_ctrl.o \
 	dp/dp_debug.o \
 	dp/dp_display.o \
-	dp/dp_drm.o
+	dp/dp_drm.o \
+	dp/dp_audio.o
 
 msm-$(CONFIG_DRM_FBDEV_EMULATION) += msm_fbdev.o
 msm-$(CONFIG_COMMON_CLK) += disp/mdp4/mdp4_lvds_pll.o

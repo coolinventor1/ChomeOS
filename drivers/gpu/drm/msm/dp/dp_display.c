@@ -150,7 +150,9 @@ static int dp_display_bind(struct device *dev, struct device *master,
 	}
 
 	drm = dev_get_drvdata(master);
-	dp = platform_get_drvdata(pdev);
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
+
 	if (!drm || !dp) {
 		pr_err("invalid param(s), drm %pK, dp %pK\n",
 				drm, dp);
@@ -209,7 +211,9 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 		return;
 	}
 
-	dp = platform_get_drvdata(pdev);
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
+
 	if (!dp) {
 		pr_err("Invalid params\n");
 		return;
@@ -411,7 +415,8 @@ static int dp_display_usbpd_configure_cb(struct device *dev)
 		goto end;
 	}
 
-	dp = dev_get_drvdata(dev);
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
 	if (!dp) {
 		pr_err("no driver data found\n");
 		rc = -ENODEV;
@@ -964,8 +969,6 @@ static int dp_display_probe(struct platform_device *pdev)
 		return -EPROBE_DEFER;
 	}
 
-	platform_set_drvdata(pdev, dp);
-
 	g_dp_display = &dp->dp_display;
 
 	g_dp_display->enable        = dp_display_enable;
@@ -982,6 +985,8 @@ static int dp_display_probe(struct platform_device *pdev)
 	g_dp_display->send_hpd_event    = dp_display_send_hpd_event;
 	g_dp_display->is_video_test = dp_display_check_video_test;
 	g_dp_display->get_test_bpp = dp_display_get_test_bpp;
+
+	platform_set_drvdata(pdev, g_dp_display);
 
 	pr_err("calling component add\n");
 	rc = component_add(&pdev->dev, &dp_display_comp_ops);
@@ -1024,7 +1029,8 @@ static int dp_display_remove(struct platform_device *pdev)
 	if (!pdev)
 		return -EINVAL;
 
-	dp = platform_get_drvdata(pdev);
+	dp = container_of(g_dp_display,
+			struct dp_display_private, dp_display);
 
 	dp_display_deinit_sub_modules(dp);
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9de67a84_2ae5111a",
+        "filename": "drivers/thermal/qcom/tsens.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-09-12T18:21:07Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be in a separate line, as in the \u0027bad version\u0027 and upstream?",
+      "range": {
+        "startLine": 146,
+        "startChar": 27,
+        "endLine": 146,
+        "endChar": 67
+      },
+      "revId": "8962caec4f75cc337ca8eb557836d16e112f1c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

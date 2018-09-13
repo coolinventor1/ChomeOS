@@ -22,6 +22,30 @@
       "revId": "50e4f7a592a71bedff503b561b94b1a6b44c1807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09308bd9_c258266a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-13T13:49:45Z",
+      "side": 1,
+      "message": "This patch has already been submitted, can you please submit a new CL with the fixup?",
+      "parentUuid": "953dc110_72ed0feb",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "50e4f7a592a71bedff503b561b94b1a6b44c1807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

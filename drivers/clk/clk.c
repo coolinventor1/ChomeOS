@@ -527,12 +527,9 @@ EXPORT_SYMBOL_GPL(__clk_mux_determine_rate_closest);
 
 /***        clk api        ***/
 
-static void clk_core_unprepare(struct clk_core *core)
+static void __clk_core_unprepare(struct clk_core *core)
 {
 	lockdep_assert_held(&prepare_lock);
-
-	if (!core)
-		return;
 
 	if (WARN_ON(core->prepare_count == 0))
 		return;
@@ -541,7 +538,6 @@ static void clk_core_unprepare(struct clk_core *core)
 		return;
 
 	WARN_ON(core->enable_count > 0);
-
 	trace_clk_unprepare(core);
 
 	if (core->ops->unprepare)
@@ -550,7 +546,17 @@ static void clk_core_unprepare(struct clk_core *core)
 	clk_pm_runtime_put(core);
 
 	trace_clk_unprepare_complete(core);
-	clk_core_unprepare(core->parent);
+}
+
+/* TODO: make this operate on lists to make unprepare in set_rate work */
+static void clk_core_unprepare(struct clk_core *core)
+{
+	while (core) {
+		__clk_core_unprepare(core);
+		if (core->prepare_count > 0)
+			return;
+		core = core->parent;
+	}
 }
 
 static void clk_core_unprepare_lock(struct clk_core *core)
@@ -580,11 +586,54 @@ void clk_unprepare(struct clk *clk)
 }
 EXPORT_SYMBOL_GPL(clk_unprepare);
 
+static int __clk_core_prepare(struct clk_core *core)
+{
+	if (core->prepare_count == 0) {
+		int ret = clk_pm_runtime_get(core);
+
+		if (ret)
+			return ret;
+
+		trace_clk_prepare(core);
+
+		if (core->ops->prepare)
+			ret = core->ops->prepare(core->hw);
+
+		trace_clk_prepare_complete(core);
+
+		if (ret) {
+			clk_pm_runtime_put(core);
+			return ret;
+		}
+	}
+	core->prepare_count++;
+
+	return 0;
+}
+
+static int clk_core_prepare_list(struct list_head *list)
+{
+	struct clk_core *core;
+
+	list_for_each_entry(core, list, prepare_list) {
+		int ret = __clk_core_prepare(core);
+
+		if (ret) {
+			list_for_each_entry_continue_reverse(core, list,
+					prepare_list)
+				__clk_core_unprepare(core);
+			return ret;
+		}
+	}
+
+	return 0;
+}
+
 static int clk_core_prepare(struct clk_core *core)
 {
-	int ret = 0;
-	struct clk_core *tmp, *parent;
+	struct clk_core *tmp;
 	LIST_HEAD(head);
+	int ret;
 
 	lockdep_assert_held(&prepare_lock);
 
@@ -596,34 +645,10 @@ static int clk_core_prepare(struct clk_core *core)
 		core = core->parent;
 	}
 
-	list_for_each_entry_safe(core, tmp, &head, prepare_list) {
+	ret = clk_core_prepare_list(&head);
+	list_for_each_entry_safe(core, tmp, &head, prepare_list)
 		list_del_init(&core->prepare_list);
-		if (core->prepare_count == 0) {
-			ret = clk_pm_runtime_get(core);
-			if (ret)
-				goto unprepare_parent;
 
-			trace_clk_prepare(core);
-
-			if (core->ops->prepare)
-				ret = core->ops->prepare(core->hw);
-
-			trace_clk_prepare_complete(core);
-
-			if (ret)
-				goto runtime_put;
-		}
-		core->prepare_count++;
-	}
-
-	return 0;
-runtime_put:
-	clk_pm_runtime_put(core);
-unprepare_parent:
-	parent = core->parent;
-	list_for_each_entry_safe_continue(core, tmp, &head, prepare_list)
-		list_del_init(&core->prepare_list);
-	clk_core_unprepare(parent);
 	return ret;
 }
 
@@ -659,18 +684,18 @@ int clk_prepare(struct clk *clk)
 }
 EXPORT_SYMBOL_GPL(clk_prepare);
 
-static void clk_core_disable(struct clk_core *core)
+static bool __clk_core_disable(struct clk_core *core)
 {
 	lockdep_assert_held(&enable_lock);
 
 	if (!core)
-		return;
+		return false;
 
 	if (WARN_ON(core->enable_count == 0))
-		return;
+		return false;
 
 	if (--core->enable_count > 0)
-		return;
+		return false;
 
 	trace_clk_disable(core);
 
@@ -679,7 +704,13 @@ static void clk_core_disable(struct clk_core *core)
 
 	trace_clk_disable_complete(core);
 
-	clk_core_disable(core->parent);
+	return true;
+}
+
+static void clk_core_disable(struct clk_core *core)
+{
+	while (__clk_core_disable(core))
+		core = core->parent;
 }
 
 static void clk_core_disable_lock(struct clk_core *core)
@@ -712,13 +743,54 @@ void clk_disable(struct clk *clk)
 }
 EXPORT_SYMBOL_GPL(clk_disable);
 
+static int __clk_core_enable(struct clk_core *core)
+{
+	lockdep_assert_held(&enable_lock);
+
+	if (WARN_ON(core->prepare_count == 0))
+		return -ESHUTDOWN;
+
+	if (core->enable_count == 0) {
+		int ret = 0;
+
+		trace_clk_enable(core);
+
+		if (core->ops->enable)
+			ret = core->ops->enable(core->hw);
+
+		trace_clk_enable_complete(core);
+
+		if (ret)
+			return ret;
+	}
+
+	core->enable_count++;
+	return 0;
+}
+
+static int clk_core_enable_list(struct list_head *list)
+{
+	struct clk_core *core;
+
+	list_for_each_entry(core, list, enable_list) {
+		int ret = __clk_core_enable(core);
+
+		if (ret) {
+			list_for_each_entry_continue_reverse(core, list,
+					enable_list)
+				__clk_core_disable(core);
+			return ret;
+		}
+	}
+
+	return 0;
+}
+
 static int clk_core_enable(struct clk_core *core)
 {
-	int ret = 0;
-	struct clk_core *tmp, *parent;
+	struct clk_core *tmp;
 	LIST_HEAD(head);
-
-	lockdep_assert_held(&enable_lock);
+	int ret;
 
 	while (core) {
 		list_add(&core->enable_list, &head);
@@ -728,35 +800,10 @@ static int clk_core_enable(struct clk_core *core)
 		core = core->parent;
 	}
 
-	list_for_each_entry_safe(core, tmp, &head, enable_list) {
+	ret = clk_core_enable_list(&head);
+	list_for_each_entry_safe(core, tmp, &head, enable_list)
 		list_del_init(&core->enable_list);
 
-		if (WARN_ON(core->prepare_count == 0)) {
-			ret = -ESHUTDOWN;
-			goto err;
-		}
-
-		if (core->enable_count == 0) {
-			trace_clk_enable(core);
-
-			if (core->ops->enable)
-				ret = core->ops->enable(core->hw);
-
-			trace_clk_enable_complete(core);
-
-			if (ret)
-				goto err;
-		}
-
-		core->enable_count++;
-	}
-
-	return 0;
-err:
-	parent = core->parent;
-	list_for_each_entry_safe_continue(core, tmp, &head, enable_list)
-		list_del_init(&core->enable_list);
-	clk_core_disable(parent);
 	return ret;
 }
 

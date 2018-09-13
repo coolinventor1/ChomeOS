@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953dc110_72ed0feb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2018-09-13T09:39:56Z",
+      "side": 1,
+      "message": "\"dumb_map_offset\" has been removed int this patch:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/gpu/drm/mediatek/mtk_drm_drv.c?id\u003d819e0a98a0fc180f12766231eb4db913369d3b67\n\nNULL pointer issue will happened here, please modify it like this:\nint mtk_gem_map_offset_ioctl(struct drm_device *drm, void *data,\n\t\t\t     struct drm_file *file_priv)\n{\n\tstruct drm_mtk_gem_map_off *args \u003d data;\n\tif (drm-\u003edriver-\u003edumb_map_offset)\n\t\treturn drm-\u003edriver-\u003edumb_map_offset(file_priv, drm,\n\t\t\t\t\t\t    args-\u003ehandle,\n\t\t\t\t\t\t    \u0026args-\u003eoffset);\n\telse\n\t\treturn drm_gem_dumb_map_offset(file_priv, drm, args-\u003ehandle,\n\t\t\t\t\t       \u0026args-\u003eoffset);\n}",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "50e4f7a592a71bedff503b561b94b1a6b44c1807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

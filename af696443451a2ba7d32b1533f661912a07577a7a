@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92eaa0fd_9b3b445f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-14T09:47:34Z",
+      "side": 1,
+      "message": "I feel like this should go to board .dts, because it may depend on power envelope and other board-specific customizations.",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 18
+      },
+      "revId": "af696443451a2ba7d32b1533f661912a07577a7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

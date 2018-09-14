@@ -16,6 +16,24 @@
       "revId": "a15614d073c6ea1da65ff988ba627352e9fcf64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b145f9_cc4d71cd",
+        "filename": "fs/namespace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2018-09-14T14:27:29Z",
+      "side": 1,
+      "message": "I agree with you. Do you want me to fix this in this CL or  let me fix it in android repo first ant then cherry pick back to chromium? Now this CL is just a CP from android repo",
+      "parentUuid": "004adfb1_740c3bc3",
+      "revId": "a15614d073c6ea1da65ff988ba627352e9fcf64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

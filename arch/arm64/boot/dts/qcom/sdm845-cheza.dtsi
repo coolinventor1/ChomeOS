@@ -24,13 +24,6 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	lpasscc: clock-controller {
-		compatible = "qcom,sdm845-lpasscc";
-		reg = <0x17014000 0x1f004>, <0x17300000 0x200>;
-		reg-names = "lpass_cc", "lpass_qdsp6ss";
-		#clock-cells = <1>;
-	};
-
 	backlight: backlight {
 		compatible = "pwm-backlight";
 		pwms = <&cros_ec_pwm 0>;
@@ -138,6 +131,15 @@
 			linux,input-type = <EV_SW>;
 			wakeup-source;
 		};
+	};
+};
+
+&soc {
+	lpasscc: clock-controller {
+		compatible = "qcom,sdm845-lpasscc";
+		reg = <0x17014000 0x1f004>, <0x17300000 0x200>;
+		reg-names = "lpass_cc", "lpass_qdsp6ss";
+		#clock-cells = <1>;
 	};
 };
 

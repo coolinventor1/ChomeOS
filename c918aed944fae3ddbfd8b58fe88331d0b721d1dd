@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9756485_08a55b72",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-14T18:20:44Z",
+      "side": 1,
+      "message": "Why do you need to test this? AFAICT there are other places in drivers/gpu/drm/drm_dumb_buffers.c that check that before calling dumb_create .",
+      "revId": "c918aed944fae3ddbfd8b58fe88331d0b721d1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06eec97_7f582e23",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-14T18:20:44Z",
+      "side": 1,
+      "message": "Can we just drop this code path and just call drm_gem_dumb_map_offset?\n\nAfter all we know that mtk drm driver does not define dumb_map_offset anymore...",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "c918aed944fae3ddbfd8b58fe88331d0b721d1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

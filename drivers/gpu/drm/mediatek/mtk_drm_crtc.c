@@ -85,14 +85,25 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
-	struct drm_crtc *crtc = &mtk_crtc->base;
+	struct drm_crtc *crtc;
 	unsigned long flags;
+
+        DRM_DEBUG_DRIVER("%s mtk_crtc %p flags %lu\n",
+                         __func__, mtk_crtc, flags);
+
+        crtc = &mtk_crtc->base;
+
+        DRM_DEBUG_DRIVER("%s crtc %p dev %p event %p\n",
+                         __func__, crtc,
+                         crtc->dev, mtk_crtc->event);
 
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
 	drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
 	drm_crtc_vblank_put(crtc);
 	mtk_crtc->event = NULL;
 	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+
+        DRM_DEBUG_DRIVER("%s done\n", __func__);
 }
 
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
@@ -219,12 +230,40 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_drm_crtc *mtk_crtc)
 
 static void ddp_cmdq_cb(struct cmdq_cb_data data)
 {
-	struct mtk_cmdq_cb_data *cb_data = data.data;
-	struct drm_crtc_state *crtc_state = cb_data->state;
-	struct drm_crtc *crtc = crtc_state->crtc;
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_cmdq_cb_data *cb_data;
+	struct drm_crtc_state *crtc_state;
+	struct drm_crtc *crtc;
+	struct mtk_drm_crtc *mtk_crtc;
 
         DRM_DEBUG_DRIVER("%s\n", __func__);
+
+        cb_data = data.data;
+        if (!cb_data) {
+                DRM_ERROR("cb_data is invalid!\n");
+                return;
+        }
+        DRM_DEBUG_DRIVER("cb_data %p\n", cb_data);
+
+        crtc_state = cb_data->state;
+        if (!crtc_state) {
+                DRM_ERROR("crtc_state is invalid!\n");
+                return;
+        }
+        DRM_DEBUG_DRIVER("crtc_state %p\n", crtc_state);
+
+        crtc = crtc_state->crtc;
+        if (!crtc) {
+                DRM_ERROR("crtc is invalid!\n");
+                return;
+        }
+        DRM_DEBUG_DRIVER("crtc %p\n", crtc);
+
+        mtk_crtc = to_mtk_crtc(crtc);
+        if (!mtk_crtc) {
+                DRM_ERROR("mtk_crtc is invalid!\n");
+                return;
+        }
+        DRM_DEBUG_DRIVER("mtk_crtc %p\n", mtk_crtc);
 
 	if (mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
@@ -233,6 +272,8 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 
 	cmdq_pkt_destroy(cb_data->cmdq_handle);
 	kfree(cb_data);
+
+        DRM_DEBUG_DRIVER("%s done\n", __func__);
 }
 
 static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)

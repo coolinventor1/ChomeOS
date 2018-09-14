@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fc7c32a_23c72550",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-14T21:49:33Z",
+      "side": 1,
+      "message": "mnissler@: unfortunately I only observe syscall_get_nr working consistently on x86-64 so far. aarch64 board (elm) doesn\u0027t return the correct syscall number here. When running either shill or capsh to trigger a set*uid call, the current_pt_regs()-\u003esyscallno (the retval of syscall_get_nr) field has stale syscall numbers from previous syscalls. When I ran capsh I was seeing the number 213, which corresponds to the readahead() syscall, and when I ran shill I was seeing 208, which corresponds to setsockopt() -- which maybe makes some sense since shill calls that syscall a few times at startup. I haven\u0027t dug into exactly why these values are not valid on aarch64 -- maybe syscall restarting doesn\u0027t ever need to access that field so no part of the kernel bothers to ensure its correctness. Or maybe that comment about not accessing this field unless the task is blocked was really meant to be followed. Either way, the only solution I know is to go back to the alt-syscall-tracking based solution.\n\nP.S. i have a feeling you won\u0027t be totally sold by that explanation so i\u0027ll do a bit more digging into why this could be happening :)",
+      "revId": "3e07ba86b7aa1f93b33afcd54a82a3ae1e0a27af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

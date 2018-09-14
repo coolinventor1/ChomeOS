@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "004adfb1_740c3bc3",
+        "filename": "fs/namespace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-09-14T13:49:52Z",
+      "side": 1,
+      "message": "FWIW, this is quite pointless. mnt was just allocated with kmem_cache_zalloc().",
+      "revId": "a15614d073c6ea1da65ff988ba627352e9fcf64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -45,8 +45,8 @@ static LIST_HEAD(clk_notifier_list);
 struct clk_change {
 	struct list_head	change_list;
 	unsigned long		rate;
+	struct clk_core		*core;
 	struct clk_core		*parent;
-	u8			parent_index;
 };
 
 struct clk_core {
@@ -548,7 +548,6 @@ static void __clk_core_unprepare(struct clk_core *core)
 	trace_clk_unprepare_complete(core);
 }
 
-/* TODO: make this operate on lists to make unprepare in set_rate work */
 static void clk_core_unprepare(struct clk_core *core)
 {
 	while (core) {
@@ -611,24 +610,6 @@ static int __clk_core_prepare(struct clk_core *core)
 	return 0;
 }
 
-static int clk_core_prepare_list(struct list_head *list)
-{
-	struct clk_core *core;
-
-	list_for_each_entry(core, list, prepare_list) {
-		int ret = __clk_core_prepare(core);
-
-		if (ret) {
-			list_for_each_entry_continue_reverse(core, list,
-					prepare_list)
-				__clk_core_unprepare(core);
-			return ret;
-		}
-	}
-
-	return 0;
-}
-
 static int clk_core_prepare(struct clk_core *core)
 {
 	struct clk_core *tmp;
@@ -645,7 +626,16 @@ static int clk_core_prepare(struct clk_core *core)
 		core = core->parent;
 	}
 
-	ret = clk_core_prepare_list(&head);
+	list_for_each_entry(core, &head, prepare_list) {
+		ret = __clk_core_prepare(core);
+
+		if (ret) {
+			list_for_each_entry_continue_reverse(core, &head,
+					prepare_list)
+				__clk_core_unprepare(core);
+			break;
+		}
+	}
 	list_for_each_entry_safe(core, tmp, &head, prepare_list)
 		list_del_init(&core->prepare_list);
 
@@ -768,24 +758,6 @@ static int __clk_core_enable(struct clk_core *core)
 	return 0;
 }
 
-static int clk_core_enable_list(struct list_head *list)
-{
-	struct clk_core *core;
-
-	list_for_each_entry(core, list, enable_list) {
-		int ret = __clk_core_enable(core);
-
-		if (ret) {
-			list_for_each_entry_continue_reverse(core, list,
-					enable_list)
-				__clk_core_disable(core);
-			return ret;
-		}
-	}
-
-	return 0;
-}
-
 static int clk_core_enable(struct clk_core *core)
 {
 	struct clk_core *tmp;
@@ -800,7 +772,16 @@ static int clk_core_enable(struct clk_core *core)
 		core = core->parent;
 	}
 
-	ret = clk_core_enable_list(&head);
+	list_for_each_entry(core, &head, enable_list) {
+		ret = __clk_core_enable(core);
+
+		if (ret) {
+			list_for_each_entry_continue_reverse(core, &head,
+					enable_list)
+				__clk_core_disable(core);
+			break;
+		}
+	}
 	list_for_each_entry_safe(core, tmp, &head, enable_list)
 		list_del_init(&core->enable_list);
 
@@ -1480,25 +1461,30 @@ static void clk_calc_subtree(struct clk_core *core, unsigned long new_rate)
 	core->change.rate = new_rate;
 	hlist_for_each_entry(child, &core->children, child_node)
 		clk_calc_subtree(child, clk_recalc(child, new_rate));
+
+	child = core->new_child;
+	if (child)
+		clk_calc_subtree(child, clk_recalc(child, new_rate));
 }
 
-static void clk_set_change(struct clk_core *core, unsigned long new_rate,
-			   struct clk_core *new_parent, u8 p_index)
+static void clk_add_change(struct list_head *change_list, struct clk_core *core,
+			   unsigned long new_rate, struct clk_core *new_parent)
 {
 	core->change.rate = new_rate;
 	core->change.parent = new_parent;
-	core->change.parent_index = p_index;
 	/* include clk in new parent's PRE_RATE_CHANGE notifications */
 	core->new_child = NULL;
 	if (new_parent && new_parent != core->parent)
 		new_parent->new_child = core;
+	list_add_tail(&core->change.change_list, change_list);
 }
 
 /*
  * calculate the new rates returning the topmost clock that has to be
  * changed.
  */
-static struct clk_core *clk_calc_new_rates(struct clk_core *core,
+static struct clk_core *clk_calc_new_rates(struct list_head *change_list,
+					   struct clk_core *core,
 					   unsigned long rate)
 {
 	struct clk_core *top = core;
@@ -1507,7 +1493,6 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
 	unsigned long new_rate;
 	unsigned long min_rate;
 	unsigned long max_rate;
-	int p_index = 0;
 	long ret;
 
 	/* sanity */
@@ -1554,11 +1539,10 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
 			return NULL;
 	} else if (!parent || !(core->flags & CLK_SET_RATE_PARENT)) {
 		/* pass-through clock without adjustable parent */
-		core->change.rate = core->rate;
 		return NULL;
 	} else {
 		/* pass-through clock with adjustable parent */
-		top = clk_calc_new_rates(parent, rate);
+		top = clk_calc_new_rates(change_list, parent, rate);
 		new_rate = parent->change.rate;
 		goto out;
 	}
@@ -1571,22 +1555,12 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
 		return NULL;
 	}
 
-	/* try finding the new parent index */
-	if (parent && core->num_parents > 1) {
-		p_index = clk_fetch_parent_index(core, parent);
-		if (p_index < 0) {
-			pr_debug("%s: clk %s can not be parent of clk %s\n",
-				 __func__, parent->name, core->name);
-			return NULL;
-		}
-	}
-
 	if ((core->flags & CLK_SET_RATE_PARENT) && parent &&
 	    best_parent_rate != parent->rate)
-		top = clk_calc_new_rates(parent, best_parent_rate);
+		top = clk_calc_new_rates(change_list, parent, best_parent_rate);
 
 out:
-	clk_set_change(core, new_rate, parent, p_index);
+	clk_add_change(change_list, core, new_rate, parent);
 
 	return top;
 }
@@ -1634,21 +1608,22 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
  * walk down a subtree and set the new rates notifying the rate
  * change on the way
  */
-static void clk_change_rate(struct clk_core *core)
+static int clk_change_rate(struct clk_change *change)
 {
-	struct clk_core *child;
-	struct hlist_node *tmp;
+	struct clk_core *core = change->core;
 	unsigned long old_rate;
 	unsigned long best_parent_rate = 0;
 	bool skip_set_rate = false;
-	struct clk_core *old_parent;
+	struct clk_core *old_parent = NULL;
 	struct clk_core *parent = NULL;
+	int p_index;
+	int ret = 0;
 
 	old_rate = core->rate;
 
-	if (core->change.parent) {
-		parent = core->change.parent;
-		best_parent_rate = core->change.parent->rate;
+	if (change->parent) {
+		parent = change->parent;
+		best_parent_rate = change->parent->rate;
 	} else if (core->parent) {
 		parent = core->parent;
 		best_parent_rate = core->parent->rate;
@@ -1663,35 +1638,52 @@ static void clk_change_rate(struct clk_core *core)
 		clk_enable_unlock(flags);
 	}
 
-	if (core->change.parent && core->change.parent != core->parent) {
-		old_parent = __clk_set_parent_before(core, core->change.parent);
-		trace_clk_set_parent(core, core->change.parent);
-
-		if (core->ops->set_rate_and_parent) {
-			skip_set_rate = true;
-			core->ops->set_rate_and_parent(core->hw, core->change.rate,
-					best_parent_rate,
-					core->change.parent_index);
-		} else if (core->ops->set_parent) {
-			core->ops->set_parent(core->hw, core->change.parent_index);
-		}
-
-		trace_clk_set_parent_complete(core, core->change.parent);
-		__clk_set_parent_after(core, core->change.parent, old_parent);
-	}
-
 	if (core->flags & CLK_OPS_PARENT_ENABLE)
 		clk_core_prepare_enable(parent);
 
-	trace_clk_set_rate(core, core->change.rate);
+	if (parent != core->parent) {
+		p_index = clk_fetch_parent_index(core, parent);
+		if (p_index < 0) {
+			pr_debug("%s: clk %s can not be parent of clk %s\n",
+				 __func__, parent->name, core->name);
+			ret = p_index;
+			goto out;
+		}
+		old_parent = __clk_set_parent_before(core, parent);
 
-	if (!skip_set_rate && core->ops->set_rate)
-		core->ops->set_rate(core->hw, core->change.rate, best_parent_rate);
+		trace_clk_set_parent(core, change->parent);
 
-	trace_clk_set_rate_complete(core, core->change.rate);
+		if (core->ops->set_rate_and_parent) {
+			skip_set_rate = true;
+			ret = core->ops->set_rate_and_parent(core->hw,
+					change->rate,
+					best_parent_rate,
+					p_index);
+		} else if (core->ops->set_parent) {
+			ret = core->ops->set_parent(core->hw, p_index);
+		}
 
-	core->rate = clk_recalc(core, best_parent_rate);
+		trace_clk_set_parent_complete(core, change->parent);
+		__clk_set_parent_after(core, change->parent, old_parent);
+		if (ret)
+			goto out;
 
+	}
+
+	trace_clk_set_rate(core, change->rate);
+
+	if (!skip_set_rate && core->ops->set_rate) {
+		ret = core->ops->set_rate(core->hw, change->rate,
+				best_parent_rate);
+	}
+
+	trace_clk_set_rate_complete(core, change->rate);
+
+out:
+	if (core->flags & CLK_OPS_PARENT_ENABLE)
+		clk_core_disable_unprepare(parent);
+
+	/* TODO: handle change of parent */
 	if (core->flags & CLK_SET_RATE_UNGATE) {
 		unsigned long flags;
 
@@ -1700,34 +1692,45 @@ static void clk_change_rate(struct clk_core *core)
 		clk_enable_unlock(flags);
 		clk_core_unprepare(core);
 	}
-
-	if (core->flags & CLK_OPS_PARENT_ENABLE)
-		clk_core_disable_unprepare(parent);
-
-	if (core->notifier_count && old_rate != core->rate)
-		__clk_notify(core, POST_RATE_CHANGE, old_rate, core->rate);
-
 	/*
-	 * Use safe iteration, as change_rate can actually swap parents
-	 * for certain clock types.
+	 * Keep track of old parent and requested rate in case we have
+	 * to undo the change due to an error.
 	 */
-	hlist_for_each_entry_safe(child, tmp, &core->children, child_node) {
-		/* Skip children who will be reparented to another clock */
-		if (child->change.parent && child->change.parent != core)
-			continue;
-		clk_change_rate(child);
+	change->parent = old_parent;
+	change->rate = old_rate;
+	return ret;
+}
+
+static int clk_change_rates(struct list_head *list)
+{
+	struct clk_change *change, *tmp;
+	int ret = 0;
+
+	list_for_each_entry(change, list, change_list) {
+		ret = clk_change_rate(change);
+		if (ret)
+			goto err;
 	}
 
-	/* handle the new child who might not be in core->children yet */
-	if (core->new_child)
-		clk_change_rate(core->new_child);
+	return 0;
+err:
+	list_for_each_entry_safe_continue(change, tmp, list, change_list)
+		list_del_init(&change->change_list);
+
+	list_for_each_entry(change, list, change_list) {
+		clk_change_rate(change);
+	}
+
+	return ret;
 }
 
 static int clk_core_set_rate_nolock(struct clk_core *core,
 				    unsigned long req_rate)
 {
 	struct clk_core *top, *fail_clk;
+	struct clk_change *change, *tmp;
 	unsigned long rate = req_rate;
+	LIST_HEAD(changes);
 	int ret = 0;
 
 	if (!core)
@@ -1741,7 +1744,7 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
 		return -EBUSY;
 
 	/* calculate new rates and get the topmost changed clock */
-	top = clk_calc_new_rates(core, rate);
+	top = clk_calc_new_rates(&changes, core, rate);
 	if (!top)
 		return -EINVAL;
 
@@ -1762,7 +1765,21 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
 	}
 
 	/* change the rates */
-	clk_change_rate(top);
+	ret = clk_change_rates(&changes);
+	list_for_each_entry_safe(change, tmp, &changes, change_list) {
+		change->rate = 0;
+		change->parent = NULL;
+		list_del_init(&change->change_list);
+	}
+
+	if (ret) {
+		pr_debug("%s: failed to set %s rate via top clk %s\n", __func__,
+				core->name, top->name);
+		clk_propagate_rate_change(top, ABORT_RATE_CHANGE);
+		goto err;
+	}
+
+	__clk_recalc_rates(top, POST_RATE_CHANGE);
 
 	core->req_rate = req_rate;
 err:
@@ -2810,6 +2827,8 @@ struct clk *clk_register(struct device *dev, struct clk_hw *hw)
 	core->max_rate = ULONG_MAX;
 	INIT_LIST_HEAD(&core->prepare_list);
 	INIT_LIST_HEAD(&core->enable_list);
+	INIT_LIST_HEAD(&core->change.change_list);
+	core->change.core = core;
 	hw->core = core;
 
 	/* allocate local copy in case parent_names is __initdata */

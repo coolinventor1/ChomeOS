@@ -209,10 +209,6 @@ s64 cros_ec_get_time_ns(void)
 EXPORT_SYMBOL(cros_ec_get_time_ns);
 
 static irqreturn_t ec_irq_handler(int irq, void *data) {
-	struct cros_ec_device *ec_dev = data;
-
-	ec_dev->last_event_time = cros_ec_get_time_ns();
-
 	return IRQ_WAKE_THREAD;
 }
 
@@ -224,6 +220,8 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	int ret;
 
 	if (ec_dev->mkbp_event_supported) {
+		blocking_notifier_call_chain(&ec_dev->timestamp_notifier,
+					     0, ec_dev);
 		ret = cros_ec_get_next_event(ec_dev);
 
 		/* Don't signal wake event for non-wake host events */

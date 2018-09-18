@@ -29,7 +29,7 @@ struct msm_dp {
 	struct drm_encoder *encoder;
 	bool is_connected;
 	u32 max_pclk_khz;
-
+	struct dp_audio *dp_audio;
 	int (*enable)(struct msm_dp *dp_display);
 	int (*post_enable)(struct msm_dp *dp_display);
 

@@ -33,6 +33,7 @@
 #include "dp_display.h"
 #include "dp_drm.h"
 #include "dp_debug.h"
+#include "dp_audio.h"
 
 static struct msm_dp *g_dp_display;
 #define HPD_STRING_SIZE 30
@@ -64,7 +65,7 @@ struct dp_display_private {
 	struct dp_usbpd_cb usbpd_cb;
 	struct dp_display_mode mode;
 	struct msm_dp dp_display;
-
+	struct dp_audio *audio;
 };
 
 static const struct of_device_id dp_dt_match[] = {
@@ -558,6 +559,7 @@ static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 	dp_catalog_put(dp->catalog);
 	dp_parser_put(dp->parser);
 	/* TODO: deinit usb and audio */
+	dp_audio_put(dp->audio);
 	dp_extcon_put(dp->usbpd);
 	dp_debug_put(dp->debug);
 }
@@ -655,6 +657,14 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 		goto error_ctrl;
 	}
 
+	dp->audio = dp_audio_get(dp->pdev, dp->panel, &dp->catalog->audio);
+	if (IS_ERR(dp->audio)) {
+		rc = PTR_ERR(dp->audio);
+		pr_err("failed to initialize audio, rc = %d\n", rc);
+		dp->audio = NULL;
+		goto error_audio;
+	}
+
 	dp->debug = dp_debug_get(dev, dp->panel, dp->usbpd,
 				dp->link, &dp->dp_display.connector);
 	if (IS_ERR(dp->debug)) {
@@ -666,6 +676,8 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 
 	return rc;
 error_debug:
+	dp_audio_put(dp->audio);
+error_audio:
 	dp_ctrl_put(dp->ctrl);
 error_ctrl:
 	dp_panel_put(dp->panel);
@@ -755,6 +767,11 @@ static int dp_display_post_enable(struct msm_dp *dp_display)
 	}
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
+
+	if (dp->audio_supported) {
+		dp->audio->bw_code = dp->link->link_params.bw_code;
+		dp->audio->lane_count = dp->link->link_params.lane_count;
+	}
 
 	complete_all(&dp->notification_comp);
 
@@ -985,6 +1002,9 @@ static int dp_display_probe(struct platform_device *pdev)
 	g_dp_display->send_hpd_event    = dp_display_send_hpd_event;
 	g_dp_display->is_video_test = dp_display_check_video_test;
 	g_dp_display->get_test_bpp = dp_display_get_test_bpp;
+
+	/* Store DP audio handle inside DP display */
+	g_dp_display->dp_audio = dp->audio;
 
 	platform_set_drvdata(pdev, g_dp_display);
 

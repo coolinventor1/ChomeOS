@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c040486_0e56a25f",
+        "filename": "drivers/i2c/busses/i2c-qcom-geni.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-09-18T21:22:37Z",
+      "side": 0,
+      "message": "Hmm I guess we also need to do the bounce copy here with the DMA helpers. I suppose I should update the patch to do that as well to really fix it, and then test by sending a long buffer from userspace?",
+      "revId": "f25d3a4c1ee5c90267e2742938b45d9b5fd72224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

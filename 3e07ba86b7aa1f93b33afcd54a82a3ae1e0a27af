@@ -52,6 +52,24 @@
       "revId": "3e07ba86b7aa1f93b33afcd54a82a3ae1e0a27af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfc3134_2296ef2b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-18T22:45:23Z",
+      "side": 1,
+      "message": "Figured out the issue :) turns out we use a different syscall table than I was expecting for arm64, so I need to use different constants here (__NR_compat_set*uid and __NR_compat_set*uid32). I\u0027ll test an arm32 board to see which constants we need there and then upload the new CL.\n\nSo no longer any reasons to think there\u0027s a problem with syscall_get_nr",
+      "parentUuid": "e53ec81b_909ff8f3",
+      "revId": "3e07ba86b7aa1f93b33afcd54a82a3ae1e0a27af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

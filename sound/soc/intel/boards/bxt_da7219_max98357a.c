@@ -446,6 +446,7 @@ static struct snd_soc_dai_link broxton_dais[] = {
 		.init = NULL,
 		.nonatomic = 1,
 		.dynamic = 1,
+		.ops = &broxton_da7219_fe_ops,
 	},
 	[BXT_DPCM_AUDIO_HDMI2_PB] =
 	{
@@ -459,6 +460,7 @@ static struct snd_soc_dai_link broxton_dais[] = {
 		.init = NULL,
 		.nonatomic = 1,
 		.dynamic = 1,
+		.ops = &broxton_da7219_fe_ops,
 	},
 	[BXT_DPCM_AUDIO_HDMI3_PB] =
 	{
@@ -472,6 +474,7 @@ static struct snd_soc_dai_link broxton_dais[] = {
 		.init = NULL,
 		.nonatomic = 1,
 		.dynamic = 1,
+		.ops = &broxton_da7219_fe_ops,
 	},
 	/* Back End DAI links */
 	{

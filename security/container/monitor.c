@@ -82,11 +82,12 @@ error_release:
 	return ERR_PTR(err);
 }
 
-
 static void csm_destroy_socket(void)
 {
-	sock_release(csm_vsocket);
-	csm_vsocket = NULL;
+	if (csm_vsocket) {
+		sock_release(csm_vsocket);
+		csm_vsocket = NULL;
+	}
 }
 
 static int csm_enable(void)

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b225c3b3_ba335c87",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-09-19T05:34:35Z",
+      "side": 1,
+      "message": "Is OVL a PQ module? If not, remove this to another patch. Another question is, why do you add this? DDP_COMPONENT_OVL0 already have overlay function, what does this do? Or just waste the power?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "69cfc638ecb461f99cc38929da46ced6d0a1a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa12bc7_fa5875fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-09-19T05:34:35Z",
+      "side": 1,
+      "message": "I think you should move this to \u0027WIP: drm: mediatek: mt8183: Add mt8183 drm support\u0027. Otherwise, the external display could not display in that patch.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "69cfc638ecb461f99cc38929da46ced6d0a1a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

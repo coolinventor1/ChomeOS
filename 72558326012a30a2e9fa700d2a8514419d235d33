@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1618e0_937dc871",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-09-19T13:28:26Z",
+      "side": 1,
+      "message": "You found from the test that m can be really big, (or really negative).\nCan we detect if m overflow and put  [+/-]MAX_INT? Assume there is still some sane value in the array, it does not matter much as we take the median of m.\nOverflow only happens when div64_s64(dy / dx) \u003e (1 \u003c\u003c (63 - M_PRECISION))\nIt most likely happen when dx\u003d1, b varies a little but c varies a lot. Is it what you see in the log dump?",
+      "revId": "72558326012a30a2e9fa700d2a8514419d235d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

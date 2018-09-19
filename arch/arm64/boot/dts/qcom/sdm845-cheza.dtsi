@@ -16,6 +16,7 @@
 
 / {
 	aliases {
+		bluetooth0 = &bluetooth;
 		serial0 = &uart9;
 	};
 

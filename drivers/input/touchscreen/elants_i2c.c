@@ -42,6 +42,7 @@
 #include <linux/gpio/consumer.h>
 #include <linux/regulator/consumer.h>
 #include <asm/unaligned.h>
+#include <linux/kthread.h>
 
 /* Device, Driver information */
 #define DEVICE_NAME	"elants_i2c"
@@ -124,8 +125,8 @@ struct elants_data {
 	struct i2c_client *client;
 	struct input_dev *input;
 
-	struct regulator *vcc33;
-	struct regulator *vccio;
+//	struct regulator *vcc33;
+//	struct regulator *vccio;
 	struct gpio_desc *reset_gpio;
 
 	u16 fw_version;
@@ -148,6 +149,8 @@ struct elants_data {
 	u8 cmd_resp[HEADER_SIZE];
 	struct completion cmd_done;
 
+	struct task_struct *work_thread;
+
 	u8 buf[MAX_PACKET_SIZE];
 
 	bool wake_irq_enabled;
@@ -155,11 +158,45 @@ struct elants_data {
 	bool unbinding;
 };
 
+int tpd_flag;
+static DECLARE_WAIT_QUEUE_HEAD(waiter);
+static struct elants_data *private_ts;
+
+//static int elants_i2c_send(struct i2c_client *client,
+//			   const void *data, size_t size)
 static int elants_i2c_send(struct i2c_client *client,
-			   const void *data, size_t size)
+			   const u8 *data, size_t size)
 {
 	int ret;
+	struct i2c_msg msgs[1];
 
+	msgs[0].addr = client->addr;
+	msgs[0].flags = client->flags & I2C_M_TEN;
+	msgs[0].len = size;
+	msgs[0].buf = (u8 *)data;
+
+	printk("mxd data=[0x%02x, 0x%02x, 0x%02x, 0x%02x]\n", data[0], data[1], data[2], data[3]);
+	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+	printk("mxd i2c_transfer ret = %d\n", ret);
+	if (ret < 0)
+		return ret;
+
+	if (ret != ARRAY_SIZE(msgs))
+		return -EIO;
+
+	return 0;
+
+#if 0
+	//u8 *w_buf = NULL;
+	//w_buf = kzalloc(size,GFP_KERNEL);
+	//if(w_buf == NULL)
+	//	return -1;
+	
+	//memcpy(w_buf, data, size);
+	//ret = i2c_master_send(client, w_buf, size);
+	//printk("mxd i2c_master_send data = %s,size = %d,ret = %d\n", data, size, ret);
+	dev_err(&client->dev, "mxd %s cmd = (%*ph): %d\n",
+		__func__, (int)size, data, ret);
 	ret = i2c_master_send(client, data, size);
 	if (ret == size)
 		return 0;
@@ -169,15 +206,45 @@ static int elants_i2c_send(struct i2c_client *client,
 
 	dev_err(&client->dev, "%s failed (%*ph): %d\n",
 		__func__, (int)size, data, ret);
-
 	return ret;
+#endif
 }
 
-static int elants_i2c_read(struct i2c_client *client, void *data, size_t size)
+//static int elants_i2c_read(struct i2c_client *client, void *data, size_t size)
+static int elants_i2c_read(struct i2c_client *client, u8 *data, size_t size)
 {
 	int ret;
+	struct i2c_msg msgs[1];
 
+	msgs[0].addr = client->addr;
+	msgs[0].flags = client->flags & I2C_M_TEN;
+	msgs[0].flags |= I2C_M_RD;
+	msgs[0].len = size;
+	msgs[0].buf = data;
+
+	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+	printk("mxd i2c_transfer ret = %d, size=%d\n", ret, size);
+	printk("mxd data=[0x%02x, 0x%02x, 0x%02x, 0x%02x]\n", data[0], data[1], data[2], data[3]);
+	if (ret < 0)
+		return ret;
+
+	if (ret != ARRAY_SIZE(msgs))
+		return -EIO;
+
+	return 0;
+
+#if 0
+	//u8 *w_buf = NULL;
+	//w_buf = kzalloc(size,GFP_KERNEL);
+	//if(w_buf == NULL)
+	//	return -1;
+	//memcpy(w_buf, data, size);
+	//ret = i2c_master_recv(client, w_buf, size);
+	//printk("mxd elants_i2c_read data = %s,size = %d,ret = %d\n", data, size, ret);
 	ret = i2c_master_recv(client, data, size);
+	dev_err(&client->dev, "mxd %s buf = (%*ph): %d\n",
+		__func__, (int)size, data, ret);
+	
 	if (ret == size)
 		return 0;
 
@@ -187,6 +254,7 @@ static int elants_i2c_read(struct i2c_client *client, void *data, size_t size)
 	dev_err(&client->dev, "%s failed: %d\n", __func__, ret);
 
 	return ret;
+#endif
 }
 
 static int elants_i2c_execute_command(struct i2c_client *client,
@@ -196,6 +264,22 @@ static int elants_i2c_execute_command(struct i2c_client *client,
 	struct i2c_msg msgs[2];
 	int ret;
 	u8 expected_response;
+	u8 *w_buf = NULL;
+	u8 *wr_buf = NULL;
+
+	memset(&msgs, 0, sizeof(struct i2c_msg));
+
+	w_buf = kzalloc(cmd_size,GFP_KERNEL);
+	if(w_buf == NULL)
+		return -1;
+
+	wr_buf = kzalloc(resp_size,GFP_KERNEL);
+	if(wr_buf == NULL)
+		return -1;
+	
+	memcpy(w_buf, cmd, cmd_size);
+
+	memcpy(wr_buf, resp, resp_size);
 
 	switch (cmd[0]) {
 	case CMD_HEADER_READ:
@@ -215,19 +299,24 @@ static int elants_i2c_execute_command(struct i2c_client *client,
 	msgs[0].addr = client->addr;
 	msgs[0].flags = client->flags & I2C_M_TEN;
 	msgs[0].len = cmd_size;
-	msgs[0].buf = (u8 *)cmd;
+	msgs[0].buf = (u8 *)w_buf;
 
 	msgs[1].addr = client->addr;
 	msgs[1].flags = client->flags & I2C_M_TEN;
 	msgs[1].flags |= I2C_M_RD;
 	msgs[1].len = resp_size;
-	msgs[1].buf = resp;
+	msgs[1].buf = wr_buf;
 
+	printk("mxd w_buf=[0x%02x, 0x%02x, 0x%02x, 0x%02x]\n", w_buf[0], w_buf[1], w_buf[2], w_buf[3]);
 	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+	printk("mxd i2c_transfer ret = %d\n", ret);
 	if (ret < 0)
 		return ret;
 
-	if (ret != ARRAY_SIZE(msgs) || resp[FW_HDR_TYPE] != expected_response)
+	memcpy(resp, wr_buf, resp_size);
+	printk("mxd wr_buf=[0x%02x, 0x%02x, 0x%02x, 0x%02x]\n", wr_buf[0], wr_buf[1], wr_buf[2], wr_buf[3]);
+	//if (ret != ARRAY_SIZE(msgs) || resp[FW_HDR_TYPE] != expected_response)
+	if (ret != ARRAY_SIZE(msgs) || wr_buf[FW_HDR_TYPE] != expected_response)
 		return -EIO;
 
 	return 0;
@@ -278,9 +367,10 @@ static int elants_i2c_sw_reset(struct i2c_client *client)
 {
 	const u8 soft_rst_cmd[] = { 0x77, 0x77, 0x77, 0x77 };
 	int error;
-
+	pr_err("mxd reset 1\n");
 	error = elants_i2c_send(client, soft_rst_cmd,
 				sizeof(soft_rst_cmd));
+	pr_err("mxd reset error = %d\n", error);
 	if (error) {
 		dev_err(&client->dev, "software reset failed: %d\n", error);
 		return error;
@@ -297,6 +387,7 @@ static int elants_i2c_sw_reset(struct i2c_client *client)
 
 static u16 elants_i2c_parse_version(u8 *buf)
 {
+	printk("mxd buf=[0x%02x, 0x%02x, 0x%02x, 0x%02x]\n", buf[0], buf[1], buf[2], buf[3]);
 	return get_unaligned_be32(buf) >> 4;
 }
 
@@ -312,11 +403,14 @@ static int elants_i2c_query_hw_version(struct elants_data *ts)
 						   resp, sizeof(resp));
 		if (!error) {
 			ts->hw_version = elants_i2c_parse_version(resp);
+			dev_err(&client->dev, "fw id: %#04x\n", ts->hw_version);
 			if (ts->hw_version != 0xffff)
 				return 0;
 		}
 
 		dev_dbg(&client->dev, "read fw id error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
+		dev_err(&client->dev, "read fw id error=%d, buf=%*phC\n",
 			error, (int)sizeof(resp), resp);
 	}
 
@@ -343,12 +437,15 @@ static int elants_i2c_query_fw_version(struct elants_data *ts)
 						   resp, sizeof(resp));
 		if (!error) {
 			ts->fw_version = elants_i2c_parse_version(resp);
+			dev_err(&client->dev, "fw version: %#04x\n", ts->fw_version);
 			if (ts->fw_version != 0x0000 &&
 			    ts->fw_version != 0xffff)
 				return 0;
 		}
 
 		dev_dbg(&client->dev, "read fw version error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
+		dev_err(&client->dev, "read fw version error=%d, buf=%*phC\n",
 			error, (int)sizeof(resp), resp);
 	}
 
@@ -371,6 +468,7 @@ static int elants_i2c_query_test_version(struct elants_data *ts)
 						   resp, sizeof(resp));
 		if (!error) {
 			version = elants_i2c_parse_version(resp);
+			dev_err(&client->dev, "test version: %#04x\n", version);
 			ts->test_version = version >> 8;
 			ts->solution_version = version & 0xff;
 
@@ -378,6 +476,9 @@ static int elants_i2c_query_test_version(struct elants_data *ts)
 		}
 
 		dev_dbg(&client->dev,
+			"read test version error rc=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
+		dev_err(&client->dev,
 			"read test version error rc=%d, buf=%*phC\n",
 			error, (int)sizeof(resp), resp);
 	}
@@ -405,6 +506,7 @@ static int elants_i2c_query_bc_version(struct elants_data *ts)
 	}
 
 	version = elants_i2c_parse_version(resp);
+	dev_err(&client->dev, "bc version: %#04x\n", version);
 	ts->bc_version = version >> 8;
 	ts->iap_version = version & 0xff;
 
@@ -438,6 +540,9 @@ static int elants_i2c_query_ts_info(struct elants_data *ts)
 	if (error) {
 		dev_err(&client->dev, "get resolution command failed: %d\n",
 			error);
+		dev_err(&client->dev,
+			"read resolution error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
 		return error;
 	}
 
@@ -451,6 +556,9 @@ static int elants_i2c_query_ts_info(struct elants_data *ts)
 	if (error) {
 		dev_err(&client->dev, "get osr command failed: %d\n",
 			error);
+		dev_err(&client->dev,
+			"read osr error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
 		return error;
 	}
 
@@ -463,6 +571,9 @@ static int elants_i2c_query_ts_info(struct elants_data *ts)
 	if (error) {
 		dev_err(&client->dev, "get physical scan command failed: %d\n",
 			error);
+		dev_err(&client->dev,
+			"read physical scan error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
 		return error;
 	}
 
@@ -475,6 +586,9 @@ static int elants_i2c_query_ts_info(struct elants_data *ts)
 	if (error) {
 		dev_err(&client->dev, "get physical drive command failed: %d\n",
 			error);
+		dev_err(&client->dev,
+			"read physical drive error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
 		return error;
 	}
 
@@ -520,14 +634,18 @@ static int elants_i2c_initialize(struct elants_data *ts)
 	const u8 recov_packet[] = { 0x55, 0x55, 0x80, 0x80 };
 	u8 buf[HEADER_SIZE];
 
+
+	pr_err("mxd i2c 1\n");
 	for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
+
 		error = elants_i2c_sw_reset(client);
+
 		if (error) {
 			/* Continue initializing if it's the last try */
 			if (retry_cnt < MAX_RETRIES - 1)
 				continue;
 		}
-
+	pr_err("mxd i2c 2\n");
 		error = elants_i2c_fastboot(client);
 		if (error) {
 			/* Continue initializing if it's the last try */
@@ -539,6 +657,11 @@ static int elants_i2c_initialize(struct elants_data *ts)
 		msleep(BOOT_TIME_DELAY_MS);
 
 		error = elants_i2c_read(client, buf, sizeof(buf));
+		//printk("mxd buf = %*ph\n",buf);
+		//printk("mxd hello_packet = %*ph\n",hello_packet);
+		//printk("mxd recov_packet = %*ph\n",recov_packet);
+		printk("mxd error = %d\n", error);
+		//printk("mxd size = %d\n", sizeof(hello_packet));
 		if (error) {
 			dev_err(&client->dev,
 				"failed to read 'hello' packet: %d\n", error);
@@ -558,8 +681,11 @@ static int elants_i2c_initialize(struct elants_data *ts)
 				"invalid 'hello' packet: %*ph\n",
 				(int)sizeof(buf), buf);
 		}
+
 	}
 
+	printk("mxd force error=0\n");
+	error = 0;
 	/* hw version is available even if device in recovery state */
 	error2 = elants_i2c_query_hw_version(ts);
 	if (!error)
@@ -628,7 +754,8 @@ static int elants_i2c_do_update_firmware(struct i2c_client *client,
 	const u8 iap_ack[] = { 0x55, 0xaa, 0x33, 0xcc };
 	const u8 close_idle[] = {0x54, 0x2c, 0x01, 0x01};
 	u8 buf[HEADER_SIZE];
-	u16 send_id;
+	//u16 send_id;
+	u8 send_id;
 	int page, n_fw_pages;
 	int error;
 
@@ -856,6 +983,7 @@ static void elants_i2c_event(struct elants_data *ts, u8 *buf)
 		elants_i2c_mt_event(ts, buf);
 }
 
+#if 0 //Use no thread
 static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 {
 	const u8 wait_packet[] = { 0x64, 0x64, 0x64, 0x64 };
@@ -865,7 +993,8 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 	int i;
 	int len;
 
-	len = i2c_master_recv(client, ts->buf, sizeof(ts->buf));
+	//len = i2c_master_recv(client, ts->buf, sizeof(ts->buf));
+	len = elants_i2c_read(client, ts->buf, sizeof(ts->buf));
 	if (len < 0) {
 		dev_err(&client->dev, "%s: failed to read data: %d\n",
 			__func__, len);
@@ -949,6 +1078,141 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 out:
 	return IRQ_HANDLED;
 }
+
+#else //Use thread
+
+static int elan_ts_recv_data(struct elants_data *ts, uint8_t *buf)
+{
+	const u8 wait_packet[] = { 0x64, 0x64, 0x64, 0x64 };
+	//struct elants_data *ts = _dev;
+	struct i2c_client *client = ts->client;
+	int report_count, report_len;
+	int i;
+	int len;
+
+	//len = i2c_master_recv(client, ts->buf, sizeof(ts->buf));
+	len = elants_i2c_read(client, ts->buf, sizeof(ts->buf));
+	if (len < 0) {
+		dev_err(&client->dev, "%s: failed to read data: %d\n",
+			__func__, len);
+		goto out;
+	}
+
+	dev_dbg(&client->dev, "%s: packet %*ph\n",
+		__func__, HEADER_SIZE, ts->buf);
+
+	switch (ts->state) {
+	case ELAN_WAIT_RECALIBRATION:
+		if (ts->buf[FW_HDR_TYPE] == CMD_HEADER_REK) {
+			memcpy(ts->cmd_resp, ts->buf, sizeof(ts->cmd_resp));
+			complete(&ts->cmd_done);
+			ts->state = ELAN_STATE_NORMAL;
+		}
+		break;
+
+	case ELAN_WAIT_QUEUE_HEADER:
+		if (ts->buf[FW_HDR_TYPE] != QUEUE_HEADER_NORMAL)
+			break;
+
+		ts->state = ELAN_STATE_NORMAL;
+		/* fall through */
+
+	case ELAN_STATE_NORMAL:
+
+		switch (ts->buf[FW_HDR_TYPE]) {
+		case CMD_HEADER_HELLO:
+		case CMD_HEADER_RESP:
+		case CMD_HEADER_REK:
+			break;
+
+		case QUEUE_HEADER_WAIT:
+			if (memcmp(ts->buf, wait_packet, sizeof(wait_packet))) {
+				dev_err(&client->dev,
+					"invalid wait packet %*ph\n",
+					HEADER_SIZE, ts->buf);
+			} else {
+				ts->state = ELAN_WAIT_QUEUE_HEADER;
+				udelay(30);
+			}
+			break;
+
+		case QUEUE_HEADER_SINGLE:
+			elants_i2c_event(ts, &ts->buf[HEADER_SIZE]);
+			break;
+
+		case QUEUE_HEADER_NORMAL:
+			report_count = ts->buf[FW_HDR_COUNT];
+			if (report_count == 0 || report_count > 3) {
+				dev_err(&client->dev,
+					"bad report count: %*ph\n",
+					HEADER_SIZE, ts->buf);
+				break;
+			}
+
+			report_len = ts->buf[FW_HDR_LENGTH] / report_count;
+			if (report_len != PACKET_SIZE) {
+				dev_err(&client->dev,
+					"mismatching report length: %*ph\n",
+					HEADER_SIZE, ts->buf);
+				break;
+			}
+
+			for (i = 0; i < report_count; i++) {
+				u8 *buf = ts->buf + HEADER_SIZE +
+							i * PACKET_SIZE;
+				elants_i2c_event(ts, buf);
+			}
+			break;
+
+		default:
+			dev_err(&client->dev, "unknown packet %*ph\n",
+				HEADER_SIZE, ts->buf);
+			break;
+		}
+		break;
+	}
+
+out:
+	//return IRQ_HANDLED;
+	return 0;
+}
+
+static int touch_event_handler(void *unused)
+{
+	int rc = 0;
+	struct elants_data *ts = private_ts;
+	struct i2c_client *client = ts->client;
+	uint8_t buf[169] = { 0 };
+
+	//struct sched_param param = { .sched_priority = 4};
+
+	//sched_setscheduler(current, SCHED_RR, &param);
+
+	do {
+		dev_dbg(&client->dev, "[elan] %s work!\n", __func__);
+		set_current_state(TASK_INTERRUPTIBLE);
+		wait_event_interruptible(waiter, tpd_flag != 0);
+		tpd_flag = 0;
+		set_current_state(TASK_RUNNING);
+		rc = elan_ts_recv_data(ts, buf);
+		if (rc < 0)
+			continue;
+		//elan_ts_report_data(ts, buf);
+	} while (!kthread_should_stop());
+
+	return 0;
+}
+
+static irqreturn_t elants_i2c_irq(int irq, void *_dev)
+{
+	struct elants_data *ts = _dev;
+	struct i2c_client *client = ts->client;
+	dev_dbg(&client->dev, "[elan] enter %s\n", __func__);
+	tpd_flag = 1;
+	wake_up_interruptible(&waiter);
+	return IRQ_HANDLED;
+}
+#endif //Use Thread
 
 /*
  * sysfs interface
@@ -1081,6 +1345,7 @@ static void elants_i2c_remove_sysfs_group(void *_data)
 
 static int elants_i2c_power_on(struct elants_data *ts)
 {
+
 	int error;
 
 	/*
@@ -1091,7 +1356,7 @@ static int elants_i2c_power_on(struct elants_data *ts)
 		return 0;
 
 	gpiod_set_value_cansleep(ts->reset_gpio, 1);
-
+#if 0
 	error = regulator_enable(ts->vcc33);
 	if (error) {
 		dev_err(&ts->client->dev,
@@ -1108,14 +1373,15 @@ static int elants_i2c_power_on(struct elants_data *ts)
 		regulator_disable(ts->vcc33);
 		goto release_reset_gpio;
 	}
-
+#endif
 	/*
 	 * We need to wait a bit after powering on controller before
 	 * we are allowed to release reset GPIO.
 	 */
 	udelay(ELAN_POWERON_DELAY_USEC);
 
-release_reset_gpio:
+
+
 	gpiod_set_value_cansleep(ts->reset_gpio, 0);
 	if (error)
 		return error;
@@ -1127,6 +1393,7 @@ release_reset_gpio:
 
 static void elants_i2c_power_off(void *_data)
 {
+
 	struct elants_data *ts = _data;
 
 	if (ts->unbinding) {
@@ -1141,9 +1408,12 @@ static void elants_i2c_power_off(void *_data)
 		 * pin once we shut off power to the controller.
 		 */
 		gpiod_set_value_cansleep(ts->reset_gpio, 1);
+#if 0
 		regulator_disable(ts->vccio);
 		regulator_disable(ts->vcc33);
+#endif
 	}
+
 }
 
 static int elants_i2c_probe(struct i2c_client *client,
@@ -1154,22 +1424,25 @@ static int elants_i2c_probe(struct i2c_client *client,
 	unsigned long irqflags;
 	int error;
 
+	pr_err("mxd probe r\n");
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
 		dev_err(&client->dev,
 			"%s: i2c check functionality error\n", DEVICE_NAME);
 		return -ENXIO;
 	}
-
+	pr_err("mxd probe 1\n");
 	ts = devm_kzalloc(&client->dev, sizeof(struct elants_data), GFP_KERNEL);
 	if (!ts)
 		return -ENOMEM;
 
 	mutex_init(&ts->sysfs_mutex);
 	init_completion(&ts->cmd_done);
-
+	pr_err("mxd probe 2\n");
 	ts->client = client;
 	i2c_set_clientdata(client, ts);
-
+	private_ts = ts;
+	pr_err("mxd probe 3\n");
+#if 0
 	ts->vcc33 = devm_regulator_get(&client->dev, "vcc33");
 	if (IS_ERR(ts->vcc33)) {
 		error = PTR_ERR(ts->vcc33);
@@ -1189,7 +1462,7 @@ static int elants_i2c_probe(struct i2c_client *client,
 				error);
 		return error;
 	}
-
+#endif
 	ts->reset_gpio = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_LOW);
 	if (IS_ERR(ts->reset_gpio)) {
 		error = PTR_ERR(ts->reset_gpio);
@@ -1206,11 +1479,11 @@ static int elants_i2c_probe(struct i2c_client *client,
 
 		ts->keep_power_in_suspend = true;
 	}
-
-	error = elants_i2c_power_on(ts);
-	if (error)
-		return error;
-
+	//pr_err("mxd probe 4\n");
+	//error = elants_i2c_power_on(ts);
+	//if (error)
+	//	return error;
+	pr_err("mxd probe 5\n");
 	error = devm_add_action(&client->dev, elants_i2c_power_off, ts);
 	if (error) {
 		dev_err(&client->dev,
@@ -1218,26 +1491,32 @@ static int elants_i2c_probe(struct i2c_client *client,
 		elants_i2c_power_off(ts);
 		return error;
 	}
-
+	pr_err("mxd probe 6\n");
 	/* Make sure there is something at this address */
-	if (i2c_smbus_xfer(client->adapter, client->addr, 0,
-			   I2C_SMBUS_READ, 0, I2C_SMBUS_BYTE, &dummy) < 0) {
+	//pr_err("mxd addr = %d\n", client->addr);
+	pr_err("mxd addr = 0x%02x\n", client->addr);
+
+	error = i2c_smbus_xfer(client->adapter, client->addr, 0,
+			   I2C_SMBUS_READ, 0, I2C_SMBUS_BYTE, &dummy);
+	printk("mxd i2c_smbus_xfer error = %d\n", error);
+	if (error < 0) {
+
 		dev_err(&client->dev, "nothing at this address\n");
 		return -ENXIO;
 	}
-
+	pr_err("mxd probe 7\n");
 	error = elants_i2c_initialize(ts);
 	if (error) {
 		dev_err(&client->dev, "failed to initialize: %d\n", error);
 		return error;
 	}
-
+	pr_err("mxd probe 8\n");
 	ts->input = devm_input_allocate_device(&client->dev);
 	if (!ts->input) {
 		dev_err(&client->dev, "Failed to allocate input device\n");
 		return -ENOMEM;
 	}
-
+	pr_err("mxd probe 9\n");
 	ts->input->name = "Elan Touchscreen";
 	ts->input->id.bustype = BUS_I2C;
 
@@ -1274,7 +1553,7 @@ static int elants_i2c_probe(struct i2c_client *client,
 			"unable to register input device: %d\n", error);
 		return error;
 	}
-
+	pr_err("mxd probe 10\n");
 	/*
 	 * Platform code (ACPI, DTS) should normally set up interrupt
 	 * for us, but in case it did not let's fall back to using falling
@@ -1283,16 +1562,27 @@ static int elants_i2c_probe(struct i2c_client *client,
 	irqflags = irq_get_trigger_type(client->irq);
 	if (!irqflags)
 		irqflags = IRQF_TRIGGER_FALLING;
+	pr_err("mxd probe 11\n");
+	printk("mxd irq = %d, name = %s\n",client->irq,client->name);
 
 	error = devm_request_threaded_irq(&client->dev, client->irq,
-					  NULL, elants_i2c_irq,
+					  elants_i2c_irq, NULL,
 					  irqflags | IRQF_ONESHOT,
 					  client->name, ts);
 	if (error) {
 		dev_err(&client->dev, "Failed to register interrupt\n");
 		return error;
 	}
-
+	
+	ts->work_thread = kthread_run(touch_event_handler, 0, client->name);
+	if (IS_ERR(ts->work_thread)) {
+		//err = PTR_ERR(ts->work_thread);
+		//dev_err(&client->dev,
+		//		"Failed to create kernel thread: %d\n",
+		//		err);
+	}
+	
+	pr_err("mxd probe 12\n");
 	/*
 	 * Systems using device tree should set up wakeup via DTS,
 	 * the rest will configure device as wakeup source by default.
@@ -1306,7 +1596,7 @@ static int elants_i2c_probe(struct i2c_client *client,
 			error);
 		return error;
 	}
-
+	pr_err("mxd probe 13\n");
 	error = devm_add_action(&client->dev,
 				elants_i2c_remove_sysfs_group, ts);
 	if (error) {
@@ -1316,7 +1606,7 @@ static int elants_i2c_probe(struct i2c_client *client,
 			error);
 		return error;
 	}
-
+	pr_err("mxd probe d\n");
 	return 0;
 }
 

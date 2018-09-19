@@ -7,6 +7,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
 #include <linux/spi/spi.h>
 #include <linux/spi/spi-mem.h>
 
@@ -153,7 +154,6 @@ struct qcom_qspi {
 	struct device *dev;
 	struct clk_bulk_data clks[QSPI_NUM_CLKS];
 	struct qspi_xfer xfer;
-	struct completion transfer_complete;
 };
 
 static int qspi_buswidth_to_iomode(struct qcom_qspi *ctrl, int buswidth)
@@ -222,17 +222,13 @@ static void qcom_qspi_pio_xfer(struct qcom_qspi *ctrl)
 	qcom_qspi_pio_xfer_ctrl(ctrl);
 }
 
-static int wait_for_xfer(struct qcom_qspi *ctrl)
+static void qcom_qspi_handle_err(struct spi_master *master,
+				 struct spi_message *msg)
 {
-	int ret = 0;
+	struct qcom_qspi *ctrl = spi_master_get_devdata(master);
 
-	if (!wait_for_completion_timeout(&ctrl->transfer_complete, HZ)) {
-		ctrl->xfer.rem_bytes = 0;
-		writel(0, ctrl->base + MSTR_INT_EN);
-		ret = -ETIMEDOUT;
-	}
-
-	return ret;
+	writel(0, ctrl->base + MSTR_INT_EN);
+	ctrl->xfer.rem_bytes = 0;
 }
 
 static int qcom_qspi_transfer_one(struct spi_master *master,
@@ -250,13 +246,10 @@ static int qcom_qspi_transfer_one(struct spi_master *master,
 	ret = clk_set_rate(ctrl->clks[QSPI_CLK_CORE].clk, speed_hz * 4);
 	if (ret) {
 		dev_err(ctrl->dev, "Failed to set core clk %d\n", ret);
-		goto exit;
+		return ret;
 	}
 
-	ret = clk_bulk_prepare_enable(QSPI_NUM_CLKS, ctrl->clks);
-	if (ret)
-		return ret;
-
+	/* We are half duplex, so either rx or tx will be set */
 	if (xfer->rx_buf) {
 		ctrl->xfer.dir = QSPI_READ;
 		ctrl->xfer.buswidth = xfer->rx_nbits;
@@ -272,13 +265,8 @@ static int qcom_qspi_transfer_one(struct spi_master *master,
 
 	qcom_qspi_pio_xfer(ctrl);
 
-	// TODO: just return 1???
-	ret = wait_for_xfer(ctrl);
-
-exit:
-	clk_bulk_disable_unprepare(QSPI_NUM_CLKS, ctrl->clks);
-
-	return ret;
+	/* We'll call spi_finalize_current_transfer() when done */
+	return 1;
 }
 
 static int qcom_qspi_setup(struct spi_device *spi)
@@ -433,7 +421,7 @@ static irqreturn_t qcom_qspi_irq(int irq, void *dev_id)
 
 	if (!ctrl->xfer.rem_bytes) {
 		writel(0, ctrl->base + MSTR_INT_EN);
-		complete(&ctrl->transfer_complete);
+		spi_finalize_current_transfer(dev_get_drvdata(ctrl->dev));
 	}
 
 	return ret;
@@ -459,7 +447,6 @@ static int qcom_qspi_probe(struct platform_device *pdev)
 	ctrl = spi_master_get_devdata(master);
 
 	ctrl->dev = dev;
-	init_completion(&ctrl->transfer_complete);
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	ctrl->base = devm_ioremap(dev, res->start, resource_size(res));
 	if (IS_ERR(ctrl->base)) {
@@ -496,12 +483,19 @@ static int qcom_qspi_probe(struct platform_device *pdev)
 	master->flags = SPI_MASTER_HALF_DUPLEX;
 	master->setup = qcom_qspi_setup;
 	master->transfer_one = qcom_qspi_transfer_one;
+	master->handle_err = qcom_qspi_handle_err;
+	master->auto_runtime_pm = true;
 
-	ret = devm_spi_register_master(dev, master);
+	pm_runtime_enable(&pdev->dev);
+
+	ret = spi_register_master(master);
 	if (!ret)
-		goto exit_probe_master_put;
+		goto exit_probe_runtime_disable;
 
 	return 0;
+
+exit_probe_runtime_disable:
+	pm_runtime_disable(&pdev->dev);
 
 exit_probe_master_put:
 	spi_master_put(master);
@@ -509,17 +503,71 @@ exit_probe_master_put:
 	return ret;
 }
 
-static int qcom_qspi_resume(struct device *dev)
+static int qcom_qspi_remove(struct platform_device *pdev)
 {
-	return spi_master_resume(dev_get_drvdata(dev));
+	struct spi_master *master = platform_get_drvdata(pdev);
+
+	/* Unregister _before_ disabling pm_runtime() so we stop transfers */
+	spi_unregister_master(master);
+
+	pm_runtime_disable(&pdev->dev);
+
+	return 0;
+}
+
+static int __maybe_unused qcom_qspi_runtime_suspend(struct device *dev)
+{
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct qcom_qspi *ctrl = spi_master_get_devdata(master);
+
+	clk_bulk_disable_unprepare(QSPI_NUM_CLKS, ctrl->clks);
+
+	return 0;
+}
+
+static int __maybe_unused qcom_qspi_runtime_resume(struct device *dev)
+{
+	struct spi_master *master = dev_get_drvdata(dev);
+	struct qcom_qspi *ctrl = spi_master_get_devdata(master);
+
+	return clk_bulk_prepare_enable(QSPI_NUM_CLKS, ctrl->clks);
 }
 
 static int qcom_qspi_suspend(struct device *dev)
 {
-	return spi_master_suspend(dev_get_drvdata(dev));
+	struct spi_master *master = dev_get_drvdata(dev);
+	int ret;
+
+	ret = spi_master_suspend(master);
+	if (ret)
+		return ret;
+
+	ret = pm_runtime_force_suspend(dev);
+	if (ret)
+		spi_master_resume(master);
+
+	return ret;
+}
+
+static int qcom_qspi_resume(struct device *dev)
+{
+	struct spi_master *master = dev_get_drvdata(dev);
+	int ret;
+
+	ret = pm_runtime_force_resume(dev);
+	if (ret)
+		return ret;
+
+	ret = spi_master_resume(master);
+	if (ret)
+		pm_runtime_force_suspend(dev);
+
+	return ret;
 }
 
 static const struct dev_pm_ops qcom_qspi_dev_pm_ops = {
+	SET_RUNTIME_PM_OPS(qcom_qspi_runtime_suspend,
+			   qcom_qspi_runtime_resume, NULL)
 	SET_SYSTEM_SLEEP_PM_OPS(qcom_qspi_suspend, qcom_qspi_resume)
 };
 
@@ -536,6 +584,7 @@ static struct platform_driver qcom_qspi_driver = {
 		.of_match_table = qcom_qspi_dt_match,
 	},
 	.probe = qcom_qspi_probe,
+	.remove = qcom_qspi_remove,
 };
 module_platform_driver(qcom_qspi_driver);
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed7f1f42_069f7a82",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-09-19T08:51:26Z",
+      "side": 1,
+      "message": "I think Tomasz want only this, and this looks good to me.\n\n\treturn drm_gem_dumb_map_offset(file_priv, drm, args-\u003ehandle,\n\t\t\t\t\t   \u0026args-\u003eoffset);",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 27
+      },
+      "revId": "b1c4d32de2ab8dbc6ae1d63a3e88ee26fc70f872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

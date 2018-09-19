@@ -16,6 +16,24 @@
       "revId": "72558326012a30a2e9fa700d2a8514419d235d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5472cc7_b053ef71",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-19T17:40:55Z",
+      "side": 1,
+      "message": "When I debugged this, it was not so much m itself that overflowed, but the subtraction of m values that yielded an improper result and led to a bad sort. m itself still looked sane. It is technically possible for it to overflow and - if you want - I am happy to check for that and solve as you suggest, but it didn\u0027t look like it was the issue we were chasing",
+      "parentUuid": "8d1618e0_937dc871",
+      "revId": "72558326012a30a2e9fa700d2a8514419d235d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

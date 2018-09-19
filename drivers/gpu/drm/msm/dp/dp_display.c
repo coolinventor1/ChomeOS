@@ -293,11 +293,21 @@ static void dp_display_send_hpd_event(struct msm_dp *dp_display)
 static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 		bool hpd)
 {
+
+	struct platform_device *dp_pdev;
+	struct device *dp_dev;
+
 	if ((hpd && dp->dp_display.is_connected) ||
 			(!hpd && !dp->dp_display.is_connected)) {
 		pr_info("HPD already %s\n", (hpd ? "on" : "off"));
 		return 0;
 	}
+
+	dp_pdev = dp->pdev;
+	dp_dev = &dp_pdev->dev;
+
+	if (!dp_pdev || !dp_dev)
+		return -ENODEV;
 
 	/* reset video pattern flag on disconnect */
 	if (!hpd)
@@ -308,6 +318,11 @@ static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 	pr_err("skipping send_hpd_event\n");
 	return 0;
 	dp_display_send_hpd_event(&dp->dp_display);
+
+	if (hpd)
+		hdmi_event_connect(dp_dev);
+	else
+		hdmi_event_disconnect(dp_dev);
 
 	if (!wait_for_completion_timeout(&dp->notification_comp, HZ * 2)) {
 		pr_warn("%s timeout\n", hpd ? "connect" : "disconnect");

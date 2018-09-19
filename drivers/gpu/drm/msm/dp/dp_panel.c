@@ -308,7 +308,8 @@ static void dp_panel_set_test_mode(struct dp_panel_private *panel,
 		pinfo->pixel_clk_khz = 25170;
 }
 
-static int dp_panel_update_modes(struct drm_connector *connector,
+static int dp_panel_update_modes(struct dp_panel_private *panel,
+	struct drm_connector *connector,
 	struct edid *edid)
 {
 	int rc = 0;
@@ -317,7 +318,11 @@ static int dp_panel_update_modes(struct drm_connector *connector,
 	if (edid) {
 		drm_mode_connector_update_edid_property(connector,
 			edid);
+		/* notify new EDID to hdmi notifier */
+		hdmi_event_new_edid(panel->dev, edid, sizeof(*edid));
 		rc = drm_add_edid_modes(connector, edid);
+		/* notify new ELD to hdmi notifier */
+		hdmi_event_new_eld(panel->dev, connector->eld);
 		pr_debug("%s -", __func__);
 		return rc;
 	}
@@ -343,7 +348,8 @@ static int dp_panel_get_modes(struct dp_panel *dp_panel,
 		dp_panel_set_test_mode(panel, mode);
 		return 1;
 	} else if (dp_panel->edid) {
-	  return dp_panel_update_modes(connector, dp_panel->edid);
+		return dp_panel_update_modes(panel,
+				connector, dp_panel->edid);
 	}
 
 	/* fail-safe mode */

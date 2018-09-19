@@ -152,7 +152,6 @@ struct qcom_qspi {
 	void __iomem *base;
 	struct device *dev;
 	struct clk_bulk_data clks[QSPI_NUM_CLKS];
-	int irq;
 	struct qspi_xfer xfer;
 	struct completion transfer_complete;
 };
@@ -475,14 +474,12 @@ static int qcom_qspi_probe(struct platform_device *pdev)
 	if (ret)
 		goto exit_probe_master_put;
 
-	ctrl->irq = platform_get_irq(pdev, 0);
-	if (ctrl->irq < 0) {
-		ret = PTR_ERR(ctrl->base);
+	ret = platform_get_irq(pdev, 0);
+	if (ret < 0) {
 		dev_err(dev, "Failed to get irq %d\n", ret);
 		goto exit_probe_master_put;
 	}
-
-	ret = devm_request_irq(dev, ctrl->irq, qcom_qspi_irq,
+	ret = devm_request_irq(dev, ret, qcom_qspi_irq,
 			IRQF_TRIGGER_HIGH, dev_name(dev), ctrl);
 	if (ret) {
 		dev_err(dev, "Failed to request irq %d\n", ret);

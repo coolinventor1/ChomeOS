@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c391f281_e875af63",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2018-09-20T02:39:49Z",
+      "side": 1,
+      "message": "ovl0_2l will add with new patch",
+      "parentUuid": "b225c3b3_ba335c87",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "69cfc638ecb461f99cc38929da46ced6d0a1a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4aa12bc7_fa5875fd",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-19T05:34:35Z",
       "side": 1,
       "message": "I think you should move this to \u0027WIP: drm: mediatek: mt8183: Add mt8183 drm support\u0027. Otherwise, the external display could not display in that patch.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "69cfc638ecb461f99cc38929da46ced6d0a1a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8511e3f6_cf17ff31",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2018-09-20T02:39:49Z",
+      "side": 1,
+      "message": "if there is no ovl1_2l, external display could display one layer with RDMA1",
+      "parentUuid": "4aa12bc7_fa5875fd",
       "range": {
         "startLine": 182,
         "startChar": 0,

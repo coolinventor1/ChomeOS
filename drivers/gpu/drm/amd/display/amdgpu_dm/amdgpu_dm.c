@@ -4554,6 +4554,7 @@ static int dm_update_crtcs_state(struct dc *dc,
 		struct drm_connector_state *new_con_state = NULL;
 		struct dm_connector_state *dm_conn_state = NULL;
 		struct drm_plane_state *new_plane_state = NULL;
+		struct drm_plane_state *old_plane_state = NULL;
 
 		new_stream = NULL;
 
@@ -4562,8 +4563,10 @@ static int dm_update_crtcs_state(struct dc *dc,
 		acrtc = to_amdgpu_crtc(crtc);
 
 		new_plane_state = drm_atomic_get_new_plane_state(state, new_crtc_state->crtc->primary);
+		old_plane_state = drm_atomic_get_old_plane_state(state, new_crtc_state->crtc->primary);
 
-		if (new_crtc_state->enable && new_plane_state && !new_plane_state->fb) {
+		if ((new_crtc_state->enable && new_plane_state && !new_plane_state->fb) ||
+		    (old_plane_state && new_plane_state && (old_plane_state->fb == new_plane_state->fb))) {
 			ret = -EINVAL;
 			goto fail;
 		}

@@ -49,16 +49,6 @@ static void cmdq_pkt_instr_encoder(void *buf, u16 arg_c, u16 arg_b, u16 arg_a,
 	cmdq_inst->arg_c = arg_c;
 }
 
-void cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt)
-{
-	u64 *buf = (u64 *)pkt->va_base;
-	dev_err(dev, "Normal dump cmdq pkt start --------\n");
-	dev_err(dev, "pkt_va = 0x%08x\n", (unsigned int)buf);
-	cmdq_buf_cmd_parse(dev, buf, pkt->cmd_buf_size / CMDQ_INST_SIZE, -1);
-	dev_err(dev, "Normal dump cmdq pkt end --------\n");
-}
-EXPORT_SYMBOL(cmdq_dump_pkt);
-
 s8 cmdq_subsys_base_to_id(struct cmdq_base *clt_base, u32 base)
 {
 	u8 i;
@@ -81,6 +71,9 @@ static void cmdq_client_timeout(struct timer_list *t)
 	struct cmdq_client *client = from_timer(client, t, timer);
 
 	dev_err(client->client.dev, "cmdq timeout!\n");
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	mbox_free_channel(client->chan);
+#endif
 }
 
 struct cmdq_base *cmdq_register_device(struct device *dev)

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b0bc396_f3bf42cc",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1207065
+      },
+      "writtenOn": "2018-09-20T15:21:19Z",
+      "side": 1,
+      "message": "Does it apply to all the i2c intf?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d72d1b7_72ee71f8",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1207065
+      },
+      "writtenOn": "2018-09-20T15:21:19Z",
+      "side": 1,
+      "message": "How about porting the 3.18 i2c-qup changes?",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

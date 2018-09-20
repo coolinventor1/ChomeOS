@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f19b89b3_89fa188a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-20T16:23:22Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll do this one along with the CAP_SETUID-related one.",
+      "parentUuid": "15f245b0_05cae983",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2d44d83_d2802fbd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0445de74_bd593fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-20T16:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d44d83_d2802fbd",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d740611d_383e042e",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-12T20:20:10Z",
       "side": 1,
       "message": "would probably be better to use an RCU hash table for this to minimize the performance hit.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 66
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d774cfce_940bc830",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-20T16:23:22Z",
+      "side": 1,
+      "message": "Agreed about RCU. I\u0027ll do that. I guess a hash table only makes sense if we think theres a chance a bunch of file systems in CrOS would use this feature. A linked list with 1 or 2 entries wouldn\u0027t be bad.",
+      "parentUuid": "d740611d_383e042e",
       "range": {
         "startLine": 341,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2058a1a8_191a8a88",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-20T16:23:22Z",
+      "side": 1,
+      "message": "The code now strips the \"nosymfollow\" option properly. Still trying to think if there are any better ways of communicating to sb_kern_mount.",
+      "parentUuid": "1b2fa316_b8c2bfa4",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51ce1d6e_68b96b94",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b373835_96720303",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-09-20T16:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ce1d6e_68b96b94",
+      "range": {
+        "startLine": 419,
+        "startChar": 34,
+        "endLine": 419,
+        "endChar": 43
+      },
+      "revId": "1ee5b9e5cc907719aade4cd7a798021ecbf5dbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

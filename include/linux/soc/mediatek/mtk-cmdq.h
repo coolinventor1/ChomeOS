@@ -134,6 +134,5 @@ int cmdq_pkt_poll(struct cmdq_pkt *pkt, struct cmdq_base *clt_base,
 s32 cmdq_pkt_write(struct cmdq_pkt *pkt, struct cmdq_base *clt_base,
 		   dma_addr_t addr, u32 value, u32 mask);
 s32 cmdq_dev_get_event(struct device *dev, const char *name);
-void cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt);
 
 #endif	/* __MTK_CMDQ_H__ */

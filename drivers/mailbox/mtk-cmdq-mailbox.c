@@ -15,6 +15,9 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+#include "mtk-cmdq-debug.h"
+#endif
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_IRQ_MASK			0xffffff
@@ -74,7 +77,33 @@ struct cmdq {
 	struct cmdq_thread	*thread;
 	struct clk		*clock;
 	bool			suspended;
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	struct workqueue_struct *buf_dump_wq;
+#endif
 };
+
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+static void cmdq_buf_dump_schedule(struct cmdq_task *task, bool timeout,
+				   u32 pa_curr)
+{
+	struct device *dev = task->cmdq->mbox.dev;
+	struct cmdq_buf_dump *buf_dump;
+
+	buf_dump = kmalloc(sizeof(*buf_dump), GFP_ATOMIC);
+	buf_dump->dev = dev;
+	buf_dump->timeout = timeout;
+	buf_dump->cmd_buf = kmalloc(task->pkt->cmd_buf_size, GFP_ATOMIC);
+	buf_dump->cmd_buf_size = task->pkt->cmd_buf_size;
+	buf_dump->pa_offset = pa_curr - task->pa_base;
+	dma_sync_single_for_cpu(dev, task->pa_base,
+				task->pkt->cmd_buf_size, DMA_TO_DEVICE);
+	memcpy(buf_dump->cmd_buf, task->pkt->va_base, task->pkt->cmd_buf_size);
+	dma_sync_single_for_device(dev, task->pa_base,
+				   task->pkt->cmd_buf_size, DMA_TO_DEVICE);
+	INIT_WORK(&buf_dump->dump_work, cmdq_debug_buf_dump_work);
+	queue_work(task->cmdq->buf_dump_wq, &buf_dump->dump_work);
+}
+#endif
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -165,90 +194,6 @@ static bool cmdq_command_is_wfe(u64 cmd)
 	return ((cmd & wfe_mask) == (wfe_op | wfe_option));
 }
 
-static char *arg_prefix(u32 arg_type)
-{
-	return (arg_type == 0) ? "" : "Reg Index ";
-}
-
-void cmdq_buf_print_write(struct device *dev, u32 offset, u64 cmd)
-{
-	u32 subsys, addr, value, arg_a_type, arg_b_type;
-
-	subsys = ((u32)(cmd >> (32 + CMDQ_SUBSYS_SHIFT)) & 0x1f);
-	addr = ((u32)(cmd >> 32) & 0xffff) | (subsys << CMDQ_SUBSYS_SHIFT);
-	arg_a_type = ((u32)((cmd >> 55) & 0x1));
-	arg_b_type = ((u32)((cmd >> 54) & 0x1));
-	value = (u32)(cmd & 0xffff0000);
-	dev_err(dev, "0x%08x 0x%016llx [Write | Store] %s0x%08x = %s0x%08x\n",
-		offset, cmd, (arg_a_type == 1) ? "*Reg Index " : "SubSys Reg ",
-		addr, arg_prefix(arg_b_type), arg_b_type ? value : (u32)cmd);
-}
-
-void cmdq_buf_print_wfe(struct device *dev, u32 offset, u64 cmd)
-{
-	u32 event = (u32)(cmd >> 32) & 0x1fffff;
-
-	dev_err(dev, "0x%08x 0x%016llx %s event %u\n", offset, cmd,
-		cmdq_command_is_wfe(cmd) ?  "wait for" : "clear", event);
-}
-
-void cmdq_buf_print_mask(struct device *dev, u32 offset, u64 cmd)
-{
-	u32 arg_b = (u32)(cmd & 0xffffffff);
-
-	dev_err(dev, "0x%08x 0x%016llx mask 0x%08x\n", offset, cmd, ~arg_b);
-}
-
-void cmdq_buf_print_misc(struct device *dev, u32 offset, u64 cmd)
-{
-	enum cmdq_code op = (enum cmdq_code)(cmd >> (32 + CMDQ_OP_CODE_SHIFT));
-	char *cmd_str;
-
-	switch (op) {
-	case CMDQ_CODE_JUMP:
-		cmd_str = "jump";
-		break;
-	case CMDQ_CODE_EOC:
-		cmd_str = "eoc";
-		break;
-	default:
-		cmd_str = "unknown";
-		break;
-	}
-
-	dev_err(dev, "0x%08x 0x%016llx %s\n", offset, cmd, cmd_str);
-}
-
-void cmdq_buf_cmd_parse(struct device *dev, u64 *buf, int cmd_nr, u32 pa_offset)
-{
-	enum cmdq_code op;
-	u32 i, offset = 0;
-
-	for (i = 0; i < cmd_nr; i++) {
-		if (offset == pa_offset)
-			dev_err(dev, "\e[1;31;40m======================================ERROR=======================================\e[0m\n");
-		op = (enum cmdq_code)(buf[i] >> (32 + CMDQ_OP_CODE_SHIFT));
-		switch (op) {
-		case CMDQ_CODE_WRITE_S:
-		case CMDQ_CODE_WRITE_S_W_MASK:
-			cmdq_buf_print_write(dev, offset, buf[i]);
-			break;
-		case CMDQ_CODE_WFE:
-			cmdq_buf_print_wfe(dev, offset, buf[i]);
-			break;
-		case CMDQ_CODE_MASK:
-			cmdq_buf_print_mask(dev, offset, buf[i]);
-			break;
-		default:
-			cmdq_buf_print_misc(dev, offset, buf[i]);
-			break;
-		}
-		if (offset == pa_offset)
-			dev_err(dev, "\e[1;31;40m======================================ERROR=======================================\e[0m\n");
-		offset += CMDQ_INST_SIZE;
-	}
-}
-
 /* we assume tasks in the same display GCE thread are waiting the same event. */
 static void cmdq_task_remove_wfe(struct cmdq_task *task)
 {
@@ -295,12 +240,19 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	list_del(&task->list_entry);
 }
 
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+static void cmdq_task_handle_error(struct cmdq_task *task, u32 pa_curr)
+#else
 static void cmdq_task_handle_error(struct cmdq_task *task)
+#endif
 {
 	struct cmdq_thread *thread = task->thread;
 	struct cmdq_task *next_task;
 
 	dev_err(task->cmdq->mbox.dev, "task 0x%p error\n", task);
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	cmdq_buf_dump_schedule(task, false, pa_curr);
+#endif
 	WARN_ON(cmdq_thread_suspend(task->cmdq, thread) < 0);
 	next_task = list_first_entry_or_null(&thread->task_busy_list,
 			struct cmdq_task, list_entry);
@@ -348,7 +300,11 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			kfree(task);
 		} else if (err) {
 			cmdq_task_exec_done(task, CMDQ_CB_ERROR);
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+			cmdq_task_handle_error(curr_task, curr_pa);
+#else
 			cmdq_task_handle_error(curr_task);
+#endif
 			kfree(task);
 		}
 
@@ -421,6 +377,9 @@ static int cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
 
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	destroy_workqueue(cmdq->buf_dump_wq);
+#endif
 	mbox_controller_unregister(&cmdq->mbox);
 	clk_unprepare(cmdq->clock);
 
@@ -514,6 +473,36 @@ static int cmdq_mbox_startup(struct mbox_chan *chan)
 
 static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 {
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
+	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
+	struct cmdq_task *task, *tmp;
+	unsigned long flags;
+	bool first_task = true;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+
+	if (list_empty(&thread->task_busy_list)) {
+		spin_unlock_irqrestore(&thread->chan->lock, flags);
+		return;
+	}
+
+	dev_err(cmdq->mbox.dev, "cmdq timeout\n");
+	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+				 list_entry) {
+		if (first_task) {
+			cmdq_buf_dump_schedule(task, true, readl(
+					thread->base + CMDQ_THR_CURR_ADDR));
+			first_task = false;
+		}
+		cmdq_task_exec_done(task, CMDQ_CB_ERROR);
+		kfree(task);
+	}
+
+	cmdq_thread_disable(cmdq, thread);
+	clk_disable(cmdq->clock);
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+#endif
 }
 
 static const struct mbox_chan_ops cmdq_mbox_chan_ops = {
@@ -615,6 +604,12 @@ static int cmdq_probe(struct platform_device *pdev)
 	WARN_ON(clk_prepare(cmdq->clock) < 0);
 
 	cmdq_init(cmdq);
+
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	cmdq->buf_dump_wq = alloc_ordered_workqueue(
+			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI,
+			"cmdq_buf_dump");
+#endif
 
 	return 0;
 }

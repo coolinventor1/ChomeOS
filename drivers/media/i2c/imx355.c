@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 // Copyright (C) 2017 - 2018 Intel Corporation
 
-#include <asm/unaligned.h>
 #include <linux/acpi.h>
 #include <linux/i2c.h>
 #include <linux/module.h>
@@ -9,6 +8,7 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-event.h>
+#include <asm/unaligned.h>
 
 #define IMX355_REG_MODE_SELECT		0x0100
 #define IMX355_MODE_STANDBY		0x00
@@ -1713,24 +1713,35 @@ static int imx355_remove(struct i2c_client *client)
 	return 0;
 }
 
+static const struct i2c_device_id imx355_id_table[] = {
+	{ "imx355", 0 },
+	{ /* sentinel */ },
+};
+MODULE_DEVICE_TABLE(i2c, imx355_id_table);
+
 static const struct dev_pm_ops imx355_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(imx355_suspend, imx355_resume)
 };
 
+#ifdef CONFIG_ACPI
 static const struct acpi_device_id imx355_acpi_ids[] = {
 	{ "SONY355A" },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(acpi, imx355_acpi_ids);
+#endif
 
 static struct i2c_driver imx355_i2c_driver = {
 	.driver = {
 		.name = "imx355",
 		.pm = &imx355_pm_ops,
+#ifdef CONFIG_ACPI
 		.acpi_match_table = ACPI_PTR(imx355_acpi_ids),
+#endif
 	},
 	.probe_new = imx355_probe,
 	.remove = imx355_remove,
+	.id_table = imx355_id_table,
 };
 module_i2c_driver(imx355_i2c_driver);
 

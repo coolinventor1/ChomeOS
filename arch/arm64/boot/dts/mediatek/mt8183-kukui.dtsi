@@ -201,7 +201,35 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
+
+	sensor_main: sensor_main {
+		compatible = "ovti,ov5695";
+		reg = <0x36>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		reset-gpios = <&pio 112 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0_mclk_on>;
+
+		avdd-supply = <&mt6358_vcama2_reg>;
+		dvdd-supply = <&mt6358_vcamd_reg>;
+		dovdd-supply = <&mt6358_vcamio_reg>;
+
+		port@0 {
+		   ov5695_core: endpoint {
+		       remote-endpoint = <&ov5695_0>;
+		   };
+		};
+	};
 };
 
 &i2c3 {
@@ -215,7 +243,35 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c4_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
+
+	sensor_sub: sensor_sub {
+		compatible = "ovti,ov2685";
+		reg = <0x3c>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		reset-gpios = <&pio 110 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam1_mclk_on>;
+
+		avdd-supply = <&mt6358_vcama1_reg>;
+		dvdd-supply = <&mt6358_vcn18_reg>;
+		dovdd-supply = <&mt6358_vcamio_reg>;
+
+		port@0 {
+		   ov2685_core: endpoint {
+		       remote-endpoint = <&ov2685_0>;
+		   };
+		};
+	};
 };
 
 &i2c5 {
@@ -464,6 +520,18 @@
 		};
 	};
 
+	camera_pins_cam0_mclk_on: cam0@2 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
+		};
+	};
+
+	camera_pins_cam1_mclk_on: cam1@2 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+		};
+	};
+
 	mmc0_pins_default: mmc0default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO123__FUNC_MSDC0_DAT0>,
@@ -704,28 +772,6 @@
 			input-enable;
 		};
 	};
-};
-
-&seninf {
-        status = "okay";
-        ports {
-                #address-cells = <1>;
-                #size-cells = <0>;
-                port@0 {
-                        reg = <0>;
-                        mipi_in_cam0: endpoint@0 {
-                                reg = <0>;
-                                data-lanes = <2 4>;
-                        };
-                };
-                port@1 {
-                        reg = <1>;
-                        mipi_in_cam1: endpoint@0 {
-                                reg = <1>;
-                                data-lanes = <2 4>;
-                        };
-                };
-        };
 };
 
 &pwm0 {

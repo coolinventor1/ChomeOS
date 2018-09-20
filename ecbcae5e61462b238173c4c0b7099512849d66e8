@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d507aed2_b2eaed24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-20T16:34:09Z",
+      "side": 1,
+      "message": "Please list the command line(s) you used to start the test.  Others need to be able to run the exact same test(s).",
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b0bc396_f3bf42cc",
         "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
         "patchSetId": 2
@@ -36,6 +53,30 @@
       "writtenOn": "2018-09-20T15:21:19Z",
       "side": 1,
       "message": "How about porting the 3.18 i2c-qup changes?",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a287e80_d1a65eb3",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-20T16:34:09Z",
+      "side": 1,
+      "message": "I\u0027m assuming this is the CL Mu is referring to:\n   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1130544\n\nI had the same thought as Mu and was already looking for this CL before I saw his comment.",
+      "parentUuid": "8d72d1b7_72ee71f8",
       "range": {
         "startLine": 165,
         "startChar": 3,

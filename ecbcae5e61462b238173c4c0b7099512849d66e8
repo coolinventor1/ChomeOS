@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "164af1e5_c8e27853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-09-21T13:33:57Z",
+      "side": 1,
+      "message": "The Source code compiled successfully. Mu to coordinate with QA to get this change tested.",
+      "parentUuid": "d507aed2_b2eaed24",
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b0bc396_f3bf42cc",
         "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
         "patchSetId": 2

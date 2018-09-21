@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9013fd6e_21b46bc8",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-09-21T13:48:52Z",
+      "side": 1,
+      "message": "Need to be checked. \n\nActually, This is done because the adapterlimit is always maximum for higher values (as per line 164 and 165 logic in the existing code). So changed the logic to read maximum 256 bytes if \u003e256 bytes are requested, then the bytes to be read will be reduced gradually by the logic in line 155 (len -\u003d msglen;).",
+      "parentUuid": "0b0bc396_f3bf42cc",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d72d1b7_72ee71f8",
         "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
         "patchSetId": 2
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "I\u0027m assuming this is the CL Mu is referring to:\n   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1130544\n\nI had the same thought as Mu and was already looking for this CL before I saw his comment.",
       "parentUuid": "8d72d1b7_72ee71f8",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "ecbcae5e61462b238173c4c0b7099512849d66e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8be1d2_7d357bbe",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1250495
+      },
+      "writtenOn": "2018-09-21T13:48:52Z",
+      "side": 1,
+      "message": "Mu, are you meaning to port the entire i2c-qup changes from v3.18 to v3.14 here?",
+      "parentUuid": "5a287e80_d1a65eb3",
       "range": {
         "startLine": 165,
         "startChar": 3,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62f552a1_7dc9a269",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-21T06:28:37Z",
+      "side": 1,
+      "message": "Hmm, actually, please add a Fixes: tag referring to the CL that added related code, so that we can identify the chains of CLs and properly clean them up when doing a rebase. For example, here it would be:\n\nFixes: fffac642d5a1 (\"FROMLIST: media: add imx355 camera sensor driver\")\n\nYou can generate this easily by adding the following section to your ~/.gitconfig:\n\n[pretty]\n        fixes \u003d Fixes: %h (\\\"%s\\\")\n\nand then using --pretty\u003dfixes argument to git log.",
+      "revId": "d28ceda0a55cc819b545ef9a455d8a751b9e1d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

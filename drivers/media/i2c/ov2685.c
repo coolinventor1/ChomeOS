@@ -450,7 +450,6 @@ static int ov2685_s_stream(struct v4l2_subdev *sd, int on)
 	int ret = 0;
 
 	mutex_lock(&ov2685->mutex);
-
 	on = !!on;
 	if (on == ov2685->streaming)
 		goto unlock_and_return;

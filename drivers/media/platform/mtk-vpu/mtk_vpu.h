@@ -208,6 +208,7 @@ void *vpu_mapping_dm_addr(struct platform_device *pdev,
 enum vpu_reserve_mem_id_t {
 	ISP_MEM_ID,
 	MDP_MEM_ID,
+	DIP_MEM_ID,
 	NUMS_MEM_ID,
 };
 

@@ -71,6 +71,8 @@ enum ipi_id {
 	IPI_MDP_FRAME,
 	IPI_DIP_INIT,
 	IPI_DIP_FRAME,
+	IPI_ISP_CMD,
+	IPI_ISP_FRAME,
 	IPI_MAX,
 };
 
@@ -207,6 +209,7 @@ void *vpu_mapping_dm_addr(struct platform_device *pdev,
 enum vpu_reserve_mem_id_t {
 	ISP_MEM_ID,
 	MDP_MEM_ID,
+	DIP_MEM_ID,
 	NUMS_MEM_ID,
 };
 

@@ -71,6 +71,8 @@ enum ipi_id {
 	IPI_MDP_FRAME,
 	IPI_DIP_INIT,
 	IPI_DIP_FRAME,
+	IPI_ISP_CMD,
+	IPI_ISP_FRAME,
 	IPI_MAX,
 };
 

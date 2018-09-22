@@ -34,6 +34,24 @@
       "revId": "d28ceda0a55cc819b545ef9a455d8a751b9e1d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ef1b47_07588843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-22T13:05:25Z",
+      "side": 1,
+      "message": "Thanks, but please add it together with other tags, i.e. just before the Change-Id. Also, please do the same for all other CLs.",
+      "parentUuid": "e75d2086_3f177e4c",
+      "revId": "d28ceda0a55cc819b545ef9a455d8a751b9e1d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

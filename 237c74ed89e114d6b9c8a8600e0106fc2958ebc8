@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b345cfc0_a7e518c9",
+        "filename": "drivers/char/random.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1256783
+      },
+      "writtenOn": "2018-09-24T23:35:53Z",
+      "side": 1,
+      "message": "IIRC, a perhaps slightly less unpleasant hack would be to call crng_fast_load() here instead of _slow_load.\n\nOnce 64 bytes (IIRC) of data has been loaded through crng_fast_load(), crng_init will be true, and the calls to getrandom on boot will not block.",
+      "range": {
+        "startLine": 1102,
+        "startChar": 2,
+        "endLine": 1102,
+        "endChar": 16
+      },
+      "revId": "237c74ed89e114d6b9c8a8600e0106fc2958ebc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

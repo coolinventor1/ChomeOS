@@ -163,6 +163,38 @@ int virtio_gpu_init(struct drm_device *dev)
 		DRM_INFO("memory regions available.\n");
 	}
 
+	if (vgdev->has_memory &&
+	    virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_MEM_HOST_COHERENT)
+	    && dev->pdev) {
+		vgdev->cbar = 4;
+		vgdev->caddr = pci_resource_start(dev->pdev, vgdev->cbar);
+		vgdev->csize = pci_resource_len(dev->pdev, vgdev->cbar);
+		ret = pci_request_region(dev->pdev, vgdev->cbar,
+					 "virtio-gpu-coherent");
+		if (ret != 0) {
+			DRM_WARN("Cannot request coherent memory bar\n");
+		} else {
+			vgdev->cmem = ioremap(vgdev->caddr, vgdev->csize);
+			if (vgdev->cmem == NULL) {
+				pci_release_region(dev->pdev, vgdev->cbar);
+				DRM_WARN("Cannot map coherent memory bar\n");
+			}
+		}
+	}
+
+	if (vgdev->cmem) {
+		DRM_INFO("coherent host resources enabled, "
+			 "using %s bar %d, at 0x%lx, size %ld MB, "
+			 "mapped to 0x%px\n",
+			 dev_name(&dev->pdev->dev), vgdev->cbar, vgdev->caddr,
+			 vgdev->csize >> 20, vgdev->cmem);
+		vgdev->has_host_coherent = true;
+	}
+
+	DRM_INFO("virtio-gpu features: memory=%s, host-coherent=%s\n",
+		 vgdev->has_memory   ? "yes" : "no",
+		 vgdev->has_host_coherent ? "yes" : "no");
+
 	ret = virtio_find_vqs(vgdev->vdev, 2, vqs, callbacks, names, NULL);
 	if (ret) {
 		DRM_ERROR("failed to find virt queues\n");

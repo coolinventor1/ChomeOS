@@ -219,12 +219,19 @@ struct virtio_gpu_device {
 	bool has_virgl_3d;
 	bool has_edid;
 	bool has_memory;
+	bool has_host_coherent;
 
 	struct work_struct config_changed_work;
 
 	struct virtio_gpu_drv_capset *capsets;
 	uint32_t num_capsets;
 	struct list_head cap_cache;
+
+	/* coherent memory */
+	int cbar;
+	unsigned long caddr;
+	unsigned long csize;
+	void __iomem *cmem;
 };
 
 struct virtio_gpu_fpriv {
@@ -307,6 +314,10 @@ virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
 			     struct virtio_gpu_mem_entry *ents,
 			     uint32_t nents,
 			     struct virtio_gpu_fence *fence);
+void
+virtio_gpu_cmd_memory_unref(struct virtio_gpu_device *vgdev,
+			    uint32_t memory_id,
+			    struct virtio_gpu_fence *fence);
 int virtio_gpu_attach_status_page(struct virtio_gpu_device *vgdev);
 int virtio_gpu_detach_status_page(struct virtio_gpu_device *vgdev);
 void virtio_gpu_cursor_ping(struct virtio_gpu_device *vgdev,

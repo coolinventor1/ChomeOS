@@ -547,7 +547,7 @@ virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 }
 
-static void
+void
 virtio_gpu_cmd_memory_unref(struct virtio_gpu_device *vgdev,
 			    uint32_t memory_id,
 			    struct virtio_gpu_fence *fence)

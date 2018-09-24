@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "64f89b89_81c3f5ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-24T22:38:32Z",
+      "side": 1,
+      "message": "after",
+      "revId": "0a436aafae355b6464444e006fee300db7502560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460e20af_6028930e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-24T22:38:32Z",
+      "side": 1,
+      "message": "Print error code too?",
+      "revId": "0a436aafae355b6464444e006fee300db7502560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b485ac9e_57f9b08d",
         "filename": "net/bluetooth/hci_le_splitter.c",
         "patchSetId": 2
@@ -42,6 +76,23 @@
         "endLine": 490,
         "endChar": 15
       },
+      "revId": "0a436aafae355b6464444e006fee300db7502560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3654b561_0a7e1044",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-24T22:38:32Z",
+      "side": 1,
+      "message": "}\" and \"else if {\" on the same line please",
       "revId": "0a436aafae355b6464444e006fee300db7502560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

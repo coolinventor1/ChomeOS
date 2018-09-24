@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a961931a_ff1c0b3e",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-24T22:56:42Z",
+      "side": 1,
+      "message": "I think \"kstrtobool\" is preferred and strtobool is deprecated, otherwise +2.",
+      "revId": "d5dd1e6d6546a656c8f1283f442e2f1841683919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

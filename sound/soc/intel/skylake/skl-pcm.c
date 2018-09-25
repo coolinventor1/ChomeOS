@@ -27,7 +27,7 @@
 #include "skl-topology.h"
 #include "skl-sst-dsp.h"
 #include "skl-sst-ipc.h"
-
+#include <linux/delay.h>
 #define HDA_MONO 1
 #define HDA_STEREO 2
 #define HDA_QUAD 4
@@ -377,6 +377,7 @@ static int skl_decoupled_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_STOP:
+		printk(KERN_ERR "***DMIC*** %s", __func__);
 		start = 0;
 		break;
 
@@ -457,6 +458,10 @@ static int skl_pcm_trigger(struct snd_pcm_substream *substream, int cmd,
 		 * there are no underrun/overrun in the case if there is a delay
 		 * between the two operations.
 		 */
+		
+		printk(KERN_ERR "***DMIC*** %s", __func__);
+		printk(KERN_ERR "***ADDING DLEAY***");
+		msleep(35);
 		ret = skl_stop_pipe(ctx, mconfig->pipe);
 		if (ret < 0)
 			return ret;
@@ -576,6 +581,8 @@ static int skl_link_pcm_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_STOP:
+		
+
 		snd_hdac_ext_link_stream_clear(link_dev);
 		if (cmd == SNDRV_PCM_TRIGGER_SUSPEND)
 			snd_hdac_ext_stream_decouple(ebus, stream, false);
@@ -992,6 +999,8 @@ static int skl_coupled_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_STOP:
+		
+
 		start = false;
 		break;
 

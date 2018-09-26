@@ -704,7 +704,17 @@ flush_write_domain(struct drm_i915_gem_object *obj, unsigned int flush_domains)
 
 	switch (obj->base.write_domain) {
 	case I915_GEM_DOMAIN_GTT:
+<<<<<<< HEAD   (022708 FROMGIT: pinctrl/amd: poll InterruptEnable bits in amd_gpio_)
 		i915_gem_flush_ggtt_writes(dev_priv);
+=======
+		if (!HAS_LLC(dev_priv)) {
+			intel_runtime_pm_get(dev_priv);
+			spin_lock_irq(&dev_priv->uncore.lock);
+			POSTING_READ_FW(RING_HEAD(dev_priv->engine[RCS]->mmio_base));
+			spin_unlock_irq(&dev_priv->uncore.lock);
+			intel_runtime_pm_put(dev_priv);
+		}
+>>>>>>> BRANCH (2cc4d3 Linux 4.14.72)
 
 		intel_fb_obj_flush(obj,
 				   fb_write_origin(obj, I915_GEM_DOMAIN_GTT));

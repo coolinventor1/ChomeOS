@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba940608_f6760a4e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-26T03:41:37Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev0.dtb: Warning (reg_format): \"reg\" property in /i2c@11007000/touchscreen@10 has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)\narch/arm64/boot/dts/mediatek/mt8183-kukui-rev0.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /i2c@11007000/touchscreen@10\narch/arm64/boot/dts/mediatek/mt8183-kukui-rev0.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /i2c@11007000/touchscreen@10\narch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dtb: Warning (reg_format): \"reg\" property in /i2c@11007000/touchscreen@10 has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)\narch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /i2c@11007000/touchscreen@10\narch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /i2c@11007000/touchscreen@10",
+      "revId": "c9dd81bd598b390c001ff6c65f713dafc353806a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

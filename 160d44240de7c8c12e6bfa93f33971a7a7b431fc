@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f3dd316_d07167a1",
+        "filename": "drivers/iommu/arm-smmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1257310
+      },
+      "writtenOn": "2018-09-26T06:59:25Z",
+      "side": 1,
+      "message": "Just a minor nit. Please remove this extra line.",
+      "revId": "160d44240de7c8c12e6bfa93f33971a7a7b431fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

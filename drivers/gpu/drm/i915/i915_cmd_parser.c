@@ -1248,7 +1248,7 @@ int intel_engine_cmd_parser(struct intel_engine_cs *engine,
 			DRM_DEBUG_DRIVER("CMD: Unrecognized command: 0x%08X\n",
 					 *cmd);
 			ret = -EINVAL;
-			break;
+			goto err;
 		}
 
 		/*
@@ -1258,7 +1258,7 @@ int intel_engine_cmd_parser(struct intel_engine_cs *engine,
 		 */
 		if (desc->cmd.value == MI_BATCH_BUFFER_START) {
 			ret = -EACCES;
-			break;
+			goto err;
 		}
 
 		if (desc->flags & CMD_DESC_FIXED)
@@ -1272,12 +1272,12 @@ int intel_engine_cmd_parser(struct intel_engine_cs *engine,
 					 length,
 					 batch_end - cmd);
 			ret = -EINVAL;
-			break;
+			goto err;
 		}
 
 		if (!check_cmd(engine, desc, cmd, length, &oacontrol_set)) {
 			ret = -EACCES;
-			break;
+			goto err;
 		}
 
 		cmd += length;
@@ -1295,6 +1295,8 @@ int intel_engine_cmd_parser(struct intel_engine_cs *engine,
 
 	if (ret == 0 && needs_clflush_after)
 		drm_clflush_virt_range(shadow_batch_obj->mm.mapping, batch_len);
+
+err:
 	i915_gem_object_unpin_map(shadow_batch_obj);
 
 	return ret;

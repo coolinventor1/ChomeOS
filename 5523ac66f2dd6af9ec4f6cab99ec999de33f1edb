@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f09bc9f_f8b33252",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2018-09-27T00:02:50Z",
+      "side": 1,
+      "message": "what\u0027s the deal w/ these FIXMEs?",
+      "range": {
+        "startLine": 357,
+        "startChar": 43,
+        "endLine": 357,
+        "endChar": 48
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6772b73_a0155b92",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2018-09-27T00:02:50Z",
+      "side": 1,
+      "message": "alpha order?",
+      "range": {
+        "startLine": 1409,
+        "startChar": 4,
+        "endLine": 1409,
+        "endChar": 10
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dccf5fc_5ced7ca3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2018-09-27T00:02:50Z",
+      "side": 1,
+      "message": "define constants?",
+      "range": {
+        "startLine": 1412,
+        "startChar": 3,
+        "endLine": 1412,
+        "endChar": 17
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

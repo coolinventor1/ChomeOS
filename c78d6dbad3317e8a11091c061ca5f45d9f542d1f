@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a910ca0_0ed9af11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-28T21:39:33Z",
+      "side": 1,
+      "message": "Should it be b:116765067 ? Or does this fix both issues?",
+      "revId": "c78d6dbad3317e8a11091c061ca5f45d9f542d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

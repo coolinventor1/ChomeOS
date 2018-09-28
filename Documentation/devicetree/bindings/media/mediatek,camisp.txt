@@ -7,10 +7,10 @@ resolutions frames at the same time to increase the performance of the
 camera application.
 
 Required properties:
-- compatible: "mediatek,mt8183-camisp" for MT8183
+- compatible: Must be "mediatek,mt8183-camisp" for MT8183.
 - reg: Must contain an entry for each entry in reg-names.
 - interrupts: interrupt number to the cpu.
-- iommus: should point to the respective IOMMU block with master port
+- iommus: shall point to the respective IOMMU block with master port
   as argument, see Documentation/devicetree/bindings/iommu/mediatek,iommu.txt
   for details.
 - power-domains : a phandle to the power domain of this local arbiter.
@@ -21,9 +21,9 @@ Required properties:
 - mediatek,larb: must contain the local arbiters in the current SOCs, see
   Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.txt
   for details.
-- mediatek,vpu : the node of video processor unit
+- mediatek,scp : the node of system control processor (SCP).
 - smem_device : the shared memory device managing the shared memory between
-  Pass 1 unit and the video processor unit
+  Pass 1 unit and the video processor unit.
 
 Example:
 	camisp: camisp@1a000000 {
@@ -37,23 +37,23 @@ Example:
 		            "cam2",
 		            "cam3";
 		interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_LOW>,
-				<GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>,
-				<GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
+			     <GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>,
+			     <GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
 		interrupt-names = "cam1",
-		            "cam2",
-		            "cam3";
+				  "cam2",
+				  "cam3";
 		iommus = <&iommu M4U_PORT_CAM_LSCI0>,
-				<&iommu M4U_PORT_CAM_LSCI1>,
-				<&iommu M4U_PORT_CAM_BPCI>;
+			 <&iommu M4U_PORT_CAM_LSCI1>,
+			 <&iommu M4U_PORT_CAM_BPCI>;
 		#clock-cells = <1>;
 		power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
 		/* Camera CCF */
 		clocks = <&camsys CLK_CAM_CAM>,
-				<&camsys CLK_CAM_CAMTG>;
+			 <&camsys CLK_CAM_CAMTG>;
 		clock-names = "CAMSYS_CAM_CGPDN",
-				"CAMSYS_CAMTG_CGPDN";
+			      "CAMSYS_CAMTG_CGPDN";
 		mediatek,larb = <&larb3>,
 				<&larb6>;
-		mediatek,vpu = <&vpu>;
+		mediatek,scp = <&scp>;
 		smem_device = <&cam_smem>;
 	};

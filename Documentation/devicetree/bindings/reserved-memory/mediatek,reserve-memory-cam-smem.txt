@@ -12,33 +12,31 @@ The Pass 1 unit of ISP can access memory through the iommu so it
 uses the dma address to access the memory region.
 (See iommu/mediatek,iommu.txt for the detailed description of Mediatek IOMMU)
 
+For additional details about reserved memory regions see reserved-memory.txt
 
 Required properties:
 
-- compatible: must be "mediatek,reserve-memory-cam_smem"
-
-- reg: required for static allocation (see reserved-memory.txt for
-  the detailed usage)
-
-- alloc-range: required for dynamic allocation. The range must
-  between 0x00000400 and 0x100000000 due to the co-processer's
-  addressing limitation
+- compatible: must be "mediatek,reserve-memory-cam-smem"
 
 - size: required for dynamic allocation. The unit is bytes.
 
+- alloc-range: required for dynamic allocation. The range must
+  between 0x40000000 and 0x100000000 due to the co-processer's
+  addressing limitation.
 
 Example:
 
-The following example shows the ISP Pass1 shared memory setup for MT8183.
+The following example shows the ISP Pass 1 shared memory setup for MT8183.
 
 	reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		reserve-memory-cam_smem {
-			compatible = "mediatek,reserve-memory-cam_smem";
+		cam_mem_reserved: cam_mem_region {
+			compatible = "mediatek,reserve-memory-cam-smem";
 			size = <0 0x1400000>;
+			no-map;
 			alignment = <0 0x1000>;
-			alloc-ranges = <0 0x40000000 0 0x50000000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
 	};

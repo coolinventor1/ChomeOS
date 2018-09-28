@@ -1,0 +1,56 @@
+* Mediatek Camera Image Signal Processor
+
+Mediatek Camera Image Signal Processor. It gets image data from sensor and then
+output the RAW data and also can be configured it's format, crops, RAW format
+and sub-sample to come out RAW data.
+
+Required properties:
+  - compatible: "mediatek,mt8183-camsys" for camera main part
+                "mediatek,cam1" for cam module index 1
+                "mediatek,cam2" for cam module index 2
+                "mediatek,cam3" for cam module index 3
+  - reg: Must contain an entry for each entry in reg-names.
+  - interrupts: interrupt number to the cpu.
+  - power-domains : a phandle to the power domain of this local arbiter.
+  - mediatek,smi : a phandle to the smi_common node.
+  - clocks : clock name from clock manager
+  - clock-names: must be main. It is the main clock of Camsys
+  - mediatek,larb: must contain the local arbiters in the current Socs, see
+  Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.txt
+  for details.
+
+Example:
+	camsys: syscon@1a000000 {
+		compatible = "mediatek,mt8183-camsys", "syscon";
+		reg = <0 0x1a000000 0 0x1000>;
+		#clock-cells = <1>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+		mediatek,smi = <&smi_common>;
+		clocks = <&camsys CLK_CAM_CAM>,
+				<&camsys CLK_CAM_CAMTG>;
+		clock-names = "ISP_SCP_SYS_DIS",
+				"ISP_SCP_SYS_ISP",
+				"ISP_SCP_SYS_CAM",
+				"CAMSYS_CAM_CGPDN",
+				"CAMSYS_CAMTG_CGPDN";
+		mediatek,larb = <&larb3>,
+				<&larb6>;
+		/* smem_device = <&camera_v4l2_smem>; */
+	};
+	cam1@1a003000 {
+		compatible = "mediatek,cam1";
+		reg = <0 0x1a003000 0 0x1000>;
+		interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_LOW>;
+	};
+
+	cam2@1a004000 {
+		compatible = "mediatek,cam2";
+		reg = <0 0x1a004000 0 0x2000>;
+		interrupts = <GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>;
+	};
+
+	cam3@1a006000 {
+		compatible = "mediatek,cam3";
+		reg = <0 0x1a006000 0 0x2000>;
+		interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
+	};

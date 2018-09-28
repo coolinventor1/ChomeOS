@@ -35,6 +35,24 @@ struct dmic {
 	int wakeup_delay;
 };
 
+ int dmic_daiops_trigger(struct snd_pcm_substream *substream,
+		int cmd, struct snd_soc_dai *dai)
+{
+	switch (cmd) {
+	case SNDRV_PCM_TRIGGER_STOP:
+	/* Some of the Dual Mode Mic's need minimum
+		of 35ms delay during modeswitch*/
+		mdelay(35);
+		break;
+	}
+
+	return 0;
+}
+
+static const struct snd_soc_dai_ops dmic_dai_ops = {
+	.trigger	= dmic_daiops_trigger,
+};
+
 static int dmic_aif_event(struct snd_soc_dapm_widget *w,
 			  struct snd_kcontrol *kcontrol, int event) {
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
@@ -68,6 +86,7 @@ static struct snd_soc_dai_driver dmic_dai = {
 			| SNDRV_PCM_FMTBIT_S24_LE
 			| SNDRV_PCM_FMTBIT_S16_LE,
 	},
+	.ops    = &dmic_dai_ops,
 };
 
 static int dmic_codec_probe(struct snd_soc_codec *codec)

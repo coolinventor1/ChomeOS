@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f304a983_8ffef111",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1143539
+      },
+      "writtenOn": "2018-09-28T07:59:15Z",
+      "side": 1,
+      "message": "You can use 112118867.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac85f73b_0bc3aa2a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 4

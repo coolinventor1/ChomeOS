@@ -76,6 +76,16 @@ config MTK_SENINF
 	    capture application such as video recording and still image
 	    capture.
 
+config VIDEO_MEDIATEK_ISP_FD_SUPPORT
+	bool "Mediatek face detection processing function"
+	default n
+	---help---
+	    Support the basic hardware accelerated face detectioin feature.
+
+	    FD driver provide face detection function, it can detect
+	    faces of Rotation-in-Plane from -180 degrees to +180 degrees
+	    and Rotation-off-Plane from -90 degrees to +90 degrees.
+
 config VIDEO_MEDIATEK_ISP_CAMSV_SUPPORT
 	bool "Mediatek CamSV function"
 	default n

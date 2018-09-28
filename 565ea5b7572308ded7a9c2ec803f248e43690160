@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ec930d_f960fcb3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-28T08:19:14Z",
+      "side": 1,
+      "message": "cheza uses this:\n\n#include \u003carm/cros-ec-keyboard.dtsi\u003e\n\nI also wonder if adding this will give us battery information?\n#include \u003carm/cros-ec-sbs.dtsi\u003e",
+      "revId": "565ea5b7572308ded7a9c2ec803f248e43690160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

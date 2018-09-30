@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b466bc7_d3664948",
+        "filename": "sound/soc/codecs/dmic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-09-30T05:57:50Z",
+      "side": 1,
+      "message": "If this hack is needed, it should be passed from device property just like wakeup-delay-ms.",
+      "revId": "2e848e8cf6fec7847550ba782e56308527c9068c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aee06ae_daa8bfde",
+        "filename": "sound/soc/codecs/dmic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-09-30T05:57:50Z",
+      "side": 1,
+      "message": "Can we use msleep instead ?",
+      "revId": "2e848e8cf6fec7847550ba782e56308527c9068c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

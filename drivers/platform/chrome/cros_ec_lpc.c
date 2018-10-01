@@ -308,8 +308,13 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	}
 
 	/*
-	 * Connect a notify handler to process MKBP messages if we have a
-	 * companion ACPI device.
+	 * If we have a companion ACPI device, connect a notify handler
+	 * to process MKBP messages coming via SCI. Specific board
+	 * configurations may send MKBP events solely via the registered IRQ,
+	 * at which point this handler will produce no effect. Detecting
+	 * whether the current system is one such board, however, is a tricky
+	 * and error-prone endeavor, so register the handler anyway, and trust
+	 * the EC to send the proper MKBP event signals.
 	 */
 	adev = ACPI_COMPANION(dev);
 	if (adev) {

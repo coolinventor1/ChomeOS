@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2632817_d91b2faa",
+        "filename": "security/security.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-01T23:34:32Z",
+      "side": 1,
+      "message": "This is a very CrOS specific flag. Why does it have to be in common code ?",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10530d17_532e1a23",
+        "filename": "security/security.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-01T23:34:32Z",
+      "side": 1,
+      "message": "Can this be implemented in a less messy way ?",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

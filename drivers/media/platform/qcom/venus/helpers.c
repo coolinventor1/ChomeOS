@@ -434,6 +434,8 @@ static int load_scale_clocks(struct venus_core *core)
 		freq = table[i].freq;
 	}
 
+	freq = table[0].freq;
+
 set_freq:
 
 	ret = clk_set_rate(clk, freq);

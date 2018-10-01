@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd175e5a_001dc31e",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T13:55:58Z",
+      "side": 0,
+      "message": "This line was not present in original upstream commit, so this CL should be BACKPORT, not UPSTREAM.",
+      "revId": "49864518ef212912bc6f851493f61b843c786302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

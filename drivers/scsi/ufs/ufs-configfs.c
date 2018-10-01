@@ -230,8 +230,10 @@ void ufshcd_configfs_init(struct ufs_hba *hba, const char *name)
 		       ret,
 		       subsys->su_group.cg_item.ci_namebuf);
 }
+EXPORT_SYMBOL(ufshcd_configfs_init);
 
 void ufshcd_configfs_exit(struct ufs_hba *hba)
 {
 	configfs_unregister_subsystem(&hba->subsys);
 }
+EXPORT_SYMBOL(ufshcd_configfs_exit);

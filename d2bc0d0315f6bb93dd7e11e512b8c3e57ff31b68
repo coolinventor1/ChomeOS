@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b45f81_903096e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 45
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-10-01T09:46:39Z",
+      "side": 1,
+      "message": "no, please drop this, we want to update the Elan FW instead.\n\nSee https://chrome-internal-review.googlesource.com/c/chromeos/overlays/overlay-kukui-private/+/687530 . Any official image \u003e\u003d11109.0.0 has the patch (you can get it from CPFE, if required).\n\nAlso, can you make sure this is rebased on the latest chromeos-4.14? There are a few patches that landed that we want as part of MTK ToT.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "d2bc0d0315f6bb93dd7e11e512b8c3e57ff31b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2,6 +2,161 @@
   "comments": [
     {
       "key": {
+        "uuid": "1920a80d_967a45cd",
+        "filename": "drivers/mfd/mt6397-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "I guess this file should be in another commit (other than ASoC).",
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5174a47_f537457b",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "A typo?  Headset?",
+      "range": {
+        "startLine": 454,
+        "startChar": 17,
+        "endLine": 454,
+        "endChar": 24
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a26787f_40c8393d",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "Should we add parenthesis \"()\" for x here?",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 36
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b47af2_0114c2bd",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "A typo?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 13,
+        "endLine": 1323,
+        "endChar": 20
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ede356_5fb45bb8",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "Linux kernel usually uses this way \"if (token1 \u0026\u0026 token2)\".  Ignore this if debugfs will be removed later.",
+      "range": {
+        "startLine": 2296,
+        "startChar": 1,
+        "endLine": 2296,
+        "endChar": 42
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42881334_3f88d1a1",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "Linux kernel usually uses this way \"if (token1)\".  Ignore this if debugfs will be removed later.",
+      "range": {
+        "startLine": 2325,
+        "startChar": 1,
+        "endLine": 2325,
+        "endChar": 20
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74606b7_50e2e9e7",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-10-02T09:51:06Z",
+      "side": 1,
+      "message": "Linux kernel usually uses \"if (!priv)\" to detect null pointer.",
+      "range": {
+        "startLine": 2988,
+        "startChar": 1,
+        "endLine": 2988,
+        "endChar": 18
+      },
+      "revId": "450e2efdc99e81cb904b6ae4e0b0f6fd5f38080f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b8cbd8e_492a8ebb",
         "filename": "sound/soc/codecs/mt6358.h",
         "patchSetId": 1

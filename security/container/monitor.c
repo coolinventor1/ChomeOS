@@ -63,7 +63,7 @@ static struct socket *csm_create_socket(void)
 		return ERR_PTR(err);
 	}
 
-	vsock_addr_init(&host_addr, VMADDR_CID_HOST, csm_host_port);
+	vsock_addr_init(&host_addr, VMADDR_CID_HYPERVISOR, csm_host_port);
 
 	err = kernel_connect(sock, (struct sockaddr *)&host_addr,
 			     sizeof(host_addr), 0);

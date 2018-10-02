@@ -2,6 +2,228 @@
   "comments": [
     {
       "key": {
+        "uuid": "408d652c_3218202a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Store kuid_t here.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984dc04f_9e4c880d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Use kuid_t directly here and in the rest of this function.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d901a90_b5e49dd0",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Are you sure the current user ns is proper here? Anyway, just pass kuid_t as parent and do not bother with conversions.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9358fc_09baeaa7",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Ugh. I\u0027d rather split the function in 2 since it is basically 2 distinct checks under the same name.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740f23ec_4004ac01",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Why do you need ns argument here?",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc588ab_81fa99e4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Pass cred-\u003euid directly.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e21daee_241f2410",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Why? Store kuid_t values in the hash table; there is no need to convert back to uid.",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 0
+      },
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113ed55b_cd513054",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Extra parenthesis. \u0026new-\u003enext.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004d43cb_f6ed38c5",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "Extra parenthsis: \u0026entry-\u003enext.\n\nAnd elsewhere too please.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6457689c_a0242f5f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "No need for braces for one-line body.",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc02b159_31f84855",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "memdup_user_nul(). If not available on older kernels, please introduce.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fa1e8d_15dfc0fa",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-02T00:49:12Z",
+      "side": 1,
+      "message": "kstrndup()",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 0
+      },
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2632817_d91b2faa",
         "filename": "security/security.c",
         "patchSetId": 69

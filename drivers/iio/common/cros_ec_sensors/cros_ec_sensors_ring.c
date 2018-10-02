@@ -1016,6 +1016,13 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
+	/* check if the EC provides tight timestamps and match that. */
+	if (cros_ec_check_features(ec_dev,
+		EC_FEATURE_MOTION_SENSE_TIGHT_TIMESTAMPS)) {
+		state->tight_timestamps = true;
+		dev_info(&pdev->dev, "tight timestamps enabled");
+	}
+
 	/* register the notifier that will act as a top half interrupt. */
 	state->notifier.notifier_call = cros_ec_ring_event;
 	ret = blocking_notifier_chain_register(&ec_device->event_notifier,

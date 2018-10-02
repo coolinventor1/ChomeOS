@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1716d71f_874c02ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-02T14:00:23Z",
+      "side": 1,
+      "message": "Okay, thanks for pointers. We should base on Matthias\u0027s patches then.\n\nSecond part of my concern was that we shouldn\u0027t need two mdp_camin nodes. I don\u0027t know anything about this MDP hardware, but looking at the driver, it feels like we should just have one big DT node for anything related to MDP, e.g.\n\nmdp: video-processor@14001000 {\n\tcompatible \u003d \"mediatek,mt8183-mdp\", \"mediatek,mdp3\";\n\treg \u003d \u003c0 0x14001000 0 0x1000\u003e,\n\t\t\t\u003c0 0x14003000 0 0x1000\u003e,\n\t\t\t/* ... */\n\t\t\t\u003c0 0x14006000 0 0x1000\u003e;\n\treg-names \u003d \"rdma0\",\n\t\t\t\"rsz0\",\n\t\t\t/* ... */\n\t\t\t\"wdma\";\n\tclocks \u003d \u003c\u0026mmsys CLK_MM_MDP_RDMA0\u003e,\n\t\t\t\u003c\u0026mmsys CLK_MM_MDP_RSZ0\u003e,\n\t\t\t/* ... */\n\t\t\t\u003c\u0026mmsys CLK_MM_MDP_WDMA0\u003e,\n\t\t\t\u003c\u0026mmsys CLK_MM_MDP_DL_TXCK\u003e,\n\t\t\t\u003c\u0026mmsys CLK_MM_MDP_DL_RX\u003e;\n\tclock-names \u003d \"rdma0\",\n\t\t\t\"rsz0\",\n\t\t\t/* ... */\n\t\t\t\"wdma\",\n\t\t\t\"camin0_tx\",\n\t\t\t\"camin0_rx\";\n\t/* and so on */\n}\n\nIs there some documentation for MDP that you could share with me (by email or drive)?",
+      "parentUuid": "745544fd_26039a56",
+      "range": {
+        "startLine": 820,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 3
+      },
+      "revId": "1f785c26e0dc1bd58aa8ea643144bdcdbede3494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00a7ddbf_20bc11ca",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 4

@@ -663,7 +663,7 @@ static int mdp_m2m_open(struct file *file)
 
 	mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 
-#ifdef MDP_UT
+#if 0//def MDP_UT
 	ret = mdp_ut(mdp);
 	if (ret)
 		return ret;

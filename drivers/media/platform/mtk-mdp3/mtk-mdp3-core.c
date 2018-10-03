@@ -26,6 +26,18 @@ static const struct of_device_id mdp_of_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
 
+#ifdef MDP_UT
+extern ssize_t mdp_ut_run(struct device *dev, struct device_attribute *attr,
+			  char *buf);
+
+ssize_t ut_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	return mdp_ut_run(dev, attr, buf);
+}
+
+static DEVICE_ATTR_RO(ut);
+#endif
+
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -171,6 +183,9 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
+#ifdef MDP_UT
+	device_create_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 
 err_unregister_device:
@@ -204,6 +219,9 @@ static int mdp_remove(struct platform_device *pdev)
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
+#ifdef MDP_UT
+	device_remove_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 }
 

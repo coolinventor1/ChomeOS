@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f30e74_8ed5148a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-03T08:03:35Z",
+      "side": 1,
+      "message": "Should add:\n\n bias-pull-up;\n\nsince this pin is ODL, and we don\u0027t have external pull high, so the receiver(AP) should have internal pull high.\n\nThis can fix b/116759546. I have tested it locally.",
+      "revId": "8127fd36691440380914485e2771a3546383e965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -166,24 +166,33 @@ static void csm_reconnect(struct work_struct *work)
 {
 	struct socket *sock;
 
-	down_write(&csm_rwsem);
+	if (!csm_enabled)
+		return;
 
-	if (csm_vsocket || !csm_enabled)
-		goto out_unlock;
-
+	/*
+	 * Once csm_enabled is set to true, the csm_rwsem semaphore should not
+	 * be held for csm_create_socket as it leads to a deadlock. The socket
+	 * creation tries to create a process (modprobe) and the LSM bprm_check
+	 * callback waits on csm_rwsem forever.
+	 */
 	sock = csm_create_socket();
-	if (!IS_ERR(sock)) {
-		pr_info("successfully connected to host (port %u)\n",
-			csm_host_port);
-		csm_vsocket = sock;
-	} else {
+	if (IS_ERR(sock)) {
 		pr_info("unable to connect to host (port %u), will retry in %u ms\n",
 			csm_host_port, csm_reconnect_freq);
 
 		schedule_delayed_work(&csm_reconnect_work,
 				      msecs_to_jiffies(csm_reconnect_freq));
+		return;
 	}
-out_unlock:
+
+	down_write(&csm_rwsem);
+	if (!csm_vsocket && csm_enabled) {
+		csm_vsocket = sock;
+		pr_info("successfully connected to host (port %u)\n",
+			csm_host_port);
+	} else {
+		sock_release(sock);
+	}
 	up_write(&csm_rwsem);
 }
 

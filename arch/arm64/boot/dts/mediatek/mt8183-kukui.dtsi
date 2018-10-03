@@ -405,6 +405,7 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
 			input-enable;
+			bias-pull-up;
 		};
 	};
 
@@ -494,7 +495,7 @@
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
 		reg = <0>;
-		spi-max-frequency = <100000>;
+		spi-max-frequency = <3000000>;
 		interrupt-parent = <&pio>;
 		interrupts = <151 IRQ_TYPE_LEVEL_LOW 151 0>;
 		pinctrl-names = "default";

@@ -430,6 +430,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		wake_up(&mdp->callback_wq);
 		return ret;
 	}
+#ifdef MDP_UT
+	/* cmdq_dump_pkt(&mdp->pdev->dev, cmd.pkt); */
+#endif
 
 	// TODO: engine conflict dispatch
 	for (i = 0; i < param->config->num_components; i++)

@@ -574,6 +574,18 @@
 		status = "disabled";
 	};
 
+	mmc1: sdio@11240000 {
+		compatible = "mediatek,mt8183-sdio";
+		reg = <0 0x11240000 0 0x1000>,
+		      <0 0x11e10000 0 0x1000>;
+		interrupts = <GIC_SPI 78 IRQ_TYPE_LEVEL_LOW>;
+		clocks = <&topckgen CLK_TOP_MUX_MSDC30_1>,
+			 <&infracfg CLK_INFRA_MSDC1>,
+			 <&infracfg CLK_INFRA_MSDC1_SCK>;
+		clock-names = "source", "hclk", "source_cg";
+		status = "disabled";
+	};
+
 	efuse: efuse@11f10000 {
 		compatible = "mediatek,efuse";
 		reg = <0 0x11f10000 0 0x1000>;

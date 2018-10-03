@@ -418,6 +418,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret)
 		return ret;
+#ifdef MDP_UT
+	/* cmdq_pkt_dump_buf(cmd.pkt, 0); */
+#endif
 
 	// TODO: engine conflict dispatch
 	for (i = 0; i < param->config->num_components; i++)

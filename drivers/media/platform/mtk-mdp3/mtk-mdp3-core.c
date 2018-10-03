@@ -32,6 +32,12 @@ static const struct of_device_id mdp_of_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
 
+#ifdef MDP_UT
+extern ssize_t mdp_ut_run(struct device *dev, struct device_attribute *attr, char *buf);
+
+static DEVICE_ATTR(ut, S_IRUSR, mdp_ut_run, NULL);
+#endif
+
 static void mdp_wdt_worker(struct work_struct *work)
 {
 #if 0
@@ -181,6 +187,9 @@ static int mdp_probe(struct platform_device *pdev)
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
+#ifdef MDP_UT
+	device_create_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 
 err_m2m_register:
@@ -217,6 +226,9 @@ static int mdp_remove(struct platform_device *pdev)
 	kfree(mdp);
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
+#ifdef MDP_UT
+	device_remove_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 }
 

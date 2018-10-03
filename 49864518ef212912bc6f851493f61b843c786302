@@ -16,6 +16,24 @@
       "revId": "49864518ef212912bc6f851493f61b843c786302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548c4123_d280cddb",
+        "filename": "drivers/media/i2c/dw9714.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-03T21:58:17Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "dd175e5a_001dc31e",
+      "revId": "49864518ef212912bc6f851493f61b843c786302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

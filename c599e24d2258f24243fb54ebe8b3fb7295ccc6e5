@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f21e6c53_de2dd952",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "uid_t is an \u0027unsigned int\u0027. kuid_t is a struct with a single member (the uid_t value): https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.14/include/linux/uidgid.h?rcl\u003dc60517f56ee18ad3f74484282630afc6cd570667\u0026l\u003d20. We need \"parent\" in this struct to be a key into the hash table. So using the uid_t type as a key works, whereas using kuid_t does not. It is a bit unfortunate that we need to do the conversions, but I don\u0027t see how we could key into the hash table with a kuid_t when doing the lookup.",
+      "parentUuid": "408d652c_3218202a",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "984dc04f_9e4c880d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "4853dc00_8220f809",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "yes, current_user_ns() is how setuid code does it and we are in setuid here. see above comment for discussion about kuid_t conversions",
+      "parentUuid": "5d901a90_b5e49dd0",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e9358fc_09baeaa7",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "cd091491_cfdbb567",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9358fc_09baeaa7",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "740f23ec_4004ac01",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -81,6 +135,24 @@
       "writtenOn": "2018-10-02T00:49:12Z",
       "side": 1,
       "message": "Why do you need ns argument here?",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153e34ea_70c62414",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Function signature needs to match the LSM hook: https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.14/include/linux/security.h?rcl\u003dc60517f56ee18ad3f74484282630afc6cd570667\u0026l\u003d1761",
+      "parentUuid": "740f23ec_4004ac01",
       "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +216,24 @@
     },
     {
       "key": {
+        "uuid": "9d2a78ce_68a6e354",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "113ed55b_cd513054",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "004d43cb_f6ed38c5",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -161,6 +251,24 @@
     },
     {
       "key": {
+        "uuid": "5a36e283_62384319",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "004d43cb_f6ed38c5",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6457689c_a0242f5f",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -175,6 +283,24 @@
       "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c064b23_206cfd22",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6457689c_a0242f5f",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +327,30 @@
     },
     {
       "key": {
+        "uuid": "40e3f7f1_bd9a2850",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc02b159_31f84855",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08fa1e8d_15dfc0fa",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 69
@@ -221,6 +371,30 @@
       "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2115bb57_6ee8dcae",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-03T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fa1e8d_15dfc0fa",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 0
+      },
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

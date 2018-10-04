@@ -55,8 +55,9 @@ static inline unsigned long get_available_mem_adj(void)
 	 * (file_mem - dirty_mem) is easy to reclaim, except for the last
 	 * min_filelist_kbytes.
 	 */
-	unsigned long free_mem =
-			global_page_state(NR_FREE_PAGES) - min_free_pages;
+	unsigned long raw_free_mem = global_page_state(NR_FREE_PAGES);
+	unsigned long free_mem = (raw_free_mem > totalreserve_pages) ?
+			raw_free_mem - totalreserve_pages : 0;
 	unsigned long available_mem = free_mem +
 			get_available_file_mem();
 	unsigned long swappable_pages = min_t(unsigned long,

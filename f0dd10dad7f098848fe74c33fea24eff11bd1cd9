@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0ea3153_d898583c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2018-10-04T14:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c1ea63_d76ef0bb",
+      "revId": "f0dd10dad7f098848fe74c33fea24eff11bd1cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d7e69c9_35e7942c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "f0dd10dad7f098848fe74c33fea24eff11bd1cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b35bd4_db6c2353",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2018-10-04T14:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7e69c9_35e7942c",
+      "range": {
+        "startLine": 909,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 59
+      },
+      "revId": "f0dd10dad7f098848fe74c33fea24eff11bd1cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

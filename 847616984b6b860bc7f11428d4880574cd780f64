@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "795b08c3_1ef49276",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-10-05T07:57:40Z",
+      "side": 1,
+      "message": "one line:\nstate-\u003etight_timestamps \u003d !!cros_ec_check_features(ec_dev,...)",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2491554d_f8303ed6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-10-05T07:57:40Z",
+      "side": 1,
+      "message": "not needed we can check with sysfs parameter.",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e407bfa_1bd349c5",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-10-05T07:57:40Z",
+      "side": 1,
+      "message": "To avoid subsequent merging issue with later kernel,\nUpdate to ec_commands.h are done in a separate CL.\n\nI use vimdiff between a ToT platform/ec/include/ec_commands.h and this file.",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

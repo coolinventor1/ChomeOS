@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8c6d7236_92a64fe5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-10-05T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795b08c3_1ef49276",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2491554d_f8303ed6",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "56d521e9_28946273",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-10-05T17:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2491554d_f8303ed6",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e407bfa_1bd349c5",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "847616984b6b860bc7f11428d4880574cd780f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a2f15c_43256882",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-10-05T17:31:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e407bfa_1bd349c5",
+      "revId": "847616984b6b860bc7f11428d4880574cd780f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

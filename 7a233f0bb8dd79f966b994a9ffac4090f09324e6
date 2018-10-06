@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebb64841_9a6f0779",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-10-06T06:41:05Z",
+      "side": 1,
+      "message": "Pls make sure we update firmware-5.bin along with this change.",
+      "range": {
+        "startLine": 582,
+        "startChar": 2,
+        "endLine": 582,
+        "endChar": 48
+      },
+      "revId": "7a233f0bb8dd79f966b994a9ffac4090f09324e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

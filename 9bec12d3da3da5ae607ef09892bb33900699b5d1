@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66fa823c_d47ac1bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-10-08T05:55:47Z",
+      "side": 1,
+      "message": "Build warning still appear. You should move #address-cells and #size-cells in \u0026i2c0, not in touchscreen@10. By the way, please don\u0027t change file mode. After your modification, please run \"chmod -x mt8183-kukui.dtsi\".",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "9bec12d3da3da5ae607ef09892bb33900699b5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

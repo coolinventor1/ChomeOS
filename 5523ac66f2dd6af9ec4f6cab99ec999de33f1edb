@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c9df5d9_7ced574b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T19:58:29Z",
+      "side": 1,
+      "message": "Added handling for MT_CLS_WALLABY.\n\nI think I\u0027ll have to rework this upsteram as matching quirks on class names is limiting.",
+      "parentUuid": "8f09bc9f_f8b33252",
+      "range": {
+        "startLine": 357,
+        "startChar": 43,
+        "endLine": 357,
+        "endChar": 48
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6772b73_a0155b92",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "494d8c58_c90ee140",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T19:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6772b73_a0155b92",
+      "range": {
+        "startLine": 1409,
+        "startChar": 4,
+        "endLine": 1409,
+        "endChar": 10
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dccf5fc_5ced7ca3",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-27T00:02:50Z",
       "side": 1,
       "message": "define constants?",
+      "range": {
+        "startLine": 1412,
+        "startChar": 3,
+        "endLine": 1412,
+        "endChar": 17
+      },
+      "revId": "5523ac66f2dd6af9ec4f6cab99ec999de33f1edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7538d8b1_73adb6cf",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T19:58:29Z",
+      "side": 1,
+      "message": "I\u0027d rather not as it will mess up picking up patches from upstream touching hid-ids.h. Hopefully we will be able to drop this code if we ship V2, or I\u0027ll have to upstream it and then do it properly adding definitions to hid-ids.h",
+      "parentUuid": "4dccf5fc_5ced7ca3",
       "range": {
         "startLine": 1412,
         "startChar": 3,

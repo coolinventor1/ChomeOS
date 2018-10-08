@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df243b58_b4d6f123",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-08T13:40:39Z",
+      "side": 1,
+      "message": "strcpy generally doesn\u0027t handle overlapping buffers. maybe the kernel implementation does though (haven\u0027t checked)?",
+      "range": {
+        "startLine": 485,
+        "startChar": 5,
+        "endLine": 485,
+        "endChar": 11
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "079c69b9_62440a01",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-08T13:40:39Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 506,
+        "startChar": 3,
+        "endLine": 506,
+        "endChar": 9
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb3286e_9d876711",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-08T13:40:39Z",
+      "side": 1,
+      "message": "indentation.",
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458d75e0_afb5b051",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-08T13:40:39Z",
+      "side": 1,
+      "message": "Maybe we could actually move the nosymfollow *after* the regular options? Since we stripped it, there\u0027s no unused space there... However, other sb_copy_data implementations running after us might still clobber this if they start with a zeroed page and copy unknown options over...",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

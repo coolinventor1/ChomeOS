@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e8f899b_7daa10c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-08T23:49:01Z",
+      "side": 1,
+      "message": "echo commands are super useful.  Could you add them?",
+      "revId": "e113ffa4bc9dfc8d4336b4eb7048a197f8f65d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

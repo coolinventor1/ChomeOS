@@ -22,6 +22,30 @@
       "revId": "f6d85270a4ef1e075deea33fa761c056e504e0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf01318c_ba448afe",
+        "filename": "drivers/misc/eeprom/at24.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-08T18:33:02Z",
+      "side": 1,
+      "message": "Ack.\n\nI will post a patch to OTM to remove this pm_runtime_disable() call, as this is not needed anymore.",
+      "parentUuid": "3b192e21_8f77fa1b",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 34
+      },
+      "revId": "f6d85270a4ef1e075deea33fa761c056e504e0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

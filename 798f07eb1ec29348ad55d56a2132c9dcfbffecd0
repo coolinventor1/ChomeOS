@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66cd9836_e8f6acd5",
+        "filename": "include/linux/string.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T21:35:25Z",
+      "side": 1,
+      "message": "Sorry that I was nto clear enough - this needs to be a separate CL. You can use the following utility to properly massage the upstream patch for you:\n\nhttps://chromium.googlesource.com/chromiumos/platform/dev-util/+/master/contrib/fromupstream.py\n\nHere some more info: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#How-do-I-backport-an-upstream-patch\n\nThanks!",
+      "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

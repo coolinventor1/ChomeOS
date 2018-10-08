@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c1bff69b_fce49067",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T21:31:47Z",
+      "side": 1,
+      "message": "You could do:\n\nbkt_no \u003d hash_min(__kuid_val(parent), NUM_BITS);\nhlist_for_each_entry_rcu(entry, \u0026process_setuid_policy_hashtable[bkt_no], next)\n    ...",
+      "parentUuid": "f21e6c53_de2dd952",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "984dc04f_9e4c880d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69
@@ -156,6 +174,24 @@
       "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37294b6_cdd07b01",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-08T21:31:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "153e34ea_70c62414",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

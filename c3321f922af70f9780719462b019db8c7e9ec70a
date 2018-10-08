@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2dd9fc1_1bf804e2",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-08T15:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df243b58_b4d6f123",
+      "range": {
+        "startLine": 485,
+        "startChar": 5,
+        "endLine": 485,
+        "endChar": 11
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "079c69b9_62440a01",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7132c5a_d1e23a97",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-08T15:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079c69b9_62440a01",
+      "range": {
+        "startLine": 506,
+        "startChar": 3,
+        "endLine": 506,
+        "endChar": 9
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +133,48 @@
       "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b65b1872_a9c3334e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-08T15:47:24Z",
+      "side": 1,
+      "message": "If we leave \"nosymfollow\" in the mount options, it will not be \"taken\" by SELinux https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.14/security/selinux/hooks.c?rcl\u003df0e317fc76743ff68593218ca1545f8ffb9e0d08\u0026l\u003d2520 but will be presented to the to-be-mounted filesystem as an option. This will cause the mount to fail, since individual filesystems don\u0027t know about the \"nosymfollow\" option.\n\nIn other words, I think we need to \"take\" this option out of the string like SELinux does for SELinux-specific options. Are you worried about clobbering the last byte of a PAGE_SIZE-long string in the case that userspace provides that long of a string option to the mount command?",
+      "parentUuid": "458d75e0_afb5b051",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b754e60_f7345ff0",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-08T15:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb3286e_9d876711",
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

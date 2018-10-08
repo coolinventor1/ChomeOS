@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ed7fe75_40d44c27",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-08T22:08:18Z",
+      "side": 1,
+      "message": "Maybe file a bug for this so we can look at it later? Low low priority of course.",
+      "revId": "4c2f6b59f4879cf4f98f36256eda8a080f33f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18763685_00d2d94a",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-08T22:08:18Z",
+      "side": 1,
+      "message": "Can you throw a comment here to indicate why we have explicit pulls? Sure it\u0027s in commit text but commit text is for the git historians.",
+      "revId": "4c2f6b59f4879cf4f98f36256eda8a080f33f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

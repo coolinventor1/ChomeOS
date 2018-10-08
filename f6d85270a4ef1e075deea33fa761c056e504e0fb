@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b192e21_8f77fa1b",
+        "filename": "drivers/misc/eeprom/at24.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2018-10-08T17:54:50Z",
+      "side": 1,
+      "message": "Hi Raj,\n\nIn the original patch this call is needed because there was a goto statement after PM runtime enabled. \nIn this version it is not needed.",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 34
+      },
+      "revId": "f6d85270a4ef1e075deea33fa761c056e504e0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

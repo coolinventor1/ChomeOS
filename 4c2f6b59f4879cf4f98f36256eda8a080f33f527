@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4558db3_6014e5a5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-08T22:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed7fe75_40d44c27",
+      "revId": "4c2f6b59f4879cf4f98f36256eda8a080f33f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18763685_00d2d94a",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "4c2f6b59f4879cf4f98f36256eda8a080f33f527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb1b9a8_1b0ac7ac",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-08T22:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18763685_00d2d94a",
+      "revId": "4c2f6b59f4879cf4f98f36256eda8a080f33f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

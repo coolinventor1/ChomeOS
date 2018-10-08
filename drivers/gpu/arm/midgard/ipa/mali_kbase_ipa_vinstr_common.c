@@ -367,7 +367,6 @@ int kbase_ipa_vinstr_common_model_init(struct kbase_ipa_model *model,
 	if (err)
 		goto exit;
 
-	err = kbase_ipa_attach_vinstr(model_data);
 
 exit:
 	if (err) {

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package schema;
+
+message Process {
+  uint64 creation_timestamp = 1;  // In nanoseconds
+  string uuid = 2;
+  uint32 pid = 3;
+  Binary binary = 4;
+}
+
+message Binary {
+  string fullpath = 1;
+}
+
+// A binary being executed.
+// e.g., execve()
+message ExecuteEvent {
+  Process proc = 1;
+}
+
+message Event {
+  oneof event {
+    ExecuteEvent execute = 1;
+  }
+}

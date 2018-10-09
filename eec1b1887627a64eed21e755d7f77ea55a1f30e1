@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32c07072_c63080cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-10-09T08:43:52Z",
+      "side": 1,
+      "message": "you can use src/platform/dev/contrib/fromupstream.py to take patch from list.",
+      "revId": "eec1b1887627a64eed21e755d7f77ea55a1f30e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1dbcde_5e87654b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-10-09T08:43:52Z",
+      "side": 1,
+      "message": "* is for internal CL",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "eec1b1887627a64eed21e755d7f77ea55a1f30e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

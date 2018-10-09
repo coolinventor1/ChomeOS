@@ -2,7 +2,7 @@
 #ifndef _SCH_ARL
 #define _SCH_ARL
 
-enum arl_mode {
+enum arl_state {
 	/* STABLE: Maintaining current rate */
 	ARL_STABLE = 0,
 	/* DRAIN: Drop rate sharply to reduce latency */
@@ -17,6 +17,11 @@ enum arl_mode {
 	ARL_UNTHROTTLED
 };
 
+enum arl_type {
+	ARL_EGRESS = 0,
+	ARL_INGRESS
+};
+
 enum arl_latency_sampling_state {
 	ARL_SAMPLE_STATE_IDLE = 0,
 	ARL_SAMPLE_STATE_UPDATING,
@@ -29,14 +34,16 @@ struct arl_params {
 	u64	rate;		/* Initial rate */
 	u32	buffer;		/* Burst size, in ns */
 	/* The maximum rate that rate limiting will be enforced. Above max_bw
-	 * ARL enters UNTHROTTLED mode and bypasses the rate shaper to avoid CPU
-	 * overhead.
+	 * ARL enters UNTHROTTLED state and bypasses the rate shaper to avoid
+	 * CPU overhead.
 	 */
 	u64	max_bw;
 	u32	limit;		/* Maxmium number of packets allowed in queue */
 	u32	max_latency;	/* The upper limit for latency */
 	u32	max_size;	/* Max packet size */
 	u32	latency_hysteresis;
+	u32	target;		/* CoDel's latency target */
+	u32	mode;
 };
 
 struct arl_vars {
@@ -50,27 +57,29 @@ struct arl_vars {
 	u64	bw_est_bytes_sent;
 	u32	bw_est;	/* Current estimate of throughput. in Kbps */
 	u32	last_bw_est; /* bw_est from previous cycle */
+	u32	last_stable_base_rate; /* Previous base_rate with low latency */
 	struct	ewma	bw_avg;	/* Exponentially Weighted Moving Avg. of bw */
-	unsigned long	bw_est_start_t;	/* Timestamp of the start */
+	ulong	bw_est_start_t;	/* Timestamp of the start */
 	struct	minmax	max_bw;		/* windowed max of the bw measured */
 	/* Short term(last cycle) windowed min of halfpath RTT */
 	struct	minmax	st_min_hrtt;
 	struct	minmax	min_hrtt;	/* Medium term(~2s) windowed min HRTT */
 	struct  minmax	lt_min_hrtt;	/* Longer term(~10s) win. min HRTT */
 	u32	min_hrtt_last_cycle;	/* min_hrtt at the end of prev. cycle */
-	u32	last_min_hrtt;		/* min_hrrt at the end of prev. state */
-	u32	mode;		/* Current state */
+	u32	last_min_hrtt;		/* min_hrtt at the end of prev. state */
+	u32	state;		/* Current state */
 	u32	phase;		/* Current phase */
 	u32	phase_dur;	/* In us */
 	u32	cycle_cnt;	/* Cycles stays in current states */
-	u32	base_rate;	/* The base rate for current mode */
-	u32	probe_rate;	/* Adjusted rate for current cycle */
-	u32	last_rate;	/* Previous rate before enter DRAIN state */
+	u32	base_rate;	/* The base rate derived from the bw estimate */
+	u32	target_rate;	/* Adjusted base rate for next state */
+	u32	current_rate;	/* The base rate for current cycle */
 	s32	rate_factor;	/* Factor for increase/decrease rate */
 	s32	rate_delta;	/* The adjust of rate from base_rate */
 	/* Compare to prev. cycle, is latency increasing of decreasing */
 	s32	latency_trend;
-	ulong	last_latency_upd; /* Time stamp of last valid latency measure */
+	ulong	last_latency_upd_t; /* Timestamp of last latency measurement */
+	ulong	next_bw_probe_t;	/* When next bw probe is alllowed */
 };
 
 #define ARL_TIMER_INTERVAL		(150 * HZ / MSEC_PER_SEC) /* 150 ms */
@@ -82,7 +91,10 @@ struct arl_vars {
 #define ARL_DRAIN_DUR_MAX	250U	/* in ms */
 #define ARL_DRAIN_DUR_MIN	20U	/* in ms */
 
-#define ARL_DRAIN_INTERVAL	(10 * MSEC_PER_SEC)	/* 10s in ms */
+#define ARL_INGRESS_PHASE_DUR_MAX	250UL	/* in ms */
+#define ARL_INGRESS_PHASE_DUR_MIN	100UL	/* in ms */
+
+#define ARL_DRAIN_INTERVAL	10177	/* A prime number for ~10s */
 /* Longer term window size in ms, for the windowed min/max of bandwidth
  * and latency measurement. Should include a DRAIN cycle.
  */

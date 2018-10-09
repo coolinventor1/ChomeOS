@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e4350aa4_00bdcd19",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-09T17:12:39Z",
+      "side": 1,
+      "message": "Not sure I understand the concern here. The integer we store in the hash table is indeed a kuid. The current version of the code just opts not to store it in a \"kuid_t\" type since kuid_t can\u0027t be cast to a uint64_t and thus cant be used as a key for the generic linux hashtable API. Would it make more sense to have \"parent\" and \"child\" be of type uint64_t and call them \"parent_kuid\" and \"child_kuid\" or something? While we may lose a small amount of readability by storing the kuids as uint64_t instead of kuid_t, I think we would lose a lot more readability by doing the hash operations ourselves and then using linked list operations for iterating through buckets for the various things we need to do (RCU additions, checks, deletions, flushing all entries). Moreover, the one place in the code where we call make_kuid() to do the uid-\u003ekuid translation (in chromiumos_parse_process_management_policy) is unavoidable since we are provided a uid string from userspace.\n\n* Also, your comments made me realize that we were doing a pointless kuid-\u003euid-\u003ekuid translation in the code that I have taken out in this patch. Maybe that was the most confusing part.",
+      "parentUuid": "c1bff69b_fce49067",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "984dc04f_9e4c880d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69

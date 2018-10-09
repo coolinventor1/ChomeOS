@@ -333,22 +333,6 @@ static int intel_dp_mst_get_ddc_modes(struct drm_connector *connector)
 	return ret;
 }
 
-static void
-intel_dp_mst_connector_destroy(struct drm_connector *connector)
-{
-	struct intel_connector *intel_connector = to_intel_connector(connector);
-
-	if (!IS_ERR_OR_NULL(intel_connector->edid))
-		kfree(intel_connector->edid);
-
-	drm_connector_cleanup(connector);
-
-	if (intel_connector->port)
-		drm_dp_mst_put_port_malloc(intel_connector->port);
-
-	kfree(connector);
-}
-
 static int
 intel_dp_mst_connector_late_register(struct drm_connector *connector)
 {
@@ -384,7 +368,7 @@ static const struct drm_connector_funcs intel_dp_mst_connector_funcs = {
 	.atomic_set_property = intel_digital_connector_atomic_set_property,
 	.late_register = intel_dp_mst_connector_late_register,
 	.early_unregister = intel_dp_mst_connector_early_unregister,
-	.destroy = intel_dp_mst_connector_destroy,
+	.destroy = intel_connector_destroy,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 	.atomic_duplicate_state = intel_digital_connector_duplicate_state,
 };

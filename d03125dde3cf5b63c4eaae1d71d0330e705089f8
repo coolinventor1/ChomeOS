@@ -93,6 +93,30 @@
       "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b8e942_b8d75438",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-10-09T22:22:31Z",
+      "side": 1,
+      "message": "No, it\u0027s not supposed to be optional. Other error codes will be passed to request_threaded_irq(), which will likely treat it as an error eventually. But it\u0027s a lot more implicit that way.",
+      "parentUuid": "017b2ad1_c4f9da65",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

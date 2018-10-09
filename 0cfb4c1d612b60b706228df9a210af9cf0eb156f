@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dce9914_b4b0c8cb",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 34
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-10-09T08:35:20Z",
+      "side": 1,
+      "message": "ChromeOS seems to require this to be built as module. See\nhttps://chromium.googlesource.com/chromiumos/third_party/autotest/+/master/client/site_tests/kernel_ConfigVerify/kernel_ConfigVerify.py#196",
+      "revId": "0cfb4c1d612b60b706228df9a210af9cf0eb156f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

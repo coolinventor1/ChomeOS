@@ -16,6 +16,24 @@
       "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6963694c_2889293c",
+        "filename": "include/linux/string.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-09T18:10:41Z",
+      "side": 1,
+      "message": "Are you saying you want me to find the commit (somewhere around kernel v4.5) that added memdup_user_nul and cherry pick it to older CrOS kernel branches?",
+      "parentUuid": "66cd9836_e8f6acd5",
+      "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

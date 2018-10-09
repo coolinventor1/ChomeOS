@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f429eee1_f284358a",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-09T22:19:41Z",
+      "side": 1,
+      "message": "Sure seems like a bug, doesn\u0027t it?",
+      "parentUuid": "6d62687d_89b56cd3",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f732ae80_a31d623d",
         "filename": "drivers/remoteproc/qcom_q6v5.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-09T22:11:21Z",
       "side": 1,
       "message": "I don\u0027t understand why only EPROBE_DEFER is checked. Shouldn\u0027t we just propagate all errors?",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "017b2ad1_c4f9da65",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-09T22:19:41Z",
+      "side": 1,
+      "message": "The code as written implies that this is an optional IRQ.  Thus the only time you want to \"error out\" is if it was EPROBE_DEFER.\n\n...but IMO it would be better written the opposite way.  Figure out which error comes back when the irq isn\u0027t specified and whitelist just that error.  \n\nThis is almost exactly the same suggestion I made in \u003chttps://lkml.kernel.org/r/CAD\u003dFV\u003dXg4UtkJxvVQ2_ky+6-XnM\u003dFvXcnc8xb\u003duhHeiP5bdFiw@mail.gmail.com\u003e just 15 minutes ago.",
+      "parentUuid": "f732ae80_a31d623d",
       "range": {
         "startLine": 201,
         "startChar": 25,

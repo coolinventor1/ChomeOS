@@ -11,11 +11,15 @@
 #include <net/vsock_addr.h>
 #include <linux/binfmts.h>
 #include <linux/lsm_hooks.h>
+#include <linux/mempool.h>
 #include <linux/module.h>
 #include <linux/net.h>
 #include <linux/socket.h>
 #include <linux/sysctl.h>
+#include <linux/timekeeping.h>
 #include <linux/workqueue.h>
+#include <event.pb.h>
+#include <pb_encode.h>
 
 #include "monitoring_protocol.h"
 
@@ -27,6 +31,12 @@ static bool csm_enabled;
 
 /* Port to connect to the host on, over virtio-vsock */
 static unsigned int csm_host_port = 4444;
+
+/* Size of each event entry in the mempool */
+static size_t event_pool_size = PAGE_SIZE;
+
+/* Memory pool for fast memory access on event creation */
+static mempool_t *event_pool;
 
 /*
  * virtio vsocket over which to send events to the host.
@@ -162,6 +172,60 @@ static void csm_sendmsg(int type, const void *buf, size_t len)
 	}
 }
 
+/*
+ * Allocate an event using the best available allocator.
+ * The context argument is set for tracking the pool used.
+ */
+static void *event_alloc(size_t size, gfp_t gfp_mask, mempool_t **context)
+{
+	if (WARN_ON(!context))
+		return NULL;
+
+	*context = NULL;
+
+	if (size > event_pool_size)
+		return kmalloc(size, gfp_mask);
+
+	*context = event_pool;
+	return mempool_alloc(event_pool, gfp_mask);
+}
+
+static void event_free(void *ptr, mempool_t *context)
+{
+	if (context)
+		mempool_free(ptr, context);
+	else
+		kfree(ptr);
+}
+
+static int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
+			      const void *src_struct)
+{
+	int err = 0;
+	char *msg;
+	mempool_t *ctx;
+	pb_ostream_t pos;
+	size_t size;
+
+	if (!pb_get_encoded_size(&size, fields, src_struct))
+		return -EINVAL;
+
+	msg = event_alloc(size, gfp_mask, &ctx);
+	if (!msg)
+		return -ENOMEM;
+
+	pos = pb_ostream_from_buffer(msg, size);
+	if (!pb_encode(&pos, fields, src_struct)) {
+		err = -EINVAL;
+		goto out_free;
+	}
+
+	csm_sendmsg(CSM_MSG_EVENT_PROTO, msg, pos.bytes_written);
+out_free:
+	event_free(msg, ctx);
+	return err;
+}
+
 static void csm_reconnect(struct work_struct *work)
 {
 	struct socket *sock;
@@ -179,7 +243,6 @@ static void csm_reconnect(struct work_struct *work)
 	if (IS_ERR(sock)) {
 		pr_info("unable to connect to host (port %u), will retry in %u ms\n",
 			csm_host_port, csm_reconnect_freq);
-
 		schedule_delayed_work(&csm_reconnect_work,
 				      msecs_to_jiffies(csm_reconnect_freq));
 		return;
@@ -293,12 +356,24 @@ static const struct file_operations csm_host_port_fops = {
 	.write = csm_host_port_write,
 };
 
+static bool encode_string(pb_ostream_t *stream, const pb_field_t *field,
+			  void * const *arg)
+{
+	char *str = (char *)*arg;
+	if (!pb_encode_tag_for_field(stream, field))
+		return false;
+
+	return pb_encode_string(stream, (uint8_t*)str, strlen(str));
+}
+
 static int csm_bprm_check_security(struct linux_binprm *bprm)
 {
 	char *buf;
 	char *end;
 	char *path;
 	int err;
+	schema_Event event = schema_Event_init_zero;
+	schema_Process *proc;
 
 	if (!csm_enabled)
 		return 0;
@@ -314,7 +389,16 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 		goto out_free_buf;
 	}
 
-	csm_sendmsg(CSM_MSG_EXECVE, path, strlen(path));
+	proc = &event.event.execute.proc;
+	proc->creation_timestamp = ktime_get_real_ns();
+	proc->pid = task_pid_nr(current);
+	proc->binary.fullpath.funcs.encode = encode_string;
+	proc->binary.fullpath.arg = path;
+	event.which_event = schema_ExecuteEvent_proc_tag;
+
+	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
+	 if (err)
+		 pr_err("csm_sendeventproto returned %d\n", err);
 	err = 0;
 out_free_buf:
 	free_page((unsigned long)buf);
@@ -327,6 +411,17 @@ static struct security_hook_list csm_hooks[] __lsm_ro_after_init = {
 
 static int __init csm_hooks_init(void)
 {
+	/*
+	 * Eventually should increase the mempool entities and reduce the
+	 * expected size for all events. The current settings should work while
+	 * the protobufs are still being defined.
+	 */
+	event_pool = mempool_create_kmalloc_pool(NR_CPUS, event_pool_size);
+	if (!event_pool) {
+		pr_err("failed to allocate event memory pool\n");
+		return -ENOMEM;
+	}
+
 	security_add_hooks(csm_hooks, ARRAY_SIZE(csm_hooks), "csm");
 	pr_info("registered hooks\n");
 	return 0;

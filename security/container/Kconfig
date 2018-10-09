@@ -6,3 +6,10 @@ config SECURITY_CONTAINER_MONITOR
 	help
 	  Instrument the Linux kernel to collect more information about containers
 	  and identify security threats.
+
+config SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF
+	bool "Dump protobuf sent to vsock in dmesg"
+	depends on SECURITY_CONTAINER_MONITOR
+	default n
+	help
+	  Only for debugging/testing do not enable for production.

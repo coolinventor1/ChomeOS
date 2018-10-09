@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d62687d_89b56cd3",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-10-09T22:11:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why this IRQ was skipped",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f732ae80_a31d623d",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-10-09T22:11:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand why only EPROBE_DEFER is checked. Shouldn\u0027t we just propagate all errors?",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

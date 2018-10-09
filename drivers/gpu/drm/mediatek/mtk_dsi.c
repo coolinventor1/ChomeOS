@@ -569,7 +569,6 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 	struct mtk_dsi *dsi = dev_id;
 	u32 status, tmp;
 	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
-	int count = 0;
 
 	status = readl(dsi->regs + DSI_INTSTA) & flag;
 
@@ -577,10 +576,6 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 		do {
 			mtk_dsi_mask(dsi, DSI_RACK, RACK, RACK);
 			tmp = readl(dsi->regs + DSI_INTSTA);
-			count++;
-			if (count >= 10000) {
-				break;
-			}
 		} while (tmp & DSI_BUSY);
 
 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
@@ -1294,21 +1289,21 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		goto err_unregister_host;
 	}
 
+	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_LOW);
+	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dsi_irq,
+			       IRQF_TRIGGER_LOW, dev_name(&pdev->dev), dsi);
+	if (ret) {
+		dev_err(&pdev->dev, "failed to request mediatek dsi irq\n");
+		ret = -EPROBE_DEFER;
+		goto err_unregister_host;
+	}
+
 	init_waitqueue_head(&dsi->irq_wait_queue);
 
 	platform_set_drvdata(pdev, dsi);
 
 	ret = component_add(&pdev->dev, &mtk_dsi_component_ops);
 	if (ret) {
-		ret = -EPROBE_DEFER;
-		goto err_unregister_host;
-	}
-
-	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_LOW);
-	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dsi_irq,
-			       IRQF_TRIGGER_LOW, dev_name(&pdev->dev), dsi);
-	if (ret) {
-		dev_err(&pdev->dev, "failed to request mediatek dsi irq\n");
 		ret = -EPROBE_DEFER;
 		goto err_unregister_host;
 	}

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c8a06c8_15140584",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-09T22:36:09Z",
+      "side": 1,
+      "message": "Use the macros for GIC_SPI and add some trigger type (level high?)",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b3d599_be5eaed5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-09T22:36:09Z",
+      "side": 1,
+      "message": "This whole freq-table-hz needs to go away. Shold be done with an OPP table or something like that.",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826f1fd2_e7f697c7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-09T22:36:09Z",
+      "side": 1,
+      "message": "Does ref_clk_src really go to the hardware block? Or does it only go to GCC_UFS_MEM_CLKREF_CLK and thus this isn\u0027t necessary?",
+      "range": {
+        "startLine": 866,
+        "startChar": 18,
+        "endLine": 866,
+        "endChar": 29
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c984816_a32c328f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-09T22:36:09Z",
+      "side": 1,
+      "message": "Drop leading 0x",
+      "range": {
+        "startLine": 875,
+        "startChar": 20,
+        "endLine": 875,
+        "endChar": 22
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

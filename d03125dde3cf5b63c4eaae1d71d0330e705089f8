@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9611d79e_c038826b",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1276087
+      },
+      "writtenOn": "2018-10-09T22:40:38Z",
+      "side": 1,
+      "message": "That\u0027s a bug. I hit the issue of SMP2P not being probed, due to qcom,ipc vs mboxes in the SMP2P node and I missed the fact that wdog (which comes from the GIC) also theoretically could return EPROBE_DEFER.",
+      "parentUuid": "f429eee1_f284358a",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f732ae80_a31d623d",
         "filename": "drivers/remoteproc/qcom_q6v5.c",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "No, it\u0027s not supposed to be optional. Other error codes will be passed to request_threaded_irq(), which will likely treat it as an error eventually. But it\u0027s a lot more implicit that way.",
       "parentUuid": "017b2ad1_c4f9da65",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 37
+      },
+      "revId": "d03125dde3cf5b63c4eaae1d71d0330e705089f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e768c4_7b7cc138",
+        "filename": "drivers/remoteproc/qcom_q6v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1276087
+      },
+      "writtenOn": "2018-10-09T22:40:38Z",
+      "side": 1,
+      "message": "These IRQs are required, the original code would cause fatal_irq to be -EPROBE_DEFER which when passed to devm_request_threaded_irq() caused it to return -EINVAL. So the first patch I wrote looked something like:\n\nqproc-\u003efatal_irq \u003d platform_get_irq_byname(pdev, \"fatal\");\nif (q6v5-\u003efatal_irq \u003c 0) {\n  if (q6v5-\u003efatal_irq !\u003d -EPROBE_DEFER)\n    dev_err(\u0026pdev-\u003edev, \"failed to get fatal IRQ\\n\");\n  return q6v5-\u003efatal_irq;\n}\n\nJust handling the quiet return of EPROBE_DEFER in these four cases made that much less of a clutter, but I see that it wasn\u0027t clearer...",
+      "parentUuid": "a5b8e942_b8d75438",
       "range": {
         "startLine": 201,
         "startChar": 25,

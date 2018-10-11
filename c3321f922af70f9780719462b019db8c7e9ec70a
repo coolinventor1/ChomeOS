@@ -199,6 +199,30 @@
       "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7936be24_37c255fb",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-11T15:40:28Z",
+      "side": 1,
+      "message": "We have to stack the chromiumos_sb_copy_data hook before selinux_sb_copy_data, or else SELinux will choke on the \u0027nosymfollow\u0027 arg it doesn\u0027t know about. So at the time we strip the \u0027nosymfollow\u0027 arg we cant tack it on to the end of the \u0027secdata\u0027 string yet (after a null byte) since that string hasnt been created yet by selinux_sb_copy_data. We could get tricky and call into SELinux code from the chromiumos_sb_copy_data hook to calculate how long the \u0027secdata\u0027 mount string will be and put \u0027nosymfollow\u0027 after that, but that seems like a pretty gross option. We could put \u0027nosymfollow\u0027 at the end of the \u0027secdata\u0027 buffer, but this is essentially what I\u0027m doing with the last byte signal. I guess we could also calculate the length of \u0027data\u0027 https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.14/fs/super.c?rcl\u003d1d5df63f14b586828a01173c04e0927e468b3d13\u0026l\u003d1087 and put the \u0027nosymfollow\u0027 option after that amount of space in the \u0027secdata\u0027 buffer. In this case \u0027nosymfollow\u0027 would be floating out somewhere in the \u0027secdata\u0027 buffer potentially well beyond the end of the \u0027secdata\u0027 string, but finding it in chromiumos_sb_kern_mount wouldn\u0027t be that difficult. Want to go with that option?",
+      "parentUuid": "fa8a4a51_7d28c9d1",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

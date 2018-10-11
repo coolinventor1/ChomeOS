@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f9d9a28_68af8230",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2018-10-11T09:34:17Z",
+      "side": 1,
+      "message": "Fix this with full header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "a52a6229ad19235f64d36b4ad08cdfee16b20295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f946ac1_4f3dc7f8",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2018-10-11T09:34:17Z",
+      "side": 1,
+      "message": "struct mtk_rproc mproc \u003d rproc-\u003epriv;\n\nmemcpy(mproc-\u003esram_base, fw-\u003edata, fw-\u003esize);\nreturn 0;",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "a52a6229ad19235f64d36b4ad08cdfee16b20295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94fc32ef_9ee9fd75",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2018-10-11T09:34:17Z",
+      "side": 1,
+      "message": "v4.14 doesn\u0027t support struct rproc_fw_ops.\nfind_loaded_rsc_table() and load() was moved into struct rproc_ops.\nPlease check commit: 0316d373a5f0b33cc62b1860d0ad07b6210a3dc5",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "a52a6229ad19235f64d36b4ad08cdfee16b20295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

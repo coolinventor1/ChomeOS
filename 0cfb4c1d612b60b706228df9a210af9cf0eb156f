@@ -16,6 +16,24 @@
       "revId": "0cfb4c1d612b60b706228df9a210af9cf0eb156f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755b0cb7_3e165fbc",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 34
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-10-11T09:06:06Z",
+      "side": 1,
+      "message": "OK. It seems USB gadget and ethernet config already set in base.config, I will keep mediatek USB driver config: CONFIG_USB_MTU3, CONFIG_USB_MTU3_HOST and CONFIG_PHY_MTK_TPHY",
+      "parentUuid": "6dce9914_b4b0c8cb",
+      "revId": "0cfb4c1d612b60b706228df9a210af9cf0eb156f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

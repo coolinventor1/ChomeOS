@@ -175,6 +175,30 @@
       "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa8a4a51_7d28c9d1",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-11T13:53:07Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t clear. My suggestion was that we could keep nosymfollow within the buffer, but after a 0 byte. That way, selinux wouldn\u0027t see it, but we could still find it later, and we wouldn\u0027t conflict with other code hiding data in the buffer as we\u0027d not start using \"unused\" bytes beyond the original string.\n\nI\u0027m not worried about colliding with userspace - in particular, if we strip out the parameters we recognize, we can \"make room\" for an additional 0 to terminate the string before the last byte.\n\nI\u0027m more worried about potential other LSM code that does the same as your code does here, i.e. using |copy| in a hacky way and thus conflicting with your claim on the last byte.",
+      "parentUuid": "b65b1872_a9c3334e",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

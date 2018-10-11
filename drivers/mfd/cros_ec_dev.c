@@ -651,6 +651,8 @@ static int ec_device_probe(struct platform_device *pdev)
 	struct cros_ec_platform *ec_platform = dev_get_platdata(dev);
 	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
 
+	dev_err(dev, "@@ ec_device_probe start");
+
 	if (!ec)
 		return retval;
 
@@ -711,6 +713,8 @@ static int ec_device_probe(struct platform_device *pdev)
 	 */
 	if (cros_ec_check_features(ec, EC_FEATURE_AUDIO_CODEC))
 		cros_ec_audio_codec_register(ec);
+	else
+		dev_err(dev, "@@ no audio codec feature on EC.");
 
 	/* check whether this EC instance has RTC host command support */
 	if (cros_ec_check_features(ec, EC_FEATURE_RTC)) {

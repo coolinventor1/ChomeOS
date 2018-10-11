@@ -650,6 +650,8 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	struct cros_ec_spi *ec_spi;
 	int err;
 
+	dev_err(dev, "cros_ec_spi_probe start\n");
+
 	spi->bits_per_word = 8;
 	spi->mode = SPI_MODE_0;
 	err = spi_setup(spi);
@@ -688,6 +690,8 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	}
 
 	device_init_wakeup(&spi->dev, true);
+
+	dev_err(dev, "cros_ec_spi_probe done\n");
 
 	return 0;
 }

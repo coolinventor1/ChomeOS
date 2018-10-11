@@ -223,6 +223,30 @@
       "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01acf68c_a1380614",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-11T16:29:06Z",
+      "side": 1,
+      "message": "Although that last suggestion isn\u0027t any better than what we already have, since some other LSM could do the same in this case as well and conflict with our claim on those bytes in the \u0027secdata\u0027 buffer. Plus it gets more complicated since removing \u0027[,]nosymfollow[,]\u0027 and then adding \u0027nosymfollow\\0\u0027 somewhere else requires more bookkeeping since we have to get the offsets exactly right.",
+      "parentUuid": "7936be24_37c255fb",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "c3321f922af70f9780719462b019db8c7e9ec70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

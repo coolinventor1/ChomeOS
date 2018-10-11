@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a4c4f42_0a30dcfc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-10-11T09:50:50Z",
+      "side": 1,
+      "message": "You should add following lines to prevent build warning\n        #address-cells \u003d \u003c1\u003e;\n        #size-cells \u003d \u003c0\u003e;",
+      "revId": "8a3cee6a5f2566017684159a6f7752c1727d7517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -490,11 +490,22 @@ static int vce_v3_0_hw_fini(void *handle)
 {
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
+	uint32_t data;
 
+	pr_info("for debug %s \n", __func__);
 	r = vce_v3_0_wait_for_idle(handle);
 	if (r)
 		return r;
 
+	if (adev->flags & AMD_IS_APU)
+		data = RREG32_SMC(ixCURRENT_PG_STATUS_APU);
+	else
+		data = RREG32_SMC(ixCURRENT_PG_STATUS);
+
+	if (data & CURRENT_PG_STATUS__VCE_PG_STATUS_MASK) {
+		DRM_INFO("vce has been in pg state.\n");
+		return 0;
+	}
 	vce_v3_0_stop(adev);
 	return vce_v3_0_set_clockgating_state(adev, AMD_CG_STATE_GATE);
 }

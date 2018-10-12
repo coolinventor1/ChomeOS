@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "39db3930_e12cf253",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "This needs an SoC specific string and also the jdec one.",
+      "range": {
+        "startLine": 812,
+        "startChar": 3,
+        "endLine": 812,
+        "endChar": 29
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c8a06c8_15140584",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 6
@@ -19,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "b3766c81_2ffd04e6",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8a06c8_15140584",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dbd0a97_00142948",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "Totally not used anywhere and not documented.  Killed.",
+      "range": {
+        "startLine": 819,
+        "startChar": 3,
+        "endLine": 819,
+        "endChar": 41
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72b3d599_be5eaed5",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 6
@@ -30,6 +94,70 @@
       "writtenOn": "2018-10-09T22:36:09Z",
       "side": 1,
       "message": "This whole freq-table-hz needs to go away. Shold be done with an OPP table or something like that.",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a118f494_1421783e",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "Hrm, but it\u0027s part of the upstream bindings for Qualcomm\u0027s UFS and now is in hisilicon\u0027s bindings too upstream (so it\u0027s becoming common).  It\u0027s also not totally obvious to me that we can just adapt an OPP table, but agreed that the current scheme is sorta duplicating some of that functionality.\n\nFor reference, this is the binding we\u0027re talking about.\n\n- clocks                : List of phandle and clock specifier pairs\n- clock-names           : List of clock input name strings sorted in the same\n                          order as the clocks property.\n- freq-table-hz         : Array of \u003cmin max\u003e operating frequencies stored in the same\n                          order as the clocks property. If this property is not\n                          defined or a value in the array is \"0\" then it is assumed\n                          that the frequency is set by the parent clock or a\n                          fixed rate clock source.\n\nLooking deeper I see the code to support this is in the UFS core (the core hardcodes support for a min clock and a max clock for a list of clocks).  If you hate this or want to rearchitect this then we can start a discussion upstream, but for now it matches the upstream bindings so IMO is OK.",
+      "parentUuid": "72b3d599_be5eaed5",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f4cdf1_0e68888a",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "As far as I can tell this is a downstream binding; removed.  Filed b:117663931 about this.",
+      "range": {
+        "startLine": 851,
+        "startChar": 3,
+        "endLine": 851,
+        "endChar": 17
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ae3f92_efe8873e",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "According to \u003chttps://lkml.kernel.org/r/20180927150606.GA20771@bogus\u003e this should be \"rst\".\n\n...and as far as I can tell isn\u0027t not used anyway?",
+      "range": {
+        "startLine": 853,
+        "startChar": 3,
+        "endLine": 854,
+        "endChar": 30
+      },
       "revId": "265b641594617fc0932d344f94b619287dfa476f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "3cfc29eb_a61ed6f8",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "The driver doesn\u0027t get this clock.\n\n  static const char * const sdm845_ufs_phy_clk_l[] \u003d {\n  \t\"ref\", \"ref_aux\",\n  };\n\n---\n\nDone",
+      "parentUuid": "826f1fd2_e7f697c7",
+      "range": {
+        "startLine": 866,
+        "startChar": 18,
+        "endLine": 866,
+        "endChar": 29
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c984816_a32c328f",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 6
@@ -76,6 +228,70 @@
         "endLine": 875,
         "endChar": 22
       },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b4927fe_5ac5b077",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "If this is l0 then where is l1?",
+      "range": {
+        "startLine": 875,
+        "startChar": 3,
+        "endLine": 875,
+        "endChar": 13
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251a232f_03c0fc7b",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c984816_a32c328f",
+      "range": {
+        "startLine": 875,
+        "startChar": 20,
+        "endLine": 875,
+        "endChar": 22
+      },
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb96c6ba_53343ab7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:30:55Z",
+      "side": 1,
+      "message": "Bindings say that children are supposed to have:\n* clocks\n* clock-names\n* clock-output-names\n* resets\n* reset-names\n\nThey are all listed as \"required\"",
       "revId": "265b641594617fc0932d344f94b619287dfa476f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

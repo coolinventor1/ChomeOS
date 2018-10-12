@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4df784d8_cb384885",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:31:14Z",
+      "side": 1,
+      "message": "Not in binding and not used.",
+      "range": {
+        "startLine": 567,
+        "startChar": 1,
+        "endLine": 567,
+        "endChar": 39
+      },
+      "revId": "3a4c002f137d51c640a8922473bb21e319fb10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3126d708_d8bd648f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:31:14Z",
+      "side": 1,
+      "message": "This can\u0027t possibly do anything since we don\u0027t specify a vccq2.",
+      "range": {
+        "startLine": 569,
+        "startChar": 1,
+        "endLine": 570,
+        "endChar": 0
+      },
+      "revId": "3a4c002f137d51c640a8922473bb21e319fb10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cb4ed7_d0d32cc5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:31:14Z",
+      "side": 1,
+      "message": "Not in binding and not used.",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 40
+      },
+      "revId": "3a4c002f137d51c640a8922473bb21e319fb10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91591cbf_5c0e77ea",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:31:14Z",
+      "side": 1,
+      "message": "This is in the \"Documentation/devicetree/bindings/ufs/ufs-qcom.txt\", but not in the PHY we\u0027re using.  Getting rid of it until we see it needed in the binding.",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 33
+      },
+      "revId": "3a4c002f137d51c640a8922473bb21e319fb10a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

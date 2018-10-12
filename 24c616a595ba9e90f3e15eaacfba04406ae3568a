@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11ed8043_8f93dfce",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:37:31Z",
+      "side": 1,
+      "message": "IMO it\u0027s still an open issue here that we\u0027re supposed to have one child node per lane, yet we have 1 child node and 2 lanes.  The name even shows \"_l0\".  Where is lane 1?",
+      "range": {
+        "startLine": 869,
+        "startChar": 3,
+        "endLine": 869,
+        "endChar": 29
+      },
+      "revId": "24c616a595ba9e90f3e15eaacfba04406ae3568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -136,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "0210283e_3d6a2c76",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:37:31Z",
+      "side": 1,
+      "message": "OK.  Presumably we shouldn\u0027t block landing this patch on your outstanding patch?  AKA we can redo this dts once your patch is ready?  We\u0027ll have to deal with backward compatibility anyway...",
+      "parentUuid": "3d21567a_bfcf5f6f",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f4cdf1_0e68888a",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 6
@@ -310,6 +328,24 @@
       "writtenOn": "2018-10-12T23:30:55Z",
       "side": 1,
       "message": "Bindings say that children are supposed to have:\n* clocks\n* clock-names\n* clock-output-names\n* resets\n* reset-names\n\nThey are all listed as \"required\"",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af4b9e8_07c2c1a1",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-12T23:37:31Z",
+      "side": 1,
+      "message": "Ah, figured out that this isn\u0027t for UFS.",
+      "parentUuid": "fb96c6ba_53343ab7",
       "revId": "265b641594617fc0932d344f94b619287dfa476f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

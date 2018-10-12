@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "3d21567a_bfcf5f6f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-12T23:34:32Z",
+      "side": 1,
+      "message": "Yes I have a patch somewhere to rewrite this binding.",
+      "parentUuid": "a118f494_1421783e",
+      "revId": "265b641594617fc0932d344f94b619287dfa476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f4cdf1_0e68888a",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 6

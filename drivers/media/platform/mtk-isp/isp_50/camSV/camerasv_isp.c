@@ -48,7 +48,6 @@
 #include <media/videobuf2-vmalloc.h>
 #include <linux/sched/clock.h> //cpu_clock()
 #include <linux/ktime.h>
-#include <soc/mediatek/smi.h>
 
 int camsv_debug;
 EXPORT_SYMBOL_GPL(camsv_debug);
@@ -850,13 +849,13 @@ static inline void Prepare_Enable_ccf_clock(void)
 
 	LOG_INF("enable CG/MTCMOS through SMI CLK API\n");
 
-	ret = mtk_smi_larb_get(isp_clk.larbipu);
-	if (ret)
-		LOG_ERR("mtk_smi_larb_get larb3 fail %d", ret);
+	ret = pm_runtime_get_sync(isp_clk.larbipu);
+	if (ret < 0)
+		LOG_ERR("pm_runtime_get_sync larb3 fail %d", ret);
 
-	ret = mtk_smi_larb_get(isp_clk.larbcam);
-	if (ret)
-		LOG_ERR("mtk_smi_larb_get larb6 fail %d", ret);
+	ret = pm_runtime_get_sync(isp_clk.larbcam);
+	if (ret < 0)
+		LOG_ERR("pm_runtime_get_sync larb6 fail %d", ret);
 
 	ret = clk_prepare_enable(isp_clk.ISP_CAM_CAMSYS);
 	if (ret)
@@ -889,8 +888,8 @@ static inline void Disable_Unprepare_ccf_clock(void)
 	clk_disable_unprepare(isp_clk.ISP_CAM_CAMTG);
 	clk_disable_unprepare(isp_clk.ISP_CAM_CAMSYS);
 
-	mtk_smi_larb_put(isp_clk.larbcam);
-	mtk_smi_larb_put(isp_clk.larbipu);
+	pm_runtime_put_sync(isp_clk.larbcam);
+	pm_runtime_put_sync(isp_clk.larbipu);
 
 	LOG_INF("disable CG/MTCMOS through SMI CLK API\n");
 }

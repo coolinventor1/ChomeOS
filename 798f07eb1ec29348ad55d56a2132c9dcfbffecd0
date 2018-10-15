@@ -52,6 +52,24 @@
       "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74cef7d_2f33f331",
+        "filename": "include/linux/string.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-15T17:12:05Z",
+      "side": 1,
+      "message": "Thanks! Here it is: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1281062",
+      "parentUuid": "2ff2ca56_9e816fb3",
+      "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

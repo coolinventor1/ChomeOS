@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "976d845c_791f1947",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-15T17:50:03Z",
+      "side": 1,
+      "message": "kmemdup_nul()?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfdde63_a5b57488",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-15T17:50:03Z",
+      "side": 1,
+      "message": "The data is coming form userspace and may contain random garbage. From make_kuid() docs: \"Callers are expected to test for and handle INVALID_UID being returned.  INVALID_UID may be tested for using uid_valid().\"\n\nSo I\u0027d have:\n\nkuid \u003d make_kuid(current_user_ns(), parsed_parent);\nif (!uid_valid(kuid)) {\n        ret \u003d -EINVAL;\n        goto free_both;\n}\n\n*parent \u003d kuid;\n\n...",
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e779e666_25e6e154",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-15T17:50:03Z",
+      "side": 1,
+      "message": "current_user_ns()",
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

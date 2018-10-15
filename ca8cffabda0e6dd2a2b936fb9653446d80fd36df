@@ -16,6 +16,24 @@
       "revId": "ca8cffabda0e6dd2a2b936fb9653446d80fd36df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d68688_93957b39",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-evb.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2018-10-15T07:21:56Z",
+      "side": 1,
+      "message": "The related thermal patch will be provided by thermal owner(Michael Kao) later.\nIt is indeed missing gpu_thermal zone in the device tree now, but it will not cause any build errors or boot up errors.\nGPU kernel driver will check if the gpu_thermal zone ready or not, and it will skip devfreq function without getting proper gpu_thermal zone.",
+      "parentUuid": "86d8ab5c_901fec88",
+      "revId": "ca8cffabda0e6dd2a2b936fb9653446d80fd36df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

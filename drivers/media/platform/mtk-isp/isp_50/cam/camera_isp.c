@@ -47,7 +47,6 @@
 #include <linux/of_address.h>   /* for device tree */
 #endif
 
-#include <soc/mediatek/smi.h>
 #include "camera_isp.h"
 #include "camera_isp-regs.h"
 #include "camera_isp-v4l2.h"
@@ -279,13 +278,13 @@ static void prepare_enable_ccf_clock(struct isp_p1_device *p1_dev)
 
 	/* enable through smi API */
 	dev_info(&pdev->dev, "enable CG/MTCMOS through SMI CLK API\n");
-	ret = mtk_smi_larb_get(p1_dev->isp_ctx.isp_clk.larbipu);
-	if (ret)
-		dev_err(&pdev->dev, "mtk_smi_larb_get larb3 fail %d", ret);
+	ret = pm_runtime_get_sync(p1_dev->isp_ctx.isp_clk.larbipu);
+	if (ret < 0)
+		dev_err(&pdev->dev, "pm_runtime_get_sync larb3 fail %d", ret);
 
-	ret = mtk_smi_larb_get(p1_dev->isp_ctx.isp_clk.larbcam);
-	if (ret)
-		dev_err(&pdev->dev, "mtk_smi_larb_get larb6 fail %d", ret);
+	ret = pm_runtime_get_sync(p1_dev->isp_ctx.isp_clk.larbcam);
+	if (ret < 0)
+		dev_err(&pdev->dev, "pm_runtime_get_sync larb6 fail %d", ret);
 
 	dev_info(&pdev->dev, "isp_cam_camsys rate=%ld\n",
 		clk_get_rate(p1_dev->isp_ctx.isp_clk.isp_cam_camsys));
@@ -312,8 +311,8 @@ static void disable_unprepare_ccf_clock(struct isp_p1_device *p1_dev)
 	clk_disable_unprepare(p1_dev->isp_ctx.isp_clk.isp_cam_camsys);
 
 	dev_info(&pdev->dev, "disable CG/MTCMOS through SMI CLK API\n");
-	mtk_smi_larb_put(p1_dev->isp_ctx.isp_clk.larbcam);
-	mtk_smi_larb_put(p1_dev->isp_ctx.isp_clk.larbipu);
+	pm_runtime_put_sync(p1_dev->isp_ctx.isp_clk.larbcam);
+	pm_runtime_put_sync(p1_dev->isp_ctx.isp_clk.larbipu);
 }
 
 static void isp_enableclock(bool en, void *data)

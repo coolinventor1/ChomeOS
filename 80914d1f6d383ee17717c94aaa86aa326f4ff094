@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bfdf63e0_85a99970",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-15T19:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976d845c_791f1947",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 0
+      },
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bfdde63_a5b57488",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 75
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "6038ffe8_8f417e07",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-15T19:24:42Z",
+      "side": 1,
+      "message": "Done. I think its fine to always go ahead and store the \"made\" kuid in \u0027parent\u0027/\u0027child\u0027 (even if it ends up being an invalid kuid),since the caller (chromiumos_process_management_file_write) will immediately return if we return an error from this function, so chromiumos_add_process_management_entry will never get called and the invalid kuid won\u0027t get stored in the hash table. I added a comment at the top of this function to clarify.",
+      "parentUuid": "9bfdde63_a5b57488",
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e779e666_25e6e154",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 75
@@ -56,6 +98,24 @@
       "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1423d51b_b1afb5b8",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-15T19:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e779e666_25e6e154",
+      "revId": "80914d1f6d383ee17717c94aaa86aa326f4ff094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

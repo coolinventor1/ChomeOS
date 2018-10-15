@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "04072a1f_ab2a4ccd",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-15T16:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166ac3b7_3d6aec45",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "984dc04f_9e4c880d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69

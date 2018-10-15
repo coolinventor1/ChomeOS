@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87168b15_6084d417",
+        "filename": "drivers/media/pci/intel/ipu3/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-15T09:10:29Z",
+      "side": 1,
+      "message": "I think this might override some of the settings we set globally for the kernel in Chrome OS. In particular, we already enable CONFIG_CC_STACKPROTECTOR_STRONG in kernel config, which is stricter than the normal -fstack-protector here.\n\nIs there any rationale behind adding this? How do you build this from your sources? Are you using the standard Chrome OS kernel build workflow? If yes, it should already have all the necessary switches in place.",
+      "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

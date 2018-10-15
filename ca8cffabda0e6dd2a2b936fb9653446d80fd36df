@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d8ab5c_901fec88",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-evb.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-10-15T06:59:33Z",
+      "side": 1,
+      "message": "Aren\u0027t we missing a gpu_thermal zone in the device tree? Or that\u0027s coming later?\n\nI imagine this part of drivers/gpu/arm/midgard/ipa/mali_kbase_ipa_simple.c would fail:\n                tz \u003d thermal_zone_get_zone_by_name(tz_name);",
+      "revId": "ca8cffabda0e6dd2a2b936fb9653446d80fd36df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

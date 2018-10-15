@@ -22,7 +22,6 @@
 #include <linux/spinlock.h>
 #include <linux/slab.h> /* kzalloc and kfree */
 
-#include "soc/mediatek/smi.h"
 #include "mtk_vpu.h"
 #include "mtk-mdp3-cmdq.h"
 
@@ -69,8 +68,8 @@ static void dip_enable_ccf_clock(struct dip_device *dip_dev)
 {
 	int ret;
 
-	ret = mtk_smi_larb_get(dip_dev->larb_dev);
-	if (ret)
+	ret = pm_runtime_get_sync(dip_dev->larb_dev);
+	if (ret < 0)
 		dev_err(&dip_dev->pdev->dev, "cannot get smi larb clock\n");
 
 	ret = clk_prepare_enable(dip_dev->dip_clk.DIP_IMG_LARB5);
@@ -89,7 +88,7 @@ static void dip_disable_ccf_clock(struct dip_device *dip_dev)
 {
 	clk_disable_unprepare(dip_dev->dip_clk.DIP_IMG_DIP);
 	clk_disable_unprepare(dip_dev->dip_clk.DIP_IMG_LARB5);
-	mtk_smi_larb_put(dip_dev->larb_dev);
+	pm_runtime_put_sync(dip_dev->larb_dev);
 }
 
 

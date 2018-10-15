@@ -15,7 +15,7 @@
 #include <linux/clk.h>
 #include <linux/of_platform.h>
 #include <linux/of_address.h>
-#include <soc/mediatek/smi.h>
+#include <linux/pm_runtime.h>
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-regs.h"
@@ -978,8 +978,8 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 	int i, err;
 
 	if (comp->larb_dev) {
-		err = mtk_smi_larb_get(comp->larb_dev);
-		if (err)
+		err = pm_runtime_get_sync(comp->larb_dev);
+		if (err < 0)
 			dev_err(dev,
 				"Failed to get larb, err %d. type:%d id:%d\n",
 				err, comp->type, comp->id);
@@ -1007,7 +1007,7 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 	}
 
 	if (comp->larb_dev)
-		mtk_smi_larb_put(comp->larb_dev);
+		pm_runtime_put_sync(comp->larb_dev);
 }
 
 static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,

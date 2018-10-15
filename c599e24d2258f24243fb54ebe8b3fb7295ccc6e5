@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "166ac3b7_3d6aec45",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-15T16:45:27Z",
+      "side": 1,
+      "message": "Yes, I think it would actually be better if we used u64 to store a hashable version of parent kuid (either in addition to or instead of \"kuid_t parent\" field) in the table.\n\nThe issue I have is semantics and potential confusion on part of causal reader: they type of the field you have in the structure is uid_t, which is user ID in a certain namespace and you use it just because current implementation makes it suitable for hashing. If tomorrow someone changes uid_t to be\n\ntypedef struct uid {\n        u64 val;\n} uid_t;\n\nyour argument for having it in the table will disappear. Or, if we come up with hash API that allows hashing arbitrary types, then there will be no reason for using uid_t here either.",
+      "parentUuid": "e4350aa4_00bdcd19",
+      "revId": "c599e24d2258f24243fb54ebe8b3fb7295ccc6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "984dc04f_9e4c880d",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 69

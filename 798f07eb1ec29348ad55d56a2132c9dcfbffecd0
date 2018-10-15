@@ -34,6 +34,24 @@
       "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff2ca56_9e816fb3",
+        "filename": "include/linux/string.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-15T16:45:27Z",
+      "side": 1,
+      "message": "Yes, that is how we usually introduce functionality present in newer kernels into older cros breanches.\n\nThis is the commit:\n\ncommit e9d408e107db9a554b36c3a79f67b37dd3e16da0\nAuthor: Al Viro \u003cviro@zeniv.linux.org.uk\u003e\nDate:   Thu Dec 24 00:06:05 2015 -0500\n\n    new helper: memdup_user_nul()\n    \n    Similar to memdup_user(), except that allocated buffer is one byte\n    longer and \u0027\\0\u0027 is stored after the copied data.\n    \n    Signed-off-by: Al Viro \u003cviro@zeniv.linux.org.uk\u003e",
+      "parentUuid": "6963694c_2889293c",
+      "revId": "798f07eb1ec29348ad55d56a2132c9dcfbffecd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

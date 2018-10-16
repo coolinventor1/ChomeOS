@@ -220,6 +220,15 @@ static int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 		goto out_free;
 	}
 
+	/*
+	 * Nanopb doesn't support dumping protobuf to string. Instead, hexdump
+	 * the serialized buffer so test code can unmarshal it.
+	 */
+	if (IS_ENABLED(CONFIG_SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF)) {
+		print_hex_dump(KERN_INFO, "crst-protobuf ", DUMP_PREFIX_OFFSET,
+			       16, 1, msg, pos.bytes_written, true);
+	}
+
 	csm_sendmsg(CSM_MSG_EVENT_PROTO, msg, pos.bytes_written);
 out_free:
 	event_free(msg, ctx);

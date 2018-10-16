@@ -5,3 +5,8 @@ config SECURITY_CONTAINER_MONITOR
 	select SECURITYFS
 	help
 	  TODO
+
+config SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF
+	bool "Dump protobuf sent to vsock in dmesg"
+	depends on SECURITY_CONTAINER_MONITOR
+	default n

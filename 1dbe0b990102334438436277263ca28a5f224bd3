@@ -1,0 +1,607 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de6bb8eb_e4d15ef3",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "#define REG_MASTER_SEL    (1 \u003c\u003c 1)\n#define REG_EDID_NO_SEG_W (1 \u003c\u003c 6)\n\n  REG_EDID_NO_SEG_W | REG_MASTER_SEL",
+      "range": {
+        "startLine": 160,
+        "startChar": 16,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72907d4d_f6cc4d5e",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "REG_EDID_NO_SEG_W",
+      "range": {
+        "startLine": 172,
+        "startChar": 16,
+        "endLine": 172,
+        "endChar": 27
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b08ce7f_528a23c7",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Why do we need to read it back and check value here? Is this for debug purpose?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 5
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a50bab_87e098d6",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "This is just part of the reset steps in the it6505 programming guide #Reset IT6505 section, is it okay?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7842097c_d429c338",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Why need to reset HDCP, audio, video again? Does this mean to set it back to the default value?",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 20
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206c0958_edeb8464",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "These are default values. I think it should be reset if you have reset audio function before.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 20
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d57289c_4bbd1ee1",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "I don\u0027t find these values in the programming guide, where are these values coming from? Are they some kind of default parameters?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 20
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106d3e18_d14abf95",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "DELETE MSG ME: Disable all packets",
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd2ebcf_3eec05d3",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "This is reserved register in the datasheet, where is this value coming from?",
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e1a2c9_68920796",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "bit6,7 are reserved, what does it mean here?",
+      "range": {
+        "startLine": 230,
+        "startChar": 14,
+        "endLine": 230,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbb2fa7_ed3e6043",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Reserved register?",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76256bca_df3d6e8e",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Bit1 is reserved",
+      "range": {
+        "startLine": 233,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d40e34_3760cee0",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "I think this bit is default to 1?",
+      "range": {
+        "startLine": 236,
+        "startChar": 9,
+        "endLine": 236,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f1013d_ccc710db",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "This also defaults to 0x01",
+      "range": {
+        "startLine": 238,
+        "startChar": 13,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0106e9eb_89d25f87",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Reserved register not shown in data sheet. What does 0x17 mean here?",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bb44bf_2650b5fa",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "bit 3 is reserved, what does it mean here?",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae5fb32_6d079d64",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "0x28 is a default value.",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a048cbe6_5d67c48b",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "This is also default value.",
+      "range": {
+        "startLine": 243,
+        "startChar": 14,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61f0981_f6f888d3",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "The value is also default to 0: Enable DisplayPort Scrambling Function",
+      "range": {
+        "startLine": 248,
+        "startChar": 14,
+        "endLine": 248,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62575df5_7278d34f",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Bit1 is a reserved bit, what does it mean here?",
+      "range": {
+        "startLine": 250,
+        "startChar": 9,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a66d002_bdf0a21d",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "The value defaults to 0: DisplayPort Lane no swapping.",
+      "range": {
+        "startLine": 251,
+        "startChar": 14,
+        "endLine": 251,
+        "endChar": 20
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30f8e9e_03f5a212",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "This is also default value 0x06: DisplayPort 4 Lanes",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66e2f78_03a566ca",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Bit2 is rserved bit, what does it mean here?",
+      "range": {
+        "startLine": 262,
+        "startChar": 13,
+        "endLine": 262,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a157ca7b_2a9b438e",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Bit4(0x10) is also reserved and defaults to 0, what does it mean here?",
+      "range": {
+        "startLine": 263,
+        "startChar": 19,
+        "endLine": 263,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb41d297_4a6805e4",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "I don\u0027t see this register in my datasheet? Do you have other version that can provide to use?",
+      "range": {
+        "startLine": 265,
+        "startChar": 13,
+        "endLine": 265,
+        "endChar": 23
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d59d69_830055c8",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 266,
+        "startChar": 13,
+        "endLine": 266,
+        "endChar": 17
+      },
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422d88a9_7b0fb7f7",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T07:57:21Z",
+      "side": 1,
+      "message": "Before auto-training, set reg05[0] \u003d \u00270\u0027 to enable DP circuit.\n\n  dptxwr(0x05, 0x01, 0);",
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

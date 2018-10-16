@@ -180,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "91face4c_9b2813bc",
+        "filename": "drivers/gpu/drm/bridge/it6505.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-10-16T08:12:18Z",
+      "side": 1,
+      "message": "Please ignore this comment.",
+      "parentUuid": "106d3e18_d14abf95",
+      "revId": "1dbe0b990102334438436277263ca28a5f224bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddd2ebcf_3eec05d3",
         "filename": "drivers/gpu/drm/bridge/it6505.c",
         "patchSetId": 19

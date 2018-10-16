@@ -16,6 +16,24 @@
       "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85ee5e4_79f0d50e",
+        "filename": "drivers/media/pci/intel/ipu3/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-16T21:35:16Z",
+      "side": 1,
+      "message": "Ack.\nAdding stack-protector flag is redundant.\nFrom a standard Chrome OS kernel build workflow, these flags are not needed, as this might override default global settings for Chrome OS kernel.\nFor upstream kernel (if you can wear the upstream reviewer hat), these flags should still retain its uses. Right?\nI will let Tian Shu respond for the other comments.",
+      "parentUuid": "87168b15_6084d417",
+      "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

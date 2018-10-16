@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8a8f445_c5c18912",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161578
+      },
+      "writtenOn": "2018-10-16T20:48:43Z",
+      "side": 1,
+      "message": "It should have Upstream-*: tag and Tested: and Bug: tag.\n\nMy personal opinion is that the fix itself is suspect but I would rather have argued that upstream.\nIt looks like the allocator is not initializing something, or that something might be using after free.\n\nAnyway, please do what you can to provide some independent test case for this.",
+      "revId": "10479d7fd3d97d0f1aa6c478a09de7fbaffe8b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

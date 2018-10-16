@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "075fade8_cb1e641c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2018-10-16T20:15:42Z",
+      "side": 1,
+      "message": "Hi Trevor,\nThe ChromiumOS kernel tree follows a different style from prodkernel. Its at https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#how-do-i-backport-an-upstream-patch.",
+      "parentUuid": "b695ad91_e09d7ea4",
+      "revId": "6e04d26f4a39e1f9f635f3536cc465ab3332c701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "688aea82_270526ba",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6e04d26f4a39e1f9f635f3536cc465ab3332c701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c74633_053b0db6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2018-10-16T20:15:42Z",
+      "side": 1,
+      "message": "Ack. This is on my todo. The test will be added in a different repo though.\nOther ChromiumOS boards probably do not care about NFS or IMA. I will add a test for this particular issue. More general testing of NFS is planned as part of http://b/115554882.",
+      "parentUuid": "688aea82_270526ba",
+      "revId": "6e04d26f4a39e1f9f635f3536cc465ab3332c701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

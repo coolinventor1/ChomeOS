@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddd02aea_e24a06e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-10-16T18:09:07Z",
+      "side": 1,
+      "message": "This is OK, but would be even better if it mentioned the conflicts, or if they were just in diff context.",
+      "revId": "66876bcf4fa0851fbfdac9de7dd5537127f6ccf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

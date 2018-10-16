@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b695ad91_e09d7ea4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161578
+      },
+      "writtenOn": "2018-10-16T19:30:18Z",
+      "side": 1,
+      "message": "I think this should use Upstream-${version}-SHA1 tag to reference.\n\nhttps://g3doc.corp.google.com/company/teams/kernel-networking/development/patch-submission.md#upstream\n\nAnd would also be appropriate to use the quoting style as you used in Fixes: tag, giving abbreviated SHA1 and copy the summary line in (\"quotes\")",
+      "revId": "6e04d26f4a39e1f9f635f3536cc465ab3332c701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688aea82_270526ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161578
+      },
+      "writtenOn": "2018-10-16T19:30:18Z",
+      "side": 1,
+      "message": "Considering that this bug showed up in the first place due to absence of test, I would advise against manual testing as an acceptable conclusion of a fix. Please provide an actual test of the IMA feature, and something to confirm NFS also works. If they are not actually linked, two separate tests is better.",
+      "revId": "6e04d26f4a39e1f9f635f3536cc465ab3332c701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

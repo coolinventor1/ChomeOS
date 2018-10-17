@@ -157,19 +157,19 @@
 				 <PINMUX_GPIO122__FUNC_MSDC0_CMD>;
 			input-enable;
 			drive-strength = <MTK_DRIVE_10mA>;
-			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			mediatek,pull-up-adv = <01>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO124__FUNC_MSDC0_CLK>;
 			drive-strength = <MTK_DRIVE_10mA>;
-			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			mediatek,pull-down-adv = <10>;
 		};
 
 		pins_ds {
 			pinmux = <PINMUX_GPIO131__FUNC_MSDC0_DSL>;
 			drive-strength = <MTK_DRIVE_10mA>;
-			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			mediatek,pull-down-adv = <10>;
 		};
 
 		pins_rst {

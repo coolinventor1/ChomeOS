@@ -8,4 +8,5 @@ obj-$(CONFIG_SECURITY_CONTAINER_MONITOR) += monitor.o
 
 ccflags-y := -I$(srctree)/security/container/protos \
 	-I$(srctree)/security/container/protos/nanopb \
-	-DPB_SYSTEM_HEADER=$(PB_SYSTEM_HEADER)
+	-DPB_SYSTEM_HEADER=$(PB_SYSTEM_HEADER) \
+	-I$(srctree)/fs

@@ -10,14 +10,20 @@
 #include <net/net_namespace.h>
 #include <net/vsock_addr.h>
 #include <linux/binfmts.h>
+#include <linux/fs.h>
 #include <linux/lsm_hooks.h>
 #include <linux/mempool.h>
 #include <linux/module.h>
+#include <linux/mount.h>
 #include <linux/net.h>
+#include <linux/pid_namespace.h>
 #include <linux/socket.h>
 #include <linux/sysctl.h>
 #include <linux/timekeeping.h>
 #include <linux/workqueue.h>
+#include <linux/xattr.h>
+#include <overlayfs/overlayfs.h>
+#include <uapi/linux/magic.h>
 #include <event.pb.h>
 #include <pb_encode.h>
 
@@ -375,6 +381,36 @@ static bool encode_string(pb_ostream_t *stream, const pb_field_t *field,
 	return pb_encode_string(stream, (uint8_t*)str, strlen(str));
 }
 
+static bool is_overlayfs_mounted(struct file *file)
+{
+	struct vfsmount *mnt;
+	struct super_block *mnt_sb;
+
+	mnt = file->f_path.mnt;
+	if (mnt == NULL)
+		return false;
+
+	mnt_sb = mnt->mnt_sb;
+	if (mnt_sb == NULL || mnt_sb->s_magic != OVERLAYFS_SUPER_MAGIC)
+		return false;
+
+	return true;
+}
+
+/*
+ * Before the process starts, identify a possible container by checking if the
+ * task is on a pid namespace and the target file is using an overlayfs mounting
+ * point. This check is valid for COS and GKE but not all existing containers.
+ */
+static bool is_possible_container(struct task_struct *task,
+				  struct file *file)
+{
+	if (task_active_pid_ns(task) == &init_pid_ns)
+		return false;
+
+	return is_overlayfs_mounted(file);
+}
+
 static int csm_bprm_check_security(struct linux_binprm *bprm)
 {
 	char *buf;
@@ -384,7 +420,7 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 	schema_Event event = schema_Event_init_zero;
 	schema_Process *proc;
 
-	if (!csm_enabled)
+	if (!csm_enabled || !is_possible_container(current, bprm->file))
 		return 0;
 
 	buf = (char *)__get_free_page(GFP_KERNEL);

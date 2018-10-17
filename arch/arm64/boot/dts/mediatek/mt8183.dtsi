@@ -149,9 +149,9 @@
 		reserve-memory-isp_smem {
 			compatible = "mediatek,reserve-memory-isp_smem";
 			no-map;
-			size = <0 0x400000>;
+			size = <0 0x01400000>;  /*20 MB share mem size */
 			alignment = <0 0x1000>;
-			alloc-ranges = <0 0x40000000 0 0x50000000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
 	};
 

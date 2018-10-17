@@ -277,14 +277,24 @@ ssize_t drm_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 	 * up, so there is no particularly good place to do the workaround.
 	 * We just have to do it before any DPCD access and hope that the
 	 * monitor doesn't power down exactly after the throw away read.
+	 *
+	 * In order to support updates of the TCON firmware in display panels
+	 * a single read must be supported as well. Choose single or double
+	 * based on the value stored in the drm debugfs file dpcd_read_once
 	 */
-	ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_DPCD_REV, buffer,
-				 1);
-	if (ret != 1)
-		return ret;
 
-	return drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, offset, buffer,
-				  size);
+	if (!dpcd_read_once) {
+		ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_DPCD_REV, buffer,
+				 1);
+		if (ret != 1)
+			return ret;
+
+		return drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, offset, buffer,
+					  size);
+	} else {
+		return drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, offset, buffer,
+					  size);
+	}
 }
 EXPORT_SYMBOL(drm_dp_dpcd_read);
 

@@ -735,11 +735,13 @@ static int cz_start_smu(struct pp_hwmgr *hwmgr)
 	if (hwmgr->chip_id == CHIP_STONEY)
 		fw_to_check &= ~(UCODE_ID_SDMA1_MASK | UCODE_ID_CP_MEC_JT2_MASK);
 
-	ret = cz_request_smu_load_fw(hwmgr);
-	if (ret)
-		pr_err("SMU firmware load failed\n");
+	cz_request_smu_load_fw(hwmgr);
 
-	cz_check_fw_load_finish(hwmgr, fw_to_check);
+	ret = cz_check_fw_load_finish(hwmgr, fw_to_check);
+	if (ret) {
+		pr_err("SMU firmware load failed\n");
+		return ret;
+	}
 
 	ret = cz_load_mec_firmware(hwmgr);
 	if (ret)

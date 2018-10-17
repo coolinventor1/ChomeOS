@@ -52,6 +52,24 @@
       "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80428c44_ff23fcc0",
+        "filename": "drivers/media/pci/intel/ipu3/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-17T16:44:07Z",
+      "side": 1,
+      "message": "Good to know.\n\nIt sounds like we may not need these flags for upstream and cros 4.4 (given that it would override the global cros 4.4 compiler flags).",
+      "parentUuid": "c4e76c81_3399064e",
+      "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

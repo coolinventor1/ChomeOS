@@ -21,6 +21,7 @@
 #include <linux/cpufreq.h>
 #include <linux/delay.h>
 #include <linux/device.h>
+#include <linux/fcmgr.h>
 #include <linux/init.h>
 #include <linux/kernel_stat.h>
 #include <linux/module.h>
@@ -67,6 +68,12 @@ static DEFINE_RWLOCK(cpufreq_driver_lock);
 
 /* Flag to suspend/resume CPUFreq governors */
 static bool cpufreq_suspended;
+
+/* CpufreqConstraintType => FreqConstraintType */
+static enum FreqConstraintType constraint_type_map[] = {
+	FREQ_CONSTRAINT_THERMAL,
+	FREQ_CONSTRAINT_POWER,
+};
 
 static inline bool has_target(void)
 {
@@ -1163,6 +1170,9 @@ static void cpufreq_policy_free(struct cpufreq_policy *policy)
 		per_cpu(cpufreq_cpu_data, cpu) = NULL;
 	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
 
+	if (policy->freq_constraints)
+		fcmgr_free_constraint_set(policy->freq_constraints);
+
 	cpufreq_policy_put_kobj(policy);
 	free_cpumask_var(policy->real_cpus);
 	free_cpumask_var(policy->related_cpus);
@@ -1231,6 +1241,12 @@ static int cpufreq_online(unsigned int cpu)
 	if (new_policy) {
 		policy->user_policy.min = policy->min;
 		policy->user_policy.max = policy->max;
+
+		policy->freq_constraints = fcmgr_create_constraint_set();
+		if (!policy->freq_constraints) {
+			ret = -ENOMEM;
+			goto out_exit_policy;
+		}
 
 		for_each_cpu(j, policy->related_cpus) {
 			per_cpu(cpufreq_cpu_data, j) = policy;
@@ -1325,6 +1341,9 @@ static int cpufreq_online(unsigned int cpu)
 out_destroy_policy:
 	for_each_cpu(j, policy->real_cpus)
 		remove_cpu_dev_symlink(policy, get_cpu_device(j));
+
+	if (policy->freq_constraints)
+		fcmgr_free_constraint_set(policy->freq_constraints);
 
 	up_write(&policy->rwsem);
 
@@ -2341,6 +2360,59 @@ unlock:
 	cpufreq_cpu_put(policy);
 }
 EXPORT_SYMBOL(cpufreq_update_policy);
+
+int cpufreq_add_constraint(int cpu, enum CpufreqConstraintType type,
+			   unsigned long min_freq, unsigned long max_freq)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
+	int rc;
+
+	if (!policy)
+		return -EINVAL;
+
+	rc = fcmgr_add_constraint(policy->freq_constraints,
+				  constraint_type_map[type],
+				  min_freq, max_freq);
+
+	cpufreq_cpu_put(policy);
+
+	return rc;
+}
+EXPORT_SYMBOL(cpufreq_add_constraint);
+
+int cpufreq_update_constraint(int cpu, int constraint_id,
+			      unsigned long min_freq, unsigned long max_freq)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
+	int rc;
+
+	if (!policy)
+		return -EINVAL;
+
+	rc = fcmgr_update_constraint(policy->freq_constraints, constraint_id,
+				     min_freq, max_freq);
+
+	cpufreq_cpu_put(policy);
+
+	return rc;
+}
+EXPORT_SYMBOL(cpufreq_update_constraint);
+
+int cpufreq_remove_constraint(int cpu, int constraint_id)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
+	int rc;
+
+	if (!policy)
+		return -EINVAL;
+
+	rc = fcmgr_remove_constraint(policy->freq_constraints, constraint_id);
+
+	cpufreq_cpu_put(policy);
+
+	return rc;
+}
+EXPORT_SYMBOL(cpufreq_remove_constraint);
 
 /*********************************************************************
  *               BOOST						     *

@@ -34,7 +34,16 @@
 /* Print length for names. Extra 1 space for accommodating '\n' in prints */
 #define CPUFREQ_NAME_PLEN		(CPUFREQ_NAME_LEN + 1)
 
+#define CPUFREQ_CONSTRAINT_NO_MIN	0
+#define CPUFREQ_CONSTRAINT_NO_MAX	ULONG_MAX
+
 struct cpufreq_governor;
+struct freq_constraint_set;
+
+enum CpufreqConstraintType {
+	CPUFREQ_CONSTRAINT_THERMAL = 0,
+	CPUFREQ_CONSTRAINT_POWER,
+};
 
 enum cpufreq_table_sorting {
 	CPUFREQ_TABLE_UNSORTED,
@@ -92,6 +101,7 @@ struct cpufreq_policy {
 					 * called, but you're in IRQ context */
 
 	struct cpufreq_user_policy user_policy;
+	struct freq_constraint_set *freq_constraints; /* set of frequency constraints */
 	struct cpufreq_frequency_table	*freq_table;
 	enum cpufreq_table_sorting freq_table_sorted;
 
@@ -413,6 +423,19 @@ cpufreq_verify_within_cpu_limits(struct cpufreq_policy *policy)
 	cpufreq_verify_within_limits(policy, policy->cpuinfo.min_freq,
 			policy->cpuinfo.max_freq);
 }
+
+int cpufreq_add_constraint(int cpu,
+			   enum CpufreqConstraintType type,
+			   unsigned long min_freq,
+			   unsigned long max_freq);
+
+int cpufreq_update_constraint(int cpu,
+			      int constraint_id,
+			      unsigned long min_freq,
+			      unsigned long max_freq);
+
+int cpufreq_remove_constraint(int cpu,
+			      int constraint_id);
 
 #ifdef CONFIG_CPU_FREQ
 void cpufreq_suspend(void);

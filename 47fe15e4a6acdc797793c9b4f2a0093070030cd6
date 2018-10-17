@@ -34,6 +34,24 @@
       "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e76c81_3399064e",
+        "filename": "drivers/media/pci/intel/ipu3/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-17T05:51:21Z",
+      "side": 1,
+      "message": "In upstream, we generally don\u0027t override compiler flags for drivers, unless it\u0027s strictly required (e.g. some low level operation wouldn\u0027t compile without lessening the compiler checks).",
+      "parentUuid": "b85ee5e4_79f0d50e",
+      "revId": "47fe15e4a6acdc797793c9b4f2a0093070030cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

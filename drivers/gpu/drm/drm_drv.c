@@ -828,6 +828,14 @@ out_unlock:
 /* When set to true, allow set/drop master ioctls as normal user */
 bool drm_master_relax;
 
+/*
+ * When set to true, drm_dp_dpcd_read uses a single read. This
+ * enables updating of the TCON firmware, which requires a
+ * specific sequence of read/writes, and does not tolerate a
+ * double read. Value in file is set to false by default.
+ */
+bool dpcd_read_once;
+
 static const struct file_operations drm_stub_fops = {
 	.owner = THIS_MODULE,
 	.open = drm_stub_open,
@@ -863,6 +871,12 @@ static int __init drm_core_init(void)
 		DRM_ERROR(
 			  "Cannot create /sys/kernel/debug/dri/drm_master_relax\n");
 	}
+
+        if (!debugfs_create_bool("dpcd_read_once", S_IRUSR | S_IWUSR,
+                                drm_debugfs_root, &dpcd_read_once)) {
+                DRM_ERROR(
+                          "Cannot create /sys/kernel/debug/dri/dpcd_read_once\n");
+        }
 
 	DRM_INFO("Initialized %s %d.%d.%d %s\n",
 		 CORE_NAME, CORE_MAJOR, CORE_MINOR, CORE_PATCHLEVEL, CORE_DATE);

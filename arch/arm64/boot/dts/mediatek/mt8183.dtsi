@@ -400,9 +400,9 @@
 		reserve-memory-cam_smem {
 			compatible = "mediatek,reserve-memory-cam_smem";
 			no-map;
-			size = <0 0x400000>;
+			size = <0 0x01400000>; /*20 MB share mem size */
 			alignment = <0 0x1000>;
-			alloc-ranges = <0 0x40000000 0 0x50000000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
 		reserve-memory-dip_smem {
 			compatible = "mediatek,reserve-memory-dip_smem";
@@ -411,7 +411,13 @@
 			alignment = <0 0x1000>;
 			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
-
+		reserve-memory-fd_smem {
+			compatible = "mediatek,reserve-memory-fd_smem";
+			no-map;
+			size = <0 0x00100000>;  /*1 MB share mem size */
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
+		};
 	};
 
 	timer {

@@ -362,7 +362,7 @@ static int error_handler(struct notifier_block *nb, unsigned long transient,
 	 *   partition, then reboot.
 	 * - make user space tools clear the last sector
 	 */
-	if (chromeos_invalidate_kernel(err->dev))
+	if (0 && chromeos_invalidate_kernel(err->dev))
 		chromeos_set_need_recovery();
 	return 0;
 }

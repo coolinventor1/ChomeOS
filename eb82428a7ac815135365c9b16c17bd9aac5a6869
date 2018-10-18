@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92c7780e_00ba44b2",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-10-18T19:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b50af5c_a3719dc6",
+      "revId": "eb82428a7ac815135365c9b16c17bd9aac5a6869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78224e36_81e072cf",
         "filename": "include/uapi/drm/virtgpu_drm.h",
         "patchSetId": 2
@@ -87,6 +105,30 @@
       "revId": "eb82428a7ac815135365c9b16c17bd9aac5a6869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8774cb1_acbd9c00",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2018-10-18T19:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4eb374_e5b7e0f4",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "eb82428a7ac815135365c9b16c17bd9aac5a6869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

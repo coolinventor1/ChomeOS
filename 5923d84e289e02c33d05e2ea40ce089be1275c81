@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "440429bd_a08c4c85",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T04:02:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we bail out on a timeout?",
+      "revId": "5923d84e289e02c33d05e2ea40ce089be1275c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f0e68a_59fa0689",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T04:02:01Z",
+      "side": 1,
+      "message": "Do we always have only one waiter? Perhaps we should wake_up_all() here instead?",
+      "revId": "5923d84e289e02c33d05e2ea40ce089be1275c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5753d99a_57fe4cfe",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T04:02:01Z",
+      "side": 1,
+      "message": "It would be a bit cleaner and less error and merge-conflict prone if resp_buf was properly typed (struct virtio_gpu_resp_resource_plane_info *) and allocation used sizeof(*resp_buf) instead.",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 18
+      },
+      "revId": "5923d84e289e02c33d05e2ea40ce089be1275c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d538387_c6862a1d",
+        "filename": "include/uapi/linux/virtio_gpu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T04:02:01Z",
+      "side": 1,
+      "message": "I can see the code referring to num_planes, plane_count and count (here). Could we consistently use num_planes everywhere?",
+      "revId": "5923d84e289e02c33d05e2ea40ce089be1275c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

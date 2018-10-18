@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7dff710_46e569bc",
+        "filename": "Documentation/devicetree/bindings/net/wireless/qcom,ath10k.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-18T17:35:57Z",
+      "side": 1,
+      "message": "Where is this used anyway?  I did a \"git grep\" on the top of this stack and I didn\u0027t see it used.\n\n...happy to comment upstream if it\u0027s helpful, but probably I\u0027m just not aware of some important patch that makes this used...",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "75626f25c0b941c9c4e8fcce8e4849e444e0b942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

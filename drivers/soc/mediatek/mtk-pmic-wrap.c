@@ -873,6 +873,7 @@ static u32 pwrap_readl(struct pmic_wrapper *wrp, enum pwrap_regs reg)
 
 static void pwrap_writel(struct pmic_wrapper *wrp, u32 val, enum pwrap_regs reg)
 {
+	dev_warn(wrp->dev, "%s %08x %08x\n", __func__, val, reg);
 	writel(val, wrp->base + wrp->master->regs[reg]);
 }
 
@@ -922,7 +923,7 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 {
 	unsigned long timeout;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+	timeout = jiffies + usecs_to_jiffies(100000);
 
 	do {
 		if (time_after(jiffies, timeout))
@@ -932,12 +933,15 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 	} while (1);
 }
 
-static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
+static int pwrap_read16_x(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
 	int ret;
 
+	dev_err(wrp->dev, "%s adr=%08x\n", __func__, adr);
+
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
+		dev_err(wrp->dev, "%s not idle ret=%d\n", __func__, ret);
 		pwrap_leave_fsm_vldclr(wrp);
 		return ret;
 	}
@@ -945,14 +949,30 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 	pwrap_writel(wrp, (adr >> 1) << 16, PWRAP_WACS2_CMD);
 
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_vldclr);
-	if (ret)
+	if (ret) {
+		dev_err(wrp->dev, "%s not vldclr ret=%d\n", __func__, ret);
 		return ret;
+	}
 
 	*rdata = PWRAP_GET_WACS_RDATA(pwrap_readl(wrp, PWRAP_WACS2_RDATA));
 
 	pwrap_writel(wrp, 1, PWRAP_WACS2_VLDCLR);
 
 	return 0;
+}
+static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
+{
+	int try = 5, ret;
+
+	while (try--) {
+		dev_err(wrp->dev, "%s try %d\n", __func__, try);
+		ret = pwrap_read16_x(wrp, adr, rdata);
+		if (!ret)
+			return ret;
+		msleep(100);
+	}
+
+	return ret;
 }
 
 static int pwrap_read32(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
@@ -1081,6 +1101,18 @@ static int pwrap_reset_spislave(struct pmic_wrapper *wrp)
 	return 0;
 }
 
+static void pwrap_read_test(struct pmic_wrapper *wrp)
+{
+	u32 rdata;
+	pwrap_read(wrp, wrp->slave->dew_regs[PWRAP_DEW_READ_TEST],
+		&rdata);
+	if (rdata == PWRAP_DEW_READ_TEST_VAL) {
+		dev_warn(wrp->dev, "[Read Test] pass\n");
+	} else {
+		dev_err(wrp->dev, "[Read Test] fail\n");
+	}
+}
+
 /*
  * pwrap_init_sidly - configure serial input delay
  *
@@ -1101,7 +1133,7 @@ static int pwrap_init_sidly(struct pmic_wrapper *wrp)
 		pwrap_read(wrp, wrp->slave->dew_regs[PWRAP_DEW_READ_TEST],
 			   &rdata);
 		if (rdata == PWRAP_DEW_READ_TEST_VAL) {
-			dev_dbg(wrp->dev, "[Read Test] pass, SIDLY=%x\n", i);
+			dev_warn(wrp->dev, "[Read Test] pass, SIDLY=%x\n", i);
 			pass |= 1 << i;
 		}
 	}
@@ -1112,7 +1144,9 @@ static int pwrap_init_sidly(struct pmic_wrapper *wrp)
 		return -EIO;
 	}
 
+	dev_warn(wrp->dev, "[Read Test] use SIDLY=%x\n", dly[pass]);
 	pwrap_writel(wrp, dly[pass], PWRAP_SIDLY);
+	pwrap_read_test(wrp);
 
 	return 0;
 }
@@ -1454,20 +1488,22 @@ static int pwrap_init(struct pmic_wrapper *wrp)
 	if (ret)
 		return ret;
 
-	if (HAS_CAP(wrp->slave->caps, PWRAP_SLV_CAP_SPI)) {
+	pwrap_read_test(wrp);
+	if (HAS_CAP(wrp->slave->caps, PWRAP_SLV_CAP_SPI) && 0) {
 		/* Setup serial input delay */
 		ret = pwrap_init_sidly(wrp);
 		if (ret)
 			return ret;
 	}
 
-	if (HAS_CAP(wrp->slave->caps, PWRAP_SLV_CAP_DUALIO)) {
+	if (HAS_CAP(wrp->slave->caps, PWRAP_SLV_CAP_DUALIO) && 0) {
 		/* Enable dual I/O mode */
 		ret = pwrap_init_dual_io(wrp);
 		if (ret)
 			return ret;
 	}
 
+	pwrap_read_test(wrp);
 	if (HAS_CAP(wrp->slave->caps, PWRAP_SLV_CAP_SECURITY)) {
 		/* Enable security on bus */
 		ret = pwrap_init_security(wrp);
@@ -1478,11 +1514,17 @@ static int pwrap_init(struct pmic_wrapper *wrp)
 	if (wrp->master->type == PWRAP_MT8135)
 		pwrap_writel(wrp, 0x7, PWRAP_RRARB_EN);
 
+	pwrap_read_test(wrp);
 	pwrap_writel(wrp, 0x1, PWRAP_WACS0_EN);
+		pwrap_read_test(wrp);
 	pwrap_writel(wrp, 0x1, PWRAP_WACS1_EN);
+		pwrap_read_test(wrp);
 	pwrap_writel(wrp, 0x1, PWRAP_WACS2_EN);
-	pwrap_writel(wrp, 0x5, PWRAP_STAUPD_PRD);
+		pwrap_read_test(wrp);
+		//pwrap_writel(wrp, 0x5, PWRAP_STAUPD_PRD);
+		pwrap_read_test(wrp);
 	pwrap_writel(wrp, 0xff, PWRAP_STAUPD_GRPEN);
+	pwrap_read_test(wrp);
 
 	if (wrp->master->init_soc_specific) {
 		ret = wrp->master->init_soc_specific(wrp);
@@ -1490,11 +1532,13 @@ static int pwrap_init(struct pmic_wrapper *wrp)
 			return ret;
 	}
 
+	pwrap_read_test(wrp);
 	/* Setup the init done registers */
 	pwrap_writel(wrp, 1, PWRAP_INIT_DONE2);
 	pwrap_writel(wrp, 1, PWRAP_INIT_DONE0);
 	pwrap_writel(wrp, 1, PWRAP_INIT_DONE1);
 
+	pwrap_read_test(wrp);
 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_BRIDGE)) {
 		writel(1, wrp->bridge_base + PWRAP_MT8135_BRIDGE_INIT_DONE3);
 		writel(1, wrp->bridge_base + PWRAP_MT8135_BRIDGE_INIT_DONE4);

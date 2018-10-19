@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c8e37d8_06ce2ff2",
+        "filename": "drivers/net/ipa/ipa_qmi.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-10-19T20:27:42Z",
+      "side": 1,
+      "message": "It\u0027s not in this patch since it\u0027s in the sandbox, but the response callback for this, ipa_init_driver_rsp_fn, is not allowed to free the transaction in that callback, since qmi continues to use the transaction after the callback. You need to instead wait for the transaction to complete and free the txn in this function.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 21
+      },
+      "revId": "2823085cd725e3a66937890ff67026ec34bc6217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

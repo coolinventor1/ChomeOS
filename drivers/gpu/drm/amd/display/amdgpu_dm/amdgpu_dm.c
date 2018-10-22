@@ -1327,7 +1327,11 @@ static int amdgpu_dm_mode_config_init(struct amdgpu_device *adev)
 static int amdgpu_dm_backlight_update_status(struct backlight_device *bd)
 {
 	struct amdgpu_display_manager *dm = bl_get_data(bd);
-
+        //When we use f6 to reduce the brightness,brightness level
+        //reaching to 0, with which we can see flash screen on ui.
+       // to avoid that  we are limiting level to 2.
+	if (bd->props.brightness < 2)
+		return 1;
 	if (dc_link_set_backlight_level(dm->backlight_link,
 			bd->props.brightness, 0, 0))
 		return 0;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1013a8_2bb0acb3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-10-23T16:14:28Z",
+      "side": 1,
+      "message": "This entire CL is for extracting rssi from acks of management frames. correct ?\nif so, is this only set for management frames ?",
+      "range": {
+        "startLine": 1724,
+        "startChar": 1,
+        "endLine": 1726,
+        "endChar": 0
+      },
+      "revId": "f7c07004a3aaa854bc34cf605aa5b498342c2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

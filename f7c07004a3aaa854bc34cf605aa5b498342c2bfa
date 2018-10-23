@@ -22,6 +22,30 @@
       "revId": "f7c07004a3aaa854bc34cf605aa5b498342c2bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3edf79d_4046cc62",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1199679
+      },
+      "writtenOn": "2018-10-23T17:37:55Z",
+      "side": 1,
+      "message": "Yes SriniD, As part of code optimize data ack rssi change is optimized in this patch which is submitted in \nUPSTREAM: ath10k: average ack rssi support for data frames\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1021490",
+      "parentUuid": "ff1013a8_2bb0acb3",
+      "range": {
+        "startLine": 1724,
+        "startChar": 1,
+        "endLine": 1726,
+        "endChar": 0
+      },
+      "revId": "f7c07004a3aaa854bc34cf605aa5b498342c2bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

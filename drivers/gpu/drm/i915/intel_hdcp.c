@@ -550,7 +550,7 @@ static int intel_hdcp_auth(struct intel_digital_port *intel_dig_port,
 			break;
 	}
 	if (i == tries) {
-		DRM_ERROR("HDCP failed, Bksv is invalid\n");
+		DRM_DEBUG_KMS("HDCP failed, Bksv is invalid\n");
 		return -ENODEV;
 	}
 

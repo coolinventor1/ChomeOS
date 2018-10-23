@@ -405,17 +405,17 @@ struct imgu_abi_shd_black_level_config {
 
 struct imgu_abi_shd_intra_frame_operations_data {
 	struct imgu_abi_acc_operation
-		operation_list[IMGU_ABI_SHD_MAX_OPERATIONS] IPU3_ALIGN;
+		operation_list[IMGU_ABI_SHD_MAX_OPERATIONS] __aligned(32);
 	struct imgu_abi_acc_process_lines_cmd_data
-		process_lines_data[IMGU_ABI_SHD_MAX_PROCESS_LINES] IPU3_ALIGN;
+		process_lines_data[IMGU_ABI_SHD_MAX_PROCESS_LINES] __aligned(32);
 	struct imgu_abi_shd_transfer_luts_set_data
-		transfer_data[IMGU_ABI_SHD_MAX_TRANSFERS] IPU3_ALIGN;
+		transfer_data[IMGU_ABI_SHD_MAX_TRANSFERS] __aligned(32);
 } __packed;
 
 struct imgu_abi_shd_config {
-	struct ipu3_uapi_shd_config_static shd IPU3_ALIGN;
-	struct imgu_abi_shd_intra_frame_operations_data shd_ops IPU3_ALIGN;
-	struct ipu3_uapi_shd_lut shd_lut IPU3_ALIGN;
+	struct ipu3_uapi_shd_config_static shd __aligned(32);
+	struct imgu_abi_shd_intra_frame_operations_data shd_ops __aligned(32);
+	struct ipu3_uapi_shd_lut shd_lut __aligned(32);
 } __packed;
 
 struct imgu_abi_stripe_input_frame_resolution {
@@ -528,7 +528,7 @@ struct imgu_abi_input_feeder_data {
 } __packed;
 
 struct imgu_abi_input_feeder_data_aligned {
-	struct imgu_abi_input_feeder_data data IPU3_ALIGN;
+	struct imgu_abi_input_feeder_data data __aligned(32);
 } __packed;
 
 struct imgu_abi_input_feeder_data_per_stripe {
@@ -539,7 +539,7 @@ struct imgu_abi_input_feeder_data_per_stripe {
 struct imgu_abi_input_feeder_config {
 	struct imgu_abi_input_feeder_data data;
 	struct imgu_abi_input_feeder_data_per_stripe data_per_stripe
-		IPU3_ALIGN;
+		__aligned(32);
 } __packed;
 
 /* DVS related definitions */
@@ -571,16 +571,16 @@ struct imgu_abi_dvs_stat_transfer_op_data {
 
 struct imgu_abi_dvs_stat_intra_frame_operations_data {
 	struct imgu_abi_acc_operation
-		ops[IMGU_ABI_DVS_STAT_MAX_OPERATIONS] IPU3_ALIGN;
+		ops[IMGU_ABI_DVS_STAT_MAX_OPERATIONS] __aligned(32);
 	struct imgu_abi_acc_process_lines_cmd_data
 		process_lines_data[IMGU_ABI_DVS_STAT_MAX_PROCESS_LINES]
-		IPU3_ALIGN;
+		__aligned(32);
 	struct imgu_abi_dvs_stat_transfer_op_data
-		transfer_data[IMGU_ABI_DVS_STAT_MAX_TRANSFERS] IPU3_ALIGN;
+		transfer_data[IMGU_ABI_DVS_STAT_MAX_TRANSFERS] __aligned(32);
 } __packed;
 
 struct imgu_abi_dvs_stat_config {
-	struct imgu_abi_dvs_stat_cfg cfg IPU3_ALIGN;
+	struct imgu_abi_dvs_stat_cfg cfg __aligned(32);
 	u8 __reserved0[128];
 	struct imgu_abi_dvs_stat_intra_frame_operations_data operations_data;
 	u8 __reserved1[64];
@@ -627,7 +627,7 @@ struct imgu_abi_osys_formatter_params {
 } __packed;
 
 struct imgu_abi_osys_formatter {
-	struct imgu_abi_osys_formatter_params param IPU3_ALIGN;
+	struct imgu_abi_osys_formatter_params param __aligned(32);
 } __packed;
 
 enum imgu_abi_osys_procmode {
@@ -703,7 +703,7 @@ struct imgu_abi_osys_scaler_params {
 } __packed;
 
 struct imgu_abi_osys_scaler {
-	struct imgu_abi_osys_scaler_params param IPU3_ALIGN;
+	struct imgu_abi_osys_scaler_params param __aligned(32);
 } __packed;
 
 struct imgu_abi_osys_frame_params {
@@ -720,7 +720,7 @@ struct imgu_abi_osys_frame_params {
 } __packed;
 
 struct imgu_abi_osys_frame {
-	struct imgu_abi_osys_frame_params param IPU3_ALIGN;
+	struct imgu_abi_osys_frame_params param __aligned(32);
 } __packed;
 
 struct imgu_abi_osys_stripe {
@@ -837,7 +837,7 @@ struct imgu_abi_bds_per_stripe_data {
 } __packed;
 
 struct imgu_abi_bds_per_stripe_data_aligned {
-	struct imgu_abi_bds_per_stripe_data data IPU3_ALIGN;
+	struct imgu_abi_bds_per_stripe_data data __aligned(32);
 } __packed;
 
 struct imgu_abi_bds_per_stripe {
@@ -846,9 +846,9 @@ struct imgu_abi_bds_per_stripe {
 } __packed;
 
 struct imgu_abi_bds_config {
-	struct imgu_abi_bds_hor hor IPU3_ALIGN;
-	struct imgu_abi_bds_ver ver IPU3_ALIGN;
-	struct imgu_abi_bds_per_stripe per_stripe IPU3_ALIGN;
+	struct imgu_abi_bds_hor hor __aligned(32);
+	struct imgu_abi_bds_ver ver __aligned(32);
+	struct imgu_abi_bds_per_stripe per_stripe __aligned(32);
 	u32 enabled;
 } __packed;
 
@@ -875,10 +875,10 @@ struct imgu_abi_anr_tile2strm_config {
 } __packed;
 
 struct imgu_abi_anr_config {
-	struct imgu_abi_anr_search_config search IPU3_ALIGN;
-	struct ipu3_uapi_anr_transform_config transform IPU3_ALIGN;
-	struct imgu_abi_anr_stitch_config stitch IPU3_ALIGN;
-	struct imgu_abi_anr_tile2strm_config tile2strm IPU3_ALIGN;
+	struct imgu_abi_anr_search_config search __aligned(32);
+	struct ipu3_uapi_anr_transform_config transform __aligned(32);
+	struct imgu_abi_anr_stitch_config stitch __aligned(32);
+	struct imgu_abi_anr_tile2strm_config tile2strm __aligned(32);
 } __packed;
 
 /* AF */
@@ -889,21 +889,21 @@ struct imgu_abi_af_frame_size {
 } __packed;
 
 struct imgu_abi_af_config_s {
-	struct ipu3_uapi_af_filter_config filter_config IPU3_ALIGN;
+	struct ipu3_uapi_af_filter_config filter_config __aligned(32);
 	struct imgu_abi_af_frame_size frame_size;
-	struct ipu3_uapi_grid_config grid_cfg IPU3_ALIGN;
+	struct ipu3_uapi_grid_config grid_cfg __aligned(32);
 } __packed;
 
 struct imgu_abi_af_intra_frame_operations_data {
 	struct imgu_abi_acc_operation ops[IMGU_ABI_AF_MAX_OPERATIONS]
-		IPU3_ALIGN;
+		__aligned(32);
 	struct imgu_abi_acc_process_lines_cmd_data
-		process_lines_data[IMGU_ABI_AF_MAX_PROCESS_LINES] IPU3_ALIGN;
+		process_lines_data[IMGU_ABI_AF_MAX_PROCESS_LINES] __aligned(32);
 } __packed;
 
 struct imgu_abi_af_stripe_config {
-	struct imgu_abi_af_frame_size frame_size IPU3_ALIGN;
-	struct ipu3_uapi_grid_config grid_cfg IPU3_ALIGN;
+	struct imgu_abi_af_frame_size frame_size __aligned(32);
+	struct ipu3_uapi_grid_config grid_cfg __aligned(32);
 } __packed;
 
 struct imgu_abi_af_config {
@@ -915,12 +915,12 @@ struct imgu_abi_af_config {
 /* AE */
 
 struct imgu_abi_ae_config {
-	struct ipu3_uapi_ae_grid_config grid_cfg IPU3_ALIGN;
+	struct ipu3_uapi_ae_grid_config grid_cfg __aligned(32);
 	struct ipu3_uapi_ae_weight_elem weights[IPU3_UAPI_AE_WEIGHTS]
-								IPU3_ALIGN;
-	struct ipu3_uapi_ae_ccm ae_ccm IPU3_ALIGN;
+								__aligned(32);
+	struct ipu3_uapi_ae_ccm ae_ccm __aligned(32);
 	struct {
-		struct ipu3_uapi_ae_grid_config grid IPU3_ALIGN;
+		struct ipu3_uapi_ae_grid_config grid __aligned(32);
 	} stripes[IPU3_UAPI_MAX_STRIPES];
 } __packed;
 
@@ -928,9 +928,9 @@ struct imgu_abi_ae_config {
 
 struct imgu_abi_awb_fr_intra_frame_operations_data {
 	struct imgu_abi_acc_operation ops[IMGU_ABI_AWB_FR_MAX_OPERATIONS]
-								IPU3_ALIGN;
+								__aligned(32);
 	struct imgu_abi_acc_process_lines_cmd_data
-	      process_lines_data[IMGU_ABI_AWB_FR_MAX_PROCESS_LINES] IPU3_ALIGN;
+	      process_lines_data[IMGU_ABI_AWB_FR_MAX_PROCESS_LINES] __aligned(32);
 } __packed;
 
 struct imgu_abi_awb_fr_config {
@@ -943,17 +943,17 @@ struct imgu_abi_acc_transfer_op_data {
 	u8 set_number;
 } __packed;
 
-struct IPU3_ALIGN imgu_abi_awb_intra_frame_operations_data {
+struct __aligned(32) imgu_abi_awb_intra_frame_operations_data {
 	struct imgu_abi_acc_operation ops[IMGU_ABI_AWB_MAX_OPERATIONS]
-		IPU3_ALIGN;
+		__aligned(32);
 	struct imgu_abi_acc_process_lines_cmd_data
-		process_lines_data[IMGU_ABI_AWB_MAX_PROCESS_LINES] IPU3_ALIGN;
+		process_lines_data[IMGU_ABI_AWB_MAX_PROCESS_LINES] __aligned(32);
 	struct imgu_abi_acc_transfer_op_data
-		transfer_data[IMGU_ABI_AWB_MAX_TRANSFERS] IPU3_ALIGN;
+		transfer_data[IMGU_ABI_AWB_MAX_TRANSFERS] __aligned(32);
 } __packed;
 
 struct imgu_abi_awb_config {
-	struct ipu3_uapi_awb_config_s config IPU3_ALIGN;
+	struct ipu3_uapi_awb_config_s config __aligned(32);
 	struct imgu_abi_awb_intra_frame_operations_data operations_data;
 	struct ipu3_uapi_awb_config_s stripes[IPU3_UAPI_MAX_STRIPES];
 } __packed;
@@ -964,26 +964,26 @@ struct imgu_abi_acc_param {
 	struct imgu_abi_input_feeder_config input_feeder;
 	struct ipu3_uapi_bnr_static_config bnr;
 	struct ipu3_uapi_bnr_static_config_green_disparity green_disparity
-		IPU3_ALIGN;
-	struct ipu3_uapi_dm_config dm IPU3_ALIGN;
-	struct ipu3_uapi_ccm_mat_config ccm IPU3_ALIGN;
-	struct ipu3_uapi_gamma_config gamma IPU3_ALIGN;
-	struct ipu3_uapi_csc_mat_config csc IPU3_ALIGN;
-	struct ipu3_uapi_cds_params cds IPU3_ALIGN;
-	struct imgu_abi_shd_config shd IPU3_ALIGN;
+		__aligned(32);
+	struct ipu3_uapi_dm_config dm __aligned(32);
+	struct ipu3_uapi_ccm_mat_config ccm __aligned(32);
+	struct ipu3_uapi_gamma_config gamma __aligned(32);
+	struct ipu3_uapi_csc_mat_config csc __aligned(32);
+	struct ipu3_uapi_cds_params cds __aligned(32);
+	struct imgu_abi_shd_config shd __aligned(32);
 	struct imgu_abi_dvs_stat_config dvs_stat;
 	u8 padding1[224];	/* reserved for lace_stat */
-	struct ipu3_uapi_yuvp1_iefd_config iefd IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds_c0 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_chnr_config chnr_c0 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_chnr_config chnr IPU3_ALIGN;
-	struct imgu_abi_yuvp2_y_tm_lut_static_config ytm IPU3_ALIGN;
-	struct ipu3_uapi_yuvp1_yds_config yds2 IPU3_ALIGN;
-	struct ipu3_uapi_yuvp2_tcc_static_config tcc IPU3_ALIGN;
+	struct ipu3_uapi_yuvp1_iefd_config iefd __aligned(32);
+	struct ipu3_uapi_yuvp1_yds_config yds_c0 __aligned(32);
+	struct ipu3_uapi_yuvp1_chnr_config chnr_c0 __aligned(32);
+	struct ipu3_uapi_yuvp1_y_ee_nr_config y_ee_nr __aligned(32);
+	struct ipu3_uapi_yuvp1_yds_config yds __aligned(32);
+	struct ipu3_uapi_yuvp1_chnr_config chnr __aligned(32);
+	struct imgu_abi_yuvp2_y_tm_lut_static_config ytm __aligned(32);
+	struct ipu3_uapi_yuvp1_yds_config yds2 __aligned(32);
+	struct ipu3_uapi_yuvp2_tcc_static_config tcc __aligned(32);
 	/* reserved for defect pixel correction */
-	u8 dpc[240832] IPU3_ALIGN;
+	u8 dpc[240832] __aligned(32);
 	struct imgu_abi_bds_config bds;
 	struct imgu_abi_anr_config anr;
 	struct imgu_abi_awb_fr_config awb_fr;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb8fe8d_b43227df",
+        "filename": "drivers/remoteproc/qcom_q6v5_mss.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-23T17:19:39Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure I got this in the right place--the reclaim is decidedly not symmetric with the load which makes it hard to know where to put this without a bunch more info.  Is it really supposed to be non-symmetric?  Anyway, hopefully it works OK for now.",
+      "range": {
+        "startLine": 872,
+        "startChar": 1,
+        "endLine": 872,
+        "endChar": 71
+      },
+      "revId": "5331854ea07629ab444c8614b89abec25d7b6a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

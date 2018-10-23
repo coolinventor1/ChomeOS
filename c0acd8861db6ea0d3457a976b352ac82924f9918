@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce02a772_d63537d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-23T07:56:19Z",
+      "side": 1,
+      "message": "This bug was for the initial synchronization of code with OTM. I think this is already for next upstream release, isn\u0027t it? This CL seems to be for upstreaming purposes, so we should use b:72725454 .",
+      "revId": "c0acd8861db6ea0d3457a976b352ac82924f9918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

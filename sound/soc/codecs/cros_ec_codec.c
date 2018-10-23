@@ -258,6 +258,8 @@ static int set_i2s_sample_depth(struct snd_soc_codec *codec,
 	int ret;
 
 	dev_dbg(codec->dev, "%s set depth to %u\n", __func__, depth);
+	dev_dbg(codec->dev, "%s bypass\n", __func__);
+	return 0;
 
 	param.cmd = EC_CODEC_SET_SAMPLE_DEPTH;
 	param.depth = depth;
@@ -443,6 +445,8 @@ static int enable_i2s(struct snd_soc_codec *codec, int enable)
 	int ret;
 
 	dev_dbg(codec->dev, "%s set i2s to %u\n", __func__, enable);
+	dev_dbg(codec->dev, "%s bypass\n", __func__);
+	return 0;
 
 	param.cmd = EC_CODEC_I2S_ENABLE;
 	param.i2s_enable = enable;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce70566b_2ce09bcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-23T07:59:19Z",
+      "side": 1,
+      "message": "Is this still the part of the initial synchronization with OTM? Or rather further upstreaming preparation? If the latter, we should use b:72725454.",
+      "revId": "f7b2556d7fcdf2d3ce5d40f2d978345f8f8b6277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

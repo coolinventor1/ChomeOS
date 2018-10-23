@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a6d2d11_41052526",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2018-10-23T22:01:03Z",
+      "side": 1,
+      "message": "While you\u0027re here can you also disable these?  There is no reason to enable vhost on a guest VM kernel.",
+      "range": {
+        "startLine": 4442,
+        "startChar": 0,
+        "endLine": 4443,
+        "endChar": 34
+      },
+      "revId": "c28b7bcc3fe1844ba7327753d333b5a2e2a76b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

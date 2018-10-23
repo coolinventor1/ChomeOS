@@ -491,11 +491,12 @@ static const struct snd_soc_dapm_widget cros_ec_dapm_widgets[] = {
 	SND_SOC_DAPM_SUPPLY("I2S Enable", SND_SOC_NOPM,
 		 0, 0, cros_ec_i2s_enable_event,
 		 SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_PRE_PMD),
+	SND_SOC_DAPM_AIF_OUT("I2STX", "I2S Capture", 0, SND_SOC_NOPM, 0, 0),
 };
 
 static const struct snd_soc_dapm_route cros_ec_dapm_routes[] = {
-	{ "I2S Capture", NULL, "DMIC" },
-	{ "I2S Capture", NULL, "I2S Enable" },
+	{ "I2STX", NULL, "DMIC" },
+	{ "I2STX", NULL, "I2S Enable" },
 };
 
 

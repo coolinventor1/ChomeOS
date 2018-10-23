@@ -846,23 +846,29 @@ void ath10k_pci_rx_replenish_retry(unsigned long ptr)
 
 static u32 ath10k_pci_targ_cpu_to_ce_addr(struct ath10k *ar, u32 addr)
 {
-	u32 val = 0;
+	u32 val = 0, region = addr & 0xfffff;
 
 	switch (ar->hw_rev) {
 	case ATH10K_HW_QCA988X:
-	case ATH10K_HW_QCA6174:
-	case ATH10K_HW_QCA9377:
 		val = (ath10k_pci_read32(ar, SOC_CORE_BASE_ADDRESS +
 					  CORE_CTRL_ADDRESS) &
 		       0x7ff) << 21;
+		val |= 0x100000 | region;
+		break;
+	case ATH10K_HW_QCA6174:
+	case ATH10K_HW_QCA9377:
+		val = (ath10k_pci_read32(ar, SOC_CORE_BASE_ADDRESS +
+					 CORE_CTRL_ADDRESS)
+					 & 0x7ff) << 21;
+		val |= ((addr >= 0x100000) ? 0x100000 : 0) | region;
 		break;
 	case ATH10K_HW_QCA99X0:
 	case ATH10K_HW_QCA4019:
 		val = ath10k_pci_read32(ar, PCIE_BAR_REG_ADDRESS);
+		val |= 0x100000 | region;
 		break;
 	}
 
-	val |= 0x100000 | (addr & 0xfffff);
 	return val;
 }
 

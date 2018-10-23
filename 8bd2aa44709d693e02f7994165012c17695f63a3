@@ -22,6 +22,30 @@
       "revId": "8bd2aa44709d693e02f7994165012c17695f63a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f840b747_05a311cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-10-23T22:39:44Z",
+      "side": 1,
+      "message": "Reproduced with BT firmware in place, headset connected and playing audio. No log spam with this CL.",
+      "parentUuid": "11875a57_a86884bc",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 60
+      },
+      "revId": "8bd2aa44709d693e02f7994165012c17695f63a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

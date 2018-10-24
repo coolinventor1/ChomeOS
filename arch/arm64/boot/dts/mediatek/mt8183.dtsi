@@ -441,10 +441,20 @@
 			alignment = <0 0x1000000>;
 			alloc-ranges = <0 0x50000000 0 0x10000000>;
 		};
+
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
 			reg = <0 0x50000000 0 0x2300000>;
 			no-map;
+		};
+
+		/* Mediatek ISP system shared memory common pool*/
+		reserve-memory-isp_smem {
+			compatible = "mediatek,reserve-memory-isp_smem";
+			no-map;
+			size = <0 0x400000>;
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x50000000>;
 		};
 	};
 
@@ -1738,6 +1748,29 @@
 			#clock-cells = <1>;
 		};
 
+		isp_smem: isp_smem {
+			compatible = "mediatek,isp_smem";
+			mediatek,larb = <&larb5>;
+			iommus = <&iommu M4U_PORT_CAM_IMGI>;
+		};
+
+		dip: dip@15022000 {
+			compatible = "mediatek,mt8183-dip";
+			mediatek,larb = <&larb5>;
+			mediatek,mdp3 = <&mdp_rdma0>;
+			mediatek,vpu = <&vpu>;
+			iommus = <&iommu M4U_PORT_CAM_IMGI>;
+			reg = <0 0x15022000 0 0x6000>;
+			interrupts = <GIC_SPI 268 IRQ_TYPE_LEVEL_LOW>;
+			clocks =
+					<&imgsys CLK_IMG_LARB5>,
+					<&imgsys CLK_IMG_DIP>;
+			clock-names =
+					"DIP_CG_IMG_LARB5",
+					"DIP_CG_IMG_DIP";
+			/* smem_device = <&camera_v4l2_smem>;  */
+		};
+
 		larb5: larb@15021000 {
 			compatible = "mediatek,mt8183-smi-larb";
 			reg = <0 0x15021000 0 0x1000>;
@@ -1819,6 +1852,47 @@
 			#clock-cells = <1>;
 		};
 
+		cam_smem: cam_smem {
+			compatible = "mediatek,mt8183-cam_smem";
+			mediatek,larb = <&larb3>,
+					<&larb6>;
+			iommus = <&iommu M4U_PORT_CAM_LSCI0>,
+				 <&iommu M4U_PORT_CAM_LSCI1>,
+				 <&iommu M4U_PORT_CAM_BPCI>;
+		};
+
+		camisp: camisp@1a000000 {
+			compatible = "mediatek,mt8183-camisp", "syscon";
+			reg = <0 0x1a000000 0 0x1000>,
+			      <0 0x1a003000 0 0x1000>,
+			      <0 0x1a004000 0 0x2000>,
+			      <0 0x1a006000 0 0x2000>;
+			reg-names = "camisp",
+				    "cam1",
+				    "cam2",
+				    "cam3";
+			interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_LOW>,
+				     <GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>,
+				     <GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "cam1",
+					  "cam2",
+					  "cam3";
+			iommus = <&iommu M4U_PORT_CAM_LSCI0>,
+				 <&iommu M4U_PORT_CAM_LSCI1>,
+				 <&iommu M4U_PORT_CAM_BPCI>;
+			#clock-cells = <1>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+			/* Camera CCF */
+			clocks = <&camsys CLK_CAM_CAM>,
+				 <&camsys CLK_CAM_CAMTG>;
+			clock-names = "CAMSYS_CAM_CGPDN",
+				      "CAMSYS_CAMTG_CGPDN";
+			mediatek,larb = <&larb3>,
+					<&larb6>;
+			mediatek,scp = <&scp>;
+			smem_device = <&cam_smem>;
+		};
+
 		larb6: larb@1a001000 {
 			compatible = "mediatek,mt8183-smi-larb";
 			reg = <0 0x1a001000 0 0x1000>;
@@ -1837,6 +1911,54 @@
 				 <&mmsys CLK_MM_GALS_IPU12MM>;
 			clock-names = "apb", "smi", "gals";
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+		};
+
+		camsv1@1a050000 {
+			compatible = "mediatek,camsv1";
+			reg = <0 0x1a050000 0 0x1000>;
+			interrupts = <GIC_SPI 258 IRQ_TYPE_LEVEL_LOW>;
+		};
+
+		camsv2@1a051000 {
+			compatible = "mediatek,camsv2";
+			reg = <0 0x1a051000 0 0x1000>;
+			interrupts = <GIC_SPI 259 IRQ_TYPE_LEVEL_LOW>;
+		};
+
+		camsv3@1a052000 {
+			compatible = "mediatek,camsv3";
+			reg = <0 0x1a052000 0 0x1000>;
+			interrupts = <GIC_SPI 260 IRQ_TYPE_LEVEL_LOW>;
+		};
+
+		camsv4@1a053000 {
+			compatible = "mediatek,camsv4";
+			reg = <0 0x1a053000 0 0x1000>;
+			interrupts = <GIC_SPI 261 IRQ_TYPE_LEVEL_LOW>;
+		};
+
+		camsv5@1a054000 {
+			compatible = "mediatek,camsv5";
+			reg = <0 0x1a054000 0 0x1000>;
+		};
+
+		camsv6@1a055000 {
+			compatible = "mediatek,camsv6";
+			reg = <0 0x1a055000 0 0x1000>;
+		};
+
+		seninf: seninf@1a040000 {
+			compatible = "mediatek,mt8183-seninf";
+			reg = <0 0x1a040000 0 0x8000>,
+			      <0 0x11C80000 0 0x6000>;
+			reg-names = "base_reg", "rx_reg";
+			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_LOW>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+			clocks =
+				<&camsys CLK_CAM_SENINF>, <&topckgen CLK_TOP_MUX_SENINF>;
+			clock-names =
+				"CLK_CAM_SENINF", "CLK_TOP_MUX_SENINF";
+			status = "disabled";
 		};
 	};
 };

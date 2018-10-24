@@ -46,6 +46,30 @@
       "revId": "5331854ea07629ab444c8614b89abec25d7b6a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d90f3d_f81fec65",
+        "filename": "drivers/remoteproc/qcom_q6v5_mss.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-24T16:55:04Z",
+      "side": 1,
+      "message": "Don\u0027t see your re-uploaded patch, so I guess I\u0027ll keep mine in the sandbox for now?  From reading your reply I\u0027m not 100% sure if you mean that I should put the q6v5_powerdomain_disable() inside the \"if\" block (AKA only if qcom_q6v5_unprepare fails) or outside.",
+      "parentUuid": "9c01f4a2_f74068f6",
+      "range": {
+        "startLine": 872,
+        "startChar": 1,
+        "endLine": 872,
+        "endChar": 71
+      },
+      "revId": "5331854ea07629ab444c8614b89abec25d7b6a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

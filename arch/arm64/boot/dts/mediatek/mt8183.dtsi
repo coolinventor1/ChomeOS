@@ -392,21 +392,26 @@
 			alignment = <0 0x1000000>;
 			alloc-ranges = <0 0x50000000 0 0x10000000>;
 		};
-
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
 			reg = <0 0x50000000 0 0x2300000>;
 			no-map;
 		};
-
-		/* Mediatek ISP system shared memory common pool*/
-		reserve-memory-isp_smem {
-			compatible = "mediatek,reserve-memory-isp_smem";
+		reserve-memory-cam_smem {
+			compatible = "mediatek,reserve-memory-cam_smem";
 			no-map;
 			size = <0 0x400000>;
 			alignment = <0 0x1000>;
 			alloc-ranges = <0 0x40000000 0 0x50000000>;
 		};
+		reserve-memory-dip_smem {
+			compatible = "mediatek,reserve-memory-dip_smem";
+			no-map;
+			size = <0 0x01A00000>;  /*26 MB share mem size */
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
+		};
+
 	};
 
 	timer {
@@ -1629,8 +1634,9 @@
 		reg = <0 0x15020000 0 0x1000>;
 		#clock-cells = <1>;
 	};
-	isp_smem: isp_smem {
-		compatible = "mediatek,isp_smem";
+
+	dip_smem: dip_smem {
+		compatible = "mediatek,dip_smem";
 		mediatek,larb = <&larb5>;
 		iommus = <&iommu M4U_PORT_CAM_IMGI>;
 	};
@@ -1649,7 +1655,7 @@
 		clock-names =
 				"DIP_CG_IMG_LARB5",
 				"DIP_CG_IMG_DIP";
-		/* smem_device = <&camera_v4l2_smem>;  */
+		smem_device = <&dip_smem>;
 	};
 
 	larb5: larb@15021000 {
@@ -1771,7 +1777,7 @@
 		mediatek,larb = <&larb3>,
 				<&larb6>;
 		mediatek,vpu = <&vpu>;
-		smem_device = <&isp_smem>;
+		smem_device = <&cam_smem>;
 	};
 
 	larb6: larb@1a001000 {

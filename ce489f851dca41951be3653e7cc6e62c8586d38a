@@ -39,6 +39,24 @@
       "revId": "ce489f851dca41951be3653e7cc6e62c8586d38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91629686_62526037",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-24T00:08:27Z",
+      "side": 1,
+      "message": "Technically, I don\u0027t think this patch is quite doing the right thing, nor the correct place to fix this VBIOS limitation.\n\nI believe the correct thing to do here is have the VBIOS know the minimum % supported by the attached panel, and automatically correct any PWM % \u003c minimum (including 0) to minimum.\n\nThis minimum PWM % is currently not knowable by the kernel since it doesn\u0027t even know what panel is attached.",
+      "parentUuid": "d151404f_2f0ce8e0",
+      "revId": "ce489f851dca41951be3653e7cc6e62c8586d38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ee53128_48b4a8e3",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-24T02:39:56Z",
+      "side": 0,
+      "message": "This disappears suddenly in this CL. It\u0027s going to introduce an ABI breakage with the HAL. Please move any incompatible changes from this CL to a separate CL and land it together with necessary linux-header updates using a circular CQ-DEPEND.",
+      "revId": "e2d0d39f1235b501956b4478783bab04eeedc739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

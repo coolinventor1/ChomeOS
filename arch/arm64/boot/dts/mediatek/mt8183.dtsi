@@ -468,12 +468,10 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
-		reserve-memory-dip_smem {
-			compatible = "mediatek,reserve-memory-dip_smem";
+		dip_mem_reserved: dip_mem_region {
+			compatible = "mediatek,reserve-memory-dip-smem";
+			reg = <0 0x42000000 0 0x01A00000>;
 			no-map;
-			size = <0 0x01400000>;  /*20 MB share mem size */
-			alignment = <0 0x1000>;
-			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
 	};
 
@@ -704,7 +702,7 @@
 			clocks = <&infracfg CLK_INFRA_SCPSYS>;
 			clock-names = "main";
 			memory-region = <&scp_mem_reserved>;
-			status = "disabled";
+			status = "okay";
 		};
 
 		auxadc: auxadc@11001000 {
@@ -1795,7 +1793,6 @@
 			compatible = "mediatek,mt8183-dip";
 			mediatek,larb = <&larb5>;
 			mediatek,mdp3 = <&mdp_rdma0>;
-			mediatek,vpu = <&vpu>;
 			mediatek,scp = <&scp>;
 			iommus = <&iommu M4U_PORT_CAM_IMGI>;
 			reg = <0 0x15022000 0 0x6000>;

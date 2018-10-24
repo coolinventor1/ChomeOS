@@ -16,6 +16,24 @@
       "revId": "e2d0d39f1235b501956b4478783bab04eeedc739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a54890_025bb12f",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-24T02:57:54Z",
+      "side": 0,
+      "message": "Okay, I noticed that we have a corresponding CL for linux-headers. We don\u0027t need a separate CL, but this CL includes changes other than \"Document Intel IPU3 meta data uAPI\". Could you please list those in the commit message?",
+      "parentUuid": "2ee53128_48b4a8e3",
+      "revId": "e2d0d39f1235b501956b4478783bab04eeedc739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

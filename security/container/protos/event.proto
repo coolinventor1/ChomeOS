@@ -2,15 +2,57 @@ syntax = "proto3";
 
 package schema;
 
+message Overlay {
+  bool lower_layer = 1;
+  bool upper_layer = 2;
+}
+
+message File {
+  string fullpath = 1;
+  oneof filesystem {
+    Overlay overlayfs = 2;
+  }
+}
+
+message ProcessArguments {
+  repeated string argv = 1;   // process arguments
+  uint32 argv_truncated = 2;  // number of characters truncated from argv
+  repeated string envp = 3;   // process environment variables
+  uint32 envp_truncated = 4;  // number of characters truncated from envp
+}
+
+enum DescriptorType {
+  FILE = 0;
+  SOCKET = 1;
+}
+
+message Streams {
+  DescriptorType stdin = 1;
+  DescriptorType stdout = 2;
+  DescriptorType stderr = 3;
+}
+
 message Process {
   uint64 creation_timestamp = 1;  // In nanoseconds
   string uuid = 2;
   uint32 pid = 3;
-  Binary binary = 4;
+  File binary = 4;
+  uint32 parent_pid = 5;
+  string parent_uuid = 6;
+  uint64 container_id = 7;          // unique id of process's container
+  uint32 container_pid = 8;         // pid inside the container namespace pid
+  uint32 container_parent_pid = 9;  // optional
+  ProcessArguments args = 10;
+  Streams streams = 11;
 }
 
-message Binary {
-  string fullpath = 1;
+message Container {
+  uint64 creation_timestamp = 1;  // container create time in ns
+  string pod_namespace = 2;
+  string pod_name = 3;
+  uint64 container_id = 4;  // unique across lifetime of Node
+  string container_name = 5;
+  string container_image_uri = 6;
 }
 
 // A binary being executed.
@@ -19,8 +61,21 @@ message ExecuteEvent {
   Process proc = 1;
 }
 
+// Associate the following container information with all processes
+// that have the indicated container_id.
+message ContainerInfoEvent {
+  Container container = 1;
+}
+
+// The process with the indicated pid has exited.
+message ExitEvent {
+  string process_uuid = 1;
+}
+
 message Event {
   oneof event {
     ExecuteEvent execute = 1;
+    ContainerInfoEvent container = 2;
+    ExitEvent exit = 3;
   }
 }

@@ -22,6 +22,30 @@
       "revId": "5331854ea07629ab444c8614b89abec25d7b6a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c01f4a2_f74068f6",
+        "filename": "drivers/remoteproc/qcom_q6v5_mss.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1290852
+      },
+      "writtenOn": "2018-10-24T11:37:28Z",
+      "side": 1,
+      "message": "yes its asymmetric by design :P\nthe proxy votes needs to go right at the bottom.\nq6v5_regulator_disable(qproc, qproc-\u003eproxy_regs,\n\t\t\t\tqproc-\u003eproxy_reg_count);\n+q6v5_powerdomain_disable(qproc-\u003edev, qproc-\u003epd_devs, qproc-\u003epd_count);\n\nThanks for rebasing this patch. I\u0027ll give it a quick test and reupload this patch later tonight because I remember q6v5_powerdomain_detach(qproc) in the remove path giving problems.",
+      "parentUuid": "8cb8fe8d_b43227df",
+      "range": {
+        "startLine": 872,
+        "startChar": 1,
+        "endLine": 872,
+        "endChar": 71
+      },
+      "revId": "5331854ea07629ab444c8614b89abec25d7b6a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

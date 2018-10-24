@@ -34,6 +34,24 @@
       "revId": "e2d0d39f1235b501956b4478783bab04eeedc739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6edd3f7_50e49d82",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-24T18:36:06Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d0a54890_025bb12f",
+      "revId": "e2d0d39f1235b501956b4478783bab04eeedc739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

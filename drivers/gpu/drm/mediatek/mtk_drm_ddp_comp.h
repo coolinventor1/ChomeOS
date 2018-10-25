@@ -85,6 +85,7 @@ struct mtk_ddp_comp_funcs {
 			     struct mtk_plane_state *state);
 	void (*gamma_set)(struct mtk_ddp_comp *comp,
 			  struct drm_crtc_state *state);
+        void (*connect)(struct mtk_ddp_comp *comp, enum mtk_ddp_comp_id prev);
 };
 
 struct mtk_ddp_comp {
@@ -165,6 +166,14 @@ static inline void mtk_ddp_gamma_set(struct mtk_ddp_comp *comp,
 	if (comp->funcs && comp->funcs->gamma_set)
 		comp->funcs->gamma_set(comp, state);
 }
+
+static inline void mtk_ddp_comp_connect(struct mtk_ddp_comp *comp,
+                                        enum mtk_ddp_comp_id prev)
+{
+	if (comp->funcs && comp->funcs->connect)
+		comp->funcs->connect(comp, prev);
+}
+
 
 int mtk_ddp_comp_get_id(struct device_node *node,
 			enum mtk_ddp_comp_type comp_type);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b09962b_9f082f57",
+        "filename": "sound/soc/sof/intel/byt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T21:58:05Z",
+      "side": 1,
+      "message": "Incomplete merge",
+      "range": {
+        "startLine": 896,
+        "startChar": 8,
+        "endLine": 903,
+        "endChar": 11
+      },
+      "revId": "a2af2c5040886f851390d2c208e0f97dae82baf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

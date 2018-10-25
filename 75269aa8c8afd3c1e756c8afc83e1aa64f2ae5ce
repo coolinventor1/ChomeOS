@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e5ee27_3d40cf69",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T22:07:39Z",
+      "side": 0,
+      "message": "given the rest if the patch is entirely changes rather than deletions for this id, this looks suspicious.",
+      "revId": "75269aa8c8afd3c1e756c8afc83e1aa64f2ae5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

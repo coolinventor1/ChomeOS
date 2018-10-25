@@ -436,7 +436,14 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 
 	proc = &event.event.execute.proc;
 	proc->creation_timestamp = ktime_get_real_ns();
+
+	/* Add informations about pid in different namespaces */
 	proc->pid = task_pid_nr(current);
+	proc->parent_pid = task_ppid_nr(current);
+	proc->container_pid = task_pid_nr_ns(current, NULL);
+	proc->container_parent_pid = task_ppid_nr_ns(current, NULL);
+
+	/* Provide information about the launched binary */
 	proc->binary.fullpath.funcs.encode = encode_string;
 	proc->binary.fullpath.arg = path;
 	event.which_event = schema_ExecuteEvent_proc_tag;

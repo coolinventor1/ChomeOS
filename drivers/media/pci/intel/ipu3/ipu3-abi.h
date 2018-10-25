@@ -1244,9 +1244,9 @@ struct imgu_abi_awb_fr_intra_frame_operations_data {
 } __packed;
 
 struct imgu_abi_awb_fr_config {
-	struct ipu3_uapi_awb_fr_config_s config;
+	struct ipu3_uapi_awb_fr_config config;
 	struct imgu_abi_awb_fr_intra_frame_operations_data operations_data;
-	struct ipu3_uapi_awb_fr_config_s stripes[IPU3_UAPI_MAX_STRIPES];
+	struct ipu3_uapi_awb_fr_config stripes[IPU3_UAPI_MAX_STRIPES];
 } __packed;
 
 struct imgu_abi_acc_transfer_op_data {

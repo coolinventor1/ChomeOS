@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a78cd2_e4cd27c7",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T17:17:52Z",
+      "side": 1,
+      "message": "doesn\u0027t match above",
+      "revId": "967b68010ff99229ee3bdeb3f3b47e03025674cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

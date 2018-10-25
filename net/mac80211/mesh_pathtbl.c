@@ -831,6 +831,9 @@ void mesh_path_fix_nexthop(struct mesh_path *mpath, struct sta_info *next_hop)
 	ewma_mesh_fail_avg_init(&next_hop->mesh->fail_avg);
 	/* init it at a low value - 0 start is tricky */
 	ewma_mesh_fail_avg_add(&next_hop->mesh->fail_avg, 1);
+	ewma_mesh_tx_rate_avg_init(&next_hop->mesh->tx_rate_avg);
+	/* init it at 1Mbps */
+	ewma_mesh_tx_rate_avg_add(&next_hop->mesh->tx_rate_avg, 10);
 	mesh_path_tx_pending(mpath);
 }
 

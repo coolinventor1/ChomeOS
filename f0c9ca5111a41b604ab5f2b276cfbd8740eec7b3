@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a06959a_7c8608aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T00:47:38Z",
+      "side": 1,
+      "message": "72-cols in commit messages; repo upload (without --no-verify) should have complained about this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c2a088_fe6fb4cf",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T00:47:38Z",
+      "side": 1,
+      "message": "This part is quite a bit different.",
+      "range": {
+        "startLine": 1454,
+        "startChar": 0,
+        "endLine": 1463,
+        "endChar": 26
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

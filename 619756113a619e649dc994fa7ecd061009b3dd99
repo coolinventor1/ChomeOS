@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70ab4974_5ee23b77",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T18:40:12Z",
+      "side": 1,
+      "message": "something will need to be done to fix the prior merge conflict that is fixed here because if we use these drivers we can\u0027t break them in the tree unless we merge them together.",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87e1795_86e6ad4f",
+        "filename": "sound/soc/intel/boards/bxt_pcm512x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T18:40:12Z",
+      "side": 1,
+      "message": "this shouldnt be here",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fabef15_11d977aa",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T18:40:12Z",
+      "side": 1,
+      "message": "if this is using dev_err why are we no longer returning an error?",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3c6bbd_ccf05212",
+        "filename": "sound/soc/sof/utils.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T18:40:12Z",
+      "side": 1,
+      "message": "should we be using kstrndup?",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

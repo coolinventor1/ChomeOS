@@ -142,25 +142,21 @@ struct ipu3_uapi_awb_config {
 #define IPU3_UAPI_AE_WEIGHTS				96
 
 /**
- * struct ipu3_uapi_ae_raw_buffer - AE global weighted histogram
+ * struct ipu3_uapi_ae_raw_buffer_aligned - AE global weighted histogram
  *
- * @vals: Sum of IPU3_UAPI_AE_COLORS in cell
+ * @buff: Sum of IPU3_UAPI_AE_COLORS in cell
  *
  * Each histogram contains IPU3_UAPI_AE_BINS bins. Each bin has 24 bit unsigned
  * for counting the number of the pixel.
  */
-struct ipu3_uapi_ae_raw_buffer {
-	__u32 vals[IPU3_UAPI_AE_BINS * IPU3_UAPI_AE_COLORS];
-} __packed;
-
-/**
- * struct ipu3_uapi_ae_raw_buffer_aligned - AE raw buffer
- *
- * @buff: &ipu3_uapi_ae_raw_buffer to hold full frame meta data.
- */
 struct ipu3_uapi_ae_raw_buffer_aligned {
-	struct ipu3_uapi_ae_raw_buffer buff __attribute__((aligned(32)));
-} __packed;
+	struct {
+		__u32 gr;
+		__u32 g;
+		__u32 b;
+		__u32 gb;
+	} buff[IPU3_UAPI_AE_BINS] __packed __attribute__((aligned(32)));
+};
 
 /**
  * struct ipu3_uapi_ae_grid_config - AE weight grid
@@ -265,7 +261,7 @@ struct ipu3_uapi_ae_ccm {
 struct ipu3_uapi_ae_config {
 	struct ipu3_uapi_ae_grid_config grid_cfg __attribute__((aligned(32)));
 	struct ipu3_uapi_ae_weight_elem weights[
-						IPU3_UAPI_AE_WEIGHTS] __attribute__((aligned(32)));
+			IPU3_UAPI_AE_WEIGHTS] __attribute__((aligned(32)));
 	struct ipu3_uapi_ae_ccm ae_ccm __attribute__((aligned(32)));
 } __packed;
 
@@ -401,23 +397,14 @@ struct ipu3_uapi_af_filter_config {
 	 IPU3_UAPI_MAX_STRIPES)
 
 /**
- * struct ipu3_uapi_af_meta_data - AF meta data
+ * struct ipu3_uapi_af_raw_buffer - AF meta data
  *
  * @y_table:	Each color component will be convolved separately with filter1
  *		and filter2 and the result will be summed out and averaged for
  *		each cell.
  */
-struct ipu3_uapi_af_meta_data {
-	__u8 y_table[IPU3_UAPI_AF_Y_TABLE_MAX_SIZE] __attribute__((aligned(32)));
-} __packed;
-
-/**
- * struct ipu3_uapi_af_raw_buffer - AF raw buffer
- *
- * @meta_data: raw buffer &ipu3_uapi_af_meta_data for auto focus meta data.
- */
 struct ipu3_uapi_af_raw_buffer {
-	struct ipu3_uapi_af_meta_data meta_data __attribute__((aligned(32)));
+	__u8 y_table[IPU3_UAPI_AF_Y_TABLE_MAX_SIZE] __attribute__((aligned(32)));
 } __packed;
 
 /**
@@ -435,15 +422,6 @@ struct ipu3_uapi_af_config_s {
 	struct ipu3_uapi_grid_config grid_cfg __attribute__((aligned(32)));
 } __packed;
 
-/**
- * struct ipu3_uapi_af_config - AF config wrapper
- *
- * @config: config for auto focus as defined by &ipu3_uapi_af_config_s
- */
-struct ipu3_uapi_af_config {
-	struct ipu3_uapi_af_config_s config;
-} __packed;
-
 #define IPU3_UAPI_AWB_FR_MAX_SETS			24
 #define IPU3_UAPI_AWB_FR_MD_ITEM_SIZE			8
 #define IPU3_UAPI_AWB_FR_BAYER_TBL_SIZE			256
@@ -458,19 +436,11 @@ struct ipu3_uapi_af_config {
 /**
  * struct ipu3_uapi_awb_fr_meta_data - AWB filter response meta data
  *
- * @bayer_table: Statistics output on the grid after convolving with 1D filter.
- */
-struct ipu3_uapi_awb_fr_meta_data {
-	__u8 bayer_table[IPU3_UAPI_AWB_FR_BAYER_TABLE_MAX_SIZE] __attribute__((aligned(32)));
-} __packed;
-
-/**
- * struct ipu3_uapi_awb_fr_raw_buffer - AWB filter response raw buffer
- *
- * @meta_data: See &ipu3_uapi_awb_fr_meta_data.
+ * @meta_data: Statistics output on the grid after convolving with 1D filter.
  */
 struct ipu3_uapi_awb_fr_raw_buffer {
-	struct ipu3_uapi_awb_fr_meta_data meta_data;
+	__u8 meta_data[IPU3_UAPI_AWB_FR_BAYER_TABLE_MAX_SIZE]
+		__attribute__((aligned(32)));
 } __packed;
 
 /**
@@ -497,15 +467,6 @@ struct ipu3_uapi_awb_fr_config_s {
 	__u8 bayer_nf;
 	__u8 __reserved2[3];
 } __attribute__((aligned(32))) __packed;
-
-/**
- * struct ipu3_uapi_awb_fr_config - AWB filter response config wrapper
- *
- * @config:	See &ipu3_uapi_awb_fr_config_s.
- */
-struct ipu3_uapi_awb_fr_config {
-	struct ipu3_uapi_awb_fr_config_s config;
-} __packed;
 
 /**
  * struct ipu3_uapi_4a_config - 4A config
@@ -536,7 +497,7 @@ struct ipu3_uapi_4a_config {
  * @padding1: padding bytes.
  * @size_of_set: set size.
  * @padding2: padding bytes.
- * @bubble_size: is the amount of padding in the bubble expressed in “sets”.
+ * @bubble_size: is the amount of padding in the bubble expressed in "sets".
  * @padding3: padding bytes.
  */
 struct ipu3_uapi_bubble_info {
@@ -760,7 +721,7 @@ struct ipu3_uapi_bnr_static_config_lut_config {
  *			Range [4, 31], default 4.
  * @__reserved0:	reserved
  * @defect_mode:	Mode of addressed defect pixels,
- *			0 – single defect pixel is expected,
+ *			0 - single defect pixel is expected,
  *			1 - 2 adjacent defect pixels are expected, default 1.
  * @bp_gain:	Defines how 2nd derivation that passes through a defect pixel
  *		is different from 2nd derivations that pass through
@@ -1136,9 +1097,9 @@ struct ipu3_uapi_cds_params {
  * @grid_height_per_slice:	SHD_MAX_CELLS_PER_SET/width.
  *				(with SHD_MAX_CELLS_PER_SET = 146).
  * @x_start:	X value of top left corner of sensor relative to ROI
- *		u12, [-4096, 0]. default 0, only negative values.
+ *		s12, [-4096, 0]. default 0, only negative values.
  * @y_start:	Y value of top left corner of sensor relative to ROI
- *		u12, [-4096, 0]. default 0, only negative values.
+ *		s12, [-4096, 0], default 0, only negative values.
  */
 struct ipu3_uapi_shd_grid_config {
 	/* reg 0 */
@@ -1566,7 +1527,7 @@ struct ipu3_uapi_far_w {
  *
  * @unsharp_weight: Unsharp mask blending weight.
  *		    u1.6, range [0, 64], default 16.
- *		    0 – disabled, 64 - use only unsharp.
+ *		    0 - disabled, 64 - use only unsharp.
  * @__reserved0: reserved
  * @unsharp_amount: Unsharp mask amount, u4.5, range [0, 511], default 0.
  * @__reserved1: reserved
@@ -2196,7 +2157,7 @@ struct ipu3_uapi_yuvp1_y_ee_nr_config {
  * struct ipu3_uapi_yuvp2_tcc_gen_control_static_config - Total color correction
  *				general control config
  *
- * @en:	0 – TCC disabled. Output = input 1 – TCC enabled.
+ * @en:	0 - TCC disabled. Output = input 1 - TCC enabled.
  * @blend_shift:	blend shift, Range[3, 4], default NA.
  * @gain_according_to_y_only:	0: Gain is calculated according to YUV,
  *				1: Gain is calculated according to Y only
@@ -2513,9 +2474,9 @@ struct ipu3_uapi_acc_param {
 	struct ipu3_uapi_yuvp1_yds_config yds2 __attribute__((aligned(32)));
 	struct ipu3_uapi_yuvp2_tcc_static_config tcc __attribute__((aligned(32)));
 	struct ipu3_uapi_anr_config anr;
-	struct ipu3_uapi_awb_fr_config awb_fr;
+	struct ipu3_uapi_awb_fr_config_s awb_fr;
 	struct ipu3_uapi_ae_config ae;
-	struct ipu3_uapi_af_config af;
+	struct ipu3_uapi_af_config_s af;
 	struct ipu3_uapi_awb_config awb;
 } __packed;
 

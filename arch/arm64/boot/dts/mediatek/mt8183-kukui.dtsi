@@ -564,6 +564,10 @@
 	mfg-supply = <&mt6358_vgpu_reg>;
 };
 
+&scp {
+        status = "okay";
+};
+
 &ssusb {
 	dr_mode = "host";
 	vusb33-supply = <&mt6358_vusb_reg>;

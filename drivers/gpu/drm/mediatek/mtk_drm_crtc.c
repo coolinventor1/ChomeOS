@@ -282,6 +282,13 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+                enum mtk_ddp_comp_id prev = DDP_COMPONENT_ID_MAX;
+
+                if (i > 0) {
+                        struct mtk_ddp_comp *comp_prev = mtk_crtc->ddp_comp[i-1];
+                        prev = comp_prev->id;
+                }
+                mtk_ddp_comp_connect(comp, prev);
 
 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc);
 		mtk_ddp_comp_start(comp);

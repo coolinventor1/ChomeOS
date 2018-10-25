@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "46227988_311dfa1a",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T20:38:30Z",
+      "side": 1,
+      "message": "nit: don\u0027t cast from void *.",
+      "range": {
+        "startLine": 1455,
+        "startChar": 33,
+        "endLine": 1455,
+        "endChar": 55
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4719fe38_02bcc9a3",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T20:38:30Z",
+      "side": 1,
+      "message": "Nit do not 0-init local ret variables.  In fact ret is not needed at all.  Just do:\n\nif (pp_check(pp_handle))\n  return;",
+      "range": {
+        "startLine": 1456,
+        "startChar": 8,
+        "endLine": 1456,
+        "endChar": 12
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c2a088_fe6fb4cf",
         "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
         "patchSetId": 1

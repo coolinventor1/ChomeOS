@@ -69,6 +69,30 @@
       "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4d7b4f_80961f25",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1260157
+      },
+      "writtenOn": "2018-10-25T20:06:15Z",
+      "side": 1,
+      "message": "The content of handle is different comparing to drm-next. \n\nIn drm-next handle is hwmgr.\n\namd_powerplay.c line 38:  \nstatic int amd_powerplay_create(struct amdgpu_device *adev)\n{\n...\n    adev-powerplay.pp_handle \u003d hwmgr;\n...\n}\n\nHere handle is pp_instance.\n\namd_powerplay.c line 55:\nstatic int amd_powerplay_create(struct amd_pp_init *pp_init, void **handle)\n{\n...\n    *handle \u003d instance;\n...\n}\n\nhwmgr is a member of pp_instance.\n\nhwmgr.h line 28:\nstruct pp_instance {\n...\n    struct pp_hwmgr *hwmgr;\n...\n};\n\nSo we need to get hwmgr with extra steps here.",
+      "parentUuid": "c7c2a088_fe6fb4cf",
+      "range": {
+        "startLine": 1454,
+        "startChar": 0,
+        "endLine": 1463,
+        "endChar": 26
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

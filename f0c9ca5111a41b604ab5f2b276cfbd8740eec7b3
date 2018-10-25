@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67f47ad8_b2041110",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T00:51:55Z",
+      "side": 1,
+      "message": "(the path can run longer, but put the other text on its own 72-char lines)",
+      "parentUuid": "1a06959a_7c8608aa",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "f0c9ca5111a41b604ab5f2b276cfbd8740eec7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c2a088_fe6fb4cf",
         "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
         "patchSetId": 1

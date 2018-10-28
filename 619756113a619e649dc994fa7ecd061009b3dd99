@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3eea122a_4d2aabf7",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:15:46Z",
+      "side": 1,
+      "message": "this CL is going to CQ-depended on by a CL before the merge error so that should resolve this issues.",
+      "parentUuid": "70ab4974_5ee23b77",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a87e1795_86e6ad4f",
         "filename": "sound/soc/intel/boards/bxt_pcm512x.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-25T18:40:12Z",
       "side": 1,
       "message": "this shouldnt be here",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082fc947_aea8056a",
+        "filename": "sound/soc/intel/boards/bxt_pcm512x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:15:46Z",
+      "side": 1,
+      "message": "in pull request https://github.com/thesofproject/linux/pull/218",
+      "parentUuid": "a87e1795_86e6ad4f",
       "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "33e03711_78ce6645",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:15:46Z",
+      "side": 1,
+      "message": "Pull request sent https://github.com/thesofproject/linux/pull/218",
+      "parentUuid": "3fabef15_11d977aa",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed3c6bbd_ccf05212",
         "filename": "sound/soc/sof/utils.c",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c83eaf1_14e6d078",
+        "filename": "sound/soc/sof/utils.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:15:46Z",
+      "side": 1,
+      "message": "devm_kstrndup doesn\u0027t exist apparently",
+      "parentUuid": "ed3c6bbd_ccf05212",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

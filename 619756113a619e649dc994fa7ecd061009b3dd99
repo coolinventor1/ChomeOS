@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7473f13f_e88e9984",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:53:52Z",
+      "side": 1,
+      "message": "I miss read the code, this introduces a new config and does not fix the merge, these comments are mute",
+      "parentUuid": "3eea122a_4d2aabf7",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a87e1795_86e6ad4f",
         "filename": "sound/soc/intel/boards/bxt_pcm512x.c",
         "patchSetId": 6
@@ -104,6 +122,24 @@
       "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2b7fd3_37c3b47e",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-28T21:53:52Z",
+      "side": 1,
+      "message": "resolving since its a nit",
+      "parentUuid": "33e03711_78ce6645",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

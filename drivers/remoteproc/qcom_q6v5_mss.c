@@ -1414,21 +1414,6 @@ static const struct rproc_hexagon_res msm8996_mss = {
 
 static const struct rproc_hexagon_res msm8916_mss = {
 	.hexagon_mba_image = "mba.mbn",
-	.proxy_supply = (struct qcom_mss_reg_res[]) {
-		{
-			.supply = "mx",
-			.uV = 1050000,
-		},
-		{
-			.supply = "cx",
-			.uA = 100000,
-		},
-		{
-			.supply = "pll",
-			.uA = 100000,
-		},
-		{}
-	},
 	.proxy_clk_names = (char*[]){
 		"xo",
 		NULL
@@ -1446,21 +1431,6 @@ static const struct rproc_hexagon_res msm8916_mss = {
 
 static const struct rproc_hexagon_res msm8974_mss = {
 	.hexagon_mba_image = "mba.b00",
-	.proxy_supply = (struct qcom_mss_reg_res[]) {
-		{
-			.supply = "mx",
-			.uV = 1050000,
-		},
-		{
-			.supply = "cx",
-			.uA = 100000,
-		},
-		{
-			.supply = "pll",
-			.uA = 100000,
-		},
-		{}
-	},
 	.active_supply = (struct qcom_mss_reg_res[]) {
 		{
 			.supply = "mss",

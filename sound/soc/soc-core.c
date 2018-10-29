@@ -1497,6 +1497,7 @@ static int soc_probe_component(struct snd_soc_card *card,
 	struct snd_soc_dai *dai;
 	int ret;
 
+        printk(KERN_ERR "@@ soc_probe_component for component %s", component->name);
 	if (!strcmp(component->name, "snd-soc-dummy"))
 		return 0;
 
@@ -1568,10 +1569,13 @@ static int soc_probe_component(struct snd_soc_card *card,
 		snd_soc_add_component_controls(component,
 					       component->driver->controls,
 					       component->driver->num_controls);
-	if (component->driver->dapm_routes)
+	if (component->driver->dapm_routes) {
+		printk(KERN_ERR "adding dapm routes for component %s", component->name);
 		snd_soc_dapm_add_routes(dapm,
 					component->driver->dapm_routes,
 					component->driver->num_dapm_routes);
+	}
+	
 
 	list_add(&dapm->list, &card->dapm_list);
 	list_add(&component->card_list, &card->component_dev_list);

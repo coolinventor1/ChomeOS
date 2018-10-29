@@ -467,6 +467,9 @@ static int cros_ec_i2s_enable_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 
+	dev_dbg(codec->dev, "@@ %s enter with event %x\n", __func__, event);
+        dump_stack();
+
 	dev_dbg(codec->dev, "%s enter\n", __func__);
 
 	switch(event) {

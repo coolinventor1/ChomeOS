@@ -39,6 +39,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 
 	card->num_links = num_links;
 	link = card->dai_link;
+	printk(KERN_ERR "@@ Parse for link :%s", link->name);
 	for_each_child_of_node(dev->of_node, np) {
 		cpu = of_get_child_by_name(np, "cpu");
 		if (!cpu) {
@@ -59,6 +60,8 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 			dev_err(card->dev, "error getting cpu dai name\n");
 			goto err;
 		}
+
+                printk(KERN_ERR "@@ Found link->cpu_cai_name: %s", link->cpu_dai_name);
 
 		platform = of_get_child_by_name(np, "platform");
 		codec = of_get_child_by_name(np, "codec");

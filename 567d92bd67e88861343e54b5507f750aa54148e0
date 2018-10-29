@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3428616e_55c385ea",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "If we want to upstream this there is a missing SPDX-License-Identifier tag here.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20be586_433c6970",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Duplicated includes (see above), you can remove those.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc97952e_c6df4cfb",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "I think that this check can be removed if we use cancel_delayed_work_sync instead of flush_delayed_work.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53f7205_ec6c0bbb",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Use cancel_delayed_work_sync instead?",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a33772_ef40c9b2",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Can\u0027t we remove the suspended variable if we use cancel_delayed_work_sync?",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5a0fe0_2ff9b7ab",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Use cancel_delayed_work_sync instead?",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa474af_36508eca",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Superfluous, platform_driver_register will set the owner, so we can remove this.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fde5420_6fd123a1",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-29T16:35:05Z",
+      "side": 1,
+      "message": "Two more things.\n\nThe first one is trivial nit, for coherency with the cros-usbpd-charger I\u0027d rename s/usb_pd/usbpd/ on all occurrences, I saw both ways in this driver.\n\nThe second one, when I submitted for the first time cros-usbpd-charger driver to upstream I was asked if there is a good reason to have this log in dmesg. Thinking about it, I also find this log annoying in dmesg so I am wondering if would be better have this in debugfs.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -27,16 +27,34 @@
 
 #define MTK_VDEC_IRQ_STATUS_DEC_SUCCESS        0x10000
 
+#define VALID_CID_CONTROL(ctx, ctrl)					\
+	if (!ctx->ctrls[(ctrl)]) {					\
+		mtk_v4l2_err("Invalid " #ctrl " control\n"); \
+		ret = -EINVAL; \
+	}
+
+/**
+ * struct mtk_slice_control  - CID control type
+ * @id	: CID control id
+ * @v4l2_ctrl_type	: CID control type
+ * @name      : CID control name
+ * @elem_size      : CID control size of each element
+ */
+struct mtk_slice_control {
+	u32	id;
+	enum v4l2_ctrl_type type;
+	const char *name;
+	u32	elem_size;
+};
+
 /**
  * struct vdec_fb  - decoder frame buffer
  * @base_y	: Y plane memory info
  * @base_c	: C plane memory info
- * @status      : frame buffer status (vdec_fb_status)
  */
 struct vdec_fb {
 	struct mtk_vcodec_mem	base_y;
 	struct mtk_vcodec_mem	base_c;
-	unsigned int	status;
 };
 
 /**
@@ -45,9 +63,6 @@ struct vdec_fb {
  * @list:	link list
  * @used:	Capture buffer contain decoded frame data and keep in
  *			codec data structure
- * @ready_to_display:	Capture buffer not display yet
- * @queued_in_vb2:	Capture buffer is queue in vb2
- * @queued_in_v4l2:	Capture buffer is in v4l2 driver, but not in vb2
  *			queue yet
  * @lastframe:		Intput buffer is last buffer - EOS
  * @error:		An unrecoverable error occurs on this buffer.
@@ -60,9 +75,6 @@ struct mtk_video_dec_buf {
 	struct list_head	list;
 
 	bool	used;
-	bool	ready_to_display;
-	bool	queued_in_vb2;
-	bool	queued_in_v4l2;
 	bool	lastframe;
 	bool	error;
 	struct vdec_fb	frame_buffer;

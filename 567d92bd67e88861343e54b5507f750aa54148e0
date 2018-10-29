@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e1098ae_02116a38",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3428616e_55c385ea",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e20be586_433c6970",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9311828c_10f4f4f1",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20be586_433c6970",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e22f9d6c_c612396d",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll do that.",
+      "parentUuid": "bc97952e_c6df4cfb",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a53f7205_ec6c0bbb",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2018-10-29T16:35:05Z",
       "side": 1,
       "message": "Use cancel_delayed_work_sync instead?",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3dd5ae_b354f73b",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "flush_delayed_work() triggers a final run, while cancel_delayed_work_sync() only waits for a running worker to finish, but cancels the work otherwise. I agree that is does not make much of a difference since the module is removed anyway, but does using flush_delayed_work() have any disadvantages here ?",
+      "parentUuid": "a53f7205_ec6c0bbb",
       "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "74f30b8d_2c4d20cc",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89a33772_ef40c9b2",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e5a0fe0_2ff9b7ab",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6689b06_9253e00d",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5a0fe0_2ff9b7ab",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5079ca71_cab66038",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa474af_36508eca",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fde5420_6fd123a1",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2018-10-29T16:35:05Z",
       "side": 1,
       "message": "Two more things.\n\nThe first one is trivial nit, for coherency with the cros-usbpd-charger I\u0027d rename s/usb_pd/usbpd/ on all occurrences, I saw both ways in this driver.\n\nThe second one, when I submitted for the first time cros-usbpd-charger driver to upstream I was asked if there is a good reason to have this log in dmesg. Thinking about it, I also find this log annoying in dmesg so I am wondering if would be better have this in debugfs.",
+      "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a638d58_2932cd1c",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-29T20:51:48Z",
+      "side": 1,
+      "message": "s/usb_pd/usbpd in the entire driver. Thanks for noticing.\nI\u0027ll keep usb_pd in the 4.14 version because the code there still uses usb_pd throughout.\n\nNot sure about debugfs. I agree that this may be seen as annoying in the log, but on the upside it is picked up by the logging tools if there is a crash. debugfs doesn\u0027t seem right since debugfs is, after all, supposed to be used for debugging only. Presumably (hopefully) this output is for real logging.",
+      "parentUuid": "8fde5420_6fd123a1",
       "revId": "567d92bd67e88861343e54b5507f750aa54148e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

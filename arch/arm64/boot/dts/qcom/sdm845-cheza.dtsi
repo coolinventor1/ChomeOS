@@ -786,17 +786,14 @@ ap_ts_i2c: &i2c14 {
 		/* We'll drive 46 (RTS) and 47 (TX), so no pull */
 		pins = "gpio46", "gpio47";
 		drive-strength = <2>;
-		bias-disable;
+		bias-no-pull;
 	};
 
 	pinconf-rx {
-		/*
-		 * Put a pull on 45 (CTS) and 48 (RX) in case other side
-		 * stop driving.
-		 */
+		/* Chip Will drive Rx and CTS, so no pull */
 		pins = "gpio45", "gpio48";
 		drive-strength = <2>;
-		bias-pull-up;
+		bias-no-pull;
 	};
 };
 

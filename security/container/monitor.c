@@ -414,11 +414,13 @@ static bool is_possible_container(struct task_struct *task,
 static int csm_bprm_check_security(struct linux_binprm *bprm)
 {
 	char *buf;
+	struct dentry *dentry;
 	char *end;
 	char *path;
 	int err;
 	schema_Event event = schema_Event_init_zero;
 	schema_Process *proc;
+	schema_Overlay *overlayfs;
 
 	if (!csm_enabled || !is_possible_container(current, bprm->file))
 		return 0;
@@ -446,6 +448,12 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 	/* Provide information about the launched binary */
 	proc->binary.fullpath.funcs.encode = encode_string;
 	proc->binary.fullpath.arg = path;
+	dentry = bprm->file->f_path.dentry;
+	overlayfs = &proc->binary.filesystem.overlayfs;
+	overlayfs->lower_layer = ovl_dentry_lower(dentry);
+	overlayfs->upper_layer = ovl_dentry_upper(dentry);
+	proc->binary.which_filesystem = schema_File_overlayfs_tag;
+
 	event.which_event = schema_ExecuteEvent_proc_tag;
 
 	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);

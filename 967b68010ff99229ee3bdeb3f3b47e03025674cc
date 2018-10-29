@@ -16,6 +16,24 @@
       "revId": "967b68010ff99229ee3bdeb3f3b47e03025674cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "165ddf6d_8130334c",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-29T18:04:16Z",
+      "side": 1,
+      "message": "fixed in CL:1149907 going to CQ-DEPEND to it",
+      "parentUuid": "c2a78cd2_e4cd27c7",
+      "revId": "967b68010ff99229ee3bdeb3f3b47e03025674cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

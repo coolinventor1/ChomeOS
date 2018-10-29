@@ -27,6 +27,26 @@
 
 #define MTK_VDEC_IRQ_STATUS_DEC_SUCCESS        0x10000
 
+#define VALID_CID_CONTROL(ctx, ctrl)					\
+	if (!ctx->ctrls[(ctrl)]) {					\
+		mtk_v4l2_err("Invalid " #ctrl " control\n"); \
+		ret = -EINVAL; \
+	}
+
+/**
+ * struct mtk_slice_control  - CID control type
+ * @id	: CID control id
+ * @v4l2_ctrl_type	: CID control type
+ * @name      : CID control name
+ * @elem_size      : CID control size of each element
+ */
+struct mtk_slice_control {
+	u32	id;
+	enum v4l2_ctrl_type type;
+	const char *name;
+	u32	elem_size;
+};
+
 /**
  * struct vdec_fb  - decoder frame buffer
  * @base_y	: Y plane memory info

@@ -34,6 +34,19 @@
 #define WAIT_INTR_TIMEOUT_MS	1000
 
 /**
+ * enum mtk_slice_control_id - MTK CID controls id
+ */
+enum mtk_slice_control_id {
+	MTK_SLICE_CTRL_DEC_H264_SPS = 0,
+	MTK_SLICE_CTRL_DEC_H264_PPS,
+	MTK_SLICE_CTRL_DEC_H264_SCALING_MATRIX,
+	MTK_SLICE_CTRL_DEC_H264_SLICE_PARAM,
+	MTK_SLICE_CTRL_DEC_H264_DECODE_PARAM,
+	MTK_MIN_BUFFERS_FOR_CAPTURE,
+	MTK_SLICE_CTRL_MAX,
+};
+
+/**
  * enum mtk_hw_reg_idx - MTK hw register base index
  */
 enum mtk_hw_reg_idx {
@@ -98,6 +111,44 @@ enum mtk_fmt_type {
 	MTK_FMT_DEC = 0,
 	MTK_FMT_ENC = 1,
 	MTK_FMT_FRAME = 2,
+};
+
+/**
+ * struct mtk_vcodec_clk_info - Structure used to store clock name
+ */
+struct mtk_vcodec_clk_info {
+	const char *clk_name;
+	struct clk	*vdec_clk;
+};
+
+/**
+ * struct mtk_vcodec_clk_setrate - Structure used to store clk_set_rate parameters
+ */
+struct mtk_vcodec_clk_setrate {
+	int clk_id;
+	unsigned int clk_rate;
+};
+
+/**
+ * struct mtk_vcodec_parent_clk - Structure used to store clk_set_parent parameters
+ */
+struct mtk_vcodec_parent_clk {
+	int parent;
+	int children;
+};
+
+/**
+ * struct mtk_vcodec_clk - Structure used to store vcodec clock information
+ */
+struct mtk_vcodec_clk {
+	struct mtk_vcodec_clk_info *clk_info;
+	int clk_num;
+
+	struct mtk_vcodec_parent_clk *parent_clk;
+	int parent_len;
+
+	struct mtk_vcodec_clk_setrate *clk_rate;
+	int clk_rate_len;
 };
 
 /**
@@ -179,18 +230,12 @@ struct mtk_enc_params {
  * struct mtk_vcodec_pm - Power management data structure
  */
 struct mtk_vcodec_pm {
-	struct clk	*vdec_bus_clk_src;
-	struct clk	*vencpll;
+	struct mtk_vcodec_clk vdec_clk;
 
-	struct clk	*vcodecpll;
-	struct clk	*univpll_d2;
-	struct clk	*clk_cci400_sel;
-	struct clk	*vdecpll;
-	struct clk	*vdec_sel;
-	struct clk	*vencpll_d2;
-	struct clk	*venc_sel;
-	struct clk	*univpll1_d2;
-	struct clk	*venc_lt_sel;
+	struct clk      *vencpll_d2;
+	struct clk      *venc_sel;
+	struct clk      *univpll1_d2;
+	struct clk      *venc_lt_sel;
 	struct device	*larbvdec;
 	struct device	*larbvenc;
 	struct device	*larbvenclt;
@@ -255,6 +300,7 @@ struct vdec_pic_info {
  * @encode_work: worker for the encoding
  * @last_decoded_picinfo: pic information get from latest decode
  * @empty_flush_buf: a fake size-0 capture buffer that indicates flush
+ * @ctrls: CID controls
  *
  * @colorspace: enum v4l2_colorspace; supplemental to pixelformat
  * @ycbcr_enc: enum v4l2_ycbcr_encoding, Y'CbCr encoding
@@ -293,6 +339,7 @@ struct mtk_vcodec_ctx {
 	struct work_struct encode_work;
 	struct vdec_pic_info last_decoded_picinfo;
 	struct mtk_video_dec_buf *empty_flush_buf;
+	struct v4l2_ctrl *ctrls[MTK_SLICE_CTRL_MAX];
 
 	enum v4l2_colorspace colorspace;
 	enum v4l2_ycbcr_encoding ycbcr_enc;

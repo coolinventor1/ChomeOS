@@ -25,37 +25,70 @@
 #include "mtk_vcodec_dec_pm.h"
 
 #define OUT_FMT_IDX	0
-#define CAP_FMT_IDX	3
+#define CAP_FMT_IDX	1
 
 #define MTK_VDEC_MIN_W	64U
 #define MTK_VDEC_MIN_H	64U
 #define DFT_CFG_WIDTH	MTK_VDEC_MIN_W
 #define DFT_CFG_HEIGHT	MTK_VDEC_MIN_H
 
+static const struct mtk_slice_control mtk_slice_controls[] = {
+	[MTK_SLICE_CTRL_DEC_H264_SPS] = {
+		.id		= V4L2_CID_MPEG_VIDEO_H264_SPS,
+		.type = V4L2_CTRL_TYPE_H264_SPS,
+		.name = "H264 SPS Parameters",
+		.elem_size	= sizeof(struct v4l2_ctrl_h264_sps),
+	},
+	[MTK_SLICE_CTRL_DEC_H264_PPS] = {
+		.id 	= V4L2_CID_MPEG_VIDEO_H264_PPS,
+		.type = V4L2_CTRL_TYPE_H264_PPS,
+		.name = "H264 PPS Parameters",
+		.elem_size	= sizeof(struct v4l2_ctrl_h264_pps),
+	},
+	[MTK_SLICE_CTRL_DEC_H264_SCALING_MATRIX] = {
+		.id		= V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX,
+		.type = V4L2_CTRL_TYPE_H264_SCALING_MATRIX,
+		.name = "H264 Scaling Matrix",
+		.elem_size	= sizeof(struct v4l2_ctrl_h264_scaling_matrix),
+	},
+	[MTK_SLICE_CTRL_DEC_H264_SLICE_PARAM] = {
+		.id		= V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM,
+		.type = V4L2_CTRL_TYPE_H264_SLICE_PARAM,
+		.name = "H264 Slice Parameters",
+		.elem_size	= sizeof(struct v4l2_ctrl_h264_slice_param),
+	},
+	[MTK_SLICE_CTRL_DEC_H264_DECODE_PARAM] = {
+		.id		= V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM,
+		.type = V4L2_CTRL_TYPE_H264_DECODE_PARAM,
+		.name = "H264 Decode Parameters",
+		.elem_size	= sizeof(struct v4l2_ctrl_h264_decode_param),
+	},
+	[MTK_MIN_BUFFERS_FOR_CAPTURE] = {
+		.id		= V4L2_CID_MIN_BUFFERS_FOR_CAPTURE,
+		.type = V4L2_CTRL_TYPE_INTEGER,
+		.name = "MIN Buffers For Capture",
+	},
+};
+
 static struct mtk_video_fmt mtk_video_formats[] = {
 	{
-		.fourcc = V4L2_PIX_FMT_H264,
+		.fourcc = V4L2_PIX_FMT_H264_SLICE,
 		.type = MTK_FMT_DEC,
 		.num_planes = 1,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_VP8,
-		.type = MTK_FMT_DEC,
-		.num_planes = 1,
-	},
-	{
-		.fourcc = V4L2_PIX_FMT_VP9,
-		.type = MTK_FMT_DEC,
-		.num_planes = 1,
-	},
-	{
-		.fourcc = V4L2_PIX_FMT_MT21C,
+		.fourcc = V4L2_PIX_FMT_NV12,//.fourcc = V4L2_PIX_FMT_MT21C,
 		.type = MTK_FMT_FRAME,
-		.num_planes = 2,
+		.num_planes = 1,
 	},
 };
 
 static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
+	{
+		.fourcc	= V4L2_PIX_FMT_H264_SLICE,
+		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
+				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
+	},
 	{
 		.fourcc	= V4L2_PIX_FMT_H264,
 		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
@@ -130,8 +163,9 @@ static struct vb2_buffer *get_display_buffer(struct mtk_vcodec_ctx *ctx)
 	if (dstbuf->used) {
 		vb2_set_plane_payload(&dstbuf->vb.vb2_buf, 0,
 					ctx->picinfo.y_bs_sz);
-		vb2_set_plane_payload(&dstbuf->vb.vb2_buf, 1,
-					ctx->picinfo.c_bs_sz);
+		if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2)
+			vb2_set_plane_payload(&dstbuf->vb.vb2_buf, 1,
+						ctx->picinfo.c_bs_sz);
 
 		dstbuf->ready_to_display = true;
 
@@ -316,7 +350,6 @@ static int mtk_vdec_pic_info_update(struct mtk_vcodec_ctx *ctx)
 		mtk_v4l2_err("Incorrect dpb size, ret=%d", ret);
 
 	ctx->dpb_size = dpbsize;
-
 	return ret;
 }
 
@@ -356,19 +389,24 @@ static void mtk_vdec_worker(struct work_struct *work)
 	pfb = &dst_buf_info->frame_buffer;
 	pfb->base_y.va = vb2_plane_vaddr(dst_buf, 0);
 	pfb->base_y.dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0);
-	pfb->base_y.size = ctx->picinfo.y_bs_sz + ctx->picinfo.y_len_sz;
+	//pfb->base_y.size = ctx->picinfo.y_bs_sz + ctx->picinfo.y_len_sz;
+	pfb->base_y.size = ctx->q_data[MTK_Q_DATA_DST].sizeimage[0];
 
-	pfb->base_c.va = vb2_plane_vaddr(dst_buf, 1);
-	pfb->base_c.dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 1);
-	pfb->base_c.size = ctx->picinfo.c_bs_sz + ctx->picinfo.c_len_sz;
+	if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2) {
+		pfb->base_c.va = vb2_plane_vaddr(dst_buf, 1);
+		pfb->base_c.dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 1);
+		//pfb->base_c.size = ctx->picinfo.c_bs_sz + ctx->picinfo.c_len_sz;
+		pfb->base_c.size = ctx->q_data[MTK_Q_DATA_DST].sizeimage[1];
+	}
+
 	pfb->status = 0;
 	mtk_v4l2_debug(3, "===>[%d] vdec_if_decode() ===>", ctx->id);
 
-	mtk_v4l2_debug(3,
-			"id=%d Framebuf  pfb=%p VA=%p Y_DMA=%pad C_DMA=%pad Size=%zx",
+	mtk_v4l2_debug(1,
+			"id=%d Framebuf  pfb=%p VA=%p Y_DMA=%pad C_DMA=%pad Size=%zx frame_count = %d",
 			dst_buf->index, pfb,
 			pfb->base_y.va, &pfb->base_y.dma_addr,
-			&pfb->base_c.dma_addr, pfb->base_y.size);
+			&pfb->base_c.dma_addr, pfb->base_y.size, ctx->decoded_frame_cnt);
 
 	if (src_buf_info->lastframe) {
 		mtk_v4l2_debug(1, "Got empty flush input buffer.");
@@ -383,7 +421,8 @@ static void mtk_vdec_worker(struct work_struct *work)
 		vdec_if_decode(ctx, NULL, NULL, &res_chg);
 		clean_display_buffer(ctx);
 		vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 0, 0);
-		vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 1, 0);
+		if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2)
+			vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 1, 0);
 		dst_vb2_v4l2->flags |= V4L2_BUF_FLAG_LAST;
 		v4l2_m2m_buf_done(&dst_buf_info->vb, VB2_BUF_STATE_DONE);
 		clean_free_buffer(ctx);
@@ -399,6 +438,7 @@ static void mtk_vdec_worker(struct work_struct *work)
 				ctx->id, src_buf->index);
 		return;
 	}
+
 	mtk_v4l2_debug(3, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
 			ctx->id, buf.va, &buf.dma_addr, buf.size, src_buf);
 	dst_buf_info->vb.vb2_buf.timestamp
@@ -682,11 +722,15 @@ static int vidioc_try_fmt(struct v4l2_format *f, struct mtk_video_fmt *fmt)
 			pix_fmt_mp->width * pix_fmt_mp->height);
 
 		pix_fmt_mp->num_planes = fmt->num_planes;
-		pix_fmt_mp->plane_fmt[0].sizeimage =
-				pix_fmt_mp->width * pix_fmt_mp->height;
-		pix_fmt_mp->plane_fmt[0].bytesperline = pix_fmt_mp->width;
+		if (pix_fmt_mp->num_planes == 1) {
+			pix_fmt_mp->plane_fmt[0].sizeimage =
+				pix_fmt_mp->width * pix_fmt_mp->height * 3 / 2;
+			pix_fmt_mp->plane_fmt[0].bytesperline = pix_fmt_mp->width;
+		} else {
+			pix_fmt_mp->plane_fmt[0].sizeimage =
+					pix_fmt_mp->width * pix_fmt_mp->height;
+			pix_fmt_mp->plane_fmt[0].bytesperline = pix_fmt_mp->width;
 
-		if (pix_fmt_mp->num_planes == 2) {
 			pix_fmt_mp->plane_fmt[1].sizeimage =
 				(pix_fmt_mp->width * pix_fmt_mp->height) / 2;
 			pix_fmt_mp->plane_fmt[1].bytesperline =
@@ -813,8 +857,8 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 {
 	struct mtk_vcodec_ctx *ctx = fh_to_ctx(priv);
 	struct v4l2_pix_format_mplane *pix_mp;
-	struct mtk_q_data *q_data;
-	int ret = 0;
+	struct mtk_q_data *q_data, *out_q_data;
+	int ret = 0, width = 0, height = 0;
 	struct mtk_video_fmt *fmt;
 
 	mtk_v4l2_debug(3, "[%d]", ctx->id);
@@ -849,6 +893,13 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 		}
 	}
 
+	if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+		width = pix_mp->width;
+		height = pix_mp->height;
+		out_q_data = mtk_vdec_get_q_data(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+		if (!out_q_data)
+			return -EINVAL;
+	}
 	q_data->fmt = fmt;
 	vidioc_try_fmt(f, q_data->fmt);
 	if (f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
@@ -870,8 +921,47 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 			}
 			ctx->state = MTK_STATE_INIT;
 		}
-	}
+	} else if (out_q_data->fmt->fourcc == V4L2_PIX_FMT_H264_SLICE){
+		ctx->picinfo.pic_w = width;
+		ctx->picinfo.pic_h = height;
 
+		if (vdec_if_get_param(ctx, GET_PARAM_PIC_INFO, &ctx->picinfo)) {
+				mtk_v4l2_err("[%d]Error!! Cannot get param : GET_PARAM_PICTURE_INFO ERR",
+						ctx->id);
+				return -EINVAL;
+		}
+
+		ctx->last_decoded_picinfo = ctx->picinfo;
+		if (pix_mp->num_planes == 1) {
+			ctx->q_data[MTK_Q_DATA_DST].sizeimage[0] =
+							ctx->picinfo.y_bs_sz +
+							ctx->picinfo.c_bs_sz +
+							ctx->picinfo.y_len_sz +
+							ctx->picinfo.c_len_sz;
+			ctx->q_data[MTK_Q_DATA_DST].bytesperline[0] =
+							ctx->picinfo.buf_w;
+		} else {
+			ctx->q_data[MTK_Q_DATA_DST].sizeimage[0] =
+								ctx->picinfo.y_bs_sz +
+								ctx->picinfo.y_len_sz;
+			ctx->q_data[MTK_Q_DATA_DST].bytesperline[0] =
+								ctx->picinfo.buf_w;
+			ctx->q_data[MTK_Q_DATA_DST].sizeimage[1] =
+								ctx->picinfo.c_bs_sz +
+								ctx->picinfo.c_len_sz;
+			ctx->q_data[MTK_Q_DATA_DST].bytesperline[1] =
+								ctx->picinfo.buf_w;
+		}
+
+		ctx->q_data[MTK_Q_DATA_DST].coded_width= ctx->picinfo.buf_w;
+		ctx->q_data[MTK_Q_DATA_DST].coded_height = ctx->picinfo.buf_h;
+		mtk_v4l2_debug(2, "[%d] vdec_if_init() num_plane = %d wxh=%dx%d pic wxh=%dx%d sz[0]=0x%x sz[1]=0x%x",
+				ctx->id, pix_mp->num_planes,
+				ctx->picinfo.buf_w, ctx->picinfo.buf_h,
+				ctx->picinfo.pic_w, ctx->picinfo.pic_h,
+				ctx->q_data[MTK_Q_DATA_DST].sizeimage[0],
+				ctx->q_data[MTK_Q_DATA_DST].sizeimage[1]);
+	}
 	return 0;
 }
 
@@ -1063,7 +1153,8 @@ static int vb2ops_vdec_queue_setup(struct vb2_queue *vq,
 		}
 	} else {
 		if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
-			*nplanes = 2;
+			//*nplanes = 2;
+			*nplanes = q_data->fmt->num_planes;
 		else
 			*nplanes = 1;
 
@@ -1111,6 +1202,7 @@ static void vb2ops_vdec_buf_queue(struct vb2_buffer *vb)
 	struct mtk_vcodec_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
 	struct vb2_v4l2_buffer *vb2_v4l2 = NULL;
 	struct mtk_video_dec_buf *buf = NULL;
+	struct mtk_q_data *q_data;
 
 	mtk_v4l2_debug(3, "[%d] (%d) id=%d, vb=%p",
 			ctx->id, vb->vb2_queue->type,
@@ -1137,6 +1229,17 @@ static void vb2ops_vdec_buf_queue(struct vb2_buffer *vb)
 	}
 
 	v4l2_m2m_buf_queue(ctx->m2m_ctx, to_vb2_v4l2_buffer(vb));
+
+	q_data = mtk_vdec_get_q_data(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	if (ctx->state != MTK_STATE_INIT ) {
+		mtk_v4l2_debug(3, "[%d] already init driver %d",
+				ctx->id, ctx->state);
+		return;
+	} else if (q_data->fmt->fourcc == V4L2_PIX_FMT_H264_SLICE){
+		ctx->state = MTK_STATE_HEADER;
+		mtk_v4l2_debug(0, "Init driver from init to header");
+		return;
+	}
 
 	if (ctx->state != MTK_STATE_INIT) {
 		mtk_v4l2_debug(3, "[%d] already init driver %d",
@@ -1322,7 +1425,8 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 
 	while ((dst_buf = v4l2_m2m_dst_buf_remove(ctx->m2m_ctx))) {
 		vb2_set_plane_payload(dst_buf, 0, 0);
-		vb2_set_plane_payload(dst_buf, 1, 0);
+		if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2)
+			vb2_set_plane_payload(dst_buf, 1, 0);
 		v4l2_m2m_buf_done(to_vb2_v4l2_buffer(dst_buf),
 					VB2_BUF_STATE_ERROR);
 	}
@@ -1383,26 +1487,80 @@ static int mtk_vdec_g_v_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct mtk_vcodec_ctx *ctx = ctrl_to_ctx(ctrl);
+	int ret = 0;
+
+	mtk_v4l2_debug(4, "[%d] ctrl_id = 0x%x addr = %p %d",
+		ctx->id, ctrl->id,
+		ctrl->p_cur.p, *(unsigned int*)(ctrl->p_cur.p));
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_H264_SPS:
+		VALID_CID_CONTROL(ctx, MTK_SLICE_CTRL_DEC_H264_SPS);
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_PPS:
+		VALID_CID_CONTROL(ctx, MTK_SLICE_CTRL_DEC_H264_PPS);
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
+		VALID_CID_CONTROL(ctx, MTK_SLICE_CTRL_DEC_H264_SCALING_MATRIX);
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
+		VALID_CID_CONTROL(ctx, MTK_SLICE_CTRL_DEC_H264_SLICE_PARAM);
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		VALID_CID_CONTROL(ctx, MTK_SLICE_CTRL_DEC_H264_DECODE_PARAM);
+		break;
+	default:
+		mtk_v4l2_err("ctrl-id=%d not support!", ctrl->id);
+		ret = -EINVAL;
+		break;
+	}
+
+	return ret;
+}
+
 static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {
 	.g_volatile_ctrl = mtk_vdec_g_v_ctrl,
+	.s_ctrl = mtk_vdec_s_ctrl,
 };
 
 int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 {
 	struct v4l2_ctrl *ctrl;
+	unsigned int num_ctrls = ARRAY_SIZE(mtk_slice_controls);
+	unsigned int i;
 
-	v4l2_ctrl_handler_init(&ctx->ctrl_hdl, 1);
+	v4l2_ctrl_handler_init(&ctx->ctrl_hdl, num_ctrls);
 
-	ctrl = v4l2_ctrl_new_std(&ctx->ctrl_hdl,
+	if (ctx->ctrl_hdl.error) {
+		mtk_v4l2_err("v4l2_ctrl_handler_init failed\n");
+		return ctx->ctrl_hdl.error;
+	}
+
+	for (i = 0; i < num_ctrls; i++) {
+		if (mtk_slice_controls[i].type >= V4L2_CTRL_TYPE_H264_SPS) {
+			struct v4l2_ctrl_config cfg = { 0 };
+
+			cfg.ops = &mtk_vcodec_dec_ctrl_ops;
+			cfg.id = mtk_slice_controls[i].id;
+			cfg.elem_size = mtk_slice_controls[i].elem_size;
+			cfg.type = mtk_slice_controls[i].type;
+
+			ctx->ctrls[i] = v4l2_ctrl_new_custom(&ctx->ctrl_hdl, &cfg, NULL);
+		} else {
+			ctrl = v4l2_ctrl_new_std(&ctx->ctrl_hdl,
 				&mtk_vcodec_dec_ctrl_ops,
 				V4L2_CID_MIN_BUFFERS_FOR_CAPTURE,
 				0, 32, 1, 1);
-	ctrl->flags |= V4L2_CTRL_FLAG_VOLATILE;
+			ctrl->flags |= V4L2_CTRL_FLAG_VOLATILE;
+		}
 
-	if (ctx->ctrl_hdl.error) {
-		mtk_v4l2_err("Adding control failed %d",
-				ctx->ctrl_hdl.error);
-		return ctx->ctrl_hdl.error;
+		if (ctx->ctrl_hdl.error) {
+			mtk_v4l2_err("Adding control failed %d",
+					ctx->ctrl_hdl.error);
+			return ctx->ctrl_hdl.error;
+		}
 	}
 
 	v4l2_ctrl_handler_setup(&ctx->ctrl_hdl);

@@ -23,6 +23,8 @@
  *
  */
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -1137,21 +1139,27 @@ static __always_inline int is_connected_ep(struct snd_soc_dapm_widget *widget,
 		return widget->endpoints[dir];
 	}
 
+	printk(KERN_ERR "@@ check connect path for widget %s", widget->name);
 	snd_soc_dapm_widget_for_each_path(widget, rdir, path) {
+		printk(KERN_ERR "@@ check path %s: %s -> %s", path->name, path->source->name, path->sink->name);
 		DAPM_UPDATE_STAT(widget, neighbour_checks);
 
 		if (path->weak || path->is_supply)
 			continue;
 
-		if (path->walking)
+		if (path->walking) {
+			printk(KERN_ERR "@@ find walking. Return 1");
 			return 1;
+		}
 
 		trace_snd_soc_dapm_path(widget, dir, path);
 
 		if (path->connect) {
+			printk(KERN_ERR "@@ find connects");
 			path->walking = 1;
 			con += fn(path->node[dir], list, custom_stop_condition);
 			path->walking = 0;
+			printk(KERN_ERR "@@ after fn, con = %d", con);
 		}
 	}
 
@@ -1316,13 +1324,20 @@ EXPORT_SYMBOL_GPL(dapm_clock_event);
 
 static int dapm_widget_power_check(struct snd_soc_dapm_widget *w)
 {
-	if (w->power_checked)
+	printk(KERN_ERR "@@ %s for widget %s", __func__, w->name);
+	if (w->power_checked) {
+		printk(KERN_ERR " widget %s checked already. Return %d", w->name, w->new_power);
 		return w->new_power;
+	}
 
-	if (w->force)
+	if (w->force) {
+		printk(KERN_ERR "@@ widget %s force true", w->name);
 		w->new_power = 1;
-	else
+	}
+	else {
 		w->new_power = w->power_check(w);
+		printk(KERN_ERR "@@ widget %s power_check to be %d", w->name, w->new_power);
+	}
 
 	w->power_checked = true;
 
@@ -1333,11 +1348,15 @@ static int dapm_widget_power_check(struct snd_soc_dapm_widget *w)
 static int dapm_generic_check_power(struct snd_soc_dapm_widget *w)
 {
 	int in, out;
+	int ret;
 
 	DAPM_UPDATE_STAT(w, power_checks);
 
+	printk(KERN_ERR "@@ %s widget %s", __func__, w->name);
 	in = is_connected_input_ep(w, NULL, NULL);
 	out = is_connected_output_ep(w, NULL, NULL);
+	ret = (out!=0 && in != 0);
+	printk(KERN_ERR "@@ widgets %s, in:%d, out:%d, ret:%d", w->name, in, out, ret);
 	return out != 0 && in != 0;
 }
 
@@ -1890,6 +1909,7 @@ static int dapm_power_widgets(struct snd_soc_card *card, int event)
 
 		if (w->new_power) {
 			d = w->dapm;
+			printk(KERN_ERR "@@ widget %s new_power: 1, id: 0x%x", w->name, w->id);
 
 			/* Supplies and micbiases only bring the
 			 * context up to STANDBY as unless something
@@ -1913,6 +1933,8 @@ static int dapm_power_widgets(struct snd_soc_card *card, int event)
 				d->target_bias_level = SND_SOC_BIAS_ON;
 				break;
 			}
+			printk(KERN_ERR "@@ widget %s target_bias_level: 0x%x", w->name, d->target_bias_level);
+
 		}
 
 	}
@@ -3064,8 +3086,10 @@ int snd_soc_dapm_new_widgets(struct snd_soc_card *card)
 			soc_dapm_read(w->dapm, w->reg, &val);
 			val = val >> w->shift;
 			val &= w->mask;
-			if (val == w->on_val)
+			if (val == w->on_val) {
 				w->power = 1;
+				printk(KERN_ERR "@@ widget: %s, initial power: 1", w->name);
+			}	
 		}
 
 		w->new = 1;
@@ -4030,6 +4054,7 @@ int snd_soc_dapm_link_dai_widgets(struct snd_soc_card *card)
 				src = w;
 				sink = dai_w;
 			}
+			dev_dbg(dai->dev, "@@ %s id=0x%x -> %s id=0x%x\n", src->name, src->id, sink->name, sink->id);
 			dev_dbg(dai->dev, "%s -> %s\n", src->name, sink->name);
 			snd_soc_dapm_add_path(w->dapm, src, sink, NULL, NULL);
 		}

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "691ecd5c_a8925877",
+        "filename": "sound/soc/intel/boards/bxt_pcm512x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-29T16:34:04Z",
+      "side": 1,
+      "message": "landed upstream",
+      "parentUuid": "082fc947_aea8056a",
+      "revId": "619756113a619e649dc994fa7ecd061009b3dd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fabef15_11d977aa",
         "filename": "sound/soc/sof/pcm.c",
         "patchSetId": 6

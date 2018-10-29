@@ -16,6 +16,24 @@
       "revId": "19e71639d0a8a9994de93a8021e47775b63f9495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66cf360_024f19d0",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-29T17:59:12Z",
+      "side": 1,
+      "message": "read again, its fine",
+      "parentUuid": "13d338c8_99623713",
+      "revId": "19e71639d0a8a9994de93a8021e47775b63f9495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

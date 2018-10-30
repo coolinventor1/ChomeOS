@@ -320,10 +320,6 @@
 			"Right Spk", "Right BE_OUT",
 			"IN1P", "Headset Mic",
 			"IN1N", "Headset Mic",
-			"Left HiFi Playback", "QUAT_TDM_RX_0",
-			"Right HiFi Playback", "QUAT_TDM_RX_0",
-			"AIF Playback", "Primary MI2S Playback",
-			"PRI_MI2S_TX", "AIF Capture",
 			"DMIC", "Int Mic";
 
 		fe@1 {

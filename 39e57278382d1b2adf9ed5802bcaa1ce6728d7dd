@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d6745fc_ec6c677b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-30T19:56:47Z",
+      "side": 1,
+      "message": "probably more readable if you do if (!substr) return 0, then unindent the code below.",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 14
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ffd3ea_588e03c1",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-30T19:56:47Z",
+      "side": 1,
+      "message": "why the cast back and forth? just substr + strlen(\"nosymfollow\") should do the trick?",
+      "range": {
+        "startLine": 616,
+        "startChar": 15,
+        "endLine": 616,
+        "endChar": 40
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823edd74_f856ebab",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-30T19:56:47Z",
+      "side": 1,
+      "message": "This looks more complicated than necessary, but I\u0027m probably missing something. What is wrong with the following approach:\n\n* find nosymfollow and make sure that it is delimited by commas (or at start or end)\n* memmove everything after nosymfollow 12 characters to the left\n* write \"nosymflw\" after the terminating null",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 41
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bea66d2_f72e0c58",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-10-30T19:56:47Z",
+      "side": 1,
+      "message": "shouldn\u0027t this include a null byte at the start and end so you don\u0027t accidentally match a nosymflw substring?",
+      "range": {
+        "startLine": 855,
+        "startChar": 37,
+        "endLine": 855,
+        "endChar": 45
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

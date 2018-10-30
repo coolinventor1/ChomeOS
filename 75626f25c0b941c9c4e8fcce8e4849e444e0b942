@@ -22,6 +22,30 @@
       "revId": "75626f25c0b941c9c4e8fcce8e4849e444e0b942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e41702c_8e6595ab",
+        "filename": "Documentation/devicetree/bindings/net/wireless/qcom,ath10k.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2018-10-30T11:41:01Z",
+      "side": 1,
+      "message": "This optional clock is used in APQ8098 platform and SDM845 does not have this clock.\nI will probably remove this clock reference until official support of APQ8098 comes in upstream.",
+      "parentUuid": "e7dff710_46e569bc",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "75626f25c0b941c9c4e8fcce8e4849e444e0b942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

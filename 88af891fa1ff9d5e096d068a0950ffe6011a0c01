@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f0e2c92_795397b4",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-30T09:44:17Z",
+      "side": 1,
+      "message": "I think that this include is not needed, I didn\u0027t see in previous review, sorry",
+      "revId": "88af891fa1ff9d5e096d068a0950ffe6011a0c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f4f7a9_d4f200f7",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-30T09:44:17Z",
+      "side": 1,
+      "message": "If you don\u0027t cancel the worker, when you remove the driver, the kernel will hang a few minutes after removing the cros_usbpd_logger module, as the worker is still alive. It is easy to test, just built as a module, remove the module and wait, then you will get a:\n\n------------------------------------------------------------------\n [  348.726333] Unable to handle kernel paging request at virtual address ffff000000fd9448                                                    \n [  348.735239] Mem abort info:\n [  348.739005]   ESR \u003d 0x86000007 \n [  348.742556]   Exception class \u003d IABT (current EL), IL \u003d 32 bits\n [  348.749239]   SET \u003d 0, FnV \u003d 0  \n [  348.753297]   EA \u003d 0, S1PTW \u003d 0     \n [  348.756808] swapper pgtable: 4k pages, 48-bit VAs, pgdp \u003d 000000003f875ba4\n [  348.764497] [ffff000000fd9448] pgd\u003d00000000f7dff803, pud\u003d00000000f7dfe803, \n pmd\u003d00000000e4553003, pte\u003d0000000000000000\n [  348.776364] Internal error: Oops: 86000007 [#1] PREEMPT SMP\n [  348.782585] Modules linked in: btusb btrtl btintel btbcm bluetooth ecdh_generic \n cpufreq_conservative cpufreq_powersave mwifiex_pcie snd_soc\n _hdmi_codec mwifiex cfg80211 cros_ec_sensors rfkill uvcvideo cdc_ether rockchipdrm \n industrialio_triggered_buffer usbnet kfifo_buf cros_ec_sens\n ors_core videobuf2_vmalloc dw_hdmi r8152 panfrost analogix_dp videobuf2_memops panel_simple \n drm_kms_helper videobuf2_v4l2 crct10dif_ce drm vid\n eobuf2_common cros_ec_dev snd_soc_rk3399_gru_sound vctrl_regulator videodev \n cros_usbpd_charger snd_soc_max98357a snd_soc_rockchip_i2s phy_rock\n chip_pcie cros_ec_ctl snd_soc_rt5514 snd_soc_rockchip_pcm media snd_soc_da7219 sbs_battery \n pwm_cros_ec snd_soc_rt5514_spi rockchip_thermal atm\n el_mxt_ts snd_soc_rl6231 i2c_hid drm_panel_orientation_quirks pwm_bl pcie_rockchip_host \n rockchip_saradc ip_tables x_tables ipv6 [last unloaded\n : cros_usbpd_logger]\n [  348.867513] CPU: 5 PID: 549 Comm: kworker/u12:5 Not tainted 4.19.0+ #5\n [  348.874802] Hardware name: Google Kevin (DT)\n [  348.879571] Workqueue: cros_usbpd_log 0xffff000000fd9448\n ...\n------------------------------------------------------------------",
+      "revId": "88af891fa1ff9d5e096d068a0950ffe6011a0c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844a1522_43963639",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2018-10-30T09:44:17Z",
+      "side": 1,
+      "message": "This should be \"GPL v2\" to match the SPDX-License tag",
+      "revId": "88af891fa1ff9d5e096d068a0950ffe6011a0c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

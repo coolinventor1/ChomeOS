@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fd5b71a_d247e5ad",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-30T23:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d6745fc_ec6c677b",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 14
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37ffd3ea_588e03c1",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 23
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f280dffc_85bde6a9",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-30T23:47:08Z",
+      "side": 1,
+      "message": "Done. Weird, not sure what sequence of revisions led to me doing that",
+      "parentUuid": "37ffd3ea_588e03c1",
+      "range": {
+        "startLine": 616,
+        "startChar": 15,
+        "endLine": 616,
+        "endChar": 40
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823edd74_f856ebab",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 23
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-30T19:56:47Z",
       "side": 1,
       "message": "This looks more complicated than necessary, but I\u0027m probably missing something. What is wrong with the following approach:\n\n* find nosymfollow and make sure that it is delimited by commas (or at start or end)\n* memmove everything after nosymfollow 12 characters to the left\n* write \"nosymflw\" after the terminating null",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 41
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db30299_4d3935ff",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-30T23:47:08Z",
+      "side": 1,
+      "message": "There are 3 cases: \"nosymfollow\" is A) at the start of the string B) at the end of the string or C) in the middle of the string. The rest of the complexity comes from taking into account that \"nosymfollow\" won\u0027t be preceded by a comma if its at the start or followed by a comma if its at the end. Also, there are 2 buffers in use here, so we need to keep track of how long the \"orig\" string is after we remove \"nosymfollow\" (plus 0,1 or 2 commas). At the start of this function, \"nosymfollow\" will be in \"orig\", but we need to strip it from there (with memmove) and add \"nosymflw\" to the buffer called \"copy\" (with strcpy) -- since \"copy\" is what will be visible to the sb_kern_mount function later. I\u0027ve updated a couple comments to make it more clear.",
+      "parentUuid": "823edd74_f856ebab",
       "range": {
         "startLine": 618,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65fa2bf_1d088add",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-30T23:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bea66d2_f72e0c58",
+      "range": {
+        "startLine": 855,
+        "startChar": 37,
+        "endLine": 855,
+        "endChar": 45
+      },
+      "revId": "39e57278382d1b2adf9ed5802bcaa1ce6728d7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

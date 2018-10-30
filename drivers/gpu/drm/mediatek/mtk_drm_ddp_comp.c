@@ -21,6 +21,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <drm/drmP.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk_drm_drv.h"
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
@@ -84,28 +85,42 @@
 #define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
-void mtk_ddp_write(unsigned int value, struct mtk_ddp_comp *comp,
+void mtk_ddp_write(void *handle, unsigned int value, struct mtk_ddp_comp *comp,
 		   unsigned int offset)
 {
-	writel(value, comp->regs + offset);
+	if (handle)
+		cmdq_pkt_write((struct cmdq_pkt *)handle, comp->regs_cmdq_base,
+                                comp->regs_pa + offset, value, 0xffffffff);
+	else
+		writel(value, comp->regs + offset);
 }
 
-void mtk_ddp_write_relaxed(unsigned int value,
-                           struct mtk_ddp_comp *comp,
-                           unsigned int offset)
+void mtk_ddp_write_relaxed(void *handle, unsigned int value,
+			struct mtk_ddp_comp *comp,
+			unsigned int offset)
 {
-	writel_relaxed(value, comp->regs + offset);
+	if (handle)
+		cmdq_pkt_write((struct cmdq_pkt *)handle, comp->regs_cmdq_base,
+                                comp->regs_pa + offset, value, 0xffffffff);
+	else
+		writel_relaxed(value, comp->regs + offset);
 }
 
-void mtk_ddp_write_mask(unsigned int value,
+void mtk_ddp_write_mask(void *handle,
+			unsigned int value,
 			struct mtk_ddp_comp *comp,
 			unsigned int offset,
 			unsigned int mask)
 {
-        unsigned int tmp = readl(comp->regs + offset);
+	if (handle)
+		cmdq_pkt_write((struct cmdq_pkt *)handle, comp->regs_cmdq_base,
+                                comp->regs_pa + offset, value, mask);
+	else {
+		unsigned int tmp = readl(comp->regs + offset);
 
-        tmp = (tmp & ~mask) | (value & mask);
-        writel(tmp, comp->regs + offset);
+		tmp = (tmp & ~mask) | (value & mask);
+		writel(tmp, comp->regs + offset);
+	}
 }
 
 void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,

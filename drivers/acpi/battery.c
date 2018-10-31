@@ -70,7 +70,9 @@ static async_cookie_t async_cookie;
 static int battery_bix_broken_package;
 static int battery_notification_delay_ms;
 static unsigned int cache_time = 1000;
+static bool bfwk = false;
 module_param(cache_time, uint, 0644);
+module_param(bfwk, bool, 0644);
 MODULE_PARM_DESC(cache_time, "cache time in milliseconds");
 
 #ifdef CONFIG_ACPI_PROCFS_POWER
@@ -488,6 +490,7 @@ static int acpi_battery_get_state(struct acpi_battery *battery)
 	int result = 0;
 	acpi_status status = 0;
 	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
+	static bool prev_bfwk = false;
 
 	if (!acpi_battery_present(battery))
 		return 0;
@@ -496,6 +499,15 @@ static int acpi_battery_get_state(struct acpi_battery *battery)
 	    time_before(jiffies, battery->update_time +
 			msecs_to_jiffies(cache_time)))
 		return 0;
+
+	if (bfwk != prev_bfwk) {
+		printk(KERN_INFO PREFIX "%sable BFWK\n", bfwk ? "En" : "Dis");
+		mutex_lock(&battery->lock);
+		acpi_evaluate_object(battery->device->handle,
+				     bfwk ? "BFWE" : "BFWD", NULL, NULL);
+		mutex_unlock(&battery->lock);
+		prev_bfwk = bfwk;
+	}
 
 	mutex_lock(&battery->lock);
 	status = acpi_evaluate_object(battery->device->handle, "_BST",

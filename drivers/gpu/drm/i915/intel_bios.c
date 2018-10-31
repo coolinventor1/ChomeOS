@@ -755,6 +755,11 @@ parse_psr(struct drm_i915_private *dev_priv, const struct bdb_header *bdb)
 		dev_priv->vbt.psr.tp1_wakeup_time_us = psr_table->tp1_wakeup_time * 100;
 		dev_priv->vbt.psr.tp2_tp3_wakeup_time_us = psr_table->tp2_tp3_wakeup_time * 100;
 	}
+
+	DRM_DEBUG_KMS("@@ %s %s %d\n", __func__, "tp1_wakeup_time_us",
+				dev_priv->vbt.psr.tp1_wakeup_time_us);
+	DRM_DEBUG_KMS("@@ %s %s %d\n", __func__, "tp2_tp3_wakeup_time_us",
+				dev_priv->vbt.psr.tp2_tp3_wakeup_time_us);
 }
 
 static void

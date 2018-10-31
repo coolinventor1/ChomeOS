@@ -388,6 +388,8 @@ static void hsw_activate_psr1(struct intel_dp *intel_dp)
 	 */
 	int idle_frames = max(6, dev_priv->vbt.psr.idle_frames);
 
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
+
 	/* sink_sync_latency of 8 means source has to wait for more than 8
 	 * frames, we'll go with 9 frames for now
 	 */
@@ -672,6 +674,8 @@ intel_psr_disable_source(struct intel_dp *intel_dp)
 	struct drm_device *dev = intel_dig_port->base.base.dev;
 	struct drm_i915_private *dev_priv = to_i915(dev);
 
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
+
 	if (dev_priv->psr.active) {
 		i915_reg_t psr_status;
 		u32 psr_status_mask;
@@ -768,6 +772,8 @@ int intel_psr_wait_for_idle(const struct intel_crtc_state *new_crtc_state,
 	struct intel_crtc *crtc = to_intel_crtc(new_crtc_state->base.crtc);
 	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
 
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
+
 	if (!new_crtc_state->has_psr)
 		return 0;
 
@@ -853,6 +859,8 @@ unlock:
 static void intel_psr_exit(struct drm_i915_private *dev_priv)
 {
 	u32 val;
+	
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
 
 	if (!dev_priv->psr.active)
 		return;
@@ -900,6 +908,8 @@ void intel_psr_invalidate(struct drm_i915_private *dev_priv,
 		return;
 	}
 
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
+
 	crtc = dp_to_dig_port(dev_priv->psr.enabled)->base.base.crtc;
 	pipe = to_intel_crtc(crtc)->pipe;
 
@@ -942,6 +952,8 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
 		mutex_unlock(&dev_priv->psr.lock);
 		return;
 	}
+
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
 
 	crtc = dp_to_dig_port(dev_priv->psr.enabled)->base.base.crtc;
 	pipe = to_intel_crtc(crtc)->pipe;
@@ -1028,6 +1040,8 @@ void intel_psr_short_pulse(struct intel_dp *intel_dp)
 
 	if (!CAN_PSR(dev_priv) || !intel_dp_is_edp(intel_dp))
 		return;
+
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
 
 	mutex_lock(&psr->lock);
 

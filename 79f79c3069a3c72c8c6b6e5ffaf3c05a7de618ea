@@ -142,6 +142,30 @@
       "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602085a4_91ae0e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-10-31T12:17:48Z",
+      "side": 1,
+      "message": "OK. This might be possible. But currently can we first fire this change to unblock the IQ issue? I can make further change to hold the parameter buffer. That may need some consideration.",
+      "parentUuid": "eb09146f_5b87af1d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

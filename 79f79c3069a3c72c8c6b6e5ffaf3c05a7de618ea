@@ -70,6 +70,30 @@
       "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2161e24_8269f272",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-10-31T11:49:35Z",
+      "side": 1,
+      "message": "Limiting the vb2 buffer number does not help blocking a buggy userspace. Parameter buffers are returned immediately from kernel. So user space can still overwrite the parameter pool. From another point, even when overwriting happens with buggy user space, I think the proper error handling should still be using the new parameters sent from user space.",
+      "parentUuid": "f69f9007_129f3000",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

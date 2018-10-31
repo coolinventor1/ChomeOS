@@ -118,6 +118,30 @@
       "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb09146f_5b87af1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-31T11:57:42Z",
+      "side": 1,
+      "message": "Actually, not \"queued to the IMGU\", but \"released by the IMGU\".",
+      "parentUuid": "56fd98fa_d3db20cd",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

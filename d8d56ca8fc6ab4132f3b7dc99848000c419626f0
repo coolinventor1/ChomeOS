@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ddb7caa_539c76fe",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-31T21:41:55Z",
+      "side": 1,
+      "message": "This is from the original code, which uses:\n\nunion {\n                struct ec_response_pd_log r;\n                uint32_t words[8]; /* space for the payload */\n        } u;\n\nand then added sizeof(cros_ec_command) on top of it. I simply replaced \"uint32_t words[8]\" with 32.\n\nThere is no define for the maximum log size in ec_commands.h, but I\u0027ll be happy to update the buffer size to \"sizeof(struct ec_response_pd_log) + sizeof(struct cros_ec_command) + 16\".",
+      "parentUuid": "59133071_e56e69b3",
+      "revId": "d8d56ca8fc6ab4132f3b7dc99848000c419626f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61424183_9a62e0cd",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "567346b3_6b8c4653",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-31T21:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61424183_9a62e0cd",
+      "revId": "d8d56ca8fc6ab4132f3b7dc99848000c419626f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ead7fe05_fc23439b",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "d8d56ca8fc6ab4132f3b7dc99848000c419626f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456ce02d_bea59695",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-31T21:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead7fe05_fc23439b",
+      "revId": "d8d56ca8fc6ab4132f3b7dc99848000c419626f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

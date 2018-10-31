@@ -17,9 +17,11 @@
 #include "../codecs/rt5663.h"
 
 
+
 #define DEFAULT_SAMPLE_RATE_48K		48000
 #define DEFAULT_MCLK_RATE		24576000
 #define DEFAULT_BCLK_RATE		6144000
+#define SEC_I2S_BCLK_RATE		1536000
 #define MAXIM_LEFT_DEV_NAME             "max98927.12-003a"
 #define MAXIM_RIGHT_DEV_NAME            "max98927.12-0039"
 
@@ -134,7 +136,7 @@ static int sdm845_snd_hw_params(struct snd_pcm_substream *substream,
 	case SECONDARY_MI2S_TX:
 		snd_soc_dai_set_sysclk(cpu_dai,
 			Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
-			DEFAULT_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+			SEC_I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		break;
 	case QUATERNARY_TDM_RX_0:
 	case QUATERNARY_TDM_TX_0:
@@ -228,7 +230,7 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 		if (++(data->sec_mi2s_clk_count) == 1) {
 			snd_soc_dai_set_sysclk(cpu_dai,
 				Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
-				DEFAULT_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+				SEC_I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		}
 		snd_soc_dai_set_fmt(cpu_dai, fmt);
 		break;

@@ -73,19 +73,27 @@ struct mtk_ddp_comp;
 
 struct mtk_ddp_comp_funcs {
 	void (*config)(struct mtk_ddp_comp *comp, unsigned int w,
-		       unsigned int h, unsigned int vrefresh, unsigned int bpc);
-	void (*start)(struct mtk_ddp_comp *comp);
-	void (*stop)(struct mtk_ddp_comp *comp);
-	void (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc);
-	void (*disable_vblank)(struct mtk_ddp_comp *comp);
-	void (*layer_on)(struct mtk_ddp_comp *comp, unsigned int idx);
-	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx);
+		       unsigned int h, unsigned int vrefresh,
+		       unsigned int bpc, void *handle);
+	void (*start)(struct mtk_ddp_comp *comp, void *handle);
+	void (*stop)(struct mtk_ddp_comp *comp, void *handle);
+	void (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc,
+			      void *handle);
+	void (*disable_vblank)(struct mtk_ddp_comp *comp,
+			       void *handle);
+	void (*layer_on)(struct mtk_ddp_comp *comp, unsigned int idx,
+			 void *handle);
+	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx,
+			  void *handle);
 	void (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,
-			     struct mtk_plane_state *state);
+			     struct mtk_plane_state *state,
+			     void *handle);
 	void (*gamma_set)(struct mtk_ddp_comp *comp,
-			  struct drm_crtc_state *state);
-	unsigned int (*layer_nr)(struct mtk_ddp_comp *comp);
-        void (*connect)(struct mtk_ddp_comp *comp, enum mtk_ddp_comp_id prev);
+			  struct drm_crtc_state *state,
+			  void *handle);
+	unsigned int (*layer_nr)(struct mtk_ddp_comp *comp, void *handle);
+        void (*connect)(struct mtk_ddp_comp *comp, enum mtk_ddp_comp_id prev,
+                        void *handle);
 };
 
 struct mtk_ddp_comp {
@@ -99,79 +107,90 @@ struct mtk_ddp_comp {
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
 				       unsigned int w, unsigned int h,
-				       unsigned int vrefresh, unsigned int bpc)
+				       unsigned int vrefresh, unsigned int bpc,
+				       void *handle)
 {
 	if (comp->funcs && comp->funcs->config)
-		comp->funcs->config(comp, w, h, vrefresh, bpc);
+		comp->funcs->config(comp, w, h, vrefresh, bpc, handle);
 }
 
-static inline void mtk_ddp_comp_start(struct mtk_ddp_comp *comp)
+static inline void mtk_ddp_comp_start(struct mtk_ddp_comp *comp,
+				      void *handle)
 {
 	if (comp->funcs && comp->funcs->start)
-		comp->funcs->start(comp);
+		comp->funcs->start(comp, handle);
 }
 
-static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp)
+static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp,
+				     void *handle)
 {
 	if (comp->funcs && comp->funcs->stop)
-		comp->funcs->stop(comp);
+		comp->funcs->stop(comp, handle);
 }
 
 static inline void mtk_ddp_comp_enable_vblank(struct mtk_ddp_comp *comp,
-					      struct drm_crtc *crtc)
+					      struct drm_crtc *crtc,
+					      void *handle)
 {
 	if (comp->funcs && comp->funcs->enable_vblank)
-		comp->funcs->enable_vblank(comp, crtc);
+		comp->funcs->enable_vblank(comp, crtc, handle);
 }
 
-static inline void mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp)
+static inline void mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp,
+					       void *handle)
 {
 	if (comp->funcs && comp->funcs->disable_vblank)
-		comp->funcs->disable_vblank(comp);
+		comp->funcs->disable_vblank(comp, handle);
 }
 
-static inline unsigned int mtk_ddp_comp_layer_nr(struct mtk_ddp_comp *comp)
+static inline unsigned int mtk_ddp_comp_layer_nr(struct mtk_ddp_comp *comp,
+                                                 void *handle)
 {
 	if (comp->funcs && comp->funcs->layer_nr)
-		return comp->funcs->layer_nr(comp);
+		return comp->funcs->layer_nr(comp, handle);
 
 	return 0;
 }
 
 static inline void mtk_ddp_comp_layer_on(struct mtk_ddp_comp *comp,
-					 unsigned int idx)
+					 unsigned int idx,
+					 void *handle)
 {
 	if (comp->funcs && comp->funcs->layer_on)
-		comp->funcs->layer_on(comp, idx);
+		comp->funcs->layer_on(comp, idx, handle);
 }
 
 static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
-					  unsigned int idx)
+					  unsigned int idx,
+					  void *handle)
 {
 	if (comp->funcs && comp->funcs->layer_off)
-		comp->funcs->layer_off(comp, idx);
+		comp->funcs->layer_off(comp, idx, handle);
 }
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
 					     unsigned int idx,
-					     struct mtk_plane_state *state)
+					     struct mtk_plane_state *state,
+					     void *handle)
 {
 	if (comp->funcs && comp->funcs->layer_config)
-		comp->funcs->layer_config(comp, idx, state);
+		comp->funcs->layer_config(comp, idx, state, handle);
 }
 
 static inline void mtk_ddp_gamma_set(struct mtk_ddp_comp *comp,
-				     struct drm_crtc_state *state)
+				     struct drm_crtc_state *state,
+				     void *handle)
 {
 	if (comp->funcs && comp->funcs->gamma_set)
-		comp->funcs->gamma_set(comp, state);
+		comp->funcs->gamma_set(comp, state, handle);
 }
 
 static inline void mtk_ddp_comp_connect(struct mtk_ddp_comp *comp,
-                                        enum mtk_ddp_comp_id prev)
+                                        enum mtk_ddp_comp_id prev,
+                                        void *handle)
 {
 	if (comp->funcs && comp->funcs->connect)
-		comp->funcs->connect(comp, prev);
+		comp->funcs->connect(comp, prev, handle);
 }
 
 
@@ -183,16 +202,17 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *comp_node,
 int mtk_ddp_comp_register(struct drm_device *drm, struct mtk_ddp_comp *comp);
 void mtk_ddp_comp_unregister(struct drm_device *drm, struct mtk_ddp_comp *comp);
 void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
-		    unsigned int CFG);
-void mtk_ddp_write(unsigned int value, struct mtk_ddp_comp *comp,
-		   unsigned int offset);
+		    unsigned int CFG, void *handle);
+void mtk_ddp_write(unsigned int value,
+                   struct mtk_ddp_comp *comp,
+                   unsigned int offset);
 void mtk_ddp_write_relaxed(unsigned int value,
                            struct mtk_ddp_comp *comp,
                            unsigned int offset);
 void mtk_ddp_write_mask(unsigned int value,
-			struct mtk_ddp_comp *comp,
-			unsigned int offset,
-			unsigned int mask);
+                        struct mtk_ddp_comp *comp,
+                        unsigned int offset,
+                        unsigned int mask);
 enum mtk_ddp_comp_type mtk_ddp_comp_get_type(enum mtk_ddp_comp_id comp_id);
 
 #endif /* MTK_DRM_DDP_COMP_H */

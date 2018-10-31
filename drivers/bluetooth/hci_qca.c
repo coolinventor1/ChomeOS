@@ -469,6 +469,7 @@ static int qca_open(struct hci_uart *hu)
 		return -ENOMEM;
 	}
 
+	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
 	INIT_WORK(&qca->ws_awake_rx, qca_wq_awake_rx);
 	INIT_WORK(&qca->ws_awake_device, qca_wq_awake_device);
 	INIT_WORK(&qca->ws_rx_vote_off, qca_wq_serial_rx_clock_vote_off);
@@ -1193,6 +1194,7 @@ static int qca_setup(struct hci_uart *hu)
 		 * setup for every hci up.
 		 */
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
+		clear_bit(HCI_QUIRK_RESET_ON_CLOSE, &hdev->quirks);
 		hu->hdev->shutdown = qca_power_off;
 		ret = qca_wcn3990_init(hu);
 		if (ret)
@@ -1276,7 +1278,10 @@ static void qca_power_shutdown(struct hci_uart *hu)
 {
 	struct serdev_device *serdev = hu->serdev;
 	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
+	struct qca_data *qca = hu->priv;
 
+	/* With this chip goes into BAD state, Disable IBS */
+	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
 	host_set_baudrate(hu, 2400);
 	hci_uart_set_flow_control(hu, true);
 	serdev_device_write_buf(serdev, &cmd, sizeof(cmd));

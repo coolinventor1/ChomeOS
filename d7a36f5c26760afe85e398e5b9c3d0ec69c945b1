@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "355e027e_fb666f27",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-10-31T18:08:37Z",
+      "side": 1,
+      "message": "# CONFIG_SND_SOC_SOF is not set",
+      "revId": "d7a36f5c26760afe85e398e5b9c3d0ec69c945b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

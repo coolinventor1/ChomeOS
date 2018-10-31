@@ -257,7 +257,7 @@ static void mtk_ovl_connect(struct mtk_ddp_comp *comp,
             prev == DDP_COMPONENT_OVL0_2L || prev == DDP_COMPONENT_OVL1_2L)
                 is_ovl = 1;
 
-        mtk_ddp_write_mask((is_ovl << 2), comp,
+        mtk_ddp_write_mask(handle, (is_ovl << 2), comp,
                            DISP_REG_OVL_DATAPATH_CON, OVL_BGCLR_SEL_IN);
 }
 

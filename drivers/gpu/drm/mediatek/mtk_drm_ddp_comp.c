@@ -84,20 +84,20 @@
 #define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
-void mtk_ddp_write(unsigned int value, struct mtk_ddp_comp *comp,
+void mtk_ddp_write(void *handle, unsigned int value, struct mtk_ddp_comp *comp,
 		   unsigned int offset)
 {
 	writel(value, comp->regs + offset);
 }
 
-void mtk_ddp_write_relaxed(unsigned int value,
+void mtk_ddp_write_relaxed(void *handle, unsigned int value,
                            struct mtk_ddp_comp *comp,
                            unsigned int offset)
 {
 	writel_relaxed(value, comp->regs + offset);
 }
 
-void mtk_ddp_write_mask(unsigned int value,
+void mtk_ddp_write_mask(void *handle, unsigned int value,
 			struct mtk_ddp_comp *comp,
 			unsigned int offset,
 			unsigned int mask)

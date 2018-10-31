@@ -166,6 +166,30 @@
       "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad68fca_05e4b678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-31T15:03:20Z",
+      "side": 1,
+      "message": "Sure, I\u0027m okay with fixing this later, after we figure out the high priority issues, but this needs proper bookkeeping, so that we don\u0027t keep potentially buggy code forever (and possibly hitting the bug later, after we make some changes in the userspace).\n\nPlease:\n- change this CL prefix to \"HACK:\",\n- file a bug for the proper solution,\n- in ipu3_css_set_parameters(), above the first call to ipu3_css_pool_get(), add a comment like below:\n\n /*\n  * TODO(b/\u003cbug number\u003e): If userspace queues more than 4 buffers, the\n  * parameters from previous buffers will be overwritten. Fix the driver\n  * not to allow this.\n  */",
+      "parentUuid": "602085a4_91ae0e19",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "79f79c3069a3c72c8c6b6e5ffaf3c05a7de618ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

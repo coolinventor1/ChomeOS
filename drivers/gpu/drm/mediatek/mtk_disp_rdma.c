@@ -88,7 +88,8 @@ static void rdma_update_bits(struct mtk_ddp_comp *comp, unsigned int reg,
 }
 
 static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
-				   struct drm_crtc *crtc)
+				   struct drm_crtc *crtc,
+				   void *handle)
 {
 	struct mtk_disp_rdma *rdma = comp_to_rdma(comp);
 
@@ -97,7 +98,8 @@ static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
 			 RDMA_FRAME_END_INT);
 }
 
-static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
+static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp,
+				    void *handle)
 {
 	struct mtk_disp_rdma *rdma = comp_to_rdma(comp);
 
@@ -105,20 +107,20 @@ static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
 	rdma_update_bits(comp, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT, 0);
 }
 
-static void mtk_rdma_start(struct mtk_ddp_comp *comp)
+static void mtk_rdma_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
 			 RDMA_ENGINE_EN);
 }
 
-static void mtk_rdma_stop(struct mtk_ddp_comp *comp)
+static void mtk_rdma_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
 }
 
 static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned int width,
 			    unsigned int height, unsigned int vrefresh,
-			    unsigned int bpc)
+			    unsigned int bpc, void *handle)
 {
 	unsigned int threshold;
 	unsigned int reg;

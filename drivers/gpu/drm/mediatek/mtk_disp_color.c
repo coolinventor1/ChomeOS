@@ -53,7 +53,7 @@ static inline struct mtk_disp_color *comp_to_color(struct mtk_ddp_comp *comp)
 
 static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc)
+			     unsigned int bpc, void *handle)
 {
 	struct mtk_disp_color *color = comp_to_color(comp);
 
@@ -61,7 +61,7 @@ static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
 	writel(h, comp->regs + DISP_COLOR_HEIGHT(color));
 }
 
-static void mtk_color_start(struct mtk_ddp_comp *comp)
+static void mtk_color_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	struct mtk_disp_color *color = comp_to_color(comp);
 

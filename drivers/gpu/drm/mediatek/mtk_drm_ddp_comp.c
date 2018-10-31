@@ -109,7 +109,7 @@ void mtk_ddp_write_mask(unsigned int value,
 }
 
 void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
-		    unsigned int CFG)
+		    unsigned int CFG, void *handle)
 {
 	/* If bpc equal to 0, the dithering function didn't be enabled */
 	if (bpc == 0)
@@ -133,96 +133,99 @@ void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
 
 static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int h, unsigned int vrefresh,
-			  unsigned int bpc)
+			  unsigned int bpc, void *handle)
 {
 	writel(w << 16 | h, comp->regs + DISP_OD_SIZE);
 	writel(OD_RELAYMODE, comp->regs + DISP_OD_CFG);
-	mtk_dither_set(comp, bpc, DISP_OD_CFG);
+	mtk_dither_set(comp, bpc, DISP_OD_CFG, handle);
 }
 
-static void mtk_od_start(struct mtk_ddp_comp *comp)
+static void mtk_od_start(struct mtk_ddp_comp *comp,
+			  void *handle)
 {
 	writel(1, comp->regs + DISP_OD_EN);
 }
 
-static void mtk_ufoe_start(struct mtk_ddp_comp *comp)
+static void mtk_ufoe_start(struct mtk_ddp_comp *comp,
+			    void *handle)
 {
 	writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
 }
 
 static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
-			   unsigned int bpc)
+			   unsigned int bpc, void *handle)
 {
 	writel(h << 16 | w, comp->regs + DISP_AAL_SIZE);
 }
 
-static void mtk_aal_start(struct mtk_ddp_comp *comp)
+static void mtk_aal_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel(AAL_EN, comp->regs + DISP_AAL_EN);
 }
 
-static void mtk_aal_stop(struct mtk_ddp_comp *comp)
+static void mtk_aal_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x0, comp->regs + DISP_AAL_EN);
 }
 
 static void mtk_ccorr_config(struct mtk_ddp_comp *comp, unsigned int w,
-                             unsigned int h, unsigned int vrefresh,
-                             unsigned int bpc)
+			     unsigned int h, unsigned int vrefresh,
+			     unsigned int bpc, void *handle)
 {
 	writel(h << 16 | w, comp->regs + DISP_CCORR_SIZE);
 	writel(CCORR_RELAY_MODE, comp->regs + DISP_CCORR_CFG);
 }
 
-static void mtk_ccorr_start(struct mtk_ddp_comp *comp)
+static void mtk_ccorr_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel(CCORR_EN, comp->regs + DISP_CCORR_EN);
 }
 
-static void mtk_ccorr_stop(struct mtk_ddp_comp *comp)
+static void mtk_ccorr_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x0, comp->regs + DISP_CCORR_EN);
 }
 
 static void mtk_dither_config(struct mtk_ddp_comp *comp, unsigned int w,
-                              unsigned int h, unsigned int vrefresh,
-                              unsigned int bpc)
+			      unsigned int h, unsigned int vrefresh,
+			      unsigned int bpc, void *handle)
 {
 	writel(h << 16 | w, comp->regs + DISP_DITHER_SIZE);
 	writel(DITHER_RELAY_MODE, comp->regs + DISP_DITHER_CFG);
 }
 
-static void mtk_dither_start(struct mtk_ddp_comp *comp)
+static void mtk_dither_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel(DITHER_EN, comp->regs + DISP_DITHER_EN);
 }
 
-static void mtk_dither_stop(struct mtk_ddp_comp *comp)
+static void mtk_dither_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x0, comp->regs + DISP_DITHER_EN);
 }
 
 static void mtk_gamma_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc)
+			     unsigned int bpc, void *handle)
 {
 	writel(h << 16 | w, comp->regs + DISP_GAMMA_SIZE);
-	mtk_dither_set(comp, bpc, DISP_GAMMA_CFG);
+	mtk_dither_set(comp, bpc, DISP_GAMMA_CFG, handle);
 }
 
-static void mtk_gamma_start(struct mtk_ddp_comp *comp)
+static void mtk_gamma_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel(GAMMA_EN, comp->regs  + DISP_GAMMA_EN);
 }
 
-static void mtk_gamma_stop(struct mtk_ddp_comp *comp)
+static void mtk_gamma_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x0, comp->regs  + DISP_GAMMA_EN);
 }
 
 static void mtk_gamma_set(struct mtk_ddp_comp *comp,
-			  struct drm_crtc_state *state)
+			  struct drm_crtc_state *state,
+			  void *handle)
 {
 	unsigned int i, reg;
 	struct drm_color_lut *lut;

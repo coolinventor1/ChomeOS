@@ -174,7 +174,7 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 
-	mtk_ddp_comp_enable_vblank(ovl, &mtk_crtc->base);
+	mtk_ddp_comp_enable_vblank(ovl, &mtk_crtc->base, NULL);
 
 	return 0;
 }
@@ -184,7 +184,7 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 
-	mtk_ddp_comp_disable_vblank(ovl);
+	mtk_ddp_comp_disable_vblank(ovl, NULL);
 }
 
 static int mtk_crtc_ddp_clk_enable(struct mtk_drm_crtc *mtk_crtc)
@@ -288,10 +288,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
                         struct mtk_ddp_comp *comp_prev = mtk_crtc->ddp_comp[i-1];
                         prev = comp_prev->id;
                 }
-                mtk_ddp_comp_connect(comp, prev);
+                mtk_ddp_comp_connect(comp, prev, NULL);
 
-		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc);
-		mtk_ddp_comp_start(comp);
+		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
+		mtk_ddp_comp_start(comp, NULL);
 	}
 
 	/* Initially configure all planes */
@@ -299,7 +299,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
                 struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
-                unsigned int comp_layer_nr = mtk_ddp_comp_layer_nr(comp);
+                unsigned int comp_layer_nr = mtk_ddp_comp_layer_nr(comp, NULL);
                 unsigned int local_layer = 0;
 
 		plane_state = to_mtk_plane_state(plane->state);
@@ -310,7 +310,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
                 } else
                         local_layer = i;
 		mtk_ddp_comp_layer_config(comp , local_layer,
-					  plane_state);
+					  plane_state, NULL);
 	}
 
 	return 0;
@@ -329,7 +329,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 
 	DRM_DEBUG_DRIVER("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
-		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i]);
+		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], NULL);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_disp_mutex_remove_comp(mtk_crtc->mutex,
 					   mtk_crtc->ddp_comp[i]->id);
@@ -355,7 +355,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 	unsigned int i;
-        unsigned int comp_layer_nr = mtk_ddp_comp_layer_nr(ovl);
+        unsigned int comp_layer_nr = mtk_ddp_comp_layer_nr(ovl, NULL);
         unsigned int local_layer = 0;
 
 	/*
@@ -366,7 +366,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
 	if (state->pending_config) {
 		mtk_ddp_comp_config(ovl, state->pending_width,
 				    state->pending_height,
-				    state->pending_vrefresh, 0);
+				    state->pending_vrefresh, 0, NULL);
 
 		state->pending_config = false;
 	}
@@ -385,7 +385,8 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
                                 } else
                                         local_layer = i;
 
-				mtk_ddp_comp_layer_config(ovl, local_layer, plane_state);
+				mtk_ddp_comp_layer_config(ovl, local_layer,
+                                                          plane_state, NULL);
 				plane_state->pending.config = false;
 			}
 		}
@@ -492,7 +493,8 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		mtk_crtc->pending_planes = true;
 	if (crtc->state->color_mgmt_changed)
 		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
-			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state);
+			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state,
+                                          NULL);
 
 	if (priv->data->shadow_register) {
 		mtk_disp_mutex_acquire(mtk_crtc->mutex);
@@ -615,11 +617,11 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		mtk_crtc->ddp_comp[i] = comp;
 	}
 
-	mtk_crtc->layer_nr = mtk_ddp_comp_layer_nr(mtk_crtc->ddp_comp[0]);
+	mtk_crtc->layer_nr = mtk_ddp_comp_layer_nr(mtk_crtc->ddp_comp[0], NULL);
         if (mtk_crtc->ddp_comp_nr > 1 &&
             mtk_ddp_comp_get_type(mtk_crtc->ddp_comp[1]->id) == MTK_DISP_OVL)
                 mtk_crtc->layer_nr +=
-                mtk_ddp_comp_layer_nr(mtk_crtc->ddp_comp[1]);
+                mtk_ddp_comp_layer_nr(mtk_crtc->ddp_comp[1], NULL);
 	mtk_crtc->planes = devm_kzalloc(dev, mtk_crtc->layer_nr *
 					sizeof(struct drm_plane),
 					GFP_KERNEL);

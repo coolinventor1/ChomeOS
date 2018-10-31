@@ -98,7 +98,8 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 }
 
 static void mtk_ovl_enable_vblank(struct mtk_ddp_comp *comp,
-				  struct drm_crtc *crtc)
+				  struct drm_crtc *crtc,
+				  void *handle)
 {
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 
@@ -107,7 +108,8 @@ static void mtk_ovl_enable_vblank(struct mtk_ddp_comp *comp,
 	writel_relaxed(OVL_FME_CPL_INT, comp->regs + DISP_REG_OVL_INTEN);
 }
 
-static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp)
+static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp,
+				   void *handle)
 {
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 
@@ -115,19 +117,19 @@ static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp)
 	writel_relaxed(0x0, comp->regs + DISP_REG_OVL_INTEN);
 }
 
-static void mtk_ovl_start(struct mtk_ddp_comp *comp)
+static void mtk_ovl_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x1, comp->regs + DISP_REG_OVL_EN);
 }
 
-static void mtk_ovl_stop(struct mtk_ddp_comp *comp)
+static void mtk_ovl_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	writel_relaxed(0x0, comp->regs + DISP_REG_OVL_EN);
 }
 
 static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
-			   unsigned int bpc)
+			   unsigned int bpc, void *handle)
 {
 	if (w != 0 && h != 0)
 		writel_relaxed(h << 16 | w, comp->regs + DISP_REG_OVL_ROI_SIZE);
@@ -137,7 +139,7 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 	writel(0x0, comp->regs + DISP_REG_OVL_RST);
 }
 
-static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp)
+static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp, void *handle)
 {
         if (comp->id == DDP_COMPONENT_OVL0_2L ||
             comp->id == DDP_COMPONENT_OVL1_2L)
@@ -146,7 +148,8 @@ static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp)
                 return 4;
 }
 
-static void mtk_ovl_layer_on(struct mtk_ddp_comp *comp, unsigned int idx)
+static void mtk_ovl_layer_on(struct mtk_ddp_comp *comp, unsigned int idx,
+			     void *handle)
 {
 	unsigned int reg;
 	unsigned int gmc_thrshd_l;
@@ -171,7 +174,8 @@ static void mtk_ovl_layer_on(struct mtk_ddp_comp *comp, unsigned int idx)
 	writel(reg, comp->regs + DISP_REG_OVL_SRC_CON);
 }
 
-static void mtk_ovl_layer_off(struct mtk_ddp_comp *comp, unsigned int idx)
+static void mtk_ovl_layer_off(struct mtk_ddp_comp *comp, unsigned int idx,
+			      void *handle)
 {
 	unsigned int reg;
 
@@ -214,7 +218,8 @@ static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 }
 
 static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
-				 struct mtk_plane_state *state)
+				 struct mtk_plane_state *state,
+				 void *handle)
 {
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 	struct mtk_plane_pending_state *pending = &state->pending;
@@ -226,7 +231,7 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	unsigned int con;
 
 	if (!pending->enable)
-		mtk_ovl_layer_off(comp, idx);
+		mtk_ovl_layer_off(comp, idx, handle);
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (idx != 0)
@@ -239,11 +244,12 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	writel_relaxed(addr, comp->regs + DISP_REG_OVL_ADDR(ovl, idx));
 
 	if (pending->enable)
-		mtk_ovl_layer_on(comp, idx);
+		mtk_ovl_layer_on(comp, idx, handle);
 }
 
 static void mtk_ovl_connect(struct mtk_ddp_comp *comp,
-                            enum mtk_ddp_comp_id prev)
+                            enum mtk_ddp_comp_id prev,
+                            void *handle)
 {
         int is_ovl = 0;
 
@@ -251,7 +257,7 @@ static void mtk_ovl_connect(struct mtk_ddp_comp *comp,
             prev == DDP_COMPONENT_OVL0_2L || prev == DDP_COMPONENT_OVL1_2L)
                 is_ovl = 1;
 
-        mtk_ddp_write_mask((is_ovl << 2), comp,
+        mtk_ddp_write_mask(handle, (is_ovl << 2), comp,
                            DISP_REG_OVL_DATAPATH_CON, OVL_BGCLR_SEL_IN);
 }
 

@@ -3,6 +3,8 @@
  * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  */
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/of_device.h>
@@ -134,6 +136,7 @@ static int sdm845_snd_hw_params(struct snd_pcm_substream *substream,
 			dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
 		break;
 	case SECONDARY_MI2S_TX:
+		dev_dbg(rtd->dev, "@@ %s: set clk on SECONDARY_MI2S_TX to %d\n", __func__, SEC_I2S_BCLK_RATE);
 		snd_soc_dai_set_sysclk(cpu_dai,
 			Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
 			SEC_I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
@@ -210,6 +213,8 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 	int j;
 	int ret;
 
+	dev_dbg(card->dev, "@@sdm845 %s: start\n", __func__);
+	dev_dbg(card->dev, "@@sdm845 %s: cpu_dai->id: %x\n", __func__, cpu_dai->id);
 	switch (cpu_dai->id) {
 	case PRIMARY_MI2S_RX:
 	case PRIMARY_MI2S_TX:
@@ -227,6 +232,7 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 		break;
 
 	case SECONDARY_MI2S_TX:
+		dev_dbg(card->dev, "@@sdm845 %s: set bclk to %d\n", __func__, SEC_I2S_BCLK_RATE);
 		if (++(data->sec_mi2s_clk_count) == 1) {
 			snd_soc_dai_set_sysclk(cpu_dai,
 				Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
@@ -331,9 +337,11 @@ static int sdm845_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 					SNDRV_PCM_HW_PARAM_CHANNELS);
 	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
 
+	dev_dbg(rtd->dev, "@@sdm845 %s: set format start\n", __func__);
 	rate->min = rate->max = DEFAULT_SAMPLE_RATE_48K;
 	channels->min = channels->max = 2;
 	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
+	dev_dbg(rtd->dev, "@@sdm845 %s: set format done\n", __func__);
 
 	return 0;
 }

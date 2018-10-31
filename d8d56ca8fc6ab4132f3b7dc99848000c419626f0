@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dee2904d_1fbafef1",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-10-31T23:00:03Z",
+      "side": 1,
+      "message": "The sizeof formula is more descriptive.",
+      "parentUuid": "6ddb7caa_539c76fe",
+      "revId": "d8d56ca8fc6ab4132f3b7dc99848000c419626f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61424183_9a62e0cd",
         "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
         "patchSetId": 5

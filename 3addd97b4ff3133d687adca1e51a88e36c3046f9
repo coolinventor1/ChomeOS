@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f5fe1e_bb00c248",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "Why uintptr_t? Either \"const struct super_block *sb\" or \"const void *sb_identity\".",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc49d78_ee9cd725",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "Would prefer if unlock was done in a single place, so please use \"found\" temporary.",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb19e29_bb8dd3c5",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "I do not believe it has anything to do with RCU.\n\nI think it is also possible if you remount the filesystem with new mount flags, but I do not think we care.",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6f0064_ade09c06",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "That\u0027s now how hash_for_each_safe() works. It is only safe form removals by the same thread. You need to take the spinlock before and release it after.",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908d806b_d210bf56",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "Same here, take spinlock before the hash_for_each_possible_safe().",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae77da7_e7cc3a12",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "Can there be multiple? If not, break?",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8c3af0_9b222540",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "I think this all can be solved with allocating extra memory and using strsep().",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3b308e_1eb6a18c",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "static? Also it is not good to lose constness.",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9805a1f5_f10c00af",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T19:13:21Z",
+      "side": 1,
+      "message": "memscan() + strncmp()?",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -854,6 +854,9 @@ static void intel_psr_exit(struct drm_i915_private *dev_priv)
 {
 	u32 val;
 
+
+	DRM_DEBUG_KMS("MSA: PSR EXIT\n");
+
 	if (!dev_priv->psr.active)
 		return;
 

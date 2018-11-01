@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1e69fe_0acaafb0",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_mem_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-01T00:03:55Z",
+      "side": 1,
+      "message": "IIRC in our system this number was always 0",
+      "range": {
+        "startLine": 395,
+        "startChar": 8,
+        "endLine": 395,
+        "endChar": 26
+      },
+      "revId": "34fda1425261675fca385f46839f5fdd055be2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a732752_f0e70aa6",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "The super_block pointer needs to be the key into the hash table (since that will be the key we will have to go off of in chromiumos_security_inode_follow_link). uintptr_t works, not sure if there\u0027s anything else that does.",
+      "parentUuid": "56f5fe1e_bb00c248",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc49d78_ee9cd725",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -33,6 +51,24 @@
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213c0785_fe6f676a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cc49d78_ee9cd725",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b14090ac_cc2b9527",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Yeah good point.",
+      "parentUuid": "eeb19e29_bb8dd3c5",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6f0064_ade09c06",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -67,6 +121,24 @@
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96867ea7_5fab3c61",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Ah yeah. Makes sense.",
+      "parentUuid": "3c6f0064_ade09c06",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8c5a847a_a7dcb77c",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908d806b_d210bf56",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae77da7_e7cc3a12",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "8f7122f6_4b4f1b03",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Nope. Done.",
+      "parentUuid": "4ae77da7_e7cc3a12",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f8c3af0_9b222540",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -115,6 +223,24 @@
       "writtenOn": "2018-10-31T19:13:21Z",
       "side": 1,
       "message": "I think this all can be solved with allocating extra memory and using strsep().",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb830b8_d4da6177",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Not sure what you mean by extra memory, but I think strsep searches for one or more single-character token separators. Not sure how this could be done with character-based token separators.",
+      "parentUuid": "7f8c3af0_9b222540",
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "6bb8fecb_9832f9ad",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3b308e_1eb6a18c",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9805a1f5_f10c00af",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -149,6 +293,24 @@
       "writtenOn": "2018-10-31T19:13:21Z",
       "side": 1,
       "message": "memscan() + strncmp()?",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e799aa9_b6dbbe23",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-01T22:00:25Z",
+      "side": 1,
+      "message": "memscan() for the null byte and then strncmp() as an optimization instead of doing a bunch of memcmp()\u0027s ?",
+      "parentUuid": "9805a1f5_f10c00af",
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

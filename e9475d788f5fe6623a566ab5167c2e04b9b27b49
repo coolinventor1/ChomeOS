@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e1bbcb_f804e65b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-01T09:51:27Z",
+      "side": 1,
+      "message": "nit: If you put this on the next line, they\u0027ll all nicely align.",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "e9475d788f5fe6623a566ab5167c2e04b9b27b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544e43e4_7bb67076",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-01T09:51:27Z",
+      "side": 1,
+      "message": "Please add a newline at EOF.",
+      "revId": "e9475d788f5fe6623a566ab5167c2e04b9b27b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

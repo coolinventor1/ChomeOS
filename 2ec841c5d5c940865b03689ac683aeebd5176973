@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a24869d_03942501",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-01T09:36:36Z",
+      "side": 1,
+      "message": "That\u0027s a large number of tabs, I\u0027d do:\n\n\\tgpio-line-names \u003d\n\\t\\t\"SPI_AP_EC_CS_L\",\n\\t\\t\"SPI_AP_EC_CS_L\",",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "2ec841c5d5c940865b03689ac683aeebd5176973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cac3eb0_447ddd30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-01T09:36:36Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "2ec841c5d5c940865b03689ac683aeebd5176973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

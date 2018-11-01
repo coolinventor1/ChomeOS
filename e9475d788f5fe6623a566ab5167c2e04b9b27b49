@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "27c47044_150e1fa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-01T09:52:20Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8183: kukui-rev1: Add gpio-line-names property.\n\n(add CHROMIUM, and mention kukui)",
+      "revId": "e9475d788f5fe6623a566ab5167c2e04b9b27b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5e1bbcb_f804e65b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
         "patchSetId": 2

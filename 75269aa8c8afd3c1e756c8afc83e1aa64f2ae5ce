@@ -16,6 +16,24 @@
       "revId": "75269aa8c8afd3c1e756c8afc83e1aa64f2ae5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3230a8_1172ca89",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-11-01T20:51:19Z",
+      "side": 0,
+      "message": "See reasoning here https://github.com/thesofproject/linux/pull/42/files",
+      "parentUuid": "a0e5ee27_3d40cf69",
+      "revId": "75269aa8c8afd3c1e756c8afc83e1aa64f2ae5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

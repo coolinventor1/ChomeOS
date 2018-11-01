@@ -22,6 +22,29 @@
       "revId": "34fda1425261675fca385f46839f5fdd055be2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df38021b_858ce77c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_mem_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-01T03:05:10Z",
+      "side": 1,
+      "message": "Always using mutex_trylock should be sufficient for the mali shrinker. Some other gpu shrinkers also use try lock.\nhttps://cs.corp.google.com/search/?q\u003dSHRINK_STOP+file:%5Esrc/third_party/kernel/v4%5C.4/drivers/gpu/+package:%5Echromeos_public$",
+      "range": {
+        "startLine": 428,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 32
+      },
+      "revId": "34fda1425261675fca385f46839f5fdd055be2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -21,7 +21,7 @@
 #define DEFAULT_SAMPLE_RATE_48K		48000
 #define DEFAULT_MCLK_RATE		24576000
 #define DEFAULT_BCLK_RATE		6144000
-#define SEC_I2S_BCLK_RATE		1536000
+#define I2S_BCLK_RATE		1536000
 #define MAXIM_LEFT_DEV_NAME             "max98927.12-003a"
 #define MAXIM_RIGHT_DEV_NAME            "max98927.12-0039"
 
@@ -136,7 +136,7 @@ static int sdm845_snd_hw_params(struct snd_pcm_substream *substream,
 	case SECONDARY_MI2S_TX:
 		snd_soc_dai_set_sysclk(cpu_dai,
 			Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
-			SEC_I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+			I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		break;
 	case QUATERNARY_TDM_RX_0:
 	case QUATERNARY_TDM_TX_0:
@@ -206,6 +206,8 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 	struct sdm845_snd_data *data = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	unsigned int mi2s_codec_dai_fmt = SND_SOC_DAIFMT_NB_NF |
+					SND_SOC_DAIFMT_CBS_CFS;
 
 	int j;
 	int ret;
@@ -220,17 +222,17 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 				DEFAULT_MCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 			snd_soc_dai_set_sysclk(cpu_dai,
 				Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT,
-				DEFAULT_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+				I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		}
 		snd_soc_dai_set_fmt(cpu_dai, fmt);
-		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
+		snd_soc_dai_set_fmt(codec_dai, mi2s_codec_dai_fmt);
 		break;
 
 	case SECONDARY_MI2S_TX:
 		if (++(data->sec_mi2s_clk_count) == 1) {
 			snd_soc_dai_set_sysclk(cpu_dai,
 				Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
-				SEC_I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+				I2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		}
 		snd_soc_dai_set_fmt(cpu_dai, fmt);
 		break;

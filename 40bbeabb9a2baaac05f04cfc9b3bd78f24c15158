@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "204381e8_2de1237f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2018-11-01T21:36:18Z",
+      "side": 1,
+      "message": "CHROMIUM: config:",
+      "revId": "40bbeabb9a2baaac05f04cfc9b3bd78f24c15158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d624b5d_e1d70fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2018-11-01T21:36:18Z",
+      "side": 1,
+      "message": "BUG\u003db:",
+      "revId": "40bbeabb9a2baaac05f04cfc9b3bd78f24c15158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

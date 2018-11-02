@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c3bdb6fa_213d41c3",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-02T21:54:24Z",
+      "side": 1,
+      "message": "I keep forgetting about hash...",
+      "parentUuid": "6a732752_f0e70aa6",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc49d78_ee9cd725",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -247,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "ce29e84b_d1df87cf",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-02T21:54:24Z",
+      "side": 1,
+      "message": "Aren\u0027t you trying to locate and strip \"nosymfollow\" from string separated by commas? So I\u0027d duplicate orig string, ran stersep() on the duplicate to split at commas, copy everything but \"nosymfollow\" back into orig, move what is needed into copy.\n\nOr am I misreading the code?",
+      "parentUuid": "acb830b8_d4da6177",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a3b308e_1eb6a18c",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -311,6 +347,24 @@
       "side": 1,
       "message": "memscan() for the null byte and then strncmp() as an optimization instead of doing a bunch of memcmp()\u0027s ?",
       "parentUuid": "9805a1f5_f10c00af",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765ea7ac_5f778937",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-02T21:54:24Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "8e799aa9_b6dbbe23",
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

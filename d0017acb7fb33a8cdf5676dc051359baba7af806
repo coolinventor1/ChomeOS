@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1643bd0_55a2270d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-02T21:47:49Z",
+      "side": 1,
+      "message": "Thinking of this piece, I\u0027d feel better if we removed the element from the hlist before freeing.",
+      "revId": "d0017acb7fb33a8cdf5676dc051359baba7af806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

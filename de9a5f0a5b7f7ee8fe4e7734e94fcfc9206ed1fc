@@ -34,6 +34,24 @@
       "revId": "de9a5f0a5b7f7ee8fe4e7734e94fcfc9206ed1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b6b9351_4cd2df28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-02T02:27:28Z",
+      "side": 1,
+      "message": "Thanks! Add this in commit message?",
+      "parentUuid": "13ac7f93_be18a544",
+      "revId": "de9a5f0a5b7f7ee8fe4e7734e94fcfc9206ed1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

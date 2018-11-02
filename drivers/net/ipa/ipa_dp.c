@@ -210,8 +210,6 @@ ipa_wq_write_done_status(int src_pipe, struct ipa_tx_pkt_wrapper *tx_pkt)
 
 	if (likely(tx_pkt))
 		ipa_wq_write_done_common(sys, tx_pkt);
-	else
-		ipa_err("tx_pkt is NULL\n");
 }
 
 /** ipa_write_done() - this function will be (eventually) called when a Tx

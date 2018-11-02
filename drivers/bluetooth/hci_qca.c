@@ -56,6 +56,7 @@
 
 /* Controller states */
 #define STATE_IN_BAND_SLEEP_ENABLED	1
+#define STATE_DEVICE_BOOTING		2
 
 #define IBS_WAKE_RETRANS_TIMEOUT_MS	100
 #define IBS_TX_IDLE_TIMEOUT_MS		2000
@@ -903,6 +904,9 @@ static int qca_recv(struct hci_uart *hu, const void *data, int count)
 	if (!test_bit(HCI_UART_REGISTERED, &hu->flags))
 		return -EUNATCH;
 
+	if (test_bit(STATE_DEVICE_BOOTING, &qca->flags))
+		return 0;
+
 	qca->rx_skb = h4_recv_buf(hu->hdev, qca->rx_skb, data, count,
 				  qca_recv_pkts, ARRAY_SIZE(qca_recv_pkts));
 	if (IS_ERR(qca->rx_skb)) {
@@ -981,9 +985,10 @@ static int qca_set_baudrate(struct hci_dev *hdev, uint8_t baudrate)
 	 * sending change baudrate request to wcn3990 SoC.
 	 */
 	qcadev = serdev_device_get_drvdata(hu->serdev);
-	if (qcadev->btsoc_type == QCA_WCN3990)
+	if (qcadev->btsoc_type == QCA_WCN3990) {
 		hci_uart_set_flow_control(hu, true);
-
+		set_bit(STATE_DEVICE_BOOTING, &qca->flags);
+	}
 	/* Assign commands to change baudrate and packet type. */
 	skb_put_data(skb, cmd, sizeof(cmd));
 	hci_skb_pkt_type(skb) = HCI_COMMAND_PKT;
@@ -999,8 +1004,10 @@ static int qca_set_baudrate(struct hci_dev *hdev, uint8_t baudrate)
 	schedule_timeout(msecs_to_jiffies(BAUDRATE_SETTLE_TIMEOUT_MS));
 	set_current_state(TASK_RUNNING);
 
-	if (qcadev->btsoc_type == QCA_WCN3990)
+	if (qcadev->btsoc_type == QCA_WCN3990) {
 		hci_uart_set_flow_control(hu, false);
+		clear_bit(STATE_DEVICE_BOOTING, &qca->flags);
+	}
 
 	return 0;
 }
@@ -1185,8 +1192,9 @@ static int qca_setup(struct hci_uart *hu)
 
 	/* Patch downloading has to be done without IBS mode */
 	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
-
+	clear_bit(STATE_DEVICE_BOOTING, &qca->flags);
 	if (qcadev->btsoc_type == QCA_WCN3990) {
+		set_bit(STATE_DEVICE_BOOTING, &qca->flags);
 		bt_dev_info(hdev, "setting up wcn3990");
 
 		/* Enable NON_PERSISTENT_SETUP QUIRK to ensure to execute
@@ -1194,7 +1202,9 @@ static int qca_setup(struct hci_uart *hu)
 		 */
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
 		hu->hdev->shutdown = qca_power_off;
+
 		ret = qca_wcn3990_init(hu);
+		clear_bit(STATE_DEVICE_BOOTING, &qca->flags);
 		if (ret)
 			return ret;
 
@@ -1276,7 +1286,13 @@ static void qca_power_shutdown(struct hci_uart *hu)
 {
 	struct serdev_device *serdev = hu->serdev;
 	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
+	struct qca_data *qca = hu->priv;
 
+	/* As the chip is going into shutdown state, Set the device
+	 * state to booting state, to discard the stray bytes logged
+	 * in Rx channel.
+	 */
+	set_bit(STATE_DEVICE_BOOTING, &qca->flags);
 	host_set_baudrate(hu, 2400);
 	hci_uart_set_flow_control(hu, true);
 	serdev_device_write_buf(serdev, &cmd, sizeof(cmd));

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2013a875_779892f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-02T14:01:30Z",
+      "side": 1,
+      "message": "The tag here should be WIP",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "7528d6023e1589220f6784938212c6efce5e2002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43ca22b8_e58a945c",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-02T14:01:30Z",
+      "side": 1,
+      "message": "opp has an opp_table member, can you use that instead of requiring another parameter?\nhttps://elixir.bootlin.com/linux/latest/source/drivers/opp/opp.h#L87",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "7528d6023e1589220f6784938212c6efce5e2002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

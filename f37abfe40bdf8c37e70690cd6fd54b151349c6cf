@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5808e652_3d1526b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Let\u0027s make it HACK:",
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c15c9a_7c010291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Let\u0027s describe what and why we did here.",
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c47c1f5_dd8f54f5",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Let\u0027s limit this to source buffers only.",
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0544a09b_2c3f96fd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Hmm, this should be \"src\", shouldn\u0027t it?",
+      "range": {
+        "startLine": 871,
+        "startChar": 13,
+        "endLine": 871,
+        "endChar": 16
+      },
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d16e1cf2_b4406c98",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_vp8e.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfaab075_0b474881",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_vp8e.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-02T08:19:43Z",
+      "side": 1,
+      "message": "src?",
+      "range": {
+        "startLine": 409,
+        "startChar": 13,
+        "endLine": 409,
+        "endChar": 16
+      },
+      "revId": "f37abfe40bdf8c37e70690cd6fd54b151349c6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

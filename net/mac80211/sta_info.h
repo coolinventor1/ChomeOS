@@ -333,6 +333,14 @@ struct ieee80211_fast_rx {
 /* we use only values in the range 0-100, so pick a large precision */
 DECLARE_EWMA(mesh_fail_avg, 20, 8)
 
+/* To collect multicast broadcast stats */
+struct mc_bc_stats {
+	u64 mc_pkts;
+	u64 mc_bytes;
+	u64 bc_pkts;
+	u64 bc_bytes;
+};
+
 /**
  * struct mesh_sta - mesh STA information
  * @plink_lock: serialize access to plink fields
@@ -529,6 +537,7 @@ struct sta_info {
 	__le16 last_seq_ctrl[IEEE80211_NUM_TIDS + 1];
 
 	/* Updated from TX status path only, no locking requirements */
+	struct mc_bc_stats mc_bc_stat;
 	struct {
 		unsigned long filtered;
 		unsigned long retry_failed, retry_count;

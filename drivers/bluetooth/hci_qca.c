@@ -1201,6 +1201,7 @@ static int qca_setup(struct hci_uart *hu)
 		 * setup for every hci up.
 		 */
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
+		clear_bit(HCI_QUIRK_RESET_ON_CLOSE, &hdev->quirks);
 		hu->hdev->shutdown = qca_power_off;
 
 		ret = qca_wcn3990_init(hu);
@@ -1293,6 +1294,9 @@ static void qca_power_shutdown(struct hci_uart *hu)
 	 * in Rx channel.
 	 */
 	set_bit(STATE_DEVICE_BOOTING, &qca->flags);
+	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
+	qca_flush(hu);
+
 	host_set_baudrate(hu, 2400);
 	hci_uart_set_flow_control(hu, true);
 	serdev_device_write_buf(serdev, &cmd, sizeof(cmd));

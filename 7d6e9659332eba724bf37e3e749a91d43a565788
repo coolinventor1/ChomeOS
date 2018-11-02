@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be329240_2b9e280c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-02T00:15:56Z",
+      "side": 1,
+      "message": "This does not match the new driver.\n\nI think we need something like this, but then I get some errors on boot:\n\n[    0.691522] mt8183-pinctrl 1000b000.pinctrl: Can not eint mode\n[    0.697322] genirq: Failed to request resources for mt6397-pmic (irq 189) on irqchip mt-eint\n[    0.705775] mt6397 1000d000.pwrap:mt6358: failed to register irq\u003d189; err: -524\n[    0.713070] mt6397: probe of 1000d000.pwrap:mt6358 failed with error -524\n...\n[    0.867220] mt8183-pinctrl 1000b000.pinctrl: pin_config_group_set op failed for group 123\n[    0.875344] mtk-msdc 11230000.mmc: Error applying setting, reverse things back\n\n\tpio: pinctrl@1000b000 {\n\t\tcompatible \u003d \"mediatek,mt8183-pinctrl\";\n\t\treg \u003d\t\u003c0 0x1000b000 0 0x1000\u003e,\n\t\t\t\u003c0 0x10005000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11f20000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11e80000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11e70000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11e90000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11d30000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11d20000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11c50000 0 0x1000\u003e,\n\t\t\t\u003c0 0x11f30000 0 0x1000\u003e;\n\t\treg-names \u003d \"eint\", \"iocfg0\", \"iocfg1\", \"iocfg2\", \"iocfg3\",\n\t\t\t\"iocfg4\", \"iocfg5\", \"iocfg6\", \"iocfg7\", \"iocfg8\";\n\t\tpins-are-numbered;\n\t\tgpio-controller;\n\t\t#gpio-cells \u003d \u003c2\u003e;\n\t\tinterrupt-controller;\n\t\t#interrupt-cells \u003d \u003c4\u003e;\n\t\tinterrupts \u003d \u003cGIC_SPI 177 IRQ_TYPE_LEVEL_HIGH\u003e;\n\t};",
+      "revId": "7d6e9659332eba724bf37e3e749a91d43a565788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

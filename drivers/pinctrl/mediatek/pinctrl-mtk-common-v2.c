@@ -288,11 +288,11 @@ static int mtk_xt_set_gpio_as_eint(void *data, unsigned long eint_n)
 	err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_DIR, MTK_INPUT);
 	if (err)
 		return err;
-
+/*
 	err = mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_SMT, MTK_ENABLE);
 	if (err)
 		return err;
-
+*/
 	return 0;
 }
 

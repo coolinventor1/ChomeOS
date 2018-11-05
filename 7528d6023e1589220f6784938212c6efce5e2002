@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fd57b3a_ea9383ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2018-11-05T02:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2013a875_779892f1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "7528d6023e1589220f6784938212c6efce5e2002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ca22b8_e58a945c",
         "filename": "drivers/opp/core.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7528d6023e1589220f6784938212c6efce5e2002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd48681_69e64d3f",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2018-11-05T02:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ca22b8_e58a945c",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "7528d6023e1589220f6784938212c6efce5e2002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -122,14 +122,10 @@ static const struct snd_soc_dapm_route kabylake_map[] = {
 	{ "DP", NULL, "hif6 Output" },
 
 	/* CODEC BE connections */
-	{ "Left HiFi Playback", NULL, "ssp0 Tx" },
-	{ "Right HiFi Playback", NULL, "ssp0 Tx" },
 	{ "ssp0 Tx", NULL, "spk_out" },
 
 	/* IV feedback path */
 	{ "codec0_fb_in", NULL, "ssp0 Rx"},
-	{ "ssp0 Rx", NULL, "Left HiFi Capture" },
-	{ "ssp0 Rx", NULL, "Right HiFi Capture" },
 
 	/* AEC capture path */
 	{ "echo_ref_out", NULL, "ssp0 Rx" },
@@ -138,11 +134,8 @@ static const struct snd_soc_dapm_route kabylake_map[] = {
 	{ "dmic01_hifi", NULL, "DMIC01 Rx" },
 	{ "DMIC01 Rx", NULL, "DMIC AIF" },
 
-	{ "hifi1", NULL, "iDisp1 Tx" },
 	{ "iDisp1 Tx", NULL, "iDisp1_out" },
-	{ "hifi2", NULL, "iDisp2 Tx" },
 	{ "iDisp2 Tx", NULL, "iDisp2_out" },
-	{ "hifi3", NULL, "iDisp3 Tx"},
 	{ "iDisp3 Tx", NULL, "iDisp3_out"},
 };
 

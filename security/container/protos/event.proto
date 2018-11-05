@@ -22,8 +22,9 @@ message ProcessArguments {
 }
 
 enum DescriptorType {
-  FILE = 0;
-  SOCKET = 1;
+  UNKNOWN = 0;
+  FILE = 1;
+  SOCKET = 2;
 }
 
 message Streams {

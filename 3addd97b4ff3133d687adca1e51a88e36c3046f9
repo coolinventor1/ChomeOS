@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "cefd4b3e_3c0bc42a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-05T22:15:55Z",
+      "side": 1,
+      "message": "Yeah I like that better. Done.",
+      "parentUuid": "ce29e84b_d1df87cf",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a3b308e_1eb6a18c",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 25
@@ -365,6 +383,24 @@
       "side": 1,
       "message": "Yes.",
       "parentUuid": "8e799aa9_b6dbbe23",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9dfdcf_644bdb50",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-05T22:15:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure memscan() makes sense here. I feel like we should either use this implementation of memmem() or use strlen() plus memcmp (which would be much more hard coded to the exact spot where we put \"nosymflw\"). In the case where \"nosymflw\" isn\u0027t in the string then seems like the memscan() option would do a bunch of scans for a mostly-null buffer, unless you stop soon after the string is over, in which case strlen() would be better anyway I think? Either way is fine with me.",
+      "parentUuid": "765ea7ac_5f778937",
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -218,6 +218,8 @@
 	pinctrl-0 = <&i2c5_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 
 	codec: da7219@1a {
 		compatible = "dlg,da7219";

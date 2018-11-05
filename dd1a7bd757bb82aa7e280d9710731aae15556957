@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ed3ad0_d2ea6b82",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2018-11-05T18:46:04Z",
+      "side": 1,
+      "message": "I just realized trigger callback is atomic (non-schedulable). can we not use snprintf?",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce032ca8_b23c45d7",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2018-11-05T18:46:04Z",
+      "side": 1,
+      "message": "can we avoid print statements in atomic call?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d3a4b0_b6cbab45",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2018-11-05T18:46:04Z",
+      "side": 1,
+      "message": "Will using snd_soc_dapm_sync_unlocked help?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

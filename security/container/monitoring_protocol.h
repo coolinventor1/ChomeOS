@@ -13,3 +13,17 @@ struct csm_msg_hdr {
 	__le32 msg_type;
 	__le32 msg_length;
 };
+
+/* The process uuid is a 128-bits identifier */
+#define PROCESS_UUID_BYTESIZE 16
+#define PROCESS_UUID_STR_SIZE ((PROCESS_UUID_BYTESIZE * 2) + 1)
+
+/* The entire structure forms the collision domain. */
+union process_uuid {
+	struct {
+		__u32 machineid;
+		__u64 start_time;
+		__u32 tgid;
+	} __attribute__((packed));
+	__u8 data[PROCESS_UUID_BYTESIZE];
+};

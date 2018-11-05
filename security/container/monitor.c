@@ -89,7 +89,6 @@ static const struct file_operations csm_enabled_fops = {
 	.write = csm_enabled_write,
 };
 
-
 static struct security_hook_list csm_hooks[] __lsm_ro_after_init = {
 	LSM_HOOK_INIT(bprm_check_security, csm_bprm_check_security),
 };
@@ -99,6 +98,10 @@ static int __init csm_hooks_init(void)
 	int err;
 
 	err = vsock_initialize();
+	if (err)
+		return err;
+
+	err = process_initialize();
 	if (err)
 		return err;
 

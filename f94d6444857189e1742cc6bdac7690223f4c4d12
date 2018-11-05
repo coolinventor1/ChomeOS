@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "729684b1_4ab7f5fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-11-05T19:28:21Z",
+      "side": 1,
+      "message": "Please compress this commit message so it summarizes the change overall instead of telling the reader abou a bunch of seemingly unrelated changes.",
+      "revId": "f94d6444857189e1742cc6bdac7690223f4c4d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

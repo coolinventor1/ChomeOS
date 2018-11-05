@@ -34,6 +34,24 @@
       "revId": "d0017acb7fb33a8cdf5676dc051359baba7af806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69cb3b91_1f215ab8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-05T18:27:12Z",
+      "side": 1,
+      "message": "That\u0027s right, each instance of free_list is only accessed by a single thread, so no locking is needed.",
+      "parentUuid": "8cbf8e77_ec4d2463",
+      "revId": "d0017acb7fb33a8cdf5676dc051359baba7af806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

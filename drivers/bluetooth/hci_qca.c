@@ -447,6 +447,29 @@ static void hci_ibs_wake_retrans_timeout(struct timer_list *t)
 		hci_uart_tx_wakeup(hu);
 }
 
+static void qca_setup_ibs_timers(struct hci_uart *hu,
+				 enum qca_btsoc_type btsoc_type)
+{
+	struct qca_data *qca = hu->priv;
+
+	timer_setup(&qca->wake_retrans_timer, hci_ibs_wake_retrans_timeout, 0);
+	qca->wake_retrans = IBS_WAKE_RETRANS_TIMEOUT_MS;
+
+	timer_setup(&qca->tx_idle_timer, hci_ibs_tx_idle_timeout, 0);
+	qca->tx_idle_delay = IBS_TX_IDLE_TIMEOUT_MS;
+
+	BT_DBG("HCI_UART_QCA open, tx_idle_delay=%u, wake_retrans=%u",
+	       qca->tx_idle_delay, qca->wake_retrans);
+
+	if (btsoc_type == QCA_WCN3990) {
+		qca->tx_ibs_state = HCI_IBS_TX_AWAKE;
+		qca->rx_ibs_state = HCI_IBS_RX_AWAKE;
+	} else {
+		qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
+		qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
+	}
+}
+
 /* Initialize protocol */
 static int qca_open(struct hci_uart *hu)
 {
@@ -477,9 +500,6 @@ static int qca_open(struct hci_uart *hu)
 
 	qca->hu = hu;
 
-	/* Assume we start with both sides asleep -- extra wakes OK */
-	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
-	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
 
 	/* clocks actually on, but we start votes off */
 	qca->tx_vote = false;
@@ -524,14 +544,7 @@ static int qca_open(struct hci_uart *hu)
 		}
 	}
 
-	timer_setup(&qca->wake_retrans_timer, hci_ibs_wake_retrans_timeout, 0);
-	qca->wake_retrans = IBS_WAKE_RETRANS_TIMEOUT_MS;
-
-	timer_setup(&qca->tx_idle_timer, hci_ibs_tx_idle_timeout, 0);
-	qca->tx_idle_delay = IBS_TX_IDLE_TIMEOUT_MS;
-
-	BT_DBG("HCI_UART_QCA open, tx_idle_delay=%u, wake_retrans=%u",
-	       qca->tx_idle_delay, qca->wake_retrans);
+	qca_setup_ibs_timers(hu, qcadev->btsoc_type);
 
 	return 0;
 }
@@ -1140,6 +1153,9 @@ static int qca_wcn3990_init(struct hci_uart *hu)
 			bt_dev_err(hu->hdev, "failed to open port");
 			return ret;
 		}
+
+		/* Setup IBS timers */
+		qca_setup_ibs_timers(hu, QCA_WCN3990);
 	}
 
 	/* Forcefully enable wcn3990 to enter in to boot mode. */
@@ -1284,6 +1300,16 @@ static void qca_power_shutdown(struct hci_uart *hu)
 {
 	struct serdev_device *serdev = hu->serdev;
 	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
+	struct qca_data *qca = hu->priv;
+
+	/* From this point we go into power off state.
+	 * Stop the IBS timers and discard all the queued
+	 * data.
+	 */
+	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
+	qca_flush(hu);
+	del_timer(&qca->tx_idle_timer);
+	del_timer(&qca->wake_retrans_timer);
 
 	/* From this point we go into power off state,
 	 * disable IBS and discard all the queued data.

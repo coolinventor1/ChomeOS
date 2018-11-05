@@ -42,4 +42,5 @@ int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 		       const void *src_struct);
 
 /* process events functions */
+int process_initialize(void);
 int csm_bprm_check_security(struct linux_binprm *bprm);

@@ -16,6 +16,24 @@
       "revId": "d0017acb7fb33a8cdf5676dc051359baba7af806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbf8e77_ec4d2463",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-11-05T17:10:48Z",
+      "side": 1,
+      "message": "Done. And tested with print statements for each entry being removed and looks good.\n\nAlso, AFAICT we don\u0027t need a spinlock for the free_list since its scope is local to this function and hlist_for_each_entry_safe is safe for that. If 2 processes call \"flush\" concurrently, the spinlock for the hash table should be all that is needed to keep this function safe (in that case whichever caller got the spinlock first would flush all the entries and the other would flush none).",
+      "parentUuid": "a1643bd0_55a2270d",
+      "revId": "d0017acb7fb33a8cdf5676dc051359baba7af806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

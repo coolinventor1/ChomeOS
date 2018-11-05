@@ -120,6 +120,10 @@ static int __init csm_hooks_init(void)
 	if (err)
 		return err;
 
+	err = process_initialize();
+	if (err)
+		return err;
+
 	security_add_hooks(csm_hooks, ARRAY_SIZE(csm_hooks), "csm");
 	pr_info("registered hooks\n");
 	return 0;

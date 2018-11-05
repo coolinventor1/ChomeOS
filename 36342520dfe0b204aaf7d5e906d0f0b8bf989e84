@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "461f1942_7dcab8e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2018-11-05T16:10:22Z",
+      "side": 1,
+      "message": "ath10k_peer_find() is doing a simple search through its list of known peers.  So the issue is that the station\u0027s re-connection time is taking too long, perhaps the station\u0027s slowness or maybe due to congestion on the network.  But this failure leads to catastropic events where the queue gets stuck (beacon stops etc).  This part should be fixed, not just by extending the window of success.  If the station never comes back (for some reason) then does the tx queue still get stuck?",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "36342520dfe0b204aaf7d5e906d0f0b8bf989e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

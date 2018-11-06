@@ -117,6 +117,30 @@
       "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ee1c1e_039207aa",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-06T20:38:42Z",
+      "side": 1,
+      "message": "\u003e we never completely disable the EC as a wake source, do we?\n\nNote that I\u0027m still not 100% sure about this part. There may be cases where we do (accidentally?), in which case, this might make a small behavioral change. But I still don\u0027t have any proof that we *really* ever trigger MOTIONSENSE_SENSOR_FLAG_WAKEUP (and therefore, whether we need powerd policy for the IIO device).",
+      "parentUuid": "86497953_bc63f873",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

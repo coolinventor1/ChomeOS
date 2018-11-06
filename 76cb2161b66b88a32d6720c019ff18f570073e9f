@@ -93,6 +93,30 @@
       "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86497953_bc63f873",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2018-11-06T19:52:42Z",
+      "side": 1,
+      "message": "understood. thanks !!",
+      "parentUuid": "3e033338_3254ff44",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

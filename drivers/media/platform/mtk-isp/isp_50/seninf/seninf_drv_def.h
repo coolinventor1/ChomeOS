@@ -204,5 +204,6 @@ struct seninf_csi_mipi {
 
 #define BASE_VIDIOC_PRIVATE	192		/* 192-255 are private */
 #define VIDIOC_SENINF_SET_CAMTGMUX _IOWR('V', BASE_VIDIOC_PRIVATE + 1, int)
-
+#define VIDIOC_SENINF_DEBUG _IOWR('V', BASE_VIDIOC_PRIVATE + 2, int)
+#define VIDIOC_SENINF_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 3, int)
 #endif /*__SENINF_DRV_DEF_H__ */

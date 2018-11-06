@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da02531a_86bcaac5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-06T19:43:18Z",
+      "side": 1,
+      "message": "Oops, you\u0027re probably right. (On the other hand, one could never accuse the PM core of being well documented.)\n\nI\u0027ll switch back to pm_wakeup_event().",
+      "parentUuid": "c8a0d7ca_060ae54f",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d939d0a_b00cbb97",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-06T19:31:45Z",
       "side": 1,
       "message": "I assume the intention is to set the motion sensor as wake capable by default. Not sure if we need this. \nAlso is powerd controlling the capability of this device waking the system up. For example we do not want a motion sensor to wake us up when the lid is closed.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e033338_3254ff44",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-06T19:43:18Z",
+      "side": 1,
+      "message": "Yes, we need to mark this device as capable. Without this, then the device will never return true for device_may_wakeup() (and so this will never count as a wakeup source).\n\nIt may be true that you\u0027d need to teach powerd to set the policy, if there really is any policy to be set around this. (Hint: these WAKEUP events may never actually trigger at all. I don\u0027t know what device supports this.) On the other hand, powerd never had any policy around this to begin with -- we never completely disable the EC as a wake source, do we?",
+      "parentUuid": "2d939d0a_b00cbb97",
       "range": {
         "startLine": 1029,
         "startChar": 1,

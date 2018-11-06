@@ -404,6 +404,24 @@
       "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f7150d_d470977b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-06T03:43:58Z",
+      "side": 1,
+      "message": "OK, its not hot path, so we can simply leave it as is.",
+      "parentUuid": "ce9dfdcf_644bdb50",
+      "revId": "3addd97b4ff3133d687adca1e51a88e36c3046f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

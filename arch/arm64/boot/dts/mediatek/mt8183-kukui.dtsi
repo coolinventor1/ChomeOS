@@ -457,7 +457,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO82__FUNC_SDA0>,
 				 <PINMUX_GPIO83__FUNC_SCL0>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <11>;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -465,7 +466,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO81__FUNC_SDA1>,
 				 <PINMUX_GPIO84__FUNC_SCL1>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <11>;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -473,7 +475,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO103__FUNC_SCL2>,
 				 <PINMUX_GPIO104__FUNC_SDA2>;
-			bias-pull-up;
+			bias-disable;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -481,7 +484,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO50__FUNC_SCL3>,
 				 <PINMUX_GPIO51__FUNC_SDA3>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <11>;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -489,7 +493,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO105__FUNC_SCL4>,
 				 <PINMUX_GPIO106__FUNC_SDA4>;
-			bias-pull-up;
+			bias-disable;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -497,7 +502,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO48__FUNC_SCL5>,
 				 <PINMUX_GPIO49__FUNC_SDA5>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <11>;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 

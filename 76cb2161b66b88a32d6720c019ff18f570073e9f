@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8a0d7ca_060ae54f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2018-11-06T19:31:45Z",
+      "side": 1,
+      "message": "I might be wrong, but should this not be followed by pm_relax() ?  Why not call pm_wakeup_event(dev, 0).",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d939d0a_b00cbb97",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2018-11-06T19:31:45Z",
+      "side": 1,
+      "message": "I assume the intention is to set the motion sensor as wake capable by default. Not sure if we need this. \nAlso is powerd controlling the capability of this device waking the system up. For example we do not want a motion sensor to wake us up when the lid is closed.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "76cb2161b66b88a32d6720c019ff18f570073e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

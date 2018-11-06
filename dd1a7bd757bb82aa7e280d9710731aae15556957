@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0ffa3de_1e0a3aa1",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-11-06T05:09:32Z",
+      "side": 1,
+      "message": "There is a patch for non-atomic trigger (https://patchwork.kernel.org/patch/4818801/).  I found that all FE PCMs in kbl_da7219_max98373.c have the flag \".nonatomic\".  I was wondering the flag is enough only in FE but not BE.\n\n\nHere is the dump_stack() in the trigger callback:\n[  114.675343] CPU: 1 PID: 2087 Comm: cras Tainted: G        W       4.4.162 #118\n\u003csnip\u003e\n[  114.675404] Call Trace:\n[  114.675421]  [\u003cffffffff9152b26c\u003e] __dump_stack+0x19/0x1b\n[  114.675430]  [\u003cffffffff9152b21e\u003e] dump_stack+0x4f/0x84\n[  114.675440]  [\u003cffffffff919edd70\u003e] ? __switch_to_asm+0x40/0x70\n[  114.675447]  [\u003cffffffff919edd64\u003e] ? __switch_to_asm+0x34/0x70\n[  114.675460]  [\u003cffffffffc07a057d\u003e] kabylake_ssp0_trigger+0x35/0x150 [snd_soc_kbl_da7219_max98373]\n[  114.675468]  [\u003cffffffff919edd64\u003e] ? __switch_to_asm+0x34/0x70\n[  114.675476]  [\u003cffffffff912b271b\u003e] ? __switch_to+0x2f4/0x403\n[  114.675484]  [\u003cffffffff918bbb69\u003e] soc_pcm_trigger+0xf8/0x10d\n[  114.675491]  [\u003cffffffff918ba3f1\u003e] dpcm_do_trigger+0x19/0x3c\n[  114.675497]  [\u003cffffffff918ba2a9\u003e] dpcm_be_dai_trigger+0x10e/0x23d\n[  114.675505]  [\u003cffffffff918bbfdc\u003e] dpcm_fe_dai_do_trigger+0xa6/0x15d\n[  114.675511]  [\u003cffffffff918bb8e4\u003e] dpcm_fe_dai_trigger+0x33/0x35\n[  114.675518]  [\u003cffffffff918a36b8\u003e] snd_pcm_do_stop+0x37/0x3c\n[  114.675528]  [\u003cffffffff918a0c3f\u003e] snd_pcm_action_single+0x3a/0x78\n[  114.675536]  [\u003cffffffff918a0b6e\u003e] snd_pcm_action+0xa0/0xf6\n[  114.675545]  [\u003cffffffff918a0be3\u003e] snd_pcm_stop+0x1f/0x21\n[  114.675551]  [\u003cffffffff918a19b9\u003e] snd_pcm_drop+0x69/0x78\n[  114.675561]  [\u003cffffffff918c264f\u003e] snd_pcm_playback_ioctl+0x60c/0x7fd\n[  114.675570]  [\u003cffffffff91495193\u003e] SyS_ioctl+0x12f/0x252\n[  114.675580]  [\u003cffffffff919ed9a3\u003e] entry_SYSCALL_64_fastpath+0x31/0xab\n\n\nAnd I don\u0027t think it is in atomic context (as you can see \"Comm: cras\").  Could you double check that the \".nonatomic\" in FE is fair enough?",
+      "parentUuid": "65ed3ad0_d2ea6b82",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce032ca8_b23c45d7",
         "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-11-05T18:46:04Z",
       "side": 1,
       "message": "Will using snd_soc_dapm_sync_unlocked help?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa50354_aece80e2",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-11-06T05:09:32Z",
+      "side": 1,
+      "message": "No.  We cannot use snd_soc_dapm_sync_unlocked() at this point (which should hold dapm-\u003ecard-\u003edapm_mutex).\n\n\nIf we cannot use non-atomic trigger in the case, we should find another solution for the bug.",
+      "parentUuid": "e1d3a4b0_b6cbab45",
       "range": {
         "startLine": 225,
         "startChar": 0,

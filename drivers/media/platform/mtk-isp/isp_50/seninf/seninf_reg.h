@@ -21,16 +21,21 @@
 #define MTRUE 1
 #endif
 
-#define mt_reg_sync_writel(v, a) \
-		do {	\
-			__raw_writel((v), (unsigned int *)(&a));	\
-			/* add memory barrier */ \
-			mb();  \
-		} while (0)
+#define SENINF_READ_REG(RegBase, RegName) (unsigned int)ioread32(&(RegBase->RegName.Raw))
+#define SENINF_BITS(RegBase, RegName, FieldName, value)			\
+	do {														\
+		/*mb();*/	\
+		(RegBase->RegName.Bits.FieldName) = (value);			\
+		/*__raw_writel((value), (void __force __iomem *)(&(RegBase->RegName.Bits.FieldName)));*/	\
+		/*printk("SENINF_BITS(0x%x)=(0x%x)\n", RegBase->RegName.Bits.FieldName, value);*/ \
+	} while (0)
 
-#define SENINF_READ_REG(RegBase, RegName) ioread32((void *)&(RegBase->RegName.Raw))
-#define SENINF_WRITE_REG(RegBase, RegName, Value) mt_reg_sync_writel(Value, RegBase->RegName.Raw)
-#define SENINF_BITS(RegBase, RegName, FieldName) (RegBase->RegName.Bits.FieldName)
+#define SENINF_WRITE_REG(RegBase, RegName, Value)				\
+	do {													\
+		__raw_writel((Value), (void __force __iomem *)(&(RegBase->RegName.Raw)));	\
+		/*printk("SENINF_WRITE_REG(0x%lx)=(0x%x)\n",(unsigned long)&(RegBase->RegName.Raw), Value);*/ \
+		/*mb();*/	\
+	} while (0)
 
 /* auto insert ralf auto gen below */
 union MIPI_REG_RX_ANA00_CSI0A {

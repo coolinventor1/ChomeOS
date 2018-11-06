@@ -17,8 +17,8 @@
 
 static int __read_mostly memory_corruption_check = -1;
 
-static unsigned __read_mostly corruption_check_size = 64*1024;
-static unsigned __read_mostly corruption_check_period = 60; /* seconds */
+static unsigned __read_mostly corruption_check_size = 512*1024;
+static unsigned __read_mostly corruption_check_period = 4; /* seconds */
 
 static struct scan_area {
 	u64 addr;

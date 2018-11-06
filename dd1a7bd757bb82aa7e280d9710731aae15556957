@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c5af130f_84a2ccc5",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2018-11-06T18:59:17Z",
+      "side": 1,
+      "message": "If its not atomic context then I think its good.\n\nWhile you are at this, can you please check if snd_pcm_link is not returning error due to mismatch of atomic status in the substream. If yes, having the nonatomic in FE should be enough.",
+      "parentUuid": "d0ffa3de_1e0a3aa1",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce032ca8_b23c45d7",
         "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
         "patchSetId": 1

@@ -353,6 +353,19 @@ int PCLK, sum;
 void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 {
 	unsigned int i=0;
+	unsigned int reg06, reg07, reg08, reg0d, reg0e;
+
+	dptxrd(it6505, 0x06, &reg06);
+	dptxrd(it6505, 0x07, &reg07);
+	dptxrd(it6505, 0x08, &reg08);
+	dptxrd(it6505, 0x0d, &reg0d);
+	dptxrd(it6505, 0x0e, &reg0e);
+
+	printk("dptx_sys_chg  reg06 = 0x%x\n", reg06);
+	printk("dptx_sys_chg  reg07 = 0x%x\n", reg07);
+	printk("dptx_sys_chg  reg08 = 0x%x\n", reg08);
+	printk("dptx_sys_chg  reg0d = 0x%x\n", reg0d);
+	printk("dptx_sys_chg  reg0e = 0x%x\n", reg0e);
 
 	if(newstate != SYS_UNPLUG) {
 		if(!dptx_getsinkhpd(it6505))
@@ -609,10 +622,12 @@ static int it6505_get_modes(struct drm_connector *connector)
 
 //	if (WARN_ON(!it6505->powered))
 //		return 0;
+	DRM_INFO("it6505_get_modes start\n");
 
-	if (it6505->edid)
+	if (it6505->edid) {
+		DRM_INFO("it6505->edid is exist\n");
 		return drm_add_edid_modes(connector, it6505->edid);
-
+	}
 	mutex_lock(&it6505->lock);
 
 	it6505->edid = (struct edid *)it6505_get_edid(it6505);
@@ -1252,6 +1267,8 @@ void iTE6505_EnableHDCP(struct it6505 *it6505)
 
 	dptxset(it6505, 0x38, 0x01, 0x01);
 	dptxset(it6505, 0x39, 0x01, 0x01);
+
+	printk("iTE6505_EnableHDCP end !!\n");
 }
 
 void iTE6505_lanespeed_setup(struct it6505 *it6505)
@@ -1413,7 +1430,7 @@ void dptx_output(struct it6505 *it6505, unsigned int HBR, unsigned int lane,
 
 void dptx_sys_fsm(struct it6505 *it6505)
 {
-	unsigned int value;
+	unsigned int value, temp1, temp2;
 	int ret;
 
 	printk("dptx_sys_fsm\n");
@@ -1459,6 +1476,9 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		{
 			if(it6505->cntfsm > 0)
 			{
+				dptxrd(it6505, 0x0D, &temp2);
+				dptxrd(it6505, 0x0E, &temp1);
+				printk("Auto Link Training step %d, reg0E:0x%x, reg0D:0x%x !!!\n\n", it6505->cntfsm, temp1, temp2);
 				it6505->cntfsm--;
 				dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 			}
@@ -1475,6 +1495,7 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		iTE6505_EnableHDCP(it6505);
 		//delay1ms(200);
 		msleep(200);
+		printk("SYS_ReHDCP end !!\n");
 		break;
 
 	case SYS_NOROP:
@@ -1485,6 +1506,9 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		printk("sys_state is changing to unknow_state!!\n");
 		break;
 	}
+
+	printk("dptx_sys_fsm end!!\n");
+
 }
 
 
@@ -1528,6 +1552,8 @@ static irqreturn_t it6505_hpd_threaded_handler(int irq, void *data)
 	struct it6505 *it6505 = data;
 	//int err;
 
+	printk("[it6505_hpd_threaded_handler]  start\n");
+
 	mutex_lock(&it6505->lock);
 
 	if (!gpiod_get_value(it6505->pdata.gpiod_hpd)) {
@@ -1552,6 +1578,8 @@ static irqreturn_t it6505_hpd_threaded_handler(int irq, void *data)
 	}
 
 	mutex_unlock(&it6505->lock);
+
+	printk("[it6505_hpd_threaded_handler]  end\n");
 
 	return IRQ_HANDLED;
 }
@@ -1677,7 +1705,6 @@ void it6505_dptx_irq(struct it6505 *it6505)
 					dptx_sys_fsm(it6505);
 
 				dptx_sys_fsm(it6505);
-				drm_helper_hpd_irq_event(it6505->connector.dev);
 				}
 			} else {
 				dptx_sys_chg(it6505, SYS_UNPLUG);
@@ -1757,18 +1784,26 @@ static void it6505_bridge_enable(struct drm_bridge *bridge)
 
 	printk("it6505_bridge_enable\n");
 
-	iTE6505_INT_mask(it6505);
 
 	it6505_initfsm(it6505);
 
 	dptx_sys_chg(it6505, SYS_UNPLUG);
 
 	it6505_dptx_irq(it6505);
+
+	iTE6505_INT_mask(it6505);
+	printk("it6505_bridge_enable end\n");
 }
 
 static void it6505_bridge_disable(struct drm_bridge *bridge)
 {
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
+	printk("it6505_bridge_disable\n");
+
+	dptxwr(it6505, 0x09, 0);
+	dptxwr(it6505, 0x0A, 0);
+	dptxwr(it6505, 0x0B, 0);
 }
 
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
@@ -1783,11 +1818,15 @@ static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 {
 	struct it6505 *it6505 = data;
 
+	printk("[it6505_intp_threaded_handler]  start\n");
+
 	mutex_lock(&it6505->lock);
 
 	it6505_dptx_irq(it6505);
 
 	mutex_unlock(&it6505->lock);
+
+	printk("[it6505_intp_threaded_handler]	end\n");
 
 	return IRQ_HANDLED;
 }

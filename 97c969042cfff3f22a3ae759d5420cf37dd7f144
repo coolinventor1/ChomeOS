@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9968e1da_e963d02e",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-07T11:24:02Z",
+      "side": 1,
+      "message": "nit: Please document the arguments.",
+      "revId": "97c969042cfff3f22a3ae759d5420cf37dd7f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91497645_c0f2c869",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-07T11:24:02Z",
+      "side": 1,
+      "message": "nit: Please align the line with the first argument in the first line.",
+      "revId": "97c969042cfff3f22a3ae759d5420cf37dd7f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d0e1b7_89822353",
+        "filename": "drivers/opp/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-07T11:24:02Z",
+      "side": 1,
+      "message": "Instead of checking \u003c 0, you can just make supply_index unsigned.",
+      "range": {
+        "startLine": 127,
+        "startChar": 5,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "97c969042cfff3f22a3ae759d5420cf37dd7f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -28,9 +28,15 @@ __ATTR(_name, 0644, wilco_ec_##_name##_show, wilco_ec_##_name##_store)
 /* Make top-level attributes, which will live inside GOOG000C:00/ */
 static struct device_attribute version_attr = WILCO_EC_ATTR_RO(version);
 static struct device_attribute stealth_attr = WILCO_EC_ATTR_WO(stealth_mode);
+#ifdef CONFIG_WILCO_EC_SYSFS_RAW
+static struct device_attribute raw_attr = WILCO_EC_ATTR_RW(raw);
+#endif
 static struct attribute *wilco_ec_toplevel_attrs[] = {
 	&version_attr.attr,
 	&stealth_attr.attr,
+#ifdef CONFIG_WILCO_EC_SYSFS_RAW
+	&raw_attr.attr,
+#endif
 	NULL
 };
 ATTRIBUTE_GROUPS(wilco_ec_toplevel);

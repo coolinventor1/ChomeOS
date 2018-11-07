@@ -341,6 +341,12 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	if (!ec->io_data || !ec->io_command || !ec->io_packet)
 		return -ENODEV;
 
+	/* Create sysfs attributes for user space interaction */
+	if (wilco_ec_sysfs_init(ec) < 0) {
+		dev_err(dev, "Failed to create sysfs attributes\n");
+		return -ENODEV;
+	}
+
 	/* Initialize cros_ec register interface for communication */
 	cros_ec_lpc_mec_init(ec->io_packet->start,
 			     ec->io_packet->start + EC_MAILBOX_DATA_SIZE);
@@ -351,6 +357,9 @@ static int wilco_ec_probe(struct platform_device *pdev)
 static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct wilco_ec_device *ec = platform_get_drvdata(pdev);
+
+	/* Remove sysfs attributes */
+	wilco_ec_sysfs_remove(ec);
 
 	/* Teardown cros_ec interface */
 	cros_ec_lpc_mec_destroy();

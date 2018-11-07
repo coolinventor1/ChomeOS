@@ -71,6 +71,14 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	cros_ec_lpc_mec_init(ec->io_packet->start,
 			     ec->io_packet->start + EC_MAILBOX_DATA_SIZE);
 
+	/*
+	 * Register a debugfs platform device that will get picked up by the
+	 * debugfs driver. This platform device will get freed when its parent
+	 * device dev is unregistered. Ignore failure.
+	 */
+	platform_device_register_data(dev, "wilco-ec-debugfs",
+				      PLATFORM_DEVID_AUTO, NULL, 0);
+
 	return 0;
 }
 

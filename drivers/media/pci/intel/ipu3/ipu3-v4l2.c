@@ -1177,6 +1177,8 @@ static int ipu3_v4l2_node_setup(struct imgu_device *imgu, unsigned int pipe,
 
 	/* Initialize formats to default values */
 	node->pad_fmt = def_bus_fmt;
+	if (node_num == IMGU_NODE_PARAMS || node_num == IMGU_NODE_STAT_3A)
+		node->pad_fmt.code = MEDIA_BUS_FMT_FIXED;
 	node->id = node_num;
 	node->pipe = pipe;
 	ipu3_node_to_v4l2(node_num, vdev, &node->vdev_fmt);
@@ -1241,7 +1243,7 @@ static int ipu3_v4l2_node_setup(struct imgu_device *imgu, unsigned int pipe,
 
 	/* Create link between video node and the subdev pad */
 	flags = 0;
-	if (node->enabled)
+	if (node->enabled || node->id == IMGU_NODE_IN)
 		flags |= MEDIA_LNK_FL_ENABLED;
 	if (node->output) {
 		r = media_entity_create_link(&vdev->entity, 0, &sd->entity,

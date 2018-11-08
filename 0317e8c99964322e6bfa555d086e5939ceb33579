@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee775d3_20dbffbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-08T09:00:17Z",
+      "side": 1,
+      "message": "Note for the future: It would be good to describe the conflicts briefly. I\u0027ve figured it this time, but next time it would save me some time when reviewing. :)",
+      "revId": "0317e8c99964322e6bfa555d086e5939ceb33579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ae7da7_0160bed4",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-08T09:00:17Z",
+      "side": 1,
+      "message": "Funny. Looks like we have a bug here. Not related to this patch directly, but it let me discover it. Filed crbug.com/903087.",
+      "range": {
+        "startLine": 1580,
+        "startChar": 0,
+        "endLine": 1597,
+        "endChar": 17
+      },
+      "revId": "0317e8c99964322e6bfa555d086e5939ceb33579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

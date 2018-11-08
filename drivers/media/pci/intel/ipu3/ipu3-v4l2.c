@@ -14,30 +14,28 @@
 
 static int ipu3_subdev_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	struct imgu_device *imgu = v4l2_get_subdevdata(sd);
-	struct imgu_media_pipe *imgu_pipe;
 	struct v4l2_rect try_crop = {
 		.top = 0,
 		.left = 0,
+		.width = 1920,
+		.height = 1080,
 	};
 	unsigned int i;
-	struct imgu_v4l2_subdev *imgu_sd = container_of(sd,
-							struct imgu_v4l2_subdev,
-							subdev);
-	unsigned int pipe = imgu_sd->pipe;
-
-	imgu_pipe = &imgu->imgu_pipe[pipe];
-	try_crop.width =
-		imgu_pipe->nodes[IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.width;
-	try_crop.height =
-		imgu_pipe->nodes[IMGU_NODE_IN].vdev_fmt.fmt.pix_mp.height;
 
 	/* Initialize try_fmt */
-	for (i = 0; i < IMGU_NODE_NUM; i++)
-		*v4l2_subdev_get_try_format(sd, fh->pad, i) =
-			imgu_pipe->nodes[i].pad_fmt;
+	for (i = 0; i < IMGU_NODE_NUM; i++) {
+		struct v4l2_mbus_framefmt *try_fmt =
+			v4l2_subdev_get_try_format(sd, fh->pad, i);
+
+		try_fmt->width = try_crop.width;
+		try_fmt->height = try_crop.height;
+		try_fmt->code = MEDIA_BUS_FMT_FIXED;
+		try_fmt->colorspace = V4L2_COLORSPACE_RAW;
+		try_fmt->field = V4L2_FIELD_NONE;
+	}
 
 	*v4l2_subdev_get_try_crop(sd, fh->pad, IMGU_NODE_IN) = try_crop;
+	*v4l2_subdev_get_try_compose(sd, fh->pad, IMGU_NODE_IN) = try_crop;
 
 	return 0;
 }
@@ -594,8 +592,8 @@ static int ipu3_vidioc_querycap(struct file *file, void *fh,
 {
 	struct imgu_video_device *node = file_to_intel_ipu3_node(file);
 
-	strlcpy(cap->driver, IMGU_NAME, sizeof(cap->driver));
-	strlcpy(cap->card, IMGU_NAME, sizeof(cap->card));
+	strscpy(cap->driver, IMGU_NAME, sizeof(cap->driver));
+	strscpy(cap->card, IMGU_NAME, sizeof(cap->card));
 	snprintf(cap->bus_info, sizeof(cap->bus_info), "PCI:%s", node->name);
 
 	return 0;
@@ -835,7 +833,7 @@ static int ipu3_vidioc_enum_input(struct file *file, void *fh,
 {
 	if (input->index > 0)
 		return -EINVAL;
-	strlcpy(input->name, "camera", sizeof(input->name));
+	strscpy(input->name, "camera", sizeof(input->name));
 	input->type = V4L2_INPUT_TYPE_CAMERA;
 
 	return 0;
@@ -858,7 +856,7 @@ static int ipu3_vidioc_enum_output(struct file *file, void *fh,
 {
 	if (output->index > 0)
 		return -EINVAL;
-	strlcpy(output->name, "camera", sizeof(output->name));
+	strscpy(output->name, "camera", sizeof(output->name));
 	output->type = V4L2_INPUT_TYPE_CAMERA;
 
 	return 0;
@@ -1079,17 +1077,12 @@ static int ipu3_v4l2_subdev_register(struct imgu_device *imgu,
 	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[pipe];
 
 	/* Initialize subdev media entity */
-	imgu_sd->subdev_pads = kzalloc(sizeof(*imgu_sd->subdev_pads) *
-					IMGU_NODE_NUM, GFP_KERNEL);
-	if (!imgu_sd->subdev_pads)
-		return -ENOMEM;
-
 	r = media_entity_init(&imgu_sd->subdev.entity, IMGU_NODE_NUM,
 			      imgu_sd->subdev_pads, 0);
 	if (r) {
 		dev_err(&imgu->pci_dev->dev,
 			"failed initialize subdev media entity (%d)\n", r);
-		goto fail_media_entity;
+		return r;
 	}
 	imgu_sd->subdev.entity.ops = &ipu3_media_ops;
 	for (i = 0; i < IMGU_NODE_NUM; i++) {
@@ -1128,8 +1121,6 @@ static int ipu3_v4l2_subdev_register(struct imgu_device *imgu,
 fail_subdev:
 	v4l2_ctrl_handler_free(imgu_sd->subdev.ctrl_handler);
 	media_entity_cleanup(&imgu_sd->subdev.entity);
-fail_media_entity:
-	kfree(imgu_sd->subdev_pads);
 
 	return r;
 }
@@ -1151,7 +1142,7 @@ static int ipu3_v4l2_node_setup(struct imgu_device *imgu, unsigned int pipe,
 	/* Initialize formats to default values */
 	def_bus_fmt.width = 1920;
 	def_bus_fmt.height = 1080;
-	def_bus_fmt.code = MEDIA_BUS_FMT_UYVY8_2X8;
+	def_bus_fmt.code = MEDIA_BUS_FMT_FIXED;
 	def_bus_fmt.field = V4L2_FIELD_NONE;
 	def_bus_fmt.colorspace = V4L2_COLORSPACE_RAW;
 	def_bus_fmt.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
@@ -1240,9 +1231,7 @@ static int ipu3_v4l2_node_setup(struct imgu_device *imgu, unsigned int pipe,
 	}
 
 	/* Create link between video node and the subdev pad */
-	flags = 0;
-	if (node->enabled)
-		flags |= MEDIA_LNK_FL_ENABLED;
+	flags = node->enabled? MEDIA_LNK_FL_ENABLED : 0;
 	if (node->output) {
 		r = media_entity_create_link(&vdev->entity, 0, &sd->entity,
 					     node_num, flags);
@@ -1327,7 +1316,6 @@ static void ipu3_v4l2_subdevs_cleanup(struct imgu_device *imgu,
 		v4l2_device_unregister_subdev(&imgu_pipe->imgu_sd.subdev);
 		v4l2_ctrl_handler_free(imgu_pipe->imgu_sd.subdev.ctrl_handler);
 		media_entity_cleanup(&imgu_pipe->imgu_sd.subdev.entity);
-		kfree(imgu_pipe->imgu_sd.subdev_pads);
 	}
 }
 
@@ -1362,7 +1350,7 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 
 	/* Set up media device */
 	imgu->media_dev.dev = &imgu->pci_dev->dev;
-	strlcpy(imgu->media_dev.model, IMGU_NAME,
+	strscpy(imgu->media_dev.model, IMGU_NAME,
 		sizeof(imgu->media_dev.model));
 	snprintf(imgu->media_dev.bus_info, sizeof(imgu->media_dev.bus_info),
 		 "%s", dev_name(&imgu->pci_dev->dev));

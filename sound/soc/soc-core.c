@@ -22,6 +22,7 @@
  *   o Support TDM on PCM and I2S
  */
 
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -1787,6 +1788,16 @@ static int soc_probe_link_dais(struct snd_soc_card *card,
 	 * topology based drivers can use the DAI link id field to set PCM
 	 * device number and then use rtd + a base offset of the BEs.
 	 */
+	if (!rtd) {
+		dev_err(card->dev, "rtd\n");
+		return -EINVAL;
+	} else if (!rtd->platform) {
+		dev_err(card->dev, "platform\n");
+		return -EINVAL;
+	} else if (!rtd->platform->driver) {
+		dev_err(card->dev, "driver\n");
+		return -EINVAL;
+	}
 	if (rtd->platform->driver->use_dai_pcm_id) {
 		if (rtd->dai_link->no_pcm)
 			num = rtd->platform->driver->be_pcm_base + rtd->num;

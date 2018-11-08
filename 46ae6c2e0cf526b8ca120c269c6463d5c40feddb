@@ -52,6 +52,24 @@
       "revId": "46ae6c2e0cf526b8ca120c269c6463d5c40feddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fe6e58_d4c623c9",
+        "filename": "sound/soc/sof/trace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-11-08T01:42:01Z",
+      "side": 1,
+      "message": "Oh yea, the failure was not intended, just mentioning that this will get cleaned up in the future and will not be left like this.",
+      "parentUuid": "9bac7c4f_8ae93a5c",
+      "revId": "46ae6c2e0cf526b8ca120c269c6463d5c40feddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

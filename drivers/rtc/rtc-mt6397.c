@@ -345,6 +345,13 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, rtc);
 
+	if (1) {
+		/*
+		 * HACK: Do not request alarm IRQ handler, as it causes an
+		 * interrupt storm.
+		 */
+		dev_err(&pdev->dev, "HACK: Not requesting alarm IRQ.\n");
+	} else {
 	ret = request_threaded_irq(rtc->irq, NULL,
 				   mtk_rtc_irq_handler_thread,
 				   IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
@@ -356,6 +363,7 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 	}
 
 	device_init_wakeup(&pdev->dev, 1);
+	}
 
 	rtc->rtc_dev = rtc_device_register("mt6397-rtc", &pdev->dev,
 					   &mtk_rtc_ops, THIS_MODULE);

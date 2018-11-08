@@ -722,12 +722,7 @@
 };
 
 &ssusb {
-	dr_mode = "host";
-	vusb33-supply = <&mt6358_vusb_reg>;
-	status = "okay";
-};
-
-&usb_host {
+	dr_mode = "peripheral";
 	vusb33-supply = <&mt6358_vusb_reg>;
 	status = "okay";
 };

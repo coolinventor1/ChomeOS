@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e11a5d4a_44cbeb3e",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-09T01:03:13Z",
+      "side": 1,
+      "message": "Only need \"okay\" if you\u0027re overriding \"disabled\".  Otherwise all nodes are assumed to be OK.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "f4a09d82c0e309cc8501e4fbe213d40a609fcba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6b5959_deb3b44c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-09T01:03:13Z",
+      "side": 1,
+      "message": "These serve no purpose.",
+      "range": {
+        "startLine": 502,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 20
+      },
+      "revId": "f4a09d82c0e309cc8501e4fbe213d40a609fcba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ca5250_f5b8fcf9",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-09T01:03:13Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 18
+      },
+      "revId": "f4a09d82c0e309cc8501e4fbe213d40a609fcba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5600e3f4_63351926",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-09T01:03:13Z",
+      "side": 1,
+      "message": "datasheet says it\u0027s level high.  Not that the driver uses the interrupt, but still.",
+      "range": {
+        "startLine": 511,
+        "startChar": 19,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "f4a09d82c0e309cc8501e4fbe213d40a609fcba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93cb47b0_3a8280ca",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-09T01:03:13Z",
+      "side": 1,
+      "message": "Before we add a sleep config we\u0027d want to add support for a sleep config in the driver.  Someone will need to think about what exactly the sleep config should be, too.\n\nIn general, though, it seems like we shouldn\u0027t need one.  From reading here the enable GPIO is level high and presumably we\u0027ll set that to 0 when we turn the panel off.  That\u0027s a good state to be in for sleep.  The irq pin is active high and we have an internal pulldown for it.  ...so we should be good there.\n\nAlso note that there was no config for the interrupt pin so I added one.",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 523,
+        "endChar": 29
+      },
+      "revId": "f4a09d82c0e309cc8501e4fbe213d40a609fcba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

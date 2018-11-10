@@ -8,16 +8,16 @@ message Overlay {
 }
 
 message File {
-  string fullpath = 1;
+  bytes fullpath = 1;
   oneof filesystem {
     Overlay overlayfs = 2;
   }
 }
 
 message ProcessArguments {
-  repeated string argv = 1;   // process arguments
+  repeated bytes argv = 1;    // process arguments
   uint32 argv_truncated = 2;  // number of characters truncated from argv
-  repeated string envp = 3;   // process environment variables
+  repeated bytes envp = 3;    // process environment variables
   uint32 envp_truncated = 4;  // number of characters truncated from envp
 }
 
@@ -49,11 +49,11 @@ message Process {
 
 message Container {
   uint64 creation_timestamp = 1;  // container create time in ns
-  string pod_namespace = 2;
-  string pod_name = 3;
+  bytes pod_namespace = 2;
+  bytes pod_name = 3;
   uint64 container_id = 4;  // unique across lifetime of Node
-  string container_name = 5;
-  string container_image_uri = 6;
+  bytes container_name = 5;
+  bytes container_image_uri = 6;
 }
 
 // A binary being executed.

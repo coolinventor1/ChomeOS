@@ -4,7 +4,7 @@ export PB_SYSTEM_HEADER
 subdir-$(CONFIG_SECURITY_CONTAINER_MONITOR) += protos
 
 obj-$(CONFIG_SECURITY_CONTAINER_MONITOR) += protos/
-obj-$(CONFIG_SECURITY_CONTAINER_MONITOR) += monitor.o
+obj-$(CONFIG_SECURITY_CONTAINER_MONITOR) += monitor.o process.o vsock.o
 
 ccflags-y := -I$(srctree)/security/container/protos \
 	-I$(srctree)/security/container/protos/nanopb \

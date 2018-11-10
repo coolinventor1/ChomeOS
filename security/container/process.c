@@ -15,6 +15,8 @@
 #include <overlayfs/overlayfs.h>
 #include <uapi/linux/magic.h>
 #include <linux/mempool.h>
+#include <linux/highmem.h>
+#include <linux/mm.h>
 
 /* Memory pool for process uuids */
 static mempool_t *uuid_pool;
@@ -30,6 +32,120 @@ static bool encode_string(pb_ostream_t *stream, const pb_field_t *field,
 		return false;
 
 	return pb_encode_string(stream, (uint8_t*)str, strlen(str));
+}
+
+static void *kmap_argument_stack(struct linux_binprm *bprm, void **ctx)
+{
+	char *argv;
+	int err;
+	unsigned long i, pos;
+	void *map;
+	struct page *page;
+
+	/* vma_pages holds the number of pages reserved for the stack */
+	if (likely(bprm->vma_pages == 1)) {
+		err = get_user_pages_remote(current, bprm->mm, bprm->p, 1,
+					    FOLL_FORCE, &page, NULL, NULL);
+		if (err != 1)
+			return NULL;
+
+		argv = kmap(page);
+		*ctx = page;
+	} else {
+		/*
+		 * If more than one pages is needed, copy all of them to a set
+		 * of pages. Parsing the argument across kmap pages in different
+		 * addresses would make it impractical.
+		 */
+		argv = (void*)__get_free_pages(GFP_KERNEL, bprm->vma_pages);
+		if (!argv)
+			return NULL;
+
+		for (i = 0; i < bprm->vma_pages; i++) {
+			pos = ALIGN_DOWN(bprm->p, PAGE_SIZE) + i * PAGE_SIZE;
+			err = get_user_pages_remote(current, bprm->mm, pos, 1,
+						    FOLL_FORCE, &page, NULL,
+						    NULL);
+			if (err <= 0) {
+				free_pages((unsigned long)argv,
+					   bprm->vma_pages);
+				return NULL;
+			}
+
+			map = kmap(page);
+			memcpy(argv + i * PAGE_SIZE, map, PAGE_SIZE);
+			kunmap(map);
+			put_page(page);
+		}
+		*ctx = bprm;
+	}
+
+	return argv;
+}
+
+static void kunmap_argument_stack(struct linux_binprm *bprm, void *addr,
+				  void *ctx)
+{
+	struct page *page;
+
+	if (!addr)
+		return;
+
+	if (likely(bprm->vma_pages == 1)) {
+		page = (struct page *)ctx;
+		kunmap(addr);
+		put_page(ctx);
+	} else {
+		free_pages((unsigned long)addr, bprm->vma_pages);
+	}
+}
+
+static char *find_array_next_entry(char *array, unsigned long *offset,
+				   unsigned long end)
+{
+	char *entry;
+	unsigned long off = *offset;
+
+	if (off >= end)
+		return NULL;
+
+	/* Check the entry is null terminated and in bound */
+	entry = array + off;
+	while (array[off]) {
+		if (++off >= end)
+			return NULL;
+	}
+
+	/* Pass the null byte for the next iteration */
+	*offset = off + 1;
+
+	return entry;
+}
+
+struct string_arr_ctx {
+	struct linux_binprm *bprm;
+	void *stack;
+};
+
+static bool encode_current_argv(pb_ostream_t *stream, const pb_field_t *field,
+				void * const *arg)
+{
+	struct string_arr_ctx *ctx = (struct string_arr_ctx*)*arg;
+	int i;
+	struct linux_binprm *bprm = ctx->bprm;
+	unsigned long offset = bprm->p % PAGE_SIZE;
+	unsigned long end = bprm->vma_pages * PAGE_SIZE;
+	char *argv = ctx->stack;
+	char *entry;
+
+	for (i = 0; i < bprm->argc; i++) {
+		entry = find_array_next_entry(argv, &offset, end);
+		if (!entry ||
+		    !encode_string(stream, field, (void * const *)&entry))
+			return false;
+	}
+
+	return true;
 }
 
 static bool is_overlayfs_mounted(struct file *file)
@@ -137,6 +253,8 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	schema_Event event = schema_Event_init_zero;
 	schema_Process *proc;
 	schema_Overlay *overlayfs;
+	struct string_arr_ctx argv_ctx;
+	void *stack = NULL, *ctx;
 
 	if (!csm_enabled || !is_possible_container(current, bprm->file))
 		return 0;
@@ -201,6 +319,18 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	overlayfs->upper_layer = ovl_dentry_upper(dentry);
 	proc->binary.which_filesystem = schema_File_overlayfs_tag;
 
+	stack = kmap_argument_stack(bprm, &ctx);
+	if (!stack) {
+		err = -EFAULT;
+		goto out_free_buf;
+	}
+
+	/* Capture process argument */
+	argv_ctx.bprm = bprm;
+	argv_ctx.stack = stack;
+	proc->args.argv.funcs.encode = encode_current_argv;
+	proc->args.argv.arg = &argv_ctx;
+
 	event.which_event = schema_ExecuteEvent_proc_tag;
 
 	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
@@ -208,6 +338,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 		 pr_err("csm_sendeventproto returned %d\n", err);
 	err = 0;
 out_free_buf:
+	kunmap_argument_stack(bprm, stack, ctx);
 	mempool_free(parent_puuid, uuid_pool);
 	mempool_free(puuid, uuid_pool);
 	free_page((unsigned long)buf);

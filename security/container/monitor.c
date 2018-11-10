@@ -415,7 +415,6 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 {
 	char *buf;
 	struct dentry *dentry;
-	char *end;
 	char *path;
 	int err;
 	schema_Event event = schema_Event_init_zero;
@@ -428,7 +427,6 @@ static int csm_bprm_check_security(struct linux_binprm *bprm)
 	buf = (char *)__get_free_page(GFP_KERNEL);
 	if (!buf)
 		return -ENOMEM;
-	end = buf + PAGE_SIZE;
 
 	path = d_path(&bprm->file->f_path, buf, PAGE_SIZE);
 	if (IS_ERR(path)) {

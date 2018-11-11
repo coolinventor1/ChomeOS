@@ -13,6 +13,7 @@
 #include <linux/socket.h>
 #include <linux/workqueue.h>
 #include <linux/jiffies.h>
+#include <linux/mutex.h>
 
 /*
  * virtio vsocket over which to send events to the host.
@@ -39,6 +40,9 @@ static size_t event_pool_size = PAGE_SIZE;
 
 /* Memory pool for fast memory access on event creation */
 static mempool_t *event_pool;
+
+/* Mutex to ensure sequential dumping of protos */
+static DEFINE_MUTEX(protodump);
 
 struct socket *csm_create_socket(void)
 {
@@ -179,8 +183,10 @@ int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 	 * the serialized buffer so test code can unmarshal it.
 	 */
 	if (IS_ENABLED(CONFIG_SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF)) {
+		mutex_lock(&protodump);
 		print_hex_dump(KERN_INFO, "crst-protobuf ", DUMP_PREFIX_OFFSET,
 			       16, 1, msg, pos.bytes_written, true);
+		mutex_unlock(&protodump);
 	}
 
 	csm_sendmsg(CSM_MSG_EVENT_PROTO, msg, pos.bytes_written);

@@ -28,6 +28,9 @@ static mempool_t *uuid_pool;
 /* unique atomic value for the machine boot instance */
 static atomic_t machine_rand = ATOMIC_INIT(0);
 
+/* sequential container identifier */
+static atomic_t contid = ATOMIC_INIT(0);
+
 static bool encode_string(pb_ostream_t *stream, const pb_field_t *field,
 			  void * const *arg)
 {
@@ -275,6 +278,19 @@ out:
 	return err;
 }
 
+u64 csm_set_contid(struct task_struct *task)
+{
+	u64 cid;
+
+	/* TODO: Report error to the backend */
+	if (WARN_ON(!task->audit))
+		return AUDIT_CID_UNSET;
+
+	cid = atomic_inc_return(&contid);
+	task->audit->contid = cid;
+	return cid;
+}
+
 static u32 get_fd_inode_mode(int fd)
 {
 	u32 mode = 0;
@@ -300,9 +316,22 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	schema_Overlay *overlayfs;
 	struct string_arr_ctx argv_ctx;
 	void *stack = NULL, *ctx;
+	u64 cid;
 
-	if (!csm_enabled || !is_possible_container(current, bprm->file))
+	if (!csm_enabled)
 		return 0;
+
+	cid = audit_get_contid(current);
+
+	if (cid == AUDIT_CID_UNSET) {
+		if (!is_possible_container(current, bprm->file))
+			return 0;
+
+		cid = csm_set_contid(current);
+
+		if (cid == AUDIT_CID_UNSET)
+			return 0;
+	}
 
 	buf = (char *)__get_free_page(GFP_KERNEL);
 	if (!buf)
@@ -316,6 +345,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 
 	proc = &event.event.execute.proc;
 	proc->creation_timestamp = ktime_get_real_ns();
+	proc->container_id = cid;
 
 	/* Add information about pid in different namespaces */
 	proc->pid = task_pid_nr(current);

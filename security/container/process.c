@@ -148,6 +148,33 @@ static bool encode_current_argv(pb_ostream_t *stream, const pb_field_t *field,
 	return true;
 }
 
+static bool encode_current_envp(pb_ostream_t *stream, const pb_field_t *field,
+				void * const *arg)
+{
+	struct string_arr_ctx *ctx = (struct string_arr_ctx*)*arg;
+	int i;
+	struct linux_binprm *bprm = ctx->bprm;
+	unsigned long offset = bprm->p % PAGE_SIZE;
+	unsigned long end = bprm->vma_pages * PAGE_SIZE;
+	char *argv = ctx->stack;
+	char *entry;
+
+	/* Skip arguments */
+	for (i = 0; i < bprm->argc; i++) {
+		if (!find_array_next_entry(argv, &offset, end))
+			return false;
+	}
+
+	for (i = 0; i < bprm->envc; i++) {
+		entry = find_array_next_entry(argv, &offset, end);
+		if (!entry ||
+		    !encode_string(stream, field, (void * const *)&entry))
+			return false;
+	}
+
+	return true;
+}
+
 static bool is_overlayfs_mounted(struct file *file)
 {
 	struct vfsmount *mnt;
@@ -330,6 +357,10 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	argv_ctx.stack = stack;
 	proc->args.argv.funcs.encode = encode_current_argv;
 	proc->args.argv.arg = &argv_ctx;
+
+	/* Capture process environment variables */
+	proc->args.envp.funcs.encode = encode_current_envp;
+	proc->args.envp.arg = &argv_ctx;
 
 	event.which_event = schema_ExecuteEvent_proc_tag;
 

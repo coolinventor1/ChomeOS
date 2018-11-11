@@ -398,7 +398,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 
 	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
 	 if (err)
-		 pr_err("csm_sendeventproto returned %d\n", err);
+		 pr_err("csm_sendeventproto returned %d on execve\n", err);
 	err = 0;
 out_free_buf:
 	kunmap_argument_stack(bprm, stack, ctx);
@@ -406,6 +406,45 @@ out_free_buf:
 	mempool_free(puuid, uuid_pool);
 	free_page((unsigned long)buf);
 	return err;
+}
+
+void csm_task_exit(struct task_struct *task)
+{
+	int err;
+	schema_Event event = schema_Event_init_zero;
+	schema_ExitEvent *exit;
+	char *puuid;
+
+	if (!csm_enabled ||
+	    get_nr_threads(task) > 1 ||
+	    audit_get_contid(task) == AUDIT_CID_UNSET)
+		return;
+
+	exit = &event.event.exit;
+
+	/* Fetch the unique identifier for this process */
+	puuid = mempool_alloc(uuid_pool, GFP_KERNEL);
+	if (!puuid) {
+		pr_err("failed to allocate uuid on exit\n");
+		return;
+	}
+
+	err = get_process_uuid(task, puuid, PROCESS_UUID_STR_SIZE);
+	if (err) {
+		pr_err("failed to get process uuid on exit\n");
+		goto end;
+	}
+
+	exit->process_uuid.funcs.encode = encode_string;
+	exit->process_uuid.arg = puuid;
+
+	event.which_event = schema_Event_exit_tag;
+
+	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
+	 if (err)
+		 pr_err("csm_sendeventproto returned %d on exit\n", err);
+end:
+	mempool_free(puuid, uuid_pool);
 }
 
 int process_initialize(void)

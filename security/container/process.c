@@ -394,7 +394,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	proc->args.envp.funcs.encode = encode_current_envp;
 	proc->args.envp.arg = &argv_ctx;
 
-	event.which_event = schema_ExecuteEvent_proc_tag;
+	event.which_event = schema_Event_execute_tag;
 
 	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
 	 if (err)

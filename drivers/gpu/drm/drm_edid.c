@@ -119,6 +119,9 @@ static const struct edid_quirk {
 	/* SDC panel of Lenovo B50-80 reports 8 bpc, but is a 6 bpc panel */
 	{ "SDC", 0x3652, EDID_QUIRK_FORCE_6BPC },
 
+	/* BOE model 0x0770 reports 8 bpc, but is a 6 bpc panel */
+	{ "BOE", 0x0770, EDID_QUIRK_FORCE_6BPC },
+
 	/* BOE model 0x0771 reports 8 bpc, but is a 6 bpc panel */
 	{ "BOE", 0x0771, EDID_QUIRK_FORCE_6BPC },
 

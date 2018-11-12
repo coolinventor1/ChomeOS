@@ -69,6 +69,30 @@
       "revId": "bc2eccff3cc28fc69849e9eceaaca04af67bef97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b53ff4_4a69547b",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2018-11-12T23:56:20Z",
+      "side": 1,
+      "message": "Got it. I don\u0027t think we have any use for it, so let\u0027s turn it off. I guess its config defaults to y.",
+      "parentUuid": "54674cd1_34125be1",
+      "range": {
+        "startLine": 2845,
+        "startChar": 0,
+        "endLine": 2845,
+        "endChar": 40
+      },
+      "revId": "bc2eccff3cc28fc69849e9eceaaca04af67bef97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

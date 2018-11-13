@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28aa8786_b7a330b5",
+        "filename": "sound/soc/intel/skylake/skl.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-11-13T01:03:36Z",
+      "side": 1,
+      "message": "i don\u0027t trust this being here either, im going to see if i can find the proper parent and stick it underneath",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "30448f0d992b3fe2889db7a933aa5a68a65c3975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

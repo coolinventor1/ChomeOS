@@ -16,6 +16,24 @@
       "revId": "f6afc3c6586ca4ac80a0e87da7f2dd9f2192e7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2a48da_89183ffa",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-11-13T00:25:22Z",
+      "side": 1,
+      "message": "This is resolved in the latest patchset",
+      "parentUuid": "d2983c56_6bbfa462",
+      "revId": "f6afc3c6586ca4ac80a0e87da7f2dd9f2192e7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

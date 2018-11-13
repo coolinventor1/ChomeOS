@@ -22,6 +22,29 @@
       "revId": "fff02f2937ee58dce3202b9dbe3394d1d5384c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11826745_1e63e2c0",
+        "filename": "drivers/pci/probe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-13T18:16:32Z",
+      "side": 1,
+      "message": "You\u0027ve pulled in part of this:\n\n66b808099146 PCI/AER: Cache capability position\n\nbut you\u0027re missing the comment above this line:\n\n        /* Advanced Error Reporting */\n\n\nWould be nice if you at least retained that context, in case of future changes around here that cherry-pick cleaner patches. (You could even BACKPORT that whole change -- it\u0027s not that invasive, except for adapting the AER shuffling.)",
+      "range": {
+        "startLine": 1698,
+        "startChar": 1,
+        "endLine": 1698,
+        "endChar": 13
+      },
+      "revId": "fff02f2937ee58dce3202b9dbe3394d1d5384c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -172,7 +172,10 @@ struct qca_serdev {
 
 static int qca_power_setup(struct hci_uart *hu, bool on);
 static void qca_power_shutdown(struct hci_uart *hu);
+<<<<<<< HEAD   (6b6878 UPSTREAM: remoteproc: qcom: qcom_q6v5_adsp: Fix some return )
 static int qca_power_off(struct hci_dev *hdev);
+=======
+>>>>>>> BRANCH (7950eb Linux 4.19.2)
 
 static void __serial_clock_on(struct tty_struct *tty)
 {
@@ -1273,6 +1276,7 @@ static const struct qca_vreg_data qca_soc_data = {
 };
 
 static void qca_power_shutdown(struct hci_uart *hu)
+<<<<<<< HEAD   (6b6878 UPSTREAM: remoteproc: qcom: qcom_q6v5_adsp: Fix some return )
 {
 	struct serdev_device *serdev = hu->serdev;
 	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
@@ -1285,11 +1289,22 @@ static void qca_power_shutdown(struct hci_uart *hu)
 }
 
 static int qca_power_off(struct hci_dev *hdev)
+=======
+>>>>>>> BRANCH (7950eb Linux 4.19.2)
 {
-	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct serdev_device *serdev = hu->serdev;
+	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
 
+<<<<<<< HEAD   (6b6878 UPSTREAM: remoteproc: qcom: qcom_q6v5_adsp: Fix some return )
 	qca_power_shutdown(hu);
 	return 0;
+=======
+	host_set_baudrate(hu, 2400);
+	hci_uart_set_flow_control(hu, true);
+	serdev_device_write_buf(serdev, &cmd, sizeof(cmd));
+	hci_uart_set_flow_control(hu, false);
+	qca_power_setup(hu, false);
+>>>>>>> BRANCH (7950eb Linux 4.19.2)
 }
 
 static int qca_enable_regulator(struct qca_vreg vregs,

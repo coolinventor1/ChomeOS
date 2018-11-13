@@ -3938,6 +3938,16 @@ static void intel_update_pipe_config(struct intel_crtc *crtc,
 		else if (old_crtc_state->pch_pfit.enabled)
 			ironlake_pfit_disable(crtc, true);
 	}
+
+	/*
+	 * We don't (yet) allow userspace to control the pipe background color,
+	 * so force it to black, but apply pipe gamma and CSC so that its
+	 * handling will match how we program our planes.
+	 */
+	if (INTEL_GEN(dev_priv) >= 9)
+		I915_WRITE(SKL_BOTTOM_COLOR(crtc->pipe),
+			   SKL_BOTTOM_COLOR_GAMMA_ENABLE |
+			   SKL_BOTTOM_COLOR_CSC_ENABLE);
 }
 
 static void intel_fdi_normal_train(struct drm_crtc *crtc)
@@ -15269,6 +15279,15 @@ static void intel_sanitize_crtc(struct intel_crtc *crtc)
 		 * the required bits on. */
 		intel_enable_pipe_a(dev);
 	}
+
+	/*
+	* Disable any background color set by the BIOS, but enable the
+	* gamma and CSC to match how we program our planes.
+	*/
+	if (INTEL_GEN(dev_priv) >= 9)
+		I915_WRITE(SKL_BOTTOM_COLOR(crtc->pipe),
+				SKL_BOTTOM_COLOR_GAMMA_ENABLE |
+				SKL_BOTTOM_COLOR_CSC_ENABLE);
 
 	/* Adjust the state of the output pipe according to whether we
 	 * have active connectors/encoders. */

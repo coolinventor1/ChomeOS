@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d751ecce_aa5f49db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-14T05:02:40Z",
+      "side": 1,
+      "message": "Is this upstream or FROMGIT?",
+      "revId": "024784dbe51ac665a4419878cd7a0406cf9f3b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

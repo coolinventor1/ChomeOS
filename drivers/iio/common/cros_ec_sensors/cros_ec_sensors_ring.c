@@ -127,6 +127,8 @@ struct cros_ec_sensors_ring_state {
 	int    fifo_size;
 
 	/* Used for timestamp spreading calculations when a batch shows up */
+	s64 penultimate_batch_timestamp[CROS_EC_SENSOR_MAX];
+	int penultimate_batch_len[CROS_EC_SENSOR_MAX];
 	s64 last_batch_timestamp[CROS_EC_SENSOR_MAX];
 	int last_batch_len[CROS_EC_SENSOR_MAX];
 
@@ -141,6 +143,8 @@ struct cros_ec_sensors_ring_state {
 	 * Set either by feature bits coming from the EC or userspace.
 	 */
 	bool tight_timestamps;
+
+	s64 newest_sensor_event[CROS_EC_SENSOR_MAX];
 };
 
 static ssize_t cros_ec_ring_attr_tight_timestamps_show(
@@ -408,6 +412,20 @@ static void cros_ec_ring_fix_overflow(s64 *ts,
 	state->last = *ts;
 }
 
+static void cros_ec_ring_check_for_past_timestamp(
+				struct cros_ec_sensors_ring_state *state,
+				struct cros_ec_sensors_ring_sample *sample)
+{
+	const u8 sensor_id = sample->sensor_id;
+
+	// if this event is earlier than one we saw before...
+	if (state->newest_sensor_event[sensor_id] >= sample->timestamp)
+		// mark it for spreading
+		sample->timestamp = state->last_batch_timestamp[sensor_id];
+	else
+		state->newest_sensor_event[sensor_id] = sample->timestamp;
+}
+
 /*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
@@ -486,6 +504,7 @@ static bool cros_ec_ring_process_event(
 	out->flag = in->flags;
 	for (axis = X; axis < MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
+	cros_ec_ring_check_for_past_timestamp(state, out);
 	return true;
 }
 
@@ -535,11 +554,11 @@ static void cros_ec_ring_spread_add(
 			 * For each batch (where all samples have the same
 			 * timestamp).
 			 */
-			int batch_len = 1, sample_idx = 1;
+			int batch_len = 0, sample_idx = 0;
 			struct cros_ec_sensors_ring_sample *batch_end =
 				batch_start;
 			struct cros_ec_sensors_ring_sample *s;
-			const s64 batch_timestamp = batch_start->timestamp;
+			s64 batch_timestamp = batch_start->timestamp;
 			s64 sample_period;
 
 			/*
@@ -551,11 +570,32 @@ static void cros_ec_ring_spread_add(
 				continue;
 			}
 
-			/*
-			 * Push first sample in the batch to the kfifo,
-			 * it's guaranteed to be correct, rest come later.
-			 */
-			iio_push_to_buffers(indio_dev, (u8 *)batch_start);
+			if (batch_start->timestamp <=
+				state->last_batch_timestamp[id]) {
+
+				batch_timestamp =
+					state->last_batch_timestamp[id];
+				batch_len = state->last_batch_len[id];
+
+				state->last_batch_timestamp[id] =
+					state->penultimate_batch_timestamp[id];
+				state->last_batch_len[id] =
+					state->penultimate_batch_len[id];
+
+				--batch_start;
+			}
+
+			sample_idx = batch_len + 1;
+
+			if (batch_len == 0) {
+				/*
+				* Push first sample in the batch to the kfifo,
+				* it's guaranteed to be correct, rest come later.
+				*/
+				++batch_len;
+				iio_push_to_buffers(indio_dev,
+					(u8 *)batch_start);
+			}
 
 			/* Find all samples have the same timestamp. */
 			for (s = batch_start + 1; s < last_out; s++) {
@@ -619,8 +659,14 @@ static void cros_ec_ring_spread_add(
 			}
 
 done_with_this_batch:
+			state->penultimate_batch_timestamp[id] =
+				state->last_batch_timestamp[id];
+			state->penultimate_batch_len[id] =
+				state->last_batch_len[id];
+
 			state->last_batch_timestamp[id] = batch_timestamp;
 			state->last_batch_len[id] = batch_len;
+
 			next_batch_start = batch_end + 1;
 		}
 	}
@@ -962,7 +1008,8 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	struct iio_dev *indio_dev;
 	struct iio_buffer *buffer;
 	struct cros_ec_sensors_ring_state *state;
-	int ret;
+	int i, ret;
+	s64 now;
 
 	if (!ec_dev || !ec_dev->ec_dev) {
 		dev_warn(&pdev->dev, "No CROS EC device found.\n");
@@ -1006,7 +1053,10 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (!state->ring)
 		return -ENOMEM;
 
-	state->fifo_timestamp[LAST_TS] = cros_ec_get_time_ns();
+	now = cros_ec_get_time_ns();
+	state->fifo_timestamp[LAST_TS] = now;
+	for (i = 0; i < CROS_EC_SENSOR_MAX; ++i)
+		state->newest_sensor_event[i] = now;
 
 	indio_dev->channels = cros_ec_ring_channels;
 	indio_dev->num_channels = ARRAY_SIZE(cros_ec_ring_channels);

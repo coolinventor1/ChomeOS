@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b881983c_12ed8e54",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-15T06:25:42Z",
+      "side": 1,
+      "message": "initialize newest_sensor_event with the current time at probe.",
+      "revId": "c937085301cc66f08e2afb254f3dec4365365d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d3f2b0_5aa20f92",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-15T06:25:42Z",
+      "side": 1,
+      "message": "rename: cros_ec_ring_validate_sensor_timestamp()",
+      "revId": "c937085301cc66f08e2afb254f3dec4365365d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

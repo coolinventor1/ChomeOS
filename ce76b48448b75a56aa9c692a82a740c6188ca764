@@ -16,6 +16,24 @@
       "revId": "ce76b48448b75a56aa9c692a82a740c6188ca764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0413e236_7f1d84f7",
+        "filename": "net/mac80211/sta_info.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1157759
+      },
+      "writtenOn": "2018-11-15T01:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cb6a32_cfe16f41",
+      "revId": "ce76b48448b75a56aa9c692a82a740c6188ca764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -937,7 +937,7 @@
 	};
 
 	ovl0_2l: ovl@14009000 {
-		compatible = "mediatek,mt8183-disp-ovl";
+		compatible = "mediatek,mt8183-disp-ovl-2l";
 		reg = <0 0x14009000 0 0x1000>;
 		interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_LOW>;
 		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
@@ -948,7 +948,7 @@
 	};
 
 	ovl1_2l: ovl@1400a000 {
-		compatible = "mediatek,mt8183-disp-ovl";
+		compatible = "mediatek,mt8183-disp-ovl-2l";
 		reg = <0 0x1400a000 0 0x1000>;
 		interrupts = <GIC_SPI 227 IRQ_TYPE_LEVEL_LOW>;
 		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;

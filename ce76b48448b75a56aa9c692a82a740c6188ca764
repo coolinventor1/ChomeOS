@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6f660f24_1dd52d64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157759
+      },
+      "writtenOn": "2018-11-15T01:23:33Z",
+      "side": 1,
+      "message": "is it fine to use bug id ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "ce76b48448b75a56aa9c692a82a740c6188ca764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d017f7ce_333ae4f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157759
+      },
+      "writtenOn": "2018-11-15T01:23:33Z",
+      "side": 1,
+      "message": "should be using chromium.org or google.com",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "ce76b48448b75a56aa9c692a82a740c6188ca764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29cb6a32_cfe16f41",
         "filename": "net/mac80211/sta_info.c",
         "patchSetId": 1

@@ -156,6 +156,9 @@ static inline struct regulator_dev *rdev_get_supply(struct regulator_dev *rdev)
  * once. If a task, which is calling this function is other
  * than the one, which initially locked the mutex, it will
  * wait on mutex.
+ *
+ * Note that the 0 for the subclass here is the leaf regulator
+ * and we increase by 1 for each supply we go up.
  */
 static void regulator_lock_nested(struct regulator_dev *rdev,
 				  unsigned int subclass)
@@ -4684,7 +4687,7 @@ static void regulator_summary_show_subtree(struct seq_file *s,
 	if (!rdev)
 		return;
 
-	regulator_lock_nested(rdev, level);
+	regulator_lock(rdev);
 
 	opmode = _regulator_get_mode_unlocked(rdev);
 	seq_printf(s, "%*s%-*s %3d %4d %6d %7s ",
@@ -4740,10 +4743,10 @@ static void regulator_summary_show_subtree(struct seq_file *s,
 	summary_data.level = level;
 	summary_data.parent = rdev;
 
+	regulator_unlock(rdev);
+
 	class_for_each_device(&regulator_class, NULL, &summary_data,
 			      regulator_summary_show_children);
-
-	regulator_unlock(rdev);
 }
 
 static int regulator_summary_show_roots(struct device *dev, void *data)

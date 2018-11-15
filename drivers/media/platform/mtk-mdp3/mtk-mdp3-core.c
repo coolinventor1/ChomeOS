@@ -21,6 +21,9 @@
 #include <linux/platform_data/mtk_scp.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
+#ifdef MDP_DEBUG
+#include "mtk-mdp3-debug.h"
+#endif
 #include "mtk-mdp3-m2m.h"
 
 
@@ -188,6 +191,10 @@ static int mdp_probe(struct platform_device *pdev)
 	mutex_init(&mdp->m2m_lock);
 
 	platform_set_drvdata(pdev, mdp);
+
+#ifdef MDP_DEBUG
+	mdp_debug_init(pdev);
+#endif
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 	pm_runtime_enable(dev);

@@ -17,6 +17,9 @@
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
+#ifdef MDP_DEBUG
+#include "mtk-mdp3-debug.h"
+#endif
 
 #include "mdp-platform.h"
 #include "mmsys_mutex.h"
@@ -179,6 +182,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			switch (subfrm->sofs[index]) {
 			case MDP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
+				MM_REG_CLEAR(cmd, RDMA0_DONE);
 				break;
 			case MDP_TDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
@@ -191,12 +195,14 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 				break;
 			case MDP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
+				MM_REG_CLEAR(cmd, WDMA0_DONE);
 				break;
 			case MDP_WROT0:
 #if WROT0_DISP_SRAM_SHARING
 				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
 #endif
 				MM_REG_CLEAR(cmd, WROT0_SOF);
+				MM_REG_CLEAR(cmd, WROT0_DONE);
 				break;
 			default:
 				break;
@@ -377,6 +383,14 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 	cb_param = (struct mdp_cmdq_cb_param *)data.data;
 	mdp = cb_param->mdp;
+#ifdef MDP_DEBUG
+	if (data.sta == CMDQ_CB_ERROR) {
+		struct mdp_func_struct *p_func = mdp_get_func();
+
+		p_func->mdp_dump_mmsys_config();
+		mdp_dump_info(~0, 1);
+	}
+#endif
 	INIT_WORK(&cb_param->autoReleaseWork, mdp_auto_release_work);
 	queue_work(mdp->clock_wq, &cb_param->autoReleaseWork);
 
@@ -389,7 +403,6 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	}
 
 	cmdq_pkt_destroy(cb_param->pkt);
-	kfree(cb_param);
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)

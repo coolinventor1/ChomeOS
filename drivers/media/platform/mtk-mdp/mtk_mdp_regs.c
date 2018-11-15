@@ -44,6 +44,7 @@ static int32_t mtk_mdp_map_color_format(int v4l2_format)
 	case V4L2_PIX_FMT_YUV420M:
 	case V4L2_PIX_FMT_YUV420:
 		return MDP_COLOR_I420;
+	case V4L2_PIX_FMT_YVU420M:
 	case V4L2_PIX_FMT_YVU420:
 		return MDP_COLOR_YV12;
 	}

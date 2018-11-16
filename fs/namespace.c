@@ -1354,12 +1354,12 @@ void __detach_mounts(struct dentry *dentry)
 	if (!mp)
 		goto out_unlock;
 
-	br_write_lock(&vfsmount_lock);
+	lock_mount_hash();
 	while (!hlist_empty(&mp->m_list)) {
 		mnt = hlist_entry(mp->m_list.first, struct mount, mnt_mp_list);
 		umount_tree(mnt, 2);
 	}
-	br_write_unlock(&vfsmount_lock);
+	unlock_mount_hash();
 	put_mountpoint(mp);
 out_unlock:
 	namespace_unlock();

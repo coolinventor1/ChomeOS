@@ -360,6 +360,24 @@ static void __init intel_pstate_debug_expose_params(void)
 	}
 }
 
+static void intel_pstate_hwp_force_min_perf(int cpu)
+{
+	u64 cap;
+	u64 value;
+	int min_perf;
+
+	rdmsrl_on_cpu(cpu, MSR_HWP_REQUEST, &value);
+	value &= ~GENMASK_ULL(31, 0);
+	rdmsrl_on_cpu(cpu, MSR_HWP_CAPABILITIES, &cap);
+	min_perf = HWP_LOWEST_PERF(cap);
+
+	/* Set hwp_max = hwp_min */
+	value |= HWP_MAX_PERF(min_perf);
+	value |= HWP_MIN_PERF(min_perf);
+
+	wrmsrl_on_cpu(cpu, MSR_HWP_REQUEST, value);
+}
+
 /************************** debugfs end ************************/
 
 /************************** sysfs begin ************************/
@@ -1187,8 +1205,10 @@ static void intel_pstate_stop_cpu(struct cpufreq_policy *policy)
 	pr_debug("intel_pstate: CPU %d exiting\n", cpu_num);
 
 	del_timer_sync(&all_cpu_data[cpu_num]->timer);
-	if (hwp_active)
+	if (hwp_active) {
+		intel_pstate_hwp_force_min_perf(cpu_num);
 		return;
+	}
 
 	intel_pstate_set_pstate(cpu, cpu->pstate.min_pstate, false);
 }

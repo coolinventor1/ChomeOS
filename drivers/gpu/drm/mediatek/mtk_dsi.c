@@ -634,7 +634,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 			dsi->vm.hsync_len;
 	htotal_bits = htotal * bit_per_pixel;
 
-	dsi->data_rate = 1000 * dsi->vm.pixelclock * bit_per_pixel / dsi->lanes;
+	dsi->data_rate = dsi->vm.pixelclock * bit_per_pixel / dsi->lanes;
 
 	mtk_dsi_phy_timing_calc(dsi);
 
@@ -645,7 +645,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	overhead_bits = overhead_cycles * 8U;
 	total_bits = (u64)htotal_bits + (u64)overhead_bits;
 
-	dsi->data_rate = DIV_ROUND_UP_ULL(1000 * dsi->vm.pixelclock * total_bits,
+	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * total_bits,
 					  htotal * dsi->lanes);
 
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
@@ -804,7 +804,16 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
-	drm_display_mode_to_videomode(adjusted, &dsi->vm);
+	dsi->vm.pixelclock = adjusted->clock * 1000;
+	dsi->vm.hactive = adjusted->hdisplay;
+	dsi->vm.hback_porch = adjusted->htotal - adjusted->hsync_end;
+	dsi->vm.hfront_porch = adjusted->hsync_start - adjusted->hdisplay;
+	dsi->vm.hsync_len = adjusted->hsync_end - adjusted->hsync_start;
+
+	dsi->vm.vactive = adjusted->vdisplay;
+	dsi->vm.vback_porch = adjusted->vtotal - adjusted->vsync_end;
+	dsi->vm.vfront_porch = adjusted->vsync_start - adjusted->vdisplay;
+	dsi->vm.vsync_len = adjusted->vsync_end - adjusted->vsync_start;
 }
 
 static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)

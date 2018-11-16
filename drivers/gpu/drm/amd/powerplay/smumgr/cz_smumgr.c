@@ -81,6 +81,8 @@ static int cz_send_msg_to_smc_with_parameter(struct pp_hwmgr *hwmgr,
 						 mmSMU_MP1_SRBM2P_MSG_0);
 		pr_err("%s(0x%04x) aborted; SMU still servicing msg (0x%04x)\n",
 		       msg, val);
+		for(;;) {
+		}
 		return result;
 	}
 

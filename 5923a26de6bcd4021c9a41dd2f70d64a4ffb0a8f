@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b3180c6_d9176284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-16T00:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4cd91c_10bcf331",
+      "range": {
+        "startLine": 22,
+        "startChar": 52,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73d2a23f_df4aa809",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "557b1a45_0741b1e5",
+        "filename": "include/linux/swapops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-16T00:24:38Z",
+      "side": 1,
+      "message": "mm_metrics.h requires some of the inline functions above. And it also defines one inline function used below. Though it does seem a little odd, if I unfold it here it won\u0027t be this clean.",
+      "parentUuid": "79de4a4e_63ad5516",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2b8bfd0_841d86f7",
         "filename": "mm/metrics.c",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2018-11-13T22:04:33Z",
       "side": 1,
       "message": "needs to be ATOMIC for reads?",
+      "range": {
+        "startLine": 151,
+        "startChar": 54,
+        "endLine": 151,
+        "endChar": 65
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70cc0825_72b1c94c",
+        "filename": "mm/metrics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-16T00:24:38Z",
+      "side": 1,
+      "message": "Unfortunately yes, we can\u0027t sleep because we are under rcu_read_lock().\n\nAlternatively, we could do:\n\n\trcu_read_lock();\n\n\thist \u003d rcu_dereference(mm_metrics_files[type]);\n\tif (!hist) {\n\t\tseq_puts(sf, \"disabled\\n\");\n\t\tgoto unlock;\n\t}\n\n\tVM_BUG_ON(!hist-\u003esize || hist-\u003esize \u003e MAX_HISTOGRAM_SIZE);\n\n\tfor (i \u003d 0; i \u003c hist-\u003esize; i++) {\n\t\tint cpu;\n\t\tu64 lower, upper, bucket \u003d 0;\n\n\t\tfor_each_possible_cpu(cpu)\n\t\t\tbucket \u003d per_cpu(hist-\u003ebuckets[i], cpu);\n\n\t\tlower \u003d i ? hist-\u003ethresholds[i - 1] + 1 : 0;\n\t\tupper \u003d hist-\u003ethresholds[i];\n\n\t\tVM_BUG_ON(lower \u003e upper);\n\n\t\tseq_printf(sf, \"%llu-%llu %llu\\n\", lower, upper, bucket);\n\t}\n\tVM_BUG_ON(hist-\u003ethresholds[i - 1] !\u003d U64_MAX);\nunlock:\n\trcu_read_unlock();\n\n\nBut for_each_possible_cpu() is not that light-weight, so it\u0027s a tradeoff. I don\u0027t mind doing it this way because we have limit number of CPUs and our max number of buckets is 100.",
+      "parentUuid": "d2b8bfd0_841d86f7",
       "range": {
         "startLine": 151,
         "startChar": 54,

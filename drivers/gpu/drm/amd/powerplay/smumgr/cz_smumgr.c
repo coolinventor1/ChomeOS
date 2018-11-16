@@ -95,10 +95,14 @@ static int cz_send_msg_to_smc_with_parameter(struct pp_hwmgr *hwmgr,
 					SMU_MP1_SRBM2P_RESP_0, CONTENT, 0);
 
 	elapsed_us = ktime_us_delta(ktime_get(), t_start);
-	if (!WARN(result, "%s(0x%04x, %#x) timed out after %lld us\n",
-		  __func__, msg, parameter, elapsed_us))
-		pr_info("%s(0x%04x, %#x) completed in %lld us\n",
-			__func__, msg, parameter, elapsed_us);
+	if (result) {
+		pr_err("%s(0x%04x, %#x) timed out after %lld us\n",
+			 __func__, msg, parameter, elapsed_us);
+		BUG();
+	}
+
+	pr_info("%s(0x%04x, %#x) completed in %lld us\n",
+		__func__, msg, parameter, elapsed_us);
 
 	return result;
 }

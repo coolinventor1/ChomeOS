@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "553bbf1c_bf15190c",
+        "filename": "include/linux/swapops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-11-17T04:28:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure we call it a \"gcc regression\" per se. -Wshift-count-overflow was introduced around gcc 5.x. I just checked that it behaves the same way from gcc 5.x to 8.x. We can argue that clang is smarter to figure that out, but I\u0027m not sure if we can always count on the compiler performing dead code elimination before static code analysis (unless this is something guaranteed by the C standard).\n\nIn any case, we will have to take care of the gcc behavior.",
+      "parentUuid": "11cc7ed8_fe01eed1",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b8bfd0_841d86f7",
         "filename": "mm/metrics.c",
         "patchSetId": 2

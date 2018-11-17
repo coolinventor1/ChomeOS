@@ -482,6 +482,12 @@
 /* (reserved) */
 #define EC_LPC_STATUS_RESERVED    0x80
 
+/* EC can provide more MKBP events to host */
+#define EC_MKBP_HAS_MORE_EVENTS   0x80
+
+/* The mask to apply to get the raw event type */
+#define EC_MKBP_MORE_EVENTS_MASK  0x7F
+
 /*
  * EC is busy.  This covers both the EC processing a command, and the host has
  * written a new command but the EC hasn't picked it up yet.

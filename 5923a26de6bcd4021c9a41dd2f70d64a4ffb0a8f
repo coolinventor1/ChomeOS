@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "534975a1_98219448",
+        "filename": "include/linux/mm_metrics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-17T02:41:26Z",
+      "side": 1,
+      "message": "mm_metrics_enabled() is 0 if the macro is not defined, so the following functions become nop. And I double checked it\u0027s a nop. As I mentioned, it\u0027s more like a gcc regression.",
+      "parentUuid": "c1e2f5d5_da62fa98",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79de4a4e_63ad5516",
         "filename": "include/linux/swapops.h",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "this is not going to work. those static inline functions defined in mm_metrics.h will be brought into a compilation unit via swapops.h. so you can\u0027t simply rely on mm_metrics.c being conditionally compiled for CONFIG_MM_METRICS.  see the failed arm-generic-paladin build.",
       "parentUuid": "f95c7e65_b7ea02c4",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11cc7ed8_fe01eed1",
+        "filename": "include/linux/swapops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-17T02:41:26Z",
+      "side": 1,
+      "message": "IMO, this is more like a gcc regression. It shouldn\u0027t complain about anything inside \"if (0) {}\" block. The following is perfectly safe and shouldn\u0027t trigger any warning. But it does.\n \n        unsigned a \u003d 0;\n\n        if (sizeof(a) * 8 \u003e 32)\n                a \u003c\u003c\u003d 32;\n\nAnyway, I\u0027ll add extra #if to make this compile.",
+      "parentUuid": "73782c30_9505d0be",
       "range": {
         "startLine": 103,
         "startChar": 0,

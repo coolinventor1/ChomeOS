@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "c1e2f5d5_da62fa98",
+        "filename": "include/linux/mm_metrics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-11-17T01:22:56Z",
+      "side": 1,
+      "message": "why this one isn\u0027t guarded under CONFIG_MM_METRICS?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79de4a4e_63ad5516",
         "filename": "include/linux/swapops.h",
         "patchSetId": 2

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "73782c30_9505d0be",
+        "filename": "include/linux/swapops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-11-17T01:21:56Z",
+      "side": 1,
+      "message": "this is not going to work. those static inline functions defined in mm_metrics.h will be brought into a compilation unit via swapops.h. so you can\u0027t simply rely on mm_metrics.c being conditionally compiled for CONFIG_MM_METRICS.  see the failed arm-generic-paladin build.",
+      "parentUuid": "f95c7e65_b7ea02c4",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b8bfd0_841d86f7",
         "filename": "mm/metrics.c",
         "patchSetId": 2

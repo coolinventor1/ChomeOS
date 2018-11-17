@@ -223,12 +223,21 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	u8 event_type;
 	u32 host_event;
 	int ret;
+	int ec_has_more_events = 0;
 
+again:
 	if (ec_dev->mkbp_event_supported) {
 		ret = cros_ec_get_next_event(ec_dev);
+		if (ret <= 0) {
+			if (ec_has_more_events)
+				dev_warn(ec_dev->dev, "EC set more events flag, but didn't deliver");
+			ec_has_more_events = 0;
+		}
 
 		if (ret > 0) {
-			event_type = ec_dev->event_data.event_type;
+			event_type = ec_dev->event_data.event_type & 0x7F;
+			ec_has_more_events =
+				ec_dev->event_data.event_type & 0x80;
 			host_event = cros_ec_get_host_event(ec_dev);
 
 			/*
@@ -255,9 +264,12 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	if (device_may_wakeup(ec_dev->dev) && wake_event)
 		pm_wakeup_event(ec_dev->dev, 0);
 
-	if (ret > 0)
+	if (ret > 0) {
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     0, ec_dev);
+		if (ec_has_more_events)
+			goto again;
+	}
 	return IRQ_HANDLED;
 }
 

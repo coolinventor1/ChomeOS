@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4e64a39_55b773b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec15b00f_d29f26b6",
+      "range": {
+        "startLine": 14,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9242ceae_e5c1314f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-19T19:08:06Z",
       "side": 1,
       "message": "I don\u0027t understand what \"first\" and \"last\" mean here.  Do you mean min and max?",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b32138_fd8366b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Rewording to the lower bound of the first bucket and the upper bound of the last bucket.",
+      "parentUuid": "9242ceae_e5c1314f",
       "range": {
         "startLine": 15,
         "startChar": 28,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1353a9b8_ecc532e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a08e59_511ffc07",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c9bd861_4704dd70",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927ed1a5_7ce2263c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9bd861_4704dd70",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "3fb50d90_8fd54437",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "The overflow happens to the space we use to store timestamp, not timestamp itself. So we have to stop inserting timestamp into PTE.",
+      "parentUuid": "16d315ec_3b0cbb0b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73d2a23f_df4aa809",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -184,6 +304,30 @@
       "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303f86d9_f6a7e411",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73d2a23f_df4aa809",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -397,6 +541,30 @@
       "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec6db80_54460147",
+        "filename": "mm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-19T23:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d6232c_5fa86e6e",
+      "range": {
+        "startLine": 789,
+        "startChar": 0,
+        "endLine": 791,
+        "endChar": 10
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

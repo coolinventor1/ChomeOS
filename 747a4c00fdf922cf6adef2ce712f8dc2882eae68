@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2366523_7fb14ac8",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-11-19T20:41:33Z",
+      "side": 1,
+      "message": "\u003e Hmm, you need to handle -EPROBE_DEFER here as well. I\u0027d prefer if you added:\n\u003e \n\u003e if (IS_ERR(data-\u003ereset_gpio)) {\n\u003e         err \u003d PTR_ERR(data-\u003ereset_gpio);\n\u003e         goto out_free_dev;\n\u003e }\n\nDo you actually mean \n\nif (IS_ERR(data-\u003ereset_gpio) \u003d\u003d\u003d -EPROBE_DEFER) {\n         err \u003d PTR_ERR(data-\u003ereset_gpio);\n         goto out_free_dev;\n}\n\nBecause ofcourse we\u0027d like the driver to move on in case of other errors (i.e. if no pin was found in ACPI).",
+      "parentUuid": "cf8a8e19_8518eef4",
+      "revId": "747a4c00fdf922cf6adef2ce712f8dc2882eae68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f5f0f19_7d3f7c0b",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "747a4c00fdf922cf6adef2ce712f8dc2882eae68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03dd36e8_f1e74e58",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3247,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-11-19T20:41:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f5f0f19_7d3f7c0b",
+      "revId": "747a4c00fdf922cf6adef2ce712f8dc2882eae68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

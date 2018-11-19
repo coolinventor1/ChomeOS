@@ -169,6 +169,28 @@
 /* The number of thermal controller in the MT2712 */
 #define MT2712_NUM_CONTROLLER 1
 
+/* MT8183 thermal sensors */
+#define MT8183_TS1		0
+#define MT8183_TS2		1
+#define MT8183_TS3		2
+#define MT8183_TS4		3
+#define MT8183_TS5		4
+#define MT8183_TSABB	5
+
+
+/* AUXADC channel  is used for the temperature sensors */
+#define MT8183_TEMP_AUXADC_CHANNEL	11
+
+/* The total number of temperature sensors in the MT8183 */
+#define MT8183_NUM_SENSORS	6
+
+/* The number of banks in the MT8183 */
+#define MT8183_NUM_ZONES	 1
+
+/* The number of sensing points per bank */
+#define MT8183_NUM_SENSORS_PER_ZONE	6
+
+#define MT8183_NUM_CONTROLLER 2
 
 #define THERMAL_NAME    "mtk-thermal"
 
@@ -221,6 +243,36 @@ struct thermal_controller {
 	int ts_number;
 	int tc_offset;
 };
+
+/* MT8183 thermal controller data */
+static struct thermal_controller mt8183_tc[MT8183_NUM_CONTROLLER] = {
+	[0] = {
+		.ts = {MT8183_TS5, MT8183_TS4},
+		.ts_number = 2,
+		.tc_offset = 0x0,
+	},
+	[1] = {
+		.ts = {MT8183_TS1, MT8183_TS2, MT8183_TS3, MT8183_TSABB},
+		.ts_number = 4,
+		.tc_offset = 0x100,
+	}
+};
+
+/* MT8183 thermal sensor data */
+static const int mt8183_bank_data[MT8183_NUM_SENSORS_PER_ZONE] = {
+	MT8183_TS1, MT8183_TS2, MT8183_TS3, MT8183_TS4, MT8183_TS5, MT8183_TSABB
+};
+
+static const int mt8183_msr[MT8183_NUM_SENSORS_PER_ZONE] = {
+        TEMP_MSR0_1, TEMP_MSR1_1, TEMP_MSR2_1, TEMP_MSR1, TEMP_MSR0, TEMP_MSR3_1
+};
+
+static const int mt8183_adcpnp[MT8183_NUM_SENSORS_PER_ZONE] = {
+	TEMP_ADCPNP0_1, TEMP_ADCPNP1_1, TEMP_ADCPNP2_1, TEMP_ADCPNP1, TEMP_ADCPNP0, TEMP_ADCPNP3_1
+};
+
+static const int mt8183_mux_values[MT8183_NUM_SENSORS] = { 0, 1, 2, 3, 4, 0 };
+
 /* MT8173 thermal controller data */
 static struct thermal_controller mt8173_tc[MT8173_NUM_CONTROLLER] = {
 	[0] = {
@@ -390,6 +442,38 @@ static const struct mtk_thermal_data mt2712_thermal_data = {
 	.msr = mt2712_msr,
 	.adcpnp = mt2712_adcpnp,
 	.sensor_mux_values = mt2712_mux_values,
+};
+
+/**
+ * The MT8183 thermal controller has one bank for the current SW framework.
+ * The MT8183 has a total of 6 temperature sensors.
+ * There are two thermal controller to control the six sensor.
+ * The first one bind 2 sensor, and the other bind 4 sensors.
+ * The thermal core only gets the maximum temperature of all sensor, so
+ * the bank concept wouldn't be necessary here. However, the SVS (Smart
+ * Voltage Scaling) unit makes its decisions based on the same bank
+ * data, and this indeed needs the temperatures of the individual banks
+ * for making better decisions.
+ */
+
+static const struct mtk_thermal_data mt8183_thermal_data = {
+	.auxadc_channel = MT8183_TEMP_AUXADC_CHANNEL,
+	.num_banks = MT8183_NUM_ZONES,
+	.num_sensors = MT8183_NUM_SENSORS,
+	.cali_val = 153,
+	.num_controller = MT8183_NUM_CONTROLLER,
+	.tscpu_g_tc = mt8183_tc,
+	.bank_data = {
+		{
+			.num_sensors = 6,
+			.sensors = mt8183_bank_data,
+		},
+
+	},
+
+	.msr = mt8183_msr,
+	.adcpnp = mt8183_adcpnp,
+	.sensor_mux_values = mt8183_mux_values,
 };
 
 /**
@@ -704,6 +788,10 @@ static const struct of_device_id mtk_thermal_of_match[] = {
 	{
 		.compatible = "mediatek,mt2712-thermal",
 		.data = (void *)&mt2712_thermal_data,
+	},
+	{
+		.compatible = "mediatek,mt8183-thermal",
+		.data = (void *)&mt8183_thermal_data,
 	}, {
 	},
 };

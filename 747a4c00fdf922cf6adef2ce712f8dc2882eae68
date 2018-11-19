@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f5f0f19_7d3f7c0b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3247,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-19T06:09:55Z",
+      "side": 1,
+      "message": "This condition will have to be reworked if you add the error handling above. Or split the labels.",
+      "revId": "747a4c00fdf922cf6adef2ce712f8dc2882eae68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

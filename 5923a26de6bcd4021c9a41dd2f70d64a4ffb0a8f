@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec15b00f_d29f26b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "Maybe mention \"(see examples below)\".",
+      "range": {
+        "startLine": 14,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9242ceae_e5c1314f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand what \"first\" and \"last\" mean here.  Do you mean min and max?",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a08e59_511ffc07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9bd861_4704dd70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "for",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae4cd91c_10bcf331",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -46,6 +138,29 @@
       "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d315ec_3b0cbb0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "This could be more concise, see if you like something like this: \"Swap refault distance is measured in seconds, with a max of ### seconds.  The implementation uses 15 unused bits in the PTEs to save memory.\"  Also do you mean that we stop collecting swap refault COMPLETELY, or just for those pages?  (Also why not just saturate those pages and put them in the overflow bucket?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -259,6 +374,29 @@
       "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34d6232c_5fa86e6e",
+        "filename": "mm/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-19T19:08:06Z",
+      "side": 1,
+      "message": "Is this for chromium only?  Even so, is it worth adding extra info here?  Just a question.",
+      "range": {
+        "startLine": 789,
+        "startChar": 0,
+        "endLine": 791,
+        "endChar": 10
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

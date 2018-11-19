@@ -199,11 +199,14 @@ static void config_dma_descriptor_in_sram(void __iomem *acp_mmio,
 
 	sram_offset = (descr_idx * sizeof(acp_dma_dscr_transfer_t));
 
+	printk(KERN_CRIT"ACP src address = 0x%x\n",descr_info->src);
 	/* program the source base address. */
 	acp_reg_write_srbm_targ(acp_mmio, sram_offset, descr_info->src);
 	/* program the destination base address. */
+	printk(KERN_CRIT"ACP dst address = 0x%x\n",descr_info->dest);
 	acp_reg_write_srbm_targ(acp_mmio, sram_offset + 4, descr_info->dest);
 	/* program the number of bytes to be transferred for this descriptor. */
+	printk(KERN_CRIT"ACP x'fer size = %d\n",descr_info->xfer_val);
 	acp_reg_write_srbm_targ(acp_mmio, sram_offset + 8,
 				descr_info->xfer_val);
 }

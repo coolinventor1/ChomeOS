@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "38ed2c93_5b228649",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-20T15:53:24Z",
+      "side": 1,
+      "message": "GFP_NOWAIT should be OK for this case.",
+      "range": {
+        "startLine": 151,
+        "startChar": 55,
+        "endLine": 151,
+        "endChar": 65
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6d038f_bab7d0f9",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-20T15:53:24Z",
+      "side": 1,
+      "message": "I think it should be size \u003c BIT_ULL(SWP_TM_OFF_BITS)",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f409500_8768638c",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-20T15:53:24Z",
+      "side": 1,
+      "message": "What does this line check? IIUC, mm_metrics_init is called on system boot and now should be \u003c 10.",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 58
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c7d4037_1d783d64",
         "filename": "mm/swapfile.c",
         "patchSetId": 3
@@ -13,6 +82,30 @@
       "writtenOn": "2018-11-20T11:12:53Z",
       "side": 1,
       "message": "It might worth modifying this function to limit swap size.",
+      "range": {
+        "startLine": 2943,
+        "startChar": 14,
+        "endLine": 2943,
+        "endChar": 39
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358fab7a_2f23e512",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-20T15:53:24Z",
+      "side": 1,
+      "message": "Ah, max_swapfile_size() is used by mm_metrics_init(). We may limit swap size in other place, e.g. in read_swap_header().",
+      "parentUuid": "5c7d4037_1d783d64",
       "range": {
         "startLine": 2943,
         "startChar": 14,

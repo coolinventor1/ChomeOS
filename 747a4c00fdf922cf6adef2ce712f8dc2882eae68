@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "95608230_38a45737",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-11-20T00:31:27Z",
+      "side": 1,
+      "message": "No, I meant it the way I wrote it. If no pin is defined in ACPI you will not get an error, since you are using gpiod_get_optional(), but NULL. On all other errors, including -EPROBE_DEFER, you do want to bail out. For example, some other driver happens to claim this GPIO you do not want to continue if you get -EBUSY, but rarher abort.",
+      "parentUuid": "d2366523_7fb14ac8",
+      "revId": "747a4c00fdf922cf6adef2ce712f8dc2882eae68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f5f0f19_7d3f7c0b",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 3

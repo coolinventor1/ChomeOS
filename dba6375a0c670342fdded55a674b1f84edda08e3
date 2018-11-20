@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45700e77_11a855b6",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-20T22:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ed2c93_5b228649",
+      "range": {
+        "startLine": 151,
+        "startChar": 55,
+        "endLine": 151,
+        "endChar": 65
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b6d038f_bab7d0f9",
         "filename": "mm/metrics.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6b63927b_ee1e1b20",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-20T22:26:08Z",
+      "side": 1,
+      "message": "Actually I was trying to write \"size \u003c GENMASK_ULL(SWP_TM_OFF_BITS - 1, 0) + 1\".\n\nIt shouldn\u0027t be BIT_ULL because of a subtle difference between them. At 244, we made sure SWP_TM_OFF_BITS is not larger than ULL (64 bit currently). If we do BIT_ULL(64), we get something undefined (and gcc warns). But GENMASK_ULL(64 - 1, 0) correctly handles this.",
+      "parentUuid": "4b6d038f_bab7d0f9",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f409500_8768638c",
         "filename": "mm/metrics.c",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e8671c_f2a517db",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-20T22:26:08Z",
+      "side": 1,
+      "message": "Just to make sure ktime_get_seconds() is indeed uptime because CLOCK_MONOTONIC is implementation specific.",
+      "parentUuid": "8f409500_8768638c",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 58
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -115,6 +187,30 @@
       "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143ea545_3a1a7cb2",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-20T22:26:08Z",
+      "side": 1,
+      "message": "Basically we limit swapfile size when swapping on, by read_swap_header() -\u003e max_swapfile_size() -\u003e generic_max_swapfile_size() -\u003e swp_offset():\n\n#ifdef CONFIG_MM_METRICS\n\nstatic inline pgoff_t swp_offset(swp_entry_t swap)\n{\n        return swap_refault_enabled \u0026\u0026 swp_type(swap) \u003c MAX_SWAPFILES ?\n               _swp_offset(swap) \u0026 GENMASK_ULL(SWP_OFFSET_BITS - 1, 0) :\n               _swp_offset(swap);\n}\n\nswap_refault_enabled only can be changed once during subsys init, after metrics.c calls max_swapfile_size() to make there is enough space for swapout timestamp. Once it\u0027s done, calling max_swapfile_size() will only return limited size.",
+      "parentUuid": "358fab7a_2f23e512",
+      "range": {
+        "startLine": 2943,
+        "startChar": 14,
+        "endLine": 2943,
+        "endChar": 39
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

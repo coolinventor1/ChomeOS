@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b98e9ba_b9b564e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-11-20T20:06:52Z",
+      "side": 1,
+      "message": "IIUC this CL addresses some of the \u0027frame reassembly\u0027 errors, hence this should be b:118875972",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "b5b249cd83bb0f9238658a9d5896972aa03c65fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

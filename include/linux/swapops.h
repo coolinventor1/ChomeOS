@@ -45,7 +45,7 @@ static inline unsigned swp_type(swp_entry_t entry)
  * Extract the `offset' field from a swp_entry_t.  The swp_entry_t is in
  * arch-independent format
  */
-static inline pgoff_t swp_offset(swp_entry_t entry)
+static inline pgoff_t _swp_offset(swp_entry_t entry)
 {
 	return entry.val & SWP_OFFSET_MASK(entry);
 }
@@ -80,7 +80,7 @@ static inline pte_t swp_entry_to_pte(swp_entry_t entry)
 {
 	swp_entry_t arch_entry;
 
-	arch_entry = __swp_entry(swp_type(entry), swp_offset(entry));
+	arch_entry = __swp_entry(swp_type(entry), _swp_offset(entry));
 	return __swp_entry_to_pte(arch_entry);
 }
 
@@ -99,6 +99,8 @@ static inline void *swp_to_radix_entry(swp_entry_t entry)
 	value = entry.val << RADIX_TREE_EXCEPTIONAL_SHIFT;
 	return (void *)(value | RADIX_TREE_EXCEPTIONAL_ENTRY);
 }
+
+#include <linux/mm_metrics.h>
 
 #ifdef CONFIG_MIGRATION
 static inline swp_entry_t make_migration_entry(struct page *page, int write)

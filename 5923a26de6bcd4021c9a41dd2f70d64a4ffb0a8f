@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "0f33c7a8_2f92afa2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2018-11-20T00:59:07Z",
+      "side": 1,
+      "message": "Very nice rewording!",
+      "parentUuid": "3fb50d90_8fd54437",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "5923a26de6bcd4021c9a41dd2f70d64a4ffb0a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73d2a23f_df4aa809",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

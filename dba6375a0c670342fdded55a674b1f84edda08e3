@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c7d4037_1d783d64",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-20T11:12:53Z",
+      "side": 1,
+      "message": "It might worth modifying this function to limit swap size.",
+      "range": {
+        "startLine": 2943,
+        "startChar": 14,
+        "endLine": 2943,
+        "endChar": 39
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

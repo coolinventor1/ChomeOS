@@ -2,6 +2,178 @@
   "comments": [
     {
       "key": {
+        "uuid": "828a10c1_d12c9d30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "This needs to be prefixed with \"leds: lp5562:\" and drop Mistral from the subject line.\n(It\u0027s mentioned in the commit message and that should be sufficient)\n\nSecondly, this patch adds neither a \"mode\" nor \"firmware\": it\u0027s adding a sysfs interface - essentially what is implemented in lp5523.c already.\n\nBut the main theme here is to provide compatibility with previous Google Onhub/Wifi user space which controls the LEDs.  And the commit message will have to make that clear, not the subject line.\n\nCombining my observations, I\u0027ll suggest this subject line:\nCHROMIUM: led: lp5562: add legacy sysfs API",
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb38c1d_07fef5c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "Could this be more specific about the security restriction?",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b461f2_820d3231",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "vell?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdadafcb_c10c0165",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "just drop \"firmware\" here. This patch isn\u0027t changing firmware, it\u0027s adding a sysfs interface to talk to a device (that happens to have firmware - like most devices do these days).",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae172a5_cde17c18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "adds",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24049030_adad8dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer BGR change be a separate patch but since it\u0027s controlled through sysfs, it\u0027s ok to leave as part of this CL.\n\nThis is added to match behavior of previous Google Onhub/Wifi LED drivers and thus user space can use the same code. It doesn\u0027t matter what default is.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe65f069_09b39c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "Please move this change to a separate patch. This substantially changes the behavior in a way the others don\u0027t and there isn\u0027t a separate sysfs field to control this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447e5fd3_4bed7428",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:56:47Z",
+      "side": 1,
+      "message": "TEST\u003d needs to be a bit more descriptive. Is there a command one can run to set the LEDs and observe them?",
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57562917_fc740112",
         "filename": "drivers/leds/leds-lp5562.c",
         "patchSetId": 1

@@ -86,6 +86,7 @@
 #define TEMP_ADCVALIDMASK_VALID_HIGH		BIT(5)
 #define TEMP_ADCVALIDMASK_VALID_POS(bit)	(bit)
 
+#define MAX_CAPACITY_OF_THERMAL_CONTROLLER 4
 
 /* AUXADC channel 11 is used for the temperature sensors */
 #define MT8173_TEMP_AUXADC_CHANNEL	11
@@ -183,6 +184,8 @@ struct mtk_thermal_data {
 	const int *msr;
 	const int *adcpnp;
 	const int cali_val;
+	const int num_controller;
+	const struct thermal_controller *tscpu_g_tc;
 	struct thermal_bank_cfg bank_data[];
 };
 
@@ -205,6 +208,21 @@ struct mtk_thermal {
 	struct mtk_thermal_bank banks[];
 };
 
+struct thermal_controller {
+	int ts[MAX_CAPACITY_OF_THERMAL_CONTROLLER];
+	int ts_number;
+	int tc_offset;
+};
+
+/* MT8173 thermal controller data */
+static const struct thermal_controller mt8173_tc[1] = {
+	{
+		.ts = { TS1, TS2, TS3, TS4 },
+		.ts_number = 4,
+		.tc_offset = 0x0,
+	},
+};
+
 /* MT8173 thermal sensor data */
 static const int mt8173_bank_data[MT8173_NUM_ZONES][3] = {
 	{ TS2, TS3 },
@@ -223,6 +241,15 @@ static const int mt8173_adcpnp[MT8173_NUM_SENSORS_PER_ZONE] = {
 
 static const int mt8173_mux_values[MT8173_NUM_SENSORS] = { 0, 1, 2, 3, 16 };
 
+/* MT2701 thermal controller data */
+static const struct thermal_controller mt2701_tc[1] = {
+	{
+		.ts = { TS1, TS2, TSABB },
+		.ts_number = 3,
+		.tc_offset = 0x0,
+	},
+};
+
 /* MT2701 thermal sensor data */
 static const int mt2701_bank_data[MT2701_NUM_SENSORS] = {
 	TS1, TS2, TSABB
@@ -237,6 +264,15 @@ static const int mt2701_adcpnp[MT2701_NUM_SENSORS_PER_ZONE] = {
 };
 
 static const int mt2701_mux_values[MT2701_NUM_SENSORS] = { 0, 1, 16 };
+
+/* MT2712 thermal controller data */
+static const struct thermal_controller mt2712_tc[1] = {
+	{
+		.ts = { TS1, TS2, TS3, TS4 },
+		.ts_number = 4,
+		.tc_offset = 0x0,
+	},
+};
 
 /* MT2712 thermal sensor data */
 static const int mt2712_bank_data[MT2712_NUM_SENSORS] = {
@@ -259,6 +295,15 @@ static const int mt7622_msr[MT7622_NUM_SENSORS_PER_ZONE] = { TEMP_MSR0, };
 static const int mt7622_adcpnp[MT7622_NUM_SENSORS_PER_ZONE] = { TEMP_ADCPNP0, };
 static const int mt7622_mux_values[MT7622_NUM_SENSORS] = { 0, };
 
+/* MT7622 thermal controller data */
+static const struct thermal_controller mt7622_tc[1] = {
+	{
+		.ts = { TS1 },
+		.ts_number = 1,
+		.tc_offset = 0x0,
+	},
+};
+
 /**
  * The MT8173 thermal controller has four banks. Each bank can read up to
  * four temperature sensors simultaneously. The MT8173 has a total of 5
@@ -277,6 +322,8 @@ static const struct mtk_thermal_data mt8173_thermal_data = {
 	.num_banks = MT8173_NUM_ZONES,
 	.num_sensors = MT8173_NUM_SENSORS,
 	.cali_val = MT8173_CALIBRATION,
+	.num_controller = ARRAY_SIZE(mt8173_tc),
+	.tscpu_g_tc = mt8173_tc,
 	.bank_data = {
 		{
 			.num_sensors = 2,
@@ -312,6 +359,8 @@ static const struct mtk_thermal_data mt2701_thermal_data = {
 	.num_banks = 1,
 	.num_sensors = MT2701_NUM_SENSORS,
 	.cali_val = MT2701_CALIBRATION,
+	.num_controller = ARRAY_SIZE(mt2701_tc),
+	.tscpu_g_tc = mt2701_tc,
 	.bank_data = {
 		{
 			.num_sensors = 3,
@@ -338,6 +387,8 @@ static const struct mtk_thermal_data mt2712_thermal_data = {
 	.num_banks = 1,
 	.num_sensors = MT2712_NUM_SENSORS,
 	.cali_val = MT2712_CALIBRATION,
+	.num_controller = ARRAY_SIZE(mt2712_tc),
+	.tscpu_g_tc = mt2712_tc,
 	.bank_data = {
 		{
 			.num_sensors = 4,
@@ -358,6 +409,8 @@ static const struct mtk_thermal_data mt7622_thermal_data = {
 	.num_banks = MT7622_NUM_ZONES,
 	.num_sensors = MT7622_NUM_SENSORS,
 	.cali_val = MT7622_CALIBRATION,
+	.num_controller = ARRAY_SIZE(mt7622_tc),
+	.tscpu_g_tc = mt7622_tc,
 	.bank_data = {
 		{
 			.num_sensors = 1,
@@ -492,101 +545,116 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
 {
 	struct mtk_thermal_bank *bank = &mt->banks[num];
 	const struct mtk_thermal_data *conf = mt->conf;
-	int i;
+	int i, ctrl_id;
 
 	bank->id = num;
 	bank->mt = mt;
 
 	mtk_thermal_get_bank(bank);
 
-	/* bus clock 66M counting unit is 12 * 15.15ns * 256 = 46.540us */
-	writel(TEMP_MONCTL1_PERIOD_UNIT(12), mt->thermal_base + TEMP_MONCTL1);
+	for (ctrl_id = 0; ctrl_id < mt->conf->num_controller; ctrl_id++) {
 
-	/*
-	 * filt interval is 1 * 46.540us = 46.54us,
-	 * sen interval is 429 * 46.540us = 19.96ms
-	 */
-	writel(TEMP_MONCTL2_FILTER_INTERVAL(1) |
+		int offset = mt->conf->tscpu_g_tc[ctrl_id].tc_offset;
+		void *controller_base = mt->thermal_base + offset;
+
+		/*
+		 * bus clock 66M counting unit is 12 * 15.15ns * 256 = 46.540us
+		 */
+		writel(TEMP_MONCTL1_PERIOD_UNIT(12),
+			controller_base + TEMP_MONCTL1);
+
+		/*
+		 * filt interval is 1 * 46.540us = 46.54us,
+		 * sen interval is 429 * 46.540us = 19.96ms
+		 */
+		writel(TEMP_MONCTL2_FILTER_INTERVAL(1) |
 			TEMP_MONCTL2_SENSOR_INTERVAL(429),
-			mt->thermal_base + TEMP_MONCTL2);
+			controller_base + TEMP_MONCTL2);
 
-	/* poll is set to 10u */
-	writel(TEMP_AHBPOLL_ADC_POLL_INTERVAL(768),
-	       mt->thermal_base + TEMP_AHBPOLL);
+		/* poll is set to 10u */
+		writel(TEMP_AHBPOLL_ADC_POLL_INTERVAL(768),
+			controller_base + TEMP_AHBPOLL);
 
-	/* temperature sampling control, 1 sample */
-	writel(0x0, mt->thermal_base + TEMP_MSRCTL0);
+		/* temperature sampling control, 1 sample */
+		writel(0x0, controller_base + TEMP_MSRCTL0);
 
-	/* exceed this polling time, IRQ would be inserted */
-	writel(0xffffffff, mt->thermal_base + TEMP_AHBTO);
+		/* exceed this polling time, IRQ would be inserted */
+		writel(0xffffffff, controller_base + TEMP_AHBTO);
 
-	/* number of interrupts per event, 1 is enough */
-	writel(0x0, mt->thermal_base + TEMP_MONIDET0);
-	writel(0x0, mt->thermal_base + TEMP_MONIDET1);
+		/* number of interrupts per event, 1 is enough */
+		writel(0x0, controller_base + TEMP_MONIDET0);
+		writel(0x0, controller_base + TEMP_MONIDET1);
 
-	/*
-	 * The MT8173 thermal controller does not have its own ADC. Instead it
-	 * uses AHB bus accesses to control the AUXADC. To do this the thermal
-	 * controller has to be programmed with the physical addresses of the
-	 * AUXADC registers and with the various bit positions in the AUXADC.
-	 * Also the thermal controller controls a mux in the APMIXEDSYS register
-	 * space.
-	 */
+		/*
+		 * The MT8173 thermal controller does not have its own ADC.
+		 * Instead it uses AHB bus accesses to control the AUXADC.
+		 * To do this the thermal controller has to be programmed with
+		 * the physical addresses of the AUXADC registers and with the
+		 * various bit positions in the AUXADC. Also the thermal
+		 * controller controls a mux in the APMIXEDSYS register space.
+		 */
 
-	/*
-	 * this value will be stored to TEMP_PNPMUXADDR (TEMP_SPARE0)
-	 * automatically by hw
-	 */
-	writel(BIT(conf->auxadc_channel), mt->thermal_base + TEMP_ADCMUX);
+		/*
+		 * this value will be stored to TEMP_PNPMUXADDR (TEMP_SPARE0)
+		 * automatically by hw
+		 */
+		writel(BIT(conf->auxadc_channel),
+			controller_base + TEMP_ADCMUX);
 
-	/* AHB address for auxadc mux selection */
-	writel(auxadc_phys_base + AUXADC_CON1_CLR_V,
-	       mt->thermal_base + TEMP_ADCMUXADDR);
+		/* AHB address for auxadc mux selection */
+		writel(auxadc_phys_base + AUXADC_CON1_CLR_V,
+			controller_base + TEMP_ADCMUXADDR);
 
-	/* AHB address for pnp sensor mux selection */
-	writel(apmixed_phys_base + APMIXED_SYS_TS_CON1,
-	       mt->thermal_base + TEMP_PNPMUXADDR);
+		/* AHB address for pnp sensor mux selection */
+		writel(apmixed_phys_base + APMIXED_SYS_TS_CON1,
+			controller_base + TEMP_PNPMUXADDR);
 
-	/* AHB value for auxadc enable */
-	writel(BIT(conf->auxadc_channel), mt->thermal_base + TEMP_ADCEN);
+		/* AHB value for auxadc enable */
+		writel(BIT(conf->auxadc_channel), controller_base + TEMP_ADCEN);
 
-	/* AHB address for auxadc enable (channel 0 immediate mode selected) */
-	writel(auxadc_phys_base + AUXADC_CON1_SET_V,
-	       mt->thermal_base + TEMP_ADCENADDR);
+		/*
+		 * AHB address for auxadc enable
+		 * (channel 0 immediate mode selected)
+		 */
+		writel(auxadc_phys_base + AUXADC_CON1_SET_V,
+			controller_base + TEMP_ADCENADDR);
 
-	/* AHB address for auxadc valid bit */
-	writel(auxadc_phys_base + AUXADC_DATA(conf->auxadc_channel),
-	       mt->thermal_base + TEMP_ADCVALIDADDR);
+		/* AHB address for auxadc valid bit */
+		writel(auxadc_phys_base + AUXADC_DATA(conf->auxadc_channel),
+			controller_base + TEMP_ADCVALIDADDR);
 
-	/* AHB address for auxadc voltage output */
-	writel(auxadc_phys_base + AUXADC_DATA(conf->auxadc_channel),
-	       mt->thermal_base + TEMP_ADCVOLTADDR);
+		/* AHB address for auxadc voltage output */
+		writel(auxadc_phys_base + AUXADC_DATA(conf->auxadc_channel),
+			controller_base + TEMP_ADCVOLTADDR);
 
-	/* read valid & voltage are at the same register */
-	writel(0x0, mt->thermal_base + TEMP_RDCTRL);
+		/* read valid & voltage are at the same register */
+		writel(0x0, controller_base + TEMP_RDCTRL);
 
-	/* indicate where the valid bit is */
-	writel(TEMP_ADCVALIDMASK_VALID_HIGH | TEMP_ADCVALIDMASK_VALID_POS(12),
-	       mt->thermal_base + TEMP_ADCVALIDMASK);
+		/* indicate where the valid bit is */
+		writel(TEMP_ADCVALIDMASK_VALID_HIGH |
+			TEMP_ADCVALIDMASK_VALID_POS(12),
+			controller_base + TEMP_ADCVALIDMASK);
 
-	/* no shift */
-	writel(0x0, mt->thermal_base + TEMP_ADCVOLTAGESHIFT);
+		/* no shift */
+		writel(0x0, controller_base + TEMP_ADCVOLTAGESHIFT);
 
-	/* enable auxadc mux write transaction */
-	writel(TEMP_ADCWRITECTRL_ADC_MUX_WRITE,
-	       mt->thermal_base + TEMP_ADCWRITECTRL);
+		/* enable auxadc mux write transaction */
+		writel(TEMP_ADCWRITECTRL_ADC_MUX_WRITE,
+			controller_base + TEMP_ADCWRITECTRL);
 
-	for (i = 0; i < conf->bank_data[num].num_sensors; i++)
-		writel(conf->sensor_mux_values[conf->bank_data[num].sensors[i]],
-		       mt->thermal_base +
-			 conf->adcpnp[conf->bank_data[num].sensors[i]]);
+		for (i = 0; i < conf->bank_data[num].num_sensors; i++)
+			writel(conf->sensor_mux_values[
+				 conf->bank_data[num].sensors[i]],
+			       mt->thermal_base +
+				 conf->adcpnp[conf->bank_data[num].sensors[i]]);
 
-	writel((1 << conf->bank_data[num].num_sensors) - 1,
-	       mt->thermal_base + TEMP_MONCTL0);
+		writel((1 << mt->conf->tscpu_g_tc[ctrl_id].ts_number) - 1,
+		       controller_base + TEMP_MONCTL0);
 
-	writel(TEMP_ADCWRITECTRL_ADC_PNP_WRITE |
-	       TEMP_ADCWRITECTRL_ADC_MUX_WRITE,
-	       mt->thermal_base + TEMP_ADCWRITECTRL);
+		writel(TEMP_ADCWRITECTRL_ADC_PNP_WRITE |
+			TEMP_ADCWRITECTRL_ADC_MUX_WRITE,
+			controller_base + TEMP_ADCWRITECTRL);
+	}
 
 	mtk_thermal_put_bank(bank);
 }

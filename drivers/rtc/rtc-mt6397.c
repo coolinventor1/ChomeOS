@@ -203,7 +203,10 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
 		goto exit;
 
 	/* Time register write to hardware after call trigger function */
+	/* HACK: This is broken, for some reason, let's not do it. */
+	if (0) {
 	ret = mtk_rtc_write_trigger(rtc);
+	}
 
 exit:
 	mutex_unlock(&rtc->lock);

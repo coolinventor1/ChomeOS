@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0501d3c1_36705e22",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T21:45:33Z",
+      "side": 1,
+      "message": "If I\u0027m reading the code right (and maybe I\u0027m not), decreasing the index will not really mix up different sensor types. The only reason it is done is that the rest of the code uses batch_start + 1, but we need to spread the current batch_start as well in this case, so I just move the pointer back one, and then batch_start+1 will point at the first sensor to be spread",
+      "parentUuid": "50ef3c7f_d75748cc",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d18b046a_d8daf718",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b86b5984_55dc5a2c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T21:45:33Z",
+      "side": 1,
+      "message": "Ah, but I see. You\u0027re suggesting to do this instead of moving batch_start back by one above,.",
+      "parentUuid": "d18b046a_d8daf718",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c0df1f2_cd0e3b95",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2018-11-21T20:18:17Z",
       "side": 1,
       "message": "fix indentation",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57f0d75_5b3ec181",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T21:45:33Z",
+      "side": 1,
+      "message": "How so? Looks correct to me, code inside braces one indent level deeper than the if?",
+      "parentUuid": "1c0df1f2_cd0e3b95",
       "revId": "302fe650d55c0830452e535697a68204b8fed893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

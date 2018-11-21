@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57562917_fc740112",
+        "filename": "drivers/leds/leds-lp5562.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:15:21Z",
+      "side": 1,
+      "message": "Please add a comment explaining why only this one instance of wait_opmode_done() needs to be followed by a read of the OP_MODE register.\n\nMy gut feeling is this is \"wrong\": either by design of the chip (not providing a bit to poll until OP_MODE change is done) or wait_opmode_done() should be doing this read for every time REG_OP_MODE is written.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0e00c1_2d663766",
+        "filename": "drivers/leds/leds-lp5562.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-11-21T18:15:21Z",
+      "side": 1,
+      "message": "Why read OP_MODE and REG_ENABLE but not use them?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

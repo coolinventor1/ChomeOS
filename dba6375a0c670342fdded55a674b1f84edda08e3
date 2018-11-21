@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3e018530_857530b2",
+        "filename": "mm/metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-21T01:32:35Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Please add some comment to document this.",
+      "parentUuid": "c6e8671c_f2a517db",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 58
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7d4037_1d783d64",
         "filename": "mm/swapfile.c",
         "patchSetId": 3
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Basically we limit swapfile size when swapping on, by read_swap_header() -\u003e max_swapfile_size() -\u003e generic_max_swapfile_size() -\u003e swp_offset():\n\n#ifdef CONFIG_MM_METRICS\n\nstatic inline pgoff_t swp_offset(swp_entry_t swap)\n{\n        return swap_refault_enabled \u0026\u0026 swp_type(swap) \u003c MAX_SWAPFILES ?\n               _swp_offset(swap) \u0026 GENMASK_ULL(SWP_OFFSET_BITS - 1, 0) :\n               _swp_offset(swap);\n}\n\nswap_refault_enabled only can be changed once during subsys init, after metrics.c calls max_swapfile_size() to make there is enough space for swapout timestamp. Once it\u0027s done, calling max_swapfile_size() will only return limited size.",
       "parentUuid": "358fab7a_2f23e512",
+      "range": {
+        "startLine": 2943,
+        "startChar": 14,
+        "endLine": 2943,
+        "endChar": 39
+      },
+      "revId": "dba6375a0c670342fdded55a674b1f84edda08e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fe4d7ed_a0e01aa8",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-21T01:32:35Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "143ea545_3a1a7cb2",
       "range": {
         "startLine": 2943,
         "startChar": 14,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11ea3f71_202ad030",
+        "filename": "include/linux/swapops.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-21T01:32:35Z",
+      "side": 1,
+      "message": "Moving half of mm_metrics.h to swapops.h is fine to me, I prefer that over including mm_metrics.h here. If the new functions in swapops.h are put together, it should not cause too many troubles to rebase.",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "dd3ac889cb85e245349c6159ad45d6decebc88aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

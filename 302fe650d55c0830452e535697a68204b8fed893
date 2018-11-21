@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "49b3774a_4dfd9187",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T22:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86b5984_55dc5a2c",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c0df1f2_cd0e3b95",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 3
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "e5c375fb_fca578db",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T22:51:21Z",
+      "side": 1,
+      "message": "nvm I see it now; the dot is one column past 80. Done",
+      "parentUuid": "e57f0d75_5b3ec181",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "650327c9_5d213ae3",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 3
@@ -118,6 +154,24 @@
       "writtenOn": "2018-11-21T20:18:17Z",
       "side": 1,
       "message": "not true: now is the c time. newest_sensor_event could be after, if added to the FIFO between the time EC send the interrupt and it receive GET_NEXT_EVENT. It is already set in cros_ec_ring_check_for_past_timestamp.",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09ba985_c0c2259e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T22:51:21Z",
+      "side": 1,
+      "message": "True. Done.",
+      "parentUuid": "650327c9_5d213ae3",
       "revId": "302fe650d55c0830452e535697a68204b8fed893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

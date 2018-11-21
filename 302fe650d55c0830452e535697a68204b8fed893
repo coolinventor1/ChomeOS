@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50ef3c7f_d75748cc",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:18:17Z",
+      "side": 1,
+      "message": "I don\u0027t like decreasing the index. We have to take care of fifo with mutliplexed sensors data.",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18b046a_d8daf718",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:18:17Z",
+      "side": 1,
+      "message": "Put a else condition: } else { \n   batch_timestamp \u003d batch_start-\u003etimestamp;\n   ... Push first sample ...\n   batch_start++\n\nand set s to batch_start in the for loop below.",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0df1f2_cd0e3b95",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:18:17Z",
+      "side": 1,
+      "message": "fix indentation",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650327c9_5d213ae3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:18:17Z",
+      "side": 1,
+      "message": "not true: now is the c time. newest_sensor_event could be after, if added to the FIFO between the time EC send the interrupt and it receive GET_NEXT_EVENT. It is already set in cros_ec_ring_check_for_past_timestamp.",
+      "revId": "302fe650d55c0830452e535697a68204b8fed893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

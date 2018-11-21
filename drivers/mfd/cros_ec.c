@@ -262,6 +262,22 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 	return cros_ec_cmd_xfer(ec_dev, msg);
 }
 
+static int cros_ec_init_ec_events(struct cros_ec_device *ec_dev)
+{
+	struct {
+		struct cros_ec_command msg;
+	} __packed buf;
+
+	struct cros_ec_command *msg = &buf.msg;
+
+	memset(&buf, 0, sizeof(buf));
+	msg->command = EC_CMD_INIT_EC_EVENTS;
+	msg->version = 0;
+	msg->outsize = 0;
+
+	return cros_ec_cmd_xfer(ec_dev, msg);
+}
+
 static struct cros_ec_dev_platform pd_p = {
 	.ec_name = CROS_EC_DEV_PD_NAME,
 	.cmd_offset = EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX),
@@ -354,6 +370,11 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			return err;
 		}
 	}
+
+	err = cros_ec_init_ec_events(ec_dev);
+	if (err < 0)
+		dev_dbg(ec_dev->dev, "Error %d in initalizing EC events",
+			err);
 
 	/*
 	 * Clear sleep event - this will fail harmlessly on platforms that

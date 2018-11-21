@@ -3426,6 +3426,7 @@ enum ec_host_event_mask_type {
 };
 
 #define EC_CMD_HOST_EVENT       0x00A4
+#define EC_CMD_INIT_EC_EVENTS   0x00A5
 
 /*****************************************************************************/
 /* Switch commands */

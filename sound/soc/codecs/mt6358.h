@@ -2,7 +2,7 @@
 /*
  * mt6358.h  --  mt6358 ALSA SoC audio codec driver
  *
- * Copyright (c) 2017 MediaTek Inc.
+ * Copyright (c) 2018 MediaTek Inc.
  * Author: KaiChieh Chuang <kaichieh.chuang@mediatek.com>
  */
 

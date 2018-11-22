@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad68749_23da4b93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T23:09:52Z",
+      "side": 1,
+      "message": "Please add a bug and a test line?\n\n(it\u0027s ok to use the generic 1.10 upgrade bug)",
+      "revId": "fbd7badcd47bc4a3e6e28f4bda97d93393be1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2ca414_d48c53ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T23:09:52Z",
+      "side": 1,
+      "message": "Just reverse the patch order instead. i.e. just push the fix first, then this, then the one that re-enables the option.",
+      "revId": "fbd7badcd47bc4a3e6e28f4bda97d93393be1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

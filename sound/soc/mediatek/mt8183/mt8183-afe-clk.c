@@ -119,6 +119,7 @@ int mt8183_afe_enable_clock(struct mtk_base_afe *afe)
 	struct mt8183_afe_private *afe_priv = afe->platform_priv;
 	int ret;
 dev_info(afe->dev, "%s()\n", __func__);	// TODO: remove
+
 	ret = clk_prepare_enable(afe_priv->clk[CLK_INFRA_SYS_AUDIO]);
 	if (ret) {
 		dev_err(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",
@@ -139,14 +140,14 @@ dev_info(afe->dev, "%s()\n", __func__);	// TODO: remove
 		dev_err(afe->dev, "%s(), clk_set_parent %s-%s fail %d\n",
 			__func__, aud_clks[CLK_MUX_AUDIO],
 			aud_clks[CLK_CLK26M], ret);
-		goto CLK_MUX_AUDIO_ERR;
+		goto CLK_MUX_AUDIO_SET_PARENT_ERR;
 	}
 
 	ret = clk_prepare_enable(afe_priv->clk[CLK_MUX_AUDIOINTBUS]);
 	if (ret) {
 		dev_err(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",
 			__func__, aud_clks[CLK_MUX_AUDIOINTBUS], ret);
-		goto CLK_MUX_AUDIO_INTBUS_ERR;
+		goto CLK_MUX_AUDIOINTBUS_ERR;
 	}
 
 	ret = clk_set_parent(afe_priv->clk[CLK_MUX_AUDIOINTBUS],
@@ -155,7 +156,7 @@ dev_info(afe->dev, "%s()\n", __func__);	// TODO: remove
 		dev_err(afe->dev, "%s(), clk_set_parent %s-%s fail %d\n",
 			__func__, aud_clks[CLK_MUX_AUDIOINTBUS],
 			aud_clks[CLK_TOP_SYSPLL_D2_D4], ret);
-		goto CLK_MUX_AUDIO_INTBUS_ERR;
+		goto CLK_MUX_AUDIOINTBUS_SET_PARENT_ERR;
 	}
 
 	ret = clk_prepare_enable(afe_priv->clk[CLK_AFE]);
@@ -193,26 +194,26 @@ dev_info(afe->dev, "%s()\n", __func__);	// TODO: remove
 		goto CLK_I2S4_BCLK_SW_ERR;
 	}
 
-	return ret;
+	return 0;
 
 CLK_I2S4_BCLK_SW_ERR:
-	clk_disable_unprepare(afe_priv->clk[CLK_I2S4_BCLK_SW]);
-CLK_I2S3_BCLK_SW_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_I2S3_BCLK_SW]);
-CLK_I2S2_BCLK_SW_ERR:
+CLK_I2S3_BCLK_SW_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_I2S2_BCLK_SW]);
-CLK_I2S1_BCLK_SW_ERR:
+CLK_I2S2_BCLK_SW_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_I2S1_BCLK_SW]);
-CLK_AFE_ERR:
+CLK_I2S1_BCLK_SW_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_AFE]);
-CLK_MUX_AUDIO_INTBUS_ERR:
+CLK_AFE_ERR:
+CLK_MUX_AUDIOINTBUS_SET_PARENT_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_MUX_AUDIOINTBUS]);
-CLK_MUX_AUDIO_ERR:
+CLK_MUX_AUDIOINTBUS_ERR:
+CLK_MUX_AUDIO_SET_PARENT_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_MUX_AUDIO]);
-CLK_INFRA_SYS_AUDIO_ERR:
+CLK_MUX_AUDIO_ERR:
 	clk_disable_unprepare(afe_priv->clk[CLK_INFRA_SYS_AUDIO]);
-
-	return 0;
+CLK_INFRA_SYS_AUDIO_ERR:
+	return ret;
 }
 
 int mt8183_afe_disable_clock(struct mtk_base_afe *afe)
@@ -391,10 +392,8 @@ int mt8183_apll1_enable(struct mtk_base_afe *afe)
 	return 0;
 
 ERR_CLK_APLL1_TUNER:
-	clk_disable_unprepare(afe_priv->clk[CLK_APLL1_TUNER]);
-ERR_CLK_APLL22M:
 	clk_disable_unprepare(afe_priv->clk[CLK_APLL22M]);
-
+ERR_CLK_APLL22M:
 	return ret;
 }
 
@@ -447,13 +446,9 @@ int mt8183_apll2_enable(struct mtk_base_afe *afe)
 	return 0;
 
 ERR_CLK_APLL2_TUNER:
-	clk_disable_unprepare(afe_priv->clk[CLK_APLL2_TUNER]);
-ERR_CLK_APLL24M:
 	clk_disable_unprepare(afe_priv->clk[CLK_APLL24M]);
-
+ERR_CLK_APLL24M:
 	return ret;
-
-	return 0;
 }
 
 void mt8183_apll2_disable(struct mtk_base_afe *afe)

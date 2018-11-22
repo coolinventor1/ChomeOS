@@ -2261,9 +2261,8 @@ static int mt6358_codec_init_reg(struct mt6358_priv *priv)
 	return ret;
 }
 
-static int mt6358_codec_probe(struct snd_soc_codec *codec)
+static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
 {
-	struct snd_soc_component *cmpnt = &codec->component;
 	struct mt6358_priv *priv = snd_soc_component_get_drvdata(cmpnt);
 	int ret;
 
@@ -2285,16 +2284,14 @@ static int mt6358_codec_probe(struct snd_soc_codec *codec)
 	return 0;
 }
 
-static struct snd_soc_codec_driver mt6358_soc_codec_driver = {
+static struct snd_soc_component_driver mt6358_soc_component_driver = {
 	.probe = mt6358_codec_probe,
-	.component_driver = {
-		.controls = mt6358_snd_controls,
-		.num_controls = ARRAY_SIZE(mt6358_snd_controls),
-		.dapm_widgets = mt6358_dapm_widgets,
-		.num_dapm_widgets = ARRAY_SIZE(mt6358_dapm_widgets),
-		.dapm_routes = mt6358_dapm_routes,
-		.num_dapm_routes = ARRAY_SIZE(mt6358_dapm_routes),
-	},
+	.controls = mt6358_snd_controls,
+	.num_controls = ARRAY_SIZE(mt6358_snd_controls),
+	.dapm_widgets = mt6358_dapm_widgets,
+	.num_dapm_widgets = ARRAY_SIZE(mt6358_dapm_widgets),
+	.dapm_routes = mt6358_dapm_routes,
+	.num_dapm_routes = ARRAY_SIZE(mt6358_dapm_routes),
 };
 
 static void debug_write_reg(struct file *file, void *arg)
@@ -3024,10 +3021,10 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
 	dev_info(priv->dev, "%s(), dev name %s\n",
 		__func__, dev_name(&pdev->dev));
 
-	return snd_soc_register_codec(&pdev->dev,
-				      &mt6358_soc_codec_driver,
-				      mt6358_dai_driver,
-				      ARRAY_SIZE(mt6358_dai_driver));
+	return devm_snd_soc_register_component(&pdev->dev,
+					       &mt6358_soc_component_driver,
+					       mt6358_dai_driver,
+					       ARRAY_SIZE(mt6358_dai_driver));
 }
 
 static int mt6358_platform_driver_remove(struct platform_device *pdev)
@@ -3038,7 +3035,7 @@ static int mt6358_platform_driver_remove(struct platform_device *pdev)
 
 	debugfs_remove(priv->debugfs);
 
-	snd_soc_unregister_codec(&pdev->dev);
+	snd_soc_unregister_component(&pdev->dev);
 
 	if (priv->avdd_reg)
 	      regulator_disable(priv->avdd_reg);

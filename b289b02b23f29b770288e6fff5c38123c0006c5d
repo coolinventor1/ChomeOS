@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d69face4_3e9c6c87",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-22T01:45:06Z",
+      "side": 1,
+      "message": "move it with the other arrays.",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf52133_368428b0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-22T01:45:06Z",
+      "side": 1,
+      "message": "don\u0027t initialize here, done line 573 and beyond.",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2612bb_d06e1281",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-22T01:45:06Z",
+      "side": 1,
+      "message": "batch_len \u003d 1, to be consistent with the if case.",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac19ca10_c3439f57",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-22T01:45:06Z",
+      "side": 1,
+      "message": "nit picking: the kernel coding style suggest post increment (could not find the source of truth, just a comment: https://lkml.org/lkml/2017/7/27/491).",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

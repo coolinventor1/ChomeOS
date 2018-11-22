@@ -82,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "1b6b79e1_d80b5937",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2018-11-22T07:50:34Z",
+      "side": 1,
+      "message": "The recv_buf and send_buf should be configured in scp init time. How about use SCP to provide sram physical buffer address thru general purpose register?",
+      "range": {
+        "startLine": 301,
+        "startChar": 8,
+        "endLine": 301,
+        "endChar": 16
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd263a87_e08711fc",
         "filename": "drivers/remoteproc/mtk_rproc.c",
         "patchSetId": 10

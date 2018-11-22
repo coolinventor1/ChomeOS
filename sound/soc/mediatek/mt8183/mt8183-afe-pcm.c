@@ -142,7 +142,9 @@ static int mt8183_memif_fs(struct snd_pcm_substream *substream,
 			   unsigned int rate)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
-	struct mtk_base_afe *afe = snd_soc_platform_get_drvdata(rtd->platform);
+	struct snd_soc_component *component =
+		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
 	int id = rtd->cpu_dai->id;
 
 	return mt8183_rate_transform(afe->dev, rate, id);
@@ -151,7 +153,9 @@ static int mt8183_memif_fs(struct snd_pcm_substream *substream,
 static int mt8183_irq_fs(struct snd_pcm_substream *substream, unsigned int rate)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
-	struct mtk_base_afe *afe = snd_soc_platform_get_drvdata(rtd->platform);
+	struct snd_soc_component *component =
+		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
 
 	return mt8183_general_rate_transform(afe->dev, rate);
 }
@@ -1001,12 +1005,13 @@ skip_regmap:
 	return 0;
 }
 
-static int mt8183_afe_component_probe(struct snd_soc_platform *platform)
+static int mt8183_afe_component_probe(struct snd_soc_component *component)
 {
-	return mtk_afe_add_sub_dai_control(platform);
+	return mtk_afe_add_sub_dai_control(component);
 }
 
-static const struct snd_soc_platform_driver mt8183_afe_component = {
+static const struct snd_soc_component_driver mt8183_afe_component = {
+	.name = AFE_PCM_NAME,
 	.ops = &mtk_afe_pcm_ops,
 	.pcm_new = mtk_afe_pcm_new,
 	.pcm_free = mtk_afe_pcm_free,
@@ -1173,14 +1178,16 @@ static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 	afe->runtime_suspend = mt8183_afe_runtime_suspend;
 
 	/* register component */
-	ret = devm_snd_soc_register_platform(&pdev->dev,
-					     &mt8183_afe_component);
+	ret = devm_snd_soc_register_component(dev,
+					     &mt8183_afe_component,
+					     NULL,
+					     0);
 	if (ret) {
 		dev_warn(dev, "err_platform\n");
 		goto err_pm_disable;
 	}
 
-	ret = devm_snd_soc_register_component(afe->dev,
+	ret = devm_snd_soc_register_component(dev,
 				     &mt8183_afe_pcm_dai_component,
 				     afe->dai_drivers,
 				     afe->num_dai_drivers);

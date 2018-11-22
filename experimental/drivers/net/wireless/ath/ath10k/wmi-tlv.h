@@ -2567,4 +2567,13 @@ struct wmi_tlv_pdev_tpc_final_event {
 	/* struct wmi_tlv_pdev_tpc_final_ctl *ctl_table; */
 } __packed;
 
+enum wmi_tlv_vdev_subtype {
+	WMI_TLV_VDEV_SUBTYPE_NONE,
+	WMI_TLV_VDEV_SUBTYPE_P2P_DEVICE,
+	WMI_TLV_VDEV_SUBTYPE_P2P_CLIENT,
+	WMI_TLV_VDEV_SUBTYPE_P2P_GO,
+	WMI_TLV_VDEV_SUBTYPE_PROXY_STA,
+	WMI_TLV_VDEV_SUBTYPE_MESH_NON_11S,
+	WMI_TLV_VDEV_SUBTYPE_MESH_11S,
+};
 #endif

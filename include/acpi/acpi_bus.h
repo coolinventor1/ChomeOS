@@ -317,6 +317,8 @@ struct acpi_device_physical_node {
 	bool put_online:1;
 };
 
+struct acpi_gpio_mapping;
+
 /* Device */
 struct acpi_device {
 	int device_type;
@@ -335,6 +337,7 @@ struct acpi_device {
 	struct acpi_device_dir dir;
 	struct acpi_scan_handler *handler;
 	struct acpi_driver *driver;
+	const struct acpi_gpio_mapping *driver_gpios;
 	void *driver_data;
 	struct device dev;
 	unsigned int physical_node_count;

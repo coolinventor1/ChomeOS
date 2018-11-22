@@ -2270,7 +2270,6 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
 
 	mt6358_codec_init_reg(priv);
 
-
 	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
 	if (IS_ERR(priv->avdd_reg)) {
 		dev_err(priv->dev, "%s() have no Avdd supply", __func__);
@@ -2279,7 +2278,7 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
 
 	ret = regulator_enable(priv->avdd_reg);
 	if (ret)
-		return  ret;
+		return ret;
 
 	return 0;
 }
@@ -3002,7 +3001,7 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
 			    sizeof(struct mt6358_priv),
 			    GFP_KERNEL);
 
-	if (priv == NULL)
+	if (!priv)
 		return -ENOMEM;
 
 	dev_set_drvdata(&pdev->dev, priv);

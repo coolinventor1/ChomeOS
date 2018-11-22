@@ -607,9 +607,9 @@ enum {
 	MIC_TYPE_MUX_MASK = 0x7,
 };
 
-#define IS_DCC_BASE(x) (x == MIC_TYPE_MUX_DCC || \
-			x == MIC_TYPE_MUX_DCC_ECM_DIFF || \
-			x == MIC_TYPE_MUX_DCC_ECM_SINGLE)
+#define IS_DCC_BASE(x) ((x) == MIC_TYPE_MUX_DCC || \
+			(x) == MIC_TYPE_MUX_DCC_ECM_DIFF || \
+			(x) == MIC_TYPE_MUX_DCC_ECM_SINGLE)
 
 static const char * const mic_type_mux_map[] = {
 	"Idle",

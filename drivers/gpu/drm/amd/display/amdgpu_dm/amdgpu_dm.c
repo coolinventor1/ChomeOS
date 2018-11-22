@@ -2853,10 +2853,21 @@ int amdgpu_dm_connector_mode_valid(struct drm_connector *connector,
 	/* TODO: Unhardcode stream count */
 	struct dc_stream_state *stream;
 	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
+	u32 mem_clock_mhz;
 
 	if ((mode->flags & DRM_MODE_FLAG_INTERLACE) ||
 			(mode->flags & DRM_MODE_FLAG_DBLSCAN))
 		return result;
+
+	/* drop 4k@60 if not enough memory bandwidth */
+	mem_clock_mhz = (adev->pm.dpm_enabled ?
+			amdgpu_dpm_get_mclk(adev, false) : adev->clock.default_mclk) / 100;
+	if (mem_clock_mhz <= AMDGPU_DM_MIN_MEMORY_BW &&
+			mode->hdisplay == 3840 && mode->vdisplay == 2160 &&
+			mode->vrefresh > 30) {
+		DRM_ERROR("System's Memory bandwidth is not capable of driving 4k@60 mode\n");
+		return MODE_V_ILLEGAL;
+	}
 
 	/* Only run this the first time mode_valid is called to initilialize
 	 * EDID mgmt

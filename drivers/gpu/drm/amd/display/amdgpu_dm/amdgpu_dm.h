@@ -42,6 +42,11 @@
 
 #define AMDGPU_DM_MAX_DISPLAY_INDEX 31
 /*
+ * minimum memory frequency(MHz) requirement to support 4k@60 resolution
+ */
+#define AMDGPU_DM_MIN_MEMORY_BW 1990
+
+/*
 #include "include/amdgpu_dal_power_if.h"
 #include "amdgpu_dm_irq.h"
 */

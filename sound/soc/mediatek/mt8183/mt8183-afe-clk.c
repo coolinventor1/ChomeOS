@@ -234,129 +234,172 @@ dev_info(afe->dev, "%s()\n", __func__);	// TODO: remove
 }
 
 /* apll */
-static int apll1_mux_setting(struct mtk_base_afe *afe, bool enable)
+static int apll1_mux_setting_enable(struct mtk_base_afe *afe)
 {
 	struct mt8183_afe_private *afe_priv = afe->platform_priv;
-	int ret = 0;
+	int ret;
 
-	if (enable) {
-		ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_1]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
+	ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_1]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
 				__func__, aud_clks[CLK_TOP_MUX_AUD_1], ret);
-			goto EXIT;
-		}
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_1],
-				     afe_priv->clk[CLK_TOP_APLL1_CK]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-			       __func__, aud_clks[CLK_TOP_MUX_AUD_1],
-			       aud_clks[CLK_TOP_APLL1_CK], ret);
-			goto EXIT;
-		}
-
-		/* 180.6336 / 8 = 22.5792MHz */
-		ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG1], ret);
-			goto EXIT;
-		}
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1],
-				     afe_priv->clk[CLK_TOP_APLL1_D8]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-			       __func__, aud_clks[CLK_TOP_MUX_AUD_ENG1],
-			       aud_clks[CLK_TOP_APLL1_D8], ret);
-			goto EXIT;
-		}
-	} else {
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1],
-				     afe_priv->clk[CLK_CLK26M]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-			       __func__, aud_clks[CLK_TOP_MUX_AUD_ENG1],
-			       aud_clks[CLK_CLK26M], ret);
-			goto EXIT;
-		}
-		clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1]);
-
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_1],
-				     afe_priv->clk[CLK_CLK26M]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-			       __func__, aud_clks[CLK_TOP_MUX_AUD_1],
-			       aud_clks[CLK_CLK26M], ret);
-			goto EXIT;
-		}
-		clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_1]);
+		goto CLK_TOP_MUX_AUD_1_ERR;
 	}
 
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_1],
+			     afe_priv->clk[CLK_TOP_APLL1_CK]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_1],
+				aud_clks[CLK_TOP_APLL1_CK], ret);
+		goto CLK_TOP_MUX_AUD_1_SET_PARENT_ERR;
+	}
 
-EXIT:
+	/* 180.6336 / 8 = 22.5792MHz */
+	ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG1], ret);
+		goto CLK_TOP_MUX_AUD_ENG1_ERR;
+	}
+
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1],
+		             afe_priv->clk[CLK_TOP_APLL1_D8]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG1],
+				aud_clks[CLK_TOP_APLL1_D8], ret);
+		goto CLK_TOP_MUX_AUD_ENG1_SET_PARENT_ERR;
+	}
+
+	return 0;
+
+CLK_TOP_MUX_AUD_ENG1_SET_PARENT_ERR:
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1]);
+CLK_TOP_MUX_AUD_ENG1_ERR:
+	clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_1],
+		       afe_priv->clk[CLK_CLK26M]);
+CLK_TOP_MUX_AUD_1_SET_PARENT_ERR:
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_1]);
+CLK_TOP_MUX_AUD_1_ERR:
+	return ret;
+}
+
+static int apll1_mux_setting_disable(struct mtk_base_afe *afe)
+{
+	struct mt8183_afe_private *afe_priv = afe->platform_priv;
+	int ret;
+
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1],
+			     afe_priv->clk[CLK_CLK26M]);
+	if (ret) {
+		dev_warn(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG1],
+				aud_clks[CLK_CLK26M], ret);
+	}
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG1]);
+
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_1],
+			     afe_priv->clk[CLK_CLK26M]);
+	if (ret) {
+		dev_warn(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_1],
+				aud_clks[CLK_CLK26M], ret);
+	}
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_1]);
+
+	return 0;
+}
+
+static int apll1_mux_setting(struct mtk_base_afe *afe, bool enable)
+{
+	if (enable)
+		return apll1_mux_setting_enable(afe);
+	else
+		return apll1_mux_setting_disable(afe);
+}
+
+static int apll2_mux_setting_enable(struct mtk_base_afe *afe)
+{
+	struct mt8183_afe_private *afe_priv = afe->platform_priv;
+	int ret;
+
+	ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_2]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_2], ret);
+		goto CLK_TOP_MUX_AUD_2_ERR;
+	}
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_2],
+			     afe_priv->clk[CLK_TOP_APLL2_CK]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_2],
+				aud_clks[CLK_TOP_APLL2_CK], ret);
+		goto CLK_TOP_MUX_AUD_2_SET_PARENT_ERR;
+	}
+
+	/* 196.608 / 8 = 24.576MHz */
+	ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2], ret);
+		goto CLK_TOP_MUX_AUD_ENG2_ERR;
+	}
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2],
+			     afe_priv->clk[CLK_TOP_APLL2_D8]);
+	if (ret) {
+		dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2],
+				aud_clks[CLK_TOP_APLL2_D8], ret);
+		goto CLK_TOP_MUX_AUD_ENG2_SET_PARENT_ERR;
+	}
+
+	return 0;
+
+CLK_TOP_MUX_AUD_ENG2_SET_PARENT_ERR:
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2]);
+CLK_TOP_MUX_AUD_ENG2_ERR:
+	clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2],
+		       afe_priv->clk[CLK_CLK26M]);
+CLK_TOP_MUX_AUD_2_SET_PARENT_ERR:
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_2]);
+CLK_TOP_MUX_AUD_2_ERR:
+	return ret;
+}
+
+static int apll2_mux_setting_disable(struct mtk_base_afe *afe)
+{
+	struct mt8183_afe_private *afe_priv = afe->platform_priv;
+	int ret;
+
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2],
+			     afe_priv->clk[CLK_CLK26M]);
+	if (ret) {
+		dev_warn(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2],
+				aud_clks[CLK_CLK26M], ret);
+	}
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2]);
+
+	ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_2],
+			     afe_priv->clk[CLK_CLK26M]);
+	if (ret) {
+		dev_warn(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
+				__func__, aud_clks[CLK_TOP_MUX_AUD_2],
+				aud_clks[CLK_CLK26M], ret);
+	}
+	clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_2]);
+
 	return 0;
 }
 
 static int apll2_mux_setting(struct mtk_base_afe *afe, bool enable)
 {
-	struct mt8183_afe_private *afe_priv = afe->platform_priv;
-	int ret = 0;
-
-	if (enable) {
-		ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_2]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_2], ret);
-			goto EXIT;
-		}
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_2],
-				     afe_priv->clk[CLK_TOP_APLL2_CK]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_2],
-				aud_clks[CLK_TOP_APLL2_CK], ret);
-			goto EXIT;
-		}
-
-		/* 196.608 / 8 = 24.576MHz */
-		ret = clk_prepare_enable(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_prepare_enable %s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2], ret);
-			goto EXIT;
-		}
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2],
-				     afe_priv->clk[CLK_TOP_APLL2_D8]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2],
-				aud_clks[CLK_TOP_APLL2_D8], ret);
-			goto EXIT;
-		}
-	} else {
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2],
-				     afe_priv->clk[CLK_CLK26M]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_ENG2],
-				aud_clks[CLK_CLK26M], ret);
-			goto EXIT;
-		}
-		clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_ENG2]);
-
-		ret = clk_set_parent(afe_priv->clk[CLK_TOP_MUX_AUD_2],
-				     afe_priv->clk[CLK_CLK26M]);
-		if (ret) {
-			dev_err(afe->dev, "%s clk_set_parent %s-%s fail %d\n",
-				__func__, aud_clks[CLK_TOP_MUX_AUD_2],
-				aud_clks[CLK_CLK26M], ret);
-			goto EXIT;
-		}
-		clk_disable_unprepare(afe_priv->clk[CLK_TOP_MUX_AUD_2]);
-	}
-
-EXIT:
-	return 0;
+	if (enable)
+		return apll2_mux_setting_enable(afe);
+	else
+		return apll2_mux_setting_disable(afe);
 }
 
 int mt8183_apll1_enable(struct mtk_base_afe *afe)
@@ -365,7 +408,9 @@ int mt8183_apll1_enable(struct mtk_base_afe *afe)
 	int ret;
 
 	/* setting for APLL */
-	apll1_mux_setting(afe, true);
+	ret = apll1_mux_setting(afe, true);
+	if (ret)
+		return ret;
 
 	ret = clk_prepare_enable(afe_priv->clk[CLK_APLL22M]);
 	if (ret) {
@@ -419,7 +464,9 @@ int mt8183_apll2_enable(struct mtk_base_afe *afe)
 	int ret;
 
 	/* setting for APLL */
-	apll2_mux_setting(afe, true);
+	ret = apll2_mux_setting(afe, true);
+	if (ret)
+		return ret;
 
 	ret = clk_prepare_enable(afe_priv->clk[CLK_APLL24M]);
 	if (ret) {
@@ -530,6 +577,7 @@ int mt8183_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate)
 			  CLK_TOP_MUX_AUD_1 : CLK_TOP_MUX_AUD_2;
 	int m_sel_id = mck_div[mck_id].m_sel_id;
 	int div_clk_id = mck_div[mck_id].div_clk_id;
+	struct clk *saved_parent;
 	int ret;
 
 	/* i2s5 mck not support */
@@ -542,15 +590,17 @@ int mt8183_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate)
 		if (ret) {
 			dev_err(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",
 				__func__, aud_clks[m_sel_id], ret);
-			return ret;
+			goto M_SEL_ID_ERR;
 		}
+
+		saved_parent = clk_get_parent(afe_priv->clk[m_sel_id]);
 		ret = clk_set_parent(afe_priv->clk[m_sel_id],
 				     afe_priv->clk[apll_clk_id]);
 		if (ret) {
 			dev_err(afe->dev, "%s(), clk_set_parent %s-%s fail %d\n",
 				__func__, aud_clks[m_sel_id],
 				aud_clks[apll_clk_id], ret);
-			return ret;
+			goto M_SEL_ID_SET_PARENT_ERR;
 		}
 	}
 
@@ -559,16 +609,28 @@ int mt8183_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate)
 	if (ret) {
 		dev_err(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",
 			__func__, aud_clks[div_clk_id], ret);
-		return ret;
+		goto DIV_CLK_ID_ERR;
 	}
 	ret = clk_set_rate(afe_priv->clk[div_clk_id], rate);
 	if (ret) {
 		dev_err(afe->dev, "%s(), clk_set_rate %s, rate %d, fail %d\n",
 			__func__, aud_clks[div_clk_id],
 			rate, ret);
-		return ret;
+		goto DIV_CLK_ID_SET_RATE_ERR;
 	}
+
 	return 0;
+
+DIV_CLK_ID_SET_RATE_ERR:
+	clk_disable_unprepare(afe_priv->clk[div_clk_id]);
+DIV_CLK_ID_ERR:
+	if (m_sel_id >= 0) {
+		clk_set_parent(afe_priv->clk[m_sel_id], saved_parent);
+M_SEL_ID_SET_PARENT_ERR:
+		clk_disable_unprepare(afe_priv->clk[m_sel_id]);
+	}
+M_SEL_ID_ERR:
+	return ret;
 }
 
 void mt8183_mck_disable(struct mtk_base_afe *afe, int mck_id)

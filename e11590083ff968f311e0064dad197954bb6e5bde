@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b813d8d_025d04dc",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T02:54:58Z",
+      "side": 1,
+      "message": "Alphabetical order (the whole list ,-))",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a237b50_e597ddb1",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T02:54:58Z",
+      "side": 1,
+      "message": "U isn\u0027t really needed.",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3968d581_8f41ebc4",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T02:54:58Z",
+      "side": 1,
+      "message": "MAX_CODE_SIZE?",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54e1e25_91597533",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T02:54:58Z",
+      "side": 1,
+      "message": "Which structure exactly?",
+      "range": {
+        "startLine": 70,
+        "startChar": 43,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd263a87_e08711fc",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-22T02:54:58Z",
+      "side": 1,
+      "message": "This looks wrong. If mproc-\u003esend_buf is a struct share_obj, then its size is sizeof(struct share_obj), not SHARE_BUF_SIZE.\n\nAlso, the offset computation is messy. I\u0027d precompute the offset, i.e.:\n\nsize_t send_offset \u003d 0x800 - sizeof(struct share_obj);\nsize_t recv_offset \u003d send_offset - sizeof(struct share_obj);\n\nAlso, why do you need to start at 0x800 and go backwards? Can\u0027t you just start at 0x0, and allocate send_buf at 0?\n\nWe also need a compile-time check to ensure 2*sizeof(struct share_obj) \u003c 0x800, if that\u0027s important.",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

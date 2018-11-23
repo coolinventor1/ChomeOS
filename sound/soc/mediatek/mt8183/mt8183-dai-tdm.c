@@ -304,7 +304,7 @@ static int mtk_afe_tdm_apll_connect(struct snd_soc_dapm_widget *source,
 	/* which apll */
 	cur_apll = mt8183_get_apll_by_name(afe, source->name);
 
-	return (tdm_priv->mclk_apll == cur_apll) ? 1 : 0;
+	return tdm_priv->mclk_apll == cur_apll;
 }
 
 static const struct snd_soc_dapm_route mtk_dai_tdm_routes[] = {

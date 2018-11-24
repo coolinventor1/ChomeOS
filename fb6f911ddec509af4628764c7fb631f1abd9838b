@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e5e9a61_c656eb12",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-24T12:50:30Z",
+      "side": 1,
+      "message": "This may print too much message. How about ratelimit the stack trace?\n\nstatic DEFINE_RATELIMIT_STATE(dump_stack_ratelimit, 10 * HZ, 1);\n...\nif (task-\u003estate !\u003d TASK_RUNNING) {\n  sched_show_task(task);\n  return OOM_SCAN_CONTINUE;\n} else if (__ratelimit(\u0026oom_dump_ratelimit))\n  sched_show_task(task);",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 14
+      },
+      "revId": "fb6f911ddec509af4628764c7fb631f1abd9838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

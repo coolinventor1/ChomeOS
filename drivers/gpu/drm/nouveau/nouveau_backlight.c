@@ -106,9 +106,32 @@ nv40_backlight_init(struct nouveau_encoder *encoder,
 	if (!(nvif_rd32(device, NV40_PMC_BACKLIGHT) & NV40_PMC_BACKLIGHT_MASK))
 		return -ENODEV;
 
+<<<<<<< HEAD   (393e80 UPSTREAM: firmware/dmc/icl: Add missing MODULE_FIRMWARE() fo)
 	props->type = BACKLIGHT_RAW;
 	props->max_brightness = 31;
 	*ops = &nv40_bl_ops;
+=======
+	memset(&props, 0, sizeof(struct backlight_properties));
+	props.type = BACKLIGHT_RAW;
+	props.max_brightness = 31;
+	if (!nouveau_get_backlight_name(backlight_name, &bl_connector)) {
+		NV_ERROR(drm, "Failed to retrieve a unique name for the backlight interface\n");
+		return 0;
+	}
+	bd = backlight_device_register(backlight_name , connector->kdev, drm,
+				       &nv40_bl_ops, &props);
+
+	if (IS_ERR(bd)) {
+		if (bl_connector.id >= 0)
+			ida_simple_remove(&bl_ida, bl_connector.id);
+		return PTR_ERR(bd);
+	}
+	list_add(&bl_connector.head, &drm->bl_connectors);
+	drm->backlight = bd;
+	bd->props.brightness = nv40_get_intensity(bd);
+	backlight_update_status(bd);
+
+>>>>>>> BRANCH (73aa1c Linux 4.19.3)
 	return 0;
 }
 
@@ -215,6 +238,19 @@ nv50_backlight_init(struct nouveau_encoder *nv_encoder,
 	props->type = BACKLIGHT_RAW;
 	props->max_brightness = 100;
 
+<<<<<<< HEAD   (393e80 UPSTREAM: firmware/dmc/icl: Add missing MODULE_FIRMWARE() fo)
+=======
+	if (IS_ERR(bd)) {
+		if (bl_connector.id >= 0)
+			ida_simple_remove(&bl_ida, bl_connector.id);
+		return PTR_ERR(bd);
+	}
+
+	list_add(&bl_connector.head, &drm->bl_connectors);
+	drm->backlight = bd;
+	bd->props.brightness = bd->ops->get_brightness(bd);
+	backlight_update_status(bd);
+>>>>>>> BRANCH (73aa1c Linux 4.19.3)
 	return 0;
 }
 

@@ -22,6 +22,30 @@
       "revId": "fb6f911ddec509af4628764c7fb631f1abd9838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d9e831d_5e34f041",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2018-11-24T20:38:38Z",
+      "side": 1,
+      "message": "I think we already do something like this -- look above to the if(time_after(jiffies, last_victim + msecs_to_jiffies(100)))) {",
+      "parentUuid": "0e5e9a61_c656eb12",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 14
+      },
+      "revId": "fb6f911ddec509af4628764c7fb631f1abd9838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

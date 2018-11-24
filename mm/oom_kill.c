@@ -294,6 +294,7 @@ enum oom_scan_t oom_scan_process_thread(struct task_struct *task,
 					task->comm, task->pid, current->comm,
 					current->pid, current->tgid,
 					current->nvcsw, current->nivcsw);
+				show_stack(task, NULL);
 				if (task->state != TASK_RUNNING) {
 					sched_show_task(task);
 					return OOM_SCAN_CONTINUE;

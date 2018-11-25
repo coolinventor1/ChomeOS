@@ -70,6 +70,30 @@
       "revId": "fb6f911ddec509af4628764c7fb631f1abd9838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16044da4_0767ca63",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-25T09:50:09Z",
+      "side": 1,
+      "message": "The time_after limits the printing rate to 10 times per sec, but there could still be too much stack dumps.\n\nE.g. in https://crash.corp.google.com/browse?stbtiq\u003d000b28b8134f81a1\nThere are 300 lines of \"refused to die\" messages.\nIf every \"refused to die\" message also prints 15 lines of stack dump, 4500 lines of stack dumps would be printed. All messages before the \"refused to die\" messages would be lost due to ram-oops size limit.\n\nAn alternative is changing the \"refused to die\" rate to once every 2 seconds.\n\nBoth show_stack and sched_show_task are OK to me.",
+      "parentUuid": "84359d0f_2f68ada4",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 297,
+        "endChar": 14
+      },
+      "revId": "fb6f911ddec509af4628764c7fb631f1abd9838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

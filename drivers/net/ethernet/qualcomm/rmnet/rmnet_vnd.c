@@ -234,18 +234,22 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
 		      struct net_device *real_dev,
 		      struct rmnet_endpoint *ep)
 {
-	struct rmnet_priv *priv;
+	struct rmnet_priv *priv = netdev_priv(rmnet_dev);
 	int rc;
 
 	if (ep->egress_dev)
 		return -EINVAL;
 
+<<<<<<< HEAD   (8493b4 Merge commit '229eff8311d153965bf8c2ab65a189a87dbe59bd' into)
 	if (rmnet_get_endpoint(port, id))
 		return -EBUSY;
 
 	rmnet_dev->hw_features = NETIF_F_RXCSUM;
 	rmnet_dev->hw_features |= NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
 	rmnet_dev->hw_features |= NETIF_F_SG;
+=======
+	priv->real_dev = real_dev;
+>>>>>>> BRANCH (1d4bd2 Linux 4.14.83)
 
 	rc = register_netdevice(rmnet_dev);
 	if (!rc) {
@@ -255,9 +259,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
 
 		rmnet_dev->rtnl_link_ops = &rmnet_link_ops;
 
-		priv = netdev_priv(rmnet_dev);
 		priv->mux_id = id;
-		priv->real_dev = real_dev;
 
 		netdev_dbg(rmnet_dev, "rmnet dev created\n");
 	}

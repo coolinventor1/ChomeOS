@@ -64,6 +64,10 @@
 	};
 };
 
+&it6505dptx {
+	no-laneswap;
+};
+
 &panel {
 	status = "okay";
 	compatible = "boe,tv101wum-nl6";

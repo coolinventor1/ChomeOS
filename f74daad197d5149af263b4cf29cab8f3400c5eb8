@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f62270c_bb3674e8",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-11-26T22:26:43Z",
+      "side": 1,
+      "message": "ktime_to_ns()?",
+      "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -183,3 +183,27 @@
 		};
 	};
 };
+
+/* PINCTRL - additions to nodes defined in qcs404.dtsi */
+
+&blsp1_i2c1_default {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&blsp1_uart2_default {
+	rx {
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	tx {
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&blsp1_i2c1 {
+	status = "okay";
+	clock-frequency = <400000>;
+};

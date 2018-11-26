@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fbeba9e_1cd96501",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-26T03:00:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the 2000 is supposed to stand for, but I think this is supposed to be:\n\nmboxes \u003d \u003c\u0026gce 0 CMDQ_THR_PRIO_HIGHEST 1\u003e,\n\t \u003c\u0026gce 1 CMDQ_THR_PRIO_HIGHEST 1\u003e;\n\nSince gce@10238000 has #mbox-cells \u003d \u003c3\u003e; and the code only cares about 3 cells.",
+      "revId": "abe25246473e4f6ea0510bac7b9c9f06ed0dc6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

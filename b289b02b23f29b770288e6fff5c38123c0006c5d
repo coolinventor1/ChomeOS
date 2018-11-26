@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b0c0a05_142d383e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69face4_3e9c6c87",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf52133_368428b0",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5d8b36_959be8ce",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf52133_368428b0",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5fea0bb9_4d893731",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2612bb_d06e1281",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac19ca10_c3439f57",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-11-22T01:45:06Z",
       "side": 1,
       "message": "nit picking: the kernel coding style suggest post increment (could not find the source of truth, just a comment: https://lkml.org/lkml/2017/7/27/491).",
+      "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9ef2fe_d42478c1",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:39:30Z",
+      "side": 1,
+      "message": "This file definitely looks like it uses post increment all around. Local consistency is A Good Thing(TM). Done.",
+      "parentUuid": "ac19ca10_c3439f57",
       "revId": "b289b02b23f29b770288e6fff5c38123c0006c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b24a6f25_faef03dd",
+        "filename": "mm/shmem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-11-26T23:19:32Z",
+      "side": 1,
+      "message": "Sorry, I missed this spot here. This only works for sync io like zram/zswap, not for async io (disk swap).\n\nI\u0027ll move mm_metrics_swapin_end() to 1170, which is after bio is finished (and unlocks the page).",
+      "revId": "5c69ae0da79498a0ace3bca92f8dad06eeab147c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

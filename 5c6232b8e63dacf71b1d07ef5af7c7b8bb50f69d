@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5305b7_cf6bbdbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-27T06:02:21Z",
+      "side": 1,
+      "message": "Please add a reference to the tree it was pulled from. See https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you for more details.",
+      "revId": "5c6232b8e63dacf71b1d07ef5af7c7b8bb50f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9dc02c9_b69d9c3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-27T06:02:21Z",
+      "side": 1,
+      "message": "I assume this means no conflicts when cherry picking? :)",
+      "revId": "5c6232b8e63dacf71b1d07ef5af7c7b8bb50f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

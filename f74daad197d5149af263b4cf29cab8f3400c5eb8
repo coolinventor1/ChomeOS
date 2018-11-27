@@ -34,6 +34,24 @@
       "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbff5b2e_58cbeb7c",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-11-27T18:56:22Z",
+      "side": 1,
+      "message": "ktime_get_ns() is not available in 3.14, but ktime_to_ns() is in 3.14.\nCan you try if this work?\nnow \u003d ktime_to_ns(ktime_get());",
+      "parentUuid": "47fef96e_0e64385f",
+      "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

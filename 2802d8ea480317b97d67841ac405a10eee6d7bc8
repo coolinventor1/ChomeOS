@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fc76ba8_a49ac901",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-11-27T19:20:46Z",
+      "side": 1,
+      "message": "Would be nice to list major changes (e.g renaming __reserved to reserved, removing redundant structs etc.,)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "2802d8ea480317b97d67841ac405a10eee6d7bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4288a05e_3cdf06e5",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-11-27T19:20:46Z",
+      "side": 1,
+      "message": "Per the notation that we follow (https://en.wikipedia.org/wiki/Interval_(mathematics)), this means we are excluding 8 in this range. Is this the intent or typo?",
+      "range": {
+        "startLine": 584,
+        "startChar": 31,
+        "endLine": 584,
+        "endChar": 32
+      },
+      "revId": "2802d8ea480317b97d67841ac405a10eee6d7bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230edcc7_befa7ae0",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-11-27T19:20:46Z",
+      "side": 1,
+      "message": "Thanks for catching this.\n\n-8192\n\nFor this and all such instances.",
+      "range": {
+        "startLine": 918,
+        "startChar": 44,
+        "endLine": 918,
+        "endChar": 49
+      },
+      "revId": "2802d8ea480317b97d67841ac405a10eee6d7bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4714172_47cfed1d",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-11-27T19:20:46Z",
+      "side": 1,
+      "message": "All such instances should be fixed (as 8191).",
+      "range": {
+        "startLine": 918,
+        "startChar": 51,
+        "endLine": 918,
+        "endChar": 55
+      },
+      "revId": "2802d8ea480317b97d67841ac405a10eee6d7bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0840d4ff_e7fd68fa",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-11-27T19:20:46Z",
+      "side": 1,
+      "message": "nit: unsigned",
+      "range": {
+        "startLine": 1208,
+        "startChar": 21,
+        "endLine": 1208,
+        "endChar": 28
+      },
+      "revId": "2802d8ea480317b97d67841ac405a10eee6d7bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

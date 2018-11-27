@@ -176,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "522f98d4_64dae0e5",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-27T04:14:26Z",
+      "side": 1,
+      "message": "Do you mean share buffer address should be record in general purpose register to sync with scp.img?",
+      "parentUuid": "1b6b79e1_d80b5937",
+      "range": {
+        "startLine": 301,
+        "startChar": 8,
+        "endLine": 301,
+        "endChar": 16
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd263a87_e08711fc",
         "filename": "drivers/remoteproc/mtk_rproc.c",
         "patchSetId": 10
@@ -187,6 +211,24 @@
       "writtenOn": "2018-11-22T02:54:58Z",
       "side": 1,
       "message": "This looks wrong. If mproc-\u003esend_buf is a struct share_obj, then its size is sizeof(struct share_obj), not SHARE_BUF_SIZE.\n\nAlso, the offset computation is messy. I\u0027d precompute the offset, i.e.:\n\nsize_t send_offset \u003d 0x800 - sizeof(struct share_obj);\nsize_t recv_offset \u003d send_offset - sizeof(struct share_obj);\n\nAlso, why do you need to start at 0x800 and go backwards? Can\u0027t you just start at 0x0, and allocate send_buf at 0?\n\nWe also need a compile-time check to ensure 2*sizeof(struct share_obj) \u003c 0x800, if that\u0027s important.",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0388e849_da8fc2b5",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-27T04:14:26Z",
+      "side": 1,
+      "message": "Yes, it is really messy....\nThe share buffer address need to sync with scp.img and in some reason scp.img design in start at 0x800 and go backwards. If we want to start at 0x0,it can implement in ec.img.\nWhat do you think, Rong?",
+      "parentUuid": "bd263a87_e08711fc",
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

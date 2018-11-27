@@ -16,6 +16,24 @@
       "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fef96e_0e64385f",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-11-27T12:55:29Z",
+      "side": 1,
+      "message": "ktime_to_ns() is not defined in 3.14, which is introduced from 3.16. Instead I used ktime_get_ts() which returns the time in seconds and nanosec.",
+      "parentUuid": "6f62270c_bb3674e8",
+      "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

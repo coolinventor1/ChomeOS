@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "906c93e1_6920173c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-11-27T06:04:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa5305b7_cf6bbdbb",
+      "revId": "5c6232b8e63dacf71b1d07ef5af7c7b8bb50f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9dc02c9_b69d9c3d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5c6232b8e63dacf71b1d07ef5af7c7b8bb50f69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1589d57a_aca3c156",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-11-27T06:04:52Z",
+      "side": 1,
+      "message": "No conflicts at all for any of the patches in this set.",
+      "parentUuid": "c9dc02c9_b69d9c3d",
+      "revId": "5c6232b8e63dacf71b1d07ef5af7c7b8bb50f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

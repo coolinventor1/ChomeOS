@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d387fd5_427658e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-27T06:18:20Z",
+      "side": 1,
+      "message": "Well, MT6358 can do the original range, this needs to be overwritten in the kukui dts (or at runtime).",
+      "revId": "54943e128abe61c0cf32cd20a4aede824346a05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

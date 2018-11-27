@@ -232,6 +232,24 @@
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92fbd9a_51434de1",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2018-11-27T09:03:12Z",
+      "side": 1,
+      "message": "Either way. I can modify ld script to skip first 0x800 bytes. But I need to see what changes needed to modify the irq vector. Can you provide a final SRAM layout? something like this:\n+-------------------- 0x00000\n| 2k - comm buffer\n+-------------------- 0x00800\n| scp.img code/data\n+-------------------- (limit to 238KB, maybe)\n| heap/shared/unused sram\n+-------------------- 0x7C000\n| 8KB I-CACHE\n+-------------------- 0x7E000\n| 8KB D-CACHE\n+-------------------- 0x80000",
+      "parentUuid": "0388e849_da8fc2b5",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

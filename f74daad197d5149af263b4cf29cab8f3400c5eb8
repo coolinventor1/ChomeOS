@@ -52,6 +52,24 @@
       "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cb463f_e03720df",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-11-28T15:57:45Z",
+      "side": 1,
+      "message": "ktime_to_ns is working fine.",
+      "parentUuid": "cbff5b2e_58cbeb7c",
+      "revId": "f74daad197d5149af263b4cf29cab8f3400c5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

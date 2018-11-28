@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72ac6d77_2e84bfa2",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-28T02:02:21Z",
+      "side": 1,
+      "message": "I thought about that, but this function returns a checksum value so returning 0 on failure (like it was before) will fail the checksum calculation. (unless it is unlucky)\n\nMaking it return int would need a changes throughout other parts of the cros_ec driver which would make this change much larger than it needs to be.",
+      "parentUuid": "a68ff251_b1d06957",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89014fe2_326526fb",
         "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fa856818_c5a9dbdc",
+        "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-28T02:02:21Z",
+      "side": 1,
+      "message": "hm yeah the access_type field is wrong here too...",
+      "parentUuid": "89014fe2_326526fb",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "295f83ea_81e8e84a",
         "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-28T01:57:49Z",
       "side": 1,
       "message": "Not related to this CL, but should these args be swapped?",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5b5ab1_8d15d345",
+        "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-28T02:02:21Z",
+      "side": 1,
+      "message": "yes this bothers me.",
+      "parentUuid": "295f83ea_81e8e84a",
       "range": {
         "startLine": 94,
         "startChar": 28,

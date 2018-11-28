@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a68ff251_b1d06957",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-28T01:50:57Z",
+      "side": 1,
+      "message": "Should this return an error code? Perhaps the function should return int?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89014fe2_326526fb",
+        "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-28T01:50:57Z",
+      "side": 1,
+      "message": "@return",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f68a862_dc561281",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b813d8d_025d04dc",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a237b50_e597ddb1",
         "filename": "drivers/remoteproc/mtk_rproc.c",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "83ec8c2b_1c113260",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a237b50_e597ddb1",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3968d581_8f41ebc4",
         "filename": "drivers/remoteproc/mtk_rproc.c",
         "patchSetId": 10
@@ -56,6 +98,24 @@
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce391d36_59323bd4",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3968d581_8f41ebc4",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "539b4fcb_47d5b296",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54e1e25_91597533",
+      "range": {
+        "startLine": 70,
+        "startChar": 43,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +234,30 @@
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e179610f_bec2c8ef",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e69acffd_72020beb",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -247,6 +355,24 @@
       "side": 1,
       "message": "Either way. I can modify ld script to skip first 0x800 bytes. But I need to see what changes needed to modify the irq vector. Can you provide a final SRAM layout? something like this:\n+-------------------- 0x00000\n| 2k - comm buffer\n+-------------------- 0x00800\n| scp.img code/data\n+-------------------- (limit to 238KB, maybe)\n| heap/shared/unused sram\n+-------------------- 0x7C000\n| 8KB I-CACHE\n+-------------------- 0x7E000\n| 8KB D-CACHE\n+-------------------- 0x80000",
       "parentUuid": "0388e849_da8fc2b5",
+      "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80dd8e96_4794381d",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-28T07:48:55Z",
+      "side": 1,
+      "message": "In MTK scp.img (loaded by lk)\n\n+-------------------- 0x0\n| scp.img tinysys-loader-CM4_A.bin\n+-------------------- 0x005B0\n| shared buffer 296*2\n+-------------------- 0x00800\n| scp.img tinysys-scp-CM4_A.bin\n+-------------------- 0x7C000\n| 8KB I-CACHE\n+-------------------- 0x7E000\n| 8KB D-CACHE\n+-------------------- 0x80000",
+      "parentUuid": "d92fbd9a_51434de1",
       "revId": "e11590083ff968f311e0064dad197954bb6e5bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -119,6 +119,11 @@ int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
 		 unsigned int len);
 
+int vpu_ipi_send_wait(struct platform_device *pdev,
+		 enum ipi_id id, void *buf,
+		 unsigned int len,
+		 unsigned int wait);
+
 /**
  * vpu_get_plat_device - get VPU's platform device
  *

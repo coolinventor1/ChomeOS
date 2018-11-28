@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cdc9d18_493f298c",
+        "filename": "include/dt-bindings/clock/qcom,gpucc-sdm845.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-11-28T07:31:56Z",
+      "side": 1,
+      "message": "Although now I notice that a bunch of defines have been removed. I suppose we will NEVER need to use them in the future.",
+      "revId": "dcee45fd67bbe52cde72305f03054edabf7e3754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

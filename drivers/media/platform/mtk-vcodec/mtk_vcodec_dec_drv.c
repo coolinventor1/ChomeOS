@@ -35,6 +35,9 @@
 #define VDEC_IRQ_CLR	0x10
 #define VDEC_IRQ_CFG_REG	0xa4
 
+static const enum mtk_vdec_hw_arch frame_base_arch = VDEC_FRAME_BASE;
+static const enum mtk_vdec_hw_arch req_base_arch = VDEC_REQ_BASE;
+
 module_param(mtk_v4l2_dbg_level, int, 0644);
 module_param(mtk_vcodec_dbg, bool, 0644);
 
@@ -105,7 +108,7 @@ static int fops_vcodec_open(struct file *file)
 {
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
 	struct mtk_vcodec_ctx *ctx = NULL;
-	struct mtk_video_dec_buf *mtk_buf = NULL;
+	struct mtk_video_dec_bs *mtk_buf = NULL;
 	int ret = 0;
 	struct vb2_queue *src_vq;
 
@@ -130,24 +133,20 @@ static int fops_vcodec_open(struct file *file)
 	mutex_init(&ctx->lock);
 
 	ctx->type = MTK_INST_DECODER;
-	ret = mtk_vcodec_dec_ctrls_setup(ctx);
+
+	if (*dev->vdec_hw_arch == VDEC_FRAME_BASE)
+		ret = mtk_vdec_set_frame_default_params(ctx);
+	else
+		ret = mtk_vdec_set_req_default_params(ctx);
 	if (ret) {
-		mtk_v4l2_err("Failed to setup mt vcodec controls");
-		goto err_ctrls_setup;
+		mtk_v4l2_err("Failed to default params");
+		goto err_set_params;
 	}
-	ctx->m2m_ctx = v4l2_m2m_ctx_init(dev->m2m_dev_dec, ctx,
-		&mtk_vcodec_dec_queue_init);
-	if (IS_ERR((__force void *)ctx->m2m_ctx)) {
-		ret = PTR_ERR((__force void *)ctx->m2m_ctx);
-		mtk_v4l2_err("Failed to v4l2_m2m_ctx_init() (%d)",
-			ret);
-		goto err_m2m_ctx_init;
-	}
+
 	src_vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
 				V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	ctx->empty_flush_buf->vb.vb2_buf.vb2_queue = src_vq;
 	ctx->empty_flush_buf->lastframe = true;
-	mtk_vcodec_dec_set_default_params(ctx);
 
 	if (v4l2_fh_is_singular(&ctx->fh)) {
 		mtk_vcodec_dec_pw_on(&dev->pm);
@@ -180,9 +179,7 @@ static int fops_vcodec_open(struct file *file)
 	/* Deinit when failure occurred */
 err_load_fw:
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
-err_m2m_ctx_init:
-	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
-err_ctrls_setup:
+err_set_params:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx->empty_flush_buf);
@@ -244,6 +241,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 
 	INIT_LIST_HEAD(&dev->ctx_list);
 	dev->plat_dev = pdev;
+	dev->vdec_hw_arch = of_device_get_match_data(&pdev->dev);
 
 	dev->vpu_plat_dev = vpu_get_plat_device(dev->plat_dev);
 	if (dev->vpu_plat_dev == NULL) {
@@ -315,7 +313,6 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_dec_alloc;
 	}
 	vfd_dec->fops		= &mtk_vcodec_fops;
-	vfd_dec->ioctl_ops	= &mtk_vdec_ioctl_ops;
 	vfd_dec->release	= video_device_release;
 	vfd_dec->lock		= &dev->dev_mutex;
 	vfd_dec->v4l2_dev	= &dev->v4l2_dev;
@@ -323,18 +320,24 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	vfd_dec->device_caps	= V4L2_CAP_VIDEO_M2M_MPLANE |
 			V4L2_CAP_STREAMING;
 
-	snprintf(vfd_dec->name, sizeof(vfd_dec->name), "%s",
-		MTK_VCODEC_DEC_NAME);
-	video_set_drvdata(vfd_dec, dev);
-	dev->vfd_dec = vfd_dec;
-	platform_set_drvdata(pdev, dev);
-
-	dev->m2m_dev_dec = v4l2_m2m_init(&mtk_vdec_m2m_ops);
+	if (*dev->vdec_hw_arch == VDEC_FRAME_BASE) {
+		vfd_dec->ioctl_ops	= &mtk_vdec_ioctl_frame_ops;
+		dev->m2m_dev_dec = v4l2_m2m_init(&mtk_vdec_m2m_frame_ops);
+	} else {
+		vfd_dec->ioctl_ops	= &mtk_vdec_ioctl_req_ops;
+		dev->m2m_dev_dec = v4l2_m2m_init(&mtk_vdec_m2m_req_ops);	
+	}
 	if (IS_ERR((__force void *)dev->m2m_dev_dec)) {
 		mtk_v4l2_err("Failed to init mem2mem dec device");
 		ret = PTR_ERR((__force void *)dev->m2m_dev_dec);
 		goto err_dec_mem_init;
 	}
+
+	snprintf(vfd_dec->name, sizeof(vfd_dec->name), "%s",
+		MTK_VCODEC_DEC_NAME);
+	video_set_drvdata(vfd_dec, dev);
+	dev->vfd_dec = vfd_dec;
+	platform_set_drvdata(pdev, dev);
 
 	dev->decode_workqueue =
 		alloc_ordered_workqueue(MTK_VCODEC_DEC_NAME,
@@ -370,7 +373,8 @@ err_res:
 }
 
 static const struct of_device_id mtk_vcodec_match[] = {
-	{.compatible = "mediatek,mt8173-vcodec-dec",},
+	{.compatible = "mediatek,mt8173-vcodec-dec", .data = &frame_base_arch},
+	{.compatible = "mediatek,mt8183-vcodec-dec", .data = &req_base_arch},
 	{},
 };
 

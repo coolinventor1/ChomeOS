@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c001d5f3_57b83bf2",
+        "filename": "drivers/media/platform/exynos-gsc/gsc-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2018-11-28T09:09:29Z",
+      "side": 1,
+      "message": "Should be \"planes\".\nHowever, struct vb2_plane in v3.8 does not have data_offset\nstruct vb2_plane {\n\tvoid\t\t\t*mem_priv;\n\tstruct dma_buf\t\t*dbuf;\n\tunsigned int\t\tdbuf_mapped;\n};\n\nhttps://elixir.bootlin.com/linux/v3.8/source/include/media/videobuf2-core.h#L107",
+      "range": {
+        "startLine": 857,
+        "startChar": 6,
+        "endLine": 857,
+        "endChar": 16
+      },
+      "revId": "0f276b8a4525c48036c43f49d771cc49f3d88dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

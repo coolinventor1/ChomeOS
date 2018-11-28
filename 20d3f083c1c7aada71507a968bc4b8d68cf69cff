@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7bacd95f_0461a07d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828a10c1_d12c9d30",
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb38c1d_07fef5c3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2018-11-21T18:56:47Z",
       "side": 1,
       "message": "Could this be more specific about the security restriction?",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccfbc77c_0b8ad854",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Detailed instruction added.",
+      "parentUuid": "ceb38c1d_07fef5c3",
       "range": {
         "startLine": 13,
         "startChar": 36,
@@ -62,6 +104,30 @@
       "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffa08b8_44c44bb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b461f2_820d3231",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +177,54 @@
     },
     {
       "key": {
+        "uuid": "60c1cf89_1a97a22c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "reference to \"firmware\" removed.",
+      "parentUuid": "bdadafcb_c10c0165",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e874fe8_e47a319d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae172a5_cde17c18",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24049030_adad8dc3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d598eddd_9c129045",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24049030_adad8dc3",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "8b6b2fee_f1729527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe65f069_09b39c52",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447e5fd3_4bed7428",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -171,6 +333,24 @@
       "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef56629_054ceec9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "Detailed instruction added. Also changed test target from \"Modified Gale\" to \"Mistral P0\" which I actually verified works.",
+      "parentUuid": "447e5fd3_4bed7428",
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "73410b78_03a824a9",
+        "filename": "drivers/leds/leds-lp5562.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "This was leftover from debug code (printk to show register value). Deleted.",
+      "parentUuid": "57562917_fc740112",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b0e00c1_2d663766",
         "filename": "drivers/leds/leds-lp5562.c",
         "patchSetId": 1
@@ -208,6 +412,30 @@
       "writtenOn": "2018-11-21T18:15:21Z",
       "side": 1,
       "message": "Why read OP_MODE and REG_ENABLE but not use them?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "20d3f083c1c7aada71507a968bc4b8d68cf69cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c653fe_eb7413f8",
+        "filename": "drivers/leds/leds-lp5562.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2018-11-28T20:08:45Z",
+      "side": 1,
+      "message": "This was also leftover from debug code. Deleted.",
+      "parentUuid": "0b0e00c1_2d663766",
       "range": {
         "startLine": 341,
         "startChar": 0,

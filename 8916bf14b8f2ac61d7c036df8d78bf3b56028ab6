@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77569356_c1bf24a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-11-28T16:03:16Z",
+      "side": 1,
+      "message": "This should be \"(cherry picked from commit \u003csha\u003e)\" right before your Signed-off-by:.\n\nWait, there is no \"Signed-off-by: Kenny Root \u003ckroot@google.com\u003e\". You\u0027ll need to fix that. Sorry I didn\u0027t notice that earlier. For the future, I would suggest to use fromupstream.py from dev-utils to make sure that everything is as expected in the commit log.",
+      "revId": "8916bf14b8f2ac61d7c036df8d78bf3b56028ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794cf678_857b4420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-11-28T16:03:16Z",
+      "side": 1,
+      "message": "Makes me wonder if you did any functional tests. Does the system at least boot after this series was applied ? I would expect something like \"Kernel compiles and boots\" at the very least.",
+      "revId": "8916bf14b8f2ac61d7c036df8d78bf3b56028ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -4665,6 +4665,9 @@ static int xhci_enable_usb3_lpm_timeout(struct usb_hcd *hcd,
 		/* Max Exit Latency is too big, disable LPM. */
 		hub_encoded_timeout = USB3_LPM_DISABLED;
 		mel = 0;
+	} else if (mel > 10) {
+		xhci_warn(xhci, "MN: force MEL from %d to 10\n", mel);
+		mel = 10;
 	}
 
 	ret = xhci_change_max_exit_latency(xhci, udev, mel);

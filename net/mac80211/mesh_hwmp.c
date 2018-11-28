@@ -497,6 +497,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 			mpath->exp_time = time_after(mpath->exp_time, exp_time)
 					  ?  mpath->exp_time : exp_time;
 			mpath->hop_count = hopcount;
+			printk("metric:%d hopcount:%d pathchange:%d\n", mpath->metric,
+				mpath->hop_count, mpath->path_change_count);
 			mesh_path_activate(mpath);
 			spin_unlock_bh(&mpath->state_lock);
 			ewma_mesh_fail_avg_init(&sta->mesh->fail_avg);
@@ -543,6 +545,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 			mpath->exp_time = time_after(mpath->exp_time, exp_time)
 					  ?  mpath->exp_time : exp_time;
 			mpath->hop_count = 1;
+			printk("metric:%d hopcount:%d pathchange:%d\n", mpath->metric,
+				mpath->hop_count, mpath->path_change_count);
 			mesh_path_activate(mpath);
 			spin_unlock_bh(&mpath->state_lock);
 			ewma_mesh_fail_avg_init(&sta->mesh->fail_avg);

@@ -5306,6 +5306,9 @@ static int nl80211_send_mpath(struct sk_buff *msg, u32 portid, u32 seq,
 			 pinfo->path_change_count)))
 		goto nla_put_failure;
 
+	printk("hop_count: %d", pinfo->hop_count);
+	printk("path change: %d", pinfo->path_change_count);
+
 	nla_nest_end(msg, pinfoattr);
 
 	genlmsg_end(msg, hdr);

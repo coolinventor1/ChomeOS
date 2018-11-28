@@ -11,6 +11,16 @@ else
         KBUILD_DEFCONFIG := $(ARCH)_defconfig
 endif
 
+# For gcc stack alignment is specified with -mpreferred-stack-boundary,
+# clang has the option -mstack-alignment for that purpose.
+ifneq ($(call cc-option, -mpreferred-stack-boundary=4),)
+      cc_stack_align4 := -mpreferred-stack-boundary=2
+      cc_stack_align8 := -mpreferred-stack-boundary=3
+else ifneq ($(call cc-option, -mstack-alignment=16),)
+      cc_stack_align4 := -mstack-alignment=4
+      cc_stack_align8 := -mstack-alignment=8
+endif
+
 # How to compile the 16-bit code.  Note we always compile for -march=i386;
 # that way we can complain to the user if the CPU is insufficient.
 #
@@ -28,8 +38,12 @@ REALMODE_CFLAGS	:= $(M16_CFLAGS) -g -Os -D__KERNEL__ \
 
 REALMODE_CFLAGS += $(call __cc-option, $(CC), $(REALMODE_CFLAGS), -ffreestanding)
 REALMODE_CFLAGS += $(call __cc-option, $(CC), $(REALMODE_CFLAGS), -fno-stack-protector)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 REALMODE_CFLAGS += $(call __cc-option, $(CC), $(REALMODE_CFLAGS),\
 	-mpreferred-stack-boundary=2,-mstack-alignment=4)
+=======
+REALMODE_CFLAGS += $(call __cc-option, $(CC), $(REALMODE_CFLAGS), $(cc_stack_align4))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 export REALMODE_CFLAGS
 
 # BITS is used as extension for files which are available in a 32 bit
@@ -69,7 +83,11 @@ ifeq ($(CONFIG_X86_32),y)
         # Align the stack to the register width instead of using the default
         # alignment of 16 bytes. This reduces stack usage and the number of
         # alignment instructions.
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
         KBUILD_CFLAGS += $(call cc-option,-mpreferred-stack-boundary=2,-mstack-alignment=4)
+=======
+        KBUILD_CFLAGS += $(call cc-option,$(cc_stack_align4))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
         # Disable unit-at-a-time mode on pre-gcc-4.0 compilers, it makes gcc use
         # a lot more stack due to the lack of sharing of stacklots:
@@ -108,7 +126,11 @@ else
         # default alignment which keep the stack *mis*aligned.
         # Furthermore an alignment to the register width reduces stack usage
         # and the number of alignment instructions.
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
         KBUILD_CFLAGS += $(call cc-option,-mpreferred-stack-boundary=3,-mstack-alignment=8)
+=======
+        KBUILD_CFLAGS += $(call cc-option,$(cc_stack_align8))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
 	# Use -mskip-rax-setup if supported.
 	KBUILD_CFLAGS += $(call cc-option,-mskip-rax-setup)

@@ -179,27 +179,39 @@ as-instr = $(call try-run-cached,\
 
 # __cc-option
 # Usage: MY_CFLAGS += $(call __cc-option,$(CC),$(MY_CFLAGS),-march=winchip-c6,-march=i586)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 __cc-option = $(call try-run-cached,\
 	$(1) -Werror $(2) $(3) -c -x c /dev/null -o "$$TMP",$(3),$(4))
 
 # Do not attempt to build with gcc plugins during cc-option tests.
 # (And this uses delayed resolution so the flags will be up to date.)
 CC_OPTION_CFLAGS = $(filter-out $(GCC_PLUGINS_CFLAGS),$(KBUILD_CFLAGS))
+=======
+__cc-option = $(call try-run,\
+	$(1) -Werror $(2) $(3) -c -x c /dev/null -o "$$TMP",$(3),$(4))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
 # cc-option
 # Usage: cflags-y += $(call cc-option,-march=winchip-c6,-march=i586)
 
 cc-option = $(call __cc-option, $(CC),\
 	$(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS),$(1),$(2))
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 
 # hostcc-option
 # Usage: cflags-y += $(call hostcc-option,-march=winchip-c6,-march=i586)
 hostcc-option = $(call __cc-option, $(HOSTCC),\
 	$(HOSTCFLAGS) $(HOST_EXTRACFLAGS),$(1),$(2))
+=======
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
 # cc-option-yn
 # Usage: flag := $(call cc-option-yn,-march=winchip-c6)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 cc-option-yn = $(call try-run-cached,\
+=======
+cc-option-yn = $(call try-run,\
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 	$(CC) -Werror $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS) $(1) -c -x c /dev/null -o "$$TMP",y,n)
 
 # cc-option-align
@@ -209,7 +221,11 @@ cc-option-align = $(subst -functions=0,,\
 
 # cc-disable-warning
 # Usage: cflags-y += $(call cc-disable-warning,unused-but-set-variable)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 cc-disable-warning = $(call try-run-cached,\
+=======
+cc-disable-warning = $(call try-run,\
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 	$(CC) -Werror $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS) -W$(strip $(1)) -c -x c /dev/null -o "$$TMP",-Wno-$(strip $(1)))
 
 # cc-name
@@ -229,13 +245,24 @@ cc-ifversion = $(shell [ $(cc-version) $(1) $(2) ] && echo $(3) || echo $(4))
 
 # cc-ldoption
 # Usage: ldflags += $(call cc-ldoption, -Wl$(comma)--hash-style=both)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 cc-ldoption = $(call try-run-cached,\
 	$(CC) $(1) -nostdlib -x c /dev/null -o "$$TMP",$(1),$(2))
+=======
+cc-ldoption = $(call try-run,\
+	$(CC) $(1) $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS) -nostdlib -x c /dev/null -o "$$TMP",$(1),$(2))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
 # ld-option
 # Usage: LDFLAGS += $(call ld-option, -X)
+<<<<<<< HEAD   (f88dc1 FROMLIST: media: intel-ipu3: cio2: Remove redundant definiti)
 ld-option = $(call try-run-cached,\
 	$(CC) -x c /dev/null -c -o "$$TMPO" ; $(LD) $(1) "$$TMPO" -o "$$TMP",$(1),$(2))
+=======
+ld-option = $(call try-run,\
+	$(CC) $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS) -x c /dev/null -c -o "$$TMPO"; \
+	$(LD) $(LDFLAGS) $(1) "$$TMPO" -o "$$TMP",$(1),$(2))
+>>>>>>> BRANCH (2757e1 Linux 4.4.165)
 
 # ar-option
 # Usage: KBUILD_ARFLAGS := $(call ar-option,D)

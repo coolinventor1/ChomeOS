@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c8c1c1_5dfb36ae",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-11-28T09:52:33Z",
+      "side": 1,
+      "message": "Can we have this to be 28, which suits the EC version string length.",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "c7f38530dd657b460b19fec4f277be68e7b522b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

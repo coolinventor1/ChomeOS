@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "274d1832_a123b526",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-28T03:50:33Z",
+      "side": 1,
+      "message": "Why sync?",
+      "revId": "cd5ec0a67117ebee0eef0cfe8017b52b3e8f3c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5ecbdf_9fcee2b9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-28T03:50:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "cd5ec0a67117ebee0eef0cfe8017b52b3e8f3c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb567688_e83b8d4e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-28T03:50:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "cd5ec0a67117ebee0eef0cfe8017b52b3e8f3c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95224869_f4b3037b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-28T03:50:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "cd5ec0a67117ebee0eef0cfe8017b52b3e8f3c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1165,9 +1165,6 @@ struct kbase_mmu_mode const *kbase_mmu_mode_get_aarch64(void);
 
 
 #define DEVNAME_SIZE	16
-#if defined(CONFIG_REGULATOR)
-#define REGULATOR_NUM	2
-#endif
 
 
 /**
@@ -1432,8 +1429,7 @@ struct kbase_device {
 
 	struct clk *clock;
 #ifdef CONFIG_REGULATOR
-	struct regulator *regulator[REGULATOR_NUM];
-	struct opp_table *dev_opp_table;
+	struct regulator *regulator;
 #endif
 	char devname[DEVNAME_SIZE];
 
@@ -1519,7 +1515,7 @@ struct kbase_device {
 	struct devfreq *devfreq;
 	unsigned long current_freq;
 	unsigned long current_nominal_freq;
-	unsigned long current_voltage[REGULATOR_NUM];
+	unsigned long current_voltage;
 	u64 current_core_mask;
 	struct kbase_devfreq_opp *opp_table;
 	int num_opps;

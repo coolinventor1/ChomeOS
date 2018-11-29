@@ -35,6 +35,11 @@ static struct resource *wilco_get_resource(struct platform_device *pdev,
 	return res;
 }
 
+static struct platform_device rtc_pdev = {
+	.name = "rtc-wilco-ec",
+	.id = -1,
+};
+
 static int wilco_ec_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -68,16 +73,29 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	/* Create sysfs attributes for userspace interaction */
 	if (wilco_ec_sysfs_init(ec) < 0) {
 		dev_err(dev, "Failed to create sysfs attributes\n");
-		cros_ec_lpc_mec_destroy();
-		return -ENODEV;
+		goto destroy_lpc_mec;
+	}
+
+	platform_set_drvdata(&rtc_pdev, ec);
+	if (platform_device_register(&rtc_pdev) < 0) {
+		dev_err(dev, "unable to register rtc device\n");
+		goto remove_sysfs;
 	}
 
 	return 0;
+
+remove_sysfs:
+	wilco_ec_sysfs_remove(ec);
+destroy_lpc_mec:
+	cros_ec_lpc_mec_destroy();
+	return -ENODEV;
 }
 
 static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct wilco_ec_device *ec = platform_get_drvdata(pdev);
+
+	platform_device_unregister(&rtc_pdev);
 
 	/* Remove sysfs attributes */
 	wilco_ec_sysfs_remove(ec);

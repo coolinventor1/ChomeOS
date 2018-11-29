@@ -270,6 +270,9 @@ static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(mproc->run.fw_ver, run->fw_ver, SCP_FW_VER_LEN);
 	mproc->run.dec_capability = run->dec_capability;
 	mproc->run.enc_capability = run->enc_capability;
+	dev_err(mproc->dev, "ipi_init (%d, %16s, %d, %d)\n",
+		mproc->run.signaled, mproc->run.fw_ver,
+		mproc->run.dec_capability, mproc->run.enc_capability);
 	wake_up_interruptible(&mproc->run.wq);
 }
 
@@ -293,8 +296,8 @@ static void scp_ipi_handler(struct mtk_rproc *mproc)
 
 static int scp_ipi_init(struct mtk_rproc *mproc)
 {
-	size_t send_offset = 0x800 - sizeof(struct share_obj);
-	size_t recv_offset = send_offset - sizeof(struct share_obj);
+	size_t recv_offset = 0x7F800;
+	size_t send_offset = recv_offset + sizeof(struct share_obj);
 
 	/* Disable SCP to host interrupt */
 	writel(MT8183_SCP_IPC_INT_BIT, mproc->reg_base + MT8183_SCP_TO_HOST);

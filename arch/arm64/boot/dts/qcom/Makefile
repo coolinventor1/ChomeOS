@@ -12,6 +12,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sdm845-cheza-r2.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sdm845-cheza-r3.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sdm845-mtp.dtb
 dtb-$(CONFIG_ARCH_QCOM) += qcs404-evb.dtb
+dtb-$(CONFIG_ARCH_QCOM) += qcs404-mistral.dtb
 
 always		:= $(dtb-y)
 subdir-y	:= $(dts-dirs)

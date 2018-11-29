@@ -361,6 +361,13 @@ static int wilco_ec_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
+	/* Prepare to handle events */
+	if (wilco_ec_event_init(ec) < 0) {
+		dev_err(dev, "Failed to setup event handling\n");
+		wilco_ec_sysfs_remove(ec);
+		return -ENODEV;
+	}
+
 	/* Initialize cros_ec register interface for communication */
 	cros_ec_lpc_mec_init(ec->io_packet->start,
 			     ec->io_packet->start + EC_MAILBOX_DATA_SIZE);
@@ -371,6 +378,9 @@ static int wilco_ec_probe(struct platform_device *pdev)
 static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct wilco_ec_device *ec = platform_get_drvdata(pdev);
+
+	/* Stop handling EC events */
+	wilco_ec_event_remove(ec);
 
 	/* Remove sysfs attributes */
 	wilco_ec_sysfs_remove(ec);

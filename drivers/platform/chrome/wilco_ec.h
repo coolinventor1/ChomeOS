@@ -19,6 +19,7 @@
 
 #include <linux/device.h>
 #include <linux/kernel.h>
+#include <linux/rtc.h>
 
 #define WILCO_EC_FLAG_NO_RESPONSE	BIT(0) /* EC does not respond */
 #define WILCO_EC_FLAG_EXTENDED_DATA	BIT(1) /* EC returns extended data */
@@ -46,6 +47,7 @@ enum wilco_ec_msg_type {
  * @io_command: I/O port for mailbox command.  Provided by ACPI.
  * @io_data: I/O port for mailbox data.  Provided by ACPI.
  * @io_packet: I/O port for mailbox packet data.  Provided by ACPI.
+ * @rtc: RTC device handler.
  */
 struct wilco_ec_device {
 	struct device *dev;
@@ -53,6 +55,7 @@ struct wilco_ec_device {
 	struct resource *io_command;
 	struct resource *io_data;
 	struct resource *io_packet;
+	struct rtc_device *rtc;
 };
 
 /**
@@ -100,5 +103,31 @@ int wilco_ec_sysfs_init(struct wilco_ec_device *ec);
  * @ec: EC device.
  */
 void wilco_ec_sysfs_remove(struct wilco_ec_device *ec);
+
+/**
+ * wilco_ec_rtc_read() - Fill RTC time structure with values from the EC.
+ * @dev: EC device.
+ * @dt: RTC time.
+ *
+ * Return: 0 for success or negative error code on failure.
+ */
+int wilco_ec_rtc_read(struct device *dev, struct rtc_time *tm);
+
+/**
+ * wilco_ec_rtc_write() - Write EC time/date from RTC time structure.
+ * @dev: EC device.
+ * @dt: RTC time.
+ *
+ * Return: 0 for success or negative error code on failure.
+ */
+int wilco_ec_rtc_write(struct device *dev, struct rtc_time *tm);
+
+/**
+ * wilco_ec_rtc_sync() - Write EC time/date from system time.
+ * @dev: EC device.
+ *
+ * Return: 0 for success or negative error code on failure.
+ */
+int wilco_ec_rtc_sync(struct device *dev);
 
 #endif /* WILCO_EC_H */

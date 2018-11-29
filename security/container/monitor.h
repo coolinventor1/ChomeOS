@@ -20,7 +20,12 @@
 /* protects csm_enabled, csm_host_port, and csm_vsocket */
 extern struct rw_semaphore csm_rwsem;
 
-/* Is monitoring enabled?  Defaults to disabled. */
+/*
+ * Is monitoring enabled? Defaults to disabled.
+ * This variable might be used without locking csm_rwsem to check if an LSM hook
+ * can bail quickly. The semaphore is taken later to ensure CSM is still
+ * enabled.
+ */
 extern bool csm_enabled;
 
 /* vsock functions */

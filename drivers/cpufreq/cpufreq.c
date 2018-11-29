@@ -1248,6 +1248,12 @@ static int cpufreq_online(unsigned int cpu)
 			goto out_exit_policy;
 		}
 
+		policy->constraint_id_user =
+			fcmgr_add_constraint(policy->freq_constraints,
+					     FREQ_CONSTRAINT_USER,
+					     policy->user_policy.min,
+					     policy->user_policy.max);
+
 		for_each_cpu(j, policy->related_cpus) {
 			per_cpu(cpufreq_cpu_data, j) = policy;
 			add_cpu_dev_symlink(policy, j);
@@ -2223,6 +2229,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
 				struct cpufreq_policy *new_policy)
 {
 	struct cpufreq_governor *old_gov;
+	struct compound_freq_constraint constraint;
 	int ret;
 
 	pr_debug("setting new policy for CPU %u: %u - %u kHz\n",
@@ -2242,9 +2249,20 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
 	if (ret)
 		return ret;
 
+	fcmgr_update_constraint(new_policy->freq_constraints,
+				new_policy->constraint_id_user,
+				new_policy->min, new_policy->max);
+
+	// TODO: can we get rid of CPUFREQ_ADJUST?
+
 	/* adjust if necessary - all reasons */
 	blocking_notifier_call_chain(&cpufreq_policy_notifier_list,
 			CPUFREQ_ADJUST, new_policy);
+
+	fcmgr_get_compound_constraint(new_policy->freq_constraints, &constraint);
+
+	new_policy->min = constraint.min;
+	new_policy->max = constraint.max;
 
 	/*
 	 * verify the cpu speed can be set within this limit, which might be

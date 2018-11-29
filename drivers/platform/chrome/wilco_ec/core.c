@@ -94,8 +94,16 @@ static int wilco_ec_probe(struct platform_device *pdev)
 		goto remove_rtc;
 	}
 
+	/* Prepare to handle events */
+	if (wilco_ec_event_init(ec) < 0) {
+		dev_err(dev, "Failed to setup event handling\n");
+		goto remove_rfkill;
+	}
+
 	return 0;
 
+remove_rfkill:
+	platform_device_unregister(&rfkill_pdev);
 remove_rtc:
 	platform_device_unregister(&rtc_pdev);
 remove_sysfs:
@@ -108,6 +116,9 @@ destroy_lpc_mec:
 static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct wilco_ec_device *ec = platform_get_drvdata(pdev);
+
+	/* Stop handling EC events */
+	wilco_ec_event_remove(ec);
 
 	platform_device_unregister(&rfkill_pdev);
 

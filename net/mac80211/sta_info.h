@@ -573,6 +573,9 @@ struct sta_info {
 
 	struct cfg80211_chan_def tdls_chandef;
 
+	/* force link degradation by this db */
+	u32 link_degrade_db;
+
 	/* keep last! */
 	struct ieee80211_sta sta;
 };

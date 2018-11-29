@@ -353,6 +353,53 @@ static u32 airtime_link_metric_get(struct ieee80211_local *local,
 		err = (fail_avg << ARITH_SHIFT) / 100;
 	}
 
+#ifdef CONFIG_MAC80211_DEBUGFS
+/* signal strength in db below witch the rate remains at 6Mbps */
+#define MIN_SIGNAL_STRENGTH -99
+#define MIN_BIT_RATE  60 /* Lowest rate in 100Kbps */
+/* signal strength below which rates start dropping exponentially */
+#define RATE_DROP_DB_THRESHOLD  -40
+/*
+ * Approximate signal strength change in db that results
+ * in rate to drop by half.
+ */
+#define DB_DEGRADE_TO_HALF_RATE  6
+	/*
+	 * Degrade rate with the following rules.
+	 * - Force the rate to 6Mbps if resulting signal strengh is below
+	 *   MIN_SIGNAL_STRENGTH.
+	 * - Rate remains same until RATE_DROP_DB_THRESHOLD and drops by
+	 *   half for every HALF_RATE_DB_DELTA db drop there after.
+	 */
+	if (sta->link_degrade_db) {
+#if 0
+		int avg_signal;
+		/* the average signal strength is stored as a +ve value */
+		avg_signal = (s8) -ewma_read(&sta->avg_signal);
+		if (avg_signal > MIN_SIGNAL_STRENGTH && bitrate_avg > MIN_BIT_RATE) {
+			if ((avg_signal - (int)sta->link_degrade_db) < MIN_SIGNAL_STRENGTH) {
+				bitrate_avg = MIN_BIT_RATE;
+			} else {
+				int db_change=0;
+				if ((avg_signal - sta->link_degrade_db) < RATE_DROP_DB_THRESHOLD) {
+					/*
+					 * Degraded signal falls below RATE_DROP_DB_THRESHOLD,
+					 * calculate delta from RATE_DROP_DB_THRESHOLD to the
+					 * resulting signal strength.
+					 */
+					db_change =  RATE_DROP_DB_THRESHOLD -
+						(avg_signal - sta->link_degrade_db);
+				}
+				bitrate_avg =  MIN_BIT_RATE +
+					((bitrate_avg - MIN_BIT_RATE) >>
+					 (db_change/DB_DEGRADE_TO_HALF_RATE));
+			}
+		}
+#endif
+		rate = sta->link_degrade_db;
+	}
+#endif
+
 	/* bitrate is in units of 100 Kbps, while we need rate in units of
 	 * 1Mbps. This will be corrected on tx_time computation.
 	 */

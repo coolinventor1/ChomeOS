@@ -22,6 +22,30 @@
       "revId": "c7f38530dd657b460b19fec4f277be68e7b522b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e835a58f_5e159155",
+        "filename": "drivers/remoteproc/mtk_rproc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-11-29T09:18:34Z",
+      "side": 1,
+      "message": "Sure~\nI will modify it in K-4.19 driver and scp.img",
+      "parentUuid": "b8c8c1c1_5dfb36ae",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "c7f38530dd657b460b19fec4f277be68e7b522b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -237,11 +237,21 @@ static int rpmh_regulator_set_enable_state(struct regulator_dev *rdev,
 
 static int rpmh_regulator_enable(struct regulator_dev *rdev)
 {
+	struct rpmh_vreg *vreg = rdev_get_drvdata(rdev);
+	if (vreg && vreg->rdesc) {
+		dev_err(dev, "RAVI: enable regulator %s\n", vreg->rdesc.name);
+		dump_stack();
+	}
 	return rpmh_regulator_set_enable_state(rdev, true);
 }
 
 static int rpmh_regulator_disable(struct regulator_dev *rdev)
 {
+	struct rpmh_vreg *vreg = rdev_get_drvdata(rdev);
+	if (vreg && vreg->rdesc) {
+		dev_err(dev, "RAVI: enable regulator %s\n", vreg->rdesc.name);
+		dump_stack();
+	}
 	return rpmh_regulator_set_enable_state(rdev, false);
 }
 

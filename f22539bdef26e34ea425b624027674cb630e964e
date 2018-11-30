@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb543bd3_d1ceb1d2",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T20:12:39Z",
+      "side": 1,
+      "message": "Possibly, since legnth\u003d\u003d0 is already checked it does have to be at least \u003e1 here.",
+      "parentUuid": "4f460727_4f6969b2",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "f22539bdef26e34ea425b624027674cb630e964e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fb6d6ab_e40b77f2",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f22539bdef26e34ea425b624027674cb630e964e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1603a959_7e693212",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T20:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb6d6ab_e40b77f2",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "f22539bdef26e34ea425b624027674cb630e964e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

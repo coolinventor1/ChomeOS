@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8ef61b6_8bf5647d",
+        "filename": "drivers/platform/chrome/wilco_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "@tm, and the same below",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f7beca_bf5cec1a",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "check that msg.result \u003d\u003d 0?",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73746a1c_85d43194",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "In what format is the EC returning the month? Neither of the two formats I\u0027m imagining would make sense: if EC returns [0-11], then both 0 and 1 map to 0. if EC returns [1-12], then rtc.month will always be true, so no need for the conditional. Looking at the inverse code in the _write() function, it seems like the second one is what is going on?",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d55cc9_da7405e9",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "v4.4 version of the kernel says these are deprecated (https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/include/linux/rtc.h?type\u003dcs\u0026q\u003drtc_tm_to_time\u0026sq\u003dpackage:(%5Echromeos_internal$%7C%5Echromeos_public$)\u0026g\u003d0\u0026l\u003d43-51) but version 4.19 doesn\u0027t say anything about it (https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/include/linux/rtc.h?type\u003dcs\u0026q\u003df:v4.19+rtc_tm_to_time+package:(%5Echromeos_internal$%7C%5Echromeos_public$)\u0026g\u003d0\u0026l\u003d42-46)",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f05bf0_88a91db0",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "Spooky: EC uses 0\u003dSaturday (EC spec top of page 46) but struct rtc_time uses 0\u003dSunday (https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/rtc/rtc-lib.c?type\u003dcs\u0026q\u003df:v4.19+rtc_time64_to_tm+package:(%5Echromeos_internal$%7C%5Echromeos_public$)\u0026g\u003d0\u0026l\u003d61-62)",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 31
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39411c6b_ac4d09bb",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "Would need to change the wday indexing thing here as well",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901e756a_fdeadee9",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T23:13:28Z",
+      "side": 1,
+      "message": "check that msg.result \u003d\u003d 0?",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

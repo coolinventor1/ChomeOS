@@ -35,8 +35,12 @@ int snd_soc_component_read(struct snd_soc_component *component,
 	else if (component->read)
 		ret = component->read(component, reg, val);
 	else
-		ret = -EIO;
-
+		return -EIO;
+	if (ret < 0) {
+		printk(KERN_CRIT "Read reg[%02x] failed with %d\n", reg, ret);
+		BUG();
+	}
+	printk(KERN_INFO "Read reg[%02x] = %02x\n", reg, *val);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_read);
@@ -66,12 +70,22 @@ EXPORT_SYMBOL_GPL(snd_soc_component_read32);
 int snd_soc_component_write(struct snd_soc_component *component,
 	unsigned int reg, unsigned int val)
 {
+	int ret;
+
+	printk(KERN_INFO "Writing reg[%02x] == %02x\n",reg, val);
 	if (component->regmap)
-		return regmap_write(component->regmap, reg, val);
+		ret = regmap_write(component->regmap, reg, val);
 	else if (component->write)
-		return component->write(component, reg, val);
-	else
+		ret = component->write(component, reg, val);
+	else {
 		return -EIO;
+	}
+	if (ret < 0) {
+		printk(KERN_CRIT "Write reg[%02x] = %02x failed with %d\n",
+		       reg, val, ret);
+		BUG();
+	}
+	return ret;
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_write);
 
@@ -125,8 +139,16 @@ int snd_soc_component_update_bits(struct snd_soc_component *component,
 		ret = snd_soc_component_update_bits_legacy(component, reg,
 			mask, val, &change);
 
-	if (ret < 0)
+	if (ret < 0) {
+		printk(KERN_CRIT "%s(%02x, %02x, %02x) failed with %d\n",
+		       __func__, reg, mask, val, ret);
+		BUG();
 		return ret;
+	}
+
+	printk(KERN_INFO "Update [%02x] mask: %02x val: %02x => %u\n",
+	       reg, mask, val, change);
+
 	return change;
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_update_bits);

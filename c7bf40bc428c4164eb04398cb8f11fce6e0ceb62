@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1a46df7_d7c87461",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T20:10:55Z",
+      "side": 1,
+      "message": "The result is checked inside the mailbox function and will return error if it is nonzero.\n\nI did meant to fill out the error codes and have it be more verbose for the specific failure but I need to figure out what they all mean first.",
+      "parentUuid": "81cc2762_473f1aa2",
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a299de7_b1f9f7c4",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4da33b5e_04f758d8",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T20:10:55Z",
+      "side": 1,
+      "message": "Looks like strtobool() is what we want, I\u0027ll rework this.",
+      "parentUuid": "3a299de7_b1f9f7c4",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e45e9108_07710cf6",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-30T18:18:14Z",
       "side": 1,
       "message": "!\u003d",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23639aff_b74731e7",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T20:10:55Z",
+      "side": 1,
+      "message": "The input response_size is zero so it will not return \u003e0, and I don\u0027t want to return a random positive number to the sysfs layer.",
+      "parentUuid": "e45e9108_07710cf6",
       "range": {
         "startLine": 105,
         "startChar": 9,

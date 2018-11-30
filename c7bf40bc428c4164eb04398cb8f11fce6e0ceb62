@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81cc2762_473f1aa2",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:18:14Z",
+      "side": 1,
+      "message": "Bother checking msg.result is 0?",
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a299de7_b1f9f7c4",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:18:14Z",
+      "side": 1,
+      "message": "In my code I accept 0-\u003efalse, [1, 255]-\u003e true. We should probably unify these two things. On the EC, by testing with the raw interface, the EC expects different things for different attributes: For this stealth_mode, the param needs to be 0 or 1 or the request is ignored. However, on several (and therefore I assume all) the WILCO_EC_MSG_PROPERTY attributes, it accepts any byte, interpreting false if the least significant bit is 0, true if the LSB is 1.\n\nSomeone already has some opinions on this, saying {0,n,N}-\u003efalse, {1,y,Y}-\u003etrue: https://lkml.org/lkml/2011/3/22/427. I think we should adopt that snippet",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45e9108_07710cf6",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:18:14Z",
+      "side": 1,
+      "message": "!\u003d",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2aed02b_1e2e3ed0",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:18:14Z",
+      "side": 1,
+      "message": "Bother checking msg.result is 0?",
+      "revId": "c7bf40bc428c4164eb04398cb8f11fce6e0ceb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

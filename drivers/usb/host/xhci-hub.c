@@ -1307,6 +1307,8 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
 			temp = readl(port_array[wIndex] + PORTPMSC);
 			temp &= ~PORT_U1_TIMEOUT_MASK;
 			temp |= PORT_U1_TIMEOUT(timeout);
+			xhci_warn(xhci, "MN: xhci-hub port%d SetPortFeat U1 timeout, PORPMSC: 0x%x\n",
+				  wIndex, temp);
 			writel(temp, port_array[wIndex] + PORTPMSC);
 			break;
 		case USB_PORT_FEAT_U2_TIMEOUT:
@@ -1315,6 +1317,8 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
 			temp = readl(port_array[wIndex] + PORTPMSC);
 			temp &= ~PORT_U2_TIMEOUT_MASK;
 			temp |= PORT_U2_TIMEOUT(timeout);
+			xhci_warn(xhci, "MN: xhci-hub port%dSetPortFeat U2 timeout, PORPMSC: 0x%x\n",
+				  wIndex, temp);
 			writel(temp, port_array[wIndex] + PORTPMSC);
 			break;
 		case USB_PORT_FEAT_TEST:

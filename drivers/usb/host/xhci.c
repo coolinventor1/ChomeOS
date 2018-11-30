@@ -2626,7 +2626,9 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 	int ret;
 	unsigned long flags;
 	struct xhci_input_control_ctx *ctrl_ctx;
+	struct xhci_slot_ctx *slot_ctx;
 	struct xhci_virt_device *virt_dev;
+	u16 mel;
 
 	if (!command)
 		return -EINVAL;
@@ -2647,6 +2649,9 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 				__func__);
 		return -ENOMEM;
 	}
+
+	slot_ctx = xhci_get_slot_ctx(xhci, command->in_ctx);
+	mel = le32_to_cpu(slot_ctx->dev_info2) & MAX_EXIT;
 
 	if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK) &&
 			xhci_reserve_host_resources(xhci, ctrl_ctx)) {
@@ -2682,6 +2687,9 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 		return -ENOMEM;
 	}
 	xhci_ring_cmd_db(xhci);
+	xhci_warn(xhci, "MN: queue configre endpoint/eval context for slot %d, mel %d\n",
+		  udev->slot_id, mel);
+
 	spin_unlock_irqrestore(&xhci->lock, flags);
 
 	/* Wait for the configure endpoint command to complete */
@@ -4007,8 +4015,11 @@ static int __maybe_unused xhci_change_max_exit_latency(struct xhci_hcd *xhci,
 	 * hub_port_finish_reset() is done and xhci->devs[] are re-allocated
 	 */
 
+	xhci_warn(xhci, "MN: plan to change_max_exit_latency to %d\n", max_exit_latency);
+
 	if (!virt_dev || max_exit_latency == virt_dev->current_mel) {
 		spin_unlock_irqrestore(&xhci->lock, flags);
+		xhci_warn(xhci, "MN: change_max_exit_latency: no virt_dev, or mel is same, abort\n");
 		return 0;
 	}
 
@@ -4039,6 +4050,8 @@ static int __maybe_unused xhci_change_max_exit_latency(struct xhci_hcd *xhci,
 			true, true);
 
 	if (!ret) {
+		xhci_warn(xhci, "MN: change_max_exit_latency: done, mel %d\n",
+			  max_exit_latency);
 		spin_lock_irqsave(&xhci->lock, flags);
 		virt_dev->current_mel = max_exit_latency;
 		spin_unlock_irqrestore(&xhci->lock, flags);
@@ -4298,9 +4311,14 @@ static u16 xhci_get_timeout_no_hub_lpm(struct usb_device *udev,
 		return USB3_LPM_DISABLED;
 	}
 
-	if (sel <= max_sel_pel && pel <= max_sel_pel)
-		return USB3_LPM_DEVICE_INITIATED;
+ 	dev_warn(&udev->dev, "MN: timeout_no_hub_lpm U%d sel:%llu pel:%llu, max_sel_pel:%u\n",
+		  state, sel, pel, max_sel_pel);
 
+	if (sel <= max_sel_pel && pel <= max_sel_pel) {
+		dev_warn(&udev->dev, "MN: timeout_no_hub_lpm return LPM_DEVICE_INITIATED: %d\n",
+			  USB3_LPM_DEVICE_INITIATED);
+		return USB3_LPM_DEVICE_INITIATED;
+	}
 	if (sel > max_sel_pel)
 		dev_dbg(&udev->dev, "Device-initiated %s disabled "
 				"due to long SEL %llu ms\n",
@@ -4309,6 +4327,8 @@ static u16 xhci_get_timeout_no_hub_lpm(struct usb_device *udev,
 		dev_dbg(&udev->dev, "Device-initiated %s disabled "
 				"due to long PEL %llu ms\n",
 				state_name, pel);
+	dev_warn(&udev->dev, "MN: timeout_no_hub_lpm return LPM_DISABLED: %d\n",
+		  USB3_LPM_DISABLED);
 	return USB3_LPM_DISABLED;
 }
 
@@ -4470,6 +4490,9 @@ static int xhci_update_timeout_for_endpoint(struct xhci_hcd *xhci,
 		*timeout = alt_timeout;
 		return -E2BIG;
 	}
+
+	xhci_warn(xhci, "MN: U%d alt_timeout for endpoint: %d\n", state, alt_timeout);
+
 	if (alt_timeout > *timeout)
 		*timeout = alt_timeout;
 	return 0;
@@ -4661,6 +4684,8 @@ static int xhci_enable_usb3_lpm_timeout(struct usb_hcd *hcd,
 
 	hub_encoded_timeout = xhci_calculate_lpm_timeout(hcd, udev, state);
 	mel = calculate_max_exit_latency(udev, state, hub_encoded_timeout);
+	xhci_warn(xhci, "MN: enable_usb3_lpm_timeout hub_encoded_timeout %d, mel %d\n",
+		  hub_encoded_timeout, mel);
 	if (mel < 0) {
 		/* Max Exit Latency is too big, disable LPM. */
 		hub_encoded_timeout = USB3_LPM_DISABLED;

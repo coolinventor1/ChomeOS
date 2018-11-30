@@ -4072,8 +4072,10 @@ int usb_disable_lpm(struct usb_device *udev)
 		return 0;
 
 	/* If LPM is enabled, attempt to disable it. */
+	dev_warn(&udev->dev, "MN: usb core DISBLE U1 link state\n");
 	if (usb_disable_link_state(hcd, udev, USB3_LPM_U1))
 		goto enable_lpm;
+	dev_warn(&udev->dev, "MN: usb core DISABLE U2 link state\n");
 	if (usb_disable_link_state(hcd, udev, USB3_LPM_U2))
 		goto enable_lpm;
 
@@ -4140,11 +4142,14 @@ void usb_enable_lpm(struct usb_device *udev)
 
 	port_dev = hub->ports[udev->portnum - 1];
 
-	if (port_dev->usb3_lpm_u1_permit)
+	if (port_dev->usb3_lpm_u1_permit) {
+		dev_warn(&udev->dev, "MN: usb core ENABLE U1 link state\n");
 		usb_enable_link_state(hcd, udev, USB3_LPM_U1);
-
-	if (port_dev->usb3_lpm_u2_permit)
+	}
+	if (port_dev->usb3_lpm_u2_permit) {
+		dev_warn(&udev->dev, "MN: usb core ENABLE U2 link state\n");
 		usb_enable_link_state(hcd, udev, USB3_LPM_U2);
+	}
 }
 EXPORT_SYMBOL_GPL(usb_enable_lpm);
 

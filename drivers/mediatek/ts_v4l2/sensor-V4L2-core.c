@@ -194,7 +194,7 @@ mtk_get_pdata(struct platform_device *pdev, struct sensor_v4l2_device *pfdev)
         pr_err("rem %p, pdata[i] %p, name %s, full_name %s \n", rem, pdata[i], rem->name, rem->full_name);
 
 		pdata[i]->match_type = V4L2_ASYNC_MATCH_FWNODE;
-		pdata[i]->match.fwnode.fwnode = of_fwnode_handle(rem);
+		pdata[i]->match.fwnode = of_fwnode_handle(rem);
 		of_node_put(rem);
 		notifier->num_subdevs++;
 		pfdev->asd[i] = pdata[i];
@@ -237,6 +237,11 @@ static const struct media_file_operations sensor_v4l2_core_fops = {
 #ifdef CONFIG_COMPAT
 	.compat_ioctl = sensor_v4l2_core_ioctl,
 #endif
+};
+
+static const struct v4l2_async_notifier_operations fl_async_ops = {
+	.bound = fl_async_bound,
+	.complete = fl_async_complete,
 };
 
 static int sensor_V4L2_probe(struct platform_device *dev)
@@ -324,8 +329,7 @@ pr_err("@@9 \n");
 
     pfdev->notifier.subdevs = pfdev->asd;
     //pfdev->notifier.num_subdevs = 2;//ARRAY_SIZE(pfdev->asd);
-    pfdev->notifier.bound = fl_async_bound;
-    pfdev->notifier.complete = fl_async_complete;
+    pfdev->notifier.ops = &fl_async_ops;
 
     pr_err("v4l2_async_notifier_register num_subdevs %d \n", pfdev->notifier.num_subdevs);
     pr_err("subdevs %p %p %p \n", pfdev->notifier.subdevs[0], pfdev->notifier.subdevs[1],

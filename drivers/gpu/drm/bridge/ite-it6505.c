@@ -883,7 +883,7 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 		return MODE_NO_INTERLACE;
 
 	/* Max 1200p at 5.4 Ghz, one lane */
-	if (mode->clock > 80000)
+	if (mode->clock > 150000)
 		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;

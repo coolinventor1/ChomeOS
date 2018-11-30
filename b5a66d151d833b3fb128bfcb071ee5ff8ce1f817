@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f73e5a44_157476b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-11-30T05:49:46Z",
+      "side": 1,
+      "message": "I don\u0027t see the documentation for this node in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1352923, we should probably add it there.",
+      "revId": "b5a66d151d833b3fb128bfcb071ee5ff8ce1f817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

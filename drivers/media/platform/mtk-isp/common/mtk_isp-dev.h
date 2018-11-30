@@ -19,6 +19,7 @@
 #define __MTK_ISP_DEV_H__
 
 #include <linux/platform_device.h>
+#include <linux/version.h>
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 #include "mtk_isp-ctx.h"

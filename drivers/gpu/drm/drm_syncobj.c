@@ -216,7 +216,7 @@ static const struct dma_fence_ops drm_syncobj_null_fence_ops = {
  *
  * Return a stub fence which is already signaled.
  */
-static struct dma_fence *drm_syncobj_get_stub_fence(void)
+struct dma_fence *drm_syncobj_get_stub_fence(void)
 {
 	spin_lock(&stub_fence_lock);
 	if (!stub_fence.ops) {
@@ -230,6 +230,7 @@ static struct dma_fence *drm_syncobj_get_stub_fence(void)
 
 	return dma_fence_get(&stub_fence);
 }
+EXPORT_SYMBOL(drm_syncobj_get_stub_fence);
 
 /**
  * drm_syncobj_assign_null_handle - assign a stub fence to the sync object

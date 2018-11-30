@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "7319dff9_9ace6a3e",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T23:23:11Z",
+      "side": 1,
+      "message": "This is checked in the mailbox function and it will return -EIO if the message result is non-zero.",
+      "parentUuid": "32f7beca_bf5cec1a",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73746a1c_85d43194",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 1
@@ -53,6 +71,30 @@
       "writtenOn": "2018-11-30T23:13:28Z",
       "side": 1,
       "message": "In what format is the EC returning the month? Neither of the two formats I\u0027m imagining would make sense: if EC returns [0-11], then both 0 and 1 map to 0. if EC returns [1-12], then rtc.month will always be true, so no need for the conditional. Looking at the inverse code in the _write() function, it seems like the second one is what is going on?",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38fb284b_74837c91",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T23:23:11Z",
+      "side": 1,
+      "message": "EC does 1-12, but if it returns bad/uninitialized data I don\u0027t want to set month to -1.  It doesn\u0027t matter much in the long run because the rest of the values could be invalid.",
+      "parentUuid": "73746a1c_85d43194",
       "range": {
         "startLine": 105,
         "startChar": 14,
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "0dfaa762_9d6b82ec",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T23:23:11Z",
+      "side": 1,
+      "message": "Looks like that was a mistake: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d40bf6a35483ee25271ce2a90d8976cf1409a033a",
+      "parentUuid": "e2d55cc9_da7405e9",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5f05bf0_88a91db0",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 1
@@ -99,6 +165,30 @@
       "writtenOn": "2018-11-30T23:13:28Z",
       "side": 1,
       "message": "Spooky: EC uses 0\u003dSaturday (EC spec top of page 46) but struct rtc_time uses 0\u003dSunday (https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/rtc/rtc-lib.c?type\u003dcs\u0026q\u003df:v4.19+rtc_time64_to_tm+package:(%5Echromeos_internal$%7C%5Echromeos_public$)\u0026g\u003d0\u0026l\u003d61-62)",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 31
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4419f810_a4779c5e",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-30T23:23:11Z",
+      "side": 1,
+      "message": "This is actually still an open question, I have an email thread going about whether the docs are correct here or not.\n\nWe might be able to test this ourselves with peakshift...",
+      "parentUuid": "c5f05bf0_88a91db0",
       "range": {
         "startLine": 112,
         "startChar": 1,

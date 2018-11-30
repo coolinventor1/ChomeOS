@@ -638,7 +638,7 @@ int mtk_isp_videoc_qbuf(struct file *file, void *priv, struct v4l2_buffer *p)
 		db->ctx_buf.user_sequence = p->sequence;
 	}
 
-	r = vb2_qbuf(vdev->queue, p);
+	r = vb2_qbuf(vdev->queue, vdev->v4l2_dev->mdev, p);
 
 	if (r)
 		pr_err("vb2_qbuf failed(err=%d): buf idx(%d)\n",

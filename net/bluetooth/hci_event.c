@@ -2412,8 +2412,10 @@ static void hci_disconn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	 * or until a connection is created or until the Advertising
 	 * is timed out due to Directed Advertising."
 	 */
-	if (type == LE_LINK)
+	if (type == LE_LINK) {
+		hdev->le_adv_param_changed = true;
 		hci_req_reenable_advertising(hdev);
+	}
 
 unlock:
 	hci_dev_unlock(hdev);

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88c89832_04f8ba07",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-01T00:57:18Z",
+      "side": 1,
+      "message": "Oops, I had some merge artifacts and I was recreating some of this by hand and may have gone with what I was thinking at the time, which was that maybe  SET/GET/SYNC were too generic and it should have a prefix like:\n\nenum property_op {\n  OP_GET,\n  OP_SET,\n  OP_SYNC\n};",
+      "parentUuid": "c99e2321_5de81417",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 6
+      },
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5903fe2e_30a5346f",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6

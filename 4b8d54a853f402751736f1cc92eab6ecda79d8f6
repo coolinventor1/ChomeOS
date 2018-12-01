@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c99e2321_5de81417",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-01T00:44:21Z",
+      "side": 1,
+      "message": "should be cmd, or we should change all instances to op",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 6
+      },
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5903fe2e_30a5346f",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-01T00:44:21Z",
+      "side": 1,
+      "message": "Right now, it thinks that getting a property either uses GET or SYNC, and setting always uses SET. This is backwards: getting always uses GET, and setting uses either SET or SYNC",
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c98ff3_bacb15ec",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-01T00:44:21Z",
+      "side": 1,
+      "message": "reuse ret instead of this new variable",
+      "range": {
+        "startLine": 415,
+        "startChar": 1,
+        "endLine": 415,
+        "endChar": 20
+      },
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda39735_1fc14739",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-01T00:44:21Z",
+      "side": 1,
+      "message": "This actually should be write only",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 25
+      },
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

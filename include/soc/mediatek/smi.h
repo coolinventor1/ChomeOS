@@ -18,6 +18,7 @@
 struct mtk_smi_larb_iommu {
 	struct device *dev;
 	unsigned int   mmu;
+	struct device_link *link[32];
 };
 
 struct mtk_smi_iommu {

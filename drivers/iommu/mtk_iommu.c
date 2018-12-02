@@ -262,10 +262,20 @@ static void mtk_iommu_config(struct mtk_iommu_data *data,
 		dev_dbg(dev, "%s iommu port: %d\n",
 			enable ? "enable" : "disable", portid);
 
-		if (enable)
+		if (enable) {
 			larb_mmu->mmu |= MTK_SMI_MMU_EN(portid);
-		else
+			/* Link the consumer with the larb device(supplier) */
+			larb_mmu->link[portid] =
+				device_link_add(dev, larb_mmu->dev,
+						DL_FLAG_PM_RUNTIME |
+						DL_FLAG_AUTOREMOVE_CONSUMER);
+			if (!larb_mmu->link[portid]) {
+				dev_err(dev, "Unable to link %s\n", dev_name(larb_mmu->dev));
+				return;
+			}
+		} else {
 			larb_mmu->mmu &= ~MTK_SMI_MMU_EN(portid);
+		}
 	}
 }
 

@@ -54,6 +54,7 @@ message Container {
   uint64 container_id = 4;  // unique across lifetime of Node
   bytes container_name = 5;
   bytes container_image_uri = 6;
+  repeated bytes labels = 7;
 }
 
 // A binary being executed.

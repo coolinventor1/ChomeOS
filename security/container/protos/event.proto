@@ -81,3 +81,9 @@ message Event {
     ExitEvent exit = 3;
   }
 }
+
+// Message sent by the daemonset to the LSM for container enlightenment.
+message ContainerReport {
+  uint32 pid = 1;           // Top pid of the running container.
+  Container container = 2;  // Information collected about the container.
+}

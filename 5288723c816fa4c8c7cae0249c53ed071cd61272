@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "01a1f031_330eb717",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-03T21:05:08Z",
+      "side": 1,
+      "message": "I put it in there in case the caller has a need to look at the result for details, but for the most part success/failure is what matters.",
+      "parentUuid": "e4979f1d_09e8a970",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73746a1c_85d43194",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 1
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "Should we be checking for this bad/uninitialized data and throwing an error?",
       "parentUuid": "38fb284b_74837c91",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb993d7d_2fed4515",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-03T21:05:08Z",
+      "side": 1,
+      "message": "The read has to return a value even if it isn\u0027t entirely correct, because otherwise the hwclock (and similar) utilities won\u0027t attempt to set the time because they won\u0027t think the RTC is functional.",
+      "parentUuid": "8d94a8dd_4c277128",
       "range": {
         "startLine": 105,
         "startChar": 14,

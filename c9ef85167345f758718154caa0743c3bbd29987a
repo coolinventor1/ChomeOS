@@ -16,6 +16,24 @@
       "revId": "c9ef85167345f758718154caa0743c3bbd29987a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93528a86_aaa9732d",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-03T21:00:19Z",
+      "side": 1,
+      "message": "This is simply pulling the logic from the cros_ec_lpc_read/write functions into here.  it is not attempting to clean up or fix anything, ensuring the exact same functionality as before is important for a refactor like this.",
+      "parentUuid": "8690f13d_6c8ef1b3",
+      "revId": "c9ef85167345f758718154caa0743c3bbd29987a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

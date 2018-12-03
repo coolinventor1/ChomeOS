@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d10aa21_0902381f",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T18:01:15Z",
+      "side": 1,
+      "message": "Nice catch moving this below cros_ec_lpc_mec_init(). It looks like this doesn\u0027t actually have any impact on how anything functions, but this is just an ordering that makes more intuitive sense?",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "866ad77924e0d467dc1099570bc68b8a4bf6cbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

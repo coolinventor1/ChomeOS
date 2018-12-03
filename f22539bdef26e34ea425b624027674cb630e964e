@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "655f0d02_75031f4a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T17:49:36Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "bb543bd3_d1ceb1d2",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "f22539bdef26e34ea425b624027674cb630e964e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb6d6ab_e40b77f2",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4fb6d6ab_e40b77f2",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "f22539bdef26e34ea425b624027674cb630e964e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21cb6ab0_5990a7ab",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T17:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1603a959_7e693212",
       "range": {
         "startLine": 104,
         "startChar": 9,

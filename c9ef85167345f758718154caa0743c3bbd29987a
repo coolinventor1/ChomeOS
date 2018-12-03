@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8690f13d_6c8ef1b3",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T17:49:36Z",
+      "side": 1,
+      "message": "I guess I don\u0027t totally understand what this function is doing. Is it checking that the addresses in the block [offset, offset+length) fall within the block [mec_emi_base, mec_emi_end)? If so, I don\u0027t think this function is sufficient. Also, I think that \"start\" would be a better name than \"offset.\"",
+      "revId": "c9ef85167345f758718154caa0743c3bbd29987a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

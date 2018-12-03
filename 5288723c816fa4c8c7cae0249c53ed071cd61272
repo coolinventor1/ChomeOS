@@ -333,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "475bd11e_15d27b47",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-03T21:18:59Z",
+      "side": 1,
+      "message": "While waiting on an answer (which may take some time due to vacations) I put the code back to convert this in the rtc_write() function.  It doesn\u0027t matter for the read since the EC doesn\u0027t actually return the weekday value that it uses internally.",
+      "parentUuid": "4419f810_a4779c5e",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 31
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39411c6b_ac4d09bb",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 1

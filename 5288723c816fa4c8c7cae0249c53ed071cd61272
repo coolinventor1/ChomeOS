@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "450e70f8_7e780f4f",
+        "filename": "drivers/platform/chrome/wilco_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ef61b6_8bf5647d",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 6
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32f7beca_bf5cec1a",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "This is checked in the mailbox function and it will return -EIO if the message result is non-zero.",
       "parentUuid": "32f7beca_bf5cec1a",
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4979f1d_09e8a970",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T16:54:52Z",
+      "side": 1,
+      "message": "Then should we even expose result to the user of mailbox? If it does fail, then it might contain useful info?",
+      "parentUuid": "7319dff9_9ace6a3e",
       "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -95,6 +137,30 @@
       "side": 1,
       "message": "EC does 1-12, but if it returns bad/uninitialized data I don\u0027t want to set month to -1.  It doesn\u0027t matter much in the long run because the rest of the values could be invalid.",
       "parentUuid": "73746a1c_85d43194",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d94a8dd_4c277128",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T16:54:52Z",
+      "side": 1,
+      "message": "Should we be checking for this bad/uninitialized data and throwing an error?",
+      "parentUuid": "38fb284b_74837c91",
       "range": {
         "startLine": 105,
         "startChar": 14,
@@ -151,6 +217,30 @@
       "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f061573_69960917",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T16:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfaa762_9d6b82ec",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "5288723c816fa4c8c7cae0249c53ed071cd61272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

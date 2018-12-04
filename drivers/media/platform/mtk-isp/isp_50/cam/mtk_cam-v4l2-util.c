@@ -76,6 +76,8 @@ static int mtk_cam_v4l2_discover_sensor(struct mtk_cam_dev *cam_dev)
 	struct device *dev = &cam_dev->pdev->dev;
 	struct v4l2_subdev *sensor;
 	struct v4l2_subdev *sensor_if;
+	struct device_node *node;
+	struct v4l2_subdev *sd;
 	int ret;
 
 	mutex_lock(&mdev->graph_mutex);
@@ -92,15 +94,21 @@ static int mtk_cam_v4l2_discover_sensor(struct mtk_cam_dev *cam_dev)
 	while ((entity = media_graph_walk_next(&graph))) {
 		dev_dbg(dev, "Graph traversal: entity: %s\n", entity->name);
 
-		if (!strcmp(entity->name, SUBDEV_SENINF_NAME)) {
-			sensor_if = media_entity_to_v4l2_subdev(entity);
+		if (!strcmp(entity->name, MTK_CAM_DEV_P1_NAME))
+			continue;
+		sd = media_entity_to_v4l2_subdev(entity);
+		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
+			continue;
+		node = to_of_node(sd->fwnode);
+		if (!strcmp(node->name, SUBDEV_SENINF_NAME)) {
+			sensor_if = sd;
 			dev_dbg(dev, "Sensor if entity found: %s\n",
 				entity->name);
 		}
 
-		if (!strncmp(entity->name, SUBDEV_SENSOR_NAME, 6)) {
-			sensor = media_entity_to_v4l2_subdev(entity);
-			dev_dbg(dev, "Sensor if entity found: %s\n",
+		if (!strncmp(node->name, SUBDEV_SENSOR_NAME, 6)) {
+			sensor = sd;
+			dev_dbg(dev, "Sensor entity found: %s\n",
 				entity->name);
 		}
 	}
@@ -1029,9 +1037,7 @@ static int mtk_cam_dev_complete(struct v4l2_async_notifier *notifier)
 	struct mtk_cam_dev *cam_dev =
 		container_of(notifier, struct mtk_cam_dev, notifier);
 	struct device *dev = &cam_dev->pdev->dev;
-	struct v4l2_subdev *sd;
 	struct v4l2_subdev *src_sd, *sink_sd;
-	struct device_node *node;
 	int ret;
 
 	dev_info(dev, "Complete the v4l2 registration\n");
@@ -1043,14 +1049,6 @@ static int mtk_cam_dev_complete(struct v4l2_async_notifier *notifier)
 	}
 
 	/* Links among sensors, sensor interface and cio */
-	list_for_each_entry(sd, &cam_dev->v4l2_dev.subdevs, list) {
-		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
-			continue;
-		node = to_of_node(sd->fwnode);
-		if (node)
-			sd->entity.name = node->name;
-	}
-
 	src_sd = get_subdev_by_name(cam_dev, SUBDEV_SENSOR_MAIN_NAME);
 	sink_sd = get_subdev_by_name(cam_dev, SUBDEV_SENINF_NAME);
 	if (src_sd && sink_sd) {

@@ -1981,6 +1981,26 @@ static int file_is_low(struct lruvec *lruvec)
 	return ((active + inactive) < pages_min);
 }
 
+static int memcg_file_is_low(struct mem_cgroup *memcg, struct lruvec *lruvec)
+{
+	unsigned long active, inactive;
+	struct zone *zone = lruvec_zone(lruvec);
+	u64 pages_min;
+
+	if (!memcg || !mem_cgroup_min_filelist(memcg))
+		return 0;
+
+	pages_min = mem_cgroup_min_filelist(memcg);
+
+	pages_min *= zone->managed_pages;
+	do_div(pages_min, totalram_pages);
+
+	active = get_lru_size(lruvec, LRU_ACTIVE_FILE);
+	inactive = get_lru_size(lruvec, LRU_INACTIVE_FILE);
+
+	return ((active + inactive) < pages_min);
+}
+
 static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 				 struct lruvec *lruvec, struct scan_control *sc)
 {
@@ -2048,9 +2068,14 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	/*
 	 * Do not scan file pages when swap is allowed by __GFP_IO and
 	 * it's global reclaim and file page count is low.
+	 *
+	 * If we're doing global reclaim we have to use the global version
+	 * of min_filelist_kbytes.  If we're doing memcg reclaim, then we
+	 * use the memcg's minimum.
 	 */
-	if ((sc->gfp_mask & __GFP_IO) && global_reclaim(sc) &&
-	    file_is_low(lruvec)) {
+	if ((sc->gfp_mask & __GFP_IO) &&
+	    ((global_reclaim(sc) && file_is_low(lruvec)) ||
+	     memcg_file_is_low(sc->target_mem_cgroup, lruvec))) {
 		scan_balance = SCAN_ANON;
 		goto out;
 	}

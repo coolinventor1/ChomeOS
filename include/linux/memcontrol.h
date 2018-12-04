@@ -218,6 +218,8 @@ struct mem_cgroup {
 	int		under_oom;
 
 	int	swappiness;
+	unsigned long min_filelist_pages;
+
 	/* OOM-Killer disable */
 	int		oom_kill_disable;
 
@@ -504,6 +506,11 @@ out:
 void mem_cgroup_split_huge_fixup(struct page *head);
 #endif
 
+static inline unsigned long mem_cgroup_min_filelist(struct mem_cgroup *memcg)
+{
+	return memcg->min_filelist_pages;
+}
+
 #else /* CONFIG_MEMCG */
 struct mem_cgroup;
 
@@ -676,6 +683,11 @@ static inline void mem_cgroup_split_huge_fixup(struct page *head)
 static inline
 void mem_cgroup_count_vm_event(struct mm_struct *mm, enum vm_event_item idx)
 {
+}
+
+static inline unsigned long mem_cgroup_min_filelist(struct mem_cgroup *memcg)
+{
+	return 0;
 }
 #endif /* CONFIG_MEMCG */
 

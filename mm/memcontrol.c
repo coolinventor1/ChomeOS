@@ -2888,6 +2888,32 @@ static u64 mem_cgroup_read_u64(struct cgroup_subsys_state *css,
 	}
 }
 
+static u64 mem_cgroup_min_filelist_read_u64(struct cgroup_subsys_state *css,
+					    struct cftype *cft)
+{
+	struct mem_cgroup *memcg = mem_cgroup_from_css(css);
+
+	return (u64)(memcg->min_filelist_pages * PAGE_SIZE);
+}
+
+static ssize_t mem_cgroup_min_filelist_write(struct kernfs_open_file *of,
+					     char *buf, size_t nbytes,
+					     loff_t off)
+{
+	struct mem_cgroup *memcg = mem_cgroup_from_css(of_css(of));
+	unsigned long nr_pages;
+	int ret;
+
+	buf = strstrip(buf);
+	ret = page_counter_memparse(buf, "-1", &nr_pages);
+	if (ret)
+		return ret;
+
+	memcg->min_filelist_pages = nr_pages;
+
+	return nbytes;
+}
+
 #ifdef CONFIG_MEMCG_KMEM
 static int memcg_activate_kmem(struct mem_cgroup *memcg,
 			       unsigned long nr_pages)
@@ -4020,6 +4046,11 @@ static struct cftype mem_cgroup_legacy_files[] = {
 		.private = MEMFILE_PRIVATE(_MEM, RES_MAX_USAGE),
 		.write = mem_cgroup_reset,
 		.read_u64 = mem_cgroup_read_u64,
+	},
+	{
+		.name = "min_filelist_bytes",
+		.write = mem_cgroup_min_filelist_write,
+		.read_u64 = mem_cgroup_min_filelist_read_u64,
 	},
 	{
 		.name = "limit_in_bytes",
@@ -5280,6 +5311,33 @@ static ssize_t memory_max_write(struct kernfs_open_file *of,
 	return nbytes;
 }
 
+static int memory_min_filelist_show(struct seq_file *m, void *v)
+{
+	struct mem_cgroup *memcg = mem_cgroup_from_css(seq_css(m));
+	unsigned long min_filelist = READ_ONCE(memcg->min_filelist_pages);
+
+	seq_printf(m, "%lu\n", min_filelist * PAGE_SIZE);
+
+	return 0;
+}
+
+static ssize_t memory_min_filelist_write(struct kernfs_open_file *of,
+					 char *buf, size_t nbytes, loff_t off)
+{
+	struct mem_cgroup *memcg = mem_cgroup_from_css(of_css(of));
+	unsigned long read;
+	int ret;
+
+	buf = strstrip(buf);
+	ret = kstrtoul(buf, 0, &read);
+	if (ret)
+		return ret;
+
+	memcg->min_filelist_pages = read >> PAGE_SHIFT;
+
+	return nbytes;
+}
+
 static int memory_events_show(struct seq_file *m, void *v)
 {
 	struct mem_cgroup *memcg = mem_cgroup_from_css(seq_css(m));
@@ -5321,6 +5379,12 @@ static struct cftype memory_files[] = {
 		.flags = CFTYPE_NOT_ON_ROOT,
 		.file_offset = offsetof(struct mem_cgroup, events_file),
 		.seq_show = memory_events_show,
+	},
+	{
+		.name = "min_filelist_bytes",
+		.flags = CFTYPE_NOT_ON_ROOT,
+		.seq_show = memory_min_filelist_show,
+		.write = memory_min_filelist_write,
 	},
 	{ }	/* terminate */
 };

@@ -34,6 +34,24 @@
       "revId": "c9ef85167345f758718154caa0743c3bbd29987a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67bad7fe_ecba011a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T22:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93528a86_aaa9732d",
+      "revId": "c9ef85167345f758718154caa0743c3bbd29987a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -194,5 +194,3 @@ obj-$(CONFIG_DRM_EVDI)	+= gpu/drm/evdi/
 obj-$(CONFIG_PKGLIST)		+= pkglist/
 
 obj-$(CONFIG_INTERCONNECT)	+= interconnect/
-
-obj-y   += mediatek/ts_v4l2/

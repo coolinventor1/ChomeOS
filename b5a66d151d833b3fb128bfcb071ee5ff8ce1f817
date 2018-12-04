@@ -16,6 +16,24 @@
       "revId": "b5a66d151d833b3fb128bfcb071ee5ff8ce1f817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fce94d1_4b834f77",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-12-04T09:25:47Z",
+      "side": 1,
+      "message": "Already in \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1352922/",
+      "parentUuid": "f73e5a44_157476b2",
+      "revId": "b5a66d151d833b3fb128bfcb071ee5ff8ce1f817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

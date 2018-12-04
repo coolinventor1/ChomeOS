@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29889a61_ecfa41b7",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T08:04:49Z",
+      "side": 1,
+      "message": "can you add a debug print here...",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "da417eaa6bf04b61623e026d31a19a5ab431db60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14076e95_7c5c155e",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T08:04:49Z",
+      "side": 1,
+      "message": "can you add a debug print here...",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "da417eaa6bf04b61623e026d31a19a5ab431db60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

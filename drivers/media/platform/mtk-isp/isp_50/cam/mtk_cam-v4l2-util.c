@@ -1017,9 +1017,7 @@ static int mtk_cam_dev_complete(struct v4l2_async_notifier *notifier)
 	struct mtk_cam_dev *cam_dev =
 		container_of(notifier, struct mtk_cam_dev, notifier);
 	struct device *dev = &cam_dev->pdev->dev;
-	struct v4l2_subdev *sd;
 	struct v4l2_subdev *src_sd, *sink_sd;
-	struct device_node *node;
 	int ret;
 
 	/* Links among sensors, seninf and cio */

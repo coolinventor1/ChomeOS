@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4633acc8_605e33df",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T22:43:11Z",
+      "side": 1,
+      "message": "Actully, I\u0027m wrong, it\u0027s the kernel that is calculating the weekday, so this is already doing the right thing.",
+      "parentUuid": "fbf34ad3_9768247c",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "e4d64995529cc663ceb06ea503d6543a15fbf245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "885ef843_369d40a7",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 3

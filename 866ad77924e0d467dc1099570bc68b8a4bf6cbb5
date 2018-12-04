@@ -22,6 +22,30 @@
       "revId": "866ad77924e0d467dc1099570bc68b8a4bf6cbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761bee78_61e33ff3",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T22:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d10aa21_0902381f",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "866ad77924e0d467dc1099570bc68b8a4bf6cbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

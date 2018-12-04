@@ -1760,7 +1760,7 @@
 					      "bus";
 
 				phys = <&dsi0_phy>;
-				phy-names = "dsi0";
+				phy-names = "dsi";
 
 				status = "disabled";
 
@@ -1826,7 +1826,7 @@
 					      "bus";
 
 				phys = <&dsi1_phy>;
-				phy-names = "dsi1";
+				phy-names = "dsi";
 
 				status = "disabled";
 

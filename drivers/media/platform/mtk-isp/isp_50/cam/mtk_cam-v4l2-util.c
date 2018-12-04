@@ -25,11 +25,18 @@
 #include <media/v4l2-fwnode.h>
 #include <linux/device.h>
 #include <linux/platform_device.h>
+#include <linux/of.h>
+#include <linux/of_graph.h>
+#include <media/v4l2-common.h>
+#include <media/media-entity.h>
+#include <media/v4l2-async.h>
 
 #include "mtk_cam.h"
 #include "mtk_cam-dev.h"
 #include "mtk_cam-v4l2.h"
 #include "mtk_cam-v4l2-util.h"
+
+#define CONFIG_MEDIATEK_MEDIA_SENSOR
 
 static u32 mtk_cam_node_get_v4l2_cap
 	(struct mtk_cam_ctx_queue *node_ctx);
@@ -43,18 +50,7 @@ static int mtk_cam_subdev_open(struct v4l2_subdev *sd,
 {
 	struct mtk_cam_dev *isp_dev = mtk_cam_subdev_to_dev(sd);
 
-#ifdef CONFIG_MEDIATEK_MEDIA_SENSOR
-
-	int r;
-
-	r = mtk_cam_v4l2_discover_sensor(isp_dev);
-
-	if (r)
-		dev_err(&isp_dev->pdev->dev, "no sensor connected (%d)\n",
-			r);
-#endif /* CONFIG_MEDIATEK_MEDIA_SENSOR */
 	isp_dev->ctx.fh = fh;
-
 	return mtk_cam_ctx_open(&isp_dev->ctx);
 }
 
@@ -72,8 +68,29 @@ static int mtk_cam_subdev_s_stream(struct v4l2_subdev *sd,
 	int ret = 0;
 
 	struct mtk_cam_dev *isp_dev = mtk_cam_subdev_to_dev(sd);
+#ifdef CONFIG_MEDIATEK_MEDIA_SENSOR
+	struct mtk_cam_io_connection *cio = &isp_dev->cio;
+	int r;
+#endif
 
 	if (enable) {
+
+#ifdef CONFIG_MEDIATEK_MEDIA_SENSOR
+		struct mtk_cam_io_connection *cio = &isp_dev->cio;
+		int r;
+
+		r = mtk_cam_v4l2_discover_sensor(isp_dev);
+
+		if (r)
+			dev_err(&isp_dev->pdev->dev, "no sensor connected (%d)\n",
+				r);
+
+		if(cio->sensor_if != NULL) //seninf must stream on first
+			r = v4l2_subdev_call(cio->sensor_if, video, s_stream, 1);
+		if(cio->sensor != NULL)
+			r = v4l2_subdev_call(cio->sensor, video, s_stream, 1);
+#endif /* CONFIG_MEDIATEK_MEDIA_SENSOR */
+
 		ret = mtk_cam_ctx_streamon(&isp_dev->ctx);
 
 		if (!ret)
@@ -82,6 +99,15 @@ static int mtk_cam_subdev_s_stream(struct v4l2_subdev *sd,
 		if (ret)
 			pr_err("failed to queue initial buffers (%d)", ret);
 	}	else {
+#ifdef CONFIG_MEDIATEK_MEDIA_SENSOR
+		if(cio->sensor != NULL) //seninf must stream on first
+			r = v4l2_subdev_call(cio->sensor, video, s_stream, 0);
+		if(cio->sensor_if != NULL)
+			r = v4l2_subdev_call(cio->sensor_if, video, s_stream, 0);
+
+		cio->sensor = NULL;
+		cio->sensor_if = NULL;
+#endif
 		ret = mtk_cam_ctx_streamoff(&isp_dev->ctx);
 	}
 
@@ -1187,8 +1213,10 @@ fail_vdev:
 fail_vdev_media_entity:
 		mutex_destroy(&m2m2->nodes[i].lock);
 	}
+#ifndef CONFIG_MEDIATEK_MEDIA_SENSOR
 fail_subdevs:
 	v4l2_device_unregister_subdev(&m2m2->subdev);
+#endif
 fail_subdev:
 	media_entity_cleanup(&m2m2->subdev.entity);
 fail_media_entity:
@@ -1248,6 +1276,7 @@ int mtk_cam_cio_link_setup(struct media_entity *entity,
 	const struct media_pad *local,
 	const struct media_pad *remote, u32 flags)
 {
+#if 0
 	struct mtk_cam_io_connection *cio;
 
 	struct media_entity *entity_sensor_cio = local->entity;
@@ -1275,7 +1304,7 @@ int mtk_cam_cio_link_setup(struct media_entity *entity,
 			 entity->name);
 		cio->enable = true;
 	}
-
+#endif
 	return 0;
 }
 
@@ -1301,6 +1330,7 @@ static int mtk_cam_dev_notifier_bound(struct v4l2_async_notifier *notifier,
 	struct device *dev = &isp_dev->pdev->dev;
 
 	dev_dbg(dev, "%s bound\n", sd->entity.name);
+	pr_err("mtk_cam %s bound\n", sd->entity.name);
 
 	return 0;
 }
@@ -1317,12 +1347,32 @@ static void mtk_cam_dev_notifier_unbind(struct v4l2_async_notifier *notifier,
 	dev_dbg(dev, "%s unbound\n", sd->entity.name);
 }
 
+static struct v4l2_subdev* get_subdev_by_name(struct mtk_cam_dev *isp_dev, char* name)
+{
+	struct device_node *node;
+	struct v4l2_subdev *sd = NULL;
+	list_for_each_entry(sd, &isp_dev->v4l2_dev.subdevs, list) {
+		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
+			continue;
+		node = to_of_node(sd->fwnode);
+		if(node!=NULL)
+		{
+			if(!strcmp(node->name, name))
+				return sd;
+		}
+	}
+	return NULL;
+}
+
 static int mtk_cam_dev_notifier_complete(struct v4l2_async_notifier *notifier)
 {
 	struct mtk_cam_dev *isp_dev =
 		container_of(notifier, struct mtk_cam_dev, notifier);
 	struct device *dev = &isp_dev->pdev->dev;
 	struct mtk_cam_io_connection *cio = &isp_dev->cio;
+    struct v4l2_subdev *sd;
+	struct v4l2_subdev *srcSd, *sinkSd;
+	struct device_node *node;
 	int r = 0;
 
 	dev_dbg(dev, "Complete the v4l2 registration\n");
@@ -1337,7 +1387,7 @@ static int mtk_cam_dev_notifier_complete(struct v4l2_async_notifier *notifier)
 
 	v4l2_subdev_init(&cio->subdev, &mtk_cam_cio_subdev_ops);
 
-	cio->name = "cio";
+	cio->name = "cam-io";
 	cio->subdev.entity.function = MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER;
 	cio->subdev.entity.ops = &mtk_cam_cio_media_ops;
 	cio->subdev.flags = V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -1346,10 +1396,58 @@ static int mtk_cam_dev_notifier_complete(struct v4l2_async_notifier *notifier)
 
 	v4l2_set_subdevdata(&cio->subdev, cio);
 
+
+	r = v4l2_device_register_subdev(&isp_dev->v4l2_dev,	&cio->subdev);
+	if (r) {
+		dev_err(dev,
+			"Unable to v4l2_device_register_subdev \n");
+		goto complete_out;
+	}
+
 	/* To be implemented: */
 	/* Links from sensor to sensor IF and cio */
 
-	return v4l2_device_register_subdev_nodes(&isp_dev->v4l2_dev);
+	r = v4l2_device_register_subdev_nodes(&isp_dev->v4l2_dev);
+	if (r) {
+		dev_err(dev,
+			"Unable to v4l2_device_register_subdev_nodes \n");
+		goto complete_out;
+	}
+	list_for_each_entry(sd, &isp_dev->v4l2_dev.subdevs, list) {
+		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
+			continue;
+#if defined(CONFIG_MEDIA_CONTROLLER)
+		node = to_of_node(sd->fwnode);
+		if(node!=NULL)
+		{
+			sd->entity.name = node->name;
+		}
+#endif
+	}
+	srcSd = get_subdev_by_name(isp_dev,"sensor_main");
+	sinkSd = get_subdev_by_name(isp_dev,"seninf");
+	r = media_create_pad_link(&srcSd->entity, 0, &sinkSd->entity, 0, MEDIA_LNK_FL_DYNAMIC);
+	if (r) {
+		dev_err(dev,
+			"fail to create pad link %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	}
+	srcSd = get_subdev_by_name(isp_dev,"sensor_sub");
+	sinkSd = get_subdev_by_name(isp_dev,"seninf");
+	r = media_create_pad_link(&srcSd->entity, 0, &sinkSd->entity, 1, MEDIA_LNK_FL_DYNAMIC);
+	if (r) {
+		dev_err(dev,
+			"fail to create pad link %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	}
+	r = media_create_pad_link(&sinkSd->entity, 4, &cio->subdev.entity, 0, MEDIA_LNK_FL_DYNAMIC);
+	if (r) {
+		dev_err(dev,
+			"fail to create pad link %s %s\n", sinkSd->entity.name, cio->subdev.entity.name);
+	}
+	return 0;
+
+complete_out:
+	v4l2_device_unregister(&isp_dev->v4l2_dev);
+	return r;
 }
 
 static const struct v4l2_async_notifier_operations mtk_cam_async_ops = {
@@ -1382,7 +1480,7 @@ int mtk_cam_v4l2_async_register(struct mtk_cam_dev *isp_dev)
 		return -ENODEV;
 
 	isp_dev->notifier.ops = &mtk_cam_async_ops;
-
+	pr_err("mtk_cam v4l2_async_notifier_register\n");
 	ret = v4l2_async_notifier_register(&isp_dev->v4l2_dev,
 					   &isp_dev->notifier);
 

@@ -195,4 +195,3 @@ obj-$(CONFIG_PKGLIST)		+= pkglist/
 
 obj-$(CONFIG_INTERCONNECT)	+= interconnect/
 
-obj-y   += mediatek/ts_v4l2/

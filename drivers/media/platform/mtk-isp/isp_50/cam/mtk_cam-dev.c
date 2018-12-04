@@ -25,6 +25,8 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk_cam-dev.h"
 
+#define CONFIG_MEDIATEK_MEDIA_SENSOR
+
 static struct platform_device *mtk_cam_dev_of_find_smem_dev(
 	struct platform_device *pdev);
 
@@ -72,6 +74,9 @@ int mtk_cam_dev_mem2mem2_init(struct mtk_cam_dev *isp_dev,
 	const int queue_master = isp_dev->ctx.queues_attr.master;
 
 	pr_info("mem2mem2.name: %s\n", isp_dev->ctx.device_name);
+	pr_err("mtk_cam mem2mem2.name: %s\n", isp_dev->ctx.device_name);
+
+
 	isp_dev->mem2mem2.name = isp_dev->ctx.device_name;
 	isp_dev->mem2mem2.model = isp_dev->ctx.device_name;
 	isp_dev->mem2mem2.num_nodes =
@@ -109,9 +114,8 @@ int mtk_cam_dev_mem2mem2_init(struct mtk_cam_dev *isp_dev,
 
 #ifdef CONFIG_MEDIATEK_MEDIA_SENSOR
 	r = mtk_cam_v4l2_async_register(isp_dev);
-
 	if (r) {
-		dev_error(isp_dev->pdev->dev, "v4l2 async init failed\n",
+		dev_err(&isp_dev->pdev->dev, "v4l2 async init failed\n",
 					       isp_dev->ctx.ctx_id);
 		return r;
 	}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf34ad3_9768247c",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T22:38:25Z",
+      "side": 1,
+      "message": "need to convert from 0\u003dsaturday to 0\u003dsunday\n\u003d (calc_tm.tm_wday - 1) % 7",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "e4d64995529cc663ceb06ea503d6543a15fbf245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885ef843_369d40a7",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T22:38:25Z",
+      "side": 1,
+      "message": "struct rtc_time uses the same format as tm in time.h, which is [0,6], so this should be 6",
+      "range": {
+        "startLine": 130,
+        "startChar": 27,
+        "endLine": 130,
+        "endChar": 28
+      },
+      "revId": "e4d64995529cc663ceb06ea503d6543a15fbf245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

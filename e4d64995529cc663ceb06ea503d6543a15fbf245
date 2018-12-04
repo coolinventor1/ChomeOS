@@ -93,6 +93,30 @@
       "revId": "e4d64995529cc663ceb06ea503d6543a15fbf245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa0dce3_f13c0f9a",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-04T23:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4e5f56_1a5b647f",
+      "range": {
+        "startLine": 130,
+        "startChar": 27,
+        "endLine": 130,
+        "endChar": 28
+      },
+      "revId": "e4d64995529cc663ceb06ea503d6543a15fbf245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

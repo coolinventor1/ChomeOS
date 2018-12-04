@@ -14,7 +14,6 @@
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <linux/sysfs.h>
-#include <linux/err.h>
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
 #include <media/v4l2-ctrls.h>
@@ -36,7 +35,7 @@
 #define OV2685_REG_VTS			0x380e
 #define OV2685_VTS_MAX			0x7fff
 
-#define OV2685_REG_GAIN			0x350a
+#define OV2685_REG_GAIN			0x350b
 #define OV2685_GAIN_MIN			0
 #define OV2685_GAIN_MAX			0x07ff
 #define OV2685_GAIN_STEP		0x1
@@ -83,14 +82,9 @@ struct ov2685_mode {
 
 struct ov2685 {
 	struct i2c_client	*client;
-	struct clk		*xvclk, *freq_mux;
+	struct clk		*xvclk;
 	struct gpio_desc	*reset_gpio;
 	struct regulator_bulk_data supplies[OV2685_NUM_SUPPLIES];
-	struct pinctrl *camctrl;
-	struct pinctrl_state *cam_mclk_off;
-	struct pinctrl_state *cam_mclk_on;
-	struct pinctrl_state *cam_rst_h;
-	struct pinctrl_state *cam_rst_l;
 
 	bool			streaming;
 	struct mutex		mutex;
@@ -125,7 +119,7 @@ static struct regval ov2685_1600x1200_regs[] = {
 	{0x3087, 0x01},
 	{0x3501, 0x4e},
 	{0x3502, 0xe0},
-	{0x3503, 0x00},
+	{0x3503, 0x03},
 	{0x350b, 0x36},
 	{0x3600, 0xb4},
 	{0x3603, 0x35},
@@ -356,6 +350,8 @@ static int ov2685_write_reg(struct i2c_client *client, u16 reg,
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
+	u32 ret;
+	u8 retry_cnt = 5;
 
 	if (len > 4)
 		return -EINVAL;
@@ -371,8 +367,20 @@ static int ov2685_write_reg(struct i2c_client *client, u16 reg,
 	while (val_i < 4)
 		buf[buf_i++] = val_p[val_i++];
 
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
+	do {
+		ret = i2c_master_send(client, buf, len + 2);
+		if (ret != len + 2)
+			pr_err("i2c_master_send fail:%d retry:%d\n", ret, retry_cnt);
+		else
+			break;
+		retry_cnt--;
+	} while(retry_cnt != 0);
+
+	if (retry_cnt == 0)
+	{
+		pr_err("i2c write fail(%d)\n", ret);
 		return -EIO;
+	}
 
 	return 0;
 }
@@ -502,7 +510,6 @@ static int __ov2685_power_on(struct ov2685 *ov2685)
 	u32 delay_us;
 	struct device *dev = &ov2685->client->dev;
 
-	printk("__ov2685_power_on\n");
 	ret = clk_prepare_enable(ov2685->xvclk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable xvclk\n");
@@ -521,18 +528,15 @@ static int __ov2685_power_on(struct ov2685 *ov2685)
 	gpiod_set_value_cansleep(ov2685->reset_gpio, 0);
 	/* 8192 xvclk cycles prior to the first SCCB transaction */
 	delay_us = ov2685_cal_delay(8192);
-	usleep_range(delay_us, delay_us * 2);
+	usleep_range(delay_us * 2, delay_us * 4);
 
 	/* HACK: ov2685 would output messy data after reset(R0103),
 	 * writing register before .s_stream() as a workaround
 	 */
-	printk("ov2685 @@4\n");
 	ret = ov2685_write_array(ov2685->client, ov2685->cur_mode->reg_list);
 	if (ret)
-	{
-		printk("ov2685 err @@5\n");
 		goto disable_supplies;
-	}
+
 	return 0;
 
 disable_supplies:
@@ -567,42 +571,26 @@ static int ov2685_s_stream(struct v4l2_subdev *sd, int on)
 		goto unlock_and_return;
 #endif
 
+	pr_err("ov2685_s_stream %d\n", on);
+
 	if (on) {
-		printk("ov2685_s_stream on\n");
 		ret = pm_runtime_get_sync(&ov2685->client->dev);
 		if (ret < 0) {
 			pm_runtime_put_noidle(&client->dev);
 			goto unlock_and_return;
 		}
-#if 0
-		ret = ov2685_read_reg(client, 0x0103,
-					  OV2685_REG_VALUE_08BIT, &value);
-		printk("ov2685 #0x103# 0x%x\n", value);
-
-		ov2685_read_array(ov2685->client, ov2685->cur_mode->reg_list);
-
-		printk("ov2685 test pattern mode\n");
-		ret = ov2685_write_reg(ov2685->client, OV2685_REG_TEST_PATTERN,
-							   OV2685_REG_VALUE_08BIT,
-							   0x80/*ov2685_test_pattern_val[ctrl->val]*/);
-#endif
-
-		printk("ov2685 @@1\n");
 		ret = __v4l2_ctrl_handler_setup(&ov2685->ctrl_handler);
 		if (ret) {
 			pm_runtime_put(&client->dev);
 			goto unlock_and_return;
 		}
-		printk("ov2685 @@2\n");
 		ret = ov2685_write_reg(client, REG_SC_CTRL_MODE,
 				OV2685_REG_VALUE_08BIT, SC_CTRL_MODE_STREAMING);
 		if (ret) {
 			pm_runtime_put(&client->dev);
 			goto unlock_and_return;
 		}
-		printk("ov2685 @@3\n");
 	} else {
-		printk("ov2685_s_stream off\n");
 		ov2685_write_reg(client, REG_SC_CTRL_MODE,
 				OV2685_REG_VALUE_08BIT, SC_CTRL_MODE_STANDBY);
 		pm_runtime_put(&ov2685->client->dev);
@@ -639,7 +627,7 @@ static int __maybe_unused ov2685_runtime_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov2685 *ov2685 = to_ov2685(sd);
-	printk("ov2685_runtime_resume\n");
+
 	return __ov2685_power_on(ov2685);
 }
 
@@ -653,38 +641,6 @@ static int __maybe_unused ov2685_runtime_suspend(struct device *dev)
 
 	return 0;
 }
-
-#define BASE_VIDIOC_PRIVATE	192		/* 192-255 are private */
-#define VIDIOC_CAMERA_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 4, int)
-
-static long ov2685_ioctl(struct v4l2_subdev *sd,
-	unsigned int cmd, void *arg)
-{
-    int ret = 0;
-    int *val=arg;
-
-    switch (cmd) {
-        case VIDIOC_CAMERA_S_STREAM:
-            /* Start streaming on sensor */
-			pr_err("ov2685 s_stream\n");
-            ret = v4l2_subdev_call(sd, video, s_stream, (*val));
-        break;
-    }
-    return 0;
-}
-
-static long ov2685_compat_ioctl(struct v4l2_subdev *sd,
-	unsigned int cmd, unsigned long arg)
-{
-	return ov2685_ioctl(sd, cmd, compat_ptr(arg));
-}
-
-static struct v4l2_subdev_core_ops ov2685_core_ops = {
-    .ioctl = ov2685_ioctl,
-#ifdef CONFIG_COMPAT
-    .compat_ioctl32 = ov2685_compat_ioctl, //ov2685_compat_ioctl,
-#endif
-};
 
 static const struct dev_pm_ops ov2685_pm_ops = {
 	SET_RUNTIME_PM_OPS(ov2685_runtime_suspend,
@@ -759,7 +715,6 @@ static const struct v4l2_subdev_pad_ops ov2685_pad_ops = {
 static const struct v4l2_subdev_ops ov2685_subdev_ops = {
 	.video	= &ov2685_video_ops,
 	.pad	= &ov2685_pad_ops,
-	.core	= &ov2685_core_ops,
 };
 
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
@@ -878,10 +833,8 @@ static int ov2685_probe(struct i2c_client *client,
 {
 	struct device *dev = &client->dev;
 	struct ov2685 *ov2685;
-	struct v4l2_subdev *sd;
-	int ret = 0;
-	printk("ov2685 probe @1 ++\n");
-
+	int ret;
+	printk("ov2685 probe ++\n");
 	ov2685 = devm_kzalloc(dev, sizeof(*ov2685), GFP_KERNEL);
 	if (!ov2685)
 		return -ENOMEM;
@@ -914,7 +867,6 @@ static int ov2685_probe(struct i2c_client *client,
 		return ret;
 	}
 
-	sd = &ov2685->subdev;
 	mutex_init(&ov2685->mutex);
 	v4l2_i2c_subdev_init(&ov2685->subdev, client, &ov2685_subdev_ops);
 	ret = ov2685_initialize_controls(ov2685);
@@ -934,12 +886,8 @@ static int ov2685_probe(struct i2c_client *client,
 	ov2685->subdev.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 #endif
 #if defined(CONFIG_MEDIA_CONTROLLER)
-	//sd->entity.obj_type = MEDIA_ENTITY_TYPE_V4L2_SUBDEV;
-	//sd->entity.graph_obj.id = 4;
-	//sd->flags = V4L2_SUBDEV_FL_HAS_DEVNODE;
 	ov2685->pad.flags = MEDIA_PAD_FL_SOURCE;
 	ov2685->subdev.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-	//ov2685->subdev.entity.num_backlinks = 0x11;
 	ret = media_entity_pads_init(&ov2685->subdev.entity, 1, &ov2685->pad);
 	if (ret < 0)
 		goto err_power_off;
@@ -1002,7 +950,6 @@ MODULE_DEVICE_TABLE(of, ov2685_of_match);
 static struct i2c_driver ov2685_i2c_driver = {
 	.driver = {
 		.name = "ov2685",
-		.owner = THIS_MODULE,
 		.pm = &ov2685_pm_ops,
 		.of_match_table = of_match_ptr(ov2685_of_match),
 	},

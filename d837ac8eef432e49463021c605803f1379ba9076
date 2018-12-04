@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "471402a0_a0288a93",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T16:33:12Z",
+      "side": 1,
+      "message": "here too.",
+      "revId": "d837ac8eef432e49463021c605803f1379ba9076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ef754e_392aff27",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T16:33:12Z",
+      "side": 1,
+      "message": "Well, this isn\u0027t right ... this bugs for the case where there is no regmap / write.\n\nwhat you want to do is capture the return values for the write ops and BUG() if they are non-zero.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 8
+      },
+      "revId": "d837ac8eef432e49463021c605803f1379ba9076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

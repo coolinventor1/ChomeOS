@@ -13,9 +13,7 @@
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
-#include <linux/pinctrl/consumer.h>
 #include <linux/sysfs.h>
-#include <linux/err.h>
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
 #include <media/v4l2-ctrls.h>
@@ -97,18 +95,8 @@ struct ov5695_mode {
 struct ov5695 {
 	struct i2c_client	*client;
 	struct clk		*xvclk;
-	//struct clk		*freq_mux;
 	struct gpio_desc	*reset_gpio;
 	struct regulator_bulk_data supplies[OV5695_NUM_SUPPLIES];
-	struct pinctrl *camctrl;
-#if 0
-	struct pinctrl_state *cam_mclk_off;
-#endif
-#if 0
-	struct pinctrl_state *cam_mclk_on;
-#endif
-	struct pinctrl_state *cam_rst_h;
-	struct pinctrl_state *cam_rst_l;
 
 	struct v4l2_subdev	subdev;
 	struct media_pad	pad;
@@ -714,7 +702,6 @@ static const char * const ov5695_test_pattern_menu[] = {
 };
 
 /* Write registers up to 4 at a time */
-#if 0
 static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 			    u32 len, u32 val)
 {
@@ -722,6 +709,7 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
+	u32 ret;
 
 	if (len > 4)
 		return -EINVAL;
@@ -737,46 +725,15 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	while (val_i < 4)
 		buf[buf_i++] = val_p[val_i++];
 
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
+	ret = i2c_master_send(client, buf, len + 2);
+	if (ret != len + 2)
+	{
+		pr_err("i2c write fail(%d) len(%d)\n", ret, len + 2);
 		return -EIO;
+	}
 
 	return 0;
 }
-#else
-static int ov5695_write_reg(struct i2c_client *client, u16 reg,
-			    u32 len, u32 val)
-{
-	u32 buf_i, val_i;
-	int ret = 0;
-	u8 *buf = NULL;
-	u8 *val_p;
-	__be32 val_be;
-
-	buf = kmalloc(sizeof(u8) * 6, GFP_KERNEL);
-	if (!buf)
-		return -ENOMEM;
-
-	if (len > 4)
-		return -EINVAL;
-
-	buf[0] = reg >> 8;
-	buf[1] = reg & 0xff;
-
-	val_be = cpu_to_be32(val);
-	val_p = (u8 *)&val_be;
-	buf_i = 2;
-	val_i = 4 - len;
-
-	while (val_i < 4)
-		buf[buf_i++] = val_p[val_i++];
-
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
-		ret = -EIO;
-
-	kfree(buf);
-	return ret;
-}
-#endif
 
 static int ov5695_write_array(struct i2c_client *client,
 			      const struct regval *regs)
@@ -792,7 +749,6 @@ static int ov5695_write_array(struct i2c_client *client,
 }
 
 /* Read registers up to 4 at a time */
-#if 0
 static int ov5695_read_reg(struct i2c_client *client, u16 reg, unsigned int len,
 			   u32 *val)
 {
@@ -825,73 +781,6 @@ static int ov5695_read_reg(struct i2c_client *client, u16 reg, unsigned int len,
 	*val = be32_to_cpu(data_be);
 
 	return 0;
-}
-#else
-static int ov5695_read_reg(struct i2c_client *client, u16 reg, unsigned int len,
-			   u32 *val)
-{
-	struct i2c_msg msgs[2];
-	u8 *data_be_p;
-	__be32 *data_be_p32 = NULL;
-	__be16 *reg_addr_be = NULL;
-	int ret = 0;
-
-	reg_addr_be = kmalloc(sizeof(__be16), GFP_KERNEL);
-	if (!reg_addr_be)
-		return -ENOMEM;
-	*reg_addr_be = cpu_to_be16(reg);
-
-	if (len > 4)
-		return -EINVAL;
-
-	data_be_p32 = kmalloc(sizeof(__be32), GFP_KERNEL);
-	if (!data_be_p32)
-	{
-		kfree(reg_addr_be);
-		return -ENOMEM;
-	}
-	memset(data_be_p32, 0, sizeof(__be32));
-	data_be_p = (u8 *)data_be_p32;
-	/* Write register address */
-	msgs[0].addr = client->addr;
-	msgs[0].flags = 0;
-	msgs[0].len = 2;
-	msgs[0].buf = (u8 *)reg_addr_be;
-
-	/* Read data from register */
-	msgs[1].addr = client->addr;
-	msgs[1].flags = I2C_M_RD;
-	msgs[1].len = len;
-	msgs[1].buf = &data_be_p[4 - len];
-
-	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-	if (ret != ARRAY_SIZE(msgs))
-		ret = -EIO;
-
-	*val = be32_to_cpu(*data_be_p32);
-
-	kfree(reg_addr_be);
-	kfree(data_be_p);
-
-	return ret;
-}
-#endif
-
-static int ov5695_read_array(struct i2c_client *client,
-			      const struct regval *regs)
-{
-	int ret = 0;
-	u32 i;
-	u32 value;
-
-	for (i = 0; ret == 0 && regs[i].addr != REG_NULL; i++)
-	{
-		ret = ov5695_read_reg(client, regs[i].addr,
-				       OV5695_REG_VALUE_08BIT, &value);
-		printk("ov5695 reg 0x%x, val 0x%x\n",regs[i].addr, value);
-	}
-	printk("ov5695 ret 0x%x\n", ret);
-	return ret;
 }
 
 static int ov5695_get_reso_dist(const struct ov5695_mode *mode,
@@ -1041,10 +930,10 @@ static int __ov5695_start_stream(struct ov5695 *ov5695)
 	/* In case these controls are set before streaming */
 	ret = __v4l2_ctrl_handler_setup(&ov5695->ctrl_handler);
 	if (ret)
+	{
+		pr_err("__v4l2_ctrl_handler_setup fail %d\n", ret);
 		return ret;
-
-	ov5695_read_array(ov5695->client, ov5695->cur_mode->reg_list); //louis
-
+	}
 	return ov5695_write_reg(ov5695->client, OV5695_REG_CTRL_MODE,
 				OV5695_REG_VALUE_08BIT, OV5695_MODE_STREAMING);
 }
@@ -1063,10 +952,11 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 
 	pr_err("ov5695 s_stream-(%d)\n", on);
 	mutex_lock(&ov5695->mutex);
+#if 0
 	on = !!on;
 	if (on == ov5695->streaming)
 		goto unlock_and_return;
-
+#endif
 	if (on) {
 		ret = pm_runtime_get_sync(&client->dev);
 		if (ret < 0) {
@@ -1098,74 +988,19 @@ static inline u32 ov5695_cal_delay(u32 cycles)
 {
 	return DIV_ROUND_UP(cycles, OV5695_XVCLK_FREQ / 1000 / 1000);
 }
-#if 0
-static int ov5695_gpio_init(struct ov5695 *ov5695)
-{
-	int ret;
-	struct device *dev = &ov5695->client->dev;
 
-	ov5695->camctrl = devm_pinctrl_get(dev);
-	if (IS_ERR(ov5695->camctrl)) {
-		pr_err("Cannot find camera pinctrl!");
-		ret = PTR_ERR(ov5695->camctrl);
-	}
-#if 0 //louis
-	/*Cam0 Power/Rst Ping initialization */
-	ov5695->cam_mclk_off = pinctrl_lookup_state(ov5695->camctrl, "cam_mclk_off");
-	if (IS_ERR(ov5695->cam_mclk_off)) {
-		ret = PTR_ERR(ov5695->cam_mclk_off);
-		pr_err("%s : pinctrl err, cam0_pnd_h\n", __func__);
-	}
-#endif
-#if 0
-	ov5695->cam_mclk_on = pinctrl_lookup_state(ov5695->camctrl, "cam_mclk_on");
-	if (IS_ERR(ov5695->cam_mclk_on)) {
-		ret = PTR_ERR(ov5695->cam_mclk_on);
-		pr_err("%s : pinctrl err, cam0_pnd_l\n", __func__);
-	}
-#endif
-	ov5695->cam_rst_h = pinctrl_lookup_state(ov5695->camctrl, "cam_rst_1");
-	if (IS_ERR(ov5695->cam_rst_h)) {
-		ret = PTR_ERR(ov5695->cam_rst_h);
-		pr_err("%s : pinctrl err, cam0_rst_h\n", __func__);
-	}
-
-	ov5695->cam_rst_l = pinctrl_lookup_state(ov5695->camctrl, "cam_rst_0");
-	if (IS_ERR(ov5695->cam_rst_l)) {
-		ret = PTR_ERR(ov5695->cam_rst_l);
-		pr_err("%s : pinctrl err, cam0_rst_l\n", __func__);
-	}
-	return 0;
-}
-#endif
 static int __ov5695_power_on(struct ov5695 *ov5695)
 {
 	int ret;
 	u32 delay_us;
 	struct device *dev = &ov5695->client->dev;
 
-	/* todo add atomic protect */
 	ret = clk_prepare_enable(ov5695->xvclk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable xvclk\n");
 		return ret;
 	}
-#if 0
-	/* todo add atomic protect */
-	ret = clk_prepare_enable(ov5695->freq_mux);
-	if (ret < 0) {
-		dev_err(dev, "Failed to enable freq_mux\n");
-		return ret;
-	}
-	/* todo add atomic protect */
-	ret = clk_set_parent(ov5695->xvclk, ov5695->freq_mux);
-	if (ret < 0) {
-		dev_err(dev, "Failed to set parent\n");
-		return ret;
-	}
-#endif
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_mclk_off); //louis
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_rst_l);
+
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
 
 	ret = regulator_bulk_enable(OV5695_NUM_SUPPLIES, ov5695->supplies);
@@ -1173,8 +1008,7 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 		dev_err(dev, "Failed to enable regulators\n");
 		goto disable_clk;
 	}
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_mclk_on); //louis
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_rst_h);
+
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 0);
 
 	/* 8192 cycles prior to first SCCB transaction */
@@ -1184,11 +1018,6 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 	return 0;
 
 disable_clk:
-	//todo add atomic protect
-#if 0
-	clk_disable_unprepare(ov5695->freq_mux);
-#endif
-	/* todo add atomic protect */
 	clk_disable_unprepare(ov5695->xvclk);
 
 	return ret;
@@ -1196,12 +1025,7 @@ disable_clk:
 
 static void __ov5695_power_off(struct ov5695 *ov5695)
 {
-#if 0
-	clk_disable_unprepare(ov5695->freq_mux);
-#endif
 	clk_disable_unprepare(ov5695->xvclk);
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_rst_l);
-	//pinctrl_select_state(ov5695->camctrl, ov5695->cam_mclk_off); //louis
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
 
 	regulator_bulk_disable(OV5695_NUM_SUPPLIES, ov5695->supplies);
@@ -1222,6 +1046,11 @@ static int __maybe_unused ov5695_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5695 *ov5695 = to_ov5695(sd);
 
+	if(ov5695->streaming == 1)
+	{
+		__ov5695_stop_stream(ov5695);
+		ov5695->streaming = 0;
+	}
 	__ov5695_power_off(ov5695);
 
 	return 0;
@@ -1234,7 +1063,6 @@ static int ov5695_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	struct v4l2_mbus_framefmt *try_fmt =
 				v4l2_subdev_get_try_format(sd, fh->pad, 0);
 	const struct ov5695_mode *def_mode = &supported_modes[0];
-	printk("ov5695_open ++ #8\n");
 
 	mutex_lock(&ov5695->mutex);
 	/* Initialize try_fmt */
@@ -1249,38 +1077,6 @@ static int ov5695_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	return 0;
 }
 #endif
-
-
-#define BASE_VIDIOC_PRIVATE	192		/* 192-255 are private */
-#define VIDIOC_CAMERA_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 4, int)
-
-static long ov5695_ioctl(struct v4l2_subdev *sd,
-	unsigned int cmd, void *arg)
-{
-    int ret = 0;
-    int *val=arg;
-
-    switch (cmd) {
-        case VIDIOC_CAMERA_S_STREAM:
-            /* Start streaming on sensor */
-            ret = v4l2_subdev_call(sd, video, s_stream, (*val));
-        break;
-    }
-    return 0;
-}
-
-static long ov5695_compat_ioctl(struct v4l2_subdev *sd,
-	unsigned int cmd, unsigned long arg)
-{
-	return ov5695_ioctl(sd, cmd, compat_ptr(arg));
-}
-
-static struct v4l2_subdev_core_ops ov5695_core_ops = {
-	.ioctl = ov5695_ioctl,
-#ifdef CONFIG_COMPAT
-	.compat_ioctl32 = ov5695_compat_ioctl,
-#endif
-};
 
 static const struct dev_pm_ops ov5695_pm_ops = {
 	SET_RUNTIME_PM_OPS(ov5695_runtime_suspend,
@@ -1307,7 +1103,6 @@ static const struct v4l2_subdev_pad_ops ov5695_pad_ops = {
 static const struct v4l2_subdev_ops ov5695_subdev_ops = {
 	.video	= &ov5695_video_ops,
 	.pad	= &ov5695_pad_ops,
-	.core	= &ov5695_core_ops,
 };
 
 static int ov5695_set_ctrl(struct v4l2_ctrl *ctrl)
@@ -1495,6 +1290,7 @@ static int ov5695_probe(struct i2c_client *client,
 	if (!ov5695)
 		return -ENOMEM;
 
+	ov5695->streaming = 0;
 	ov5695->client = client;
 	ov5695->cur_mode = &supported_modes[0];
 
@@ -1512,21 +1308,12 @@ static int ov5695_probe(struct i2c_client *client,
 	if (clk_get_rate(ov5695->xvclk) != OV5695_XVCLK_FREQ)
 		dev_warn(dev, "xvclk mismatched, modes are based on 24MHz\n");
 
-#if 0
-	ov5695->freq_mux = devm_clk_get(dev, "freq_mux");
-	if (IS_ERR(ov5695->freq_mux)) {
-		dev_err(dev, "Failed to get freq_mux\n");
-		return -EINVAL;
-	}
-#endif
-#if 0
-	ov5695_gpio_init(ov5695);
-#else
 	ov5695->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
 	if (IS_ERR(ov5695->reset_gpio)) {
 		dev_err(dev, "Failed to get reset-gpios\n");
+		return -EINVAL;
 	}
-#endif
+
 	ret = ov5695_configure_regulators(ov5695);
 	if (ret) {
 		dev_err(dev, "Failed to get power regulators\n");
@@ -1554,13 +1341,8 @@ static int ov5695_probe(struct i2c_client *client,
 	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 #endif
 #if defined(CONFIG_MEDIA_CONTROLLER)
-
-	//sd->entity.obj_type = MEDIA_ENTITY_TYPE_V4L2_SUBDEV;
-	//sd->entity.graph_obj.id = 4;
-	//sd->flags = V4L2_SUBDEV_FL_HAS_DEVNODE;
 	ov5695->pad.flags = MEDIA_PAD_FL_SOURCE;
 	sd->entity.function = MEDIA_ENT_F_CAM_SENSOR;
-	ov5695->subdev.entity.num_backlinks = 0x22;
 	ret = media_entity_pads_init(&sd->entity, 1, &ov5695->pad);
 	if (ret < 0)
 		goto err_power_off;
@@ -1614,7 +1396,7 @@ static int ov5695_remove(struct i2c_client *client)
 
 #if IS_ENABLED(CONFIG_OF)
 static const struct of_device_id ov5695_of_match[] = {
-	{ .compatible = "mediatek,ov5695" },
+	{ .compatible = "ovti,ov5695" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, ov5695_of_match);
@@ -1623,7 +1405,6 @@ MODULE_DEVICE_TABLE(of, ov5695_of_match);
 static struct i2c_driver ov5695_i2c_driver = {
 	.driver = {
 		.name = "ov5695",
-		.owner = THIS_MODULE,
 		.pm = &ov5695_pm_ops,
 		.of_match_table = of_match_ptr(ov5695_of_match),
 	},
@@ -1633,5 +1414,5 @@ static struct i2c_driver ov5695_i2c_driver = {
 
 module_i2c_driver(ov5695_i2c_driver);
 
-MODULE_DESCRIPTION("MTK ov5695 sensor driver");
+MODULE_DESCRIPTION("OmniVision ov5695 sensor driver");
 MODULE_LICENSE("GPL v2");

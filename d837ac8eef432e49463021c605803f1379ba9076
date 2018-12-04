@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff150091_c2c6774b",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-12-04T16:38:41Z",
+      "side": 1,
+      "message": "this da7219 does not use directly but gets called from read32 hence i skipped this",
+      "parentUuid": "471402a0_a0288a93",
+      "revId": "d837ac8eef432e49463021c605803f1379ba9076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4ef754e_392aff27",
         "filename": "sound/soc/soc-io.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2018-12-04T16:33:12Z",
       "side": 1,
       "message": "Well, this isn\u0027t right ... this bugs for the case where there is no regmap / write.\n\nwhat you want to do is capture the return values for the write ops and BUG() if they are non-zero.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 8
+      },
+      "revId": "d837ac8eef432e49463021c605803f1379ba9076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966bf2f5_2e434614",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-12-04T16:38:41Z",
+      "side": 1,
+      "message": "agreed. lets see logs from the current image and will update another image tomorrow after fixing this.",
+      "parentUuid": "d4ef754e_392aff27",
       "range": {
         "startLine": 79,
         "startChar": 0,

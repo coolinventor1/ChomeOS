@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50d1eaa2_e50ea1dc",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-05T19:15:57Z",
+      "side": 1,
+      "message": "ordering?",
+      "revId": "b50ec5e295b681012414ba7a5ac2308ca372753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdb6ba3_23e8ada5",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-05T19:15:57Z",
+      "side": 1,
+      "message": "What is this comment for? Perhaps attach it to the struct or function?",
+      "revId": "b50ec5e295b681012414ba7a5ac2308ca372753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

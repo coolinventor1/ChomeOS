@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fde369d9_313fdd60",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-05T20:21:05Z",
+      "side": 1,
+      "message": "Ooh, I like this, I\u0027ll add that prefix and fix all the docstrings",
+      "parentUuid": "88c89832_04f8ba07",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 6
+      },
+      "revId": "4b8d54a853f402751736f1cc92eab6ecda79d8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5903fe2e_30a5346f",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6

@@ -129,8 +129,14 @@ static int regmap_i2c_write(void *context, const void *data, size_t count)
 	struct device *dev = context;
 	struct i2c_client *i2c = to_i2c_client(dev);
 	int ret;
+	const u8 *d = data;
 
 	ret = i2c_master_send(i2c, data, count);
+
+	if (count == 2)
+		dev_info(dev, "%s(@%#x, [%#x] = %#x) => %d\n",
+			 __func__, i2c->addr, d[0], d[1], ret);
+
 	if (ret == count)
 		return 0;
 	else if (ret < 0)
@@ -165,6 +171,10 @@ static int regmap_i2c_gather_write(void *context,
 	xfer[1].buf = (void *)val;
 
 	ret = i2c_transfer(i2c->adapter, xfer, 2);
+
+	dev_info(dev, "%s(@%#x, [%#x], %#x) => %d\n",
+		 __func__, i2c->addr, xfer[0].buf[0], xfer[1].buf[0], ret);
+
 	if (ret == 2)
 		return 0;
 	if (ret < 0)
@@ -193,6 +203,10 @@ static int regmap_i2c_read(void *context,
 	xfer[1].buf = val;
 
 	ret = i2c_transfer(i2c->adapter, xfer, 2);
+
+	dev_info(dev, "%s(@%#x, [%#x]) = %#x => %d\n",
+		 __func__, i2c->addr, xfer[0].buf[0], xfer[1].buf[0], ret);
+
 	if (ret == 2)
 		return 0;
 	else if (ret < 0)

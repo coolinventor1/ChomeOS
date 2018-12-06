@@ -21,6 +21,8 @@
  * ----------------------------------------------------------------------------
  *
  */
+#define DEBUG
+
 #include <linux/acpi.h>
 #include <linux/clk-provider.h>
 #include <linux/clk.h>

@@ -21,6 +21,7 @@
  * ----------------------------------------------------------------------------
  *
  */
+#define DEBUG
 #include <linux/delay.h>
 #include <linux/export.h>
 #include <linux/errno.h>

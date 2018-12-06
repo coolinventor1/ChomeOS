@@ -146,8 +146,8 @@ int snd_soc_component_update_bits(struct snd_soc_component *component,
 		return ret;
 	}
 
-	printk(KERN_INFO "Update [%02x] mask: ~%02x val: %02x => %u\n",
-	       __func__, reg, mask, val, change);
+	printk(KERN_INFO "Update [%02x] mask: %02x val: %02x => %u\n",
+	       reg, mask, val, change);
 
 	return change;
 }

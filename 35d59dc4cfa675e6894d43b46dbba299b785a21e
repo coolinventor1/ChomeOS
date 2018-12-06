@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91779f0f_dac1667d",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-06T17:36:33Z",
+      "side": 1,
+      "message": "If we are concerned with the EC not initializing the month field, so it is 0 to begin with, then why aren\u0027t we concerned with it not initializing the month or day field? If either of these is 0 it is invalid for the kernel as well.",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "35d59dc4cfa675e6894d43b46dbba299b785a21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

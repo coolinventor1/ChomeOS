@@ -46,18 +46,14 @@
 #endif  // __KERNEL__
 
 #define MM_REG_WRITE_MASK(cmd, base, ofst, val, mask, ...) \
-	cmdq_pkt_write(cmd->pkt, cmd->clt_base, \
+	cmdq_pkt_write_mask(cmd->pkt, cmd->subsys, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
-#define MM_REG_WRITE(cmd, base, ofst, val, mask, ...) \
-	MM_REG_WRITE_MASK(cmd, base, ofst, val, \
-		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
-			(0xFFFFFFFF) : (mask), ##__VA_ARGS__)
+#define MM_REG_WRITE(cmd, base, ofst, val, ...) \
+	cmdq_pkt_write(cmd->pkt, cmd->subsys, \
+		(base) + (ofst), (val), ##__VA_ARGS__)
 
 #define MM_REG_WAIT(cmd, evt) \
 	cmdq_pkt_wfe(cmd->pkt, cmd->event[(evt)])
-
-#define MM_REG_WAIT_NO_CLEAR(cmd, evt) \
-	cmdq_pkt_wait_no_clear(cmd->pkt, cmd->event[(evt)])
 
 #define MM_REG_CLEAR(cmd, evt) \
 	cmdq_pkt_clear_event(cmd->pkt, cmd->event[(evt)])
@@ -66,8 +62,8 @@
 	cmdq_pkt_set_event(cmd->pkt, cmd->event[(evt)])
 
 #define MM_REG_POLL_MASK(cmd, base, ofst, val, mask, ...) \
-	cmdq_pkt_poll(cmd->pkt, cmd->clt_base, \
-		(val), (base) + (ofst), (mask), 3 /* reg_gpr */, ##__VA_ARGS__)
+	cmdq_pkt_poll(cmd->pkt, cmd->subsys, \
+		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
 #define MM_REG_POLL(cmd, base, ofst, val, mask, ...) \
 	MM_REG_POLL_MASK(cmd, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \

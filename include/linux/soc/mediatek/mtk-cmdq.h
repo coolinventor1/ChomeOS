@@ -15,6 +15,12 @@
 
 struct cmdq_pkt;
 
+struct cmdq_client_reg {
+	u8 subsys;
+	u16 offset;
+	u16 size;
+};
+
 struct cmdq_client {
 	spinlock_t lock;
 	u32 pkt_cnt;
@@ -141,5 +147,17 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
  * commands have been done.
  */
 int cmdq_pkt_flush(struct cmdq_pkt *pkt);
+
+/**
+ * cmdq_dev_get_client_reg() - parse cmdq client reg from the device node of CMDQ client
+ * @dev:	device of CMDQ mailbox client
+ * @idx:	the index of desired reg
+ *
+ * Return: CMDQ client reg pointer
+ *
+ * Help CMDQ client pasing the cmdq client reg
+ * from the device node of CMDQ client.
+ */
+struct cmdq_client_reg  *cmdq_dev_get_client_reg(struct device *dev, int idx);
 
 #endif	/* __MTK_CMDQ_H__ */

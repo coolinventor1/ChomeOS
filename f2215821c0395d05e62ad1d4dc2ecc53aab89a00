@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cac3d175_04a6177b",
+        "filename": "drivers/platform/chrome/wilco_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ac861e9_367243f7",
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d8010f0_90e2a6cc",
         "filename": "drivers/platform/chrome/wilco_ec.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8016d3_e65b2c84",
+        "filename": "drivers/platform/chrome/wilco_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8010f0_90e2a6cc",
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "44105b6f_de0054f3",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "It is a managed resource so no need to unregister it first.",
+      "parentUuid": "4b93cef0_257c2adf",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 25
+      },
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8719baf_1dd75d02",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adbd6818_5e26f6b5",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll update these.",
+      "parentUuid": "f8719baf_1dd75d02",
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "57b6f7da_59dc8dbb",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0a43fa_fc79e005",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1fc0f88_c3f362fd",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 4
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "876afb68_cabf84b1",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "Yes I will add a comment.",
+      "parentUuid": "e1fc0f88_c3f362fd",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db32aec0_bfa0e1b9",
         "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
         "patchSetId": 4
@@ -142,6 +268,30 @@
       "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30e8b36_30cade3a",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T01:55:11Z",
+      "side": 1,
+      "message": "There are some hand-coded algorithms in the EFI RTC driver that I almost re-implemented here until I saw this trick.  The manual calculation is pretty ugly..",
+      "parentUuid": "db32aec0_bfa0e1b9",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "f2215821c0395d05e62ad1d4dc2ecc53aab89a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

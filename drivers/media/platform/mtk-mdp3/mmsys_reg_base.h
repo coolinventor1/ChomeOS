@@ -9,7 +9,7 @@
 #define __MMSYS_REG_BASE_H__
 
 #define MM_REG_WRITE_MASK(cmd, base, ofst, val, mask, ...) \
-	cmdq_pkt_write(cmd->pkt, cmd->clt_base, \
+	cmdq_pkt_write_mask(cmd->pkt, cmd->clt_base, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
 #define MM_REG_WRITE(cmd, base, ofst, val, mask, ...) \
 	MM_REG_WRITE_MASK(cmd, base, ofst, val, \
@@ -30,7 +30,7 @@
 
 #define MM_REG_POLL_MASK(cmd, base, ofst, val, mask, ...) \
 	cmdq_pkt_poll(cmd->pkt, cmd->clt_base, \
-		(val), (base) + (ofst), (mask), 3 /* reg_gpr */, ##__VA_ARGS__)
+		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
 #define MM_REG_POLL(cmd, base, ofst, val, mask, ...) \
 	MM_REG_POLL_MASK(cmd, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \

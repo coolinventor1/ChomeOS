@@ -22,6 +22,30 @@
       "revId": "a55579f4f453505a78e8e85ff17fce3963d3bb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8affd887_fe73d4ae",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-12-06T22:41:36Z",
+      "side": 1,
+      "message": "That would be helpful.\nThere are many places where the code quietly fails in this file. If we see compelling needs, we could use a separate patch post-v8 to add error messages to include this and other such places.",
+      "parentUuid": "6db42b7a_8cc174e0",
+      "range": {
+        "startLine": 435,
+        "startChar": 7,
+        "endLine": 436,
+        "endChar": 49
+      },
+      "revId": "a55579f4f453505a78e8e85ff17fce3963d3bb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

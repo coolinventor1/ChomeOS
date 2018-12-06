@@ -22,6 +22,30 @@
       "revId": "35d59dc4cfa675e6894d43b46dbba299b785a21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ab6f67d_138952e1",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T17:43:36Z",
+      "side": 1,
+      "message": "when I was testing I got errors from hwclock when this was way off, but the others didn\u0027t seem to be as bad.  But, it should be consistent so I\u0027ll add checks for the others.",
+      "parentUuid": "91779f0f_dac1667d",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "35d59dc4cfa675e6894d43b46dbba299b785a21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,7 +22,7 @@
  * ----------------------------------------------------------------------------
  *
  */
-
+#define DEBUG
 #include <linux/acpi.h>
 #include <linux/delay.h>
 #include <linux/err.h>

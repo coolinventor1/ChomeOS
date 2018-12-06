@@ -500,6 +500,9 @@ void regcache_cache_only(struct regmap *map, bool enable)
 {
 	map->lock(map->lock_arg);
 	WARN_ON(map->cache_bypass && enable);
+	dev_info(map->dev, "%s(%s {%u, %u -> %u, %u, %u})\n",
+		 __func__, map->name, map->cache_bypass,
+		 map->cache_only, enable, map->cache_free, map->cache_dirty);
 	map->cache_only = enable;
 	trace_regmap_cache_only(map, enable);
 	map->unlock(map->lock_arg);
@@ -522,6 +525,9 @@ EXPORT_SYMBOL_GPL(regcache_cache_only);
 void regcache_mark_dirty(struct regmap *map)
 {
 	map->lock(map->lock_arg);
+	dev_info(map->dev, "%s(%s {%u, %u, %u, %u -> 1})\n",
+		 __func__, map->name, map->cache_bypass,
+		 map->cache_only, map->cache_free, map->cache_dirty);
 	map->cache_dirty = true;
 	map->no_sync_defaults = true;
 	map->unlock(map->lock_arg);
@@ -542,6 +548,9 @@ EXPORT_SYMBOL_GPL(regcache_mark_dirty);
 void regcache_cache_bypass(struct regmap *map, bool enable)
 {
 	map->lock(map->lock_arg);
+	dev_info(map->dev, "%s(%s {%u -> %u, %u, %u, %u})\n",
+		 __func__, map->name, map->cache_bypass, enable,
+		 map->cache_only, map->cache_free, map->cache_dirty);
 	WARN_ON(map->cache_only && enable);
 	map->cache_bypass = enable;
 	trace_regmap_cache_bypass(map, enable);

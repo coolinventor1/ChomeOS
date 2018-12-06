@@ -29,7 +29,7 @@ int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
 
 struct mdp_cmd {
 	struct cmdq_pkt *pkt;
-	struct cmdq_base *clt_base;
+	u8 subsys;
 	s32 *event;
 };
 

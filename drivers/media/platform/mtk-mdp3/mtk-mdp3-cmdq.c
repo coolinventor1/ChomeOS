@@ -150,9 +150,9 @@ int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	if (subfrm->mutex_mod) {
 		/* Set mutex modules */
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_MOD,
+		MM_REG_WRITE_MASK(cmd, mm_mutex, MM_MUTEX_MOD,
 			subfrm->mutex_mod, 0x07FFFFFF);
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_SOF,
+		MM_REG_WRITE_MASK(cmd, mm_mutex, MM_MUTEX_SOF,
 			mutex_sof, 0x00000007);
 	}
 	return 0;
@@ -195,8 +195,9 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 				break;
 			case tWROT0:
 #if WROT0_DISP_SRAM_SHARING
-				MM_REG_WAIT_NO_CLEAR(cmd,
-					WROT0_SRAM_READY);
+				/* DO NOT SUPPORT WAIT NO CLEAR */
+				/* MM_REG_WAIT_NO_CLEAR(cmd,
+					WROT0_SRAM_READY); */
 #endif
 				MM_REG_CLEAR(cmd, WROT0_SOF);
 				MM_REG_CLEAR(cmd, WROT0_DONE);
@@ -207,7 +208,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_EN, 0x1, 0x00000001);
+		MM_REG_WRITE_MASK(cmd, mm_mutex, MM_MUTEX_EN, 0x1, 0x00000001);
 
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
@@ -350,10 +351,10 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_path path;
 	int i, ret;
 
-	ret = cmdq_pkt_create(mdp->cmdq_clt, &cmd.pkt, SZ_16K);
+	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	if (ret)
 		return ret;
-	cmd.clt_base = mdp->cmdq_base;
+	cmd.subsys = mdp->subsys;
 	cmd.event = &mdp->event[0];
 
 	path.mdp_dev = mdp;

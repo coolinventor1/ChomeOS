@@ -32,6 +32,10 @@
 #include <linux/devfreq_cooling.h>
 #endif
 
+#include <linux/interconnect.h>
+
+#include <linux/mtk-emi.h>
+
 #include <linux/version.h>
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 13, 0)
 #include <linux/pm_opp.h>
@@ -179,6 +183,7 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
 	unsigned long target_volt[REGULATOR_NUM];
+	unsigned int gpu_max_bw_kbs;
 	int err, i;
 	u64 core_mask;
 	struct mfg_base *mfg = kbdev->platform_context;
@@ -205,6 +210,14 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 
 	nominal_freq = freq;
 
+	gpu_max_bw_kbs = mfg->report_gpu_max ? MAX_GPU_BW :
+		(((emi_get_max_bw() * 1000) >> 10) * freq)
+		/ kbdev->current_freq;
+	err = icc_set_bw(mfg->gpu_icc_path, gpu_max_bw_kbs, gpu_max_bw_kbs);
+	if (err) {
+		dev_err(dev, "Interconnect setup failed (%d)\n", err);
+		return err;
+	}
 	/*
 	 * Only update if there is a change of frequency
 	 */
@@ -445,6 +458,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 int kbase_devfreq_init(struct kbase_device *kbdev)
 {
 	struct devfreq_dev_profile *dp;
+	struct mfg_base *mfg = kbdev->platform_context;
 	int err;
 
 	if (!kbdev->clock) {
@@ -514,6 +528,8 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 		goto cooling_failed;
 	}
 #endif
+
+	mfg->report_gpu_max = false;
 
 	return 0;
 

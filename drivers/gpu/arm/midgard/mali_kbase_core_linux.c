@@ -67,6 +67,7 @@
 #include <linux/semaphore.h>
 #include <linux/fs.h>
 #include <linux/uaccess.h>
+#include <linux/interconnect.h>
 #include <linux/interrupt.h>
 #include <linux/mm.h>
 #include <linux/compat.h>	/* is_compat_task/in_compat_syscall */
@@ -3526,6 +3527,52 @@ static void kbase_logging_started_cb(void *data)
 }
 #endif
 
+static ssize_t show_gpu_bw_setup(struct device *dev,
+               struct device_attribute *attr, char * const buf)
+{
+       struct kbase_device *kbdev = dev_get_drvdata(dev);
+       struct mfg_base *mfg = kbdev->platform_context;
+       ssize_t ret;
+
+       ret = scnprintf(buf, PAGE_SIZE, "%u\n", mfg->report_gpu_max);
+
+       return ret;
+}
+
+static ssize_t set_gpu_bw_max(struct device *dev,
+               struct device_attribute *attr, const char *buf, size_t count)
+{
+       struct kbase_device *kbdev = dev_get_drvdata(dev);
+       struct mfg_base *mfg = kbdev->platform_context;
+	   int ret;
+
+       if(count != 2) {
+               dev_err(kbdev->dev, "Incorrect input length: %d\n", count);
+               return -EINVAL;
+       }
+
+       if (strncmp (buf, "0", 1) == 0)
+               mfg->report_gpu_max = false;
+       else if (strncmp (buf, "1", 1) == 0) {
+               mfg->report_gpu_max = true;
+               ret = icc_set_bw(mfg->gpu_icc_path, MAX_GPU_BW, MAX_GPU_BW);
+               if (ret) {
+                       dev_err(kbdev->dev,
+                               "Interconnect setup failed (%d)\n", ret);
+                       return ret;
+               }
+       }
+       else {
+               dev_err(kbdev->dev, "Only allow 0(Off) or 1(On)\n",  buf);
+               return -EINVAL;
+       }
+
+       return count;
+}
+
+static DEVICE_ATTR(gpu_bw_toggle, S_IRUGO | S_IWUSR, show_gpu_bw_setup,
+               set_gpu_bw_max);
+
 static struct attribute *kbase_attrs[] = {
 #ifdef CONFIG_MALI_DEBUG
 	&dev_attr_debug_command.attr,
@@ -3537,6 +3584,7 @@ static struct attribute *kbase_attrs[] = {
 	&dev_attr_js_timeouts.attr,
 	&dev_attr_soft_job_timeout.attr,
 	&dev_attr_gpuinfo.attr,
+	&dev_attr_gpu_bw_toggle.attr,
 	&dev_attr_dvfs_period.attr,
 	&dev_attr_pm_poweroff.attr,
 	&dev_attr_reset_timeout.attr,

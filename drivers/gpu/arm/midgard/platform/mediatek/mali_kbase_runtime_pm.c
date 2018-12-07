@@ -11,6 +11,7 @@
  * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
  */
 
+#include <linux/interconnect.h>
 #include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
@@ -267,6 +268,19 @@ int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 	if (IS_ERR(mfg->subsys_mfg_cg)) {
 		err = PTR_ERR(mfg->subsys_mfg_cg);
 		dev_err(kbdev->dev, "devm_clk_get subsys_mfg_cg failed\n");
+		return err;
+	}
+
+	mfg->gpu_icc_path = of_icc_get(kbdev->dev, "mm-venc");
+	if (IS_ERR(mfg->gpu_icc_path)) {
+		err = PTR_ERR(mfg->gpu_icc_path);
+		dev_err(kbdev->dev, "of_icc_get failed\n");
+		return err;
+	}
+
+	err = icc_set_bw(mfg->gpu_icc_path, 0, 0);
+	if (err) {
+		dev_err(kbdev->dev, "Interconnect setup failed (%d)\n", err);
 		return err;
 	}
 

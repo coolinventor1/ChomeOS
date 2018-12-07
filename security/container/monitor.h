@@ -29,6 +29,11 @@ extern struct rw_semaphore csm_rwsem;
  */
 extern bool csm_enabled;
 
+/* Streams file numbers are unknown from the kernel */
+#define STDIN_FILENO	0
+#define STDOUT_FILENO	1
+#define STDERR_FILENO	2
+
 /* vsock functions */
 int vsock_initialize(void);
 int vsock_enable(void);

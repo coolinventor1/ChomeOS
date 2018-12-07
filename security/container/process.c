@@ -19,6 +19,8 @@
 #include <linux/mm.h>
 #include <linux/sched/signal.h>
 #include <linux/audit.h>
+#include <linux/net.h>
+#include <linux/file.h>
 
 /* Memory pool for process uuids */
 static mempool_t *uuid_pool;
@@ -278,6 +280,19 @@ u64 csm_set_contid(struct task_struct *task)
 	return cid;
 }
 
+static u32 get_fd_inode_mode(int fd)
+{
+	u32 mode = 0;
+	struct fd sfd;
+
+	sfd = fdget(fd);
+	if (sfd.file)
+		mode = file_inode(sfd.file)->i_mode;
+	fdput(sfd);
+
+	return mode;
+}
+
 int csm_bprm_check_security(struct linux_binprm *bprm)
 {
 	char *buf;
@@ -383,6 +398,11 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	/* Capture process environment variables */
 	proc->args.envp.funcs.encode = encode_current_envp;
 	proc->args.envp.arg = &argv_ctx;
+
+	/* Information about streams */
+	proc->streams.stdin.mode = get_fd_inode_mode(STDIN_FILENO);
+	proc->streams.stdout.mode = get_fd_inode_mode(STDOUT_FILENO);
+	proc->streams.stderr.mode = get_fd_inode_mode(STDERR_FILENO);
 
 	event.which_event = schema_Event_execute_tag;
 

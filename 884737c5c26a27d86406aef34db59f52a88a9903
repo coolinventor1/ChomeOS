@@ -46,6 +46,30 @@
       "revId": "884737c5c26a27d86406aef34db59f52a88a9903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcbbf8f_6ef75f41",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-07T19:44:07Z",
+      "side": 1,
+      "message": "This may not be the rfkill command you are looking for, there are a lot of different interfaces to the wireless...  in particular there is a command in the legacy set that toggles the wifi rfkill switch, but it isn\u0027t documented yet:\n\nwifi radio on  : 00 f0 02 00 00 02 01\nwifi radio off : 00 f0 02 00 00 02 00",
+      "parentUuid": "80d8736f_0d46c058",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 27
+      },
+      "revId": "884737c5c26a27d86406aef34db59f52a88a9903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

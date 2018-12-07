@@ -1141,7 +1141,6 @@ const struct msm_format *dpu_get_msm_format(
 uint32_t dpu_populate_formats(
 		const struct dpu_format_extended *format_list,
 		uint32_t *pixel_formats,
-		uint64_t *pixel_modifiers,
 		uint32_t pixel_formats_max)
 {
 	uint32_t i, fourcc_format;
@@ -1154,19 +1153,42 @@ uint32_t dpu_populate_formats(
 			++format_list) {
 		/* verify if listed format is in dpu_format_map? */
 
-		/* optionally return modified formats */
-		if (pixel_modifiers) {
-			/* assume same modifier for all fb planes */
-			pixel_formats[i] = format_list->fourcc_format;
-			pixel_modifiers[i++] = format_list->modifier;
-		} else {
-			/* assume base formats grouped together */
-			if (fourcc_format != format_list->fourcc_format) {
-				fourcc_format = format_list->fourcc_format;
-				pixel_formats[i++] = fourcc_format;
-			}
+		/* assume base formats grouped together */
+		if (fourcc_format != format_list->fourcc_format) {
+			fourcc_format = format_list->fourcc_format;
+			pixel_formats[i++] = fourcc_format;
 		}
 	}
 
 	return i;
+}
+
+uint32_t dpu_populate_modifiers(
+		const struct dpu_format_extended *format_list,
+		uint64_t *pixel_modifiers,
+		uint32_t pixel_modifiers_max)
+{
+	uint32_t pixel_modifiers_cnt = 0;
+
+	for (; format_list->fourcc_format &&
+			pixel_modifiers_cnt < (pixel_modifiers_max - 1);
+			++format_list) {
+		uint64_t modifier = format_list->modifier;
+		bool found = false;
+		uint32_t j;
+
+		for (j = 0; j < pixel_modifiers_cnt; ++j) {
+			if (modifier == pixel_modifiers[j]) {
+				found = true;
+				break;
+			}
+		}
+
+		if (!found)
+			pixel_modifiers[pixel_modifiers_cnt++] = modifier;
+	}
+
+	pixel_modifiers[pixel_modifiers_cnt++] = DRM_FORMAT_MOD_INVALID;
+
+	return pixel_modifiers_cnt;
 }

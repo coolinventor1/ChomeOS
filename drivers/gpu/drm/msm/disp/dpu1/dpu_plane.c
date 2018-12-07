@@ -97,6 +97,7 @@ struct dpu_plane {
 	uint32_t features;      /* capabilities from catalog */
 	uint32_t nformats;
 	uint32_t formats[64];
+	uint64_t modifiers[64];
 
 	struct dpu_hw_pipe *pipe_hw;
 	struct dpu_hw_pipe_cfg pipe_cfg;
@@ -1482,6 +1483,40 @@ static void dpu_plane_early_unregister(struct drm_plane *plane)
 	_dpu_plane_destroy_debugfs(plane);
 }
 
+static bool dpu_plane_format_mod_supported(struct drm_plane *plane,
+					   uint32_t format,
+					   uint64_t modifier)
+{
+	struct dpu_plane *pdpu;
+	const struct dpu_format_extended *format_list;
+	int i, pixel_formats_max;
+
+	if (!plane) {
+		DPU_ERROR("invalid plane\n");
+		return false;
+	}
+
+	pdpu = to_dpu_plane(plane);
+
+	if (pdpu->is_virtual)
+		format_list = pdpu->pipe_sblk->virt_format_list;
+	else
+		format_list = pdpu->pipe_sblk->format_list;
+
+	pixel_formats_max = ARRAY_SIZE(pdpu->formats);
+
+	for (i = 0;
+			format_list->fourcc_format && i < pixel_formats_max;
+			++format_list) {
+		if (format == format_list->fourcc_format &&
+				modifier == format_list->modifier) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 static const struct drm_plane_funcs dpu_plane_funcs = {
 		.update_plane = drm_atomic_helper_update_plane,
 		.disable_plane = drm_atomic_helper_disable_plane,
@@ -1491,6 +1526,7 @@ static const struct drm_plane_funcs dpu_plane_funcs = {
 		.atomic_destroy_state = dpu_plane_destroy_state,
 		.late_register = dpu_plane_late_register,
 		.early_unregister = dpu_plane_early_unregister,
+		.format_mod_supported = dpu_plane_format_mod_supported,
 };
 
 static const struct drm_plane_helper_funcs dpu_plane_helper_funcs = {
@@ -1570,8 +1606,11 @@ struct drm_plane *dpu_plane_init(struct drm_device *dev,
 
 	pdpu->nformats = dpu_populate_formats(format_list,
 				pdpu->formats,
-				0,
 				ARRAY_SIZE(pdpu->formats));
+
+	dpu_populate_modifiers(format_list,
+				pdpu->modifiers,
+				ARRAY_SIZE(pdpu->modifiers));
 
 	if (!pdpu->nformats) {
 		DPU_ERROR("[%u]no valid formats for plane\n", pipe);
@@ -1580,7 +1619,7 @@ struct drm_plane *dpu_plane_init(struct drm_device *dev,
 
 	ret = drm_universal_plane_init(dev, plane, 0xff, &dpu_plane_funcs,
 				pdpu->formats, pdpu->nformats,
-				NULL, type, NULL);
+				pdpu->modifiers, type, NULL);
 	if (ret)
 		goto clean_sspp;
 

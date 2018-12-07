@@ -21,16 +21,14 @@ message ProcessArguments {
   uint32 envp_truncated = 4;  // number of characters truncated from envp
 }
 
-enum DescriptorType {
-  UNKNOWN = 0;
-  FILE = 1;
-  SOCKET = 2;
+message Descriptor {
+  uint32 mode = 1;  // file mode (stat st_mode)
 }
 
 message Streams {
-  DescriptorType stdin = 1;
-  DescriptorType stdout = 2;
-  DescriptorType stderr = 3;
+  Descriptor stdin = 1;
+  Descriptor stdout = 2;
+  Descriptor stderr = 3;
 }
 
 message Process {

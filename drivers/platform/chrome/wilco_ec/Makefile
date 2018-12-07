@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 wilco_ec-objs				:= core.o mailbox.o sysfs.o event.o \
-					   legacy.o properties.o
+					   legacy.o properties.o adv_power.o
 obj-$(CONFIG_WILCO_EC)			+= wilco_ec.o
 
 wilco_rfkill-objs			:= rfkill.o

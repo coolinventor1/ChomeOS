@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6597e62c_33cee4ff",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1308340
+      },
+      "writtenOn": "2018-12-07T18:39:05Z",
+      "side": 1,
+      "message": "Do we really want to expose wlan rf on/off as part of the generic sysfs interface, or should it be confined to the more conventional rfkill interface?",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 27
+      },
+      "revId": "884737c5c26a27d86406aef34db59f52a88a9903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

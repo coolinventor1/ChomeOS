@@ -14,6 +14,7 @@
 #include <linux/binfmts.h>
 #include <event.pb.h>
 #include <pb_encode.h>
+#include <pb_decode.h>
 
 #include "monitoring_protocol.h"
 
@@ -50,3 +51,15 @@ int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 int process_initialize(void);
 int csm_bprm_check_security(struct linux_binprm *bprm);
 void csm_task_free(struct task_struct *task);
+
+/* nano functions */
+bool pb_encode_string_field(pb_ostream_t *stream, const pb_field_t *field,
+			    void * const *arg);
+bool pb_decode_string_field(pb_istream_t *stream, const pb_field_t *field,
+		      void **arg);
+bool pb_encode_string_array(pb_ostream_t *stream, const pb_field_t *field,
+			    void * const *arg);
+bool pb_decode_string_array(pb_istream_t *stream, const pb_field_t *field,
+			    void **arg);
+
+

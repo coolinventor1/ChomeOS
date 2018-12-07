@@ -31,16 +31,6 @@ static atomic_t machine_rand = ATOMIC_INIT(0);
 /* sequential container identifier */
 static atomic_t contid = ATOMIC_INIT(0);
 
-static bool encode_string(pb_ostream_t *stream, const pb_field_t *field,
-			  void * const *arg)
-{
-	char *str = (char *)*arg;
-	if (!pb_encode_tag_for_field(stream, field))
-		return false;
-
-	return pb_encode_string(stream, (uint8_t*)str, strlen(str));
-}
-
 static void *kmap_argument_stack(struct linux_binprm *bprm, void **ctx)
 {
 	char *argv;
@@ -148,7 +138,7 @@ static bool encode_current_argv(pb_ostream_t *stream, const pb_field_t *field,
 	for (i = 0; i < bprm->argc; i++) {
 		entry = find_array_next_entry(argv, &offset, end);
 		if (!entry ||
-		    !encode_string(stream, field, (void * const *)&entry))
+		    !pb_encode_string_field(stream, field, (void * const *)&entry))
 			return false;
 	}
 
@@ -175,7 +165,7 @@ static bool encode_current_envp(pb_ostream_t *stream, const pb_field_t *field,
 	for (i = 0; i < bprm->envc; i++) {
 		entry = find_array_next_entry(argv, &offset, end);
 		if (!entry ||
-		    !encode_string(stream, field, (void * const *)&entry))
+		    !pb_encode_string_field(stream, field, (void * const *)&entry))
 			return false;
 	}
 
@@ -369,7 +359,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	if (err)
 		goto out_free_buf;
 
-	proc->uuid.funcs.encode = encode_string;
+	proc->uuid.funcs.encode = pb_encode_string_field;
 	proc->uuid.arg = puuid;
 
 	if (proc->parent_pid) {
@@ -377,7 +367,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 					      PROCESS_UUID_STR_SIZE);
 		/* Report the parent process if available. */
 		if (!err) {
-			proc->parent_uuid.funcs.encode = encode_string;
+			proc->parent_uuid.funcs.encode = pb_encode_string_field;
 			proc->parent_uuid.arg = parent_puuid;
 		} else if (err != -ENOENT) {
 			goto out_free_buf;
@@ -385,7 +375,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	}
 
 	/* Provide information about the launched binary */
-	proc->binary.fullpath.funcs.encode = encode_string;
+	proc->binary.fullpath.funcs.encode = pb_encode_string_field;
 	proc->binary.fullpath.arg = path;
 	dentry = bprm->file->f_path.dentry;
 	overlayfs = &proc->binary.filesystem.overlayfs;
@@ -455,7 +445,7 @@ void csm_task_exit(struct task_struct *task)
 		goto end;
 	}
 
-	exit->process_uuid.funcs.encode = encode_string;
+	exit->process_uuid.funcs.encode = pb_encode_string_field;
 	exit->process_uuid.arg = puuid;
 
 	event.which_event = schema_Event_exit_tag;

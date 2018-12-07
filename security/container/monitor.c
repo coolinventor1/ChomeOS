@@ -7,8 +7,10 @@
 
 #include "monitor.h"
 
+#include <linux/audit.h>
 #include <linux/lsm_hooks.h>
 #include <linux/module.h>
+#include <linux/string.h>
 #include <linux/sysctl.h>
 
 /* protects csm_enabled, csm_host_port, and csm_vsocket */
@@ -25,6 +27,7 @@ bool csm_enabled;
 /* securityfs control files */
 static struct dentry *csm_dir;
 static struct dentry *csm_enabled_file;
+static struct dentry *csm_container_file;
 
 bool is_csm_enabled(void)
 {
@@ -105,6 +108,121 @@ static const struct file_operations csm_enabled_fops = {
 	.write = csm_enabled_write,
 };
 
+static ssize_t csm_container_read(struct file *file, char __user *buf,
+				  size_t count, loff_t *ppos)
+{
+	return -ENOTSUPP;
+}
+
+static void set_container_decode_callbacks(schema_Container *container)
+{
+	container->pod_namespace.funcs.decode = pb_decode_string_field;
+	container->pod_name.funcs.decode = pb_decode_string_field;
+	container->container_name.funcs.decode = pb_decode_string_field;
+	container->container_image_uri.funcs.decode = pb_decode_string_field;
+	container->labels.funcs.decode = pb_decode_string_array;
+}
+
+static void set_container_encode_callbacks(schema_Container *container)
+{
+	container->pod_namespace.funcs.encode = pb_encode_string_field;
+	container->pod_name.funcs.encode = pb_encode_string_field;
+	container->container_name.funcs.encode = pb_encode_string_field;
+	container->container_image_uri.funcs.encode = pb_encode_string_field;
+	container->labels.funcs.encode = pb_encode_string_array;
+}
+
+static void free_container_callbacks_args(schema_Container *container)
+{
+	kfree(container->pod_namespace.arg);
+	kfree(container->pod_name.arg);
+	kfree(container->container_name.arg);
+	kfree(container->container_image_uri.arg);
+	kfree(container->labels.arg);
+}
+
+static ssize_t csm_container_write(struct file *file, const char __user *buf,
+				   size_t count, loff_t *ppos)
+{
+	ssize_t err = 0;
+	void *mem;
+	u64 cid;
+	pb_istream_t istream;
+	struct task_struct *task;
+	schema_ContainerReport report = schema_ContainerReport_init_zero;
+	schema_Event event = schema_Event_init_zero;
+	schema_Container *container;
+
+	/* Notify that CSM is not yet enabled. */
+	if (!csm_enabled)
+		return -EAGAIN;
+
+	/* No partial writes. */
+	if (*ppos != 0)
+		return -EINVAL;
+
+	/* Duplicate user memory to safely parse protobuf. */
+	mem = memdup_user(buf, count);
+	if (IS_ERR(mem))
+		return PTR_ERR(mem);
+
+	/* Callback to decode string in protobuf. */
+	set_container_decode_callbacks(&report.container);
+
+	istream = pb_istream_from_buffer(mem, count);
+	if (!pb_decode(&istream, schema_ContainerReport_fields, &report)) {
+		err = -EINVAL;
+		goto out;
+	}
+
+	/* Check protobuf is as expected */
+	if (report.pid == 0 || report.container.container_id != 0) {
+		err = -EINVAL;
+		goto out;
+	}
+
+	/* Find if the process id is linked to an existing container-id. */
+	rcu_read_lock();
+	task = find_task_by_pid_ns(report.pid, &init_pid_ns);
+	if (task) {
+		cid = audit_get_contid(task);
+		if (cid == AUDIT_CID_UNSET)
+			err = -ENOENT;
+	} else {
+		err = -ENOENT;
+	}
+	rcu_read_unlock();
+
+	if (err)
+		goto out;
+
+	/* Correct the container-id and feed the event to vsock */
+	report.container.container_id = cid;
+	container = &event.event.container.container;
+	*container = report.container;
+
+	/* Use encode callback to generate the final proto. */
+	set_container_encode_callbacks(container);
+
+	event.which_event = schema_Event_container_tag;
+
+	err = csm_sendeventproto(GFP_KERNEL, schema_Event_fields, &event);
+	if (!err)
+		err = count;
+
+out:
+	/* Free any allocated nanopb callback arguments. */
+	free_container_callbacks_args(&report.container);
+
+	kfree(mem);
+	return err;
+}
+
+static const struct file_operations csm_container_fops = {
+	.read = csm_container_read,
+	.write = csm_container_write,
+};
+
 static struct security_hook_list csm_hooks[] __lsm_ro_after_init = {
 	LSM_HOOK_INIT(bprm_check_security, csm_bprm_check_security),
 };
@@ -143,13 +261,22 @@ static int __init csm_fs_init(void)
 		goto error_rmdir;
 	}
 
+	csm_container_file = securityfs_create_file("container", 0644, csm_dir,
+						  NULL, &csm_container_fops);
+	if (IS_ERR(csm_container_file)) {
+		err = PTR_ERR(csm_container_file);
+		goto error_rm_enabled;
+	}
+
 	err = vsock_setup_securityfs(csm_dir);
 	if (err)
-		goto error_rm_enabled;
+		goto error_rm_container;
 
 	pr_info("created securityfs control files\n");
 	return 0;
 
+error_rm_container:
+	securityfs_remove(csm_container_file);
 error_rm_enabled:
 	securityfs_remove(csm_enabled_file);
 error_rmdir:

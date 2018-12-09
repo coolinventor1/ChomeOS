@@ -13,3 +13,13 @@ config SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF
 	default n
 	help
 	  Only for debugging/testing do not enable for production.
+
+config SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
+    bool "Allow user-mode to set collector configuration"
+	depends on SECURITY_CONTAINER_MONITOR
+	default n
+	help
+	  This configuration option add a sysfs config file to test configuration
+	  parsing without a fully enabled VMM backend.
+
+	  Only for debugging/testing do not enable for production.

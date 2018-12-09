@@ -13,25 +13,42 @@
 #include <linux/string.h>
 #include <linux/sysctl.h>
 
-/* protects csm_enabled, csm_host_port, and csm_vsocket */
+/* protects csm_*_enabled, csm_host_port, and csm_vsocket */
 DECLARE_RWSEM(csm_rwsem);
 
 /*
  * Is monitoring enabled? Defaults to disabled.
- * This variable might be used without locking csm_rwsem to check if an LSM hook
- * can bail quickly. The semaphore is taken later to ensure CSM is still
+ * These variables might be used without locking csm_rwsem to check if an LSM
+ * hook can bail quickly. The semaphore is taken later to ensure CSM is still
  * enabled.
+ *
+ * csm_enabled is true if any collector is enabled.
  */
 bool csm_enabled;
+bool csm_container_enabled;
+bool csm_execute_enabled;
 
 /* securityfs control files */
 static struct dentry *csm_dir;
 static struct dentry *csm_enabled_file;
 static struct dentry *csm_container_file;
 
+static void csm_update_config(schema_ConfigurationRequest *req)
+{
+	/* Expect the lock to be held before this call. */
+	BUG_ON(!rwsem_is_locked(&csm_rwsem));
+
+	csm_container_enabled = req->container_config.enabled;
+	csm_execute_enabled = req->execute_config.enabled;
+
+	/* csm_enabled is true if any collector is enabled. */
+	csm_enabled = csm_container_enabled || csm_execute_enabled;
+}
+
 static int csm_enable(void)
 {
 	int err;
+	schema_ConfigurationRequest req = schema_ConfigurationRequest_init_zero;
 
 	/* Expect the lock to be held before this call. */
 	BUG_ON(!rwsem_is_locked(&csm_rwsem));
@@ -40,17 +57,27 @@ static int csm_enable(void)
 	if (err)
 		return err;
 
-	csm_enabled = true;
+	/* Default configuration */
+	req.container_config.enabled = true;
+	req.execute_config.enabled = true;
+	req.execute_config.argv_limit = UINT_MAX;
+	req.execute_config.envp_limit = UINT_MAX;
+	csm_update_config(&req);
+
 	return 0;
 }
 
 static void csm_disable(void)
 {
+	schema_ConfigurationRequest req = schema_ConfigurationRequest_init_zero;
+
 	/* Expect the lock to be held before this call. */
 	BUG_ON(!rwsem_is_locked(&csm_rwsem));
 
 	vsock_disable();
-	csm_enabled = false;
+
+	/* Zero configuration disable all collectors. */
+	csm_update_config(&req);
 	pr_info("disabled\n");
 }
 
@@ -142,8 +169,8 @@ static ssize_t csm_container_write(struct file *file, const char __user *buf,
 	schema_Event event = schema_Event_init_zero;
 	schema_Container *container;
 
-	/* Notify that CSM is not yet enabled. */
-	if (!csm_enabled)
+	/* Notify that this collector is not yet enabled. */
+	if (!csm_container_enabled)
 		return -EAGAIN;
 
 	/* No partial writes. */

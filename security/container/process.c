@@ -307,7 +307,7 @@ int csm_bprm_check_security(struct linux_binprm *bprm)
 	void *stack = NULL, *ctx;
 	u64 cid;
 
-	if (!csm_enabled)
+	if (!csm_execute_enabled)
 		return 0;
 
 	cid = audit_get_contid(current);
@@ -425,7 +425,7 @@ void csm_task_exit(struct task_struct *task)
 	schema_ExitEvent *exit;
 	char *puuid;
 
-	if (!csm_enabled ||
+	if (!csm_execute_enabled ||
 	    get_nr_threads(task) > 1 ||
 	    audit_get_contid(task) == AUDIT_CID_UNSET)
 		return;

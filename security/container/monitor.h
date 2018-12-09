@@ -12,22 +12,25 @@
 #include <linux/fs.h>
 #include <linux/rwsem.h>
 #include <linux/binfmts.h>
+#include <config.pb.h>
 #include <event.pb.h>
 #include <pb_encode.h>
 #include <pb_decode.h>
 
 #include "monitoring_protocol.h"
 
-/* protects csm_enabled, csm_host_port, and csm_vsocket */
+/* protects csm_*_enabled, csm_host_port, and csm_vsocket */
 extern struct rw_semaphore csm_rwsem;
 
 /*
  * Is monitoring enabled? Defaults to disabled.
- * This variable might be used without locking csm_rwsem to check if an LSM hook
- * can bail quickly. The semaphore is taken later to ensure CSM is still
+ * These variables might be used without locking csm_rwsem to check if an LSM
+ * hook can bail quickly. The semaphore is taken later to ensure CSM is still
  * enabled.
  */
 extern bool csm_enabled;
+extern bool csm_container_enabled;
+extern bool csm_execute_enabled;
 
 /* Streams file numbers are unknown from the kernel */
 #define STDIN_FILENO	0

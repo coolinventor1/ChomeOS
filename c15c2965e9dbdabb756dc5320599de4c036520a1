@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab1d2845_d8185735",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "542d44da_b3839a86",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c30d7dcd_f5e4c418",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-10T18:30:14Z",
       "side": 1,
       "message": "Can you please do a refactor CL first, then a CL that adds your new code?",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefe8dce_f687e847",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "This CL is only a refactor, I didn\u0027t add any new code, although I did update some of the docstrings",
+      "parentUuid": "c30d7dcd_f5e4c418",
       "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "7d9f0103_bbf4185f",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a9d34b_251788a2",
+      "range": {
+        "startLine": 101,
+        "startChar": 27,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e9f2c29_82382e39",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2018-12-10T18:30:14Z",
       "side": 1,
       "message": "What does \u0027legacy\u0027 mean in this context?",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f2cdbc7_dd665772",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "You know, I\u0027m not quite sure where that name came from. It\u0027s all the commands in section 1 of the specification doc (https://drive.google.com/file/d/1Hw2wPmwPn-ZwKMl7OIDgp-6tfybxGrxt/view?usp\u003dsharing), which I believe are all the commands that the EC normally uses, as contrasted to the special commands added for ChromeOS. Should I just add a comment clearing that up, or can you think of a better name? I thought it was a poor name as well, but decided it should be consistent with the spec",
+      "parentUuid": "4e9f2c29_82382e39",
       "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -90,6 +168,24 @@
       "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a741839c_42a04d09",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7731ff4_f40481e3",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "48612cab_bfb637d5",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23426b2e_bfd11f73",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c448699_9232de5e",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
         "patchSetId": 1
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "a257cac8_32213cd1",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c448699_9232de5e",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9165199f_185f3d34",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
         "patchSetId": 1
@@ -159,6 +303,30 @@
       "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e204f581_cab46cb5",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T23:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9165199f_185f3d34",
+      "range": {
+        "startLine": 83,
+        "startChar": 60,
+        "endLine": 83,
+        "endChar": 64
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

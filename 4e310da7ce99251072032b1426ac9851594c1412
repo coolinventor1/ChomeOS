@@ -46,6 +46,30 @@
       "revId": "4e310da7ce99251072032b1426ac9851594c1412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcdc12c_9b24e107",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-10T18:23:41Z",
+      "side": 1,
+      "message": "Similar to below:\n\u003d rtc.day ? rtc.day - 1 : 0;",
+      "parentUuid": "433c89e9_4dd2f854",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "4e310da7ce99251072032b1426ac9851594c1412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

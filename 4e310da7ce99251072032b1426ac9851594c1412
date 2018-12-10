@@ -22,6 +22,30 @@
       "revId": "4e310da7ce99251072032b1426ac9851594c1412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433c89e9_4dd2f854",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:17:05Z",
+      "side": 1,
+      "message": "What would you do here?",
+      "parentUuid": "29de9962_cc928d11",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "4e310da7ce99251072032b1426ac9851594c1412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

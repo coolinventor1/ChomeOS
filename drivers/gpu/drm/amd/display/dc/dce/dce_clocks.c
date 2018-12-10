@@ -646,7 +646,7 @@ static bool dce_update_dfs_bypass(
 	struct dce_disp_clk *clk_dce = TO_DCE_CLOCKS(clk);
 	struct resource_context *res_ctx = &context->res_ctx;
 	enum signal_type signal_type = SIGNAL_TYPE_NONE;
-	bool was_active = clk_dce->dfs_bypass_active;
+	static bool was_active = false;
 	int i;
 
 	/* Disable DFS bypass by default. */
@@ -683,7 +683,8 @@ update:
 	 * because DFS bypass should always be greater than the current
 	 * display clock frequency.
 	 */
-	if (was_active != clk_dce->dfs_bypass_active) {
+	if (signal_type > SIGNAL_TYPE_NONE && was_active != clk_dce->dfs_bypass_active) {
+		was_active = clk_dce->dfs_bypass_active;
 		clk->cur_clocks_value.dispclk_in_khz =
 				clk->funcs->set_clock(clk, clk->cur_clocks_value.dispclk_in_khz);
 		return true;

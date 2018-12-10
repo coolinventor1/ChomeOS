@@ -46,7 +46,30 @@ static struct attribute *wilco_ec_toplevel_attrs[] = {
 	NULL
 };
 
-ATTRIBUTE_GROUPS(wilco_ec_toplevel);
+static struct bin_attribute telem_attr = {
+	.attr = {
+		.name = "telemetry",
+		.mode = 0644,
+	},
+	.size = EC_MAILBOX_DATA_SIZE_EXTENDED,
+	.read = wilco_ec_telem_read,
+	.write = wilco_ec_telem_write,
+};
+
+static struct bin_attribute *telem_attrs[] = {
+	&telem_attr,
+	NULL
+};
+
+static const struct attribute_group wilco_ec_toplevel_group = {
+	.attrs = wilco_ec_toplevel_attrs,
+	.bin_attrs = telem_attrs,
+};
+
+static const struct attribute_group *wilco_ec_toplevel_groups[] = {
+	&wilco_ec_toplevel_group,
+	NULL,
+};
 
 /* Make property attributes, which will live inside GOOG000C:00/properties/  */
 

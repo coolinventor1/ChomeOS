@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "542d44da_b3839a86",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "Perhaps swap these two functions so the ordering matches the header file?",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30d7dcd_f5e4c418",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "Can you please do a refactor CL first, then a CL that adds your new code?",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a9d34b_251788a2",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "\u0027\\0\u0027",
+      "range": {
+        "startLine": 101,
+        "startChar": 27,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9f2c29_82382e39",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "What does \u0027legacy\u0027 mean in this context?",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7731ff4_f40481e3",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "These could use some comments",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23426b2e_bfd11f73",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "I suggest using a wilco_ prefix on these functions",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c448699_9232de5e",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "Can you put these comments on the line before?",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9165199f_185f3d34",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-10T18:30:14Z",
+      "side": 1,
+      "message": "True or true? Also please put in quotes",
+      "range": {
+        "startLine": 83,
+        "startChar": 60,
+        "endLine": 83,
+        "endChar": 64
+      },
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e885dedd_db07d43f",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Can you use lower-case hex?",
+      "range": {
+        "startLine": 46,
+        "startChar": 36,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9aa2db_b110f4b6",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Why not use the return value to return the data?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bd7853_772c17f0",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "The compiler should widen this for you without the casts?",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c424f0b_0e152f6c",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Or GET? This is a bit confusing",
+      "range": {
+        "startLine": 68,
+        "startChar": 60,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff859505_b3d5fd99",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "lower case I think\n\nBut since it is only used once, can you drop it?",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969edd8c_678a9ef1",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Can drop this",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6c1060_2924bdbb",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "How about printing what we expected and what we got, e.g. just as numbers?",
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab750c84_6e4cfc00",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we want that space\n\nAlso drop brackets around rs-\u003eproperty_id",
+      "range": {
+        "startLine": 97,
+        "startChar": 50,
+        "endLine": 97,
+        "endChar": 51
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1fe2acc_6a0d9235",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "%#08x (fix globally)",
+      "range": {
+        "startLine": 100,
+        "startChar": 32,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a52b1b_4f52c9b2",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "How do you distinguish bewteen EIO and EBADMSG? I think you should add to the function comment which one is returned in the two cases",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221a7cb7_3d74d0f3",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Align with \u0027ec-\u003edev\u0027 above",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01f9af2_74a10f14",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "drop",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ab0699_1a27ea8a",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "But this gives an error if result_length is 0?",
+      "range": {
+        "startLine": 165,
+        "startChar": 46,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af10e88_42fc4f56",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 175,
+        "startChar": 31,
+        "endLine": 175,
+        "endChar": 55
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800f223a_eb3a98aa",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Does this require the size of this to be a certain minimum? Should go in function docs I think",
+      "range": {
+        "startLine": 252,
+        "startChar": 43,
+        "endLine": 252,
+        "endChar": 49
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b4db68_f2881e89",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "spaces around +",
+      "range": {
+        "startLine": 270,
+        "startChar": 17,
+        "endLine": 270,
+        "endChar": 18
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ff9669_62f969dc",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Perhaps\n\nresult[0] \u003d \u00270\u0027 + *result;\nresult[1] \u003d \u0027\\n\u0027;\nresult[2] \u003d \u0027\\0\u0027;",
+      "range": {
+        "startLine": 270,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 10
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827131c9_06a4cb7b",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "I didn\u0027t know that C++ comments were allowed!",
+      "range": {
+        "startLine": 270,
+        "startChar": 31,
+        "endLine": 270,
+        "endChar": 33
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae5d77c_74feafc1",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "I always think it is nicer to start from the longest decl line to the shortest",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 51
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b212485_aac63768",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Since it is a bool, you should just be able to do:\n\nparam \u003d enable",
+      "range": {
+        "startLine": 287,
+        "startChar": 9,
+        "endLine": 287,
+        "endChar": 15
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafc7e74_087d6a64",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "How about:\n\nperspective: save a property",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d6e133_7d1d17dc",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "depth?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0460932_9e3ef2ee",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Where are the bytes received? Does this come in @data?",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ab6167_2c0f6870",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "char?",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec11316_b949a20a",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Comment needs an update I think",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582518b1_37b845ac",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Here also",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 42
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccc2668f_d32cf975",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "But this wasn\u0027t created, was it? Same below",
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de24e2b_2f9fc032",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "depth?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76adbeb0_56b82dc6",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:54:09Z",
+      "side": 1,
+      "message": "Is it not possible to go up until you hit one named \u0027properties\u0027?",
+      "revId": "08947c8f73e91902ac7601d7b26ba119f36e7dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

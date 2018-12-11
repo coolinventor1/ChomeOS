@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "354ad6f4_9e06adf2",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:34:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fefe8dce_f687e847",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69a9d34b_251788a2",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.c",
         "patchSetId": 1
@@ -148,6 +166,24 @@
       "side": 1,
       "message": "You know, I\u0027m not quite sure where that name came from. It\u0027s all the commands in section 1 of the specification doc (https://drive.google.com/file/d/1Hw2wPmwPn-ZwKMl7OIDgp-6tfybxGrxt/view?usp\u003dsharing), which I believe are all the commands that the EC normally uses, as contrasted to the special commands added for ChromeOS. Should I just add a comment clearing that up, or can you think of a better name? I thought it was a poor name as well, but decided it should be consistent with the spec",
       "parentUuid": "4e9f2c29_82382e39",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9e9c3d_284beb9b",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-11T19:34:20Z",
+      "side": 1,
+      "message": "I don\u0027t like the name, but since this is what it is called in the doc, I suppose it is OK.",
+      "parentUuid": "4f2cdbc7_dd665772",
       "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

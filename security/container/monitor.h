@@ -32,6 +32,15 @@ extern bool csm_enabled;
 extern bool csm_container_enabled;
 extern bool csm_execute_enabled;
 
+/* Configuration options for execute collector. */
+struct execute_config {
+	size_t argv_limit;
+	size_t envp_limit;
+	char *envp_allowlist;
+};
+
+extern struct execute_config csm_execute_config;
+
 /* Streams file numbers are unknown from the kernel */
 #define STDIN_FILENO	0
 #define STDOUT_FILENO	1
@@ -57,9 +66,10 @@ bool pb_encode_string_field(pb_ostream_t *stream, const pb_field_t *field,
 			    void * const *arg);
 bool pb_decode_string_field(pb_istream_t *stream, const pb_field_t *field,
 		      void **arg);
+ssize_t pb_encode_string_field_limit(pb_ostream_t *stream,
+				     const pb_field_t *field,
+				     void * const *arg, size_t limit);
 bool pb_encode_string_array(pb_ostream_t *stream, const pb_field_t *field,
 			    void * const *arg);
 bool pb_decode_string_array(pb_istream_t *stream, const pb_field_t *field,
 			    void **arg);
-
-

@@ -22,6 +22,9 @@
 #include <linux/net.h>
 #include <linux/file.h>
 
+/* Configuration options for execute collector. */
+struct execute_config csm_execute_config;
+
 /* Memory pool for process uuids */
 static mempool_t *uuid_pool;
 
@@ -30,6 +33,17 @@ static atomic_t machine_rand = ATOMIC_INIT(0);
 
 /* sequential container identifier */
 static atomic_t contid = ATOMIC_INIT(0);
+
+static bool is_execute_enabled(void)
+{
+	bool ret;
+
+	down_read(&csm_rwsem);
+	ret = csm_execute_enabled;
+	up_read(&csm_rwsem);
+
+	return ret;
+}
 
 static void *kmap_argument_stack(struct linux_binprm *bprm, void **ctx)
 {
@@ -124,6 +138,26 @@ struct string_arr_ctx {
 	void *stack;
 };
 
+static size_t get_config_limit(size_t *config_ptr)
+{
+	size_t limit;
+	bool enabled;
+
+	down_read(&csm_rwsem);
+	limit = *config_ptr;
+	enabled = csm_execute_enabled;
+	up_read(&csm_rwsem);
+
+	/*
+	 * If execute is not enabled, do not capture arguments.
+	 * The vsock packet won't be sent anyway.
+	 */
+	if (!enabled)
+		return 0;
+
+	return limit;
+}
+
 static bool encode_current_argv(pb_ostream_t *stream, const pb_field_t *field,
 				void * const *arg)
 {
@@ -134,15 +168,82 @@ static bool encode_current_argv(pb_ostream_t *stream, const pb_field_t *field,
 	unsigned long end = bprm->vma_pages * PAGE_SIZE;
 	char *argv = ctx->stack;
 	char *entry;
+	size_t limit, used = 0;
+	ssize_t ret;
+
+	limit = get_config_limit(&csm_execute_config.argv_limit);
+
+	if (!limit)
+		return true;
 
 	for (i = 0; i < bprm->argc; i++) {
 		entry = find_array_next_entry(argv, &offset, end);
-		if (!entry ||
-		    !pb_encode_string_field(stream, field, (void * const *)&entry))
+		if (!entry)
 			return false;
+
+		ret = pb_encode_string_field_limit(stream, field,
+						   (void * const *)&entry,
+						   limit - used);
+		if (ret < 0)
+			return false;
+
+		used += ret;
+
+		if (used >= limit)
+			break;
 	}
 
 	return true;
+}
+
+static bool check_envp_allowlist(char *envp)
+{
+	bool ret = false;
+	char *strs, *equal;
+	size_t str_size, equal_pos;
+
+	/*
+	 * Identify the key=value separation.
+	 * If none exists use the whole string as a key.
+	 */
+	equal = strchr(envp, '=');
+	equal_pos = equal ? (equal - envp) : strlen(envp);
+
+	down_read(&csm_rwsem);
+
+	/* If execute is not enabled, skip all. */
+	if (!csm_execute_enabled)
+		goto out;
+
+	/* No filter, allow all. */
+	strs = csm_execute_config.envp_allowlist;
+	if (!strs) {
+		ret = true;
+		goto out;
+	}
+
+	/* Default to skip if no match found. */
+	ret = false;
+
+	do {
+		str_size = strlen(strs) + 1;
+
+		/*
+		 * If the filter length align with the key value equal sign,
+		 * it might be a match, check the key value.
+		 */
+		if (str_size == equal_pos &&
+		    !strncmp(strs, envp, str_size - 1)) {
+			ret = true;
+			goto out;
+		}
+
+		strs += str_size;
+	} while (*strs != 0);
+
+out:
+	up_read(&csm_rwsem);
+	return ret;
 }
 
 static bool encode_current_envp(pb_ostream_t *stream, const pb_field_t *field,
@@ -155,6 +256,13 @@ static bool encode_current_envp(pb_ostream_t *stream, const pb_field_t *field,
 	unsigned long end = bprm->vma_pages * PAGE_SIZE;
 	char *argv = ctx->stack;
 	char *entry;
+	size_t limit, used = 0;
+	ssize_t ret;
+
+	limit = get_config_limit(&csm_execute_config.envp_limit);
+
+	if (!limit)
+		return true;
 
 	/* Skip arguments */
 	for (i = 0; i < bprm->argc; i++) {
@@ -164,9 +272,22 @@ static bool encode_current_envp(pb_ostream_t *stream, const pb_field_t *field,
 
 	for (i = 0; i < bprm->envc; i++) {
 		entry = find_array_next_entry(argv, &offset, end);
-		if (!entry ||
-		    !pb_encode_string_field(stream, field, (void * const *)&entry))
+		if (!entry)
 			return false;
+
+		if (!check_envp_allowlist(entry))
+			continue;
+
+		ret = pb_encode_string_field_limit(stream, field,
+						   (void * const *)&entry,
+						   limit - used);
+		if (ret < 0)
+			return false;
+
+		used += ret;
+
+		if (used >= limit)
+			break;
 	}
 
 	return true;
@@ -415,6 +536,11 @@ out_free_buf:
 	mempool_free(parent_puuid, uuid_pool);
 	mempool_free(puuid, uuid_pool);
 	free_page((unsigned long)buf);
+
+	/* On failure, enforce it only if the execute config is enabled. */
+	if (err < 0 && !is_execute_enabled())
+		err = 0;
+
 	return err;
 }
 

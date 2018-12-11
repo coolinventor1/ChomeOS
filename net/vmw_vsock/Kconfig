@@ -40,6 +40,13 @@ config VIRTIO_VSOCKETS
 	  To compile this driver as a module, choose M here: the module will be
 	  called vmw_vsock_virtio_transport. If unsure, say N.
 
+config DISABLE_VSOCK_USER
+	bool "Disable Virtual Socket from userspace"
+	depends on VIRTIO_VSOCKETS
+	help
+	  This option disables virtio-vsock device nodes and socket
+	  creation from outside the kernel.
+
 config VIRTIO_VSOCKETS_COMMON
 	tristate
 	help

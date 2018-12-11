@@ -1870,6 +1870,11 @@ static int vsock_create(struct net *net, struct socket *sock,
 	if (protocol && protocol != PF_VSOCK)
 		return -EPROTONOSUPPORT;
 
+	if (!kern && IS_ENABLED(CONFIG_DISABLE_VSOCK_USER)) {
+		pr_warn("Vsock disabled for userspace\n");
+		return -EAFNOSUPPORT;
+	}
+
 	switch (sock->type) {
 	case SOCK_DGRAM:
 		sock->ops = &vsock_dgram_ops;
@@ -1961,10 +1966,12 @@ int __vsock_core_init(const struct vsock_transport *t, struct module *owner)
 	vsock_init_tables();
 
 	vsock_device.minor = MISC_DYNAMIC_MINOR;
-	err = misc_register(&vsock_device);
-	if (err) {
-		pr_err("Failed to register misc device\n");
-		goto err_reset_transport;
+	if (!IS_ENABLED(CONFIG_DISABLE_VSOCK_USER)) {
+		err = misc_register(&vsock_device);
+		if (err) {
+			pr_err("Failed to register misc device\n");
+			goto err_reset_transport;
+		}
 	}
 
 	err = proto_register(&vsock_proto, 1);	/* we want our slab */

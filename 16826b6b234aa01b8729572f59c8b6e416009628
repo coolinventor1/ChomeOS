@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c19c593_788c7a1e",
+        "filename": "drivers/gpu/drm/amd/display/dc/dce/dce_clocks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2018-12-11T22:41:13Z",
+      "side": 1,
+      "message": "Why this should make difference ? First time in both cases value should be false or do you see it any different?",
+      "range": {
+        "startLine": 649,
+        "startChar": 26,
+        "endLine": 649,
+        "endChar": 31
+      },
+      "revId": "16826b6b234aa01b8729572f59c8b6e416009628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

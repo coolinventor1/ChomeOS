@@ -13,7 +13,7 @@
 #include <linux/string.h>
 #include <linux/sysctl.h>
 
-/* protects csm_*_enabled, csm_host_port, and csm_vsocket */
+/* protects csm_*_enabled, csm_host_port, and csm_vsocket and configurations */
 DECLARE_RWSEM(csm_rwsem);
 
 /*
@@ -35,6 +35,8 @@ static struct dentry *csm_container_file;
 
 static void csm_update_config(schema_ConfigurationRequest *req)
 {
+	schema_ExecuteCollectorConfig *econf;
+
 	/* Expect the lock to be held before this call. */
 	BUG_ON(!rwsem_is_locked(&csm_rwsem));
 
@@ -43,6 +45,20 @@ static void csm_update_config(schema_ConfigurationRequest *req)
 
 	/* csm_enabled is true if any collector is enabled. */
 	csm_enabled = csm_container_enabled || csm_execute_enabled;
+
+	/* Clean-up existing configurations. */
+	kfree(csm_execute_config.envp_allowlist);
+	memset(&csm_execute_config, 0, sizeof(csm_execute_config));
+
+	if (csm_execute_enabled) {
+		econf = &req->execute_config;
+		csm_execute_config.argv_limit = econf->argv_limit;
+		csm_execute_config.envp_limit = econf->envp_limit;
+
+		/* Swap the allowlist so it is not freed on return. */
+		csm_execute_config.envp_allowlist = econf->envp_allowlist.arg;
+		econf->envp_allowlist.arg = NULL;
+	}
 }
 
 static int csm_enable(void)

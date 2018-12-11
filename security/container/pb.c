@@ -72,6 +72,31 @@ bool pb_encode_string_array(pb_ostream_t *stream, const pb_field_t *field,
 	return true;
 }
 
+/* Limit the encoded string size and return how many characters were added. */
+ssize_t pb_encode_string_field_limit(pb_ostream_t *stream,
+				     const pb_field_t *field,
+				     void * const *arg, size_t limit)
+{
+	char *str = (char *)*arg;
+	size_t length;
+
+	/* If the string is not set, skip this string. */
+	if (!str)
+		return 0;
+
+	if (!pb_encode_tag_for_field(stream, field))
+		return -EINVAL;
+
+	length = strlen(str);
+	if (length > limit)
+		length = limit;
+
+	if (!pb_encode_string(stream, (uint8_t*)str, length))
+		return -EINVAL;
+
+	return length;
+}
+
 bool pb_decode_string_array(pb_istream_t *stream, const pb_field_t *field,
 			    void **arg)
 {

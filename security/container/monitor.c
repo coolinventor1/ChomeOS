@@ -13,14 +13,17 @@
 #include <linux/string.h>
 #include <linux/sysctl.h>
 
-/* protects csm_*_enabled, csm_host_port, and csm_vsocket and configurations */
-DECLARE_RWSEM(csm_rwsem);
+/* protects csm_*_enabled and configurations. */
+DECLARE_RWSEM(csm_rwsem_config);
+
+/* protects csm_host_port and csm_vsocket. */
+DECLARE_RWSEM(csm_rwsem_vsocket);
 
 /*
  * Is monitoring enabled? Defaults to disabled.
- * These variables might be used without locking csm_rwsem to check if an LSM
- * hook can bail quickly. The semaphore is taken later to ensure CSM is still
- * enabled.
+ * These variables might be used without locking csm_rwsem_config to check if an
+ * LSM hook can bail quickly. The semaphore is taken later to ensure CSM is
+ * still enabled.
  *
  * csm_enabled is true if any collector is enabled.
  */
@@ -37,9 +40,9 @@ bool is_csm_enabled(void)
 {
 	bool ret;
 
-	down_read(&csm_rwsem);
+	down_read(&csm_rwsem_config);
 	ret = csm_enabled;
-	up_read(&csm_rwsem);
+	up_read(&csm_rwsem_config);
 
 	return ret;
 }
@@ -49,7 +52,7 @@ static void csm_update_config(schema_ConfigurationRequest *req)
 	schema_ExecuteCollectorConfig *econf;
 
 	/* Expect the lock to be held before this call. */
-	BUG_ON(!rwsem_is_locked(&csm_rwsem));
+	BUG_ON(!rwsem_is_locked(&csm_rwsem_config));
 
 	csm_container_enabled = req->container_config.enabled;
 	csm_execute_enabled = req->execute_config.enabled;
@@ -72,6 +75,24 @@ static void csm_update_config(schema_ConfigurationRequest *req)
 	}
 }
 
+int csm_update_config_from_buffer(void *data, size_t size)
+{
+	schema_ConfigurationRequest c = schema_ConfigurationRequest_init_zero;
+	pb_istream_t istream;
+
+	c.execute_config.envp_allowlist.funcs.decode = pb_decode_string_array;
+
+	istream = pb_istream_from_buffer(data, size);
+	if (!pb_decode(&istream, schema_ConfigurationRequest_fields, &c))
+		return -EINVAL;
+
+	down_write(&csm_rwsem_config);
+	csm_update_config(&c);
+	up_write(&csm_rwsem_config);
+
+	return 0;
+}
+
 #ifdef CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
 static struct dentry *csm_config_file;
 
@@ -85,8 +106,6 @@ static ssize_t csm_config_write(struct file *file, const char __user *buf,
 				size_t count, loff_t *ppos)
 {
 	ssize_t err = 0;
-	schema_ConfigurationRequest c = schema_ConfigurationRequest_init_zero;
-	pb_istream_t istream;
 	void *mem;
 
 	if (!capable(CAP_SYS_ADMIN))
@@ -101,20 +120,11 @@ static ssize_t csm_config_write(struct file *file, const char __user *buf,
 	if (IS_ERR(mem))
 		return PTR_ERR(mem);
 
-	c.execute_config.envp_allowlist.funcs.decode = pb_decode_string_array;
+	err = csm_update_config_from_buffer(mem, count);
 
-	istream = pb_istream_from_buffer(mem, count);
-	if (!pb_decode(&istream, schema_ConfigurationRequest_fields, &c)) {
-		err = -EINVAL;
-		goto out;
-	}
+	if (!err)
+		err = count;
 
-	down_write(&csm_rwsem);
-	csm_update_config(&c);
-	up_write(&csm_rwsem);
-
-	err = count;
-out:
 	kfree(mem);
 	return err;
 }
@@ -127,11 +137,10 @@ static const struct file_operations csm_config_fops = {
 
 static int csm_enable(void)
 {
-	int err;
 	schema_ConfigurationRequest req = schema_ConfigurationRequest_init_zero;
 
 	/* Expect the lock to be held before this call. */
-	BUG_ON(!rwsem_is_locked(&csm_rwsem));
+	BUG_ON(!rwsem_is_locked(&csm_rwsem_config));
 
 	/* Default configuration */
 	req.container_config.enabled = true;
@@ -139,8 +148,6 @@ static int csm_enable(void)
 	req.execute_config.argv_limit = UINT_MAX;
 	req.execute_config.envp_limit = UINT_MAX;
 	csm_update_config(&req);
-
-	vsock_enable();
 
 	return 0;
 }
@@ -150,9 +157,7 @@ static void csm_disable(void)
 	schema_ConfigurationRequest req = schema_ConfigurationRequest_init_zero;
 
 	/* Expect the lock to be held before this call. */
-	BUG_ON(!rwsem_is_locked(&csm_rwsem));
-
-	vsock_disable();
+	BUG_ON(!rwsem_is_locked(&csm_rwsem_config));
 
 	/* Zero configuration disable all collectors. */
 	csm_update_config(&req);
@@ -183,7 +188,7 @@ static ssize_t csm_enabled_write(struct file *file, const char __user *buf,
 	if (err)
 		return err;
 
-	down_write(&csm_rwsem);
+	down_write(&csm_rwsem_config);
 
 	if (enabled != csm_enabled) {
 		if (enabled) {
@@ -196,7 +201,7 @@ static ssize_t csm_enabled_write(struct file *file, const char __user *buf,
 	}
 	err = 0;
 out_unlock:
-	up_write(&csm_rwsem);
+	up_write(&csm_rwsem_config);
 	return err ?: count;
 }
 
@@ -383,23 +388,14 @@ static int __init csm_fs_init(void)
 						  NULL, &csm_config_fops);
 	if (IS_ERR(csm_config_file)) {
 		err = PTR_ERR(csm_config_file);
-		goto error_rm_container;
+		securityfs_remove(csm_container_file);
+		goto error_rm_enabled;
 	}
 #endif /* CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG */
-
-	err = vsock_setup_securityfs(csm_dir);
-	if (err) {
-#ifdef CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
-		securityfs_remove(csm_config_file);
-#endif /* CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG */
-		goto error_rm_container;
-	}
 
 	pr_info("created securityfs control files\n");
 	return 0;
 
-error_rm_container:
-	securityfs_remove(csm_container_file);
 error_rm_enabled:
 	securityfs_remove(csm_enabled_file);
 error_rmdir:
@@ -411,3 +407,4 @@ error:
 
 security_initcall(csm_hooks_init);
 late_initcall(csm_fs_init);
+late_initcall(vsock_late_initialize);

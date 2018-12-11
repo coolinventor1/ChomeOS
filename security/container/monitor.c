@@ -61,6 +61,56 @@ static void csm_update_config(schema_ConfigurationRequest *req)
 	}
 }
 
+#ifdef CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
+static struct dentry *csm_config_file;
+
+static ssize_t csm_config_read(struct file *file, char __user *buf,
+			       size_t count, loff_t *ppos)
+{
+	return -ENOTSUPP;
+}
+
+static ssize_t csm_config_write(struct file *file, const char __user *buf,
+				size_t count, loff_t *ppos)
+{
+	ssize_t err = 0;
+	schema_ConfigurationRequest c = schema_ConfigurationRequest_init_zero;
+	pb_istream_t istream;
+	void *mem;
+
+	/* No partial writes. */
+	if (*ppos != 0)
+		return -EINVAL;
+
+	/* Duplicate user memory to safely parse protobuf. */
+	mem = memdup_user(buf, count);
+	if (IS_ERR(mem))
+		return PTR_ERR(mem);
+
+	c.execute_config.envp_allowlist.funcs.decode = pb_decode_string_array;
+
+	istream = pb_istream_from_buffer(mem, count);
+	if (!pb_decode(&istream, schema_ConfigurationRequest_fields, &c)) {
+		err = -EINVAL;
+		goto out;
+	}
+
+	down_write(&csm_rwsem);
+	csm_update_config(&c);
+	up_write(&csm_rwsem);
+
+	err = count;
+out:
+	kfree(mem);
+	return err;
+}
+
+static const struct file_operations csm_config_fops = {
+	.read = csm_config_read,
+	.write = csm_config_write,
+};
+#endif /* CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG */
+
 static int csm_enable(void)
 {
 	int err;
@@ -300,9 +350,22 @@ static int __init csm_fs_init(void)
 		goto error_rm_enabled;
 	}
 
-	err = vsock_setup_securityfs(csm_dir);
-	if (err)
+#ifdef CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
+	csm_config_file = securityfs_create_file("config", 0644, csm_dir,
+						  NULL, &csm_config_fops);
+	if (IS_ERR(csm_config_file)) {
+		err = PTR_ERR(csm_config_file);
 		goto error_rm_container;
+	}
+#endif /* CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG */
+
+	err = vsock_setup_securityfs(csm_dir);
+	if (err) {
+#ifdef CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
+		securityfs_remove(csm_config_file);
+#endif /* CONFIG_SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG */
+		goto error_rm_container;
+	}
 
 	pr_info("created securityfs control files\n");
 	return 0;

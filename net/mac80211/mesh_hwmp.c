@@ -299,7 +299,7 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 {
 	struct ieee80211_tx_info *txinfo = IEEE80211_SKB_CB(skb);
 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *) skb->data;
-	int failed;
+	int failed, rate;
 	struct rate_info rinfo;
 
 	if (!ieee80211_is_data(hdr->frame_control))
@@ -316,8 +316,10 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 		mesh_plink_broken(sta);
 
 	sta_set_rate_info_tx(sta, &sta->tx_stats.last_rate, &rinfo);
-	ewma_mesh_tx_rate_avg_add(&sta->mesh->tx_rate_avg,
-				  cfg80211_calculate_bitrate(&rinfo));
+	rate = cfg80211_calculate_bitrate(&rinfo);
+	ewma_mesh_tx_rate_avg_add(&sta->mesh->tx_rate_avg, rate);
+	printk("rate:%d ewma:%d\n", rate,
+		ewma_mesh_tx_rate_avg_read(&sta->mesh->tx_rate_avg));
 }
 
 static u32 airtime_link_metric_get(struct ieee80211_local *local,

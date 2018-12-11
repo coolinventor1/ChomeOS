@@ -648,6 +648,9 @@ static bool dce_update_dfs_bypass(
 	enum signal_type signal_type = SIGNAL_TYPE_NONE;
 	bool was_active = clk_dce->dfs_bypass_active;
 	int i;
+	unsigned int total_count = 0;
+	unsigned int embedded_count = 0;
+
 
 	/* Disable DFS bypass by default. */
 	clk_dce->dfs_bypass_active = false;
@@ -660,22 +663,21 @@ static bool dce_update_dfs_bypass(
 	if (requested_clock_khz >= 400000)
 		goto update;
 
-	/* DFS-bypass should only be enabled on single stream setups */
-	if (context->stream_count != 1)
-		goto update;
-
-	/* Check that the stream's signal type is an embedded panel */
+	/* Check that the stream's signal type is an embedded panel and single stream */
 	for (i = 0; i < dc->res_pool->pipe_count; i++) {
 		if (res_ctx->pipe_ctx[i].stream) {
 			struct pipe_ctx *pipe_ctx = &res_ctx->pipe_ctx[i];
 
 			signal_type = pipe_ctx->stream->sink->link->connector_signal;
-			break;
+			if (signal_type == SIGNAL_TYPE_EDP ||
+				signal_type == SIGNAL_TYPE_LVDS)
+				embedded_count += 1;
+			else
+				total_count += 1;
 		}
 	}
 
-	if (signal_type == SIGNAL_TYPE_EDP ||
-		signal_type == SIGNAL_TYPE_LVDS)
+	if (embedded_count == 1 && total_count == 0)
 		clk_dce->dfs_bypass_active = true;
 
 update:

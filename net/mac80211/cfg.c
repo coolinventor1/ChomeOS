@@ -1212,6 +1212,8 @@ static void sta_apply_mesh_params(struct ieee80211_local *local,
 			ewma_mesh_tx_rate_avg_init(&sta->mesh->tx_rate_avg);
 			/* init at low value */
 			ewma_mesh_tx_rate_avg_add(&sta->mesh->tx_rate_avg, 10);
+			printk("ewma init:%d\n",
+				ewma_mesh_tx_rate_avg_read(&sta->mesh->tx_rate_avg));
 
 			break;
 		case NL80211_PLINK_LISTEN:

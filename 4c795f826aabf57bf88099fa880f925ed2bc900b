@@ -34,6 +34,24 @@
       "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cf7035_ae758971",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-12-12T07:34:22Z",
+      "side": 1,
+      "message": "If only \"mt8183-disp-mutex\" has no clock, I would like to add a variable no_clk in match data and no_clk is true when \"mt8183-disp-mutex\". If no_clk is true, just skip getting clock and do not print any message.",
+      "parentUuid": "ad28312d_461d2774",
+      "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -640,7 +640,10 @@
 };
 
 &scp {
-        status = "okay";
+	status = "okay";
+	mt8183-rpmsg {
+		compatible = "mediatek,mt8183-rpmsg";
+	};
 };
 
 &ssusb {

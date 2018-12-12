@@ -52,6 +52,24 @@
       "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e113be_f03d5dd0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-12-12T07:36:20Z",
+      "side": 1,
+      "message": "In addition, I would like adding no_clk checking to be an independent patch. In this patch, just let no_clk \u003d true for mt8183.",
+      "parentUuid": "c5cf7035_ae758971",
+      "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

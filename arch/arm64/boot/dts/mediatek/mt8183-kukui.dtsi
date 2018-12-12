@@ -144,6 +144,10 @@
 
 &scp {
 	status = "okay";
+
+	mt8183-scp {
+		compatible = "google,cros-ec-scp";
+	};
 };
 
 &i2c0 {

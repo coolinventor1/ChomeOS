@@ -194,6 +194,14 @@ struct platform_device *scp_get_plat_device(struct platform_device *pdev)
 }
 EXPORT_SYMBOL_GPL(scp_get_plat_device);
 
+struct rproc *scp_get_rproc(struct platform_device *pdev)
+{
+	struct mtk_scp *scp = platform_get_drvdata(pdev);
+
+	return scp->rproc;
+}
+EXPORT_SYMBOL_GPL(scp_get_rproc);
+
 static void scp_wdt_handler(struct mtk_scp *scp)
 {
 	rproc_report_crash(scp->rproc, RPROC_WATCHDOG);
@@ -514,8 +522,18 @@ static int mtk_scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto destroy_mutex;
 
-	return ret;
+	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
+		ret = devm_of_platform_populate(dev);
+		if (ret) {
+			dev_err(dev, "Failed to register sub-devices\n");
+			goto del_rproc;
+		}
+	}
 
+	return 0;
+
+del_rproc:
+	rproc_del(rproc);
 destroy_mutex:
 	mutex_destroy(&scp->scp_mutex);
 free_rproc:

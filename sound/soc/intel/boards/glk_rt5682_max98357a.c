@@ -397,8 +397,13 @@ static struct snd_soc_dai_link geminilake_dais[] = {
 		.name = "Glk Audio DMIC cap",
 		.stream_name = "dmiccap",
 		.cpu_dai_name = "DMIC Pin",
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_APOLLOLAKE)
 		.codec_name = "snd-soc-dummy",
 		.codec_dai_name = "snd-soc-dummy-dai",
+#else
+		.codec_name = "dmic-codec",
+		.codec_dai_name = "dmic-hifi",
+#endif
 		.platform_name = "0000:00:0e.0",
 		.init = NULL,
 		.dpcm_capture = 1,

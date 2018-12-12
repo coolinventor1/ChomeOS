@@ -106,15 +106,6 @@ int scp_ipi_send(struct platform_device *pdev,
 struct platform_device *scp_get_plat_device(struct platform_device *pdev);
 
 /**
- * scp_get_rproc - get SCP's rproc
- *
- * @pdev:	the platform device of the SCP.
- *
- * Return: Return NULL if failed. otherwise SCP's rproc.
- **/
-struct rproc *scp_get_rproc(struct platform_device *pdev);
-
-/**
  * scp_get_vdec_hw_capa - get video decoder hardware capability
  *
  * @pdev:	SCP platform device

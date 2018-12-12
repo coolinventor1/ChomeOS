@@ -194,15 +194,6 @@ struct platform_device *scp_get_plat_device(struct platform_device *pdev)
 }
 EXPORT_SYMBOL_GPL(scp_get_plat_device);
 
-struct rproc *scp_get_rproc(struct platform_device *pdev)
-{
-	struct mtk_scp *scp = platform_get_drvdata(pdev);
-
-	get_device(&scp->rproc->dev);
-	return scp->rproc;
-}
-EXPORT_SYMBOL_GPL(scp_get_rproc);
-
 static void scp_wdt_handler(struct mtk_scp *scp)
 {
 	rproc_report_crash(scp->rproc, RPROC_WATCHDOG);

@@ -1772,7 +1772,7 @@
 
 			operating-points-v2 = <&gpu_opp_table>;
 
-			interconnects = <&qnoc MASTER_GFX3D &qnoc SLAVE_EBI1>;
+			interconnects = <&rsc_hlos MASTER_GFX3D &rsc_hlos SLAVE_EBI1>;
 			interconnect-names = "gfx-mem";
 
 			qcom,gmu = <&gmu>;

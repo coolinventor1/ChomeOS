@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a40236d_2e74da49",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-13T09:20:58Z",
+      "side": 1,
+      "message": "Hmm, I wonder if we can just access -\u003edev.driver like this, without any locking. Let me check it.",
+      "revId": "8f804327575fb0959e9a96d36792389d3c142b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

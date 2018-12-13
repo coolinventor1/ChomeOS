@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "064476e6_b5b6880d",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-12-13T10:08:42Z",
+      "side": 1,
+      "message": "conflict",
+      "range": {
+        "startLine": 1292,
+        "startChar": 0,
+        "endLine": 1292,
+        "endChar": 7
+      },
+      "revId": "9671abeb1c53663a1339dae366f5865e163e4424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6da409_fdba9abb",
+        "filename": "sound/soc/codecs/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-12-13T10:08:42Z",
+      "side": 1,
+      "message": "conflict",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 12
+      },
+      "revId": "9671abeb1c53663a1339dae366f5865e163e4424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

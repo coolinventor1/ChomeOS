@@ -253,8 +253,11 @@ void led_classdev_unregister(struct led_classdev *led_cdev)
 	up_write(&led_cdev->trigger_lock);
 #endif
 
+<<<<<<< HEAD   (94dec0 CHROMIUM: mm: checking min_filelist_kbytes in global reclaim)
 	led_cdev->flags |= LED_UNREGISTERING;
 
+=======
+>>>>>>> BRANCH (640f85 Linux 4.4.167)
 	/* Stop blinking */
 	led_stop_software_blink(led_cdev);
 
@@ -262,8 +265,11 @@ void led_classdev_unregister(struct led_classdev *led_cdev)
 
 	flush_work(&led_cdev->set_brightness_work);
 
+<<<<<<< HEAD   (94dec0 CHROMIUM: mm: checking min_filelist_kbytes in global reclaim)
 	dev_dark_resume_remove_consumer(led_cdev->dev);
 
+=======
+>>>>>>> BRANCH (640f85 Linux 4.4.167)
 	device_unregister(led_cdev->dev);
 
 	down_write(&leds_list_lock);

@@ -88,6 +88,24 @@
       "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf81f1a_91a709a6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2018-12-13T07:55:04Z",
+      "side": 1,
+      "message": "this message is removed in next patch",
+      "parentUuid": "12d427bc_99ecc87e",
+      "revId": "4c795f826aabf57bf88099fa880f925ed2bc900b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

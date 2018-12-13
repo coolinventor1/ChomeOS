@@ -291,8 +291,7 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 
-	memcpy(scp->sram_base, fw->data, fw->size);
-	return ret;
+	return rproc_elf_load_segments(rproc, fw);
 }
 
 static int mtk_scp_start(struct rproc *rproc)
@@ -340,17 +339,17 @@ static void *mtk_scp_da_to_va(struct rproc *rproc, u64 da, int len)
 
 	if (da < scp->sram_size) {
 		offset = da;
-		if (offset > 0 && ((offset + len) < scp->sram_size)) {
+		if (offset >= 0 && ((offset + len) < scp->sram_size)) {
 			return (__force void *)(scp->sram_base + offset);
 		}
-	} else if (da > scp->sram_size && da < (scp->sram_size + MAX_CODE_SIZE)) {
+	} else if (da >= scp->sram_size && da < (scp->sram_size + MAX_CODE_SIZE)) {
 		offset = da - scp->sram_size;
-		if (offset > 0 && (offset + len) < MAX_CODE_SIZE) {
+		if (offset >= 0 && (offset + len) < MAX_CODE_SIZE) {
 			return scp->cpu_addr + offset;
 		}
 	} else {
 		offset = da - scp->phys_addr;
-		if (offset > 0 && (offset + len) < (scp->dram_size - MAX_CODE_SIZE)) {
+		if (offset >= 0 && (offset + len) < (scp->dram_size - MAX_CODE_SIZE)) {
 			return scp->cpu_addr + offset;
 		}
 	}

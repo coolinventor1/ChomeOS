@@ -510,10 +510,14 @@ static void __device_links_no_driver(struct device *dev)
 		if (link->flags & DL_FLAG_STATELESS)
 			continue;
 
-		if (link->flags & DL_FLAG_AUTOREMOVE_CONSUMER)
-			kref_put(&link->kref, __device_link_del);
-		else if (link->status != DL_STATE_SUPPLIER_UNBIND)
+		if (link->flags & DL_FLAG_AUTOREMOVE_CONSUMER) {
+			/* The link should be removed if there is no driver. */
+			do {
+				kref_put(&link->kref, __device_link_del);
+			} while (kref_read(&link->kref));
+		} else if (link->status != DL_STATE_SUPPLIER_UNBIND) {
 			WRITE_ONCE(link->status, DL_STATE_AVAILABLE);
+		}
 	}
 
 	dev->links.status = DL_DEV_NO_DRIVER;
@@ -555,8 +559,11 @@ void device_links_driver_cleanup(struct device *dev)
 		 * has moved to DL_STATE_SUPPLIER_UNBIND.
 		 */
 		if (link->status == DL_STATE_SUPPLIER_UNBIND &&
-		    link->flags & DL_FLAG_AUTOREMOVE_SUPPLIER)
-			kref_put(&link->kref, __device_link_del);
+		    link->flags & DL_FLAG_AUTOREMOVE_SUPPLIER) {
+			do {
+				kref_put(&link->kref, __device_link_del);
+			} while (kref_read(&link->kref));
+		}
 
 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
 	}

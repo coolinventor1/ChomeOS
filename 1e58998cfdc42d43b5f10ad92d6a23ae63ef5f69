@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e257d878_3569207b",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-12-14T18:59:15Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "1e58998cfdc42d43b5f10ad92d6a23ae63ef5f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3ec389f_2b46f2bd",
+        "filename": "drivers/platform/chrome/cros_usbpd_logger.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-12-14T18:59:15Z",
+      "side": 1,
+      "message": "rename cros_usb_pd_logger_data",
+      "revId": "1e58998cfdc42d43b5f10ad92d6a23ae63ef5f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

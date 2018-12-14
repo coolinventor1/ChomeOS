@@ -39,6 +39,30 @@
       "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1c69ce_d71ad004",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131459
+      },
+      "writtenOn": "2018-12-14T05:35:35Z",
+      "side": 1,
+      "message": "By sync with Weiyi/JamesJJ, the implement of CCF are different in different project.\nWe cannot assume clock is enabled.",
+      "parentUuid": "e55033cf_f59b4a67",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

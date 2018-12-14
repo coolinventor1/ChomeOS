@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db918fa6_e36de7ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-14T22:17:37Z",
+      "side": 1,
+      "message": "CHROMIUM: config: AMD: (re)-enable VCE",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17abb27d_31a53789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-14T22:17:37Z",
+      "side": 1,
+      "message": "afaict, this CL doesn\u0027t actually fix any issues?\n\nI think what you mean is \"Re-enable VCE so we can start field test it and determine if there are still any issues with it now that known S3 issue in the the SMU firmware has been fixed.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6d3a9f_6be4ba42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-14T22:17:37Z",
+      "side": 1,
+      "message": "CQ-DEPEND\u003d\u003cCL that updates BIOS to include the SMU firmware with fix to known hang during S3\u003e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

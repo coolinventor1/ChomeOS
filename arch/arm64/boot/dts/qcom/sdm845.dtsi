@@ -120,6 +120,7 @@
 			enable-method = "psci";
 			next-level-cache = <&L2_0>;
 			qcom,freq-domain = <&cpufreq_hw 0>;
+			dynamic-power-coefficient = <1000>;
 
 			L2_0: l2-cache {
 				compatible = "cache";
@@ -179,6 +180,7 @@
 			enable-method = "psci";
 			next-level-cache = <&L2_400>;
 			qcom,freq-domain = <&cpufreq_hw 1>;
+			dynamic-power-coefficient = <5000>;
 
 			L2_400: l2-cache {
 				compatible = "cache";

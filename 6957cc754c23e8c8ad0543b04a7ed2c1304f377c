@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0581088d_2baefa79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T06:52:29Z",
+      "side": 1,
+      "message": "Hmm, it looks like the patch didn\u0027t actually reach the mailing lists. That\u0027s not good.\n\nIt\u0027s probably because it includes a text/html part. Did you send it using git send-email?\n\nPlease make sure that the messages sent from your side are correct. You can send the patch just to me first and I can check the message source.\n\nThen we should resend it as [RFC PATCH] and a comment (below the diffstat) saying that it\u0027s needed for some downstream code and we\u0027re just sending for review to confirm the idea and also in case someone else needs it.",
+      "revId": "6957cc754c23e8c8ad0543b04a7ed2c1304f377c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

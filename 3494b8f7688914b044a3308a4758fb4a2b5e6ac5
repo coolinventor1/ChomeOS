@@ -63,6 +63,30 @@
       "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee26d3d_47185c77",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-12-14T05:38:19Z",
+      "side": 1,
+      "message": "Enable and disable should be pair. When to disable inter_clk ?",
+      "parentUuid": "7a1c69ce_d71ad004",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "badf2606_098832de",
+        "filename": "drivers/platform/chrome/wilco_ec_properties.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-14T21:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90e3b50_dc88160e",
+      "range": {
+        "startLine": 97,
+        "startChar": 51,
+        "endLine": 97,
+        "endChar": 68
+      },
+      "revId": "677032aaf7bee02423a2a2165ea5edf3485baf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec3cc3d_177d94d7",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "677032aaf7bee02423a2a2165ea5edf3485baf7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f639793_d8379fbd",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-14T21:44:08Z",
+      "side": 1,
+      "message": "You mean just change the label to \"err\" to imply something went wrong? Done.",
+      "parentUuid": "fec3cc3d_177d94d7",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "677032aaf7bee02423a2a2165ea5edf3485baf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

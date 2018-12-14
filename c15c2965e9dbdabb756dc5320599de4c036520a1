@@ -190,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "0a5d963e_a9f48efd",
+        "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-14T19:19:43Z",
+      "side": 1,
+      "message": "Added an explanation \"Legacy (non-Chrome-specific) sysfs attributes for Wilco EC\" in PS4",
+      "parentUuid": "2f9e9c3d_284beb9b",
+      "revId": "c15c2965e9dbdabb756dc5320599de4c036520a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7731ff4_f40481e3",
         "filename": "drivers/platform/chrome/wilco_ec_legacy.h",
         "patchSetId": 1

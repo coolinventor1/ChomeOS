@@ -100,7 +100,6 @@
 	do {								\
 		if (condition) {				\
 			ipa_err("ipa_bug_on(%s) failed!\n", #condition); \
-			ipa_bug();					\
 		}							\
 	} while (0)
 

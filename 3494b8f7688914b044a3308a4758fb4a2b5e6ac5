@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48efd7fc_1e8c5e4a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-12-14T02:15:21Z",
+      "side": 1,
+      "message": "Sort according alphabetical order",
+      "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55033cf_f59b4a67",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-12-14T02:15:21Z",
+      "side": 1,
+      "message": "Why do you need enable clock but previous don\u0027t?",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 26
+      },
+      "revId": "3494b8f7688914b044a3308a4758fb4a2b5e6ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "efc8ebeac6691a270dafad19e94492aadd93b375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2010dba_3fbc67d2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-12-14T00:58:34Z",
+      "side": 1,
+      "message": "True, but then I would have to say\n\n   batch_len \u003d state-\u003elast_batch_len[id] - 1;\n\nin the cross-batch case - as well as be careful in checking for the 0 case before I do any subtraction\n\nIs there any strong reason to want to say sample_idx \u003d batch_len in all cases? Naively, to me the code seems more readable as written (and I already got it wrong once trying to be smart :-)\n\nIf you still want me to go with batch_len+1, that\u0027s fine and I\u0027ll do that - just want to raise a counterargument",
+      "parentUuid": "eef867c2_8f0c2c27",
+      "revId": "efc8ebeac6691a270dafad19e94492aadd93b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

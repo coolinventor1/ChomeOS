@@ -36,6 +36,17 @@ static struct dentry *csm_dir;
 static struct dentry *csm_enabled_file;
 static struct dentry *csm_container_file;
 
+bool is_csm_enabled(void)
+{
+	bool ret;
+
+	down_read(&csm_rwsem_config);
+	ret = csm_enabled;
+	up_read(&csm_rwsem_config);
+
+	return ret;
+}
+
 static void csm_update_config(schema_ConfigurationRequest *req)
 {
 	schema_ExecuteCollectorConfig *econf;

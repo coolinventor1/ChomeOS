@@ -224,6 +224,10 @@ out_free:
 int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 		       const void *src_struct)
 {
+	/* Check with locks that CSM is enabled before sending events. */
+	if (!is_csm_enabled())
+		return -ENOTSUPP;
+
 	return csm_sendproto(CSM_MSG_EVENT_PROTO, gfp_mask, fields, src_struct);
 }
 

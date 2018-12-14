@@ -53,6 +53,7 @@ extern struct execute_config csm_execute_config;
 #define STDERR_FILENO	2
 
 /* monitor functions */
+bool is_csm_enabled(void);
 int csm_update_config_from_buffer(void *data, size_t size);
 
 /* vsock functions */

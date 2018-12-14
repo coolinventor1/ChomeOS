@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f6c82483_ca7a4b98",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-12-14T21:16:37Z",
+      "side": 1,
+      "message": "Could you split this in 2 lines?\n\nI\u0027m wondering if we should just put this at the top where we declare the variables.\nThen remove it from here.\nThen it\u0027s obvious the first branch of this if is an exception.",
+      "range": {
+        "startLine": 591,
+        "startChar": 17,
+        "endLine": 591,
+        "endChar": 26
+      },
+      "revId": "efc8ebeac6691a270dafad19e94492aadd93b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eef867c2_8f0c2c27",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 1

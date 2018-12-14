@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3cd399a_9df03958",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "What are the \"+ \" doing here?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09afd7a8_1cab87bb",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "Line longer than 80 characters.",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bd1308_8dd2d9b2",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "I think `bayer_table` was a better name.",
+      "range": {
+        "startLine": 416,
+        "startChar": 6,
+        "endLine": 416,
+        "endChar": 15
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0170200d_a7c9c6ec",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "We don\u0027t need the _s suffix anymore.",
+      "range": {
+        "startLine": 436,
+        "startChar": 30,
+        "endLine": 436,
+        "endChar": 32
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aabbba0_b055383b",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "Hmm, didn\u0027t the original notation actually have more sense? It\u0027s confusing that the comment says that for a s0.14 fixed point integer the range is [-16384, 16383]. Also, why for some of the s0.14, it\u0027s [-16384, 16383] and for some [-8192, 8191]?",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1c82cb_2a5705d6",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-14T09:34:52Z",
+      "side": 1,
+      "message": "We can rename the types to remove the _s suffixes.",
+      "range": {
+        "startLine": 2465,
+        "startChar": 0,
+        "endLine": 2467,
+        "endChar": 33
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

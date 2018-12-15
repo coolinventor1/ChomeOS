@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c01fbbe_36a24314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-12-15T02:23:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db918fa6_e36de7ed",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17abb27d_31a53789",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e3b95729_48085051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-12-15T02:23:32Z",
+      "side": 1,
+      "message": "Yes Dan, have reworded it accordingly.",
+      "parentUuid": "17abb27d_31a53789",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d6d3a9f_6be4ba42",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-14T22:17:37Z",
       "side": 1,
       "message": "CQ-DEPEND\u003d\u003cCL that updates BIOS to include the SMU firmware with fix to known hang during S3\u003e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "bf6a719d5274ec56069851656b20389a637c9120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbebfc26_9b89c2f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-12-15T02:23:32Z",
+      "side": 1,
+      "message": "I think the CL is https://chrome-internal-review.googlesource.com/c/chromeos/overlays/chipset-stnyridge-private/+/726388\n have marked the same, please correct if am wrong.",
+      "parentUuid": "3d6d3a9f_6be4ba42",
       "range": {
         "startLine": 11,
         "startChar": 0,

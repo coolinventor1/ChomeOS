@@ -4,31 +4,38 @@
  */
 
 #include <linux/bitfield.h>
+#include <linux/cpu_cooling.h>
+#include <linux/cpu.h>
 #include <linux/cpufreq.h>
+#include <linux/energy_model.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/pm_opp.h>
 #include <linux/slab.h>
 
 #define LUT_MAX_ENTRIES			40U
 #define LUT_SRC				GENMASK(31, 30)
 #define LUT_L_VAL			GENMASK(7, 0)
 #define LUT_CORE_COUNT			GENMASK(18, 16)
+#define LUT_MV				GENMASK(11, 0)
 #define LUT_ROW_SIZE			32
 #define CLK_HW_DIV			2
 
 /* Register offsets */
 #define REG_ENABLE			0x0
-#define REG_LUT_TABLE			0x110
 #define REG_PERF_STATE			0x920
+#define REG_LUT_TABLE			0x110
+#define LUT_OFFSET_VOLTAGE		0x04
 
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;
 
 struct cpufreq_qcom {
 	void __iomem *iomem;
+	struct thermal_cooling_device *cdev;
 };
 
 static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
@@ -78,9 +85,15 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 				    struct cpufreq_policy *policy)
 {
 	struct device *dev = &global_pdev->dev;
+	struct device *cpu_dev;
 	u32 data, src, lval, i, core_count, prev_cc = 0, prev_freq = 0, freq;
 	unsigned int max_cores = cpumask_weight(policy->cpus);
 	struct cpufreq_frequency_table	*table;
+	unsigned long opp_mV;
+
+	cpu_dev = get_cpu_device(policy->cpu);
+	if (!cpu_dev)
+		return -ENODEV;
 
 	table = kcalloc(LUT_MAX_ENTRIES + 1, sizeof(*table), GFP_KERNEL);
 	if (!table)
@@ -98,13 +111,21 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 		else
 			freq = cpu_hw_rate / 1000;
 
-		/* Ignore boosts in the middle of the table */
-		if (core_count != max_cores) {
-			table[i].frequency = CPUFREQ_ENTRY_INVALID;
-		} else {
+		if (core_count == max_cores) {
 			table[i].frequency = freq;
 			dev_dbg(dev, "index=%d freq=%d, core_count %d\n", i,
 				freq, core_count);
+
+			if (freq != prev_freq) {
+				data = readl_relaxed(cfq->iomem + REG_LUT_TABLE +
+						     i * LUT_ROW_SIZE +
+						     LUT_OFFSET_VOLTAGE);
+				opp_mV = FIELD_GET(LUT_MV, data);
+				dev_pm_opp_add(cpu_dev, freq * 1000, opp_mV * 1000);
+			}
+		} else {
+			/* Ignore boosts in the middle of the table */
+			table[i].frequency = CPUFREQ_ENTRY_INVALID;
 		}
 
 		/*
@@ -167,7 +188,14 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct resource *res;
 	struct cpufreq_qcom *cfq;
 	void __iomem *base;
+	struct device *cpu_dev;
+	int nr_opp;
+	struct em_data_callback em_cb = EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
 	int ret, index;
+
+	cpu_dev = get_cpu_device(policy->cpu);
+	if (!cpu_dev)
+		return -EINVAL;
 
 	cpu_np = of_cpu_device_node_get(policy->cpu);
 	if (!cpu_np)
@@ -218,6 +246,12 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto err_free_cfq;
 	}
 
+	nr_opp = dev_pm_opp_get_opp_count(cpu_dev);
+
+	ret = em_register_perf_domain(policy->cpus, nr_opp, &em_cb);
+	if (ret)
+		dev_warn(dev, "failed to register CPU perf domain %d\n", index);
+
 	policy->fast_switch_possible = true;
 
 	return 0;
@@ -234,11 +268,41 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 {
 	struct cpufreq_qcom *cfq = policy->driver_data;
 
+	if (cfq->cdev)
+		thermal_cooling_device_unregister(cfq->cdev);
+
+	dev_pm_opp_cpumask_remove_table(policy->cpus);
 	kfree(policy->freq_table);
 	devm_kfree(&global_pdev->dev, cfq);
 	devm_iounmap(&global_pdev->dev, cfq->iomem);
 
 	return 0;
+}
+
+static void qcom_cpufreq_hw_ready(struct cpufreq_policy *policy)
+{
+	int cpu = policy->cpu;
+	struct device_node *np;
+	struct cpufreq_qcom *cfq;
+
+	np = of_cpu_device_node_get(cpu);
+	if (WARN_ON(!np))
+		return;
+
+	if (!of_find_property(np, "#cooling-cells", NULL))
+		goto no_cdev;
+
+	cfq = policy->driver_data;
+
+	cfq->cdev = of_cpufreq_cooling_register(policy);
+	if (IS_ERR(cfq->cdev)) {
+		pr_err("running cpufreq without cooling device for CPU%d: %ld\n",
+		       cpu, PTR_ERR(cfq->cdev));
+		cfq->cdev = NULL;
+	}
+
+no_cdev:
+	of_node_put(np);
 }
 
 static struct freq_attr *qcom_cpufreq_hw_attr[] = {
@@ -255,6 +319,7 @@ static struct cpufreq_driver cpufreq_qcom_hw_driver = {
 	.get		= qcom_cpufreq_hw_get,
 	.init		= qcom_cpufreq_hw_cpu_init,
 	.exit		= qcom_cpufreq_hw_cpu_exit,
+	.ready		= qcom_cpufreq_hw_ready,
 	.fast_switch    = qcom_cpufreq_hw_fast_switch,
 	.name		= "qcom-cpufreq-hw",
 	.attr		= qcom_cpufreq_hw_attr,
@@ -314,7 +379,7 @@ static int __init qcom_cpufreq_hw_init(void)
 {
 	return platform_driver_register(&qcom_cpufreq_hw_driver);
 }
-subsys_initcall(qcom_cpufreq_hw_init);
+device_initcall(qcom_cpufreq_hw_init);
 
 static void __exit qcom_cpufreq_hw_exit(void)
 {

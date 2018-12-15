@@ -13,7 +13,7 @@ message ConfigurationRequest {
 message ExecuteCollectorConfig {
   bool enabled = 1;
 
-  // truncate argv/envp if cumulative length exceeds limit (0 = no limit)
+  // truncate argv/envp if cumulative length exceeds limit
   uint32 argv_limit = 2;
   uint32 envp_limit = 3;
 

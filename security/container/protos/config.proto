@@ -17,7 +17,10 @@ message ExecuteCollectorConfig {
   uint32 argv_limit = 2;
   uint32 envp_limit = 3;
 
-  repeated string envp_allowlist = 4;  // names of envp variables to report
+  // If specified, only report the named environment variables.  An
+  // empty envp_allowlist indicates that all environment variables
+  // should be reported up to a cumulative total of envp_limit bytes.
+  repeated string envp_allowlist = 4;
 }
 
 // Report success or failure of previous ConfigurationRequest

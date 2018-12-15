@@ -258,13 +258,17 @@ static int handle_ingress_format(struct net_device *dev,
 	aggr_count = IPA_GENERIC_AGGR_PKT_LIMIT;
 	aggr_active = false;
 
-	if (in->u.data & RMNET_IOCTL_INGRESS_FORMAT_CHECKSUM)
+	if (in->u.data & RMNET_IOCTL_INGRESS_FORMAT_CHECKSUM) {
+		printk("==== INGRESS_FORMAT_CHECKSUM\n");
 		offload_type = IPA_CS_OFFLOAD_DL;
+	}
 
 	if (in->u.data & RMNET_IOCTL_INGRESS_FORMAT_AGG_DATA) {
 		aggr_bytes = in->u.ingress_format.agg_size;
 		aggr_count = in->u.ingress_format.agg_count;
 		aggr_active = true;
+		printk("==== INGRESS_FORMAT_AGGREGATION(bytes=%u, count=%u)\n", 
+				aggr_bytes, aggr_count);
 	}
 
 	if (aggr_bytes > ipa_reg_aggr_max_byte_limit())
@@ -355,12 +359,14 @@ static int handle_egress_format(struct net_device *dev,
 	header_align = 0;
 
 	if (e->u.data & RMNET_IOCTL_EGRESS_FORMAT_CHECKSUM) {
+		printk("==== EGRESS_FORMAT_CHECKSUM\n");
 		offload_type = IPA_CS_OFFLOAD_UL;
 		header_offset = sizeof(struct rmnet_map_header_s) / 4;
 		header_size += sizeof(u32);
 	}
 
 	if (e->u.data & RMNET_IOCTL_EGRESS_FORMAT_AGGREGATION) {
+		printk("==== EGRESS_FORMAT_AGGREGATION\n");
 		aggr_en = IPA_ENABLE_DEAGGR;
 		aggr_type = IPA_QCMAP;
 		length_offset = offsetof(struct rmnet_map_header_s, pkt_len);
@@ -451,20 +457,25 @@ static int ipa_wwan_ioctl_extended(struct net_device *dev, void __user *data)
 
 	switch (edata.extended_ioctl) {
 	case RMNET_IOCTL_GET_SUPPORTED_FEATURES:	/* Get features */
+		printk("==== GET_SUPPORTED_FEATURES\n");
 		edata.u.data = RMNET_IOCTL_FEAT_NOTIFY_MUX_CHANNEL;
 		edata.u.data |= RMNET_IOCTL_FEAT_SET_EGRESS_DATA_FORMAT;
 		edata.u.data |= RMNET_IOCTL_FEAT_SET_INGRESS_DATA_FORMAT;
 		goto copy_out;
 
 	case RMNET_IOCTL_GET_EPID:			/* Get endpoint ID */
+		printk("==== GET_EPID\n");
 		edata.u.data = 1;
 		goto copy_out;
 
 	case RMNET_IOCTL_GET_DRIVER_NAME:		/* Get driver name */
+		printk("==== GET_DRIVER_NAME\n");
 		memcpy(&edata.u.if_name, rmnet_ipa_ctx->dev->name, IFNAMSIZ);
 		goto copy_out;
 
 	case RMNET_IOCTL_ADD_MUX_CHANNEL:		/* Add MUX ID */
+		printk("==== ADD_MUX_CHANNEL(%u)\n",
+				edata.u.rmnet_mux_val.mux_id);
 		return ipa_wwan_add_mux_channel(edata.u.rmnet_mux_val.mux_id);
 
 	case RMNET_IOCTL_SET_EGRESS_DATA_FORMAT:	/* Egress data format */
@@ -474,6 +485,7 @@ static int ipa_wwan_ioctl_extended(struct net_device *dev, void __user *data)
 		return handle_ingress_format(dev, &edata) ? -EFAULT : 0;
 
 	case RMNET_IOCTL_GET_EP_PAIR:			/* Get endpoint pair */
+		printk("==== GET_EP_PAIR\n");
 		edata.u.ipa_ep_pair.consumer_pipe_num =
 				ipa_client_ep_id(IPA_CLIENT_APPS_WAN_PROD);
 		edata.u.ipa_ep_pair.producer_pipe_num =
@@ -481,6 +493,7 @@ static int ipa_wwan_ioctl_extended(struct net_device *dev, void __user *data)
 		goto copy_out;
 
 	case RMNET_IOCTL_GET_SG_SUPPORT:		/* Get SG support */
+		printk("==== GET_SG_SUPPORT\n");
 		edata.u.data = 1;	/* Scatter/gather is always supported */
 		goto copy_out;
 
@@ -501,9 +514,11 @@ static int ipa_wwan_ioctl_extended(struct net_device *dev, void __user *data)
 	case RMNET_IOCTL_SET_SLEEP_STATE:		/* Set sleep state */
 	case RMNET_IOCTL_SET_XLAT_DEV_INFO:		/* xlat dev name */
 	case RMNET_IOCTL_DEREGISTER_DEV:		/* Deregister netdev */
+		printk("==== EXT UNSUPPORTED 0x%08x\n", edata.extended_ioctl);
 		return -ENOTSUPP;	/* Defined, but unsupported command */
 
 	default:
+		printk("==== EXT UNRECOGNIZED 0x%08x\n", edata.extended_ioctl);
 		return -EINVAL;		/* Invalid (unrecognized) command */
 	}
 
@@ -525,6 +540,8 @@ static int ipa_wwan_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
 	/* These features are implied; alternatives are not supported */
 	case RMNET_IOCTL_SET_LLP_IP:		/* RAW IP protocol */
 	case RMNET_IOCTL_SET_QOS_DISABLE:	/* QoS header disabled */
+		printk("==== %s\n", cmd == RMNET_IOCTL_SET_LLP_IP ?
+				"SET_LLP_IP" : "SET_QOS_DISABLE");
 		return 0;
 
 	/* These features are not supported; use alternatives */
@@ -534,24 +551,29 @@ static int ipa_wwan_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
 	case RMNET_IOCTL_FLOW_ENABLE:		/* Flow enable */
 	case RMNET_IOCTL_FLOW_DISABLE:		/* Flow disable */
 	case RMNET_IOCTL_FLOW_SET_HNDL:		/* Set flow handle */
+		printk("==== UNSUPPORTED 0x%08x\n", cmd);
 		return -ENOTSUPP;
 
 	case RMNET_IOCTL_GET_LLP:		/* Get link protocol */
+		printk("==== GET_LLP\n");
 		ioctl_data.u.operation_mode = RMNET_MODE_LLP_IP;
 		goto copy_out;
 
 	case RMNET_IOCTL_GET_QOS:		/* Get QoS header state */
+		printk("==== GET_QOS\n");
 		ioctl_data.u.operation_mode = RMNET_MODE_NONE;
 		goto copy_out;
 
 	case RMNET_IOCTL_OPEN:			/* Open transport port */
 	case RMNET_IOCTL_CLOSE:			/* Close transport port */
+		printk("==== %s\n", cmd == RMNET_IOCTL_OPEN ? "OPEN" : "CLOSE");
 		return 0;
 
 	case RMNET_IOCTL_EXTENDED:		/* Extended IOCTLs */
 		return ipa_wwan_ioctl_extended(dev, data);
 
 	default:
+		printk("==== UNRECOGNIZED 0x%08x\n", cmd);
 		return -EINVAL;
 	}
 

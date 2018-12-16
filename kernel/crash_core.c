@@ -314,6 +314,62 @@ static int __init parse_crashkernel_dummy(char *arg)
 }
 early_param("crashkernel", parse_crashkernel_dummy);
 
+#ifdef CONFIG_ZONE_CRASH
+/*
+ * Find 'crashzone' command line parameter(s) and use the last one.
+ * We support legacy explicit size specification, e.g. 'crashzone=80M'
+ * and a single 'crashzone' flag, meaning the kernel will pick the size
+ * (recommended). Minimum size is enforced.
+ */
+int __init parse_crashzone(const char *cmdline,
+			   unsigned long long min_size,
+			   unsigned long long *zone_size)
+{
+	const char param[] = "crashzone";
+	const char *p, *cz = NULL;
+	unsigned long long size = 0;
+
+	p = strstr(cmdline, param);
+	while (p) {
+		if (p == cmdline || p[-1] == ' ') {
+			p += sizeof(param) - 1;
+			if (*p == '=') {
+				cz = ++p;
+				size = 0;
+			} else if (!*p || *p == ' ') {
+				cz = NULL;
+				size = min_size;
+			}
+		} else {
+			p += sizeof(param) - 1;
+		}
+		p = strstr(p, param);
+	}
+
+	if (cz) {
+		char *tmp;
+
+		size = memparse(cz, &tmp);
+		if (tmp == cz) {
+			pr_warn("crashzone: memory value expected\n");
+			return -EINVAL;
+		}
+		if (size < min_size) {
+			pr_warn("crashzone: size - %lu MB is too small, "
+				"forcing %lu MB\n",
+				(unsigned long)(size >> 20),
+				(unsigned long)(min_size >> 20));
+			size = min_size;
+		}
+	} else if (!size) {
+		return -EINVAL;
+	}
+
+	*zone_size = size;
+	return 0;
+}
+#endif	/* CONFIG_ZONE_CRASH */
+
 Elf_Word *append_elf_note(Elf_Word *buf, char *name, unsigned int type,
 			  void *data, size_t data_len)
 {

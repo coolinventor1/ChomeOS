@@ -485,29 +485,14 @@ static int __init reserve_crashkernel_low(void)
 
 #ifdef CONFIG_ZONE_CRASH
 
-#define MIN_ZONE_CRASH_SIZE	(16 * 1024 * 1024)
+#define MIN_ZONE_CRASH_SIZE	(80 * 1024 * 1024)
 static void __init reserve_crash_zone(void)
 {
 	const unsigned long long alignment = 2 * 1024 * 1024;
 	unsigned long long size, base, start;
-	char *p = boot_command_line, *cz = NULL;
-	const char param[] = "crashzone=";
 
-	/* find 'crashzone' parameter and use the last one */
-	p = strstr(p, param);
-	while (p) {
-		cz = p;
-		p = strstr(p + 1, param);
-	}
-	if (!cz)
+	if (parse_crashzone(boot_command_line, MIN_ZONE_CRASH_SIZE, &size))
 		return;
-
-	cz += sizeof(param) - 1;
-	size = memparse(cz, NULL);
-	if (size < MIN_ZONE_CRASH_SIZE) {
-		pr_warn("invalid crash zone size - %s\n", cz);
-		return;
-	}
 
 	/* Make sure crash zone doesn't overlap with (optional) ZONE_DMA. */
 	start = MAX_DMA_PFN << PAGE_SHIFT;

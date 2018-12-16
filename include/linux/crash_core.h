@@ -84,4 +84,21 @@ int parse_crashkernel_high(char *cmdline, unsigned long long system_ram,
 int parse_crashkernel_low(char *cmdline, unsigned long long system_ram,
 		unsigned long long *crash_size, unsigned long long *crash_base);
 
+#ifdef CONFIG_ZONE_CRASH
+/*
+ * Find and parse crashzone[=xM] parameter in kernel command line,
+ * enforcing minimum zone size.
+ */
+int __init parse_crashzone(const char *cmdline,
+			   unsigned long long min_size,
+			   unsigned long long *zone_size);
+#else
+static inline int parse_crashzone(const char *cmdline,
+				  unsigned long long min_size,
+				  unsigned long long *zone_size)
+{
+	return -EINVAL;
+}
+#endif
+
 #endif /* LINUX_CRASH_CORE_H */

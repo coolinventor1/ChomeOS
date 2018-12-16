@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "253d55c4_b2fe8542",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-16T21:50:12Z",
+      "side": 1,
+      "message": "No, the CL this needs to block on hasn\u0027t been created yet.  It is the one that changes the in-system RW BIOS version to a grunt-firmware branch built BIOS that contains the new SMU.",
+      "revId": "d99b9bae546cce484ed202fd4d370e83b95ed853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

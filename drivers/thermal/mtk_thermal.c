@@ -186,6 +186,7 @@ struct mtk_thermal_data {
 	const int cali_val;
 	const int num_controller;
 	const struct thermal_controller *tscpu_g_tc;
+	bool sel_bank;
 	struct thermal_bank_cfg bank_data[];
 };
 
@@ -324,6 +325,7 @@ static const struct mtk_thermal_data mt8173_thermal_data = {
 	.cali_val = MT8173_CALIBRATION,
 	.num_controller = ARRAY_SIZE(mt8173_tc),
 	.tscpu_g_tc = mt8173_tc,
+	.sel_bank = 1,
 	.bank_data = {
 		{
 			.num_sensors = 2,
@@ -361,6 +363,7 @@ static const struct mtk_thermal_data mt2701_thermal_data = {
 	.cali_val = MT2701_CALIBRATION,
 	.num_controller = ARRAY_SIZE(mt2701_tc),
 	.tscpu_g_tc = mt2701_tc,
+	.sel_bank = 1,
 	.bank_data = {
 		{
 			.num_sensors = 3,
@@ -389,6 +392,7 @@ static const struct mtk_thermal_data mt2712_thermal_data = {
 	.cali_val = MT2712_CALIBRATION,
 	.num_controller = ARRAY_SIZE(mt2712_tc),
 	.tscpu_g_tc = mt2712_tc,
+	.sel_bank = 1,
 	.bank_data = {
 		{
 			.num_sensors = 4,
@@ -411,6 +415,7 @@ static const struct mtk_thermal_data mt7622_thermal_data = {
 	.cali_val = MT7622_CALIBRATION,
 	.num_controller = ARRAY_SIZE(mt7622_tc),
 	.tscpu_g_tc = mt7622_tc,
+	.sel_bank = 1,
 	.bank_data = {
 		{
 			.num_sensors = 1,
@@ -459,10 +464,14 @@ static void mtk_thermal_get_bank(struct mtk_thermal_bank *bank)
 
 	mutex_lock(&mt->lock);
 
-	val = readl(mt->thermal_base + PTPCORESEL);
-	val &= ~0xf;
-	val |= bank->id;
-	writel(val, mt->thermal_base + PTPCORESEL);
+	if (mt->conf->sel_bank == 1) {
+		val = readl(mt->thermal_base + PTPCORESEL);
+		val &= ~0xf;
+		val |= bank->id;
+		writel(val, mt->thermal_base + PTPCORESEL);
+	} else {
+		mutex_unlock(&mt->lock);
+	}
 }
 
 /**

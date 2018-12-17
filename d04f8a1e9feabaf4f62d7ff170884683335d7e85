@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03308c28_83915f5d",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-17T15:49:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3cd399a_9df03958",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09afd7a8_1cab87bb",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b02c89d_ab5571aa",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-17T15:49:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09afd7a8_1cab87bb",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "bf215283_e9d053fa",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-17T15:49:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42bd1308_8dd2d9b2",
+      "range": {
+        "startLine": 416,
+        "startChar": 6,
+        "endLine": 416,
+        "endChar": 15
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0170200d_a7c9c6ec",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9e2047af_6c7d7923",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-17T15:49:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0170200d_a7c9c6ec",
+      "range": {
+        "startLine": 436,
+        "startChar": 30,
+        "endLine": 436,
+        "endChar": 32
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aabbba0_b055383b",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -99,6 +189,24 @@
       "writtenOn": "2018-12-14T09:34:52Z",
       "side": 1,
       "message": "Hmm, didn\u0027t the original notation actually have more sense? It\u0027s confusing that the comment says that for a s0.14 fixed point integer the range is [-16384, 16383]. Also, why for some of the s0.14, it\u0027s [-16384, 16383] and for some [-8192, 8191]?",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec70ded_533db80a",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-17T15:49:07Z",
+      "side": 1,
+      "message": "Here I tried to make the range in consistent with ipu3-tables.c/ipu3_css_csc_defaults. I noticed range for c12/c22/c32 is different from other coeffs in the 3x3 matrix, let me confirm with r\u0026d internally.",
+      "parentUuid": "5aabbba0_b055383b",
       "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

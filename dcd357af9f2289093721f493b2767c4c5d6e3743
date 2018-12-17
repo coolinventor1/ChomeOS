@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "701a3c98_3321b947",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-12-17T19:10:20Z",
+      "side": 1,
+      "message": "I was thinking that we could add another member to struct cpufreq_policy that was the struct thermal_cooling_device *cdev for the policy. Then we could have some generic cpufreq functions (or thermal cooling functions) that could be assigned to the \"ready\" function that just add the cooling device and assigns it to the policy structure. Then the exit function for the policy could be the one that releases the cdev.\n\nIf we do all that, then we don\u0027t need to add this struct into this driver still.",
+      "revId": "dcd357af9f2289093721f493b2767c4c5d6e3743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

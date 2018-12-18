@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c44fc9_5abc5018",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-12-18T18:34:33Z",
+      "side": 1,
+      "message": "This seems really dangerous to have in here, it looks like it could cause a lot of confusion for future users of the driver if they do not spot this.",
+      "revId": "9b9e84d4edbaa6e9bb70352ba1a2dbbb3d52a26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f9164cc_1aca0690",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "Tried that only adding delays but still have errors.",
+      "parentUuid": "ad44e1e8_9c005d60",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49c818d1_ca144b88",
         "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a518b23b_4a69aee0",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "Done. Don\u0027t show error if this failed.",
+      "parentUuid": "49c818d1_ca144b88",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b712d6_83f9f9eb",
         "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de2124a_b9d880a2",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b712d6_83f9f9eb",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "2b2ea1c7_7038a1ea",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b24a11d_c09ae1dc",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ff143db_390889d2",
         "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
         "patchSetId": 2
@@ -87,6 +165,24 @@
       "writtenOn": "2018-12-18T07:11:46Z",
       "side": 1,
       "message": "Is there some \"innolux-\u003edesc-\u003e*\" that we can use here, too?",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdece84a_3c25c2fd",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "Only sleep_mode_delay(T15) and power_down_delay(T8), T6 and T7 in innolux_panel_prepare() are usleep() and msleep(). Should create a new one or directly using usleep or msleep is fine?",
+      "parentUuid": "0ff143db_390889d2",
       "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -107,6 +203,24 @@
       "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64837ab_35a180c4",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2018-12-18T09:27:07Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "parentUuid": "6cfc54b3_8f59365f",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

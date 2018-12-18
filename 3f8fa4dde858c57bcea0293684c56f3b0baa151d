@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae3f1b46_81115231",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2018-12-18T16:39:56Z",
+      "side": 1,
+      "message": "Don\u0027t we need to implement this?",
+      "range": {
+        "startLine": 2547,
+        "startChar": 41,
+        "endLine": 2547,
+        "endChar": 56
+      },
+      "revId": "3f8fa4dde858c57bcea0293684c56f3b0baa151d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

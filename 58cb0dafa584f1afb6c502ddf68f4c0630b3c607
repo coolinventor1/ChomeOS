@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d70502_8517b48c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:32:25Z",
+      "side": 1,
+      "message": "I feel like these (enabling inter_clk, and making the regulator optional) belong in another patch(es), along with a description of why this is required.",
+      "revId": "58cb0dafa584f1afb6c502ddf68f4c0630b3c607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3178558e_fde86b48",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:32:25Z",
+      "side": 1,
+      "message": "You should use a different goto target (just above out_free_resources) instead of adding this test.",
+      "revId": "58cb0dafa584f1afb6c502ddf68f4c0630b3c607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

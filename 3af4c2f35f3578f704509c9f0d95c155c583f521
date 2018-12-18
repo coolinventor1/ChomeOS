@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "631ba4b1_fe034adf",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "Can you describe what CCI stands for?",
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4242de_b7b42c0f",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "no tabs here",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca0c0fe_84761731",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "no need to init to 0.",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79569846_505b47d6",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "ULONG_MAX, if I understand what you want here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24985274_c9366638",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "This is quite inefficient as each call to dev_pm_opp_find_freq_floor may go through the whole OPP table (so your loop is O(n**2), but this can be done in O(n) by simply walking through the list).\n\nI\u0027d just copy what dev_pm_opp_find_freq_ceil does (https://elixir.bootlin.com/linux/v4.19/source/drivers/opp/core.c#L425).",
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f480f3_b387011f",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "Drop these, you could just use IS_ERR_OR_NULL below.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 42
+      },
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c9e684_5af39e9c",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T06:47:50Z",
+      "side": 1,
+      "message": "I\u0027d use 2 goto targets to avoid the need to these ifs.",
+      "revId": "3af4c2f35f3578f704509c9f0d95c155c583f521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2201,7 +2201,11 @@ static int hdac_hdmi_runtime_suspend(struct device *dev)
 
 	err = snd_hdac_display_power(bus, false);
 	if (err < 0)
+<<<<<<< HEAD   (67bf13 CHROMIUM: config: enable QCOM_CPUFREQ_HW)
 		dev_err(bus->dev, "Cannot turn off display power on i915\n");
+=======
+		dev_err(dev, "Cannot turn off display power on i915\n");
+>>>>>>> BRANCH (b23de3 Linux 4.19.10)
 
 	return err;
 }

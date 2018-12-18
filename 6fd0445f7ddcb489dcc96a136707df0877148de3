@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad44e1e8_9c005d60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "Okay, it\u0027s more symmetric, but what problem does it fix exactly?\n\nIs there a different fix that just changes delays here and there, instead of moving calls around?",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c818d1_ca144b88",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "why did you change from panel-\u003edev to panel-\u003edrm-\u003edev ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b712d6_83f9f9eb",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "Also, why do we print an error now? We just ignored any error, before..",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b24a11d_c09ae1dc",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "I guess there isn\u0027t much you can do to recover, so maybe it\u0027s better to let this fall through (as it did before this patch)",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff143db_390889d2",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "Is there some \"innolux-\u003edesc-\u003e*\" that we can use here, too?",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfc54b3_8f59365f",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T07:11:46Z",
+      "side": 1,
+      "message": "what is this? Should this be put in innolux-\u003edesc-\u003esleep_mode_delay instead?",
+      "revId": "6fd0445f7ddcb489dcc96a136707df0877148de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

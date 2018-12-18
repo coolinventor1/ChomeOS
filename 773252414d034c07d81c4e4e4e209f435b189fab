@@ -16,6 +16,24 @@
       "revId": "773252414d034c07d81c4e4e4e209f435b189fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e3e5966_af325dc0",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2018-12-18T03:21:52Z",
+      "side": 1,
+      "message": "Per discussed with Naveen, all the dais were ignored by SOF. The changes here will be affected on close src FW alone. I will rebase it from ToT.",
+      "parentUuid": "8c98656d_503adc17",
+      "revId": "773252414d034c07d81c4e4e4e209f435b189fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

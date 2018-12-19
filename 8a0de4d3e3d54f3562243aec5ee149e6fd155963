@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a17ce02_37853b91",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-19T09:09:32Z",
+      "side": 0,
+      "message": "Okay, so we remove this hack here. Couldn\u0027t we just squash this with CL:1351812 and move to the top of the series?",
+      "revId": "8a0de4d3e3d54f3562243aec5ee149e6fd155963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -104,6 +104,24 @@
       "revId": "1a79539c9be36022f48a2a078d7d9143bede6b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4465919d_70783eff",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-12-19T23:36:20Z",
+      "side": 1,
+      "message": "I think you need to add reasoning why async cancel is allowed here and how you will not end up in inconsistent state if you rapidly turn this on and off.",
+      "parentUuid": "e8cd8c33_4800a3f1",
+      "revId": "1a79539c9be36022f48a2a078d7d9143bede6b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

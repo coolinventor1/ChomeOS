@@ -501,7 +501,12 @@ __i915_gem_userptr_get_pages_worker(struct work_struct *_work)
 	pvec = drm_malloc_gfp(npages, sizeof(struct page *), GFP_TEMPORARY);
 	if (pvec != NULL) {
 		struct mm_struct *mm = obj->userptr.mm->mm;
+		unsigned int flags = 0;
 
+		if (!obj->userptr.read_only)
+			flags |= FOLL_WRITE;
+
+<<<<<<< HEAD   (986e7e CHROMIUM: Revert "Enable adb with android-pipe in IA image")
 		ret = -EFAULT;
 		if (atomic_inc_not_zero(&mm->mm_users)) {
 			down_read(&mm->mmap_sem);
@@ -514,6 +519,17 @@ __i915_gem_userptr_get_pages_worker(struct work_struct *_work)
 					 pvec + pinned, NULL);
 				if (ret < 0)
 					break;
+=======
+		down_read(&mm->mmap_sem);
+		while (pinned < npages) {
+			ret = get_user_pages(work->task, mm,
+					     obj->userptr.ptr + pinned * PAGE_SIZE,
+					     npages - pinned,
+					     flags,
+					     pvec + pinned, NULL);
+			if (ret < 0)
+				break;
+>>>>>>> BRANCH (d3c67a Linux 4.4.168)
 
 				pinned += ret;
 			}

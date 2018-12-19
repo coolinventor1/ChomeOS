@@ -1166,6 +1166,29 @@ err_release_hw:
 	return ret;
 }
 
+#ifdef CONFIG_PM
+
+static int rtw_pci_suspend(struct pci_dev *pdev, pm_message_t state)
+{
+	pci_save_state(pdev);
+	pci_enable_wake(pdev, pci_choose_state(pdev, state), true);
+	pci_disable_device(pdev);
+	pci_set_power_state(pdev, pci_choose_state(pdev, state));
+
+	return 0;
+}
+
+static int rtw_pci_resume(struct pci_dev *pdev)
+{
+	pci_enable_wake(pdev, PCI_D3hot, 0);
+	pci_set_power_state(pdev, PCI_D0);
+	pci_enable_device(pdev);
+	pci_restore_state(pdev);
+
+	return 0;
+}
+#endif
+
 static void rtw_pci_remove(struct pci_dev *pdev)
 {
 	struct ieee80211_hw *hw = pci_get_drvdata(pdev);
@@ -1203,6 +1226,10 @@ static struct pci_driver rtw_pci_driver = {
 	.id_table = rtw_pci_id_table,
 	.probe = rtw_pci_probe,
 	.remove = rtw_pci_remove,
+#ifdef CONFIG_PM
+	.suspend = rtw_pci_suspend,
+	.resume = rtw_pci_resume,
+#endif
 };
 module_pci_driver(rtw_pci_driver);
 

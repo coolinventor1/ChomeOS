@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34af747c_2c6202ea",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-12-19T07:35:47Z",
+      "side": 1,
+      "message": "If you simply set the flag and call schedule_delayed_work(\u0026csm_reconnect_work, 0) this can be simplified.",
+      "revId": "1a79539c9be36022f48a2a078d7d9143bede6b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac98c920_3c745ccd",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-12-19T07:35:47Z",
+      "side": 1,
+      "message": "Why do you start heartbit even though the socket may be disconnected? Why not start heartbit when you actually connected?",
+      "revId": "1a79539c9be36022f48a2a078d7d9143bede6b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f87d53_c584ecc0",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-12-19T07:35:47Z",
+      "side": 1,
+      "message": "I believe you need to cancel the reconnect work here as well.\n\nHowever this will deadlock if heartbit starts executing as you are disabling your csm: \n\n- csm_enabled_write() holds the lock for writing\n- heartbit_work is executing and is waiting on the lock for read\n- you are trying to cancel heartbit work and thus deadlocked.\n\nYou need to rework the locking story for your module.",
+      "revId": "1a79539c9be36022f48a2a078d7d9143bede6b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

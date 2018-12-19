@@ -16,6 +16,24 @@
       "revId": "9b9e84d4edbaa6e9bb70352ba1a2dbbb3d52a26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "178a570b_ec72e249",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2018-12-19T09:23:03Z",
+      "side": 1,
+      "message": "changed as below instead. \n\nstatic const struct snd_soc_ops geminilake_hdmi_fe_ops \u003d {\n        .startup \u003d glk_fe_startup,\n};",
+      "parentUuid": "a8c44fc9_5abc5018",
+      "revId": "9b9e84d4edbaa6e9bb70352ba1a2dbbb3d52a26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1123,6 +1123,7 @@ static int qcom_pcie_host_init(struct pcie_port *pp)
 	qcom_ep_reset_deassert(pcie);
 
 	ret = qcom_pcie_establish_link(pcie);
+	ret = 0;
 	if (ret)
 		goto err;
 

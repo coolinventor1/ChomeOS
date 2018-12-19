@@ -870,10 +870,11 @@
 			phys = <&pcie_phy>;
 			phy-names = "pciephy";
 
-			perst-gpio = <&tlmm 43 GPIO_ACTIVE_LOW>;
+			//perst-gpio = <&tlmm 43 GPIO_ACTIVE_LOW>;
 
 			pinctrl-names = "default";
-			pinctrl-0 = <&perst_state>, <&pcie_dis_state>;
+			//pinctrl-0 = <&perst_state>, <&pcie_dis_state>;
+			pinctrl-0 = <&pcie_dis_state>;
 
 //			status = "disabled";
 		};

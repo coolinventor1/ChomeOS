@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a5af60a5_d2c310e7",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03308c28_83915f5d",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09afd7a8_1cab87bb",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "09afd7a8_1cab87bb",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06897b5f_2d800572",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b02c89d_ab5571aa",
       "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "42bd1308_8dd2d9b2",
+      "range": {
+        "startLine": 416,
+        "startChar": 6,
+        "endLine": 416,
+        "endChar": 15
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eef4a71_6ef6c770",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf215283_e9d053fa",
       "range": {
         "startLine": 416,
         "startChar": 6,
@@ -178,6 +244,30 @@
     },
     {
       "key": {
+        "uuid": "61fcabf1_62668452",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2047af_6c7d7923",
+      "range": {
+        "startLine": 436,
+        "startChar": 30,
+        "endLine": 436,
+        "endChar": 32
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5aabbba0_b055383b",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -213,6 +303,24 @@
     },
     {
       "key": {
+        "uuid": "49850e47_e8bdcecf",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "The reply I got is \"the intuition is saying that it is a mistake\".",
+      "parentUuid": "9ec70ded_533db80a",
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce1c82cb_2a5705d6",
         "filename": "include/uapi/linux/intel-ipu3.h",
         "patchSetId": 5
@@ -233,6 +341,30 @@
       "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450062ec_1359ab1b",
+        "filename": "include/uapi/linux/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-12-20T18:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce1c82cb_2a5705d6",
+      "range": {
+        "startLine": 2465,
+        "startChar": 0,
+        "endLine": 2467,
+        "endChar": 33
+      },
+      "revId": "d04f8a1e9feabaf4f62d7ff170884683335d7e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

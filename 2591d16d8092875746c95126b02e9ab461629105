@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd57064b_d98603e9",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-20T09:11:51Z",
+      "side": 1,
+      "message": "Why not just call __device_link_del() directly?",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 36
+      },
+      "revId": "2591d16d8092875746c95126b02e9ab461629105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236b4155_d15cee13",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-20T09:11:51Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 36
+      },
+      "revId": "2591d16d8092875746c95126b02e9ab461629105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

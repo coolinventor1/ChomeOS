@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4ae2706_3ab426d8",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2018-12-20T10:34:05Z",
+      "side": 1,
+      "message": "Yes. It should use it instead.\nOriginal I am afraid kref is also a resource which need use the special interface to free.",
+      "parentUuid": "fd57064b_d98603e9",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 36
+      },
+      "revId": "2591d16d8092875746c95126b02e9ab461629105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "236b4155_d15cee13",
         "filename": "drivers/base/core.c",
         "patchSetId": 2

@@ -21,6 +21,7 @@
 
 #include "xhci.h"
 #include "xhci-mtk.h"
+#include "xhci-mtk-test.h" /*Add for XHCI U2 HQA test*/
 
 /* ip_pw_ctrl0 register */
 #define CTRL0_IP_SW_RST	BIT(0)
@@ -558,6 +559,9 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	if (ret)
 		goto dealloc_usb2_hcd;
 
+	/*Add for XHCI U2 HQA test*/
+	mu3h_hqa_create_attr(dev);
+
 	return 0;
 
 dealloc_usb2_hcd:
@@ -592,7 +596,10 @@ static int xhci_mtk_remove(struct platform_device *dev)
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct usb_hcd  *shared_hcd = xhci->shared_hcd;
 
-	usb_remove_hcd(shared_hcd);
+	/*Add for XHCI U2 HQA test*/
+	mu3h_hqa_remove_attr(&dev->dev);
+
+	usb_remove_hcd(xhci->shared_hcd);
 	xhci->shared_hcd = NULL;
 	device_init_wakeup(&dev->dev, false);
 

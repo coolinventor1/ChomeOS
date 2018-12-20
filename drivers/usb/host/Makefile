@@ -20,7 +20,7 @@ ifneq ($(CONFIG_USB_XHCI_DBGCAP), )
 endif
 
 ifneq ($(CONFIG_USB_XHCI_MTK), )
-	xhci-hcd-y += xhci-mtk-sch.o
+	xhci-hcd-y += xhci-mtk-sch.o xhci-mtk-test.o
 endif
 
 xhci-plat-hcd-y := xhci-plat.o

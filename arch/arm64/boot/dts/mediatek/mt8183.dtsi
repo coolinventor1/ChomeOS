@@ -953,7 +953,7 @@
 	};
 
 	mmc1: sdio@11240000 {
-		compatible = "mediatek,mt8183-sdio";
+		compatible = "mediatek,mt8183-mmc";
 		reg = <0 0x11240000 0 0x1000>,
 		      <0 0x11e10000 0 0x1000>;
 		interrupts = <GIC_SPI 78 IRQ_TYPE_LEVEL_LOW>;

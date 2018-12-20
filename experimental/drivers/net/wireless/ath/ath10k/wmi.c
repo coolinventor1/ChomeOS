@@ -2727,6 +2727,7 @@ static void ath10k_wmi_event_chan_info_unpaired(struct ath10k *ar,
 {
 	struct survey_info *survey;
 	u64 clock_freq;
+	u64 result;
 	int idx;
 
 	if (params->cmd_flags & WMI_CHAN_INFO_FLAG_COMPLETE) {
@@ -2750,8 +2751,13 @@ static void ath10k_wmi_event_chan_info_unpaired(struct ath10k *ar,
 	memset(survey, 0, sizeof(*survey));
 
 	survey->noise = params->noise_floor;
-	survey->time = params->cycle_count / clock_freq;
-	survey->time_busy = params->rx_clear_count / clock_freq;
+	result = params->cycle_count;
+	do_div(result, clock_freq);
+	survey->time = result;
+
+	result = params->rx_clear_count;
+	do_div(result, clock_freq);
+	survey->time_busy = result;
 	survey->filled |= SURVEY_INFO_NOISE_DBM | SURVEY_INFO_TIME |
 			  SURVEY_INFO_TIME_BUSY;
 }

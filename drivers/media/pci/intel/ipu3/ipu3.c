@@ -220,6 +220,34 @@ static struct ipu3_css_buffer *imgu_queue_getbuf(struct imgu_device *imgu,
 	return imgu_dummybufs_get(imgu, imgu_node_map[node].css_queue, pipe);
 }
 
+/* lock is not needed internal, protected by the caller */
+static struct vb2_v4l2_buffer *imgu_get_params_buf(struct imgu_device *imgu,
+						   unsigned int pipe)
+{
+	struct ipu3_vb2_buffer *buf;
+	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[pipe];
+	unsigned int node = IMGU_NODE_PARAMS;
+
+	buf = list_first_entry(&imgu_pipe->nodes[node].buffers,
+			       struct ipu3_vb2_buffer, list);
+	if (buf)
+		return &buf->vbb;
+
+	return NULL;
+}
+
+void imgu_put_params_buf(struct imgu_device *imgu, unsigned int pipe)
+{
+	struct ipu3_vb2_buffer *buf;
+	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[pipe];
+	unsigned int node = IMGU_NODE_PARAMS;
+
+	buf = list_first_entry(&imgu_pipe->nodes[node].buffers,
+			       struct ipu3_vb2_buffer, list);
+	if (buf)
+		list_del(&buf->list);
+}
+
 /*
  * Queue as many buffers to CSS as possible. If all buffers don't fit into
  * CSS buffer queues, they remain unqueued and will be queued later.
@@ -230,6 +258,8 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial, unsigned int pipe
 	int r = 0;
 	struct imgu_buffer *ibuf;
 	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[pipe];
+	struct vb2_buffer *vb;
+	struct vb2_v4l2_buffer *vbb;
 
 	if (!ipu3_css_is_streaming(&imgu->css))
 		return 0;
@@ -246,6 +276,25 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial, unsigned int pipe
 			dev_warn(&imgu->pci_dev->dev,
 				 "Vf not enabled, ignore queue");
 			continue;
+		} else if (node == IMGU_NODE_PARAMS &&
+			   imgu_pipe->nodes[IMGU_NODE_PARAMS].enabled) {
+			vbb = imgu_get_params_buf(imgu, pipe);
+			if (!vbb) {
+				dev_warn(&imgu->pci_dev->dev,
+					 "no params buffers");
+				continue;
+			}
+			vb = &vbb->vb2_buf;
+			dev_info(&imgu->pci_dev->dev, "%s params buf %p",
+				 __func__, vb);
+			vbb->flags = V4L2_BUF_FLAG_DONE;
+			r = ipu3_css_set_parameters(&imgu->css, pipe,
+						    vb2_plane_vaddr(vb, 0));
+			if (r) {
+				vb2_buffer_done(vb, VB2_BUF_STATE_ERROR);
+				break;
+			}
+			vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 		} else if (imgu_pipe->queue_enabled[node]) {
 			struct ipu3_css_buffer *buf =
 				imgu_queue_getbuf(imgu, node, pipe);

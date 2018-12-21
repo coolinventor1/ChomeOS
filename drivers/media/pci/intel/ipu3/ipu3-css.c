@@ -4,6 +4,7 @@
 #include <linux/device.h>
 #include <linux/iopoll.h>
 
+#include "ipu3.h"
 #include "ipu3-css.h"
 #include "ipu3-css-fw.h"
 #include "ipu3-css-params.h"
@@ -2003,6 +2004,8 @@ struct ipu3_css_buffer *ipu3_css_buf_dequeue(struct ipu3_css *css)
 	u32 event, daddr;
 	int evtype, pipe, pipeid, queue, qid, r;
 	struct ipu3_css_pipe *css_pipe;
+	struct imgu_device *imgu = container_of(css, struct imgu_device, css);
+
 
 	if (!css->streaming)
 		return ERR_PTR(-EPROTO);
@@ -2083,8 +2086,8 @@ struct ipu3_css_buffer *ipu3_css_buf_dequeue(struct ipu3_css *css)
 			dev_err(css->dev, "Invalid pipe: %i\n", pipe);
 			return ERR_PTR(-EIO);
 		}
-
 		css_pipe = &css->pipes[pipe];
+		imgu_put_params_buf(imgu, pipe);
 		dev_dbg(css->dev, "event: pipeline done 0x%8x for pipe %d\n",
 			event, pipe);
 		break;

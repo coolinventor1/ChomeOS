@@ -343,21 +343,19 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 
 	if (queue == IPU3_CSS_QUEUE_PARAMS) {
 		unsigned long payload = vb2_get_plane_payload(vb, 0);
-		struct vb2_v4l2_buffer *buf =
-			container_of(vb, struct vb2_v4l2_buffer, vb2_buf);
-		int r = -EINVAL;
-
+		struct imgu_buffer *buf = container_of(vb, struct imgu_buffer,
+						       vid_buf.vbb.vb2_buf);
 		if (payload == 0) {
 			payload = need_bytes;
 			vb2_set_plane_payload(vb, 0, payload);
 		}
-		if (payload >= need_bytes)
-			r = ipu3_css_set_parameters(&imgu->css, pipe,
-						    vb2_plane_vaddr(vb, 0));
-		buf->flags = V4L2_BUF_FLAG_DONE;
-		vb2_buffer_done(vb, r == 0 ? VB2_BUF_STATE_DONE
-					   : VB2_BUF_STATE_ERROR);
 
+		if (payload >= need_bytes) {
+			mutex_lock(&imgu->lock);
+			list_add_tail(&buf->vid_buf.list, &node->buffers);
+			mutex_unlock(&imgu->lock);
+		}
+		dev_info(&imgu->pci_dev->dev, "%s params buf %p", __func__, vb);
 	} else {
 		struct imgu_buffer *buf = container_of(vb, struct imgu_buffer,
 						       vid_buf.vbb.vb2_buf);

@@ -165,5 +165,6 @@ int ipu3_v4l2_unregister(struct imgu_device *dev);
 void ipu3_v4l2_buffer_done(struct vb2_buffer *vb, enum vb2_buffer_state state);
 
 int imgu_s_stream(struct imgu_device *imgu, int enable);
+void imgu_put_params_buf(struct imgu_device *imgu, unsigned int pipe);
 
 #endif

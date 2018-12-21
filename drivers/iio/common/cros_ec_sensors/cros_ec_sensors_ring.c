@@ -1073,8 +1073,6 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (!indio_dev)
 		return -ENOMEM;
 
-	platform_set_drvdata(pdev, indio_dev);
-
 	ret = cros_ec_sensors_core_init(pdev, indio_dev, false);
 	if (ret)
 		return ret;

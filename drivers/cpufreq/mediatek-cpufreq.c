@@ -13,9 +13,11 @@
  */
 
 #include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
 #include <linux/cpumask.h>
+#include <linux/energy_model.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
@@ -346,7 +348,11 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 		goto out_free_resources;
 	}
 
-	proc_reg = regulator_get_exclusive(cpu_dev, "proc");
+	ret = clk_prepare_enable(inter_clk);
+	if (ret)
+		goto out_free_resources;
+
+	proc_reg = regulator_get_optional(cpu_dev, "proc");
 	if (IS_ERR(proc_reg)) {
 		if (PTR_ERR(proc_reg) == -EPROBE_DEFER)
 			pr_warn("proc regulator for cpu%d not ready, retry.\n",
@@ -411,8 +417,11 @@ out_free_resources:
 		regulator_put(sram_reg);
 	if (!IS_ERR(cpu_clk))
 		clk_put(cpu_clk);
-	if (!IS_ERR(inter_clk))
+	if (!IS_ERR(inter_clk)) {
+		if (__clk_is_enabled(inter_clk))
+			clk_disable_unprepare(inter_clk);
 		clk_put(inter_clk);
+	}
 
 	return ret;
 }
@@ -450,6 +459,18 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 		       policy->cpu, ret);
 		return ret;
 	}
+
+#ifdef CONFIG_ENERGY_MODEL
+	if (!em_cpu_get(policy->cpu)) {
+		int nr_opp = dev_pm_opp_get_opp_count(info->cpu_dev);
+		struct em_data_callback em_cb =
+			EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
+		ret = em_register_perf_domain(&info->cpus, nr_opp, &em_cb);
+		if (ret)
+			pr_err("failed to register perf domain for cpu%d: %d\n",
+			policy->cpu, ret);
+	}
+#endif
 
 	cpumask_copy(policy->cpus, &info->cpus);
 	policy->freq_table = freq_table;
@@ -543,6 +564,7 @@ static const struct of_device_id mtk_cpufreq_machines[] __initconst = {
 	{ .compatible = "mediatek,mt817x", },
 	{ .compatible = "mediatek,mt8173", },
 	{ .compatible = "mediatek,mt8176", },
+	{ .compatible = "mediatek,mt8183", },
 
 	{ }
 };

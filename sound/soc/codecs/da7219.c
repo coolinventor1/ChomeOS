@@ -660,7 +660,7 @@ static const struct snd_kcontrol_new da7219_snd_controls[] = {
 		   DA7219_NO_INVERT),
 
 	/* Headphones */
-	SOC_DOUBLE_R_EXT_TLV("Headphone Volume", DA7219_HP_L_GAIN,
+	SOC_DOUBLE_R_EXT_TLV("EXT Headphone Volume", DA7219_HP_L_GAIN,
 			     DA7219_HP_R_GAIN, DA7219_HP_L_AMP_GAIN_SHIFT,
 			     DA7219_HP_AMP_GAIN_MAX, DA7219_NO_INVERT,
 			     da7219_volsw_locked_get, da7219_volsw_locked_put,

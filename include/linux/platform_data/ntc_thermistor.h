@@ -21,6 +21,12 @@
 #ifndef _LINUX_NTC_H
 #define _LINUX_NTC_H
 
+#define THERMAL_NTC_NCP15WF
+
+#ifdef THERMAL_NTC_NCP15WF
+#define INVAID_NTC_TEMP		0xFFFFFF
+#endif /* THERMAL_NTC_NCP15WF */
+
 struct iio_channel;
 
 enum ntc_thermistor_type {
@@ -30,6 +36,14 @@ enum ntc_thermistor_type {
 	TYPE_NCPXXWF104,
 	TYPE_NCPXXXH103,
 };
+
+#ifdef THERMAL_NTC_NCP15WF
+enum temp_ntc_type {
+	AP_TEMP_NTC = 0,	/* AUXADC_IN0 */
+	LCM_TEMP_NTC,		/* AUXADC_IN1 */
+	TEMP_NTC_COUNT
+};
+#endif /* THERMAL_NTC_NCP15WF */
 
 struct ntc_thermistor_platform_data {
 	/*
@@ -48,15 +62,19 @@ struct ntc_thermistor_platform_data {
 	 * chan: iio_channel pointer to communicate with the ADC which the
 	 * thermistor is using for conversion of the analog values.
 	 */
-	int (*read_uv)(struct ntc_thermistor_platform_data *);
+	int (*read_uv) (struct ntc_thermistor_platform_data *);
 	unsigned int pullup_uv;
 
 	unsigned int pullup_ohm;
 	unsigned int pulldown_ohm;
 	enum { NTC_CONNECTED_POSITIVE, NTC_CONNECTED_GROUND } connect;
+#ifdef THERMAL_NTC_NCP15WF
+	struct iio_channel *chan[TEMP_NTC_COUNT];
+#else				/* THERMAL_NTC_NCP15WF */
 	struct iio_channel *chan;
+#endif				/* THERMAL_NTC_NCP15WF */
 
-	int (*read_ohm)(void);
+	int (*read_ohm) (void);
 };
 
 #endif /* _LINUX_NTC_H */

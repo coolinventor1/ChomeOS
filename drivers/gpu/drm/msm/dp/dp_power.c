@@ -388,6 +388,88 @@ void dp_power_client_deinit(struct dp_power *dp_power)
 
 }
 
+int dp_power_force_en_link_clk(struct dp_power *dp_power)
+{
+	int rc = 0;
+	struct dp_power_private *power;
+	u32 num;
+	struct dss_clk *cfg;
+	char *name = "ctrl_link_clk";
+
+	if (!dp_power) {
+		pr_err("invalid power data\n");
+		rc = -EINVAL;
+		goto exit;
+	}
+
+	power = container_of(dp_power, struct dp_power_private, dp_power);
+
+	num = power->parser->mp[DP_CTRL_PM].num_clk;
+	cfg = power->parser->mp[DP_CTRL_PM].clk_config;
+
+	while (num && strcmp(cfg->clk_name, name)) {
+		num--;
+		cfg++;
+	}
+
+	if (num && power->link_provider) {
+		power->link_clk_src = clk_get_parent(cfg->clk);
+			if (power->link_clk_src) {
+				clk_set_parent(power->link_clk_src, power->link_provider);
+				pr_debug("%s: is the parent of clk=%s\n",
+						__clk_get_name(power->link_provider),
+						__clk_get_name(power->link_clk_src));
+			} else {
+				pr_err("couldn't get parent for clk=%s\n", name);
+				return -EINVAL;
+			}
+	} else {
+		pr_err("%s clock could not be set parent\n", name);
+		return -EINVAL;
+	}
+	rc = clk_set_rate(cfg->clk, 162000);
+	if (rc)
+		pr_err("failed to set_rate on link_clk\n");
+
+	rc = clk_prepare_enable(cfg->clk);
+	if (rc)
+		pr_err("failed to en on link_clk\n");
+
+	pr_err("Enabled link clk\n");
+exit:
+	return rc;
+}
+
+int dp_power_force_disable_link_clk(struct dp_power *dp_power)
+{
+	int rc = 0;
+	struct dp_power_private *power;
+	u32 num;
+	struct dss_clk *cfg;
+	char *name = "ctrl_link_clk";
+
+	if (!dp_power) {
+		pr_err("invalid power data\n");
+		rc = -EINVAL;
+		goto exit;
+	}
+
+	power = container_of(dp_power, struct dp_power_private, dp_power);
+
+	num = power->parser->mp[DP_CTRL_PM].num_clk;
+	cfg = power->parser->mp[DP_CTRL_PM].clk_config;
+
+	while (num && strcmp(cfg->clk_name, name)) {
+		num--;
+		cfg++;
+	}
+
+	clk_disable_unprepare(cfg->clk);
+	pr_err("Disabled link clk\n");
+exit:
+	return rc;
+}
+
 int dp_power_set_link_clk_parent(struct dp_power *dp_power)
 {
 	int rc = 0;

@@ -48,4 +48,6 @@ struct dp_power *dp_power_get(struct dp_parser *parser);
  * @power: pointer to the power module's data
  */
 void dp_power_put(struct dp_power *power);
+int dp_power_force_en_link_clk(struct dp_power *dp_power);
+int dp_power_force_disable_link_clk(struct dp_power *dp_power);
 #endif /* _DP_POWER_H_ */

@@ -284,8 +284,11 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 {
 	int rc = 0;
 	struct edid *edid;
+	static bool first_clk_en = false;
 
 	dp_aux_init(dp->aux, dp->parser->aux_cfg);
+	if (!first_clk_en)
+		dp_power_force_en_link_clk(dp->power);
 
 	if (dp->link->psm_enabled)
 		goto notify;
@@ -299,6 +302,10 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	if (dp_display_is_sink_count_zero(dp)) {
 		DRM_DEBUG_DP("no downstream devices connected\n");
 		rc = -EINVAL;
+		if (!first_clk_en) {
+			dp_power_force_disable_link_clk(dp->power);
+			first_clk_en = true;
+		}
 		goto end;
 	}
 
@@ -310,6 +317,10 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 
 	dp->dp_display.max_pclk_khz = dp->parser->max_pclk_khz;
 notify:
+	if (!first_clk_en) {
+		dp_power_force_disable_link_clk(dp->power);
+		first_clk_en = true;
+	}
 	dp_display_send_hpd_notification(dp, true);
 
 end:

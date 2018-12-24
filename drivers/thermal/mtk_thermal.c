@@ -643,8 +643,79 @@ static int mtk_read_temp(void *data, int *temperature)
 	return 0;
 }
 
+static int mtk_read_zone1_temp(void *data, int *temperature)
+{
+        struct mtk_thermal *mt = data;
+	struct mtk_thermal_bank *bank = &mt->banks[0];
+
+        *temperature = mtk_thermal_bank_temperature(bank);
+
+	return 0;
+}
+
+static int mtk_read_zone2_temp(void *data, int *temperature)
+{
+        struct mtk_thermal *mt = data;
+        struct mtk_thermal_bank *bank = &mt->banks[1];
+
+        *temperature = mtk_thermal_bank_temperature(bank);
+
+        return 0;
+}
+
+static int mtk_read_zone3_temp(void *data, int *temperature)
+{
+        struct mtk_thermal *mt = data;
+        struct mtk_thermal_bank *bank = &mt->banks[2];
+
+        *temperature = mtk_thermal_bank_temperature(bank);
+
+        return 0;
+}
+
+static int mtk_read_zone4_temp(void *data, int *temperature)
+{
+        struct mtk_thermal *mt = data;
+        struct mtk_thermal_bank *bank = &mt->banks[3];
+
+        *temperature = mtk_thermal_bank_temperature(bank);
+
+        return 0;
+}
+
+static int mtk_read_zone5_temp(void *data, int *temperature)
+{
+        struct mtk_thermal *mt = data;
+        struct mtk_thermal_bank *bank = &mt->banks[4];
+
+        *temperature = mtk_thermal_bank_temperature(bank);
+
+        return 0;
+}
+
+
 static const struct thermal_zone_of_device_ops mtk_thermal_ops = {
 	.get_temp = mtk_read_temp,
+};
+
+static const struct thermal_zone_of_device_ops mtk_thermal_zone1_ops = {
+        .get_temp = mtk_read_zone1_temp,
+};
+
+static const struct thermal_zone_of_device_ops mtk_thermal_zone2_ops = {
+        .get_temp = mtk_read_zone2_temp,
+};
+
+static const struct thermal_zone_of_device_ops mtk_thermal_zone3_ops = {
+        .get_temp = mtk_read_zone3_temp,
+};
+
+static const struct thermal_zone_of_device_ops mtk_thermal_zone4_ops = {
+        .get_temp = mtk_read_zone4_temp,
+};
+
+static const struct thermal_zone_of_device_ops mtk_thermal_zone5_ops = {
+        .get_temp = mtk_read_zone5_temp,
 };
 
 static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
@@ -952,6 +1023,17 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 
 	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 0, mt,
 						     &mtk_thermal_ops);
+	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 1, mt,
+						     &mtk_thermal_zone1_ops);
+	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 2, mt,
+						     &mtk_thermal_zone2_ops);
+	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 3, mt,
+						     &mtk_thermal_zone3_ops);
+	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 4, mt,
+						     &mtk_thermal_zone4_ops);
+	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 5, mt,
+						     &mtk_thermal_zone5_ops);
+
 	if (IS_ERR(tzdev)) {
 		ret = PTR_ERR(tzdev);
 		goto err_disable_clk_peri_therm;

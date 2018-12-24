@@ -673,6 +673,41 @@
 			thermal-sensors = <&thermal 0>;
 			sustainable-power = <1500>; /* milliwatts */
 		};
+
+		tzts1: tzts1 {
+			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+
+			thermal-sensors = <&thermal 1>;
+		};
+
+		tzts2: tzts2{
+			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+
+			thermal-sensors = <&thermal 2>;
+		};
+
+		tzts3: tzts3{
+			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+
+			thermal-sensors = <&thermal 3>;
+		};
+
+		tzts4: tzts4{
+			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+
+			thermal-sensors = <&thermal 4>;
+		};
+
+		tzts5: tzts5{
+			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+
+			thermal-sensors = <&thermal 5>;
+                };
 	};
 
 	uart2: serial@11004000 {

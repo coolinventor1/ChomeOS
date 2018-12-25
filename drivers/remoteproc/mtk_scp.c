@@ -268,11 +268,18 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 	return IRQ_HANDLED;
 }
 
+static void verb_memcpy(void *dest, __const void *src, __kernel_size_t n) {
+	pr_info("Copy %llx <- %llx 0x%x\n", (long)dest, (long)src, (int)n);
+	memcpy_toio(dest, src, n);
+}
+
 static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 {
 	const struct mtk_scp *scp = rproc->priv;
 	struct device *dev = scp->dev;
 	int ret;
+
+	uint32_t magic[9];
 
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
@@ -280,9 +287,47 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 		return ret;
 	}
 
+	// Step 0
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 
-	memcpy(scp->sram_base, fw->data, fw->size);
+	// CLK_CTRL_L1_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4080);
+	// CLK_CTRL_TCM_TAIL_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4094);
+
+	// HACK: Step 1 tinysys-loader
+	verb_memcpy(scp->cpu_addr, fw->data+0x200, 0x430);
+	// HACK: Step 2 tinysys-scp
+	verb_memcpy(scp->cpu_addr+0x800, fw->data+0x830, 0x8f9c);
+	// HACK: Step 3 tinysys-scp-dram
+	verb_memcpy(scp->cpu_addr+0x80000, fw->data+0x99d0, 0x2624);
+	// HACK: Step 3.1
+	verb_memcpy(scp->cpu_addr+0x180000, fw->data+0x99d0, 0x2624);
+
+	memset_io(scp->sram_base, 0, 0x80000);
+	// HACK: Step 6
+	verb_memcpy(scp->sram_base, fw->data+0x200, 0x430);
+	// HACK: Step 7
+
+	pr_info("phys_addr is %llx!\n", (long)scp->phys_addr);
+
+	// ap_loader_start/size
+	magic[0] = scp->phys_addr;
+	magic[1] = 0x430;
+	// ap_firmware_start/size
+	magic[2] = scp->phys_addr+0x800;
+	magic[3] = 0x8f9c;
+	// ap_cached_start/size/backup_start
+	magic[4] = scp->phys_addr+0x80000;
+	magic[5] = 0x2624;
+	magic[6] = scp->phys_addr+0x180000;
+	// struct_size
+	magic[7] = sizeof(magic);
+	// log_thru
+	magic[8] = 0;
+	verb_memcpy(scp->sram_base+0x400, magic, sizeof(magic));
+
+	pr_info("Loaded!\n");
 	return ret;
 }
 

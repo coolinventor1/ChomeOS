@@ -72,6 +72,4 @@ struct share_obj {
 	u8 share_buf[288];
 };
 
-void scp_memcpy_aligned(void *dst, const void *src, unsigned int len);
-
 #endif

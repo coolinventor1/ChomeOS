@@ -19,7 +19,7 @@
 #include "remoteproc_internal.h"
 
 #define MAX_CODE_SIZE 0x500000
-#define SCP_FW_END 0x7C000
+#define SCP_FW_BASE 0x800
 
 struct platform_device *scp_get_pdev(struct platform_device *pdev)
 {
@@ -73,7 +73,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 	}
 
 	memcpy_fromio(tmp_data, &rcv_obj->share_buf, rcv_obj->len);
-	ipi_desc[rcv_obj->id].handler(tmp_data,
+	ipi_desc[rcv_obj->id].handler(&tmp_data[0],
 				      rcv_obj->len,
 				      ipi_desc[rcv_obj->id].priv);
 	scp->ipi_id_ack[rcv_obj->id] = true;
@@ -82,7 +82,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 
 static int scp_ipi_init(struct mtk_scp *scp)
 {
-	size_t send_offset = SCP_FW_END - sizeof(struct share_obj);
+	size_t send_offset = SCP_FW_BASE - sizeof(struct share_obj);
 	size_t recv_offset = send_offset - sizeof(struct share_obj);
 
 	/* Disable SCP to host interrupt */
@@ -121,13 +121,6 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 {
 	struct mtk_scp *scp = priv;
 	u32 scp_to_host;
-	int ret;
-
-	ret = clk_prepare_enable(scp->clk);
-	if(ret) {
-		dev_err(scp->dev, "failed to enable clocks\n");
-		return IRQ_NONE;
-	}
 
 	scp_to_host = readl(scp->reg_base + MT8183_SCP_TO_HOST);
 	if (scp_to_host & MT8183_SCP_IPC_INT_BIT) {
@@ -145,65 +138,14 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 	/* SCP won't send another interrupt until we set SCP_TO_HOST to 0. */
 	writel(MT8183_SCP_IPC_INT_BIT | MT8183_SCP_WDT_INT_BIT,
 	       scp->reg_base + MT8183_SCP_TO_HOST);
-	clk_disable_unprepare(scp->clk);
 
 	return IRQ_HANDLED;
 }
 
-static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
-{
-	struct device *dev = &rproc->dev;
-	struct elf32_hdr *ehdr;
-	struct elf32_phdr *phdr;
-	int i, ret = 0;
-	const u8 *elf_data = fw->data;
 
-	ehdr = (struct elf32_hdr *)elf_data;
-	phdr = (struct elf32_phdr *)(elf_data + ehdr->e_phoff);
-
-	/* go through the available ELF segments */
-	for (i = 0; i < ehdr->e_phnum; i++, phdr++) {
-		u32 da = phdr->p_paddr;
-		u32 memsz = phdr->p_memsz;
-		u32 filesz = phdr->p_filesz;
-		u32 offset = phdr->p_offset;
-		void __iomem *ptr;
-
-		if (phdr->p_type != PT_LOAD)
-			continue;
-
-		dev_dbg(dev, "phdr: type %d da 0x%x memsz 0x%x filesz 0x%x\n",
-			phdr->p_type, da, memsz, filesz);
-
-		if (filesz > memsz) {
-			dev_err(dev, "bad phdr filesz 0x%x memsz 0x%x\n",
-				filesz, memsz);
-			ret = -EINVAL;
-			break;
-		}
-
-		if (offset + filesz > fw->size) {
-			dev_err(dev, "truncated fw: need 0x%x avail 0x%zx\n",
-				offset + filesz, fw->size);
-			ret = -EINVAL;
-			break;
-		}
-
-		/* grab the kernel address for this device address */
-		ptr = rproc_da_to_va(rproc, da, memsz);
-		if (!ptr) {
-			dev_err(dev, "bad phdr da 0x%x mem 0x%x\n", da, memsz);
-			ret = -EINVAL;
-			break;
-		}
-
-		/* put the segment where the remote processor expects it */
-		if (phdr->p_filesz)
-			scp_memcpy_aligned(ptr, elf_data + phdr->p_offset,
-					   filesz);
-	}
-
-	return ret;
+static void verb_memcpy(void *dest, __const void *src, __kernel_size_t n) {
+	pr_info("Copy %llx <- %llx 0x%x\n", (long)dest, (long)src, (int)n);
+	memcpy_toio(dest, src, n);
 }
 
 static int scp_load(struct rproc *rproc, const struct firmware *fw)
@@ -212,20 +154,92 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	struct device *dev = scp->dev;
 	int ret;
 
-	ret = clk_prepare_enable(scp->clk);
-	if (ret) {
-		dev_err(dev, "failed to enable clocks\n");
-		return ret;
-	}
+	uint32_t image_offset = 0;
+	uint32_t ap_loader_size;
+	uint32_t ap_firmware_size;
+	uint32_t ap_cached_size;
+
+	const uint32_t ap_loader_start = 0x0;
+	const uint32_t ap_loader_config = 0x400;
+	const uint32_t ap_firmware_start = 0x800;
+	const uint32_t ap_cached_start = 0x80000;
+	const uint32_t ap_cached_backup_start = 0x180000;
+
+	uint32_t magic[9];
+
+	u32 val;
 
 	/* Hold SCP in reset while loading FW. */
 	scp_reset_assert(scp);
 
-	/* Turn on the power of SCP's SRAM before using it. */
-	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
-	ret = scp_elf_load_segments(rproc, fw);
-	clk_disable_unprepare(scp->clk);
+	ret = clk_prepare_enable(scp->clk);
+	if (ret) {
+		scp_reset_deassert(scp);
+		dev_err(dev, "failed to enable clocks\n");
+		return ret;
+	}
 
+	// Step 0
+	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
+
+	// CLK_CTRL_L1_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4080);
+	// CLK_CTRL_TCM_TAIL_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4094);
+
+	// HACK: Step 1 tinysys-loader
+	ap_loader_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_loader_start, fw->data+image_offset,
+		ap_loader_size);
+	image_offset += round_up(ap_loader_size, 16);
+
+	// HACK: Step 2 tinysys-scp
+	ap_firmware_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_firmware_start, fw->data+image_offset,
+		ap_firmware_size);
+	image_offset += round_up(ap_firmware_size, 16);
+
+	// HACK: Step 3 tinysys-scp-dram
+	ap_cached_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_cached_start, fw->data+image_offset,
+		ap_cached_size);
+	// HACK: Step 3.1
+	verb_memcpy(scp->cpu_addr+ap_cached_backup_start, fw->data+image_offset,
+		ap_cached_size);
+
+	/* Blank the SRAM for easier debugging */
+	memset_io(scp->sram_base, 0, scp->sram_size);
+	// HACK: Step 6
+	verb_memcpy(scp->sram_base, fw->data+0x200, ap_loader_size);
+	// HACK: Step 7
+
+	pr_info("phys_addr is %llx!\n", (long)scp->phys_addr);
+
+	// ap_loader_start/size
+	magic[0] = scp->phys_addr+ap_loader_start;
+	magic[1] = ap_loader_size;
+	// ap_firmware_start/size
+	magic[2] = scp->phys_addr+ap_firmware_start;
+	magic[3] = ap_firmware_size;
+	// ap_cached_start/size/backup_start
+	magic[4] = scp->phys_addr+ap_cached_start;
+	magic[5] = ap_cached_size;
+	magic[6] = scp->phys_addr+ap_cached_backup_start;
+	// struct_size
+	magic[7] = sizeof(magic);
+	// log_thru
+	magic[8] = 0;
+	verb_memcpy(scp->sram_base+ap_loader_config, magic, sizeof(magic));
+
+	// HACK: step 8
+	// SCP_JTAG_REG |= SCP_JTAG_EN
+	val = readl(scp->reg_base + 0x00A0);
+	writel(val | 0x3C, scp->reg_base + 0x00A0);
+
+	pr_info("Loaded!\n");
 	return ret;
 }
 
@@ -261,7 +275,6 @@ static int scp_start(struct rproc *rproc)
 		dev_err(dev, "wait SCP interrupted by a signal!\n");
 		goto stop;
 	}
-	clk_disable_unprepare(scp->clk);
 	dev_info(dev, "SCP is ready. FW version %s\n", run->fw_ver);
 
 	return 0;
@@ -283,7 +296,7 @@ static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
 			return (__force void *)(scp->sram_base + offset);
 	} else if (da >= scp->sram_size &&
 		   da < (scp->sram_size + MAX_CODE_SIZE)) {
-		offset = da;
+		offset = da - scp->sram_size;
 		if (offset >= 0 && (offset + len) < MAX_CODE_SIZE)
 			return scp->cpu_addr + offset;
 	} else {
@@ -299,13 +312,13 @@ static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
 static int scp_stop(struct rproc *rproc)
 {
 	struct mtk_scp *scp = (struct mtk_scp *)rproc->priv;
-	int ret;
+	u32 val;
 
-	ret = clk_prepare_enable(scp->clk);
-	if (ret) {
-		dev_err(scp->dev, "failed to enable clocks\n");
-		return ret;
-	}
+	dev_info(scp->dev, "scp stop\n");
+
+	val = readl(scp->reg_base + MT8183_SW_RSTN);
+	val &= ~MT8183_SW_RSTN_BIT;
+	writel(val, scp->reg_base + MT8183_SW_RSTN);
 
 	scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
@@ -363,7 +376,7 @@ static struct scp_reserve_mblock scp_reserve_mblock[] = {
 	},
 };
 
-static int scp_reserve_mem_init(struct mtk_scp *scp)
+int scp_reserve_mem_init(struct mtk_scp *scp)
 {
 	enum scp_reserve_mem_id_t id;
 	phys_addr_t accumlate_memory_size = 0;
@@ -396,8 +409,7 @@ static int scp_reserve_memory_ioremap(struct mtk_scp *scp)
 	enum scp_reserve_mem_id_t id;
 	phys_addr_t accumlate_memory_size = 0;
 
-	scp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(scp_mem_base_phys,
-							    scp_mem_size);
+	scp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(scp_mem_base_phys, scp_mem_size);
 
 	dev_info(scp->dev,
 		 "virt:0x%llx - 0x%llx (0x%llx)\n",
@@ -490,18 +502,10 @@ static int scp_map_memory_region(struct mtk_scp *scp)
 	return 0;
 }
 
-static struct mtk_rpmsg_info mtk_scp_rpmsg_info = {
-	.send_ipi = scp_ipi_send,
-	.register_ipi = scp_ipi_register,
-	.unregister_ipi = scp_ipi_unregister,
-	.ns_ipi_id = SCP_IPI_NS_SERVICE,
-};
-
 static void scp_add_rpmsg_subdev(struct mtk_scp *scp)
 {
-	scp->rpmsg_subdev =
-		mtk_rpmsg_create_rproc_subdev(to_platform_device(scp->dev),
-					      &mtk_scp_rpmsg_info);
+	scp->rpmsg_subdev = mtk_rpmsg_create_rproc_subdev(
+		to_platform_device(scp->dev), scp->rproc);
 	if (scp->rpmsg_subdev)
 		rproc_add_subdev(scp->rproc, scp->rpmsg_subdev);
 }

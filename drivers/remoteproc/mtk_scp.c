@@ -248,6 +248,24 @@ static int scp_ipi_init(struct mtk_scp *scp)
 	return 0;
 }
 
+static void mtk_scp_reset_assert(const struct mtk_scp *scp)
+{
+	u32 val;
+
+	val = readl(scp->reg_base + MT8183_SW_RSTN);
+	val &= ~MT8183_SW_RSTN_BIT;
+	writel(val, scp->reg_base + MT8183_SW_RSTN);
+}
+
+static void mtk_scp_reset_deassert(const struct mtk_scp *scp)
+{
+	u32 val;
+
+	val = readl(scp->reg_base + MT8183_SW_RSTN);
+	val |= MT8183_SW_RSTN_BIT;
+	writel(val, scp->reg_base + MT8183_SW_RSTN);
+}
+
 static irqreturn_t scp_irq_handler(int irq, void *priv)
 {
 	struct mtk_scp *scp = priv;
@@ -274,6 +292,9 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 	struct device *dev = scp->dev;
 	int ret;
 
+	/* Hold SCP in reset while loading FW. */
+	mtk_scp_reset_assert(scp);
+
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
 		dev_err(dev, "failed to enable clocks\n");
@@ -291,7 +312,6 @@ static int mtk_scp_start(struct rproc *rproc)
 	struct mtk_scp *scp = (struct mtk_scp *)rproc->priv;
 	struct device *dev = scp->dev;
 	struct scp_run *run;
-	u32 val;
 	int ret;
 
 	ret = clk_prepare_enable(scp->clk);
@@ -300,9 +320,7 @@ static int mtk_scp_start(struct rproc *rproc)
 		return ret;
 	}
 
-	val = readl(scp->reg_base + MT8183_SW_RSTN);
-	val |= MT8183_SW_RSTN_BIT;
-	writel(val, scp->reg_base + MT8183_SW_RSTN);
+	mtk_scp_reset_deassert(scp);
 
 	run = &scp->run;
 
@@ -313,15 +331,21 @@ static int mtk_scp_start(struct rproc *rproc)
 
 	if (ret == 0) {
 		dev_err(dev, "wait scp initialization timeout!\n");
-		return -ETIME;
+		ret = -ETIME;
+		goto stop;
 	}
 	if (ret == -ERESTARTSYS) {
 		dev_err(dev, "wait scp interrupted by a signal!\n");
-		return -ERESTARTSYS;
+		goto stop;
 	}
 	dev_info(dev, "scp is ready. Fw version %s\n", run->fw_ver);
 
 	return 0;
+
+stop:
+	mtk_scp_reset_assert(scp);
+	clk_disable_unprepare(scp->clk);
+	return ret;
 }
 
 static void *mtk_scp_da_to_va(struct rproc *rproc, u64 da, int len)
@@ -352,12 +376,8 @@ static void *mtk_scp_da_to_va(struct rproc *rproc, u64 da, int len)
 static int mtk_scp_stop(struct rproc *rproc)
 {
 	struct mtk_scp *scp = (struct mtk_scp *)rproc->priv;
-	u32 val;
 
-	val = readl(scp->reg_base + MT8183_SW_RSTN);
-	val &= ~MT8183_SW_RSTN_BIT;
-	writel(val, scp->reg_base + MT8183_SW_RSTN);
-
+	mtk_scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
 
 	return 0;

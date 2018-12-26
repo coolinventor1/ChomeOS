@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12b2d60e_eb5cfcb9",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1295871
+      },
+      "writtenOn": "2018-12-26T08:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "064476e6_b5b6880d",
+      "range": {
+        "startLine": 1292,
+        "startChar": 0,
+        "endLine": 1292,
+        "endChar": 7
+      },
+      "revId": "9671abeb1c53663a1339dae366f5865e163e4424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df6da409_fdba9abb",
         "filename": "sound/soc/codecs/Makefile",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9671abeb1c53663a1339dae366f5865e163e4424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53975e25_9e6dc2bc",
+        "filename": "sound/soc/codecs/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1295871
+      },
+      "writtenOn": "2018-12-26T08:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df6da409_fdba9abb",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 12
+      },
+      "revId": "9671abeb1c53663a1339dae366f5865e163e4424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

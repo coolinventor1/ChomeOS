@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f76d4d2f_969b59b6",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-28T06:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d7f7e6_0e6f5700",
+      "range": {
+        "startLine": 347,
+        "startChar": 12,
+        "endLine": 347,
+        "endChar": 15
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3d0c73_029f603e",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-28T03:25:27Z",
       "side": 1,
       "message": "above is remap to address it\nbelow is really cache region (can set into pieces)",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 70
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1982579c_b504bd38",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-28T06:21:06Z",
+      "side": 1,
+      "message": "I\u0027m still not sure to get it.\n\nSo right now we remap 4MB using MT8183_SCP_L1_REMAP_CFG*, and then we set the same region below.\n\nWhat if scp-\u003edram_size \u003e 4MB? Is the region setting above enough? Or would we need to update MT8183_SCP_L1_REMAP_CFG above, too?\n\nShould we just setup MT8183_SCP_L1_REMAP_CFG to map the whole 0x5000000 into 0x10000000?",
+      "parentUuid": "6f3d0c73_029f603e",
       "range": {
         "startLine": 373,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50eb128d_6121f886",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-28T06:21:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ed2f9c3_744d3c2e",
+      "range": {
+        "startLine": 395,
+        "startChar": 10,
+        "endLine": 395,
+        "endChar": 44
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

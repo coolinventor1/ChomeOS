@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d7f7e6_0e6f5700",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-12-28T03:25:27Z",
+      "side": 1,
+      "message": "mtk",
+      "range": {
+        "startLine": 347,
+        "startChar": 12,
+        "endLine": 347,
+        "endChar": 15
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3d0c73_029f603e",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-12-28T03:25:27Z",
+      "side": 1,
+      "message": "above is remap to address it\nbelow is really cache region (can set into pieces)",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 70
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed2f9c3_744d3c2e",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2018-12-28T03:25:27Z",
+      "side": 1,
+      "message": "Rong and me think 8KB is enough. It need to fine tune the code rather than increase the size, if cache miss rate is too large.",
+      "range": {
+        "startLine": 395,
+        "startChar": 10,
+        "endLine": 395,
+        "endChar": 44
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

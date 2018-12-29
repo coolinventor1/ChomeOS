@@ -13,6 +13,16 @@
 		serial0 = &uart0;
 	};
 
+	firmware {
+		coreboot {
+			/*
+			 * HACK: put this here until firmware with this
+			 * property rolls out.
+			 */
+			sku-id = <1>;
+		};
+	};
+
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
 		pwms = <&pwm0 0 26000>;

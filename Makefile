@@ -6,6 +6,7 @@ SUBLEVEL = 79
 EXTRAVERSION =
 NAME = Petit Gorille
 
+# From test-69
 # *DOCUMENTATION*
 # To see a list of typical targets execute "make help"
 # More info can be located in ./README

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ac16babd_26f76795",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2019-01-03T03:31:52Z",
+      "side": 1,
+      "message": "L1C_REMAP_X will decide the dram physical mapping table\n\n105C012C L1C_REMAP_CFG0 \u003c- SCP view 0x80000~0xFFFFF(1MB-512KB) and 0x100000~0x1FFFFF(1MB)\n105C0130 L1C_REMAP_CFG1 \u003c- SCP view 0x200000~0x2FFFFF(1MB) and 0x300000~0x3FFFFF(1MB)\n105C0134 L1C_REMAP_CFG2 \u003c- SCP view 0x400000~0x4FFFFF(1MB) and 0x500000~0x5FFFFF(1MB)\n105C0138 L1C_REMAP_CFG3 \u003c- SCP view 0x600000~0x6FFFFF(1MB) and 0x700000~0x7FFFFF (1MB)\n105C013C L1C_REMAP_OTHER-\u003e SCP view 0x800000~0xFFFFFFF(256MB-8MB) and 0x10000000~0x1FFFFFFF(256MB)\n\nIf we just only setup L1C_REMAP_OTHER to map the whole 0x50000000 into 0x10000000. It means SCP view 0x10000000~0x10400000 (when code locate in the dram physical 0x50000000~0x50400000).\nSo in CM4 view, RO/RW locate in SRAM and DRAM will not continuous.",
+      "parentUuid": "1982579c_b504bd38",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 70
+      },
+      "revId": "1065fc0d84e8c6e68c564c691cd1e403a6441a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ed2f9c3_744d3c2e",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 2

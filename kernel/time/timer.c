@@ -19,6 +19,7 @@
  *              Designed by David S. Miller, Alexey Kuznetsov and Ingo Molnar
  */
 
+#define DEBUG
 #include <linux/kernel_stat.h>
 #include <linux/export.h>
 #include <linux/interrupt.h>
@@ -55,6 +56,8 @@
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/timer.h>
+
+#define SLOW_MSLEEP_MS	3
 
 __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
 
@@ -472,6 +475,29 @@ static inline unsigned calc_index(unsigned expires, unsigned lvl)
 {
 	expires = (expires + LVL_GRAN(lvl)) >> LVL_SHIFT(lvl);
 	return LVL_OFFS(lvl) + (expires & LVL_MASK);
+}
+
+static int calc_wheel_level(unsigned long delta)
+{
+	if (delta < LVL_START(1)) {
+		return 0;
+	} else if (delta < LVL_START(2)) {
+		return 1;
+	} else if (delta < LVL_START(3)) {
+		return 2;
+	} else if (delta < LVL_START(4)) {
+		return 3;
+	} else if (delta < LVL_START(5)) {
+		return 4;
+	} else if (delta < LVL_START(6)) {
+		return 5;
+	} else if (delta < LVL_START(7)) {
+		return 6;
+	} else if (LVL_DEPTH == 8 || delta < LVL_START(8)) {
+		return 7;
+	} else {
+		return 8;
+	}
 }
 
 static int calc_wheel_index(unsigned long expires, unsigned long clk)
@@ -1891,9 +1917,19 @@ void __init init_timers(void)
 void msleep(unsigned int msecs)
 {
 	unsigned long timeout = msecs_to_jiffies(msecs) + 1;
+	ktime_t b;
+	s64 d;
+	int level = calc_wheel_level(msecs);
 
+	b = ktime_get();
 	while (timeout)
 		timeout = schedule_timeout_uninterruptible(timeout);
+	d = ktime_ms_delta(ktime_get(), b);
+
+	if (d > msecs + LVL_GRAN(level) + SLOW_MSLEEP_MS)
+		pr_debug("DJK %s(%u) => %lld ms (== %lu > GRAN[%d] == %d)\n",
+			 __func__, msecs, d, d - msecs - LVL_GRAN(level),
+			 level, LVL_GRAN(level));
 }
 
 EXPORT_SYMBOL(msleep);

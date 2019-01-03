@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "855f38bb_36596a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-03T19:21:37Z",
+      "side": 1,
+      "message": "The subject is quite generic. \"Add container LSM protocol definitions\", maybe ?",
+      "revId": "bcb40ed8ec60aeab8b6ee1791e32cbc247402c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b7502c_cd2dba69",
+        "filename": "security/container/protos/config.pb.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-03T19:21:37Z",
+      "side": 1,
+      "message": "is this file auto-generated ? If yes, please state. If not, why the coding style violations ?",
+      "revId": "bcb40ed8ec60aeab8b6ee1791e32cbc247402c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

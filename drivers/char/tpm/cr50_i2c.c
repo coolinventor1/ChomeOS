@@ -50,6 +50,11 @@
 
 static unsigned short rng_quality = 1022;
 
+// DBGDBG
+static int dbg_delay = 0;
+static int dbg_read_payload = 0;
+static int dbg_probe = 1;
+
 module_param(rng_quality, ushort, 0644);
 MODULE_PARM_DESC(rng_quality,
 		 "Estimation of true entropy, in bits per 1024 bits.");
@@ -76,6 +81,11 @@ static irqreturn_t cr50_i2c_int_handler(int dummy, void *dev_id)
 	return IRQ_HANDLED;
 }
 
+unsigned long wait_attempts = 0;
+unsigned long long_wait = 0;
+unsigned long med_wait = 0;
+unsigned long short_wait = 0;
+
 /*
  * Wait for completion interrupt if available, otherwise use a fixed
  * delay for the TPM to be ready.
@@ -89,8 +99,18 @@ static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 
 	/* Use a safe fixed delay if interrupt is not supported */
 	if (priv->irq <= 0) {
+		dev_err(&chip->dev, "DBGDBG wait_for_completion without IRQ\n", rc);
 		msleep(CR50_TIMEOUT_NOIRQ_MS);
 		return 1;
+	}
+
+	if (dbg_delay && dbg_read_payload) {
+		dev_err(&chip->dev, "DBGDBG dbg_delay\n");
+		dbg_delay = 0;
+		dbg_read_payload = 0;
+		msleep(750);
+		dev_err(&chip->dev, "DBGDBG dbg_delay done\n");
+		return -ETIMEDOUT;
 	}
 
 	/* Wait for interrupt to indicate TPM is ready to respond */
@@ -100,6 +120,23 @@ static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 	if (rc == 0) {
 		dev_err(&chip->dev, "Timeout waiting for TPM ready\n");
 		return -ETIMEDOUT;
+	} else if (rc < 0) {
+		dev_err(&chip->dev, "DBGDBG wait_for_completion error %ld\n", rc);
+	} else {
+		long done_in = (long)chip->timeout_a - jiffies_to_msecs(rc);
+		if (done_in > 50) {
+			long_wait++;
+			dev_warn(&chip->dev, "DBGDBG long wait_for_completion %ld\n", done_in);
+		} else if (done_in > 10) {
+			med_wait++;
+			dev_warn(&chip->dev, "DBGDBG medium wait_for_completion %ld\n", done_in);
+		} else {
+			short_wait++;
+		}
+		wait_attempts++;
+//		if (wait_attempts % 256 == 0) {
+//			dev_warn(&chip->dev, "ZZZ %lu %lu %lu\n", long_wait, med_wait, short_wait);
+//		}
 	}
 	return (int)rc;
 }
@@ -136,17 +173,32 @@ static int cr50_i2c_transfer(struct device *dev, struct i2c_adapter *adapter,
 			     struct i2c_msg *msgs, int num)
 {
 	int rc, try;
+	struct i2c_msg o;
+
+	memcpy(&o, msgs, sizeof(struct i2c_msg));
+
+	if (msgs->len >= 10) {
+		dev_warn(dev, "CCCCZZ flags = %u, buf=%px\n", msgs->flags, msgs->buf);
+		if (msgs->flags == I2C_M_RD)
+			memset(msgs->buf, 0, msgs->len);
+		print_hex_dump(KERN_ERR, "CCCCZZ before ", DUMP_PREFIX_NONE, 32, 1, msgs->buf, msgs->len, false);
+	}
 
 	for (try = 0; try < CR50_I2C_MAX_RETRIES; try++) {
+//		dev_warn(dev, "CCCCZZ original:%u,%u,%px,%u msgs:%u,%u,%px,%u\n",
+//		         o.addr, o.flags, o.buf, o.len,
+//		         msgs->addr, msgs->flags, msgs->buf, msgs->len);
 		rc = __i2c_transfer(adapter, msgs, num);
 		if (rc > 0)
 			break;
-		if (try)
+		//if (try)
 			dev_warn(dev, "i2c transfer failed (attempt %d/%d): %d\n",
 				 try+1, CR50_I2C_MAX_RETRIES, rc);
 		usleep_range(CR50_I2C_RETRY_DELAY_LO, CR50_I2C_RETRY_DELAY_HI);
 	}
 
+	if (msgs->len >= 10)
+		print_hex_dump(KERN_ERR, "CCCCZZ after ", DUMP_PREFIX_NONE, 32, 1, msgs->buf, msgs->len, false);
 	return rc;
 }
 
@@ -370,7 +422,8 @@ static void cr50_i2c_tis_ready(struct tpm_chip *chip)
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 	u8 buf[4] = { TPM_STS_COMMAND_READY };
 
-	cr50_i2c_write(chip, TPM_STS(priv->locality), buf, sizeof(buf));
+	int dbg_rc = cr50_i2c_write(chip, TPM_STS(priv->locality), buf, sizeof(buf));
+	dev_err(&chip->dev, "DBGDBG cr50_i2c_tis_ready: rc=%d\n", dbg_rc);
 	msleep(CR50_TIMEOUT_SHORT_MS);
 }
 
@@ -416,12 +469,18 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	u8 addr = TPM_DATA_FIFO(priv->locality);
 	u8 mask = TPM_STS_VALID | TPM_STS_DATA_AVAIL;
 
-	if (buf_len < TPM_HEADER_SIZE)
+	dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv\n");
+
+	if (buf_len < TPM_HEADER_SIZE) {
+		dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv X1\n");
 		return -EINVAL;
+	}
 
 	rc = cr50_i2c_wait_burststs(chip, mask, &burstcnt, &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv X2\n");
 		goto out_err;
+	}
 
 	/* Read first chunk of burstcnt bytes */
 	rc = cr50_i2c_read(chip, addr, buf, burstcnt);
@@ -429,6 +488,7 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 		dev_err(&chip->dev, "Read of first chunk failed\n");
 		goto out_err;
 	}
+	dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv: burstcnt=%d -> rc==%d\n", burstcnt, rc);
 
 	/* Determine expected data in the return buffer */
 	expected = be32_to_cpup((__be32 *)(buf + 2));
@@ -438,15 +498,23 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	}
 
 	/* Now read the rest of the data */
+	dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv: %px, burstcnt=%d, expected=%d\n", buf, burstcnt, expected);
+	if (burstcnt > expected) {
+		print_hex_dump(KERN_ERR, "BBBBZZ buf ", DUMP_PREFIX_NONE, 32, 1, buf, burstcnt, false);
+	}
 	cur = burstcnt;
 	while (cur < expected) {
 		/* Read updated burst count and check status */
 		rc = cr50_i2c_wait_burststs(chip, mask, &burstcnt, &status);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv X3\n");
 			goto out_err;
+		}
 
 		len = min_t(size_t, burstcnt, expected - cur);
+		dbg_read_payload = 1;
 		rc = cr50_i2c_read(chip, addr, buf + cur, len);
+		dbg_read_payload = 0;
 		if (rc < 0) {
 			dev_err(&chip->dev, "Read failed\n");
 			goto out_err;
@@ -457,8 +525,10 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 
 	/* Ensure TPM is done reading data */
 	rc = cr50_i2c_wait_burststs(chip, TPM_STS_VALID, &burstcnt, &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv X4\n");
 		goto out_err;
+	}
 	if (status & TPM_STS_DATA_AVAIL) {
 		dev_err(&chip->dev, "Data still available\n");
 		rc = -EIO;
@@ -466,12 +536,20 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	}
 
 	release_locality(chip, 0);
+	dev_warn(&chip->dev, "BBBBBB cr50_i2c_tis_recv done\n");
 	return cur;
 
 out_err:
 	/* Abort current transaction if still pending */
-	if (cr50_i2c_tis_status(chip) & TPM_STS_COMMAND_READY)
-		cr50_i2c_tis_ready(chip);
+	{
+		u8 dbg_sts = cr50_i2c_tis_status(chip);
+		dev_warn(&chip->dev, "BBBBBB out_err sts=%#x\n", dbg_sts);
+
+		if (dbg_sts & TPM_STS_COMMAND_READY) {
+			dev_warn(&chip->dev, "BBBBBB out_err call tis_ready\n");
+			cr50_i2c_tis_ready(chip);
+		}
+	}
 
 	release_locality(chip, 0);
 	return rc;
@@ -488,6 +566,12 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 	rc = request_locality(chip, 0);
 	if (rc < 0)
 		return rc;
+
+	//if ((!dbg_probe) && len > 10 && (buf[9] == 0x7b || buf[9] == 0x7a)) {
+	if ((!dbg_probe) && len > 10 && buf[9] == 0x7a) {
+		dev_err(&chip->dev, "DBGDBG Arming dbg_delay\n");
+		dbg_delay = 1;
+	}
 
 	/* Wait until TPM is ready for a command */
 	stop = jiffies + chip->timeout_b;
@@ -602,6 +686,7 @@ static int cr50_i2c_init(struct i2c_client *client)
 	init_completion(&priv->tpm_ready);
 
 	if (client->irq > 0) {
+		dev_warn(dev, "DBGDBG registerig irq handler for %d\n", client->irq);
 		rc = devm_request_irq(dev, client->irq, cr50_i2c_int_handler,
 				      IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				      dev->driver->name, chip);
@@ -676,10 +761,18 @@ MODULE_DEVICE_TABLE(of, of_cr50_i2c_match);
 static int cr50_i2c_probe(struct i2c_client *client,
 			  const struct i2c_device_id *id)
 {
+	struct device *dev = &client->dev;
+	int rc;
+
+	dev_warn(dev, "DBGDBG cr50_i2c_probe\n");
+	dbg_probe = 1;
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
 		return -ENODEV;
 
-	return cr50_i2c_init(client);
+	rc = cr50_i2c_init(client);
+	dev_warn(dev, "DBGDBG cr50_i2c_probe done: %d\n", rc);
+	dbg_probe = 0;
+	return rc;
 }
 
 static int cr50_i2c_remove(struct i2c_client *client)

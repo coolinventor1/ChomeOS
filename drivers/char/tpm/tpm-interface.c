@@ -484,8 +484,11 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 
 	if (need_locality) {
 		rc = tpm_request_locality(chip, flags);
-		if (rc < 0)
+		if (rc < 0) {
 			goto out_no_locality;
+			dev_warn(&chip->dev,
+		 		"CCCCCC: tpm_recv: request_locality returned %d\n", rc);
+		}
 	}
 
 	rc = tpm_cmd_ready(chip, flags);
@@ -542,6 +545,9 @@ out_recv:
 	} else if (len < TPM_HEADER_SIZE) {
 		rc = -EFAULT;
 		goto out;
+	} else {
+		dev_warn(&chip->dev,
+		 	"CCCCCC: tpm_recv: recv returned %d\n", len);
 	}
 
 	if (len != be32_to_cpu(header->length)) {
@@ -602,6 +608,8 @@ ssize_t tpm_transmit(struct tpm_chip *chip, struct tpm_space *space,
 	const size_t save_size = min(space ? sizeof(save) : TPM_HEADER_SIZE,
 				     bufsiz);
 
+	dev_err(&chip->dev, "AAAAAA tpm_transmit %#x\n", be32_to_cpu(header->return_code));
+
 	/*
 	 * Subtlety here: if we have a space, the handles will be
 	 * transformed, so when we restore the header we also have to
@@ -614,8 +622,10 @@ ssize_t tpm_transmit(struct tpm_chip *chip, struct tpm_space *space,
 		if (ret < 0)
 			break;
 		rc = be32_to_cpu(header->return_code);
-		if (rc != TPM2_RC_RETRY)
+		if (rc != TPM2_RC_RETRY) {
+			dev_err(&chip->dev, "AAAAAA tpm_transmit ret=%d: %*phN\n", ret, 10, header);
 			break;
+		}
 
 		if (delay_msec > TPM2_DURATION_LONG) {
 			dev_err(&chip->dev, "TPM is in retry loop\n");
@@ -625,6 +635,7 @@ ssize_t tpm_transmit(struct tpm_chip *chip, struct tpm_space *space,
 		delay_msec *= 2;
 		memcpy(buf, save, save_size);
 	}
+	dev_err(&chip->dev, "AAAAAA tpm_transmit rc=%#x, ret=%d\n", rc, ret);
 	return ret;
 }
 /**

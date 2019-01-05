@@ -281,7 +281,9 @@ static int tpm_tis_plat_probe(struct platform_device *pdev)
 {
 	struct tpm_info tpm_info = {};
 	struct resource *res;
+	int rc;
 
+	dev_warn(&pdev->dev, "DBGDBG tpm_tis_plat_probe\n");
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (res == NULL) {
 		dev_err(&pdev->dev, "no memory resource defined\n");
@@ -298,7 +300,9 @@ static int tpm_tis_plat_probe(struct platform_device *pdev)
 			tpm_info.irq = 0;
 	}
 
-	return tpm_tis_init(&pdev->dev, &tpm_info);
+	rc = tpm_tis_init(&pdev->dev, &tpm_info);
+	dev_warn(&pdev->dev, "DBGDBG tpm_tis_plat_probe done: %d\n", rc);
+	return rc;
 }
 
 static int tpm_tis_plat_remove(struct platform_device *pdev)

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65a09e56_63c7f307",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-07T22:12:50Z",
+      "side": 1,
+      "message": "I like the idea of handling things in common code, however I\u0027m reluctant of adding a cooling device to a policy, since it isn\u0027t really part of the policy (maybe I\u0027m too purist here).\n\nProbably best to discuss this with upstream (submission pending on at least Taniya\u0027s patch, Amit  supposedly was also sending related patches). If Viresh is ok with having the cooling device in the policy I won\u0027t object ;-)",
+      "parentUuid": "701a3c98_3321b947",
+      "revId": "dcd357af9f2289093721f493b2767c4c5d6e3743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a927e8a_fd67d6bf",
         "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-07T21:00:45Z",
       "side": 1,
       "message": "This frees cfq and then immediately uses it :(\nFound by running powerd_dbus_suspend on a kernel with KASAN enabled.",
+      "range": {
+        "startLine": 238,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "dcd357af9f2289093721f493b2767c4c5d6e3743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a01b06_8ed1e6d4",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-07T22:12:50Z",
+      "side": 1,
+      "message": "ouch, will fix",
+      "parentUuid": "8a927e8a_fd67d6bf",
       "range": {
         "startLine": 238,
         "startChar": 31,

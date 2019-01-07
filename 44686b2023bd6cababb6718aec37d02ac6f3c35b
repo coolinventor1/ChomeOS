@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "621c9967_5bbbd5c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-07T21:36:58Z",
+      "side": 1,
+      "message": "add b:111748385 too for good measure?",
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad5df51_710cde58",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-07T21:36:58Z",
+      "side": 1,
+      "message": "If it\u0027s not driving RX I have a hard time believing it will be driving CTS.  If it\u0027s all the same to you, I\u0027d prefer that you move CTS together with RX unless there\u0027s a reason not to.\n\nOh, hrm.  Looking at the Murata datasheet (see comment #48 of b:111748385) for this part it looks like at reset time CTS has a pull down and RX has a pull down (5.4. Digital I/O states).  So I guess I\u0027ll revise my statement to say that CTS should also have a pull but should maybe be a PULL DOWN?",
+      "range": {
+        "startLine": 895,
+        "startChar": 28,
+        "endLine": 895,
+        "endChar": 54
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c1bd79_95479f55",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-07T21:36:58Z",
+      "side": 1,
+      "message": "This word does not mean what you think it does [1].  You should change the prior pinconf node to \"pinconf-tx\" and this one should be \"pinconf-rx\".  I believe the code (as you have it right now) is actually totally skipping pinconf for pins 45/46/47 (because you override/clobber \"pins\") and then it sets both \"bias-pull-up\" and \"bias-disable\".\n\n[1] https://youtu.be/dTRKCXC0JFg",
+      "range": {
+        "startLine": 903,
+        "startChar": 1,
+        "endLine": 903,
+        "endChar": 8
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8732bf_b42f5848",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-07T21:36:58Z",
+      "side": 1,
+      "message": "I\u0027d like to know more here.  Specifically if the module is actually turned off then I worry that this pull might be back-powering it.  We could try doing a PD here, but then when we power the module on and it\u0027s resetting then its pulls and our pulls we be fighting.  :(\n\nOK, so looking closer it looks like the module\u0027s IO power (VDD18_IO) comes from SRC_PP1800_S4A and that\u0027s always on.  ...so I\u0027m pretty sure it should always be safe to have the pullup.  Phew!  Adding +Ravi and +Alex just in case they see anything wrong with my logic.\n\ntl;dr: I talked myself in circles and pull-up is good here.  :-P",
+      "range": {
+        "startLine": 907,
+        "startChar": 19,
+        "endLine": 907,
+        "endChar": 37
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec739c28_ea67feef",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-07T21:36:58Z",
+      "side": 1,
+      "message": "I\u0027m on a mission to kill \"drive-strength\" settings for pins that are always inputs.  See b:119215283",
+      "range": {
+        "startLine": 911,
+        "startChar": 2,
+        "endLine": 911,
+        "endChar": 23
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

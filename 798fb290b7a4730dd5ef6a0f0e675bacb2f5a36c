@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6410427_399e61b0",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-01-07T21:04:01Z",
+      "side": 1,
+      "message": "policy-\u003ecpus is empty by the time exit() is called, so I see warnings that nothing has happened on suspend, then prints about duplicate opps on resume. I think policy-\u003erelated_cpus is what you needed here, but then there issues with that...\n\nI see the same thing as this reported issue: https://lkml.org/lkml/2018/12/20/654 . I think this is because the list_kref is only incremented in the DT versions of these functions, whereas we are adding all OPP entries dynamically here.\n\nIn order to make the warning go away I needed something like this:\n\tcpufreq_for_each_entry(pos, policy-\u003efreq_table) {\n\t\tif (pos-\u003efrequency \u0026\u0026 pos-\u003efrequency !\u003d CPUFREQ_ENTRY_INVALID) {\n\t\t\tdev_pm_opp_remove(cpu_dev, pos-\u003efrequency * 1000ULL);\n\t\t}\n\t}",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "798fb290b7a4730dd5ef6a0f0e675bacb2f5a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

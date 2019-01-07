@@ -22,6 +22,30 @@
       "revId": "798fb290b7a4730dd5ef6a0f0e675bacb2f5a36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932bb582_9267bea4",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-07T23:41:12Z",
+      "side": 1,
+      "message": "Thanks, it seems dev_pm_opp_remove_all_dynamic() (https://lore.kernel.org/patchwork/patch/1028942/ , posted by Viresh in response to the thread you linked) removes the OPPs properly.\n\nTo be honest I wasn\u0027t even aware that exit() is called on suspend ...",
+      "parentUuid": "d6410427_399e61b0",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "798fb290b7a4730dd5ef6a0f0e675bacb2f5a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

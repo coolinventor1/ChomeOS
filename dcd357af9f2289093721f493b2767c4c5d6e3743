@@ -16,6 +16,29 @@
       "revId": "dcd357af9f2289093721f493b2767c4c5d6e3743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a927e8a_fd67d6bf",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-01-07T21:00:45Z",
+      "side": 1,
+      "message": "This frees cfq and then immediately uses it :(\nFound by running powerd_dbus_suspend on a kernel with KASAN enabled.",
+      "range": {
+        "startLine": 238,
+        "startChar": 31,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "dcd357af9f2289093721f493b2767c4c5d6e3743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

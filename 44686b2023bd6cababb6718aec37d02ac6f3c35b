@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e55afaba_bea882a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-08T19:03:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "621c9967_5bbbd5c6",
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ad5df51_710cde58",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-07T21:36:58Z",
       "side": 1,
       "message": "If it\u0027s not driving RX I have a hard time believing it will be driving CTS.  If it\u0027s all the same to you, I\u0027d prefer that you move CTS together with RX unless there\u0027s a reason not to.\n\nOh, hrm.  Looking at the Murata datasheet (see comment #48 of b:111748385) for this part it looks like at reset time CTS has a pull down and RX has a pull down (5.4. Digital I/O states).  So I guess I\u0027ll revise my statement to say that CTS should also have a pull but should maybe be a PULL DOWN?",
+      "range": {
+        "startLine": 895,
+        "startChar": 28,
+        "endLine": 895,
+        "endChar": 54
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8e3b7d_60f5430d",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-08T19:03:56Z",
+      "side": 1,
+      "message": "Agreed about the module not driving the pin all the time.\n\nFrom a logical perspective a pull-up for CTS would be preferable, since it would prevent the host uart from sending any data before the controller is initialized and drives the pin low, which might allow to remove some delays from the driver code. However from b:111748385 / CL:1312750 we know that this causes problems :(\n\nWhy do you think a pull-down is better than no-pull?",
+      "parentUuid": "0ad5df51_710cde58",
       "range": {
         "startLine": 895,
         "startChar": 28,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "45f3d7be_e089abb3",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-08T19:03:56Z",
+      "side": 1,
+      "message": "Thanks, you are right.\n\nSeems like we need pinconf-tx (or pinconf-tx-rts), pinconf-rx (w/ pull-up) and pinconf-cts (no pull or pull-down)",
+      "parentUuid": "42c1bd79_95479f55",
+      "range": {
+        "startLine": 903,
+        "startChar": 1,
+        "endLine": 903,
+        "endChar": 8
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec8732bf_b42f5848",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a3a6a416_edf9ab7f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-08T19:03:56Z",
+      "side": 1,
+      "message": "Thanks for double checking",
+      "parentUuid": "ec8732bf_b42f5848",
+      "range": {
+        "startLine": 907,
+        "startChar": 19,
+        "endLine": 907,
+        "endChar": 37
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec739c28_ea67feef",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2019-01-07T21:36:58Z",
       "side": 1,
       "message": "I\u0027m on a mission to kill \"drive-strength\" settings for pins that are always inputs.  See b:119215283",
+      "range": {
+        "startLine": 911,
+        "startChar": 2,
+        "endLine": 911,
+        "endChar": 23
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f9f2b4_12b030d7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-08T19:03:56Z",
+      "side": 1,
+      "message": "makes sense to remove it for inputs, no problems seen so far without it",
+      "parentUuid": "ec739c28_ea67feef",
       "range": {
         "startLine": 911,
         "startChar": 2,

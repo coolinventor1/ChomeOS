@@ -941,12 +941,18 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 	struct resource *res;
 	u64 auxadc_phys_base, apmixed_phys_base;
 	struct thermal_zone_device *tzdev;
+	const struct mtk_thermal_data *conf;
 
-	mt = devm_kzalloc(&pdev->dev, sizeof(*mt), GFP_KERNEL);
+	conf = of_device_get_match_data(&pdev->dev);
+
+	mt = devm_kzalloc(&pdev->dev,
+			  sizeof(*mt) + conf->num_banks *
+						sizeof(struct thermal_bank_cfg),
+			  GFP_KERNEL);
 	if (!mt)
 		return -ENOMEM;
 
-	mt->conf = of_device_get_match_data(&pdev->dev);
+	mt->conf = conf;
 
 	mt->clk_peri_therm = devm_clk_get(&pdev->dev, "therm");
 	if (IS_ERR(mt->clk_peri_therm))

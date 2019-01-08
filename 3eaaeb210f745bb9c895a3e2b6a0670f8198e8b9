@@ -22,6 +22,30 @@
       "revId": "3eaaeb210f745bb9c895a3e2b6a0670f8198e8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6045623_68c74d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-08T17:23:37Z",
+      "side": 1,
+      "message": "Thanks for the heads up.  No need to update this as long as Evan took this into account and took extra care to confirm conflicts were resolved correctly.  Pretty much all patches in the device tree conflict since upstream is so far behind on landing changes here.",
+      "parentUuid": "5d088a1b_97cd72d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3eaaeb210f745bb9c895a3e2b6a0670f8198e8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -40,6 +40,11 @@ static struct platform_device rtc_pdev = {
 	.id = -1,
 };
 
+static struct platform_device rfkill_pdev = {
+	.name = "wilco-ec-rfkill",
+	.id = -1,
+};
+
 static int wilco_ec_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -82,8 +87,17 @@ static int wilco_ec_probe(struct platform_device *pdev)
 		goto remove_sysfs;
 	}
 
+	platform_set_drvdata(&rfkill_pdev, ec);
+	dev_err(dev, "attempting to register rfkill device...\n");
+	if (platform_device_register(&rfkill_pdev) < 0) {
+		dev_err(dev, "unable to register rfkill device\n");
+		goto remove_rtc;
+	}
+
 	return 0;
 
+remove_rtc:
+	platform_device_unregister(&rtc_pdev);
 remove_sysfs:
 	wilco_ec_sysfs_remove(ec);
 destroy_lpc_mec:
@@ -94,6 +108,8 @@ destroy_lpc_mec:
 static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct wilco_ec_device *ec = platform_get_drvdata(pdev);
+
+	platform_device_unregister(&rfkill_pdev);
 
 	platform_device_unregister(&rtc_pdev);
 

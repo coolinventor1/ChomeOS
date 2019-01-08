@@ -61,6 +61,7 @@ config WILCO_EC
 	depends on ACPI && (X86 || COMPILE_TEST)
 	select CROS_EC_LPC_MEC
 	select RTC_DRV_WILCO_EC
+	select WILCO_EC_RFKILL
 	help
 	  If you say Y here, you get support for talking to the ChromeOS
 	  Wilco EC over an eSPI bus. This uses a simple byte-level protocol
@@ -78,6 +79,17 @@ config WILCO_EC_SYSFS_RAW
 	  the Wilco EC via sysfs.  These commands do not do any byte
 	  manipulation and allow for testing arbitrary commands.  This
 	  interface is intended for debug only and is disabled by default.
+
+config WILCO_EC_RFKILL
+	tristate "Wilco EC rfkill"
+	depends on WILCO_EC && RFKILL
+	default m
+	help
+	  If you say yes here, you get support for the rfkill interface
+	  on the Wilco Embedded Controller (Wilco is a kind of Chromebook)
+
+	  This can allso be compiled as a module. If so, the module will be
+	  named "wilco_rfkill".
 
 config CROS_EC_CTL
         tristate

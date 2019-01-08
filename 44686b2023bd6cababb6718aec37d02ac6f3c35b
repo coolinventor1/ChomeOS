@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "911d5e65_a74bb34b",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-08T19:22:28Z",
+      "side": 1,
+      "message": "\u003e Agreed about the module not driving the pin all the time.\n\u003e \n\u003e From a logical perspective a pull-up for CTS would be preferable, since it would prevent the host uart from sending any data before the controller is initialized and drives the pin low, which might allow to remove some delays from the driver code. However from b:111748385 / CL:1312750 we know that this causes problems :(\n\u003e \n\u003e Why do you think a pull-down is better than no-pull?\n\nIf the signal might be floating then some pull is better than no pull.  If the signal is floating and there\u0027s no pull then we\u0027ll get different behavior on different boards at different times or days or environmental conditions.  I\u0027d rather have consistency and then we can deal with the fallout.  Technically also there is a slight power consumption with letting a pin float since (as I understand it) it causes logic transitions every time it moves between levels.\n\nAlso note that (assuming that controller datashseet is right) that no-pull would be the same as pull-down if the module is powered up but resetting.\n\nI agree that a pull-up would be better, but fighting one weak pull with another weak pull is a bad idea.  If the Murata datasheet is actually correct and the module itself has a pull down in some cases then it seems better to match its pull.  I suppose you could use an analog scope and probe the signal to see if the module truly does have a pull up?\n\nSo to summarize:\n* no pull: seems bad because the pin is floating when the BT controller is off and thus we have an inconsistent state.\n* pull up: seems bad because we\u0027ll fight the controller\u0027s internal pull down and end up at a weird intermediate state (double-check if controller datasheet is actually correct)\n* pull down: nothing floats and not fighting another pull.",
+      "parentUuid": "cd8e3b7d_60f5430d",
+      "range": {
+        "startLine": 895,
+        "startChar": 28,
+        "endLine": 895,
+        "endChar": 54
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42c1bd79_95479f55",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1

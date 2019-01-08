@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32a1a6e5_f86cdcd7",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-08T11:10:10Z",
+      "side": 1,
+      "message": "I also wonder if we need that id since it\u0027s just the index in the array?\n\n(we could just modify mtk_thermal_get_bank to take in an index instead)",
+      "revId": "47695d89330d50a5d3ab109083e1ac261a5f6d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

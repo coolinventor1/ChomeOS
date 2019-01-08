@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9892b545_f4faea1b",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-08T22:51:50Z",
+      "side": 1,
+      "message": "duplicate of line 721",
+      "revId": "afdce5c33019f850bae8869552d7e7dbc1fb6a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

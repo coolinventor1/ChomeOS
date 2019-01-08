@@ -46,6 +46,30 @@
       "revId": "798fb290b7a4730dd5ef6a0f0e675bacb2f5a36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4be71008_0a25f096",
+        "filename": "drivers/cpufreq/qcom-cpufreq-hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-01-08T01:03:07Z",
+      "side": 1,
+      "message": "Yeah, it seems weird that we\u0027re doing this full teardown in suspend when we\u0027re just going to fire everything back up in resume. Even weirder, it only calls exit on cluster 1. Cluster 0 doesn\u0027t have exit/init called during suspend/resume. Maybe because cores 4-7 all go down but core 0 stays alive throughout the suspend process?",
+      "parentUuid": "932bb582_9267bea4",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 32
+      },
+      "revId": "798fb290b7a4730dd5ef6a0f0e675bacb2f5a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

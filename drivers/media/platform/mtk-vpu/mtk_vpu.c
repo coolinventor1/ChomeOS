@@ -609,6 +609,12 @@ static struct vpu_reserve_mblock vpu_reserve_mblock[] = {
 		.start_virt = 0x0,
 		.size = 0x600000,   /*6MB*/
 	},
+        {
+                .num = FD_MEM_ID,
+                .start_phys = 0x0,
+                .start_virt = 0x0,
+                .size = 0x100000,   /*1MB*/
+        },
 };
 
 int vpu_reserve_mem_of_init(struct reserved_mem *rmem)

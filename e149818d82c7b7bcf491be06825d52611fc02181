@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d3765ab_24638acc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "This is just a driver, not a class driver.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563ba821_d508f151",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "This does not belong here. It should be added to the patch introducing the function.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21595768_225eccb3",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "Now we are getting really noisy, after the calling code already created at least one error message. _Please_ drop all that error message noise.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b022fc4_aaec9b28",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "Sometimes I see indentation variances. Is that a gerrit problem, or are there some whitespace errors in the code ?",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6bf2c2_f9e0f3d0",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "This is wrong. The driver should allocate and use its own driver data, and not access or modify objects in struct wilco_ec_device. Also, please note that the dev parameter is wrong. It should be \u0026pdev-\u003edev.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc5b269_693522e8",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "Calling devm_anything_unregister is almost always wrong. It is most definitely wrong here.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9c7d2c_727907f6",
+        "filename": "include/linux/platform_data/wilco-ec.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "not needed. You would just add \"struct rtc_device;\" instead.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d6b7f2_7fce3108",
+        "filename": "include/linux/platform_data/wilco-ec.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T19:04:11Z",
+      "side": 1,
+      "message": "This is wrong. Only the rtc driver should have access to this data.\nAlso, I am concerned that child drivers have access to this data. You might want to consider only passing relevant data to child drivers instead.",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

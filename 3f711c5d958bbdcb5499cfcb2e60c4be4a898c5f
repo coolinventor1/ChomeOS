@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72e09837_28083795",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-01-09T23:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0c154ec_14ede03e",
+      "range": {
+        "startLine": 545,
+        "startChar": 27,
+        "endLine": 545,
+        "endChar": 29
+      },
+      "revId": "3f711c5d958bbdcb5499cfcb2e60c4be4a898c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8d7c0ac_977a461c",
         "filename": "include/linux/mfd/cros_ec.h",
         "patchSetId": 1
@@ -64,6 +88,54 @@
         "startChar": 28,
         "endLine": 283,
         "endChar": 34
+      },
+      "revId": "3f711c5d958bbdcb5499cfcb2e60c4be4a898c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62c4060_be6b280f",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-01-09T23:58:20Z",
+      "side": 1,
+      "message": "Good catch. Done",
+      "parentUuid": "e5d87a1f_d78f67aa",
+      "range": {
+        "startLine": 283,
+        "startChar": 28,
+        "endLine": 283,
+        "endChar": 34
+      },
+      "revId": "3f711c5d958bbdcb5499cfcb2e60c4be4a898c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "781faab2_9da7049f",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-01-09T23:58:20Z",
+      "side": 1,
+      "message": "Ack. Done in the .c file as you suggested.",
+      "parentUuid": "e8d7c0ac_977a461c",
+      "range": {
+        "startLine": 283,
+        "startChar": 12,
+        "endLine": 283,
+        "endChar": 13
       },
       "revId": "3f711c5d958bbdcb5499cfcb2e60c4be4a898c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

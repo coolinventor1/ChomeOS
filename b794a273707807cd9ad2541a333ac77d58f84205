@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6023c333_f6fab4c6",
+        "filename": "security/container/protos/README",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-09T21:54:30Z",
+      "side": 1,
+      "message": "If this were to go upstream this regeneration would have to be integrated into kernel build.",
+      "revId": "b794a273707807cd9ad2541a333ac77d58f84205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

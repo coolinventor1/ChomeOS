@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9450a002_849205f9",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:12:35Z",
+      "side": 1,
+      "message": "I am not a friend of unnecessary warnings. Why is this needed ? If it is indeed needed, it suggests there is an instantiation sequence error which should get fixed instead.",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601b3c9c_300da435",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:12:35Z",
+      "side": 1,
+      "message": "Same here. If this ever happens, it suggests a severe error which should get fixed instead of ignoring it.",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e52994_8364d69d",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:12:35Z",
+      "side": 1,
+      "message": "MEC_EMI_BASE is now a macro parameter, thus needs to be enclosed in () when used.",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

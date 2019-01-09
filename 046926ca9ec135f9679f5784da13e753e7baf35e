@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670f3e84_604cb0d4",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:42:27Z",
+      "side": 1,
+      "message": "Please do not override error codes.",
+      "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da295c2_86d13299",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:42:27Z",
+      "side": 1,
+      "message": "This is conceptionally wrong. Each of those should be a separate sysfs attribute, named accordingly.",
+      "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

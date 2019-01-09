@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "eab65987_1f70f73e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-09T20:09:05Z",
+      "side": 1,
+      "message": "Is this really the only test? For this series of changes, this seems in-adequate.\n\nPlease also add your \"Signed-off-by:\" line below this.",
+      "revId": "241dad742ba1701eb9beefdea86038e99e669f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "207aaaed_d50d2209",
         "filename": "drivers/net/wireless/ath/ath10k/core.c",
         "patchSetId": 1

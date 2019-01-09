@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "14f9f2b6_8257c4a8",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670f3e84_604cb0d4",
+      "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da295c2_86d13299",
         "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-09T18:42:27Z",
       "side": 1,
       "message": "This is conceptionally wrong. Each of those should be a separate sysfs attribute, named accordingly.",
+      "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dff70dd_c4652ecb",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:51:11Z",
+      "side": 1,
+      "message": "There is a corresponding attribute for the regular cros EC (https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/platform/chrome/cros_ec_sysfs.c?q\u003df:cros_ec_sysfs.c\u0026dr\u0026l\u003d124) that also spits out everything at once. I figured this was better than following sysfs. However, I can split this into different attributes if you think that is much better.",
+      "parentUuid": "0da295c2_86d13299",
       "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

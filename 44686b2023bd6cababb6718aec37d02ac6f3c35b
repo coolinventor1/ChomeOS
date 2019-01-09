@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "0e4422ca_b29c7176",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-09T01:06:51Z",
+      "side": 1,
+      "message": "Thanks for the explanation!\n\nIndeed it seems a pull-down is preferable to avoid possible inconsistent states and unnecessary power draw.\n\nLooks like the Murata datasheet is correct about the pull down on the module\u0027s RTS, without pull on the AP side the signal is low all the time, except when it is specifically driven for a few uS.",
+      "parentUuid": "911d5e65_a74bb34b",
+      "range": {
+        "startLine": 895,
+        "startChar": 28,
+        "endLine": 895,
+        "endChar": 54
+      },
+      "revId": "44686b2023bd6cababb6718aec37d02ac6f3c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42c1bd79_95479f55",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1

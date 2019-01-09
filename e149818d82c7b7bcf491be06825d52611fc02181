@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "50f2bdf3_07c46424",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T23:37:12Z",
+      "side": 1,
+      "message": "Ah, this doesn\u0027t work as intended. You better use platform_device_register_data() to be able to provide the parent device (this driver).",
+      "revId": "e149818d82c7b7bcf491be06825d52611fc02181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "563ba821_d508f151",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 10

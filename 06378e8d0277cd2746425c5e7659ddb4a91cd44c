@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a969f54e_e5997933",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-10T03:24:49Z",
+      "side": 1,
+      "message": "Sort node according base address order",
+      "revId": "06378e8d0277cd2746425c5e7659ddb4a91cd44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a39e44a_0cd4421f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-10T03:24:49Z",
+      "side": 1,
+      "message": "New DTS include 4 parameter in interrtups property",
+      "revId": "06378e8d0277cd2746425c5e7659ddb4a91cd44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c75684_77a50486",
+        "filename": "drivers/memory/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-10T03:24:49Z",
+      "side": 1,
+      "message": "Please use CONFIG_MTK_EMI_MBW to enable the driver",
+      "revId": "06378e8d0277cd2746425c5e7659ddb4a91cd44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

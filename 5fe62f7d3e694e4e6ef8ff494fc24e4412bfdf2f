@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b38998a_e5e3eb41",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Does this have to be global?",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b819e15_4e787e45",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Since it never fails make it void.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b266b0_4347f970",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "If csm_enable() returns void you do not need handle non-existent failures here.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965f85ae_17574cfb",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Why do we need initialization be split like this? Can we initialize everything as late_initcall() or security_initcall()?",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37c98e6_631fa496",
+        "filename": "security/container/process.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "As I mentioned, this kind of locking is useless. Either check and execute under lock, or drop the lock. There is no point in fetching with lock held and carrying out action without locking.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a63cddc_83088dbd",
+        "filename": "security/container/process.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Bad locking.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1ebad6_cb7237bf",
+        "filename": "security/container/process.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Given encoders need to access parameters, you need to take the reader lock here, and release it after sending message. This will also affect locking in csm_sendeventproto() and down the stack.\n\nOr you need to return a deep copy of the config and note that it is OK to operate with stale config values.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd1e0b3_1b978486",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "No need to break messages to fit 80 columns.",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044d467f_b92ac9e4",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "\"connection is reset\"",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8656a1_fb2f72c0",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:21:06Z",
+      "side": 1,
+      "message": "Now that you have a dedicated thread you do not really need a reconnect work. Have your thread start and do:\n\nwhile (true) {\n    create_socket()\n    schedule_heartbeat();\n    while (receive_config()) {\n        apply_config();\n    }\n    cancel_hearbeat();\n}\n\nThere is no need to recreate the thread or free and re-allocate the memory page.\n\nBy the way, your receive_config() needs to work in non-blocking mode, otherwise you delay your state transitions until you receive new config or socket dies. Is this intended?",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

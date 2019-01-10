@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b1c2cfc_a69e07cb",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "No need for empty line here.",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f8343e_cdc3eab0",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "No need for empty line.",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55874765_140bc8dd",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "Gerrit seems to have lost my comment here: why do you need memory pool? The UUID is 16 bytes, plus 16 bytes for the parent. Why can\u0027t you have them on stack given they do not need to live after the function exits?",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d910e977_677bee7d",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "Hmm, I guess because it is rw_semaphore we can down_read() it several times at once. OTOH, if I am reading the code right, if writer comes right after you acquired the lock here and before you take it again in cms_sendmsg() you\u0027ll be denied the 2nd lock and will deadlock.",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

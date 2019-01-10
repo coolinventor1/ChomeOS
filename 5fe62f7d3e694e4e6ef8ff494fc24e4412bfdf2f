@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b2e007b3_7c9e1c43",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "But what is the point in registering LSM hooks early if they are not ready? How do you handle errors if some pieces succeed and some fail? If you need to be loaded after vsock then initialize everything at late_initcall stage.",
+      "parentUuid": "bcb7ca13_0d36715b",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37c98e6_631fa496",
         "filename": "security/container/process.c",
         "patchSetId": 12
@@ -358,6 +382,24 @@
       "side": 1,
       "message": "Yes, it was intentional to separate heartbeat, reconnect and configuration. I thought that having the thread just waiting on configuration as blocking would reduce the overall cost of it. The thread just wait for it to be signaled. Also using a scheduled work for reconnect limit the CPU spent trying to reconnect if something is wrong in the VMM backend.\n\nI could refactor as you said, but I might have to sleep between reconnect attempts which might not make much sense. What do you think?",
       "parentUuid": "db8656a1_fb2f72c0",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f62225_87f26abe",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T23:17:50Z",
+      "side": 1,
+      "message": "I do not see any difference in having thread sleep explicitly vs scheduling work after a given delay. I agree that hearbeat using separate work makes sense.\n\nRegarding waiting on configuration: you keep the semaphore down for reading until you get something. This means that all othe config paths are blocked until you receive something from the host, and only then you will apply whatever you were trying to apply as this requires exclusive access.",
+      "parentUuid": "3aa19186_b6803254",
       "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

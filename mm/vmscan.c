@@ -1136,6 +1136,8 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 
 		if (!force_reclaim)
 			references = page_check_references(page, sc);
+		else if (kstaled_is_enabled())
+			references = PAGEREF_RECLAIM;
 
 		switch (references) {
 		case PAGEREF_ACTIVATE:
@@ -1360,6 +1362,7 @@ activate_locked:
 		VM_BUG_ON_PAGE(PageActive(page), page);
 		if (!PageMlocked(page)) {
 			SetPageActive(page);
+			kstaled_mark_accessed(page);
 			pgactivate++;
 			count_memcg_page_event(page, PGACTIVATE);
 		}
@@ -1758,6 +1761,58 @@ putback_inactive_pages(struct lruvec *lruvec, struct list_head *page_list)
 	 */
 	list_splice(&pages_to_free, page_list);
 }
+
+#ifdef CONFIG_KSTALED
+bool kstaled_shrink_list(struct kstaled_struct *kstaled, struct list_head *head,
+			 unsigned long isolated, unsigned interval,
+			 unsigned long scanned, bool file)
+{
+	unsigned long reclaimed = 0;
+	struct pglist_data *node = kstaled_node(kstaled);
+	struct lruvec *lruvec = node_lruvec(node);
+	struct scan_control sc = {
+		.gfp_mask = GFP_KERNEL,
+		.may_writepage = 1,
+		.may_unmap = 1,
+		.may_swap = 1,
+	};
+
+	VM_BUG_ON(list_empty(head) == !!isolated);
+	VM_BUG_ON(!current_is_kswapd() && file);
+
+	if (!isolated)
+		goto shrink;
+
+	set_bit(PGDAT_DIRTY, &node->flags);
+	set_bit(PGDAT_WRITEBACK, &node->flags);
+	clear_bit(PGDAT_CONGESTED, &node->flags);
+
+	reclaimed = shrink_page_list(head, node, &sc, 0, NULL, true);
+
+	spin_lock_irq(&node->lru_lock);
+	if (current_is_kswapd())
+		__count_vm_events(PGSTEAL_KSWAPD, reclaimed);
+	else
+		__count_vm_events(PGSTEAL_DIRECT, reclaimed);
+	putback_inactive_pages(lruvec, head);
+	__mod_node_page_state(node, NR_ISOLATED_ANON + file, -isolated);
+	spin_unlock_irq(&node->lru_lock);
+
+	free_hot_cold_page_list(head, true);
+
+	if (file)
+		wakeup_flusher_threads(0, WB_REASON_VMSCAN);
+shrink:
+	/* pressure-based due to lack of cold/hot information for slab */
+	if (interval)
+		reclaimed += shrink_slab(GFP_KERNEL, node->node_id, NULL,
+					 scanned / interval, scanned);
+	if (reclaimed)
+		wake_up_all(&kstaled->reclaim_wait);
+
+	return reclaimed;
+}
+#endif
 
 /*
  * If a kernel thread (such as nfsd for loop-back mounts) services
@@ -3114,6 +3169,9 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
 		.may_swap = 1,
 	};
 
+	if (kstaled_is_enabled())
+		return kstaled_made_progress(&zonelist->_zonerefs->zone->zone_pgdat->kstaled);
+
 	/*
 	 * Do not enter reclaim if fatal signal was delivered while throttled.
 	 * 1 is returned so that the page allocator does not OOM kill at this
@@ -3686,6 +3744,9 @@ kswapd_try_sleep:
 void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 {
 	pg_data_t *pgdat;
+
+	if (kstaled_is_enabled())
+		return;
 
 	if (!managed_zone(zone))
 		return;

@@ -60,6 +60,9 @@ static inline void __pte_free_tlb(struct mmu_gather *tlb, pgtable_t pte,
 				  unsigned long addr)
 {
 	__flush_tlb_pgtable(tlb->mm, addr);
+	if (kstaled_put_ptep(pte))
+		return;
+
 	pgtable_page_dtor(pte);
 	tlb_remove_entry(tlb, pte);
 }
@@ -71,6 +74,9 @@ static inline void __pmd_free_tlb(struct mmu_gather *tlb, pmd_t *pmdp,
 	struct page *page = virt_to_page(pmdp);
 
 	__flush_tlb_pgtable(tlb->mm, addr);
+	if (kstaled_put_pmdp(page))
+		return;
+
 	pgtable_pmd_page_dtor(page);
 	tlb_remove_entry(tlb, page);
 }

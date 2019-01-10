@@ -74,12 +74,14 @@ static int low_mem_notify_open(struct inode *inode, struct file *file)
 	}
 
 	file->private_data = info;
+	kstaled_inc_unthrottled();
 out:
 	return err;
 }
 
 static int low_mem_notify_release(struct inode *inode, struct file *file)
 {
+	kstaled_dec_unthrottled();
 	kfree(file->private_data);
 	return 0;
 }

@@ -304,6 +304,10 @@ static bool need_activate_page_drain(int cpu)
 
 void activate_page(struct page *page)
 {
+	kstaled_mark_accessed(page);
+	if (kstaled_is_enabled())
+		return;
+
 	page = compound_head(page);
 	if (PageLRU(page) && !PageActive(page) && !PageUnevictable(page)) {
 		struct pagevec *pvec = &get_cpu_var(activate_page_pvecs);
@@ -328,6 +332,10 @@ static bool need_activate_page_drain(int cpu)
 void activate_page(struct page *page)
 {
 	struct zone *zone = page_zone(page);
+
+	kstaled_mark_accessed(page);
+	if (kstaled_is_enabled())
+		return;
 
 	page = compound_head(page);
 	spin_lock_irq(zone_lru_lock(zone));
@@ -376,6 +384,10 @@ static void __lru_cache_activate_page(struct page *page)
 void mark_page_accessed(struct page *page)
 {
 	page = compound_head(page);
+	kstaled_mark_accessed(page);
+	if (kstaled_is_enabled())
+		return;
+
 	if (!PageActive(page) && !PageUnevictable(page) &&
 			PageReferenced(page)) {
 
@@ -465,6 +477,7 @@ void add_page_to_unevictable_list(struct page *page)
 	ClearPageActive(page);
 	SetPageUnevictable(page);
 	SetPageLRU(page);
+	kstaled_mark_accessed(page);
 	add_page_to_lru_list(page, lruvec, LRU_UNEVICTABLE);
 	spin_unlock_irq(&pgdat->lru_lock);
 }
@@ -890,6 +903,7 @@ static void __pagevec_lru_add_fn(struct page *page, struct lruvec *lruvec,
 	VM_BUG_ON_PAGE(PageLRU(page), page);
 
 	SetPageLRU(page);
+	kstaled_mark_accessed(page);
 	add_page_to_lru_list(page, lruvec, lru);
 	update_page_reclaim_stat(lruvec, file, active);
 	trace_mm_lru_insertion(page, lru);

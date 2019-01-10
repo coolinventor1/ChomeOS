@@ -794,3 +794,25 @@ config MM_METRICS
 	  /sys/kernel/debug/mm_metrics/{swap_refault,swap_latency,reclaim_latency}
 	  in histograms.
 	default n
+
+config KSTALED
+	bool "kstaled: a kswapd alternative"
+	depends on 64BIT
+	depends on NR_CPUS >= SPLIT_PTLOCK_CPUS && ARCH_ENABLE_SPLIT_PMD_PTLOCK
+	depends on !NEED_MULTIPLE_NODES && !MEMORY_HOTPLUG && !IDLE_PAGE_TRACKING
+	help
+	  kstaled provides two user interfaces: /sys/kernel/mm/kstaled/{period,
+	  intervals}. The period defines time duration of each running cycle in
+	  seconds. In each cycle, kstaled wakes up, checks available memory and,
+	  if necessary, scans for idle memory and reclaims it. The intervals are
+	  multiples of the period. There can be 100 intervals at most, and their
+	  indices ranging from 0 to 99 correspond to the percentage of available
+	  memory. E.g., writing 2 to the period and 3 4 5 to the intervals will
+	  make kstaled wake up every 2 seconds, and scan and reclaim idle memory
+	  every 6, 8 and 10 seconds only when available memory is at 0, 1 and 2
+	  percents.
+
+	  For the period, zero means kstaled is disabled. For the intervals, it
+	  means kstaled doesn't scan and reclaim idle memory at that percentage
+	  of available memory.
+	default n

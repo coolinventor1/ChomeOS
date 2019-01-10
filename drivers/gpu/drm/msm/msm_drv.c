@@ -1102,6 +1102,7 @@ static int msm_pm_suspend(struct device *dev)
 {
 	struct drm_device *ddev = dev_get_drvdata(dev);
 	struct msm_drm_private *priv = ddev->dev_private;
+	struct msm_mdss *mdss = priv->mdss;
 
 	if (WARN_ON(priv->pm_state))
 		drm_atomic_state_put(priv->pm_state);
@@ -1112,6 +1113,9 @@ static int msm_pm_suspend(struct device *dev)
 		DRM_ERROR("Failed to suspend dpu, %d\n", ret);
 		return ret;
 	}
+	
+	if (mdss && mdss->funcs)
+		return mdss->funcs->disable(mdss);
 
 	return 0;
 }

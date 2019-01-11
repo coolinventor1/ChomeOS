@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1539ff91_527ca159",
+        "filename": "1",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Is this file intentional or added accidentally?",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4405b8b_36bd1a3d",
+        "filename": "drivers/media/media-request.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Indeed this was missing here, but please pick this with the corresponding UPSTREAM patch:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/media/media-request.c?h\u003dv5.0-rc1\u0026id\u003df44e361e37eb074df2e2ca204ef31c834ce44af8",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c9f271_fa52df12",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Base addresses shouldn\u0027t be hardcoded in the driver, but rather come from the DT.",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b7b159_92f00b4e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "No need for parentheses for simple literals.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 32
+      },
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef7d58d_711cfe0b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "I\u0027d just use the BIT() directly wherever necessary. These macros don\u0027t really simplify the code, but rather the opposite - one can\u0027t infer what\u0027s the macro value without looking up the definition.",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab97db1_4c77954f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Please align the values of all the macros to the same indentation level using tabs.",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

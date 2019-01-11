@@ -1,0 +1,398 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94a8d227_140bf59c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-v4l2-util.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "We\u0027re in 4.19, so no need for this anymore. (Same for any other version checks anywhere else.)",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1125df_71cc567c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-v4l2-util.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "We should just make this driver depend on this option.",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de868f30_5de428f3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Why couldn\u0027t we set drvdata to this struct isp_p1_device instead and just call dev_get_drvdata() directly?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24850f6b_22d90d4f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Why this would ever be NULL?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a39e5b_f41558e5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "This function should take a pointer to a \"module\" struct as its argument instead. The \"module\" struct would contain a \"regs\" member with the register CPU mapping. Registers would be defined as constant offsets from the beginning of the module registers, e.g.\n\n#define REG_IMGO_ERR_STAT 0x1360\n\nThen one would normally do\n\n  readl(module-\u003eregs + REG_IMGO_ERR_STAT);\n\nto read the register.",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d880e465_32100efe",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "This macro is only used here. What\u0027s the reason for making it a macro? I\u0027d just put it directly here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f9a50c3_8cd31f31",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Is there a reason why this couldn\u0027t just be a function?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da067db_b54354cf",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Seems to be unused.",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297e4c6c_29e11ce8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "sequence",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 95,
+        "endChar": 29
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d40679c_2f188ed2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "\"in dtsi in dtsi rule\"? I don\u0027t understand the meaning, could you rephrase it?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3668c713_767b0761",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Type names should be lower case. Also, the type is enum, so there is no need to include \"enum\" in its name.",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbfcad06_05690b91",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Hmm, the other enum has also UNI_A, but there is no UNIA interrupt?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70bbe504_33768d5a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "I think we could improve the readability here. First remove the leading and trailing underscores, the \"_enum\" suffix, add make the enum values uppercase (kernel coding style for constants) and then prepend the values with ISP_DMA_ prefix. We should also make the type names more specific to this driver, otherwise you risk running into collisions. I\u0027d suggest prefixing with \"mtk_isp50\" rather than just \"isp\". At the end, we would get:\n\nenum mtk_isp50_dma {\n   MTK_ISP50_DMA_IMGO,\n   MTK_ISP50_DMA_RRZO,\n   /* ... */\n};\n\nPlease make sure the same problems are fixed in other types as well. In general, please follow https://www.kernel.org/doc/html/latest/process/coding-style.html for all the kernel code. Also, have you run check_patch.pl on this CL (it should be run automatically if you use Chrome OS repo upload, without the --no-verify switch)?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d446743_ee6816a9",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Incorrect indentation.",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fee76da_d6b4f136",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "What are these modes? They should have some more meaningful names. Also, isn\u0027t it confusing that pix_mode_4 has the numeric value of 3?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6b63c0_05af1309",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Wrong naming style. queue_cnt would be the right convention.",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 22
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba4a929_f0679888",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Seems to be unused.",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75168498_8dbc451a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Why do you need a physical address?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da9ae0d_6d8e5ae6",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "Is this a CPU VA? Shouldn\u0027t be a pointer, if so?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796424f2_b140c02d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-11T07:59:25Z",
+      "side": 1,
+      "message": "These should be static inline functions.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 31
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

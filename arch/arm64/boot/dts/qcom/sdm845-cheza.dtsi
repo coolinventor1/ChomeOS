@@ -603,6 +603,11 @@ ap_ts_i2c: &i2c14 {
 	status = "okay";
 };
 
+&remoteproc {
+	firmware-name = "qcom/sdm845-mss/google-cheza/mba.mbn",
+			"qcom/sdm845-mss/google-cheza/modem.mdt";
+};
+
 &sdhc_2 {
 	status = "okay";
 

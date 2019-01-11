@@ -1558,7 +1558,7 @@
 			};
 		};
 
-		remoteproc@4080000 {
+		remoteproc: remoteproc@4080000 {
 			compatible = "qcom,sdm845-mss-pil";
 			reg = <0x04080000 0x408>, <0x04180000 0x48>;
 			reg-names = "qdsp6", "rmb";

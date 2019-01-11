@@ -1458,7 +1458,7 @@ static int q6v5_probe(struct platform_device *pdev)
 	qcom_add_ssr_subdev(rproc, &qproc->ssr_subdev, "mpss");
 	ret = qcom_add_sysmon_subdev(rproc, qproc->sysmon, "modem", 0x12);
 	if (ret)
-		goto free_rproc;
+		goto detach_proxy_pds;
 
 	ret = rproc_add(rproc);
 	if (ret)

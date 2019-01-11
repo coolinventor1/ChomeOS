@@ -420,8 +420,13 @@ static const struct drm_connector_helper_funcs intel_dp_mst_connector_helper_fun
 static void intel_dp_mst_encoder_destroy(struct drm_encoder *encoder)
 {
 	struct intel_dp_mst_encoder *intel_mst = enc_to_mst(encoder);
+	struct intel_connector *intel_connector = intel_mst->connector;
 
 	drm_encoder_cleanup(encoder);
+
+	if (intel_connector->port)
+		drm_dp_mst_put_port_malloc(intel_connector->port);
+
 	kfree(intel_mst);
 }
 
@@ -458,6 +463,7 @@ static struct drm_connector *intel_dp_add_mst_connector(struct drm_dp_mst_topolo
 	intel_connector->get_hw_state = intel_dp_mst_get_hw_state;
 	intel_connector->mst_port = intel_dp;
 	intel_connector->port = port;
+	drm_dp_mst_get_port_malloc(port);
 
 	connector = &intel_connector->base;
 	ret = drm_connector_init(dev, connector, &intel_dp_mst_connector_funcs,

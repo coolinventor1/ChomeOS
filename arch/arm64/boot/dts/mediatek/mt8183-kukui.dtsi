@@ -596,6 +596,13 @@
 	pinctrl-0 = <&pwm0_pin_default>;
 };
 
+&scp {
+	status = "okay";
+	mt8183-rpmsg {
+		compatible = "mediatek,mt8183-rpmsg";
+	};
+};
+
 &scpsys {
 	mfg-supply = <&mt6358_vgpu_reg>;
 };

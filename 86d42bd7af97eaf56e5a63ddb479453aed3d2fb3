@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f81dcf31_796eed79",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-11T19:18:42Z",
+      "side": 1,
+      "message": "You probably want to spin here if you receive less data than what you expected, now that you do not have MSG_WAITALL.",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d45a02_49ff6865",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-11T19:18:42Z",
+      "side": 1,
+      "message": "s/an/and/",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb681f6_04e8cf4f",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-11T19:18:42Z",
+      "side": 1,
+      "message": "What if you get -EAGAIN here?",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

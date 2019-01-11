@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "c866c78d_e4591cec",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-11T19:18:42Z",
+      "side": 1,
+      "message": "Could you explain this limitation some more? Why can\u0027t LSM hooks be registered at late_initcall() stage?",
+      "parentUuid": "9fb4e78e_c18acda9",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37c98e6_631fa496",
         "filename": "security/container/process.c",
         "patchSetId": 12

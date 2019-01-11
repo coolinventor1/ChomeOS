@@ -97,6 +97,13 @@ struct cros_ec_sensors_ec_overflow_state {
  */
 #define TS_HISTORY_BORED_US 500000
 
+/*
+ * If the last batch is older than this amount compared to the current
+ * sample, prefer spreading based on the sensor ODR, as the batch history
+ * could cause a jump in time and not reflect the current reality
+ */
+#define TS_BATCH_TOO_OLD 100000000
+
 struct cros_ec_sensors_ts_filter_state {
 	s64 x_offset, y_offset;
 	s64 x_history[TS_HISTORY_SIZE]; /* stored relative to x_offset */
@@ -572,6 +579,7 @@ static void cros_ec_ring_spread_add(
 			struct cros_ec_sensors_ring_sample *s;
 			s64 batch_timestamp = batch_start->timestamp;
 			s64 sample_period = 0;
+			bool spread_from_odr = false;
 
 			/*
 			 * Skip over batches that start with the sensor types
@@ -625,16 +633,25 @@ static void cros_ec_ring_spread_add(
 			if (batch_len == 1)
 				goto done_with_this_batch;
 
-			if (state->last_batch_len[id] != 0) {
-				sample_period = div_s64(batch_timestamp -
-					state->last_batch_timestamp[id],
-					state->last_batch_len[id]);
+			if (state->last_batch_len[id] == 0) {
+				spread_from_odr = true;
 			} else {
+				const s64 batch_ts_delta = batch_timestamp -
+					state->last_batch_timestamp[id];
+				if (batch_ts_delta > TS_BATCH_TOO_OLD)
+					spread_from_odr = true;
+			}
+
+			if (spread_from_odr) {
 				s64 odr = cros_ec_ring_get_odr(state, id);
 
 				if (odr > 0)
 					sample_period =
 						1000000 * div_s64(1000000, odr);
+			} else {
+				sample_period = div_s64(batch_timestamp -
+					state->last_batch_timestamp[id],
+					state->last_batch_len[id]);
 			}
 
 			if (sample_period == 0) {

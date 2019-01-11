@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3db53257_f7b71300",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T22:29:18Z",
+      "side": 1,
+      "message": "Changed to handle cases where all data is not received based on expectations.",
+      "parentUuid": "f81dcf31_796eed79",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24d45a02_49ff6865",
         "filename": "security/container/vsock.c",
         "patchSetId": 15
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ea538cef_779f8806",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T22:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d45a02_49ff6865",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fb681f6_04e8cf4f",
         "filename": "security/container/vsock.c",
         "patchSetId": 15
@@ -50,6 +86,24 @@
       "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "192c420b_3c78a05d",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T22:29:18Z",
+      "side": 1,
+      "message": "Changed to have an expected argument to csm_recvmsg so it will make couple attempts to get data and reset the connection otherwise. Both messages should follow each others so it should be enough to handle any latency.",
+      "parentUuid": "2fb681f6_04e8cf4f",
+      "revId": "86d42bd7af97eaf56e5a63ddb479453aed3d2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

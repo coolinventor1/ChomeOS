@@ -116,7 +116,7 @@ static const struct snd_soc_component_driver max98357a_component_driver = {
 };
 
 static const struct snd_soc_dai_ops max98357a_dai_ops = {
-	.trigger	= max98357a_daiops_trigger,
+//	.trigger	= max98357a_daiops_trigger,
 };
 
 static struct snd_soc_dai_driver max98357a_dai_driver = {

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e309954_beeeed5b",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1c2cfc_a69e07cb",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f8343e_cdc3eab0",
         "filename": "security/container/process.c",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbcc6f0_67478d54",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f8343e_cdc3eab0",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a3fe252_19605481",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "It used to be longer because it was a string representation. I will clean-up the UUID pool usage.",
+      "parentUuid": "55874765_140bc8dd",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d910e977_677bee7d",
         "filename": "security/container/process.c",
         "patchSetId": 14
@@ -64,6 +118,24 @@
       "writtenOn": "2019-01-10T23:17:50Z",
       "side": 1,
       "message": "Hmm, I guess because it is rw_semaphore we can down_read() it several times at once. OTOH, if I am reading the code right, if writer comes right after you acquired the lock here and before you take it again in cms_sendmsg() you\u0027ll be denied the 2nd lock and will deadlock.",
+      "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1192c121_92bd27d8",
+        "filename": "security/container/process.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "Correct, note that vsocket now uses a different sempahore and I clean-up the envp usage of the configuration semaphore so this usage should work. What do you think?",
+      "parentUuid": "d910e977_677bee7d",
       "revId": "a3bd79e99be11a3e9b44f079e024e859f2a35449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

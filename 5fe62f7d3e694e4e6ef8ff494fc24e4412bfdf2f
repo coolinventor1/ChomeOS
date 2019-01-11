@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "9fb4e78e_c18acda9",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "That\u0027s a limitation of the different subsystems. The LSM hooks have to be registered in the security_initcall while other elements like sysfs entries or vsock API usage can\u0027t be done that early. Note that the csm_hooks_init function does setup minimal requirements for the LSM hooks before registering them.",
+      "parentUuid": "b2e007b3_7c9e1c43",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37c98e6_631fa496",
         "filename": "security/container/process.c",
         "patchSetId": 12
@@ -403,6 +427,24 @@
       "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097dbad8_3b8de9de",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-11T17:58:49Z",
+      "side": 1,
+      "message": "I understand, modified as discussed.",
+      "parentUuid": "12f62225_87f26abe",
+      "revId": "5fe62f7d3e694e4e6ef8ff494fc24e4412bfdf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

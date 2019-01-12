@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3f9c43a_51e8e006",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1241706
+      },
+      "writtenOn": "2019-01-12T01:44:21Z",
+      "side": 1,
+      "message": "WDYT about having csm_hooks_init and csm_late_init entirely no-op unless a specific kernel command line option is present? That will help us isolate this code even further, and will reduce the risk of this code negatively impacting users.\n\nAs Aditya brought up in the email thread, it would also be helpful for managing GKE releases if we could gate alpha/beta/etc functionality behind kernel command line \"feature flags\". This would allow you to work on this LSM without risking GKE releases, since they have the capability to pin their releases with a specific set of features (using the kernel command line).",
+      "revId": "5e15319778572220c9dc72ba4458b06a2a1c7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

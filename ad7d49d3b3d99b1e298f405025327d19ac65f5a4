@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c71c7c40_168f83b7",
+        "filename": "drivers/rtc/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-12T01:41:53Z",
+      "side": 1,
+      "message": "maybe \"which can be found in some Chrome OS devices.\" since we have no idea what this will turn into long term.",
+      "range": {
+        "startLine": 1826,
+        "startChar": 42,
+        "endLine": 1826,
+        "endChar": 73
+      },
+      "revId": "ad7d49d3b3d99b1e298f405025327d19ac65f5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e29e98_5ece77dd",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-12T01:41:53Z",
+      "side": 1,
+      "message": "My original idea was that the peakshift sysfs attributes could force an EC time sync with this command since currently the time daemon we use (tlsdate) only updates rtc0.\n\nBut this function isn\u0027t actually called yet and now that the RTC part is split from the wilco driver into the RTC directory we need to consider if it is useful and/or if it can be exported.  I don\u0027t see a lot of individual RTC drivers with global headers and exporting functions... (just ds1685?)\n\nSo should this be dropped now?  Long term I\u0027d like to fix our time daemon to also update rtc1 so this is used properly, but short term I can also do a time sync in the BIOS.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "ad7d49d3b3d99b1e298f405025327d19ac65f5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

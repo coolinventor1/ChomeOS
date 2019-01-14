@@ -16,6 +16,24 @@
       "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29df6f03_8a96884e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T23:12:12Z",
+      "side": 1,
+      "message": "I submitted this patch upstream as well, it is necessary when applying the rest of these changes to both our tree and for the upstream ToT. I\u0027m not sure what you were asking, does that answer it?",
+      "parentUuid": "2c52b277_595d77ae",
+      "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -34,6 +34,41 @@
       "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb8a49f_549ef65a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T23:31:45Z",
+      "side": 1,
+      "message": "This patch as well as all the other patches are tagged CHROMIUM:, meaning they have not been submitted upstream. Or the tag is wrong.",
+      "parentUuid": "29df6f03_8a96884e",
+      "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a6fa7b_c4a35854",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T23:31:45Z",
+      "side": 1,
+      "message": "FWIW, this does not belong into the commit description.",
+      "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

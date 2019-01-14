@@ -46,6 +46,30 @@
       "revId": "35d59dc4cfa675e6894d43b46dbba299b785a21e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9b6b91_099a2745",
+        "filename": "drivers/platform/chrome/wilco_ec_rtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:47:17Z",
+      "side": 1,
+      "message": "Oops, I\u0027m wrong, both rtc formats expect range [1, 31]",
+      "parentUuid": "7ab6f67d_138952e1",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "35d59dc4cfa675e6894d43b46dbba299b785a21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

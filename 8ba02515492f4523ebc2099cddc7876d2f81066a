@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9ecb4f6d_f7cf50d5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-v4l2-util.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-14T12:29:59Z",
+      "side": 1,
+      "message": "Yes, the change to align with request API is still under development.\nOnce it\u0027s done, we will make this option on.",
+      "parentUuid": "ad1125df_71cc567c",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de868f30_5de428f3",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 28

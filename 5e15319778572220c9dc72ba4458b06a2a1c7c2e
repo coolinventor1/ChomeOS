@@ -16,6 +16,24 @@
       "revId": "5e15319778572220c9dc72ba4458b06a2a1c7c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0dee241_86656fd0",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-14T16:57:23Z",
+      "side": 1,
+      "message": "Yes, for now I added a csm.disable option to easily disable the LSM. Later, I can add a csm.mode that will gate new alpha and beta features.",
+      "parentUuid": "b3f9c43a_51e8e006",
+      "revId": "5e15319778572220c9dc72ba4458b06a2a1c7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

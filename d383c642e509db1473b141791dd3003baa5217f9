@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "63785819_c88d134d",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T18:35:12Z",
+      "side": 1,
+      "message": "All in this patch, or separate? eg this patch is the refactor, other patch fixes semantic issue",
+      "parentUuid": "4ec1bca6_e433743f",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0adad230_4d4bd629",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 12

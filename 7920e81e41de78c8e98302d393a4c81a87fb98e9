@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d45f112e_080b3d13",
+        "filename": "Documentation/ABI/testing/sysfs-platform-wilcoec",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-14T20:55:08Z",
+      "side": 1,
+      "message": "yes",
+      "range": {
+        "startLine": 65,
+        "startChar": 13,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "7920e81e41de78c8e98302d393a4c81a87fb98e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f787e6_57feaef7",
+        "filename": "Documentation/ABI/testing/sysfs-platform-wilcoec",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-14T20:55:08Z",
+      "side": 1,
+      "message": "I wonder if we should remove trinity here, it seems like a code name.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "7920e81e41de78c8e98302d393a4c81a87fb98e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

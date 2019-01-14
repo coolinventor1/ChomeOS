@@ -2493,7 +2493,13 @@
 			thermal-sensors = <&tsens0 1>;
 
 			trips {
-				cpu0_alert0: trip-point@0 {
+				cpu0_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu0_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2508,7 +2514,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu0_alert0>;
+					trip = <&cpu0_target>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
@@ -2531,7 +2537,13 @@
 			thermal-sensors = <&tsens0 2>;
 
 			trips {
-				cpu1_alert0: trip-point@0 {
+				cpu1_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu1_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2546,7 +2558,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu1_alert0>;
+					trip = <&cpu1_target>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
@@ -2569,7 +2581,13 @@
 			thermal-sensors = <&tsens0 3>;
 
 			trips {
-				cpu2_alert0: trip-point@0 {
+				cpu2_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu2_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2584,7 +2602,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu2_alert0>;
+					trip = <&cpu2_target>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
@@ -2607,7 +2625,13 @@
 			thermal-sensors = <&tsens0 4>;
 
 			trips {
-				cpu3_alert0: trip-point@0 {
+				cpu3_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu3_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2622,7 +2646,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu3_alert0>;
+					trip = <&cpu3_target>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
@@ -2645,7 +2669,13 @@
 			thermal-sensors = <&tsens0 7>;
 
 			trips {
-				cpu4_alert0: trip-point@0 {
+				cpu4_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu4_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2660,7 +2690,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu4_alert0>;
+					trip = <&cpu4_target>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
@@ -2683,7 +2713,13 @@
 			thermal-sensors = <&tsens0 8>;
 
 			trips {
-				cpu5_alert0: trip-point@0 {
+				cpu5_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu5_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2698,7 +2734,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu5_alert0>;
+					trip = <&cpu5_target>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
@@ -2721,7 +2757,13 @@
 			thermal-sensors = <&tsens0 9>;
 
 			trips {
-				cpu6_alert0: trip-point@0 {
+				cpu6_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu6_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2736,7 +2778,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu6_alert0>;
+					trip = <&cpu6_target>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
@@ -2759,7 +2801,13 @@
 			thermal-sensors = <&tsens0 10>;
 
 			trips {
-				cpu7_alert0: trip-point@0 {
+				cpu7_threshold: trip-point@0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				cpu7_target: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -2774,7 +2822,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu7_alert0>;
+					trip = <&cpu7_target>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,

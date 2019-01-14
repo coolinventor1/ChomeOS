@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6eb597b7_38b0f6c3",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T18:14:43Z",
+      "side": 1,
+      "message": "dlaurie@chromium.org was the original author of this and probably has a better idea of why this is here.",
+      "parentUuid": "9450a002_849205f9",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "601b3c9c_300da435",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 11
@@ -50,6 +68,24 @@
       "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b73ae0f_bb291ce6",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T18:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e52994_8364d69d",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

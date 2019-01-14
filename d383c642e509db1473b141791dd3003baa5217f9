@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "403058fa_be378531",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T18:14:43Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. How should we deal with this? Push this through as is, and then come through later to fix this issue in all of the places that it touches? I feel like if I fix it here then I need to fix it everywhere in order to be consistent, is that reasonable?",
+      "parentUuid": "85becbb2_fa5ef831",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0adad230_4d4bd629",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 12

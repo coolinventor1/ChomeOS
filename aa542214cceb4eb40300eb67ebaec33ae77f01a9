@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "794a50c5_ca47e8e1",
+        "filename": "drivers/platform/chrome/wilco_ec/legacy.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994b1df8_50a17906",
+      "revId": "aa542214cceb4eb40300eb67ebaec33ae77f01a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563e7e6e_c4314a13",
         "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
         "patchSetId": 16
@@ -39,6 +57,30 @@
       "revId": "aa542214cceb4eb40300eb67ebaec33ae77f01a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33ab1ec_37268a3c",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563e7e6e_c4314a13",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "aa542214cceb4eb40300eb67ebaec33ae77f01a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

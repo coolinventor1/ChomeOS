@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4ec1bca6_e433743f",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T18:23:12Z",
+      "side": 1,
+      "message": "How about fixing the bad calling code, if it exists ?",
+      "parentUuid": "403058fa_be378531",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0adad230_4d4bd629",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 12

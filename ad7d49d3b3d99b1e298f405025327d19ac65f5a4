@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b7dd88b_ac6e20f0",
+        "filename": "drivers/rtc/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71c7c40_168f83b7",
+      "range": {
+        "startLine": 1826,
+        "startChar": 42,
+        "endLine": 1826,
+        "endChar": 73
+      },
+      "revId": "ad7d49d3b3d99b1e298f405025327d19ac65f5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2e29e98_5ece77dd",
         "filename": "drivers/rtc/rtc-wilco-ec.c",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "ad7d49d3b3d99b1e298f405025327d19ac65f5a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a20dd85_155213cc",
+        "filename": "drivers/rtc/rtc-wilco-ec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:05:49Z",
+      "side": 1,
+      "message": "Sounds reasonable to me to drop it, it won\u0027t be very hard to add in later if needed, and I imagine upstream will like it more without the extra stuff.",
+      "parentUuid": "a2e29e98_5ece77dd",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "ad7d49d3b3d99b1e298f405025327d19ac65f5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -427,6 +427,24 @@
     },
     {
       "key": {
+        "uuid": "14889733_3a6d7a4e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-14T07:56:38Z",
+      "side": 1,
+      "message": "The data type is fixed in patch 30",
+      "parentUuid": "5db403e5_0e4728b4",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796424f2_b140c02d",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
         "patchSetId": 28

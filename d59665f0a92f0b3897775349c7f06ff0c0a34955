@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf591c54_8f987c14",
+        "filename": "drivers/memory/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Put in front of MTK_SMI",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00c5a2a_dc04f205",
+        "filename": "drivers/memory/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Move in front of CONFIG_MTK_SMI",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50cfeff_0f7d2b96",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Sort according alphabetical order",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2368e85d_69f10221",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "No proprietary debug MACRO",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086d7b76_a998660d",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412c88cc_e771aca9",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Use Linux kernel default array size macro. Refer https://elixir.bootlin.com/linux/latest/source/include/linux/kernel.h#L72",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d371be55_32e972ab",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Remove unused code",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861d2e9e_6d919ed6",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "No global variables",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c903e015_8fe3e00e",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-14T02:39:54Z",
+      "side": 1,
+      "message": "Remove MTK turnkey specific config",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

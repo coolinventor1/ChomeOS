@@ -374,6 +374,24 @@
     },
     {
       "key": {
+        "uuid": "b92cf6b7_355157e4",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-14T03:25:01Z",
+      "side": 1,
+      "message": "This is because RTOS is running on SCP. It has no MMU function. So we need to pass CPU physical address from kernel side to it and it could utilize this reserved memory for command buffer composing.",
+      "parentUuid": "75168498_8dbc451a",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8da9ae0d_6d8e5ae6",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
         "patchSetId": 28
@@ -385,6 +403,24 @@
       "writtenOn": "2019-01-11T07:59:25Z",
       "side": 1,
       "message": "Is this a CPU VA? Shouldn\u0027t be a pointer, if so?",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db403e5_0e4728b4",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-14T03:25:01Z",
+      "side": 1,
+      "message": "Yes, this is CPU VA. We will modify the data type from u64 to void * for address compatible between 32/64 bit kernel.",
+      "parentUuid": "8da9ae0d_6d8e5ae6",
       "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

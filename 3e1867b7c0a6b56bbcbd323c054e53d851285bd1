@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b37114f5_299971d2",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-14T18:23:15Z",
+      "side": 1,
+      "message": "Why not normal module_param?",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd4e1ef_c63caae3",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-14T18:23:15Z",
+      "side": 1,
+      "message": "Please add \"|| !security_module_enable(\"csm\")\"",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b4bd53_778c9151",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-14T18:23:15Z",
+      "side": 1,
+      "message": "pr_debug() maybe?",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7088242_2fe38a34",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-14T18:23:15Z",
+      "side": 1,
+      "message": "I do not see you destroying vsock mempool, etc.",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

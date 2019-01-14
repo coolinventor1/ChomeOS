@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3f221be_2ef9081f",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-14T19:28:40Z",
+      "side": 1,
+      "message": "module_param is convenient but with the KBUILD_MODNAME it would be \"monitor.disabled\". It also defaults to 1 if nothing is provided. I simplified the callback to use kstrtobool.",
+      "parentUuid": "b37114f5_299971d2",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dd4e1ef_c63caae3",
         "filename": "security/container/monitor.c",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015108eb_3436e398",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-14T19:28:40Z",
+      "side": 1,
+      "message": "csm is not the main security module in COS, so I cannot use this function.",
+      "parentUuid": "6dd4e1ef_c63caae3",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7189e7a1_9468ac21",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-14T19:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b4bd53_778c9151",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7088242_2fe38a34",
         "filename": "security/container/monitor.c",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678c0108_ada787aa",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-01-14T19:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7088242_2fe38a34",
+      "revId": "3e1867b7c0a6b56bbcbd323c054e53d851285bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

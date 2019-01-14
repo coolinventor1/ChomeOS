@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85becbb2_fa5ef831",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T17:23:26Z",
+      "side": 1,
+      "message": "All those error conditions suggest bad calling code. This is not an API called from userspace, or as response from HW. The error checks are inappropriate.",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0adad230_4d4bd629",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T17:23:26Z",
+      "side": 1,
+      "message": "This is even more so the case for this one. It is only true if the calling code neglected to call cros_ec_lpc_mec_init(). That should be caught during development and does not warrant a runtime WARN_ON. While runtime WARN_ON is warranted in some case, it is not in simple cases such as here.",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d330b6_56385473",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T17:23:26Z",
+      "side": 1,
+      "message": "Another case of bad calling code, which should be caught during development and does not warrant a WARN_ON.",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3587129_82643150",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-14T17:23:26Z",
+      "side": 1,
+      "message": "Same here. Plus, for the most part, this code adds error checks on _existing_ code (existing users of cros_ec_lpc.c), which has existed for a long time.",
+      "revId": "d383c642e509db1473b141791dd3003baa5217f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

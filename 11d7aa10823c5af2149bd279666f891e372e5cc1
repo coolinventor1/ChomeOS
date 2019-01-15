@@ -1,0 +1,1134 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3068a23b_25c4f789",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "There is only one implementation of the finish op and it\u0027s mtk_cam_ctx_core_job_finish(). Why don\u0027t we just call it directly? Please don\u0027t introduce abstractions for something that is not necessary at the moment.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a59748c_5b9d062c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "nit: Perhaps work_func?",
+      "range": {
+        "startLine": 122,
+        "startChar": 24,
+        "endLine": 122,
+        "endChar": 33
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793ff12b_8d19bf69",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "We don\u0027t use Hungarian notation in the kernel coding style.",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1977db5_c4cff0ea",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "No upper case in member names please. The kernel coding style uses the underscore (_) notation.",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c62d859_4bd9762f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Perhaps this whole block could be a candidate for a helper function? (e.g. isp_dequeue_composer_work())",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 49
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b43916_6b3fa71e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "How is it possible for this to be NULL?",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 25
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3efcdfa_cb138a55",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "We should also check for framejob_request_num \u003e isp_ctx-\u003eready_frame (that could be just an else block) and simply break (I\u0027d also print a warning, though). I suppose it\u0027s impossible, but since isp_composer_work comes from external firmware (I suppose?), we can\u0027t assume that it\u0027s always valid.",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9b16c4_bc4bb158",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This is used only once and is not so long, so could be just pasted in the place it\u0027s used.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d75b7e_c94525c4",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "What is magic_num? Frame sequence number?",
+      "range": {
+        "startLine": 232,
+        "startChar": 39,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1817e01_3d5b9ee1",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Could you explain what this function is expected to do? It\u0027s really hard to understand from this code. We should rewrite this to make it easier to follow.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 48
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d28b39_707b2eca",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Is this a normal case or perhaps this should be a warning?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fb9596_c7cedaf5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Perhaps just\n\n  p1_dev-\u003eisp_ctx.sof_count[module] %\u003d 256?\n\nor maybe just make the field in the struct u8 and it would naturally wrap around? (Depends on whether other \"modules\" have other count ranges.)",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 43
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eacb18d5_7f996318",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Could we rework the IRQ handling to avoid these allocations? Or perhaps we could just completely replace a hardirq handler + workqueue with a threaded handler which runs in a kthread context?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f47720_e4c5fdf5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "The driver should control the hardware and interrupt masks and synchronize with the interrupt handlers in a way that this is impossible to happen.",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84abf0c4_80babc3c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "As per my previous comments, we should have a struct *_module that aggregates all the fields for a module, rather than each field being an array. Then such *_module struct would be used as \"data\" for the interrupt handler and you wouldn\u0027t need this reg_module/cardinalnum tricks to distinguish between modules. The line above would then become\n\n  spin_lock_irqsave(\u0026module-\u003eslock_irq, flags);",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e93d50_a98b5ee2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This would become\n\n  irqstatus \u003d readl(module-\u003ereg_base + REG_CTL_RAW_INT_STAT);",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3197384_4e921275",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Why is this special macro needed here instead of a normal readl?",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 37
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a35f6c4_4b0ea71b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Why is this a warning? If it\u0027s an invalid situation, could the warning message explain so?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb63666c_221e9aae",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Both \"if\" and \"else\" blocks do this regardless of the condition. Why couldn\u0027t this be moved out of the conditional block?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 56
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a24f6f_03a3b83a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "One would normally have just one handler function and differentiate based on the \"data\" argument, which can be set per-IRQ when calling request_irq().",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99abb08c_56b5d97b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I think we should be able to use clk_bulk_prepare_enable() and clk_bulk_disable_unprepare() instead.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 1
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7765a12a_096afbbc",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Why krealloc()? We could just have a static array, since ISP_DEV_NODE_NUM is known at compile time.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 61
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c950cea5_5a34d1a8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Hmm, how separate are those hardware blocks? Do they share the same power domain, IOMMU (or IOMMU ports), interrupts, etc.?\n\nIt seems like this is what one normally would represent as separate devices (separate DT nodes) and bind together using the component framework (like the DRM drivers).",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57869820_ba8de0f7",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6764ed64_cc7b4ec2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I think you should be able to just pass 0 here.",
+      "range": {
+        "startLine": 489,
+        "startChar": 43,
+        "endLine": 489,
+        "endChar": 55
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9aed6d_752a3fa3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This cast shouldn\u0027t be needed. Perhaps your handler prototype doesn\u0027t match what is expected from an IRQ handler?",
+      "range": {
+        "startLine": 489,
+        "startChar": 5,
+        "endLine": 489,
+        "endChar": 21
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1986667b_af4bb86b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Line longer than 80 chars.",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8cb722_931d9e47",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Just merge this into one message.",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 32
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c1fa84_91a3df78",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this fail the probe? Also no need for the exclamation marks.",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 45
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb8dc5f_56f20c8f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This looks like could be replaced with devm_clk_bulk_get().",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f0af15_be6c7680",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This will make the IRQ enable count unbalanced if you attempt to probe this driver again (after module reload). Please avoid disable_irq/enable_irq() in general as they don\u0027t work with shared interrupts and 99% of the time are not needed, e.g. the IRQ can be disabled on hardware level (or just freed).",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 37
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea14a0f_73c7c8f1",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "In probe at least 2 IRQs have been requested, but only freeing one here? Also, please just use devm_request_irq() in probe, so there is no need to explicitly free.",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 24
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e85264_0335799f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Wasn\u0027t p1_dev a member of a struct allocated using devm_kzalloc()?",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 15
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd2fd2e_3d2f76e3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "This should be at the beginning of this function. Generally most of the time the order of remove should be the opposite of probe.",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81662bd8_bf942f05",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I think this should be something like V4L2 streaming status? Not sure what you mean by usercount here, though. Also, runtime PM should be considered here. If the device is runtime suspended, then there isn\u0027t anything to do here.",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 11
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edbdf243_8a016d42",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we completely stop streaming here? Is this enough to stop and power off the hardware and then recover the streaming completely after resume?",
+      "range": {
+        "startLine": 575,
+        "startChar": 1,
+        "endLine": 591,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea2ad88_68ba3f01",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "What\u0027s the meaning of context here? I thought P1 is a realtime device that reads from the sensor?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f29c64_b7a77f78",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "IS_ALIGNED(size, 4)",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4141ac6_71d2f31f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "ALIGN(size, 4)",
+      "range": {
+        "startLine": 801,
+        "startChar": 8,
+        "endLine": 801,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfca9c9_592d51fc",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "IS_ALIGNED(size, 2)",
+      "range": {
+        "startLine": 806,
+        "startChar": 8,
+        "endLine": 806,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e634af_d6316a64",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "ALIGN(stride, 4)",
+      "range": {
+        "startLine": 811,
+        "startChar": 8,
+        "endLine": 811,
+        "endChar": 31
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59c0c7f_41068bd2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I\u0027d just directly return from here and also use some helpers, e.g.\n\n\tcase pix_mode_4:\n\t\treturn IS_ALIGNED(size, 8);\n\tcase pix_mode_2:\n\t\treturn IS_ALIGNED(size, 4);\n\t//...",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 16
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0efc3b_483109f0",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Same here, just return ALIGN(size, 8) // 4 or 2",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 8
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393693c3_05381f0f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Is the platform_device pointer really the best argument to pass here? Wouldn\u0027t some structure more local to this driver be better here?",
+      "range": {
+        "startLine": 869,
+        "startChar": 34,
+        "endLine": 869,
+        "endChar": 62
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936dcef5_480813a4",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Isn\u0027t this just\n\nimg_width \u003d ALIGN(img_width, 4);\n\n?",
+      "range": {
+        "startLine": 873,
+        "startChar": 1,
+        "endLine": 874,
+        "endChar": 39
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d7e682_38fae263",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "How is this possible? Few lines above img_width was just aligned to 4.",
+      "range": {
+        "startLine": 879,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 3
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0578b42_4b891d17",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I suppose this is DIV_ROUND_UP(img_width * 10, 8)?",
+      "range": {
+        "startLine": 885,
+        "startChar": 11,
+        "endLine": 885,
+        "endChar": 35
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd151db_b6cb2165",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "I suppose this is to align the result to 2, but it could be just folded into the line above, so it looks like:\n\n*xsize \u003d ALIGN(DIV_ROUND_UP(img_width * 10, 8), 2);",
+      "range": {
+        "startLine": 886,
+        "startChar": 2,
+        "endLine": 886,
+        "endChar": 27
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a9ee71_234726af",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Do we really need this check? query_pix_mode_align_size() aligns to 4 and query_p2_constraint() checks alignment to 2, so it\u0027s always true.",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 13
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460b8ebf_b3aac312",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "What\u0027s the point of setting img_width here if it\u0027s just a local variable?",
+      "range": {
+        "startLine": 905,
+        "startChar": 11,
+        "endLine": 905,
+        "endChar": 20
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131deef4_8eac6527",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Hmm, what\u0027s the point of having two arguments, one for xsize and one for stride, if they both have the same value?",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 18
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ab94e0_c4e24369",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "img_width \u003d ALIGN(img_width, 4);\n\nPlease also replace any similar manual alignments or rounds with appropriate macros everywhere in the driver.",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 39
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

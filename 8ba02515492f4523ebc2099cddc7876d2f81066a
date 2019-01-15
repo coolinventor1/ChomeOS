@@ -152,6 +152,29 @@
     },
     {
       "key": {
+        "uuid": "d57e6ec9_d42322c1",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-15T09:32:41Z",
+      "side": 1,
+      "message": "Why krealloc()? Also, isp_devs could be just a static array, since ISP_DEV_NODE_NUM is known at compile time.",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 17
+      },
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f9a50c3_8cd31f31",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
         "patchSetId": 28

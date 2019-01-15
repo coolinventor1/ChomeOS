@@ -16,6 +16,24 @@
       "revId": "51f6c77a1068bc3e8fa7ce9a14c532d006fc0901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0a23e4_71696026",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2019-01-15T20:52:37Z",
+      "side": 0,
+      "message": "Let\u0027s keep the function and add a comment that ours diverges from upstream.\n\nHow will the bug that needed to be fixed locally be handled upstream?",
+      "parentUuid": "3551580f_f443f080",
+      "revId": "51f6c77a1068bc3e8fa7ce9a14c532d006fc0901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

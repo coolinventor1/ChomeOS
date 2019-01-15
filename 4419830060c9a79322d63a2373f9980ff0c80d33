@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fc4a2ac_700886fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-01-15T00:41:02Z",
+      "side": 1,
+      "message": "This CL is in 4.4. Does it make sense to continue development in 4.4 to close the issue, or you can not reproduce on 4.4 based machine?",
+      "revId": "4419830060c9a79322d63a2373f9980ff0c80d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c61d31_1dcbe608",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-01-15T00:41:02Z",
+      "side": 1,
+      "message": "It was not supposed to be done, because ODR is not applied immediately by the EC. You can still receive events with the old ODR even when the kernel code thinks the ODR is applied.\n\nWith the older spreading code, a timestamp would separate 2 flows with different ODR.\n\nAlso, for eve, I do the ODR change within the motion sense task, I realize I did not back port this change in ToT [change https://chromium-review.googlesource.com/1204692] - but that\u0027s meaningful for the old spreading code.",
+      "revId": "4419830060c9a79322d63a2373f9980ff0c80d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

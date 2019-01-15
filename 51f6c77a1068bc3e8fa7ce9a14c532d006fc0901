@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3551580f_f443f080",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-15T05:33:20Z",
+      "side": 0,
+      "message": "The conflict was here, but a fix to 4.14 removed the code originally in the function (code is still in mainline.) Typically Kuninori removes this function if there is nothing else in it other than register. Thoughts on removing it dgreid@ benzh@?",
+      "revId": "51f6c77a1068bc3e8fa7ce9a14c532d006fc0901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

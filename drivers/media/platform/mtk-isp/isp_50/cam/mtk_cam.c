@@ -229,7 +229,11 @@ static int irq_handle_sof(struct isp_p1_device *p1_dev,
 {
 	struct isp_device *isp_devs = p1_dev->isp_devs;
 	unsigned int cq_addr_index;
+#ifdef NO_VPU_ACK_ISSUE
 	int cq_num = atomic_read(&p1_dev->isp_ctx.composed_frame_id);
+#else
+	int cq_num = readl(REG_CTL_SPARE2(isp_devs, reg_module));
+#endif
 
 	if (cq_num > magic_num) {
 		cq_addr_index = magic_num % CQ_BUFFER_COUNT;

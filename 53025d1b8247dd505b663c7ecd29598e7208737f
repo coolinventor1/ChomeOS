@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "0fc33216_9a2384f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-16T17:19:50Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md",
+      "parentUuid": "9feeec2c_2bc934b4",
+      "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55a6fa7b_c4a35854",
         "filename": "/COMMIT_MSG",
         "patchSetId": 14

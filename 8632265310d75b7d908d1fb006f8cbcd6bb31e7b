@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb5c3eaf_b77199cc",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-01-16T20:45:10Z",
+      "side": 1,
+      "message": "When I do the same thing as what\u0027s described in the commit message I get an additional new line:\n\niommus \u003d \u003c\u0026apps_smmu 0x100 0xf\u003e;\n\nLooks like Bjorn snuck that in to my commit. Should we get that as well?",
+      "range": {
+        "startLine": 1026,
+        "startChar": 3,
+        "endLine": 1026,
+        "endChar": 39
+      },
+      "revId": "8632265310d75b7d908d1fb006f8cbcd6bb31e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b88b3778_65ccce76",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-16T17:36:15Z",
+      "side": 1,
+      "message": "The function is only called after initialization. This code is a waste of resources and only bloats the kernel for no good reason.",
+      "parentUuid": "3eb90f6e_bff521be",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "601b3c9c_300da435",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 11

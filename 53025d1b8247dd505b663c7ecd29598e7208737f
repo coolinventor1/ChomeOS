@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9feeec2c_2bc934b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-16T17:17:04Z",
+      "side": 1,
+      "message": "Ah, I see. I thought UPSTREAM: was only used if the patch had been accepted. Only the first patch in this series has been accepted upstream, thus it was the only one with the UPSTREAM: tag. All the other ones have been proposed upstream, but not accepted yet. Should I still use the UPSTREAM: tag for them?",
+      "parentUuid": "6bb8a49f_549ef65a",
+      "revId": "53025d1b8247dd505b663c7ecd29598e7208737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55a6fa7b_c4a35854",
         "filename": "/COMMIT_MSG",
         "patchSetId": 14

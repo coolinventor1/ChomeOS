@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2997a6a_db8c6f5f",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3650,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-16T20:24:24Z",
+      "side": 1,
+      "message": "missing ; here, will check if in original patch",
+      "revId": "86fbf4e48660ef7e24351188f5a61b5ecbbdec1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

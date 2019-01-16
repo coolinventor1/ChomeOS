@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3eb90f6e_bff521be",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-16T17:22:25Z",
+      "side": 1,
+      "message": "just seemed like a good idea not to read/write arbitrary IO if this were not initialized.  yes it shouldn\u0027t happen.",
+      "parentUuid": "6eb597b7_38b0f6c3",
+      "revId": "34dcf337e7302039c65b883740f684c5cc4cea01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "601b3c9c_300da435",
         "filename": "drivers/platform/chrome/cros_ec_lpc_mec.c",
         "patchSetId": 11

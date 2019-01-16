@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5ea5397c_d0bd085a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc_reg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-16T17:22:25Z",
+      "side": 1,
+      "message": "This code is only used on cros_ec systems so we didn\u0027t see it on wilco.  But it broke the other cros_ec systems that use the microchip EC because the semantics of the offset value changed to be 0-based.",
+      "parentUuid": "c7ac3952_a7e7de5c",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 61
+      },
+      "revId": "2ad94e1649b46a325cbc2fb727282aaa4e73ee3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d90dc78d_0d5bcda6",
         "filename": "drivers/platform/chrome/cros_ec_lpc_reg.c",
         "patchSetId": 13

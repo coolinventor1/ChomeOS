@@ -107,7 +107,7 @@ int __cap_capable(const struct cred *cred, struct user_namespace *targ_ns,
 }
 
 int cap_capable(const struct cred *cred, struct user_namespace *targ_ns,
-		int cap, int audit)
+		int cap, unsigned int opts)
 {
 	return __cap_capable(cred, targ_ns, cap, opts);
 }

@@ -115,7 +115,7 @@ static void __a6xx_gmu_set_freq(struct a6xx_gmu *gmu, int index)
 	 * Eventually we will want to scale the path vote with the frequency but
 	 * for now leave it at max so that the performance is nominal.
 	 */
-	icc_set(gpu->icc_path, 0, MBps_to_icc(7216));
+	icc_set_bw(gpu->icc_path, 0, MBps_to_icc(7216));
 }
 
 void a6xx_gmu_set_freq(struct msm_gpu *gpu, unsigned long freq)
@@ -733,7 +733,7 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 		goto out;
 
 	/* Set the bus quota to a reasonable value for boot */
-	icc_set(gpu->icc_path, 0, MBps_to_icc(3072));
+	icc_set_bw(gpu->icc_path, 0, MBps_to_icc(3072));
 
 	a6xx_gmu_irq_enable(gmu);
 
@@ -824,7 +824,7 @@ int a6xx_gmu_stop(struct a6xx_gpu *a6xx_gpu)
 	a6xx_rpmh_stop(gmu);
 
 	/* Remove the bus vote */
-	icc_set(gpu->icc_path, 0, 0);
+	icc_set_bw(gpu->icc_path, 0, 0);
 
 	clk_bulk_disable_unprepare(gmu->nr_clocks, gmu->clocks);
 

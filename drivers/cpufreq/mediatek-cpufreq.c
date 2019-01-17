@@ -18,6 +18,7 @@
 #include <linux/cpu_cooling.h>
 #include <linux/cpufreq.h>
 #include <linux/cpumask.h>
+#include <linux/energy_model.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
@@ -452,6 +453,9 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info;
 	struct cpufreq_frequency_table *freq_table;
+	int __maybe_unused nr_opp;
+	struct em_data_callback __maybe_unused em_cb =
+		EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
 	int ret;
 
 	info = mtk_cpu_dvfs_info_lookup(policy->cpu);
@@ -467,6 +471,16 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 		       policy->cpu, ret);
 		return ret;
 	}
+
+#ifdef CONFIG_ENERGY_MODEL
+	nr_opp = dev_pm_opp_get_opp_count(info->cpu_dev);
+	if (!em_cpu_get(policy->cpu)) {
+		ret = em_register_perf_domain(&info->cpus, nr_opp, &em_cb);
+		if (ret)
+			pr_err("failed to register perf domain for cpu%d: %d\n",
+			policy->cpu, ret);
+	}
+#endif
 
 	cpumask_copy(policy->cpus, &info->cpus);
 	policy->freq_table = freq_table;

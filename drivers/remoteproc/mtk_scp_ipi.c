@@ -30,7 +30,6 @@ int scp_ipi_register(struct platform_device *pdev,
 		return -EINVAL;
 
 	ipi_desc = scp->ipi_desc;
-	ipi_desc[id].name = name;
 	ipi_desc[id].handler = handler;
 	ipi_desc[id].priv = priv;
 

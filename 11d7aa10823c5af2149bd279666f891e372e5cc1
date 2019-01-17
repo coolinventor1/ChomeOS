@@ -203,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "469a0c31_eeb74cdf",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-17T06:20:40Z",
+      "side": 1,
+      "message": "irq_handle_sof() is to notify next frame start address in the hardware.\nmagic_num is current frame sequence processed in hardware and is used to calculate the memory address offset in the hardware.",
+      "parentUuid": "b1d75b7e_c94525c4",
+      "range": {
+        "startLine": 232,
+        "startChar": 39,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1817e01_3d5b9ee1",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -226,6 +250,30 @@
     },
     {
       "key": {
+        "uuid": "810f3901_4bd6e14b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-17T06:20:40Z",
+      "side": 1,
+      "message": "As the purpose described above for \"magic_num\".",
+      "parentUuid": "f1817e01_3d5b9ee1",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 48
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7d28b39_707b2eca",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -237,6 +285,24 @@
       "writtenOn": "2019-01-15T09:32:41Z",
       "side": 1,
       "message": "Is this a normal case or perhaps this should be a warning?",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ec8c2e_3fa3809b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-17T06:20:40Z",
+      "side": 1,
+      "message": "It\u0027s a normal case for debug purpose.\nWe will modify it to be a more clear description.",
+      "parentUuid": "d7d28b39_707b2eca",
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

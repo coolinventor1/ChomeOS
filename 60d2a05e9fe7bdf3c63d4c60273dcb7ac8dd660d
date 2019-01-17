@@ -16,6 +16,24 @@
       "revId": "60d2a05e9fe7bdf3c63d4c60273dcb7ac8dd660d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6352d96_1ffc4cab",
+        "filename": "drivers/remoteproc/remoteproc_elf_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-17T09:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7d09cf_23e72826",
+      "revId": "60d2a05e9fe7bdf3c63d4c60273dcb7ac8dd660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

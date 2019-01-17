@@ -141,6 +141,9 @@ static const struct rpmsg_device_ops mtk_rpmsg_device_ops = {
 
 static void mtk_rpmsg_destroy_ept(struct rpmsg_endpoint *ept)
 {
+	struct mtk_rpmsg_endpoint *mept = to_scp_endpoint(ept);
+
+	scp_ipi_unregister(mept->scp_pdev, ept->addr);
 	kref_put(&ept->refcount, __ept_release);
 }
 

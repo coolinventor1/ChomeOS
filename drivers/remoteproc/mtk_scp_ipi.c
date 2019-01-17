@@ -37,6 +37,24 @@ int scp_ipi_register(struct platform_device *pdev,
 }
 EXPORT_SYMBOL_GPL(scp_ipi_register);
 
+void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id)
+{
+	struct mtk_scp *scp = platform_get_drvdata(pdev);
+	struct scp_ipi_desc *ipi_desc;
+
+	if (!scp)
+		return;
+
+	if (WARN(id < 0 || id >= SCP_IPI_MAX,
+		 "unregister scp ipi id %d with invalid arguments\n", id))
+		return;
+
+	ipi_desc = scp->ipi_desc;
+	ipi_desc[id].handler = NULL;
+	ipi_desc[id].priv = NULL;
+}
+EXPORT_SYMBOL_GPL(scp_ipi_unregister);
+
 int scp_ipi_send(struct platform_device *pdev,
 		 enum scp_ipi_id id,
 		 void *buf,

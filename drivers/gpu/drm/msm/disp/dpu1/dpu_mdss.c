@@ -157,7 +157,7 @@ static int dpu_mdss_enable(struct msm_mdss *mdss)
 	u64 avg_bw = dpu_mdss->num_paths ? MAX_BW / dpu_mdss->num_paths : 0;
 
 	for (i = 0; i < dpu_mdss->num_paths; i++)
-		icc_set(dpu_mdss->path[i], avg_bw, kBps_to_icc(MAX_BW));
+		icc_set_bw(dpu_mdss->path[i], avg_bw, kBps_to_icc(MAX_BW));
 
 	ret = msm_dss_enable_clk(mp->clk_config, mp->num_clk, true);
 	if (ret)
@@ -177,7 +177,7 @@ static int dpu_mdss_disable(struct msm_mdss *mdss)
 		DPU_ERROR("clock disable failed, ret:%d\n", ret);
 
 	for (i = 0; i < dpu_mdss->num_paths; i++)
-		icc_set(dpu_mdss->path[i], 0, 0);
+		icc_set_bw(dpu_mdss->path[i], 0, 0);
 
 	return ret;
 }

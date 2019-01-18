@@ -16,6 +16,24 @@
       "revId": "f6b4b752c91c4a1d8b5ef5a335ff2b71910c96f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fe4291_0c235cc8",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-18T21:09:56Z",
+      "side": 1,
+      "message": "I suppose so.  Any chance it\u0027s used by some community config, or have all those moved to amd64?",
+      "parentUuid": "5e2a396d_2a36b7fa",
+      "revId": "f6b4b752c91c4a1d8b5ef5a335ff2b71910c96f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

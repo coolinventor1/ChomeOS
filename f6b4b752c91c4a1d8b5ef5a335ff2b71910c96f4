@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e2a396d_2a36b7fa",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-18T21:08:04Z",
+      "side": 1,
+      "message": "Why do we even still have i386 splitconfig? Maybe we should get rid of this, eventually.",
+      "revId": "f6b4b752c91c4a1d8b5ef5a335ff2b71910c96f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

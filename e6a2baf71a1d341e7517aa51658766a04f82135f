@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05bd712_65498420",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-18T17:32:41Z",
+      "side": 1,
+      "message": "init() may be called multiple times for the same CPUs, e.g. CPU hotplug or resume from suspend. The perf_domain is only registered once. To make this more explicit you may want to call em_register_perf_domain() only if it isn\u0027t registered yet, as done here:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/8829e5abde002de3659b033ae3b7ea77a0b5f7cd%5E%21/#F0\n\nem_register_perf_domain() fails if CONFIG_ENERGY_MODEL is disabled, so for the patch that lands in the tree you might want to add #ifdefs\n\nIn the long term the registration should probably be done in common cpufreq code, however of_dev_pm_opp_get_cpu_power() isn\u0027t in upstream yet (and also wouldn\u0027t be the correct function for all drivers), so doing it in the cpufreq driver is ok for now.",
+      "revId": "e6a2baf71a1d341e7517aa51658766a04f82135f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

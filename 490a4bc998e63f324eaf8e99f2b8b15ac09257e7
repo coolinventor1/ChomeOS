@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79fe57ca_803e7ca6",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-18T07:20:01Z",
+      "side": 1,
+      "message": "Upstream has SPDX here. There is no need for us to diverge.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "490a4bc998e63f324eaf8e99f2b8b15ac09257e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9ab86b_1671eaed",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-18T07:20:01Z",
+      "side": 1,
+      "message": "Upstream doesn\u0027t have this and it\u0027s not needed in Chrome OS 4.4 either, because we cherry picked the patch adding the control.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "490a4bc998e63f324eaf8e99f2b8b15ac09257e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5105413d_4308f089",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-18T07:20:01Z",
+      "side": 1,
+      "message": "Upstream doesn\u0027t have this define.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "490a4bc998e63f324eaf8e99f2b8b15ac09257e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de40cf43_80de264a",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-18T07:20:01Z",
+      "side": 1,
+      "message": "This was added in another upstream commit and we should just cherry pick it, without squashing.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 0
+      },
+      "revId": "490a4bc998e63f324eaf8e99f2b8b15ac09257e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "e6a2baf71a1d341e7517aa51658766a04f82135f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a55638_1e7b9516",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-01-19T08:31:20Z",
+      "side": 1,
+      "message": "Done. Add ifdef and em_cpu_get() check.",
+      "parentUuid": "f05bd712_65498420",
+      "revId": "e6a2baf71a1d341e7517aa51658766a04f82135f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

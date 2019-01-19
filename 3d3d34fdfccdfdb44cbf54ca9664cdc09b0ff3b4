@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "09e871fb_2826bd6e",
+        "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-19T00:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa856818_c5a9dbdc",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "295f83ea_81e8e84a",
         "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
         "patchSetId": 3
@@ -140,6 +164,30 @@
       "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164227fe_1f994696",
+        "filename": "include/linux/mfd/cros_ec_lpc_mec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-19T00:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5b5ab1_8d15d345",
+      "range": {
+        "startLine": 94,
+        "startChar": 28,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "3d3d34fdfccdfdb44cbf54ca9664cdc09b0ff3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

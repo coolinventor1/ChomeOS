@@ -97,13 +97,46 @@
 		compatible = "linux,bt-sco";
 	};
 
-	sound: mt8183-mt6358-ts3a227e-max98357a {
-		compatible = "mediatek,mt8183_mt6358_ts3a227_max98357";
+	sound: mt8183-da7219-max98357a {
+		compatible = "mediatek,mt8183_da7219_max98357";
 		mediatek,platform = <&afe>;
-		mediatek,headset-codec = <&ts3a227e>;
+		mediatek,headset-codec = <&da7219>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_pins>;
 		status = "okay";
+	};
+
+	ppvar_sys: ppvar-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvar_sys";
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	pp1800: pp1800 {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800";
+
+		/* Always on when ppvar_sys shows power good */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+
+		vin-supply = <&ppvar_sys>;
+	};
+
+	pp3300: pp3300 {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300";
+
+		/* Always on; plain and simple */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+
+		vin-supply = <&ppvar_sys>;
 	};
 };
 
@@ -252,13 +285,34 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	ts3a227e: ts3a227e@3b {
+	da7219: da7219@1a {
 		pinctrl-names = "default";
-		pinctrl-0 = <&ts3a227e_pins>;
-		compatible = "ti,ts3a227e";
-		reg = <0x3b>;
+		pinctrl-0 = <&da7219_pins>;
+		compatible = "dlg,da7219";
+		reg = <0x1a>;
 		interrupt-parent = <&pio>;
-		interrupts = <157 IRQ_TYPE_LEVEL_LOW 157 0>;
+		interrupts = <165 IRQ_TYPE_LEVEL_LOW 165 0>;
+
+		dlg,micbias-lvl = <2600>;
+		dlg,mic-amp-in-sel = "diff";
+		VDD-supply = <&pp1800>;
+		VDDMIC-supply = <&pp3300>;
+		VDDIO-supply = <&pp1800>;
+
+		da7219_aad {
+			dlg,adc-1bit-rpt = <1>;
+			dlg,btn-avg = <4>;
+			dlg,btn-cfg = <50>;
+			dlg,mic-det-thr = <500>;
+			dlg,jack-ins-deb = <20>;
+			dlg,jack-det-rate = "32ms_64ms";
+			dlg,jack-rem-deb = <1>;
+
+			dlg,a-d-btn-thr = <0xa>;
+			dlg,d-b-btn-thr = <0x16>;
+			dlg,b-c-btn-thr = <0x21>;
+			dlg,c-mic-btn-thr = <0x3E>;
+		};
 	};
 };
 
@@ -657,9 +711,9 @@
 		};
 	};
 
-	ts3a227e_pins: ts3a227e_pins {
+	da7219_pins: da7219_pins {
 		pins1 {
-			pinmux = <PINMUX_GPIO157__FUNC_GPIO157>;
+			pinmux = <PINMUX_GPIO165__FUNC_GPIO165>;
 			input-enable;
 			bias-enable;
 			bias-pull-up;

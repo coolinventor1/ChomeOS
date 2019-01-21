@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "8ed364e1_7488ef6b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-21T12:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a59748c_5b9d062c",
+      "range": {
+        "startLine": 122,
+        "startChar": 24,
+        "endLine": 122,
+        "endChar": 33
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfa3e168_16039386",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-21T12:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793ff12b_8d19bf69",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1977db5_c4cff0ea",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -91,6 +139,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d37c0b_291a8ad8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1306954
+      },
+      "writtenOn": "2019-01-21T12:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1977db5_c4cff0ea",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

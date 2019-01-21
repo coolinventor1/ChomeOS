@@ -69,6 +69,7 @@ static inline void __pmd_free_tlb(struct mmu_gather *tlb, pmd_t *pmdp,
 				  unsigned long addr)
 {
 	__flush_tlb_pgtable(tlb->mm, addr);
+	pgtable_pmd_page_dtor(virt_to_page(pmdp));
 	tlb_remove_entry(tlb, virt_to_page(pmdp));
 }
 #endif

@@ -2511,13 +2511,13 @@
 			thermal-sensors = <&tsens0 1>;
 
 			trips {
-				cpu0_alert1: trip-point@0 {
+				cpu0_alert0: trip-point@0 {
 					temperature = <75000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu0_alert0: trip-point@1 {
+				cpu0_alert1: trip-point@1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";

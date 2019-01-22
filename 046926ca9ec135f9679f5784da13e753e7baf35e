@@ -87,6 +87,24 @@
       "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121288b1_78f1798e",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-22T21:57:26Z",
+      "side": 1,
+      "message": "Others upstream didn\u0027t like this either, so I split this into separate attributes.",
+      "parentUuid": "39a66be7_585f2d77",
+      "revId": "046926ca9ec135f9679f5784da13e753e7baf35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

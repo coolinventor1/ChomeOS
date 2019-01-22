@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "253f5a4c_441a9976",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-22T22:10:54Z",
+      "side": 1,
+      "message": "List the files where there are conflicts. Use UPSTREAM if none.",
+      "revId": "644d0cef3d4f999f19173055e163f86f9a5a1736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

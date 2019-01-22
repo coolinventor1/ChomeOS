@@ -55,6 +55,18 @@ void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id)
 }
 EXPORT_SYMBOL_GPL(scp_ipi_unregister);
 
+static void memcpy_aligned(void *dest, void *src, unsigned int len)
+{
+	unsigned int len_aligned = round_down(len, 8);
+	u64 left;
+
+	memcpy_toio(dest, src, len_aligned);
+	if (len != len_aligned) {
+		memcpy(&left, src + len_aligned, len - len_aligned);
+		writeq(left, dest + len_aligned);
+	}
+}
+
 int scp_ipi_send(struct platform_device *pdev,
 		 enum scp_ipi_id id,
 		 void *buf,
@@ -91,7 +103,8 @@ int scp_ipi_send(struct platform_device *pdev,
 		}
 	} while (readl(scp->reg_base + MT8183_HOST_TO_SCP));
 
-	memcpy(send_obj->share_buf, buf, len);
+	memcpy_aligned(send_obj->share_buf, buf, len);
+
 	send_obj->len = len;
 	send_obj->id = id;
 

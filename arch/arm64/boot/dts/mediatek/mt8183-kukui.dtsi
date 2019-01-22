@@ -596,6 +596,10 @@
 	pinctrl-0 = <&pwm0_pin_default>;
 };
 
+&scp {
+	status = "okay";
+};
+
 &scpsys {
 	mfg-supply = <&mt6358_vgpu_reg>;
 };

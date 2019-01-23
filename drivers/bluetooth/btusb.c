@@ -522,6 +522,9 @@ static void btusb_intel_cmd_timeout(struct hci_dev *hdev)
 	}
 
 	bt_dev_err(hdev, "Initiating HW reset via gpio");
+
+	hdev->doomed = false;
+
 	gpiod_set_value(reset_gpio, 1);
 	mdelay(100);
 	gpiod_set_value(reset_gpio, 0);

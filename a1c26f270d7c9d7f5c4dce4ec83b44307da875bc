@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12d71560_f91eceb6",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-23T01:10:27Z",
+      "side": 1,
+      "message": "This change shouldn\u0027t be necessary.\n\n(also, it\u0027ll conflict with m/master once CL:1422860 gets merged)",
+      "revId": "a1c26f270d7c9d7f5c4dce4ec83b44307da875bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

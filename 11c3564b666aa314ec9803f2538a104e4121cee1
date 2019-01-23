@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e6ec30a_0bf6ba87",
+        "filename": "drivers/mmc/host/sdhci-msm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-23T18:31:19Z",
+      "side": 1,
+      "message": "Not your fault, but it\u0027s really odd that the backport to linux-stable removed the braces around this if statement.  ...as if someone thought it was more important to be checkpatch clean than to match the code that landed upstream...",
+      "range": {
+        "startLine": 1089,
+        "startChar": 0,
+        "endLine": 1092,
+        "endChar": 0
+      },
+      "revId": "11c3564b666aa314ec9803f2538a104e4121cee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

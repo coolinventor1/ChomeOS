@@ -16,6 +16,24 @@
       "revId": "a1c26f270d7c9d7f5c4dce4ec83b44307da875bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7942d8f8_f858c3ab",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-01-23T01:33:40Z",
+      "side": 1,
+      "message": "We can rebase MTK-TOT to latest chromeos-4.19 head once CL:1422860 merged to fix this problem",
+      "parentUuid": "12d71560_f91eceb6",
+      "revId": "a1c26f270d7c9d7f5c4dce4ec83b44307da875bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d935a8_bb6bc497",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-24T17:36:35Z",
+      "side": 1,
+      "message": "you could avoid \u0027__maybe_unused\u0027 by declaring the variables in the if branch where they are used.",
+      "range": {
+        "startLine": 456,
+        "startChar": 1,
+        "endLine": 458,
+        "endChar": 42
+      },
+      "revId": "f6690e675a82e48d280d6d77e2d456ea459b69c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb785fef_93e695b9",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-01-24T17:36:35Z",
+      "side": 1,
+      "message": "move into the if branch",
+      "range": {
+        "startLine": 476,
+        "startChar": 1,
+        "endLine": 476,
+        "endChar": 50
+      },
+      "revId": "f6690e675a82e48d280d6d77e2d456ea459b69c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

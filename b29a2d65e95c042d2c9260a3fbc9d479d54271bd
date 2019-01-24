@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c321d9a_54fd0e59",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_prime.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-24T02:55:58Z",
+      "side": 1,
+      "message": "nit: The kernel comment style for multi-line comments is to leave the first (and last) line blank, i.e.\n\n/*\n * Line 1\n * Line 2\n */",
+      "revId": "b29a2d65e95c042d2c9260a3fbc9d479d54271bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180ac8c3_97a9cdc7",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_prime.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-24T02:55:58Z",
+      "side": 1,
+      "message": "I think it would be also worth saying that \"TTM does the real mapping via its page fault handler, ttm_bo_vm_fault(), which handles vma-\u003evm_pgoff correctly.\"",
+      "revId": "b29a2d65e95c042d2c9260a3fbc9d479d54271bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

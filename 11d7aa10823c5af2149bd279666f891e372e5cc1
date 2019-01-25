@@ -404,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "8c9d27eb_5489fb3e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fb9596_c7cedaf5",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 43
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eacb18d5_7f996318",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -492,6 +516,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5ec29f_631d4ed7",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3197384_4e921275",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 37
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1218,6 +1266,30 @@
     },
     {
       "key": {
+        "uuid": "88bcb31f_892ae752",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f29c64_b7a77f78",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4141ac6_71d2f31f",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1238,6 +1310,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b4b552_711089d2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4141ac6_71d2f31f",
+      "range": {
+        "startLine": 801,
+        "startChar": 8,
+        "endLine": 801,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1264,6 +1360,30 @@
     },
     {
       "key": {
+        "uuid": "48e719b6_c2e2d859",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbfca9c9_592d51fc",
+      "range": {
+        "startLine": 806,
+        "startChar": 8,
+        "endLine": 806,
+        "endChar": 28
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e634af_d6316a64",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1284,6 +1404,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d3deac_afe9ed6d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e634af_d6316a64",
+      "range": {
+        "startLine": 811,
+        "startChar": 8,
+        "endLine": 811,
+        "endChar": 31
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1310,6 +1454,30 @@
     },
     {
       "key": {
+        "uuid": "7b1011c0_3438c9bf",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59c0c7f_41068bd2",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 16
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e0efc3b_483109f0",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1330,6 +1498,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d1b02b4_a8414ac1",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0efc3b_483109f0",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 8
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1356,6 +1548,30 @@
     },
     {
       "key": {
+        "uuid": "1bbdeae8_d42f090a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393693c3_05381f0f",
+      "range": {
+        "startLine": 869,
+        "startChar": 34,
+        "endLine": 869,
+        "endChar": 62
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "936dcef5_480813a4",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1376,6 +1592,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da0ab99_c81f7cd7",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936dcef5_480813a4",
+      "range": {
+        "startLine": 873,
+        "startChar": 1,
+        "endLine": 874,
+        "endChar": 39
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1402,6 +1642,30 @@
     },
     {
       "key": {
+        "uuid": "a8bbb3fe_1810de82",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d7e682_38fae263",
+      "range": {
+        "startLine": 879,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 3
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0578b42_4b891d17",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1422,6 +1686,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf310e61_7362d2ac",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0578b42_4b891d17",
+      "range": {
+        "startLine": 885,
+        "startChar": 11,
+        "endLine": 885,
+        "endChar": 35
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1448,6 +1736,30 @@
     },
     {
       "key": {
+        "uuid": "7ae6ffac_1b1f5783",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd151db_b6cb2165",
+      "range": {
+        "startLine": 886,
+        "startChar": 2,
+        "endLine": 886,
+        "endChar": 27
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3a9ee71_234726af",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1468,6 +1780,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a1104f_f0387232",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a9ee71_234726af",
+      "range": {
+        "startLine": 893,
+        "startChar": 0,
+        "endLine": 900,
+        "endChar": 13
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1494,6 +1830,30 @@
     },
     {
       "key": {
+        "uuid": "9cc5c03f_3e8694d8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460b8ebf_b3aac312",
+      "range": {
+        "startLine": 905,
+        "startChar": 11,
+        "endLine": 905,
+        "endChar": 20
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "131deef4_8eac6527",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1517,6 +1877,30 @@
     },
     {
       "key": {
+        "uuid": "5de21854_80dec5e5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131deef4_8eac6527",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 18
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9ab94e0_c4e24369",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -1537,6 +1921,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166a350e_df37065d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-25T07:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ab94e0_c4e24369",
+      "range": {
+        "startLine": 922,
+        "startChar": 0,
+        "endLine": 923,
+        "endChar": 39
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26949616_f83b92d0",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-25T01:51:11Z",
+      "side": 1,
+      "message": "let\u0027s not dump buffers with unknown contents into the log.\nSame below.",
+      "range": {
+        "startLine": 193,
+        "startChar": 44,
+        "endLine": 193,
+        "endChar": 55
+      },
+      "revId": "33cb10f5769e79101ddf62943e429ed364a1581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01840729_0400044c",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-25T01:51:11Z",
+      "side": 1,
+      "message": "if (cr50_i2c_write(...) \u003c 0) ...",
+      "range": {
+        "startLine": 412,
+        "startChar": 67,
+        "endLine": 412,
+        "endChar": 69
+      },
+      "revId": "33cb10f5769e79101ddf62943e429ed364a1581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edeeca4f_a5885425",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-25T01:51:11Z",
+      "side": 1,
+      "message": "that feels like logspam - note what we did in cr50_i2c_transfer() with only repeated issues printed.",
+      "range": {
+        "startLine": 433,
+        "startChar": 3,
+        "endLine": 433,
+        "endChar": 11
+      },
+      "revId": "33cb10f5769e79101ddf62943e429ed364a1581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

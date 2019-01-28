@@ -306,7 +306,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
-		.fw_diag_ce_download = true,
+		.fw_diag_ce_download = false,
 		.tx_sk_pacing_shift = SK_PACING_SHIFT_6174,
 	},
 	{
@@ -507,7 +507,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
-		.fw_diag_ce_download = true,
+		.fw_diag_ce_download = false,
 		.tx_sk_pacing_shift = SK_PACING_SHIFT_9377,
 	},
 	{

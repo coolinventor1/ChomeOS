@@ -112,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "43b32cd9_4d4c2327",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-28T09:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24850f6b_22d90d4f",
+      "revId": "8ba02515492f4523ebc2099cddc7876d2f81066a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28a39e5b_f41558e5",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 28

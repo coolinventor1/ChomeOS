@@ -653,6 +653,10 @@ static int ec_device_probe(struct platform_device *pdev)
 		ec_platform->ec_name = CROS_EC_DEV_TP_NAME;
 	}
 
+	/* TODO: Make this based on EC features instead */
+	ec_platform->ec_name = CROS_EC_DEV_ISH_NAME;
+
+
 	/*
 	 * Add the class device
 	 * Link to the character device for creating the /dev entry

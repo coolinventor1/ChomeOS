@@ -2150,14 +2150,6 @@ static int max98090_dai_hw_params(struct snd_pcm_substream *substream,
 	bool format_changed = (new_pcm_format != max98090->pcm_format);
 	int ret = 0;
 
-	max98090->lrclk = new_lrclk;
-	max98090->pcm_format = new_pcm_format;
-
-	cdata = &max98090->dai[0];
-	max98090->bclk = snd_soc_params_to_bclk(params);
-	if (params_channels(params) == 1)
-		max98090->bclk *= 2;
-
 	/* Checks if we needs to shutdown and config format, clock or mode. */
 	if (!lrclk_changed && !format_changed && !max98090->sysclk_changed)
 		return 0;
@@ -2174,6 +2166,14 @@ static int max98090_dai_hw_params(struct snd_pcm_substream *substream,
 		ret = -EINVAL;
 		goto exit_reset_shdn;
 	}
+
+	max98090->lrclk = new_lrclk;
+	max98090->pcm_format = new_pcm_format;
+
+	cdata = &max98090->dai[0];
+	max98090->bclk = snd_soc_params_to_bclk(params);
+	if (params_channels(params) == 1)
+		max98090->bclk *= 2;
 
 	if (max98090->master)
 		max98090_configure_bclk(codec);

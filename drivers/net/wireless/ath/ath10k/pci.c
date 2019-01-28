@@ -15,6 +15,7 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
+#define DEBUG
 #include <linux/pci.h>
 #include <linux/module.h>
 #include <linux/interrupt.h>
@@ -776,6 +777,8 @@ static int __ath10k_pci_rx_post_buf(struct ath10k_pci_pipe *pipe)
 	struct sk_buff *skb;
 	dma_addr_t paddr;
 	int ret;
+	ktime_t b;
+	s64 d;
 
 	skb = dev_alloc_skb(pipe->buf_sz);
 	if (!skb)
@@ -794,9 +797,13 @@ static int __ath10k_pci_rx_post_buf(struct ath10k_pci_pipe *pipe)
 
 	ATH10K_SKB_RXCB(skb)->paddr = paddr;
 
+	pr_debug("%s()\n", __func__);
+	b = ktime_get();
 	spin_lock_bh(&ce->ce_lock);
 	ret = ce_pipe->ops->ce_rx_post_buf(ce_pipe, skb, paddr);
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s() DONE in %lld ms\n", __func__, d);
 	if (ret) {
 		dma_unmap_single(ar->dev, paddr, skb->len + skb_tailroom(skb),
 				 DMA_FROM_DEVICE);
@@ -814,6 +821,8 @@ static void ath10k_pci_rx_post_pipe(struct ath10k_pci_pipe *pipe)
 	struct ath10k_ce *ce = ath10k_ce_priv(ar);
 	struct ath10k_ce_pipe *ce_pipe = pipe->ce_hdl;
 	int ret, num;
+	ktime_t b;
+	s64 d;
 
 	if (pipe->buf_sz == 0)
 		return;
@@ -821,9 +830,13 @@ static void ath10k_pci_rx_post_pipe(struct ath10k_pci_pipe *pipe)
 	if (!ce_pipe->dest_ring)
 		return;
 
+	pr_debug("%s()\n", __func__);
+	b = ktime_get();
 	spin_lock_bh(&ce->ce_lock);
 	num = __ath10k_ce_rx_num_free_bufs(ce_pipe);
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s() DONE in %lld ms\n", __func__, d);
 
 	while (num >= 0) {
 		ret = __ath10k_pci_rx_post_buf(pipe);
@@ -918,7 +931,13 @@ static int ath10k_pci_diag_read_mem(struct ath10k *ar, u32 address, void *data,
 	dma_addr_t ce_data_base = 0;
 	void *data_buf = NULL;
 	int i;
+	ktime_t b;
+	s64 d;
+	u32 address0;
+	int nbytes0;
 
+	pr_debug("%s(%#x, %d)\n", __func__, address0, nbytes0);
+	b = ktime_get();
 	spin_lock_bh(&ce->ce_lock);
 
 	ce_diag = ar_pci->ce_diag;
@@ -1016,6 +1035,8 @@ done:
 				  ce_data_base);
 
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s(%#x, %d) DONE in %lld ms\n", __func__, address0, nbytes0, d);
 
 	return ret;
 }
@@ -1071,7 +1092,13 @@ int ath10k_pci_diag_write_mem(struct ath10k *ar, u32 address,
 	void *data_buf = NULL;
 	dma_addr_t ce_data_base = 0;
 	int i;
+	ktime_t b;
+	s64 d;
+	u32 address0;
+	int nbytes0;
 
+	pr_debug("%s(%#x, %d)\n", __func__, address0, nbytes0);
+	b = ktime_get();
 	spin_lock_bh(&ce->ce_lock);
 
 	ce_diag = ar_pci->ce_diag;
@@ -1179,6 +1206,8 @@ done:
 			    address, ret);
 
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s(%#x, %d) DONE in %lld ms\n", __func__, address0, nbytes0, d);
 
 	return ret;
 }
@@ -1381,7 +1410,11 @@ int ath10k_pci_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 	unsigned int sw_index;
 	unsigned int write_index;
 	int err, i = 0;
+	ktime_t b;
+	s64 d;
 
+	pr_debug("%s(%#x, %d)\n", __func__, pipe_id, n_items);
+	b = ktime_get();
 	spin_lock_bh(&ce->ce_lock);
 
 	nentries_mask = src_ring->nentries_mask;
@@ -1429,6 +1462,8 @@ int ath10k_pci_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 		goto err;
 
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s() DONE in %lld ms\n", __func__, d);
 	return 0;
 
 err:
@@ -1436,6 +1471,9 @@ err:
 		__ath10k_ce_send_revert(ce_pipe);
 
 	spin_unlock_bh(&ce->ce_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s() DONE in %lld ms\n", __func__, d);
+
 	return err;
 }
 
@@ -1704,7 +1742,11 @@ static void ath10k_pci_fw_crashed_dump(struct ath10k *ar)
 {
 	struct ath10k_fw_crash_data *crash_data;
 	char guid[UUID_STRING_LEN + 1];
+	ktime_t b;
+	s64 d;
 
+	pr_debug("%s()\n", __func__);
+	b = ktime_get();
 	spin_lock_bh(&ar->data_lock);
 
 	ar->stats.fw_crash_counter++;
@@ -1723,6 +1765,8 @@ static void ath10k_pci_fw_crashed_dump(struct ath10k *ar)
 	ath10k_pci_dump_memory(ar, crash_data);
 
 	spin_unlock_bh(&ar->data_lock);
+	d = ktime_ms_delta(ktime_get(), b);
+	pr_debug("%s() DONE in %lld ms\n", __func__, d);
 
 	queue_work(ar->workqueue, &ar->restart_work);
 }

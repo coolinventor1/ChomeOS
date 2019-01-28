@@ -322,8 +322,10 @@ static int platform_init(struct kbase_device *kbdev)
 		return -ENOMEM;
 
 	err = mali_mfgsys_init(kbdev, mfg);
-	if (err)
+	if (err) {
+		kfree(mfg);
 		return err;
+	}
 
 	kbdev->platform_context = mfg;
 	pm_runtime_enable(kbdev->dev);

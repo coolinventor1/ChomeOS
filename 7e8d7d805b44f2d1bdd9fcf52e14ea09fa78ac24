@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea6d8dc2_da03d521",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:08:33Z",
+      "side": 1,
+      "message": "s/40/37",
+      "revId": "7e8d7d805b44f2d1bdd9fcf52e14ea09fa78ac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

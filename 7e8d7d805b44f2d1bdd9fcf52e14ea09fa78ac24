@@ -16,6 +16,24 @@
       "revId": "7e8d7d805b44f2d1bdd9fcf52e14ea09fa78ac24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf8e5e5_329c0ab3",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T18:00:10Z",
+      "side": 1,
+      "message": "The ec_command.h hasn\u0027t been pulled from platform/ec in a while. We will need to pull everything over (the first available slot there is 40)",
+      "parentUuid": "ea6d8dc2_da03d521",
+      "revId": "7e8d7d805b44f2d1bdd9fcf52e14ea09fa78ac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

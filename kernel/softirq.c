@@ -7,7 +7,7 @@
  *
  *	Rewritten. Old one was good in 2.2, but in 2.3 it was immoral. --ANK (990903)
  */
-
+#define DEBUG
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include <linux/export.h>
@@ -397,6 +397,7 @@ static inline void tick_irq_exit(void)
  */
 void irq_exit(void)
 {
+	unsigned lsp;
 #ifndef __ARCH_IRQ_EXIT_IRQS_DISABLED
 	local_irq_disable();
 #else
@@ -405,8 +406,11 @@ void irq_exit(void)
 
 	account_irq_exit_time(current);
 	preempt_count_sub(HARDIRQ_OFFSET);
-	if (!in_interrupt() && local_softirq_pending())
+	lsp = local_softirq_pending();
+	if (!in_interrupt() && lsp)
 		invoke_softirq();
+	else if (lsp)
+		pr_debug("irq_exit() local_softirq_pending() == %#x\n", lsp);
 
 	tick_irq_exit();
 	rcu_irq_exit();

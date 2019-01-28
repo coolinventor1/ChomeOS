@@ -594,7 +594,7 @@ const struct mtk_vdec_handle vdec_buffer_handle = {
 
 const struct media_device_ops mtk_vcodec_media_ops = {
 	.req_validate	= fops_media_request_validate,
-	.req_queue	= vb2_m2m_request_queue,
+	.req_queue	= v4l2_m2m_request_queue,
 };
 
 static void mtk_init_vb2_ops(struct vb2_ops *ops)

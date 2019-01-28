@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a66110e_aa4b5c06",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "Put all constant relative to ISH protocol in the same place.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588bd8aa_b3b86901",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "TIMEOUT is usually expressed in second, not hertz.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad4a76f_611d8fae",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "Constant too generic, see comment line 33.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ec60a3_33814d8b",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "too small if you allow version and variant to be 40 characters already.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d352958a_4fc743a8",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "you can release firmware at end of step 2.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6079e0_5647d599",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "do you need to reload the firmware at every reset? It looks like reset is called as soon as an error occurs.",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024a6168_1f4ecf99",
+        "filename": "drivers/hid/intel-ish-hid/ishtp-loader-client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:45:22Z",
+      "side": 1,
+      "message": "where is this used? Do you need to some lock around it?",
+      "revId": "f703edcb4bbb7e2dd70588b248df93fa2612fe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a9f5b19_dac8c884",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-01-29T20:00:51Z",
+      "side": 1,
+      "message": "It is somewhat a backport, the patch is not identical to the original commit, but the code changes are identical.",
+      "revId": "f8857d21a8ae58a5287d2e6cae527c38cf86b11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

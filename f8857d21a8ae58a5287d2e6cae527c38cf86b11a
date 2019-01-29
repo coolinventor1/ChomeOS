@@ -16,6 +16,24 @@
       "revId": "f8857d21a8ae58a5287d2e6cae527c38cf86b11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035de874_f2d34d04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-29T21:00:58Z",
+      "side": 1,
+      "message": "The UPSTREAM: tag was added by fromupstream.py, and the patch did apply cleanly, both when applied with fromupstream.py and when applied manually with cherry-pick. My graphical diff tool also shows no differences. Confused.",
+      "parentUuid": "5a9f5b19_dac8c884",
+      "revId": "f8857d21a8ae58a5287d2e6cae527c38cf86b11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

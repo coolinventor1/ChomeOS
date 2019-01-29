@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6fd007b_8eafa623",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-29T19:21:42Z",
+      "side": 1,
+      "message": "CHROMIUM: config: Enable BFQ",
+      "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fe69f7_eae0206a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-29T19:21:42Z",
+      "side": 1,
+      "message": "Handy to have the \"echo\" commands here:\n\n        echo CONFIG_IOSCHED_BFQ\u003dy \u003e\u003e \\\n            chromeos/config/base.config\n        ./chromeos/scripts/kernelconfig olddefconfig\n\n...but in this case I guess it\u0027s obvious enough.",
+      "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

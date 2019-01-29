@@ -105,6 +105,24 @@
       "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "956958f2_4e974977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-29T21:03:39Z",
+      "side": 1,
+      "message": "Sure, and I did run kernelconfig in the chroot to verify that it is. But I didn\u0027t use the command series to actually _generate_ the patch.",
+      "parentUuid": "4e4d5ffd_d0a2fcd3",
+      "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

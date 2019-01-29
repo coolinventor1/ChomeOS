@@ -16,6 +16,24 @@
       "revId": "372505ede313b0453d7fec773c5f60fa09522db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ae3d18_874850d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-29T18:04:53Z",
+      "side": 1,
+      "message": "Not really, because BFQ is only enabled later in the series, but I added it.",
+      "parentUuid": "1d337e6e_6b8e6c51",
+      "revId": "372505ede313b0453d7fec773c5f60fa09522db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

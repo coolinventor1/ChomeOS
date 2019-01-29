@@ -497,6 +497,9 @@
 &blsp1_i2c1 {
 	status = "okay";
 	clock-frequency = <400000>;
+	qcom,hs-divider = <14>;
+	qcom,fs-divider = <28>;
+	qcom,hs-divider-shift = <16>;
 };
 
 &blsp1_uart3 {

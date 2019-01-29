@@ -33,6 +33,24 @@
       "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bc0bd8_95b95cba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-29T19:29:03Z",
+      "side": 1,
+      "message": "Not everyone always uses the above, especially since it now only works in chroot.\n\nsed -i -e \u0027s/# CONFIG_IOSCHED_BFQ is not set/CONFIG_IOSCHED_BFQ\u003dy/\u0027 chromeos/config/base.config",
+      "parentUuid": "47fe69f7_eae0206a",
+      "revId": "c812668df1d99bac0da93823a98b1d6173cb6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

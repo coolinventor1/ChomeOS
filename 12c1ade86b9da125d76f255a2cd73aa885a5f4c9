@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3309fedd_85f03cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-01-29T20:10:38Z",
+      "side": 1,
+      "message": "It is somewhat a backport, the patch is not identical to the original commit, but the code changes are identical.\n\nAround bfq_requests_merged, the end: condition was different.\nHowever this code is removed later in commit (33fbcd5d3c96 : UPSTREAM: block, bfq: remove wrong check in bfq_requests_merged), so that\u0027s fine.",
+      "revId": "12c1ade86b9da125d76f255a2cd73aa885a5f4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

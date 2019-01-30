@@ -34,6 +34,24 @@
       "revId": "6439bef918bb5e97282826e202314a6515527dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8a2630_d886e581",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-01-30T01:37:36Z",
+      "side": 1,
+      "message": "In any case this is already merged in the linux-media tree, so shall we move ahead with merging it? We can and will have to backport the fix if there is need for one.",
+      "parentUuid": "03123568_958a73c5",
+      "revId": "6439bef918bb5e97282826e202314a6515527dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

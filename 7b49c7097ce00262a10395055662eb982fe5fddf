@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6c73cb3_1f9fc503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-30T19:13:14Z",
+      "side": 1,
+      "message": "I have no idea what that does. I enabled it, but /sys/devices/virtual/block/dm-1/queue/scheduler still only reports \"none\" as possible option.",
+      "parentUuid": "76fb136f_b99e426b",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64b75ea3_7e219e69",
         "filename": "chromeos/config/base.config",
         "patchSetId": 7

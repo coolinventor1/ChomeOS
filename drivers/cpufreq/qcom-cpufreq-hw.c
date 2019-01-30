@@ -173,7 +173,7 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct device *cpu_dev;
 	struct resource *res;
 	void __iomem *base;
-	int ret, index;
+	int ret, index, nr_opp;
 
 	cpu_dev = get_cpu_device(policy->cpu);
 	if (!cpu_dev) {
@@ -224,12 +224,14 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto error;
 	}
 
-	ret = dev_pm_opp_get_opp_count(cpu_dev);
-	if (ret <= 0) {
+	nr_opp = dev_pm_opp_get_opp_count(cpu_dev);
+	if (nr_opp <= 0) {
 		dev_err(cpu_dev, "Failed to add OPPs\n");
 		ret = -EINVAL;
 		goto error;
 	}
+
+	dev_pm_opp_of_register_em(policy->cpus, nr_opp);
 
 	policy->fast_switch_possible = true;
 

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "968b83eb_03624a85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-30T19:39:56Z",
+      "side": 1,
+      "message": "OK, let\u0027s leave it off.  Seems like it changes the way dm verity works, but since bfq/cfq isn\u0027t used atop dm_verity then we don\u0027t need to worry about it in our context...",
+      "parentUuid": "a6c73cb3_1f9fc503",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64b75ea3_7e219e69",
         "filename": "chromeos/config/base.config",
         "patchSetId": 7

@@ -22,6 +22,23 @@
       "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b75ea3_7e219e69",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-01-30T18:53:17Z",
+      "side": 1,
+      "message": "This is the new default in 4.19. BFQ can work on top of BLK_MQ.",
+      "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

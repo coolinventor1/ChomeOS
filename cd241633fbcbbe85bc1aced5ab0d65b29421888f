@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d56c627f_19d0315b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-30T12:35:41Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d",
+      "revId": "cd241633fbcbbe85bc1aced5ab0d65b29421888f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

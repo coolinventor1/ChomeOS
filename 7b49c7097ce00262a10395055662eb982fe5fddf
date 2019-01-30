@@ -39,6 +39,24 @@
       "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acafd9ed_970d08dc",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-30T19:02:18Z",
+      "side": 1,
+      "message": "\"chromeos/scripts/kernelconfig olddefconfig\" wants to see this line, default or not. What exactly do you want me to do ?",
+      "parentUuid": "64b75ea3_7e219e69",
+      "revId": "7b49c7097ce00262a10395055662eb982fe5fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

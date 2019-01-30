@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35b57517_54c5ea5e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-01-30T19:34:57Z",
+      "side": 1,
+      "message": "Please fix the wildcards so this builds with gcc, see this CL: crrev.com/c/1446791",
+      "revId": "ef1e2a847d1f504c292f30259ad6517e98c15d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43db6c13_d0f1193f",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-01-30T19:34:57Z",
+      "side": 1,
+      "message": "Please fix this so the kernel builds with USE\u003d\"-clang\"",
+      "revId": "ef1e2a847d1f504c292f30259ad6517e98c15d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

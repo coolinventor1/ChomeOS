@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d85b411_25d6047e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-01-30T19:50:31Z",
+      "side": 1,
+      "message": "I can rebase once it lands. Is there a flag we can set with clang so it catches these errors?",
+      "parentUuid": "35b57517_54c5ea5e",
+      "revId": "ef1e2a847d1f504c292f30259ad6517e98c15d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43db6c13_d0f1193f",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 3

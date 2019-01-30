@@ -16,6 +16,24 @@
       "revId": "cd241633fbcbbe85bc1aced5ab0d65b29421888f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258b38af_9b6b2966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-30T12:48:32Z",
+      "side": 1,
+      "message": "Better, but capital BUG, TEST please ,-)",
+      "parentUuid": "d56c627f_19d0315b",
+      "revId": "cd241633fbcbbe85bc1aced5ab0d65b29421888f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

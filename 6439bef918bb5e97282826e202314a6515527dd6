@@ -52,6 +52,24 @@
       "revId": "6439bef918bb5e97282826e202314a6515527dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a1404a_da0a4eea",
+        "filename": "drivers/media/platform/qcom/venus/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-01-30T03:46:37Z",
+      "side": 1,
+      "message": "Yes, I guess we should take it and pick a fixup anyway, but let\u0027s not forget about it. :)",
+      "parentUuid": "5b8a2630_d886e581",
+      "revId": "6439bef918bb5e97282826e202314a6515527dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

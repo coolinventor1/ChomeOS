@@ -5,6 +5,7 @@
  *	   Erin Lo <erin.lo@mediatek.com>
  */
 
+#include <dt-bindings/gpio/gpio.h>
 #include "mt8183.dtsi"
 #include "mt6358.dtsi"
 
@@ -103,6 +104,28 @@
 		sdmode-gpios = <&pio 175 0>;
 	};
 
+        ppvarn_lcd: ppvarn-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "ppvarn_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&ppvarn_lcd_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 66 GPIO_ACTIVE_HIGH>;
+        };
+
+        ppvarp_lcd: ppvarp-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "ppvarp_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&ppvarp_lcd_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 166 GPIO_ACTIVE_HIGH>;
+        };
+
 	btsco: bt-sco {
 		compatible = "linux,bt-sco";
 	};
@@ -163,12 +186,13 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	panel: panel@0 {
-		compatible = "innolux,p079zca";
+		compatible = "innolux,p097pfg";
 		reg = <0>;
 		enable-gpios = <&pio 45 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_pins_default>;
-		power-supply = <&lcd_pp3300>;
+		avdd-supply = <&ppvarp_lcd>;
+		avee-supply = <&ppvarn_lcd>;
 		backlight = <&backlight_lcd0>;
 		status = "okay";
 		port {
@@ -565,10 +589,50 @@
 	};
 
 	panel_pins_default: panel_pins_default{
-		pins_cmd_dat {
+		panel_reset {
 			pinmux = <PINMUX_GPIO45__FUNC_GPIO45>;
 			output-low;
 			bias-pull-up;
+		};
+
+		bridge_reset {
+			pinmux = <PINMUX_GPIO73__FUNC_GPIO73>;
+			output-high;
+			bias-pull-up;
+		};
+
+		pp3300_lcm_en_hack {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+			output-high;
+		};
+
+		pp1800_lcm_en_hack {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-high;
+		};
+
+		pp1220_mipibrdg_en_hack {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			output-high;
+		};
+
+		vddio_mipibrdg_en_hack {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-high;
+		};
+	};
+
+	ppvarp_lcd_en: ppvarp-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO66__FUNC_GPIO66>;
+			output-low;
+		};
+	};
+
+	ppvarn_lcd_en: ppvarn-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO166__FUNC_GPIO166>;
+			output-low;
 		};
 	};
 

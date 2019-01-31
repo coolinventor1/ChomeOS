@@ -903,8 +903,8 @@
 
 		sdcc1: sdcc@7804000 {
 			compatible = "qcom,sdhci-msm-v5";
-			reg = <0x7804000 0x1000>, <0x7805000 0x1000>;
-			reg-names = "hc_mem", "cmdq_mem";
+			reg = <0x7804000 0x1000>, <0x010C2000 0x4>;
+			reg-names = "hc_mem", "tlmm_mem";
 
 			interrupts = <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>,
 				     <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;

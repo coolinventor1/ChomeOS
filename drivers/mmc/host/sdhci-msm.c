@@ -1667,6 +1667,8 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 	u8 core_major;
 	const struct sdhci_msm_offset *msm_offset;
 	const struct sdhci_msm_variant_info *var_info;
+	struct resource *tlmm_memres = NULL;
+	void __iomem *tlmm_mem;
 
 	host = sdhci_pltfm_init(pdev, &sdhci_msm_pdata, sizeof(*msm_host));
 	if (IS_ERR(host))
@@ -1783,6 +1785,18 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 		config |= FF_CLK_SW_RST_DIS;
 		msm_host_writel(msm_host, config, host,
 				msm_offset->core_hc_mode);
+	}
+
+	tlmm_memres = platform_get_resource_byname(pdev, IORESOURCE_MEM,
+						"tlmm_mem");
+	if (tlmm_memres) {
+		tlmm_mem = devm_ioremap(&pdev->dev, tlmm_memres->start,
+					resource_size(tlmm_memres));
+		if (!tlmm_mem) {
+			dev_err(&pdev->dev, "Failed to remap tlmm registers\n");
+			ret = -ENOMEM;
+		}
+		writel_relaxed(0x9FE4, tlmm_mem);
 	}
 
 	host_version = readw_relaxed((host->ioaddr + SDHCI_HOST_VERSION));

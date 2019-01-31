@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "d58abcce_9e1cce85",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "The framejob means the enqueue frame buffers which are not de-queued done. Normally, its frame number should be more than  isp_ctx-\u003eready_frame (current output frame buffer). So we think it is no need to check this condition.",
+      "parentUuid": "f3efcdfa_cb138a55",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b9b16c4_bc4bb158",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -359,6 +377,30 @@
       "side": 1,
       "message": "irq_handle_sof() is to notify next frame start address in the hardware.\nmagic_num is current frame sequence processed in hardware and is used to calculate the memory address offset in the hardware.",
       "parentUuid": "b1d75b7e_c94525c4",
+      "range": {
+        "startLine": 232,
+        "startChar": 39,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b699d6e_c9f2c599",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "We rename the magic_number to frame_num for better understanding.",
+      "parentUuid": "469a0c31_eeb74cdf",
       "range": {
         "startLine": 232,
         "startChar": 39,
@@ -517,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "c0ac3de7_addd57a3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "The irq_handle_notify_event function is executed in ISR function.\nWe have one isp_deque_work_queue to handle ISR events in the ktheread context.\nDo you think we still need to refactor this code logic?",
+      "parentUuid": "eacb18d5_7f996318",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8f47720_e4c5fdf5",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -551,6 +611,24 @@
     },
     {
       "key": {
+        "uuid": "8ff87b4e_522b26da",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84abf0c4_80babc3c",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70e93d50_a98b5ee2",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -565,6 +643,24 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e54378_de81d4e3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e93d50_a98b5ee2",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -632,6 +728,24 @@
     },
     {
       "key": {
+        "uuid": "08c492b6_5aa5f593",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "This is a HW behavior. The normal ISR events are 1st SOF, 1st SW P1 done, 2nd SOF, 2nd SW P1 done in each ISR function. However, in some conditions, the previous SW1 P1 done and the next SOF ISR events are raised in the same ISR function. So we handle this special scenario here. Basically, we will handle the \"SW P1 done\" event firstly and handle the \"SOF event\" in sequence.\n\nPS.\nIn our ISP HW spec, the SW P1 done means the all DMAs are output successfully.",
+      "parentUuid": "8a35f6c4_4b0ea71b",
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb63666c_221e9aae",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 31
@@ -675,6 +789,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c6b87b3_0dc0f73c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a24f6f_03a3b83a",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1026,6 +1164,30 @@
       "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f599db_8c5dfe64",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c1fa84_91a3df78",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 45
+      },
+      "revId": "11d7aa10823c5af2149bd279666f891e372e5cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

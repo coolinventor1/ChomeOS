@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "453d45bc_5ca5c62b",
+        "filename": "drivers/media/media-request.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4405b8b_36bd1a3d",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c9f271_fa52df12",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
         "patchSetId": 27
@@ -83,6 +101,24 @@
       "writtenOn": "2019-01-11T07:59:25Z",
       "side": 1,
       "message": "Base addresses shouldn\u0027t be hardcoded in the driver, but rather come from the DT.",
+      "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ca38f2_0d55255d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-01-31T07:04:27Z",
+      "side": 1,
+      "message": "We will remove this definition in next patch.",
+      "parentUuid": "83c9f271_fa52df12",
       "revId": "d2a766a46423572ce78ba1d251edd800dd75cc15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

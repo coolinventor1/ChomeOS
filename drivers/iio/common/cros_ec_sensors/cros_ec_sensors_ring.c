@@ -143,6 +143,17 @@ struct cros_ec_sensors_ring_state {
 	 * Set either by feature bits coming from the EC or userspace.
 	 */
 	bool tight_timestamps;
+
+	/*
+	 * The sensor ring driver will emit debugging information as
+	 * part of its operation. This may alter the timing of certain
+	 * events, but it can be helpful in diagnosing issues.
+	 *
+	 * It is set by userspace.
+	 */
+	bool debug;
+	s32 batch_id[CROS_EC_SENSOR_MAX];
+	s64 newest_iio_event[CROS_EC_SENSOR_MAX];
 };
 
 static ssize_t cros_ec_ring_attr_tight_timestamps_show(
@@ -169,13 +180,43 @@ static ssize_t cros_ec_ring_attr_tight_timestamps_store(
 	return ret ? ret : len;
 }
 
+static ssize_t cros_ec_ring_attr_debug_show(
+						struct device *dev,
+						struct device_attribute *attr,
+						char *buf)
+{
+	struct cros_ec_sensors_ring_state *state =
+		iio_priv(dev_to_iio_dev(dev));
+
+	return sprintf(buf, "%d\n", state->debug);
+}
+
+static ssize_t cros_ec_ring_attr_debug_store(
+						struct device *dev,
+						struct device_attribute *attr,
+						const char *buf, size_t len)
+{
+	struct cros_ec_sensors_ring_state *state =
+		iio_priv(dev_to_iio_dev(dev));
+	int ret;
+
+	ret = strtobool(buf, &state->debug);
+	return ret ? ret : len;
+}
+
 static IIO_DEVICE_ATTR(tight_timestamps, 0644,
 			cros_ec_ring_attr_tight_timestamps_show,
 			cros_ec_ring_attr_tight_timestamps_store,
 			0);
 
+static IIO_DEVICE_ATTR(debug, 0644,
+			cros_ec_ring_attr_debug_show,
+			cros_ec_ring_attr_debug_store,
+			0);
+
 static struct attribute *cros_ec_ring_attributes[] = {
 	&iio_dev_attr_tight_timestamps.dev_attr.attr,
+	&iio_dev_attr_debug.dev_attr.attr,
 	NULL,
 };
 
@@ -411,15 +452,23 @@ static void cros_ec_ring_fix_overflow(s64 *ts,
 }
 
 static void cros_ec_ring_check_for_past_timestamp(
+				struct iio_dev *indio_dev,
 				struct cros_ec_sensors_ring_state *state,
 				struct cros_ec_sensors_ring_sample *sample)
 {
 	const u8 sensor_id = sample->sensor_id;
 
 	// if this event is earlier than one we saw before...
-	if (state->newest_sensor_event[sensor_id] > sample->timestamp)
+	if (state->newest_sensor_event[sensor_id] > sample->timestamp) {
+		if (state->debug)
+			dev_warn(&indio_dev->dev,
+				"sensor %u timestamp %lld is older than %lld; adjusting to %lld for spreading\n",
+				sample->timestamp,
+				state->newest_sensor_event[sensor_id],
+				state->last_batch_timestamp[sensor_id]);
 		// mark it for spreading
 		sample->timestamp = state->last_batch_timestamp[sensor_id];
+	}
 	else
 		state->newest_sensor_event[sensor_id] = sample->timestamp;
 }
@@ -438,6 +487,7 @@ static void cros_ec_ring_check_for_past_timestamp(
  * out: outgoing event to user space (includes a')
  */
 static bool cros_ec_ring_process_event(
+				struct iio_dev *indio_dev,
 				struct cros_ec_sensors_ring_state *state,
 				const struct cros_ec_fifo_info *fifo_info,
 				const s64 fifo_timestamp,
@@ -481,6 +531,11 @@ static bool cros_ec_ring_process_event(
 		out->timestamp = *current_timestamp;
 		out->flag = in->flags;
 		state->last_batch_len[out->sensor_id] = 0;
+		if (state->debug)
+			dev_info(&indio_dev->dev, "sensor %u batch %u flush at time %lld\n",
+				out->sensor_id,
+				state->batch_id[out->sensor_id],
+				out->timestamp);
 		/*
 		 * No other payload information provided with
 		 * flush ack.
@@ -498,8 +553,25 @@ static bool cros_ec_ring_process_event(
 	for (axis = CROS_EC_SENSOR_X; axis < CROS_EC_SENSOR_MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
 	if (state->tight_timestamps)
-		cros_ec_ring_check_for_past_timestamp(state, out);
+		cros_ec_ring_check_for_past_timestamp(indio_dev, state, out);
 	return true;
+}
+
+static int cros_ec_push_to_buffers(struct iio_dev *indio_dev,
+	struct cros_ec_sensors_ring_state *state,
+	struct cros_ec_sensors_ring_sample *s)
+{
+	const u8 id = s->sensor_id;
+	const s64 ts = s->timestamp;
+
+	if (ts > state->newest_iio_event[id])
+		state->newest_iio_event[id] = ts;
+	else if (state->debug)
+		dev_err(&indio_dev->dev, "sensor %u batch %u event has timestamp %lld < %lld\n",
+			id, state->batch_id[id],
+			ts, state->newest_iio_event[id]);
+
+	return iio_push_to_buffers(indio_dev, (u8 *)s);
 }
 
 /*
@@ -571,8 +643,8 @@ static void cros_ec_ring_spread_add(
 			 */
 			if (batch_start->flag &
 				MOTIONSENSE_SENSOR_FLAG_FLUSH) {
-				iio_push_to_buffers(indio_dev,
-					(u8 *)batch_start);
+				cros_ec_push_to_buffers(indio_dev,
+					state, batch_start);
 				next_batch_start = batch_start + 1;
 				continue;
 			}
@@ -597,8 +669,9 @@ static void cros_ec_ring_spread_add(
 				 * rest will follow later on.
 				 */
 				sample_idx = batch_len = 1;
-				iio_push_to_buffers(indio_dev,
-					(u8 *)batch_start);
+				++state->batch_id[id];
+				cros_ec_push_to_buffers(indio_dev,
+					state, batch_start);
 				batch_start++;
 			}
 
@@ -639,12 +712,10 @@ static void cros_ec_ring_spread_add(
 			sample_period = div_s64(batch_timestamp -
 					state->last_batch_timestamp[id],
 					state->last_batch_len[id]);
-			dev_dbg(&indio_dev->dev,
-					"Adjusting %d samples, sensor %d last_batch @%lld (%d samples) batch_timestamp=%lld => period=%lld\n",
-					batch_len, id,
-					state->last_batch_timestamp[id],
-					state->last_batch_len[id],
-					batch_timestamp,
+			if (state->debug)
+				dev_warn(&indio_dev->dev, "sensor %u batch %u spreading %d samples; base=%lld period=%lld\n",
+					id, state->batch_id[id],
+					batch_len, batch_timestamp,
 					sample_period);
 
 			/*
@@ -663,7 +734,7 @@ static void cros_ec_ring_spread_add(
 					sample_period * sample_idx;
 				sample_idx++;
 
-				iio_push_to_buffers(indio_dev, (u8 *)s);
+				cros_ec_push_to_buffers(indio_dev, state, s);
 			}
 
 done_with_this_batch:
@@ -851,7 +922,7 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 		}
 		for (in = state->core.resp->fifo_read.data, j = 0;
 		     j < number_data; j++, in++) {
-			if (cros_ec_ring_process_event(
+			if (cros_ec_ring_process_event(indio_dev,
 					state, fifo_info, fifo_timestamp,
 					&current_timestamp, in, out)) {
 				sensor_mask |= (1 << in->sensor_num);

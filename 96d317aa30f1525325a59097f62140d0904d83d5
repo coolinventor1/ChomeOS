@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc1412c3_300ec4fe",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 0,
+      "message": "Is this removal intentional?",
+      "revId": "96d317aa30f1525325a59097f62140d0904d83d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

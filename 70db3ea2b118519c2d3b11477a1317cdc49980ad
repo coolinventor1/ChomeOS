@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b124e463_3af25220",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "devices?",
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07561166_1cf04737",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "can calculate?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b24aa0_db617770",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "This word feels a bit vague here - I have enough context to know what you mean, but the outside reader might not. Just leaving it out might be fine.",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12372e5c_5bc8892e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "Do you actually expect this to happen? Or new channels to be added?\n\nIf neither, I guess this could be written as\n\n   if (scan_mask \u0026 1) { *data \u003d lid_angle; }\n\nand you could just ignore other bits in the mask, if any",
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abdee05_a3ab2512",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "!\u003d 0? It\u0027s possible that cros_ec_motion_send_host_cmd only ever returns 0 or a negative integer, but in cros_ec_sensors_read_lid_angle() you check for !\u003d 0, not \u003c 0",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f41d98_8722a9f5",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "Can we have a #define somewhere NUM_EXTRA_SENSORS instead of an in-line constant?",
+      "range": {
+        "startLine": 489,
+        "startChar": 64,
+        "endLine": 489,
+        "endChar": 65
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b67b13a_92bd534d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-01T18:36:41Z",
+      "side": 1,
+      "message": "+2 here as well?",
+      "range": {
+        "startLine": 495,
+        "startChar": 18,
+        "endLine": 495,
+        "endChar": 19
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

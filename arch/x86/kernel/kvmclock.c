@@ -48,6 +48,7 @@ static int __init parse_no_kvmclock(char *arg)
 }
 early_param("no-kvmclock", parse_no_kvmclock);
 
+<<<<<<< HEAD   (d6bed3 CHROMIUM: tpm: cr50_i2c: Fixed wildcard formatting)
 static int __init parse_no_kvmclock_vsyscall(char *arg)
 {
 	kvmclock_vsyscall = 0;
@@ -74,6 +75,11 @@ static inline struct pvclock_vsyscall_time_info *this_cpu_hvclock(void)
 {
 	return this_cpu_read(hv_clock_per_cpu);
 }
+=======
+/* The hypervisor will put information about time periodically here */
+static struct pvclock_vsyscall_time_info *hv_clock;
+static struct pvclock_wall_clock wall_clock;
+>>>>>>> BRANCH (e1e364 Linux 4.14.97)
 
 /*
  * The wallclock is the time of day when we booted. Since then, some time may
@@ -325,3 +331,37 @@ void __init kvmclock_init(void)
 	clocksource_register_hz(&kvm_clock, NSEC_PER_SEC);
 	pv_info.name = "KVM";
 }
+<<<<<<< HEAD   (d6bed3 CHROMIUM: tpm: cr50_i2c: Fixed wildcard formatting)
+=======
+
+int __init kvm_setup_vsyscall_timeinfo(void)
+{
+#ifdef CONFIG_X86_64
+	int cpu;
+	u8 flags;
+	struct pvclock_vcpu_time_info *vcpu_time;
+	unsigned int size;
+
+	if (!hv_clock)
+		return 0;
+
+	size = PAGE_ALIGN(sizeof(struct pvclock_vsyscall_time_info)*NR_CPUS);
+
+	cpu = get_cpu();
+
+	vcpu_time = &hv_clock[cpu].pvti;
+	flags = pvclock_read_flags(vcpu_time);
+
+	if (!(flags & PVCLOCK_TSC_STABLE_BIT)) {
+		put_cpu();
+		return 1;
+	}
+
+	pvclock_set_pvti_cpu0_va(hv_clock);
+	put_cpu();
+
+	kvm_clock.archdata.vclock_mode = VCLOCK_PVCLOCK;
+#endif
+	return 0;
+}
+>>>>>>> BRANCH (e1e364 Linux 4.14.97)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "977921fa_20c51b0b",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-02-02T00:56:51Z",
+      "side": 1,
+      "message": "Fill the gap first with another CL to sync up ec_commands.h in 4.4.\ncherry-pick CL:1450740",
+      "revId": "f39931f3d81de42db215438d9f20118f6fb1de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

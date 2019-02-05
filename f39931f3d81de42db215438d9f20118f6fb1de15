@@ -16,6 +16,24 @@
       "revId": "f39931f3d81de42db215438d9f20118f6fb1de15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd161e6_d6449235",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-02-05T16:28:24Z",
+      "side": 1,
+      "message": "I would also like to upstream this change (first maybe)",
+      "parentUuid": "977921fa_20c51b0b",
+      "revId": "f39931f3d81de42db215438d9f20118f6fb1de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

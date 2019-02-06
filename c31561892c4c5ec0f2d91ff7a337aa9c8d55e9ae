@@ -22,6 +22,30 @@
       "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bda7d43_5fc3c4c1",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-06T22:33:19Z",
+      "side": 1,
+      "message": "I thought about it, but acpi_irq_get() fills in a struct resource* on success, which is then used below, whereas acpi_dev_gpio_irq_get() returns an integer IRQ number (or error code), so it didn\u0027t really seem like grouping much in practice; you\u0027d still need to tuck away the IRQ number somewhere else and - on exit - say something like:\n\n    if (r) return r-\u003estart; if (irq_num_from_gpio) return that; return -ENXIO;\n\nLet me know if I am missing anything here, or you still feel strongly about this - happy to change it",
+      "parentUuid": "50ebb4c5_2ea2ff22",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

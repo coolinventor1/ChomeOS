@@ -70,6 +70,30 @@
       "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a2829c_4177cfc3",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-07T00:43:57Z",
+      "side": 1,
+      "message": "GpioInt wasn\u0027t found because acpi_irq_get doesn\u0027t look for the GPIO tag: see acpi_irq_parse_one_cb where the switch statement only accepts ACPI_RESOURCE_TYPE_IRQ and ACPI_RESOURCE_TYPE_EXTENDED_IRQ but not ACPI_RESOURCE_TYPE_GPIO\n\nOne alternative is to plumb all the way to the ACPI walk callback there and add support for the GPIO resource, but obviously the change becomes scarier the deeper one goes :)",
+      "parentUuid": "ba12fb18_64ab19a0",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

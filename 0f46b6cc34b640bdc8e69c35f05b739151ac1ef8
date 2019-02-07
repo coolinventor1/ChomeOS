@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de5e212_0ea47970",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-07T20:41:54Z",
+      "side": 1,
+      "message": "b:120812068",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "0f46b6cc34b640bdc8e69c35f05b739151ac1ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc2577c_4ea94fc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-07T20:41:54Z",
+      "side": 1,
+      "message": "usually we leave the original commit message intact, and place CrOS specific information below the \"cherry picked from ...\" line. e.g.:\n\n...\nSigned-off-by: Joerg Roedel \u003cjroedel@suse.de\u003e\n(cherry picked from commit 2713fe37153efb90b7a8427a2f53fa49216faf5c)\n\nBUG\u003db:120812068\nTEST\u003dkukui boots\n\nChange-Id: I7469da6bf898b19821cc65d78e5d0fbf23d6819b\nSigned-off-by: Yong Wu \u003cyong.wu@mediatek.com\u003e",
+      "revId": "0f46b6cc34b640bdc8e69c35f05b739151ac1ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2ee73e7_a06d08b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-07T21:03:25Z",
+      "side": 1,
+      "message": "Preferably it would be easily distinguishable which information comes from the original patch, and what is CrOS specific. AFAIK the most commonly used format for CrOS kernel patches is:\n\nFROMLIST: dt-bindings: arm: Add bindings for Mediatek MT8183 SoC Platform\n\nThis adds dt-binding documentation of cpu for Mediatek MT8183.\n\nSigned-off-by: Erin Lo \u003cerin.lo@mediatek.com\u003e\nReviewed-by: Rob Herring \u003crobh@kernel.org\u003e\n(am from https://patchwork.kernel.org/patch/10778519/)\n\nBUG\u003db:109911488\nTEST\u003dbuild and boot to shell\n\nChange-Id: Iba0bd9f4df588589d005733edecde82d7db1a478\nSigned-off-by: CK Hu \u003cck.hu@mediatek.com\u003e\n\n(probably applicable to many other patches in this stack, but let\u0027s at least try to raise awareness)\n\n(Matthias B. picked this patch, so in theory it could be landed as FROMGIT, but FROMLIST is fine)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "0711095144c05d3e99ce3391be2e90dddceb3c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

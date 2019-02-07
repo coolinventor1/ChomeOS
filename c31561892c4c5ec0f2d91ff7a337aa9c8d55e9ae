@@ -46,6 +46,30 @@
       "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba12fb18_64ab19a0",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-02-07T00:26:46Z",
+      "side": 1,
+      "message": "Still digging in the ACPI code, but it does not look right. I wonder why GpioInt was not properly formatted in a resource [and was not found by acpi_irq_get]. platform_get_irq() is used widely, we are not the first one to use GpioInt to express where interrupts are.\nI am wondering if the ASL code is not properly formatted, or num is incorrect.",
+      "parentUuid": "7bda7d43_5fc3c4c1",
+      "range": {
+        "startLine": 138,
+        "startChar": 9,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "c31561892c4c5ec0f2d91ff7a337aa9c8d55e9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

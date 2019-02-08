@@ -22,6 +22,30 @@
       "revId": "0711095144c05d3e99ce3391be2e90dddceb3c93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447ee9fa_40b1023c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-08T01:14:33Z",
+      "side": 1,
+      "message": "We\u0027ve been trying to only merge FROMGIT/UPSTREAM for now, so let\u0027s pick it up from mbgg\u0027s tree.",
+      "parentUuid": "a2ee73e7_a06d08b7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "0711095144c05d3e99ce3391be2e90dddceb3c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

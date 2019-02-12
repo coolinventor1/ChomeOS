@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7389d838_6a599cd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-02-12T23:03:51Z",
+      "side": 1,
+      "message": "If I understand correctly, the subject line should read:\nCHROMIUM: config: enable LED_LP5562 driver for Mistral\n\nThis is a config change, not adding any new code.",
+      "revId": "0333f6eeea5e848aea68d186aba078f40a31244a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

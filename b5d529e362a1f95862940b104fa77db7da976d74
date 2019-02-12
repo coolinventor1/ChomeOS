@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5598b6f2_1081e899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-02-12T23:14:01Z",
+      "side": 1,
+      "message": "\"inject firmware code\" doesn\u0027t make any sense to me. It seems like it\u0027s just allowing user space to program the PWM - no firmware involved. Or are these parameters used by FW to program the PWM?\n\nIt\u0027s not clear from the examples in the \"TEST\u003d\" what engine1_load really does.",
+      "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

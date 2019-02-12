@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89ef1cdf_e6d67c39",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-12T18:44:02Z",
+      "side": 1,
+      "message": "surprised they didn\u0027t have you update the documentation.",
+      "revId": "91d594e667c8d661531c463cfb0f948d0bf46391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

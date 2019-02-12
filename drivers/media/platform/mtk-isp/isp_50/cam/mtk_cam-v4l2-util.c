@@ -376,8 +376,10 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 			(unsigned long long)buf_alloc_ctx);
 	}
 
-	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
-	dev_dbg(dev, "queue(%d): cached mmap enabled\n", queue_id);
+	if (vq->type != V4L2_BUF_TYPE_META_OUTPUT) {
+		vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
+		dev_dbg(dev, "queue(%d): cached mmap enabled\n", queue_id);
+	}
 
 	if (vq->type == V4L2_BUF_TYPE_META_CAPTURE ||
 	    vq->type == V4L2_BUF_TYPE_META_OUTPUT)

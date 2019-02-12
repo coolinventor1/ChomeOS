@@ -369,6 +369,27 @@
 	INTEL_VGA_DEVICE(0x591C, info),  /* ULX GT2 */ \
 	INTEL_VGA_DEVICE(0x87C0, info) /* ULX GT2 */
 
+/* CML */
+#define INTEL_CML_IDS(info) \
+	INTEL_VGA_DEVICE(0x9B41, info), \
+	INTEL_VGA_DEVICE(0x9B21, info), \
+	INTEL_VGA_DEVICE(0x9B4A, info), \
+	INTEL_VGA_DEVICE(0x9B2A, info), \
+	INTEL_VGA_DEVICE(0x9B4B, info), \
+	INTEL_VGA_DEVICE(0x9B2B, info), \
+	INTEL_VGA_DEVICE(0x9B4C, info), \
+	INTEL_VGA_DEVICE(0x9B2C, info), \
+	INTEL_VGA_DEVICE(0x9B40, info), \
+	INTEL_VGA_DEVICE(0x9B20, info), \
+	INTEL_VGA_DEVICE(0x9B45, info), \
+	INTEL_VGA_DEVICE(0x9B25, info), \
+	INTEL_VGA_DEVICE(0x9B48, info), \
+	INTEL_VGA_DEVICE(0x9B28, info), \
+	INTEL_VGA_DEVICE(0x9B44, info), \
+	INTEL_VGA_DEVICE(0x9B24, info), \
+	INTEL_VGA_DEVICE(0x9B42, info), \
+	INTEL_VGA_DEVICE(0x9B22, info)
+
 #define INTEL_KBL_IDS(info) \
 	INTEL_KBL_GT1_IDS(info), \
 	INTEL_KBL_GT2_IDS(info), \
@@ -427,7 +448,8 @@
 	INTEL_CFL_U_GT3_IDS(info), \
 	INTEL_WHL_U_GT1_IDS(info), \
 	INTEL_WHL_U_GT2_IDS(info), \
-	INTEL_WHL_U_GT3_IDS(info)
+	INTEL_WHL_U_GT3_IDS(info), \
+	INTEL_CML_IDS(info)
 
 /* CNL */
 #define INTEL_CNL_IDS(info) \

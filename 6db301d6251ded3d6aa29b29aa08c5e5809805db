@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f229044_45cf7329",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-evb.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2019-02-12T02:47:17Z",
+      "side": 1,
+      "message": "is this change \"vdd_\" to \"vdd-\" intended? what\u0027s the purpose?",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 6
+      },
+      "revId": "6db301d6251ded3d6aa29b29aa08c5e5809805db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

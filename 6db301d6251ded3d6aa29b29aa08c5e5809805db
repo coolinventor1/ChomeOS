@@ -22,6 +22,23 @@
       "revId": "6db301d6251ded3d6aa29b29aa08c5e5809805db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7219397_d77cfd3b",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-evb.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2019-02-12T16:57:13Z",
+      "side": 1,
+      "message": "Why \"vdd_s3-supply\" became \"vdd-s3-supply\" ?\nIn CL 1457403 \"vdd_s3-supply \u003d \u003c\u0026pms405_s3\u003e\" is used, seems inconsistent.\nI observed Kernel boot message changed. Before this change it shows\n\ns1: supplied by vph_pwr\ns2: supplied by vph_pwr\ns3: supplied by vph_pwr\ns4: supplied by vph_pwr\ns4: Bringing 0uV into 1728000-1728000uV\ns5: supplied by vph_pwr\n\nAfter this CL it became\n\ns1: supplied by regulator-dummy\ns2: supplied by regulator-dummy\ns3: supplied by regulator-dummy\ns4: supplied by regulator-dummy\ns4: Bringing 0uV into 1728000-1728000uV\ns5: supplied by regulator-dummy\n\nIs this intentional, or unharmful, or unintended change?",
+      "revId": "6db301d6251ded3d6aa29b29aa08c5e5809805db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

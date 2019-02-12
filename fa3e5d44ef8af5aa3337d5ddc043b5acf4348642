@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d552305_ec7aa8cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-02-12T23:07:02Z",
+      "side": 1,
+      "message": "arm64: dts: add LP5562 LED devices",
+      "revId": "fa3e5d44ef8af5aa3337d5ddc043b5acf4348642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a964a398_ee39f810",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-02-12T23:07:02Z",
+      "side": 1,
+      "message": "Add LP5562 LED devices to Mistral device tree.",
+      "revId": "fa3e5d44ef8af5aa3337d5ddc043b5acf4348642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

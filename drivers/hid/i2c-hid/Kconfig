@@ -3,7 +3,7 @@ menu "I2C HID support"
 
 config I2C_HID
 	tristate "HID over I2C transport layer"
-	default n
+	default Y
 	depends on I2C && INPUT
 	select HID
 	---help---

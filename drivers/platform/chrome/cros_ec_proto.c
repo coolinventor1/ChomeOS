@@ -598,8 +598,12 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
 		return ret;
 
 	if (wake_event) {
+<<<<<<< HEAD   (470426 CHROMIUM: config: Remove Intel wifi from AMD config)
 		event_type =
 			ec_dev->event_data.event_type & EC_MKBP_EVENT_TYPE_MASK;
+=======
+		event_type = ec_dev->event_data.event_type;
+>>>>>>> BRANCH (383e9b Linux 4.14.99)
 		host_event = cros_ec_get_host_event(ec_dev);
 
 		/*

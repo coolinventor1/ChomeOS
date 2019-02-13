@@ -16,6 +16,24 @@
       "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c204fede_ed446a8d",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2019-02-13T06:40:33Z",
+      "side": 0,
+      "message": "Nicolas:\nBecause we have already handle the clock sources that GPU required in pm_callbacks functions.\nPlease check the mali_kbase_runtime_pm.c under the drivers/gpu/arm/midgard/platform/mediatek folder for detail information.\n\nIf we enable the clock here, this clock will remain unclose while suspend.\nSo I thought it would be better to remove enable/disable clock code here, and handle the clock and power control in pm_callbacks functions under platform dependent code.\nI hope that the above answers your questions.",
+      "parentUuid": "ba1bdeeb_15a7c5de",
+      "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

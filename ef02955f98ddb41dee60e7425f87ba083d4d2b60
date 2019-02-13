@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9844731_69df5026",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-13T00:14:37Z",
+      "side": 1,
+      "message": "This can not both depend on and select CROS_EC_LPC_MEC. That just doesn\u0027t make sense.",
+      "revId": "ef02955f98ddb41dee60e7425f87ba083d4d2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

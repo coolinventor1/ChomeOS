@@ -22,6 +22,30 @@
       "revId": "42c405a4be7da808d809a40955a2a40fb6b03c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fb14d6_d95ea924",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-02-13T15:04:58Z",
+      "side": 1,
+      "message": "Ack. Thanks for catching. Will correct.",
+      "parentUuid": "3f0fb61d_2c1e2a9b",
+      "range": {
+        "startLine": 660,
+        "startChar": 45,
+        "endLine": 660,
+        "endChar": 51
+      },
+      "revId": "42c405a4be7da808d809a40955a2a40fb6b03c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

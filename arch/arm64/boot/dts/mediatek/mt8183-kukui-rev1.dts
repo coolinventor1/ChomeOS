@@ -212,8 +212,12 @@
 		"";
 };
 
-/* Move cr50 from I2C to SPI. */
+/* Remove pen controller */
+&i2c0 {
+	/delete-node/ digitizer@9;
+};
 
+/* Move cr50 from I2C to SPI. */
 &i2c6 {
 	status = "disabled";
 

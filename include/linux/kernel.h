@@ -496,6 +496,12 @@ extern __printf(2, 0) __malloc
 char *kvasprintf(gfp_t gfp, const char *fmt, va_list args);
 extern __printf(2, 0)
 const char *kvasprintf_const(gfp_t gfp, const char *fmt, va_list args);
+extern __printf(4, 0) __malloc
+ssize_t kvanprintf(char **out, ssize_t max_size, gfp_t gfp, const char *fmt,
+	va_list args);
+extern __printf(4, 5) __malloc
+ssize_t kanprintf(char **out, ssize_t max_size, gfp_t gfp,
+	const char *fmt, ...);
 
 extern __scanf(2, 3)
 int sscanf(const char *, const char *, ...);

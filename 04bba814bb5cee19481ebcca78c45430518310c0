@@ -34,6 +34,24 @@
       "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cdb6f8b_32603eb5",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-13T07:06:56Z",
+      "side": 0,
+      "message": "SGTM. Still need to check with ARM as this is changing the core of the driver (so all platform-specific drivers would need to do the same as you do).",
+      "parentUuid": "c204fede_ed446a8d",
+      "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

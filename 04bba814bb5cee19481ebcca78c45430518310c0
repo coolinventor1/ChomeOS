@@ -70,6 +70,24 @@
       "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49af650c_da11ed21",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1294674
+      },
+      "writtenOn": "2019-02-13T08:41:40Z",
+      "side": 0,
+      "message": "Looks good to us, given that you handle the clock sources correctly elsewhere.",
+      "parentUuid": "4883b61d_3cf5e920",
+      "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

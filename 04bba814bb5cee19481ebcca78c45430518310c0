@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba1bdeeb_15a7c5de",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3186,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-13T04:58:25Z",
+      "side": 0,
+      "message": "Nick: I\u0027m a bit confused, so who is enabling the clock after this change?",
+      "revId": "04bba814bb5cee19481ebcca78c45430518310c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

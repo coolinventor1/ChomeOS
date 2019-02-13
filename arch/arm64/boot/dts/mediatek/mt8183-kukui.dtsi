@@ -729,6 +729,11 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mtk,rpmsg-name = "cros-ec-rpmsg";
+	};
 };
 
 &scpsys {

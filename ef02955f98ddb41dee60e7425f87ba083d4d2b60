@@ -16,6 +16,24 @@
       "revId": "ef02955f98ddb41dee60e7425f87ba083d4d2b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b92986c_5aa5a130",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-02-13T01:27:49Z",
+      "side": 1,
+      "message": "You\u0027re right, missed that I need to change that too. I removed it in the new patch",
+      "parentUuid": "b9844731_69df5026",
+      "revId": "ef02955f98ddb41dee60e7425f87ba083d4d2b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d12314b7_36dd2795",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2794,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 0,
+      "message": "nit: no need to remove this empty line?",
+      "revId": "3113693aa546a35c22afc0ea69fbb5fa29153b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

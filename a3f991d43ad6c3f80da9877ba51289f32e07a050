@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f54c1fe_785b1182",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 1,
+      "message": "nit: a few",
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf27b4b7_50bf3828",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 1,
+      "message": "nit: instead of",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a7051c_ee79f306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 1,
+      "message": "nit: restores",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd21d4d_11550029",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 1,
+      "message": "nit: kernel",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd64a46f_95586966",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-02-14T00:23:21Z",
+      "side": 1,
+      "message": "nit: define a constant for this number 8?",
+      "range": {
+        "startLine": 4396,
+        "startChar": 18,
+        "endLine": 4396,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

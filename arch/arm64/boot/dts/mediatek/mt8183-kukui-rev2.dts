@@ -211,3 +211,10 @@
 		"",
 		"";
 };
+
+&scp_pins {
+	pins_scp_uart {
+		pinmux = <PINMUX_GPIO110__FUNC_TP_URXD1_AO>,
+			 <PINMUX_GPIO112__FUNC_TP_UTXD1_AO>;
+	};
+};

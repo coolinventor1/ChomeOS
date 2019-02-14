@@ -704,6 +704,14 @@
 			input-enable;
 		};
 	};
+
+	scp_pins: scp {
+		pins_eint {
+			pinmux = <PINMUX_GPIO5__FUNC_TP_GPIO5_AO>,
+				 <PINMUX_GPIO6__FUNC_TP_GPIO6_AO>,
+				 <PINMUX_GPIO7__FUNC_TP_GPIO7_AO>;
+		};
+	};
 };
 
 &pwm0 {
@@ -714,6 +722,8 @@
 
 &scp {
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&scp_pins>;
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";

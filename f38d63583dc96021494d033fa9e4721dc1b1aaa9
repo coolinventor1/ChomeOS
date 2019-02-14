@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79aeba63_51e475c9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-14T07:43:27Z",
+      "side": 1,
+      "message": "Please note that this is just a hack for P2 test. We should turn on the powerrail when DP attached, not make it always-on.",
+      "revId": "f38d63583dc96021494d033fa9e4721dc1b1aaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

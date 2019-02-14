@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "71045e08_13911193",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-14T05:49:14Z",
+      "side": 1,
+      "message": "Can you add bug number?\nWhat are the test done to verify this fix?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648fb904_db14f26e",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Regardless of any BT operation on the controller, reset command shall ask controller to stop all the operation and clear the states(It might take very few milliseconds to clear up). And by the time host receives the command complete event for the reset command controller is ready for next action.\n\nAnd for the \" __hci_cmd_sync\" even if its sync command it shall wait for max \"HCI_INIT_TIMEOUT\" -\u003e 10 secs.",
       "parentUuid": "648fb904_db14f26e",
+      "range": {
+        "startLine": 2540,
+        "startChar": 11,
+        "endLine": 2540,
+        "endChar": 12
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccb5b27_5a9af86d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-14T05:49:14Z",
+      "side": 1,
+      "message": "Hi Chetan,\nIf I understand the code correctly, __hci_cmd_sync doesn\u0027t block until the command the HCI reset is actually executed by the controller. It just add this command to a queue, and then immediately after hdev-\u003eshutdown(hdev) is called, the command may be cancelled right away by the call to hci_request_cancel_all in the function hci_dev_do_close.\nIs the command sent at all? and if I missed anything here and eventually it is sent, I couldn\u0027t understand from the flow what guarantees that the HCI reset command is executed by the controller before shutdown.",
+      "parentUuid": "6103bba4_2d318ab5",
       "range": {
         "startLine": 2540,
         "startChar": 11,

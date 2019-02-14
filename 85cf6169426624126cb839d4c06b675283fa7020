@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6380ea30_f85152eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-02-14T08:28:43Z",
+      "side": 1,
+      "message": "BUG: Not a bug such, i would say it as an improvement as mentioned in the commit message \"Advantages\" \n\nTEST: Run hciconfig hci0 down, when BT operations like Scaning/Connection exists.",
+      "parentUuid": "71045e08_13911193",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648fb904_db14f26e",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Hi Chetan,\nIf I understand the code correctly, __hci_cmd_sync doesn\u0027t block until the command the HCI reset is actually executed by the controller. It just add this command to a queue, and then immediately after hdev-\u003eshutdown(hdev) is called, the command may be cancelled right away by the call to hci_request_cancel_all in the function hci_dev_do_close.\nIs the command sent at all? and if I missed anything here and eventually it is sent, I couldn\u0027t understand from the flow what guarantees that the HCI reset command is executed by the controller before shutdown.",
       "parentUuid": "6103bba4_2d318ab5",
+      "range": {
+        "startLine": 2540,
+        "startChar": 11,
+        "endLine": 2540,
+        "endChar": 12
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d1e056_c3d1895c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-02-14T08:28:43Z",
+      "side": 1,
+      "message": "Hi Yoni Shavit,\n\nFrom the code flow, the __hci_cmd_sync shall return in 2 cases as follows.\n1. Command sent was executed and received the event \n2. Timeout (10 secs -\u003e HCI_INIT_TIMEOUT) in case if the event is not received.\n\nFurther, __hci_cmd_sync --\u003e __hci_cmd_sync_ev in this function, the below statement shall return in 2 cases as mentioned above \n\n\tif (signal_pending(current))\n\t\treturn ERR_PTR(-EINTR);\n\nSo, Once the reset command sent and until it received the response event, hci_dev_do_close shall not be called.",
+      "parentUuid": "9ccb5b27_5a9af86d",
       "range": {
         "startLine": 2540,
         "startChar": 11,

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "89d05017_b4d899cd",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-14T16:20:31Z",
+      "side": 1,
+      "message": "OK, I think I\u0027m starting to get it.  Since the \"sleep\" vote for RPMh affects things in both the deep cpuidle case and the S3 case, I was assuming that by voting for the non-AO rails I would be causing the rails to be on in S3, which I didn\u0027t want.  So my code was trying to make sure that my votes counted during deep cpuidle but not S3.\n\n...but it sounds like there is (by design, not because of a bug) no way to use genpd to vote for the state of a rail in S3 because all genpd votes are removed in the suspend path.  Thus voting for \"mx\" and \"cx\" is all I need to do.\n\nI\u0027ll update the CL today.\n\nI guess that means that maxvoter never could have caused any problems preventing MX/CX collapse and that CL:1360373 was misguided?",
+      "parentUuid": "a536cf26_b6e7e66c",
+      "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11cb0cad_b9540e34",
         "filename": "drivers/soc/qcom/rpmhpd.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-02-14T08:26:51Z",
       "side": 1,
       "message": "This clearly seems to be a bug I introduced when I removed the macros to define the static structures. Yes, it needs to go upstream.",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c1ed80_de87060e",
+        "filename": "drivers/soc/qcom/rpmhpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-14T16:20:31Z",
+      "side": 1,
+      "message": "I\u0027ll plan to post a patch for this today.",
+      "parentUuid": "11cb0cad_b9540e34",
       "range": {
         "startLine": 92,
         "startChar": 20,

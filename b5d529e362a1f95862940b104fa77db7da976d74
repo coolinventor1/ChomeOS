@@ -16,6 +16,24 @@
       "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a2f2bf_4cd1d14b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2019-02-14T23:06:06Z",
+      "side": 1,
+      "message": "It is NOT simple PWM setting. That was already supported by default LP5562 driver (see CL 1457425 TEST\u003d section). \n40FF6600400066000000 is firmware binary code for LP5562. As broke down to assembly code it is,\n\n40FF set_pwm 255\n6600 wait 600\n4000 set_pwm 0\n6600 wait 600\n0000 gotostart\n\nDo I have to write such detail in TEST\u003d section?",
+      "parentUuid": "5598b6f2_1081e899",
+      "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

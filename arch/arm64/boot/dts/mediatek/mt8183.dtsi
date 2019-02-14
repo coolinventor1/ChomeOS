@@ -401,6 +401,15 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW 0>;
 	};
 
+	soc_data: soc_data@08000000 {
+		compatible = "mediatek,mt8183-efuse",
+			     "mediatek,efuse";
+		reg = <0 0x08000000 0 0x0010>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		status = "disabled";
+	};
+
 	gic: interrupt-controller@c000000 {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <4>;

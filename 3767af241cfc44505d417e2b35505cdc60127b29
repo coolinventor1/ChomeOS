@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a536cf26_b6e7e66c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1257332
+      },
+      "writtenOn": "2019-02-14T08:26:51Z",
+      "side": 1,
+      "message": "So there are no separate resources for cx_ao and mx_ao that we need to vote on to RPM. We just model these so we can distinguish between users voting for active only votes vs users wanting the same votes in active and sleep. Eventually the driver aggregates and votes on just the \u0027cx\u0027 and \u0027mx\u0027 resource and sends it to RPM.\n\nSo if a user votes on \u0027cx\u0027 we use the same level for both active and sleep, and if a user votes on \u0027cx_ao\u0027 for instance we consider the sleep vote to be 0. So if maxvoter votes on \u0027cx\u0027 it will translate to active\u003dmax and sleep\u003dmax, if you add a vote to cx_ao then that translates to active\u003dmax and sleep\u003d0, and then when we aggregate we end up with active\u003dmax and sleep\u003dmax again. So i don\u0027t see any benefit of addting votes on cx_ao and mx_ao here.",
+      "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cb0cad_b9540e34",
+        "filename": "drivers/soc/qcom/rpmhpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1257332
+      },
+      "writtenOn": "2019-02-14T08:26:51Z",
+      "side": 1,
+      "message": "This clearly seems to be a bug I introduced when I removed the macros to define the static structures. Yes, it needs to go upstream.",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

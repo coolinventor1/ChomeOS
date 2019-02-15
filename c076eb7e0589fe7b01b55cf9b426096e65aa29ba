@@ -34,6 +34,24 @@
       "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a701397a_d7d91b6a",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-02-15T23:24:03Z",
+      "side": 1,
+      "message": "Ah, I see. I believe you should cherry-pick:\n\ncommit b2dd9f2e5a8a4a6afa9d41411cdbfc2f5ceeba71\nAuthor: Stefan Agner \u003cstefan@agner.ch\u003e\nDate:   Tue Aug 28 13:29:54 2018 +0200\n\n    HID: core: fix memory leak on probe\n\ninstead of merging that fix into your patch.",
+      "parentUuid": "02938d5b_a30c2f9a",
+      "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

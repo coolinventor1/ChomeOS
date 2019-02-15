@@ -16,6 +16,24 @@
       "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02938d5b_a30c2f9a",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2019-02-15T21:32:53Z",
+      "side": 1,
+      "message": "In upstream 4.14 that\u0027s true, but I\u0027m also backporting Benjamin\u0027s \"HID: core: do not upper bound the collection stack\" (https://crrev.com/c/1465423, https://patchwork.kernel.org/patch/10523443/), which changes this to a pointer to a dynamically-allocated array.",
+      "parentUuid": "6d56e7de_4ac98fdb",
+      "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

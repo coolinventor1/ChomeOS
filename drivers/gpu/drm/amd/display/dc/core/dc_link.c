@@ -483,7 +483,6 @@ static bool detect_dp(
 	struct audio_support *audio_support,
 	enum dc_detect_reason reason)
 {
-	bool boot = false;
 	sink_caps->signal = link_detect_sink(link, reason);
 	sink_caps->transaction_type =
 		get_ddc_transaction_type(sink_caps->signal);
@@ -492,7 +491,7 @@ static bool detect_dp(
 		sink_caps->signal = SIGNAL_TYPE_DISPLAY_PORT;
 		if (!detect_dp_sink_caps(link))
 			return false;
-
+#if 0
 		if (is_mst_supported(link)) {
 			sink_caps->signal = SIGNAL_TYPE_DISPLAY_PORT_MST;
 			link->type = dc_connection_mst_branch;
@@ -536,7 +535,7 @@ static bool detect_dp(
 				sink_caps->signal = SIGNAL_TYPE_DISPLAY_PORT;
 			}
 		}
-
+#endif
 		if (link->type != dc_connection_mst_branch &&
 			is_dp_active_dongle(link)) {
 			/* DP active dongles */

@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "2efd82ac_b10f8ebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-15T19:29:22Z",
+      "side": 1,
+      "message": "Can you tell which kernels require an update?",
+      "parentUuid": "6ceeb488_ccdddc06",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648fb904_db14f26e",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1

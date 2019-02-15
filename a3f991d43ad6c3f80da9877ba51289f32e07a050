@@ -88,6 +88,144 @@
     },
     {
       "key": {
+        "uuid": "2858c8f2_c2ad1c80",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "Please define a constant for all the 8\u0027s in the patch.",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8288d8_760b7372",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "There is already one MGMT_OP defined as 0x0045 in upstream. To avoid potential conflict in the future, maybe we can start the number a bit larger such as 0x00A0?",
+      "range": {
+        "startLine": 615,
+        "startChar": 33,
+        "endLine": 615,
+        "endChar": 39
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b08ae6_a73340d0",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "Do you mean events?",
+      "range": {
+        "startLine": 619,
+        "startChar": 58,
+        "endLine": 619,
+        "endChar": 63
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476e748e_1c68138d",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "Maybe output a warning and return if events is NULL?",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1447,
+        "endChar": 12
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd720f84_5d9b263c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "Maybe %02x?",
+      "range": {
+        "startLine": 1450,
+        "startChar": 30,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b428d6_95fae902",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4352,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-15T11:51:17Z",
+      "side": 1,
+      "message": "Should we update hdev-\u003eevent_mask when status is 0?",
+      "range": {
+        "startLine": 4352,
+        "startChar": 25,
+        "endLine": 4352,
+        "endChar": 31
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd64a46f_95586966",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 3

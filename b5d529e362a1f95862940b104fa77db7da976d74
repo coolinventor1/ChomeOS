@@ -34,6 +34,24 @@
       "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e96816_8759c5dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-02-15T22:54:12Z",
+      "side": 1,
+      "message": "Please add this to the commit message body, not the TEST\u003d section.\n\nIs there better Documentation for the assembly language supported?\nPlease add a reference to that documentation.\n\nBWT, Can this HW be used to bypass linux kernel security?\nCan it load/store at arbitrary host addresses?",
+      "parentUuid": "b8a2f2bf_4cd1d14b",
+      "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

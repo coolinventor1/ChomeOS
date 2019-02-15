@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6ceeb488_ccdddc06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-02-15T03:11:09Z",
+      "side": 1,
+      "message": "This changes are applicable for RAM based Intel controllers only(From ThP/JfP on wards). So i would recommend to apply it older kernels only in case of supporting RAM based on older version of kernel.\n\nHaving said that if these changes are applied to older versions kernel there won\u0027t be any side effects.",
+      "parentUuid": "f214c805_9255a038",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648fb904_db14f26e",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1

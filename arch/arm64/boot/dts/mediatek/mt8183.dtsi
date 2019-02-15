@@ -725,6 +725,14 @@
 
 			thermal-sensors = <&thermal 0>;
 			sustainable-power = <1500>; /* milliwatts */
+
+			trips {
+				cpu_crit: cpu-crit {
+					temperature = <85000>;
+					hysteresis = <1000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tzts1: tzts1 {

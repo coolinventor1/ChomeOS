@@ -52,6 +52,24 @@
       "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10471788_e8b22eeb",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2019-02-16T00:04:03Z",
+      "side": 1,
+      "message": "Ah, OK, done. (The new CL for that patch is https://crrev.com/c/1476171.)",
+      "parentUuid": "a701397a_d7d91b6a",
+      "revId": "c076eb7e0589fe7b01b55cf9b426096e65aa29ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -52,6 +52,24 @@
       "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bade4c3_5eb28101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2019-02-16T00:17:26Z",
+      "side": 1,
+      "message": "Assembly and TI document reference is added.\nNo way you can access CPU\u0027s memory space through the API. LP5562 is a I2C device, all the interface is read or write of I2C registers, there\u0027s absolutely nothing related with Kernel memory space. lp5562_update_firmware() is writing given binary blob into LP5562 program memory (I2C register 0x10 - 0x6F).",
+      "parentUuid": "d8e96816_8759c5dc",
+      "revId": "b5d529e362a1f95862940b104fa77db7da976d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

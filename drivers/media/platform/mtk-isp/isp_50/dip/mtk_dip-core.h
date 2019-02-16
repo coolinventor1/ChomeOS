@@ -112,6 +112,7 @@ struct mtk_dip_hw_ctx {
 
 	/* for VPU driver  */
 	struct platform_device *vpu_pdev;
+	struct rproc *rproc_handle;
 
 	phys_addr_t scp_workingbuf_addr;
 
@@ -125,7 +126,6 @@ struct mtk_dip_hw_ctx {
 
 struct dip_device {
 	struct platform_device *pdev;
-
 	struct DIP_CLK_STRUCT dip_clk;
 
 	struct device *larb_dev;

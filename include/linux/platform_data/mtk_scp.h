@@ -22,15 +22,30 @@ typedef void (*scp_ipi_handler_t) (void *data,
  *			 command to SCP.
  *			 For other IPI below, AP should send the request
  *			 to SCP to trigger the interrupt.
- * @IPI_MAX:		 The maximum IPI number
+ * @SCP_IPI_MAX:	 The maximum IPI number
  */
 
 enum scp_ipi_id {
 	SCP_IPI_INIT = 0,
-	SCP_IPI_CROS_HOST_CMD,
+	SCP_IPI_VDEC_H264,
+	SCP_IPI_VDEC_VP8,
+	SCP_IPI_VDEC_VP9,
+	SCP_IPI_VENC_H264,
+	SCP_IPI_VENC_VP8,
 	SCP_IPI_MDP,
-	SCP_IPI_MAX,
+	SCP_IPI_MDP_INIT = SCP_IPI_MDP,
+	SCP_IPI_MDP_DEINIT,
+	SCP_IPI_MDP_FRAME,
+	SCP_IPI_DIP_INIT,
+	SCP_IPI_DIP_FRAME,
+	SCP_IPI_ISP_CMD,
+	SCP_IPI_ISP_FRAME,
+	SCP_IPI_FD_CMD,
+	SCP_IPI_CROS_HOST_CMD,
 };
+
+#define SCP_IPI_NS_SERVICE 0xFF
+#define SCP_IPI_MAX 0x100
 
 /**
  * scp_ipi_register - register an ipi function
@@ -38,7 +53,6 @@ enum scp_ipi_id {
  * @pdev:	SCP platform device
  * @id:		IPI ID
  * @handler:	IPI handler
- * @name:	IPI name
  * @priv:	private data for IPI handler
  *
  * Register an ipi function to receive ipi interrupt from SCP.
@@ -48,8 +62,17 @@ enum scp_ipi_id {
 int scp_ipi_register(struct platform_device *pdev,
 		     enum scp_ipi_id id,
 		     scp_ipi_handler_t handler,
-		     const char *name,
 		     void *priv);
+
+/**
+ * scp_ipi_unregister - unregister an ipi function
+ *
+ * @pdev:	SCP platform device
+ * @id:		IPI ID
+ *
+ * Unregister an ipi function to receive ipi interrupt from SCP.
+ */
+void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id);
 
 /**
  * scp_ipi_send - send data from AP to scp.
@@ -124,6 +147,9 @@ void *scp_mapping_dm_addr(struct platform_device *pdev,
 /* scp reserve memory ID definition*/
 enum scp_reserve_mem_id_t {
 	SCP_ISP_MEM_ID,
+	SCP_DIP_MEM_ID,
+	SCP_MDP_MEM_ID,
+	SCP_FD_MEM_ID,
 	SCP_NUMS_MEM_ID,
 };
 

@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "1508fa27_5afa6fb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-02-18T03:34:06Z",
+      "side": 1,
+      "message": "i would recommend to apply for 4.4V(KBL for ThP), 4.14V(GLK for JfP) and 4.19V(WHL + ThP/JfP) .",
+      "parentUuid": "2efd82ac_b10f8ebd",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "85cf6169426624126cb839d4c06b675283fa7020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "648fb904_db14f26e",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1

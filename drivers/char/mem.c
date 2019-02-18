@@ -30,6 +30,7 @@
 #include <linux/io.h>
 #include <linux/uio.h>
 #include <linux/low-mem-notify.h>
+#include <linux/security.h>
 
 #include <linux/uaccess.h>
 
@@ -787,6 +788,8 @@ static loff_t memory_lseek(struct file *file, loff_t offset, int orig)
 
 static int open_port(struct inode *inode, struct file *filp)
 {
+	if (security_is_locked_down("/dev/mem,kmem,port", LOCKDOWN_INTEGRITY))
+		return -EPERM;
 	return capable(CAP_SYS_RAWIO) ? 0 : -EPERM;
 }
 

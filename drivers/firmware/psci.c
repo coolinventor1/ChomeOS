@@ -443,6 +443,10 @@ static int psci_system_suspend(unsigned long unused)
 
 static int psci_system_suspend_enter(suspend_state_t state)
 {
+	pr_err("Not really entering suspend...");
+	if (1)
+		return 0;
+
 	return cpu_suspend(0, psci_system_suspend);
 }
 
@@ -460,8 +464,10 @@ static void __init psci_init_system_suspend(void)
 
 	ret = psci_features(PSCI_FN_NATIVE(1_0, SYSTEM_SUSPEND));
 
-	if (ret != PSCI_RET_NOT_SUPPORTED)
-		suspend_set_ops(&psci_suspend_ops);
+	if (ret == PSCI_RET_NOT_SUPPORTED)
+		pr_err("PSCI RET NOT SUPPORTED, pretending...");
+
+	suspend_set_ops(&psci_suspend_ops);
 }
 
 static void __init psci_init_cpu_suspend(void)

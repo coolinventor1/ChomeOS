@@ -257,7 +257,6 @@ choice
 	default DEFAULT_SECURITY_TOMOYO if SECURITY_TOMOYO
 	default DEFAULT_SECURITY_APPARMOR if SECURITY_APPARMOR
 	default DEFAULT_SECURITY_DAC
-
 	help
 	  Select the security module that will be used by default if the
 	  kernel parameter security= is not specified.
@@ -278,6 +277,10 @@ choice
 		bool "Unix Discretionary Access Controls"
 
 endchoice
+
+config LSM
+	string "Ordered list of enabled LSMs"
+	default "lockdown,yama,loadpin,safesetid,integrity,selinux,smack,tomoyo,apparmor"
 
 config DEFAULT_SECURITY
 	string

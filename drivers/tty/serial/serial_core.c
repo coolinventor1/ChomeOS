@@ -22,6 +22,7 @@
 #include <linux/serial_core.h>
 #include <linux/delay.h>
 #include <linux/mutex.h>
+#include <linux/security.h>
 
 #include <linux/irq.h>
 #include <linux/uaccess.h>
@@ -855,6 +856,12 @@ static int uart_set_info(struct tty_struct *tty, struct tty_port *port,
 	old_flags = uport->flags;
 	new_flags = (__force upf_t)new_info->flags;
 	old_custom_divisor = uport->custom_divisor;
+
+	if ((change_port || change_irq) &&
+	    security_is_locked_down("Using TIOCSSERIAL to change device addresses, irqs and dma channels", LOCKDOWN_INTEGRITY)) {
+		retval = -EPERM;
+		goto exit;
+	}
 
 	if (!capable(CAP_SYS_ADMIN)) {
 		retval = -EPERM;

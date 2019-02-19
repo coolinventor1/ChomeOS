@@ -223,7 +223,13 @@ static void cros_ec_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct cros_ec_device *ec_dev = dev_get_drvdata(&rpdev->dev);
 	struct cros_ec_rpmsg *ec_rpmsg = ec_dev->priv;
 
+	/*
+	 * Lock to avoid ec_dev and ec_rpmsg being freed when a transfer is
+	 * waiting for ack.
+	 */ 
+	mutex_lock(&ec_dev->lock);
 	cancel_work_sync(&ec_rpmsg->host_event_work);
+	mutex_unlock(&ec_dev->lock);
 }
 
 static const struct of_device_id cros_ec_rpmsg_of_match[] = {

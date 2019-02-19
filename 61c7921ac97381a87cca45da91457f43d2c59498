@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4fde1ad_f67f244a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Waiting for MTK to discuss the voltage issue. Maybe don\u0027t have to change voltage",
+      "parentUuid": "e6e3cb5a_e1ada01e",
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b937c698_1da1e0e2",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "74222401_5e5771ae",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b937c698_1da1e0e2",
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e4ed84a_6a86e0ce",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dc14bc7_f662acee",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4ed84a_6a86e0ce",
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "bff424e0_9ffce3dc",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0815634_c7dc6122",
+      "range": {
+        "startLine": 130,
+        "startChar": 15,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04ef2b1b_3bf85844",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 1
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "4bab55eb_9f1ce7d7",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ef2b1b_3bf85844",
+      "range": {
+        "startLine": 251,
+        "startChar": 16,
+        "endLine": 251,
+        "endChar": 26
+      },
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c36994_9438436e",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 1
@@ -110,6 +212,30 @@
       "writtenOn": "2019-02-14T07:59:01Z",
       "side": 1,
       "message": "obviously you\u0027re going to need to create nice macros for these",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 42
+      },
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3e7c57_dd7fdc2b",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-19T09:55:24Z",
+      "side": 1,
+      "message": "Using functions to set the value, or is using a macro better?",
+      "parentUuid": "c5c36994_9438436e",
       "range": {
         "startLine": 252,
         "startChar": 8,

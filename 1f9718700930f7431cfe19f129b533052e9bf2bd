@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccfee466_a25847c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T12:55:09Z",
+      "side": 1,
+      "message": "Well if you\u0027re stealing the CL, steal the authorship too.\n\ngit commit --reset-author --amend ,-)",
+      "revId": "1f9718700930f7431cfe19f129b533052e9bf2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28517a78_e5394013",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T12:55:09Z",
+      "side": 1,
+      "message": "Please explain a little more in details. What frequency did you choose, and why (like you did in the bug.",
+      "revId": "1f9718700930f7431cfe19f129b533052e9bf2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db38acfe_e385bdd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T12:55:09Z",
+      "side": 1,
+      "message": "Missing Signed-off-by:\n(you can both yours and mine)\n\ngit commit --amend -s\nwill add yours automatically",
+      "revId": "1f9718700930f7431cfe19f129b533052e9bf2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

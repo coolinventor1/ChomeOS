@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59ec58f3_c7d5724c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-19T08:16:14Z",
+      "side": 1,
+      "message": "List the changes versus upstream here, e.g.\n- removed xxx,\n- switched from yyy(), to zzz(),\n- etc.",
+      "revId": "77726e6b84bf5c59569fc688f8a7503b7548f08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -134,6 +134,14 @@ intel_attach_aspect_ratio_property(struct drm_connector *connector)
 			DRM_MODE_PICTURE_ASPECT_NONE);
 }
 
+void
+intel_attach_colorspace_property(struct drm_connector *connector)
+{
+	if (!drm_mode_create_colorspace_property(connector))
+		drm_object_attach_property(&connector->base,
+					   connector->colorspace_property, 0);
+}
+
 static const struct drm_prop_enum_list privacy_screen_enum[] = {
 	{ PRIVACY_SCREEN_DISABLED, "Disabled" },
 	{ PRIVACY_SCREEN_ENABLED, "Enabled" },

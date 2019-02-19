@@ -58,7 +58,7 @@ static int mt8183_da7219_i2s_hw_params(struct snd_pcm_substream *substream,
 				      0, 6144000, SND_SOC_CLOCK_OUT);
 }
 
-static int mt8183_da7219_cap_startup(struct snd_pcm_substream *substream)
+static int mt8183_da7219_startup(struct snd_pcm_substream *substream)
 {
 	int ret = 0;
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -83,7 +83,7 @@ static void mt8183_da7219_shutdown(struct snd_pcm_substream *substream)
 
 static const struct snd_soc_ops mt8183_da7219_i2s_ops = {
 	.hw_params = mt8183_da7219_i2s_hw_params,
-	.startup = mt8183_da7219_cap_startup,
+	.startup = mt8183_da7219_startup,
 	.shutdown = mt8183_da7219_shutdown,
 };
 
@@ -131,12 +131,12 @@ static const struct snd_soc_dapm_route mt8183_da7219_max98357_dapm_routes[] = {
 static struct snd_soc_dai_link_component
 mt8183_da7219_max98357_external_codecs[] = {
 	{
-		.name = "max98357a",
-		.dai_name = "HiFi",
-	},
-	{
 		.name = "da7219.5-001a",
 		.dai_name = "da7219-hifi",
+	},
+	{
+		.name = "max98357a",
+		.dai_name = "HiFi",
 	},
 };
 
@@ -235,8 +235,7 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.name = "Primary Codec",
 		.cpu_dai_name = "ADDA",
 		.codec_dai_name = "mt6358-snd-codec-aif1",
-		.codec_name = "snd-soc-dummy",
-		.codec_dai_name = "snd-soc-dummy-dai",
+		.codec_name = "mt6358-sound",
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
@@ -305,8 +304,9 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
+		.init = mt8183_da7219_codec_init,
 		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
-		.ops = &mt8183_mt6358_i2s_ops,
+		.ops = &mt8183_da7219_i2s_ops,
 	},
 	{
 		.name = "I2S5",

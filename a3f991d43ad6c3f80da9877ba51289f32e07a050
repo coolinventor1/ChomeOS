@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f81dcd1e_a43237f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f54c1fe_785b1182",
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf27b4b7_50bf3828",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfeaee7f_9987785f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf27b4b7_50bf3828",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "35859553_b6e80dde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a7051c_ee79f306",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cd21d4d_11550029",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db184296_5aac2b17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd21d4d_11550029",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d2d6d598_c9218ad8",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2858c8f2_c2ad1c80",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8288d8_760b7372",
         "filename": "include/net/bluetooth/mgmt.h",
         "patchSetId": 3
@@ -122,6 +236,30 @@
       "writtenOn": "2019-02-15T11:51:17Z",
       "side": 1,
       "message": "There is already one MGMT_OP defined as 0x0045 in upstream. To avoid potential conflict in the future, maybe we can start the number a bit larger such as 0x00A0?",
+      "range": {
+        "startLine": 615,
+        "startChar": 33,
+        "endLine": 615,
+        "endChar": 39
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74946655_f709d4da",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "As we talked there should not be any concern as BlueZ needs to know what events it wants to have masked out at suspend and resume. Also, each stack - BlueZ and NewBlue - is responsible for its own set of events. The \u0027mask\u0027 and \u0027event\u0027 infrastructure can be used so that each is changing only events it needs without modifying other events.",
+      "parentUuid": "ab8288d8_760b7372",
       "range": {
         "startLine": 615,
         "startChar": 33,
@@ -154,6 +292,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8fa91c5_4e3a92fe",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b08ae6_a73340d0",
+      "range": {
+        "startLine": 619,
+        "startChar": 58,
+        "endLine": 619,
+        "endChar": 63
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "be9b6d42_9c37e80a",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd720f84_5d9b263c",
+      "range": {
+        "startLine": 1450,
+        "startChar": 30,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17b428d6_95fae902",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 3
@@ -214,6 +400,30 @@
       "writtenOn": "2019-02-15T11:51:17Z",
       "side": 1,
       "message": "Should we update hdev-\u003eevent_mask when status is 0?",
+      "range": {
+        "startLine": 4352,
+        "startChar": 25,
+        "endLine": 4352,
+        "endChar": 31
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4102cd_f0c350ab",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4352,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "hdev-\u003eevent_mask is updated only when status is OK. This is taken care in hci_cc_set_event_mask\nThis function is completing the MGMT operation in any case",
+      "parentUuid": "17b428d6_95fae902",
       "range": {
         "startLine": 4352,
         "startChar": 25,
@@ -246,6 +456,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25638664_d5ea97f8",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-19T06:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd64a46f_95586966",
+      "range": {
+        "startLine": 4396,
+        "startChar": 18,
+        "endLine": 4396,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

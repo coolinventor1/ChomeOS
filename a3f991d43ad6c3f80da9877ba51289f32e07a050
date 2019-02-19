@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "9950cb55_ca6607d2",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "It is still a number?",
+      "parentUuid": "d2d6d598_c9218ad8",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8288d8_760b7372",
         "filename": "include/net/bluetooth/mgmt.h",
         "patchSetId": 3
@@ -269,6 +293,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec50f415_024752f2",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74946655_f709d4da",
+      "range": {
+        "startLine": 615,
+        "startChar": 33,
+        "endLine": 615,
+        "endChar": 39
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -335,6 +383,53 @@
         "startChar": 1,
         "endLine": 1447,
         "endChar": 12
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa442359_d3816bc2",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "Never mind this one.",
+      "parentUuid": "476e748e_1c68138d",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1447,
+        "endChar": 12
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298eba6d_e2495584",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "We need hci_dev_lock(hdev) and hci_dev_unlock(hdev) when updating hdev data.",
+      "range": {
+        "startLine": 1448,
+        "startChar": 9,
+        "endLine": 1448,
+        "endChar": 25
       },
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -424,6 +519,30 @@
       "side": 1,
       "message": "hdev-\u003eevent_mask is updated only when status is OK. This is taken care in hci_cc_set_event_mask\nThis function is completing the MGMT operation in any case",
       "parentUuid": "17b428d6_95fae902",
+      "range": {
+        "startLine": 4352,
+        "startChar": 25,
+        "endLine": 4352,
+        "endChar": 31
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68cfc3d_fda456c6",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4352,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "I see. I miss it. Thanks for explanation!",
+      "parentUuid": "bd4102cd_f0c350ab",
       "range": {
         "startLine": 4352,
         "startChar": 25,

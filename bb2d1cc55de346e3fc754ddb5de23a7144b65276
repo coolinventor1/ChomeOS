@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "191a769d_8adfcffb",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-02-19T09:31:10Z",
+      "side": 1,
+      "message": "0x%02x would be a bit easier to read. Thanks.",
+      "range": {
+        "startLine": 1450,
+        "startChar": 28,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "bb2d1cc55de346e3fc754ddb5de23a7144b65276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7523f0de_44507389",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "drop this, it\u0027s obvious",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7caf5da3_64b043cd",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ca3f4e_d454c0a5",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "I\u0027d do the writel directly in this function, too.",
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00dbce6e_cc478cec",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "Add #define for these shifts",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e4572c_95170fea",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "it\u0027s ok to use \"cci-bw-to-dev-map\" directly here",
+      "range": {
+        "startLine": 160,
+        "startChar": 32,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

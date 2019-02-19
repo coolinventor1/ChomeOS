@@ -245,6 +245,30 @@
       "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8182092_2b45270f",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we\u0027ll need functions, but a good first step would be something like:\n\n1 \u003c\u003c INPUT1_SHIFT | 1 \u003c\u003c OUTPUT1_SHIFT | ...\n\nYou can look at any driver for examples, e.g. drivers/gpu/drm/mediatek/mtk_dsi.c",
+      "parentUuid": "ba3e7c57_dd7fdc2b",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 252,
+        "endChar": 42
+      },
+      "revId": "61c7921ac97381a87cca45da91457f43d2c59498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

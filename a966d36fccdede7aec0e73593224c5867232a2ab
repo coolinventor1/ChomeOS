@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "87cf98fc_2e79e28e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T10:07:50Z",
+      "side": 1,
+      "message": "missing BUG\u003d",
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7523f0de_44507389",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 2

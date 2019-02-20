@@ -239,6 +239,30 @@
       "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72d911a_5531b567",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-20T07:50:30Z",
+      "side": 1,
+      "message": "Oh, interesting. How do they do it in the rest of the kernel, usually?",
+      "parentUuid": "2ad87e07_ba42f2f5",
+      "range": {
+        "startLine": 160,
+        "startChar": 32,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

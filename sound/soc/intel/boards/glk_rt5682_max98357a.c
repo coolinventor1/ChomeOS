@@ -478,7 +478,9 @@ static struct snd_soc_dai_link geminilake_dais[] = {
 		.dai_fmt = SND_SOC_DAIFMT_I2S |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
+#if !IS_ENABLED(CONFIG_SND_SOC_SOF_APOLLOLAKE)
 		.ignore_pmdown_time = 1,
+#endif
 		.be_hw_params_fixup = geminilake_ssp_fixup,
 		.dpcm_playback = 1,
 	},
@@ -494,7 +496,9 @@ static struct snd_soc_dai_link geminilake_dais[] = {
 		.init = geminilake_rt5682_codec_init,
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
+#if !IS_ENABLED(CONFIG_SND_SOC_SOF_APOLLOLAKE)
 		.ignore_pmdown_time = 1,
+#endif
 		.be_hw_params_fixup = geminilake_ssp_fixup,
 		.ops = &geminilake_rt5682_ops,
 		.dpcm_playback = 1,

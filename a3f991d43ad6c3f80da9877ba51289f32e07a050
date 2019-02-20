@@ -249,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "c8af44f6_d7e23462",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-20T00:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9950cb55_ca6607d2",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 19
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8288d8_760b7372",
         "filename": "include/net/bluetooth/mgmt.h",
         "patchSetId": 3
@@ -414,6 +438,30 @@
     },
     {
       "key": {
+        "uuid": "359e8f8d_11db8e49",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-20T00:48:49Z",
+      "side": 1,
+      "message": "I didn\u0027t upload my changes to this file by mistake. please review again",
+      "parentUuid": "fa442359_d3816bc2",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1447,
+        "endChar": 12
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "298eba6d_e2495584",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 3
@@ -434,6 +482,30 @@
       "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caafc90b_052c7e24",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-20T00:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298eba6d_e2495584",
+      "range": {
+        "startLine": 1448,
+        "startChar": 9,
+        "endLine": 1448,
+        "endChar": 25
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -472,6 +544,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bd720f84_5d9b263c",
+      "range": {
+        "startLine": 1450,
+        "startChar": 30,
+        "endLine": 1450,
+        "endChar": 32
+      },
+      "revId": "a3f991d43ad6c3f80da9877ba51289f32e07a050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1fbb308_ec3e5535",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-02-20T00:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9b6d42_9c37e80a",
       "range": {
         "startLine": 1450,
         "startChar": 30,

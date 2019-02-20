@@ -263,6 +263,30 @@
       "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3058d1cf_7e12bfca",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-02-20T09:20:22Z",
+      "side": 1,
+      "message": "They use property name directly without define.",
+      "parentUuid": "a72d911a_5531b567",
+      "range": {
+        "startLine": 160,
+        "startChar": 32,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

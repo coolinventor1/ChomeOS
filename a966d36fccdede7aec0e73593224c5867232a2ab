@@ -287,6 +287,30 @@
       "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2fdd26e_d126c5ba",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-20T10:42:33Z",
+      "side": 1,
+      "message": "Start with git grep of_property_read_u32_index .\n\nThen this nicer query that gives you all the existing examples ,-)\ngit grep \"of_property_read_u32_index([^,]*, [^\\\"]\"\n\nseems like a simple char* is the usual way to do this.",
+      "parentUuid": "3058d1cf_7e12bfca",
+      "range": {
+        "startLine": 160,
+        "startChar": 32,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "a966d36fccdede7aec0e73593224c5867232a2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

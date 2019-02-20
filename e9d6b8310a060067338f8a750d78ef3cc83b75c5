@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb6c41e4_8701b972",
+        "filename": "chromeos/config/armel/chromiumos-ipq806x.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-20T03:09:17Z",
+      "side": 1,
+      "message": "This has always depended on CONFIG_BRIDGE, which we\u0027ve always had as CONFIG_BRIDGE\u003dm. So this was never built-in. CL:1349550 was wrong. Presumably no one *actually* cared about 90% of that CL.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "e9d6b8310a060067338f8a750d78ef3cc83b75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

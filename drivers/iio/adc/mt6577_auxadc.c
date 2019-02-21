@@ -23,6 +23,7 @@
 #include <linux/iopoll.h>
 #include <linux/io.h>
 #include <linux/iio/iio.h>
+#include <drm/drm_panel.h>
 
 /* Register definitions */
 #define MT6577_AUXADC_CON0                    0x00
@@ -41,6 +42,8 @@
 #define MT6577_AUXADC_TIMEOUT_US              10000
 #define MT6577_AUXADC_POWER_READY_MS          1
 #define MT6577_AUXADC_SAMPLE_READY_US         25
+
+int LCM_ID = 0;
 
 struct mt6577_auxadc_device {
 	void __iomem *reg_base;
@@ -274,6 +277,7 @@ static int mt6577_auxadc_probe(struct platform_device *pdev)
 		goto err_power_off;
 	}
 
+	LCM_ID = mt6577_auxadc_read(indio_dev, &(mt6577_auxadc_iio_channels[2]));
 	return 0;
 
 err_power_off:
@@ -308,6 +312,7 @@ static const struct of_device_id mt6577_auxadc_of_match[] = {
 	{ .compatible = "mediatek,mt2712-auxadc", },
 	{ .compatible = "mediatek,mt7622-auxadc", },
 	{ .compatible = "mediatek,mt8173-auxadc", },
+	{ .compatible = "mediatek,mt8183-auxadc", },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mt6577_auxadc_of_match);

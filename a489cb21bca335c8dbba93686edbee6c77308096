@@ -22,6 +22,30 @@
       "revId": "a489cb21bca335c8dbba93686edbee6c77308096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38559e3_48b4e39b",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-mistral.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1318586
+      },
+      "writtenOn": "2019-02-21T04:25:23Z",
+      "side": 1,
+      "message": "Bjorn can confirm, but I think the idea is that 1.4 GHz is enabled only for mistral dts as EVBs do not have external buck support.",
+      "parentUuid": "be3fd468_743a3f99",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 15
+      },
+      "revId": "a489cb21bca335c8dbba93686edbee6c77308096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

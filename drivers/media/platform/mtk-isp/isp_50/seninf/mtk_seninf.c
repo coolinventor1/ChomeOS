@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (C) 2016 MediaTek Inc.
+ * Copyright (C) 2019 MediaTek Inc.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -11,45 +12,37 @@
  * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
  */
 
-#include <linux/types.h>
+#include <linux/module.h>
 #include <linux/delay.h>
-#include <linux/err.h>
-#include <linux/io.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
-#include <linux/module.h>
-#include <linux/init.h>
 #include <linux/pm_runtime.h>
 #include <linux/clk.h>
 #include <linux/interrupt.h>
-#include <linux/of_platform.h>
-#include <linux/of.h>
 #include <linux/of_graph.h>
 #include <linux/of_irq.h>
-#include <linux/of_address.h>
-#include <linux/vmalloc.h>
 #ifdef CONFIG_COMPAT
 #include <linux/compat.h>
 #endif
 #include <linux/videodev2.h>
-#include <media/v4l2-common.h>
-#include <media/v4l2-dev.h>
-#include <media/v4l2-device.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-async.h>
-#include <media/media-entity.h>
-#include "seninf_reg.h"
-#include "seninf_drv_def.h"
+#include "mtk_seninf_reg.h"
+#include "mtk_seninf_def.h"
 
-#define IS_4D1C (pCsiInfo->port < CFG_CSI_PORT_0A)
-#define IS_CDPHY_COMBO (pCsiInfo->port == CFG_CSI_PORT_0A ||\
-		pCsiInfo->port == CFG_CSI_PORT_0B ||\
-		pCsiInfo->port == CFG_CSI_PORT_0)
+#define SUBDEV_SENSOR_MAIN_NAME		"sensor_main"
+#define MTK_CAM_SENINF_PAD_MAIN_SINK		0
+#define MTK_CAM_SENINF_PAD_SUB_SINK		1
 
-static struct seninf_csi_info seninfCsiInfo[CFG_CSI_PORT_MAX_NUM] = {
+#define IS_4D1C (csi_info->port < CFG_CSI_PORT_0A)
+#define IS_CDPHY_COMBO (csi_info->port == CFG_CSI_PORT_0A ||\
+	csi_info->port == CFG_CSI_PORT_0B ||\
+	csi_info->port == CFG_CSI_PORT_0)
+
+static struct seninf_csi_info SENINF_CSI_INFO[CFG_CSI_PORT_MAX_NUM] = {
 	{CFG_CSI_PORT_0,  SENINF_1},
 	{CFG_CSI_PORT_1,  SENINF_3},
 	{CFG_CSI_PORT_2,  SENINF_5},
@@ -57,602 +50,629 @@ static struct seninf_csi_info seninfCsiInfo[CFG_CSI_PORT_MAX_NUM] = {
 	{CFG_CSI_PORT_0B, SENINF_2},
 };
 
-static struct sensor_vc_info_struct SENSOR_VC_INFO[2] = {
-	/* Preview mode setting */
-	{
-		0x02, 0x0A, 0x00, 0x08, 0x40, 0x00,
-		0x00, 0x2B, 0x0500, 0x02D0, 0x00, 0x00, 0x0000, 0x0000,
-		0x00, 0x00, 0x0000, 0x0000, 0x00, 0x00, 0x0000, 0x0000
-	},
-	/* Capture mode setting */
-	{
-		0x02, 0x0A, 0x00, 0x08, 0x40, 0x00,
-		0x00, 0x2B, 0x1080, 0x0C40, 0x00, 0x00, 0x0000, 0x0000,
-		0x01, 0x2B, 0x0100, 0x0300, 0x00, 0x00, 0x0000, 0x0000
-	}
-};
-
-struct seninf {
+struct _seninf {
 	struct v4l2_subdev subdev;
+	struct v4l2_async_notifier notifier;
 	struct device *dev;
 	struct v4l2_fwnode_endpoint ep[2];
 	struct v4l2_ctrl_handler ctrl_handler;
-	struct v4l2_ctrl *test_pattern;  //louis
+	struct v4l2_ctrl *test_pattern;
 	struct media_pad pads[NUM_PADS];
 	struct clk *cam_clk, *top_mux_clk;
 	unsigned int port;
-	int format;
+	struct v4l2_subdev_format fmt;
 	int dpcm;
-	int muxSelect;
+	int mux_select;
 	void __iomem *base_reg;
 	void __iomem *rx_reg;
-	unsigned char *mpSeninfHw;
-	unsigned char *mpSeninfCtrl[SENINF_NUM];
-	unsigned char *mpSeninfMux[SENINF_MUX_NUM];
-	unsigned char *mpCSI2Rx[CFG_CSI_PORT_MAX_NUM];
-	unsigned char *mpSeninfCSIRxConf[SENINF_NUM];
+	unsigned char *seninf_hw;
+	unsigned char *seninf_ctrl[SENINF_NUM];
+	unsigned char *seninf_mux[SENINF_MUX_NUM];
+	unsigned char *csi2_rx[CFG_CSI_PORT_MAX_NUM];
+	unsigned char *csi_rx_conf[SENINF_NUM];
 };
 
-static int seninf_s_power(struct v4l2_subdev *sd, int on)
+static int set_top_mux_ctrl(struct _seninf *priv,
+			    unsigned int mux_idx,
+			    unsigned int seninf_src)
 {
+	void *pseninf = priv->seninf_hw;
+
+	seninf_write_reg(pseninf, SENINF_TOP_MUX_CTRL,
+			 ((seninf_read_reg(pseninf, SENINF_TOP_MUX_CTRL) &
+			 (~(0xF << (mux_idx * 4)))) | ((seninf_src & 0xF)
+			 << (mux_idx * 4))));
+
 	return 0;
 }
 
-
-static int setSeninfTopMuxCtrl(
-	struct seninf *priv,
-	unsigned int seninfMuXIdx, unsigned int seninfSrc
-)
+static int __attribute__((unused))
+set_tg_mux_ctrl(struct _seninf *priv,
+		unsigned int target_tg,	unsigned int mux_src)
 {
-	int ret = 0;
-	void *pSeninf = priv->mpSeninfHw;
+	void *pseninf = priv->seninf_hw;
 
-	SENINF_WRITE_REG(pSeninf, SENINF_TOP_MUX_CTRL, ((SENINF_READ_REG(pSeninf,
-			 SENINF_TOP_MUX_CTRL) & (~(0xF << (seninfMuXIdx * 4)))) | ((seninfSrc & 0xF)
-					 << (seninfMuXIdx * 4))));
-	return ret;
+	seninf_write_reg(pseninf, SENINF_TOP_CAM_MUX_CTRL,
+			 ((seninf_read_reg(pseninf,
+			 SENINF_TOP_CAM_MUX_CTRL) &
+			 (~(0xF << (target_tg * 4)))) | ((mux_src & 0xF)
+			 << (target_tg * 4))));
+
+	return 0;
 }
 
-static int __attribute__((unused)) setSeninfCamTGMuxCtrl(
-	struct seninf *priv, unsigned int targetCamTG, unsigned int muxSrc
-)
+static int set_mux_ctrl(struct _seninf *priv,
+			unsigned int mux, unsigned int hs_pol,
+			unsigned int vs_pol, unsigned int src_type_sel,
+			unsigned int input_data_type, unsigned int pixel_mode)
 {
-	int ret = 0;
-	void *pSeninf = priv->mpSeninfHw;
+	void *pseninf = priv->seninf_mux[mux];
+	unsigned int temp;
+	unsigned int temp1;
+	unsigned int temp2;
 
-	SENINF_WRITE_REG(pSeninf, SENINF_TOP_CAM_MUX_CTRL, ((SENINF_READ_REG(pSeninf,
-			 SENINF_TOP_CAM_MUX_CTRL) & (~(0xF << (targetCamTG * 4)))) | ((muxSrc & 0xF)
-					 << (targetCamTG * 4))));
-	return ret;
-}
+	write_master(pseninf, SENINF1_MUX_CTRL,
+		     (src_type_sel << 12), 0x0000F000);
+	temp = (src_type_sel == TEST_MODEL) ? 0 : 1;
+	write_master(pseninf, SENINF1_MUX_CTRL_EXT,
+		     (temp << 0), 0x00000003);
 
-static int setSeninfVC(struct seninf *priv, unsigned int SenInfsel,
-		       unsigned int vc0Id, unsigned int vc1Id, unsigned int vc2Id,
-		       unsigned int vc3Id, unsigned int vc4Id, unsigned int vc5Id)
-{
-	int ret = 0;
-	void *pSeninf =  NULL;
-
-	return 0; //mark temporary
-
-	pSeninf = priv->mpSeninfCtrl[SenInfsel];
-
-	/* General Long Packet Data Types: 0x10-0x17 */
-	if ((0x10 <= (vc0Id >> 2) && (vc0Id >> 2) <= 0x17) ||
-	    (0x10 <= (vc1Id >> 2) && (vc1Id >> 2) <= 0x17) ||
-	    (0x10 <= (vc2Id >> 2) && (vc2Id >> 2) <= 0x17) ||
-	    (0x10 <= (vc3Id >> 2) && (vc3Id >> 2) <= 0x17) ||
-	    (0x10 <= (vc4Id >> 2) && (vc4Id >> 2) <= 0x17) ||
-	    (0x10 <= (vc5Id >> 2) && (vc5Id >> 2) <= 0x17))
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTL, (1 << 12), 0x00001000);
-
-
-	PK_PR_ERR("VC Data set :0x%x 0x%x\n", ((vc3Id) << 24) | ((vc2Id) << 16) | ((vc1Id) << 8) |
-		  (vc0Id), (vc5Id << 8) | (vc4Id));
-
-	/* 0x1a04_0a3c for VC0~VC3 */
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DI, ((vc3Id) << 24) | ((vc2Id) << 16) |
-			 ((vc1Id) << 8) | (vc0Id));
-	/* 0x1a04_0af0 for VC4~VC5 */
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DI_EXT, (vc5Id << 8) | (vc4Id));
-	/* Clear */
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DI_CTRL, 0x00);
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DI_CTRL_EXT, 0x00);
-	if ((vc0Id == 0) && (vc1Id == 0) && (vc2Id == 0) && (vc3Id == 0) && (vc4Id == 0) && (vc5Id == 0))
-		return ret;
-
-	if ((vc0Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL, ((1 << 0) | (1 << 1)), 0x00000007);
-	}
-	if ((vc1Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL, ((1 << 8) | (1 << 9)), 0x00000700);
-	}
-	if ((vc2Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL, ((1 << 16) | (1 << 17)), 0x00070000);
-	}
-	if ((vc3Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL, ((1 << 24) | (1 << 25)), 0x07000000);
-	}
-	if ((vc4Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL_EXT, ((1 << 0) | (1 << 1)), 0x00000007);
-	}
-	if ((vc5Id & 0xfc) != 0) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DI_CTRL_EXT, ((1 << 8) | (1 << 9)), 0x00000700);
-	}
-	PK_PR_ERR("VC Data(0x%x,0x%x), VC Ctrl(0x%x,0x%x)",
-		  SENINF_READ_REG(pSeninf, SENINF1_CSI2_DI), SENINF_READ_REG(pSeninf, SENINF1_CSI2_DI_EXT),
-		  SENINF_READ_REG(pSeninf, SENINF1_CSI2_DI_CTRL),
-		  SENINF_READ_REG(pSeninf, SENINF1_CSI2_DI_CTRL_EXT));
-	return ret;
-}
-
-
-static int setSeninfMuxCtrl(
-	struct seninf *priv,
-	unsigned int mux, unsigned int hsPol, unsigned int vsPol,
-	unsigned int inSrcTypeSel, unsigned int inDataType,
-	unsigned int PixelMode
-)
-{
-	int ret = 0;
-	void *pSeninf = priv->mpSeninfMux[mux];
-
-	unsigned int temp = 0;
-
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (inSrcTypeSel << 12), 0x0000F000);
-	temp = (inSrcTypeSel == TEST_MODEL) ? 0 : 1;
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL_EXT, (temp << 0), 0x00000003);
-	if (PixelMode == 1) { /*2 Pixel*/
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL_EXT, (0 << 4), 0x00000010);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (1 << 8), 0x00000100);
-
-	} else if (PixelMode == 2) { /* 4 Pixel*/
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL_EXT, (1 << 4), 0x00000010);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (0 << 8), 0x00000100);
-	} else { /* 1 pixel*/
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL_EXT, (0 << 4), 0x00000010);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (0 << 8), 0x00000100);
+	switch (pixel_mode) {
+	case 1: /* 2 Pixel */
+		temp1 = 0 << 4;
+		temp2 = 1 << 8;
+		break;
+	case 2: /* 4 Pixel */
+		temp1 = 1 << 4;
+		temp2 = 0 << 8;
+		break;
+	default: /* 1 Pixel */
+		temp1 = 0 << 4;
+		temp2 = 0 << 8;
 	}
 
-	if (inDataType != JPEG_FMT)
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (2 << 28), 0x30000000);
+	write_master(pseninf, SENINF1_MUX_CTRL_EXT, temp1, 0x00000010);
+	write_master(pseninf, SENINF1_MUX_CTRL, temp2, 0x00000100);
+
+	if (input_data_type != JPEG_FMT)
+		write_master(pseninf, SENINF1_MUX_CTRL,
+			     (2 << 28), 0x30000000);
 	else
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (0 << 28), 0x30000000);
+		write_master(pseninf, SENINF1_MUX_CTRL,
+			     (0 << 28), 0x30000000);
 
-	if ((inSrcTypeSel == CSI2) || (inSrcTypeSel >= MIPI_SENSOR)) {
-		if (inDataType != JPEG_FMT) { /*Need to use Default for New design*/
-			SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, ((0x1B << 22) | (0x1F << 16)), 0x0FFF0000);
-		} else {
-			SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, ((0x18 << 22) | (0x1E << 16)), 0x0FFF0000);
-		}
+	if (src_type_sel == CSI2 || src_type_sel >= MIPI_SENSOR) {
+		/* Need to use Default for New design */
+		if (input_data_type != JPEG_FMT)
+			write_master(pseninf, SENINF1_MUX_CTRL,
+				     ((0x1B << 22) | (0x1F << 16)),
+				     0x0FFF0000);
+		else
+			write_master(pseninf, SENINF1_MUX_CTRL,
+				     ((0x18 << 22) | (0x1E << 16)),
+				     0x0FFF0000);
 	}
 
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, ((hsPol << 10) | (vsPol << 9)), 0x00000600);
+	write_master(pseninf, SENINF1_MUX_CTRL,
+		     ((hs_pol << 10) | (vs_pol << 9)), 0x00000600);
 
-	temp = SENINF_READ_REG(pSeninf, SENINF1_MUX_CTRL);
-	SENINF_WRITE_REG(pSeninf, SENINF1_MUX_CTRL, temp | 0x3);
-	SENINF_WRITE_REG(pSeninf, SENINF1_MUX_CTRL, temp & 0xFFFFFFFC);
+	temp = seninf_read_reg(pseninf, SENINF1_MUX_CTRL);
+	seninf_write_reg(pseninf, SENINF1_MUX_CTRL, temp | 0x3);
+	seninf_write_reg(pseninf, SENINF1_MUX_CTRL, temp & 0xFFFFFFFC);
 
-	return ret;
-}
-
-static int enableMUX(struct seninf *priv, unsigned int mux)
-{
-	void *pSeninf = priv->mpSeninfMux[mux];
-
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_MUX_CTRL, (1 << 31), 0x80000000);
 	return 0;
 }
 
-static struct seninf_csi_info *getCSIInfo(struct seninf *priv, unsigned int mipiPort)
+static int enable_mux(struct _seninf *priv, unsigned int mux)
+{
+	void *pseninf = priv->seninf_mux[mux];
+
+	write_master(pseninf, SENINF1_MUX_CTRL, (1 << 31), 0x80000000);
+
+	return 0;
+}
+
+static struct seninf_csi_info *get_csi_info(struct _seninf *priv,
+					    unsigned int mipi_port)
 {
 	int i;
 
 	for (i = 0; i < CFG_CSI_PORT_MAX_NUM; i++) {
-		if (seninfCsiInfo[i].port == mipiPort)
-			return &seninfCsiInfo[i];
+		if (SENINF_CSI_INFO[i].port == mipi_port)
+			return &SENINF_CSI_INFO[i];
 	}
 
 	return NULL;
 }
 
-static int setSeninfCsiMipi(struct seninf *priv, struct seninf_csi_mipi *pCsiMipi)
+static int set_csi_mipi(struct _seninf *priv,
+			struct seninf_csi_mipi *pcsi_mipi)
 {
-	int ret = 0;
-	void *pSeninf = NULL;
-	void *pSeninf_base = priv->mpSeninfHw;
-	void *pMipirx = NULL;
-	void *pMipiRx_base = priv->mpCSI2Rx[CFG_CSI_PORT_0];
-	void *pMipiRxConf = NULL;
-	struct seninf_csi_info *pCsiInfo = pCsiMipi->pCsiInfo;
-	unsigned int CalSel;
-	unsigned int temp = 0;
+	struct seninf_csi_info *csi_info = pcsi_mipi->csi_info;
+	void *seninf_base = priv->seninf_hw;
+	void *pmipi_rx_base = priv->csi2_rx[CFG_CSI_PORT_0];
+	void *pseninf = priv->seninf_ctrl[csi_info->seninf];
+	void *pmipi_rx = priv->csi2_rx[csi_info->port];
+	void *pmipi_rx_conf = priv->csi_rx_conf[csi_info->seninf];
+	unsigned int cal_sel;
+	int status;
+	int i;
 
-	PK_DBG("IS_CDPHY_COMBO(%d) IS_4D1C(%d) csi_type(%d) port(%d) enable(%d)\n",
-	       IS_CDPHY_COMBO, IS_4D1C, pCsiMipi->csi_type, pCsiInfo->port, pCsiMipi->enable);
+	pr_debug("IS_4D1C %d csi_type %d port %d enable %d\n",
+		 IS_4D1C, pcsi_mipi->csi_type, csi_info->port,
+		 pcsi_mipi->enable);
 
-	pMipirx = priv->mpCSI2Rx[pCsiInfo->port];
-	pSeninf = priv->mpSeninfCtrl[pCsiInfo->seninf];
-	pMipiRxConf = priv->mpSeninfCSIRxConf[pCsiInfo->seninf];
-
-	if (pCsiInfo->port == CFG_CSI_PORT_1) {
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI1, ((0 << 0) | (2 << 8) |
-			(pCsiMipi->enable << 31)), 0x80000701);
-		CalSel = 1;
-	} else if (pCsiInfo->port == CFG_CSI_PORT_2) {
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI2, ((0 << 0) | (2 << 8) |
-			(pCsiMipi->enable << 31)), 0x80000701);
-		CalSel = 2;
-	} else if (pCsiInfo->port == CFG_CSI_PORT_0) {
-		CalSel = 0;
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0, ((0 << 0) | (2 << 8) |
-			(pCsiMipi->enable << 31)), 0x80000701);
-	} else if (pCsiInfo->port == CFG_CSI_PORT_0A) {
-		CalSel = 0;
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0,
-				    ((0 << 1) | (1 << 8) | (1 << 12) | (pCsiMipi->enable << 31)), 0x80003701);
-	} else if (pCsiInfo->port == CFG_CSI_PORT_0B) {
-		CalSel = 0;
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0,
-				    ((0 << 1) | (1 << 8) | (1 << 12) | (pCsiMipi->enable << 31)), 0x80003701);
-	} else {
-		PK_PR_ERR("unsupported CSI configuration\n"); /*should never here, handle as SENINF_CSI2_IP_0 */
-		CalSel = 0;
-		SENINF_WRITE_MASTER(pSeninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0, ((0 << 0) | (2 << 8) |
-			(pCsiMipi->enable << 31)), 0x80000701);
+	switch (csi_info->port) {
+	case CFG_CSI_PORT_1:
+		cal_sel = 1;
+		write_master(seninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI1,
+			     ((0 << 0) | (2 << 8) |
+			     (pcsi_mipi->enable << 31)), 0x80000701);
+		break;
+	case CFG_CSI_PORT_2:
+		cal_sel = 2;
+		write_master(seninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI2,
+			     ((0 << 0) | (2 << 8) |
+			     (pcsi_mipi->enable << 31)), 0x80000701);
+		break;
+	case CFG_CSI_PORT_0:
+		cal_sel = 0;
+		write_master(seninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0,
+			     ((0 << 0) | (2 << 8) |
+			     (pcsi_mipi->enable << 31)), 0x80000701);
+		break;
+	case CFG_CSI_PORT_0A:
+	case CFG_CSI_PORT_0B:
+		cal_sel = 0;
+		write_master(seninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0,
+			     ((0 << 1) | (1 << 8) | (1 << 12) |
+			     (pcsi_mipi->enable << 31)), 0x80003701);
+		break;
+	default:
+		pr_err("unsupported CSI configuration\n");
+		cal_sel = 0;
+		write_master(seninf_base, SENINF_TOP_PHY_SENINF_CTL_CSI0,
+			     ((0 << 0) | (2 << 8) |
+			     (pcsi_mipi->enable << 31)), 0x80000701);
 	}
 
-	/*First Enable Sensor interface and select pad (0x1a04_0200)*/
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, pCsiMipi->enable << 0, 0x00000001);
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, pCsiMipi->padSel << 28, 0x70000000);
+	/* First Enable Sensor interface and select pad (0x1a04_0200) */
+	write_master(pseninf, SENINF1_CTRL,
+		     pcsi_mipi->enable << 0, 0x00000001);
+	write_master(pseninf, SENINF1_CTRL,
+		     pcsi_mipi->pad_sel << 28, 0x70000000);
 
-	if ((pCsiMipi->csi_type == CSI2_1_5G) || (pCsiMipi->csi_type == CSI2_2_5G)) {
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, 0 << 12, 0x0000F000);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL_EXT, (pCsiMipi->enable << 6) | (0 << 5), 0x00000060);
+	if (pcsi_mipi->csi_type == CSI2_1_5G ||
+	    pcsi_mipi->csi_type == CSI2_2_5G) {
+		write_master(pseninf, SENINF1_CTRL, 0 << 12, 0x0000F000);
+		write_master(pseninf, SENINF1_CTRL_EXT,
+			     (pcsi_mipi->enable << 6) | (0 << 5), 0x00000060);
 	}
-	if (!pCsiMipi->enable) {
-		SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_CTL, SENINF_READ_REG(pSeninf, SENINF1_CSI2_CTL) & 0xFFFFFFE0);
-		/* disable mipi BG */
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 3) | (0 << 2), 0x0000000C);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 3) | (0 << 2), 0x0000000C);
-		return ret;
+	if (!pcsi_mipi->enable) {
+		seninf_write_reg(pseninf, SENINF1_CSI2_CTL,
+				 seninf_read_reg(pseninf, SENINF1_CSI2_CTL) &
+				 0xFFFFFFE0);
+		/* Disable mipi BG */
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (0 << 3) | (0 << 2), 0x0000000C);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (0 << 3) | (0 << 2), 0x0000000C);
+		return 0;
 	}
 
-	if (pCsiMipi->csi_type != CSI2_2_5G_CPHY) { /* Dphy */
-		/* set analog phy mode to DPHY */
+	if (pcsi_mipi->csi_type != CSI2_2_5G_CPHY) { /* Dphy */
+		/* Set analog phy mode to DPHY */
 		if (IS_CDPHY_COMBO)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+				     (0 << 0), 0x00000001);
 
-		if (IS_4D1C) { /* 4D1C (MIPIRX_ANALOG_A_BASE) = 0x00001A42 */
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 5) | (1 << 6) | (0 << 8) | (1 << 9) |
-				(1 << 11) | (1 << 12), 0x00001B60);
-		} else {/*(MIPIRX_ANALOG_BASE) = 0x102;*/
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 5) | (0 << 6) | (1 << 8) | (0 << 9) |
-				(0 << 11) | (0 << 12), 0x00001B60);
-		}
+		if (IS_4D1C) /* 4D1C: MIPIRX_ANALOG_A_BASE = 0x00001A42 */
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+				     (0 << 5) | (1 << 6) | (0 << 8) |
+				     (1 << 9) | (1 << 11) | (1 << 12),
+				     0x00001B60);
+		else /* MIPIRX_ANALOG_BASE = 0x102 */
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+				     (0 << 5) | (0 << 6) | (1 << 8) |
+				     (0 << 9) | (0 << 11) | (0 << 12),
+				     0x00001B60);
+
 		if (IS_CDPHY_COMBO)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+				     (0 << 0), 0x00000001);
 
-		if (IS_4D1C) {/*only 4d1c need set CSIB (MIPIRX_ANALOG_B_BASE) = 0x00001242*/
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 5) | (1 << 6) | (0 << 8) | (1 << 9) |
-				(0 << 11) | (1 << 12), 0x00001B60);
-		} else {/*(MIPIRX_ANALOG_BASE) = 0x102;*/
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 6) | (1 << 8) | (1 << 9) | (0 << 11) |
-				(0 << 12), 0x00001B40);
-		}
-		/* byte clock invert*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANAA8_CSI0A, (1 << 0) | (1 << 1) | (1 << 2), 0x00000007);
-		if (IS_4D1C) {
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANAA8_CSI0B, (1 << 0) | (1 << 1) | (1 << 2), 0x00000007);
-		}
-		/*start ANA EQ tuning*/
+		/* Only 4d1c need set CSIB: MIPIRX_ANALOG_B_BASE = 0x00001242 */
+		if (IS_4D1C)
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+				     (0 << 5) | (1 << 6) | (0 << 8) |
+				     (1 << 9) | (0 << 11) | (1 << 12),
+				     0x00001B60);
+		else /* MIPIRX_ANALOG_BASE = 0x102 */
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+				     (0 << 6) | (1 << 8) | (1 << 9) |
+				     (0 << 11) | (0 << 12),
+				     0x00001B40);
+
+		/* Byte clock invert */
+		write_master(pmipi_rx, MIPI_RX_ANAA8_CSI0A,
+			     (1 << 0) | (1 << 1) | (1 << 2), 0x00000007);
+		if (IS_4D1C)
+			write_master(pmipi_rx, MIPI_RX_ANAA8_CSI0B,
+				     (1 << 0) | (1 << 1) | (1 << 2),
+				     0x00000007);
+
+		/* Start ANA EQ tuning */
 		if (IS_CDPHY_COMBO) {
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0A, (1 << 4) | (1 << 6), 0x000000F0);
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0A, (1 << 20) | (1 << 22), 0x00F00000);
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0A, (1 << 20) | (1 << 22), 0x00F00000);
-
-
+			write_master(pmipi_rx, MIPI_RX_ANA18_CSI0A,
+				     (1 << 4) | (1 << 6), 0x000000F0);
+			write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0A,
+				     (1 << 20) | (1 << 22), 0x00F00000);
+			write_master(pmipi_rx, MIPI_RX_ANA20_CSI0A,
+				     (1 << 20) | (1 << 22), 0x00F00000);
 
 			if (IS_4D1C) { /* 4d1c */
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0B, (1 << 4) | (1 << 6), 0x000000F0);
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0B, (1 << 20) | (1 << 22), 0x00F00000);
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0B, (1 << 20) | (1 << 22), 0x00F00000);
+				write_master(pmipi_rx, MIPI_RX_ANA18_CSI0B,
+					     (1 << 4) | (1 << 6), 0x000000F0);
+				write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0B,
+					     (1 << 20) | (1 << 22),
+					     0x00F00000);
+				write_master(pmipi_rx, MIPI_RX_ANA20_CSI0B,
+					     (1 << 20) | (1 << 22),
+					     0x00F00000);
 			}
 		} else {
-			void *pDphy_ana_base = pMipirx;
-			SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA18_CSI1A, (1 << 4) | (1 << 6) |
-				(1 << 20) |	(1 << 22), 0x00F000F0);
-			SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA1C_CSI1A, (1 << 4) | (1 << 6), 0x000000F0);
+			write_master(pmipi_rx, MIPI_RX_ANA18_CSI1A,
+				     (1 << 4) | (1 << 6) | (1 << 20) |
+				     (1 << 22), 0x00F000F0);
+			write_master(pmipi_rx, MIPI_RX_ANA1C_CSI1A,
+				     (1 << 4) | (1 << 6), 0x000000F0);
 
 			if (IS_4D1C) { /* 4d1c */
-				SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA18_CSI1B, (1 << 4) | (1 << 6) |
-					(1 << 20) |	(1 << 22), 0x00F000F0);
-				SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA1C_CSI1B, (1 << 4) |
-					(1 << 6), 0x000000F0);
+				write_master(pmipi_rx,
+					     MIPI_RX_ANA18_CSI1B, (1 << 4) |
+					     (1 << 6) | (1 << 20) |
+					     (1 << 22), 0x00F000F0);
+				write_master(pmipi_rx,
+					     MIPI_RX_ANA1C_CSI1B, (1 << 4) |
+					     (1 << 6), 0x000000F0);
 			}
 		}
-		/*end ANA EQ tuning*/
-		SENINF_WRITE_REG(pMipiRx_base, MIPI_RX_ANA40_CSI0A, 0x90);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA24_CSI0A, (0x40 << 24), 0xFF000000);
+
+		/* End ANA EQ tuning */
+		seninf_write_reg(pmipi_rx_base, MIPI_RX_ANA40_CSI0A, 0x90);
+		write_master(pmipi_rx, MIPI_RX_ANA24_CSI0A,
+			     (0x40 << 24), 0xFF000000);
 		if (IS_4D1C)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA24_CSI0B, (0x40 << 24), 0xFF000000);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_WRAPPER80_CSI0A, (0 << 16), 0x00030000);
+			write_master(pmipi_rx, MIPI_RX_ANA24_CSI0B,
+				     (0x40 << 24), 0xFF000000);
+		write_master(pmipi_rx, MIPI_RX_WRAPPER80_CSI0A,
+			     (0 << 16), 0x00030000);
 		if (IS_4D1C)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_WRAPPER80_CSI0B, (0 << 16), 0x00030000);
-#ifdef CSI2_EFUSE_SET
-		/*Read Efuse value : termination control registers*/
-		Efuse(CalSel);
-#endif
-		/*ANA power on*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (1 << 3), 0x00000008);
+			write_master(pmipi_rx, MIPI_RX_WRAPPER80_CSI0B,
+				     (0 << 16), 0x00030000);
+		/* ANA power on */
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (1 << 3), 0x00000008);
 		if (IS_4D1C)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (1 << 3), 0x00000008);
-		udelay(30);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (1 << 3), 0x00000008);
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+				     (1 << 3), 0x00000008);
+		usleep_range(20, 40);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (1 << 3), 0x00000008);
 		if (IS_4D1C)
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (1 << 2), 0x00000004);
+			write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+				     (1 << 2), 0x00000004);
 		udelay(1);
 #ifdef CSI2_SW_OFFSET_CAL
-		PK_DBG("CSI offset calibration start");
+		pr_debug("CSI offset calibration start\n");
 		if (IS_CDPHY_COMBO) {
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0A, (1 << 0), 0x00000001);
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0A, (1 << 0), 0x00000001);
-			SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0A, (1 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA18_CSI0A,
+				     (1 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0A,
+				     (1 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA20_CSI0A,
+				     (1 << 0), 0x00000001);
 
 			if (IS_4D1C) {
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0B, (1 << 0), 0x00000001);
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0B, (1 << 0), 0x00000001);
-				SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0B, (1 << 0), 0x00000001);
+				write_master(pmipi_rx, MIPI_RX_ANA18_CSI0B,
+					     (1 << 0), 0x00000001);
+				write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0B,
+					     (1 << 0), 0x00000001);
+				write_master(pmipi_rx, MIPI_RX_ANA20_CSI0B,
+					     (1 << 0), 0x00000001);
 			}
 		} else {
-			void *pDphy_ana_base = pMipirx;
-
-			SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA18_CSI1A, (1 << 0) |
-				(1 << 16), 0x00010001);
-			SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA1C_CSI1A, (1 << 0), 0x00000001);
+			write_master(pmipi_rx, MIPI_RX_ANA18_CSI1A,
+				     (1 << 0) | (1 << 16), 0x00010001);
+			write_master(pmipi_rx, MIPI_RX_ANA1C_CSI1A,
+				     (1 << 0), 0x00000001);
 			if (IS_4D1C) {
-				SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA18_CSI1B, (1 << 0) |
-					(1 << 16), 0x00010001);
-				SENINF_WRITE_MASTER(pDphy_ana_base, MIPI_RX_ANA1C_CSI1B, (1 << 0), 0x00000001);
+				write_master(pmipi_rx, MIPI_RX_ANA18_CSI1B,
+					     (1 << 0) | (1 << 16), 0x00010001);
+				write_master(pmipi_rx, MIPI_RX_ANA1C_CSI1B,
+					     (1 << 0), 0x00000001);
 			}
 		}
 		udelay(1);
-		int status = 0;
-		int i = 0;
 
+		i = 0;
 		while (1) {
-			status = SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0A);
-			if ((IS_CDPHY_COMBO) &&
-			    (status & (1 << 0)) && (status & (1 << 3)) && (status & (1 << 5)))
+			status = seninf_read_reg(pmipi_rx, MIPI_RX_ANA48_CSI0A);
+			if ((IS_CDPHY_COMBO) && (status & (1 << 0)) &&
+			    (status & (1 << 3)) && (status & (1 << 5)))
 				break;
-			else if ((status & (1 << 3)) && (status & (1 << 4)) && (status & (1 << 5)))
+			else if ((status & (1 << 3)) && (status & (1 << 4)) &&
+				 (status & (1 << 5)))
 				break;
 
-			PK_DBG("CSIA offset calibration ongoing");
+			pr_debug("CSIA offset calibration ongoing\n");
 			i++;
 			if (i > 100) {
-				PK_DBG("CSIA offset calibration timeout");
+				pr_debug("CSIA offset calibration timeout\n");
 				break;
 			}
-			udelay(30);
+			usleep_range(20, 40);
 		}
 		if (IS_4D1C) {
 			i = 0;
-			status = 0;
 			while (1) {
-				status = SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0B);
-				if ((IS_CDPHY_COMBO) &&
-				    (status & (1 << 0)) && (status & (1 << 3)) && (status & (1 << 5)))
+				status = seninf_read_reg(pmipi_rx,
+							 MIPI_RX_ANA48_CSI0B);
+				if ((IS_CDPHY_COMBO) && (status & (1 << 0)) &&
+				    (status & (1 << 3)) && (status & (1 << 5)))
 					break;
-				else if ((status & (1 << 3)) && (status & (1 << 4)) && (status & (1 << 5)))
+				else if ((status & (1 << 3)) && (status &
+					 (1 << 4)) && (status & (1 << 5)))
 					break;
 
-				PK_DBG("CSIB offset calibration ongoing");
+				pr_debug("CSIB offset calibration ongoing\n");
 				i++;
 				if (i > 100) {
-					PK_DBG("CSIB offset calibration timeout");
+					pr_debug("offset calibration timeout\n");
 					break;
 				}
-				udelay(30);
+				usleep_range(20, 40);
 			}
 		}
-		PK_DBG("CSI offset calibration end MIPI_RX_ANA48_CSI0A 0x%x, MIPI_RX_ANA48_CSI0B 0x%x",
-		       SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0A),
-		       SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0B));
+		pr_debug("CSI offset calibration end 0x%x, 0x%x\n",
+			 seninf_read_reg(pmipi_rx, MIPI_RX_ANA48_CSI0A),
+			 seninf_read_reg(pmipi_rx, MIPI_RX_ANA48_CSI0B));
 #endif
-		if (IS_4D1C) { /* 4d1c (MIPIRX_CONFIG_CSI_BASE) =0xC9000000; */
-			SENINF_WRITE_MASTER(pMipiRxConf, MIPI_RX_CON24_CSI0, (1 << 24) | (2 << 26) |
-				(0 << 28) | (3 << 30), 0xFF000000);
-		} else { /* 2d1c (MIPIRX_CONFIG_CSI_BASE) =0xE4000000; */
-			SENINF_WRITE_MASTER(pMipiRxConf, MIPI_RX_CON24_CSI0, (0 << 24) | (1 << 26) |
-				(2 << 28) | (3 << 30), 0xFF000000);
+		if (IS_4D1C) { /* 4d1c: MIPIRX_CONFIG_CSI_BASE = 0xC9000000; */
+			write_master(pmipi_rx_conf, MIPI_RX_CON24_CSI0,
+				     (1 << 24) | (2 << 26) | (0 << 28) |
+				     (3 << 30), 0xFF000000);
+		} else { /* 2d1c: MIPIRX_CONFIG_CSI_BASE = 0xE4000000; */
+			write_master(pmipi_rx_conf, MIPI_RX_CON24_CSI0,
+				     (0 << 24) | (1 << 26) | (2 << 28) |
+				     (3 << 30), 0xFF000000);
 		}
-		PK_DBG("pCsiMipi->CSI2_IP %d, MIPI_RX_CON24_CSI0 0x%x",
-		       pCsiInfo->port, SENINF_READ_REG(pMipiRxConf, MIPI_RX_CON24_CSI0));
-		udelay(30);
-		/*D-PHY SW Delay Line calibration*/
-	} else { /*Cphy  setting for CSI0 */
-		/* byte clock invert*/
-		int status = 0;
-		int i = 0;
+		pr_debug("pcsi_mipi->CSI2_IP %d, MIPI_RX_CON24_CSI0 0x%x\n",
+			 csi_info->port,
+			 seninf_read_reg(pmipi_rx_conf, MIPI_RX_CON24_CSI0));
+		usleep_range(20, 40);
+		/* D-PHY SW Delay Line calibration */
+	} else { /* Cphy setting for CSI0 */
+		/* Byte clock invert */
+		write_master(pmipi_rx, MIPI_RX_ANAA8_CSI0A,
+			     (1 << 0) | (1 << 2), 0x00000005);
+		write_master(pmipi_rx, MIPI_RX_ANAA8_CSI0B,
+			     (1 << 0) | (1 << 2), 0x00000005);
+		/* EQ Power to Enhance Speed */
+		write_master(pmipi_rx, MIPI_RX_ANA18_CSI0A,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
+		write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0A,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
+		write_master(pmipi_rx, MIPI_RX_ANA20_CSI0A,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
+		write_master(pmipi_rx, MIPI_RX_ANA18_CSI0B,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
+		write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0B,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
+		write_master(pmipi_rx, MIPI_RX_ANA20_CSI0B,
+			     (1 << 6) | (1 << 22), 0x00C000C0);
 
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANAA8_CSI0A, (1 << 0) | (1 << 2), 0x00000005);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANAA8_CSI0B, (1 << 0) | (1 << 2), 0x00000005);
-		/*EQ Power to Enhance Speed*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0A, (1 << 6) | (1 << 22), 0x00C000C0);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0A, (1 << 6) | (1 << 22), 0x00C000C0);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0A, (1 << 6) | (1 << 22), 0x00C000C0);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0B, (1 << 6) | (1 << 22), 0x00C000C0);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0B, (1 << 6) | (1 << 22), 0x00C000C0);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0B, (1 << 6) | (1 << 22), 0x00C000C0);
+		/* CDR register setting */
 
-		/*CDR register setting*/
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x30)) = 0x06040404;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x3c)) = 0x06040404;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x34)) = 0x1;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x28)) = 0x1;
 
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x30)) = 0x06040404;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x3c)) = 0x06040404;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x34)) = 0x1;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x28)) = 0x1;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x1030)) =
+			0x06040404;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x103c)) =
+			0x06040404;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x1034)) = 0x1;
+		*((int *)(priv->csi2_rx[csi_info->port] + 0x1028)) = 0x1;
 
-
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x1030)) = 0x06040404;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x103c)) = 0x06040404;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x1034)) = 0x1;
-		*((int *)(priv->mpCSI2Rx[pCsiInfo->port] + 0x1028)) = 0x1;
-
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A,
-				    (1 << 0) | (0 << 5) | (0 << 6) | (0 << 8) | (0 << 9) | (0 < 11) |
-				    (0 < 12), 0x00001B61);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B,
-				    (1 << 0) | (0 << 5) | (0 << 6) | (0 << 8) | (0 << 9) | (0 < 11) |
-				    (0 < 12), 0x00001B61);
-
-#ifdef CSI2_EFUSE_SET
-		/*Read Efuse value : termination control registers*/
-		Efuse(CalSel);
-#endif
-		/*Power on DPHY*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (1 << 3), 0x00000008);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (1 << 3), 0x00000008);
-		udelay(30);
-		/*Enable LPF*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (1 << 2), 0x00000004);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (1 << 2), 0x00000004);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (1 << 0) | (0 << 5) | (0 << 6) | (0 << 8) |
+			     (0 << 9) | (0 < 11) | (0 < 12), 0x00001B61);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (1 << 0) | (0 << 5) | (0 << 6) | (0 << 8) |
+			     (0 << 9) | (0 < 11) | (0 < 12), 0x00001B61);
+		/* Power on DPHY */
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (1 << 3), 0x00000008);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (1 << 3), 0x00000008);
+		usleep_range(20, 40);
+		/* Enable LPF */
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (1 << 2), 0x00000004);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (1 << 2), 0x00000004);
 		udelay(1);
-		/*offset calibration*/
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0A, (1 << 0) | (1 << 16), 0x00010001);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0A, (1 << 0) | (1 << 16), 0x00010001);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0A, (1 << 0) | (1 << 16), 0x00010001);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA18_CSI0B, (1 << 0) | (1 << 16), 0x00010001);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA1C_CSI0B, (1 << 0) | (1 << 16), 0x00010001);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA20_CSI0B, (1 << 0) | (1 << 16), 0x00010001);
-
-
+		/* Offset calibration */
+		write_master(pmipi_rx, MIPI_RX_ANA18_CSI0A,
+			     (1 << 0) | (1 << 16), 0x00010001);
+		write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0A,
+			     (1 << 0) | (1 << 16), 0x00010001);
+		write_master(pmipi_rx, MIPI_RX_ANA20_CSI0A,
+			     (1 << 0) | (1 << 16), 0x00010001);
+		write_master(pmipi_rx, MIPI_RX_ANA18_CSI0B,
+			     (1 << 0) | (1 << 16), 0x00010001);
+		write_master(pmipi_rx, MIPI_RX_ANA1C_CSI0B,
+			     (1 << 0) | (1 << 16), 0x00010001);
+		write_master(pmipi_rx, MIPI_RX_ANA20_CSI0B,
+			     (1 << 0) | (1 << 16), 0x00010001);
 		udelay(1);
+
+		i = 0;
 		while (1) {
-			status = SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0A);
+			status = seninf_read_reg(pmipi_rx,
+						 MIPI_RX_ANA48_CSI0A);
 			if ((status & 0x3f) == 0x3f)
 				break;
 			i++;
 			if (i > 100) {
-				PK_DBG("CSIA offset calibration timeout");
+				pr_debug("CSIA offset calibration timeout\n");
 				break;
 			}
-			udelay(30);
+			usleep_range(20, 40);
 		}
 
 		i = 0;
-		status = 0;
 		while (1) {
-			status = SENINF_READ_REG(pMipirx, MIPI_RX_ANA48_CSI0B);
+			status = seninf_read_reg(pmipi_rx,
+						 MIPI_RX_ANA48_CSI0B);
 			if ((status & 0x3f) == 0x3f)
 				break;
 			i++;
 			if (i > 100) {
-				PK_DBG("CSIB offset calibration timeout");
+				pr_debug("CSIB offset calibration timeout\n");
 				break;
 			}
-			udelay(30);
+			usleep_range(20, 40);
 		}
 	}
 	/* End of CSI MIPI */
+
 	/* DPCM Enable */
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DPCM, 1 << ((pCsiMipi->dpcm == 0x2a)
-			 ? 15 : ((pCsiMipi->dpcm & 0xF) + 7)));
+	seninf_write_reg(pseninf, SENINF1_CSI2_DPCM,
+			 1 << ((pcsi_mipi->dpcm == 0x2a)
+			 ? 15 : ((pcsi_mipi->dpcm & 0xF) + 7)));
 
-	PK_DBG("CSI2-%d (cnt:%d) LaneNum:%d NCSI2_EN:%d HeadOrder:%d dpcm:%d\n",
-	       CalSel, SENINF_SETTLE_DELAY, (int)(pCsiMipi->dlaneNum + 1),
-	       (int)pCsiMipi->enable, (int)pCsiMipi->dataheaderOrder, (int)pCsiMipi->dpcm);
+	pr_debug("CSI2-%d cnt:%d LaneNum:%d CSI2_EN:%d HeadOrder:%d dpcm:%d\n",
+		 cal_sel, SENINF_SETTLE_DELAY,
+		 (int)(pcsi_mipi->data_lane_num + 1), (int)pcsi_mipi->enable,
+		 (int)pcsi_mipi->data_header_order, (int)pcsi_mipi->dpcm);
 
-	/*Settle delay*/
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_LNRD_TIMING, (SENINF_SETTLE_DELAY << 8), 0x0000FF00);
-	/*CSI2 control*/
-	if (pCsiMipi->csi_type != CSI2_2_5G_CPHY) { /*DPhy*/
-		SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_CTL, (SENINF_READ_REG(pSeninf, SENINF1_CSI2_CTL)
-				 | (pCsiMipi->dataheaderOrder << 16) | (pCsiMipi->enable << 4) | (((1 <<
-						 (pCsiMipi->dlaneNum + 1)) - 1))));
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_RESYNC_MERGE_CTL, (0 << 10) | (0 << 11) |
-			(3 << 0), 0x00000C07);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_MODE, (0 << 0) | (0 << 8), 0x000007FF);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_DPHY_SYNC, (0xff00 << 0) |
-			(0x001d << 16), 0xFFFFFFFF);
-		SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_SPARE0,
-				 SENINF_READ_REG(pSeninf, SENINF1_CSI2_SPARE0) & 0xFFFFFFFE);
-	} else { /*CPhy*/
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_LNRD_TIMING, (0 << 0), 0x000000FF);
-		SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_CTL, (SENINF_READ_REG(pSeninf,
-				 SENINF1_CSI2_CTL) | pCsiMipi->dataheaderOrder << 16));
-		temp =
-			(pCsiMipi->dlaneNum == SENSOR_MIPI_1_LANE) ? 1 :
-			(pCsiMipi->dlaneNum == SENSOR_MIPI_2_LANE) ? 2 :
-			(pCsiMipi->dlaneNum == SENSOR_MIPI_3_LANE) ? 4 : 5;
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_MODE, (temp << 8), 0x00000700);
-		temp = pCsiMipi->dlaneNum >= SENSOR_MIPI_1_LANE;
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTRL_TRIO_CON, (temp << 0), 0x00000001);
-		temp = pCsiMipi->dlaneNum >= SENSOR_MIPI_2_LANE;
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTRL_TRIO_CON, (temp << 2), 0x00000004);
-		temp = pCsiMipi->dlaneNum >= SENSOR_MIPI_3_LANE;
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTRL_TRIO_CON, (temp << 4), 0x00000010);
-		temp = pCsiMipi->dlaneNum >= SENSOR_MIPI_4_LANE;
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTRL_TRIO_CON, (temp << 6), 0x00000040);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_MODE, (0x2 << 0), 0x000000FF);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_RESYNC_MERGE_CTL, (3 << 0) | (0 << 10) |
-			(1 << 11), 0x00000C07);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_SYNC_RESYNC_CTL, (1 << 0), 0x00000007);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_POST_DETECT_CTL, (1 << 1), 0x00000002);
+	/* Settle delay */
+	write_master(pseninf, SENINF1_CSI2_LNRD_TIMING,
+		     (SENINF_SETTLE_DELAY << 8), 0x0000FF00);
+	/* CSI2 control */
+	if (pcsi_mipi->csi_type != CSI2_2_5G_CPHY) { /* DPhy */
+		seninf_write_reg(pseninf, SENINF1_CSI2_CTL,
+				 (seninf_read_reg(pseninf, SENINF1_CSI2_CTL) |
+				 (pcsi_mipi->data_header_order << 16) |
+				 (pcsi_mipi->enable << 4) |
+				 (((1 << (pcsi_mipi->data_lane_num + 1)) - 1)
+				 )));
+		write_master(pseninf, SENINF1_CSI2_RESYNC_MERGE_CTL,
+			     (0 << 10) | (0 << 11) | (3 << 0), 0x00000C07);
+		write_master(pseninf, SENINF1_CSI2_MODE,
+			     (0 << 0) | (0 << 8), 0x000007FF);
+		write_master(pseninf, SENINF1_CSI2_DPHY_SYNC,
+			     (0xff00 << 0) | (0x001d << 16), 0xFFFFFFFF);
+		seninf_write_reg(pseninf, SENINF1_CSI2_SPARE0,
+				 seninf_read_reg(pseninf, SENINF1_CSI2_SPARE0)
+				 & 0xFFFFFFFE);
+	} else {
+		/* CPhy */
+		unsigned int temp;
 
-		SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_SPARE0,
-			SENINF_READ_REG(pSeninf, SENINF1_CSI2_SPARE0) | 0x1);
+		write_master(pseninf, SENINF1_CSI2_LNRD_TIMING,
+			     (0 << 0), 0x000000FF);
+		seninf_write_reg(pseninf, SENINF1_CSI2_CTL,
+				 (seninf_read_reg(pseninf, SENINF1_CSI2_CTL) |
+				 pcsi_mipi->data_header_order << 16));
+		temp = (pcsi_mipi->data_lane_num == SENSOR_MIPI_1_LANE) ? 1 :
+			(pcsi_mipi->data_lane_num == SENSOR_MIPI_2_LANE) ? 2 :
+			(pcsi_mipi->data_lane_num == SENSOR_MIPI_3_LANE) ?
+			4 : 5;
+		write_master(pseninf, SENINF1_CSI2_MODE,
+			     (temp << 8), 0x00000700);
+		temp = pcsi_mipi->data_lane_num >= SENSOR_MIPI_1_LANE;
+		write_master(pseninf, SENINF1_CSI2_CTRL_TRIO_CON,
+			     (temp << 0), 0x00000001);
+		temp = pcsi_mipi->data_lane_num >= SENSOR_MIPI_2_LANE;
+		write_master(pseninf, SENINF1_CSI2_CTRL_TRIO_CON,
+			     (temp << 2), 0x00000004);
+		temp = pcsi_mipi->data_lane_num >= SENSOR_MIPI_3_LANE;
+		write_master(pseninf, SENINF1_CSI2_CTRL_TRIO_CON,
+			     (temp << 4), 0x00000010);
+		temp = pcsi_mipi->data_lane_num >= SENSOR_MIPI_4_LANE;
+		write_master(pseninf, SENINF1_CSI2_CTRL_TRIO_CON,
+			     (temp << 6), 0x00000040);
+		write_master(pseninf, SENINF1_CSI2_MODE,
+			     (0x2 << 0), 0x000000FF);
+		write_master(pseninf, SENINF1_CSI2_RESYNC_MERGE_CTL,
+			     (3 << 0) | (0 << 10) | (1 << 11), 0x00000C07);
+		write_master(pseninf, SENINF1_SYNC_RESYNC_CTL,
+			     (1 << 0), 0x00000007);
+		write_master(pseninf, SENINF1_POST_DETECT_CTL,
+			     (1 << 1), 0x00000002);
+
+		seninf_write_reg(pseninf, SENINF1_CSI2_SPARE0,
+				 seninf_read_reg(pseninf, SENINF1_CSI2_SPARE0)
+				 | 0x1);
 	}
 
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_CTL, (0 << 27) | (0 << 7) |
-		(1 << 25), 0x0A000080);
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CSI2_HS_TRAIL, (SENINF_HS_TRAIL_PARAMETER << 0),
-		0x000000FF);
+	write_master(pseninf, SENINF1_CSI2_CTL, (0 << 27) | (0 << 7) |
+		     (1 << 25), 0x0A000080);
+	write_master(pseninf, SENINF1_CSI2_HS_TRAIL,
+		     (SENINF_HS_TRAIL_PARAMETER << 0), 0x000000FF);
 
-	/* set debug port to output packet number */
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_DGB_SEL, 0x8000001A);
-	/*Enable CSI2 IRQ mask*/
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_INT_EN, 0xFFFFFFFF); /* turn on all interrupt */
-	/*write clear CSI2 IRQ*/
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_INT_STATUS, 0xFFFFFFFF);
-	/*Enable CSI2 Extend IRQ mask*/
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_INT_EN_EXT, 0x0000001f);/* turn on all interrupt */
+	/* Set debug port to output packet number */
+	seninf_write_reg(pseninf, SENINF1_CSI2_DGB_SEL, 0x8000001A);
+	/* Enable CSI2 IRQ mask */
+	/* Turn on all interrupt */
+	seninf_write_reg(pseninf, SENINF1_CSI2_INT_EN, 0xFFFFFFFF);
+	/* Write clear CSI2 IRQ */
+	seninf_write_reg(pseninf, SENINF1_CSI2_INT_STATUS, 0xFFFFFFFF);
+	/* Enable CSI2 Extend IRQ mask */
+	/* Turn on all interrupt */
+	seninf_write_reg(pseninf, SENINF1_CSI2_INT_EN_EXT, 0x0000001f);
 
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, (1 << 7), 0x00000080);
+	write_master(pseninf, SENINF1_CTRL, (1 << 7), 0x00000080);
 	udelay(1);
-	SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, (0 << 7), 0x00000080);
+	write_master(pseninf, SENINF1_CTRL, (0 << 7), 0x00000080);
 
-
-	return ret;
+	return 0;
 }
 
-
-static int powerOff(struct seninf *priv, void *pCsi)
+static int power_off(struct _seninf *priv, void *pcsi)
 {
-	int ret = 0;
-	struct seninf_csi_mipi *pCsiMipi = (struct seninf_csi_mipi *)pCsi;
-	struct seninf_csi_info *pCsiInfo = pCsiMipi->pCsiInfo;
-	void *pMipirx = priv->mpCSI2Rx[pCsiInfo->port];
-	void *pSeninf = priv->mpSeninfCtrl[pCsiInfo->seninf];
+	struct seninf_csi_mipi *pcsi_mipi = (struct seninf_csi_mipi *)pcsi;
+	struct seninf_csi_info *csi_info = pcsi_mipi->csi_info;
+	void *pmipi_rx = priv->csi2_rx[csi_info->port];
+	void *pseninf = priv->seninf_ctrl[csi_info->seninf];
 
-	/* disable CSI2(2.5G) first*/
-	SENINF_WRITE_REG(pSeninf, SENINF1_CSI2_CTL,
-	SENINF_READ_REG(pSeninf, SENINF1_CSI2_CTL) & 0xFFFFFFE0);
-	/* disable mipi BG */
-	switch (pCsiInfo->port) {
+	/* Disable CSI2(2.5G) first */
+	seninf_write_reg(pseninf, SENINF1_CSI2_CTL,
+			 seninf_read_reg(pseninf, SENINF1_CSI2_CTL)
+			 & 0xFFFFFFE0);
+	/* Disable mipi BG */
+	switch (csi_info->port) {
 	case CFG_CSI_PORT_0A:
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 3) | (0 << 2), 0x0000000C);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (0 << 3) | (0 << 2), 0x0000000C);
 		break;
 	case CFG_CSI_PORT_0B:
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 3) | (0 << 2), 0x0000000C);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (0 << 3) | (0 << 2), 0x0000000C);
 		break;
 	default:
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0A, (0 << 3) | (0 << 2), 0x0000000C);
-		SENINF_WRITE_MASTER(pMipirx, MIPI_RX_ANA00_CSI0B, (0 << 3) | (0 << 2), 0x0000000C);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0A,
+			     (0 << 3) | (0 << 2), 0x0000000C);
+		write_master(pmipi_rx, MIPI_RX_ANA00_CSI0B,
+			     (0 << 3) | (0 << 2), 0x0000000C);
 		break;
 	}
 
-	return ret;
+	return 0;
 }
 
 static int seninf_subscribe_event(struct v4l2_subdev *sd,
@@ -667,12 +687,11 @@ static int seninf_subscribe_event(struct v4l2_subdev *sd,
 	}
 }
 
-#if 1
-static int map_fmt(struct seninf *priv)
+static int map_fmt(struct _seninf *priv)
 {
-	int fmtidx = 0;
+	int fmtidx;
 
-	switch (priv->format) {
+	switch (priv->fmt.format.code) {
 	case MEDIA_BUS_FMT_SBGGR8_1X8:
 	case MEDIA_BUS_FMT_SGBRG8_1X8:
 	case MEDIA_BUS_FMT_SGRBG8_1X8:
@@ -709,98 +728,127 @@ static int map_fmt(struct seninf *priv)
 		priv->dpcm = 0;
 		break;
 	default:
+		fmtidx = 0;
 		WARN(1, "CSI2: pixel format %08x unsupported!\n",
-		     priv->format);
+		     priv->fmt.format.code);
 	}
 	return fmtidx;
 }
-#endif
 
-static int seninf_set_fmt(struct v4l2_subdev *sd, struct v4l2_subdev_pad_config *cfg,
-							struct v4l2_subdev_format *fmt)
+static void init_fmt(struct _seninf *priv)
 {
-	struct seninf *priv = container_of(sd, struct seninf, subdev);
-	priv->format = fmt->format.code;
-	PK_DBG("priv->format 0x%x", priv->format);
+	priv->fmt.format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
+	priv->fmt.format.width = DEFAULT_WIDTH;
+	priv->fmt.format.height = DEFAULT_HEIGHT;
+	priv->fmt.format.field = V4L2_FIELD_NONE;
+	priv->fmt.format.colorspace = V4L2_COLORSPACE_SRGB;
+	priv->fmt.format.xfer_func = V4L2_XFER_FUNC_DEFAULT;
+	priv->fmt.format.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	priv->fmt.format.quantization = V4L2_QUANTIZATION_DEFAULT;
+}
+
+static int seninf_set_fmt(struct v4l2_subdev *sd,
+			  struct v4l2_subdev_pad_config *cfg,
+			  struct v4l2_subdev_format *fmt)
+{
+	struct _seninf *priv = container_of(sd, struct _seninf, subdev);
+
+	if (fmt->format.code == 0 || fmt->format.code == ~0U)
+		fmt->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
+
+	priv->fmt.format.code = fmt->format.code;
+	priv->fmt.format.width = fmt->format.width;
+	priv->fmt.format.height = fmt->format.height;
+
+	pr_debug("set format 0x%x\n", priv->fmt.format.code);
+
+	return 0;
+}
+
+static int seninf_get_fmt(struct v4l2_subdev *sd,
+			  struct v4l2_subdev_pad_config *cfg,
+			  struct v4l2_subdev_format *fmt)
+{
+	struct _seninf *priv = container_of(sd, struct _seninf, subdev);
+
+	fmt->format.code = priv->fmt.format.code;
+	fmt->format.width = priv->fmt.format.width;
+	fmt->format.height = priv->fmt.format.height;
+	fmt->format.field = priv->fmt.format.field;
+	fmt->format.colorspace = priv->fmt.format.colorspace;
+	fmt->format.xfer_func = priv->fmt.format.xfer_func;
+	fmt->format.ycbcr_enc = priv->fmt.format.ycbcr_enc;
+	fmt->format.quantization = priv->fmt.format.quantization;
+
+	pr_debug("get format 0x%x\n", priv->fmt.format.code);
 	return 0;
 }
 
 static int seninf_s_stream(struct v4l2_subdev *sd, int on)
 {
-	struct seninf *priv = container_of(sd, struct seninf, subdev);
-	int ret = 0;
-	struct seninf_csi_mipi csiMipi;
-	unsigned int inDataType = RAW_10BIT_FMT;
-	struct sensor_vc_info_struct vcInfo;
-	unsigned int muxSelect;
-	unsigned int pixelMode = ONE_PIXEL_MODE;
-	struct seninf_csi_info *pCsiInfo;
+	struct _seninf *priv = container_of(sd, struct _seninf, subdev);
+	struct seninf_csi_mipi csi_mipi;
+	struct seninf_csi_info *csi_info;
+	unsigned int input_data_type = RAW_10BIT_FMT;
+	unsigned int mux_select = 0;
+	unsigned int pixel_mode = ONE_PIXEL_MODE;
 	unsigned int port;
-	unsigned int seninfSrc;
+	unsigned int seninf_src;
+	unsigned char sensor_hsync_polarity = SENSOR_CLOCK_POLARITY_LOW;
+	unsigned char sensor_vsync_polarity = SENSOR_CLOCK_POLARITY_LOW;
+	unsigned char sensor_packet_ecc_order = 1;
+	unsigned char sensor_mipi_lane_num =
+		priv->ep[priv->port].bus.mipi_csi2.num_data_lanes;
+	unsigned int mipi_sensor_type = MIPI_OPHY_NCSI2;
+	void *pseninf = priv->seninf_hw;
 
-	unsigned char SensorHsyncPolarity = SENSOR_CLOCK_POLARITY_LOW;
-	unsigned char SensorVsyncPolarity = SENSOR_CLOCK_POLARITY_LOW;
-	unsigned char SensorPacketECCOrder = 1;
-	unsigned char SensorMIPILaneNumber =  priv->ep[priv->port].bus.mipi_csi2.num_data_lanes;
-	unsigned int MIPIsensorType = MIPI_OPHY_NCSI2;
-	void *pSeninf = priv->mpSeninfHw;
-
-	priv->muxSelect = muxSelect = 0; /* seninfMUXArbitration */
+	priv->mux_select = mux_select;
 	port = priv->port;
-	pCsiInfo = getCSIInfo(priv, port);
-	seninfSrc = pCsiInfo->seninf;
-	PK_DBG("seninf pCsiInfo->seninf(%d) port(%d)\n", pCsiInfo->seninf, pCsiInfo->port);
+	csi_info = get_csi_info(priv, port);
+	seninf_src = csi_info->seninf;
 
-	/*configureMipi*/
-	csiMipi.enable          = 1;
-	csiMipi.dataheaderOrder = SensorPacketECCOrder;
-	csiMipi.dlaneNum        = SensorMIPILaneNumber - 1;
-	csiMipi.csi_type        = (MIPIsensorType == MIPI_CPHY) ? CSI2_2_5G_CPHY : CSI2_2_5G;
-	csiMipi.pCsiInfo        = pCsiInfo;
+	pr_debug("seninf csi_info->seninf(%d) port(%d)\n",
+		 csi_info->seninf, csi_info->port);
 
-	csiMipi.padSel = PAD_10BIT;
-	csiMipi.dpcm = 0;
-	inDataType = (unsigned int)map_fmt(priv);
-	csiMipi.dpcm = priv->dpcm;
+	/* Configure Mipi */
+	csi_mipi.enable = 1;
+	csi_mipi.data_header_order = sensor_packet_ecc_order;
+	csi_mipi.data_lane_num = sensor_mipi_lane_num - 1;
+	csi_mipi.csi_type = (mipi_sensor_type == MIPI_CPHY)
+		? CSI2_2_5G_CPHY : CSI2_2_5G;
+	csi_mipi.csi_info = csi_info;
+
+	csi_mipi.pad_sel = PAD_10BIT;
+	csi_mipi.dpcm = 0;
+	input_data_type = (unsigned int)map_fmt(priv);
+	csi_mipi.dpcm = priv->dpcm;
 
 	if (on) {
 		/* Configure timestamp */
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL, (1 << 0), 0x00000001);
-		SENINF_WRITE_MASTER(pSeninf, SENINF1_CTRL_EXT, (1 << 6), 0x00000040);
-		SENINF_WRITE_REG(pSeninf, SENINF_TG1_TM_STP, SENINF_TIMESTAMP_STEP);
-		memcpy((void *)&vcInfo, (void *)&SENSOR_VC_INFO[0],
-		       sizeof(struct sensor_vc_info_struct));
+		write_master(pseninf, SENINF1_CTRL, (1 << 0), 0x00000001);
+		write_master(pseninf, SENINF1_CTRL_EXT, (1 << 6), 0x00000040);
+		seninf_write_reg(pseninf, SENINF_TG1_TM_STP,
+				 SENINF_TIMESTAMP_STEP);
 
-		ret = setSeninfVC(
-			      priv,
-			      pCsiInfo->seninf,
-			      (vcInfo.VC0_DataType << 2) | (vcInfo.VC0_ID & 0x03),
-			      (vcInfo.VC1_DataType << 2) | (vcInfo.VC1_ID & 0x03),
-			      (vcInfo.VC2_DataType << 2) | (vcInfo.VC2_ID & 0x03),
-			      (vcInfo.VC3_DataType << 2) | (vcInfo.VC3_ID & 0x03),
-			      (vcInfo.VC4_DataType << 2) | (vcInfo.VC4_ID & 0x03),
-			      (vcInfo.VC5_DataType << 2) | (vcInfo.VC5_ID & 0x03));
+		set_csi_mipi(priv, (struct seninf_csi_mipi *)&csi_mipi);
 
-		setSeninfCsiMipi(priv, (struct seninf_csi_mipi *)&csiMipi);
+		enable_mux(priv, mux_select);
+		set_mux_ctrl(priv, mux_select, sensor_hsync_polarity ? 0 : 1,
+			     sensor_vsync_polarity ? 0 : 1,
+			     MIPI_SENSOR, input_data_type, pixel_mode);
 
-		enableMUX(priv, muxSelect);
-		setSeninfMuxCtrl(priv, muxSelect,
-				 SensorHsyncPolarity ? 0 : 1,
-				 SensorVsyncPolarity ? 0 : 1,
-				 MIPI_SENSOR,
-				 inDataType,
-				 pixelMode);
-
-		setSeninfTopMuxCtrl(priv, muxSelect, seninfSrc);
-		SENINF_WRITE_REG(pSeninf, SENINF_TOP_CAM_MUX_CTRL, 0x0);
+		set_top_mux_ctrl(priv, mux_select, seninf_src);
+		seninf_write_reg(pseninf, SENINF_TOP_CAM_MUX_CTRL, 0x0);
 	} else {
-		powerOff(priv, &csiMipi);
+		power_off(priv, &csi_mipi);
 	}
+
 	return 0;
 };
 
 static const struct v4l2_subdev_pad_ops seninf_subdev_pad_ops = {
 	.set_fmt = seninf_set_fmt,
+	.get_fmt = seninf_get_fmt,
 };
 
 static const struct v4l2_subdev_video_ops seninf_subdev_video_ops = {
@@ -808,7 +856,6 @@ static const struct v4l2_subdev_video_ops seninf_subdev_video_ops = {
 };
 
 static struct v4l2_subdev_core_ops seninf_subdev_core_ops = {
-	.s_power		= seninf_s_power,
 	.subscribe_event	= seninf_subscribe_event,
 	.unsubscribe_event	= v4l2_event_subdev_unsubscribe,
 };
@@ -824,27 +871,28 @@ static int seninf_link_setup(struct media_entity *entity,
 			     const struct media_pad *remote, u32 flags)
 {
 	struct v4l2_subdev *sd;
-	struct seninf *priv;
+	struct _seninf *priv;
 
 	sd = media_entity_to_v4l2_subdev(entity);
 	priv = v4l2_get_subdevdata(sd);
-	PK_DBG("@1 mtk_seninf: remote %d(%d), local %d(%d)", remote->entity->graph_obj.id,
-		remote->index, local->entity->graph_obj.id, local->index);
-	PK_DBG("local->flags %d flags %d", local->flags, flags);
-	//link seninf-p1
+	pr_debug("mtk_seninf: remote %d-%d, local %d-%d\n",
+		 remote->entity->graph_obj.id, remote->index,
+		 local->entity->graph_obj.id, local->index);
+	pr_debug("local->flags %d flags %d\n", local->flags, flags);
+
 	if ((local->flags & MEDIA_PAD_FL_SOURCE) &&
 	    (flags & MEDIA_LNK_FL_ENABLED)) {
-		PK_DBG("set seninf port %d", local->index);
-		priv->muxSelect = local->index;
-		//switch(local->index)	//select TG Mux
+		pr_debug("set cam mux %d\n", local->index);
+		/* Select cam mux */
+		priv->mux_select = local->index;
 	}
 
 	if ((local->flags & MEDIA_PAD_FL_SINK) &&
 	    (flags & MEDIA_LNK_FL_ENABLED)) {
-		PK_DBG("link sensor-seninf");
+		pr_debug("set port\n", local->index);
+		/* Select port */
 		priv->port = local->index;
 	}
-	//seninf internal use force enable create link
 
 	return 0;
 }
@@ -854,32 +902,81 @@ static const struct media_entity_operations seninf_media_ops = {
 	.link_validate = v4l2_subdev_link_validate,
 };
 
+static int mtk_seninf_notifier_bound(struct v4l2_async_notifier *notifier,
+				     struct v4l2_subdev *sd,
+				     struct v4l2_async_subdev *asd)
+{
+	struct _seninf *priv = container_of(notifier, struct _seninf, notifier);
+	struct device_node *node;
+	unsigned int pad, ret;
+
+	node = to_of_node(sd->fwnode);
+	pad = (node && !strcmp(node->name, SUBDEV_SENSOR_MAIN_NAME)) ?
+		MTK_CAM_SENINF_PAD_MAIN_SINK : MTK_CAM_SENINF_PAD_SUB_SINK;
+
+	dev_info(priv->dev, "%s bounded with pad:%d\n", sd->entity.name, pad);
+
+	ret = media_create_pad_link(&sd->entity, 0,
+				    &priv->subdev.entity, pad, 0);
+	if (ret) {
+		dev_err(priv->dev,
+			"failed to create link for %s\n", sd->entity.name);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void mtk_seninf_notifier_unbind(struct v4l2_async_notifier *notifier,
+				       struct v4l2_subdev *sd,
+				       struct v4l2_async_subdev *asd)
+{
+	struct _seninf *priv = container_of(notifier, struct _seninf, notifier);
+
+	dev_info(priv->dev, "%s is unbounded\n", sd->entity.name);
+}
+
+static const struct v4l2_async_notifier_operations mtk_seninf_async_ops = {
+	.bound = mtk_seninf_notifier_bound,
+	.unbind = mtk_seninf_notifier_unbind,
+};
+
+static int mtk_seninf_fwnode_parse(struct device *dev,
+				   struct v4l2_fwnode_endpoint *vep,
+				   struct v4l2_async_subdev *asd)
+{
+	return 0;
+}
+
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 static int seninf_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	struct seninf *priv = container_of(sd, struct seninf, subdev);
-	int ret = 0;
+	struct _seninf *priv = container_of(sd, struct _seninf, subdev);
+	int ret;
 
 	ret = pm_runtime_get_sync(priv->dev);
-	if (ret < 0)
+	if (ret < 0) {
 		dev_err(priv->dev, "Failed to pm_runtime_get_sync: %d\n", ret);
+		return ret;
+	}
 
 	clk_prepare_enable(priv->cam_clk);
 	clk_prepare_enable(priv->top_mux_clk);
-	return 0;
+
+	return ret;
 }
 
 static int seninf_close(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	struct seninf *priv = container_of(sd, struct seninf, subdev);
+	struct _seninf *priv = container_of(sd, struct _seninf, subdev);
 
 	clk_disable_unprepare(priv->top_mux_clk);
 	clk_disable_unprepare(priv->cam_clk);
 	pm_runtime_put(priv->dev);
+
 	return 0;
 }
 #endif
-
 
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 static const struct v4l2_subdev_internal_ops seninf_internal_ops = {
@@ -888,76 +985,74 @@ static const struct v4l2_subdev_internal_ops seninf_internal_ops = {
 };
 #endif
 
-static irqreturn_t seninf_irq(int Irq, void *DeviceId)
+static irqreturn_t seninf_irq(int irq, void *device_id)
 {
-#if 0
-	seninf_dump_reg();
-#endif
 	return IRQ_HANDLED;
 }
 
-static int seninf_enable_test_pattern(struct seninf *priv, u32 pattern)
+static int seninf_enable_test_pattern(struct _seninf *priv, u32 pattern)
 {
-	void *pSeninf = priv->mpSeninfHw;
+	void *pseninf = priv->seninf_hw;
 
 	switch (pattern) {
 	case TEST_DISABLED:
 	case TEST_PATTERN_MODE:
 		break;
 	case TEST_DEBUG_MODE:
-		/*Sensor Interface Control */
-		PK_DBG("SENINF_CSI2_CTL SENINF1(0x%x), SENINF2(0x%x), SENINF3(0x%x), SENINF5(0x%x)\n",
-		       SENINF_READ_REG(pSeninf, SENINF1_CSI2_CTL), SENINF_READ_REG(pSeninf, SENINF2_CSI2_CTL),
-		       SENINF_READ_REG(pSeninf, SENINF3_CSI2_CTL), SENINF_READ_REG(pSeninf, SENINF5_CSI2_CTL));
-
-		do {
-			/*read width/height*/
-			/*read interrupt status*/
-			PK_DBG("SENINF1_IRQ(0x%x), SENINF2_IRQ(0x%x), SENINF3_IRQ(0x%x), SENINF5_IRQ(0x%x),\n",
-			       SENINF_READ_REG(pSeninf, SENINF1_CSI2_INT_STATUS),
-			       SENINF_READ_REG(pSeninf, SENINF2_CSI2_INT_STATUS),
-			       SENINF_READ_REG(pSeninf, SENINF3_CSI2_INT_STATUS),
-			       SENINF_READ_REG(pSeninf, SENINF5_CSI2_INT_STATUS));
-			/*Mux1 */
-			PK_DBG("SENINF1_MUX_CTRL(0x%x), SENINF1_MUX_INTSTA(0x%x), SENINF1_MUX_DEBUG_2(0x%x)\n",
-			       SENINF_READ_REG(pSeninf, SENINF1_MUX_CTRL),
-			       SENINF_READ_REG(pSeninf, SENINF1_MUX_INTSTA),
-			       SENINF_READ_REG(pSeninf, SENINF1_MUX_DEBUG_2));
-			if (SENINF_READ_REG(pSeninf, SENINF1_MUX_INTSTA) & 0x1) {
-				SENINF_WRITE_REG(pSeninf, SENINF1_MUX_INTSTA, 0xffffffff);
-				udelay(SENINF_DRV_DEBUG_DELAY);
-				PK_DBG("reset overrun, MUX_CTRL(0x%x), MUX_INTSTA(0x%x), MUX_DEBUG_2(0x%x)\n",
-				       SENINF_READ_REG(pSeninf, SENINF1_MUX_CTRL),
-				       SENINF_READ_REG(pSeninf, SENINF1_MUX_INTSTA),
-				       SENINF_READ_REG(pSeninf, SENINF1_MUX_DEBUG_2));
-			}
-
-		} while (0);
+		/* Sensor Interface Control */
+		pr_debug("SENINF_CSI2_CTL SENINF1:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+			 seninf_read_reg(pseninf, SENINF1_CSI2_CTL),
+			 seninf_read_reg(pseninf, SENINF2_CSI2_CTL),
+			 seninf_read_reg(pseninf, SENINF3_CSI2_CTL),
+			 seninf_read_reg(pseninf, SENINF5_CSI2_CTL));
+		/* Read width/height */
+		/* Read interrupt status */
+		pr_debug("SENINF1_IRQ:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+			 seninf_read_reg(pseninf, SENINF1_CSI2_INT_STATUS),
+			 seninf_read_reg(pseninf, SENINF2_CSI2_INT_STATUS),
+			 seninf_read_reg(pseninf, SENINF3_CSI2_INT_STATUS),
+			 seninf_read_reg(pseninf, SENINF5_CSI2_INT_STATUS));
+		/* Mux1 */
+		pr_debug("SENINF1_MUX_CTRL:0x%x, INTSTA:0x%x, DEBUG_2(0x%x)\n",
+			 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
+			 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
+			 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
+		if (seninf_read_reg(pseninf, SENINF1_MUX_INTSTA) & 0x1) {
+			seninf_write_reg(pseninf, SENINF1_MUX_INTSTA,
+					 0xffffffff);
+			udelay(SENINF_DRV_DEBUG_DELAY);
+			pr_debug("overrun CTRL:%x INTSTA:%x DEBUG_2:%x\n",
+				 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
+				 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
+				 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
+		}
 		break;
 	default:
-		dev_warn(priv->dev, "%s Unhandled testcase:%d\n", __func__, pattern);
+		dev_warn(priv->dev, "%s Unhandled testcase:%d\n",
+			 __func__, pattern);
 		break;
 	}
 
 	return 0;
 }
 
-
 static int seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 {
-	struct seninf *priv = container_of(ctrl->handler,
-					     struct seninf, ctrl_handler);
-	int ret = 0;
+	struct _seninf *priv = container_of(ctrl->handler,
+					     struct _seninf, ctrl_handler);
+	int ret;
 
 	switch (ctrl->id) {
 	case V4L2_CID_TEST_PATTERN:
 		ret = seninf_enable_test_pattern(priv, ctrl->val);
 		break;
 	default:
+		ret = 0;
 		dev_warn(priv->dev, "%s Unhandled id:0x%x, val:0x%x\n",
 			 __func__, ctrl->id, ctrl->val);
 		break;
 	}
+
 	return ret;
 }
 
@@ -971,19 +1066,20 @@ static const char * const seninf_test_pattern_menu[] = {
 	"test_debug_mode",
 };
 
-static int seninf_initialize_controls(struct seninf *priv)
+static int seninf_initialize_controls(struct _seninf *priv)
 {
 	struct v4l2_ctrl_handler *handler;
-	int ret = 0;
+	int ret;
 
 	handler = &priv->ctrl_handler;
 	ret = v4l2_ctrl_handler_init(handler, 2);
 	if (ret)
 		return ret;
-	priv->test_pattern = v4l2_ctrl_new_std_menu_items(handler,
-				&seninf_ctrl_ops, V4L2_CID_TEST_PATTERN,
-				ARRAY_SIZE(seninf_test_pattern_menu) - 1,
-				0, 0, seninf_test_pattern_menu);
+	priv->test_pattern =
+	v4l2_ctrl_new_std_menu_items(handler, &seninf_ctrl_ops,
+				     V4L2_CID_TEST_PATTERN,
+				     ARRAY_SIZE(seninf_test_pattern_menu) - 1,
+				     0, 0, seninf_test_pattern_menu);
 
 	if (handler->error) {
 		ret = handler->error;
@@ -993,41 +1089,41 @@ static int seninf_initialize_controls(struct seninf *priv)
 	}
 
 	priv->subdev.ctrl_handler = handler;
-
 	return 0;
 
 err_free_handler:
 	v4l2_ctrl_handler_free(handler);
 
 	return ret;
-
 }
-
 
 static int seninf_probe(struct platform_device *pdev)
 {
 	struct resource *res;
-	unsigned int irq;
-	int i = 0;
-	int ret = 0;
-	struct seninf *priv;
+	struct _seninf *priv;
 	struct v4l2_subdev *sd;
-	struct device_node *endpoint = NULL;
+	struct device_node *endpoint;
 	struct device *dev = &pdev->dev;
 	struct media_pad *pads;
-	unsigned int irq_info[3];	/* Record interrupts info from device tree */
+	unsigned int irq_info[3];
+	unsigned int irq;
+	int i;
+	int ret;
 
-	PK_DBG("seninf probe +\n");
-	priv = devm_kzalloc(&pdev->dev, sizeof(struct seninf), GFP_KERNEL);
+	dev_dbg(dev, "seninf probe +\n");
+	priv = devm_kzalloc(&pdev->dev, sizeof(struct _seninf), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
-	memset(priv, 0, sizeof(struct seninf));
+	memset(priv, 0, sizeof(struct _seninf));
 	priv->dev = &pdev->dev;
 	sd = &priv->subdev;
 	pads = priv->pads;
-	/* cam0 <reg 0> */
-	/* cam1 <reg 1> */
-	for (i = 0; i < 2; i++) { /* support upto 2 senosrs */
+
+	/*
+	 * Cam0 <reg 0>
+	 * Cam1 <reg 1>
+	 */
+	for (i = 0; i < 2; i++) { /* Support upto two senosrs */
 		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, i, i);
 		if (!endpoint) {
 			dev_err(dev, "endpoint node not found\n");
@@ -1045,28 +1141,31 @@ static int seninf_probe(struct platform_device *pdev)
 			pr_err("invalid bus type, must be CSI2\n");
 			return -EINVAL;
 		}
-		PK_DBG("bus.mipi_csi2.num_data_lanes %d\n", priv->ep[i].bus.mipi_csi2.num_data_lanes);
+		dev_info(dev, "bus.mipi_csi2.num_data_lanes %d\n",
+			 priv->ep[i].bus.mipi_csi2.num_data_lanes);
 	}
-	/* get IRQ ID and request IRQ */
+	/* Get IRQ ID and request IRQ */
 	irq = irq_of_parse_and_map(pdev->dev.of_node, 0);
 
-	if (irq > 0) {
+	if (irq) {
 		/* Get IRQ Flag from device node */
-		if (of_property_read_u32_array
-		    (pdev->dev.of_node, "interrupts", irq_info, ARRAY_SIZE(irq_info))) {
-			dev_err(&pdev->dev, "get irq flags from DTS fail!!\n");
+		if (of_property_read_u32_array(pdev->dev.of_node,
+					       "interrupts", irq_info,
+					       ARRAY_SIZE(irq_info))) {
+			dev_err(dev, "get irq flags from DTS fail!!\n");
 			return -ENODEV;
 		}
-
-		ret = request_irq(irq, (irq_handler_t) seninf_irq, irq_info[2], "SENINF", NULL);
+		ret = request_irq(irq, (irq_handler_t)seninf_irq,
+				  irq_info[2], "SENINF", NULL);
 		if (ret) {
-			dev_err(&pdev->dev, "request_irq fail\n");
+			dev_err(dev, "request_irq fail\n");
 			return ret;
 		}
-
-		PK_DBG("seninf devnode(%s), irq=%d\n", pdev->dev.of_node->name, irq);
+		pr_debug("Seninf devnode:%s, irq=%d\n",
+			 pdev->dev.of_node->name, irq);
 	} else {
-		PK_DBG("No IRQ!!\n");
+		pr_debug("No IRQ found!!\n");
+		return 0;
 	}
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "base_reg");
@@ -1078,19 +1177,19 @@ static int seninf_probe(struct platform_device *pdev)
 	if (IS_ERR(priv->rx_reg))
 		return PTR_ERR(priv->rx_reg);
 
-	priv->mpCSI2Rx[CFG_CSI_PORT_0]  = priv->rx_reg;
-	priv->mpCSI2Rx[CFG_CSI_PORT_0A] = priv->rx_reg;
-	priv->mpCSI2Rx[CFG_CSI_PORT_0B] = priv->rx_reg + 0x1000;
-	priv->mpCSI2Rx[CFG_CSI_PORT_1]  = priv->rx_reg + 0x2000;
-	priv->mpCSI2Rx[CFG_CSI_PORT_2]  = priv->rx_reg + 0x4000;
+	priv->csi2_rx[CFG_CSI_PORT_0]  = priv->rx_reg;
+	priv->csi2_rx[CFG_CSI_PORT_0A] = priv->rx_reg;
+	priv->csi2_rx[CFG_CSI_PORT_0B] = priv->rx_reg + 0x1000;
+	priv->csi2_rx[CFG_CSI_PORT_1]  = priv->rx_reg + 0x2000;
+	priv->csi2_rx[CFG_CSI_PORT_2]  = priv->rx_reg + 0x4000;
 
-	priv->mpSeninfHw = priv->base_reg;
+	priv->seninf_hw = priv->base_reg;
 	for (i = 0; i < SENINF_NUM; i++)
-		priv->mpSeninfCtrl[i] =  priv->base_reg + 0x1000 * i;
+		priv->seninf_ctrl[i] =  priv->base_reg + 0x1000 * i;
 	for (i = 0; i < SENINF_MUX_NUM; i++)
-		priv->mpSeninfMux[i] =  priv->base_reg + 0x1000 * i;
+		priv->seninf_mux[i] =  priv->base_reg + 0x1000 * i;
 	for (i = 0; i < SENINF_NUM; i++)
-		priv->mpSeninfCSIRxConf[i] =  priv->base_reg + 0x1000 * i;
+		priv->csi_rx_conf[i] =  priv->base_reg + 0x1000 * i;
 
 	priv->cam_clk = devm_clk_get(dev, "CLK_CAM_SENINF");
 	if (IS_ERR(priv->cam_clk)) {
@@ -1106,8 +1205,12 @@ static int seninf_probe(struct platform_device *pdev)
 
 	v4l2_subdev_init(sd, &seninf_subdev_ops);
 
+	init_fmt(priv);
 	ret = seninf_initialize_controls(priv);
-
+	if (ret) {
+		dev_err(dev, "Failed to initialize controls\n");
+		return ret;
+	}
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 	sd->internal_ops = &seninf_internal_ops;
 	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -1125,29 +1228,62 @@ static int seninf_probe(struct platform_device *pdev)
 	for (i = 4; i < NUM_PADS; i++)
 		pads[i].flags = MEDIA_PAD_FL_SOURCE;
 	ret = media_entity_pads_init(&sd->entity, NUM_PADS, pads);
-#endif
-	ret = v4l2_async_register_subdev(sd);
 	if (ret < 0)
-		return ret;
+		goto err_free_handler;
+#endif
+	ret = v4l2_async_notifier_parse_fwnode_endpoints
+		(dev, &priv->notifier, sizeof(struct v4l2_async_subdev),
+		 mtk_seninf_fwnode_parse);
+	if (ret < 0)
+		goto err_clean_entity;
 
+	if (!priv->notifier.num_subdevs) {
+		ret = -ENODEV;	/* no endpoint */
+		goto err_clean_entity;
+	}
+
+	priv->subdev.subdev_notifier = &priv->notifier;
+	priv->notifier.ops = &mtk_seninf_async_ops;
+	ret = v4l2_async_subdev_notifier_register(sd, &priv->notifier);
+	if (ret < 0) {
+		dev_err(dev, "v4l2 async notifier register failed\n");
+		goto err_clean_notififer;
+	}
+
+	ret = v4l2_async_register_subdev(sd);
+	if (ret < 0) {
+		dev_err(dev, "v4l2 async register subdev failed\n");
+		goto err_clean_notififer;
+	}
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_idle(dev);
-
-	PK_DBG("seninf probe -\n");
-
+	dev_info(dev, "seninf probe -\n");
 	return 0;
+
+err_clean_notififer:
+	v4l2_async_notifier_cleanup(&priv->notifier);
+err_clean_entity:
+#if defined(CONFIG_MEDIA_CONTROLLER)
+	media_entity_cleanup(&sd->entity);
+#endif
+err_free_handler:
+	v4l2_ctrl_handler_free(&priv->ctrl_handler);
+
+	return ret;
 }
 
 static int seninf_pm_suspend(struct device *dev)
 {
-	PK_DBG("seninf_runtime_suspend\n");
+	pr_debug("seninf_runtime_suspend\n");
+
 	return 0;
 }
 
 static int seninf_pm_resume(struct device *dev)
 {
-	PK_DBG("seninf_runtime_resume\n");
+	pr_debug("seninf_runtime_resume\n");
+
 	return 0;
 }
 
@@ -1160,10 +1296,11 @@ static const struct dev_pm_ops runtime_pm_ops = {
 static int seninf_remove(struct platform_device *pdev)
 {
 	struct v4l2_subdev *subdev = platform_get_drvdata(pdev);
-	struct seninf *priv = container_of(subdev, struct seninf, subdev);
+	struct _seninf *priv = container_of(subdev, struct _seninf, subdev);
 
 	v4l2_async_unregister_subdev(&priv->subdev);
 	pm_runtime_disable(priv->dev);
+
 	return 0;
 }
 
@@ -1175,12 +1312,12 @@ static const struct of_device_id mtk_seninf_of_match[] = {
 MODULE_DEVICE_TABLE(of, mtk_seninf_of_match);
 #endif
 
-static int seninf_suspend(struct platform_device *pDev, pm_message_t mesg)
+static int seninf_suspend(struct platform_device *pdev, pm_message_t mesg)
 {
 	return 0;
 }
 
-static int seninf_resume(struct platform_device *pDev)
+static int seninf_resume(struct platform_device *pdev)
 {
 	return 0;
 }
@@ -1200,32 +1337,28 @@ static struct platform_driver seninf_pdrv = {
 	},
 };
 
-
 static int __init mtk_seninf_init(void)
 {
 	int ret;
 
-	PK_DBG("seninf Init\n");
-
+	pr_debug("seninf Init\n");
 	ret = platform_driver_register(&seninf_pdrv);
 	if (ret) {
-		PK_PR_ERR("Failed to register platform driver\n");
+		pr_err("Failed to register platform driver\n");
 		return ret;
 	}
+
 	return 0;
 }
 
 static void __exit mtk_seninf_exit(void)
 {
-	PK_DBG("seninf Exit\n");
-
+	pr_debug("seninf Exit\n");
 	platform_driver_unregister(&seninf_pdrv);
-
 }
 
 late_initcall(mtk_seninf_init);
 module_exit(mtk_seninf_exit);
-
 
 MODULE_DESCRIPTION("MTK seninf driver");
 MODULE_AUTHOR("Louis Kuo <louis.kuo@mediatek.com>");

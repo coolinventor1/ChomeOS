@@ -1,30 +1,20 @@
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (C) 2016 MediaTek Inc.
+ * Copyright (C) 2015 MediaTek Inc.
  *
- * This program is free software; you can redistribute it and/or modify
+ * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
  */
 
 #ifndef __SENINF_DRV_DEF_H__
 #define __SENINF_DRV_DEF_H__
 
-#define PREFIX "[seninf]"
-#define DEBUG_SENINF
-#ifdef DEBUG_SENINF
-#define PK_DBG(fmt, arg...)  pr_err(PREFIX fmt, ##arg)
-#define PK_PR_ERR(fmt, arg...)  pr_err(fmt, ##arg)
-#define PK_INFO(fmt, arg...) pr_debug(PREFIX fmt, ##arg)
-#else
-#define PK_DBG(fmt, arg...)
-#define PK_PR_ERR(fmt, arg...)  pr_err(fmt, ##arg)
-#define PK_INFO(fmt, arg...) pr_debug(PREFIX fmt, ##arg)
-#endif
 #if defined(SENINF_CLK_208M)
 #define SENINF_TIMESTAMP_STEP     0x67
 #define SENINF_SETTLE_DELAY       0x15
@@ -52,34 +42,34 @@ enum {
 };
 
 struct sensor_vc_info_struct {
-	unsigned short VC_Num;
-	unsigned short VC_PixelNum;
-	unsigned short ModeSelect;   /* 0: auto mode, 1:direct mode  */
-	unsigned short EXPO_Ratio;   /* 1/1, 1/2, 1/4, 1/8 */
-	unsigned short ODValue;      /* OD Value */
-	unsigned short RG_STATSMODE; /* STATS divistion mdoe 0: 16x16, 1:8x8, 2:4x4, 3:1x1*/
+	unsigned short vc_num;
+	unsigned short vc_pixel_num;
+	unsigned short mode_select;   /* 0: auto mode, 1:direct mode  */
+	unsigned short expo_ratio;   /* 1/1, 1/2, 1/4, 1/8 */
+	unsigned short od_value;      /* OD Value */
+	unsigned short RG_STATSMODE; /* 0: 16x16, 1:8x8, 2:4x4, 3:1x1*/
 	unsigned short VC0_ID;
-	unsigned short VC0_DataType;
+	unsigned short vc0_data_type;
 	unsigned short VC0_SIZEH;
 	unsigned short VC0_SIZEV;
 	unsigned short VC1_ID;
-	unsigned short VC1_DataType;
+	unsigned short vc1_data_type;
 	unsigned short VC1_SIZEH;
 	unsigned short VC1_SIZEV;
 	unsigned short VC2_ID;
-	unsigned short VC2_DataType;
+	unsigned short vc2_data_type;
 	unsigned short VC2_SIZEH;
 	unsigned short VC2_SIZEV;
 	unsigned short VC3_ID;
-	unsigned short VC3_DataType;
+	unsigned short vc3_data_type;
 	unsigned short VC3_SIZEH;
 	unsigned short VC3_SIZEV;
 	unsigned short VC4_ID;
-	unsigned short VC4_DataType;
+	unsigned short vc4_data_type;
 	unsigned short VC4_SIZEH;
 	unsigned short VC4_SIZEV;
 	unsigned short VC5_ID;
-	unsigned short VC5_DataType;
+	unsigned short vc5_data_type;
 	unsigned short VC5_SIZEH;
 	unsigned short VC5_SIZEV;
 };
@@ -200,12 +190,12 @@ struct seninf_csi_info {
 
 struct seninf_csi_mipi {
 	unsigned int     enable;
-	struct seninf_csi_info  *pCsiInfo;
+	struct seninf_csi_info  *csi_info;
 	unsigned int csi_type;
-	unsigned int     dlaneNum;
+	unsigned int     data_lane_num;
 	unsigned int     dpcm;
-	unsigned int     dataheaderOrder;
-	unsigned int     padSel;
+	unsigned int     data_header_order;
+	unsigned int     pad_sel;
 };
 
 #endif /*__SENINF_DRV_DEF_H__ */

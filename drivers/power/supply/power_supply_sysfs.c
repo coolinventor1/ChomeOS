@@ -56,7 +56,7 @@ static const char * const power_supply_status_text[] = {
 };
 
 static const char * const power_supply_charge_type_text[] = {
-	"Unknown", "N/A", "Trickle", "Fast"
+	"Unknown", "N/A", "Trickle", "Fast", "Standard", "Adaptive", "Custom"
 };
 
 static const char * const power_supply_health_text[] = {
@@ -174,6 +174,24 @@ static ssize_t power_supply_show_property(struct device *dev,
 	case POWER_SUPPLY_PROP_CHARGE_COUNTER_EXT:
 		ret = sprintf(buf, "%lld\n", value.int64val);
 		break;
+	case POWER_SUPPLY_PROP_PEAK_SHIFT_SCHED_SUNDAY ...
+	     POWER_SUPPLY_PROP_PEAK_SHIFT_SCHED_SATURDAY:
+		ret = sprintf(buf, "%02d %02d %02d %02d %02d %02d\n",
+			      value.psval.start_hours,
+			      value.psval.start_minutes,
+			      value.psval.end_hours,
+			      value.psval.end_minutes,
+			      value.psval.charge_start_hours,
+			      value.psval.charge_start_minutes);
+		break;
+	case POWER_SUPPLY_PROP_ADV_CHARGING_SCHED_SUNDAY ...
+	     POWER_SUPPLY_PROP_ADV_CHARGING_SCHED_SATURDAY:
+		ret = sprintf(buf, "%02d %02d %02d %02d\n",
+			      value.abcval.start_hours,
+			      value.abcval.start_minutes,
+			      value.abcval.duration_hours,
+			      value.abcval.duration_minutes);
+		break;
 	case POWER_SUPPLY_PROP_MODEL_NAME ... POWER_SUPPLY_PROP_SERIAL_NUMBER:
 		ret = sprintf(buf, "%s\n", value.strval);
 		break;
@@ -211,6 +229,28 @@ static ssize_t power_supply_store_property(struct device *dev,
 	case POWER_SUPPLY_PROP_SCOPE:
 		ret = sysfs_match_string(power_supply_scope_text, buf);
 		break;
+	case POWER_SUPPLY_PROP_PEAK_SHIFT_SCHED_SUNDAY ...
+	     POWER_SUPPLY_PROP_PEAK_SHIFT_SCHED_SATURDAY:
+		ret = sscanf(buf, "%d %d %d %d %d %d",
+			     &value.psval.start_hours,
+			     &value.psval.start_minutes,
+			     &value.psval.end_hours,
+			     &value.psval.end_minutes,
+			     &value.psval.charge_start_hours,
+			     &value.psval.charge_start_minutes);
+		if (ret != 6)
+			return -EINVAL;
+		goto store_property;
+	case POWER_SUPPLY_PROP_ADV_CHARGING_SCHED_SUNDAY ...
+	     POWER_SUPPLY_PROP_ADV_CHARGING_SCHED_SATURDAY:
+		ret = sscanf(buf, "%d %d %d %d",
+			     &value.abcval.start_hours,
+			     &value.abcval.start_minutes,
+			     &value.abcval.duration_hours,
+			     &value.abcval.duration_minutes);
+		if (ret != 4)
+			return -EINVAL;
+		goto store_property;
 	default:
 		ret = -EINVAL;
 	}
@@ -231,6 +271,7 @@ static ssize_t power_supply_store_property(struct device *dev,
 
 	value.intval = ret;
 
+store_property:
 	ret = power_supply_set_property(psy, psp, &value);
 	if (ret < 0)
 		return ret;
@@ -276,6 +317,8 @@ static struct device_attribute power_supply_attrs[] = {
 	POWER_SUPPLY_ATTR(constant_charge_voltage_max),
 	POWER_SUPPLY_ATTR(charge_control_limit),
 	POWER_SUPPLY_ATTR(charge_control_limit_max),
+	POWER_SUPPLY_ATTR(charge_control_start_threshold),
+	POWER_SUPPLY_ATTR(charge_control_end_threshold),
 	POWER_SUPPLY_ATTR(input_current_limit),
 	POWER_SUPPLY_ATTR(energy_full_design),
 	POWER_SUPPLY_ATTR(energy_empty_design),
@@ -305,6 +348,9 @@ static struct device_attribute power_supply_attrs[] = {
 	POWER_SUPPLY_ATTR(precharge_current),
 	POWER_SUPPLY_ATTR(charge_term_current),
 	POWER_SUPPLY_ATTR(calibrate),
+	POWER_SUPPLY_ATTR(peak_shift_enable),
+	POWER_SUPPLY_ATTR(peak_shift_batt_threshold),
+	POWER_SUPPLY_ATTR(adv_charging_enable),
 	/* Local extensions */
 	POWER_SUPPLY_ATTR(usb_hc),
 	POWER_SUPPLY_ATTR(usb_otg),
@@ -315,6 +361,22 @@ static struct device_attribute power_supply_attrs[] = {
 	POWER_SUPPLY_ATTR(model_name),
 	POWER_SUPPLY_ATTR(manufacturer),
 	POWER_SUPPLY_ATTR(serial_number),
+	/* Peak Shift Schedule properties */
+	POWER_SUPPLY_ATTR(peak_shift_sched_sunday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_monday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_tuesday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_wednesday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_thursday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_friday),
+	POWER_SUPPLY_ATTR(peak_shift_sched_saturday),
+	/* Advanced Battery Charging Schedule properties */
+	POWER_SUPPLY_ATTR(adv_charging_sched_sunday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_monday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_tuesday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_wednesday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_thursday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_friday),
+	POWER_SUPPLY_ATTR(adv_charging_sched_saturday),
 };
 
 static struct attribute *

@@ -22,6 +22,30 @@
       "revId": "27fbdb06e238b1784b61f2ee3bf2e5245566bce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d316d6cb_fcb90c8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314193
+      },
+      "writtenOn": "2019-02-22T04:12:29Z",
+      "side": 1,
+      "message": "Removed the comment as the change was already done for DDR fix",
+      "parentUuid": "2a6086fd_2b0f4872",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "27fbdb06e238b1784b61f2ee3bf2e5245566bce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

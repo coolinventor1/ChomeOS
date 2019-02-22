@@ -626,6 +626,7 @@ static int ec_device_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, ec);
 	ec->ec_dev = dev_get_drvdata(dev->parent);
+	cros_ec_get(ec->ec_dev);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;
 	ec->features[0] = -1U; /* Not cached yet */
@@ -753,6 +754,7 @@ static int ec_device_remove(struct platform_device *pdev)
 
 	cdev_del(&ec->cdev);
 	device_unregister(&ec->class_dev);
+	cros_ec_put(ec->ec_dev);
 	return 0;
 }
 

@@ -91,6 +91,7 @@ obj-$(CONFIG_VIDEO_MEDIATEK_MDP3)	+= mtk-mdp3/
 obj-$(CONFIG_VIDEO_MEDIATEK_JPEG)	+= mtk-jpeg/
 
 obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP_SUPPORT)	+= mtk-isp/isp_50/
+obj-$(CONFIG_MTK_SENINF)		+= mtk-isp/isp_50/
 
 obj-$(CONFIG_VIDEO_QCOM_CAMSS)		+= qcom/camss/
 

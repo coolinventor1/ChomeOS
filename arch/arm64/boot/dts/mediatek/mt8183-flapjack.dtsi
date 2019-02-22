@@ -47,6 +47,17 @@
 	};
 };
 
+&i2c1 {
+	sx9311@28 {
+		compatible = "semtech,sx9311";
+		reg = <0x28>;
+		interrupt-parent = <&pio>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW 5>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sx9311_pins>;
+	};
+};
+
 &i2c5 {
 	/delete-node/ ts3a227e@3b;
 	da7219: da7219@1a {
@@ -116,6 +127,13 @@
 		touch_pin_reset: pin_reset {
 			pinmux = <PINMUX_GPIO156__FUNC_GPIO156>;
 			output-low;
+		};
+	};
+
+	sx9311_pins: sx9311_pins {
+		pins_eint {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
 		};
 	};
 };

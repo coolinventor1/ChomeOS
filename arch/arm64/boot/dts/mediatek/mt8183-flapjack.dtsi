@@ -33,9 +33,18 @@
 	/delete-node/ digitizer@9;
 };
 
-&touch_pin_reset {
-	output-high;
+&i2c1 {
+	sx9311@28 {
+		compatible = "semtech,sx9311";
+		reg = <0x28>;
+		interrupt-parent = <&pio>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW 5>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sx9311_pins>;
+	};
 };
+
+
 
 &pio {
 	panel_pins_3300mv: panel_pins_3300mv {
@@ -50,6 +59,14 @@
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
 			output-low;
+			bias-pull-up;
+		};
+	};
+
+	sx9311_pins: sx9311_pins {
+		pins_eint {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
 			bias-pull-up;
 		};
 	};

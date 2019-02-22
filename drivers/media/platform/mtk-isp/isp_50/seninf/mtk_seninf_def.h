@@ -1,87 +1,46 @@
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (C) 2016 MediaTek Inc.
+ * Copyright (C) 2019 MediaTek Inc.
  *
- * This program is free software; you can redistribute it and/or modify
+ * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
  */
 
 #ifndef __SENINF_DRV_DEF_H__
 #define __SENINF_DRV_DEF_H__
 
-#define PREFIX "[seninf]"
-#define DEBUG_SENINF
-#ifdef DEBUG_SENINF
-#define PK_DBG(fmt, arg...)  pr_err(PREFIX fmt, ##arg)
-#define PK_PR_ERR(fmt, arg...)  pr_err(fmt, ##arg)
-#define PK_INFO(fmt, arg...) pr_debug(PREFIX fmt, ##arg)
-#else
-#define PK_DBG(fmt, arg...)
-#define PK_PR_ERR(fmt, arg...)  pr_err(fmt, ##arg)
-#define PK_INFO(fmt, arg...) pr_debug(PREFIX fmt, ##arg)
-#endif
 #if defined(SENINF_CLK_208M)
-#define SENINF_TIMESTAMP_STEP     0x67
-#define SENINF_SETTLE_DELAY       0x15
-#define SENINF_HS_TRAIL_PARAMETER 0x8
+#define SENINF_TIMESTAMP_STEP		0x67
+#define SENINF_SETTLE_DELAY		0x15
+#define SENINF_HS_TRAIL_PARAMETER	0x8
 #elif defined(SENINF_CLK_312M)
-#define SENINF_TIMESTAMP_STEP     0x9b
-#define SENINF_SETTLE_DELAY       0x20
-#define SENINF_HS_TRAIL_PARAMETER 0xa
+#define SENINF_TIMESTAMP_STEP		0x9b
+#define SENINF_SETTLE_DELAY		0x20
+#define SENINF_HS_TRAIL_PARAMETER	0xa
 #else
-#define SENINF_TIMESTAMP_STEP     0x67
-#define SENINF_SETTLE_DELAY       0x15
-#define SENINF_HS_TRAIL_PARAMETER 0x8
+#define SENINF_TIMESTAMP_STEP		0x67
+#define SENINF_SETTLE_DELAY		0x15
+#define SENINF_HS_TRAIL_PARAMETER	0x8
 #endif
 
-#define SENINF_DRV_DEBUG_DELAY 1000
+#define SENINF_DRV_DEBUG_DELAY		1000
 
-#define SENSOR_CLOCK_POLARITY_HIGH     0
-#define SENSOR_CLOCK_POLARITY_LOW      1
-#define NUM_PADS	12
+#define SENSOR_CLOCK_POLARITY_HIGH	0
+#define SENSOR_CLOCK_POLARITY_LOW	1
+#define NUM_PADS			12
+#define DEFAULT_WIDTH			1600
+#define DEFAULT_HEIGHT			1200
 
 enum {
 	MIPI_OPHY_NCSI2 = 0,
 	MIPI_OPHY_CSI2  = 1,
 	MIPI_CPHY       = 2,
-};
-
-struct sensor_vc_info_struct {
-	unsigned short VC_Num;
-	unsigned short VC_PixelNum;
-	unsigned short ModeSelect;   /* 0: auto mode, 1:direct mode  */
-	unsigned short EXPO_Ratio;   /* 1/1, 1/2, 1/4, 1/8 */
-	unsigned short ODValue;      /* OD Value */
-	unsigned short RG_STATSMODE; /* STATS divistion mdoe 0: 16x16, 1:8x8, 2:4x4, 3:1x1*/
-	unsigned short VC0_ID;
-	unsigned short VC0_DataType;
-	unsigned short VC0_SIZEH;
-	unsigned short VC0_SIZEV;
-	unsigned short VC1_ID;
-	unsigned short VC1_DataType;
-	unsigned short VC1_SIZEH;
-	unsigned short VC1_SIZEV;
-	unsigned short VC2_ID;
-	unsigned short VC2_DataType;
-	unsigned short VC2_SIZEH;
-	unsigned short VC2_SIZEV;
-	unsigned short VC3_ID;
-	unsigned short VC3_DataType;
-	unsigned short VC3_SIZEH;
-	unsigned short VC3_SIZEV;
-	unsigned short VC4_ID;
-	unsigned short VC4_DataType;
-	unsigned short VC4_SIZEH;
-	unsigned short VC4_SIZEV;
-	unsigned short VC5_ID;
-	unsigned short VC5_DataType;
-	unsigned short VC5_SIZEH;
-	unsigned short VC5_SIZEV;
 };
 
 enum {
@@ -91,13 +50,13 @@ enum {
 };
 
 enum {
-	CFG_CSI_PORT_0 = 0x0,/* 4D1C */
-	CFG_CSI_PORT_1,      /* 4D1C */
-	CFG_CSI_PORT_2,      /* 4D1C */
-	CFG_CSI_PORT_0A,     /* 2D1C */
-	CFG_CSI_PORT_0B,     /* 2D1C */
+	CFG_CSI_PORT_0 = 0x0,	/* 4D1C */
+	CFG_CSI_PORT_1,		/* 4D1C */
+	CFG_CSI_PORT_2,		/* 4D1C */
+	CFG_CSI_PORT_0A,	/* 2D1C */
+	CFG_CSI_PORT_0B,	/* 2D1C */
 	CFG_CSI_PORT_MAX_NUM,
-	CFG_CSI_PORT_NONE    /*for non-MIPI sensor */
+	CFG_CSI_PORT_NONE	/*for non-MIPI sensor */
 };
 
 enum {
@@ -200,12 +159,12 @@ struct seninf_csi_info {
 
 struct seninf_csi_mipi {
 	unsigned int     enable;
-	struct seninf_csi_info  *pCsiInfo;
+	struct seninf_csi_info  *csi_info;
 	unsigned int csi_type;
-	unsigned int     dlaneNum;
+	unsigned int     data_lane_num;
 	unsigned int     dpcm;
-	unsigned int     dataheaderOrder;
-	unsigned int     padSel;
+	unsigned int     data_header_order;
+	unsigned int     pad_sel;
 };
 
 #endif /*__SENINF_DRV_DEF_H__ */

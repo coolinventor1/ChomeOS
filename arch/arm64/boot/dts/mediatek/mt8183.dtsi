@@ -1413,6 +1413,7 @@
 		mdp_rdma0: mdp_rdma0@14001000 {
 			compatible = "mediatek,mdp-rdma", "mediatek,mdp3";
 			mediatek,vpu = <&vpu>;
+			mediatek,scp = <&scp>;
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14001000 0 0x1000>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;

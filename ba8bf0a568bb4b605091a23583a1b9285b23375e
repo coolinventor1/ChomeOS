@@ -118,6 +118,30 @@
       "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13b73d2_a6aacdce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-25T23:51:34Z",
+      "side": 1,
+      "message": "Ack. Forgot about that one. Maybe someday LLVM folks will fix their bug. And sure, I guess that\u0027s a useful, although nothing stops us from dropping Rockchip support from the generic config.",
+      "parentUuid": "afbbc2c7_b757bc26",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

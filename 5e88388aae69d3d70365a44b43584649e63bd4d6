@@ -93,6 +93,30 @@
       "revId": "5e88388aae69d3d70365a44b43584649e63bd4d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefc6137_1ee939d3",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-25T19:25:38Z",
+      "side": 1,
+      "message": "I mean, do you have a sample run or two? (I might be able to examine the rest if you have links.)\n\nDid you work out the timeout issues (were those all unrelated build timeouts, or did the actual VM tests take a long time)? Did you look at crashes produced by the tests? (I have seen our VM tests trigger different seccomp issues depending on the kernel version. And yes, VMs can hit different syscall issues than our HW, b/c of VDSO behavior, etc.)",
+      "parentUuid": "a090622a_cc17ab36",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "5e88388aae69d3d70365a44b43584649e63bd4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

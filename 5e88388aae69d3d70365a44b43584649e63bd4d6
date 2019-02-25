@@ -117,6 +117,30 @@
       "revId": "5e88388aae69d3d70365a44b43584649e63bd4d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3cdef05_83008041",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-25T19:35:40Z",
+      "side": 1,
+      "message": "test runs: Yes, I do, I also just started a set of five trybots per target for chromeos-4.4. Those include arm tests. I\u0027ll add results to the CL when complete (and at the same time add arm if it succeeds).\ntimeout issues were all related to other issues. Once Pre-CQ started working again, generic pre-cq tests also started working. This only applies to chromeos-4.4; chromeos-4.19 tests fail for other reasons (amd64: VM failures, arm: does not build; arm64: does not build) and will require additional work before they can be enabled.",
+      "parentUuid": "aefc6137_1ee939d3",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "5e88388aae69d3d70365a44b43584649e63bd4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

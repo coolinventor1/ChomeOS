@@ -15,6 +15,8 @@
 
 #include <linux/atomic.h>
 #include <linux/kthread.h>
+#include <linux/platform_data/mtk_scp.h>
+#include <linux/remoteproc.h>
 #include <linux/sched.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
@@ -195,9 +197,9 @@ static int isp_composer_tx_work(void *data)
 		}
 		if (isp_composer_work->type == VPU_ISP_CMD) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
-			vpu_ipi_send_sync_async
+			scp_ipi_send
 				(p1_dev->vpu_pdev,
-				 IPI_ISP_CMD,
+				 SCP_IPI_ISP_CMD,
 				 &isp_composer_work->cmd,
 				 sizeof(isp_composer_work->cmd),
 				 0);
@@ -211,9 +213,9 @@ static int isp_composer_tx_work(void *data)
 				atomic_read(&isp_ctx->ipi_occupied));
 		} else if (isp_composer_work->type == VPU_ISP_FRAME) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
-			vpu_ipi_send_sync_async
+			scp_ipi_send
 				(p1_dev->vpu_pdev,
-				 IPI_ISP_FRAME,
+				 SCP_IPI_ISP_FRAME,
 				 &isp_composer_work->frameparams,
 				 sizeof(isp_composer_work->frameparams),
 				 0);

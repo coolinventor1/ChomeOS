@@ -1853,6 +1853,7 @@
 			mediatek,larb = <&larb3>,
 					<&larb6>;
 			mediatek,vpu = <&vpu>;
+			mediatek,scp = <&scp>;
 			smem_device = <&cam_smem>;
 		};
 

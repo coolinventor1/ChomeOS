@@ -67,6 +67,8 @@ struct mdp_dev {
 	struct work_struct	wdt_work;
 	struct mdp_vpu_dev	vpu;
 	struct platform_device	*vpu_dev;
+	struct rproc *rproc_handle;
+
 	struct mutex		vpu_lock;
 	s32			vpu_count;
 	u32			id_count;

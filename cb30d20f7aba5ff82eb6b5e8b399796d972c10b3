@@ -22,6 +22,30 @@
       "revId": "cb30d20f7aba5ff82eb6b5e8b399796d972c10b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128eb774_c75a407f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_baro.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-02-25T18:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cbbb3f_23731d4d",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "cb30d20f7aba5ff82eb6b5e8b399796d972c10b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

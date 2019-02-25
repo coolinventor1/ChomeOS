@@ -22,6 +22,30 @@
       "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3417bb1b_d20697c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-25T23:23:08Z",
+      "side": 1,
+      "message": "Because this is PreCQ and because this is COMMIT-QUEUE.ini, the goal here is to only avoid obvious breakages before they get into CQ. From that perspective, this seems fine.",
+      "parentUuid": "84b45da3_763fcd20",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

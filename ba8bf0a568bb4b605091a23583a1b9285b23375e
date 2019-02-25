@@ -46,6 +46,30 @@
       "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69dd66a_c56bc83f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-25T23:34:58Z",
+      "side": 1,
+      "message": "So, in essence, you are arguing that we should drop arm-generic-pre-cq and arm64-generic-pre-cq completely. If running arm-generic-pre-cq doesn\u0027t make sense in chromeos-4.4, it doesn\u0027t make sense anywhere else either. Same for arm64.\nI would tend to disagree. We already see that arm64-generic-pre-cq doesn\u0027t even compile in chromeos-4.19, and running arm-generic-pre-cq makes sure that the code at least compiles, even if we don\u0027t (currently) ship a 32-bit arm product in 4.19. But we don\u0027t ship a 32-bit arm product in 4.14 either, and so far no one suggested that we should drop those tests.",
+      "parentUuid": "3417bb1b_d20697c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

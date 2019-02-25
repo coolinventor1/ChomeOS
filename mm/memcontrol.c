@@ -105,6 +105,8 @@ enum mem_cgroup_events_index {
 	MEM_CGROUP_EVENTS_PGMAJFAULT_S,	/* # of major shmem page-faults */
 	MEM_CGROUP_EVENTS_PGMAJFAULT_A,	/* # of major anonymous page-faults */
 	MEM_CGROUP_EVENTS_PGMAJFAULT_F,	/* # of major file page-faults */
+	MEM_CGROUP_EVENTS_PGMAJFAULT_AX,/* # of major exec file page-faults */
+	MEM_CGROUP_EVENTS_PGMAJFAULT_FX,/* # of major exec file page-faults */
 	MEM_CGROUP_EVENTS_NSTATS,
 };
 
@@ -116,6 +118,8 @@ static const char * const mem_cgroup_events_names[] = {
 	"pgmajfault_s",
 	"pgmajfault_a",
 	"pgmajfault_f",
+	"pgmajfault_ax",
+	"pgmajfault_fx",
 };
 
 static const char * const mem_cgroup_lru_names[] = {
@@ -1215,34 +1219,41 @@ void mem_cgroup_iter_break(struct mem_cgroup *root,
 void __mem_cgroup_count_vm_event(struct mm_struct *mm, enum vm_event_item idx)
 {
 	struct mem_cgroup *memcg;
+	int event;
 
 	rcu_read_lock();
 	memcg = mem_cgroup_from_task(rcu_dereference(mm->owner));
 	if (unlikely(!memcg))
 		goto out;
 
-	switch (idx) {
-	case PGFAULT:
+	if (idx == PGFAULT) {
 		this_cpu_inc(memcg->stat->events[MEM_CGROUP_EVENTS_PGFAULT]);
-		break;
+		goto out;
+	}
+
+	this_cpu_inc(memcg->stat->events[MEM_CGROUP_EVENTS_PGMAJFAULT]);
+
+	switch (idx) {
 	case PGMAJFAULT_S:
-		this_cpu_inc(memcg->stat->events[MEM_CGROUP_EVENTS_PGMAJFAULT]);
-		this_cpu_inc(memcg->stat->events[
-				     MEM_CGROUP_EVENTS_PGMAJFAULT_S]);
+		event = MEM_CGROUP_EVENTS_PGMAJFAULT_S;
 		break;
 	case PGMAJFAULT_A:
-		this_cpu_inc(memcg->stat->events[MEM_CGROUP_EVENTS_PGMAJFAULT]);
-		this_cpu_inc(memcg->stat->events[
-				     MEM_CGROUP_EVENTS_PGMAJFAULT_A]);
+		event = MEM_CGROUP_EVENTS_PGMAJFAULT_A;
 		break;
 	case PGMAJFAULT_F:
-		this_cpu_inc(memcg->stat->events[MEM_CGROUP_EVENTS_PGMAJFAULT]);
-		this_cpu_inc(memcg->stat->events[
-				     MEM_CGROUP_EVENTS_PGMAJFAULT_F]);
+		event = MEM_CGROUP_EVENTS_PGMAJFAULT_F;
+		break;
+	case PGMAJFAULT_AX:
+		event = MEM_CGROUP_EVENTS_PGMAJFAULT_AX;
+		break;
+	case PGMAJFAULT_FX:
+		event = MEM_CGROUP_EVENTS_PGMAJFAULT_FX;
 		break;
 	default:
 		BUG();
 	}
+	this_cpu_inc(memcg->stat->events[event]);
+
 out:
 	rcu_read_unlock();
 }

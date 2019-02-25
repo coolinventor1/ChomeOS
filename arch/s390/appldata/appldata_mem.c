@@ -65,6 +65,8 @@ struct appldata_mem_data {
 	u64 pgmajfault_s;	/* shmem page faults (major only) */
 	u64 pgmajfault_a;	/* anonymous page faults (major only) */
 	u64 pgmajfault_f;	/* file page faults (major only) */
+	u64 pgmajfault_ax;	/* exec anon page faults (major only) */
+	u64 pgmajfault_fx;	/* exec file page faults (major only) */
 // <-- New in 2.6
 
 } __packed;
@@ -101,6 +103,8 @@ static void appldata_get_mem_data(void *data)
 	mem_data->pgmajfault_s = ev[PGMAJFAULT_S];
 	mem_data->pgmajfault_a = ev[PGMAJFAULT_A];
 	mem_data->pgmajfault_f = ev[PGMAJFAULT_F];
+	mem_data->pgmajfault_ax = ev[PGMAJFAULT_FX];
+	mem_data->pgmajfault_fx = ev[PGMAJFAULT_AX];
 
 	si_meminfo(&val);
 	mem_data->sharedram = val.sharedram;

@@ -93,6 +93,10 @@ static int ncp_file_mmap_fault(struct vm_area_struct *area,
 	 */
 	count_vm_event(PGMAJFAULT_F);
 	mem_cgroup_count_vm_event(area->vm_mm, PGMAJFAULT_F);
+	if (area->flags & VM_EXEC) {
+		count_vm_event(PGMAJFAULT_FX);
+		mem_cgroup_count_vm_event(area->vm_mm, PGMAJFAULT_FX);
+	}
 	return VM_FAULT_MAJOR;
 }
 

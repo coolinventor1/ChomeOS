@@ -1898,6 +1898,10 @@ int filemap_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 		do_sync_mmap_readahead(vma, ra, file, offset);
 		count_vm_event(PGMAJFAULT_F);
 		mem_cgroup_count_vm_event(vma->vm_mm, PGMAJFAULT_F);
+		if (vma->vm_flags & VM_EXEC) {
+			count_vm_event(PGMAJFAULT_FX);
+			mem_cgroup_count_vm_event(vma->vm_mm, PGMAJFAULT_FX);
+		}
 		ret = VM_FAULT_MAJOR;
 retry_find:
 		page = find_get_page(mapping, offset);

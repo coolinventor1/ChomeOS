@@ -818,6 +818,8 @@ const char * const vmstat_text[] = {
 	"pgmajfault_s",
 	"pgmajfault_a",
 	"pgmajfault_f",
+	"pgmajfault_ax",
+	"pgmajfault_fx",
 
 	TEXTS_FOR_ZONES("pgrefill")
 	TEXTS_FOR_ZONES("pgsteal_kswapd")

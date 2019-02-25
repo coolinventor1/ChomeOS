@@ -26,7 +26,9 @@
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
+#include <linux/platform_data/mtk_scp.h>
 #include <linux/pm_runtime.h>
+#include <linux/remoteproc.h>
 #include <linux/sched/clock.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
@@ -551,9 +553,9 @@ static int isp_init_context(struct isp_p1_device *p1_dev)
 {
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	struct device *dev = &p1_dev->pdev->dev;
-	int ret, i;
+	int i;
 
-	dev_info(dev, "init irq work thread\n");
+	dev_dbg(dev, "init irq work thread\n");
 	if (!isp_ctx->isp_deque_thread.thread) {
 		mutex_init(&isp_ctx->composer_tx_lock);
 		init_waitqueue_head(&isp_ctx->isp_deque_thread.wq);
@@ -561,10 +563,9 @@ static int isp_init_context(struct isp_p1_device *p1_dev)
 			kthread_run(isp_deque_work, (void *)p1_dev,
 				    "isp_deque_work");
 		if (IS_ERR(isp_ctx->isp_deque_thread.thread)) {
-			dev_err(dev, "unable to alloc workqueue\n");
-			ret = PTR_ERR(isp_ctx->isp_deque_thread.thread);
+			dev_err(dev, "unable to alloc kthread\n");
 			isp_ctx->isp_deque_thread.thread = NULL;
-			return ret;
+			return -ENOMEM;
 		}
 	}
 	spin_lock_init(&isp_ctx->irq_dequeue_lock);
@@ -728,6 +729,7 @@ int mtk_isp_open(struct device *dev,
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	s32 usercount = atomic_inc_return(&isp_ctx->isp_user_cnt);
+	phandle rproc_phandle;
 	int ret;
 
 	isp_ctx->enabled_dma_ports = param->enabled_dma_ports;
@@ -737,21 +739,30 @@ int mtk_isp_open(struct device *dev,
 		__func__, usercount, isp_ctx->enabled_dma_ports);
 
 	if (usercount == 1) {
-		p1_dev->vpu_pdev = vpu_get_plat_device(p1_dev->pdev);
-		if (!p1_dev->vpu_pdev) {
-			dev_err(dev,
-				"Failed to get VPU device\n");
+		p1_dev->vpu_pdev = scp_get_pdev(p1_dev->pdev);
+		ret = of_property_read_u32(dev->of_node, "mediatek,scp",
+					   &rproc_phandle);
+		if (ret) {
+			dev_err(dev, "Could not get scp device, err:%d\n", ret);
+			return ret;
+		}
+
+		p1_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+		dev_dbg(dev, "p1_dev rproc_phandle: %llx\n",
+			(unsigned long long)p1_dev->rproc_handle);
+		if (!p1_dev->rproc_handle) {
+			dev_err(dev, "Could not get rproc_handle\n");
 			return -EINVAL;
 		}
 
-		ret = vpu_load_firmware(p1_dev->vpu_pdev);
+		ret = rproc_boot(p1_dev->rproc_handle);
 		if (ret < 0) {
 			/*
 			 * Return 0 if downloading firmware successfully,
 			 * otherwise it is failed
 			 */
 			dev_err(dev,
-				"vpu_load_firmware failed\n");
+				"rproc_boot failed:%d\n", ret);
 			return -EINVAL;
 		}
 
@@ -759,9 +770,9 @@ int mtk_isp_open(struct device *dev,
 		/* Notify PM */
 		pm_runtime_get_sync(dev);
 
-		if (isp_composer_init(isp_ctx) < 0) {
+		if (isp_composer_init(isp_ctx)) {
 			dev_err(dev, "isp_composer_init fail\n");
-			return -1;
+			return -ENOMEM;
 		}
 
 		/* ISP HW INIT */
@@ -769,11 +780,9 @@ int mtk_isp_open(struct device *dev,
 		/* Use pure RAW as default HW path */
 		isp_ctx->isp_raw_path = ISP_PURE_RAW_PATH;
 		isp_composer_hw_init(isp_ctx);
-	} else {
-		ret = 0;
 	}
 	dev_dbg(dev, "usercount = %d\n", usercount);
-	return ret;
+	return 0;
 }
 
 int mtk_isp_release(struct device *dev)

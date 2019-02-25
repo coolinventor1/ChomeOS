@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84b45da3_763fcd20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-25T23:19:40Z",
+      "side": 1,
+      "message": "What do you mean by this? What \"generic machines\" and what test coverage?\n\nNote that you only get runtime tests (e.g., VM tests) for amd64 builds. So the others are only doing build tests and unit tests (the latter barely address the kernel at all). Just curious what you\u0027re intending to get out of this, to see if it matches reality. e.g., I expect arm64-generic-* is getting you almost the same thing as kevin-*, except that it uses our otherwise untested chromiumos-arm64.flavour.config, and some other non-kernel changes (e.g., removing kevin\u0027s BSP, firmware, etc., ebuilds).\n\nI think the amd64-generic-v4_4-* part is useful, as it gets actual VM tests involved. But I\u0027m less certain about the other two.",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

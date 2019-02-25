@@ -70,6 +70,30 @@
       "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2daa211a_590be141",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-25T23:45:21Z",
+      "side": 1,
+      "message": "You didn\u0027t directly answer my question. I\u0027ll infer the answers are:\n\n * no particular machine; and\n * build test only\n\nI guess that\u0027s fine, although it is redundant in some cases.\n\n\u003e We already see that arm64-generic-pre-cq doesn\u0027t even compile in chromeos-4.19\n\nReally? We\u0027re build-testing other arm64 boards on 4.19, so that\u0027s a bit surprising.\n\n[I\u0027ll ignore the rest of your comment, which is addressing an argument I didn\u0027t make.]",
+      "parentUuid": "e69dd66a_c56bc83f",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "ba8bf0a568bb4b605091a23583a1b9285b23375e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

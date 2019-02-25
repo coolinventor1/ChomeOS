@@ -1726,6 +1726,14 @@ static void __vb2_dqbuf(struct vb2_buffer *vb)
 
 	vb->state = VB2_BUF_STATE_DEQUEUED;
 
+	/* sync buffers */
+	for (i = 0; i < vb->num_planes; ++i) {
+		if (!vb->planes[i].mem_priv)
+			continue;
+		call_void_memop(vb, finish, vb->planes[i].mem_priv);
+	}
+	vb->synced = false;
+
 	if (q->memory == VB2_MEMORY_USERPTR) {
 		call_void_vb_qop(vb, buf_cleanup, vb);
 

@@ -1414,6 +1414,7 @@
 			compatible = "mediatek,mt8183-mdp-rdma",
 				     "mediatek,mt8183-mdp3";
 			mediatek,vpu = <&vpu>;
+			mediatek,scp = <&scp>;
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14001000 0 0x1000>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;

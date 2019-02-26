@@ -22,6 +22,30 @@
       "revId": "92a66b9ad95be3a9964ece3119c6058d9d67c5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f3767b_5d9c2793",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1322813
+      },
+      "writtenOn": "2019-02-26T03:05:35Z",
+      "side": 1,
+      "message": "remove the fourth parameter in emi interrupt node.",
+      "parentUuid": "fc5ef1f5_90242945",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 50
+      },
+      "revId": "92a66b9ad95be3a9964ece3119c6058d9d67c5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

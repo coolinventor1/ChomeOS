@@ -87,7 +87,7 @@ struct h264_fb {
  * @dpb_sz		: decoding picture buffer size
  * @resolution_changed  : resoltion change happen
  * @realloc_mv_buf	: flag to notify driver to re-allocate mv buffer
- * @reserved		: for 8 bytes alignment
+ * @cap_num_planes	: number planes of capture buffer
  * @bs_dma		: Input bit-stream buffer dma address
  * @y_fb_dma		: Y frame buffer dma address
  * @c_fb_dma		: C frame buffer dma address
@@ -97,7 +97,7 @@ struct vdec_h264_dec_info {
 	uint32_t dpb_sz;
 	uint32_t resolution_changed;
 	uint32_t realloc_mv_buf;
-	uint32_t reserved;
+	uint32_t cap_num_planes;
 	uint64_t bs_dma;
 	uint64_t y_fb_dma;
 	uint64_t c_fb_dma;
@@ -396,6 +396,8 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 	ctx->picinfo.buf_h = (ctx->picinfo.pic_h + 31) & 0xFFFFFFE0;
 	ctx->picinfo.y_bs_sz = ctx->picinfo.buf_w * ctx->picinfo.buf_h;
 	ctx->picinfo.c_bs_sz = ctx->picinfo.y_bs_sz >> 1;
+	inst->vsi->dec.cap_num_planes =
+		ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
 	ctx->picinfo.y_len_sz = 0;
 	ctx->picinfo.c_len_sz = 0;
 

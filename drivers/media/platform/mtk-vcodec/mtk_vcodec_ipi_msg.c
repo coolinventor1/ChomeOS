@@ -80,7 +80,7 @@ static const struct mtk_vcodec_msg_comm mtk_vcodec_rproc_msg = {
 	.map_dm_addr = scp_mapping_dm_addr,
 	.ipi_register = set_scp_ipi_register,
 	.ipi_send = set_scp_ipi_send,
-	.get_plat_dev = scp_get_plat_device,
+	.get_plat_dev = scp_get_pdev,
 };
 
 void *mtk_vcodec_set_ipi_msg_handle(int flags)

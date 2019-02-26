@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc5ef1f5_90242945",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-02-26T01:51:56Z",
+      "side": 1,
+      "message": "The newest kernel don\u0027t need the fourth parameter. Please rebase your patch to newest MTK-TOT",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 50
+      },
+      "revId": "92a66b9ad95be3a9964ece3119c6058d9d67c5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

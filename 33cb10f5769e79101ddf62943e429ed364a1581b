@@ -143,6 +143,30 @@
       "revId": "33cb10f5769e79101ddf62943e429ed364a1581b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1394606f_0a6c8d2d",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-26T23:29:21Z",
+      "side": 1,
+      "message": "then this is not the right way to unmask reliability issues. if we want to capture such issues, let\u0027s collect stats about write errors, expose through sysfs and report to UMA, or something like that. spamming to syslog is not helpful (on user devices nobody would see that; on developer devices, we can apply custom patches to do that during debugging).",
+      "parentUuid": "60ec5d7f_d8803c45",
+      "range": {
+        "startLine": 433,
+        "startChar": 3,
+        "endLine": 433,
+        "endChar": 11
+      },
+      "revId": "33cb10f5769e79101ddf62943e429ed364a1581b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

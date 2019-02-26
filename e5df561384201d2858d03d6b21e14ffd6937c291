@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f72aac74_9ed3afef",
+        "filename": "drivers/net/wireless/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1157759
+      },
+      "writtenOn": "2019-02-26T22:25:47Z",
+      "side": 1,
+      "message": "Since one of our functionality is dependent on \"tx_success_bytes\" which needs peer stats and enable_extd_tx_stats to be enabled\nKindly help us to understand  about \"enable_extd_tx_stats\" in debugfs, currently it has value of \"00000000\" \n1. what does this value indicate ?\n2. what does each bit represents here ?\n3. what is impact of enabling/setting to non-zero by default?",
+      "range": {
+        "startLine": 895,
+        "startChar": 5,
+        "endLine": 895,
+        "endChar": 42
+      },
+      "revId": "e5df561384201d2858d03d6b21e14ffd6937c291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

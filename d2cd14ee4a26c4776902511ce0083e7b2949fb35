@@ -46,6 +46,30 @@
       "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c4d37fe_3e703797",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-27T17:57:39Z",
+      "side": 1,
+      "message": "I think all usage of subdir-ccflags-* is supposed to involve you (non-recursively) defining the variable yourself first, and only *then* using +\u003d. The only way you should be using +\u003d is if you expect someone else to define the variable non-recursively for you first. I don\u0027t see that being done anywhere.\n\nSo I think the change Guenter made is correct.\n\n(OTOH, I think the above design makes it kinda hard to stack subdir-ccflags for deeper directory structures. But that\u0027s not currently a problem. *crosses fingers*)",
+      "parentUuid": "ccd60d45_689b7e99",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

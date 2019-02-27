@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cd794a1_a34b6c0e",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-02-27T18:40:26Z",
+      "side": 1,
+      "message": "EC_FEATURE_ISH indicates a stand alone sensor hub. It does not have to be an intel one.",
+      "revId": "d111bfccb6735323d2da52745d04c169c9bdc3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da39cd93_ff2b9632",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-02-27T18:40:26Z",
+      "side": 1,
+      "message": "I commented ealier/too late in https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/1439177\nthis feature is not limited to intel, but to all standalone sensor hub.",
+      "revId": "d111bfccb6735323d2da52745d04c169c9bdc3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

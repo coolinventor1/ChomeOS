@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e26ba9a_395ad745",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-27T16:43:42Z",
+      "side": 1,
+      "message": "Looking at the upstream commit it wasn\u0027t totally clear to me why it necessitated changing the +\u003d to :\u003d.  There are still other examples using +\u003d as far as I can see.  Are they all broken?\n\nThat all being said it seems fine to use :\u003d (there are some examples that do that).  I\u0027m just confused about what was broken.\n\nOh, I see.  The error was:\n\n  Recursive variable \u0027KBUILD_CFLAGS\u0027 references itself (eventually)\n\n...so the problem is when you leave \u0027subdir-ccflags-y\u0027 as a recursive variable but inside it use \u0027cc-disable-warning\u0027 which then references (though some sort of chain) KBUILD_CFLAGS.  Did I ever tell you how much I hate Makefile recursive variables?\n\nIn any case, it seems fine to resolve it this way.  I didn\u0027t work through all the details confirming that there\u0027s not some case where the recursion is causing problems, but seems OK.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

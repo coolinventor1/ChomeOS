@@ -22,6 +22,30 @@
       "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd60d45_689b7e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-27T17:18:57Z",
+      "side": 1,
+      "message": "Yes, exactly. +\u003d is only used if there are only direct defines (such as -Isomething). :\u003d is used whenever there is a $(call ...). The usage example in Documentation/kbuild/makefiles.txt uses :\u003d, and there is no mention of a requirement to use +\u003d. With that, I _suspect_ that +\u003d is actually wrong (unless there is a preceding :\u003d in the same file), but then there is so much magic in the kernel makefiles that I rather not spend more time on it than absolutely necessary.",
+      "parentUuid": "9e26ba9a_395ad745",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

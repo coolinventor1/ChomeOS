@@ -70,6 +70,30 @@
       "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "932b8502_d6aaae30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-27T18:02:07Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t see that being done anywhere.\n\nActually, I sorta take that back:\n\nscripts/Makefile.build:32:subdir-ccflags-y :\u003d\n\nThat\u0027s a non-recursive definition... The documentation suggests that Makefile.build should be getting involved here, but clearly it\u0027s not doing what I think it should.\n\nAnyway, none of that should stop us here, IMO.",
+      "parentUuid": "7c4d37fe_3e703797",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "d2cd14ee4a26c4776902511ce0083e7b2949fb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

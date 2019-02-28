@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6291263_7a8bf463",
+        "filename": "sound/soc/intel/boards/bxt_da7219_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-02-28T20:31:48Z",
+      "side": 0,
+      "message": "looks like vim got a little happy and replaced the indent with spaces, will fix with patchset v2",
+      "revId": "da3137af10a778341b2d7d0b0cd9966429f85c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

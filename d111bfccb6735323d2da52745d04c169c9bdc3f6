@@ -33,6 +33,24 @@
       "revId": "d111bfccb6735323d2da52745d04c169c9bdc3f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608ff2e3_719fd750",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-02-28T16:10:14Z",
+      "side": 1,
+      "message": "Sent CL:1495234 to fix in EC codebase",
+      "parentUuid": "da39cd93_ff2b9632",
+      "revId": "d111bfccb6735323d2da52745d04c169c9bdc3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

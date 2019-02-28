@@ -22,6 +22,30 @@
       "revId": "e5df561384201d2858d03d6b21e14ffd6937c291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364e1437_7b53f4ce",
+        "filename": "drivers/net/wireless/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1297015
+      },
+      "writtenOn": "2019-02-28T12:05:19Z",
+      "side": 1,
+      "message": "1. This value indicates whether to allocate tx_stats during peer creation and populate them in per peer debugfs or not. If it is 1, the tx_stats will be allocated and populated in per peer debugfs entry.\n\n2. It has only values zero or non-zero, if its value is non-zero tx_stats per peer will be allocated when peer is created.\n\n3. Enabling these stats by default may impact cpu usage and throughput, that\u0027s why these are disabled by default. If enabled, then host driver will have to parse and populate the tx_stats for every 4 PPDU transmitted by FW,which may impact throughput.",
+      "parentUuid": "f72aac74_9ed3afef",
+      "range": {
+        "startLine": 895,
+        "startChar": 5,
+        "endLine": 895,
+        "endChar": 42
+      },
+      "revId": "e5df561384201d2858d03d6b21e14ffd6937c291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

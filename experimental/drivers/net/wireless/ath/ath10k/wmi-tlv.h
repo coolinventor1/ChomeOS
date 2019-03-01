@@ -1831,6 +1831,8 @@ wmi_tlv_svc_map(const __le32 *in, unsigned long *out, size_t len)
 	       len);
 	SVCMAP(WMI_TLV_SERVICE_PEER_STATS_INFO,
 	       WMI_SERVICE_PEER_STATS, len);
+	SVCMAP(WMI_TLV_SERVICE_MESH_11S,
+	       WMI_SERVICE_MESH_11S, len);
 }
 
 static inline void

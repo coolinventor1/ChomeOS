@@ -716,6 +716,7 @@ static int set_csi_mipi(struct _seninf *priv,
 
 	write_master(pseninf, SENINF1_CSI2_CTL, (0 << 27) | (0 << 7) |
 		     (1 << 25), 0x0A000080);
+
 	write_master(pseninf, SENINF1_CSI2_HS_TRAIL,
 		     (SENINF_HS_TRAIL_PARAMETER << 0), 0x000000FF);
 

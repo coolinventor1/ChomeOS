@@ -1337,3 +1337,4 @@ MODULE_DESCRIPTION("MTK seninf driver");
 MODULE_AUTHOR("Louis Kuo <louis.kuo@mediatek.com>");
 MODULE_LICENSE("GPL v2");
 MODULE_ALIAS("MTK:mtk_seninf");
+

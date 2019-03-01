@@ -22,6 +22,30 @@
       "revId": "902daf85c95cefde9bed2da049b2ac770a01b432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8301833d_80c09fb9",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2681,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-03-01T22:54:16Z",
+      "side": 1,
+      "message": "I explicitly put it here because sometimes we forget to add this when we add lines between 2682 and 2684.",
+      "parentUuid": "2c861b83_e91e1a67",
+      "range": {
+        "startLine": 2681,
+        "startChar": 3,
+        "endLine": 2681,
+        "endChar": 15
+      },
+      "revId": "902daf85c95cefde9bed2da049b2ac770a01b432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

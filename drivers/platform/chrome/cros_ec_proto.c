@@ -274,12 +274,13 @@ static int cros_ec_host_command_proto_query_v2(struct cros_ec_device *ec_dev)
 }
 
 /*
- * cros_ec_get_host_command_version_mask
+ * __cros_ec_get_host_command_version_mask
  *
  * Get the version mask of a given command.
  *
  * @ec_dev: EC device to call
  * @msg: message structure to use
+ * @cmd_offset: base of the EC command set.
  * @cmd: command to get the version of.
  * @mask: result when function returns 0.
  *
@@ -289,8 +290,8 @@ static int cros_ec_host_command_proto_query_v2(struct cros_ec_device *ec_dev)
  * the caller has ec_dev->lock mutex or the caller knows there is
  * no other command in progress.
  */
-static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
-	u16 cmd, u32 *mask)
+int __cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+	u16 cmd_offset, u16 cmd, u32 *mask)
 {
 	struct ec_params_get_cmd_versions *pver;
 	struct ec_response_get_cmd_versions *rver;
@@ -303,7 +304,7 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 		return -ENOMEM;
 
 	msg->version = 0;
-	msg->command = EC_CMD_GET_CMD_VERSIONS;
+	msg->command = EC_CMD_GET_CMD_VERSIONS + cmd_offset;
 	msg->insize = sizeof(*rver);
 	msg->outsize = sizeof(*pver);
 
@@ -320,6 +321,38 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 
 	return ret;
 }
+
+/*
+ * cros_ec_get_host_command_version_mask
+ *
+ * Get the version mask of a given command.
+ *
+ * @ec_dev: EC device to call
+ * @msg: message structure to use
+ * @cmd_offset: base of the EC command set.
+ * @cmd: command to get the version of.
+ * @mask: result when function returns 0.
+ *
+ * @return 0 on success, error code otherwise
+ */
+int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+					  u16 cmd_offset, u16 cmd, u32 *mask)
+{
+	int ret;
+
+	mutex_lock(&ec_dev->lock);
+
+	WARN_ON(ec_dev->proto_version == EC_PROTO_VERSION_UNKNOWN);
+
+	ret = __cros_ec_get_host_command_version_mask(ec_dev,
+						      cmd_offset,
+						      cmd,
+						      mask);
+
+	mutex_unlock(&ec_dev->lock);
+	return ret;
+}
+EXPORT_SYMBOL(cros_ec_get_host_command_version_mask);
 
 int cros_ec_query_all(struct cros_ec_device *ec_dev)
 {
@@ -417,9 +450,10 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	}
 
 	/* Probe if MKBP event is supported */
-	ret = cros_ec_get_host_command_version_mask(ec_dev,
-						    EC_CMD_GET_NEXT_EVENT,
-						    &ver_mask);
+	ret = __cros_ec_get_host_command_version_mask(ec_dev,
+						      0,
+						      EC_CMD_GET_NEXT_EVENT,
+						      &ver_mask);
 	if (ret < 0 || ver_mask == 0)
 		ec_dev->mkbp_event_supported = 0;
 	else

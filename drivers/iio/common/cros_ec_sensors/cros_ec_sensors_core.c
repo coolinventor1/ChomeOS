@@ -83,37 +83,6 @@ static void get_default_min_max_freq_and_fifo_size(enum motionsensor_type type,
 	}
 }
 
-static int cros_ec_get_host_cmd_version_mask(struct cros_ec_device *ec_dev,
-					     u16 cmd_offset, u16 cmd, u32 *mask)
-{
-	struct {
-		struct cros_ec_command msg;
-		union {
-			struct ec_params_get_cmd_versions params;
-			struct ec_response_get_cmd_versions resp;
-		};
-	} __packed buf;
-	struct ec_params_get_cmd_versions *params = &buf.params;
-	struct ec_response_get_cmd_versions *resp = &buf.resp;
-	struct cros_ec_command *msg = &buf.msg;
-	int ret;
-
-	memset(&buf, 0, sizeof(buf));
-	msg->version = 0;
-	msg->command = EC_CMD_GET_CMD_VERSIONS + cmd_offset;
-	msg->insize = sizeof(*resp);
-	msg->outsize = sizeof(*params);
-	params->cmd = cmd;
-	ret = cros_ec_cmd_xfer_status(ec_dev, msg);
-	if (ret >= 0) {
-		if (msg->result == EC_RES_SUCCESS)
-			*mask = resp->version_mask;
-		else
-			*mask = 0;
-	}
-	return ret;
-}
-
 int cros_ec_sensors_core_init(struct platform_device *pdev,
 			      struct iio_dev *indio_dev,
 			      bool physical_device)
@@ -140,10 +109,10 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	mutex_init(&state->cmd_lock);
 
 	/* determine what version of MOTIONSENSE CMD EC has */
-	ret = cros_ec_get_host_cmd_version_mask(state->ec,
-						ec->cmd_offset,
-						EC_CMD_MOTION_SENSE_CMD,
-						&ver_mask);
+	ret = cros_ec_get_host_command_version_mask(state->ec,
+						    ec->cmd_offset,
+						    EC_CMD_MOTION_SENSE_CMD,
+						    &ver_mask);
 	if (ret < 0 || ver_mask == 0) {
 		dev_warn(dev, "Motionsense cmd version too old, aborting...\n");
 		return -ENODEV;

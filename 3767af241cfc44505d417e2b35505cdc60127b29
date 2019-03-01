@@ -81,6 +81,30 @@
       "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1b0fcf_c89173a1",
+        "filename": "drivers/soc/qcom/rpmhpd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-01T21:13:10Z",
+      "side": 1,
+      "message": "CL:1473537",
+      "parentUuid": "53c1ed80_de87060e",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "3767af241cfc44505d417e2b35505cdc60127b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0c2e282_ed38c66c",
+        "filename": "drivers/soc/qcom/maxvoter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-01T23:12:32Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "d45a2547db731f02a8a6c52acf951f8d11663d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6bde77_225b5f57",
+        "filename": "drivers/soc/qcom/maxvoter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-01T23:12:32Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 16,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "d45a2547db731f02a8a6c52acf951f8d11663d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa68f3bd_cb159f67",
+        "filename": "drivers/soc/qcom/maxvoter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-01T23:12:32Z",
+      "side": 1,
+      "message": "Why can\u0027t we use ARRAY_SIZE() and not NULL terminate and not loop through to count 2?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "d45a2547db731f02a8a6c52acf951f8d11663d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9beb77_acf486b2",
+        "filename": "drivers/soc/qcom/maxvoter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-01T23:12:32Z",
+      "side": 1,
+      "message": "This never happens?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "d45a2547db731f02a8a6c52acf951f8d11663d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

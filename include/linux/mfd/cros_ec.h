@@ -200,6 +200,7 @@ struct cros_ec_debugfs;
  * @dev: pointer to the platform device
  * @debug_info: cros_ec_debugfs structure for debugging information
  * @cmd_offset: offset to apply for each command.
+ * @has_battery: True if EC supports EC_FEATURE_BATTERY.
  */
 struct cros_ec_dev {
 	struct device class_dev;
@@ -210,6 +211,8 @@ struct cros_ec_dev {
 	bool has_kb_wake_angle;
 	u16 cmd_offset;
 	u32 features[2];
+	bool has_battery;
+	
 };
 
 /* struct cros_ec_sensor_platform - ChromeOS EC sensor platform information

@@ -1884,6 +1884,7 @@ huge_unlock:
 		return 0;
 
 regular_page:
+	
 	orig_pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
 	for (pte = orig_pte; addr < end; pte++, addr += PAGE_SIZE) {
 		ptent = *pte;
@@ -1919,6 +1920,19 @@ regular_page:
 		}
 
 		VM_BUG_ON_PAGE(PageTransCompound(page), page);
+
+		/*
+		 * XXX: we don't handle compound page at this moment but
+		 * it should revisit for THP page before upstream.
+		 */
+		if (PageCompound(page)) {
+			unsigned int order = compound_order(page);
+			unsigned int nr_pages = (1 << order) - 1;
+
+			addr += (nr_pages * PAGE_SIZE);
+			pte += nr_pages;
+			continue;
+		}
 
 		if (page_mapcount(page) > 1)
 			continue;

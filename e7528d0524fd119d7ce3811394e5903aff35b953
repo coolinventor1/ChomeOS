@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "533b5477_d5744c43",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T11:10:59Z",
+      "side": 1,
+      "message": "WARN_ON_ONCE is probably enough",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "e7528d0524fd119d7ce3811394e5903aff35b953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

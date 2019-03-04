@@ -231,3 +231,14 @@
 &touch_pin_reset {
 	output-high;
 };
+
+/* Bluetooth enable pin is active-low on rev1. */
+&bluetooth {
+	enable-gpios = <&pio 120 0>;
+};
+
+&bluetooth_pins_default {
+	pins_bt {
+		output-high;
+	};
+};

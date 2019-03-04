@@ -535,11 +535,6 @@
 			pinmux = <PINMUX_GPIO119__FUNC_GPIO119>;
 			output-high;
 		};
-
-		pins_bt {
-			pinmux = <PINMUX_GPIO120__FUNC_GPIO120>;
-			output-high;
-		};
 	};
 
 	mmc1_pins_uhs: mmc1@0{
@@ -559,6 +554,13 @@
 			drive-strength = <MTK_DRIVE_8mA>;
 			mediatek,pull-down-adv = <10>;
 			input-enable;
+		};
+	};
+
+	bluetooth_pins_default: bluetooth_pins_default {
+		pins_bt {
+			pinmux = <PINMUX_GPIO120__FUNC_GPIO120>;
+			output-low;
 		};
 	};
 
@@ -854,6 +856,15 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart1_pin>;
 	status = "okay";
+
+	bluetooth: qca6174-bt {
+		pinctrl-names = "default";
+		pinctrl-0 = <&bluetooth_pins_default>;
+		status = "okay";
+		compatible = "qcom,qca6174-bt";
+		enable-gpios = <&pio 120 1>;
+		clocks = <&clk32k>;
+	};
 };
 
 #include <arm/cros-ec-keyboard.dtsi>

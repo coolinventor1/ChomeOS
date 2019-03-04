@@ -39,12 +39,6 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
-static void mtk_atomic_schedule(struct mtk_drm_private *private,
-				struct drm_atomic_state *state)
-{
-	private->commit.state = state;
-	schedule_work(&private->commit.work);
-}
 
 static void mtk_atomic_wait_for_fences(struct drm_atomic_state *state)
 {
@@ -103,12 +97,12 @@ static int mtk_atomic_commit(struct drm_device *drm,
 	struct mtk_drm_private *private = drm->dev_private;
 	int ret;
 
+	INIT_WORK(&private->commit.work, mtk_atomic_work);
 	ret = drm_atomic_helper_prepare_planes(drm, state);
 	if (ret)
 		return ret;
 
 	mutex_lock(&private->commit.lock);
-	flush_work(&private->commit.work);
 
 	ret = drm_atomic_helper_swap_state(state, true);
 	if (ret) {
@@ -118,11 +112,12 @@ static int mtk_atomic_commit(struct drm_device *drm,
 	}
 
 	drm_atomic_state_get(state);
-	if (async)
-		mtk_atomic_schedule(private, state);
-	else
+	if (async) {
+		private->commit.state = state;
+		queue_work(system_unbound_wq, &private->commit.work);
+	} else {
 		mtk_atomic_complete(private, state);
-
+	}
 	mutex_unlock(&private->commit.lock);
 
 	return 0;
@@ -515,7 +510,6 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mutex_init(&private->commit.lock);
-	INIT_WORK(&private->commit.work, mtk_atomic_work);
 	private->data = of_device_get_match_data(dev);
 
 	private->reg_data = mtk_ddp_get_mmsys_data(private->data->mmsys_id);

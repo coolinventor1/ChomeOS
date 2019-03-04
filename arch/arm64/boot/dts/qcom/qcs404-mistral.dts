@@ -611,7 +611,7 @@
 	};
 
 	vsvs_apc_buck: fan53526@60 {
-		compatible = "fsc,fan53526";
+		compatible = "fcs,fan53526";
 		reg = <0x60>;
 
 		regulator-min-microvolt = <1048000>;

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2bbf31d0_3214107d",
+        "filename": "drivers/soc/qcom/maxvoter.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-04T19:44:51Z",
+      "side": 1,
+      "message": "\u003e Sure.  Though from what I\u0027ve seen people don\u0027t often add this extra layer of constness in the Linux kernel.\n\nI\u0027m fairly certain checkpatch complains loudly on these things.\n\n\u003e \n\u003e I usually won\u0027t think to put tables in the probe function because it tends to bloat the function.  Nice to keep the function and data separate from a readability point of view.  In this case w/ two elements it doesn\u0027t matter, but if it ever grows...  I\u0027m going to leave it here unless you feel strongly.  The global namespace pollution should be very minor since this is \"static\" and this file is tiny.\n\nOk, it being static and in the probe function scope doesn\u0027t change anything bloatwise, but limits the scope more. Anyway, I\u0027m not too worried about it.",
+      "parentUuid": "ebaae861_3f23e3b4",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "235d6f3ef175712c32cc59c9c609413511962bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7f03eb9_376ac4ab",
         "filename": "drivers/soc/qcom/maxvoter.c",
         "patchSetId": 4

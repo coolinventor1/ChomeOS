@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f452b01a_47b0602d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T11:16:24Z",
+      "side": 1,
+      "message": "Can you explain a bit more why this makes a difference?",
+      "revId": "52762caf5d7740eebb9901200fc4bf8834634a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede2c1ec_cd103b44",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T11:16:24Z",
+      "side": 1,
+      "message": "This changes nothing, right?",
+      "revId": "52762caf5d7740eebb9901200fc4bf8834634a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

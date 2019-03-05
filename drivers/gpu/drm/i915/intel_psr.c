@@ -75,9 +75,12 @@ static bool intel_psr2_enabled(struct drm_i915_private *dev_priv,
 
 	switch (dev_priv->psr.debug & I915_PSR_DEBUG_MODE_MASK) {
 	case I915_PSR_DEBUG_DISABLE:
+	  DRM_DEBUG_KMS("mqg: I915_PSR_DEBUG_DISABLE: %d\n", I915_PSR_DEBUG_DISABLE);
 	case I915_PSR_DEBUG_FORCE_PSR1:
+	  DRM_DEBUG_KMS("mqg: I915_PSR_DEBUG_FORCE_PSR1: %d\n", I915_PSR_DEBUG_FORCE_PSR1);
 		return false;
 	default:
+	  DRM_DEBUG_KMS("mqg: crtc_state->has_psr2: %d\n", crtc_state->has_psr2);
 		return crtc_state->has_psr2;
 	}
 }
@@ -292,6 +295,8 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 
 	if (!intel_dp->psr_dpcd[0])
 		return;
+	//mqg
+	intel_dp->psr_dpcd[0] = 3;
 	DRM_DEBUG_KMS("eDP panel supports PSR version %x\n",
 		      intel_dp->psr_dpcd[0]);
 
@@ -317,6 +322,12 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 		bool y_req = intel_dp->psr_dpcd[1] &
 			     DP_PSR2_SU_Y_COORDINATE_REQUIRED;
 		bool alpm = intel_dp_get_alpm_status(intel_dp);
+		//mqg
+		DRM_DEBUG_KMS("mqg: intel_dp->psr_dpcd[1]: %x\n", intel_dp->psr_dpcd[1]);
+		DRM_DEBUG_KMS("mqg: DP_PSR2_SU_Y_COORDINATE_REQUIRED: %x\n", DP_PSR2_SU_Y_COORDINATE_REQUIRED);
+		DRM_DEBUG_KMS("mqg: y_req: %x\n", y_req);
+		DRM_DEBUG_KMS("mqg: alpm: %x\n", alpm);
+
 
 		/*
 		 * All panels that supports PSR version 03h (PSR2 +
@@ -330,6 +341,8 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 		 * GTC first.
 		 */
 		dev_priv->psr.sink_psr2_support = y_req && alpm;
+		//mqg
+		dev_priv->psr.sink_psr2_support = 1;
 		DRM_DEBUG_KMS("PSR2 %ssupported\n",
 			      dev_priv->psr.sink_psr2_support ? "" : "not ");
 

@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2ef5413_44c4fc96",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Please reference mtk_smi.c to know how to use a struct to include all variables used in the file",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874a21e7_f48fb6f0",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "I don\u0027t see any function use these variables",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793dc764_c2a0410c",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Where allocate emi_idx memory ?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21102fae_a491b570",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Please add \"mtk_\" prefix for export function.\nPlease modify all export function",
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0929c15d_00bd3588",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be90f6ca_994720e5",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "No global variable",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 32
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916162cc_a91ec796",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "All return 0 now. Useless function",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 1
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6857a20a_d03526dc",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "No one use emi_mbw_idx ???",
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d37c0c8_32f56a9a",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Please use emi_info.xxx directly, don\u0027t put in a function",
+      "range": {
+        "startLine": 358,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 1
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e80e3c_8df1ce2e",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 6
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463f6a28_95e9f3f4",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Read DTS after driver probe",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 592,
+        "endChar": 2
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2863324_eac90550",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-05T03:40:20Z",
+      "side": 1,
+      "message": "Too many logs",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 57
+      },
+      "revId": "4e5746514efe11caad034da93cfe28d11f6ea0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

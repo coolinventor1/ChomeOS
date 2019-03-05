@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "64498eb1_81ab7ad7",
+        "filename": "drivers/memory/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1322813
+      },
+      "writtenOn": "2019-03-05T02:54:28Z",
+      "side": 1,
+      "message": "set default to N",
+      "revId": "d59665f0a92f0b3897775349c7f06ff0c0a34955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e00c5a2a_dc04f205",
         "filename": "drivers/memory/Makefile",
         "patchSetId": 6

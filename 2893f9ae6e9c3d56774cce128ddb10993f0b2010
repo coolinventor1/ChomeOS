@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1c1d3c_40ebc90b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-05T23:33:31Z",
+      "side": 1,
+      "message": "Please highlight where the conflict is (which file), and always expand the commit description: 57c8a661d95df (\"mm: remove include/linux/bootmem.h\")",
+      "revId": "2893f9ae6e9c3d56774cce128ddb10993f0b2010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

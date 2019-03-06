@@ -22,6 +22,30 @@
       "revId": "550d883f0a11851377a7dc9cb45761fef8a8f41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e936706_c767280f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-06T16:47:04Z",
+      "side": 1,
+      "message": "that was fast ...",
+      "parentUuid": "9a42fde1_b2c96238",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "550d883f0a11851377a7dc9cb45761fef8a8f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

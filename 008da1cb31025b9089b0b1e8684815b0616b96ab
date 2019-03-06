@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bf88c69_bf66b6db",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "Please change to SPDX license declaration\n// SPDX-License-Identifier: GPL-2.0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83670376_2ec4a197",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "Variable should use lower case",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58eacd73_d57b9a32",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "????",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57bbb76c_dfa47747",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "No one use this variable",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c5f5ec_ea77a35a",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "I don\u0027t see any one use this cb",
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c8bf54_fc6edae1",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "Why export static function ???\nPlease fix other similar functions",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 35
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "235853ae_367517eb",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "Please remove this function, there is no value for such simple function",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471e7796_590a8549",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "static",
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0364b49c_43bdda83",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T08:52:28Z",
+      "side": 1,
+      "message": "Remove unused code",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 42
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0f72ae1f_66b2f7dd",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-06T10:56:50Z",
+      "side": 1,
+      "message": "You should not write a MACRO like this. It is confused and easy cause problem",
+      "parentUuid": "8b3676a1_72fe2f81",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "008da1cb31025b9089b0b1e8684815b0616b96ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57bbb76c_dfa47747",
         "filename": "drivers/memory/mtk-emi.c",
         "patchSetId": 13

@@ -1,0 +1,46 @@
+[   16.530892] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+[   16.541765] Mem abort info:
+[   16.545274]   ESR = 0x96000006
+[   16.548527] cros-ec-rpmsg 10500000.scp.cros-ec-rpmsg.13.-1: Chrome EC device registered
+[   16.548549]   EC = 0x25: DABT (current EL), IL = 32 bits
+[   16.563038]   SET = 0, FnV = 0
+[   16.570070]   EA = 0, S1PTW = 0
+[   16.575197] Data abort info:
+[   16.578292]   ISV = 0, ISS = 0x00000006
+[   16.582181]   CM = 0, WnR = 0
+[   16.587108] user pgtable: 4k pages, 39-bit VAs, pgdp=00000001387ba000
+[   16.595057] [0000000000000010] pgd=0000000138d30003, p4d=0000000138d30003, pud=0000000138d30003, pmd=0000000000000000
+[   16.605763] Internal error: Oops: 96000006 [#1] PREEMPT SMP
+[   16.611354] Modules linked in: cros_ec_rpmsg mtk_jpeg mtk_vcodec_dec hci_uart mtk_vcodec_enc videobuf2_dma_contig videobuf2_memops btqca v4l2_mem2mem btrv
+[   16.648494] CPU: 3 PID: 1867 Comm: v4l_id Not tainted 5.10.34 #95
+[   16.654590] Hardware name: MediaTek krane sku0 board (DT)
+[   16.659997] pstate: 20000005 (nzCv daif -PAN -UAO -TCO BTYPE=--)
+[   16.662380] Bluetooth: qca_recv() hci0: Frame reassembly failed (-84)
+[   16.666019] pc : fops_vcodec_open+0xd4/0x214 [mtk_vcodec_dec]
+[   16.666027] lr : fops_vcodec_open+0xc8/0x214 [mtk_vcodec_dec]
+[   16.666031] sp : ffffffc014dc3a80
+[   16.666034] x29: ffffffc014dc3a80 x28: 0000000000000030 
+[   16.666043] x27: 0000000000000243 x26: 0000000000020000 
+[   16.697897] x25: ffffff8d65c89bd8 x24: ffffff8d661fc810 
+[   16.703232] x23: ffffff8d69744880 x22: ffffff8d74eb4dc0 
+[   16.708557] x21: ffffff8d661fc820 x20: ffffff8d661fc800 
+[   16.713875] x19: ffffff8d69744a10 x18: 6500000000000000 
+[   16.719194] x17: 0000000000000002 x16: ffffffdef76d9744 
+[   16.724513] x15: 0000000000000030 x14: 0000000000000006 
+[   16.729833] x13: 0000000000000000 x12: ffffffae871cd000 
+[   16.735155] x11: 0000000000000000 x10: 00000000ffffffff 
+[   16.740477] x9 : ffffffffffffffff x8 : 0000000000000000 
+[   16.745796] x7 : 0000000000000000 x6 : 000000000000003f 
+[   16.751138] x5 : 0000000000000040 x4 : 0000000000000800 
+[   16.756461] x3 : 0000000000000002 x2 : ffffffdef885e508 
+[   16.761776] x1 : ffffffdef83b7adf x0 : ffffff8d661fc800 
+[   16.767093] Call trace:
+[   16.769553]  fops_vcodec_open+0xd4/0x214 [mtk_vcodec_dec]
+[   16.774956]  v4l2_open+0xa8/0x104
+[   16.778277]  chrdev_open+0xc0/0x1ac
+[   16.781778]  do_dentry_open+0x244/0x35c
+[   16.785648]  vfs_open+0x34/0x40
+[   16.788797]  path_openat+0x934/0xb28
+[   16.792369]  do_filp_open+0x98/0x118
+[   16.795940]  do_sys_openat2+0x94/0x230
+

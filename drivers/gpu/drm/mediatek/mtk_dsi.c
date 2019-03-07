@@ -289,6 +289,15 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	writel(timcon1, dsi->regs + DSI_PHY_TIMECON1);
 	writel(timcon2, dsi->regs + DSI_PHY_TIMECON2);
 	writel(timcon3, dsi->regs + DSI_PHY_TIMECON3);
+
+	writel(0x0e1c070d, dsi->regs + DSI_PHY_TIMECON0);
+	writel(0x1a411334, dsi->regs + DSI_PHY_TIMECON1);
+	writel(0x11420100, dsi->regs + DSI_PHY_TIMECON2);
+	writel(0x001a180a, dsi->regs + DSI_PHY_TIMECON3);
+
+	// timcon*: 0e170c0e 1c461538 1b380100 001c160b
+	DRM_ERROR("Would have set timcon: %08x %08x %08x %08x\n",
+		timcon0, timcon1, timcon2, timcon3);
 }
 
 static void mtk_dsi_enable(struct mtk_dsi *dsi)
@@ -650,7 +659,9 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * total_bits,
 					  htotal * dsi->lanes);
-
+	/* HACK: data_rate 1402625000 */
+	DRM_ERROR("data_rate %lld\n", dsi->data_rate);
+	dsi->data_rate = 1420000000;
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set data rate: %d\n", ret);

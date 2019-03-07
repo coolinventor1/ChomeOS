@@ -311,6 +311,42 @@ struct mtk_vcodec_ctx {
 
 };
 
+
+/**
+ * struct mtk_vcodec_dec_pdata - compatible data for each IC
+ * @init_vdec_params: init vdec params
+ * @ctrls_setup: init vcodec dec ctrls
+ *
+ * @vdec_vb2_ops: struct vb2_ops
+ * @vdec_formats: supported video decoder formats
+ *
+ * @vdec_framesizes: supported video decoder frame sizes
+ *
+ * @num_formats: count of video decoder formats
+ * @num_framesizes: count of video decoder frame sizes
+ * @num_ctrls: count of CID controls for media request
+ * @default_out_fmt_index: default output buffer format index
+ * @default_cap_fmt_index: default capture buffer format index
+ */
+
+struct mtk_vcodec_dec_pdata {
+	void (*init_vdec_params)(struct mtk_vcodec_ctx *ctx);
+	int (*ctrls_setup)(struct mtk_vcodec_ctx *ctx);
+	void (*worker)(struct work_struct *work);
+	int (*flush_decoder)(struct mtk_vcodec_ctx *ctx);
+
+	struct vb2_ops *vdec_vb2_ops;
+	struct mtk_video_fmt *vdec_formats;
+
+	const struct mtk_codec_framesizes *vdec_framesizes;
+
+	const int num_formats;
+	const int num_framesizes;
+	const int num_ctrls;
+	const int default_out_fmt_index;
+	const int default_cap_fmt_index;
+};
+
 /**
  * struct mtk_vcodec_dev - driver data
  * @v4l2_dev: V4L2 device to register video devices for.
@@ -324,8 +360,8 @@ struct mtk_vcodec_ctx {
  * @ctx_list: list of struct mtk_vcodec_ctx
  * @irqlock: protect data access by irq handler and work thread
  * @curr_ctx: The context that is waiting for codec hardware
- *
  * @reg_base: Mapped address of MTK Vcodec registers.
+ * @vdec_pdata: Current arch private data.
  *
  * @id_counter: used to identify current opened instance
  *
@@ -360,6 +396,7 @@ struct mtk_vcodec_dev {
 	spinlock_t irqlock;
 	struct mtk_vcodec_ctx *curr_ctx;
 	void __iomem *reg_base[NUM_MAX_VCODEC_REG_BASE];
+	const struct mtk_vcodec_dec_pdata *vdec_pdata;
 
 	unsigned long id_counter;
 

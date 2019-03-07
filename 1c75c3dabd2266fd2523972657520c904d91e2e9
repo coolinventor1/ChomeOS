@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c51560e_130c4e9d",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "see note below. Maybe call this channel instead",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec68f6b5_d13202ad",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "let\u0027s also avoid using command here since ec_command means something else.\n\nMaybe cros_ec_ish_channel",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4cbb5d_2823e7e0",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "I think these two should be squashed into a single entry\n\nCROS_EC_COMMAND \u003d 1,\nCROS_MKBP_EVENT \u003d 2,",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca07a7a_164b7ef6",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "we should cast buffer to cros_ec_istp_in_msg and use field accessor for channel (aka command)\n\nWe should also probably restructure this method to switch on in_msg-\u003ehdr.channel. It will keep the number of returns down",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acae2c6_4ef92ebd",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "add a comment that the event system doesn\u0027t have any data we need. After restructure we will probably also want to set incoming_msg_buf to NULL",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9da5cc5_1351c9ca",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "can you start i at offset and then to the \u003c check with the offset addded?",
+      "range": {
+        "startLine": 260,
+        "startChar": 10,
+        "endLine": 260,
+        "endChar": 11
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eedf88a5_77f109ee",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-03-07T16:42:01Z",
+      "side": 1,
+      "message": "let\u0027s use field member access here instead",
+      "range": {
+        "startLine": 296,
+        "startChar": 9,
+        "endLine": 296,
+        "endChar": 16
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

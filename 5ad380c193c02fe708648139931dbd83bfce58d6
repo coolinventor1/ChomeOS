@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb57bc59_3e5a9616",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-08T21:26:43Z",
+      "side": 1,
+      "message": "Is this the correct license header?",
+      "revId": "5ad380c193c02fe708648139931dbd83bfce58d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

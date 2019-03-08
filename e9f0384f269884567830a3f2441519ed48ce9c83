@@ -70,6 +70,30 @@
       "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ec2d03_2be73942",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2019-03-08T23:17:12Z",
+      "side": 1,
+      "message": "We found issues with running cgroup rules daemon (cgrulesengd) inside minijail very close to the branch cut date and hence decided to hold back the feature from releasing. Due to this, we may not do any targeted testing on cgroups in M74. Just enabling cgroups memcg creates a control group and places all the process in it, which is a different behavior than not having it enabled. Though leaving this feature enabled might provide us evidence about the stability of the feature independent of its use, not having a targeted testing might let bugs with cgroups (if any) go undiscovered. Since no other feature needs this, we think it might be best to disable it until we actually use it.",
+      "parentUuid": "0f5209e9_1d8b8f9d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

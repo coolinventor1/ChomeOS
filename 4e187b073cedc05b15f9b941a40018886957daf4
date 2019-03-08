@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90759f01_9bd37a8d",
+        "filename": "net/bluetooth/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1160144
+      },
+      "writtenOn": "2019-03-08T23:12:41Z",
+      "side": 1,
+      "message": "Nit: Could you be more specific about this? \nFor example, Prevent Bluetooth classic from using weak session keys.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "4e187b073cedc05b15f9b941a40018886957daf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

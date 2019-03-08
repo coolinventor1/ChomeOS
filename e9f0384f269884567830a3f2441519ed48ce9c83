@@ -94,6 +94,30 @@
       "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daba9a1f_415340d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-08T23:30:01Z",
+      "side": 1,
+      "message": "Suresh, the 3:17pm reply is a much more useful commit message. :) Please include the entire paragraph as the reason for reverting and I\u0027ll +2. Thanks!",
+      "parentUuid": "83ec2d03_2be73942",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

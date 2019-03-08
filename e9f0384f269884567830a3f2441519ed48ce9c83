@@ -22,6 +22,30 @@
       "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f2afc1_ab0a3c63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1211106
+      },
+      "writtenOn": "2019-03-08T19:57:20Z",
+      "side": 1,
+      "message": "Earlier planned to enable Cgroup in M74 (Along with daemon/plugin implementation in AP).\nSince AP code is not ready yet. It\u0027s good to disable cgroup config from kernel in M74.\nWill reenable same once we have AP side implementation.",
+      "parentUuid": "9d3b0fd8_cae0f32a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

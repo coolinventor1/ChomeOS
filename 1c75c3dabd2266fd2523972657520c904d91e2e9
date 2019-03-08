@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3182c817_36846df9",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c51560e_130c4e9d",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec68f6b5_d13202ad",
         "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01d6423_7d4ee622",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec68f6b5_d13202ad",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e2bb3240_464ffc6d",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4cbb5d_2823e7e0",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ca07a7a_164b7ef6",
         "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4ea690_b40aaf7b",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca07a7a_164b7ef6",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "16d59df3_5fd852ef",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7acae2c6_4ef92ebd",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 41
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9da5cc5_1351c9ca",
         "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "67fb7d44_dd4e8b91",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "I reworked it so we don\u0027t need the offset at all.",
+      "parentUuid": "c9da5cc5_1351c9ca",
+      "range": {
+        "startLine": 260,
+        "startChar": 10,
+        "endLine": 260,
+        "endChar": 11
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eedf88a5_77f109ee",
         "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
         "patchSetId": 1
@@ -160,6 +304,30 @@
       "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc07dfb_43910616",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-03-08T16:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eedf88a5_77f109ee",
+      "range": {
+        "startLine": 296,
+        "startChar": 9,
+        "endLine": 296,
+        "endChar": 16
+      },
+      "revId": "1c75c3dabd2266fd2523972657520c904d91e2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

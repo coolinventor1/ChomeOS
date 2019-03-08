@@ -3618,7 +3618,17 @@ void __ieee80211_subif_start_xmit(struct sk_buff *skb,
 	if (!IS_ERR_OR_NULL(sta)) {
 		struct ieee80211_fast_tx *fast_tx;
 
+<<<<<<< HEAD   (680f03 FROMLIST: mm: Add /sys/kernel/slab/cache/cache_dma32)
 		sk_pacing_shift_update(skb->sk, sdata->local->hw.tx_sk_pacing_shift);
+=======
+		/* We need a bit of data queued to build aggregates properly, so
+		 * instruct the TCP stack to allow more than a single ms of data
+		 * to be queued in the stack. The value is a bit-shift of 1
+		 * second, so 7 is ~8ms of queued data. Only affects local TCP
+		 * sockets.
+		 */
+		sk_pacing_shift_update(skb->sk, 7);
+>>>>>>> BRANCH (adc2a0 Linux 4.19.27)
 
 		fast_tx = rcu_dereference(sta->fast_tx);
 

@@ -46,6 +46,30 @@
       "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5209e9_1d8b8f9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-08T20:02:38Z",
+      "side": 1,
+      "message": "If this code needs to be enabled eventually anyway AND there is no open issue with it being enabled, Why not just leave it enabled?\n\nI\u0027m not understanding the \"it\u0027s good to disable cgroup config\" part here. I would argue the opposite since you want to collect evidence enabling this feature (even without using it explicitly by AP daemons) would provide evidence this feature on it\u0027s own (with default settings) is causing no issues... that way, once AP daemons start using it and issues come up, you can have confidence that just reverting the AP daemon behavior will avoid those issues without having to reboot or push a new kernel.",
+      "parentUuid": "b7f2afc1_ab0a3c63",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "e9f0384f269884567830a3f2441519ed48ce9c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

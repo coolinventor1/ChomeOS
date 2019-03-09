@@ -339,6 +339,23 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
+/* Disable specific file ioctls. */
+static int chromiumos_security_file_ioctl(struct file *file, unsigned int cmd,
+					   unsigned long arg)
+{
+	int err;
+
+	switch (cmd) {
+	case FS_IOC_SETFLAGS:
+	case FS_IOC32_SETFLAGS:
+		err = -EPERM;
+		break;
+	default:
+		err = 0;
+	}
+	return err;
+}
+
 static int chromiumos_security_file_open(struct file *file)
 {
 	static char accessed_path[PATH_MAX];
@@ -660,6 +677,7 @@ int chromiumos_sb_kern_mount(struct super_block *sb, int flags, void *data)
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
+	LSM_HOOK_INIT(file_ioctl, chromiumos_security_file_ioctl),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
 	LSM_HOOK_INIT(capable, chromiumos_security_capable),
 	LSM_HOOK_INIT(task_fix_setuid, chromiumos_security_task_fix_setuid),

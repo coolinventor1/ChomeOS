@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f77205b5_3d6edf92",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-03-09T08:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8cd794a1_a34b6c0e",
+      "revId": "d111bfccb6735323d2da52745d04c169c9bdc3f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da39cd93_ff2b9632",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 4

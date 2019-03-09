@@ -16,6 +16,24 @@
       "revId": "5ad380c193c02fe708648139931dbd83bfce58d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb0c18a_59441246",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-09T08:36:42Z",
+      "side": 1,
+      "message": "Just copied from CL:1414671\n\nHow about this?\n\n// SPDX-License-Identifier: GPL-2.0\n/*\n * Device Tree Source for the Google flapjack board\n *\n * Copyright (C) 2019 Google, Inc.\n */",
+      "parentUuid": "cb57bc59_3e5a9616",
+      "revId": "5ad380c193c02fe708648139931dbd83bfce58d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

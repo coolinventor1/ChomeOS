@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "287949b0_19c8cbe7",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2019-03-11T19:27:25Z",
+      "side": 1,
+      "message": "This isn\u0027t needed and was just an extra context line, I think.",
+      "revId": "1706ae79c68f08ac749c69d896452e19880cc72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

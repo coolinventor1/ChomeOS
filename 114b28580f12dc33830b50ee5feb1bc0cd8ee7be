@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "411390df_fc14293b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "as commented earlier on CL:1475958: these properties aren\u0027t needed",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 308,
+        "endChar": 28
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6090cc_a42b4ecc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "this is also used by EAS and should a added in a separate CL.\n\nalso the property already exists in this node.",
+      "range": {
+        "startLine": 309,
+        "startChar": 3,
+        "endLine": 309,
+        "endChar": 36
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff7b998_9c237b5b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "the common name is mapN, see \u0027git grep map[0-9] arch/arm64/boot/dts/\u0027 vs  git grep map@ arch/arm64/boot/dts/",
+      "range": {
+        "startLine": 851,
+        "startChar": 5,
+        "endLine": 851,
+        "endChar": 10
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643f1b36_a8f9d223",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "should be THERMAL_NO_LIMIT THERMAL_NO_LIMIT",
+      "range": {
+        "startLine": 853,
+        "startChar": 30,
+        "endLine": 853,
+        "endChar": 33
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84ba404_09483dde",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "as mentioned in the comments of CL:1475960, this should be cpu0-3",
+      "range": {
+        "startLine": 853,
+        "startChar": 25,
+        "endLine": 853,
+        "endChar": 29
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0f9795_47955c63",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-12T00:05:51Z",
+      "side": 1,
+      "message": "same comments as for little cores",
+      "range": {
+        "startLine": 858,
+        "startChar": 25,
+        "endLine": 858,
+        "endChar": 33
+      },
+      "revId": "114b28580f12dc33830b50ee5feb1bc0cd8ee7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

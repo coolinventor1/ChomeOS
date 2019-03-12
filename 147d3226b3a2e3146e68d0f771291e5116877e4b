@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f1fba05_62aee69f",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3981,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-03-12T00:35:34Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 3980,
+        "startChar": 0,
+        "endLine": 3981,
+        "endChar": 45
+      },
+      "revId": "147d3226b3a2e3146e68d0f771291e5116877e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d973bb25_13512589",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-03-12T22:15:43Z",
+      "side": 1,
+      "message": "I believe that should be handled already by existing code, since I\u0027m just reusing the same mechanism as all other EC events come in by. I think this happens in ec_irq_thread().",
+      "parentUuid": "899a7286_fae79b4c",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "ada1494cc50c785ac6b2ae88a47d1019beaacc3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f61ad15_ffd190a9",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-12T00:19:34Z",
       "side": 1,
       "message": "You can ditch the parenthesis. Can drop both, but recommend dropping atleast 1",
+      "range": {
+        "startLine": 467,
+        "startChar": 16,
+        "endLine": 467,
+        "endChar": 18
+      },
+      "revId": "ada1494cc50c785ac6b2ae88a47d1019beaacc3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bdf8cdb_819a1afb",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-03-12T22:15:43Z",
+      "side": 1,
+      "message": "I can never remember the operator precedence between \u0026, ||, and \u003d\u003d, and I tend to add the parens for readability. Looks like \u0026 \u003e \u003d\u003d \u003e ||, which is what I want here. So, will drop.",
+      "parentUuid": "1f61ad15_ffd190a9",
       "range": {
         "startLine": 467,
         "startChar": 16,

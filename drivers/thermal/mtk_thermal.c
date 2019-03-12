@@ -220,7 +220,7 @@ enum {
 #define MT8183_NUM_SENSORS	6
 
 /* The number of banks in the MT8183 */
-#define MT8183_NUM_ZONES               1
+#define MT8183_NUM_ZONES               5
 
 /* The number of sensing points per bank */
 #define MT8183_NUM_SENSORS_PER_ZONE	 6
@@ -232,6 +232,11 @@ enum {
 #define MT8183_CALIBRATION	153
 
 struct mtk_thermal;
+
+struct mtk_thermal_zone {
+	struct mtk_thermal *mt;
+	int id;
+};
 
 struct thermal_bank_cfg {
 	unsigned int num_sensors;
@@ -273,13 +278,18 @@ struct mtk_thermal {
 	s32 o_slope;
 	s32 vts[MAX_NUM_VTS];
 
+	int thermal_zone_ID;
 	const struct mtk_thermal_data *conf;
 	struct mtk_thermal_bank banks[MAX_NUM_ZONES];
 };
 
 /* MT8183 thermal sensor data */
-static const int mt8183_bank_data[MT8183_NUM_SENSORS] = {
-	MT8183_TS1, MT8183_TS2, MT8183_TS3, MT8183_TS4, MT8183_TS5, MT8183_TSABB
+static const int mt8183_bank_data[MT8183_NUM_ZONES][2] = {
+	{MT8183_TS1},
+	{MT8183_TS2},
+	{MT8183_TS3},
+	{MT8183_TS4},
+	{MT8183_TS5},
 };
 
 static const int mt8183_msr[MT8183_NUM_SENSORS_PER_ZONE] = {
@@ -518,8 +528,24 @@ static const struct mtk_thermal_data mt8183_thermal_data = {
 	.need_switch_bank = false,
 	.bank_data = {
 		{
-			.num_sensors = 6,
-			.sensors = mt8183_bank_data,
+			.num_sensors = 1,
+			.sensors = mt8183_bank_data[0],
+		},
+                {
+			.num_sensors = 1,
+			.sensors = mt8183_bank_data[1],
+		},
+		{
+			.num_sensors = 1,
+			.sensors = mt8183_bank_data[2],
+		},
+		{
+			.num_sensors = 1,
+			.sensors = mt8183_bank_data[3],
+		},
+		{
+			.num_sensors = 1,
+			.sensors = mt8183_bank_data[4],
 		},
 	},
 
@@ -614,7 +640,7 @@ static int mtk_thermal_bank_temperature(struct mtk_thermal_bank *bank)
 		 * not immediately shut down.
 		 */
 		if (temp > 200000)
-			temp = 0;
+			temp = -EACCES;
 
 		if (temp > max)
 			max = temp;
@@ -624,27 +650,40 @@ static int mtk_thermal_bank_temperature(struct mtk_thermal_bank *bank)
 
 static int mtk_read_temp(void *data, int *temperature)
 {
-	struct mtk_thermal *mt = data;
+	struct mtk_thermal_zone *tz = data;
+	struct mtk_thermal *mt = tz->mt;
 	int i;
 	int tempmax = INT_MIN;
+	int id = tz->id;
 
-	for (i = 0; i < mt->conf->num_banks; i++) {
-		struct mtk_thermal_bank *bank = &mt->banks[i];
+	if(id == 0) {
+		for (i = 0; i < mt->conf->num_banks; i++) {
+			struct mtk_thermal_bank *bank = &mt->banks[i];
 
-		mtk_thermal_get_bank(bank);
+			mtk_thermal_get_bank(bank);
 
-		tempmax = max(tempmax, mtk_thermal_bank_temperature(bank));
+			tempmax = max(tempmax, mtk_thermal_bank_temperature(bank));
 
-		mtk_thermal_put_bank(bank);
+			mtk_thermal_put_bank(bank);
+		}
+		*temperature = tempmax;
 	}
 
-	*temperature = tempmax;
+	else
+	{
+		struct mtk_thermal_bank *bank = &mt->banks[id-1];
+		*temperature = mtk_thermal_bank_temperature(bank);
+		if(*temperature == -EACCES)
+			printk("Permission denied");
+	}
 
 	return 0;
 }
 
-static const struct thermal_zone_of_device_ops mtk_thermal_ops = {
-	.get_temp = mtk_read_temp,
+static const struct thermal_zone_of_device_ops mtk_thermal_zone_ops = {
+
+               .get_temp = mtk_read_temp,
+
 };
 
 static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
@@ -879,7 +918,8 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 	struct resource *res;
 	u64 auxadc_phys_base, apmixed_phys_base;
 	struct thermal_zone_device *tzdev;
-
+	struct mtk_thermal_zone *tz[6];
+	
 	mt = devm_kzalloc(&pdev->dev, sizeof(*mt), GFP_KERNEL);
 	if (!mt)
 		return -ENOMEM;
@@ -960,11 +1000,22 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, mt);
 
-	tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, 0, mt,
-						     &mtk_thermal_ops);
-	if (IS_ERR(tzdev)) {
-		ret = PTR_ERR(tzdev);
-		goto err_disable_clk_peri_therm;
+	for (i = 0; i < mt->conf->num_banks + 1; i++) {
+		tz[i] = kmalloc(sizeof(*tz),GFP_KERNEL);
+		if(!tz[i])
+			return -ENOMEM;
+	}
+
+	for (i = 0; i <= mt->conf->num_banks; i++) {
+		tz[i]->mt = mt;
+		tz[i]->id = i;
+		tzdev = devm_thermal_zone_of_sensor_register(&pdev->dev, i,
+						tz[i], &mtk_thermal_zone_ops);
+
+		if (IS_ERR(tzdev)) {
+			ret = PTR_ERR(tzdev);
+			goto err_disable_clk_peri_therm;
+		}
 	}
 
 	return 0;

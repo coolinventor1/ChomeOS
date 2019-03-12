@@ -557,6 +557,10 @@ static const struct mfd_cell cros_usbpd_charger_cells[] = {
 	{ .name = "cros-usbpd-logger" }
 };
 
+static const struct mfd_cell cros_ec_typec_cells[] = {
+	{ .name = "cros-ec-typec" }
+};
+
 #define CROS_EC_SENSOR_LEGACY_NUM 2
 static struct mfd_cell cros_ec_accel_legacy_cells[CROS_EC_SENSOR_LEGACY_NUM];
 
@@ -723,6 +727,16 @@ static int ec_device_probe(struct platform_device *pdev)
 			dev_err(ec->dev,
 				"failed to add cros-usbpd-charger device: %d\n",
 				retval);
+#if IS_ENABLED(CONFIG_CROS_EC_TYPEC)
+		retval = mfd_add_devices(ec->dev, PLATFORM_DEVID_AUTO,
+					 cros_ec_typec_cells,
+					 ARRAY_SIZE(cros_ec_typec_cells),
+					 NULL, 0, NULL);
+		if (retval)
+			dev_err(ec->dev,
+				"failed to add cros-ec-typec device: %d\n",
+				retval);
+#endif
 	}
 
 	/* Take control of the lightbar from the EC. */

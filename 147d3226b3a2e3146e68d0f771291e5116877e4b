@@ -22,6 +22,30 @@
       "revId": "147d3226b3a2e3146e68d0f771291e5116877e4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bc783e_cece5715",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3981,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-03-12T22:19:41Z",
+      "side": 1,
+      "message": "I should be using EC_HOST_SLEEP_TIMEOUT_DEFAULT in the C code. Will fix that. I was thinking to avoid additional hairy diffs between this header and EC\u0027s copy to keep the _INFINITE define, even though I\u0027m not using it right now. Will that be okay or is it better to remove?",
+      "parentUuid": "2f1fba05_62aee69f",
+      "range": {
+        "startLine": 3980,
+        "startChar": 0,
+        "endLine": 3981,
+        "endChar": 45
+      },
+      "revId": "147d3226b3a2e3146e68d0f771291e5116877e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

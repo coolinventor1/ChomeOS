@@ -34,6 +34,24 @@
       "revId": "5ad380c193c02fe708648139931dbd83bfce58d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b23377a_ab9979e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-12T03:29:07Z",
+      "side": 1,
+      "message": "If copyright is assigned to Google, there\u0027s a pretty standard header for that. I think the current form is:\nCopyright 2019 Google LLC\n\nThis program is free software; you can redistribute it and/or\nmodify it under the terms of the GNU General Public License\nversion 2 as published by the Free Software Foundation.\n\nThis program is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the\nGNU General Public License for more details.",
+      "parentUuid": "ecb0c18a_59441246",
+      "revId": "5ad380c193c02fe708648139931dbd83bfce58d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

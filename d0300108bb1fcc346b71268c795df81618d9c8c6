@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3b6f497_d45e8bfd",
+        "filename": "drivers/regulator/Makefile",
+        "patchSetId": 23
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-12T10:56:38Z",
+      "side": 1,
+      "message": "I think upstream has a tab here, instead of a space.",
+      "revId": "d0300108bb1fcc346b71268c795df81618d9c8c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

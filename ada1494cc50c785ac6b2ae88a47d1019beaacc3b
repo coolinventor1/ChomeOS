@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899a7286_fae79b4c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-03-12T00:19:34Z",
+      "side": 1,
+      "message": "Do we need to explicitly increment the wakeup count for the EC device [pm_wakeup_event(ec_dev-\u003edev, 0)] in this case, or or is that something that will done anyway by the existing code (even for this new case)?",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "ada1494cc50c785ac6b2ae88a47d1019beaacc3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f61ad15_ffd190a9",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-03-12T00:19:34Z",
+      "side": 1,
+      "message": "You can ditch the parenthesis. Can drop both, but recommend dropping atleast 1",
+      "range": {
+        "startLine": 467,
+        "startChar": 16,
+        "endLine": 467,
+        "endChar": 18
+      },
+      "revId": "ada1494cc50c785ac6b2ae88a47d1019beaacc3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -66,6 +66,7 @@ int mtk_fb_wait(struct drm_framebuffer *fb)
 	struct drm_gem_object *gem;
 	struct reservation_object *resv;
 	long ret;
+	struct mtk_drm_gem_obj *mtk_gem;
 
 	if (!fb)
 		return 0;
@@ -74,12 +75,21 @@ int mtk_fb_wait(struct drm_framebuffer *fb)
 	if (!gem || !gem->dma_buf || !gem->dma_buf->resv)
 		return 0;
 
+	mtk_gem = to_mtk_gem_obj(gem);
+	if (!mtk_gem)
+		DRM_ERROR("map mtk_gem fail!\n");
+	else
+		DRM_DEBUG_DRIVER("wait fb 0x%X start \n", mtk_gem->dma_addr);
+
 	resv = gem->dma_buf->resv;
 	ret = reservation_object_wait_timeout_rcu(resv, false, true,
 						  MAX_SCHEDULE_TIMEOUT);
 	/* MAX_SCHEDULE_TIMEOUT on success, -ERESTARTSYS if interrupted */
 	if (WARN_ON(ret < 0))
 		return ret;
+
+	if (mtk_gem)
+		DRM_DEBUG_DRIVER("wait fb 0x%X done\n", mtk_gem->dma_addr);
 
 	return 0;
 }

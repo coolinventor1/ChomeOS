@@ -433,7 +433,7 @@ u8 ath10k_wmi_tlv_tpc_final_get_rate(struct ath10k *ar,
 				     u32 rate_idx, u32 num_chains,
 				     u32 rate_code, u8 type, u32 pream_idx)
 {
-	u8 tpc, num_streams, preamble, ch, stm_idx, pream;
+	u8 tpc, num_streams, preamble, ch, stm_idx, pream = 0;
 	static const char pream_str[][6] = { "CCK",
 					     "OFDM",
 					     "HT20",

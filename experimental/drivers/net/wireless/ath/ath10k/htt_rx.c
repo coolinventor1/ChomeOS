@@ -3027,7 +3027,7 @@ static int ath10k_htt_fetch_peer_stats_tlv(struct ath10k *ar,
 			spin_unlock_bh(&ar->data_lock);
 			rcu_read_unlock();
 		} else {
-			ath10k_dbg(ar, ATH10K_DBG_HTT, "received invalid bitmap 0x%x for tag %hu at byte %zd\n",
+			ath10k_dbg(ar, ATH10K_DBG_HTT, "received invalid bitmap 0x%lx for tag %hu at byte %zd\n",
 				   valid_bitmap, tlv_tag, ptr - begin);
 		}
 next:

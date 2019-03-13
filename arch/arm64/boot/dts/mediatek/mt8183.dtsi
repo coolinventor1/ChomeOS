@@ -408,12 +408,19 @@
 		method          = "smc";
 	};
 
-	clk26m: oscillator {
+	clk26m: oscillator@0 {
 		compatible = "fixed-clock";
 		#clock-cells = <0>;
 		clock-frequency = <26000000>;
 		clock-output-names = "clk26m";
 	};
+
+        clk32k: oscillator@1 {
+                compatible = "fixed-clock";
+                #clock-cells = <0>;
+                clock-frequency = <32768>;
+                clock-output-names = "clk32k";
+        };
 
 	reserved-memory {
 		#address-cells = <2>;

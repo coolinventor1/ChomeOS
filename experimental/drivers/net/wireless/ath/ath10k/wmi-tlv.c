@@ -75,6 +75,8 @@ static const struct wmi_tlv_policy wmi_tlv_policies[] = {
 		= { .min_len = sizeof(struct wmi_tlv_wow_event_info) },
 	[WMI_TLV_TAG_STRUCT_TX_PAUSE_EVENT]
 		= { .min_len = sizeof(struct wmi_tlv_tx_pause_ev) },
+	[WMI_TLV_TAG_STRUCT_PDEV_TPC_CONFIG_EVENT]
+		= { .min_len = sizeof(struct wmi_tlv_pdev_tpc_config_event) },
 };
 
 static int
@@ -1926,6 +1928,64 @@ static int ath10k_wmi_tlv_op_pull_echo_ev(struct ath10k *ar,
 	return 0;
 }
 
+static int
+ath10k_wmi_tlv_op_pull_tpc_cfg_ev(struct ath10k *ar,
+				  struct sk_buff *skb,
+				  struct wmi_pdev_tpc_config_event *arg)
+{
+	const void **tb;
+	const struct wmi_tlv_pdev_tpc_config_event *ev;
+	const u8 *rates_array;
+	int ret;
+
+	tb = ath10k_wmi_tlv_parse_alloc(ar, skb->data, skb->len, GFP_ATOMIC);
+	if (IS_ERR(tb)) {
+		ret = PTR_ERR(tb);
+		ath10k_warn(ar, "failed to parse tlv: %d\n", ret);
+		return ret;
+	}
+
+	ev = tb[WMI_TLV_TAG_STRUCT_PDEV_TPC_CONFIG_EVENT];
+	if (!ev) {
+		kfree(tb);
+		ath10k_warn(ar, "failed to parse tpc config\n");
+		return -EPROTO;
+	}
+
+	rates_array = tb[WMI_TLV_TAG_ARRAY_BYTE];
+	if (!rates_array) {
+		kfree(tb);
+		ath10k_warn(ar, "failed to parse rates array\n");
+		return -EPROTO;
+	}
+
+	arg->reg_domain = ev->reg_domain;
+	arg->chan_freq = ev->chan_freq;
+	arg->phy_mode = ev->phy_mode;
+	arg->twice_antenna_reduction = ev->twice_antenna_reduction;
+	arg->twice_max_rd_power = ev->twice_max_rd_power;
+	arg->twice_antenna_gain = ev->twice_antenna_gain;
+	arg->power_limit = ev->power_limit;
+	arg->rate_max = ev->rate_max;
+	arg->num_tx_chain = ev->num_tx_chain;
+	arg->ctl = ev->ctl;
+	arg->flags = ev->flags;
+
+	memcpy(arg->max_reg_allow_pow, ev->max_reg_allow_pow,
+	       WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agcdd, ev->max_reg_allow_pow_agcdd,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agstbc, ev->max_reg_allow_pow_agstbc,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agtxbf, ev->max_reg_allow_pow_agtxbf,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->rates_array, rates_array,
+	       min_t(u32, ath10k_wmi_tlv_len(rates_array), WMI_TPC_RATE_MAX));
+
+	kfree(tb);
+	return 0;
+}
+
 static struct sk_buff *
 ath10k_wmi_tlv_op_gen_pdev_suspend(struct ath10k *ar, u32 opt)
 {
@@ -1944,6 +2004,27 @@ ath10k_wmi_tlv_op_gen_pdev_suspend(struct ath10k *ar, u32 opt)
 	cmd->opt = __cpu_to_le32(opt);
 
 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi tlv pdev suspend\n");
+	return skb;
+}
+
+static struct sk_buff *
+ath10k_wmi_tlv_op_gen_pdev_get_tpc_config(struct ath10k *ar, u32 param)
+{
+	struct wmi_tlv_pdev_get_tpc_config_cmd *cmd;
+	struct wmi_tlv *tlv;
+	struct sk_buff *skb;
+
+	skb = ath10k_wmi_alloc_skb(ar, sizeof(*tlv) + sizeof(*cmd));
+	if (!skb)
+		return ERR_PTR(-ENOMEM);
+
+	tlv = (void *)skb->data;
+	tlv->tag = __cpu_to_le16(WMI_TLV_TAG_STRUCT_PDEV_GET_TPC_CONFIG_CMD);
+	tlv->len = __cpu_to_le16(sizeof(*cmd));
+	cmd = (void *)tlv->value;
+	cmd->param = __cpu_to_le32(param);
+
+	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi tlv pdev get tpc config\n");
 	return skb;
 }
 
@@ -4773,8 +4854,10 @@ static const struct wmi_ops wmi_tlv_ops = {
 	.pull_roam_ev = ath10k_wmi_tlv_op_pull_roam_ev,
 	.pull_wow_event = ath10k_wmi_tlv_op_pull_wow_ev,
 	.pull_echo_ev = ath10k_wmi_tlv_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_tlv_op_pull_tpc_cfg_ev,
 	.get_txbf_conf_scheme = ath10k_wmi_tlv_txbf_conf_scheme,
 
+	.gen_pdev_get_tpc_config = ath10k_wmi_tlv_op_gen_pdev_get_tpc_config,
 	.gen_pdev_suspend = ath10k_wmi_tlv_op_gen_pdev_suspend,
 	.gen_pdev_resume = ath10k_wmi_tlv_op_gen_pdev_resume,
 	.gen_pdev_set_rd = ath10k_wmi_tlv_op_gen_pdev_set_rd,

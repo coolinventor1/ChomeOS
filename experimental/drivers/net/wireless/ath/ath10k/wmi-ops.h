@@ -66,6 +66,8 @@ struct wmi_ops {
 			    struct wmi_echo_ev_arg *arg);
 	int (*pull_svc_avail)(struct ath10k *ar, struct sk_buff *skb,
 			      struct wmi_svc_avail_ev_arg *arg);
+	int (*pull_tpc_cfg_ev)(struct ath10k *ar, struct sk_buff *skb,
+			       struct wmi_pdev_tpc_config_event *arg);
 
 	enum wmi_txbf_conf (*get_txbf_conf_scheme)(struct ath10k *ar);
 
@@ -451,6 +453,16 @@ ath10k_wmi_pull_echo_ev(struct ath10k *ar, struct sk_buff *skb,
 		return -EOPNOTSUPP;
 
 	return ar->wmi.ops->pull_echo_ev(ar, skb, arg);
+}
+
+static inline int
+ath10k_wmi_pull_tpc_config_ev(struct ath10k *ar, struct sk_buff *skb,
+			      struct wmi_pdev_tpc_config_event *arg)
+{
+	if (!ar->wmi.ops->pull_tpc_cfg_ev)
+		return -EOPNOTSUPP;
+
+	return ar->wmi.ops->pull_tpc_cfg_ev(ar, skb, arg);
 }
 
 static inline enum wmi_txbf_conf

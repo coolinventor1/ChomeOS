@@ -2534,6 +2534,28 @@ struct wmi_tlv_pdev_get_tpc_config_cmd {
 	__le32 param;
 } __packed;
 
+struct wmi_tlv_pdev_tpc_config_event {
+	__le32 reg_domain;
+	__le32 chan_freq;
+	__le32 phy_mode;
+	__le32 twice_antenna_reduction;
+	__le32 twice_max_rd_power;
+	a_sle32 twice_antenna_gain;
+	__le32 power_limit;
+	__le32 rate_max;
+	__le32 num_tx_chain;
+	__le32 ctl;
+	__le32 flags;
+	s8 max_reg_allow_pow[WMI_TPC_TX_N_CHAIN];
+	s8 max_reg_allow_pow_agcdd[WMI_TPC_TX_N_CHAIN][WMI_TPC_TX_N_CHAIN];
+	s8 max_reg_allow_pow_agstbc[WMI_TPC_TX_N_CHAIN][WMI_TPC_TX_N_CHAIN];
+	s8 max_reg_allow_pow_agtxbf[WMI_TPC_TX_N_CHAIN][WMI_TPC_TX_N_CHAIN];
+	__le32 pdev_id;
+	/* This TLV is followed by a byte array
+	 * u8 rates_array[];
+	 */
+} __packed;
+
 #define WMI_TPC_CONFIG_EVENT_FLAG_IF_MASK GENMASK(11, 8)
 #define WMI_TPC_CONFIG_EVENT_FLAG_IF_V1			0x100
 #define WMI_CTL_TABLE_MAX_DIMENSION			4

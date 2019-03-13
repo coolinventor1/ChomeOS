@@ -4775,15 +4775,20 @@ void ath10k_wmi_tpc_config_get_rate_code(u8 *rate_code, u16 *pream_table,
 	pream_table[pream_idx] = ATH10K_TPC_PREAM_TABLE_END;
 }
 
-void ath10k_wmi_event_pdev_tpc_config(struct ath10k *ar, struct sk_buff *skb)
+void
+ath10k_wmi_event_pdev_tpc_config_process(struct ath10k *ar,
+					 struct wmi_pdev_tpc_config_event *ev)
 {
 	u32 num_tx_chain;
 	u8 rate_code[WMI_TPC_RATE_MAX];
 	u16 pream_table[WMI_TPC_PREAM_TABLE_MAX];
-	struct wmi_pdev_tpc_config_event *ev;
 	struct ath10k_tpc_stats *tpc_stats;
 
-	ev = (struct wmi_pdev_tpc_config_event *)skb->data;
+	if (__le32_to_cpu(ev->rate_max) > WMI_TPC_RATE_MAX) {
+		ath10k_warn(ar,
+			    "failed to process tpc config: Invalid rates num");
+		return;
+	}
 
 	tpc_stats = kzalloc(sizeof(*tpc_stats), GFP_ATOMIC);
 	if (!tpc_stats)
@@ -4792,7 +4797,7 @@ void ath10k_wmi_event_pdev_tpc_config(struct ath10k *ar, struct sk_buff *skb)
 	num_tx_chain = __le32_to_cpu(ev->num_tx_chain);
 
 	ath10k_wmi_tpc_config_get_rate_code(rate_code, pream_table,
-					    num_tx_chain);
+					num_tx_chain);
 
 	tpc_stats->chan_freq = __le32_to_cpu(ev->chan_freq);
 	tpc_stats->phy_mode = __le32_to_cpu(ev->phy_mode);
@@ -4830,6 +4835,20 @@ void ath10k_wmi_event_pdev_tpc_config(struct ath10k *ar, struct sk_buff *skb)
 		   __le32_to_cpu(ev->twice_max_rd_power) / 2,
 		   __le32_to_cpu(ev->num_tx_chain),
 		   __le32_to_cpu(ev->rate_max));
+}
+
+void ath10k_wmi_event_pdev_tpc_config(struct ath10k *ar, struct sk_buff *skb)
+{
+	struct wmi_pdev_tpc_config_event arg = {};
+	int ret;
+
+	ret = ath10k_wmi_pull_tpc_config_ev(ar, skb, &arg);
+	if (ret) {
+		ath10k_warn(ar, "failed to parse tpc config: %d\n", ret);
+		return;
+	}
+
+	ath10k_wmi_event_pdev_tpc_config_process(ar, &arg);
 }
 
 static u8
@@ -5579,6 +5598,46 @@ static int ath10k_wmi_op_pull_echo_ev(struct ath10k *ar,
 	struct wmi_echo_event *ev = (void *)skb->data;
 
 	arg->value = ev->value;
+
+	return 0;
+}
+
+static int
+ath10k_wmi_op_pull_tpc_cfg_ev(struct ath10k *ar,
+			      struct sk_buff *skb,
+			      struct wmi_pdev_tpc_config_event *arg)
+{
+	struct wmi_pdev_tpc_config_event  *ev = (void *)skb->data;
+	u32 rate_max_sz;
+
+	rate_max_sz = skb->len - (sizeof(*ev) - sizeof(ev->rates_array));
+	if (__le32_to_cpu(ev->rate_max) > rate_max_sz) {
+		ath10k_warn(ar, "failed to parse tpc config event\n");
+		return -EPROTO;
+	}
+
+	arg->reg_domain = ev->reg_domain;
+	arg->chan_freq = ev->chan_freq;
+	arg->phy_mode = ev->phy_mode;
+	arg->twice_antenna_reduction = ev->twice_antenna_reduction;
+	arg->twice_max_rd_power = ev->twice_max_rd_power;
+	arg->twice_antenna_gain = ev->twice_antenna_gain;
+	arg->power_limit = ev->power_limit;
+	arg->rate_max = ev->rate_max;
+	arg->num_tx_chain = ev->num_tx_chain;
+	arg->ctl = ev->ctl;
+	arg->flags = ev->flags;
+
+	memcpy(arg->max_reg_allow_pow, ev->max_reg_allow_pow,
+	       WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agcdd, ev->max_reg_allow_pow_agcdd,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agstbc, ev->max_reg_allow_pow_agstbc,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->max_reg_allow_pow_agtxbf, ev->max_reg_allow_pow_agtxbf,
+	       WMI_TPC_TX_N_CHAIN * WMI_TPC_TX_N_CHAIN);
+	memcpy(arg->rates_array, ev->rates_array,
+	       min_t(u32, __le32_to_cpu(ev->rate_max), WMI_TPC_RATE_MAX));
 
 	return 0;
 }
@@ -8702,6 +8761,7 @@ static const struct wmi_ops wmi_ops = {
 	.pull_fw_stats = ath10k_wmi_main_op_pull_fw_stats,
 	.pull_roam_ev = ath10k_wmi_op_pull_roam_ev,
 	.pull_echo_ev = ath10k_wmi_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_op_pull_tpc_cfg_ev,
 
 	.gen_pdev_suspend = ath10k_wmi_op_gen_pdev_suspend,
 	.gen_pdev_resume = ath10k_wmi_op_gen_pdev_resume,
@@ -8777,6 +8837,7 @@ static const struct wmi_ops wmi_10_1_ops = {
 	.pull_rdy = ath10k_wmi_op_pull_rdy_ev,
 	.pull_roam_ev = ath10k_wmi_op_pull_roam_ev,
 	.pull_echo_ev = ath10k_wmi_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_op_pull_tpc_cfg_ev,
 
 	.gen_pdev_suspend = ath10k_wmi_op_gen_pdev_suspend,
 	.gen_pdev_resume = ath10k_wmi_op_gen_pdev_resume,
@@ -8849,6 +8910,7 @@ static const struct wmi_ops wmi_10_2_ops = {
 	.pull_rdy = ath10k_wmi_op_pull_rdy_ev,
 	.pull_roam_ev = ath10k_wmi_op_pull_roam_ev,
 	.pull_echo_ev = ath10k_wmi_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_op_pull_tpc_cfg_ev,
 
 	.gen_pdev_suspend = ath10k_wmi_op_gen_pdev_suspend,
 	.gen_pdev_resume = ath10k_wmi_op_gen_pdev_resume,
@@ -8917,6 +8979,7 @@ static const struct wmi_ops wmi_10_2_4_ops = {
 	.pull_rdy = ath10k_wmi_op_pull_rdy_ev,
 	.pull_roam_ev = ath10k_wmi_op_pull_roam_ev,
 	.pull_echo_ev = ath10k_wmi_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_op_pull_tpc_cfg_ev,
 
 	.gen_pdev_suspend = ath10k_wmi_op_gen_pdev_suspend,
 	.gen_pdev_resume = ath10k_wmi_op_gen_pdev_resume,
@@ -9030,6 +9093,7 @@ static const struct wmi_ops wmi_10_4_ops = {
 
 	/* shared with 10.2 */
 	.pull_echo_ev = ath10k_wmi_op_pull_echo_ev,
+	.pull_tpc_cfg_ev = ath10k_wmi_op_pull_tpc_cfg_ev,
 	.gen_request_stats = ath10k_wmi_op_gen_request_stats,
 	.gen_pdev_get_temperature = ath10k_wmi_10_2_op_gen_pdev_get_temperature,
 	.get_vdev_subtype = ath10k_wmi_10_4_op_get_vdev_subtype,

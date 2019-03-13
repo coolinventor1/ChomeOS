@@ -769,7 +769,7 @@ err_dsi_power_off:
 	mtk_dsi_poweroff(dsi);
 }
 
-static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
+static void mtk_output_dsi_disable(struct mtk_dsi *dsi, bool stop_dsi)
 {
 	if (!dsi->enabled)
 		return;
@@ -781,7 +781,8 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 		}
 	}
 
-	mtk_dsi_stop(dsi);
+	if (stop_dsi)
+		mtk_dsi_stop(dsi);
 	mtk_dsi_poweroff(dsi);
 
 	dsi->enabled = false;
@@ -816,7 +817,7 @@ static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
-	mtk_output_dsi_disable(dsi);
+	mtk_output_dsi_disable(dsi, false);
 }
 
 static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
@@ -944,6 +945,7 @@ static void mtk_dsi_ddp_stop(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
+	mtk_dsi_stop(dsi);
 	mtk_dsi_poweroff(dsi);
 }
 
@@ -1323,7 +1325,7 @@ static int mtk_dsi_remove(struct platform_device *pdev)
 {
 	struct mtk_dsi *dsi = platform_get_drvdata(pdev);
 
-	mtk_output_dsi_disable(dsi);
+	mtk_output_dsi_disable(dsi, true);
 	component_del(&pdev->dev, &mtk_dsi_component_ops);
 
 	return 0;

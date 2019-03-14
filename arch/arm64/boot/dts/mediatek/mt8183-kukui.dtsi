@@ -201,7 +201,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	touchscreen@10 {
+	touchscreen: touchscreen@10 {
 		compatible = "elan,ekth3500";
 		reg = <0x10>;
 		interrupt-parent = <&pio>;
@@ -209,7 +209,8 @@
 		int-gpio = <&pio 155 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&touch_default>;
-		wakeup-source;
+
+		reset-gpios = <&pio 156 1>;
 	};
 
         digitizer: digitizer@9 {
@@ -684,10 +685,15 @@
 	};
 
 	touch_default: touchdefault {
-		pins_cmd_dat {
+		pin_irq {
 			pinmux = <PINMUX_GPIO155__FUNC_GPIO155>;
 			input-enable;
 			bias-pull-up;
+		};
+
+		touch_pin_reset: pin_reset {
+			pinmux = <PINMUX_GPIO156__FUNC_GPIO156>;
+			output-low;
 		};
 	};
 

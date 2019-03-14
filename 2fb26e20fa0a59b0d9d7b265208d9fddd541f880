@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ffe7661_60d0dd0d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1251537
+      },
+      "writtenOn": "2019-03-14T10:13:51Z",
+      "side": 1,
+      "message": "eKTH5510 resetb pin is low-active",
+      "range": {
+        "startLine": 696,
+        "startChar": 10,
+        "endLine": 696,
+        "endChar": 14
+      },
+      "revId": "2fb26e20fa0a59b0d9d7b265208d9fddd541f880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

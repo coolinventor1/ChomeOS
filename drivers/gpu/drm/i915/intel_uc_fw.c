@@ -39,6 +39,7 @@
 void intel_uc_fw_fetch(struct drm_i915_private *dev_priv,
 		       struct intel_uc_fw *uc_fw)
 {
+	static const unsigned rootfs_timeout_ms = 60 * 1000;
 	struct pci_dev *pdev = dev_priv->drm.pdev;
 	struct drm_i915_gem_object *obj;
 	const struct firmware *fw = NULL;
@@ -56,6 +57,11 @@ void intel_uc_fw_fetch(struct drm_i915_private *dev_priv,
 	DRM_DEBUG_DRIVER("%s fw fetch %s\n",
 			 intel_uc_fw_type_repr(uc_fw->type),
 			 intel_uc_fw_status_repr(uc_fw->fetch_status));
+
+	WARN(_wait_for(system_state == SYSTEM_RUNNING,
+                       rootfs_timeout_ms * 1000, 10 * 1000, 100 * 1000),
+             "Timing out after waiting %dms for SYSTEM_RUNNING",
+             rootfs_timeout_ms);
 
 	err = request_firmware(&fw, uc_fw->path, &pdev->dev);
 	if (err) {

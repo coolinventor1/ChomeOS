@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9602ff2_099a693e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-15T05:59:29Z",
+      "side": 1,
+      "message": "Eddie: Might be nice to double-confirm this is ok (but I\u0027m pretty sure it is...)",
+      "revId": "faa513e4c3f1b4e9d2abdbbbfd1f52da74483ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f2eed9b_bd74fe58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-03-15T22:05:08Z",
+      "side": 1,
+      "message": "when you make a commit fromlist, please provide a link to the mailing list post. \n\nideally this would be merged into the subsystem maintainers git repo, in which case, you should use \u0027git cherry-pick -x\u0027 in order to get the (cherry-picked-from: .... ) appended to theh commit message too.",
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5caefb81_550d3c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-03-15T22:05:08Z",
+      "side": 1,
+      "message": "format this line as follows:\nBUG\u003db:123767576",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71103ca1_3382587b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-03-15T22:05:08Z",
+      "side": 1,
+      "message": "Move the original Signed-off-bys to above the BUG\u003d above. Keep the top of the commit message as close to the upstream commit as possible, with Chrome OS specific additions (including Change-Id:) appended to the bottom.",
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

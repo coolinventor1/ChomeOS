@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ce0210b_d8927428",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-15T05:31:38Z",
+      "side": 1,
+      "message": "Minor style issue, we usually like an empty line after TEST\u003d",
+      "revId": "62fa44c15f8794d57e5eaa50950e2513c6872fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb96f6de_1f416bed",
         "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 3

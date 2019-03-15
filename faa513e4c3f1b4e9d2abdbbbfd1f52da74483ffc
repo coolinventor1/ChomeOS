@@ -16,6 +16,24 @@
       "revId": "faa513e4c3f1b4e9d2abdbbbfd1f52da74483ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f40f78_206047b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-15T06:09:27Z",
+      "side": 1,
+      "message": "LGTM. I will rebase MTK-TOT to newest master once these three config patches got merged",
+      "parentUuid": "b9602ff2_099a693e",
+      "revId": "faa513e4c3f1b4e9d2abdbbbfd1f52da74483ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

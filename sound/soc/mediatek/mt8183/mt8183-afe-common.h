@@ -105,4 +105,5 @@ int mt8183_dai_pcm_register(struct mtk_base_afe *afe);
 int mt8183_dai_i2s_register(struct mtk_base_afe *afe);
 int mt8183_dai_tdm_register(struct mtk_base_afe *afe);
 int mt8183_dai_hostless_register(struct mtk_base_afe *afe);
+int mt8183_dai_wov_register(struct mtk_base_afe *afe);
 #endif

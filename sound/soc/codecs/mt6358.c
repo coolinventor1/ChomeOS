@@ -13,6 +13,7 @@
 #include <linux/sched.h>
 #include <linux/mfd/mt6397/core.h>
 #include <linux/regulator/consumer.h>
+#include <linux/debugfs.h>
 
 #include <sound/soc.h>
 #include <sound/tlv.h>
@@ -2286,6 +2287,83 @@ static const struct snd_soc_component_driver mt6358_soc_component_driver = {
 	.num_dapm_routes = ARRAY_SIZE(mt6358_dapm_routes),
 };
 
+void handle_goto_phase2(struct mt6358_priv *priv)
+{
+	int ret;
+
+	/* phase 2 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_POSDIV_CFG0,
+				 VOW_INTR_SW_MODE_MASK_SFT, 0x1 << VOW_INTR_SW_MODE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_POSDIV_CFG0,
+				 VOW_INTR_SW_VAL_MASK_SFT, 0x1 << VOW_INTR_SW_VAL_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+#if 0
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TOP, 0xffff, 0x6850);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0075, 0x0025);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON8, 0x0007, 0x0005);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+#endif
+}
+
+static int mt6358_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+
+	return nonseekable_open(inode, file);
+}
+
+static ssize_t mt6358_debug_write(struct file *file,
+				  const char __user *userbuf,
+				  size_t count, loff_t *ppos)
+{
+	char buf[128];
+	size_t len, i;
+	struct mt6358_priv *priv = file->private_data;
+	struct {
+		char *cmd;
+		void (*handle)(struct mt6358_priv *);
+	} cmds[] = {
+		{ "goto_phase2", handle_goto_phase2 },
+		{ NULL, NULL }
+	};
+
+	len = min(count, ARRAY_SIZE(buf) - 1);
+	if (copy_from_user(buf, userbuf, len))
+		return -EFAULT;
+
+	buf[len] = 0;
+	if (buf[len - 1] == '\n')
+		buf[len - 1] = 0;
+
+	printk(KERN_ERR "TB: %s: receive cmd [%s]\n", __func__, buf);
+
+	for (i = 0; cmds[i].cmd; ++i) {
+		if (strcmp(cmds[i].cmd, buf) == 0) {
+			cmds[i].handle(priv);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations mt6358_debug_fops = {
+	.open = mt6358_debug_open,
+	.write = mt6358_debug_write,
+};
+
 static int mt6358_platform_driver_probe(struct platform_device *pdev)
 {
 	struct mt6358_priv *priv;
@@ -2307,6 +2385,8 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
 
 	dev_info(priv->dev, "%s(), dev name %s\n",
 		 __func__, dev_name(&pdev->dev));
+
+	debugfs_create_file("pmic_debug", 0644, NULL, priv, &mt6358_debug_fops);
 
 	return devm_snd_soc_register_component(&pdev->dev,
 				      &mt6358_soc_component_driver,

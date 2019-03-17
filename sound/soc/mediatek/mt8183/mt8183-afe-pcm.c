@@ -1058,6 +1058,7 @@ static const dai_register_cb dai_register_cbs[] = {
 	mt8183_dai_tdm_register,
 	mt8183_dai_hostless_register,
 	mt8183_dai_memif_register,
+	mt8183_dai_wov_register,
 };
 
 static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)

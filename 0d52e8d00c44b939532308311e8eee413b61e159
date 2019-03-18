@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5d8704_7d2dc8b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "This is not technically required.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8c4107_f8d588c5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "Note that the polarity in mt8183-kukui.dtsi is changing (CL:1522770)\n\nSo you probably want to add:\n\n\u0026touch_pin_reset {\n\toutput-high;\n};",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65548c20_fd9d40ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "not 100% required",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c027b53d_8fdff00e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "You are missing pinctrl for GPIO5",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0f21fe_ba445e84",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "1 0 too many. 3300mv sounds like enough ,-)",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d0dc1e_7103074f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T03:38:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

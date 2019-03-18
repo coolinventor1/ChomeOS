@@ -1051,7 +1051,7 @@
 			#phy-cells = <0>;
 		};
 
-		wifi: wifi@0A000000 {
+		wifi: wifi@a000000 {
 			compatible = "qcom,wcn3990-wifi";
 			reg = <0x0A000000 0x800000>;
 			reg-names = "membase";

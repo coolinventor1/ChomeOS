@@ -22,6 +22,30 @@
       "revId": "ca3e8019b80620e72bcb582f15f7477fea0f19da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1228611_fb1a052c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-18T09:24:19Z",
+      "side": 1,
+      "message": "Can you comment on CL:I941f6e22b224046a3c2d0a811f6ec0eaedfd64d3 instead? This is just a big squash ,-)",
+      "parentUuid": "4e4f3e89_ec6a6b0f",
+      "range": {
+        "startLine": 783,
+        "startChar": 24,
+        "endLine": 783,
+        "endChar": 30
+      },
+      "revId": "ca3e8019b80620e72bcb582f15f7477fea0f19da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

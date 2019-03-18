@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d766ab7a_794cf07a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-18T17:57:47Z",
+      "side": 1,
+      "message": "It can be handy to include the \"echo\" commands needed to reproduce your change.  This makes rebasing it easier and it also makes it easier for someone to quickly know what you were trying to do.  An example is CL:1474863",
+      "revId": "0c85132452c71f56227c6618495c139f2d939bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

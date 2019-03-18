@@ -219,10 +219,6 @@
 	};
 };
 
-&i2c0 {
-	/delete-node/ digitizer@9;
-};
-
 &i2c6 {
 	status = "disabled";
 };

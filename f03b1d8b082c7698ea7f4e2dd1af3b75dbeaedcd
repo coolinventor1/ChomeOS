@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a70401c5_1b435e98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-19T23:52:42Z",
+      "side": 1,
+      "message": "Do we want the original bug here?\n\nIt seems good as a reference, but not sure if we want to spam closed bugs. Maybe ORIGINAL_BUG\u003d\u003cbug\u003e or similar?",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "f03b1d8b082c7698ea7f4e2dd1af3b75dbeaedcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

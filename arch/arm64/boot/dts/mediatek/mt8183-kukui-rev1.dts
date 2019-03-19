@@ -229,5 +229,6 @@
 };
 
 &touch_pin_reset {
+	/delete-property/ output-low;
 	output-high;
 };

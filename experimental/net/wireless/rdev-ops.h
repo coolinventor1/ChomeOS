@@ -881,12 +881,11 @@ static inline int rdev_probe_client(struct cfg80211_registered_device *rdev,
 }
 
 static inline int rdev_set_noack_map(struct cfg80211_registered_device *rdev,
-				     struct net_device *dev, const u8 *peer,
-				     int noack_map)
+				     struct net_device *dev, u16 noack_map)
 {
 	int ret;
-	trace_rdev_set_noack_map(&rdev->wiphy, dev, peer, noack_map);
-	ret = rdev->ops->set_noack_map(&rdev->wiphy, dev, peer, noack_map);
+	trace_rdev_set_noack_map(&rdev->wiphy, dev, noack_map);
+	ret = rdev->ops->set_noack_map(&rdev->wiphy, dev, noack_map);
 	trace_rdev_return_int(&rdev->wiphy, ret);
 	return ret;
 }
@@ -1191,65 +1190,4 @@ static inline int rdev_del_pmk(struct cfg80211_registered_device *rdev,
 	trace_rdev_return_int(&rdev->wiphy, ret);
 	return ret;
 }
-static inline int
-rdev_set_data_retry_count(struct cfg80211_registered_device *rdev,
-			  struct net_device *dev, const u8 *peer,
-			  u8 tid, int retry_short, int retry_long)
-{
-	int ret;
-
-	trace_rdev_set_data_retry_count(&rdev->wiphy, dev, peer, tid,
-					retry_short, retry_long);
-	ret = rdev->ops->set_data_retry_count(&rdev->wiphy, dev, peer,
-					      tid, retry_short, retry_long);
-	trace_rdev_return_int(&rdev->wiphy, ret);
-	return ret;
-}
-
-static inline int
-rdev_set_tid_aggr_config(struct cfg80211_registered_device *rdev,
-			 struct net_device *dev, const u8 *peer,
-			 u8 tid, bool aggr)
-{
-	int ret;
-
-	trace_rdev_set_tid_aggr_config(&rdev->wiphy, dev, peer, tid,
-				       aggr);
-	ret = rdev->ops->set_tid_aggr_config(&rdev->wiphy, dev, peer,
-					     tid, aggr);
-	trace_rdev_return_int(&rdev->wiphy, ret);
-	return ret;
-}
-
-static inline int
-rdev_set_tid_rts_cts_config(struct cfg80211_registered_device *rdev,
-			    struct net_device *dev, const u8 *peer,
-			    u8 tid, u8 rtscts)
-{
-	int ret;
-
-	trace_rdev_set_tid_rts_cts_config(&rdev->wiphy, dev, peer, tid,
-					  rtscts);
-	ret = rdev->ops->set_tid_rts_cts_config(&rdev->wiphy, dev, peer,
-						tid, rtscts);
-	trace_rdev_return_int(&rdev->wiphy, ret);
-	return ret;
-}
-
-static inline int
-rdev_set_tid_tx_bitrate_mask(struct cfg80211_registered_device *rdev,
-			     struct net_device *dev, const u8 *peer,
-			     u8 tid, enum nl80211_tx_rate_setting txrate_type,
-			     const struct cfg80211_bitrate_mask *mask)
-{
-	int ret;
-
-	trace_rdev_set_tid_tx_bitrate_mask(&rdev->wiphy, dev, peer, tid,
-					   txrate_type, mask);
-	ret = rdev->ops->set_tid_tx_bitrate_mask(&rdev->wiphy, dev, peer,
-						 tid, txrate_type, mask);
-	trace_rdev_return_int(&rdev->wiphy, ret);
-	return ret;
-}
-
 #endif /* __CFG80211_RDEV_OPS */

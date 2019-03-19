@@ -2856,15 +2856,7 @@ struct cfg80211_pmk_conf {
  * @probe_client: probe an associated client, must return a cookie that it
  *	later passes to cfg80211_probe_status().
  *
- * @set_noack_map: Set the NoAck Map for the TIDs. When peer is not %NULL NoAck
- *	map will be applied for that particular peer. A NoAck map value of -1
- *	for non-%NULL peer would indicate that the peer's current NoAck
- *	configuration should be reset to the default one. The default NoAck
- *	configuration for a peer uses the currently configured NoAck setting of
- *	netdev. When peer is %NULL NoAck map will be applied for all the
- *	connected stations on the netdev which have default NoAck policy
- *	configuration. Default NoAck configuration should be used for newly
- *	connected stations.
+ * @set_noack_map: Set the NoAck Map for the TIDs.
  *
  * @get_channel: Get the current operating channel for the virtual interface.
  *	For monitor interfaces, it should return %NULL unless there's a single
@@ -2949,19 +2941,6 @@ struct cfg80211_pmk_conf {
  *	(invoked with the wireless_dev mutex held)
  * @del_pmk: delete the previously configured PMK for the given authenticator.
  *	(invoked with the wireless_dev mutex held)
- * @set_data_retry_count: configure the number of retries for the data frames
- *	for the given TID. If the retry configuration needs to be peer specific,
- *	peer MAC address can be passed.
- * @set_tid_aggr_config: enable/disable aggregation configuration for the given
- *	TID. If this configuration needs to be peer specific peer MAC address
- *	can be passed.
- * @set_tid_rts_cts_config: enable/disable rts_cts for the give TID, If this
- *	configuration needs to be peer specific peer MAC address can be
- *	passed.
- * @set_tid_tx_bitrate_mask: Set tx bitrate config for the given TID, If this
- *	configuration needs to be peer specific then peer MAC address can be
- *	passed.
- *
  */
 struct cfg80211_ops {
 	int	(*suspend)(struct wiphy *wiphy, struct cfg80211_wowlan *wow);
@@ -3182,7 +3161,7 @@ struct cfg80211_ops {
 
 	int	(*set_noack_map)(struct wiphy *wiphy,
 				  struct net_device *dev,
-				  const u8 *peer, int noack_map);
+				  u16 noack_map);
 
 	int	(*get_channel)(struct wiphy *wiphy,
 			       struct wireless_dev *wdev,
@@ -3255,23 +3234,6 @@ struct cfg80211_ops {
 			   const struct cfg80211_pmk_conf *conf);
 	int	(*del_pmk)(struct wiphy *wiphy, struct net_device *dev,
 			   const u8 *aa);
-	int     (*set_data_retry_count)(struct wiphy *wiphy,
-					struct net_device *dev,
-					const u8 *peer, u8 tid,
-					int retry_short, int retry_long);
-	int	(*set_tid_aggr_config)(struct wiphy *wiphy,
-				       struct net_device *dev,
-				       const u8 *peer, u8 tid,
-				       bool aggr);
-	int	(*set_tid_rts_cts_config)(struct wiphy *wiphy,
-				       struct net_device *dev,
-				       const u8 *peer, u8 tid,
-				       u8 rtscts);
-	int	(*set_tid_tx_bitrate_mask)(struct wiphy *wiphy,
-				struct net_device *dev,
-				const u8 *peer, u8 tid,
-				enum nl80211_tx_rate_setting txrate_type,
-				const struct cfg80211_bitrate_mask *mask);
 };
 
 /*
@@ -3320,7 +3282,6 @@ struct cfg80211_ops {
  *	beaconing mode (AP, IBSS, Mesh, ...).
  * @WIPHY_FLAG_HAS_STATIC_WEP: The device supports static WEP key installation
  *	before connection.
- * @WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT: Device supports data retry count call.
  * @WIPHY_FLAG_SUPPORT_TDLS_BUFFER_ST: Device support buffer STA when TDLS is
  *	established.
  */
@@ -3349,7 +3310,6 @@ enum wiphy_flags {
 	WIPHY_FLAG_SUPPORTS_5_10_MHZ		= BIT(22),
 	WIPHY_FLAG_HAS_CHANNEL_SWITCH		= BIT(23),
 	WIPHY_FLAG_HAS_STATIC_WEP		= BIT(24),
-	WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT	= BIT(25),
 	WIPHY_FLAG_SUPPORT_TDLS_BUFFER_STA	= BIT(26),
 };
 
@@ -3781,9 +3741,6 @@ struct wiphy_iftype_ext_capab {
  *	bitmap of &enum nl80211_band values.  For instance, for
  *	NL80211_BAND_2GHZ, bit 0 would be set
  *	(i.e. BIT(NL80211_BAND_2GHZ)).
- *
- * @max_data_retry_count: Maximum limit can be configured as retry count
- *	for a TID.
  */
 struct wiphy {
 	/* assign these fields before you register the wiphy */
@@ -3917,8 +3874,6 @@ struct wiphy {
 	u64 cookie_counter;
 
 	u8 nan_supported_bands;
-
-	u8 max_data_retry_count;
 
 	char priv[0] __aligned(NETDEV_ALIGN);
 };

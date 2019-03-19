@@ -1883,24 +1883,21 @@ TRACE_EVENT(rdev_mgmt_tx,
 );
 
 TRACE_EVENT(rdev_set_noack_map,
-	TP_PROTO(struct wiphy *wiphy, struct net_device *netdev, const u8 *peer,
-		 int noack_map),
-	TP_ARGS(wiphy, netdev, peer, noack_map),
+	TP_PROTO(struct wiphy *wiphy, struct net_device *netdev,
+		 u16 noack_map),
+	TP_ARGS(wiphy, netdev, noack_map),
 	TP_STRUCT__entry(
 		WIPHY_ENTRY
 		NETDEV_ENTRY
-		MAC_ENTRY(peer)
-		__field(int, noack_map)
+		__field(u16, noack_map)
 	),
 	TP_fast_assign(
 		WIPHY_ASSIGN;
 		NETDEV_ASSIGN;
-		MAC_ASSIGN(peer, peer);
 		__entry->noack_map = noack_map;
 	),
-	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", " MAC_PR_FMT
-		  ", noack_map: %d", WIPHY_PR_ARG, NETDEV_PR_ARG,
-		  MAC_PR_ARG(peer), __entry->noack_map)
+	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", noack_map: %u",
+		  WIPHY_PR_ARG, NETDEV_PR_ARG, __entry->noack_map)
 );
 
 DEFINE_EVENT(wiphy_wdev_evt, rdev_get_channel,
@@ -3175,105 +3172,6 @@ TRACE_EVENT(rdev_set_multicast_to_unicast,
 	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", unicast: %s",
 		  WIPHY_PR_ARG, NETDEV_PR_ARG,
 		  BOOL_TO_STR(__entry->enabled))
-);
-
-TRACE_EVENT(rdev_set_data_retry_count,
-	TP_PROTO(struct wiphy *wiphy, struct net_device *netdev,
-		 const u8 *peer, u8 tid, int retry_short, int retry_long),
-	TP_ARGS(wiphy, netdev, peer, tid, retry_short, retry_long),
-	TP_STRUCT__entry(
-		WIPHY_ENTRY
-		NETDEV_ENTRY
-		MAC_ENTRY(peer)
-		__field(u8, tid)
-		__field(int, retry_short)
-		__field(int, retry_long)
-	),
-	TP_fast_assign(
-		WIPHY_ASSIGN;
-		NETDEV_ASSIGN;
-		MAC_ASSIGN(peer, peer);
-		__entry->tid = tid;
-		__entry->retry_short = retry_short;
-		__entry->retry_long = retry_long;
-	),
-	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", peer: " MAC_PR_FMT
-		  ", tid: %u, retry_short: %d, retry_long: %d", WIPHY_PR_ARG,
-		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->tid,
-		  __entry->retry_short, __entry->retry_long)
-);
-
-TRACE_EVENT(rdev_set_tid_aggr_config,
-	TP_PROTO(struct wiphy *wiphy, struct net_device *netdev,
-		 const u8 *peer, u8 tid, bool aggr),
-	TP_ARGS(wiphy, netdev, peer, tid, aggr),
-	TP_STRUCT__entry(
-		WIPHY_ENTRY
-		NETDEV_ENTRY
-		MAC_ENTRY(peer)
-		__field(u8, tid)
-		__field(bool, aggr)
-	),
-	TP_fast_assign(
-		WIPHY_ASSIGN;
-		NETDEV_ASSIGN;
-		MAC_ASSIGN(peer, peer);
-		__entry->tid = tid;
-		__entry->aggr = aggr;
-	),
-	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", peer: " MAC_PR_FMT
-		  ", tid: %u, aggregation: %s", WIPHY_PR_ARG,
-		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->tid,
-		  BOOL_TO_STR(__entry->aggr))
-);
-
-TRACE_EVENT(rdev_set_tid_rts_cts_config,
-	    TP_PROTO(struct wiphy *wiphy, struct net_device *netdev,
-		     const u8 *peer, u8 tid, bool rtscts),
-	TP_ARGS(wiphy, netdev, peer, tid, rtscts),
-	TP_STRUCT__entry(
-		WIPHY_ENTRY
-		NETDEV_ENTRY
-		MAC_ENTRY(peer)
-		__field(u8, tid)
-		__field(bool, rtscts)
-	),
-	TP_fast_assign(
-		WIPHY_ASSIGN;
-		NETDEV_ASSIGN;
-		MAC_ASSIGN(peer, peer);
-		__entry->tid = tid;
-		__entry->rtscts = rtscts;
-	),
-	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", peer: " MAC_PR_FMT
-		  ", tid: %u, rts_cts: %s", WIPHY_PR_ARG,
-		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->tid,
-		  BOOL_TO_STR(__entry->rtscts))
-);
-
-TRACE_EVENT(rdev_set_tid_tx_bitrate_mask,
-	    TP_PROTO(struct wiphy *wiphy, struct net_device *netdev,
-		     const u8 *peer, u8 tid, u8 txrate_type,
-		     const struct cfg80211_bitrate_mask *mask),
-	TP_ARGS(wiphy, netdev, peer, tid, txrate_type, mask),
-	TP_STRUCT__entry(
-		WIPHY_ENTRY
-		NETDEV_ENTRY
-		MAC_ENTRY(peer)
-		__field(u8, tid)
-		__field(u8, txrate_type)
-	),
-	TP_fast_assign(
-		WIPHY_ASSIGN;
-		NETDEV_ASSIGN;
-		MAC_ASSIGN(peer, peer);
-		__entry->tid = tid;
-		__entry->txrate_type = txrate_type;
-	),
-	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", peer: " MAC_PR_FMT
-		  ", tid: %u txrate_type: %u", WIPHY_PR_ARG,
-		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->tid,
-		  __entry->txrate_type)
 );
 #endif /* !__RDEV_OPS_TRACE || TRACE_HEADER_MULTI_READ */
 

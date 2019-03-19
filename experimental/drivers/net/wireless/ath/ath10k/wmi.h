@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2005-2011 Atheros Communications Inc.
  * Copyright (c) 2011-2017 Qualcomm Atheros, Inc.
- * Copyright (c) 2019, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -208,8 +208,6 @@ enum wmi_service {
 	WMI_SERVICE_VDEV_DIFFERENT_BEACON_INTERVAL_SUPPORT,
 	WMI_SERVICE_CFR_CAPTURE_IND_MSG_TYPE_LAGACY,
 	WMI_SERVICE_SUPPORT_EXTEND_ADDRESS,
-	WMI_SERVICE_PEER_TID_CONFIGS_SUPPORT,
-	WMI_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT,
 	WMI_SERVICE_SYNC_DELETE_CMDS,
 
 	/* keep last */
@@ -365,13 +363,6 @@ enum wmi_10_4_service {
 	WMI_10_4_SERVICE_PEER_TID_CONFIGS_SUPPORT,
 	WMI_10_4_SERVICE_VDEV_BCN_RATE_CONTROL,
 	WMI_10_4_SERVICE_VDEV_DIFFERENT_BEACON_INTERVAL_SUPPORT,
-	WMI_10_4_SERVICE_HTT_ASSERT_TRIGGER_SUPPORT,
-	WMI_10_4_SERVICE_VDEV_FILTER_NEIGHBOR_RX_PACKETS,
-	WMI_10_4_SERVICE_VDEV_DISABLE_4_ADDR_SRC_LRN_SUPPORT,
-	WMI_10_4_SERVICE_PEER_CHWIDTH_CHANGE,
-	WMI_10_4_SERVICE_RX_FILTER_OUT_COUNT,
-	WMI_10_4_SERVICE_RTT_RESPONDER_ROLE,
-	WMI_10_4_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT,
 };
 
 static inline char *wmi_service_name(int service_id)
@@ -490,8 +481,6 @@ static inline char *wmi_service_name(int service_id)
 	SVCSTR(WMI_SERVICE_TX_DATA_ACK_RSSI);
 	SVCSTR(WMI_SERVICE_CFR_CAPTURE_IND_MSG_TYPE_LAGACY);
 	SVCSTR(WMI_SERVICE_VDEV_DIFFERENT_BEACON_INTERVAL_SUPPORT);
-	SVCSTR(WMI_SERVICE_PEER_TID_CONFIGS_SUPPORT);
-	SVCSTR(WMI_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT);
 	default:
 		return NULL;
 	}
@@ -818,10 +807,6 @@ static inline void wmi_10_4_svc_map(const __le32 *in, unsigned long *out,
 	       WMI_SERVICE_CFR_CAPTURE_IND_MSG_TYPE_LAGACY, len);
 	SVCMAP(WMI_10_4_SERVICE_VDEV_DIFFERENT_BEACON_INTERVAL_SUPPORT,
 	       WMI_SERVICE_VDEV_DIFFERENT_BEACON_INTERVAL_SUPPORT, len);
-	SVCMAP(WMI_10_4_SERVICE_PEER_TID_CONFIGS_SUPPORT,
-	       WMI_SERVICE_PEER_TID_CONFIGS_SUPPORT, len);
-	SVCMAP(WMI_10_4_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT,
-	       WMI_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT, len);
 }
 
 #undef SVCMAP
@@ -1023,7 +1008,6 @@ struct wmi_cmd_map {
 	u32 tdls_set_offchan_mode_cmdid;
 	u32 peer_set_cfr_capture_conf_cmdid;
 	u32 vdev_aggr_size_per_ac_cmdid;
-	u32 per_peer_per_tid_config_cmdid;
 	u32 set_coex_param_cmdid;
 	u32 vdev_set_coex_interval_cmdid;
 };
@@ -1866,7 +1850,6 @@ enum wmi_10_4_cmd_id {
 	WMI_10_4_ATF_GROUP_WMM_AC_CONFIG_REQUEST_CMDID,
 	WMI_10_4_RADAR_FOUND_CMDID,
 	WMI_10_4_PEER_SET_CFR_CAPTURE_CONF_CMDID,
-	WMI_10_4_PER_PEER_PER_TID_CONFIG_CMDID,
 	WMI_10_4_PDEV_UTF_CMDID = WMI_10_4_END_CMDID - 1,
 };
 
@@ -3001,7 +2984,6 @@ enum wmi_10_4_feature_mask {
 	WMI_10_4_TDLS_CONN_TRACKER_IN_HOST_MODE = BIT(11),
 	WMI_10_4_TDLS_EXPLICIT_MODE_ONLY	= BIT(12),
 	WMI_10_4_TX_DATA_ACK_RSSI		= BIT(16),
-	WMI_10_4_EXT_PEER_TID_CONFIGS_SUPPORT	= BIT(17),
 };
 
 struct wmi_ext_resource_config_10_4_cmd {
@@ -7242,62 +7224,6 @@ struct wmi_tdls_peer_event {
 	/* see enum wmi_tdls_peer_reason */
 	__le32 peer_reason;
 	__le32 vdev_id;
-} __packed;
-
-enum wmi_tid_rtscts_control_conf {
-	WMI_TID_CONFIG_RTSCTS_CONTROL_ENABLE,
-	WMI_TID_CONFIG_RTSCTS_CONTROL_DISABLE,
-};
-
-enum wmi_tid_aggr_control_conf {
-	WMI_TID_CONFIG_AGGR_CONTROL_IGNORE,
-	WMI_TID_CONFIG_AGGR_CONTROL_ENABLE,
-	WMI_TID_CONFIG_AGGR_CONTROL_DISABLE,
-};
-
-enum wmi_noack_tid_conf {
-	WMI_NOACK_TID_CONFIG_IGNORE_ACK_POLICY,
-	WMI_PEER_TID_CONFIG_ACK,
-	WMI_PEER_TID_CONFIG_NOACK,
-};
-
-enum wmi_tid_rate_ctrl_conf {
-	WMI_TID_CONFIG_RATE_CONTROL_IGNORE,
-	WMI_TID_CONFIG_RATE_CONTROL_AUTO,
-	WMI_TID_CONFIG_RATE_CONTROL_FIXED_RATE,
-	WMI_TID_CONFIG_RATE_CONTROL_DEFAULT_LOWEST_RATE,
-	WMI_PEER_TID_CONFIG_RATE_UPPER_CAP,
-};
-
-struct wmi_per_peer_per_tid_cfg_arg {
-	u32 vdev_id;
-	struct wmi_mac_addr peer_macaddr;
-	u32 tid;
-	enum wmi_noack_tid_conf ack_policy;
-	enum wmi_tid_aggr_control_conf aggr_control;
-	u8 rate_ctrl;
-	u8 retry_count;
-	u32 ext_tid_cfg_bitmap;
-	u32 rtscts_ctrl;
-	u32 rate_ctrl_flags;
-};
-
-struct wmi_peer_per_tid_cfg_cmd {
-	__le32 vdev_id;
-	struct wmi_mac_addr peer_macaddr;
-	__le32 tid;
-
-	/* see enum wmi_noack_tid_conf */
-	__le32 ack_policy;
-	/* see enum wmi_tid_aggr_control_conf */
-	__le32 aggr_control;
-	/* see enum wmi_tid_rate_ctrl_conf */
-	__le32 rate_control;
-	__le32 rcode_rcflags;
-	__le32 sw_retry_threshold;
-	__le32 ext_tid_cfg_bitmap;
-	/* see enum wmi_tid_rtscts_control_conf */
-	__le32 rtscts_ctrl;
 } __packed;
 
 enum wmi_txbf_conf {

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2005-2011 Atheros Communications Inc.
  * Copyright (c) 2011-2017 Qualcomm Atheros, Inc.
- * Copyright (c) 2019, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -3263,98 +3263,6 @@ static void ath10k_bss_disassoc(struct ieee80211_hw *hw,
 	cancel_delayed_work_sync(&arvif->connection_loss_work);
 }
 
-static int
-ath10k_mac_set_noack_tid_bitmap(struct ath10k *ar,
-				struct wmi_per_peer_per_tid_cfg_arg *arg,
-				int noack_map)
-{
-	int tid, ret;
-
-	for (tid = 0; tid < ATH10K_MAX_TIDS; tid++) {
-		if (noack_map & BIT(tid)) {
-			arg->ack_policy = WMI_PEER_TID_CONFIG_NOACK;
-			/* It is preferred to transmit the noack policy frames
-			 * in basic rate. for 5G -> 6Mbps 2G -> 1Mbps
-			 */
-			arg->rate_ctrl =
-				WMI_TID_CONFIG_RATE_CONTROL_DEFAULT_LOWEST_RATE;
-			arg->aggr_control = WMI_TID_CONFIG_AGGR_CONTROL_DISABLE;
-		} else {
-			arg->ack_policy = WMI_PEER_TID_CONFIG_ACK;
-			arg->rate_ctrl = WMI_TID_CONFIG_RATE_CONTROL_AUTO;
-			arg->aggr_control = WMI_TID_CONFIG_AGGR_CONTROL_ENABLE;
-		}
-
-		arg->tid = tid;
-		ret = ath10k_wmi_set_per_peer_per_tid_cfg(ar, arg);
-		if (ret) {
-			ath10k_warn(ar, "failed to set noack map for STA %pM for vdev %i: %d\n",
-				    arg->peer_macaddr.addr, arg->vdev_id, ret);
-			break;
-		}
-	}
-	return ret;
-}
-
-static int ath10k_new_peer_tid_config(struct ath10k *ar,
-				      struct ieee80211_sta *sta,
-				      struct ath10k_vif *arvif)
-{
-	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
-	struct wmi_per_peer_per_tid_cfg_arg arg = {};
-	int i, ret;
-
-	if (arvif->noack_map) {
-		arg.vdev_id = arvif->vdev_id;
-		ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-
-		ret = ath10k_mac_set_noack_tid_bitmap(ar, &arg,
-						      arvif->noack_map);
-		if (ret) {
-			ath10k_warn(ar, "failed to set peer tid noack policy for sta %pM: %d\n",
-				    sta->addr, ret);
-			return ret;
-		}
-	}
-
-	/* Assign default noack_map value (-1) to newly connecting station.
-	 * This default value used to identify the station configured with
-	 * vif specific noack configuration rather than station specific.
-	 */
-	arsta->noack_map = -1;
-	memset(&arg, 0, sizeof(arg));
-
-	for (i = 0; i < ATH10K_MAX_TIDS; i++) {
-		if (arvif->retry_count[i] || arvif->aggr_ctrl[i] ||
-		    arvif->rtscts_ctrl[i] || arvif->rate_ctrl[i]) {
-			arg.tid = i;
-			arg.vdev_id = arvif->vdev_id;
-			arg.retry_count = arvif->retry_count[i];
-			arg.aggr_control = arvif->aggr_ctrl[i];
-			if (arvif->rtscts_ctrl[i])
-				arg.ext_tid_cfg_bitmap = 1;
-			else
-				arg.ext_tid_cfg_bitmap = 0;
-			arg.rtscts_ctrl = arvif->rtscts_ctrl[i];
-			arg.rate_ctrl = arvif->rate_ctrl[i];
-			arg.rate_ctrl_flags = arvif->rate_ctrl_flags[i];
-			ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-			ret = ath10k_wmi_set_per_peer_per_tid_cfg(ar, &arg);
-			if (ret) {
-				ath10k_warn(ar, "failed to set per tid retry/aggr config for sta %pM: %d\n",
-					    sta->addr, ret);
-				return ret;
-			}
-		}
-		/* Assign default retry count(-1) to newly connected station.
-		 * This is to identify station specific tid retry count not
-		 * configured for the station.
-		 */
-		arsta->retry_count[i] = -1;
-	}
-	return 0;
-}
-
 static int ath10k_station_assoc(struct ath10k *ar,
 				struct ieee80211_vif *vif,
 				struct ieee80211_sta *sta,
@@ -3420,10 +3328,7 @@ static int ath10k_station_assoc(struct ath10k *ar,
 		}
 	}
 
-	if (!test_bit(WMI_SERVICE_PEER_TID_CONFIGS_SUPPORT, ar->wmi.svc_map))
-		return 0;
-
-	return ath10k_new_peer_tid_config(ar, sta, arvif);
+	return ret;
 }
 
 static int ath10k_station_disassoc(struct ath10k *ar,
@@ -3952,15 +3857,10 @@ static void ath10k_tx_h_add_p2p_noa_ie(struct ath10k *ar,
 static void ath10k_mac_tx_h_fill_cb(struct ath10k *ar,
 				    struct ieee80211_vif *vif,
 				    struct ieee80211_txq *txq,
-				    struct ieee80211_sta *sta,
 				    struct sk_buff *skb)
 {
 	struct ieee80211_hdr *hdr = (void *)skb->data;
 	struct ath10k_skb_cb *cb = ATH10K_SKB_CB(skb);
-	struct ath10k_vif *arvif = (void *)vif->drv_priv;
-	int noack_map = arvif->noack_map;
-	struct ath10k_sta *arsta;
-	u8 tid, *p;
 
 	cb->flags = 0;
 	if (!ath10k_tx_h_use_hwcrypto(vif, skb))
@@ -3969,20 +3869,8 @@ static void ath10k_mac_tx_h_fill_cb(struct ath10k *ar,
 	if (ieee80211_is_mgmt(hdr->frame_control))
 		cb->flags |= ATH10K_SKB_F_MGMT;
 
-	if (ieee80211_is_data_qos(hdr->frame_control)) {
+	if (ieee80211_is_data_qos(hdr->frame_control))
 		cb->flags |= ATH10K_SKB_F_QOS;
-		p = ieee80211_get_qos_ctl(hdr);
-		tid = (*p) & IEEE80211_QOS_CTL_TID_MASK;
-
-		if (sta) {
-			arsta = (struct ath10k_sta *)sta->drv_priv;
-			if (arsta->noack_map != -1)
-				noack_map = arsta->noack_map;
-		}
-
-		if (noack_map & BIT(tid))
-			cb->flags |= ATH10K_SKB_F_NOACK_TID;
-	}
 
 	cb->vif = vif;
 	cb->txq = txq;
@@ -4416,7 +4304,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 		return -ENOENT;
 	}
 
-	ath10k_mac_tx_h_fill_cb(ar, vif, txq, sta, skb);
+	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	skb_len = skb->len;
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);
@@ -4687,7 +4575,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 	bool is_presp;
 	int ret;
 
-	ath10k_mac_tx_h_fill_cb(ar, vif, txq, sta, skb);
+	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);
 	txpath = ath10k_mac_tx_h_get_txpath(ar, skb, txmode);
@@ -6611,292 +6499,6 @@ static int ath10k_mac_tdls_vifs_count(struct ieee80211_hw *hw)
 	return num_tdls_vifs;
 }
 
-struct ath10k_mac_iter_tid_config {
-	const struct cfg80211_bitrate_mask *tid_txrate_mask;
-	enum nl80211_tx_rate_setting tid_txrate_type;
-	struct ieee80211_vif *curr_vif;
-	struct ath10k *ar;
-};
-
-static void ath10k_sta_set_noack_tid_bitmap(struct work_struct *wk)
-{
-	struct wmi_per_peer_per_tid_cfg_arg arg = {};
-	struct ieee80211_sta *sta;
-	struct ath10k_sta *arsta;
-	struct ath10k_vif *arvif;
-	struct ath10k *ar;
-
-	arsta = container_of(wk, struct ath10k_sta, noack_map_wk);
-	sta = container_of((void *)arsta, struct ieee80211_sta, drv_priv);
-	arvif = arsta->arvif;
-	ar = arvif->ar;
-
-	arg.vdev_id = arvif->vdev_id;
-	ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-	ath10k_mac_set_noack_tid_bitmap(ar, &arg, arvif->noack_map);
-}
-
-static void ath10k_mac_vif_stations_noack_map(void *data,
-					      struct ieee80211_sta *sta)
-{
-	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
-	struct ath10k_mac_iter_tid_config *iter_data = data;
-	struct ieee80211_vif *sta_vif = arsta->arvif->vif;
-
-	if (sta_vif != iter_data->curr_vif || arsta->noack_map != -1 ||
-	    !sta->wme)
-		return;
-
-	ieee80211_queue_work(iter_data->ar->hw, &arsta->noack_map_wk);
-}
-
-static bool
-ath10k_mac_bitrate_mask_has_single_rate(struct ath10k *ar,
-					enum nl80211_band band,
-					const struct cfg80211_bitrate_mask *mask)
-{
-	int num_rates = 0;
-	int i;
-
-	num_rates += hweight32(mask->control[band].legacy);
-
-	for (i = 0; i < ARRAY_SIZE(mask->control[band].ht_mcs); i++)
-		num_rates += hweight8(mask->control[band].ht_mcs[i]);
-
-	for (i = 0; i < ARRAY_SIZE(mask->control[band].vht_mcs); i++)
-		num_rates += hweight16(mask->control[band].vht_mcs[i]);
-
-	return num_rates == 1;
-}
-
-static int
-ath10k_mac_bitrate_mask_get_single_rate(struct ath10k *ar,
-					enum nl80211_band band,
-					const struct cfg80211_bitrate_mask *mask,
-					u8 *rate, u8 *nss)
-{
-	struct ieee80211_supported_band *sband = &ar->mac.sbands[band];
-	int rate_idx;
-	int i;
-	u16 bitrate;
-	u8 preamble;
-	u8 hw_rate;
-
-	if (hweight32(mask->control[band].legacy) == 1) {
-		rate_idx = ffs(mask->control[band].legacy) - 1;
-
-		hw_rate = sband->bitrates[rate_idx].hw_value;
-		bitrate = sband->bitrates[rate_idx].bitrate;
-
-		if (ath10k_mac_bitrate_is_cck(bitrate))
-			preamble = WMI_RATE_PREAMBLE_CCK;
-		else
-			preamble = WMI_RATE_PREAMBLE_OFDM;
-
-		*nss = 1;
-		*rate = preamble << 6 |
-			(*nss - 1) << 4 |
-			hw_rate << 0;
-
-		return 0;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(mask->control[band].ht_mcs); i++) {
-		if (hweight8(mask->control[band].ht_mcs[i]) == 1) {
-			*nss = i + 1;
-			*rate = WMI_RATE_PREAMBLE_HT << 6 |
-				(*nss - 1) << 4 |
-				(ffs(mask->control[band].ht_mcs[i]) - 1);
-
-			return 0;
-		}
-	}
-
-	for (i = 0; i < ARRAY_SIZE(mask->control[band].vht_mcs); i++) {
-		if (hweight16(mask->control[band].vht_mcs[i]) == 1) {
-			*nss = i + 1;
-			*rate = WMI_RATE_PREAMBLE_VHT << 6 |
-				(*nss - 1) << 4 |
-				(ffs(mask->control[band].vht_mcs[i]) - 1);
-
-			return 0;
-		}
-	}
-
-	return -EINVAL;
-}
-
-static int ath10k_mac_validate_rate_mask(struct ath10k *ar,
-					 struct ieee80211_sta *sta,
-					 u32 rate_ctrl_flag)
-{
-	if ((((rate_ctrl_flag) >> 6) & WMI_RATE_PREAMBLE_VHT) ==
-	       WMI_RATE_PREAMBLE_VHT) {
-		if (!sta->vht_cap.vht_supported) {
-			ath10k_warn(ar, "Invalid VHT rate for sta %pM\n",
-				    sta->addr);
-			return -EINVAL;
-		}
-	} else if ((((rate_ctrl_flag) >> 6) & WMI_RATE_PREAMBLE_HT) ==
-	       WMI_RATE_PREAMBLE_HT) {
-		if (!sta->ht_cap.ht_supported || sta->vht_cap.vht_supported) {
-			ath10k_warn(ar, "Invalid HT rate for sta %pM\n",
-				    sta->addr);
-			return -EINVAL;
-		}
-	} else {
-		if (sta->ht_cap.ht_supported || sta->vht_cap.vht_supported)
-			return -EINVAL;
-	}
-
-	return 0;
-}
-
-static int
-ath10k_mac_tid_bitrate_config(struct ath10k *ar,
-			      struct ieee80211_vif *vif,
-			      struct ieee80211_sta *sta,
-			      u32 *rate_ctrl_flag, u8 *rate_ctrl,
-			      enum nl80211_tx_rate_setting txrate_type,
-			      const struct cfg80211_bitrate_mask *mask)
-{
-	struct cfg80211_chan_def def;
-	enum nl80211_band band;
-	u8 nss, rate;
-	int ret;
-
-	if (WARN_ON(ath10k_mac_vif_chan(vif, &def)))
-		return -EINVAL;
-
-	if (txrate_type == NL80211_TX_RATE_AUTOMATIC) {
-		*rate_ctrl = WMI_TID_CONFIG_RATE_CONTROL_AUTO;
-		*rate_ctrl_flag = 0;
-		return 0;
-	}
-
-	band = def.chan->band;
-
-	if (!ath10k_mac_bitrate_mask_has_single_rate(ar, band, mask))
-		return -EINVAL;
-
-	ret = ath10k_mac_bitrate_mask_get_single_rate(ar, band, mask,
-						      &rate, &nss);
-	if (ret) {
-		ath10k_warn(ar, "failed to get single rate: %d\n",
-			    ret);
-		return ret;
-	}
-	*rate_ctrl_flag = rate;
-
-	if (nss > sta->rx_nss) {
-		ath10k_warn(ar, "Invalid nss field, configured %u limit %u\n",
-			    nss, sta->rx_nss);
-		return -EINVAL;
-	}
-
-	if (ath10k_mac_validate_rate_mask(ar, sta, *rate_ctrl_flag))
-		return -EINVAL;
-
-	if (txrate_type == NL80211_TX_RATE_LIMITED &&
-	    (test_bit(WMI_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT,
-			     ar->wmi.svc_map)))
-		*rate_ctrl = WMI_PEER_TID_CONFIG_RATE_UPPER_CAP;
-	else if (txrate_type == NL80211_TX_RATE_FIXED)
-		*rate_ctrl = WMI_TID_CONFIG_RATE_CONTROL_FIXED_RATE;
-	else
-		return -EINVAL;
-	return 0;
-}
-
-static void ath10k_sta_tid_cfg_wk(struct work_struct *wk)
-{
-	struct wmi_per_peer_per_tid_cfg_arg arg = {};
-	struct ieee80211_sta *sta;
-	struct ath10k_sta *arsta;
-	struct ath10k_vif *arvif;
-	struct ath10k *ar;
-	int ret;
-
-	arsta = container_of(wk, struct ath10k_sta, tid_cfg_wk);
-	sta = container_of((void *)arsta, struct ieee80211_sta, drv_priv);
-	arvif = arsta->arvif;
-	ar = arvif->ar;
-	arg.vdev_id = arvif->vdev_id;
-	arg.tid = arvif->tid;
-	ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-
-	if (arvif->tid_conf_changed > TID_TX_BITRATE_CONF_CHANGED)
-		return;
-
-	if (arvif->tid_conf_changed & TID_RETRY_CONF_CHANGED) {
-		if (arsta->retry_count[arvif->tid] != -1)
-			return;
-
-		arg.retry_count = arvif->retry_count[arvif->tid];
-	}
-
-	if (arvif->tid_conf_changed & TID_AGGR_CONF_CHANGED) {
-		if (arsta->aggr_ctrl[arvif->tid])
-			return;
-
-		arg.aggr_control = arvif->aggr_ctrl[arvif->tid];
-	}
-
-	if (arvif->tid_conf_changed & TID_RTSCTS_CONF_CHANGED) {
-		if (arsta->rtscts_ctrl[arvif->tid])
-			return;
-
-		arg.rtscts_ctrl = arvif->rtscts_ctrl[arvif->tid];
-		arg.ext_tid_cfg_bitmap = 1;
-	}
-
-	if (arvif->tid_conf_changed & TID_TX_BITRATE_CONF_CHANGED) {
-		if (arsta->rate_ctrl[arvif->tid] >
-		    WMI_TID_CONFIG_RATE_CONTROL_AUTO)
-			return;
-
-		arg.rate_ctrl = arvif->rate_ctrl[arg.tid];
-		arg.rate_ctrl_flags = arvif->rate_ctrl_flags[arg.tid];
-	}
-
-	ret = ath10k_wmi_set_per_peer_per_tid_cfg(ar, &arg);
-	if (ret)
-		ath10k_warn(ar, "failed to set per tid retry/aggr config for sta %pM: %d\n",
-				sta->addr, ret);
-}
-
-static void ath10k_mac_vif_stations_tid_conf(void *data,
-					     struct ieee80211_sta *sta)
-{
-	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
-	struct ath10k_mac_iter_tid_config *iter_data = data;
-	struct ieee80211_vif *sta_vif = arsta->arvif->vif;
-	struct ath10k_vif *arvif = arsta->arvif;
-	u32 rate_ctrl_flag;
-	u8 rate_ctrl;
-	int ret;
-
-	if (sta_vif != iter_data->curr_vif || !sta->wme)
-		return;
-
-	if (arsta->arvif->tid_conf_changed & TID_TX_BITRATE_CONF_CHANGED) {
-		ret = ath10k_mac_tid_bitrate_config(iter_data->ar,
-						    sta_vif, sta,
-						    &rate_ctrl_flag,
-						    &rate_ctrl,
-						    iter_data->tid_txrate_type,
-						    iter_data->tid_txrate_mask);
-		if (ret) {
-			ath10k_warn(iter_data->ar, "failed to set bitrate config\n");
-			return;
-		}
-		arvif->rate_ctrl_flags[arvif->tid] = rate_ctrl_flag;
-		arvif->rate_ctrl[arvif->tid] = rate_ctrl;
-	}
-
-	ieee80211_queue_work(iter_data->ar->hw, &arsta->tid_cfg_wk);
-}
-
 static int ath10k_sta_state(struct ieee80211_hw *hw,
 			    struct ieee80211_vif *vif,
 			    struct ieee80211_sta *sta,
@@ -6916,9 +6518,6 @@ static int ath10k_sta_state(struct ieee80211_hw *hw,
 		arsta->arvif = arvif;
 		arsta->peer_ps_state = WMI_PEER_PS_STATE_DISABLED;
 		INIT_WORK(&arsta->update_wk, ath10k_sta_rc_update_wk);
-		INIT_WORK(&arsta->noack_map_wk,
-			  ath10k_sta_set_noack_tid_bitmap);
-		INIT_WORK(&arsta->tid_cfg_wk, ath10k_sta_tid_cfg_wk);
 
 		for (i = 0; i < ARRAY_SIZE(sta->txq); i++)
 			ath10k_mac_txq_init(sta->txq[i]);
@@ -6926,11 +6525,8 @@ static int ath10k_sta_state(struct ieee80211_hw *hw,
 
 	/* cancel must be done outside the mutex to avoid deadlock */
 	if ((old_state == IEEE80211_STA_NONE &&
-	     new_state == IEEE80211_STA_NOTEXIST)) {
+	     new_state == IEEE80211_STA_NOTEXIST))
 		cancel_work_sync(&arsta->update_wk);
-		cancel_work_sync(&arsta->noack_map_wk);
-		cancel_work_sync(&arsta->tid_cfg_wk);
-	}
 
 	mutex_lock(&ar->conf_mutex);
 
@@ -7658,6 +7254,25 @@ exit:
 }
 
 static bool
+ath10k_mac_bitrate_mask_has_single_rate(struct ath10k *ar,
+					enum nl80211_band band,
+					const struct cfg80211_bitrate_mask *mask)
+{
+	int num_rates = 0;
+	int i;
+
+	num_rates += hweight32(mask->control[band].legacy);
+
+	for (i = 0; i < ARRAY_SIZE(mask->control[band].ht_mcs); i++)
+		num_rates += hweight8(mask->control[band].ht_mcs[i]);
+
+	for (i = 0; i < ARRAY_SIZE(mask->control[band].vht_mcs); i++)
+		num_rates += hweight16(mask->control[band].vht_mcs[i]);
+
+	return num_rates == 1;
+}
+
+static bool
 ath10k_mac_bitrate_mask_get_single_nss(struct ath10k *ar,
 				       enum nl80211_band band,
 				       const struct cfg80211_bitrate_mask *mask,
@@ -7704,6 +7319,63 @@ ath10k_mac_bitrate_mask_get_single_nss(struct ath10k *ar,
 	*nss = fls(ht_nss_mask);
 
 	return true;
+}
+
+static int
+ath10k_mac_bitrate_mask_get_single_rate(struct ath10k *ar,
+					enum nl80211_band band,
+					const struct cfg80211_bitrate_mask *mask,
+					u8 *rate, u8 *nss)
+{
+	struct ieee80211_supported_band *sband = &ar->mac.sbands[band];
+	int rate_idx;
+	int i;
+	u16 bitrate;
+	u8 preamble;
+	u8 hw_rate;
+
+	if (hweight32(mask->control[band].legacy) == 1) {
+		rate_idx = ffs(mask->control[band].legacy) - 1;
+
+		hw_rate = sband->bitrates[rate_idx].hw_value;
+		bitrate = sband->bitrates[rate_idx].bitrate;
+
+		if (ath10k_mac_bitrate_is_cck(bitrate))
+			preamble = WMI_RATE_PREAMBLE_CCK;
+		else
+			preamble = WMI_RATE_PREAMBLE_OFDM;
+
+		*nss = 1;
+		*rate = preamble << 6 |
+			(*nss - 1) << 4 |
+			hw_rate << 0;
+
+		return 0;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(mask->control[band].ht_mcs); i++) {
+		if (hweight8(mask->control[band].ht_mcs[i]) == 1) {
+			*nss = i + 1;
+			*rate = WMI_RATE_PREAMBLE_HT << 6 |
+				(*nss - 1) << 4 |
+				(ffs(mask->control[band].ht_mcs[i]) - 1);
+
+			return 0;
+		}
+	}
+
+	for (i = 0; i < ARRAY_SIZE(mask->control[band].vht_mcs); i++) {
+		if (hweight16(mask->control[band].vht_mcs[i]) == 1) {
+			*nss = i + 1;
+			*rate = WMI_RATE_PREAMBLE_VHT << 6 |
+				(*nss - 1) << 4 |
+				(ffs(mask->control[band].vht_mcs[i]) - 1);
+
+			return 0;
+		}
+	}
+
+	return -EINVAL;
 }
 
 static int ath10k_mac_set_fixed_rate_params(struct ath10k_vif *arvif,
@@ -8474,195 +8146,6 @@ static void ath10k_sta_statistics(struct ieee80211_hw *hw,
 	sinfo->filled |= 1ULL << NL80211_STA_INFO_TX_BITRATE;
 }
 
-static int ath10k_mac_op_set_noack_tid_bitmap(struct ieee80211_hw *hw,
-					      struct ieee80211_vif *vif,
-					      struct ieee80211_sta *sta,
-					      int noack_map)
-{
-	struct ath10k_vif *arvif = (void *)vif->drv_priv;
-	struct ath10k_mac_iter_tid_config data = {};
-	struct wmi_per_peer_per_tid_cfg_arg arg = {};
-	struct ath10k *ar = hw->priv;
-	struct ath10k_sta *arsta;
-	int ret;
-
-	mutex_lock(&ar->conf_mutex);
-
-	arg.vdev_id = arvif->vdev_id;
-	if (sta) {
-		arsta = (struct ath10k_sta *)sta->drv_priv;
-		ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-
-		if (!sta->wme) {
-			ret = -ENOTSUPP;
-			goto exit;
-		}
-
-		if (arsta->noack_map == noack_map) {
-			ret = 0;
-			goto exit;
-		}
-
-		if (noack_map == -1)
-			ret = ath10k_mac_set_noack_tid_bitmap(ar, &arg,
-							      arvif->noack_map);
-		else
-			ret = ath10k_mac_set_noack_tid_bitmap(ar, &arg,
-							      noack_map);
-		if (!ret)
-			arsta->noack_map = noack_map;
-
-		goto exit;
-	}
-
-	ret = 0;
-	if (arvif->noack_map == noack_map)
-		goto exit;
-
-	data.ar = ar;
-	data.curr_vif = vif;
-	arvif->noack_map = noack_map;
-	ieee80211_iterate_stations_atomic(hw,
-					  ath10k_mac_vif_stations_noack_map,
-					  &data);
-
-exit:
-	mutex_unlock(&ar->conf_mutex);
-	return ret;
-}
-
-static int ath10k_mac_op_set_tid_conf(struct ieee80211_hw *hw,
-				      struct ieee80211_vif *vif,
-				      struct ieee80211_sta *sta,
-				      struct ieee80211_tid_conf *tid_conf,
-				      u8 changed)
-{
-	int ret;
-	struct ath10k *ar = hw->priv;
-	struct ath10k_vif *arvif = (void *)vif->drv_priv;
-	struct ath10k_mac_iter_tid_config data = {};
-	struct wmi_per_peer_per_tid_cfg_arg arg = {};
-	struct ath10k_sta *arsta;
-
-	if (!(changed & TID_RETRY_CONF_CHANGED) &&
-	    !(changed & TID_AGGR_CONF_CHANGED) &&
-	    !(changed & TID_RTSCTS_CONF_CHANGED) &&
-	    !(changed & TID_TX_BITRATE_CONF_CHANGED))
-		return -EINVAL;
-
-	mutex_lock(&ar->conf_mutex);
-	arg.vdev_id = arvif->vdev_id;
-	arg.tid = tid_conf->tid;
-
-	if (sta) {
-		arsta = (struct ath10k_sta *)sta->drv_priv;
-		ether_addr_copy(arg.peer_macaddr.addr, sta->addr);
-
-		if (!sta->wme) {
-			ret = -ENOTSUPP;
-			goto exit;
-		}
-
-		if (changed & TID_RETRY_CONF_CHANGED) {
-			if (tid_conf->retry_long ==
-			    arsta->retry_count[arg.tid]) {
-				ret = 0;
-				goto exit;
-			}
-
-			if (tid_conf->retry_long == -1) {
-				if (arvif->retry_count[arg.tid])
-					arg.retry_count =
-						arvif->retry_count[arg.tid];
-				else
-					arg.retry_count =
-						ATH10K_MAX_RETRY_COUNT;
-			} else {
-				arg.retry_count = tid_conf->retry_long;
-			}
-		} else if (changed & TID_AGGR_CONF_CHANGED) {
-			if (tid_conf->aggr)
-				arg.aggr_control =
-					WMI_TID_CONFIG_AGGR_CONTROL_ENABLE;
-			else
-				arg.aggr_control =
-					WMI_TID_CONFIG_AGGR_CONTROL_DISABLE;
-		} else if (changed & TID_RTSCTS_CONF_CHANGED) {
-			if (tid_conf->rtscts)
-				arg.rtscts_ctrl =
-					tid_conf->rtscts - 1;
-			else
-				arg.rtscts_ctrl =
-					WMI_TID_CONFIG_RTSCTS_CONTROL_ENABLE;
-			arg.ext_tid_cfg_bitmap = 1;
-		} else if (changed & TID_TX_BITRATE_CONF_CHANGED) {
-			ret =
-			  ath10k_mac_tid_bitrate_config(ar, vif, sta,
-							&arg.rate_ctrl_flags,
-							&arg.rate_ctrl,
-							tid_conf->txrate_type,
-							tid_conf->mask);
-			if (ret) {
-				ath10k_warn(ar, "failed to set bitrate config\n");
-				goto exit;
-			}
-		}
-
-		ret = ath10k_wmi_set_per_peer_per_tid_cfg(ar, &arg);
-		if (!ret) {
-			/* Store the configured parameters in success case */
-			if (changed & TID_RETRY_CONF_CHANGED)
-				arsta->retry_count[arg.tid] =
-							tid_conf->retry_long;
-			if (changed & TID_AGGR_CONF_CHANGED)
-				arsta->aggr_ctrl[arg.tid] = arg.aggr_control;
-
-			if (changed & TID_RTSCTS_CONF_CHANGED)
-				arsta->rtscts_ctrl[arg.tid] = tid_conf->rtscts;
-
-			if (changed & TID_TX_BITRATE_CONF_CHANGED)
-				arsta->rate_ctrl[arg.tid] = arg.rate_ctrl;
-		}
-
-		goto exit;
-	}
-
-	ret = 0;
-	if (changed & TID_RETRY_CONF_CHANGED)
-		arvif->retry_count[tid_conf->tid] = tid_conf->retry_long;
-
-	if (changed & TID_AGGR_CONF_CHANGED) {
-		if (tid_conf->aggr)
-			arvif->aggr_ctrl[tid_conf->tid] =
-				WMI_TID_CONFIG_AGGR_CONTROL_ENABLE;
-		else
-			arvif->aggr_ctrl[tid_conf->tid] =
-				WMI_TID_CONFIG_AGGR_CONTROL_DISABLE;
-	}
-
-	if (changed & TID_RTSCTS_CONF_CHANGED) {
-		if (tid_conf->rtscts)
-			arvif->rtscts_ctrl[tid_conf->tid] =
-				tid_conf->rtscts - 1;
-		else
-			arvif->rtscts_ctrl[tid_conf->tid] =
-				WMI_TID_CONFIG_RTSCTS_CONTROL_ENABLE;
-	}
-	data.curr_vif = vif;
-	data.ar = ar;
-	data.tid_txrate_mask = tid_conf->mask;
-	data.tid_txrate_type = tid_conf->txrate_type;
-	arvif->tid_conf_changed = changed;
-	arvif->tid = tid_conf->tid;
-	ieee80211_iterate_stations_atomic(hw,
-					  ath10k_mac_vif_stations_tid_conf,
-					  &data);
-
-exit:
-	mutex_unlock(&ar->conf_mutex);
-	return ret;
-}
-
 static const struct ieee80211_ops ath10k_ops = {
 	.tx				= ath10k_mac_op_tx,
 	.wake_tx_queue			= ath10k_mac_op_wake_tx_queue,
@@ -8704,8 +8187,6 @@ static const struct ieee80211_ops ath10k_ops = {
 	.switch_vif_chanctx		= ath10k_mac_op_switch_vif_chanctx,
 	.sta_pre_rcu_remove		= ath10k_mac_op_sta_pre_rcu_remove,
 	.sta_statistics			= ath10k_sta_statistics,
-	.set_noack_tid_bitmap           = ath10k_mac_op_set_noack_tid_bitmap,
-	.set_tid_conf			= ath10k_mac_op_set_tid_conf,
 
 	CFG80211_TESTMODE_CMD(ath10k_tm_cmd)
 
@@ -9458,36 +8939,6 @@ int ath10k_mac_register(struct ath10k *ar)
 		wiphy_ext_feature_set(ar->hw->wiphy,
 				      NL80211_EXT_FEATURE_ACK_SIGNAL_SUPPORT);
 
-	if (test_bit(WMI_SERVICE_PEER_TID_CONFIGS_SUPPORT, ar->wmi.svc_map)) {
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_STA_NOACK_MAP);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_TID_RETRY_CONFIG);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_STA_RETRY_CONFIG);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_TID_AMPDU_AGGR_CTRL);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_STA_AMPDU_AGGR_CTRL);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_TID_TX_BITRATE_MASK);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_STA_TX_BITRATE_MASK);
-		ar->hw->wiphy->max_data_retry_count = ATH10K_MAX_RETRY_COUNT;
-		ar->hw->wiphy->flags |= WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT;
-	} else {
-		ar->ops->set_noack_tid_bitmap = NULL;
-		ar->ops->set_tid_conf = NULL;
-		ar->hw->wiphy->flags &= ~WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT;
-	}
-
-	if (test_bit(WMI_SERVICE_EXT_PEER_TID_CONFIGS_SUPPORT,
-		     ar->wmi.svc_map)) {
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_TID_RTS_CTS_CTRL);
-		wiphy_ext_feature_set(ar->hw->wiphy,
-				      NL80211_EXT_FEATURE_PER_STA_RTS_CTS_CTRL);
-	}
 	/*
 	 * on LL hardware queues are managed entirely by the FW
 	 * so we only advertise to mac we can do the queues thing

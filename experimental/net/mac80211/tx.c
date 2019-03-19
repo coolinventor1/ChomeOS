@@ -2826,9 +2826,7 @@ void ieee80211_check_fast_xmit(struct sta_info *sta)
 	    test_sta_flag(sta, WLAN_STA_CLEAR_PS_FILT))
 		goto out;
 
-	if (((sta->noack_map == -1 && sdata->noack_map) ||
-	     (sta->noack_map != -1 && sta->noack_map)) &&
-	    !local->ops->set_noack_tid_bitmap)
+	if (sdata->noack_map)
 		goto out;
 
 	/* fast-xmit doesn't handle fragmentation at all */

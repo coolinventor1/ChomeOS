@@ -1507,10 +1507,6 @@ static int nl80211_send_wiphy(struct cfg80211_registered_device *rdev,
 		if ((rdev->wiphy.flags & WIPHY_FLAG_TDLS_EXTERNAL_SETUP) &&
 		    nla_put_flag(msg, NL80211_ATTR_TDLS_EXTERNAL_SETUP))
 			goto nla_put_failure;
-		if ((rdev->wiphy.flags & WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT) &&
-		    nla_put_u8(msg, NL80211_ATTR_MAX_RETRY_COUNT,
-			       rdev->wiphy.max_data_retry_count))
-			goto nla_put_failure;
 		state->split_start++;
 		if (state->split)
 			break;
@@ -3037,29 +3033,17 @@ static int nl80211_set_noack_map(struct sk_buff *skb, struct genl_info *info)
 {
 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
 	struct net_device *dev = info->user_ptr[1];
-	int noack_map = -1;
-	const u8 *peer = NULL;
+	u16 noack_map;
 
-	if (!(info->attrs[NL80211_ATTR_NOACK_MAP] ||
-	      info->attrs[NL80211_ATTR_MAC]))
+	if (!info->attrs[NL80211_ATTR_NOACK_MAP])
 		return -EINVAL;
-
-	if (info->attrs[NL80211_ATTR_NOACK_MAP])
-		noack_map = nla_get_u16(info->attrs[NL80211_ATTR_NOACK_MAP]);
-
-	if (info->attrs[NL80211_ATTR_MAC]) {
-		if (!wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_STA_NOACK_MAP))
-			return -EOPNOTSUPP;
-
-		peer = nla_data(info->attrs[NL80211_ATTR_MAC]);
-	}
 
 	if (!rdev->ops->set_noack_map)
 		return -EOPNOTSUPP;
 
-	return rdev_set_noack_map(rdev, dev, peer, noack_map);
+	noack_map = nla_get_u16(info->attrs[NL80211_ATTR_NOACK_MAP]);
+
+	return rdev_set_noack_map(rdev, dev, noack_map);
 }
 
 struct get_key_cookie {
@@ -12417,147 +12401,6 @@ static int nl80211_del_pmk(struct sk_buff *skb, struct genl_info *info)
 	return ret;
 }
 
-static const struct nla_policy
-nl80211_attr_tid_policy[NL80211_ATTR_TID_MAX + 1] = {
-	[NL80211_ATTR_TID] = { .type = NLA_U8 },
-	[NL80211_ATTR_TID_RETRY_CONFIG] = { .type = NLA_FLAG },
-	[NL80211_ATTR_TID_RETRY_SHORT] = { .type = NLA_U8 },
-	[NL80211_ATTR_TID_RETRY_LONG] = { .type = NLA_U8 },
-	[NL80211_ATTR_TID_AMPDU_AGGR_CTRL] = { .type = NLA_U8 },
-	[NL80211_ATTR_TID_RTS_CTS_CONFIG] = { .type = NLA_U8 },
-	[NL80211_ATTR_TID_TX_BITRATE_MASK] = { .type = NLA_U8 },
-};
-
-static int nl80211_set_tid_config(struct sk_buff *skb,
-				  struct genl_info *info)
-{
-	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-	struct nlattr *attrs[NL80211_ATTR_TID_MAX + 1];
-	struct nlattr *tid;
-	struct net_device *dev = info->user_ptr[1];
-	struct cfg80211_bitrate_mask mask;
-	const char *peer = NULL;
-	u8 tid_no, rtscts;
-	int ret = -EINVAL, retry_short = -1, retry_long = -1;
-	bool aggr;
-
-	tid = info->attrs[NL80211_ATTR_TID_CONFIG];
-	if (!tid)
-		return -EINVAL;
-
-	ret = nla_parse_nested(attrs, NL80211_ATTR_TID_MAX, tid,
-			       nl80211_attr_tid_policy, info->extack);
-
-	if (ret)
-		return ret;
-
-	if (!attrs[NL80211_ATTR_TID])
-		return -EINVAL;
-
-	if (attrs[NL80211_ATTR_TID_RETRY_SHORT]) {
-		retry_short = nla_get_u8(attrs[NL80211_ATTR_TID_RETRY_SHORT]);
-		if (!retry_short ||
-		    retry_short > rdev->wiphy.max_data_retry_count)
-			return -EINVAL;
-	}
-
-	if (attrs[NL80211_ATTR_TID_RETRY_LONG]) {
-		retry_long = nla_get_u8(attrs[NL80211_ATTR_TID_RETRY_LONG]);
-		if (!retry_long ||
-		    retry_long > rdev->wiphy.max_data_retry_count)
-			return -EINVAL;
-	}
-
-	tid_no = nla_get_u8(attrs[NL80211_ATTR_TID]);
-	if (tid_no >= IEEE80211_FIRST_TSPEC_TSID)
-		return -EINVAL;
-
-	if (info->attrs[NL80211_ATTR_MAC])
-		peer = nla_data(info->attrs[NL80211_ATTR_MAC]);
-
-	if (nla_get_flag(attrs[NL80211_ATTR_TID_RETRY_CONFIG])) {
-		if (!wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_TID_RETRY_CONFIG))
-			return -EOPNOTSUPP;
-
-		if (peer && !wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_STA_RETRY_CONFIG))
-			return -EOPNOTSUPP;
-
-		if (!rdev->ops->set_data_retry_count ||
-		    !rdev->wiphy.max_data_retry_count)
-			return -EOPNOTSUPP;
-
-		ret = rdev_set_data_retry_count(rdev, dev, peer, tid_no,
-						retry_short, retry_long);
-	}
-
-	if (attrs[NL80211_ATTR_TID_AMPDU_AGGR_CTRL]) {
-		if (!rdev->ops->set_tid_aggr_config ||
-		    !wiphy_ext_feature_isset(&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_TID_AMPDU_AGGR_CTRL))
-			return -EOPNOTSUPP;
-
-		if (peer && !wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_STA_AMPDU_AGGR_CTRL))
-			return -EOPNOTSUPP;
-
-		aggr = !!nla_get_u8(attrs[NL80211_ATTR_TID_AMPDU_AGGR_CTRL]);
-		ret = rdev_set_tid_aggr_config(rdev, dev, peer, tid_no, aggr);
-	}
-
-	if (attrs[NL80211_ATTR_TID_RTS_CTS_CONFIG]) {
-		if (!rdev->ops->set_tid_rts_cts_config ||
-		    !wiphy_ext_feature_isset(&rdev->wiphy,
-				     NL80211_EXT_FEATURE_PER_TID_RTS_CTS_CTRL))
-			return -EOPNOTSUPP;
-
-		if (peer && !wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_STA_RTS_CTS_CTRL))
-			return -EOPNOTSUPP;
-
-		rtscts = nla_get_u8(attrs[NL80211_ATTR_TID_RTS_CTS_CONFIG]);
-		if (rtscts > NL80211_TID_CONFIG_DISABLE)
-			return -EINVAL;
-		ret = rdev_set_tid_rts_cts_config(rdev, dev, peer, tid_no,
-						  rtscts);
-	}
-
-	if (attrs[NL80211_ATTR_TID_TX_BITRATE_MASK]) {
-		enum nl80211_tx_rate_setting type;
-		int idx;
-
-		idx = NL80211_ATTR_TID_TX_BITRATE_MASK;
-		type = nla_get_u8(attrs[idx]);
-
-		if (!rdev->ops->set_tid_tx_bitrate_mask ||
-		    !wiphy_ext_feature_isset(&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_TID_TX_BITRATE_MASK))
-			return -EOPNOTSUPP;
-
-		if (peer && !wiphy_ext_feature_isset(
-				&rdev->wiphy,
-				NL80211_EXT_FEATURE_PER_STA_TX_BITRATE_MASK))
-			return -EOPNOTSUPP;
-
-		if (type != NL80211_TX_RATE_AUTOMATIC) {
-			ret = nl80211_parse_tx_bitrate_mask(info, &mask);
-			if (ret)
-				return ret;
-			ret = rdev_set_tid_tx_bitrate_mask(rdev, dev, peer,
-							   tid_no, type, &mask);
-		} else {
-			ret = rdev_set_tid_tx_bitrate_mask(rdev, dev, peer,
-							   tid_no, type, NULL);
-		}
-	}
-	return ret;
-}
-
 #define NL80211_FLAG_NEED_WIPHY		0x01
 #define NL80211_FLAG_NEED_NETDEV	0x02
 #define NL80211_FLAG_NEED_RTNL		0x04
@@ -13443,14 +13286,6 @@ static const struct genl_ops nl80211_ops[] = {
 		.doit = nl80211_del_pmk,
 		.policy = nl80211_policy,
 		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
-				  NL80211_FLAG_NEED_RTNL,
-	},
-	{
-		.cmd = NL80211_CMD_SET_TID_CONFIG,
-		.doit = nl80211_set_tid_config,
-		.policy = nl80211_policy,
-		.flags = GENL_UNS_ADMIN_PERM,
-		.internal_flags = NL80211_FLAG_NEED_NETDEV |
 				  NL80211_FLAG_NEED_RTNL,
 	},
 

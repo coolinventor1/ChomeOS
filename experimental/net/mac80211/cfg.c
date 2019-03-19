@@ -341,55 +341,15 @@ static void ieee80211_del_nan_func(struct wiphy *wiphy,
 
 static int ieee80211_set_noack_map(struct wiphy *wiphy,
 				  struct net_device *dev,
-				  const u8 *peer,
-				  int noack_map)
+				  u16 noack_map)
 {
 	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-	struct sta_info *sta;
-	int ret;
 
-	if (!peer) {
-		sdata->noack_map = noack_map;
+	sdata->noack_map = noack_map;
 
-		if (!sdata->local->ops->set_noack_tid_bitmap) {
-			ieee80211_check_fast_xmit_iface(sdata);
-			return 0;
-		}
+	ieee80211_check_fast_xmit_iface(sdata);
 
-		if (!ieee80211_sdata_running(sdata))
-			return 0;
-
-		return drv_set_noack_tid_bitmap(sdata->local, sdata, NULL,
-						noack_map);
-	}
-
-	/* NoAck policy is for a connected client on the dev */
-
-	if (!ieee80211_sdata_running(sdata))
-		return -ENETDOWN;
-
-	mutex_lock(&sdata->local->sta_mtx);
-
-	sta = sta_info_get_bss(sdata, peer);
-	if (!sta) {
-		mutex_unlock(&sdata->local->sta_mtx);
-		return -ENOENT;
-	}
-
-	sta->noack_map = noack_map;
-
-	if (!sdata->local->ops->set_noack_tid_bitmap) {
-		ieee80211_check_fast_xmit(sta);
-		mutex_unlock(&sdata->local->sta_mtx);
-		return 0;
-	}
-
-	ret = drv_set_noack_tid_bitmap(sdata->local, sdata,
-				       &sta->sta, noack_map);
-
-	mutex_unlock(&sdata->local->sta_mtx);
-
-	return ret;
+	return 0;
 }
 
 static int ieee80211_add_key(struct wiphy *wiphy, struct net_device *dev,
@@ -3747,145 +3707,6 @@ static int ieee80211_set_multicast_to_unicast(struct wiphy *wiphy,
 	return 0;
 }
 
-static int ieee80211_set_data_retry_count(struct wiphy *wiphy,
-					  struct net_device *dev,
-					  const u8 *peer, u8 tid,
-					  int retry_short, int retry_long)
-{
-	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-	struct sta_info *sta;
-	int ret;
-
-	if (!sdata->local->ops->set_tid_conf)
-		return -EOPNOTSUPP;
-
-	sdata->vif.tid_conf.tid = tid;
-	sdata->vif.tid_conf.retry_short = retry_short;
-	sdata->vif.tid_conf.retry_long = retry_long;
-
-	if (!peer)
-		return drv_set_tid_conf(sdata->local, sdata, NULL,
-					TID_RETRY_CONF_CHANGED);
-
-	mutex_lock(&sdata->local->sta_mtx);
-
-	sta = sta_info_get_bss(sdata, peer);
-	if (!sta) {
-		mutex_unlock(&sdata->local->sta_mtx);
-		return -ENOENT;
-	}
-
-	ret = drv_set_tid_conf(sdata->local, sdata, &sta->sta,
-			       TID_RETRY_CONF_CHANGED);
-
-	mutex_unlock(&sdata->local->sta_mtx);
-	return ret;
-}
-
-static int ieee80211_set_tid_aggr_config(struct wiphy *wiphy,
-					 struct net_device *dev,
-					 const u8 *peer, u8 tid,
-					 bool aggr)
-{
-	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-	struct sta_info *sta;
-	int ret;
-
-	if (!sdata->local->ops->set_tid_conf)
-		return -EOPNOTSUPP;
-
-	sdata->vif.tid_conf.tid = tid;
-	sdata->vif.tid_conf.aggr = aggr;
-
-	if (!peer)
-		return drv_set_tid_conf(sdata->local, sdata, NULL,
-					TID_AGGR_CONF_CHANGED);
-
-	mutex_lock(&sdata->local->sta_mtx);
-
-	sta = sta_info_get_bss(sdata, peer);
-	if (!sta) {
-		mutex_unlock(&sdata->local->sta_mtx);
-		return -ENOENT;
-	}
-
-	ret = drv_set_tid_conf(sdata->local, sdata, &sta->sta,
-			       TID_AGGR_CONF_CHANGED);
-
-	mutex_unlock(&sdata->local->sta_mtx);
-	return ret;
-}
-
-static int ieee80211_set_tid_rts_cts_config(struct wiphy *wiphy,
-					    struct net_device *dev,
-					    const u8 *peer, u8 tid,
-					    u8 rtscts)
-{
-	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-	struct sta_info *sta;
-	int ret;
-
-	if (!sdata->local->ops->set_tid_conf)
-		return -EOPNOTSUPP;
-
-	sdata->vif.tid_conf.tid = tid;
-	sdata->vif.tid_conf.rtscts = rtscts;
-
-	if (!peer)
-		return drv_set_tid_conf(sdata->local, sdata, NULL,
-					TID_RTSCTS_CONF_CHANGED);
-
-	mutex_lock(&sdata->local->sta_mtx);
-
-	sta = sta_info_get_bss(sdata, peer);
-	if (!sta) {
-		mutex_unlock(&sdata->local->sta_mtx);
-		return -ENOENT;
-	}
-
-	ret = drv_set_tid_conf(sdata->local, sdata, &sta->sta,
-			       TID_RTSCTS_CONF_CHANGED);
-
-	mutex_unlock(&sdata->local->sta_mtx);
-	return ret;
-}
-
-static int
-ieee80211_set_tid_tx_bitrate_mask(struct wiphy *wiphy,
-				  struct net_device *dev,
-				  const u8 *peer, u8 tid,
-				  enum nl80211_tx_rate_setting txrate_type,
-				  const struct cfg80211_bitrate_mask *mask)
-{
-	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-	struct sta_info *sta;
-	int ret;
-
-	if (!sdata->local->ops->set_tid_conf)
-		return -EOPNOTSUPP;
-
-	sdata->vif.tid_conf.tid = tid;
-	sdata->vif.tid_conf.mask = mask;
-	sdata->vif.tid_conf.txrate_type = txrate_type;
-
-	if (!peer)
-		return drv_set_tid_conf(sdata->local, sdata, NULL,
-					TID_TX_BITRATE_CONF_CHANGED);
-
-	mutex_lock(&sdata->local->sta_mtx);
-
-	sta = sta_info_get_bss(sdata, peer);
-	if (!sta) {
-		mutex_unlock(&sdata->local->sta_mtx);
-		return -ENOENT;
-	}
-
-	ret = drv_set_tid_conf(sdata->local, sdata, &sta->sta,
-			       TID_TX_BITRATE_CONF_CHANGED);
-
-	mutex_unlock(&sdata->local->sta_mtx);
-	return ret;
-}
 const struct cfg80211_ops mac80211_config_ops = {
 	.add_virtual_intf = ieee80211_add_iface,
 	.del_virtual_intf = ieee80211_del_iface,
@@ -3978,8 +3799,4 @@ const struct cfg80211_ops mac80211_config_ops = {
 	.add_nan_func = ieee80211_add_nan_func,
 	.del_nan_func = ieee80211_del_nan_func,
 	.set_multicast_to_unicast = ieee80211_set_multicast_to_unicast,
-	.set_data_retry_count = ieee80211_set_data_retry_count,
-	.set_tid_aggr_config = ieee80211_set_tid_aggr_config,
-	.set_tid_rts_cts_config = ieee80211_set_tid_rts_cts_config,
-	.set_tid_tx_bitrate_mask = ieee80211_set_tid_tx_bitrate_mask,
 };

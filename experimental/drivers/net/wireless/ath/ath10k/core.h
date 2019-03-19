@@ -95,12 +95,6 @@
 /* The magic used by QCA spec */
 #define ATH10K_SMBIOS_BDF_EXT_MAGIC "BDF_"
 
-/* Number of TID target accepts from host */
-#define ATH10K_MAX_TIDS	0x8
-
-/* Upper limit/default retry count for a ppdu */
-#define	ATH10K_MAX_RETRY_COUNT 30
-
 struct ath10k;
 
 enum qca_nl80211_vendor_subcmds {
@@ -163,7 +157,6 @@ enum ath10k_skb_flags {
 	ATH10K_SKB_F_DELIVER_CAB = BIT(2),
 	ATH10K_SKB_F_MGMT = BIT(3),
 	ATH10K_SKB_F_QOS = BIT(4),
-	ATH10K_SKB_F_NOACK_TID = BIT(5),
 };
 
 struct ath10k_skb_cb {
@@ -510,22 +503,6 @@ struct ath10k_sta {
 	u8 tpc;
 	u8 ampdu_subframe_count;
 	struct ath10k_cfr_capture cfr_capture;
-
-	/* TID bitmap for station's NoAck policy, protected by conf_mutex */
-	int noack_map;
-	struct work_struct noack_map_wk;
-
-	/* TID retry count for a station and by default
-	 * this will have -1 for all the TIDs until user changes
-	 * the retry count by specifying station's MAC address
-	 */
-	int retry_count[ATH10K_MAX_TIDS];
-
-	/* TID aggregation control value for the station */
-	u8 aggr_ctrl[ATH10K_MAX_TIDS];
-	struct work_struct tid_cfg_wk;
-	u8 rtscts_ctrl[ATH10K_MAX_TIDS];
-	u8 rate_ctrl[ATH10K_MAX_TIDS];
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ	(5 * HZ)
@@ -593,24 +570,6 @@ struct ath10k_vif {
 	struct work_struct ap_csa_work;
 	struct delayed_work connection_loss_work;
 	struct cfg80211_bitrate_mask bitrate_mask;
-
-	/* TID bitmap for station's NoAck policy, protected by conf_mutex */
-	int noack_map;
-
-	/* TID retry count for all the stations in the vif */
-	int retry_count[ATH10K_MAX_TIDS];
-
-	/* TID aggregation control parameter fo all the connected
-	 * stations in the vif
-	 */
-	u8 aggr_ctrl[ATH10K_MAX_TIDS];
-	u8 tid_conf_changed;
-	u8 tid;
-	u8 rtscts_ctrl[ATH10K_MAX_TIDS];
-	u8 rate_ctrl[ATH10K_MAX_TIDS];
-	u32 rate_ctrl_flags[ATH10K_MAX_TIDS];
-	u8 tid_txrate_type;
-	const struct cfg80211_bitrate_mask *tid_txrate_mask;
 };
 
 struct ath10k_vif_iter {

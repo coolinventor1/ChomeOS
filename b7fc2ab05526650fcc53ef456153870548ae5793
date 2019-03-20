@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9463ec2_50c81378",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-20T23:13:40Z",
+      "side": 1,
+      "message": "This belongs in a different patch.",
+      "revId": "b7fc2ab05526650fcc53ef456153870548ae5793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da0668c_ffc73638",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-20T23:13:40Z",
+      "side": 1,
+      "message": "I understand that the IIO framework encourages these choices with the IIO_CONST_ATTR_SAMP_FREQ_AVAIL macro, but please don\u0027t declare the same data in multiple places when possible. These are the inverse of the frequency table.",
+      "revId": "b7fc2ab05526650fcc53ef456153870548ae5793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

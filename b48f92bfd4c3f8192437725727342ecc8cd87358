@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e83576a5_e83e4e72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-03-20T04:04:53Z",
+      "side": 1,
+      "message": "Please find the patch details mentioned below.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?h\u003dv4.20\u0026id\u003df8f80be501aa2f10669585c3e328fad079d8cb3a\n\nhttps://marc.info/?l\u003dgit-commits-head\u0026m\u003d154057313304462\n\nAlso, the patch is merged in 4.18 kernel version, but we have back ported the same patch to 4.14 kernel.",
+      "parentUuid": "4f2eed9b_bd74fe58",
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5caefb81_550d3c4d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d02b836f_61fd5532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-03-20T04:04:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5caefb81_550d3c4d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71103ca1_3382587b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-03-15T22:05:08Z",
       "side": 1,
       "message": "Move the original Signed-off-bys to above the BUG\u003d above. Keep the top of the commit message as close to the upstream commit as possible, with Chrome OS specific additions (including Change-Id:) appended to the bottom.",
+      "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbe1aff_d6fe47f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-03-20T04:04:53Z",
+      "side": 1,
+      "message": "I tried but its not allowing to edit the commit message as you suggested. Request your help to do the same",
+      "parentUuid": "71103ca1_3382587b",
       "revId": "b48f92bfd4c3f8192437725727342ecc8cd87358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

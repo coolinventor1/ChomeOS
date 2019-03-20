@@ -862,7 +862,7 @@
 		pinctrl-0 = <&bt_pins>;
 		status = "okay";
 		compatible = "qcom,qca6174-bt";
-		enable-gpios = <&pio 120 1>;
+		enable-gpios = <&pio 120 0>;
 		clocks = <&clk32k>;
 	};
 };

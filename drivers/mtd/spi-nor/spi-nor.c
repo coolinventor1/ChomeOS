@@ -2866,6 +2866,7 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
 
 	if (!mtd->name)
 		mtd->name = dev_name(dev);
+	mtd->devicename = info->name;
 	mtd->priv = nor;
 	mtd->type = MTD_NORFLASH;
 	mtd->writesize = 1;
@@ -2991,6 +2992,7 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
 				mtd->eraseregions[i].erasesize,
 				mtd->eraseregions[i].erasesize / 1024,
 				mtd->eraseregions[i].numblocks);
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(spi_nor_scan);
@@ -3006,6 +3008,7 @@ static const struct flash_info *spi_nor_match_id(const char *name)
 	}
 	return NULL;
 }
+
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Huang Shijie <shijie8@gmail.com>");

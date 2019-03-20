@@ -33,6 +33,23 @@
       "revId": "b7fc2ab05526650fcc53ef456153870548ae5793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed7b028_15c22067",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-20T23:19:49Z",
+      "side": 1,
+      "message": "It looks like the sx9310 and sx9311 operate in basically the same way. If so, maybe rename this driver to sx931x, along with all of the SX9310 instances?",
+      "revId": "b7fc2ab05526650fcc53ef456153870548ae5793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

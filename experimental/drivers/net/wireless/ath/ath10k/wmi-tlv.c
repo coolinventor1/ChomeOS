@@ -3945,8 +3945,8 @@ ath10k_wmi_tlv_op_gen_per_peer_per_tid_cfg(struct ath10k *ar,
 	cmd->ack_policy = cpu_to_le32(arg->ack_policy);
 	cmd->aggr_control = cpu_to_le32(arg->aggr_control);
 	cmd->rate_control = cpu_to_le32(arg->rate_ctrl);
-	cmd->rcode_rcflags = cpu_to_le32(arg->rate_ctrl_flags);
-	cmd->sw_retry_threshold = cpu_to_le32(arg->retry_count);
+	cmd->rcode_flags = cpu_to_le32(arg->rcode_flags);
+	cmd->retry_count = cpu_to_le32(arg->retry_count);
 	cmd->ext_tid_cfg_bitmap = cpu_to_le32(arg->ext_tid_cfg_bitmap);
 	cmd->rtscts_ctrl = cpu_to_le32(arg->rtscts_ctrl);
 
@@ -3954,7 +3954,7 @@ ath10k_wmi_tlv_op_gen_per_peer_per_tid_cfg(struct ath10k *ar,
 		   "wmi noack tid %d vdev id %d ack_policy %d aggr %u rate %u retry_count %d ext_tid_map %u rts_cts %u rate %u mac_addr %pM\n",
 		   arg->tid, arg->vdev_id, arg->ack_policy, arg->aggr_control,
 		   arg->rate_ctrl, arg->retry_count, arg->ext_tid_cfg_bitmap,
-		   arg->rtscts_ctrl, arg->rate_ctrl_flags,
+		   arg->rtscts_ctrl, arg->rcode_flags,
 		   arg->peer_macaddr.addr);
 	return skb;
 }

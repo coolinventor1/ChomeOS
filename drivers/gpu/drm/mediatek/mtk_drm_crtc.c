@@ -470,13 +470,40 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	}
 }
 
+static struct drm_connector *mtk_drm_get_connector(struct drm_crtc *crtc)
+{
+	struct drm_encoder *encoder;
+	struct drm_connector *connector;
+	struct drm_connector_list_iter conn_iter;
+
+	drm_for_each_encoder(encoder, crtc->dev) {
+		if (encoder->crtc != crtc)
+			continue;
+
+		drm_connector_list_iter_begin(crtc->dev, &conn_iter);
+		drm_for_each_connector_iter(connector, &conn_iter) {
+			if (connector->encoder == encoder)
+				return connector;
+		}
+	}
+
+	return NULL;
+}
+
 static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 				      struct drm_crtc_state *old_crtc_state)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
+	struct drm_connector *connector;
 	unsigned int pending_planes = 0;
+	unsigned int rotation = DRM_MODE_ROTATE_0;
 	int i;
+
+	connector = mtk_drm_get_connector(crtc);
+	if (connector && connector->display_info.panel_orientation ==
+			 DRM_MODE_PANEL_ORIENTATION_BOTTOM_UP)
+		rotation = DRM_MODE_ROTATE_180;
 
 	if (mtk_crtc->event)
 		mtk_crtc->pending_needs_vblank = true;
@@ -488,6 +515,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		if (plane_state->pending.dirty) {
 			plane_state->pending.config = true;
 			plane_state->pending.dirty = false;
+			plane_state->base.rotation = rotation;
 			pending_planes |= BIT(i);
 		}
 	}

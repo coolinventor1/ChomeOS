@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ed3f1d5_f9a925fe",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-03-21T17:51:45Z",
+      "side": 1,
+      "message": "Yes, it does. My bad. Will fix.",
+      "parentUuid": "e9463ec2_50c81378",
+      "revId": "b7fc2ab05526650fcc53ef456153870548ae5793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0da0668c_ffc73638",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 4

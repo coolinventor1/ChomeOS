@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dca3b7a2_0e6b3e3d",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-03-21T17:34:57Z",
+      "side": 1,
+      "message": "This is flipped. I know, I know, the original commit had the wrong comparison and we fixed it up later. Any chance we can cherry-pick and squash the correct code?",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 31
+      },
+      "revId": "d0b5138f378f54fb75c39202b8fdb276a16ed8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

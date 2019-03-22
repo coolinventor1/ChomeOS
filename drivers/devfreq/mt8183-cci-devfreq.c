@@ -27,6 +27,7 @@ static int mtk_cci_governor_get_target(struct devfreq *devfreq,
 	int	i, opp_count;
 	struct dev_pm_opp	*opp;
 	unsigned long	opp_rate, opp_voltage;
+	int err;
 
 	cci_devdata = dev_get_drvdata(devfreq->dev.parent);
 
@@ -38,10 +39,14 @@ static int mtk_cci_governor_get_target(struct devfreq *devfreq,
 		opp_voltage = dev_pm_opp_get_voltage(opp);
 		dev_pm_opp_put(opp);
 
-		if (opp_voltage <= cci_devdata->buck_volt)
-			break;
+		//if (opp_voltage <= cci_devdata->buck_volt)
+		break;
 	}
 	*freq = opp_rate;
+	err = regulator_set_voltage(cci_devdata->proc_reg, 1000000,
+					    1000000);
+	if (err)
+		pr_err("Cannot set voltage %lu uV\n", 1000000);
 
 	return 0;
 }

@@ -8949,8 +8949,8 @@ static const struct ieee80211_iface_limit ath10k_tlv_if_vap_limit[] = {
 static struct ieee80211_iface_combination ath10k_tlv_if_comb[] = {
 	{
 		.limits = ath10k_tlv_if_limit,
-		.num_different_channels = 1,
-		.max_interfaces = 4,
+		.num_different_channels = 2,
+		.max_interfaces = 5,
 		.n_limits = ARRAY_SIZE(ath10k_tlv_if_limit),
 	},
 	{
@@ -8964,8 +8964,8 @@ static struct ieee80211_iface_combination ath10k_tlv_if_comb[] = {
 static struct ieee80211_iface_combination ath10k_tlv_qcs_if_comb[] = {
 	{
 		.limits = ath10k_tlv_if_limit,
-		.num_different_channels = 1,
-		.max_interfaces = 4,
+		.num_different_channels = 2,
+		.max_interfaces = 5,
 		.n_limits = ARRAY_SIZE(ath10k_tlv_if_limit),
 	},
 	{
@@ -8992,8 +8992,8 @@ static struct
 ieee80211_iface_combination ath10k_tlv_qcs_bcn_int_if_comb[] = {
 	{
 		.limits = ath10k_tlv_if_limit,
-		.num_different_channels = 1,
-		.max_interfaces = 4,
+		.num_different_channels = 2,
+		.max_interfaces = 5,
 		.beacon_int_infra_match = true,
 		.beacon_int_min_gcd = 1,
 		.n_limits = ARRAY_SIZE(ath10k_tlv_if_limit),

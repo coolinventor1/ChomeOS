@@ -29,6 +29,56 @@
 #include "read_write_test_whitelists.h"
 #include "third_party_whitelists.h"
 
+#ifdef CONFIG_ALT_SYSCALL_CHROMIUMOS_LEGACY_API
+
+/* Intercept and log blocked syscalls. */
+static asmlinkage long block_syscall(void)
+{
+	struct task_struct *task = current;
+	struct pt_regs *regs = task_pt_regs(task);
+
+	pr_warn_ratelimited("[%d] %s: blocked syscall %d\n", task_pid_nr(task),
+			    task->comm, syscall_get_nr(task, regs));
+
+	return -ENOSYS;
+}
+
+/*
+ * In permissive mode, warn that the syscall was blocked, but still allow
+ * it to go through.  Note that since we don't have an easy way to map from
+ * syscall to number of arguments, we pass the maximum (6).
+ */
+static inline long _warn_syscall(sys_call_ptr_t *table)
+{
+	struct task_struct *task = current;
+	struct pt_regs *regs = task_pt_regs(task);
+	int nr = syscall_get_nr(task, regs);
+	sys_call_ptr_t fn = table[nr];
+	unsigned long args[6];
+
+	pr_warn_ratelimited("[%d] %s: %ssyscall %d not whitelisted\n",
+			    task_pid_nr(task), task->comm,
+			    (table == default_table.table) ? "" : "compat ", nr);
+
+	syscall_get_arguments(task, regs, 0, ARRAY_SIZE(args), args);
+
+	return fn(args[0], args[1], args[2], args[3], args[4], args[5]);
+}
+
+static asmlinkage long warn_syscall(void)
+{
+	return _warn_syscall(default_table.table);
+}
+
+#ifdef CONFIG_COMPAT
+static asmlinkage long warn_compat_syscall(void)
+{
+	return _warn_syscall(default_table.compat_table);
+}
+#endif /* CONFIG_COMPAT */
+
+#else
+
 /* Intercept and log blocked syscalls. */
 static asmlinkage long block_syscall(struct pt_regs *regs)
 {
@@ -70,20 +120,21 @@ static asmlinkage long warn_compat_syscall(struct pt_regs *regs)
 	return fn(regs);
 }
 #endif /* CONFIG_COMPAT */
+#endif /* CONFIG_ALT_SYSCALL_CHROMIUMOS_LEGACY_API */
 
-static asmlinkage long alt_sys_prctl(struct pt_regs *regs)
+static inline long do_alt_sys_prctl(int option, unsigned long arg2,
+				    unsigned long arg3, unsigned long arg4,
+				    unsigned long arg5)
+
 {
-	struct task_struct *task = current;
-	unsigned long args[5];
-
-	syscall_get_arguments(task, regs, 0, ARRAY_SIZE(args), args);
-
-	if (args[0] == PR_ALT_SYSCALL &&
-	    args[1] == PR_ALT_SYSCALL_SET_SYSCALL_TABLE)
+	if (option == PR_ALT_SYSCALL &&
+	    arg2 == PR_ALT_SYSCALL_SET_SYSCALL_TABLE)
 		return -EPERM;
 
-	return ksys_prctl(args[0], args[1], args[2], args[3], args[4]);
+	return ksys_prctl(option, arg2, arg3, arg4, arg5);
 }
+
+DEF_ALT_SYS(alt_sys_prctl, 5);
 
 /* Thread priority used by Android. */
 #define ANDROID_PRIORITY_FOREGROUND     -2
@@ -105,16 +156,9 @@ static asmlinkage long alt_sys_prctl(struct pt_regs *regs)
  * TODO(mortonm): Move the implementation of these Android-specific
  * alt-syscalls (starting with android_*) to their own .c file.
  */
-static asmlinkage long android_getpriority(struct pt_regs *regs)
+static long do_android_getpriority(int which, int who)
 {
-	struct task_struct *task = current;
 	long prio, nice;
-	unsigned long args[2];
-	int which, who;
-
-	syscall_get_arguments(task, regs, 0, ARRAY_SIZE(args), args);
-	which = args[0];
-	who = args[1];
 
 	prio = ksys_getpriority(which, who);
 	if (prio <= 20)
@@ -144,6 +188,8 @@ static asmlinkage long android_getpriority(struct pt_regs *regs)
 
 	return -nice + 20;
 }
+
+DEF_ALT_SYS(android_getpriority, 2);
 
 static asmlinkage long android_keyctl(struct pt_regs *regs)
 {

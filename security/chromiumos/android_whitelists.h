@@ -36,7 +36,8 @@
  * Note that the prio returned by getpriority has been offset by 20.
  * (returns 40..1 instead of -20..19)
  */
-static asmlinkage long android_getpriority(struct pt_regs *regs);
+DECL_ALT_SYS(android_getpriority, 2);
+// TODO: convert other calls below
 /* Android does not get to call keyctl. */
 static asmlinkage long android_keyctl(struct pt_regs *regs);
 /* Make sure nothing sets a nice value more favorable than -10. */

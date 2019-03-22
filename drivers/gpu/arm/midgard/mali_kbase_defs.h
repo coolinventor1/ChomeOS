@@ -619,7 +619,7 @@ struct kbase_jd_atom {
 		 * when working with this sub struct */
 #if defined(CONFIG_SYNC_FILE)
 		/* Input fence */
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 10, 0))
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 4, 0))
 		struct fence *fence_in;
 #else
 		struct dma_fence *fence_in;
@@ -636,7 +636,7 @@ struct kbase_jd_atom {
 		 * regardless of the event_code of the katom (signal also on
 		 * failure).
 		 */
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 10, 0))
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 4, 0))
 		struct fence *fence;
 #else
 		struct dma_fence *fence;
@@ -1165,9 +1165,6 @@ struct kbase_mmu_mode const *kbase_mmu_mode_get_aarch64(void);
 
 
 #define DEVNAME_SIZE	16
-#if defined(CONFIG_REGULATOR)
-#define REGULATOR_NUM	2
-#endif
 
 
 /**
@@ -1432,9 +1429,7 @@ struct kbase_device {
 
 	struct clk *clock;
 #ifdef CONFIG_REGULATOR
-	int regulator_num;
-	struct regulator *regulator[REGULATOR_NUM];
-	struct opp_table *dev_opp_table;
+	struct regulator *regulator;
 #endif
 	char devname[DEVNAME_SIZE];
 
@@ -1520,7 +1515,7 @@ struct kbase_device {
 	struct devfreq *devfreq;
 	unsigned long current_freq;
 	unsigned long current_nominal_freq;
-	unsigned long current_voltage[REGULATOR_NUM];
+	unsigned long current_voltage;
 	u64 current_core_mask;
 	struct kbase_devfreq_opp *opp_table;
 	int num_opps;

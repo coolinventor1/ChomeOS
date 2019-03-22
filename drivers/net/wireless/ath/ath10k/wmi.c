@@ -4079,6 +4079,11 @@ static void ath10k_dfs_radar_report(struct ath10k *ar,
 
 	if ((test_bit(WMI_SERVICE_HOST_DFS_CHECK_SUPPORT, ar->wmi.svc_map)) &&
 	    ar->dfs_detector->region == NL80211_DFS_FCC) {
+		if (ar->dfs_block_radar_confirmation) {
+			ath10k_info(ar, "DFS Radar detected, but confirmation not sent to FW as requested\n");
+			return;
+		}
+
 		/* Consecutive radar indications need not be
 		 * sent to the firmware until we get confirmation
 		 * for the previous detected radar.

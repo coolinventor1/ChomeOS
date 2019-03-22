@@ -1021,6 +1021,7 @@ struct ath10k {
 	unsigned int filter_flags;
 	unsigned long dev_flags;
 	bool dfs_block_radar_events;
+	bool dfs_block_radar_confirmation;
 
 	/* protected by conf_mutex */
 	bool radar_enabled;

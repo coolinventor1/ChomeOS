@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2eafb12e_782e3fb3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-22T08:20:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1475595/7/arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi#20\n\nDone",
+      "parentUuid": "9f5d8704_7d2dc8b8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c8c4107_f8d588c5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-18T03:38:20Z",
       "side": 1,
       "message": "Note that the polarity in mt8183-kukui.dtsi is changing (CL:1522770)\n\nSo you probably want to add:\n\n\u0026touch_pin_reset {\n\toutput-high;\n};",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d00924_7ca18524",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-22T08:20:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1475595/7/arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi#37\n\nDone",
+      "parentUuid": "5c8c4107_f8d588c5",
       "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "550e1dff_a2f50358",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-22T08:20:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1480960/14/arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi#124\n\nDone",
+      "parentUuid": "c027b53d_8fdff00e",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a0f21fe_ba445e84",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
         "patchSetId": 7
@@ -93,6 +153,30 @@
       "writtenOn": "2019-03-18T03:38:20Z",
       "side": 1,
       "message": "1 0 too many. 3300mv sounds like enough ,-)",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0f54e4b_006330f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-22T08:20:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1475593/9/arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi#21\n\nDone",
+      "parentUuid": "0a0f21fe_ba445e84",
       "range": {
         "startLine": 45,
         "startChar": 12,
@@ -119,6 +203,24 @@
       "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b316e83_f2640edb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1311111
+      },
+      "writtenOn": "2019-03-22T08:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d0dc1e_7103074f",
+      "revId": "0d52e8d00c44b939532308311e8eee413b61e159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -28,7 +28,7 @@
 #include "mali_kbase_ipa.h"
 #include "mali_kbase_ipa_debugfs.h"
 
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 6, 0))
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 4, 0))
 #define DEFINE_DEBUGFS_ATTRIBUTE DEFINE_SIMPLE_ATTRIBUTE
 #endif
 
@@ -196,7 +196,7 @@ static int current_power_get(void *data, u64 *val)
 
 	kbase_pm_context_active(kbdev);
 	kbase_get_real_power(df, &power,
-		kbdev->current_nominal_freq, (kbdev->current_voltage[0] / 1000));
+		kbdev->current_nominal_freq, (kbdev->current_voltage / 1000));
 	kbase_pm_context_idle(kbdev);
 
 	*val = power;

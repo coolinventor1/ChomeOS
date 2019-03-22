@@ -16,7 +16,7 @@
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
-#include <soc/mediatek/smi.h>
+/* #include <soc/mediatek/smi.h> */
 
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_util.h"
@@ -37,17 +37,18 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 0);
 	if (!node) {
 		mtk_v4l2_err("of_parse_phandle mediatek,larb fail!");
-		return -1;
+		return -ENODEV;
 	}
 
 	pdev = of_find_device_by_node(node);
 	if (WARN_ON(!pdev)) {
 		of_node_put(node);
-		return -1;
+		return -ENODEV;
 	}
 	pm->larbvdec = &pdev->dev;
 	pdev = mtkdev->plat_dev;
 	pm->dev = &pdev->dev;
+	of_node_put(node);
 
 	dec_clk->clk_num =
 		of_property_count_strings(pdev->dev.of_node, "clock-names");
@@ -121,11 +122,19 @@ void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 		}
 	}
 
+	/*
 	ret = mtk_smi_larb_get(pm->larbvdec);
 	if (ret) {
 		mtk_v4l2_err("mtk_smi_larb_get larbvdec fail %d", ret);
 		goto error;
 	}
+	*/
+	ret = pm_runtime_get_sync(pm->larbvdec);
+	if (ret < 0) {
+		mtk_v4l2_err("Clock vdec on fail %d", ret);
+		goto error;
+	}
+
 	return;
 
 error:
@@ -138,7 +147,11 @@ void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 	struct mtk_vcodec_clk *dec_clk = &pm->vdec_clk;
 	int i = 0;
 
+	/*
 	mtk_smi_larb_put(pm->larbvdec);
+	*/
+	pm_runtime_put_sync(pm->larbvdec);
+
 	for (i = dec_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
 }

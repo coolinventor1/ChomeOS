@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d889efa_3063e617",
+        "filename": "drivers/iio/proximity/sx931x.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-23T01:13:04Z",
+      "side": 1,
+      "message": "These still need to be removed. Try to avoid duplicate data declarations. It leads to confusing bugs.",
+      "revId": "2ac250f820ca7c07f39db1775a4d7c93e4a5ac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

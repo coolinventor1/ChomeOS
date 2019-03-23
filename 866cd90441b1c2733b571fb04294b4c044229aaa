@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af78c83c_cb4a3cb0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-flapjack-rev3-sku1-hwconfig1.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-23T01:07:48Z",
+      "side": 1,
+      "message": "\u0026gpio?\n\nAlso, if the gpio-line-names are the same between hwconfig0 and hwconfig1, they should go into a shared dtsi that both dts include.",
+      "revId": "866cd90441b1c2733b571fb04294b4c044229aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

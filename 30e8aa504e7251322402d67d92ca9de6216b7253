@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26973e8f_257c048e",
+        "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-03-25T21:57:58Z",
+      "side": 1,
+      "message": "The one thing you have to address from my upstream comments is right here with handling -EPROBE_DEFER. You could either handle -EPROBE_DEFER specifically, or just not return an error when the specific error code for the gpio not existing is returned.",
+      "revId": "30e8aa504e7251322402d67d92ca9de6216b7253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -422,6 +422,12 @@ static int kbase_open(struct inode *inode, struct file *filp)
 		goto out;
 	}
 
+	/*
+	 * Allow large offsets as per commit be83bbf80682 ("mmap:
+	 * introduce sane default mmap limits")
+	 */
+	filp->f_mode |= FMODE_UNSIGNED_OFFSET;
+
 	debugfs_create_file("infinite_cache", 0644, kctx->kctx_dentry,
 			kctx, &kbase_infinite_cache_fops);
 	debugfs_create_file("force_same_va", S_IRUSR | S_IWUSR,

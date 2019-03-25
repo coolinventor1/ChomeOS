@@ -22,6 +22,30 @@
       "revId": "799b9e4e874c2b3897d9cadbdad5310b7019f1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b25b64_dac2ffc6",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-mistral.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2019-03-25T17:03:21Z",
+      "side": 1,
+      "message": "Please change blsp1_spi4 frequency to 1000000 (line 123 and 129). See https://buganizer.corp.google.com/issues/129267016 for discussion about H1 SPI frequency.",
+      "parentUuid": "e8016b8b_6adb8993",
+      "range": {
+        "startLine": 123,
+        "startChar": 22,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "799b9e4e874c2b3897d9cadbdad5310b7019f1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

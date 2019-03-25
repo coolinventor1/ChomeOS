@@ -1346,7 +1346,10 @@ static inline u64 file_mmap_size_max(struct file *file, struct inode *inode)
 		return 0;
 
 	/* Yes, random drivers might want more. But I'm tired of buggy drivers */
-	return ULONG_MAX;
+	if (IS_ENABLED(CONFIG_64BIT))
+		return ULONG_MAX;
+	else
+		return ULONG_MAX * 4096ULL;
 }
 
 static inline bool file_mmap_ok(struct file *file, struct inode *inode,

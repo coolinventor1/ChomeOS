@@ -16,6 +16,24 @@
       "revId": "2ac250f820ca7c07f39db1775a4d7c93e4a5ac54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139fa169_a46c851b",
+        "filename": "drivers/iio/proximity/sx931x.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-03-25T17:24:57Z",
+      "side": 1,
+      "message": "I may be a bit dense, but I fail to see simple math that leads from samp_freq_table to this data. Hints definitely accepted. I held off on it on the hope that I would eventually see the light, but alas it hasn\u0027t happened quite yet.",
+      "parentUuid": "6d889efa_3063e617",
+      "revId": "2ac250f820ca7c07f39db1775a4d7c93e4a5ac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

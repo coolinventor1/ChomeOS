@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8016b8b_6adb8993",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-mistral.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2019-03-25T16:41:33Z",
+      "side": 1,
+      "message": "Currently firmware (Coreboot) configures 1MHz (1000000) to BLSP1_SPI4. I\u0027ve heard this is optimal frequency for H1/CR50 SPI. I will double check with CR50 team.",
+      "range": {
+        "startLine": 123,
+        "startChar": 22,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "799b9e4e874c2b3897d9cadbdad5310b7019f1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

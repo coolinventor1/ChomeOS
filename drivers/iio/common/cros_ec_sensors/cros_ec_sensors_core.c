@@ -128,7 +128,6 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	platform_set_drvdata(pdev, indio_dev);
 
 	state->ec = ec->ec_dev;
-	state->indio_dev = indio_dev;
 	state->msg = devm_kzalloc(&pdev->dev,
 				max((u16)sizeof(struct ec_params_motion_sense),
 				state->ec->max_response), GFP_KERNEL);
@@ -212,29 +211,6 @@ int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *state,
 }
 EXPORT_SYMBOL_GPL(cros_ec_motion_send_host_cmd);
 
-static ssize_t __maybe_unused cros_ec_sensors_flush(struct iio_dev *indio_dev,
-		uintptr_t private, const struct iio_chan_spec *chan,
-		const char *buf, size_t len)
-{
-	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
-	int ret = 0;
-	bool flush;
-
-	ret = strtobool(buf, &flush);
-	if (ret < 0)
-		return ret;
-	if (!flush)
-		return -EINVAL;
-
-	mutex_lock(&st->cmd_lock);
-	st->param.cmd = MOTIONSENSE_CMD_FIFO_FLUSH;
-	ret = cros_ec_motion_send_host_cmd(st, 0);
-	if (ret != 0)
-		dev_warn(&indio_dev->dev, "Unable to flush sensor\n");
-	mutex_unlock(&st->cmd_lock);
-	return ret ? ret : len;
-}
-
 static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
 		uintptr_t private, const struct iio_chan_spec *chan,
 		const char *buf, size_t len)
@@ -253,8 +229,7 @@ static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
 	st->param.cmd = MOTIONSENSE_CMD_PERFORM_CALIB;
 	ret = cros_ec_motion_send_host_cmd(st, 0);
 	if (ret != 0) {
-		dev_warn(&indio_dev->dev, "Unable to calibrate sensor: %d\n",
-			 ret);
+		dev_warn(&indio_dev->dev, "Unable to calibrate sensor\n");
 	} else {
 		/* Save values */
 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
@@ -289,22 +264,10 @@ DEVICE_STATE_INT_ATTR(max_freq, max_freq);
 DEVICE_STATE_INT_ATTR(max_events, fifo_max_event_count);
 
 const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
-#if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
-	{
-		.name = "flush",
-		.shared = IIO_SHARED_BY_ALL,
-		.write = cros_ec_sensors_flush
-	},
-#endif
 	{
 		.name = "calibrate",
 		.shared = IIO_SHARED_BY_ALL,
 		.write = cros_ec_sensors_calibrate
-	},
-	{
-		.name = "id",
-		.shared = IIO_SHARED_BY_ALL,
-		.read = cros_ec_sensors_id
 	},
 	{
 		.name = "location",

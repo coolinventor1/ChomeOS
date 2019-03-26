@@ -46,7 +46,7 @@ extern bool mtk_vcodec_dbg;
 	       ((struct mtk_vcodec_ctx *)h->ctx)->id, __func__, ##args)
 
 
-#if 1
+#if defined(DEBUG)
 
 #define mtk_v4l2_debug(level, fmt, args...)				 \
 	do {								 \

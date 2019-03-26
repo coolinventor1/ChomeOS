@@ -62,7 +62,6 @@ enum {
 struct cros_ec_sensors_core_state {
 	struct cros_ec_device *ec;
 	struct mutex cmd_lock;
-	struct iio_dev *indio_dev;
 
 	struct cros_ec_command *msg;
 	struct ec_params_motion_sense param;
@@ -79,13 +78,6 @@ struct cros_ec_sensors_core_state {
 				    unsigned long scan_mask, s16 *data);
 
 	int curr_sampl_freq;
-
-	/* Min and Max Sampling Frequency in mHz */
-	u32 min_freq;
-	u32 max_freq;
-
-	/* event fifo size represented in number of events */
-	u32 fifo_max_event_count;
 };
 
 /**

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2513b2b2_7141879b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-26T13:11:36Z",
+      "side": 1,
+      "message": "The test should include trying this out on a reworked board. Talk to Ayo.",
+      "revId": "c9216deb5c56b65fb8425d58e8667574738bb1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d23da0ff_ae27253c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-26T13:11:36Z",
+      "side": 1,
+      "message": "No! Now it\u0027s both input and output. I mean, it would be, if there wasn\u0027t a spelling mistake ,-)\n\nWhat we want here is to enable a pull-up on this pin. There\u0027s an example just above.",
+      "revId": "c9216deb5c56b65fb8425d58e8667574738bb1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -56,8 +56,8 @@ early_param("lockdown", lockdown_param);
 static int lockdown_is_locked_down(const char *what, enum lockdown_level level)
 {
 	if ((kernel_locked_down >= level) && what)
-		pr_notice("Lockdown: %s is restricted; see man kernel_lockdown.7\n",
-			  what);
+		pr_notice("Lockdown: %s: %s is restricted; see man kernel_lockdown.7\n",
+			  current->comm, what);
 	return (kernel_locked_down >= level);
 }
 

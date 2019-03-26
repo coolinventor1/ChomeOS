@@ -384,6 +384,7 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO153__FUNC_GPIO153>;
 			input-enable;
+			outupt-low;
 		};
 	};
 

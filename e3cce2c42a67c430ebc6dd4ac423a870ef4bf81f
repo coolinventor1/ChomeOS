@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c14c44ae_7b7df3ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T16:44:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "79a64fc4_f3d1dd68",
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a335e749_3de05b54",
         "filename": "security/chromiumos/android_whitelists.h",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "this entry was previously in the \u0027#ifndef CONFIG_ARM64\u0027 section",
       "parentUuid": "a335e749_3de05b54",
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "516e7fc4_7af94fb8",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T16:44:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd22ec8b_52e6f976",
       "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

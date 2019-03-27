@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc829bda_5a32c341",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-27T18:06:52Z",
+      "side": 1,
+      "message": "well, then you might as well replace this with \"job\"",
+      "range": {
+        "startLine": 207,
+        "startChar": 35,
+        "endLine": 207,
+        "endChar": 38
+      },
+      "revId": "ece0809b7e6dca4c522e4d3a0399a2814c07e936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

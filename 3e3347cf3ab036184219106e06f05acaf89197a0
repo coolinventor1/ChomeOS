@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eda55fc_f29dc08c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-27T19:46:33Z",
+      "side": 1,
+      "message": "git diff cros/chromeos-4.4 drivers/gpu/arm/midgard/platform/rk shows no change but the ones described above",
+      "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b4c912_4d1f95b4",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-27T19:46:33Z",
+      "side": 1,
+      "message": "We do lose the warning if there is no regulator, here. Do we care?\n\n-       if (!(kbdev-\u003eregulator)) {\n-               dev_dbg(kbdev-\u003edev, \"Continuing without Mali regulator control\\n\");\n-               /* Allow probe to continue without regulator */\n-               return ret;\n-       }\n\nMaybe we should still print this if regulator_num \u003d\u003d 0? (or maybe that can\u0027t happen? maybe we need to check for kbdev-\u003eregulator[0] \u003d\u003d NULL?",
+      "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe3aafda_337be437",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/Kbuild",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-27T19:46:33Z",
+      "side": 1,
+      "message": "?",
+      "revId": "1d9005837c917bba893ffa74a1ff034911fb611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8dc8e9_cef4c129",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-27T19:46:33Z",
+      "side": 1,
+      "message": "This looks like a useless variable ,-)\n\nreturn 0 at the end?",
+      "revId": "1d9005837c917bba893ffa74a1ff034911fb611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

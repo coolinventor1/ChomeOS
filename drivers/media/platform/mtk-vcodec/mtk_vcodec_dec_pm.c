@@ -16,6 +16,7 @@
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
+#include <soc/mediatek/smi.h>
 
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_util.h"
@@ -37,18 +38,17 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 0);
 	if (!node) {
 		mtk_v4l2_err("of_parse_phandle mediatek,larb fail!");
-		return -ENODEV;
+		return -1;
 	}
 
 	pdev = of_find_device_by_node(node);
 	if (WARN_ON(!pdev)) {
 		of_node_put(node);
-		return -ENODEV;
+		return -1;
 	}
 	pm->larbvdec = &pdev->dev;
 	pdev = mtkdev->plat_dev;
 	pm->dev = &pdev->dev;
-	of_node_put(node);
 
 	dec_clk->clk_num =
 		of_property_count_strings(pdev->dev.of_node, "clock-names");
@@ -85,63 +85,6 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 	return ret;
 }
 
-int mtk_vcodec_init_pre_pm(struct device_node *child_node,
-		struct mtk_vcodec_dev *mtkdev)
-{
-	struct device_node *larb_node;
-	struct platform_device *larb_pdev, *pdev = mtkdev->plat_dev;
-	struct mtk_vcodec_pm *pm = &mtkdev->pm;
-	struct mtk_vcodec_clk *dec_clk = &pm->vdec_pre_clk;
-	struct mtk_vcodec_clk_info *clk_info;
-	int i = 0, ret = 0;
-
-	larb_node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 1);
-	if (!larb_node) {
-		mtk_v4l2_err("of_parse_phandle mediatek,larb pre fail!");
-		return -ENODEV;
-	}
-
-	larb_pdev = of_find_device_by_node(larb_node);
-	if (WARN_ON(!larb_pdev)) {
-		of_node_put(larb_node);
-		return -ENODEV;
-	}
-	pm->larbvdec_pre = &larb_pdev->dev;
-
-	dec_clk->clk_num =
-		of_property_count_strings(child_node, "clock-names");
-	if (dec_clk->clk_num > 0) {
-		dec_clk->clk_info = devm_kcalloc(&pdev->dev,
-			dec_clk->clk_num, sizeof(*clk_info),
-			GFP_KERNEL);
-		if (!dec_clk->clk_info)
-			return -ENOMEM;
-	} else {
-		mtk_v4l2_err("Failed to get pre vdec clock count");
-		return -EINVAL;
-	}
-
-	for (i = 0; i < dec_clk->clk_num; i++) {
-		clk_info = &dec_clk->clk_info[i];
-		ret = of_property_read_string_index(child_node,
-			"clock-names", i, &clk_info->clk_name);
-		if (ret) {
-			mtk_v4l2_err("Failed to get pre clock name id = %d", i);
-			return ret;
-		}
-
-		clk_info->vcodec_clk = of_clk_get_by_name(child_node,
-			clk_info->clk_name);
-		if (IS_ERR(clk_info->vcodec_clk)) {
-			mtk_v4l2_err("devm_clk_get pre (%d)%s fail",i ,
-				clk_info->clk_name);
-			return PTR_ERR(clk_info->vcodec_clk);
-		}
-	}
-
-	return ret;
-}
-
 void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev)
 {
 	pm_runtime_disable(dev->pm.dev);
@@ -165,10 +108,10 @@ void mtk_vcodec_dec_pw_off(struct mtk_vcodec_pm *pm)
 		mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
 }
 
-static void mtk_vdec_sig_clock_on(struct mtk_vcodec_pm *pm)
+void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 {
 	struct mtk_vcodec_clk *dec_clk = &pm->vdec_clk;
-	int ret = 0, i = 0;
+	int ret, i = 0;
 
 	for (i = 0; i < dec_clk->clk_num; i++) {
 		ret = clk_prepare_enable(dec_clk->clk_info[i].vcodec_clk);
@@ -179,9 +122,9 @@ static void mtk_vdec_sig_clock_on(struct mtk_vcodec_pm *pm)
 		}
 	}
 
-	ret = pm_runtime_get_sync(pm->larbvdec);
-	if (ret < 0) {
-		mtk_v4l2_err("pm_runtime_get_sync larbvdec fail %d", ret);
+	ret = mtk_smi_larb_get(pm->larbvdec);
+	if (ret) {
+		mtk_v4l2_err("mtk_smi_larb_get larbvdec fail %d", ret);
 		goto error;
 	}
 	return;
@@ -191,53 +134,12 @@ error:
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
 }
 
-static void mtk_vdec_sig_clock_off(struct mtk_vcodec_pm *pm)
+void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 {
 	struct mtk_vcodec_clk *dec_clk = &pm->vdec_clk;
 	int i = 0;
 
-	pm_runtime_put_sync(pm->larbvdec);
+	mtk_smi_larb_put(pm->larbvdec);
 	for (i = dec_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
 }
-
-void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
-{
-	struct mtk_vcodec_dev *mtkdev =
-		container_of(pm, struct mtk_vcodec_dev, pm);
-
-	if (mtkdev->vdec_pdata->mtk_vdec_arch & VDEC_SIG_CORE) {
-		mtk_vdec_sig_clock_on(pm);
-	} else {
-		mtk_v4l2_err("Not supported architecture");
-	}
-}
-
-void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
-{
-	struct mtk_vcodec_dev *mtkdev =
-		container_of(pm, struct mtk_vcodec_dev, pm);
-
-	if (mtkdev->vdec_pdata->mtk_vdec_arch & VDEC_SIG_CORE) {
-		mtk_vdec_sig_clock_off(pm);
-	} else {
-		mtk_v4l2_err("Not supported architecture.");
-	}
-}
-
-void mtk_vcodec_dec_irq_on(struct mtk_vcodec_dev *dev)
-{
-	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_SIG_CORE)
-		enable_irq(dev->dec_irq[VDEC_CORE_INDEX]);
-	else
-		enable_irq(dev->dec_irq[VDEC_PRE_INDEX]);
-}
-
-void mtk_vcodec_dec_irq_off(struct mtk_vcodec_dev *dev)
-{
-	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_SIG_CORE)
-		disable_irq(dev->dec_irq[VDEC_CORE_INDEX]);
-	else
-		disable_irq(dev->dec_irq[VDEC_PRE_INDEX]);
-}
-

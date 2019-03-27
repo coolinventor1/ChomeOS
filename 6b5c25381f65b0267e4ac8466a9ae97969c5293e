@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c649c0_4240520b",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T18:33:35Z",
+      "side": 1,
+      "message": "Does this add any value ? scno is already cleared below.",
+      "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97fb898_6a54b45e",
+        "filename": "arch/arm/kernel/entry-header.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T18:33:35Z",
+      "side": 1,
+      "message": "Does this have any value ? \\tmp is cleared in line 391 below.",
+      "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

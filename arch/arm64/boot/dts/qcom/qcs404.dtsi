@@ -652,6 +652,14 @@
 
 			phys = <&pcie_phy>;
 			phy-names = "pciephy";
+			pcie@0 {
+				reg = <0 0 0 0 0>;
+				device_type = "pci";
+
+				wifi@0,0 {
+					reg = <0 0 0 0 0>;
+				};
+			};
 
 			status = "disabled";
 		};

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9e7ff2f4_c5970535",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-27T19:59:06Z",
+      "side": 1,
+      "message": "Thanks for the clarification, I\u0027ll remove it in the next revision.",
+      "parentUuid": "e673944d_397a89d6",
+      "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c97fb898_6a54b45e",
         "filename": "arch/arm/kernel/entry-header.S",
         "patchSetId": 1

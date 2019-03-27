@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79a64fc4_f3d1dd68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-27T16:40:38Z",
+      "side": 1,
+      "message": "I don\u0027t think it does (see my inline comments), in any case it\u0027s not the intention.",
+      "parentUuid": "f1cf0b81_1c174cb6",
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a335e749_3de05b54",
         "filename": "security/chromiumos/android_whitelists.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd22ec8b_52e6f976",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-27T16:40:38Z",
+      "side": 1,
+      "message": "this entry was previously in the \u0027#ifndef CONFIG_ARM64\u0027 section",
+      "parentUuid": "a335e749_3de05b54",
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

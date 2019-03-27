@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "66bac87d_8fbc419c",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-27T16:40:38Z",
+      "side": 0,
+      "message": "select doesn\u0027t exist for arm32, chown and lchown do.",
+      "parentUuid": "52e197ec_d801f8b2",
+      "revId": "40496b822bc38703e794314637ac0502e35eda5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6201b89_a1f1961b",
         "filename": "security/chromiumos/complete_whitelists.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "40496b822bc38703e794314637ac0502e35eda5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5703fdfe_1214a098",
+        "filename": "security/chromiumos/complete_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-27T16:40:38Z",
+      "side": 0,
+      "message": "Note it\u0027s \u0027ifndef\u0027 above, not \u0027ifdef\u0027, so in CrOS land these are syscalls that exist for x86 and arm32. \n\nIt might be better to list the architectures explicitly instead of using #ifndef, but that would be a separate CL.",
+      "parentUuid": "f6201b89_a1f1961b",
+      "revId": "40496b822bc38703e794314637ac0502e35eda5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

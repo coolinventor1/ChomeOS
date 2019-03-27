@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d0ce5c0_a1173bc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 46
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-03-27T05:27:31Z",
+      "side": 1,
+      "message": "it is not correct.  See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1538071\n\ns/5/0/",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "7d123a4d9e406ea5176dc6ecf434958cc443b829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

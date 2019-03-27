@@ -115,7 +115,7 @@
 
 &afe {
 	i2s3-share = "I2S2";
-	i2s5-share = "I2S0";
+	i2s0-share = "I2S5";
 };
 
 &cci {

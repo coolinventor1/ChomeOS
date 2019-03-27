@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e673944d_397a89d6",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T19:48:12Z",
+      "side": 1,
+      "message": "The spectre code is supposed to prevent speculation against a parameter exceeding the limit, and then this out-of-scope value being used to access an array element out of scope. Here that would be scno. Clearing r10 does not have an effect other than clearing r10.",
+      "parentUuid": "b42d5860_c6d20e28",
+      "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c97fb898_6a54b45e",
         "filename": "arch/arm/kernel/entry-header.S",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "both moves are conditional and mutually exclusive:\n\nLO\tUnsigned Lower\nCS\tUnsigned Higher or Same (or Carry Set)\n\nThe movlo only performs the move when nr \u003c tmp, and movcs when nr \u003e\u003d tmp.\n\nI agree these conditional instructions make ARM assembly even harder to parse than \u0027normal\u0027 assembly.",
       "parentUuid": "c97fb898_6a54b45e",
+      "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91d4c69a_fe264545",
+        "filename": "arch/arm/kernel/entry-header.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-27T19:48:12Z",
+      "side": 1,
+      "message": "So the code is \"If the syscall # is ok, move it to \\tmp\", and the code below is \"if the syscall # is not ok, clear it\". makes sense. And, yes, confusing.",
+      "parentUuid": "4c5e0fa2_e5439ec0",
       "revId": "6b5c25381f65b0267e4ac8466a9ae97969c5293e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

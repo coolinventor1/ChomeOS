@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "1ce48057_d9ec1c3a",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T23:21:39Z",
+      "side": 1,
+      "message": "I\u0027d say we should either fully remove all x86_32 ifdefs from these files or we should do the right thing.  I\u0027d be OK w/ either, but right now it seems like a weird halfway.",
+      "parentUuid": "16d115d1_43aeb5db",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 26
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91050dfe_ad426e36",
         "filename": "security/chromiumos/android_whitelists.h",
         "patchSetId": 1

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7445a819_0c90c622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-28T18:51:58Z",
+      "side": 1,
+      "message": "Yes! Thanks ,-)",
+      "parentUuid": "3deb12a2_086a3064",
+      "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16b4c912_4d1f95b4",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
         "patchSetId": 3

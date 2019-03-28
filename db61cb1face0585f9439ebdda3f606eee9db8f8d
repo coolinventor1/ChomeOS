@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c090ccbd_4c07869f",
+        "filename": "drivers/gpu/arm/midgard/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2019-03-28T20:20:00Z",
+      "side": 1,
+      "message": "Lets use English. \"Uninitialized\"?",
+      "revId": "db61cb1face0585f9439ebdda3f606eee9db8f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

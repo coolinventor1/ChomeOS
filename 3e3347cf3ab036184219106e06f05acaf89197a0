@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3deb12a2_086a3064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T18:49:03Z",
+      "side": 1,
+      "message": "I guess you want me to add that to the TEST\u003d?  OK, done.",
+      "parentUuid": "1eda55fc_f29dc08c",
+      "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16b4c912_4d1f95b4",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-27T19:46:33Z",
       "side": 1,
       "message": "We do lose the warning if there is no regulator, here. Do we care?\n\n-       if (!(kbdev-\u003eregulator)) {\n-               dev_dbg(kbdev-\u003edev, \"Continuing without Mali regulator control\\n\");\n-               /* Allow probe to continue without regulator */\n-               return ret;\n-       }\n\nMaybe we should still print this if regulator_num \u003d\u003d 0? (or maybe that can\u0027t happen? maybe we need to check for kbdev-\u003eregulator[0] \u003d\u003d NULL?",
+      "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1c750a_708a298b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T18:49:03Z",
+      "side": 1,
+      "message": "* It was a dev_dbg() which is pretty much never enabled anyway.\n* Wouldn\u0027t we already have had a warning in power_control_init()?  Why do we need another?\n* I believe the mediatek platform code (which I copied this from) has the same problem.\n\nHow about this?  I\u0027ll add an extra patch to power_control_init() that changes the call from regulator_get_optional() to regulator_get().  Then we get a dummy regulator and viola it all works out.\n\nOK, see CL:Ie9b8b4d4281efaf738989a931e93abb513f37800",
+      "parentUuid": "16b4c912_4d1f95b4",
       "revId": "3e3347cf3ab036184219106e06f05acaf89197a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

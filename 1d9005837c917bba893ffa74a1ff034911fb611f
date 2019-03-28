@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc2b26cf_782a62cd",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/Kbuild",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T18:49:03Z",
+      "side": 1,
+      "message": "No clue, but since I copied it from 4.4 it seems like it should be a separate CL.  See CL:Iae05175df38f0b684e27488064a5c5cbb58ed353",
+      "parentUuid": "fe3aafda_337be437",
+      "revId": "1d9005837c917bba893ffa74a1ff034911fb611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf8dc8e9_cef4c129",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1d9005837c917bba893ffa74a1ff034911fb611f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88434fe2_676816bf",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T18:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8dc8e9_cef4c129",
+      "revId": "1d9005837c917bba893ffa74a1ff034911fb611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

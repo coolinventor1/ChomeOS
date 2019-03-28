@@ -343,6 +343,20 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 	media_pipeline_stop(&node->vdev.entity);
 }
 
+static void mtk_dip_vb2_request_complete(struct vb2_buffer *vb)
+{
+	struct mtk_dip_mem2mem2_device *m2m2 = vb2_get_drv_priv(vb->vb2_queue);
+	struct mtk_dip_dev_video_device *node =
+		mtk_dip_vbq_to_isp_node(vb->vb2_queue);
+	struct mtk_dip_dev *isp_dev = mtk_dip_m2m_to_dev(m2m2);
+
+	int queue_id =
+		mtk_dip_dev_get_queue_id_of_dev_node(isp_dev, node);
+
+	v4l2_ctrl_request_complete(vb->req_obj.req,
+				   &isp_dev->ctx.queue[queue_id].ctrl_handler);
+}
+
 static int mtk_dip_videoc_querycap(struct file *file, void *fh,
 				   struct v4l2_capability *cap)
 {
@@ -513,6 +527,11 @@ static const struct media_entity_operations mtk_dip_media_ops = {
 	.link_validate = v4l2_subdev_link_validate,
 };
 
+static const struct media_device_ops mtk_dip_media_req_ops = {
+	.req_validate = vb2_request_validate,
+	.req_queue = vb2_request_queue,
+};
+
 static const struct vb2_ops mtk_dip_vb2_ops = {
 	.buf_queue = mtk_dip_vb2_buf_queue,
 	.queue_setup = mtk_dip_vb2_queue_setup,
@@ -520,6 +539,7 @@ static const struct vb2_ops mtk_dip_vb2_ops = {
 	.stop_streaming = mtk_dip_vb2_stop_streaming,
 	.wait_prepare = vb2_ops_wait_prepare,
 	.wait_finish = vb2_ops_wait_finish,
+	.buf_request_complete = mtk_dip_vb2_request_complete,
 };
 
 static const struct v4l2_file_operations mtk_dip_v4l2_fops = {
@@ -700,6 +720,7 @@ int mtk_dip_media_register(struct device *dev,
 	dev_info(dev, "setup media_dev.hw_revision: %d\n",
 		 media_dev->hw_revision);
 
+	media_dev->ops = &mtk_dip_media_req_ops;
 
 	dev_info(dev, "media_device_init: media_dev:%llx\n",
 		 (unsigned long long)media_dev);
@@ -885,6 +906,7 @@ int mtk_dip_mem2mem2_v4l2_register(struct mtk_dip_dev *dev,
 		vbq->io_modes = VB2_MMAP | VB2_DMABUF;
 		vbq->ops = &mtk_dip_vb2_ops;
 		vbq->mem_ops = m2m2->vb2_mem_ops;
+		vbq->supports_requests = true;
 		m2m2->buf_struct_size = sizeof(struct mtk_dip_dev_buffer);
 		vbq->buf_struct_size = m2m2->buf_struct_size;
 		vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;

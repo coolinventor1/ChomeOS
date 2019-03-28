@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4fff80d_8770a561",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-03-28T07:12:26Z",
+      "side": 1,
+      "message": "Is there a reason for setting this queue as buffered? If we disable this, we can get rid of the semaphore and simplify the worker function quite a bit. I have tried and this seems to work fine. What do you think?",
+      "revId": "eac2730255336715b199b7edc2f2ea4679396b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

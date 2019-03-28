@@ -267,18 +267,6 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(vfork),
 #endif
 
-	/*
-	 * waitpid(2) is deprecated on most architectures, but still exists
-	 * on IA32.
-	 */
-#ifdef CONFIG_X86_32
-	SYSCALL_ENTRY(waitpid),
-#endif
-
-	/* IA32 uses the common socketcall(2) entrypoint for socket calls. */
-#ifdef CONFIG_X86_32
-	SYSCALL_ENTRY(socketcall),
-#else
 	SYSCALL_ENTRY(accept),
 	SYSCALL_ENTRY(accept4),
 	SYSCALL_ENTRY(bind),
@@ -313,9 +301,6 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(arm_fadvise64_64),
 	SYSCALL_ENTRY(sync_file_range2),
 #else
-#ifdef CONFIG_X86_32
-	SYSCALL_ENTRY(fadvise64_64),
-#endif
 	SYSCALL_ENTRY(fadvise64),
 	SYSCALL_ENTRY(sync_file_range),
 #endif
@@ -350,8 +335,8 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 #endif
 #endif
 
-	/* 32-bit only syscalls. */
-#if defined(CONFIG_ARM) || defined(CONFIG_X86_32)
+	/* ARM32 only syscalls. */
+#if defined(CONFIG_ARM)
 	SYSCALL_ENTRY(chown32),
 	SYSCALL_ENTRY(fchown32),
 	SYSCALL_ENTRY(fcntl64),

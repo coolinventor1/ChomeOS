@@ -96,8 +96,8 @@ static struct syscall_whitelist_entry third_party_whitelist[] = {
 	SYSCALL_ENTRY(unlink),
 #endif
 
-	/* 32-bit only syscalls. */
-#if defined(CONFIG_ARM) || defined(CONFIG_X86_32)
+	/* ARM32 only syscalls. */
+#if defined(CONFIG_ARM)
 	SYSCALL_ENTRY(fcntl64),
 	SYSCALL_ENTRY(fstat64),
 	SYSCALL_ENTRY(geteuid32),
@@ -110,11 +110,6 @@ static struct syscall_whitelist_entry third_party_whitelist[] = {
 	SYSCALL_ENTRY(ugetrlimit),
 #endif
 
-
-	/* IA32 uses the common socketcall(2) entrypoint for socket calls. */
-#ifdef CONFIG_X86_32
-	SYSCALL_ENTRY(socketcall),
-#else
 	SYSCALL_ENTRY(accept),
 	SYSCALL_ENTRY(bind),
 	SYSCALL_ENTRY(connect),

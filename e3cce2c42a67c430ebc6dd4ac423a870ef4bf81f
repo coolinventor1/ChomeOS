@@ -55,6 +55,52 @@
     },
     {
       "key": {
+        "uuid": "df6013dc_61e0cc5c",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T22:40:43Z",
+      "side": 1,
+      "message": "This used to be on x86_32.  Did you intend to remove it?  Seems like it\u0027s only gone on arm32?",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 26
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91050dfe_ad426e36",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T22:40:43Z",
+      "side": 1,
+      "message": "no longer matches code",
+      "range": {
+        "startLine": 342,
+        "startChar": 25,
+        "endLine": 342,
+        "endChar": 38
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a335e749_3de05b54",
         "filename": "security/chromiumos/android_whitelists.h",
         "patchSetId": 1
@@ -105,6 +151,29 @@
       "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d46cf7e9_52d58693",
+        "filename": "security/chromiumos/complete_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-03-28T22:40:43Z",
+      "side": 1,
+      "message": "Do we care about x86_32?",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 22
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

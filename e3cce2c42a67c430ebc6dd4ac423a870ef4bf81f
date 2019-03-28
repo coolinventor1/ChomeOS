@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "16d115d1_43aeb5db",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-28T23:10:39Z",
+      "side": 1,
+      "message": "I assumed we moved completely to 64-bit for x86 centuries ago and hence don\u0027t care about 32-bit support in new kernels. Admittedly this file has CONFIG_X86_32 entries and I can certainly move getrlimit to a X86_64 + X86_32 + ARM64 section. Another question is if we really want/need to maintain the 32-bit support for x86 or if we should remove it.",
+      "parentUuid": "df6013dc_61e0cc5c",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 26
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91050dfe_ad426e36",
         "filename": "security/chromiumos/android_whitelists.h",
         "patchSetId": 1
@@ -98,6 +122,30 @@
       "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045dd6d6_39cce8b6",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-28T23:10:39Z",
+      "side": 1,
+      "message": "ack, will remove it.",
+      "parentUuid": "91050dfe_ad426e36",
+      "range": {
+        "startLine": 342,
+        "startChar": 25,
+        "endLine": 342,
+        "endChar": 38
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +213,30 @@
       "writtenOn": "2019-03-28T22:40:43Z",
       "side": 1,
       "message": "Do we care about x86_32?",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 22
+      },
+      "revId": "e3cce2c42a67c430ebc6dd4ac423a870ef4bf81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd872811_423f06b1",
+        "filename": "security/chromiumos/complete_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-28T23:10:39Z",
+      "side": 1,
+      "message": "I assumed we don\u0027t and there are no x86_32 entries in this file, android_whitelists.h has them though.",
+      "parentUuid": "d46cf7e9_52d58693",
       "range": {
         "startLine": 368,
         "startChar": 1,

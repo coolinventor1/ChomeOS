@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6756e195_91765306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 62
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-28T15:24:46Z",
+      "side": 1,
+      "message": "Actually, add a small note here with the changes you made, e.g.:\n\n[eddie.huang: ...]",
+      "revId": "cef49c7dcb0c70f24c526c8a9589d069ceeda2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

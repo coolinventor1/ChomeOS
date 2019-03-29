@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bf3ce07_d8648ab8",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-29T01:08:36Z",
+      "side": 1,
+      "message": "consolidate with below ?",
+      "revId": "45946832af87a4af66db1d9fb80bd91e7906427a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

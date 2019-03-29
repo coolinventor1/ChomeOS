@@ -142,6 +142,30 @@
       "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8311caa3_4e15f5e5",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-29T23:33:41Z",
+      "side": 1,
+      "message": "Makes sense to drop it, but not with this CL; I don\u0027t want to pollute it with unrelated changes. I\u0027ll open another bug to take care of it.",
+      "parentUuid": "04b8852e_1418636d",
+      "range": {
+        "startLine": 2077,
+        "startChar": 0,
+        "endLine": 2077,
+        "endChar": 9
+      },
+      "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dc134c8_6d5fe593",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-29T00:18:28Z",
+      "side": 0,
+      "message": "need to remove endif below, sorry I thought I build-tested it, probably CONFIG_ wasn\u0027t enabled ...",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 5
+      },
+      "revId": "40496b822bc38703e794314637ac0502e35eda5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18c9ef16_e44e4677",
+        "filename": "security/chromiumos/third_party_whitelists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-29T00:18:28Z",
+      "side": 0,
+      "message": "need to remove endif below, sorry I thought I build-tested it, probably CONFIG_ wasn\u0027t enabled ...",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "40496b822bc38703e794314637ac0502e35eda5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

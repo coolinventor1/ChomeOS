@@ -118,6 +118,30 @@
       "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b8852e_1418636d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-03-29T23:25:17Z",
+      "side": 1,
+      "message": "And maybe commit f684e4ac9f4b (\"pinctrl: pinconf-generic: loose DT dependence\") fixes it all.",
+      "parentUuid": "91e52bae_3023deda",
+      "range": {
+        "startLine": 2077,
+        "startChar": 0,
+        "endLine": 2077,
+        "endChar": 9
+      },
+      "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac0a036_20b5dffe",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-03-29T23:09:22Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/268909/\n\nThat\u0027s not a very good answer, but it\u0027s an answer :)",
+      "parentUuid": "4e614502_312d549a",
+      "range": {
+        "startLine": 2077,
+        "startChar": 0,
+        "endLine": 2077,
+        "endChar": 9
+      },
+      "revId": "f2c2e52382dcc2e9be12d5b6ce561050fb9cd2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

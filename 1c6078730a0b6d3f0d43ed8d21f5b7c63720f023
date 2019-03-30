@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17574bd2_499bf31a",
+        "filename": "security/chromiumos/third_party_whitelists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-03-30T00:23:05Z",
+      "side": 1,
+      "message": "I guess this should be also folded into the general list above as done for the android whitelist.",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "1c6078730a0b6d3f0d43ed8d21f5b7c63720f023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

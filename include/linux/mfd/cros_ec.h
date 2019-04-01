@@ -159,7 +159,7 @@ struct cros_ec_device {
 			struct cros_ec_command *msg);
 	struct power_supply *charger;
 	struct mutex lock;
-	bool mkbp_event_supported;
+	u8 mkbp_event_supported;
 	struct blocking_notifier_head event_notifier;
 
 	struct ec_response_get_next_event_v1 event_data;
@@ -364,6 +364,9 @@ u32 cros_ec_get_host_event(struct cros_ec_device *ec_dev);
  * the time.
  */
 s64 cros_ec_get_time_ns(void);
+
+/* TODO add comments */
+bool cros_ec_handle_event(struct cros_ec_device *ec_dev);
 
 /* sysfs stuff */
 extern struct attribute_group cros_ec_attr_group;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82307dc9_70df1eb2",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-01T18:45:28Z",
+      "side": 0,
+      "message": "Sure you can remove this and that it isn\u0027t needed for compat support ?",
+      "revId": "84ca4cd42249464d6570d31fa0e86c7ac2fbc228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

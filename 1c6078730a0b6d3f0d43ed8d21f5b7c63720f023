@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a269e2d6_f27f0d80",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-01T18:45:28Z",
+      "side": 1,
+      "message": "Merge with above ifdef ?",
+      "revId": "1c6078730a0b6d3f0d43ed8d21f5b7c63720f023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17574bd2_499bf31a",
         "filename": "security/chromiumos/third_party_whitelists.h",
         "patchSetId": 2

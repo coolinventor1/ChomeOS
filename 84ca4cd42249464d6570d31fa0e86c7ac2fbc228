@@ -16,6 +16,24 @@
       "revId": "84ca4cd42249464d6570d31fa0e86c7ac2fbc228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db91fa10_c634a90f",
+        "filename": "security/chromiumos/android_whitelists.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-01T19:31:36Z",
+      "side": 0,
+      "message": "You are right this is still needed, same for the socketcall below.\n\nThe generic X86 condition was only correct because this is inside an \u0027#ifdef CONFIG_COMPAT\u0027 section.",
+      "parentUuid": "82307dc9_70df1eb2",
+      "revId": "84ca4cd42249464d6570d31fa0e86c7ac2fbc228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

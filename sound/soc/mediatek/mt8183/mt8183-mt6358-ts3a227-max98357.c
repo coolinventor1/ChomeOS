@@ -137,6 +137,11 @@ SND_SOC_DAILINK_DEFS(playback_hdmi,
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
+SND_SOC_DAILINK_DEFS(wake_on_voice,
+	DAILINK_COMP_ARRAY(COMP_CPU(NULL)),
+	DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "EC Codec WoV")),
+	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
 /* BE */
 SND_SOC_DAILINK_DEFS(primary_codec,
 	DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
@@ -260,6 +265,13 @@ mt8183_mt6358_ts3a227_max98357_dai_links[] = {
 		.dpcm_playback = 1,
 		SND_SOC_DAILINK_REG(playback_hdmi),
 	},
+	{
+		.name = "Wake on Voice",
+		.stream_name = "Wake on Voice",
+		.ignore_suspend = 1,
+		SND_SOC_DAILINK_REG(wake_on_voice),
+	},
+
 	/* BE */
 	{
 		.name = "Primary Codec",
@@ -379,7 +391,7 @@ static int
 mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8183_mt6358_ts3a227_max98357_card;
-	struct device_node *platform_node;
+	struct device_node *platform_node, *wov_codec;
 	struct snd_soc_dai_link *dai_link;
 	struct pinctrl *default_pins;
 	int i;
@@ -392,6 +404,18 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
 		return -EINVAL;
 	}
+
+	wov_codec = of_parse_phandle(pdev->dev.of_node,
+				     "mediatek,ec-codec", 0);
+	if (!wov_codec) {
+		dev_err(&pdev->dev,
+			"Property 'mediatek,ec-codec' missing/invalid\n");
+		return -EINVAL;
+	}
+
+	wake_on_voice_cpus[0].of_node = wov_codec;
+	wake_on_voice_codecs[0].of_node = wov_codec;
+	wake_on_voice_platforms[0].of_node = wov_codec;
 
 	for_each_card_prelinks(card, i, dai_link) {
 		if (dai_link->platforms->name)

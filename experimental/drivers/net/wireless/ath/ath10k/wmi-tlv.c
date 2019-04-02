@@ -2024,12 +2024,11 @@ static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 		     ar->wmi.svc_map))
 		val |= WMI_RSRC_CFG_FLAG_PEER_TID_EXT;
 
+	if (ath10k_peer_stats_enabled(ar)) {
+		val |= WMI_RSRC_CFG_FLAG_TX_PEER_STATS | WMI_RSRC_CFG_FLAG_TX_PPDU_STATS;
+	}
+
 	cfg->host_capab = __cpu_to_le32(val);
-
-
-	if (ath10k_peer_stats_enabled(ar))
-		cfg->host_capab |=
-			__cpu_to_le32(WMI_RSRC_CFG_FLAG_TX_PEER_STATS);
 
 	ath10k_wmi_tlv_put_host_mem_chunks(ar, chunks);
 

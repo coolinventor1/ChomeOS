@@ -98,13 +98,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x3d00000>;
+			reg = <0 0x50000000 0 0x2800000>;
 			no-map;
 		};
 
 		scp_wov_mem_reserved: scp_wov_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x54300000 0 0x100000>;
+			reg = <0 0x52800000 0 0x100000>;
 			no-map;
 		};
 	};
@@ -128,6 +128,7 @@
 		pinctrl-0 = <&aud_pins_default>;
 		pinctrl-1 = <&aud_pins_tdm_out_on>;
 		pinctrl-2 = <&aud_pins_tdm_out_off>;
+		mediatek,ec-codec = <&ec_codec>;
 		status = "okay";
 	};
 

@@ -202,6 +202,16 @@ mt8183_mt6358_ts3a227_max98357_dai_links[] = {
 		.dynamic = 1,
 		.dpcm_playback = 1,
 	},
+	{
+		.name = "Wake on Voice",
+		.stream_name = "Wake on Voice",
+		.cpu_dai_name = "WoV Mono",
+		/*.codec_name = "10500000.scp:cros_ec:ec_codec_w",*/
+		/*.codec_name = "cros-ec-codec",*/
+		.codec_dai_name = "EC Codec WoV",
+		.ignore_suspend = 1,
+	},
+
 	/* BE */
 	{
 		.name = "Primary Codec",
@@ -342,7 +352,7 @@ static int
 mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8183_mt6358_ts3a227_max98357_card;
-	struct device_node *platform_node;
+	struct device_node *platform_node, *wov_codec;
 	struct snd_soc_dai_link *dai_link;
 	struct pinctrl *default_pins;
 	int i;
@@ -356,7 +366,18 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
+	wov_codec = of_parse_phandle(pdev->dev.of_node,
+				     "mediatek,ec-codec", 0);
+	if (!wov_codec) {
+		dev_err(&pdev->dev,
+			"Property 'mediatek,ec-codec' missing/invalid\n");
+		return -EINVAL;
+	}
+
 	for_each_card_prelinks(card, i, dai_link) {
+		if (!strcmp(dai_link->name, "Wake on Voice"))
+			dai_link->codec_of_node = wov_codec;
+
 		/* In the alsa soc-core, the "platform" will be
 		 * allocated by devm_kzalloc if null.
 		 * There is a special case that registerring
@@ -379,7 +400,6 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 			"Property 'mediatek,headset-codec' missing/invalid\n");
 		return -EINVAL;
 	}
-
 
 	default_pins =
 		devm_pinctrl_get_select(&pdev->dev, PINCTRL_STATE_DEFAULT);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "471e3f74_3793e670",
+        "filename": "drivers/usb/usbip/stub_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-04-02T19:48:50Z",
+      "side": 1,
+      "message": "this doesn\u0027t exist in 3.18. You\u0027re probably better off picking from the 3.18.y stable branch instead",
+      "range": {
+        "startLine": 398,
+        "startChar": 10,
+        "endLine": 398,
+        "endChar": 32
+      },
+      "revId": "1bd7e4a34dd6aad65b40df5db1b1766a9652210c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

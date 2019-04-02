@@ -189,6 +189,13 @@ mt8183_mt6358_ts3a227_max98357_dai_links[] = {
 		.dynamic = 1,
 		.dpcm_playback = 1,
 	},
+	{
+		.name = "Wake on Voice",
+		.stream_name = "Wake on Voice",
+		.codec_dai_name = "EC Codec WoV",
+		.ignore_suspend = 1,
+	},
+
 	/* BE */
 	{
 		.name = "Primary Codec",
@@ -326,7 +333,7 @@ static int
 mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8183_mt6358_ts3a227_max98357_card;
-	struct device_node *platform_node;
+	struct device_node *platform_node, *wov_codec;
 	struct snd_soc_dai_link *dai_link;
 	struct pinctrl *default_pins;
 	int i;
@@ -337,6 +344,14 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 					 "mediatek,platform", 0);
 	if (!platform_node) {
 		dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
+		return -EINVAL;
+	}
+
+	wov_codec = of_parse_phandle(pdev->dev.of_node,
+				     "mediatek,ec-codec", 0);
+	if (!wov_codec) {
+		dev_err(&pdev->dev,
+			"Property 'mediatek,ec-codec' missing/invalid\n");
 		return -EINVAL;
 	}
 
@@ -352,7 +367,14 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 
 		if (dai_link->platform_name)
 			continue;
-		dai_link->platform_of_node = platform_node;
+
+		if (!strcmp(dai_link->name, "Wake on Voice")) {
+			dai_link->codec_of_node = wov_codec;
+			dai_link->platform_of_node = wov_codec;
+			dai_link->cpu_of_node = wov_codec;
+		} else {
+			dai_link->platform_of_node = platform_node;
+		}
 	}
 
 	mt8183_mt6358_ts3a227_max98357_headset_dev.codec_of_node =

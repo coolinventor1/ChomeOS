@@ -884,12 +884,16 @@ static int mtk_eint_suspend(struct device *device)
 {
 	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
 
+	dev_err(device, "%s\n", __func__);
+
 	return mtk_eint_do_suspend(pctl->eint);
 }
 
 static int mtk_eint_resume(struct device *device)
 {
 	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
+
+	dev_err(device, "%s\n", __func__);
 
 	return mtk_eint_do_resume(pctl->eint);
 }

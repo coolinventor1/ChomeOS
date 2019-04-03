@@ -212,8 +212,12 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
 			ret);
 
-	if (device_may_wakeup(dev))
+	dev_err(ec_dev->dev, "%s", __func__);
+	if (device_may_wakeup(dev)) {
+		dev_err(ec_dev->dev, "%s may wakeup", __func__);
 		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
+		dev_err(ec_dev->dev, "%s %d", __func__, ec_dev->wake_enabled);
+	}
 
 	disable_irq(ec_dev->irq);
 	ec_dev->was_wake_device = ec_dev->wake_enabled;

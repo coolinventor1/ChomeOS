@@ -368,6 +368,9 @@ u32 cros_ec_get_host_event(struct cros_ec_device *ec_dev);
  */
 s64 cros_ec_get_time_ns(void);
 
+/* TODO add comments */
+bool cros_ec_handle_event(struct cros_ec_device *ec_dev);
+
 /* sysfs stuff */
 extern struct attribute_group cros_ec_attr_group;
 extern struct attribute_group cros_ec_lightbar_attr_group;

@@ -23,8 +23,8 @@
  * The MKBP ISH->AP events are serialized. We need one additional RX
  * buffer for them.
  */
-#define CROS_ISH_CL_TX_RING_SIZE		1
-#define CROS_ISH_CL_RX_RING_SIZE		2
+#define CROS_ISH_CL_TX_RING_SIZE		32
+#define CROS_ISH_CL_RX_RING_SIZE		32
 
 /* ISH CrOS EC Host Commands */
 enum cros_ec_ish_channel {
@@ -141,11 +141,14 @@ static void ish_evt_handler(struct work_struct *work)
 	struct ishtp_cl_data *client_data =
 		container_of(work, struct ishtp_cl_data, work_ec_evt);
 	struct cros_ec_device *ec_dev = client_data->ec_dev;
+	bool ec_has_more_events;
 
-	if (cros_ec_get_next_event(ec_dev, NULL) > 0) {
-		blocking_notifier_call_chain(&ec_dev->event_notifier,
-					     0, ec_dev);
-	}
+	/* Move this closer if possible */
+	ec_dev->last_event_time = cros_ec_get_time_ns();
+
+	do {
+		ec_has_more_events = cros_ec_handle_event(ec_dev);
+	} while (ec_has_more_events);
 }
 
 /**
@@ -222,7 +225,8 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 	if (!down_read_trylock(&init_lock)) {
 		dev_warn(cl_data_to_dev(client_data),
 			 "Host is not ready to receive incoming messages\n");
-		return;
+		ishtp_cl_io_rb_recycle(rb_in_proc);
+	 	return;
 	}
 
 	/*
@@ -233,6 +237,7 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 		dev_warn(cl_data_to_dev(client_data),
 			 "rb_in_proc->buffer.data returned null");
 		client_data->response.error = -EBADMSG;
+		ishtp_cl_io_rb_recycle(rb_in_proc);
 		goto end_error;
 	}
 
@@ -241,10 +246,11 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 			"data size %zu is less than header %zu\n",
 			data_len, sizeof(struct header));
 		client_data->response.error = -EMSGSIZE;
+		ishtp_cl_io_rb_recycle(rb_in_proc);
 		goto end_error;
 	}
 
-	dev_dbg(cl_data_to_dev(client_data),
+	dev_err(cl_data_to_dev(client_data),
 		"channel=%02u status=%02u\n",
 		in_msg->hdr.channel, in_msg->hdr.status);
 
@@ -273,14 +279,6 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 			goto error_wake_up;
 		}
 
-		if (in_msg->hdr.status) {
-			dev_err(cl_data_to_dev(client_data),
-				"firmware returned status %d\n",
-				in_msg->hdr.status);
-			client_data->response.error = -EIO;
-			goto error_wake_up;
-		}
-
 		/* Update the actual received buffer size */
 		client_data->response.size = data_len;
 
@@ -290,31 +288,33 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 		 */
 		memcpy(client_data->response.data,
 		       rb_in_proc->buffer.data, data_len);
-
 		/* Set flag before waking up the caller */
 		client_data->response.received = true;
 error_wake_up:
+		/* Free buffer after using it */
+		ishtp_cl_io_rb_recycle(rb_in_proc);
+
 		/* Wake the calling thread */
 		wake_up_interruptible(&client_data->response.wait_queue);
 
 		break;
 
 	case CROS_MKBP_EVENT:
+		/* Free buffer before scheduling work */
+		ishtp_cl_io_rb_recycle(rb_in_proc);
+
 		/* The event system doesn't send any data in buffer */
 		schedule_work(&client_data->work_ec_evt);
 
 		break;
 
 	default:
+		ishtp_cl_io_rb_recycle(rb_in_proc);
 		dev_err(cl_data_to_dev(client_data),
 			"Invalid channel=%02d\n", in_msg->hdr.channel);
 	}
 
 end_error:
-	/* Free the buffer */
-	ishtp_cl_io_rb_recycle(rb_in_proc);
-	rb_in_proc = NULL;
-
 	up_read(&init_lock);
 }
 

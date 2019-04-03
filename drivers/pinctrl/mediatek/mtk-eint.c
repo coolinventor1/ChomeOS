@@ -196,6 +196,8 @@ static int mtk_eint_irq_set_wake(struct irq_data *d, unsigned int on)
 	int shift = d->hwirq & 0x1f;
 	int reg = d->hwirq >> 5;
 
+	dev_err(eint->dev, "%s irq=%d on=%d\n", __func__, d->hwirq, on);
+
 	if (on)
 		eint->wake_mask[reg] |= BIT(shift);
 	else
@@ -210,8 +212,10 @@ static void mtk_eint_chip_write_mask(const struct mtk_eint *eint,
 	int port;
 	void __iomem *reg;
 
+	dev_err(eint->dev, "%s\n", __func__);
 	for (port = 0; port < eint->hw->ports; port++) {
 		reg = base + (port << 2);
+		dev_err(eint->dev, "%s %d %08x\n", __func__, port, buf[port]);
 		writel_relaxed(~buf[port], reg + eint->regs->mask_set);
 		writel_relaxed(buf[port], reg + eint->regs->mask_clr);
 	}

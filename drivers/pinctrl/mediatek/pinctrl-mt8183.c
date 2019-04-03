@@ -579,10 +579,35 @@ static int mt8183_pinctrl_probe(struct platform_device *pdev)
 	return mtk_paris_pinctrl_probe(pdev, &mt8183_data);
 }
 
+/* HACK: Copy-pasted from pinctrl-mtk-common.c */
+static int mtk_eint_suspend(struct device *device)
+{
+	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
+
+	dev_err(device, "%s\n", __func__);
+
+	return mtk_eint_do_suspend(pctl->eint);
+}
+
+static int mtk_eint_resume(struct device *device)
+{
+	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
+
+	dev_err(device, "%s\n", __func__);
+
+	return mtk_eint_do_resume(pctl->eint);
+}
+
+static const struct dev_pm_ops mtk_eint_pm_ops = {
+	.suspend_noirq = mtk_eint_suspend,
+	.resume_noirq = mtk_eint_resume,
+};
+
 static struct platform_driver mt8183_pinctrl_driver = {
 	.driver = {
 		.name = "mt8183-pinctrl",
 		.of_match_table = mt8183_pinctrl_of_match,
+		.pm = &mtk_eint_pm_ops,
 	},
 	.probe = mt8183_pinctrl_probe,
 };

@@ -212,10 +212,14 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
 			ret);
 
-	if (device_may_wakeup(dev))
+	dev_err(ec_dev->dev, "%s", __func__);
+	if (device_may_wakeup(dev)) {
+		dev_err(ec_dev->dev, "%s may wakeup", __func__);
 		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
+		dev_err(ec_dev->dev, "%s %d", __func__, ec_dev->wake_enabled);
+	}
 
-	disable_irq(ec_dev->irq);
+	//disable_irq(ec_dev->irq);
 	ec_dev->was_wake_device = ec_dev->wake_enabled;
 	ec_dev->suspended = true;
 
@@ -236,7 +240,7 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 	u8 sleep_event;
 
 	ec_dev->suspended = false;
-	enable_irq(ec_dev->irq);
+	//enable_irq(ec_dev->irq);
 
 	sleep_event = (!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
 		      HOST_SLEEP_EVENT_S3_RESUME :

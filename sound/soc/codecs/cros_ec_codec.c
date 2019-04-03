@@ -8,6 +8,7 @@
  * This driver uses the cros-ec interface to communicate with the ChromeOS
  * EC for audio function.
  */
+#define DEBUG
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/kernel.h>
@@ -19,6 +20,7 @@
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 #include <sound/tlv.h>
+#include <linux/io.h>
 
 /*
  * struct cros_ec_codec_priv - ChromeOS EC codec driver private data.
@@ -28,6 +30,20 @@
 struct cros_ec_codec_priv {
 	struct device *dev;
 	struct cros_ec_device *ec_device;
+
+	/* DMIC */
+	atomic_t dmic_probed;
+
+	/* WOV */
+	bool wov_enabled;
+	u8 *audio_shm_p;
+	u8 *lang_shm_p;
+
+	uintptr_t shm_addr;
+	uint32_t shm_len;
+
+	struct notifier_block notifier;
+
 };
 
 static int send_ec_host_command(struct cros_ec_device *ec_dev, uint32_t cmd,
@@ -132,6 +148,9 @@ static int dmic_probe(struct snd_soc_component *component)
 	struct device *dev = priv->dev;
 	int ret, val;
 	struct soc_mixer_control *control;
+
+	if (!atomic_add_unless(&priv->dmic_probed, 1, 1))
+		return 0;
 
 	ret = device_property_read_u32(dev, "max-dmic-gain", &val);
 	if (ret) {
@@ -310,11 +329,116 @@ static const struct snd_soc_component_driver i2s_rx_component_driver = {
 	.num_dapm_routes	= ARRAY_SIZE(i2s_rx_dapm_routes),
 };
 
+static int wov_enable_get(struct snd_kcontrol *kcontrol,
+	struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct cros_ec_codec_priv *priv = snd_soc_component_get_drvdata(c);
+
+	ucontrol->value.integer.value[0] = priv->wov_enabled;
+
+	return 0;
+}
+
+static int wov_enable_put(struct snd_kcontrol *kcontrol,
+	struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct cros_ec_codec_priv *priv = snd_soc_component_get_drvdata(c);
+	int enabled = ucontrol->value.integer.value[0];
+	struct ec_param_ec_codec_wov p;
+	int ret;
+
+	if (priv->wov_enabled != enabled) {
+
+		if (enabled)
+			p.cmd = EC_CODEC_WOV_ENABLE;
+		else
+			p.cmd = EC_CODEC_WOV_DISABLE;
+
+		ret = send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_WOV,
+					   (uint8_t *)&p, sizeof(p), NULL, 0);
+		if (ret)
+			return ret;
+
+		priv->wov_enabled = enabled;
+	}
+
+	return 0;
+}
+
+static int wov_hotword_model_put(struct snd_kcontrol *kcontrol,
+	const unsigned int __user *bytes, unsigned int size)
+{
+	return 0;
+}
+
+static struct snd_kcontrol_new wov_controls[] = {
+	SOC_SINGLE_BOOL_EXT("EC Wake-on-Voice Enable", 0,
+			    wov_enable_get, wov_enable_put),
+	SND_SOC_BYTES_TLV("Hotword Model", 0x8504, NULL, wov_hotword_model_put),
+};
+
+static struct snd_soc_dai_driver wov_dai_driver = {
+	.name = "EC Codec WoV",
+	.capture = {
+		.stream_name = "WoV Capture",
+		.channels_min = 1,
+		.channels_max = 1,
+		.rates = SNDRV_PCM_RATE_16000,
+		.formats = SNDRV_PCM_FMTBIT_S16_LE,
+	},
+};
+
+static int cros_ec_codec_host_event(struct notifier_block *nb,
+		unsigned long queued_during_suspend, void *notify)
+{
+	struct cros_ec_codec_priv *priv;
+	u32 host_event;
+
+	priv = container_of(nb, struct cros_ec_codec_priv, notifier);
+	host_event = cros_ec_get_host_event(priv->ec_device);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_WOV)) {
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
+}
+
+static int wov_probe(struct snd_soc_component *component)
+{
+	struct cros_ec_codec_priv *priv =
+		snd_soc_component_get_drvdata(component);
+	struct device *dev = priv->dev;
+	uint32_t val[2];
+	int ret;
+
+	if (device_property_read_u32_array(dev, "shm", val, 2) == 0) {
+		priv->shm_addr = (uintptr_t)val[0];
+		priv->shm_len = val[1];
+	}
+
+	priv->notifier.notifier_call = cros_ec_codec_host_event;
+	ret = blocking_notifier_chain_register(
+			&priv->ec_device->event_notifier, &priv->notifier);
+	if (ret)
+		return ret;
+
+	return dmic_probe(component);
+}
+
+static const struct snd_soc_component_driver wov_component_driver = {
+	.probe			= wov_probe,
+	.controls		= wov_controls,
+	.num_controls		= ARRAY_SIZE(wov_controls),
+};
+
 static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_device = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_codec_priv *priv;
+	int ret;
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -322,11 +446,17 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 
 	priv->dev = dev;
 	priv->ec_device = ec_device;
+	atomic_set(&priv->dmic_probed, 0);
 
 	platform_set_drvdata(pdev, priv);
 
-	return devm_snd_soc_register_component(dev, &i2s_rx_component_driver,
-					       &i2s_rx_dai_driver, 1);
+	ret = devm_snd_soc_register_component(dev, &i2s_rx_component_driver,
+					      &i2s_rx_dai_driver, 1);
+	if (ret)
+		return ret;
+
+	return devm_snd_soc_register_component(dev, &wov_component_driver,
+					       &wov_dai_driver, 1);
 }
 
 static int cros_ec_codec_platform_remove(struct platform_device *pdev)

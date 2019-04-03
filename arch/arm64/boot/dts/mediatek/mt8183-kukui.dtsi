@@ -97,7 +97,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2900000>;
+			reg = <0 0x50000000 0 0x2800000>;
+			no-map;
+		};
+
+		scp_wov_mem_reserved: scp_wov_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x52800000 0 0x100000>;
 			no-map;
 		};
 	};
@@ -728,6 +734,12 @@
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
 		mtk,rpmsg-name = "cros-ec-rpmsg";
+
+		ec_codec: cros_ec_codec {
+			compatible = "google,cros-ec-codec";
+			ec-shm = <0x0 0x10500000 0x80000>;
+			memory-region = <&scp_wov_mem_reserved>;
+		};
 	};
 };
 

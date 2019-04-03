@@ -24,6 +24,7 @@
 #include <linux/io.h>
 #include <crypto/hash.h>
 #include <crypto/sha.h>
+#include <linux/debugfs.h>
 
 /*
  * struct cros_ec_codec_priv - ChromeOS EC codec driver private data.
@@ -55,6 +56,7 @@ struct cros_ec_codec_priv {
 	struct delayed_work wov_copy_work;
 	struct notifier_block wov_notifier;
 
+	struct dentry *debug_entry;
 };
 
 static int send_ec_host_command(struct cros_ec_device *ec_dev, uint32_t cmd,
@@ -774,6 +776,104 @@ static const struct snd_soc_component_driver wov_component_driver = {
 	.ops		= &wov_pcm_ops,
 };
 
+static void handle_get_capabilities(struct cros_ec_codec_priv *priv)
+{
+	struct ec_param_ec_codec_wov p;
+	struct ec_response_ec_codec_wov_get_capabilities r;
+
+	dev_dbg(priv->dev, "%s\n", __func__);
+
+	p.cmd = EC_CODEC_WOV_GET_CAPABILITIES;
+	if (send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_WOV,
+				 (uint8_t *)&p, sizeof(p),
+				 (uint8_t *)&r, sizeof(r)) < 0) {
+		dev_err(priv->dev, "failed to send_ec_host_command\n");
+		return;
+	}
+
+	dev_dbg(priv->dev, "Capabilities:\n");
+	if (r.capabilities & BIT(EC_CODEC_WOV_CAP_AUDIO_SHM))
+		dev_dbg(priv->dev, "EC_CODEC_WOV_CAP_AUDIO_SHM\n");
+	if (r.capabilities & BIT(EC_CODEC_WOV_CAP_LANG_SHM))
+		dev_dbg(priv->dev, "EC_CODEC_WOV_CAP_LANG_SHM\n");
+}
+
+static void handle_enable(struct cros_ec_codec_priv *priv)
+{
+	struct ec_param_ec_codec_wov p;
+
+	dev_dbg(priv->dev, "%s\n", __func__);
+
+	p.cmd = EC_CODEC_WOV_ENABLE;
+	if (send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_WOV,
+				 NULL, 0, NULL, 0) < 0) {
+		dev_err(priv->dev, "failed to send_wov_host_command\n");
+		return;
+	}
+}
+
+static void handle_disable(struct cros_ec_codec_priv *priv)
+{
+	struct ec_param_ec_codec_wov p;
+
+	dev_dbg(priv->dev, "%s\n", __func__);
+
+	p.cmd = EC_CODEC_WOV_DISABLE;
+	if (send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_WOV,
+				 NULL, 0, NULL, 0) < 0) {
+		dev_err(priv->dev, "failed to send_wov_host_command\n");
+		return;
+	}
+}
+
+static int cros_ec_codec_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+
+	return nonseekable_open(inode, file);
+}
+
+static ssize_t cros_ec_codec_debug_write(struct file *file,
+		const char __user *userbuf, size_t count, loff_t *ppos)
+{
+	char buf[128];
+	size_t len, i;
+	struct cros_ec_codec_priv *priv = file->private_data;
+	struct {
+		char *cmd;
+		void (*handle)(struct cros_ec_codec_priv *);
+	} cmds[] = {
+		{ "get_capabilities", handle_get_capabilities },
+		{ "enable", handle_enable },
+		{ "disable", handle_disable },
+		{ NULL, NULL }
+	};
+
+	len = min(count, ARRAY_SIZE(buf) - 1);
+	if (copy_from_user(buf, userbuf, len))
+		return -EFAULT;
+
+	buf[len] = 0;
+	if (buf[len - 1] == '\n')
+		buf[len - 1] = 0;
+
+	dev_dbg(priv->dev, "%s: receive cmd [%s]\n", __func__, buf);
+
+	for (i = 0; cmds[i].cmd; ++i) {
+		if (strcmp(cmds[i].cmd, buf) == 0) {
+			cmds[i].handle(priv);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations cros_ec_codec_debug_fops = {
+	.open = cros_ec_codec_debug_open,
+	.write = cros_ec_codec_debug_write,
+};
+
 static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -791,6 +891,11 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, priv);
 
+	priv->debug_entry = debugfs_create_file("ec_codec", 0644, NULL, priv,
+						&cros_ec_codec_debug_fops);
+	if (!priv->debug_entry)
+		dev_warn(dev, "Failed to create debugfs");
+
 	ret = devm_snd_soc_register_component(dev, &i2s_rx_component_driver,
 					      &i2s_rx_dai_driver, 1);
 	if (ret)
@@ -802,6 +907,11 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 
 static int cros_ec_codec_platform_remove(struct platform_device *pdev)
 {
+	struct cros_ec_codec_priv *priv = platform_get_drvdata(pdev);
+
+	if (priv->debug_entry)
+		debugfs_remove(priv->debug_entry);
+
 	return 0;
 }
 

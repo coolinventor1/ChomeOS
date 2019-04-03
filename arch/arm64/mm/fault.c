@@ -633,15 +633,34 @@ asmlinkage int __exception do_debug_exception(unsigned long addr,
 	if (interrupts_enabled(regs))
 		trace_hardirqs_off();
 
+<<<<<<< HEAD   (26e3f7 UPSTREAM: kconfig: remove check_stdin())
 	if (user_mode(regs) && instruction_pointer(regs) > TASK_SIZE)
 		arm64_apply_bp_hardening();
-
+=======
 	if (!inf->fn(addr, esr, regs)) {
 		rv = 1;
 	} else {
 		pr_alert("Unhandled debug exception: %s (0x%08x) at 0x%016lx\n",
 			 inf->name, esr, addr);
+>>>>>>> BRANCH (fefab7 CHROMIUM: Revert "android: unconditionally remove callbacks )
 
+<<<<<<< HEAD   (26e3f7 UPSTREAM: kconfig: remove check_stdin())
+	if (!inf->fn(addr, esr, regs)) {
+		rv = 1;
+	} else {
+		pr_alert("Unhandled debug exception: %s (0x%08x) at 0x%016lx\n",
+			 inf->name, esr, addr);
+=======
+		info.si_signo = inf->sig;
+		info.si_errno = 0;
+		info.si_code  = inf->code;
+		info.si_addr  = (void __user *)addr;
+		arm64_notify_die("", regs, &info, 0);
+		rv = 0;
+	}
+>>>>>>> BRANCH (fefab7 CHROMIUM: Revert "android: unconditionally remove callbacks )
+
+<<<<<<< HEAD   (26e3f7 UPSTREAM: kconfig: remove check_stdin())
 		info.si_signo = inf->sig;
 		info.si_errno = 0;
 		info.si_code  = inf->code;
@@ -650,6 +669,8 @@ asmlinkage int __exception do_debug_exception(unsigned long addr,
 		rv = 0;
 	}
 
+=======
+>>>>>>> BRANCH (fefab7 CHROMIUM: Revert "android: unconditionally remove callbacks )
 	if (interrupts_enabled(regs))
 		trace_hardirqs_on();
 

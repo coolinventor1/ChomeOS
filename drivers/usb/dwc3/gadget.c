@@ -2901,7 +2901,17 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
 
 int dwc3_gadget_suspend(struct dwc3 *dwc)
 {
+<<<<<<< HEAD   (26e3f7 UPSTREAM: kconfig: remove check_stdin())
 	int ret;
+=======
+	if (!dwc->gadget_driver)
+		return 0;
+
+	if (dwc->pullups_connected) {
+		dwc3_gadget_disable_irq(dwc);
+		dwc3_gadget_run_stop(dwc, true, true);
+	}
+>>>>>>> BRANCH (fefab7 CHROMIUM: Revert "android: unconditionally remove callbacks )
 
 	if (!dwc->gadget_driver)
 		return 0;
@@ -2922,6 +2932,12 @@ int dwc3_gadget_resume(struct dwc3 *dwc)
 
 	if (!dwc->gadget_driver)
 		return 0;
+<<<<<<< HEAD   (26e3f7 UPSTREAM: kconfig: remove check_stdin())
+=======
+
+	/* Start with SuperSpeed Default */
+	dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(512);
+>>>>>>> BRANCH (fefab7 CHROMIUM: Revert "android: unconditionally remove callbacks )
 
 	ret = __dwc3_gadget_start(dwc);
 	if (ret < 0)

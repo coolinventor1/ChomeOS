@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "996ef47a_bfce57f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-04T19:16:41Z",
+      "side": 1,
+      "message": "same idea here, but with refering to FROMLIST  117929663c3673 FROMLIST: wilco_ec: Add support for raw commands in debugfs",
+      "revId": "6cea03a250906b587e50d5c54e5c3878e450ef6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

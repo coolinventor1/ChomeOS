@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc6c6609_94145590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-04T19:13:51Z",
+      "side": 1,
+      "message": "This first paragraph isn\u0027t needed.",
+      "revId": "e6d058667a57b05ca6997640d98992c3a296db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b86faf_5c3b7873",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-04T19:13:51Z",
+      "side": 1,
+      "message": "This part is useful since it explains the \"BACKPORT delta\".  However, we normally format these like this:\n\n[ncrews: residual delta after BACKPORT of final UPSTREAM version of FROMLIST/CHROMIUM patches 15b95780aadc18, c0a3d5796a00fe, cf8a809363c0a9, and f34acfb57c9927]",
+      "revId": "e6d058667a57b05ca6997640d98992c3a296db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

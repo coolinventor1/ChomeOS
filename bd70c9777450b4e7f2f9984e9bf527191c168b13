@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e706439d_b74dbbad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-04-05T03:59:41Z",
+      "side": 1,
+      "message": "CHROMIUM: arch: x86: configs",
+      "revId": "bd70c9777450b4e7f2f9984e9bf527191c168b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -629,6 +629,10 @@ ap_ts_i2c: &i2c14 {
 &mss_pil {
 	firmware-name = "qcom/sdm845-mss/google-cheza/mba.mbn",
 			"qcom/sdm845-mss/google-cheza/modem.mdt";
+
+	crypto-engine {
+		iommus = <&apps_smmu 0x780 0x3>;
+	};
 };
 
 &qupv3_id_0 {

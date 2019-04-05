@@ -1373,7 +1373,6 @@ static int q6v5_probe(struct platform_device *pdev)
 	struct rproc *rproc;
 	const char *mba_image;
 	struct device_node *np;
-	struct iommu_domain *domain;
 	struct platform_device_info info;
 	struct platform_device *crypto_pdev = NULL;
 	int ret;
@@ -1556,7 +1555,6 @@ free_rproc:
 
 static int q6v5_remove(struct platform_device *pdev)
 {
-	struct iommu_domain *domain;
 	struct q6v5 *qproc = platform_get_drvdata(pdev);
 	struct platform_device *crypto_pdev = qproc->crypto_pdev;
 

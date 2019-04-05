@@ -2625,6 +2625,50 @@ static struct hlist_head *orphan_list[] = {
 	NULL,
 };
 
+static void clk_summary_dump_one(struct clk_core *c, int level)
+{
+	if (!c)
+		return;
+
+	trace_printk("%*s%-*s %11d %12d %11lu %10lu %-3d\n",
+		   level * 3 + 1, "",
+		   30 - level * 3, c->name,
+		   c->enable_count, c->prepare_count,
+		   clk_core_get_rate(c), clk_core_get_accuracy(c),
+		   clk_core_get_phase(c));
+}
+
+static void clk_summary_dump_subtree(struct clk_core *c, int level)
+{
+	struct clk_core *child;
+
+	if (!c)
+		return;
+
+	clk_summary_dump_one(c, level);
+
+	hlist_for_each_entry(child, &c->children, child_node)
+		clk_summary_dump_subtree(child, level + 1);
+}
+
+void clk_dump_summary(void)
+{
+	struct clk_core *c;
+	struct hlist_head **lists = all_lists;
+
+	trace_printk("                                 enable  prepare                             \n");
+	trace_printk("   clock                          count    count        rate   accuracy phase\n");
+	trace_printk("-----------------------------------------------------------------------------\n");
+
+//	clk_prepare_lock();
+
+	for (; *lists; lists++)
+		hlist_for_each_entry(c, *lists, child_node)
+			clk_summary_dump_subtree(c, 0);
+
+//	clk_prepare_unlock();
+}
+
 static void clk_summary_show_one(struct seq_file *s, struct clk_core *c,
 				 int level)
 {

@@ -631,7 +631,12 @@ ap_ts_i2c: &i2c14 {
 			"qcom/sdm845-mss/google-cheza/modem.mdt";
 
 	crypto-engine {
-		iommus = <&apps_smmu 0x780 0x3>;
+		// I just hacked all the S2/S2CR translations into the mss
+		// node for now .. these SIDs belong to WLAN(0x42-0x43)
+		// and IPA (0x724-0x726)
+		iommus = <&apps_smmu 0x780 0x3>,
+			 <&apps_smmu 0x724 0x3>,
+			 <&apps_smmu 0x42 0x3>;
 	};
 };
 

@@ -1303,6 +1303,7 @@
 		ipa_hw: ipa@1e00000 {
 			compatible = "qcom,ipa-sdm845";
 
+			iommus = <&apps_smmu 0x720 0x3>;
 			reg = <0 0x01e40000 0 0x34000>,
 			      <0 0x01e04000 0 0x2c000>;
 

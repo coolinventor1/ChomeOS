@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9de330d4_0acc7088",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1208063
+      },
+      "writtenOn": "2019-04-06T02:03:45Z",
+      "side": 1,
+      "message": "I think the cleanup code needs to drop the userns references?",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 8
+      },
+      "revId": "dfe35fc392a32e36c1a9dafa70819346400b59e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

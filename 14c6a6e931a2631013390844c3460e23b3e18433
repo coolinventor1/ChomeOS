@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4491dd6e_1be53f15",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 83
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-07T00:15:42Z",
+      "side": 1,
+      "message": "YH: IIUC, we\u0027ll need to enable this one for flapjack.",
+      "revId": "14c6a6e931a2631013390844c3460e23b3e18433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

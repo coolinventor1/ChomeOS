@@ -5,6 +5,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/platform_data/mtk_scp.h>
 #include <linux/platform_device.h>
 #include <linux/remoteproc.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
@@ -12,9 +13,19 @@
 
 #include "rpmsg_internal.h"
 
+struct mtk_rpmsg_device {
+	struct rpmsg_device rpdev;
+	struct platform_device *scp_pdev;
+};
+
+struct mtk_rpmsg_endpoint {
+	struct rpmsg_endpoint ept;
+	struct platform_device *scp_pdev;
+};
+
 struct mtk_rpmsg_rproc_subdev {
-	struct platform_device *pdev;
-	struct mtk_rpmsg_info *info;
+	struct rproc *scp_rproc;
+	struct platform_device *scp_pdev;
 	struct rpmsg_endpoint *ns_ept;
 	struct rproc_subdev subdev;
 
@@ -46,18 +57,8 @@ struct rpmsg_ns_msg {
 	u32 addr;
 } __packed;
 
-struct mtk_rpmsg_device {
-	struct rpmsg_device rpdev;
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev;
-};
-
-struct mtk_rpmsg_endpoint {
-	struct rpmsg_endpoint ept;
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev;
-};
-
-#define to_mtk_rpmsg_device(r) container_of(r, struct mtk_rpmsg_device, rpdev)
-#define to_mtk_rpmsg_endpoint(r) container_of(r, struct mtk_rpmsg_endpoint, ept)
+#define to_scp_device(r)	container_of(r, struct mtk_rpmsg_device, rpdev)
+#define to_scp_endpoint(r)	container_of(r, struct mtk_rpmsg_endpoint, ept)
 
 static const struct rpmsg_endpoint_ops mtk_rpmsg_endpoint_ops;
 
@@ -65,7 +66,7 @@ static void __ept_release(struct kref *kref)
 {
 	struct rpmsg_endpoint *ept = container_of(kref, struct rpmsg_endpoint,
 						  refcount);
-	kfree(to_mtk_rpmsg_endpoint(ept));
+	kfree(to_scp_endpoint(ept));
 }
 
 static void mtk_rpmsg_ipi_handler(void *data, unsigned int len, void *priv)
@@ -81,19 +82,18 @@ static void mtk_rpmsg_ipi_handler(void *data, unsigned int len, void *priv)
 }
 
 static struct rpmsg_endpoint *
-__rpmsg_create_ept(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
-		   struct rpmsg_device *rpdev, rpmsg_rx_cb_t cb, void *priv,
+__rpmsg_create_ept(struct platform_device *scp_pdev, struct rpmsg_device *rpdev,
+		   rpmsg_rx_cb_t cb, void *priv,
 		   u32 id)
 {
 	struct mtk_rpmsg_endpoint *mept;
 	struct rpmsg_endpoint *ept;
-	struct platform_device *pdev = mtk_subdev->pdev;
 	int ret;
 
 	mept = kzalloc(sizeof(*mept), GFP_KERNEL);
 	if (!mept)
 		return NULL;
-	mept->mtk_subdev = mtk_subdev;
+	mept->scp_pdev = scp_pdev;
 
 	ept = &mept->ept;
 	kref_init(&ept->refcount);
@@ -104,10 +104,9 @@ __rpmsg_create_ept(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	ept->ops = &mtk_rpmsg_endpoint_ops;
 	ept->addr = id;
 
-	ret = mtk_subdev->info->register_ipi(pdev, id, mtk_rpmsg_ipi_handler,
-					     mept);
+	ret = scp_ipi_register(scp_pdev, id, mtk_rpmsg_ipi_handler, mept);
 	if (ret) {
-		dev_err(&pdev->dev, "IPI register failed, id = %d", id);
+		dev_err(&scp_pdev->dev, "IPI register failed, id = %d", id);
 		kref_put(&ept->refcount, __ept_release);
 		return NULL;
 	}
@@ -119,41 +118,35 @@ static struct rpmsg_endpoint *
 mtk_rpmsg_create_ept(struct rpmsg_device *rpdev, rpmsg_rx_cb_t cb, void *priv,
 		     struct rpmsg_channel_info chinfo)
 {
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
-		to_mtk_rpmsg_device(rpdev)->mtk_subdev;
+	struct platform_device *scp_pdev = to_scp_device(rpdev)->scp_pdev;
 
-	return __rpmsg_create_ept(mtk_subdev, rpdev, cb, priv, chinfo.src);
+	return __rpmsg_create_ept(scp_pdev, rpdev, cb, priv, chinfo.src);
 }
 
 static void mtk_rpmsg_destroy_ept(struct rpmsg_endpoint *ept)
 {
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
-		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
+	struct mtk_rpmsg_endpoint *mept = to_scp_endpoint(ept);
 
-	mtk_subdev->info->unregister_ipi(mtk_subdev->pdev, ept->addr);
+	scp_ipi_unregister(mept->scp_pdev, ept->addr);
 	kref_put(&ept->refcount, __ept_release);
 }
 
 static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, void *data, int len)
 {
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
-		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
+	struct mtk_rpmsg_endpoint *mept = to_scp_endpoint(ept);
 
-	return mtk_subdev->info->send_ipi(mtk_subdev->pdev, ept->addr, data,
-					  len, 0);
+	return scp_ipi_send(mept->scp_pdev, mept->ept.addr, data, len, 0);
 }
 
 static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, void *data, int len)
 {
-	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
-		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
+	struct mtk_rpmsg_endpoint *mept = to_scp_endpoint(ept);
 
 	/*
 	 * TODO: This currently is same as mtk_rpmsg_send, and wait until SCP
 	 * received the last command.
 	 */
-	return mtk_subdev->info->send_ipi(mtk_subdev->pdev, ept->addr, data,
-					  len, 0);
+	return scp_ipi_send(mept->scp_pdev, mept->ept.addr, data, len, 0);
 }
 
 static const struct rpmsg_endpoint_ops mtk_rpmsg_endpoint_ops = {
@@ -165,7 +158,7 @@ static const struct rpmsg_endpoint_ops mtk_rpmsg_endpoint_ops = {
 static void mtk_rpmsg_release_device(struct device *dev)
 {
 	struct rpmsg_device *rpdev = to_rpmsg_device(dev);
-	struct mtk_rpmsg_device *mdev = to_mtk_rpmsg_device(rpdev);
+	struct mtk_rpmsg_device *mdev = to_scp_device(rpdev);
 
 	kfree(mdev);
 }
@@ -174,38 +167,18 @@ static const struct rpmsg_device_ops mtk_rpmsg_device_ops = {
 	.create_ept = mtk_rpmsg_create_ept,
 };
 
-static struct device_node *
-mtk_rpmsg_match_device_subnode(struct device_node *node, const char *channel)
-{
-	struct device_node *child;
-	const char *name;
-	int ret;
-
-	for_each_available_child_of_node(node, child) {
-		ret = of_property_read_string(child, "mtk,rpmsg-name", &name);
-		if (ret)
-			continue;
-
-		if (strcmp(name, channel) == 0)
-			return child;
-	}
-
-	return NULL;
-}
-
-static int mtk_rpmsg_register_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
+static int mtk_rpmsg_register_device(struct platform_device *scp_pdev,
 				     struct rpmsg_channel_info *info)
 {
 	struct rpmsg_device *rpdev;
 	struct mtk_rpmsg_device *mdev;
-	struct platform_device *pdev = mtk_subdev->pdev;
 	int ret;
 
 	mdev = kzalloc(sizeof(*mdev), GFP_KERNEL);
 	if (!mdev)
 		return -ENOMEM;
 
-	mdev->mtk_subdev = mtk_subdev;
+	mdev->scp_pdev = scp_pdev;
 
 	rpdev = &mdev->rpdev;
 	rpdev->ops = &mtk_rpmsg_device_ops;
@@ -213,9 +186,7 @@ static int mtk_rpmsg_register_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	rpdev->dst = info->dst;
 	strncpy(rpdev->id.name, info->name, RPMSG_NAME_SIZE);
 
-	rpdev->dev.of_node =
-		mtk_rpmsg_match_device_subnode(pdev->dev.of_node, info->name);
-	rpdev->dev.parent = &pdev->dev;
+	rpdev->dev.parent = &scp_pdev->dev;
 	rpdev->dev.release = mtk_rpmsg_release_device;
 
 	ret = rpmsg_register_device(rpdev);
@@ -229,26 +200,26 @@ static int mtk_rpmsg_register_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 
 static void mtk_register_device_work_function(struct work_struct *register_work)
 {
-	struct mtk_rpmsg_rproc_subdev *subdev = container_of(
+	struct mtk_rpmsg_rproc_subdev *mtk_subdev = container_of(
 		register_work, struct mtk_rpmsg_rproc_subdev, register_work);
-	struct platform_device *pdev = subdev->pdev;
+	struct platform_device *scp_pdev = mtk_subdev->scp_pdev;
 	struct mtk_rpmsg_channel_info *info;
 	int ret;
 
-	mutex_lock(&subdev->channels_lock);
-	list_for_each_entry(info, &subdev->channels, list) {
+	mutex_lock(&mtk_subdev->channels_lock);
+	list_for_each_entry(info, &mtk_subdev->channels, list) {
 		if (info->registered)
 			continue;
 
-		ret = mtk_rpmsg_register_device(subdev, &info->info);
+		ret = mtk_rpmsg_register_device(scp_pdev, &info->info);
 		if (ret) {
-			dev_err(&pdev->dev, "Can't create rpmsg_device\n");
+			dev_err(&scp_pdev->dev, "Can't create rpmsg_device\n");
 			continue;
 		}
 
 		info->registered = true;
 	}
-	mutex_unlock(&subdev->channels_lock);
+	mutex_unlock(&mtk_subdev->channels_lock);
 }
 
 static int mtk_rpmsg_create_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
@@ -276,7 +247,7 @@ static int mtk_rpmsg_ns_cb(struct rpmsg_device *rpdev, void *data, int len,
 {
 	struct rpmsg_ns_msg *msg = data;
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = priv;
-	struct device *dev = &mtk_subdev->pdev->dev;
+	struct device *dev = &mtk_subdev->scp_pdev->dev;
 
 	int ret;
 
@@ -313,18 +284,16 @@ static int mtk_rpmsg_ns_cb(struct rpmsg_device *rpdev, void *data, int len,
 int mtk_rpmsg_prepare(struct rproc_subdev *subdev)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
+	struct platform_device *scp_pdev = mtk_subdev->scp_pdev;
 
 	/* a dedicated endpoint handles the name service msgs */
-	if (mtk_subdev->info->ns_ipi_id >= 0) {
-		mtk_subdev->ns_ept =
-			__rpmsg_create_ept(mtk_subdev, NULL, mtk_rpmsg_ns_cb,
-					   mtk_subdev,
-					   mtk_subdev->info->ns_ipi_id);
-		if (!mtk_subdev->ns_ept) {
-			dev_err(&mtk_subdev->pdev->dev,
-				"failed to create name service endpoint\n");
-			return -ENOMEM;
-		}
+	mtk_subdev->ns_ept =
+		__rpmsg_create_ept(scp_pdev, NULL, mtk_rpmsg_ns_cb, mtk_subdev,
+				   SCP_IPI_NS_SERVICE);
+	if (!mtk_subdev->ns_ept) {
+		dev_err(&scp_pdev->dev,
+			"failed to create name service endpoint\n");
+		return -ENOMEM;
 	}
 
 	return 0;
@@ -334,10 +303,9 @@ void mtk_rpmsg_stop(struct rproc_subdev *subdev, bool crashed)
 {
 	struct mtk_rpmsg_channel_info *info, *next;
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
-	struct device *dev = &mtk_subdev->pdev->dev;
+	struct device *dev = &mtk_subdev->scp_pdev->dev;
 
-	if (mtk_subdev->ns_ept)
-		mtk_rpmsg_destroy_ept(mtk_subdev->ns_ept);
+	mtk_rpmsg_destroy_ept(mtk_subdev->ns_ept);
 	cancel_work_sync(&mtk_subdev->register_work);
 
 	mutex_lock(&mtk_subdev->channels_lock);
@@ -362,8 +330,8 @@ void mtk_rpmsg_stop(struct rproc_subdev *subdev, bool crashed)
 }
 
 struct rproc_subdev *
-mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
-			      struct mtk_rpmsg_info *info)
+mtk_rpmsg_create_rproc_subdev(struct platform_device *scp_pdev,
+			      struct rproc *scp_rproc)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev;
 
@@ -371,10 +339,10 @@ mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
 	if (!mtk_subdev)
 		return NULL;
 
-	mtk_subdev->pdev = pdev;
+	mtk_subdev->scp_pdev = scp_pdev;
+	mtk_subdev->scp_rproc = scp_rproc;
 	mtk_subdev->subdev.prepare = mtk_rpmsg_prepare;
 	mtk_subdev->subdev.stop = mtk_rpmsg_stop;
-	mtk_subdev->info = info;
 	INIT_LIST_HEAD(&mtk_subdev->channels);
 	INIT_WORK(&mtk_subdev->register_work,
 		  mtk_register_device_work_function);

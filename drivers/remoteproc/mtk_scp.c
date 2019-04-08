@@ -19,7 +19,7 @@
 #include "remoteproc_internal.h"
 
 #define MAX_CODE_SIZE 0x500000
-#define SCP_FW_END 0x7C000
+#define SCP_FW_BASE 0x800
 
 struct platform_device *scp_get_pdev(struct platform_device *pdev)
 {
@@ -73,7 +73,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 	}
 
 	memcpy_fromio(tmp_data, &rcv_obj->share_buf, rcv_obj->len);
-	ipi_desc[rcv_obj->id].handler(tmp_data,
+	ipi_desc[rcv_obj->id].handler(&tmp_data[0],
 				      rcv_obj->len,
 				      ipi_desc[rcv_obj->id].priv);
 	scp->ipi_id_ack[rcv_obj->id] = true;
@@ -82,7 +82,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 
 static int scp_ipi_init(struct mtk_scp *scp)
 {
-	size_t send_offset = SCP_FW_END - sizeof(struct share_obj);
+	size_t send_offset = SCP_FW_BASE - sizeof(struct share_obj);
 	size_t recv_offset = send_offset - sizeof(struct share_obj);
 
 	/* Disable SCP to host interrupt */
@@ -142,61 +142,6 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 	return IRQ_HANDLED;
 }
 
-int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
-{
-	struct device *dev = &rproc->dev;
-	struct elf32_hdr *ehdr;
-	struct elf32_phdr *phdr;
-	int i, ret = 0;
-	const u8 *elf_data = fw->data;
-
-	ehdr = (struct elf32_hdr *)elf_data;
-	phdr = (struct elf32_phdr *)(elf_data + ehdr->e_phoff);
-
-	/* go through the available ELF segments */
-	for (i = 0; i < ehdr->e_phnum; i++, phdr++) {
-		u32 da = phdr->p_paddr;
-		u32 memsz = phdr->p_memsz;
-		u32 filesz = phdr->p_filesz;
-		u32 offset = phdr->p_offset;
-		void __iomem *ptr;
-
-		if (phdr->p_type != PT_LOAD)
-			continue;
-
-		dev_dbg(dev, "phdr: type %d da 0x%x memsz 0x%x filesz 0x%x\n",
-			phdr->p_type, da, memsz, filesz);
-
-		if (filesz > memsz) {
-			dev_err(dev, "bad phdr filesz 0x%x memsz 0x%x\n",
-				filesz, memsz);
-			ret = -EINVAL;
-			break;
-		}
-
-		if (offset + filesz > fw->size) {
-			dev_err(dev, "truncated fw: need 0x%x avail 0x%zx\n",
-				offset + filesz, fw->size);
-			ret = -EINVAL;
-			break;
-		}
-
-		/* grab the kernel address for this device address */
-		ptr = rproc_da_to_va(rproc, da, memsz);
-		if (!ptr) {
-			dev_err(dev, "bad phdr da 0x%x mem 0x%x\n", da, memsz);
-			ret = -EINVAL;
-			break;
-		}
-
-		/* put the segment where the remote processor expects it */
-		if (phdr->p_filesz)
-			scp_memcpy_aligned(ptr, elf_data + phdr->p_offset,
-					   filesz);
-	}
-
-	return ret;
-}
 
 static void verb_memcpy(void *dest, __const void *src, __kernel_size_t n) {
 	pr_info("Copy %llx <- %llx 0x%x\n", (long)dest, (long)src, (int)n);
@@ -351,7 +296,7 @@ static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
 			return (__force void *)(scp->sram_base + offset);
 	} else if (da >= scp->sram_size &&
 		   da < (scp->sram_size + MAX_CODE_SIZE)) {
-		offset = da;
+		offset = da - scp->sram_size;
 		if (offset >= 0 && (offset + len) < MAX_CODE_SIZE)
 			return scp->cpu_addr + offset;
 	} else {
@@ -431,7 +376,7 @@ static struct scp_reserve_mblock scp_reserve_mblock[] = {
 	},
 };
 
-static int scp_reserve_mem_init(struct mtk_scp *scp)
+int scp_reserve_mem_init(struct mtk_scp *scp)
 {
 	enum scp_reserve_mem_id_t id;
 	phys_addr_t accumlate_memory_size = 0;
@@ -464,8 +409,7 @@ static int scp_reserve_memory_ioremap(struct mtk_scp *scp)
 	enum scp_reserve_mem_id_t id;
 	phys_addr_t accumlate_memory_size = 0;
 
-	scp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(scp_mem_base_phys,
-							    scp_mem_size);
+	scp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(scp_mem_base_phys, scp_mem_size);
 
 	dev_info(scp->dev,
 		 "virt:0x%llx - 0x%llx (0x%llx)\n",
@@ -558,18 +502,10 @@ static int scp_map_memory_region(struct mtk_scp *scp)
 	return 0;
 }
 
-static struct mtk_rpmsg_info mtk_scp_rpmsg_info = {
-	.send_ipi = scp_ipi_send,
-	.register_ipi = scp_ipi_register,
-	.unregister_ipi = scp_ipi_unregister,
-	.ns_ipi_id = SCP_IPI_NS_SERVICE,
-};
-
 static void scp_add_rpmsg_subdev(struct mtk_scp *scp)
 {
-	scp->rpmsg_subdev =
-		mtk_rpmsg_create_rproc_subdev(to_platform_device(scp->dev),
-					      &mtk_scp_rpmsg_info);
+	scp->rpmsg_subdev = mtk_rpmsg_create_rproc_subdev(
+		to_platform_device(scp->dev), scp->rproc);
 	if (scp->rpmsg_subdev)
 		rproc_add_subdev(scp->rproc, scp->rpmsg_subdev);
 }

@@ -669,7 +669,7 @@
 			clocks = <&infracfg CLK_INFRA_SCPSYS>;
 			clock-names = "main";
 			memory-region = <&scp_mem_reserved>;
-			status = "disabled";
+			status = "okay";
 		};
 
 		auxadc: auxadc@11001000 {

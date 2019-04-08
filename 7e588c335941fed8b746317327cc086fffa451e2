@@ -22,6 +22,30 @@
       "revId": "7e588c335941fed8b746317327cc086fffa451e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1204be_d798ebd3",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167942
+      },
+      "writtenOn": "2019-04-08T19:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bd51d1_ed4f1432",
+      "range": {
+        "startLine": 3,
+        "startChar": 8,
+        "endLine": 3,
+        "endChar": 11
+      },
+      "revId": "7e588c335941fed8b746317327cc086fffa451e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

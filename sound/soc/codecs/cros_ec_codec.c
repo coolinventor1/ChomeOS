@@ -20,14 +20,36 @@
 #include <sound/soc.h>
 #include <sound/tlv.h>
 
+#include "cros_ec_codec.h"
+
 /*
  * struct cros_ec_codec_priv - ChromeOS EC codec driver private data.
  * @dev:		Device structure used in sysfs.
  * @ec_device:		cros_ec_device structure to talk to the physical device.
+ * @controls:		Aggregation of controls.
+ * @num_controls:	Number of controls.
+ * @dapm_widgets:	Aggregation of DAPM widgets.
+ * @num_dapm_widgets:	Number of DAPM widgets.
+ * @dapm_routes:	Aggregation of DAPM routes.
+ * @num_dapm_routes:	Number of DAPM routes.
+ * @dai_drivers:	Aggregation of DAI drivers.
+ * @num_dai_drivers:	Number of DAI drivers.
  */
 struct cros_ec_codec_priv {
 	struct device *dev;
 	struct cros_ec_device *ec_device;
+
+	struct snd_kcontrol_new *controls;
+	size_t num_controls;
+
+	struct snd_soc_dapm_widget *dapm_widgets;
+	size_t num_dapm_widgets;
+
+	struct snd_soc_dapm_route *dapm_routes;
+	size_t num_dapm_routes;
+
+	struct snd_soc_dai_driver *dai_drivers;
+	size_t num_dai_drivers;
 };
 
 static int send_ec_host_command(struct cros_ec_device *ec_dev, uint32_t cmd,
@@ -62,6 +84,7 @@ error:
 	return ret;
 }
 
+/* EC_CODEC_FEATURE_DMIC */
 static int dmic_get_gain(struct snd_kcontrol *kcontrol,
 			 struct snd_ctl_elem_value *ucontrol)
 {
@@ -126,6 +149,7 @@ static struct snd_kcontrol_new dmic_controls[] = {
 				   dmic_gain_tlv),
 };
 
+/* EC_CODEC_FEATURE_I2S_RX */
 static int i2s_rx_hw_params(struct snd_pcm_substream *substream,
 			    struct snd_pcm_hw_params *params,
 			    struct snd_soc_dai *dai)
@@ -287,11 +311,147 @@ struct snd_soc_dai_driver i2s_rx_dai_drivers[] = {
 	},
 };
 
-static const struct snd_soc_component_driver cros_ec_component_driver = {
-	.dapm_widgets		= i2s_rx_dapm_widgets,
-	.num_dapm_widgets	= ARRAY_SIZE(i2s_rx_dapm_widgets),
-	.dapm_routes		= i2s_rx_dapm_routes,
-	.num_dapm_routes	= ARRAY_SIZE(i2s_rx_dapm_routes),
+static const struct {
+	uint32_t feature;
+	struct snd_kcontrol_new *controls;
+	size_t num_controls;
+	struct snd_soc_dapm_widget *dapm_widgets;
+	size_t num_dapm_widgets;
+	struct snd_soc_dapm_route *dapm_routes;
+	size_t num_dapm_routes;
+	struct snd_soc_dai_driver *dai_drivers;
+	size_t num_dai_drivers;
+} feature_table[] = {
+	{
+		.feature = EC_CODEC_FEATURE_DMIC,
+		.controls = dmic_controls,
+		.num_controls = ARRAY_SIZE(dmic_controls),
+	},
+	{
+		.feature = EC_CODEC_FEATURE_I2S_RX,
+		.dapm_widgets = i2s_rx_dapm_widgets,
+		.num_dapm_widgets = ARRAY_SIZE(i2s_rx_dapm_widgets),
+		.dapm_routes = i2s_rx_dapm_routes,
+		.num_dapm_routes = ARRAY_SIZE(i2s_rx_dapm_routes),
+		.dai_drivers = i2s_rx_dai_drivers,
+		.num_dai_drivers = ARRAY_SIZE(i2s_rx_dai_drivers),
+	},
+};
+
+static int parse_features(struct cros_ec_codec_priv *priv)
+{
+	struct device *dev = priv->dev;
+	uint32_t features;
+	int i, val, ret;
+
+	if (device_property_read_u32(dev, "features", &features) < 0) {
+		dev_err(dev, "Failed to read 'features'\n");
+		return -EINVAL;
+	}
+
+	dev_dbg(dev, "features = %x\n", features);
+
+	priv->num_controls = 0;
+	priv->num_dapm_widgets = 0;
+	priv->num_dapm_routes = 0;
+	priv->num_dai_drivers = 0;
+
+	if (features & EC_CODEC_FEATURE_DMIC) {
+		struct soc_mixer_control *control;
+
+		ret = device_property_read_u32(dev, "max-dmic-gain", &val);
+		if (ret) {
+			dev_err(dev, "Failed to read 'max-dmic-gain'\n");
+			return ret;
+		}
+
+		control = (struct soc_mixer_control *)
+				dmic_controls[DMIC_CTL_GAIN].private_value;
+		control->max = val;
+		control->platform_max = val;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(feature_table); ++i) {
+		if (!(features & feature_table[i].feature))
+			continue;
+
+		priv->num_controls += feature_table[i].num_controls;
+		priv->num_dapm_widgets += feature_table[i].num_dapm_widgets;
+		priv->num_dapm_routes += feature_table[i].num_dapm_routes;
+		priv->num_dai_drivers += feature_table[i].num_dai_drivers;
+	}
+
+	dev_dbg(dev, "num of controls: %zd\n", priv->num_controls);
+	dev_dbg(dev, "num of dapm widgets: %zd\n", priv->num_dapm_widgets);
+	dev_dbg(dev, "num of dapm routes: %zd\n", priv->num_dapm_routes);
+	dev_dbg(dev, "num of dai drivers: %zd\n", priv->num_dai_drivers);
+
+	if (!priv->num_dai_drivers)
+		return 0;
+
+	priv->controls = devm_kcalloc(dev, priv->num_controls,
+				      sizeof(struct snd_kcontrol_new),
+				      GFP_KERNEL);
+	if (!priv->controls)
+		return -ENOMEM;
+
+	priv->dapm_widgets = devm_kcalloc(dev, priv->num_dapm_widgets,
+					  sizeof(struct snd_soc_dapm_widget),
+					  GFP_KERNEL);
+	if (!priv->dapm_widgets)
+		return -ENOMEM;
+
+	priv->dapm_routes = devm_kcalloc(dev, priv->num_dapm_routes,
+					 sizeof(struct snd_soc_dapm_route),
+					 GFP_KERNEL);
+	if (!priv->dapm_routes)
+		return -ENOMEM;
+
+	priv->dai_drivers = devm_kcalloc(dev, priv->num_dai_drivers,
+					 sizeof(struct snd_soc_dai_driver),
+					 GFP_KERNEL);
+	if (!priv->dai_drivers)
+		return -ENOMEM;
+
+	priv->num_controls = 0;
+	priv->num_dapm_widgets = 0;
+	priv->num_dapm_routes = 0;
+	priv->num_dai_drivers = 0;
+
+	for (i = 0; i < ARRAY_SIZE(feature_table); ++i) {
+		if (!(features & feature_table[i].feature))
+			continue;
+
+		memcpy(&priv->controls[priv->num_controls],
+		       feature_table[i].controls,
+		       feature_table[i].num_controls *
+		       sizeof(struct snd_kcontrol_new));
+		priv->num_controls += feature_table[i].num_controls;
+
+		memcpy(&priv->dapm_widgets[priv->num_dapm_widgets],
+		       feature_table[i].dapm_widgets,
+		       feature_table[i].num_dapm_widgets *
+		       sizeof(struct snd_soc_dapm_widget));
+		priv->num_dapm_widgets += feature_table[i].num_dapm_widgets;
+
+		memcpy(&priv->dapm_routes[priv->num_dapm_routes],
+		       feature_table[i].dapm_routes,
+		       feature_table[i].num_dapm_routes *
+		       sizeof(struct snd_soc_dapm_route));
+		priv->num_dapm_routes += feature_table[i].num_dapm_routes;
+
+		memcpy(&priv->dai_drivers[priv->num_dai_drivers],
+		       feature_table[i].dai_drivers,
+		       feature_table[i].num_dai_drivers *
+		       sizeof(struct snd_soc_dai_driver));
+		priv->num_dai_drivers += feature_table[i].num_dai_drivers;
+	}
+
+	return 0;
+}
+
+static struct snd_soc_component_driver cros_ec_codec_component_driver = {
+	.name = "cros-ec-codec",
 };
 
 static int cros_ec_codec_platform_probe(struct platform_device *pdev)
@@ -299,8 +459,7 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_device = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_codec_priv *priv;
-	int ret, val;
-	struct soc_mixer_control *control;
+	int ret;
 
 	priv = devm_kzalloc(dev, sizeof(struct cros_ec_codec_priv), GFP_KERNEL);
 	if (!priv)
@@ -309,22 +468,25 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 	priv->dev = dev;
 	priv->ec_device = ec_device;
 
-	ret = device_property_read_u32(dev, "max-dmic-gain", &val);
+	ret = parse_features(priv);
 	if (ret) {
-		dev_err(dev, "Failed to read 'max-dmic-gain'\n");
+		dev_err(dev, "Failed to parse features\n");
 		return ret;
 	}
 
-	control = (struct soc_mixer_control *)
-		dmic_controls[DMIC_CTL_GAIN].private_value;
-	control->max = val;
-	control->platform_max = val;
-
 	platform_set_drvdata(pdev, priv);
 
-	return snd_soc_register_component(dev, &cros_ec_component_driver,
-					  i2s_rx_dai_drivers,
-					  ARRAY_SIZE(i2s_rx_dai_drivers));
+	cros_ec_codec_component_driver.controls = priv->controls;
+	cros_ec_codec_component_driver.num_controls = priv->num_controls;
+	cros_ec_codec_component_driver.dapm_widgets = priv->dapm_widgets;
+	cros_ec_codec_component_driver.num_dapm_widgets =
+		priv->num_dapm_widgets;
+	cros_ec_codec_component_driver.dapm_routes = priv->dapm_routes;
+	cros_ec_codec_component_driver.num_dapm_routes = priv->num_dapm_routes;
+
+	return snd_soc_register_component(dev, &cros_ec_codec_component_driver,
+					  priv->dai_drivers,
+					  priv->num_dai_drivers);
 }
 
 static int cros_ec_codec_platform_remove(struct platform_device *pdev)

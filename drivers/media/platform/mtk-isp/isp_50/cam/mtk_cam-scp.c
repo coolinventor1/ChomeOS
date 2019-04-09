@@ -103,7 +103,6 @@ static void isp_composer_deinit(struct mtk_isp_p1_ctx *isp_ctx)
 
 	atomic_set(&isp_ctx->ipi_occupied, 0);
 	atomic_set(&isp_ctx->composing_frame, 0);
-	atomic_set(&isp_ctx->scp_state, SCP_STATE_INVALID);
 	mutex_destroy(&isp_ctx->composer_tx_lock);
 
 	dma_unmap_sg_attrs(&p1_dev->pdev->dev, isp_ctx->sgtable.sgl,
@@ -185,14 +184,6 @@ static int isp_composer_tx_work(void *data)
 		atomic_dec(&composer_txlist->queue_cnt);
 		spin_unlock(&composer_txlist->lock);
 
-		if (atomic_read(&isp_ctx->scp_state) == SCP_STATE_INVALID) {
-			dev_err(dev,
-				"ignore IPI type: %d, SCP state %d!\n",
-				isp_composer_work->type,
-				atomic_read(&isp_ctx->scp_state));
-			kfree(isp_composer_work);
-			continue;
-		}
 		if (isp_composer_work->type == SCP_ISP_CMD) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
 			scp_ipi_send
@@ -274,10 +265,6 @@ static int isp_composer_rx_work(void *data)
 		spin_unlock_irqrestore(&isp_ctx->composer_evts_lock, flags);
 
 		switch (ipi_msg.cmd_id) {
-		case ISP_CMD_SCP_STATE:
-			atomic_set(&isp_ctx->scp_state,
-				   ipi_msg.cmd_data[0]);
-			break;
 		case ISP_CMD_ACK:
 			ipi_queue_occupied =
 				atomic_dec_return(&isp_ctx->ipi_occupied);
@@ -338,8 +325,6 @@ int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
 	struct device *dev = &p1_dev->pdev->dev;
 	int ret;
 
-	atomic_set(&isp_ctx->scp_state, SCP_STATE_INVALID);
-
 	ret = scp_ipi_register(p1_dev->scp_pdev,
 			       SCP_IPI_ISP_CMD,
 			       isp_composer_handler,
@@ -381,7 +366,6 @@ int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
 
 	atomic_set(&isp_ctx->ipi_occupied, 0);
 	atomic_set(&isp_ctx->composing_frame, 0);
-	atomic_set(&isp_ctx->scp_state, SCP_STATE_BOOTING);
 	atomic_set(&isp_ctx->cmd_queued, 0);
 
 	return 0;
@@ -461,7 +445,8 @@ void isp_composer_hw_config(struct mtk_isp_p1_ctx *isp_ctx,
 
 	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_CONFIG;
-	memcpy(&composer_tx_cmd.cmd_data[0], config_param,
+	memcpy(&composer_tx_cmd.frameparam,
+	       config_param,
 	       sizeof(struct p1_config_param));
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 }
@@ -472,7 +457,7 @@ void isp_composer_stream(struct mtk_isp_p1_ctx *isp_ctx, int on)
 
 	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_STREAM;
-	memcpy(&composer_tx_cmd.cmd_data[0], &on, sizeof(on));
+	memcpy(&composer_tx_cmd.is_stream_on, &on, sizeof(on));
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 }
 

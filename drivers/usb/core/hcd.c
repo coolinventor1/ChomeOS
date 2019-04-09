@@ -1119,10 +1119,6 @@ static int register_root_hub(struct usb_hcd *hcd)
 		spin_lock_irq (&hcd_root_hub_lock);
 		hcd->rh_registered = 1;
 		spin_unlock_irq (&hcd_root_hub_lock);
-
-		/* Did the HC die before the root hub was registered? */
-		if (HCD_DEAD(hcd))
-			usb_hc_died (hcd);	/* This time clean up */
 	}
 	mutex_unlock(&usb_bus_idr_lock);
 
@@ -2368,6 +2364,11 @@ static void hcd_died_work(struct work_struct *work)
 	/* Notify user space that the host controller has died */
 	kobject_uevent_env(&hcd->self.root_hub->dev.kobj, KOBJ_CHANGE,
 			   (char *[]){ "DEAD=1", NULL });
+
+	if (hcd->shared_hcd)
+		usb_remove_hcd(hcd->shared_hcd);
+
+	usb_remove_hcd(hcd);
 }
 
 /* Workqueue routine for root-hub remote wakeup */
@@ -2935,6 +2936,13 @@ int usb_add_hcd(struct usb_hcd *hcd,
 		       retval);
 		goto error_create_attr_group;
 	}
+
+	/* Did the HC die before the root hub was added? */
+	if (HCD_DEAD(hcd)) {
+		retval = -ENODEV;
+		goto error_create_attr_group;
+	}
+
 	if (hcd->uses_new_polling && HCD_POLL_RH(hcd))
 		usb_hcd_poll_rh_status(hcd);
 
@@ -3003,6 +3011,9 @@ void usb_remove_hcd(struct usb_hcd *hcd)
 	struct usb_device *rhdev = hcd->self.root_hub;
 
 	dev_info(hcd->self.controller, "remove, state %x\n", hcd->state);
+
+	if (!hcd->rh_registered)
+		return;
 
 	usb_get_dev(rhdev);
 	sysfs_remove_group(&rhdev->dev.kobj, &usb_bus_attr_group);

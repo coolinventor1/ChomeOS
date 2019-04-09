@@ -80,12 +80,15 @@ build_one() {
 	local config
 	local archconfdir="${confdir}/${arch}"
 	local flavourconfigs=( $(cd "${archconfdir}" && echo *.flavour.config) )
+	make -j O="${O}" ARCH="${kernarch}" alldefconfig
+	mv "${O}/.config" "${archconfdir}/alldef.config"
 
 	# Merge configs
 	# We merge base.config + common.config + <flavour>.flavour.config
 
 	for config in "${flavourconfigs[@]}"; do
 		cat \
+			"${archconfdir}/alldef.config" \
 			"${base_conf}" \
 			"${archconfdir}/common.config" \
 			"${archconfdir}/${config}" \
@@ -127,12 +130,17 @@ build_one() {
 			;;
 		esac
 
-		cat "${O}/.config" > "${archconfdir}/${config}"
+		# Compute the difference against the defconfig for the architecture.
+		cat "${O}/.config" "${archconfdir}/alldef.config" \
+			"${archconfdir}/alldef.config" | sort | uniq -u \
+			>"${archconfdir}/${config}"
+
 		if [[ "${keep}" == "1" ]]; then
 			# oldconfig is probably redundant because .config is
 		        # likely formatted already at this point, however
 		        # this only take a split-second and could flag some
 		        # issues.
+			mv "${archconfdir}/${config}" "${O}/.config"
 			make -j O="${O}" ARCH=${kernarch} "$@" oldconfig
 			make -j O="${O}" ARCH=${kernarch} "$@" savedefconfig
 			mv "${O}"/.config "CONFIGS/${arch}-${config}"
@@ -140,6 +148,7 @@ build_one() {
 		fi
 	done
 
+	rm -f "${archconfdir}/alldef.config"
 	echo "Running splitconfig for ${arch}"
 	echo
 

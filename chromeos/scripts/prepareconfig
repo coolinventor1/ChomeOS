@@ -16,7 +16,43 @@ outputfile="${2:-.config}"
 archconfdir=$(dirname ${flavourconf})
 arch=$(basename ${archconfdir})
 
+# Map debian archs to kernel archs.
+case "${arch}" in
+armel) kernarch="arm" ;;
+*)     kernarch="${arch}" ;;
+esac
+
+if [[ "${arch}" == "arm64" ]]; then
+    prefix=aarch64
+    compiler=clang
+    cross="${prefix}-cros-linux-gnu"
+elif [[ "${arch}" == "x86_64" ]]; then
+    prefix=x86_64
+    compiler=clang
+    cross="${prefix}-cros-linux-gnu"
+elif [[ "${arch}" == "i386" ]]; then
+    # Not really supported
+    prefix=i686
+    compiler=gcc
+    cross="${prefix}-pc-linux-gnu"
+elif [[ "${arch}" == "armel" ]]; then
+    prefix=armv7a
+    compiler=gcc
+    cross="${prefix}-cros-linux-gnueabi"
+fi
+
+set -- \
+    LD="${cross}-ld" \
+    CC="${cross}-${compiler}" \
+    CXX="${cross}-g++"
+
+O="$(dirname "${outputfile}")"
+mkdir -p "${O}"
+make -j O="${O}" ARCH="${kernarch}" alldefconfig
+mv "${O}/.config" "${O}/.alldefconfig"
+
 # Generate .config
-cat "${family}/config/base.config" \
+cat "${O}/.alldefconfig" \
+    "${family}/config/base.config" \
     "${archconfdir}/common.config" \
     "${flavourconf}" > "${outputfile}"

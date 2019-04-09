@@ -166,7 +166,6 @@ struct isp_device {
 };
 
 struct mtk_isp_p1_ctx {
-	atomic_t vpu_state;
 	struct isp_queue composer_txlist;
 	struct isp_thread composer_tx_thread;
 	atomic_t cmd_queued;

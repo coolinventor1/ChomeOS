@@ -24,9 +24,6 @@
 #define MAX_META_DMA_PORT	8
 #define MAX_META_DMA_NODES	4
 
-/* describes the maximum size of a payload */
-#define MTK_IPI_CMD_SIZE	272
-
 struct img_size {
 	__u32 w;        /* unit:pixel */
 	__u32 h;        /* unit:pixel */
@@ -127,29 +124,20 @@ enum mtk_isp_scp_CMD {
 	ISP_CMD_STREAM,
 	ISP_CMD_DEINIT,
 	ISP_CMD_ACK,
-	ISP_CMD_VPU_STATE,
 	ISP_CMD_FRAME_ACK,
 	ISP_CMD_RESERVED,
 };
 
 struct mtk_isp_scp_p1_cmd {
 	__u8 cmd_id;
-	__u64 drv_data;
 	union {
 		/* isp_ipi_frameparam */
 		struct isp_init_info frameparam;
 		struct p1_config_param config_param;
-		__u8 cmd_data[MTK_IPI_CMD_SIZE - sizeof(__u8) - sizeof(__u64)];
 		__u8 is_stream_on;
 		struct isp_ack_info ack_info;
 	};
 } __packed;
-
-enum mtk_isp_scp_p1_state {
-	VPU_ISP_STATE_INVALID = 0,
-	VPU_ISP_STATE_BOOTING,
-	VPU_ISP_STATE_RBREADY,
-};
 
 struct isp_scp_p1_param {
 	struct list_head list_entry;

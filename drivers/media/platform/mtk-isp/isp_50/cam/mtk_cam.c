@@ -737,13 +737,14 @@ int mtk_isp_open(struct device *dev)
 		p1_dev->vpu_pdev = scp_get_pdev(p1_dev->pdev);
 		if (!p1_dev->vpu_pdev) {
 			dev_err(dev, "Failed to get scp device\n");
-			return -EINVAL;
+			ret = -EINVAL;
+			goto err;
 		}
 		ret = of_property_read_u32(dev->of_node, "mediatek,scp",
 					   &rproc_phandle);
 		if (ret) {
 			dev_err(dev, "fail to get rproc_phandle:%d\n", ret);
-			return ret;
+			goto err;
 		}
 
 		p1_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
@@ -751,7 +752,8 @@ int mtk_isp_open(struct device *dev)
 			p1_dev->rproc_handle);
 		if (!p1_dev->rproc_handle) {
 			dev_err(dev, "fail to get rproc_handle\n");
-			return -EINVAL;
+			ret = -EINVAL;
+			goto err;
 		}
 
 		ret = rproc_boot(p1_dev->rproc_handle);
@@ -761,7 +763,7 @@ int mtk_isp_open(struct device *dev)
 			 * otherwise it is failed
 			 */
 			dev_err(dev, "rproc_boot failed:%d\n", ret);
-			return -EINVAL;
+			goto err;
 		}
 
 		pm_runtime_get_sync(dev);
@@ -773,16 +775,19 @@ int mtk_isp_open(struct device *dev)
 
 		ret = isp_init_context(p1_dev);
 		if (ret)
-			return ret;
+			goto err;
 		ret = isp_composer_init(isp_ctx);
 		if (ret)
-			return ret;
+			goto err;
 		ret = isp_composer_hw_init(isp_ctx);
 		if (ret)
-			return ret;
+			goto err;
 	}
 
 	return 0;
+err:
+	atomic_dec_return(&isp_ctx->isp_user_cnt);
+	return ret;
 }
 
 int mtk_isp_release(struct device *dev)

@@ -193,7 +193,7 @@ static void mtk_dip_notify(void *data)
 				frameparam);
 
 	if (frameparam->state == FRAME_STATE_HW_TIMEOUT) {
-		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
 			 (void *)frameparam, sizeof(*frameparam), 0);
 		dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
 			frameparam->frame_no);
@@ -639,7 +639,7 @@ static void dip_submit_worker(struct work_struct *work)
 	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
 	       sizeof(dip_work->frameparams));
 
-	dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
+	dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
 		 (void *)&dip_work->frameparams,
 		 sizeof(dip_work->frameparams), 0);
 	num = atomic_inc_return(&dip_ctx->num_composing);
@@ -749,7 +749,7 @@ int dip_open_context(struct dip_device *dip_dev)
 	dev_dbg(&dip_dev->pdev->dev,
 		"scp_mem_va: %llx, pa: %llx\n", scp_mem_va, (u64)scp_mem_pa);
 
-	 scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
+	 scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP,
 	 		  dip_vpu_handler, NULL);
 	/* Add debug ID  */
 
@@ -1032,21 +1032,21 @@ int mtk_dip_open(struct platform_device *pdev)
 				"Failed to get VPU device\n");
 			return -EINVAL;
 		}
-		
+
 		if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
 					 &rproc_phandle)) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get scp device\n");
 			return  -EINVAL;
 		}
-		
+
 		dip_ctx->rproc_handle = rproc_get_by_phandle(rproc_phandle);
 
 		if (!dip_ctx->rproc_handle) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get DIP's rproc_handle\n");
 			return  -EINVAL;
-		} 
+		}
 
 		dev_info(&pdev->dev, "DIP rproc_phandle: %llx",
 			 (unsigned long long)dip_ctx->rproc_handle);
@@ -1071,7 +1071,7 @@ int mtk_dip_open(struct platform_device *pdev)
 		/* SCP only support 32bits address */
 		frameparam.drv_data = (u64)dip_ctx;
 		frameparam.state = FRAME_STATE_INIT;
-		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_INIT,
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
 			 (void *)&frameparam, sizeof(frameparam), 0);
 
 		dip_open_context(dip_dev);

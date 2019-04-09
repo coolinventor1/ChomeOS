@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebcddd67_6c7c5116",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-09T11:29:29Z",
+      "side": 1,
+      "message": "I\u0027d just remove pins_eint from mt8183-kukui.dtsi, not much purpose to keep them.",
+      "revId": "b23ee35fdf0fdbd87e0fe0011991cd8f1cf30b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -296,7 +296,7 @@ static inline struct it6505 *bridge_to_it6505(struct drm_bridge *bridge)
 }
 
 
-void it6505_init_fsm(struct it6505 *it6505)
+static void it6505_init_fsm(struct it6505 *it6505)
 {
 	it6505->aud_sel = AUDSEL;
 	it6505->aud_fs = AUDFS;
@@ -320,7 +320,7 @@ void it6505_init_fsm(struct it6505 *it6505)
 }
 
 #if (CHIP_VERSION == BX)
-void it6505_termination(struct it6505 *it6505, enum SWITCH s)
+static void it6505_termination(struct it6505 *it6505, enum SWITCH s)
 {
 	DRM_DEBUG_DRIVER("%s switch!!\n", __func__);
 	if (s) {
@@ -349,7 +349,7 @@ static bool dptx_getsinkhpd(struct it6505 *it6505)
 	return (value & 2) == 2;
 }
 
-void show_vid_info(struct it6505 *it6505)
+static void show_vid_info(struct it6505 *it6505)
 {
 	int HSyncPol, VSyncPol, InterLaced;
 	int HTotal, HDES, HDEW, HFPH, HSYNCW;
@@ -438,7 +438,7 @@ void show_vid_info(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER("VBackPorch = %d\n", VTotal - VDEW - VFPH - VSYNCW);
 }
 
-void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
+static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 {
 	unsigned int i = 0;
 	unsigned int reg06, reg07, reg08, reg0d, reg0e;
@@ -611,8 +611,8 @@ static int dptx_aux_r_edid(struct it6505 *it6505, unsigned int nosegw,
 	return 0;
 }
 
-unsigned int dptx_get_edidblock(struct it6505 *it6505, u8 *pedidbuff,
-				unsigned int blockno)
+static unsigned int dptx_get_edidblock(struct it6505 *it6505, u8 *pedidbuff,
+				       unsigned int blockno)
 {
 	ushort i;
 	unsigned int offset, checksum, value;
@@ -1133,7 +1133,7 @@ unlock:
 	mutex_unlock(&ctx->lock);
 }
 
-void dptx_init(struct it6505 *it6505)
+static void dptx_init(struct it6505 *it6505)
 {
 	dptxwr(it6505, 0x05, 0x3B);
 	usleep_range(1000, 2000);
@@ -1143,7 +1143,7 @@ void dptx_init(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER("this is %s end !!\n", __func__);
 }
 
-void it6505_int_mask(struct it6505 *it6505)
+static void it6505_int_mask(struct it6505 *it6505)
 {
 #if ENHDCP
 	dptxwr(it6505, 0x09, 0x1F);
@@ -1159,8 +1159,8 @@ void it6505_int_mask(struct it6505 *it6505)
 	dptxwr(it6505, 0x0B, 0x90);
 }
 
-void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
-		      unsigned int audch)
+static void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
+			     unsigned int audch)
 {
 	unsigned int audsrc;
 	/* I2S MODE */
@@ -1195,8 +1195,9 @@ void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
 	dptxwr(it6505, 0xB8, audsrc);
 }
 
-void dptx_set_aud_chsts(struct it6505 *it6505, enum it6505_aud_type audtype,
-			enum it6505_aud_fs audfs)
+static void dptx_set_aud_chsts(struct it6505 *it6505,
+			       enum it6505_aud_type audtype,
+			       enum it6505_aud_fs audfs)
 {
 	/* Channel Status */
 	dptxwr(it6505, 0xBF, audtype << 1);
@@ -1222,8 +1223,7 @@ void dptx_set_aud_chsts(struct it6505 *it6505, enum it6505_aud_type audtype,
 	}
 }
 
-
-void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
+static void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
 {
 	dptxwr(it6505, 0xf7, audch - 1);
 
@@ -1256,9 +1256,9 @@ void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
 	dptxset(it6505, 0xE8, 0x22, 0x22);
 }
 
-void it6505_set_audio(struct it6505 *it6505, enum it6505_aud_sel audsel,
-		      enum it6505_aud_type audtype, enum it6505_aud_fs audfs,
-		      unsigned int audch)
+static void it6505_set_audio(struct it6505 *it6505, enum it6505_aud_sel audsel,
+			     enum it6505_aud_type audtype,
+			     enum it6505_aud_fs audfs, unsigned int audch)
 {
 	/* Audio Clock Domain Reset */
 	dptxset(it6505, 0x05, 0x02, 0x02);
@@ -1351,7 +1351,8 @@ static int dptx_dpcdwr(struct it6505 *it6505, unsigned long offset,
 	return 0;
 }
 
-int it6505_get_sink_support_hdcp(struct it6505 *it6505)
+/*
+static int it6505_get_sink_support_hdcp(struct it6505 *it6505)
 {
 	unsigned int rddata;
 
@@ -1373,6 +1374,7 @@ int it6505_get_sink_support_hdcp(struct it6505 *it6505)
 	}
 	return it6505->cp_ready;
 }
+*/
 
 static void it6505_get_dpcd(struct it6505 *it6505)
 {
@@ -1519,7 +1521,7 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER(" ======== Parse DPCD END! ========\n");
 }
 
-void it6505_enable_hdcp(struct it6505 *it6505)
+static void it6505_enable_hdcp(struct it6505 *it6505)
 {
 	int i;
 	u8 c;
@@ -1566,7 +1568,7 @@ void it6505_enable_hdcp(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER("%s end !!\n", __func__);
 }
 
-void it6505_lanespeed_setup(struct it6505 *it6505)
+static void it6505_lanespeed_setup(struct it6505 *it6505)
 {
 	if (!it6505->hbr) {
 		dptxset(it6505, 0x16, 0x01, 1);
@@ -1577,7 +1579,7 @@ void it6505_lanespeed_setup(struct it6505 *it6505)
 	}
 }
 
-void it6505_lane_swap(struct it6505 *it6505)
+static void it6505_lane_swap(struct it6505 *it6505)
 {
 	int err;
 	union extcon_property_value property;
@@ -1624,18 +1626,18 @@ void it6505_lane_swap(struct it6505 *it6505)
 	}
 }
 
-void it6505_lane_config(struct it6505 *it6505)
+static void it6505_lane_config(struct it6505 *it6505)
 {
 	it6505_lanespeed_setup(it6505);
 	it6505_lane_swap(it6505);
 }
 
-void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
+static void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
 {
 	dptxset(it6505, 0x0F, 0x01, bank_id & BIT(0));
 }
 
-void it6505_set_ssc(struct it6505 *it6505)
+static void it6505_set_ssc(struct it6505 *it6505)
 {
 	dptxset(it6505, 0x16, 0x10, it6505->en_ssc << 4);
 	if (it6505->en_ssc) {
@@ -1657,13 +1659,13 @@ void it6505_set_ssc(struct it6505 *it6505)
 	}
 }
 
-void pclk_phase(struct it6505 *it6505)
+static void pclk_phase(struct it6505 *it6505)
 {
 	dptxset(it6505, 0x10, 0x03, PCLK_DELAY);
 	dptxset(it6505, 0x12, 0x10, PCLK_INV << 4);
 }
 
-void afe_driving_setting(struct it6505 *it6505)
+static void afe_driving_setting(struct it6505 *it6505)
 {
 	dptxset(it6505, 0x0F, 0x01, 0x01);
 	dptxwr(it6505, 0x7E, 0x93);
@@ -1672,9 +1674,9 @@ void afe_driving_setting(struct it6505 *it6505)
 	dptxset(it6505, 0x0F, 0x01, 0x00);
 }
 
-void dptx_output(struct it6505 *it6505, unsigned int HBR, unsigned int lane,
-		 unsigned int laneswap, unsigned int en_ssc,
-		 unsigned int EnhFraming)
+static void dptx_output(struct it6505 *it6505, unsigned int HBR,
+			unsigned int lane, unsigned int laneswap,
+			unsigned int en_ssc, unsigned int EnhFraming)
 {
 	dptxwr(it6505, 0x05, 0x13);
 	/* change bank 0 */
@@ -1762,7 +1764,7 @@ void dptx_output(struct it6505 *it6505, unsigned int HBR, unsigned int lane,
 }
 
 
-void dptx_sys_fsm(struct it6505 *it6505)
+static void dptx_sys_fsm(struct it6505 *it6505)
 {
 	unsigned int value, temp1, temp2, temp3;
 	unsigned int count, dpcd1[0x09], dpcd2[0x18];
@@ -2020,7 +2022,7 @@ static irqreturn_t it6505_hpd_threaded_handler(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-void sha1_digest(u8 *sha1_input, u8 size, u8 *output_av)
+static void sha1_digest(u8 *sha1_input, u8 size, u8 *output_av)
 {
 	struct shash_desc *desc;
 	struct sha1_state *sha1_st;
@@ -2055,7 +2057,7 @@ void sha1_digest(u8 *sha1_input, u8 size, u8 *output_av)
 	DRM_DEBUG_DRIVER("end %s", __func__);
 }
 
-void it6505_makeup_sha1_input(struct it6505 *it6505)
+static void it6505_makeup_sha1_input(struct it6505 *it6505)
 {
 	int msgcnt = 0, i;
 	unsigned long ksvlist;
@@ -2122,7 +2124,7 @@ void it6505_makeup_sha1_input(struct it6505 *it6505)
 	it6505->shainput[63] = (8 * msgcnt) & 0xFF;
 }
 
-void it6505_check_sha1_result(struct it6505 *it6505)
+static void it6505_check_sha1_result(struct it6505 *it6505)
 {
 	unsigned int i, value;
 
@@ -2161,7 +2163,7 @@ void it6505_check_sha1_result(struct it6505 *it6505)
 	}
 }
 
-void hpd_irq(struct it6505 *it6505)
+static void hpd_irq(struct it6505 *it6505)
 {
 	unsigned int dpcd200, dpcd201, dpcd202, dpcd203;
 	unsigned int dpcd204, dpcd205, auxbusycnt, AuxBusy, value, reg55;
@@ -2317,7 +2319,7 @@ void hpd_irq(struct it6505 *it6505)
 	}
 }
 
-void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
+static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 {
 	unsigned int rddata, err;
 	union extcon_property_value property;
@@ -2419,7 +2421,7 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 #endif
 }
 
-void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
+static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 {
 	if (reg07 & BIT(0))
 		DRM_DEBUG_DRIVER("AUX PC Request Fail Interrupt\n");
@@ -2461,7 +2463,7 @@ void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 #endif
 }
 
-void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
+static void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 {
 	if (reg08 & BIT(4)) {
 		DRM_DEBUG_DRIVER("Link Training Fail Interrupt\n");
@@ -2508,7 +2510,7 @@ void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 	}
 }
 
-void it6505_dptx_irq(struct it6505 *it6505)
+static void it6505_dptx_irq(struct it6505 *it6505)
 {
 	unsigned int reg06, reg07, reg08, reg0d;
 

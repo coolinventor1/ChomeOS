@@ -267,11 +267,11 @@ static int dptxwr(struct it6505 *it6505, unsigned int reg_addr,
 }
 
 static int dptxset(struct it6505 *it6505, unsigned int reg, unsigned int mask,
-		   unsigned int setvalue)
+		   unsigned int value)
 {
 	int err;
 
-	err = regmap_update_bits(it6505->regmap, reg, mask, setvalue);
+	err = regmap_update_bits(it6505->regmap, reg, mask, value);
 	if (err < 0) {
 		DRM_ERROR("%s write fail err %d\n", __func__, err);
 		return err;
@@ -345,62 +345,62 @@ static bool dptx_getsinkhpd(struct it6505 *it6505)
 
 static void show_vid_info(struct it6505 *it6505)
 {
-	int HSyncPol, VSyncPol, InterLaced;
-	int HTotal, HDES, HDEW, HFPH, HSYNCW;
-	int VTotal, VDES, VDEW, VFPH, VSYNCW;
+	int hsync_pol, vsync_pol, interlaced;
+	int htotal, hdes, hdew, hfph, hsyncw;
+	int vtotal, vdes, vdew, vfph, vsyncw;
 	int rddata, rddata1, i;
-	int PCLK, sum;
+	int pclk, sum;
 
 	usleep_range(10000, 15000);
 	dptxwr(it6505, 0x0F, 0x00);
 	dptxrd(it6505, 0xa0, &rddata);
-	HSyncPol = rddata & BIT(0);
-	VSyncPol = (rddata & BIT(2)) >> 2;
-	InterLaced = (rddata & BIT(4)) >> 4;
+	hsync_pol = rddata & BIT(0);
+	vsync_pol = (rddata & BIT(2)) >> 2;
+	interlaced = (rddata & BIT(4)) >> 4;
 
 	dptxrd(it6505, 0xa1, &rddata);
 	dptxrd(it6505, 0xa2, &rddata1);
-	HTotal = ((rddata1 & 0x1F) << 8) + rddata;
+	htotal = ((rddata1 & 0x1F) << 8) + rddata;
 
 	dptxrd(it6505, 0xa3, &rddata);
 	dptxrd(it6505, 0xa4, &rddata1);
 
-	HDES = ((rddata1 & 0x1F) << 8) + rddata;
+	hdes = ((rddata1 & 0x1F) << 8) + rddata;
 
 	dptxrd(it6505, 0xa5, &rddata);
 	dptxrd(it6505, 0xa6, &rddata1);
 
-	HDEW = ((rddata1 & 0x1F) << 8) + rddata;
+	hdew = ((rddata1 & 0x1F) << 8) + rddata;
 
 	dptxrd(it6505, 0xa7, &rddata);
 	dptxrd(it6505, 0xa8, &rddata1);
 
-	HFPH = ((rddata1 & 0x1F) << 8) + rddata;
+	hfph = ((rddata1 & 0x1F) << 8) + rddata;
 
 	dptxrd(it6505, 0xa9, &rddata);
 	dptxrd(it6505, 0xaa, &rddata1);
 
-	HSYNCW = ((rddata1 & 0x1F) << 8) + rddata;
+	hsyncw = ((rddata1 & 0x1F) << 8) + rddata;
 
 	dptxrd(it6505, 0xab, &rddata);
 	dptxrd(it6505, 0xac, &rddata1);
-	VTotal = ((rddata1 & 0x0F) << 8) + rddata;
+	vtotal = ((rddata1 & 0x0F) << 8) + rddata;
 
 	dptxrd(it6505, 0xad, &rddata);
 	dptxrd(it6505, 0xae, &rddata1);
-	VDES = ((rddata1 & 0x0F) << 8) + rddata;
+	vdes = ((rddata1 & 0x0F) << 8) + rddata;
 
 	dptxrd(it6505, 0xaf, &rddata);
 	dptxrd(it6505, 0xb0, &rddata1);
-	VDEW = ((rddata1 & 0x0F) << 8) + rddata;
+	vdew = ((rddata1 & 0x0F) << 8) + rddata;
 
 	dptxrd(it6505, 0xb1, &rddata);
 	dptxrd(it6505, 0xb2, &rddata1);
-	VFPH = ((rddata1 & 0x0F) << 8) + rddata;
+	vfph = ((rddata1 & 0x0F) << 8) + rddata;
 
 	dptxrd(it6505, 0xb3, &rddata);
 	dptxrd(it6505, 0xb4, &rddata1);
-	VSYNCW = ((rddata1 & 0x0F) << 8) + rddata;
+	vsyncw = ((rddata1 & 0x0F) << 8) + rddata;
 
 	sum = 0;
 	for (i = 0; i < 100; i++) {
@@ -416,20 +416,20 @@ static void show_vid_info(struct it6505 *it6505)
 	}
 
 	sum /= 100;
-	PCLK = 13500 * 2048 / sum;
+	pclk = 13500 * 2048 / sum;
 
 	DRM_DEBUG_DRIVER("\n----------Video Input Timing----------\n");
-	DRM_DEBUG_DRIVER("PCLK = %d.%dMHz\n", PCLK / 1000, PCLK % 1000);
-	DRM_DEBUG_DRIVER("HTotal = %d\n", HTotal);
-	DRM_DEBUG_DRIVER("HActive = %d\n", HDEW);
-	DRM_DEBUG_DRIVER("HFrontPorch = %d\n", HFPH);
-	DRM_DEBUG_DRIVER("HSyncWidth = %d\n", HSYNCW);
-	DRM_DEBUG_DRIVER("HBackPorch = %d\n", HTotal - HDEW - HFPH - HSYNCW);
-	DRM_DEBUG_DRIVER("VTotal = %d\n", VTotal);
-	DRM_DEBUG_DRIVER("VActive = %d\n", VDEW);
-	DRM_DEBUG_DRIVER("VFrontPorch = %d\n", VFPH);
-	DRM_DEBUG_DRIVER("VSyncWidth = %d\n", VSYNCW);
-	DRM_DEBUG_DRIVER("VBackPorch = %d\n", VTotal - VDEW - VFPH - VSYNCW);
+	DRM_DEBUG_DRIVER("PCLK = %d.%dMHz\n", pclk / 1000, pclk % 1000);
+	DRM_DEBUG_DRIVER("HTotal = %d\n", htotal);
+	DRM_DEBUG_DRIVER("HActive = %d\n", hdew);
+	DRM_DEBUG_DRIVER("HFrontPorch = %d\n", hfph);
+	DRM_DEBUG_DRIVER("HSyncWidth = %d\n", hsyncw);
+	DRM_DEBUG_DRIVER("HBackPorch = %d\n", htotal - hdew - hfph - hsyncw);
+	DRM_DEBUG_DRIVER("VTotal = %d\n", vtotal);
+	DRM_DEBUG_DRIVER("VActive = %d\n", vdew);
+	DRM_DEBUG_DRIVER("VFrontPorch = %d\n", vfph);
+	DRM_DEBUG_DRIVER("VSyncWidth = %d\n", vsyncw);
+	DRM_DEBUG_DRIVER("VBackPorch = %d\n", vtotal - vdew - vfph - vsyncw);
 }
 
 static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
@@ -640,17 +640,17 @@ static unsigned int dptx_get_edidblock(struct it6505 *it6505, u8 *pedidbuff,
 
 static u8 it6505_get_extension_num(struct it6505 *it6505)
 {
-	unsigned int checksum = 0, retrytime = 0, reg0D;
+	unsigned int checksum = 0, retrytime = 0, reg0d;
 	u8 buff[EDID_LENGTH];
 
 	DRM_DEBUG_DRIVER("start %s!\n", __func__);
 
 	do {
-		dptxrd(it6505, 0x0D, &reg0D);
+		dptxrd(it6505, 0x0D, &reg0d);
 		checksum = dptx_get_edidblock(it6505, buff, 0);
 		retrytime++;
 		DRM_DEBUG_DRIVER("read EDID %d time", retrytime);
-		if (!(reg0D & BIT(1))) {
+		if (!(reg0d & BIT(1))) {
 			dptx_sys_chg(it6505, SYS_UNPLUG);
 			break;
 		}
@@ -664,7 +664,7 @@ static u8 it6505_get_extension_num(struct it6505 *it6505)
 static struct edid *it6505_get_edid(struct it6505 *it6505)
 {
 	unsigned int checksum = 0, retrytime = 0;
-	unsigned int i, block, reg0D, total_size;
+	unsigned int i, block, reg0d, total_size;
 	u8 *pedidbuff = kmalloc(EDID_LENGTH, GFP_KERNEL);
 
 	DRM_DEBUG_DRIVER("start %s", __func__);
@@ -688,7 +688,7 @@ static struct edid *it6505_get_edid(struct it6505 *it6505)
 		DRM_DEBUG_DRIVER("Read block 0x%x", i);
 		retrytime = 0;
 		do {
-			dptxrd(it6505, 0x0D, &reg0D);
+			dptxrd(it6505, 0x0D, &reg0d);
 			checksum = dptx_get_edidblock(
 				it6505, pedidbuff + i * EDID_LENGTH, i);
 			DRM_DEBUG_DRIVER("%s in block %d %s",
@@ -696,7 +696,7 @@ static struct edid *it6505_get_edid(struct it6505 *it6505)
 					 checksum ? "and read again!" : "!");
 			retrytime++;
 			DRM_DEBUG_DRIVER("read EDID %d time", retrytime);
-			if (!(reg0D & BIT(1))) {
+			if (!(reg0d & BIT(1))) {
 				dptx_sys_chg(it6505, SYS_UNPLUG);
 				break;
 			}
@@ -713,7 +713,7 @@ static int it6505_get_modes(struct drm_connector *connector)
 	struct it6505 *ctx = connector_to_it6505(connector);
 	int err, num_modes = 0;
 	u8 *p;
-	unsigned int reg9F, reg0D;
+	unsigned int reg9f, reg0d;
 
 	DRM_DEBUG_DRIVER("start %s", __func__);
 	err = it6505_poweron(ctx);
@@ -729,14 +729,14 @@ static int it6505_get_modes(struct drm_connector *connector)
 	DRM_DEBUG_DRIVER("ctx->edid not exist\n");
 	DRM_DEBUG_DRIVER("call it6505_get_edid to get EDID!\n");
 	mutex_lock(&ctx->lock);
-	dptxrd(ctx, 0x0D, &reg0D);
-	if (reg0D & BIT(1))
+	dptxrd(ctx, 0x0D, &reg0d);
+	if (reg0d & BIT(1))
 		dptx_sys_chg(ctx, SYS_HPD);
 	else
 		dptx_sys_chg(ctx, SYS_UNPLUG);
 	
-	dptxrd(ctx, 0x9F, &reg9F);
-	DRM_DEBUG_DRIVER("Aux status reg9F:0x%02x\n", reg9F);
+	dptxrd(ctx, 0x9F, &reg9f);
+	DRM_DEBUG_DRIVER("Aux status reg9F:0x%02x\n", reg9f);
 	ctx->edid = it6505_get_edid(ctx);
 	DRM_DEBUG_DRIVER("After it6505_get_edid, show the EDID:\n");
 	err = 256;
@@ -1519,7 +1519,7 @@ static void it6505_enable_hdcp(struct it6505 *it6505)
 {
 	int i;
 	u8 c;
-	unsigned long BKSV[5], bksv;
+	unsigned long bksvs[5], bksv;
 
 	DRM_DEBUG_DRIVER("%s start!!", __func__);
 	/* Disable CP_Desired */
@@ -1541,10 +1541,10 @@ static void it6505_enable_hdcp(struct it6505 *it6505)
 	dptxset(it6505, 0x39, 0x30, 0x00);
 
 	for (i = 0; i < 5; i++)
-		BKSV[i] = dptx_dpcdrd(it6505, 0x68000 + i);
+		bksvs[i] = dptx_dpcdrd(it6505, 0x68000 + i);
 
-	bksv = BKSV[0] + (BKSV[1] << 8) + (BKSV[2] << 16) + (BKSV[3] << 24) +
-	       (BKSV[4] << 32);
+	bksv = bksvs[0] + (bksvs[1] << 8) + (bksvs[2] << 16) +
+	       (bksvs[3] << 24) + (bksvs[4] << 32);
 	DRM_DEBUG_DRIVER("Sink BKSV = 0x%lx", bksv);
 
 	/* Select An Generator */
@@ -1668,9 +1668,9 @@ static void afe_driving_setting(struct it6505 *it6505)
 	dptxset(it6505, 0x0F, 0x01, 0x00);
 }
 
-static void dptx_output(struct it6505 *it6505, unsigned int HBR,
+static void dptx_output(struct it6505 *it6505, unsigned int hbr,
 			unsigned int lane, unsigned int laneswap,
-			unsigned int en_ssc, unsigned int EnhFraming)
+			unsigned int en_ssc, unsigned int en_hframe)
 {
 	dptxwr(it6505, 0x05, 0x13);
 	/* change bank 0 */
@@ -1724,7 +1724,7 @@ static void dptx_output(struct it6505 *it6505, unsigned int HBR,
 
 	it6505_set_ssc(it6505);
 
-	if (EnhFraming)
+	if (en_hframe)
 		dptxwr(it6505, 0xD3, 0x33);
 	else
 		dptxwr(it6505, 0xD3, 0x32);
@@ -1763,16 +1763,16 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 	unsigned int value, temp1, temp2, temp3;
 	unsigned int count, dpcd1[0x09], dpcd2[0x18];
 	unsigned int temp, i, dpcdstart = 0x100;
-	int ret, reg0D, reg9F;
+	int ret, reg0d, reg9f;
 #if ENHDCP
-	unsigned int Ar0_low, Ar0_high, Br0_low, Br0_high;
+	unsigned int ar0_low, ar0_high, br0_low, br0_high;
 #endif
 
 	DRM_DEBUG_DRIVER("%s start state: %d\n", __func__, it6505->status);
 
-	dptxrd(it6505, 0x0D, &reg0D);
+	dptxrd(it6505, 0x0D, &reg0d);
 
-	if (it6505->status != SYS_UNPLUG && !(reg0D & BIT(1)))
+	if (it6505->status != SYS_UNPLUG && !(reg0d & BIT(1)))
 		dptx_sys_chg(it6505, SYS_UNPLUG);
 
 	switch (it6505->status) {
@@ -1784,8 +1784,8 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 
 	case SYS_HPD:
 		DRM_DEBUG_DRIVER("Is in SYS_HPD!!\n");
-		dptxrd(it6505, 0x9f, &reg9F);
-		DRM_DEBUG_DRIVER("Aux channel status reg9F=0x%02x\n", reg9F);
+		dptxrd(it6505, 0x9f, &reg9f);
+		DRM_DEBUG_DRIVER("Aux channel status reg9F=0x%02x\n", reg9f);
 		/* GETDPCD */
 		it6505_get_dpcd(it6505);
 		it6505_parse_dpcd(it6505);
@@ -1894,15 +1894,15 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 #if ENHDCP
 	case SYS_ReHDCP:
 		msleep(600);
-		dptxrd(it6505, 0x3B, &Ar0_low);
-		dptxrd(it6505, 0x3C, &Ar0_high);
-		dptxrd(it6505, 0x45, &Br0_low);
-		dptxrd(it6505, 0x46, &Br0_high);
+		dptxrd(it6505, 0x3B, &ar0_low);
+		dptxrd(it6505, 0x3C, &ar0_high);
+		dptxrd(it6505, 0x45, &br0_low);
+		dptxrd(it6505, 0x46, &br0_high);
 		DRM_DEBUG_DRIVER("Before EnableHDCP\n");
-		DRM_DEBUG_DRIVER("Ar0_low:%x, Ar0_high:%x\n", Ar0_low,
-				 Ar0_high);
-		DRM_DEBUG_DRIVER("Br0_low:%x, Br0_high:%x\n", Br0_low,
-				 Br0_high);
+		DRM_DEBUG_DRIVER("Ar0_low:%x, Ar0_high:%x\n", ar0_low,
+				 ar0_high);
+		DRM_DEBUG_DRIVER("Br0_low:%x, Br0_high:%x\n", br0_low,
+				 br0_high);
 		it6505_enable_hdcp(it6505);
 		msleep(200);
 		DRM_DEBUG_DRIVER("SYS_ReHDCP end !!\n");
@@ -2160,7 +2160,7 @@ static void it6505_check_sha1_result(struct it6505 *it6505)
 static void hpd_irq(struct it6505 *it6505)
 {
 	unsigned int dpcd200, dpcd201, dpcd202, dpcd203;
-	unsigned int dpcd204, dpcd205, auxbusycnt, AuxBusy, value, reg55;
+	unsigned int dpcd204, dpcd205, aux_busy_cnt, aux_busy, value, reg55;
 	int ret;
 #ifdef SHA_DEBUG
 	int i;
@@ -2204,17 +2204,17 @@ static void hpd_irq(struct it6505 *it6505)
 
 				dptxset(it6505, 0x39, 0x02, 0x02);
 
-				auxbusycnt = 0;
+				aux_busy_cnt = 0;
 				do {
 					usleep_range(1000, 1500);
 
-					auxbusycnt++;
+					aux_busy_cnt++;
 					ret = dptxrd(it6505, 0x2B, &value);
-					AuxBusy = (value & BIT(5)) >> 5;
-				} while (AuxBusy == 1 && auxbusycnt < 20);
+					aux_busy = (value & BIT(5)) >> 5;
+				} while (aux_busy == 1 && aux_busy_cnt < 20);
 
 
-				if (AuxBusy) {
+				if (aux_busy) {
 					DRM_DEBUG_DRIVER("AUX Busy Period!");
 				} else {
 					msleep(1000);

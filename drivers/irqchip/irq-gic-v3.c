@@ -347,6 +347,7 @@ static u64 gic_mpidr_to_affinity(unsigned long mpidr)
 static asmlinkage void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
 {
 	u32 irqnr;
+	static int cnt = 0;
 
 	do {
 		irqnr = gic_read_iar();
@@ -358,6 +359,11 @@ static asmlinkage void __exception_irq_entry gic_handle_irq(struct pt_regs *regs
 				gic_write_eoir(irqnr);
 			else
 				isb();
+
+			if (cnt++ > 50000) {
+				pr_emerg("gic_handle_irq %d\n", irqnr);
+				cnt = 0;
+			}
 
 			err = handle_domain_irq(gic_data.domain, irqnr, regs);
 			if (err) {

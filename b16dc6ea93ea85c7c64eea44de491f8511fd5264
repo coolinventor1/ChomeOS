@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "0b720438_dfb0ef32",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2019-04-10T21:41:48Z",
+      "side": 1,
+      "message": "There isn\u0027t a big agreement whether you should use c or c++ style for source files, however, there was a big discussion and Linus ended saying that he prefers the c++ style. I\u0027m still unsure about which is preferred and you can find examples of both. But if you want to upstream this, just do like is done on the other files in the platform/chrome/cros_ec*\n\nNote that in the platform/chrome/wilco we use // + c style (which to be honest, now I like most) but we started using the other format in platform/chrome/cros_ec* so let\u0027s be coherent and continue using that for now. If at some point we decide to switch we will switch all the files.\n\nBTW, I find this patchset really interesting, so please, send upstream ;-)",
+      "parentUuid": "b9f2cc45_020a7c4c",
+      "revId": "b16dc6ea93ea85c7c64eea44de491f8511fd5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bed821b_7f88b62e",
         "filename": "drivers/platform/chrome/cros_ec_trace.h",
         "patchSetId": 4

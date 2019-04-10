@@ -2,35 +2,28 @@
 /*
  * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  */
+#include <linux/bits.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/extcon.h>
-#include <linux/interrupt.h>
+#include <linux/fs.h>
+#include <linux/gpio/consumer.h>
 #include <linux/i2c.h>
+#include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
-#include <linux/of_gpio.h>
-#include <linux/of_irq.h>
-#include <linux/of_platform.h>
 #include <linux/regmap.h>
-#include <linux/types.h>
-#include <linux/gpio/consumer.h>
 #include <linux/regulator/consumer.h>
-#include <linux/mfd/cros_ec.h>
-#include <linux/mfd/cros_ec_commands.h>
-#include <linux/spi/spi.h>
-#include <linux/fs.h>
-#include <linux/bits.h>
-#include <linux/of_platform.h>
+#include <linux/types.h>
+#include <crypto/hash.h>
+#include <crypto/sha.h>
 #include <drm/drmP.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_edid.h>
-#include <crypto/sha.h>
-#include <crypto/hash.h>
 
 #define AX 0
 #define BX 1

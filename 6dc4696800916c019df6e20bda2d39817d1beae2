@@ -22,6 +22,30 @@
       "revId": "6dc4696800916c019df6e20bda2d39817d1beae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9747f72c_ad0d6630",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T16:56:21Z",
+      "side": 1,
+      "message": "lol, oops",
+      "parentUuid": "f037a7e0_b9c5a009",
+      "range": {
+        "startLine": 2943,
+        "startChar": 7,
+        "endLine": 2943,
+        "endChar": 30
+      },
+      "revId": "6dc4696800916c019df6e20bda2d39817d1beae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

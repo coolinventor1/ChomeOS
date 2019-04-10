@@ -124,6 +124,135 @@ trace_print_symbols_seq(struct trace_seq *p, unsigned long val,
 }
 EXPORT_SYMBOL(trace_print_symbols_seq);
 
+/**
+ * Iterates the symbol list looking for a matching value.
+ */
+static const struct trace_print_flags *
+trace_find_symbol(const struct trace_print_flags symbols[], unsigned long value)
+{
+	const struct trace_print_flags *symbol;
+	for (symbol = symbols; symbol && symbol->name; symbol++) {
+		if (symbol->mask != value)
+			continue;
+		return symbol;
+	}
+
+	return NULL;
+}
+
+/**
+ * trace_print_register - Prints all the fields of a register.
+ *
+ * This is a hybrid method that combines the functionality of
+ * trace_print_flags_seq and trace_print_symbols_seq. It supports printing
+ * bit fields, enum fields, and numeric fields.
+ *
+ * Given the following register definition:
+ *   * 0   - Enabled
+ *   * 1   - Width, 0 = 1-bits, 1 = 4-bits
+ *   * 2:3 - DMA, 0 = None, 1 = SDMA, 2 = ADMA, 3 = ADMA2
+ *   * 4:7 - Timeout Counter
+ *
+ * The register fields could be defined as follows:
+ *
+ *   const struct trace_print_field reg[] = {
+ *     {1<<0, "ENABLED"},
+ *     {
+ *       .mask = 1<<1,
+ *       .name = "WIDTH",
+ *       .symbols = (const struct trace_print_flags[]) {
+ *         {0, "1-BIT"},
+ *         {1, "4-BIT"},
+ *         {}
+ *       }
+ *     }, {
+ *       .mask = 3<<2,
+ *       .symbols = (const struct trace_print_flags[]) {
+ *         {0, "NONE"},
+ *         {1, "SDMA"},
+ *         {2, "ADMA"},
+ *         {3, "ADMA2"},
+ *         {}
+ *       }
+ *     },
+ *     {0xF<<4, "TIMEOUT"}
+ *   }
+ *
+ * This would print out the following given value 0xAB:
+ *
+ * ENABLED: 1 | WIDTH: 4-BIT | ADMA | TIMEOUT: 0xA
+ *
+ * @p: trace buffer
+ * @fields: Array of fields that describe the register. Must be terminated with
+ *          an empty value.
+ * @val: register value
+ * @mask: Mask that defines the bits present in @val. Useful if only a subset
+ *        of the register was read. Any fields that fall outside of the mask
+ *        will not be printed.
+ */
+const char *trace_print_register(struct trace_seq *p,
+				 const struct trace_print_field fields[],
+				 unsigned long val, const unsigned long mask)
+{
+	const char *ret = trace_seq_buffer_ptr(p);
+	/*
+	 * trace_seq_printf appends a null. We don't want to prematurely
+	 * terminate the string, so we use snprintf instead.
+	 */
+	char buffer[32];
+	unsigned long fval;
+	unsigned int count = 0;
+	const struct trace_print_field *field;
+	const struct trace_print_flags *symbol;
+
+	for (field = fields; field->mask; field++) {
+		/* Make sure the field mask is within the accessed bits */
+		if ((mask & field->mask) != field->mask)
+			continue;
+
+		if (count)
+			trace_seq_puts(p, " | ");
+
+		count++;
+
+		trace_seq_puts(p, field->name ? field->name : "?");
+		trace_seq_puts(p, ": ");
+
+		fval = val & field->mask;
+		fval >>= ffs(field->mask) - 1;
+
+		val &= ~field->mask;
+
+		symbol = trace_find_symbol(field->symbols, fval);
+
+		if (symbol) {
+			trace_seq_puts(p, symbol->name);
+		} else {
+			if (fval == 0) {
+				trace_seq_puts(p, "0");
+			} else if (fval == 1) {
+				trace_seq_puts(p, "1");
+			} else {
+				snprintf(buffer, sizeof(buffer), "%#x", fval);
+				trace_seq_puts(p, buffer);
+			}
+		}
+	}
+
+	/* Print any left over bits */
+	if (val) {
+		if (count)
+			trace_seq_puts(p, " | ");
+		snprintf(buffer, sizeof(buffer), "%#x", fval);
+		trace_seq_puts(p, buffer);
+	}
+
+	trace_seq_putc(p, 0);
+
+	return ret;
+}
+EXPORT_SYMBOL(trace_print_register);
+
 #if BITS_PER_LONG == 32
 const char *
 trace_print_flags_seq_u64(struct trace_seq *p, const char *delim,

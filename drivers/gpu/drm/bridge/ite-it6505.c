@@ -195,7 +195,7 @@ struct it6505 {
 	u8 downstreamrepeater;
 	u8 am0[8];
 	u8 binfo[2];
-	u8 ksvlist[5*12];
+	u8 ksvlist[5 * 12];
 	unsigned int sha[5];
 	unsigned int w[80];
 	u8 shainput[64];
@@ -228,15 +228,15 @@ static const struct regmap_config it6505_bridge_regmap_config = {
 	.cache_type = REGCACHE_NONE,
 };
 
-static int dptxrd(struct it6505 *it6505,
-		unsigned int reg_addr, unsigned int *value)
+static int dptxrd(struct it6505 *it6505, unsigned int reg_addr,
+		  unsigned int *value)
 {
 	int err;
 
 	err = regmap_read(it6505->regmap, reg_addr, value);
 	if (err < 0) {
-		DRM_ERROR("%s read fail err reg_addr[0x%x] err:%d\n",
-			__func__, reg_addr, err);
+		DRM_ERROR("%s read fail err reg_addr[0x%x] err:%d\n", __func__,
+			  reg_addr, err);
 		return err;
 	}
 
@@ -255,25 +255,24 @@ static void it6505_dump(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER("\n----------%s end----------\n\n", __func__);
 }
 
-static int dptxwr(struct it6505 *it6505,
-		unsigned int reg_addr, unsigned int reg_val)
+static int dptxwr(struct it6505 *it6505, unsigned int reg_addr,
+		  unsigned int reg_val)
 {
 	int err;
 
 	err = regmap_write(it6505->regmap, reg_addr, reg_val);
 
 	if (err < 0) {
-		DRM_ERROR(
-			"%s write fail err reg_addr[0x%x] = 0x%x err = %d\n",
-			__func__, reg_addr, reg_val, err);
+		DRM_ERROR("%s write fail err reg_addr[0x%x] = 0x%x err = %d\n",
+			  __func__, reg_addr, reg_val, err);
 		return err;
 	}
 
 	return 0;
 }
 
-static int dptxset(struct it6505 *it6505, unsigned int reg,
-		unsigned int mask, unsigned int setvalue)
+static int dptxset(struct it6505 *it6505, unsigned int reg, unsigned int mask,
+		   unsigned int setvalue)
 {
 	int err;
 
@@ -295,7 +294,6 @@ static inline struct it6505 *bridge_to_it6505(struct drm_bridge *bridge)
 {
 	return container_of(bridge, struct it6505, bridge);
 }
-
 
 void it6505_initfsm(struct it6505 *it6505)
 {
@@ -417,7 +415,7 @@ void show_vid_info(struct it6505 *it6505)
 
 		dptxrd(it6505, 0x13, &rddata);
 		dptxrd(it6505, 0x14, &rddata1);
-		rddata = ((rddata1 & 0x0F) << 8)+rddata;
+		rddata = ((rddata1 & 0x0F) << 8) + rddata;
 
 		sum += rddata;
 	}
@@ -497,7 +495,7 @@ void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 #ifdef TEST_MODE
 		it6505->it6505_drv_hold = 1;
 		DRM_DEBUG_DRIVER("set it6505_drv_hold:%d",
-			it6505->it6505_drv_hold);
+				 it6505->it6505_drv_hold);
 #endif
 		break;
 	case SYS_PWRDN:
@@ -547,15 +545,15 @@ static int dptx_auxwait(struct it6505 *it6505)
 
 	if (status & 0x03) {
 		DRM_ERROR("Failed to wait for AUX channel (status: 0x%x)\n",
-			status);
+			  status);
 		return -ETIMEDOUT;
 	}
 
 	return 0;
 }
 
-static int dptx_aux_r_edid(struct it6505 *it6505,
-		unsigned int nosegw, unsigned int block, unsigned int offset)
+static int dptx_aux_r_edid(struct it6505 *it6505, unsigned int nosegw,
+			   unsigned int block, unsigned int offset)
 {
 	unsigned int value, status;
 	int ret;
@@ -585,8 +583,7 @@ static int dptx_aux_r_edid(struct it6505 *it6505,
 
 		ret = dptxrd(it6505, 0x9f, &status);
 		if (ret) {
-			DRM_DEBUG_DRIVER("AUX channel failed : %d !\n",
-				ret);
+			DRM_DEBUG_DRIVER("AUX channel failed : %d !\n", ret);
 			return ret;
 		}
 
@@ -596,17 +593,16 @@ static int dptx_aux_r_edid(struct it6505 *it6505,
 			return 0;
 		case 1:
 			DRM_DEBUG_DRIVER("defer > 7 times status: 0x%x!!!\n",
-				status);
+					 status);
 			return -ETIMEDOUT;
 
 		case 2:
 			DRM_DEBUG_DRIVER("Nack response status: 0x%x!!!\n",
-				status);
+					 status);
 			return -ETIMEDOUT;
 
 		default:
-			DRM_DEBUG_DRIVER("timeout status: 0x%x!!!\n",
-				status);
+			DRM_DEBUG_DRIVER("timeout status: 0x%x!!!\n", status);
 			return -ETIMEDOUT;
 		}
 
@@ -615,7 +611,7 @@ static int dptx_aux_r_edid(struct it6505 *it6505,
 }
 
 unsigned int dptx_getedidblock(struct it6505 *it6505, u8 *pedidbuff,
-	unsigned int blockno)
+			       unsigned int blockno)
 {
 	ushort i;
 	unsigned int offset, checksum, value;
@@ -632,8 +628,8 @@ unsigned int dptx_getedidblock(struct it6505 *it6505, u8 *pedidbuff,
 		for (i = 0; i < 8; i++) {
 			dptxrd(it6505, 0x2f, &value);
 			pedidbuff[offset + i] = value;
-			DRM_DEBUG_DRIVER("%s[%d][%d]: 0x%x !!\n",
-				__func__, blockno, i, value);
+			DRM_DEBUG_DRIVER("%s[%d][%d]: 0x%x !!\n", __func__,
+					 blockno, i, value);
 		}
 	}
 	/* disable pc aux access */
@@ -665,7 +661,7 @@ static u8 it6505_get_extension_num(struct it6505 *it6505)
 		}
 	} while (checksum != 0 && retrytime < EDIDRETRYTIME);
 
-	DRM_DEBUG_DRIVER("extension number:%d",buff[0x7e]);
+	DRM_DEBUG_DRIVER("extension number:%d", buff[0x7e]);
 	DRM_DEBUG_DRIVER("end %s!\n", __func__);
 	return buff[0x7e];
 }
@@ -698,11 +694,11 @@ static struct edid *it6505_get_edid(struct it6505 *it6505)
 		retrytime = 0;
 		do {
 			dptxrd(it6505, 0x0D, &reg0D);
-			checksum = dptx_getedidblock(it6505,
-				pedidbuff + i * EDID_LENGTH, i);
+			checksum = dptx_getedidblock(
+				it6505, pedidbuff + i * EDID_LENGTH, i);
 			DRM_DEBUG_DRIVER("%s in block %d %s",
-				checksum ? "Fake" : "True", i,
-				checksum ? "and read again!" : "!");
+					 checksum ? "Fake" : "True", i,
+					 checksum ? "and read again!" : "!");
 			retrytime++;
 			DRM_DEBUG_DRIVER("read EDID %d time", retrytime);
 			if (!(reg0D & BIT(1))) {
@@ -753,13 +749,13 @@ static int it6505_get_modes(struct drm_connector *connector)
 	while (err) {
 		DRM_DEBUG_DRIVER("err = %d\n", err);
 		DRM_DEBUG_DRIVER("0x%02x 0x%02x 0x%02x 0x%02x\n",
-			p[0], p[1], p[2], p[3]);
+				 p[0], p[1], p[2], p[3]);
 		DRM_DEBUG_DRIVER("0x%02x 0x%02x 0x%02x 0x%02x\n",
-			p[4], p[5], p[6], p[7]);
+				 p[4], p[5], p[6], p[7]);
 		DRM_DEBUG_DRIVER("0x%02x 0x%02x 0x%02x 0x%02x\n",
-			p[8], p[9], p[10], p[11]);
+				 p[8], p[9], p[10], p[11]);
 		DRM_DEBUG_DRIVER("0x%02x 0x%02x 0x%02x 0x%02x\n",
-			p[12], p[13], p[14], p[15]);
+				 p[12], p[13], p[14], p[15]);
 
 		err -= 16;
 		p += 16;
@@ -788,7 +784,7 @@ static const struct drm_connector_helper_funcs it6505_connector_helper_funcs = {
 };
 
 static enum drm_connector_status it6505_detect(struct drm_connector *connector,
-						bool force)
+					       bool force)
 {
 	struct it6505 *ctx = connector_to_it6505(connector);
 
@@ -855,9 +851,8 @@ static const struct drm_connector_funcs it6505_connector_funcs = {
  *}
  */
 
-
 static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
-					struct drm_dp_aux_msg *msg)
+				   struct drm_dp_aux_msg *msg)
 {
 	/* reserved code for future debug using */
 #ifdef ENAUX_TRANSFER_DEBUG
@@ -893,14 +888,14 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 		return err;
 
 	err = regmap_write(ctx->map[I2C_IDX_TX_P0], SP_DP_AUX_CH_CTRL1_REG,
-			ctrl1);
+			   ctrl1);
 	if (err)
 		return err;
 
 	/* Start transaction */
 	err = regmap_update_bits(ctx->map[I2C_IDX_TX_P0],
-				SP_DP_AUX_CH_CTRL2_REG, SP_ADDR_ONLY |
-				SP_AUX_EN, ctrl2);
+				 SP_DP_AUX_CH_CTRL2_REG,
+				 SP_ADDR_ONLY | SP_AUX_EN, ctrl2);
 	if (err)
 		return err;
 
@@ -913,8 +908,7 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 	if ((msg->size > 0) && (msg->request & DP_AUX_I2C_READ)) {
 		/* Read values from data buffer */
 		err = regmap_bulk_read(ctx->map[I2C_IDX_TX_P0],
-					SP_DP_BUF_DATA0_REG, buffer,
-					msg->size);
+				       SP_DP_BUF_DATA0_REG, buffer, msg->size);
 		if (err)
 			return err;
 	}
@@ -931,7 +925,7 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 }
 
 static int it6505_extcon_notifier(struct notifier_block *self,
-			unsigned long event, void *ptr)
+				  unsigned long event, void *ptr)
 {
 	struct it6505_dp_port *port =
 		container_of(self, struct it6505_dp_port, event_nb);
@@ -953,21 +947,19 @@ static void it6505_extcon_work(struct work_struct *work)
 
 	mutex_lock(&ctx->lock);
 	DRM_DEBUG_DRIVER("[%s] state:%d %s", __func__, state,
-			state ? "cable in": "cable out");
+			 state ? "cable in" : "cable out");
 	if (state > 0) {
-		DRM_DEBUG_DRIVER("[%s] state:%d",
-				__func__, state);
+		DRM_DEBUG_DRIVER("[%s] state:%d", __func__, state);
 		DRM_DEBUG_DRIVER("[%s] start to power on!", __func__);
 		it6505_poweron(ctx);
 	} else {
-		DRM_DEBUG_DRIVER("[%s] state:%d",
-				__func__, state);
+		DRM_DEBUG_DRIVER("[%s] state:%d", __func__, state);
 #ifdef ENPWRONOFF
 		DRM_DEBUG_DRIVER("[%s] start to power off!", __func__);
 		while (it6505_poweroff(ctx) &&
-			pwroffretry++ < PWROFFRETRYTIME) {
+		       pwroffretry++ < PWROFFRETRYTIME) {
 			DRM_DEBUG_DRIVER("power off it6505 fail! %d times",
-				pwroffretry);
+					 pwroffretry);
 		}
 		DRM_DEBUG_DRIVER("power off it6505 success!");
 #endif
@@ -983,8 +975,8 @@ static int use_notifier_module(struct it6505 *ctx)
 	DRM_DEBUG_DRIVER("[%s]", __func__);
 	port->event_nb.notifier_call = it6505_extcon_notifier;
 	INIT_WORK(&port->extcon_wq, it6505_extcon_work);
-	ret = devm_extcon_register_notifier(&ctx->client->dev,
-		port->extcon, EXTCON_DISP_DP, &port->event_nb);
+	ret = devm_extcon_register_notifier(&ctx->client->dev, port->extcon,
+					    EXTCON_DISP_DP, &port->event_nb);
 	if (ret) {
 		DRM_DEBUG_DRIVER("failed to register notifier for DP");
 		return ret;
@@ -1020,15 +1012,15 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 	}
 
 	err = drm_connector_init(bridge->dev, &ctx->connector,
-				&it6505_connector_funcs,
-				DRM_MODE_CONNECTOR_DisplayPort);
+				 &it6505_connector_funcs,
+				 DRM_MODE_CONNECTOR_DisplayPort);
 	if (err) {
 		DRM_ERROR("Failed to initialize connector: %d\n", err);
 		return err;
 	}
 
 	drm_connector_helper_add(&ctx->connector,
-				&it6505_connector_helper_funcs);
+				 &it6505_connector_helper_funcs);
 
 	err = drm_connector_register(&ctx->connector);
 	if (err) {
@@ -1038,8 +1030,7 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 
 	ctx->connector.polled = DRM_CONNECTOR_POLL_HPD;
 
-	err = drm_connector_attach_encoder(&ctx->connector,
-						bridge->encoder);
+	err = drm_connector_attach_encoder(&ctx->connector, bridge->encoder);
 	if (err) {
 		DRM_ERROR("Failed to link up connector to encoder: %d\n", err);
 		return err;
@@ -1052,8 +1043,9 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 	if (IS_ERR(extcon)){
 		DRM_DEBUG_DRIVER("%s can not get extcon device!", __func__);
 		return -EINVAL;
-	} else
+	} else {
 		DRM_DEBUG_DRIVER("%s get extcon device!", __func__);
+	}
 	port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
 	if (!port)
 		return -ENOMEM;
@@ -1074,7 +1066,7 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 
 static enum drm_mode_status
 it6505_bridge_mode_valid(struct drm_bridge *bridge,
-			const struct drm_display_mode *mode)
+			 const struct drm_display_mode *mode)
 {
 	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return MODE_NO_INTERLACE;
@@ -1087,7 +1079,7 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 }
 
 static int it6505_send_video_infoframe(struct it6505 *it6505,
-					struct hdmi_avi_infoframe *frame)
+				       struct hdmi_avi_infoframe *frame)
 {
 	u8 buffer[HDMI_INFOFRAME_HEADER_SIZE + HDMI_AVI_INFOFRAME_SIZE];
 	int err;
@@ -1114,8 +1106,8 @@ static int it6505_send_video_infoframe(struct it6505 *it6505,
 }
 
 static void it6505_bridge_mode_set(struct drm_bridge *bridge,
-				struct drm_display_mode *mode,
-				struct drm_display_mode *adjusted_mode)
+				   struct drm_display_mode *mode,
+				   struct drm_display_mode *adjusted_mode)
 {
 	struct it6505 *ctx = bridge_to_it6505(bridge);
 	struct hdmi_avi_infoframe frame;
@@ -1125,8 +1117,8 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 
 	DRM_DEBUG_DRIVER("%s\n", __func__);
 
-	err = drm_hdmi_avi_infoframe_from_display_mode(&frame,
-						adjusted_mode, false);
+	err = drm_hdmi_avi_infoframe_from_display_mode(&frame, adjusted_mode,
+						       false);
 	if (err) {
 		DRM_ERROR("Failed to setup AVI infoframe: %d\n", err);
 		goto unlock;
@@ -1166,15 +1158,16 @@ void iTE6505_INT_mask(struct it6505 *it6505)
 	dptxwr(it6505, 0x0B, 0x90);
 }
 
-void dptx_set_aud_fmt(struct it6505 *it6505,
-		enum it6505_aud_sel audsel, unsigned int audch)
+void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
+		      unsigned int audch)
 {
 	unsigned int audsrc;
 	/* I2S MODE */
-	dptxwr(it6505, 0xB9, (it6505->audwordlength << 5)
-		| (it6505->i2s_data_seq << 4) | (it6505->i2s_ws_channel << 3)
-		| (it6505->i2s_data_delay << 2) | (it6505->i2s_justified << 1)
-		| it6505->i2s_input_fmt);
+	dptxwr(it6505, 0xB9,
+	       (it6505->audwordlength << 5) | (it6505->i2s_data_seq << 4) |
+		       (it6505->i2s_ws_channel << 3) |
+		       (it6505->i2s_data_delay << 2) |
+		       (it6505->i2s_justified << 1) | it6505->i2s_input_fmt);
 	if (audsel == SPDIF) {
 		dptxwr(it6505, 0xBA, 0x00);
 		/* 0x30 = 128*FS */
@@ -1201,8 +1194,8 @@ void dptx_set_aud_fmt(struct it6505 *it6505,
 	dptxwr(it6505, 0xB8, audsrc);
 }
 
-void dptx_set_aud_chsts(struct it6505 *it6505,
-		enum it6505_aud_type audtype, enum it6505_aud_fs audfs)
+void dptx_set_aud_chsts(struct it6505 *it6505, enum it6505_aud_type audtype,
+			enum it6505_aud_fs audfs)
 {
 	/* Channel Status */
 	dptxwr(it6505, 0xBF, audtype << 1);
@@ -1262,10 +1255,9 @@ void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
 	dptxset(it6505, 0xE8, 0x22, 0x22);
 }
 
-
 void iTE6505_SetAudio(struct it6505 *it6505, enum it6505_aud_sel audsel,
-		enum it6505_aud_type audtype, enum it6505_aud_fs audfs,
-		unsigned int audch)
+		      enum it6505_aud_type audtype, enum it6505_aud_fs audfs,
+		      unsigned int audch)
 {
 	/* Audio Clock Domain Reset */
 	dptxset(it6505, 0x05, 0x02, 0x02);
@@ -1297,8 +1289,7 @@ void iTE6505_SetAudio(struct it6505 *it6505, enum it6505_aud_sel audsel,
  * DPCD Read and EDID
  ***************************************************************************/
 
-static unsigned int dptx_dpcdrd(struct it6505 *it6505,
-		unsigned long offset)
+static unsigned int dptx_dpcdrd(struct it6505 *it6505, unsigned long offset)
 {
 	unsigned int startadr0, startadr1, startadr2;
 
@@ -1324,8 +1315,8 @@ static unsigned int dptx_dpcdrd(struct it6505 *it6505,
 	return startadr0;
 }
 
-static int dptx_dpcdwr(struct it6505 *it6505,
-		unsigned long offset, unsigned long datain)
+static int dptx_dpcdwr(struct it6505 *it6505, unsigned long offset,
+		       unsigned long datain)
 {
 	unsigned int startadr0, startadr1, startadr2;
 
@@ -1389,8 +1380,8 @@ static void iTE6505_GetDPCD(struct it6505 *it6505)
 	DRM_DEBUG_DRIVER("\n ========== [DPCD] ===========\n");
 	for (offset = 0; offset < 0x10; offset++) {
 		it6505->dumpdpcd[offset] = dptx_dpcdrd(it6505, offset);
-		DRM_DEBUG_DRIVER("DPCD[0x%02x]=0x%02x ",
-			offset, it6505->dumpdpcd[offset]);
+		DRM_DEBUG_DRIVER("DPCD[0x%02x]=0x%02x ", offset,
+				 it6505->dumpdpcd[offset]);
 		if (offset == 0x07)
 			DRM_DEBUG_DRIVER("\n");
 	}
@@ -1402,7 +1393,7 @@ static void iTE6505_ParseDPCD(struct it6505 *it6505)
 	it6505->dpcd_rev = it6505->dumpdpcd[0];
 	DRM_DEBUG_DRIVER(" =========== Start Parse DPCD! !===========\n");
 	DRM_DEBUG_DRIVER("#########DPCD Rev.: %d.%d###########\n",
-		it6505->dpcd_rev >> 4, it6505->dpcd_rev & 0x0F);
+			 it6505->dpcd_rev >> 4, it6505->dpcd_rev & 0x0F);
 
 	switch (it6505->dumpdpcd[1]) {
 	case 0x06:
@@ -1411,8 +1402,9 @@ static void iTE6505_ParseDPCD(struct it6505 *it6505)
 			DRM_DEBUG_DRIVER("Not support HBR Mode");
 			DRM_DEBUG_DRIVER("will train LBR\n");
 			it6505->hbr = false;
-		} else
+		} else {
 			DRM_DEBUG_DRIVER("Training LBR\n");
+		}
 		break;
 
 	case 0x0A:
@@ -1421,8 +1413,9 @@ static void iTE6505_ParseDPCD(struct it6505 *it6505)
 			DRM_DEBUG_DRIVER("Support HBR Mode");
 			DRM_DEBUG_DRIVER("will train LBR\n");
 			it6505->hbr = false;
-		} else
+		} else {
 			DRM_DEBUG_DRIVER("Training HBR\n");
+		}
 		break;
 
 	case 0x14:
@@ -1439,27 +1432,29 @@ static void iTE6505_ParseDPCD(struct it6505 *it6505)
 		DRM_DEBUG_DRIVER("Maximum Lane Count : 1 lane\n");
 		if (it6505->lane > 1) {
 			DRM_DEBUG_DRIVER("Not support %d lane training\n",
-				it6505->lane);
+					 it6505->lane);
 			DRM_DEBUG_DRIVER("Training 1 lane\n");
 			it6505->lane = 1;
-		} else
+		} else {
 			DRM_DEBUG_DRIVER("Training %d lane!!\n", it6505->lane);
+		}
 		break;
 	case 2:
 		DRM_DEBUG_DRIVER("Maximum Lane Count : 2 lanes\n");
 		if (it6505->lane > 2) {
 			DRM_DEBUG_DRIVER("Not support %d lane training\n",
-				it6505->lane);
+					 it6505->lane);
 			DRM_DEBUG_DRIVER("Training 2 lane\n");
 			it6505->lane = 2;
-		} else
+		} else {
 			DRM_DEBUG_DRIVER("Training %d lane!!\n", it6505->lane);
+		}
 		break;
 	case 4:
 		DRM_DEBUG_DRIVER("Maximum Lane Count : 4 lanes\n");
 		if (it6505->lane > 4) {
 			DRM_DEBUG_DRIVER("Not support %d lane training\n",
-				it6505->lane);
+					 it6505->lane);
 			DRM_DEBUG_DRIVER("Training 4 lane\n");
 			it6505->lane = 4;
 		} else
@@ -1551,8 +1546,8 @@ void iTE6505_EnableHDCP(struct it6505 *it6505)
 	for (i = 0; i < 5; i++)
 		BKSV[i] = dptx_dpcdrd(it6505, 0x68000 + i);
 
-	bksv = BKSV[0] + (BKSV[1] << 8) + (BKSV[2] << 16)
-			+ (BKSV[3] << 24) + (BKSV[4] << 32);
+	bksv = BKSV[0] + (BKSV[1] << 8) + (BKSV[2] << 16) + (BKSV[3] << 24) +
+	       (BKSV[4] << 32);
 	DRM_DEBUG_DRIVER("Sink BKSV = 0x%lx", bksv);
 
 	/* Select An Generator */
@@ -1587,12 +1582,11 @@ void iTE6505_lane_swap(struct it6505 *it6505)
 	union extcon_property_value property;
 
 	if (it6505->hpd_status == 0) {
-		err = extcon_get_property(it6505->port->extcon,
-				EXTCON_DISP_DP,
-				EXTCON_PROP_USB_TYPEC_POLARITY, &property);
+		err = extcon_get_property(it6505->port->extcon, EXTCON_DISP_DP,
+					  EXTCON_PROP_USB_TYPEC_POLARITY,
+					  &property);
 		if (err) {
-			DRM_DEBUG_DRIVER("%s get property fail!",
-				__func__);
+			DRM_DEBUG_DRIVER("%s get property fail!", __func__);
 		}
 		it6505->laneswap = property.intval;
 		DRM_DEBUG_DRIVER("property.intval = 0x%d\n", property.intval);
@@ -1678,8 +1672,8 @@ void AFE_driving_setting(struct it6505 *it6505)
 }
 
 void dptx_output(struct it6505 *it6505, unsigned int HBR, unsigned int lane,
-		unsigned int laneswap, unsigned int en_ssc,
-		unsigned int EnhFraming)
+		 unsigned int laneswap, unsigned int en_ssc,
+		 unsigned int EnhFraming)
 {
 	dptxwr(it6505, 0x05, 0x13);
 	/* change bank 0 */
@@ -1777,8 +1771,7 @@ void dptx_sys_fsm(struct it6505 *it6505)
 	unsigned int Ar0_low, Ar0_high, Br0_low, Br0_high;
 #endif
 
-	DRM_DEBUG_DRIVER("%s start state: %d\n", __func__,
-		it6505->status);
+	DRM_DEBUG_DRIVER("%s start state: %d\n", __func__, it6505->status);
 
 	dptxrd(it6505, 0x0D, &reg0D);
 
@@ -1806,18 +1799,14 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		 */
 		it6505->cntfsm = TRAINFAILCNT;
 		DRM_DEBUG_DRIVER("will Train %s %d lanes\n",
-			it6505->hbr ? "HBR" : "LBR", it6505->lane);
+				 it6505->hbr ? "HBR" : "LBR", it6505->lane);
 		dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 		break;
 
 	case SYS_AUTOTRAIN:
 		DRM_DEBUG_DRIVER("%s in SYS_AUTOTRAIN!\n", __func__);
-		dptx_output(it6505,
-			it6505->hbr,
-			it6505->lane,
-			it6505->laneswap,
-			it6505->en_ssc,
-			it6505->en_hframe);
+		dptx_output(it6505, it6505->hbr, it6505->lane, it6505->laneswap,
+			    it6505->en_ssc, it6505->en_hframe);
 
 		/*
 		 * waiting for training down flag
@@ -1841,12 +1830,12 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		i = dpcdstart;
 		temp = ARRAY_SIZE(dpcd1);
 		DRM_DEBUG_DRIVER("SYS_WAIT state parse %d dpcd offset!\n",
-			temp + ARRAY_SIZE(dpcd2));
+				 temp + ARRAY_SIZE(dpcd2));
 
 		for (i = 0; i < temp; i++) {
 			dpcd1[i] = dptx_dpcdrd(it6505, dpcdstart + i);
-			DRM_DEBUG_DRIVER("dpcd[0x%02x]:0x%02x",
-								dpcdstart + i, dpcd1[i]);
+			DRM_DEBUG_DRIVER("dpcd[0x%02x]:0x%02x", dpcdstart + i,
+					 dpcd1[i]);
 		}
 		dpcdstart = 0x200;
 		i = dpcdstart;
@@ -1854,31 +1843,31 @@ void dptx_sys_fsm(struct it6505 *it6505)
 
 		for (i = 0; i < temp; i++) {
 			dpcd2[i] = dptx_dpcdrd(it6505, dpcdstart + i);
-			DRM_DEBUG_DRIVER("dpcd[0x%02x]:0x%02x",
-								dpcdstart + i, dpcd2[i]);
+			DRM_DEBUG_DRIVER("dpcd[0x%02x]:0x%02x", dpcdstart + i,
+					 dpcd2[i]);
 		}
 
 		if (value & BIT(4)) {
 			DRM_DEBUG_DRIVER("Auto Link Training Success ...\n");
 			DRM_DEBUG_DRIVER("Link State : 0x%X\n", value & 0x1F);
 #if ENAUD
-			iTE6505_SetAudio(it6505,
-				it6505->aud_sel, it6505->aud_type,
-				it6505->aud_fs, it6505->aud_ch);
+			iTE6505_SetAudio(it6505, it6505->aud_sel,
+					 it6505->aud_type, it6505->aud_fs,
+					 it6505->aud_ch);
 #endif
 			DRM_DEBUG_DRIVER("it6505->VidStable_Done = %02x\n",
-				it6505->vidstable_done);
+					 it6505->vidstable_done);
 #if ENHDCP
 			DRM_DEBUG_DRIVER("Config ENHDCP\n");
 			if (it6505->cp_ready) {
 				DRM_DEBUG_DRIVER("Sink cp_ready:%02x\n",
-					it6505->cp_ready);
+						 it6505->cp_ready);
 				DRM_DEBUG_DRIVER("Support HDCP\n");
 				dptx_sys_chg(it6505, SYS_ReHDCP);
 			} else {
 				DRM_DEBUG_DRIVER("Sink cp_ready:%02x\n",
-					it6505->cp_ready);
-					DRM_DEBUG_DRIVER("Not support HDCP\n");
+						 it6505->cp_ready);
+				DRM_DEBUG_DRIVER("Not support HDCP\n");
 				dptx_sys_chg(it6505, SYS_NOROP);
 			}
 #else
@@ -1889,16 +1878,15 @@ void dptx_sys_fsm(struct it6505 *it6505)
 			dptxrd(it6505, 0x0D, &temp2);
 			dptxrd(it6505, 0x0E, &temp1);
 			DRM_DEBUG_DRIVER("Auto Link Training fail step %d!\n",
-				it6505->cntfsm);
-			DRM_DEBUG_DRIVER("reg0E:0x%x, reg0D:0x%x!\n",
-				temp1, temp2);
+					 it6505->cntfsm);
+			DRM_DEBUG_DRIVER("reg0E:0x%x, reg0D:0x%x!\n", temp1,
+					 temp2);
 			if (it6505->cntfsm > 0) {
 				it6505->cntfsm--;
 				dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 			} else {
 				DRM_DEBUG_DRIVER("Auto Training Fail");
-				DRM_DEBUG_DRIVER("0x%x times\n",
-					TRAINFAILCNT);
+				DRM_DEBUG_DRIVER("0x%x times\n", TRAINFAILCNT);
 				DRM_DEBUG_DRIVER("Sys change to SYS_HPD!\n");
 				dptx_dpcdwr(it6505, 0x102, 0x00);
 				dptx_sys_chg(it6505, SYS_HPD);
@@ -1914,10 +1902,10 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		dptxrd(it6505, 0x45, &Br0_low);
 		dptxrd(it6505, 0x46, &Br0_high);
 		DRM_DEBUG_DRIVER("Before EnableHDCP\n");
-		DRM_DEBUG_DRIVER("Ar0_low:%x, Ar0_high:%x\n",
-			Ar0_low, Ar0_high);
-		DRM_DEBUG_DRIVER("Br0_low:%x, Br0_high:%x\n",
-			Br0_low, Br0_high);
+		DRM_DEBUG_DRIVER("Ar0_low:%x, Ar0_high:%x\n", Ar0_low,
+				 Ar0_high);
+		DRM_DEBUG_DRIVER("Br0_low:%x, Br0_high:%x\n", Br0_low,
+				 Br0_high);
 		iTE6505_EnableHDCP(it6505);
 		msleep(200);
 		DRM_DEBUG_DRIVER("SYS_ReHDCP end !!\n");
@@ -1952,12 +1940,12 @@ static int it6505_poweron(struct it6505 *it6505)
 
 	err = regulator_enable(pdata->pwr18);
 	DRM_DEBUG_DRIVER("%s to enable pwr18 regulator",
-		err ? "Failed" : "Successed");
+			 err ? "Failed" : "Successed");
 	/* time interval between IVDD and OVDD at least be 1ms */
 	msleep(5);
 	err = regulator_enable(pdata->ovdd);
 	DRM_DEBUG_DRIVER("%s to enable ovdd regulator",
-		err ? "Failed" : "Successed");
+			 err ? "Failed" : "Successed");
 	/* time interval between OVDD and SYSRSTN at least be 10ms */
 	msleep(15);
 	usleep_range(10000, 20000);
@@ -1986,11 +1974,11 @@ static int it6505_poweroff(struct it6505 *it6505)
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 	err = regulator_disable(pdata->pwr18);
 	DRM_DEBUG_DRIVER("%s to disable pwr18 regulator",
-		err ? "Failed" : "Successed");
+			 err ? "Failed" : "Successed");
 
 	err = regulator_disable(pdata->ovdd);
 	DRM_DEBUG_DRIVER("%s to disable ovdd regulator",
-		err ? "Failed" : "Successed");
+			 err ? "Failed" : "Successed");
 	if (err == 0) {
 		kfree(it6505->edid);
 		it6505->edid = NULL;
@@ -2008,20 +1996,18 @@ static irqreturn_t it6505_hpd_threaded_handler(int irq, void *data)
 
 	mutex_lock(&ctx->lock);
 
-	DRM_DEBUG_DRIVER("[%s]it6505->hpd_status = 0x%02x\n",
-		__func__, ctx->hpd_status);
-	DRM_DEBUG_DRIVER("[%s]GPIO hpd status = 0x%02x\n",
-		__func__,
-		gpiod_get_value(ctx->pdata.gpiod_hpd));
+	DRM_DEBUG_DRIVER("[%s]it6505->hpd_status = 0x%02x\n", __func__,
+			 ctx->hpd_status);
+	DRM_DEBUG_DRIVER("[%s]GPIO hpd status = 0x%02x\n", __func__,
+			 gpiod_get_value(ctx->pdata.gpiod_hpd));
 
-	if ((ctx->it6505_drv_hold == 0)
-			&& (ctx->hpd_status
-			!= gpiod_get_value(ctx->pdata.gpiod_hpd))) {
+	if (ctx->it6505_drv_hold == 0 &&
+	    ctx->hpd_status != gpiod_get_value(ctx->pdata.gpiod_hpd)) {
 		drm_helper_hpd_irq_event(ctx->connector.dev);
 		DRM_DEBUG_DRIVER("it6505->hpd_status = 0x%02x",
-			ctx->hpd_status);
+				 ctx->hpd_status);
 		DRM_DEBUG_DRIVER("GPIO hpd status = 0x%02x",
-			gpiod_get_value(ctx->pdata.gpiod_hpd));
+				 gpiod_get_value(ctx->pdata.gpiod_hpd));
 		DRM_DEBUG_DRIVER("after drm_helper_hpd_irq_event!\n");
 		ctx->hpd_status = gpiod_get_value(ctx->pdata.gpiod_hpd);
 	}
@@ -2039,32 +2025,27 @@ void SHA1_digest(u8 *sha1_input, u8 size, u8 *output_av)
 	struct sha1_state *sha1_st;
 	struct crypto_shash *tfm = crypto_alloc_shash("sha1", 0, 0);
 
-	DRM_DEBUG_DRIVER("start %s",__func__);
+	DRM_DEBUG_DRIVER("start %s", __func__);
 	DRM_DEBUG_DRIVER("sha_input size:%d", size);
-	desc = kzalloc(sizeof(*desc)
-		+ crypto_shash_descsize(tfm), GFP_KERNEL);
+	desc = kzalloc(sizeof(*desc) + crypto_shash_descsize(tfm), GFP_KERNEL);
 	desc->tfm = tfm;
 	DRM_DEBUG_DRIVER("crypto_alloc_shash %s!",
-		IS_ERR(desc->tfm) ? "fail" : "success");
+			 IS_ERR(desc->tfm) ? "fail" : "success");
 	DRM_DEBUG_DRIVER("crypto_shash_init %s!",
-		crypto_shash_init(desc) ? "fail" : "success");
+			 crypto_shash_init(desc) ? "fail" : "success");
 	DRM_DEBUG_DRIVER("crypto_shash_update %s!",
-		crypto_shash_update(desc, sha1_input, size)
-			? "fail" : "success");
+			 crypto_shash_update(desc, sha1_input, size) ?
+				 "fail" :
+				 "success");
 	sha1_st = (struct sha1_state *)(desc->__ctx);
 #ifdef SHA_DEBUG
-	DRM_DEBUG_DRIVER("sha1_state.state[0]:0x%lx",
-		sha1_st->state[0]);
-	DRM_DEBUG_DRIVER("sha1_state.state[1]:0x%lx",
-		sha1_st->state[1]);
-	DRM_DEBUG_DRIVER("sha1_state.state[2]:0x%lx",
-		sha1_st->state[2]);
-	DRM_DEBUG_DRIVER("sha1_state.state[3]:0x%lx",
-		sha1_st->state[3]);
-	DRM_DEBUG_DRIVER("sha1_state.state[4]:0x%lx",
-		sha1_st->state[4]);
+	DRM_DEBUG_DRIVER("sha1_state.state[0]:0x%lx", sha1_st->state[0]);
+	DRM_DEBUG_DRIVER("sha1_state.state[1]:0x%lx", sha1_st->state[1]);
+	DRM_DEBUG_DRIVER("sha1_state.state[2]:0x%lx", sha1_st->state[2]);
+	DRM_DEBUG_DRIVER("sha1_state.state[3]:0x%lx", sha1_st->state[3]);
+	DRM_DEBUG_DRIVER("sha1_state.state[4]:0x%lx", sha1_st->state[4]);
 #endif
-	memcpy(output_av, sha1_st->state, sizeof(u8)*20);
+	memcpy(output_av, sha1_st->state, sizeof(u8) * 20);
 	crypto_free_shash(tfm);
 	tfm = NULL;
 	kfree(desc);
@@ -2081,79 +2062,59 @@ void it6505_makeup_sha1_input(struct it6505 *it6505)
 	dptxset(it6505, 0x3A, 0x20, 0x20);
 	DRM_DEBUG_DRIVER("read am0: ");
 	for (i = 0; i < 8; i++) {
-		dptxrd(it6505,
-			0x4C + i,
-			(unsigned int *)(it6505->am0 + i));
+		dptxrd(it6505, 0x4C + i, (unsigned int *)(it6505->am0 + i));
 		DRM_DEBUG_DRIVER("0x%02X , ", it6505->am0[i]);
 	}
 	DRM_DEBUG_DRIVER("\n\n");
 	dptxset(it6505, 0x3A, 0x20, 0x00);
 
-	it6505->binfo[0] = dptx_dpcdrd(it6505,
-		0x6802A);
-	it6505->binfo[1] = dptx_dpcdrd(it6505,
-		0x6802B);
+	it6505->binfo[0] = dptx_dpcdrd(it6505, 0x6802A);
+	it6505->binfo[1] = dptx_dpcdrd(it6505, 0x6802B);
 	DRM_DEBUG_DRIVER("read Binfo!!");
-	DRM_DEBUG_DRIVER("Attached devices:%02x\n",
-		it6505->binfo[0] & 0x7F);
+	DRM_DEBUG_DRIVER("Attached devices:%02x\n", it6505->binfo[0] & 0x7F);
 
 	DRM_DEBUG_DRIVER("%s 127 devices are attached\n",
-		((it6505->binfo[0] & BIT(7)) >> 7) ?
-			"over" : "under");
+			 ((it6505->binfo[0] & BIT(7)) >> 7) ? "over" : "under");
 	DRM_DEBUG_DRIVER("depth, attached levels:%02x\n",
-		it6505->binfo[1] & 0x07);
+			 it6505->binfo[1] & 0x07);
 	DRM_DEBUG_DRIVER("%s seven levels cascaded\n",
-		((it6505->binfo[1] & BIT(3)) >> 3) ?
-			"more than" : "less");
+			 ((it6505->binfo[1] & BIT(3)) >> 3) ? "more than" :
+							      "less");
 
 	for (i = 0; i < (it6505->binfo[0] & 0x7F); i++) {
-		it6505->shainput[msgcnt]
-			= it6505->ksvlist[msgcnt]
-			= dptx_dpcdrd(it6505,
-				0x6802C + (i % 3) * 5);
+		it6505->shainput[msgcnt] = it6505->ksvlist[msgcnt] =
+			dptx_dpcdrd(it6505, 0x6802C + (i % 3) * 5);
 		msgcnt++;
-		it6505->shainput[msgcnt]
-			= it6505->ksvlist[msgcnt]
-			= dptx_dpcdrd(it6505,
-				0x6802D + (i % 3) * 5);
+		it6505->shainput[msgcnt] = it6505->ksvlist[msgcnt] =
+			dptx_dpcdrd(it6505, 0x6802D + (i % 3) * 5);
 		msgcnt++;
-		it6505->shainput[msgcnt]
-			= it6505->ksvlist[msgcnt]
-			= dptx_dpcdrd(it6505,
-				0x6802E + (i % 3) * 5);
+		it6505->shainput[msgcnt] = it6505->ksvlist[msgcnt] =
+			dptx_dpcdrd(it6505, 0x6802E + (i % 3) * 5);
 		msgcnt++;
-		it6505->shainput[msgcnt]
-			= it6505->ksvlist[msgcnt]
-			= dptx_dpcdrd(it6505,
-				0x6802F + (i % 3) * 5);
+		it6505->shainput[msgcnt] = it6505->ksvlist[msgcnt] =
+			dptx_dpcdrd(it6505, 0x6802F + (i % 3) * 5);
 		msgcnt++;
-		it6505->shainput[msgcnt]
-			= it6505->ksvlist[msgcnt]
-			= dptx_dpcdrd(it6505,
-				0x68030 + (i % 3) * 5);
+		it6505->shainput[msgcnt] = it6505->ksvlist[msgcnt] =
+			dptx_dpcdrd(it6505, 0x68030 + (i % 3) * 5);
 		msgcnt++;
-		ksvlist
-			= ((unsigned long)
-			(it6505->ksvlist[i * 5 + 4]) << 32)
-			+ (it6505->ksvlist[i * 5 + 3] << 24)
-			+ (it6505->ksvlist[i * 5 + 2] << 16)
-			+ (it6505->ksvlist[i * 5 + 1] << 8)
-			+ it6505->ksvlist[i * 5];
+		ksvlist = ((unsigned long)(it6505->ksvlist[i * 5 + 4]) << 32) +
+			  (it6505->ksvlist[i * 5 + 3] << 24) +
+			  (it6505->ksvlist[i * 5 + 2] << 16) +
+			  (it6505->ksvlist[i * 5 + 1] << 8) +
+			  it6505->ksvlist[i * 5];
 
-		DRM_DEBUG_DRIVER("KSV List %d device:0x%lx\n",
-			i, ksvlist);
+		DRM_DEBUG_DRIVER("KSV List %d device:0x%lx\n", i, ksvlist);
 	}
 	DRM_DEBUG_DRIVER("\n");
 	it6505->shainput[msgcnt++] = it6505->binfo[0];
 	it6505->shainput[msgcnt++] = it6505->binfo[1];
-	for (i = 0; i < 8; i++) {
-		it6505->shainput[msgcnt++] =
-			it6505->am0[i];
-	}
+	for (i = 0; i < 8; i++)
+		it6505->shainput[msgcnt++] = it6505->am0[i];
+
 	DRM_DEBUG_DRIVER("SHA Message Count = %d\n", msgcnt);
 	it6505->shainput[msgcnt] = 0x80;
 
-	for (i = msgcnt+1; i < 62; i++)
+	for (i = msgcnt + 1; i < 62; i++)
 		it6505->shainput[i] = 0x00;
 
 	it6505->shainput[62] = ((8 * msgcnt) >> 8) & 0xFF;
@@ -2166,41 +2127,25 @@ void it6505_check_sha1_result(struct it6505 *it6505)
 
 	DRM_DEBUG_DRIVER("SHA calculate complete!\n");
 	for (i = 0; i < 5; i++) {
-		value
-			= (it6505->av[i][3] << 24)
-			+ (it6505->av[i][2] << 16)
-			+ (it6505->av[i][1] << 8)
-			+ it6505->av[i][0];
-		DRM_DEBUG_DRIVER("av %d :0x%08x\n",
-			i, value);
+		value = (it6505->av[i][3] << 24) + (it6505->av[i][2] << 16) +
+			(it6505->av[i][1] << 8) + it6505->av[i][0];
+		DRM_DEBUG_DRIVER("av %d :0x%08x\n", i, value);
 	}
 	DRM_DEBUG_DRIVER("\n");
 
 	it6505->passsha = 1;
 	for (i = 0; i < 5; i++) {
-		it6505->bv[i][0]
-			= dptx_dpcdrd(it6505, 0x68014 + i * 4);
-		it6505->bv[i][1]
-			= dptx_dpcdrd(it6505, 0x68015 + i * 4);
-		it6505->bv[i][2]
-			= dptx_dpcdrd(it6505, 0x68016 + i * 4);
-		it6505->bv[i][3]
-			= dptx_dpcdrd(it6505, 0x68017 + i * 4);
-		value
-			= (it6505->bv[i][3] << 24)
-			+ (it6505->bv[i][2] << 16)
-			+ (it6505->bv[i][1] << 8)
-			+ it6505->bv[i][0];
-		DRM_DEBUG_DRIVER("bv %d :0x%08x\n",
-			i, value);
-		if ((it6505->bv[i][0]
-				!= it6505->av[i][0]) ||
-			(it6505->bv[i][1]
-				!= it6505->av[i][1]) ||
-			(it6505->bv[i][2]
-				!= it6505->av[i][2]) ||
-			(it6505->bv[i][3]
-				!= it6505->av[i][3])) {
+		it6505->bv[i][0] = dptx_dpcdrd(it6505, 0x68014 + i * 4);
+		it6505->bv[i][1] = dptx_dpcdrd(it6505, 0x68015 + i * 4);
+		it6505->bv[i][2] = dptx_dpcdrd(it6505, 0x68016 + i * 4);
+		it6505->bv[i][3] = dptx_dpcdrd(it6505, 0x68017 + i * 4);
+		value = (it6505->bv[i][3] << 24) + (it6505->bv[i][2] << 16) +
+			(it6505->bv[i][1] << 8) + it6505->bv[i][0];
+		DRM_DEBUG_DRIVER("bv %d :0x%08x\n", i, value);
+		if ((it6505->bv[i][0] != it6505->av[i][0]) ||
+		    (it6505->bv[i][1] != it6505->av[i][1]) ||
+		    (it6505->bv[i][2] != it6505->av[i][2]) ||
+		    (it6505->bv[i][3] != it6505->av[i][3])) {
 			it6505->passsha = 0;
 		}
 	}
@@ -2243,14 +2188,14 @@ void HPD_IRQ(struct it6505 *it6505)
 		it6505->bstatus = dptx_dpcdrd(it6505, 0x68029);
 		dptxrd(it6505, 0x55, &reg55);
 		DRM_DEBUG_DRIVER("reg0x55 = 0x%02x, reg0x68029 = 0x%02x\n",
-			reg55, it6505->bstatus);
+				 reg55, it6505->bstatus);
 		if (value & BIT(0)) {
 
 			if (it6505->cp_done) {
 				DRM_DEBUG_DRIVER("Received CP_IRQ");
 				DRM_DEBUG_DRIVER(" cp_done = '1'");
 				DRM_DEBUG_DRIVER("Current bstatus = 0x%x\n",
-					it6505->bstatus);
+						 it6505->bstatus);
 			} else {
 				DRM_DEBUG_DRIVER("Received CP_IRQ\n");
 				DRM_DEBUG_DRIVER("cp_done = '0'\n");
@@ -2279,11 +2224,16 @@ void HPD_IRQ(struct it6505 *it6505)
 					dptxrd(it6505, 0x55, &it6505->bstatus);
 					DRM_DEBUG_DRIVER("Link Integrity Fail");
 					DRM_DEBUG_DRIVER(" = %d\n",
-						(it6505->bstatus & BIT(2)) >> 2);
+							 (it6505->bstatus &
+							  BIT(2)) >>
+								 2);
 					DRM_DEBUG_DRIVER("R0' Available = %d\n",
-						(it6505->bstatus & BIT(1)) >> 1);
+							 (it6505->bstatus &
+							  BIT(1)) >>
+								 1);
 					DRM_DEBUG_DRIVER("KSV List Ready=%d\n",
-						(it6505->bstatus & BIT(0)));
+							 (it6505->bstatus &
+							  BIT(0)));
 				}
 			}
 		}
@@ -2292,13 +2242,13 @@ void HPD_IRQ(struct it6505 *it6505)
 		dptxrd(it6505, 0x55, &reg55);
 		DRM_DEBUG_DRIVER("Cause of the interrupt!");
 		DRM_DEBUG_DRIVER("reg0x68029 = 0x%02x, reg0x55 = 0x%02x\n",
-			it6505->bstatus, reg55);
+				 it6505->bstatus, reg55);
 
 		if (it6505->bstatus & BIT(0)) {
 			DRM_DEBUG_DRIVER("HDCP KSV list ready!! ...\n");
 			it6505_makeup_sha1_input(it6505);
-			SHA1_digest(it6505->shainput,
-				sizeof(it6505->shainput), (u8 *)it6505->av);
+			SHA1_digest(it6505->shainput, sizeof(it6505->shainput),
+				    (u8 *)it6505->av);
 
 			/* for SHA debug */
 #ifdef SHA_DEBUG
@@ -2315,15 +2265,14 @@ void HPD_IRQ(struct it6505 *it6505)
 
 	if ((dpcd204 & BIT(7)) == 0x80) {
 		if ((it6505->lane == 1 && (dpcd202 & BIT(2)) != 0x04) ||
-			(it6505->lane == 2 && (dpcd202 & 0x44) != 0x44) ||
-			(it6505->lane == 4 && ((dpcd202 & 0x44) != 0x44 ||
-			(dpcd203 & 0x44) != 0x44)) ||
-			(it6505->lane == 1 && (dpcd203 & BIT(6)) != 0x40) ||
-			(it6505->lane == 2 && (dpcd203 & 0x44) != 0x44) ||
-			(it6505->lane == 4 && ((dpcd203 & 0x44) != 0x44 ||
-			(dpcd202 & 0x44) != 0x44)) ||
-			(dpcd204 & BIT(0)) != 0x01) {
-
+		    (it6505->lane == 2 && (dpcd202 & 0x44) != 0x44) ||
+		    (it6505->lane == 4 &&
+		     ((dpcd202 & 0x44) != 0x44 || (dpcd203 & 0x44) != 0x44)) ||
+		    (it6505->lane == 1 && (dpcd203 & BIT(6)) != 0x40) ||
+		    (it6505->lane == 2 && (dpcd203 & 0x44) != 0x44) ||
+		    (it6505->lane == 4 &&
+		     ((dpcd203 & 0x44) != 0x44 || (dpcd202 & 0x44) != 0x44)) ||
+		    (dpcd204 & BIT(0)) != 0x01) {
 			DRM_DEBUG_DRIVER("Link Re-Training\n");
 			dptxset(it6505, 0xD3, 0x30, 0x30);
 			dptxset(it6505, 0xE8, 0x33, 0x00);
@@ -2333,12 +2282,11 @@ void HPD_IRQ(struct it6505 *it6505)
 			DRM_DEBUG_DRIVER("INT_MODE:Config ENHDCP\n");
 			if (it6505->cp_ready) {
 				DRM_DEBUG_DRIVER("INT_MODE:Sink cp_ready:%d\n",
-					it6505->cp_ready);
+						 it6505->cp_ready);
 				DRM_DEBUG_DRIVER("Support HDCP\n");
 				while (it6505->status != SYS_ReHDCP) {
 					dptx_sys_fsm(it6505);
-					if (it6505->status
-						== SYS_UNPLUG)
+					if (it6505->status == SYS_UNPLUG)
 						break;
 				}
 				dptx_sys_fsm(it6505);
@@ -2348,12 +2296,11 @@ void HPD_IRQ(struct it6505 *it6505)
 				}
 			} else {
 				DRM_DEBUG_DRIVER("INT_MODE:Sink cp_ready:%d\n",
-					it6505->cp_ready);
+						 it6505->cp_ready);
 				DRM_DEBUG_DRIVER("Not support HDCP\n");
 				while (it6505->status != SYS_NOROP) {
 					dptx_sys_fsm(it6505);
-					if (it6505->status
-						== SYS_UNPLUG)
+					if (it6505->status == SYS_UNPLUG)
 						break;
 				}
 			}
@@ -2361,8 +2308,7 @@ void HPD_IRQ(struct it6505 *it6505)
 				DRM_DEBUG_DRIVER("INT_MODE:Unconfig ENHDCP\n");
 				while (it6505->status != SYS_NOROP) {
 					dptx_sys_fsm(it6505);
-					if (it6505->status
-						== SYS_UNPLUG)
+					if (it6505->status == SYS_UNPLUG)
 						break;
 				}
 #endif
@@ -2380,12 +2326,12 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		DRM_DEBUG_DRIVER("HPD Change Interrupt\n");
 		dptxrd(it6505, 0x0D, &rddata);
 		if (rddata & BIT(1)) {
-			err = extcon_get_property(it6505->port->extcon,
-				EXTCON_DISP_DP,
+			err = extcon_get_property(
+				it6505->port->extcon, EXTCON_DISP_DP,
 				EXTCON_PROP_USB_TYPEC_POLARITY, &property);
 			if (err) {
 				DRM_DEBUG_DRIVER("%s get property fail!",
-					__func__);
+						 __func__);
 			}
 
 			it6505->laneswap = property.intval;
@@ -2396,12 +2342,11 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 			DRM_DEBUG_DRIVER("Config ENHDCP\n");
 			if (it6505->cp_ready) {
 				DRM_DEBUG_DRIVER("Sink cp_ready:%d\n",
-					it6505->cp_ready);
+						 it6505->cp_ready);
 				DRM_DEBUG_DRIVER("Support HDCP\n");
 				while (it6505->status != SYS_ReHDCP) {
 					dptx_sys_fsm(it6505);
-					if (it6505->status
-					== SYS_UNPLUG)
+					if (it6505->status == SYS_UNPLUG)
 						break;
 				}
 				dptx_sys_fsm(it6505);
@@ -2411,12 +2356,11 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 				}
 			} else {
 				DRM_DEBUG_DRIVER("Sink cp_ready:%d\n",
-					it6505->cp_ready);
+						 it6505->cp_ready);
 				DRM_DEBUG_DRIVER("Not support HDCP\n");
 				while (it6505->status != SYS_NOROP) {
 					dptx_sys_fsm(it6505);
-					if (it6505->status
-					== SYS_UNPLUG)
+					if (it6505->status == SYS_UNPLUG)
 						break;
 				}
 			}
@@ -2445,12 +2389,12 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 			DRM_DEBUG_DRIVER("Video Stable On Interrupt\n");
 			it6505->vidstable_done = 1;
 			DRM_DEBUG_DRIVER("Set vidstable_done = 0x%x\n",
-				it6505->vidstable_done);
+					 it6505->vidstable_done);
 		} else {
 			DRM_DEBUG_DRIVER("Video Stable Off Interrupt");
 			it6505->vidstable_done = 0;
 			DRM_DEBUG_DRIVER("Set vidstable_done = 0x%x\n",
-				it6505->vidstable_done);
+					 it6505->vidstable_done);
 		}
 	}
 
@@ -2460,7 +2404,7 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		DRM_DEBUG_DRIVER("HDCP retry! ...\n");
 		it6505->cp_done = 0;
 		DRM_DEBUG_DRIVER("Set it6505->cp_done = 0x%x ...\n",
-			it6505->cp_done);
+				 it6505->cp_done);
 		dptx_sys_fsm(it6505);
 	}
 
@@ -2468,7 +2412,7 @@ void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		DRM_DEBUG_DRIVER("HDCP encryption Done Interrupt\n");
 		it6505->cp_done = 1;
 		DRM_DEBUG_DRIVER("Set it6505->cp_done = 0x%x ...\n",
-			it6505->cp_done);
+				 it6505->cp_done);
 		dptx_sys_chg(it6505, SYS_NOROP);
 	}
 #endif
@@ -2492,18 +2436,14 @@ void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 		 * Read Bstatus to determine what happened
 		 */
 		DRM_DEBUG_DRIVER("Bstatus reg0x68029:%02x!\n",
-			it6505->bstatus);
+				it6505->bstatus);
 		if (!(it6505->bstatus & BIT(0))) {
 			DRM_DEBUG_DRIVER("R0' read back by TX!\n");
 			DRM_DEBUG_DRIVER("HDCP part I complete!");
-			DRM_DEBUG_DRIVER("Ar0_low:%02x",
-				Ar0_low);
-			DRM_DEBUG_DRIVER("Ar0_high:%02x\n",
-				Ar0_high);
-			DRM_DEBUG_DRIVER("Br0_low:%02x",
-				Br0_low);
-			DRM_DEBUG_DRIVER("Br0_high:%02x\n",
-				Br0_high);
+			DRM_DEBUG_DRIVER("Ar0_low:%02x", Ar0_low);
+			DRM_DEBUG_DRIVER("Ar0_high:%02x\n", Ar0_high);
+			DRM_DEBUG_DRIVER("Br0_low:%02x", Br0_low);
+			DRM_DEBUG_DRIVER("Br0_high:%02x\n", Br0_high);
 		}
 	}
 #if ENAUD
@@ -2514,11 +2454,8 @@ void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 
 		dptxset(it6505, 0xB8, 0x80, 0x80);
 		dptxset(it6505, 0xB8, 0x80, 0x00);
-		iTE6505_SetAudio(it6505,
-			it6505->aud_sel,
-			it6505->aud_type,
-			it6505->aud_fs,
-			it6505->aud_ch);
+		iTE6505_SetAudio(it6505, it6505->aud_sel, it6505->aud_type,
+				 it6505->aud_fs, it6505->aud_ch);
 	}
 #endif
 }
@@ -2532,8 +2469,7 @@ void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 #if ENHDCP
 		DRM_DEBUG_DRIVER("Config ENHDCP ...\n");
 		if (it6505->cp_ready) {
-			DRM_DEBUG_DRIVER("Sink cp_ready:%d",
-				it6505->cp_ready);
+			DRM_DEBUG_DRIVER("Sink cp_ready:%d", it6505->cp_ready);
 			DRM_DEBUG_DRIVER("Support HDCP\n");
 			while (it6505->status != SYS_ReHDCP) {
 				dptx_sys_fsm(it6505);
@@ -2546,8 +2482,7 @@ void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 				HPD_IRQ(it6505);
 			}
 		} else {
-			DRM_DEBUG_DRIVER("Sink cp_ready:%d",
-				it6505->cp_ready);
+			DRM_DEBUG_DRIVER("Sink cp_ready:%d", it6505->cp_ready);
 			DRM_DEBUG_DRIVER("Not support HDCP\n");
 			while (it6505->status != SYS_NOROP) {
 				dptx_sys_fsm(it6505);
@@ -2557,11 +2492,11 @@ void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 		}
 #else
 		DRM_DEBUG_DRIVER("Not config ENHDCP\n");
-			while (it6505->status != SYS_NOROP) {
-				dptx_sys_fsm(it6505);
-				if (it6505->status == SYS_UNPLUG)
-					break;
-			}
+		while (it6505->status != SYS_NOROP) {
+			dptx_sys_fsm(it6505);
+			if (it6505->status == SYS_UNPLUG)
+				break;
+		}
 #endif
 	}
 
@@ -2636,9 +2571,7 @@ static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 
 	if (ctx->it6505_drv_hold == 0 && ctx->powered) {
 		mutex_lock(&ctx->lock);
-
 		it6505_dptx_irq(ctx);
-
 		mutex_unlock(&ctx->lock);
 	}
 
@@ -2676,8 +2609,7 @@ static int it6505_init_pdata(struct it6505 *it6505)
 	return PTR_ERR_OR_ZERO(pdata->gpiod_reset);
 }
 
-static int it6505_open(struct inode *inode,
-	struct file *file)
+static int it6505_open(struct inode *inode, struct file *file)
 {
 	struct it6505 *ctx = container_of(inode->i_cdev, struct it6505, cdev);
 	
@@ -2688,8 +2620,7 @@ static int it6505_open(struct inode *inode,
 	return 0;
 }
 
-static int it6505_release(struct inode *inode,
-	struct file *file)
+static int it6505_release(struct inode *inode, struct file *file)
 {
 	struct it6505 *ctx = file->private_data;
 
@@ -2698,12 +2629,13 @@ static int it6505_release(struct inode *inode,
 	return 0;
 }
 
-static ssize_t it6505_read(struct file *file,
-	char *buf, size_t count, loff_t *ptr)
+static ssize_t it6505_read(struct file *file, char *buf, size_t count,
+			   loff_t *ptr)
 {
 	DRM_DEBUG_DRIVER("[%s]: successful", __func__);
 
-	DRM_DEBUG_DRIVER("it6505_drv_hold:%d",
+	DRM_DEBUG_DRIVER(
+		"it6505_drv_hold:%d",
 		((struct it6505 *)(file->private_data))->it6505_drv_hold);
 	return count;
 }
@@ -2713,20 +2645,22 @@ static ssize_t it6505_write(struct file *file,
 {
 	unsigned int num;
 
-	DRM_DEBUG_DRIVER("[%s]:count=%d",__func__,count);
+	DRM_DEBUG_DRIVER("[%s]:count=%d", __func__, count);
 	kstrtoint(buff, 10, &num);
 	((struct it6505 *)(file->private_data))->it6505_drv_hold = num;
-	DRM_DEBUG_DRIVER("num:%d it6505_drv_hold:%d", num,
+	DRM_DEBUG_DRIVER(
+		"num:%d it6505_drv_hold:%d", num,
 		((struct it6505 *)(file->private_data))->it6505_drv_hold);
 	DRM_DEBUG_DRIVER("[%s]: successful", __func__);
-	DRM_DEBUG_DRIVER("set it6505_drv_hold:%d",
+	DRM_DEBUG_DRIVER(
+		"set it6505_drv_hold:%d",
 		((struct it6505 *)(file->private_data))->it6505_drv_hold);
 	return count;
 }
 
 static struct class it6505_class_file = {
-	.owner          = THIS_MODULE,
-	.name           = IT6505_CLASS_NAME,
+	.owner = THIS_MODULE,
+	.name  = IT6505_CLASS_NAME,
 };
 
 static struct file_operations it6505_fops = {
@@ -2734,7 +2668,7 @@ static struct file_operations it6505_fops = {
 	.read  = it6505_read,
 	.write = it6505_write,
 	.open  = it6505_open,
-	.release = it6505_release
+	.release = it6505_release,
 };
 
 static void it6505_release_device(struct device *dev)
@@ -2745,7 +2679,7 @@ static void it6505_release_device(struct device *dev)
 }
 
 static int it6505_i2c_probe(struct i2c_client *client,
-			const struct i2c_device_id *id)
+			    const struct i2c_device_id *id)
 {
 	struct it6505 *ctx;
 	struct it6505_platform_data *pdata;
@@ -2770,8 +2704,8 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		goto exit;
 	}
 
-	ctx->regmap = devm_regmap_init_i2c(client,
-				 &it6505_bridge_regmap_config);
+	ctx->regmap =
+		devm_regmap_init_i2c(client, &it6505_bridge_regmap_config);
 	if (IS_ERR(ctx->regmap)) {
 		DRM_ERROR("regmap i2c init failed\n");
 		return PTR_ERR(ctx->regmap);
@@ -2791,11 +2725,10 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		return -ENODEV;
 	}
 
-	err = devm_request_threaded_irq(&client->dev, pdata->hpd_irq, NULL,
-					it6505_hpd_threaded_handler,
-					IRQF_TRIGGER_RISING
-					| IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-					"it6505-hpd", ctx);
+	err = devm_request_threaded_irq(
+		&client->dev, pdata->hpd_irq, NULL, it6505_hpd_threaded_handler,
+		IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+		"it6505-hpd", ctx);
 	if (err) {
 		DRM_ERROR("Failed to request CABLE_DET threaded IRQ: %d\n",
 			err);
@@ -2813,8 +2746,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	ctx->powered = 0;
 	ctx->hpd_status = 1;
-	DRM_DEBUG_DRIVER("Set it6505->hpd_status=0x%02x\n",
-		ctx->hpd_status);
+	DRM_DEBUG_DRIVER("Set it6505->hpd_status=0x%02x\n", ctx->hpd_status);
 	ctx->it6505_drv_hold = 0;
 #ifdef TEST_MODE
 	err = it6505_poweron(ctx);
@@ -2834,8 +2766,8 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	ctx->class_dev.release = it6505_release_device;
 	cdev_init(&ctx->cdev, &it6505_fops);
 	err = dev_set_name(&ctx->class_dev, "%s", IT6505_DEVICE_NAME);
-	DRM_DEBUG_DRIVER("[%s] dev_set_name:%s",
-		__func__, err ? "failed" : "success");
+	DRM_DEBUG_DRIVER("[%s] dev_set_name:%s", __func__,
+			 err ? "failed" : "success");
 	if (err) {
 		DRM_DEBUG_DRIVER("dev_set_name failed => %d", err);
 		goto failed;
@@ -2851,8 +2783,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	/* We can now add the sysfs class, we know which parameter to show */
 	err = cdev_device_add(&ctx->cdev, &ctx->class_dev);
 	if (err) {
-		DRM_DEBUG_DRIVER("cdev_device_add failed => %d",
-				err);
+		DRM_DEBUG_DRIVER("cdev_device_add failed => %d", err);
 		goto failed;
 	}
 	DRM_DEBUG_DRIVER("[%s] probe~end~Suss\n", __func__);
@@ -2885,8 +2816,7 @@ static int __init it6505_init()
 	DRM_DEBUG_DRIVER("start %s", __func__);
 	/* Register the device class */
 	err = class_register(&it6505_class_file);
-	err = alloc_chrdev_region(&dev, 0, IT6505_MAX_DEV,
-			IT6505_DEVICE_NAME);
+	err = alloc_chrdev_region(&dev, 0, IT6505_MAX_DEV, IT6505_DEVICE_NAME);
 	it6505_major_num = MAJOR(dev);
 	if (err < 0) {
 		DRM_DEBUG_DRIVER("alloc_chrdev_region() fail!");

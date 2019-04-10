@@ -92,6 +92,24 @@
     },
     {
       "key": {
+        "uuid": "e010df00_795d0b09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T17:42:12Z",
+      "side": 1,
+      "message": "Done. Thanks for making me a better person ;)",
+      "parentUuid": "ed7cda36_889eaef0",
+      "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a54f42cd_48dd3e5f",
         "filename": "drivers/platform/chrome/cros_ec_trace.c",
         "patchSetId": 1
@@ -142,6 +160,24 @@
       "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d23d2b6_cacb07d2",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T17:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724bf1a2_e44f50ab",
+      "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "9daeb138_4a2eb74a",
+        "filename": "drivers/platform/chrome/cros_ec_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T17:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d3807a_cc1abe99",
+      "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97914846_c4213777",
         "filename": "drivers/platform/chrome/cros_ec_trace.h",
         "patchSetId": 1
@@ -247,6 +301,24 @@
       "side": 1,
       "message": "I know, but you can simplify it. :)\n\nhttps://lore.kernel.org/patchwork/patch/557863/\n\nTRACE_SYSTEM_VAR was just a hack to allow existing tracepoints with dashes instead of underscores to keep the same name.  You are making a new one with no scripts already written that poke existing tracepoints, so you don\u0027t need this hack for backward compatibility.",
       "parentUuid": "d0814954_afca9f0c",
+      "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89411b87_b5002a45",
+        "filename": "drivers/platform/chrome/cros_ec_trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T17:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed27d1e5_6b3da9f2",
       "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

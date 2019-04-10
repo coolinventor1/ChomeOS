@@ -1826,7 +1826,7 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		ret = dptxrd(it6505, 0x0E, &value);
 		i = dpcdstart;
 		temp = ARRAY_SIZE(dpcd1);
-		DRM_DEBUG_DRIVER("SYS_WAIT state parse %d dpcd offset!\n",
+		DRM_DEBUG_DRIVER("SYS_WAIT state parse %ld dpcd offset!\n",
 				 temp + ARRAY_SIZE(dpcd2));
 
 		for (i = 0; i < temp; i++) {
@@ -2219,18 +2219,17 @@ static void hpd_irq(struct it6505 *it6505)
 				} else {
 					msleep(1000);
 					dptxrd(it6505, 0x55, &it6505->bstatus);
-					DRM_DEBUG_DRIVER("Link Integrity Fail");
-					DRM_DEBUG_DRIVER(" = %d\n",
-							 (it6505->bstatus &
-							  BIT(2)) >>
-								 2);
-					DRM_DEBUG_DRIVER("R0' Available = %d\n",
-							 (it6505->bstatus &
-							  BIT(1)) >>
-								 1);
-					DRM_DEBUG_DRIVER("KSV List Ready=%d\n",
-							 (it6505->bstatus &
-							  BIT(0)));
+					DRM_DEBUG_DRIVER(
+						"Link Integrity Fail = %ld\n",
+						(it6505->bstatus & BIT(2)) >>
+							2);
+					DRM_DEBUG_DRIVER(
+						"R0' Available = %ld\n",
+						(it6505->bstatus & BIT(1)) >>
+							1);
+					DRM_DEBUG_DRIVER(
+						"KSV List Ready = %ld\n",
+						(it6505->bstatus & BIT(0)));
 				}
 			}
 		}
@@ -2641,18 +2640,19 @@ static ssize_t it6505_write(struct file *file,
 	const char *buff, size_t count, loff_t *ptr)
 {
 	unsigned int num;
+	struct it6505 *it6505 = file->private_data;
+	int err;
 
-	DRM_DEBUG_DRIVER("[%s]:count=%d", __func__, count);
-	kstrtoint(buff, 10, &num);
-	((struct it6505 *)(file->private_data))->it6505_drv_hold = num;
-	DRM_DEBUG_DRIVER(
-		"num:%d it6505_drv_hold:%d", num,
-		((struct it6505 *)(file->private_data))->it6505_drv_hold);
+	DRM_DEBUG_DRIVER("[%s]:count=%zu", __func__, count);
+	err = kstrtouint(buff, 10, &num);
+	if (err < 0)
+		return err;
+	it6505->it6505_drv_hold = num;
+	DRM_DEBUG_DRIVER("num:%d it6505_drv_hold:%d", num,
+			 it6505->it6505_drv_hold);
 	DRM_DEBUG_DRIVER("[%s]: successful", __func__);
-	DRM_DEBUG_DRIVER(
-		"set it6505_drv_hold:%d",
-		((struct it6505 *)(file->private_data))->it6505_drv_hold);
-	return count;
+	DRM_DEBUG_DRIVER("set it6505_drv_hold:%d", it6505->it6505_drv_hold);
+	return 0;
 }
 
 static struct class it6505_class_file = {

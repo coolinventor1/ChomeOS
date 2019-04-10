@@ -126,11 +126,6 @@ enum aud_word_length {
 /* Audio Sample Word Length: AUD16BIT, AUD18BIT, AUD20BIT, AUD24BIT */
 #define AUDWORDLENGTH AUD24BIT
 
-enum SWITCH {
-	Off = 0,
-	On
-};
-
 struct it6505_platform_data {
 	struct regulator *pwr18;
 	struct regulator *ovdd;
@@ -319,7 +314,7 @@ static void it6505_init_fsm(struct it6505 *it6505)
 }
 
 #if (CHIP_VERSION == BX)
-static void it6505_termination(struct it6505 *it6505, enum SWITCH s)
+static void it6505_termination(struct it6505 *it6505, bool s)
 {
 	DRM_DEBUG_DRIVER("%s switch!!\n", __func__);
 	if (s) {
@@ -468,13 +463,13 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 		it6505->edid = NULL;
 		DRM_DEBUG_DRIVER("Free it6505 EDID memory!!\n");
 #if (CHIP_VERSION == BX)
-		it6505_termination(it6505, Off);
+		it6505_termination(it6505, false);
 #endif
 		break;
 	case SYS_HPD:
 		DRM_DEBUG_DRIVER("sys_state is changing to SYS_HPD!!\n");
 #if (CHIP_VERSION == BX)
-		it6505_termination(it6505, On);
+		it6505_termination(it6505, true);
 #endif
 		break;
 	case SYS_AUTOTRAIN:

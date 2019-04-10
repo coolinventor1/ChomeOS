@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "224ddcf8_23bef7ec",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2019-04-10T19:57:28Z",
+      "side": 1,
+      "message": "IIUC for C source files the SPDX comment is supposed to be in the C++ // style, but the description/copyright is supposed to be in the normal C /* */ style?   i.e.:\n\n// SPDX-License-Identifier: GPL-2.0+\n/*\n * \u003cshort description\u003e\n *\n *  Copyright (c) 2019 Google Inc.\n */\n\nhttp://go/gh/torvalds/linux/blob/master/drivers/hid/hid-google-hammer.c\n\nThis is followed elsewhere in the kernel as well, i.e.: \n\nhttp://go/gh/torvalds/linux/blob/master/fs/xfs/xfs_inode.c\n\nI\u0027m sure we can find examples of both styles, though.  Maybe the preference for /* */ has just been beaten into me.",
+      "parentUuid": "cfe21717_12ea6894",
+      "revId": "b16dc6ea93ea85c7c64eea44de491f8511fd5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bed821b_7f88b62e",
         "filename": "drivers/platform/chrome/cros_ec_trace.h",
         "patchSetId": 4

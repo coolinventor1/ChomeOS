@@ -650,6 +650,14 @@ int __handle_domain_irq(struct irq_domain *domain, unsigned int hwirq,
 		irq = irq_find_mapping(domain, hwirq);
 #endif
 
+	if (hwirq == 209) {
+		//struct irq_desc *desc = irq_to_desc(irq);
+
+		//pr_err("domain irq 209 => %d\n", irq);
+		//pr_err("name = %s\n", desc->name);
+		//printk("func: %pF at address: %p\n", desc->handle_irq, desc->handle_irq);
+	}
+
 	/*
 	 * Some hardware gives randomly wrong interrupts.  Rather
 	 * than crashing, do something sensible.

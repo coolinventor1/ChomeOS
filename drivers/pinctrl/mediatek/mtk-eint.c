@@ -146,6 +146,13 @@ static void mtk_eint_ack(struct irq_data *d)
 	void __iomem *reg = mtk_eint_get_offset(eint, d->hwirq,
 						eint->regs->ack);
 
+	static int cnt = 0;
+
+	if (cnt++ > 50000) {
+		pr_emerg("%s\n", __func__);
+		cnt = 0;
+	}
+
 	writel(mask, reg);
 }
 
@@ -328,11 +335,22 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 	int offset, index, virq;
 	void __iomem *reg =  mtk_eint_get_offset(eint, 0, eint->regs->stat);
 	int dual_edge, start_level, curr_level;
+	static int cnt = 0;
+	int debug = 0;
+
+	if (cnt++ > 50000) {
+		pr_emerg("%s\n", __func__);
+		cnt = 0;
+		debug = 1;
+	}
 
 	chained_irq_enter(chip, desc);
 	for (eint_num = 0; eint_num < eint->hw->ap_num; eint_num += 32,
 	     reg += 4) {
 		status = readl(reg);
+		if (debug) {
+			pr_emerg("%d => %08x\n", eint_num, status);
+		}
 		while (status) {
 			offset = __ffs(status);
 			index = eint_num + offset;

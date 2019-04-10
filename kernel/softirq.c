@@ -256,6 +256,7 @@ asmlinkage __visible void __softirq_entry __do_softirq(void)
 	bool in_hardirq;
 	__u32 pending;
 	int softirq_bit;
+	static int cnt = 0;
 
 	/*
 	 * Mask out PF_MEMALLOC s current task context is borrowed for the
@@ -300,6 +301,11 @@ restart:
 		}
 		h++;
 		pending >>= softirq_bit;
+
+		if (cnt++ > 1000) {
+			pr_err("soft IRQ loop %x, %d\n", pending, vec_nr);
+			cnt = 0;
+		}
 	}
 
 	rcu_bh_qs();

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfe21717_12ea6894",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-04-10T19:46:11Z",
+      "side": 1,
+      "message": "For c files in platform-chrome the correct format is:\n\n// SPDX-License-Identifier: GPL-2.0\n// \u003cShort description\u003e\n//\n// Copyright 2019 Google LLC.",
+      "revId": "b16dc6ea93ea85c7c64eea44de491f8511fd5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bed821b_7f88b62e",
+        "filename": "drivers/platform/chrome/cros_ec_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-04-10T19:46:11Z",
+      "side": 1,
+      "message": "For header files in platform-chrome the correct format is:\n\n/* SPDX-License-Identifier: GPL-2.0 */\n/*\n * Short description\n *\n * Copyright 2019 Google LLC.\n */",
+      "revId": "b16dc6ea93ea85c7c64eea44de491f8511fd5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -339,6 +339,14 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 			virq = irq_find_mapping(eint->domain, index);
 			status &= ~BIT(offset);
 
+			if (eint->wake_mask[eint_num/32] & BIT(offset) &&
+				!(eint->cur_mask[eint_num/32] & BIT(offset))) {
+				pr_emerg("wake only, disabling %d\n", index);
+				writel_relaxed(BIT(offset),
+					reg + eint->regs->mask_set);
+				continue;
+			}
+
 			dual_edge = eint->dual_edge[index];
 			if (dual_edge) {
 				/*

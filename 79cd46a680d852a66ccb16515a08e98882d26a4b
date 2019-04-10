@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "e2d5e76e_22a889c9",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T16:59:30Z",
+      "side": 1,
+      "message": "So, it\u0027s not needed for this patch. Since cros_ec_proto is the only module that calls trace functions, and cros_ec_proto is always compiled as a built-in module, it doesn\u0027t need to link across module boundaries. If any other modules that were not built-in needed to call trace functions they would need to export the method. I can remove this if you think it adds too much confusion.",
+      "parentUuid": "a54f42cd_48dd3e5f",
+      "revId": "79cd46a680d852a66ccb16515a08e98882d26a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05366245_e71b9e86",
         "filename": "drivers/platform/chrome/cros_ec_trace.h",
         "patchSetId": 1

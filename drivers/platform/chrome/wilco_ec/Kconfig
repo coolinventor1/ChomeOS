@@ -37,3 +37,12 @@ config WILCO_EC_KBD_BACKLIGHT
 	  brightness. This happens via a standard LED driver that uses the
 	  Wilco EC mailbox interface. A standard LED class device will
 	  appear under /sys/class/leds/chromeos::kbd_backlight
+
+config WILCO_EC_CHARGE_CNTL
+	tristate "Enable charging control"
+	depends on WILCO_EC
+	help
+	  If you say Y here, you get support to control the charging
+	  routines performed by the Wilco Embedded Controller.
+	  Further information can be found in
+	  Documentation/ABI/testing/sysfs-class-power-wilco)

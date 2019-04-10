@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "5b122d03_9a5c269a",
+        "filename": "drivers/platform/chrome/cros_ec_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-04-10T21:51:05Z",
+      "side": 1,
+      "message": "https://lkml.org/lkml/2019/4/10/978",
+      "parentUuid": "0b720438_dfb0ef32",
+      "revId": "b16dc6ea93ea85c7c64eea44de491f8511fd5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bed821b_7f88b62e",
         "filename": "drivers/platform/chrome/cros_ec_trace.h",
         "patchSetId": 4

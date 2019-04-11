@@ -195,6 +195,7 @@ static void __serial_clock_on(struct tty_struct *tty)
 	 * side to save power consumption or manual work is required.
 	 * Please put your code to control UART clock here if needed
 	 */
+	BT_INFO("wakeup");
 }
 
 static void __serial_clock_off(struct tty_struct *tty)
@@ -203,6 +204,7 @@ static void __serial_clock_off(struct tty_struct *tty)
 	 * side to save power consumption or manual work is required.
 	 * Please put your code to control UART clock off here if needed
 	 */
+	BT_INFO("sleep");
 }
 
 /* serial_clock_vote needs to be called with the ibs lock held */

@@ -419,11 +419,6 @@ struct acpi_ivrs_memory {
  * Conforms to "ACPI Low Power Idle Table (LPIT)" July 2014.
  *
  ******************************************************************************/
-
-struct acpi_table_lpit {
-	struct acpi_table_header header;	/* Common ACPI table header */
-};
-
 /* LPIT subtable header */
 
 struct acpi_lpit_header {
@@ -459,6 +454,11 @@ struct acpi_lpit_native {
 	u32 latency;
 	struct acpi_generic_address residency_counter;
 	u64 counter_frequency;
+};
+
+struct acpi_table_lpit {
+        struct acpi_table_header header;        /* Common ACPI table header */
+        struct acpi_lpit_native lpit_native;
 };
 
 /*******************************************************************************

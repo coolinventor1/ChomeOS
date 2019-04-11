@@ -24,7 +24,6 @@ struct lpit_residency_info {
 	u64 frequency;
 	void __iomem *iomem_addr;
 };
-
 /* Storage for an memory mapped and FFH based entries */
 static struct lpit_residency_info residency_info_mem;
 static struct lpit_residency_info residency_info_ffh;
@@ -138,7 +137,7 @@ static void lpit_update_residency(struct lpit_residency_info *info,
 static void lpit_process(u64 begin, u64 end)
 {
 	while (begin + sizeof(struct acpi_lpit_native) < end) {
-		struct acpi_lpit_native *lpit_native = (struct acpi_lpit_native *)begin;
+		struct acpi_lpit_native *lpit_native= (struct acpi_lpit_native *)begin;
 
 		if (!lpit_native->header.type && !lpit_native->header.flags) {
 			if (lpit_native->residency_counter.space_id == ACPI_ADR_SPACE_SYSTEM_MEMORY &&
@@ -151,6 +150,7 @@ static void lpit_process(u64 begin, u64 end)
 		}
 		begin += lpit_native->header.length;
 	}
+
 }
 
 void acpi_init_lpit(void)
@@ -164,6 +164,6 @@ void acpi_init_lpit(void)
 	if (ACPI_FAILURE(status))
 		return;
 
-	lpit_begin = (u64)lpit + sizeof(*lpit);
+	lpit_begin = (u64)lpit + sizeof(struct acpi_table_header);
 	lpit_process(lpit_begin, lpit_begin + lpit->header.length);
 }

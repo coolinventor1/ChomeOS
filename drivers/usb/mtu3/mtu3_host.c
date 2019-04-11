@@ -94,12 +94,19 @@ void ssusb_wakeup_set(struct ssusb_mtk *ssusb, bool enable)
 static void host_ports_num_get(struct ssusb_mtk *ssusb)
 {
 	u32 xhci_cap;
+	struct mtu3 *mtu = ssusb->u3d;
 
 	xhci_cap = mtu3_readl(ssusb->ippc_base, U3D_SSUSB_IP_XHCI_CAP);
 	ssusb->u2_ports = SSUSB_IP_XHCI_U2_PORT_NUM(xhci_cap);
-	ssusb->u3_ports = SSUSB_IP_XHCI_U3_PORT_NUM(xhci_cap);
+	printk("[MTU3]%s xhci u2 port:%d u3 port:%d\n", __func__,
+		SSUSB_IP_XHCI_U2_PORT_NUM(xhci_cap),
+		SSUSB_IP_XHCI_U3_PORT_NUM(xhci_cap));
+	if (mtu->max_speed == USB_SPEED_SUPER ||
+		mtu->max_speed == USB_SPEED_SUPER_PLUS) {
+		ssusb->u3_ports = SSUSB_IP_XHCI_U3_PORT_NUM(xhci_cap);
+	}
 
-	dev_dbg(ssusb->dev, "host - u2_ports:%d, u3_ports:%d\n",
+	printk("[MTU3]host - u2_ports:%d, u3_ports:%d\n",
 		 ssusb->u2_ports, ssusb->u3_ports);
 }
 
@@ -142,7 +149,7 @@ int ssusb_host_enable(struct ssusb_mtk *ssusb)
 	check_clk = SSUSB_XHCI_RST_B_STS;
 	if (num_u3p > u3_ports_disabed)
 		check_clk = SSUSB_U3_MAC_RST_B_STS;
-
+	printk("[MTU3]%s check_clk:0x%x\n", __func__, check_clk);
 	return ssusb_check_clocks(ssusb, check_clk);
 }
 
@@ -155,6 +162,7 @@ int ssusb_host_disable(struct ssusb_mtk *ssusb, bool suspend)
 	int ret;
 	int i;
 
+	value = 0;
 	/* power down and disable u3 ports except skipped ones */
 	for (i = 0; i < num_u3p; i++) {
 		if ((0x1 << i) & ssusb->u3p_dis_msk)
@@ -181,10 +189,14 @@ int ssusb_host_disable(struct ssusb_mtk *ssusb, bool suspend)
 		return 0;
 
 	/* wait for host ip to sleep */
+	printk("[MTU3]%s poll STS1:0x%x value:0x%x\n", __func__,
+		mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS1), value);
 	ret = readl_poll_timeout(ibase + U3D_SSUSB_IP_PW_STS1, value,
 			  (value & SSUSB_IP_SLEEP_STS), 100, 100000);
+	printk("[MTU3]%s poll done STS1:0x%x value:0x%x ret:%d\n", __func__,
+                mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS1), value, ret);
 	if (ret)
-		dev_err(ssusb->dev, "ip sleep failed!!!\n");
+		printk("[MTU3]ip sleep failed!!!\n");
 
 	return ret;
 }

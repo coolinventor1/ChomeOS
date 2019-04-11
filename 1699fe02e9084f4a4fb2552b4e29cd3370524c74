@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fa7006_b17bdeee",
+        "filename": "drivers/memory/Kconfig",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Please remove. If no default value means \"default n\"",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9b3945_fb5badeb",
+        "filename": "drivers/memory/Makefile",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Not necessary modification",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c886314f_8b34a022",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Please align",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8399f2_e0c9f366",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "This line is over 80 characters",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37c8270_1eca50e0",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Over 80 characters",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 112
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676285f6_8337ad9e",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "You don\u0027t use mutex in this driver. Will EMI API be called by multiple thread ? If yes, you should protect the driver using mutex",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c8a170_56ca5bf7",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "over 80 characters",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e972b300_271070ac",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Over 80 characters",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 36
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b508a4c_1eaa1bea",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Useless log",
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973ea12e_8567bdaa",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Where is your binding document ?",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e9551c_6a74d138",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Too many logs. And please remove mt_emi_mpu_base_get and mt_emi_mpu_base_get functions",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 68
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee03fb6_b4507d08",
+        "filename": "include/soc/mediatek/emi.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-11T07:12:01Z",
+      "side": 1,
+      "message": "Please use SPDX license header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "1699fe02e9084f4a4fb2552b4e29cd3370524c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -70,6 +70,7 @@ struct virtio_gpu_object_params {
 struct virtio_gpu_object {
 	struct drm_gem_object gem_base;
 	uint32_t hw_res_handle;
+	uint32_t memory_handle;
 
 	bool create_callback_done;
 	/* These variables are only valid if create_callback_done is true */
@@ -213,6 +214,7 @@ struct virtio_gpu_device {
 
 	bool has_virgl_3d;
 	bool has_edid;
+	bool has_memory;
 
 	struct work_struct config_changed_work;
 

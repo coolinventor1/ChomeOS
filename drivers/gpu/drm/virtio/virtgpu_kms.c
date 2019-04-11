@@ -158,6 +158,11 @@ int virtio_gpu_init(struct drm_device *dev)
 		DRM_INFO("EDID support available.\n");
 	}
 
+	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_MEMORY)) {
+		vgdev->has_memory = true;
+		DRM_INFO("memory regions available.\n");
+	}
+
 	ret = virtio_find_vqs(vgdev->vdev, 2, vqs, callbacks, names, NULL);
 	if (ret) {
 		DRM_ERROR("failed to find virt queues\n");

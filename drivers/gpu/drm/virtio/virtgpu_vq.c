@@ -522,6 +522,68 @@ virtio_gpu_cmd_resource_attach_backing(struct virtio_gpu_device *vgdev,
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 }
 
+static void
+virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
+			     uint32_t memory_id,
+			     struct virtio_gpu_mem_entry *ents,
+			     uint32_t nents,
+			     struct virtio_gpu_fence *fence)
+{
+	struct virtio_gpu_cmd_memory_create *cmd_p;
+	struct virtio_gpu_vbuffer *vbuf;
+
+	cmd_p = virtio_gpu_alloc_cmd(vgdev, &vbuf, sizeof(*cmd_p));
+	memset(cmd_p, 0, sizeof(*cmd_p));
+
+	cmd_p->hdr.type = cpu_to_le32(VIRTIO_GPU_CMD_MEMORY_CREATE);
+	cmd_p->memory_id = cpu_to_le32(memory_id);
+	cmd_p->memory_type = cpu_to_le32(VIRTIO_GPU_MEMORY_TRANSFER);
+	cmd_p->nr_entries = cpu_to_le32(nents);
+
+	vbuf->data_buf = ents;
+	vbuf->data_size = sizeof(*ents) * nents;
+
+	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
+}
+
+static void
+virtio_gpu_cmd_memory_unref(struct virtio_gpu_device *vgdev,
+			    uint32_t memory_id,
+			    struct virtio_gpu_fence *fence)
+{
+	struct virtio_gpu_cmd_memory_unref *cmd_p;
+	struct virtio_gpu_vbuffer *vbuf;
+
+	cmd_p = virtio_gpu_alloc_cmd(vgdev, &vbuf, sizeof(*cmd_p));
+	memset(cmd_p, 0, sizeof(*cmd_p));
+
+	cmd_p->hdr.type = cpu_to_le32(VIRTIO_GPU_CMD_MEMORY_UNREF);
+	cmd_p->memory_id = cpu_to_le32(memory_id);
+
+	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
+}
+
+static void
+virtio_gpu_cmd_resource_attach_memory(struct virtio_gpu_device *vgdev,
+				      uint32_t resource_id,
+				      uint32_t memory_id,
+				      uint64_t offset,
+				      struct virtio_gpu_fence *fence)
+{
+	struct virtio_gpu_cmd_resource_attach_memory *cmd_p;
+	struct virtio_gpu_vbuffer *vbuf;
+
+	cmd_p = virtio_gpu_alloc_cmd(vgdev, &vbuf, sizeof(*cmd_p));
+	memset(cmd_p, 0, sizeof(*cmd_p));
+
+	cmd_p->hdr.type = cpu_to_le32(VIRTIO_GPU_CMD_RESOURCE_ATTACH_MEMORY);
+	cmd_p->resource_id = cpu_to_le32(resource_id);
+	cmd_p->memory_id = cpu_to_le32(memory_id);
+	cmd_p->offset[0] = cpu_to_le64(offset);
+
+	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
+}
+
 static void virtio_gpu_cmd_get_display_info_cb(struct virtio_gpu_device *vgdev,
 					       struct virtio_gpu_vbuffer *vbuf)
 {
@@ -1015,9 +1077,21 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 		ents[si].padding = 0;
 	}
 
-	virtio_gpu_cmd_resource_attach_backing(vgdev, obj->hw_res_handle,
-					       ents, nents,
-					       fence);
+	if (vgdev->has_memory) {
+		obj->memory_handle = obj->hw_res_handle;
+		virtio_gpu_cmd_memory_create(vgdev,
+					     obj->memory_handle,
+					     ents, nents, NULL);
+		virtio_gpu_cmd_resource_attach_memory(vgdev,
+						      obj->hw_res_handle,
+						      obj->memory_handle,
+						      0,
+						      fence);
+	} else
+		virtio_gpu_cmd_resource_attach_backing(vgdev,
+						       obj->hw_res_handle,
+						       ents, nents,
+						       fence);
 	return 0;
 }
 
@@ -1029,7 +1103,18 @@ void virtio_gpu_object_detach(struct virtio_gpu_device *vgdev,
 	if (use_dma_api && obj->mapped) {
 		struct virtio_gpu_fence *fence = virtio_gpu_fence_alloc(vgdev);
 		/* detach backing and wait for the host process it ... */
-		virtio_gpu_cmd_resource_inval_backing(vgdev, obj->hw_res_handle, fence);
+		if (obj->memory_handle) {
+			virtio_gpu_cmd_resource_inval_backing(vgdev,
+							      obj->hw_res_handle,
+							      NULL);
+			virtio_gpu_cmd_memory_unref(vgdev,
+						    obj->memory_handle,
+						    fence);
+		} else {
+			virtio_gpu_cmd_resource_inval_backing(vgdev,
+							      obj->hw_res_handle,
+							      fence);
+		}
 		dma_fence_wait(&fence->f, true);
 		dma_fence_put(&fence->f);
 
@@ -1040,6 +1125,9 @@ void virtio_gpu_object_detach(struct virtio_gpu_device *vgdev,
 		obj->mapped = 0;
 	} else {
 		virtio_gpu_cmd_resource_inval_backing(vgdev, obj->hw_res_handle, NULL);
+		if (obj->memory_handle)
+			virtio_gpu_cmd_memory_unref(vgdev, obj->memory_handle,
+						    NULL);
 	}
 }
 

@@ -256,7 +256,7 @@
 		pwr18-supply = <&it6505_pp18_reg>;
 		reset-gpios = <&pio 179 1>;
 		hpd-gpios = <&pio 9 0>;
-		cros-ec = <&cros_ec>;
+		extcon = <&usbc_extcon>;
 		port {
 			it6505_in: endpoint {
 				remote-endpoint = <&dpi_out>;
@@ -847,6 +847,12 @@
 			google,remote-bus = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
+		};
+
+		usbc_extcon: extcon@0 {
+			compatible = "google,extcon-usbc-cros-ec";
+			google,usb-port-id = <0>;
+			#extcon-cells = <0>;
 		};
 	};
 };

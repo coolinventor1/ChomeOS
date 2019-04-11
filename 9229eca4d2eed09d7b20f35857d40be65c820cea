@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adbfcd5b_0ab31f86",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-11T10:08:25Z",
+      "side": 1,
+      "message": "cannot put in stack, will crash",
+      "revId": "9229eca4d2eed09d7b20f35857d40be65c820cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

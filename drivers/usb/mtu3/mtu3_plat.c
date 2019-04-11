@@ -26,21 +26,29 @@ int ssusb_check_clocks(struct ssusb_mtk *ssusb, u32 ex_clks)
 
 	check_val = ex_clks | SSUSB_SYS125_RST_B_STS | SSUSB_SYSPLL_STABLE |
 			SSUSB_REF_RST_B_STS;
-
+	printk("[MTU3]%s poll check_val:0x%x STS1:0x%x\n", __func__,
+		check_val, mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS1));
 	ret = readl_poll_timeout(ibase + U3D_SSUSB_IP_PW_STS1, value,
 			(check_val == (value & check_val)), 100, 20000);
+	printk("[MTU3]%s poll done check_val:0x%x STS1:0x%x ret:%d\n", __func__,
+                check_val, mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS1), ret);
 	if (ret) {
-		dev_err(ssusb->dev, "clks of sts1 are not stable!\n");
+		printk("[MTU3]clks of sts1 are not stable!\n");
 		return ret;
 	}
 
+	printk("[MTU3]%s poll value:0x%x STS2:0x%x\n", __func__,
+                value, mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS2));
 	ret = readl_poll_timeout(ibase + U3D_SSUSB_IP_PW_STS2, value,
 			(value & SSUSB_U2_MAC_SYS_RST_B_STS), 100, 10000);
+	printk("[MTU3]%s poll done value:0x%x STS2:0x%x ret:%d\n", __func__,
+                value, mtu3_readl(ibase, U3D_SSUSB_IP_PW_STS2), ret);
 	if (ret) {
-		dev_err(ssusb->dev, "mac2 clock is not stable\n");
+		printk("[MTU3]mac2 clock is not stable\n");
 		return ret;
 	}
 
+	printk("[MTU3]%s check clocks pass\n", __func__);
 	return 0;
 }
 
@@ -106,28 +114,29 @@ static int ssusb_clks_enable(struct ssusb_mtk *ssusb)
 
 	ret = clk_prepare_enable(ssusb->sys_clk);
 	if (ret) {
-		dev_err(ssusb->dev, "failed to enable sys_clk\n");
+		printk("[MTU3]failed to enable sys_clk\n");
 		goto sys_clk_err;
 	}
 
 	ret = clk_prepare_enable(ssusb->ref_clk);
 	if (ret) {
-		dev_err(ssusb->dev, "failed to enable ref_clk\n");
+		printk("[MTU3]failed to enable ref_clk\n");
 		goto ref_clk_err;
 	}
 
 	ret = clk_prepare_enable(ssusb->mcu_clk);
 	if (ret) {
-		dev_err(ssusb->dev, "failed to enable mcu_clk\n");
+		printk("[MTU3]failed to enable mcu_clk\n");
 		goto mcu_clk_err;
 	}
 
 	ret = clk_prepare_enable(ssusb->dma_clk);
 	if (ret) {
-		dev_err(ssusb->dev, "failed to enable dma_clk\n");
+		printk("[MTU3]failed to enable dma_clk\n");
 		goto dma_clk_err;
 	}
 
+	printk("[MTU3]%s clks enable pass\n", __func__);
 	return 0;
 
 dma_clk_err:
@@ -137,15 +146,18 @@ mcu_clk_err:
 ref_clk_err:
 	clk_disable_unprepare(ssusb->sys_clk);
 sys_clk_err:
+	printk("[MTU3]%s clks enable fail\n", __func__);
 	return ret;
 }
 
 static void ssusb_clks_disable(struct ssusb_mtk *ssusb)
 {
+	printk("[MTU3]%s clks disable\n", __func__);
 	clk_disable_unprepare(ssusb->dma_clk);
 	clk_disable_unprepare(ssusb->mcu_clk);
 	clk_disable_unprepare(ssusb->ref_clk);
 	clk_disable_unprepare(ssusb->sys_clk);
+	printk("[MTU3]%s clks disable pass\n", __func__);
 }
 
 static int ssusb_rscs_init(struct ssusb_mtk *ssusb)
@@ -241,7 +253,7 @@ static int get_ssusb_rscs(struct platform_device *pdev, struct ssusb_mtk *ssusb)
 
 	ssusb->sys_clk = devm_clk_get(dev, "sys_ck");
 	if (IS_ERR(ssusb->sys_clk)) {
-		dev_err(dev, "failed to get sys clock\n");
+		printk("[MTU3]failed to get sys clock\n");
 		return PTR_ERR(ssusb->sys_clk);
 	}
 

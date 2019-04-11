@@ -16,6 +16,24 @@
       "revId": "9229eca4d2eed09d7b20f35857d40be65c820cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc1486b_04c1dad0",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-11T11:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbfcd5b_0ab31f86",
+      "revId": "9229eca4d2eed09d7b20f35857d40be65c820cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

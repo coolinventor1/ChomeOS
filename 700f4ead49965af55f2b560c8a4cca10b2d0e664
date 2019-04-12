@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f1b449f_d2282400",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "I can\u0027t see any code related to gpu. Maybe you only need to describe emi bandwidth driver",
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2a9583_e02b34ce",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "static ?",
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d00cdd_83a684af",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "Useless const variable",
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80903d3a_42dc579e",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 79
+      },
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740a7b56_35e13a43",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "One line is enough",
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ecfc64_8b1c129b",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:13:04Z",
+      "side": 1,
+      "message": "One space line",
+      "revId": "700f4ead49965af55f2b560c8a4cca10b2d0e664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

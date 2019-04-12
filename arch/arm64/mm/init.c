@@ -444,17 +444,17 @@ void __init arm64_memblock_init(void)
 		u64 range = linear_region_size -
 			    (memblock_end_of_DRAM() - memblock_start_of_DRAM());
 
-		/*
-		 * If the size of the linear region exceeds, by a sufficient
-		 * margin, the size of the region that the available physical
-		 * memory spans, randomize the linear region as well.
-		 */
+
 		if (memstart_offset_seed > 0 && range >= ARM64_MEMSTART_ALIGN) {
 			range /= ARM64_MEMSTART_ALIGN;
 			memstart_addr -= ARM64_MEMSTART_ALIGN *
 					 ((range * memstart_offset_seed) >> 16);
+			pr_err("%s seed=%d range=%llx", __func__, memstart_offset_seed, range);
 		}
 	}
+
+	pr_err("%s memstart_addr=%px pa_text=%px _text=%px", __func__,
+		memstart_addr, __pa_symbol(_text), _text);
 
 	/*
 	 * Register the kernel text, kernel data, initrd, and initial

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aedb592_8e0c2868",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T21:56:25Z",
+      "side": 1,
+      "message": "drop blank line?",
+      "revId": "fe4d6e5b61c54b519b6e27aad126a264b968b71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a69417_676878f1",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T21:56:25Z",
+      "side": 1,
+      "message": "val \u003e 2",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 25
+      },
+      "revId": "fe4d6e5b61c54b519b6e27aad126a264b968b71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40ba9130_d5677309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-12T01:52:36Z",
+      "side": 1,
+      "message": "Add \"BUG\" \"TEST\" field",
+      "revId": "a0eca951c84968d8e24d3637e9f639ea0ae54e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

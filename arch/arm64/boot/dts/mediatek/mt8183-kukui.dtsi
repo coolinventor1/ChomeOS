@@ -242,6 +242,14 @@
 		   };
 		};
 	};
+
+	at24@50 {
+		compatible = "atmel,24c32";
+		reg = <0x50>;
+		pagesize = <32>;
+
+		power-supply = <&mt6358_vcamio_reg>;
+	};
 };
 
 &i2c3 {
@@ -283,6 +291,14 @@
 		       remote-endpoint = <&ov2685_0>;
 		   };
 		};
+	};
+
+	at24@50 {
+		compatible = "atmel,24c32";
+		reg = <0x50>;
+		pagesize = <32>;
+
+		power-supply = <&mt6358_vcn18_reg>;
 	};
 };
 

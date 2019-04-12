@@ -453,8 +453,12 @@ void __init arm64_memblock_init(void)
 			range /= ARM64_MEMSTART_ALIGN;
 			memstart_addr -= ARM64_MEMSTART_ALIGN *
 					 ((range * memstart_offset_seed) >> 16);
+			pr_err("%s seed=%d range=%llx", __func__, memstart_offset_seed, range);
 		}
 	}
+
+	pr_err("%s memstart_addr=%px pa_text=%px _text=%px", __func__,
+		memstart_addr, __pa_symbol(_text), _text);
 
 	/*
 	 * Register the kernel text, kernel data, initrd, and initial

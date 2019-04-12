@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b17040_381f9578",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "Can we drop the brackets around these?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350b3d45_29af8b1c",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "ret \u003c 0\n\nIt seems brittle to check for -EINVAL, in case someone changes it in that function.",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c61aa76_20757046",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dea528f_9fb81579",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "Do you have an associated function to unregister this power supply?",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be84520e_b7c9634f",
+        "filename": "drivers/platform/chrome/wilco_ec/properties.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "Is there some sort of put_unaligned_le32() available?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368f0b33_d4fc9e71",
+        "filename": "drivers/platform/chrome/wilco_ec/properties.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be5763b_49155d5f",
+        "filename": "drivers/platform/chrome/wilco_ec/properties.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "operation?",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92ef787_9e6164b3",
+        "filename": "drivers/platform/chrome/wilco_ec/properties.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-12T22:06:00Z",
+      "side": 1,
+      "message": "Should this be u32? Size of \u0027int\u0027 may vary. Just wondering why it is different from the other members - is it because this is just an internal kernel data structure.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "face0e211b527f4d57355f3c315ddc5e7632bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

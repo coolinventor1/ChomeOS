@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bc5594e_a58947b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-12T23:38:36Z",
+      "side": 1,
+      "message": "Technically it appears to be in \u0027v5.2-armsoc/soc32\u0027 but it looks like Heiko didn\u0027t push that.  Should be fine to just grab it from for-next though.",
+      "range": {
+        "startLine": 16,
+        "startChar": 72,
+        "endLine": 16,
+        "endChar": 80
+      },
+      "revId": "c6f432c7a689e8c96ddd13155a9d99ed4de7260b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

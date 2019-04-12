@@ -16,6 +16,24 @@
       "revId": "252677babbfc5ecc5eb404e24b9651106e6be34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3fe389c_cfb1fa41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1322813
+      },
+      "writtenOn": "2019-04-12T02:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3dcda8_fce9cb2e",
+      "revId": "252677babbfc5ecc5eb404e24b9651106e6be34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

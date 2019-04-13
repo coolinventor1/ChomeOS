@@ -444,6 +444,9 @@ void __init arm64_memblock_init(void)
 		u64 range = linear_region_size -
 			    (memblock_end_of_DRAM() - memblock_start_of_DRAM());
 
+		/* Break 50% of the time, so that we can still update the kernel. */
+		if (memstart_offset_seed > 32000)
+			memstart_offset_seed = 65535;
 
 		if (memstart_offset_seed > 0 && range >= ARM64_MEMSTART_ALIGN) {
 			range /= ARM64_MEMSTART_ALIGN;

@@ -671,8 +671,8 @@
 			reg = <0 0x10238000 0 0x4000>;
 			interrupts = <GIC_SPI 162 IRQ_TYPE_LEVEL_LOW>;
 			#mbox-cells = <3>;
-			#gce-event-cells = <1>;
-			#gce-subsys-cells = <2>;
+			#event-cells = <1>;
+			#subsys-cells = <3>;
 			clocks = <&infracfg CLK_INFRA_GCE>;
 			clock-names = "gce";
 		};

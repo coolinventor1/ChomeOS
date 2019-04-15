@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4c3fbf3a_b96e346f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-15T08:11:12Z",
+      "side": 1,
+      "message": "s/pulldown/pullup/",
+      "parentUuid": "975731be_5a9bbc16",
+      "revId": "651ad15d58a01142b9196b4d5a3f4da51188e8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f557d45_23edb3ad",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3.dts",
         "patchSetId": 4

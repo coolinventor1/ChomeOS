@@ -880,25 +880,6 @@ static const struct gpio_chip mtk_gpio_chip = {
 	.of_gpio_n_cells	= 2,
 };
 
-static int mtk_eint_suspend(struct device *device)
-{
-	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
-
-	return mtk_eint_do_suspend(pctl->eint);
-}
-
-static int mtk_eint_resume(struct device *device)
-{
-	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
-
-	return mtk_eint_do_resume(pctl->eint);
-}
-
-const struct dev_pm_ops mtk_eint_pm_ops = {
-	.suspend_noirq = mtk_eint_suspend,
-	.resume_noirq = mtk_eint_resume,
-};
-
 static int mtk_pctrl_build_state(struct platform_device *pdev)
 {
 	struct mtk_pinctrl *pctl = platform_get_drvdata(pdev);

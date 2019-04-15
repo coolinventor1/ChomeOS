@@ -32,7 +32,9 @@ enum scp_ipi_id {
 	SCP_IPI_VDEC_VP9,
 	SCP_IPI_VENC_H264,
 	SCP_IPI_VENC_VP8,
-	SCP_IPI_MDP,
+	SCP_IPI_MDP_INIT,
+	SCP_IPI_MDP_DEINIT,
+	SCP_IPI_MDP_FRAME,
 	SCP_IPI_CROS_HOST_CMD,
 	SCP_IPI_NS_SERVICE = 0xFF,
 	SCP_IPI_MAX = 0x100,
@@ -139,6 +141,7 @@ void *scp_mapping_dm_addr(struct platform_device *pdev,
 /* scp reserve memory ID definition*/
 enum scp_reserve_mem_id_t {
 	SCP_ISP_MEM_ID,
+	SCP_MDP_MEM_ID,
 	SCP_NUMS_MEM_ID,
 };
 

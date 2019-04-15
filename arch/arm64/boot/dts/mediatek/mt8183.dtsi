@@ -305,6 +305,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a53_l2>;
 		};
 
 		cpu1: cpu@1 {
@@ -319,6 +320,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a53_l2>;
 		};
 
 		cpu2: cpu@2 {
@@ -333,6 +335,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a53_l2>;
 		};
 
 		cpu3: cpu@3 {
@@ -347,6 +350,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a53_l2>;
 		};
 
 		cpu4: cpu@100 {
@@ -361,6 +365,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a73_l2>;
 		};
 
 		cpu5: cpu@101 {
@@ -375,6 +380,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a73_l2>;
 		};
 
 		cpu6: cpu@102 {
@@ -389,6 +395,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a73_l2>;
 		};
 
 		cpu7: cpu@103 {
@@ -403,6 +410,17 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			next-level-cache = <&a73_l2>;
+		};
+
+		a53_l2: l2-cache0 {
+			compatible = "cache";
+			cache-level = <2>;
+		};
+
+		a73_l2: l2-cache1 {
+			compatible = "cache";
+			cache-level = <2>;
 		};
 	};
 

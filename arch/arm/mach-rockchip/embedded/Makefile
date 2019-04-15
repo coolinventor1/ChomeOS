@@ -27,7 +27,7 @@ targets := rk3288_resume.o rk3288_ddr_resume.o \
 
 obj-y += rk3288_sram.bin.o
 
-targets := rk3288-dmc-sram.o \
+targets += rk3288-dmc-sram.o \
 	rk3288_sram.elf rk3288_sram.lds \
 	rk3288_sram.bin rk3288_sram.bin.o
 

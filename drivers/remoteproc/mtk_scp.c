@@ -361,6 +361,12 @@ static struct scp_reserve_mblock scp_reserve_mblock[] = {
 		.start_virt = 0x0,
 		.size = 0x1400000,  /*20MB*/
 	},
+	{
+		.num = SCP_MDP_MEM_ID,
+		.start_phys = 0x0,
+		.start_virt = 0x0,
+		.size = 0x600000,   /*6MB*/
+	},
 };
 
 static int scp_reserve_mem_init(struct mtk_scp *scp)

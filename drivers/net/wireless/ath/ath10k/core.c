@@ -2854,6 +2854,7 @@ int ath10k_core_register(struct ath10k *ar,
 	ar->bus_param.chip_id = bus_params->chip_id;
 	ar->bus_param.dev_type = bus_params->dev_type;
 	ar->bus_param.link_can_suspend = bus_params->link_can_suspend;
+	ar->bus_param.hl_msdu_ids = bus_params->hl_msdu_ids;
 	queue_work(ar->workqueue, &ar->register_work);
 
 	return 0;

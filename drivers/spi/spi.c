@@ -1153,6 +1153,7 @@ static void __spi_pump_messages(struct spi_controller *ctlr, bool in_kthread)
 
 	/* If another context is idling the device then defer */
 	if (ctlr->idling) {
+		pr_info("DOUG: another context idling\n");
 		kthread_queue_work(&ctlr->kworker, &ctlr->pump_messages);
 		spin_unlock_irqrestore(&ctlr->queue_lock, flags);
 		return;
@@ -1167,6 +1168,7 @@ static void __spi_pump_messages(struct spi_controller *ctlr, bool in_kthread)
 
 		/* Only do teardown in the thread */
 		if (!in_kthread) {
+			pr_info("DOUG: moving teardown to thread\n");
 			kthread_queue_work(&ctlr->kworker,
 					   &ctlr->pump_messages);
 			spin_unlock_irqrestore(&ctlr->queue_lock, flags);
@@ -1227,6 +1229,9 @@ static void __spi_pump_messages(struct spi_controller *ctlr, bool in_kthread)
 
 	if (!was_busy)
 		trace_spi_controller_busy(ctlr);
+
+//	if (in_kthread)
+//		pr_info("DOUG: Pumping on another thread\n");
 
 	if (!was_busy && ctlr->prepare_transfer_hardware) {
 		ret = ctlr->prepare_transfer_hardware(ctlr);
@@ -1376,6 +1381,7 @@ void spi_finalize_current_message(struct spi_controller *ctlr)
 	spin_lock_irqsave(&ctlr->queue_lock, flags);
 	ctlr->cur_msg = NULL;
 	ctlr->cur_msg_prepared = false;
+//	pr_info("DOUG: spi_finalize_current_message\n");
 	kthread_queue_work(&ctlr->kworker, &ctlr->pump_messages);
 	spin_unlock_irqrestore(&ctlr->queue_lock, flags);
 
@@ -1402,6 +1408,7 @@ static int spi_start_queue(struct spi_controller *ctlr)
 	ctlr->cur_msg = NULL;
 	spin_unlock_irqrestore(&ctlr->queue_lock, flags);
 
+	pr_info("DOUG: spi_start_queue\n");
 	kthread_queue_work(&ctlr->kworker, &ctlr->pump_messages);
 
 	return 0;
@@ -1481,8 +1488,10 @@ static int __spi_queued_transfer(struct spi_device *spi,
 	msg->status = -EINPROGRESS;
 
 	list_add_tail(&msg->queue, &ctlr->queue);
-	if (!ctlr->busy && need_pump)
+	if (!ctlr->busy && need_pump) {
+		pr_info("DOUG: __spi_queued_transfer???\n");
 		kthread_queue_work(&ctlr->kworker, &ctlr->pump_messages);
+	}
 
 	spin_unlock_irqrestore(&ctlr->queue_lock, flags);
 	return 0;
@@ -3110,10 +3119,12 @@ static int __spi_sync(struct spi_device *spi, struct spi_message *message)
 
 		trace_spi_message_submit(message);
 
+		// DOUG
 		status = __spi_queued_transfer(spi, message, false);
 
 		spin_unlock_irqrestore(&ctlr->bus_lock_spinlock, flags);
 	} else {
+		pr_info("DOUG: in async locked case???\n");
 		status = spi_async_locked(spi, message);
 	}
 

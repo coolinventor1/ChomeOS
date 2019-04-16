@@ -187,6 +187,260 @@ Description:
 		- type-c
 		- captive
 
+What:		/sys/class/typec/<port>-cable/hw_version
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the HW Version assigned by the VID owner of the cable.
+
+What:		/sys/class/typec/<port>-cable/fw_version
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the FW Version assigned by the VID owner of the cable.
+
+What:		/sys/class/typec/<port>-cable/latency
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the cable's signal latency through the cable which
+                can be used as an approximation for its length.
+		See USB PD 3.0 Spec V1.2 Tables 6-35 and 6-36 B16..13
+		- 1m - <10ns (~1m)
+		- 2m - 10ns to 20ns (~2m)
+		- 3m - 20ns to 30ns (~3m)
+		- 4m - 30ns to 40ns (~4m)
+		- 5m - 40ns to 50ns (~5m)
+		- 6m - 50ns to 60ns (~6m)
+		- 7m - 60ns to 70ns (~7m)
+		The following values are also possible on active cables:
+		- 100m - 1000ns (~100m)
+		- 200m - 2000ns (~200m)
+		- 300m - 3000ns (~300m)
+		On passive cables, the following is also possible:
+		- 7m+ - > 70ns (>~7m)
+
+What:		/sys/class/typec/<port>-cable/termination
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows if the cable requires VCONN continuously on one or
+		both plugs.
+		See USB PD 3.0 Spec V1.2 Tables 6-35 and 6-36 B12..11 and
+		Sections 6.4.4.3.1.4.6 and 6.4.4.3.1.5.6.
+		For passive cables:
+		- VCONN not required.
+		- VCONN required.
+		For active cables:
+		- VCONN required, One end Active.
+		- VCONN required, Both ends Active.
+
+What:		/sys/class/typec/<port>-cable/max_voltage
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the Maximum VBUS Voltage supported by the cable.
+		See USB PD 3.0 Spec V1.2 Tables 6-35 and 6-36 B10..9 and
+		Sections 6.4.4.3.1.5.7 and 6.4.4.3.1.4.7.
+		Possible values:
+		- 20V
+		- 30V
+		- 40V
+		- 50V
+
+What:		/sys/class/typec/<port>-cable/current_rating
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the VBUS Current Handling Capability of the cable.
+		See USB PD 3.0 Spec V1.2 Tables 6-35 and 6-36 B6..5 and
+		Sections 6.4.4.3.1.4.8 and 6.4.4.3.1.5.10.
+		Possible values for all cables:
+		- 3A
+		- 5A
+		Active cables may present this value:
+		- USB Type-C Default Current
+		"Default Current" is defined in Section 6.4.4.3.1.5.10 as:
+		500mA USB2, 900mA USB3.2 x1, 1.5A USB3.2 x2
+
+What:		/sys/class/typec/<port>-cable/data_speed
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows the USB SuperSpeed Signaling support of the cable.
+		See USB PD 3.0 Spec V1.2 Tables 6-35 B2..0 and
+		Sections 6.4.4.3.1.4.9.
+		Possible values for passive cables:
+		- USB 2.0 Only, no SuperSpeed support
+		- Gen1
+		- Gen1 and Gen2
+		NOTE: This attribute is not supported for Active cables, which
+		replace this attribute with four separate active-only attrs.
+
+What:		/sys/class/typec/<port>-cable/sbu_support
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows whether the cable supports SBUs in the cable.
+		SBUs are "Sideband Use" pins and wires.
+		Possible values:
+		- supported
+		- not supported
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/sbu_type
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Shows whether the cable's SBUs are passive or active.
+		Possible values:
+		- active
+		- passive
+		This attr is only meaningful when sbu_support is "supported"
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/vbus_through
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates whether the cable contains an end to end VBUS wire.
+		Possible values:
+		- yes
+		- no
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/sop_double_prime_present
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+
+		Indicates whether one of the Cable Plugs is capable of SOP’’
+		Communication in addition to the Normative SOP’ Communication.
+		Possible values:
+		- yes
+		- no
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/max_operating_temp
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+
+		Indicates the active cable's maximium allowable operating
+		temperature inside the plug. See USB PD 3.0 Spec V1.2
+		Section 6.4.4.3.1.5.13.
+		Possible values:
+		0 = feature not supported
+		1 = temperature is less than 2°C.
+		2-255 = temperature in °C.
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/shutdown_temp
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+
+		Indicates the temperature inside the plug at which the plug
+		will shut down its active signaling components.
+		See USB PD 3.0 Spec V1.2 Section 6.4.4.3.1.5.14.
+		Possible values:
+		0 = feature not supported
+		1 = temperature is less than 2°C.
+		2-255 = temperature in °C.
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/u3_power
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates the power the cable consumers while in U3 state.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B14..12 and
+		Section 6.4.4.3.1.5.15
+		- 10mW+ -  >10mW
+		- 10mW  -  5-10mW
+		- 5mW   -  1-5mW
+		- 1mW   -  0.5-1mW
+		- 500uW -  0.2-0.5mW
+		- 200uW -  50-200µW
+		- 50uW  -  <50µW
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/u3_to_u0_transition
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates which U3 to U0 mode the cable supports.
+		This does not include the power in U3S if supported.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B11 and
+		Section 6.4.4.3.1.5.16
+		Possible values:
+		- direct
+		- U3S
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/usb2_hub_hops
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates the number of USB 2.0 ‘hub hops’ that are lost due to
+		the transmission time of the cable.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B7..6 and
+		Section 6.4.4.3.1.5.17
+		Possible values: 0-3
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/usb2_supported
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates whether or not the cable supports USB 2.0 only
+		signaling.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B5 and
+		Section 6.4.4.3.1.5.18
+		Possible values:
+		- supported
+		- not supported
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/superspeed_supported
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates whether or not the cable supports USB 3.x SuperSpeed
+		signaling.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B4 and
+		Section 6.4.4.3.1.5.19
+		Possible values:
+		- supported
+		- not supported
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/num_superspeed_lanes
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates whether the cable supports one or two lanes of
+		USB 3.x SuperSpeed signaling.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B3 and
+		Section 6.4.4.3.1.5.20
+		Possible values:
+		- 1
+		- 2
+		NOTE: This attribute is Active cable only.
+
+What:		/sys/class/typec/<port>-cable/superspeed_signaling
+Date:		April 2019
+Contact:	Benson Leung <bleung@chromium.org>
+Description:
+		Indicates whether the cable supports USB 3.x Gen 1 or Gen 2
+		SuperSpeed signaling.
+		See USB PD 3.0 Spec V1.2 Table 6-37 B1..0 and
+		Section 6.4.4.3.1.5.21
+		Possible values:
+		- Gen 1
+		- Gen 2
+		NOTE: This attribute is Active cable only.
+
 What:		/sys/class/typec/<port>-cable/identity/
 Date:		April 2017
 Contact:	Heikki Krogerus <heikki.krogerus@linux.intel.com>

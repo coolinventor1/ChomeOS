@@ -38,6 +38,62 @@ enum typec_plug_type {
 	USB_PLUG_CAPTIVE,
 };
 
+enum typec_cable_latency {
+	USB_CABLE_1M_LATENCY = 1,
+	USB_CABLE_2M_LATENCY,
+	USB_CABLE_3M_LATENCY,
+	USB_CABLE_4M_LATENCY,
+	USB_CABLE_5M_LATENCY,
+	USB_CABLE_6M_LATENCY,
+	USB_CABLE_7M_LATENCY,
+	USB_CABLE_100M_LATENCY = 8,
+	USB_CABLE_200M_LATENCY,
+	USB_CABLE_300M_LATENCY,
+};
+
+enum typec_cable_term {
+	USB_CABLE_VCONN_NOT_REQUIRED,
+	USB_CABLE_VCONN_REQUIRED_ONE,
+	USB_CABLE_VCONN_REQUIRED_BOTH,
+};
+
+enum typec_cable_max_voltage {
+	USB_CABLE_20V,
+	USB_CABLE_30V,
+	USB_CABLE_40V,
+	USB_CABLE_50V,
+};
+
+enum typec_cable_vbus_rating {
+	USB_CABLE_DEFAULT_CURRENT,
+	USB_CABLE_3A,
+	USB_CABLE_5A,
+	USB_CABLE_RESERVED_11,
+};
+
+enum typec_cable_usb_speed {
+	USB_CABLE_USB2,
+	USB_CABLE_GEN1,
+	USB_CABLE_GEN2,
+};
+
+enum typec_acable_u3_power {
+	USB_ACABLE_GT10mW,
+	USB_ACABLE_10mW,
+	USB_ACABLE_5mW,
+	USB_ACABLE_1mW,
+	USB_ACABLE_500uW,
+	USB_ACABLE_200uW,
+	USB_ACABLE_50uW,
+	USB_ACABLE_RESERVED_B111,
+};
+
+enum typec_acable_ss_sig {
+	USB_ACABLE_SS_GEN1,
+	USB_ACABLE_SS_GEN2,
+};
+
+
 enum typec_data_role {
 	TYPEC_DEVICE,
 	TYPEC_HOST,
@@ -140,16 +196,58 @@ struct typec_plug_desc {
 
 /*
  * struct typec_cable_desc - USB Type-C Cable Descriptor
+ * @hw_version: HW Version assigned by the VID owner.
+ * @fw_version: FW Version assigned by the VID owner.
  * @type: The plug type from USB PD Cable VDO
+ * @latency: The cable latency (approximately correlated with length)
+ * @termination: Whether the cable requires VCONN (one end or both) or not.
+ * @max_voltage: Maximum voltage supported by cable (20, 30, 40, or 50V)
+ * @sbu_support: (Active) Whether the cable supports SBUs.
+ * @sbu_type: (Active) Whether the cable's SBUs are passive or active
+ * @current: The cable's VBUS current capability (3A or 5A).
+ * @speed: The cable's data signaling capability (USB2 only, SS Gen1, SS Gen2)
+ * @vbus_through: (Active) Whether the cable contains an end to end VBUS wire.
+ * @sop_dbl_pr_present: (Active) Whether one of the cable plugs is capable of
+ *			SOP" communication in addition to SOP'.
  * @active: Is the cable active or passive
+ * @max_operating_temp: (Active) Maximum internal operating temperature.
+ * @shutdown_temp: (Active) Shutdown temperature.
+ * @u3_power: (Active) Indicates the power the cable consumes while in U3.
+ * @u3_to_u0_transition: (Active) Indicates which U3 to U0 mode cable supports.
+ * @usb2_hub_hops: (Active) Number of USB 2.0 'hub hops' lost due to
+ *		   transmission time of the cable.
+ * @usb2_supported: (Active) Whether the cable supports USB 2.0 only signaling
+ * @superspeed_supported: (Active) Whether the cable supports USB 3.x signaling
+ * @num_superspeed_lanes: (Active) Whether the cable supports 1 or 2 lanes of SS
+ * @superspeed_signaling: (Active) Whether the cable supports SS Gen 1 or Gen 2
  * @identity: Result of Discover Identity command
  *
  * Represents USB Type-C Cable attached to USB Type-C port.
  */
 struct typec_cable_desc {
-	enum typec_plug_type	type;
-	unsigned int		active:1;
-	struct usb_pd_identity	*identity;
+	u8				hw_version;
+	u8				fw_version;
+	enum typec_plug_type		type;
+	enum typec_cable_latency	latency;
+	enum typec_cable_term		termination;
+	enum typec_cable_max_voltage	max_voltage;
+	unsigned int			sbu_support:1;
+	unsigned int			sbu_type:1;
+	enum typec_cable_vbus_rating	current;
+	enum typec_cable_usb_speed	speed;
+	unsigned int			vbus_through:1;
+	unsigned int			sop_dbl_pr_present:1;
+	unsigned int			active:1;
+	u8				max_operating_temp;
+	u8				shutdown_temp;
+	enum typec_acable_u3_power	u3_power;
+	unsigned int			u3_to_u0_transition:1;
+	u8				usb2_hub_hops;
+	unsigned int			usb2_supported:1;
+	unsigned int			superspeed_supported:1;
+	unsigned int			num_superspeed_lanes:1;
+	enum typec_acable_ss_sig	superspeed_signaling;
+	struct usb_pd_identity		*identity;
 };
 
 /*

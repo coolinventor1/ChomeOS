@@ -21,9 +21,29 @@ struct typec_plug {
 
 struct typec_cable {
 	struct device			dev;
+	u8				hw_version;
+	u8				fw_version;
 	enum typec_plug_type		type;
-	struct usb_pd_identity		*identity;
+	enum typec_cable_latency	latency;
+	enum typec_cable_term		termination;
+	enum typec_cable_max_voltage	max_voltage;
+	unsigned int			sbu_support:1;
+	unsigned int			sbu_type:1;
+	enum typec_cable_vbus_rating	current;
+	enum typec_cable_usb_speed	speed;
+	unsigned int			vbus_through:1;
+	unsigned int			sop_dbl_pr_present:1;
 	unsigned int			active:1;
+	u8				max_operating_temp;
+	u8				shutdown_temp;
+	enum typec_acable_u3_power	u3_power;
+	unsigned int			u3_to_u0_transition:1;
+	u8				usb2_hub_hops;
+	unsigned int			usb2_supported:1;
+	unsigned int			superspeed_supported:1;
+	unsigned int			num_superspeed_lanes:1;
+	enum typec_acable_ss_sig	superspeed_signaling;
+	struct usb_pd_identity		*identity;
 };
 
 struct typec_partner {
@@ -61,10 +81,12 @@ struct typec_port {
 
 static const struct device_type typec_partner_dev_type;
 static const struct device_type typec_cable_dev_type;
+static const struct device_type typec_act_cable_dev_type;
 static const struct device_type typec_plug_dev_type;
 
 #define is_typec_partner(_dev_) (_dev_->type == &typec_partner_dev_type)
 #define is_typec_cable(_dev_) (_dev_->type == &typec_cable_dev_type)
+#define is_typec_act_cable(_dev_) (_dev_->type == &typec_act_cable_dev_type)
 #define is_typec_plug(_dev_) (_dev_->type == &typec_plug_dev_type)
 
 static DEFINE_IDA(typec_index_ida);
@@ -85,7 +107,7 @@ static struct usb_pd_identity *get_pd_identity(struct device *dev)
 		struct typec_partner *partner = to_typec_partner(dev);
 
 		return partner->identity;
-	} else if (is_typec_cable(dev)) {
+	} else if (is_typec_cable(dev) || is_typec_act_cable(dev)) {
 		struct typec_cable *cable = to_typec_cable(dev);
 
 		return cable->identity;
@@ -788,7 +810,7 @@ type_show(struct device *dev, struct device_attribute *attr, char *buf)
 
 	return sprintf(buf, "%s\n", cable->active ? "active" : "passive");
 }
-static DEVICE_ATTR_RO(type);
+static DEVICE_AttR_RO(type);
 
 static const char * const typec_plug_types[] = {
 	[USB_PLUG_NONE]		= "unknown",
@@ -807,12 +829,349 @@ static ssize_t plug_type_show(struct device *dev,
 }
 static DEVICE_ATTR_RO(plug_type);
 
+
+static ssize_t hw_version_show(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%04x\n", cable->hw_version);
+}
+static DEVICE_ATTR_RO(hw_version);
+
+static ssize_t fw_version_show(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%04x\n", cable->fw_version);
+}
+static DEVICE_ATTR_RO(fw_version);
+
+
+static const char * const typec_cable_latencies[] = {
+	[USB_CABLE_1M_LATENCY]		= "1m",
+	[USB_CABLE_2M_LATENCY]		= "2m",
+	[USB_CABLE_3M_LATENCY]		= "3m",
+	[USB_CABLE_4M_LATENCY]		= "4m",
+	[USB_CABLE_5M_LATENCY]		= "5m",
+	[USB_CABLE_6M_LATENCY]		= "6m",
+	[USB_CABLE_7M_LATENCY]		= "7m",
+	[USB_CABLE_100M_LATENCY]	= "7m+",
+	[USB_CABLE_200M_LATENCY]	= "RESERVED",
+	[USB_CABLE_300M_LATENCY]	= "RESERVED",
+};
+
+static const char * const typec_act_cable_latencies[] = {
+	[USB_CABLE_1M_LATENCY]		= "1m",
+	[USB_CABLE_2M_LATENCY]		= "2m",
+	[USB_CABLE_3M_LATENCY]		= "3m",
+	[USB_CABLE_4M_LATENCY]		= "4m",
+	[USB_CABLE_5M_LATENCY]		= "5m",
+	[USB_CABLE_6M_LATENCY]		= "6m",
+	[USB_CABLE_7M_LATENCY]		= "7m",
+	[USB_CABLE_100M_LATENCY]	= "100m",
+	[USB_CABLE_200M_LATENCY]	= "200m",
+	[USB_CABLE_300M_LATENCY]	= "300m",
+};
+
+
+static ssize_t latency_show(struct device *dev,
+			    struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	if (cable->active)
+		return sprintf(buf, "%s\n",
+			       typec_act_cable_latencies[cable->latency]);
+	else
+		return sprintf(buf, "%s\n",
+			       typec_cable_latencies[cable->latency]);
+}
+static DEVICE_ATTR_RO(latency);
+
+static const char * const typec_cable_terms[] = {
+	[USB_CABLE_VCONN_NOT_REQUIRED]	= "VCONN not required.",
+	[USB_CABLE_VCONN_REQUIRED_ONE]	= "VCONN required.",
+	[USB_CABLE_VCONN_REQUIRED_BOTH]	= "RESERVED",
+};
+
+static const char * const typec_act_cable_terms[] = {
+	[USB_CABLE_VCONN_NOT_REQUIRED]	= "RESERVED",
+	[USB_CABLE_VCONN_REQUIRED_ONE]	= "VCONN required, One end Active.",
+	[USB_CABLE_VCONN_REQUIRED_BOTH]	= "VCONN required, Both ends Active.",
+};
+
+static ssize_t termination_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	if (cable->active)
+		return sprintf(buf, "%s\n",
+			       typec_act_cable_terms[cable->termination]);
+	else
+		return sprintf(buf, "%s\n",
+			       typec_cable_terms[cable->termination]);
+}
+static DEVICE_ATTR_RO(termination);
+
+static const char * const typec_cable_max_volts[] = {
+	[USB_CABLE_20V]		= "20V",
+	[USB_CABLE_30V]		= "30V",
+	[USB_CABLE_40V]		= "40V",
+	[USB_CABLE_50V]		= "50V",
+};
+
+static ssize_t max_voltage_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%s\n",
+		       typec_cable_max_volts[cable->max_voltage]);
+}
+static DEVICE_ATTR_RO(max_voltage);
+
+static const char * const typec_cable_currents[] = {
+	[USB_CABLE_DEFAULT_CURRENT]	= "RESERVED",
+	[USB_CABLE_3A]			= "3A",
+	[USB_CABLE_5A]			= "5A",
+};
+
+static const char * const typec_act_cable_currents[] = {
+	[USB_CABLE_DEFAULT_CURRENT]	= "USB Type-C Default Current",
+	[USB_CABLE_3A]			= "3A",
+	[USB_CABLE_5A]			= "5A",
+	[USB_CABLE_RESERVED_11]		= "RESERVED",
+};
+
+static ssize_t current_rating_show(struct device *dev,
+				   struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	if (cable->active)
+		return sprintf(buf, "%s\n",
+			       typec_act_cable_currents[cable->current]);
+	else
+		return sprintf(buf, "%s\n",
+			       typec_cable_currents[cable->current]);
+}
+static DEVICE_ATTR_RO(current_rating);
+
+static const char * const typec_cable_speeds[] = {
+	[USB_CABLE_USB2]	= "USB 2.0 Only, no SuperSpeed support",
+	[USB_CABLE_GEN1]	= "Gen1",
+	[USB_CABLE_GEN2]	= "Gen1 and Gen2",
+};
+
+static ssize_t data_speed_show(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%s\n", typec_cable_speeds[cable->speed]);
+}
+static DEVICE_ATTR_RO(data_speed);
+
 static struct attribute *typec_cable_attrs[] = {
+	&dev_attr_hw_version.attr,
+	&dev_attr_fw_version.attr,
 	&dev_attr_type.attr,
 	&dev_attr_plug_type.attr,
+	&dev_attr_latency.attr,
+	&dev_attr_termination.attr,
+	&dev_attr_max_voltage.attr,
+	&dev_attr_current_rating.attr,
+	&dev_attr_data_speed.attr,
 	NULL
 };
 ATTRIBUTE_GROUPS(typec_cable);
+
+static ssize_t
+sbu_support_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-36, B8:  0 = supported, 1 = not */
+	return sprintf(buf, "%s\n", cable->sbu_support ? "not supported"
+						       : "supported");
+}
+static DEVICE_ATTR_RO(sbu_support);
+
+static ssize_t
+sbu_type_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-36, B7:  0 = passive, 1 = active */
+	return sprintf(buf, "%s\n", cable->sbu_type ? "active" : "passive");
+}
+static DEVICE_ATTR_RO(sbu_type);
+
+static ssize_t
+vbus_through_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-36, B4:  0 = no, 1 = yes */
+	return sprintf(buf, "%s\n", cable->vbus_through ? "yes" : "no");
+}
+static DEVICE_ATTR_RO(vbus_through);
+
+static ssize_t sop_double_prime_present_show(struct device *dev,
+					     struct device_attribute *attr,
+					     char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-36, B3:  0 = not, 1 = present */
+	return sprintf(buf, "%s\n", cable->sop_dbl_pr_present ? "yes"
+							      : "no");
+}
+static DEVICE_ATTR_RO(sop_double_prime_present);
+
+static ssize_t max_operating_temp_show(struct device *dev,
+				       struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%04x\n", cable->max_operating_temp);
+}
+static DEVICE_ATTR_RO(max_operating_temp);
+
+static ssize_t shutdown_temp_show(struct device *dev,
+				  struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%04x\n", cable->shutdown_temp);
+}
+static DEVICE_ATTR_RO(shutdown_temp);
+
+static const char * const typec_acable_u3_powers[] = {
+	[USB_ACABLE_GT10mW]		= "10mW+",
+	[USB_ACABLE_10mW]		= "10mW",
+	[USB_ACABLE_5mW]		= "5mW",
+	[USB_ACABLE_1mW]		= "1mW",
+	[USB_ACABLE_500uW		= "500uW",
+	[USB_ACABLE_200uW]		= "200uW",
+	[USB_ACABLE_50uW]		= "50uW",
+	[USB_ACABLE_RESERVED_B111]	= "RESERVED",
+};
+
+static ssize_t u3_power_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%s\n",
+		       typec_acable_u3_powers[cable->u3_power]);
+}
+static DEVICE_ATTR_RO(u3_power);
+
+static ssize_t u3_to_u0_transition_show(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-37, B11:  0 = direct, 1 = U3S */
+	return sprintf(buf, "%s\n",
+		       cable->u3_to_u0_transition ? "U3S"
+						  : "direct");
+}
+static DEVICE_ATTR_RO(u3_to_u0_transition);
+
+static ssize_t usb2_hub_hops_show(struct device *dev,
+				  struct device_attribute *attr,
+				  char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%d\n", cable->usb2_hub_hops);
+}
+static DEVICE_ATTR_RO(usb2_hub_hops);
+
+static ssize_t usb2_supported_show(struct device *dev,
+				   struct device_attribute *attr, char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-37, B5:  0 = supported, 1 = not */
+	return sprintf(buf, "%s\n",
+		       cable->usb2_supported ? "not supported"
+					     : "supported");
+}
+static DEVICE_ATTR_RO(usb2_supported);
+
+static ssize_t superspeed_supported_show(struct device *dev,
+					 struct device_attribute *attr,
+					 char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-37, B4:  0 = supported, 1 = not */
+	return sprintf(buf, "%s\n",
+		       cable->superspeed_supported ? "not supported"
+						   : "supported");
+}
+static DEVICE_ATTR_RO(superspeed_supported);
+
+static ssize_t num_superspeed_lanes_show(struct device *dev,
+					 struct device_attribute *attr,
+					 char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	/* USB PD Spec 3.0, V1.2, Table 6-37, B3:  0 = one, 1 = two */
+	return sprintf(buf, "%s\n",
+		       cable->num_superspeed_lanes ? "2" : "1");
+}
+static DEVICE_ATTR_RO(num_superspeed_lanes);
+
+static const char * const typec_acable_ss_sigs[] = {
+	[USB_ACABLE_SS_GEN1]	= "Gen 1",
+	[USB_ACABLE_SS_GEN2]	= "Gen 2",
+};
+
+static ssize_t superspeed_signaling_show(struct device *dev,
+					 struct device_attribute *attr,
+					 char *buf)
+{
+	struct typec_cable *cable = to_typec_cable(dev);
+
+	return sprintf(buf, "%s\n",
+		       typec_acable_ss_sigs[cable->superspeed_signaling]);
+}
+static DEVICE_ATTR_RO(superspeed_signaling);
+
+
+static struct attribute *typec_active_cable_attrs[] = {
+	&dev_attr_hw_version.attr,
+	&dev_attr_fw_version.attr,
+	&dev_attr_type.attr,
+	&dev_attr_plug_type.attr,
+	&dev_attr_latency.attr,
+	&dev_attr_termination.attr,
+	&dev_attr_max_voltage.attr,
+	&dev_attr_sbu_support.attr,
+	&dev_attr_sbu_type.attr,
+	&dev_attr_current_rating.attr,
+	&dev_attr_vbus_through.attr,
+	&dev_attr_sop_double_prime_present.attr,
+	&dev_attr_max_operating_temp.attr,
+	&dev_attr_u3_power.attr,
+	&dev_attr_u3_to_u0_transition.attr,
+	&dev_attr_usb2_hub_hops.attr,
+	&dev_attr_usb2_supported.attr,
+	&dev_attr_superspeed_supported.attr,
+	&dev_attr_num_superspeed_lanes.attr,
+	&dev_attr_superspeed_signaling.attr,
+	NULL
+};
+ATTRIBUTE_GROUPS(typec_active_cable);
 
 static void typec_cable_release(struct device *dev)
 {
@@ -826,6 +1185,12 @@ static const struct device_type typec_cable_dev_type = {
 	.groups = typec_cable_groups,
 	.release = typec_cable_release,
 };
+
+static const struct device_type typec_act_cable_dev_type = {
+	.name = "typec_active_cable"
+	.groups = typec_active_cable_groups,
+	.release = typec_cable_release,
+}
 
 /**
  * typec_cable_set_identity - Report result from Discover Identity command
@@ -864,8 +1229,14 @@ struct typec_cable *typec_register_cable(struct typec_port *port,
 	if (!cable)
 		return ERR_PTR(-ENOMEM);
 
+	cable->hw_version = desc->hw_version;
+	cable->fw_version = desc->fw_version;
 	cable->type = desc->type;
 	cable->active = desc->active;
+	cable->latency = desc->latency;
+	cable->termination = desc->termination;
+	cable->max_voltage = desc->max_voltage;
+	cable->current = desc->current;
 
 	if (desc->identity) {
 		/*
@@ -878,7 +1249,28 @@ struct typec_cable *typec_register_cable(struct typec_port *port,
 
 	cable->dev.class = typec_class;
 	cable->dev.parent = &port->dev;
-	cable->dev.type = &typec_cable_dev_type;
+
+	if (desc->active) {
+		cable->sbu_support = desc->sbu_support;
+		cable->sbu_type = desc->sbu_type;
+		cable->vbus_through = desc->vbus_through;
+		cable->sop_dbl_pr_present = desc->sop_dbl_pr_present;
+		cable->max_operating_temp = desc->max_operating_temp;
+		cable->shutdown_temp = desc->shutdown_temp;
+		cable->u3_power = desc->u3_power;
+		cable->u3_to_u0_transition = desc->u3_to_u0_transition;
+		cable->usb2_hub_hops = desc->usb2_hub_hops;
+		cable->usb2_supported = desc->usb2_supported;
+		cable->superspeed_supported = desc->superspeed_supported;
+		cable->num_superspeed_lanes = desc->num_superspeed_lanes;
+		cable->superspeed_signaling = desc->superspeed_signaling;
+
+		cable->dev.type = &typec_act_cable_dev_type;
+	} else {
+		cable->speed = desc->speed;
+
+		cable->dev.type = &typec_cable_dev_type;
+	}
 	dev_set_name(&cable->dev, "%s-cable", dev_name(&port->dev));
 
 	ret = device_register(&cable->dev);

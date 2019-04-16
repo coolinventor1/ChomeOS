@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e1dd64_3fac9e71",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1178210
+      },
+      "writtenOn": "2019-04-16T01:59:37Z",
+      "side": 1,
+      "message": "forgot to resolve the conflict?",
+      "revId": "4b40fdc7d81ba5ac5fa25d43721a4963f57a7c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

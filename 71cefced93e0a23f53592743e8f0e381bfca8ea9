@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e15d6d1_974d1e40",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 95
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-16T23:07:20Z",
+      "side": 1,
+      "message": "nit: space before { (a lot more of the same below)",
+      "range": {
+        "startLine": 258,
+        "startChar": 19,
+        "endLine": 258,
+        "endChar": 20
+      },
+      "revId": "71cefced93e0a23f53592743e8f0e381bfca8ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8cdc05_bf758365",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 95
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-16T23:07:20Z",
+      "side": 1,
+      "message": "nit: align the \u003c ?",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 5
+      },
+      "revId": "71cefced93e0a23f53592743e8f0e381bfca8ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

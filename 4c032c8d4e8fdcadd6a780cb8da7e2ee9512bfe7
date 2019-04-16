@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "769085ff_e06829a2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 95
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-16T01:47:34Z",
+      "side": 1,
+      "message": "nit, single blank line here",
+      "revId": "4c032c8d4e8fdcadd6a780cb8da7e2ee9512bfe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -411,6 +411,7 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	delay = ktime_get_ns() - ec_spi->last_transfer_ns;
 	if (delay < EC_SPI_RECOVERY_TIME_NS)
 		ndelay(EC_SPI_RECOVERY_TIME_NS - delay);
+	delay = ktime_get_ns() - ec_spi->last_transfer_ns;
 
 	rx_buf = kzalloc(len, GFP_KERNEL);
 	if (!rx_buf)
@@ -464,7 +465,8 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 			    rx_byte == EC_SPI_RX_BAD_DATA ||
 			    rx_byte == EC_SPI_NOT_READY) {
 				end = ktime_get();
-				dev_info(ec_dev->dev, "DOUG: rx_byte = %#x, time=%d us\n", (int)rx_byte, (int)ktime_to_us(ktime_sub(end, start)));
+				dev_info(ec_dev->dev, "DOUG: rx_byte = %#x, time=%d us, since_last=%lu\n",
+					 (int)rx_byte, (int)ktime_to_us(ktime_sub(end, start)), delay);
 				ret = -EAGAIN;
 				break;
 			}

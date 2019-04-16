@@ -43,4 +43,6 @@ config MTK_SCPSYS
 	  Say yes here to add support for the MediaTek SCPSYS power domain
 	  driver.
 
+source "drivers/soc/mediatek/mtk-ccci/Kconfig"
+
 endmenu

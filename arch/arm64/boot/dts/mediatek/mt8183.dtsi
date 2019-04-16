@@ -354,6 +354,10 @@
 			status = "disabled";
 		};
 
+		ccci_md_off@0 {
+			compatible = "mediatek,mt8183-ccci_md_off";
+		};
+
 		i2c6: i2c@11005000 {
 			compatible = "mediatek,mt8183-i2c";
 			reg = <0 0x11005000 0 0x1000>,

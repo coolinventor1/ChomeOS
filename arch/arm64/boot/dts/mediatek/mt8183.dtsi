@@ -1500,6 +1500,9 @@
 			#cooling-cells = <2>;
 			cooling-min-level = <0>;
 			cooling-max-level = <15>;
+
+			interconnects = <&ddr_emi MASTER_MM_VENC &ddr_emi SLAVE_DDR_EMI>;
+			interconnect-names = "mm-venc";
 		};
 
 		gpu_core1: mali_gpu_core1 {

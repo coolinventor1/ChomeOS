@@ -1126,7 +1126,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		goto err_unregister_host;
 
 	of_id = of_match_device(mtk_dsi_of_match, &pdev->dev);
-	dsi->driver_data = of_id->data;
+	dsi->driver_data = (struct mtk_dsi_driver_data *)of_id->data;
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
 	if (IS_ERR(dsi->engine_clk)) {

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a50e6e4f_8906afa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-04-16T06:19:31Z",
+      "side": 1,
+      "message": "Change the commit msg to \n\"Fix command disallowed issue for LE scan operation\"",
+      "revId": "6e27b6e511fb11773a7eb3ccadea0264d9025c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f473016_6dbd4b22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-04-16T06:19:31Z",
+      "side": 1,
+      "message": "Explain the issue here.",
+      "revId": "6e27b6e511fb11773a7eb3ccadea0264d9025c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

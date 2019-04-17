@@ -856,6 +856,8 @@
 	pinctrl-0 = <&uart1_pin>;
 	pinctrl-1 = <&uart1_pin_sleep>;
 	status = "okay";
+	rxwakeup-gpios = <&pio 121 0>;
+	wakeup-source;
 
 	bluetooth: qca6174-bt {
 		pinctrl-names = "default";

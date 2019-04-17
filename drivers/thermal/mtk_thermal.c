@@ -109,7 +109,7 @@
 #define MT8173_NUM_SENSORS		5
 
 /* The number of banks in the MT8173 */
-#define MT8173_NUM_ZONES		4
+#define MT8173_NUM_BANKS		4
 
 /* The number of sensing points per bank */
 #define MT8173_NUM_SENSORS_PER_ZONE	4
@@ -165,6 +165,9 @@ enum {
 /* The number of sensing points per bank */
 #define MT2701_NUM_SENSORS_PER_ZONE	3
 
+/* The number of banks in the MT2701 */
+#define MT2701_NUM_BANKS               1
+
 /* The number of controller in the MT2701 */
 #define MT2701_NUM_CONTROLLER		1
 
@@ -183,6 +186,9 @@ enum {
 /* The total number of temperature sensors in the MT2712 */
 #define MT2712_NUM_SENSORS	4
 
+/* The number of banks in the MT2712 */
+#define MT2712_NUM_BANKS               1
+
 /* The number of sensing points per bank */
 #define MT2712_NUM_SENSORS_PER_ZONE	4
 
@@ -194,7 +200,7 @@ enum {
 
 #define MT7622_TEMP_AUXADC_CHANNEL	11
 #define MT7622_NUM_SENSORS		1
-#define MT7622_NUM_ZONES		1
+#define MT7622_NUM_BANKS		1
 #define MT7622_NUM_SENSORS_PER_ZONE	1
 #define MT7622_TS1	0
 #define MT7622_NUM_CONTROLLER		1
@@ -220,7 +226,7 @@ enum {
 #define MT8183_NUM_SENSORS	6
 
 /* The number of banks in the MT8183 */
-#define MT8183_NUM_ZONES               1
+#define MT8183_NUM_BANKS               1
 
 /* The number of sensing points per bank */
 #define MT8183_NUM_SENSORS_PER_ZONE	 6
@@ -299,7 +305,7 @@ static const int mt8183_vts_index[MT8183_NUM_SENSORS] = {
 };
 
 /* MT8173 thermal sensor data */
-static const int mt8173_bank_data[MT8173_NUM_ZONES][3] = {
+static const int mt8173_bank_data[MT8173_NUM_BANKS][3] = {
 	{ MT8173_TS2, MT8173_TS3 },
 	{ MT8173_TS2, MT8173_TS4 },
 	{ MT8173_TS1, MT8173_TS2, MT8173_TSABB },
@@ -384,7 +390,7 @@ static const int mt7622_tc_offset[MT7622_NUM_CONTROLLER] = { 0x0, };
  */
 static const struct mtk_thermal_data mt8173_thermal_data = {
 	.auxadc_channel = MT8173_TEMP_AUXADC_CHANNEL,
-	.num_banks = MT8173_NUM_ZONES,
+	.num_banks = MT8173_NUM_BANKS,
 	.num_sensors = MT8173_NUM_SENSORS,
 	.vts_index = mt8173_vts_index,
 	.cali_val = MT8173_CALIBRATION,
@@ -423,7 +429,7 @@ static const struct mtk_thermal_data mt8173_thermal_data = {
  */
 static const struct mtk_thermal_data mt2701_thermal_data = {
 	.auxadc_channel = MT2701_TEMP_AUXADC_CHANNEL,
-	.num_banks = 1,
+	.num_banks = MT2701_NUM_BANKS,
 	.num_sensors = MT2701_NUM_SENSORS,
 	.vts_index = mt2701_vts_index,
 	.cali_val = MT2701_CALIBRATION,
@@ -453,7 +459,7 @@ static const struct mtk_thermal_data mt2701_thermal_data = {
  */
 static const struct mtk_thermal_data mt2712_thermal_data = {
 	.auxadc_channel = MT2712_TEMP_AUXADC_CHANNEL,
-	.num_banks = 1,
+	.num_banks = MT2712_NUM_BANKS,
 	.num_sensors = MT2712_NUM_SENSORS,
 	.vts_index = mt2712_vts_index,
 	.cali_val = MT2712_CALIBRATION,
@@ -477,7 +483,7 @@ static const struct mtk_thermal_data mt2712_thermal_data = {
  */
 static const struct mtk_thermal_data mt7622_thermal_data = {
 	.auxadc_channel = MT7622_TEMP_AUXADC_CHANNEL,
-	.num_banks = MT7622_NUM_ZONES,
+	.num_banks = MT7622_NUM_BANKS,
 	.num_sensors = MT7622_NUM_SENSORS,
 	.vts_index = mt7622_vts_index,
 	.cali_val = MT7622_CALIBRATION,
@@ -509,7 +515,7 @@ static const struct mtk_thermal_data mt7622_thermal_data = {
 
 static const struct mtk_thermal_data mt8183_thermal_data = {
 	.auxadc_channel = MT8183_TEMP_AUXADC_CHANNEL,
-	.num_banks = MT8183_NUM_ZONES,
+	.num_banks = MT8183_NUM_BANKS,
 	.num_sensors = MT8183_NUM_SENSORS,
 	.vts_index = mt8183_vts_index,
 	.cali_val = MT8183_CALIBRATION,

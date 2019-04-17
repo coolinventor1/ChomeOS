@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d0a984_02c2be37",
+        "filename": "drivers/gpu/drm/i915/intel_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1189530
+      },
+      "writtenOn": "2019-04-17T03:28:34Z",
+      "side": 1,
+      "message": "1. should be a space after #include, like\n#include \u003clinux/delay.h\u003e\n2. should it move up with other #include \u003clinux/xxx\u003e like a group?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "4cb615b63cf2602aab1573d95b5672c63ae15a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

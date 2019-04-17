@@ -29,6 +29,10 @@ Required properties:
   - "baud": The clock the baudrate is derived from
   - "bus": The bus clock for register accesses (optional)
 
+Optional properties:
+- rxwakeup-gpios: Must contain a GPIO specifier, referring to the GPIO pin to be
+  used as out-of-band wakeup on Rx.
+
 For compatibility with older device trees an unnamed clock is used for the
 baud clock if the baudclk does not exist. Do not use this for new designs.
 
@@ -40,4 +44,5 @@ Example:
 		interrupts = <GIC_SPI 51 IRQ_TYPE_LEVEL_LOW>;
 		clocks = <&uart_clk>, <&bus_clk>;
 		clock-names = "baud", "bus";
+		rxwakeup-gpios = <&gpio 121 GPIO_ACTIVE_HIGH>;
 	};

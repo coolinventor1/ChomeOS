@@ -811,6 +811,8 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart1_pin>;
 	status = "okay";
+	interrupts-extended = <&sysirq GIC_SPI 92 IRQ_TYPE_LEVEL_LOW>,
+			      <&pio 121 IRQ_TYPE_EDGE_FALLING>;
 
 	bluetooth: qca6174-bt {
 		pinctrl-names = "default";

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7c92928_3bf34a7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-17T17:32:17Z",
+      "side": 1,
+      "message": "Unnecessary (and afaik syntactically wrong)",
+      "revId": "a5c232bb10820b34bc14d32a0c1db2f0d52b8723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

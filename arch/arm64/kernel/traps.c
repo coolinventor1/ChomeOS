@@ -51,6 +51,8 @@
 #include <asm/system_misc.h>
 #include <asm/sysreg.h>
 
+extern void dump_stack(void);
+
 static const char *handler[]= {
 	"Synchronous Abort",
 	"IRQ",
@@ -401,12 +403,17 @@ void arm64_notify_segfault(unsigned long addr)
 
 asmlinkage void __exception do_undefinstr(struct pt_regs *regs)
 {
+	pr_emerg("FINDME: Undefined instruction");
+	dump_stack();
+	dump_instr(KERN_EMERG, regs);
+
 	/* check for AArch32 breakpoint instructions */
 	if (!aarch32_break_handler(regs))
 		return;
 
 	if (call_undef_hook(regs) == 0)
 		return;
+
 
 	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc);
 	BUG_ON(!user_mode(regs));

@@ -29,13 +29,27 @@
 #include <linux/hardirq.h>
 #include <linux/mutex.h>
 #include <linux/prefetch.h>
+#include <linux/printk.h>
 #include <asm/byteorder.h>
 #include <asm/qspinlock.h>
+
+#include <linux/spinlock_types.h>
+#include <linux/spinlock.h>
+#include <linux/nmi.h>
+#include <linux/interrupt.h>
+#include <linux/debug_locks.h>
+#include <linux/delay.h>
+#include <linux/export.h>
+
 
 /*
  * Include queued spinlock statistics code
  */
 #include "qspinlock_stat.h"
+
+extern void dump_stack(void);
+extern void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk);
+extern void show_stack(struct task_struct *tsk, unsigned long *sp);
 
 /*
  * The basic principle of a queue-based spinlock can best be understood
@@ -284,6 +298,31 @@ static __always_inline u32  __pv_wait_head_or_lock(struct qspinlock *lock,
 
 #endif /* _GEN_PV_LOCK_SLOWPATH */
 
+static void qspin_dump(raw_spinlock_t *lock, const char *msg)
+{
+	struct task_struct *owner = NULL;
+
+	if (lock->owner && lock->owner != SPINLOCK_OWNER_INIT)
+		owner = lock->owner;
+	printk(KERN_EMERG "BUG: spinlock %s on CPU#%d, %s/%d\n",
+		msg, raw_smp_processor_id(),
+		current->comm, task_pid_nr(current));
+	printk(KERN_EMERG " lock: %pS, .magic: %08x, .owner: %s/%d, "
+		".owner_cpu: %d\n",
+		lock, lock->magic,
+		owner ? owner->comm : "<none>",
+		owner ? task_pid_nr(owner) : -1,
+		lock->owner_cpu);
+	dump_stack();
+
+	if (owner != NULL) {
+		printk(KERN_EMERG "Owner stack follows\n");
+		show_stack(owner, NULL);
+	} else {
+		printk(KERN_EMERG "!!!no owner for spinlock!!!");
+	}
+}
+
 /**
  * queued_spin_lock_slowpath - acquire the queued spinlock
  * @lock: Pointer to queued spinlock structure
@@ -365,8 +404,26 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
 	 * clear_pending_set_locked() implementations imply full
 	 * barriers.
 	 */
-	if (val & _Q_LOCKED_MASK)
-		atomic_cond_read_acquire(&lock->val, !(VAL & _Q_LOCKED_MASK));
+	if (val & _Q_LOCKED_MASK) {
+		int* __PTR = (&(&lock->val)->counter);
+		int VAL;
+		unsigned long count = 0;
+		for (;;) {
+			VAL = smp_load_acquire(__PTR);
+			if (!(VAL & _Q_LOCKED_MASK)) {
+				break;
+			}
+
+			if (count > (1 << 12)) {
+				count = 0;
+				qspin_dump((raw_spinlock_t*)lock, "Spinning too long");
+			}
+
+			count++;
+			__cmpwait_relaxed(__PTR, VAL);
+		}
+	}
+		/* atomic_cond_read_acquire(&lock->val, !(VAL & _Q_LOCKED_MASK)); */
 
 	/*
 	 * take ownership and clear the pending bit.

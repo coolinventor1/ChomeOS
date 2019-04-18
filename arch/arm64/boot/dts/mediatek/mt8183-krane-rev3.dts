@@ -32,6 +32,19 @@
 	};
 };
 
+&pwm0_pin_default {
+	pins1 {
+		pinmux = <PINMUX_GPIO176__FUNC_GPIO176>;
+		output-high;
+		bias-pull-up;
+	};
+	pins2 {
+		pinmux = <PINMUX_GPIO43__FUNC_GPIO43>;
+		output-high;
+		bias-pull-up;
+	};
+};
+
 &pio {
 	/* 192 lines */
 	gpio-line-names =

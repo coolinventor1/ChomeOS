@@ -662,11 +662,16 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 {
 	struct mtk8250_data *data = dev_get_drvdata(dev);
 	struct uart_8250_port *up = serial8250_get_port(data->line);
+	int error = 0;
 
 	if (uart_console(&up->port) == 1)
 		mtk8250_save_dev(dev);
 	serial8250_suspend_port(data->line);
 	pinctrl_pm_select_sleep_state(dev);
+	error = enable_irq_wake(92);
+
+	if (error)
+		pr_err("enable_irq_wake failed(%d)\n", error);
 
 	return 0;
 }
@@ -677,6 +682,7 @@ static int __maybe_unused mtk8250_resume(struct device *dev)
 
 	serial8250_resume_port(data->line);
 	pinctrl_pm_select_default_state(dev);
+	disable_irq_wake(92);
 
 	return 0;
 }

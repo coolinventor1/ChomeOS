@@ -30,6 +30,7 @@
 #include <linux/tty_flip.h>
 #include <linux/delay.h>
 #include <linux/pinctrl/consumer.h>
+#include <linux/gpio.h>
 
 #include "8250.h"
 
@@ -662,11 +663,22 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 {
 	struct mtk8250_data *data = dev_get_drvdata(dev);
 	struct uart_8250_port *up = serial8250_get_port(data->line);
+	struct gpio_desc *gpiod = devm_gpiod_get(dev, "rxwakeup", GPIOD_OUT_LOW);
+	int irq, err;
 
 	if (uart_console(&up->port) == 1)
 		mtk8250_save_dev(dev);
 	serial8250_suspend_port(data->line);
 	pinctrl_pm_select_sleep_state(dev);
+
+	irq = gpiod_to_irq(gpiod);
+	dev_info(dev, "got irq %d\n", irq);
+	printk("sleep suspend %d\n", irq);
+	if (irq > 0) {
+		err = enable_irq_wake(irq);
+		if (err)
+			dev_err(dev, "failed to enable irq wake on irq %d(%d)\n", irq, err);
+	}
 
 	return 0;
 }
@@ -674,6 +686,16 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 static int __maybe_unused mtk8250_resume(struct device *dev)
 {
 	struct mtk8250_data *data = dev_get_drvdata(dev);
+	struct gpio_desc *gpiod = devm_gpiod_get(dev, "rxwakeup", GPIOD_OUT_LOW);
+	int irq, err;
+
+	irq = gpiod_to_irq(gpiod);
+	dev_info(dev, "got irq %d\n", irq);
+	if (irq > 0) {
+		err = disable_irq_wake(irq);
+		if (err)
+			dev_err(dev, "failed to disable irq wake on irq %d(%d)\n", irq, err);
+	}
 
 	serial8250_resume_port(data->line);
 	pinctrl_pm_select_default_state(dev);

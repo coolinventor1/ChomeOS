@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d9ca50_2161af9b",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2019-04-19T08:52:46Z",
+      "side": 1,
+      "message": "Did you check datasheet for every IC, otherwise, maybe use platfrom data.",
+      "range": {
+        "startLine": 795,
+        "startChar": 8,
+        "endLine": 795,
+        "endChar": 11
+      },
+      "revId": "88d350634eee6ff116f0d749a2505dc721308b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

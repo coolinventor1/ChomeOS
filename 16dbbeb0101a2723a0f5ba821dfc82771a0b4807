@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d52190d7_05234d38",
+        "filename": "arch/arm/mach-rockchip/call_with_mmu_disabled.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T19:41:42Z",
+      "side": 1,
+      "message": "nit:\n\n  ret r2\n\n...see below",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0b0af5_af5854a6",
+        "filename": "arch/arm/mach-rockchip/call_with_mmu_disabled.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T19:41:42Z",
+      "side": 1,
+      "message": "nit:\n\n ret\tlr\n\n...to match commit 6ebbf2ce437b (\"ARM: convert all \"mov.* pc, reg\" to \"bx reg\" for ARMv6+\")\n\nSpecifically I note that at the top of this it says \"This is based off of the call_with_stack procedure in arch/arm/lib/call_with_stack.S\" so I figured maybe we should apply the other diffs in that file between v3.14 and v4.19 to this?  Not that it ought to be any big deal...",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba6400a_7b0c6a5d",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T19:41:42Z",
+      "side": 1,
+      "message": "nit: move to the top of the file?\n\nnit: Kernel convention seems to be to just let static globals be initted to zero and not to explicitly init them to NULL.",
+      "range": {
+        "startLine": 1253,
+        "startChar": 0,
+        "endLine": 1253,
+        "endChar": 42
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e81826_ff6c743c",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T19:41:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need to be exported, right?  This is not consumed by any modules--it\u0027s linked into the same object file.",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 42
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d677442_146f85d9",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T19:41:42Z",
+      "side": 1,
+      "message": "nit: for symmetry could we keep cur_freq and target_freq in the same units?  Thus remove the *\u003d 1000000 here and then in rk3288_dmcclk_set_rate() just divide the rate by 1000000 right away?",
+      "range": {
+        "startLine": 1439,
+        "startChar": 1,
+        "endLine": 1439,
+        "endChar": 26
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

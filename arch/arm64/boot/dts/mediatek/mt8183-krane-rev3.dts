@@ -11,23 +11,6 @@
 	compatible = "google,krane-rev3", "google,krane", "google,kukui", "mediatek,mt8183";
 };
 
-&i2c0 {
-	status = "okay";
-
-	touchscreen4: touchscreen@5d {
-		compatible = "hid-over-i2c";
-		reg = <0x5d>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&open_touch>;
-
-		interrupt-parent = <&pio>;
-		interrupts = <155 IRQ_TYPE_EDGE_FALLING>;
-
-		post-power-on-delay-ms = <10>;
-		hid-descr-addr = <0x0001>;
-	};
-};
-
 &pio {
 	/* 192 lines */
 	gpio-line-names =
@@ -323,3 +306,10 @@
 	};
 };
 
+&touchscreen {
+	compatible = "hid-over-i2c";
+	reset-gpios = <&pio 156 0>;
+
+	post-power-on-delay-ms = <10>;
+	hid-descr-addr = <0x0001>;
+};

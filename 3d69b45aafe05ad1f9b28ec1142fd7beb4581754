@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aded0fb4_914510b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T20:50:43Z",
+      "side": 1,
+      "message": "I wonder if we should do \"\u003dm\" here?  There\u0027s no crazy hurry in getting DDR freq up and running, right?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "3d69b45aafe05ad1f9b28ec1142fd7beb4581754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

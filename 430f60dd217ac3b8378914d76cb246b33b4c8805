@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c18db5b8_3f13f33c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-19T22:01:40Z",
+      "side": 1,
+      "message": "Why use a pipe and not just a file that is opened from user space if/when wanted ?",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bfc39e6_09d2c57c",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-19T22:01:40Z",
+      "side": 1,
+      "message": "I don\u0027t immediately see where read_pipe is used outside this file.",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0124948d_342889c3",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-19T22:01:40Z",
+      "side": 1,
+      "message": "Those are terribly generic names for public symbols.",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfaf31ba_0ee8d0dd",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-19T22:01:40Z",
+      "side": 1,
+      "message": "I assume that you aware that this violates kernel coding style.",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8cfce45_f9c29426",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-19T22:01:40Z",
+      "side": 1,
+      "message": "A function call to handle the write would be much cleaner.",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

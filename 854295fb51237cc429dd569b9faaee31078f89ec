@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afde402a_2ba7dd42",
+        "filename": "arch/arm/mach-rockchip/embedded/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T16:41:46Z",
+      "side": 1,
+      "message": "I know it was :\u003d in 3.14 but it was wrong.  This makes us need to compile the resume code on every incremental build.\n\nPlease change to +\u003d",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "854295fb51237cc429dd569b9faaee31078f89ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

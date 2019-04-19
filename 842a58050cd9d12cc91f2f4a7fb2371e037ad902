@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7b95142_c0bdad78",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2019-04-19T08:50:53Z",
+      "side": 1,
+      "message": "HW code?",
+      "range": {
+        "startLine": 929,
+        "startChar": 1,
+        "endLine": 929,
+        "endChar": 32
+      },
+      "revId": "842a58050cd9d12cc91f2f4a7fb2371e037ad902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e441d43_7e16a5d4",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2019-04-19T08:50:53Z",
+      "side": 1,
+      "message": "maybe use this way to avoid hw code.\nstruct mtk_thermal_bank *bank \u003d \u0026mt-\u003ebanks[i];",
+      "range": {
+        "startLine": 1017,
+        "startChar": 45,
+        "endLine": 1018,
+        "endChar": 1
+      },
+      "revId": "842a58050cd9d12cc91f2f4a7fb2371e037ad902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

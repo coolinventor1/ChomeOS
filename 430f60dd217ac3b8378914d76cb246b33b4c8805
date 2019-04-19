@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01a0e616_1626b63b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-04-19T22:56:55Z",
+      "side": 1,
+      "message": "After looking at different approach, a pipe seemed the best approach for our current usage. I didn\u0027t consider files because COS has limited disk file available and using a fifo file seem similar to having a pipe.",
+      "parentUuid": "c18db5b8_3f13f33c",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bfc39e6_09d2c57c",
         "filename": "security/container/monitor.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "08e7b6ac_48070466",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-04-19T22:56:55Z",
+      "side": 1,
+      "message": "Agreed, changed.",
+      "parentUuid": "0124948d_342889c3",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfaf31ba_0ee8d0dd",
         "filename": "security/container/vsock.c",
         "patchSetId": 1
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "0d234d56_ad9c2fd3",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-04-19T22:56:55Z",
+      "side": 1,
+      "message": "Moved to header.",
+      "parentUuid": "cfaf31ba_0ee8d0dd",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8cfce45_f9c29426",
         "filename": "security/container/vsock.c",
         "patchSetId": 1
@@ -84,6 +138,24 @@
       "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71e8be9_c5c3df1a",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-04-19T22:56:55Z",
+      "side": 1,
+      "message": "Agreed, created dedicated functions for vsock and user_pipe handling.",
+      "parentUuid": "a8cfce45_f9c29426",
+      "revId": "430f60dd217ac3b8378914d76cb246b33b4c8805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

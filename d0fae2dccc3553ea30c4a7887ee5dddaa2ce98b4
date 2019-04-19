@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc2a8aac_5a5aa6a9",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T12:07:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is going to work for runtime_suspend/resume.\n\nIf you really wanted to do that, you\u0027d probably need to register a _real_ interrupt, and dynamically power the UART back on.\n\nI\u0027d just drop these 2 lines.",
+      "revId": "d0fae2dccc3553ea30c4a7887ee5dddaa2ce98b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f687e254_81ed9c26",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T12:07:00Z",
+      "side": 1,
+      "message": "I\u0027d drop it from these 2 functions, too (I don\u0027t actually know what they are about?)",
+      "revId": "d0fae2dccc3553ea30c4a7887ee5dddaa2ce98b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

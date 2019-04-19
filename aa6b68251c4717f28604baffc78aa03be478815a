@@ -22,6 +22,29 @@
       "revId": "aa6b68251c4717f28604baffc78aa03be478815a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c7666a_d7a9c0cc",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-chromebook.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-04-19T18:06:59Z",
+      "side": 1,
+      "message": "you\u0027re going to need a full \u0027compatible\u0027, *-cells, etc., now. This used to be (deceptively) an override, not an independent node.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "aa6b68251c4717f28604baffc78aa03be478815a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

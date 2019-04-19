@@ -414,9 +414,10 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
 				break;
 			}
 
-			if (count > (1 << 12)) {
-				count = 0;
-				qspin_dump((raw_spinlock_t*)lock, "Spinning too long");
+			if (count == (1 << 12)) {
+				/* count = 0; */
+				qspin_dump((raw_spinlock_t*)lock, "spinning too long");
+				trigger_all_cpu_backtrace();
 			}
 
 			count++;

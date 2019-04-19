@@ -50,6 +50,7 @@
 #include <asm/exception.h>
 #include <asm/system_misc.h>
 #include <asm/sysreg.h>
+#include <asm/tlbflush.h>
 
 extern void dump_stack(void);
 
@@ -403,9 +404,13 @@ void arm64_notify_segfault(unsigned long addr)
 
 asmlinkage void __exception do_undefinstr(struct pt_regs *regs)
 {
+	dump_instr(KERN_EMERG, regs);
+	flush_tlb_all();
+	dump_instr(KERN_EMERG, regs);
 	pr_emerg("FINDME: Undefined instruction");
 	dump_stack();
 	dump_instr(KERN_EMERG, regs);
+	pr_emerg("FINDME: Undefined instruction END");
 
 	/* check for AArch32 breakpoint instructions */
 	if (!aarch32_break_handler(regs))

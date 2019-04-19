@@ -190,7 +190,6 @@
 	#size-cells = <0>;
 
 	touchscreen: touchscreen@10 {
-		compatible = "elan,ekth3500";
 		reg = <0x10>;
 		interrupt-parent = <&pio>;
 		interrupts = <155 IRQ_TYPE_LEVEL_LOW>;
@@ -199,6 +198,7 @@
 		pinctrl-0 = <&touch_default>;
 
 		reset-gpios = <&pio 156 1>;
+		status = "okay";
 	};
 };
 

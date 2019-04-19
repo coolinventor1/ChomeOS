@@ -225,6 +225,7 @@
 
 /* Touch reset pin is active-high on rev1. */
 &touchscreen {
+	compatible = "elan,ekth3500";
 	reset-gpios = <&pio 156 0>;
 };
 

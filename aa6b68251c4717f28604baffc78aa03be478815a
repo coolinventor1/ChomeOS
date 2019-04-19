@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65b1fddb_8abed74c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-04-19T18:04:38Z",
+      "side": 1,
+      "message": "That is a little odd [0]. But I think with Marvell, the usage of gpio-keys isn\u0027t really as problematic, because they have an explicit \"HOST_SLEEP\" command [1] they send before we suspend. Judging from history on Gru/Kevin, I believe this is the command that among other things \"activates\" their wake pin. That also is probably what differentiates the bad behavior on Broadcom from the (seemingly not problematic) behavior on Marvell.\n\n\n[0] Oh, looking at the Gerrit history for this:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/422726/\nIt seems we *had* to use btmrvl so it can do the \u0027marvell,wakeup-pin\u0027 configuration -- I guess Tiger and Fievel stupidly didn\u0027t use the correct (or, default) wakeup pin. So I guess that\u0027s why.\n\n[1] See btmrvl_enable_hs(). For btusb on later kernels, something similar is in marvell_config_oob_wake().",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "aa6b68251c4717f28604baffc78aa03be478815a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

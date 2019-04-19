@@ -141,6 +141,8 @@ int dwc2_exit_partial_power_down(struct dwc2_hsotg *hsotg, bool restore)
 	if (hsotg->params.power_down != DWC2_POWER_DOWN_PARAM_PARTIAL)
 		return -ENOTSUPP;
 
+	dev_dbg(hsotg->dev, "Exiting of Partial Power Down started.\n");
+
 	pcgcctl = dwc2_readl(hsotg, PCGCTL);
 	pcgcctl &= ~PCGCTL_STOPPCLK;
 	dwc2_writel(hsotg, pcgcctl, PCGCTL);
@@ -178,6 +180,8 @@ int dwc2_exit_partial_power_down(struct dwc2_hsotg *hsotg, bool restore)
 		}
 	}
 
+	dev_dbg(hsotg->dev, "Exit Partial Power Down completes here.\n");
+
 	return ret;
 }
 
@@ -193,6 +197,8 @@ int dwc2_enter_partial_power_down(struct dwc2_hsotg *hsotg)
 
 	if (!hsotg->params.power_down)
 		return -ENOTSUPP;
+
+	dev_dbg(hsotg->dev, "Start of Partial Power Down completed\n");
 
 	/* Backup all registers */
 	ret = dwc2_backup_global_registers(hsotg);
@@ -237,6 +243,8 @@ int dwc2_enter_partial_power_down(struct dwc2_hsotg *hsotg)
 
 	pcgcctl |= PCGCTL_STOPPCLK;
 	dwc2_writel(hsotg, pcgcctl, PCGCTL);
+
+	dev_dbg(hsotg->dev, "Partial Power Down completed\n");
 
 	return ret;
 }

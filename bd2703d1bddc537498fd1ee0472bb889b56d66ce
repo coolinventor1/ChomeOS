@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a44f06_cc9f5236",
+        "filename": "include/soc/rockchip/dmc-sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-19T20:22:46Z",
+      "side": 1,
+      "message": "This should probably be the CONFIG option that actually causes dmc-sync to get compiled into the kernel.  See discussion in CL:1574235",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "bd2703d1bddc537498fd1ee0472bb889b56d66ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

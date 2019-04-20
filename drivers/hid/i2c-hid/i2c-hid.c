@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (9a5858 CHROMIUM: Merge 'v4.14.112' into chromeos-4.14)
 /*
  * HID over I2C protocol implementation
  *
@@ -1281,3 +1282,5 @@ module_i2c_driver(i2c_hid_driver);
 MODULE_DESCRIPTION("HID over I2C core driver");
 MODULE_AUTHOR("Benjamin Tissoires <benjamin.tissoires@gmail.com>");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (68d7a4 Linux 4.14.113)

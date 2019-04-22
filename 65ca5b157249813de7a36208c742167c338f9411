@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a86d02d0_995faefa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "nit: Please use imperative and also describe the changes. For reference: https://www.kernel.org/doc/html/latest/process/submitting-patches.html#describe-your-changes",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c8aa4e_c5a5821a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "Couldn\u0027t we reuse the existing empty_flush_buf?",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01855377_983a9ddd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "We don\u0027t want the kernel to print errors in case of userspace actions. Please make this mtk_v4l2_debug(1, ...).",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2147db2c_4a865d88",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "We need to check if a drain isn\u0027t already in progress and return -EBUSY if so.",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee344e13_957a0362",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "We need to check if a drain isn\u0027t in progress and return -EBUSY, if so.\n\nBy the way, we should call this \"drain\", instead of \"flush\", as in the latest specification.",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38edc8b_e104ac77",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "Do we need this lastframe flag? Could we just compare src_buf with \u0026ctx-\u003eflush_buf.vb?",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22069a2_b2fc7163",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this equal to dst_buf?",
+      "range": {
+        "startLine": 1194,
+        "startChar": 20,
+        "endLine": 1194,
+        "endChar": 37
+      },
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6cbfa2_b305aa8e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:37:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like the right place for this. If the call on line 169 fails, we would end up freeing something that wasn\u0027t allocated yet.",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -221,6 +221,10 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	/* Hold SCP in reset while loading FW. */
 	scp_reset_assert(scp);
 
+	/* Reset clocks before loading FW */
+	writel(0x0, scp->reg_base + MT8183_SCP_CLK_SW_SEL);
+	writel(0x0, scp->reg_base + MT8183_SCP_CLK_DIV_SEL);
+
 	/* Turn on the power of SCP's SRAM before using it. */
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 	ret = scp_elf_load_segments(rproc, fw);

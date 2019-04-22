@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df0a70b4_35b0dd94",
+        "filename": "arch/arm/mach-rockchip/call_with_mmu_disabled.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52190d7_05234d38",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0b0af5_af5854a6",
         "filename": "arch/arm/mach-rockchip/call_with_mmu_disabled.S",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411f9044_882d94da",
+        "filename": "arch/arm/mach-rockchip/call_with_mmu_disabled.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0b0af5_af5854a6",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7f69fb6b_89874ae6",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba6400a_7b0c6a5d",
+      "range": {
+        "startLine": 1253,
+        "startChar": 0,
+        "endLine": 1253,
+        "endChar": 42
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10e81826_ff6c743c",
         "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "72e29f98_bfc79a36",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e81826_ff6c743c",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1281,
+        "endChar": 42
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d677442_146f85d9",
         "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a86be3_81cbd329",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:50:05Z",
+      "side": 1,
+      "message": "Makes sense, though IMO the initial offense is to use MHz as unit :P",
+      "parentUuid": "5d677442_146f85d9",
+      "range": {
+        "startLine": 1439,
+        "startChar": 1,
+        "endLine": 1439,
+        "endChar": 26
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

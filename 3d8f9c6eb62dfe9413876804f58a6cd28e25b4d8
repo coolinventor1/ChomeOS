@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a26110_97044ea2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T04:44:01Z",
+      "side": 1,
+      "message": "Oh, oops, are we missing a patch here?\n\n  chromeos-kernel-4_19-4.19.35-r310: Error: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.35-r310/work/chromeos-kernel-4_19-4.19.35/arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:60.1-5 Label or path afe not found",
+      "revId": "3d8f9c6eb62dfe9413876804f58a6cd28e25b4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "3d69b45aafe05ad1f9b28ec1142fd7beb4581754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aea79b54_6a016c7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T18:57:14Z",
+      "side": 1,
+      "message": "we can certainly evaluate it, it would require changing the config option back to \u0027tristate\u0027, you suggested earlier to make it boolean :)",
+      "parentUuid": "aded0fb4_914510b3",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "3d69b45aafe05ad1f9b28ec1142fd7beb4581754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

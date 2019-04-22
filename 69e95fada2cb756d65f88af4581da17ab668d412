@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08795fda_e66dc4fe",
+        "filename": "arch/arm/mach-rockchip/embedded/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-22T22:25:06Z",
+      "side": 1,
+      "message": "from CL:1576830 it looks like we have to rework this to \u0027add\u0027 big endian support.",
+      "revId": "69e95fada2cb756d65f88af4581da17ab668d412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

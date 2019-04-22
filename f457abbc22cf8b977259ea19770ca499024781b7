@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63136b56_8ae7714f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T08:31:21Z",
+      "side": 1,
+      "message": "Why do we call this open_touch?\n\nI feel that touch_default like we did on mt8183-kukui.dtsi is better?",
+      "revId": "f457abbc22cf8b977259ea19770ca499024781b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

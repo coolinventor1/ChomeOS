@@ -16,6 +16,23 @@
       "revId": "2b544cc9d2d630836612d671bf409946d4163e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8cb5561_687b3952",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T07:35:01Z",
+      "side": 1,
+      "message": "Hold on, there is already an upstream driver for ov8856:\nhttps://elixir.bootlin.com/linux/v5.1-rc6/source/drivers/media/i2c/ov8856.c\n\nWe should use it.",
+      "revId": "2b544cc9d2d630836612d671bf409946d4163e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

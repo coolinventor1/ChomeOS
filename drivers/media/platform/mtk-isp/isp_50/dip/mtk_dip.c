@@ -182,7 +182,7 @@ static void mtk_dip_notify(void *data)
 	struct dip_user_id	*user_id;
 	struct dip_subframe	*buf, *tmpbuf;
 	struct img_ipi_frameparam	*frameparam;
-    struct img_ipi_param ipi_param;
+	struct img_ipi_param ipi_param;
 	u32 num;
 	bool found = false;
 
@@ -194,10 +194,10 @@ static void mtk_dip_notify(void *data)
 				frameparam);
 
 	if (frameparam->state == FRAME_STATE_HW_TIMEOUT) {
-        ipi_param.usage = IMG_IPI_DEBUG;
-        dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
-            (void *)&ipi_param, sizeof(ipi_param), 0);
-        dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
+		ipi_param.usage = IMG_IPI_DEBUG;
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
+			 (void *)&ipi_param, sizeof(ipi_param), 0);
+		dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
 			frameparam->frame_no);
 	}
 
@@ -355,7 +355,7 @@ static void dip_vpu_handler(void *data, unsigned int len, void *priv)
 	struct img_ipi_frameparam *frameparam;
 	struct mtk_dip_hw_ctx *dip_ctx;
 	struct dip_device *dip_dev;
-    struct img_ipi_param *ipi_param;
+	struct img_ipi_param *ipi_param;
 	unsigned long flags;
 	u32 num;
 
@@ -363,8 +363,8 @@ static void dip_vpu_handler(void *data, unsigned int len, void *priv)
 	if (!data)
 		return;
 
-    ipi_param = (struct img_ipi_param *)data;
-    frameparam = (struct img_ipi_frameparam *)ipi_param->frm_param.va;
+	ipi_param = (struct img_ipi_param *)data;
+	frameparam = (struct img_ipi_frameparam *)ipi_param->frm_param.va;
 
 	framejob = dip_create_framejob(frameparam->index);
 	WARN_ONCE(!framejob, "frame_no(%d) is lost", frameparam->frame_no);
@@ -511,6 +511,8 @@ static int dip_runner_func(void *data)
 		}
 
 	};
+	dev_dbg(&dip_dev->pdev->dev,
+		"Runner thread terminated\n");
 
 	return 0;
 }
@@ -524,11 +526,15 @@ static void dip_submit_worker(struct work_struct *work)
 	struct mtk_dip_work *dip_work;
 	struct dip_device *dip_dev;
 	struct dip_subframe *buf;
-    struct img_ipi_param ipi_param;
+	struct img_ipi_param ipi_param;
 	u32 len, num;
 	int ret;
 
 	dip_dev = container_of(dip_ctx, struct dip_device, dip_ctx);
+
+	dev_dbg(&dip_dev->pdev->dev, "%s: work(%p)start\n",
+		__func__, dip_submit_work);
+
 	num  = atomic_read(&dip_ctx->num_composing);
 
 	mutex_lock(&dip_ctx->dip_worklist.queuelock);
@@ -641,16 +647,22 @@ static void dip_submit_worker(struct work_struct *work)
 	dip_work->frameparams.drv_data = (u64)dip_ctx;
 	dip_work->frameparams.state = FRAME_STATE_COMPOSING;
 
-    dip_work->frameparams.self_data.va = buf->frameparam.va;
-    dip_work->frameparams.self_data.pa = buf->frameparam.pa;
+	dip_work->frameparams.self_data.va = buf->frameparam.va;
+	dip_work->frameparams.self_data.pa = buf->frameparam.pa;
 
 	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
 	       sizeof(dip_work->frameparams));
 
-    ipi_param.usage = IMG_IPI_FRAME;
-    ipi_param.frm_param.va = buf->frameparam.va;
-    ipi_param.frm_param.pa = buf->frameparam.pa;
-    dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,(void *)&ipi_param, sizeof(ipi_param), 0);
+	ipi_param.usage = IMG_IPI_FRAME;
+	ipi_param.frm_param.va = buf->frameparam.va;
+	ipi_param.frm_param.pa = buf->frameparam.pa;
+	ret = dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
+		       (void *)&ipi_param, sizeof(ipi_param), 0);
+
+	if (ret)
+		dev_dbg(&dip_dev->pdev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
+			__func__, ret);
+
 	num = atomic_inc_return(&dip_ctx->num_composing);
 
 free_work_list:
@@ -667,6 +679,7 @@ free_work_list:
 		len, num);
 
 	kfree(dip_work);
+	kfree(work);
 }
 
 static void dip_setclock(struct dip_device *dip_dev, bool enable)
@@ -731,9 +744,6 @@ int dip_open_context(struct dip_device *dip_dev)
 	init_waitqueue_head(&dip_ctx->composing_wq);
 	init_waitqueue_head(&dip_ctx->flushing_wq);
 
-	dip_ctx->submit_work.dip_ctx = dip_ctx;
-	INIT_WORK(&dip_ctx->submit_work.frame_work, dip_submit_worker);
-
 	INIT_LIST_HEAD(&dip_ctx->dip_worklist.queue);
 	mutex_init(&dip_ctx->dip_worklist.queuelock);
 	dip_ctx->dip_worklist.queue_cnt = 0;
@@ -758,7 +768,7 @@ int dip_open_context(struct dip_device *dip_dev)
 	dev_dbg(&dip_dev->pdev->dev,
 		"scp_mem_va: %llx, pa: %llx\n", scp_mem_va, (u64)scp_mem_pa);
 
-    scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP, dip_vpu_handler, NULL);
+	scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP, dip_vpu_handler, NULL);
 
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
 		u32 size_align;
@@ -852,6 +862,7 @@ int dip_open_context(struct dip_device *dip_dev)
 		kfree(pages);
 	}
 
+	atomic_set(&dip_ctx->dip_state, DIP_STATE_OPENED);
 	return 0;
 
 err_create_thread:
@@ -928,6 +939,7 @@ int dip_release_context(struct dip_device *dip_dev)
 	atomic_set(&dip_ctx->dip_user_cnt, 0);
 	atomic_set(&dip_ctx->dip_stream_cnt, 0);
 	atomic_set(&dip_ctx->dip_enque_cnt, 0);
+	atomic_set(&dip_ctx->dip_state, 0);
 
 	/* All the buffer should be in the freebufferlist when release */
 	list_for_each_entry_safe(buf, tmpbuf,
@@ -1017,7 +1029,7 @@ int mtk_dip_open(struct platform_device *pdev)
 	s32 usercount;
 	struct dip_device *dip_dev;
 	struct mtk_dip_hw_ctx *dip_ctx;
-    struct img_ipi_param ipi_param;
+	struct img_ipi_param ipi_param;
 	phandle rproc_phandle;
 
 	if (!pdev) {
@@ -1079,10 +1091,10 @@ int mtk_dip_open(struct platform_device *pdev)
 		/* SCP only support 32bits address */
 		frameparam.drv_data = (u64)dip_ctx;
 		frameparam.state = FRAME_STATE_INIT;
-        ipi_param.usage = IMG_IPI_INIT;
+		ipi_param.usage = IMG_IPI_INIT;
 		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
 			 (void *)&ipi_param, sizeof(ipi_param), 0);
-		dip_open_context(dip_dev);
+		ret = dip_open_context(dip_dev);
 	}
 
 	dev_dbg(&dip_dev->pdev->dev, "usercount = %d\n", usercount);
@@ -1124,6 +1136,14 @@ int mtk_dip_streamon(struct platform_device *pdev, u16 id)
 
 	dip_dev = get_dip_device(&pdev->dev);
 	dip_ctx = &dip_dev->dip_ctx;
+
+	if (atomic_read(&dip_ctx->dip_state) == DIP_STATE_INIT) {
+		dev_dbg(&dip_dev->pdev->dev,
+			"%s id: %x failed due to incomplete open\n",
+			__func__, id);
+		return -EBUSY;
+	}
+
 	count = atomic_inc_return(&dip_ctx->dip_stream_cnt);
 
 	dev_dbg(&dip_dev->pdev->dev, "%s id: %x\n", __func__, id);
@@ -1214,8 +1234,11 @@ int mtk_dip_enqueue(struct platform_device *pdev,
 	struct mtk_dip_hw_ctx	*dip_ctx = NULL;
 	struct dip_device	*dip_dev = NULL;
 	struct dip_user_id	*user_id = NULL;
+	struct mtk_dip_submit_work *submit_work;
+
 	bool	found = false;
 	u32	tmpcount;
+	int ret;
 
 	dip_dev = get_dip_device(&pdev->dev);
 	dip_ctx = &dip_dev->dip_ctx;
@@ -1263,7 +1286,19 @@ int mtk_dip_enqueue(struct platform_device *pdev,
 	dev_dbg(&dip_dev->pdev->dev, "frame_no(%d) into worklist count: %d\n",
 		framework->frameparams.frame_no, tmpcount);
 
-	queue_work(dip_ctx->composer_wq, &dip_ctx->submit_work.frame_work);
+	submit_work = kzalloc(sizeof(*submit_work), GFP_KERNEL);
+	INIT_WORK(&submit_work->frame_work, dip_submit_worker);
+	submit_work->dip_ctx = dip_ctx;
+	ret = queue_work(dip_ctx->composer_wq, &submit_work->frame_work);
+
+	if (!ret) {
+		dev_dbg(&dip_dev->pdev->dev,
+			"frame_no(%d) queue_work failed, already on a queue\n",
+			framework->frameparams.frame_no, ret);
+
+		return -EINVAL;
+	}
+
 	return 0;
 }
 EXPORT_SYMBOL(mtk_dip_enqueue);
@@ -1323,6 +1358,7 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	atomic_set(&dip_ctx->dip_user_cnt, 0);
 	atomic_set(&dip_ctx->dip_stream_cnt, 0);
 	atomic_set(&dip_ctx->dip_enque_cnt, 0);
+	atomic_set(&dip_ctx->dip_state, 0);
 
 	atomic_set(&dip_ctx->num_composing, 0);
 	atomic_set(&dip_ctx->num_running, 0);

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
  * Author: Frederic Chen <frederic.chen@mediatek.com>
@@ -28,7 +29,6 @@
 	(V4L2_EVENT_PRIVATE_START | 0x200)
 #define V4L2_EVENT_MTK_DIP_FRAME_DONE	\
 	(V4L2_EVENT_MTK_DIP_CLASS | 0x2)
-
 
 struct mtk_dip_dev_frame_done_event_data {
 	__u32 frame_id;	/* The frame id of mtk_dip_ctx_buf */

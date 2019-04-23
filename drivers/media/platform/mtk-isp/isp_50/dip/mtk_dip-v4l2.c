@@ -311,7 +311,6 @@ int mtk_dip_ctx_dip_v4l2_init(struct platform_device *pdev,
 	if (ret)
 		dev_err(&pdev->dev, "Capture v4l2 part init failed: %d\n", ret);
 
-
 	ret = mtk_dip_dev_core_init_ext(pdev,
 					isp_reprocess_dev,
 					&mtk_dip_ctx_desc_dip_reprocess,

@@ -186,7 +186,7 @@ static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
 	/* Enqueue the buffer */
 	if (mtk_dip_dev->mem2mem2.streaming) {
 		dev_dbg(dev, "%s: mtk_dip_dev_queue_buffers\n",
-		        node->name);
+			node->name);
 		mtk_dip_dev_queue_buffers(mtk_dip_dev, 0);
 	}
 }
@@ -699,7 +699,6 @@ int mtk_dip_media_register(struct device *dev,
 	media_dev->hw_revision = 0;
 	dev_info(dev, "setup media_dev.hw_revision: %d\n",
 		 media_dev->hw_revision);
-
 
 	dev_info(dev, "media_device_init: media_dev:%llx\n",
 		 (unsigned long long)media_dev);

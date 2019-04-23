@@ -23,6 +23,7 @@
 
 enum dip_user_state {
 	DIP_STATE_INIT	= 0,
+	DIP_STATE_OPENED,
 	DIP_STATE_STREAMON,
 	DIP_STATE_STREAMOFF
 };
@@ -122,6 +123,8 @@ struct mtk_dip_hw_ctx {
 	atomic_t dip_stream_cnt;
 	/* increase after open, decrease when close */
 	atomic_t dip_user_cnt;
+	/* driver internal state */
+	atomic_t dip_state;
 };
 
 struct dip_device {

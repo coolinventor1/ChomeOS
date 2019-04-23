@@ -395,7 +395,7 @@ static void mtk_dip_smem_sync_sg_for_cpu(struct device *dev,
 	cpu_addr = mtk_dip_smem_get_cpu_addr(smem_dev, sgl);
 
 	dev_dbg(dev,
-		  "__dma_unmap_area:paddr(0x%llx),vaddr(0x%llx),size(%d)\n",
+		"__dma_unmap_area:paddr(0x%llx),vaddr(0x%llx),size(%d)\n",
 		  (unsigned long long)sg_phys(sgl),
 		  (unsigned long long)cpu_addr,
 		  sgl->length);
@@ -416,7 +416,7 @@ static void mtk_dip_smem_sync_sg_for_device(struct device *dev,
 	__dma_flush_area(cpu_addr, sgl->length); /* flush for cached mmap */
 
 	dev_dbg(dev,
-		  "__dma_map_area:pa(0x%llx),va(0x%llx),size(%d),dir(%d)\n",
+		"__dma_map_area:pa(0x%llx),va(0x%llx),size(%d),dir(%d)\n",
 		  (unsigned long long)sg_phys(sgl),
 		  (unsigned long long)cpu_addr,
 		  sgl->length, dir);

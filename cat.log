@@ -1,0 +1,43 @@
+./drivers/mmc/host/mtk-sd.c:	host->pins_uhs = pinctrl_lookup_state(host->pinctrl, "state_uhs");
+./drivers/mmc/host/usdhi6rol0.c:	host->pins_uhs = pinctrl_lookup_state(host->pinctrl, "state_uhs");
+./drivers/mmc/host/renesas_sdhi_core.c:						"state_uhs");
+./Documentation/devicetree/bindings/mmc/tmio_mmc.txt:- pinctrl-names: should be "default", "state_uhs"
+./Documentation/devicetree/bindings/mmc/mtk-sd.txt:- pinctrl-names: should be "default", "state_uhs"
+./Documentation/devicetree/bindings/mmc/mtk-sd.txt:	pinctrl-names = "default", "state_uhs";
+./Documentation/devicetree/bindings/mmc/usdhi6rol0.txt:- pinctrl-names: Can contain a "default" entry and a "state_uhs"
+./Documentation/devicetree/bindings/mmc/usdhi6rol0.txt:                 entry. The state_uhs entry is used together with the default
+./arch/arm64/boot/dts/renesas/r8a77980-condor.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/r8a77995-draak.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/salvator-common.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/salvator-common.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/salvator-common.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/ulcb.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/renesas/ulcb.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt7622-bananapi-bpi-r64.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt7622-bananapi-bpi-r64.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8183-evb.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8183-evb.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt7622-rfb1.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt7622-rfb1.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8173-evb.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8173-evb.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7794-alt.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7794-alt.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623a-rfb-emmc.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623a-rfb-emmc.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7793-gose.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7793-gose.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7793-gose.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623n-rfb-emmc.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623n-rfb-emmc.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7791-koelsch.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7791-koelsch.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7791-koelsch.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/iwg20d-q7-common.dtsi:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623n-bananapi-bpi-r2.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623n-bananapi-bpi-r2.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/mt7623a-rfb-nand.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7790-lager.dts:	pinctrl-names = "default", "state_uhs";
+./arch/arm/boot/dts/r8a7790-lager.dts:	pinctrl-names = "default", "state_uhs";

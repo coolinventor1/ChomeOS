@@ -22,6 +22,30 @@
       "revId": "6d2efcef36b31115d697843495d08538cda8f47b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a817afde_d1c4a2c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-04-23T19:00:06Z",
+      "side": 1,
+      "message": "Sorry if the -1 was too harsh. We used to have clear documentation for the commit message prefixes for the kernel, but I can\u0027t find it on the kernel configuration wiki page, at least: https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration\n\nNonetheless, `git log --oneline chromeos/config` gives me this (some newer commits aren\u0027t following the convention).\nThis helps separate the actual code changes from config changes.\n\n\n\na8c6542c05e3 (cros/stabilize-12058.B-chromeos-3.8, cros/stabilize-12054.B-chromeos-3.8) CHROMIUM: Drop i386 kernel configurations\nef7b668f314d (cros/stabilize-11998.B-chromeos-3.8) CHROMIUM: config: Enable CONFIG_FANOTIFY\n9ff86c957255 CHROMIUM: Bluetooth: Normalize kernel config\ncd8956ecc2f2 (cros/stabilize-11839.B-chromeos-3.8, cros/stabilize-11839.3.B-stabilize-11839.B-chromeos-3.8, cros/firmware-atlas-11827.B-chromeos-3.8, cros/firmware-atlas-11827.12.B-firmware-atlas-11827.B-chromeos-3.8) CHROMIUM: config: Normalize 3.8 kernel config\nd72526501b8f (cros/stabilize-11554.B-chromeos-3.8) CHROMIUM: config: Set panic configs properly\nc8acbe16ba96 CHROMIUM: config: make CONFIG_PPP built in\n886f3ae4bdf6 CHROMIUM: config: base: enable additional rt2x00 USB support\n64ece36f2502 CHROMIUM: config: Reenable iwl7000 without needing config fragments\n51ad402b1a24 (cros/stabilize-meowth-10574.B-chromeos-3.8, cros/stabilize-10569.B-chromeos-3.8) CHROMIUM: config: normalize config\nc7fad71ab06a CHROMIUM: config: Compile IPsec modules into kernel.\n189058544cc0 CHROMIUM: config: renormalize config after iwl7000 changes\n8989a3276fa2 CHROMIUM: config: renormalize configs\na17299c3d4ef CHROMIUM: mali: update to r22p0\nb44c45c1b4d7 CHROMIUM: config: Normalize splitconfig\nc2b9eac2061f CHROMIUM: config: Unify CONFIG_DEFAULT_MMAP_MIN_ADDR to 32k",
+      "parentUuid": "0bb29811_883d6544",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "6d2efcef36b31115d697843495d08538cda8f47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

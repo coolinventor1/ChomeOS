@@ -51,6 +51,12 @@
  */
 #define VIRTIO_GPU_F_MEMORY              2
 
+/*
+ * supports memory type:
+ *   VIRTIO_GPU_MEMORY_SHARED_GUEST
+ */
+#define VIRTIO_GPU_F_MEM_SHARED_GUEST    3
+
 enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_UNDEFINED = 0,
 
@@ -118,6 +124,13 @@ enum virtio_gpu_memory_type {
 	 * Created using VIRTIO_GPU_CMD_MEMORY_CREATE.
 	 */
 	VIRTIO_GPU_MEMORY_TRANSFER,
+
+	/*
+	 * Shared storage. allocated by guest.
+	 *
+	 * Created using VIRTIO_GPU_CMD_MEMORY_CREATE.
+	 */
+	VIRTIO_GPU_MEMORY_SHARED_GUEST,
 };
 
 #define VIRTIO_GPU_FLAG_FENCE (1 << 0)

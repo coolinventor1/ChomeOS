@@ -46,6 +46,30 @@
       "revId": "e160440691c97e59a3d0ad613825455fc9ce0890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ce6df6_27879af3",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-04-23T18:16:24Z",
+      "side": 1,
+      "message": "Ah, then don\u0027t worry about it.",
+      "parentUuid": "e590229c_0507afcc",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "e160440691c97e59a3d0ad613825455fc9ce0890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

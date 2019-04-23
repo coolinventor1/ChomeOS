@@ -156,6 +156,7 @@ static int cz_da7219_play_startup(struct snd_pcm_substream *substream)
 				   &constraints_rates);
 
 	machine->play_i2s_instance = I2S_SP_INSTANCE;
+
 	return 0;
 }
 
@@ -178,6 +179,23 @@ static int cz_da7219_cap_startup(struct snd_pcm_substream *substream)
 
 	machine->cap_i2s_instance = I2S_SP_INSTANCE;
 	machine->capture_channel = CAP_CHANNEL1;
+	return 0;
+}
+
+/* ADAU7002 requires a BCLK rate to be minimum of 64x
+ * the LRCLK sample rate. We are going to override the rate
+ * set in da7219 codec hw_params.
+ */
+static int cz_da7219_prepare(struct snd_pcm_substream *substream)
+{
+	int bclk, wclk;
+
+	bclk = clk_get_rate(da7219_dai_bclk);
+	wclk = clk_get_rate(da7219_dai_wclk);
+	if (bclk < (wclk * 64))
+		bclk = wclk * 64;
+	clk_set_rate(da7219_dai_bclk, bclk);
+
 	return 0;
 }
 
@@ -271,13 +289,13 @@ static void cz_da7219_shutdown(struct snd_pcm_substream *substream)
 static const struct snd_soc_ops cz_da7219_play_ops = {
 	.startup = cz_da7219_play_startup,
 	.shutdown = cz_da7219_shutdown,
-	.hw_params = cz_da7219_params,
+	.prepare = cz_da7219_prepare,
 };
 
 static const struct snd_soc_ops cz_da7219_cap_ops = {
 	.startup = cz_da7219_cap_startup,
 	.shutdown = cz_da7219_shutdown,
-	.hw_params = cz_da7219_params,
+	.prepare = cz_da7219_prepare,
 };
 
 static const struct snd_soc_ops cz_max_play_ops = {

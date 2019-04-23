@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "915a3ccb_3a5d2aae",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-04-23T19:36:23Z",
+      "side": 1,
+      "message": "is the i386 change actually doing anything? I don\u0027t think it\u0027s really in use now:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1578952",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "1cf8c10984d6c766cdb5887438da8dce8b4bf27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

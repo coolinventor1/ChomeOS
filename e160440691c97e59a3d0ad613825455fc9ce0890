@@ -22,6 +22,30 @@
       "revId": "e160440691c97e59a3d0ad613825455fc9ce0890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e590229c_0507afcc",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-23T18:13:23Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure I tried this and it works on 4.19 but not on 3.14.  I think the version of dtc in 3.14 might not have supported it?",
+      "parentUuid": "81981293_e8d4fe18",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "e160440691c97e59a3d0ad613825455fc9ce0890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

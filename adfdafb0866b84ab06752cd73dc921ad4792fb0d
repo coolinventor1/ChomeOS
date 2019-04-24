@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dd84895_2abe31eb",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-24T00:34:24Z",
+      "side": 1,
+      "message": "Match \u003chttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1576830/3/arch/arm/mach-rockchip/embedded/rk3288_resume.lds.S\u003e\n\n...which would make this one \"elf32-bigarm\"",
+      "range": {
+        "startLine": 6,
+        "startChar": 33,
+        "endLine": 6,
+        "endChar": 50
+      },
+      "revId": "adfdafb0866b84ab06752cd73dc921ad4792fb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

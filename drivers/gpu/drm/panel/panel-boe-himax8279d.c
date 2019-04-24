@@ -61,6 +61,7 @@ struct panel_info {
 	struct gpio_desc *enable_gpio;
 	struct gpio_desc *pp33_gpio;
 	struct gpio_desc *pp18_gpio;
+	int orientation;
 
 	bool prepared;
 	bool enabled;
@@ -146,6 +147,18 @@ poweroff:
 	return err;
 }
 
+static int boe_panel_attach(struct drm_panel *panel)
+{
+	struct panel_info *pinfo = to_panel_info(panel);
+
+	panel->connector->display_info.width_mm = pinfo->desc->width_mm;
+	panel->connector->display_info.height_mm = pinfo->desc->height_mm;
+	panel->connector->display_info.bpc = pinfo->desc->bpc;
+	panel->connector->display_info.panel_orientation = pinfo->orientation;
+
+	return 0;
+}
+
 static int boe_panel_prepare(struct drm_panel *panel)
 {
 	struct panel_info *pinfo = to_panel_info(panel);
@@ -226,16 +239,13 @@ static int boe_panel_get_modes(struct drm_panel *panel)
 
 	drm_mode_probed_add(panel->connector, mode);
 
-	panel->connector->display_info.width_mm = pinfo->desc->width_mm;
-	panel->connector->display_info.height_mm = pinfo->desc->height_mm;
-	panel->connector->display_info.bpc = pinfo->desc->bpc;
-
 	return 1;
 }
 
 static const struct drm_panel_funcs panel_funcs = {
 	.disable = boe_panel_disable,
 	.unprepare = boe_panel_unprepare,
+	.attach = boe_panel_attach,
 	.prepare = boe_panel_prepare,
 	.enable = boe_panel_enable,
 	.get_modes = boe_panel_get_modes,
@@ -1889,6 +1899,10 @@ static int panel_add(struct panel_info *pinfo)
 	pinfo->backlight = devm_of_find_backlight(dev);
 	if (IS_ERR(pinfo->backlight))
 		return PTR_ERR(pinfo->backlight);
+
+	ret = of_drm_get_panel_orientation(dev->of_node, &pinfo->orientation);
+	if (ret < 0)
+		return ret;
 
 	drm_panel_init(&pinfo->base);
 	pinfo->base.funcs = &panel_funcs;

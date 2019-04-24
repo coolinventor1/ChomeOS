@@ -88,10 +88,36 @@ static void mtk_isp_notify(struct mtk_isp_p1_ctx *isp_ctx,
 	mtk_cam_dev_core_job_finish(p1_dev->cam_dev, &fram_param);
 }
 
-static void isp_deque_frame(struct isp_p1_device *p1_dev, int frame_seq_no)
+static void isp_deque_frame(struct isp_p1_device *p1_dev,
+			    unsigned int node_id, int vb2_index)
+{
+	struct mtk_cam_dev *cam_dev = p1_dev->cam_dev;
+	struct device *dev = &p1_dev->pdev->dev;
+	struct vb2_queue *vb2_queue = &cam_dev->mem2mem2_nodes[node_id].vbq;
+	struct vb2_buffer *vb;
+	struct vb2_v4l2_buffer *vbb;
+
+	if (!cam_dev->mem2mem2_nodes[node_id].enabled)
+		return;
+
+	mutex_lock(vb2_queue->lock);
+	list_for_each_entry(vb, &vb2_queue->queued_list, queued_entry) {
+		if (vb->index == vb2_index &&
+		    vb->state == VB2_BUF_STATE_ACTIVE) {
+			dev_dbg(dev, "%s:%d:%d", __func__, node_id, vb2_index);
+			vbb = to_vb2_v4l2_buffer(vb);
+			vbb->vb2_buf.timestamp = ktime_get_ns();
+			vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
+		}
+	}
+	mutex_unlock(vb2_queue->lock);
+}
+
+static void isp_deque_request_frame(struct isp_p1_device *p1_dev,
+				    int frame_seq_no)
 {
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
-	struct platform_device *pdev = p1_dev->pdev;
+	struct device *dev = &p1_dev->pdev->dev;
 	struct mtk_isp_queue_job *framejob, *tmp;
 	struct isp_queue *p1_enqueue_list = &isp_ctx->p1_enqueue_list;
 
@@ -99,8 +125,8 @@ static void isp_deque_frame(struct isp_p1_device *p1_dev, int frame_seq_no)
 	spin_lock(&p1_enqueue_list->lock);
 	list_for_each_entry_safe(framejob, tmp, &p1_enqueue_list->queue,
 				 list_entry) {
-		dev_dbg(&pdev->dev,
-			"%s frame_seq_no=%d, isp_composer_work->req_num=%d\n",
+		dev_dbg(dev,
+			"%s frame_seq_no=%d, target frame_seq_no=%d\n",
 			__func__,
 			framejob->frame_seq_no, frame_seq_no);
 		/* Match by the en-queued request number */
@@ -112,7 +138,7 @@ static void isp_deque_frame(struct isp_p1_device *p1_dev, int frame_seq_no)
 				       &framejob->list_buf,
 				       VB2_BUF_STATE_DONE);
 			atomic_dec(&p1_enqueue_list->queue_cnt);
-			dev_dbg(&pdev->dev,
+			dev_dbg(dev,
 				"frame(frame_seq_no=%d) is done, queue_cnt(%d)\n",
 				framejob->frame_seq_no,
 				atomic_read(&p1_enqueue_list->queue_cnt));
@@ -129,7 +155,7 @@ static void isp_deque_frame(struct isp_p1_device *p1_dev, int frame_seq_no)
 				       &framejob->list_buf,
 				       VB2_BUF_STATE_ERROR);
 			atomic_dec(&p1_enqueue_list->queue_cnt);
-			dev_dbg(&pdev->dev,
+			dev_dbg(dev,
 				"frame(frame_seq_no=%d) drop, queue_cnt(%d)\n",
 				framejob->frame_seq_no,
 				atomic_read(&p1_enqueue_list->queue_cnt));
@@ -187,9 +213,20 @@ static int isp_deque_work(void *data)
 			mtk_cam_dev_queue_event_dev_state(cam_dev,
 							  &event_data);
 		}
+
+		if (event_data.dma_status_mask & AAO_DONE_ST) {
+			isp_deque_frame(p1_dev,
+					MTK_CAM_P1_META_OUT_0,
+					event_data.meta0_vb2_index);
+		}
+
 		if (event_data.irq_status_mask & SW_PASS1_DON_ST) {
 			isp_deque_frame(p1_dev,
-					event_data.frame_seq_no);
+					MTK_CAM_P1_META_OUT_0,
+					event_data.meta0_vb2_index);
+
+			isp_deque_request_frame(p1_dev,
+						event_data.frame_seq_no);
 		}
 	}
 	return 0;
@@ -197,30 +234,50 @@ static int isp_deque_work(void *data)
 
 static int irq_handle_sof(struct isp_device *isp_dev,
 			  dma_addr_t base_addr,
-			  unsigned int frame_num)
+			  unsigned int cur_frame_seq_no)
 {
 	unsigned int cq_addr_index;
 	struct isp_p1_device *p1_dev = get_p1_device(isp_dev->dev);
-	int cq_num = atomic_read(&p1_dev->isp_ctx.composed_frame_id);
+	int composed_seq_no =
+		atomic_read(&p1_dev->isp_ctx.composed_frm_seq);
+	int pending_frame_cnt = atomic_read(&p1_dev->isp_ctx.pending_frm_cnt);
 
-	if (cq_num > frame_num) {
-		cq_addr_index = frame_num % CQ_BUFFER_COUNT;
-
+	if (composed_seq_no > cur_frame_seq_no) {
+		cq_addr_index = cur_frame_seq_no % CQ_BUFFER_COUNT;
 		writel(base_addr +
 			(dma_addr_t)(CQ_ADDRESS_OFFSET * cq_addr_index),
 			isp_dev->regs + REG_CQ_THR0_BASEADDR);
+		if (pending_frame_cnt > 0)
+			atomic_dec(&p1_dev->isp_ctx.pending_frm_cnt);
+
+		pending_frame_cnt =
+			atomic_read(&p1_dev->isp_ctx.pending_frm_cnt);
+
 		dev_dbg(isp_dev->dev,
-			"SOF_INT_ST cq_num:%d, frame_num:%d cq_addr:%d",
-			cq_num, frame_num, cq_addr_index);
+			"SOF_INT_ST, update next, pending_frame_cnt:%d, composed_seq_no:%d, cur_frame_seq_no:%d cq_addr:%d",
+			pending_frame_cnt,
+			composed_seq_no,
+			cur_frame_seq_no,
+			cq_addr_index);
 	} else {
 		dev_dbg(isp_dev->dev,
-			"SOF_INT_ST cq_num:%d, frame_num:%d",
-			cq_num, frame_num);
+			"SOF_INT_ST, wait next, pending_frame_cnt:%d, composed_seq_no:%d, cur_frame_seq_no:%d",
+			pending_frame_cnt,
+			composed_seq_no,
+			cur_frame_seq_no);
 	}
 
 	isp_dev->sof_count += 1;
 
-	return cq_num;
+	pending_frame_cnt = atomic_read(&p1_dev->isp_ctx.pending_frm_cnt);
+
+	dev_dbg(isp_dev->dev,
+		"SOF_INT_ST check pending_frame_cnt:%d, composed_seq_no:%d, cur_frame_seq_no:%d",
+		pending_frame_cnt,
+		composed_seq_no,
+		cur_frame_seq_no);
+
+	return composed_seq_no;
 }
 
 static int irq_handle_notify_event(struct isp_device *isp_dev,
@@ -234,7 +291,9 @@ static int irq_handle_notify_event(struct isp_device *isp_dev,
 
 	spin_lock_irqsave(&isp_ctx->irq_dequeue_lock, flags);
 	i = atomic_read(&isp_ctx->irq_data_end);
-	isp_ctx->irq_event_datas[i].frame_seq_no = isp_dev->current_frame;
+	isp_ctx->irq_event_datas[i].frame_seq_no = isp_dev->frame_seq_no;
+	isp_ctx->irq_event_datas[i].meta0_vb2_index = isp_dev->meta0_vb2_index;
+	isp_ctx->irq_event_datas[i].meta1_vb2_index = isp_dev->meta1_vb2_index;
 	isp_ctx->irq_event_datas[i].irq_status_mask |=
 		(irqstatus & INT_ST_MASK_CAM);
 	isp_ctx->irq_event_datas[i].dma_status_mask |=
@@ -245,11 +304,13 @@ static int irq_handle_notify_event(struct isp_device *isp_dev,
 	wake_up_interruptible(&isp_ctx->isp_deque_thread.wq);
 
 	dev_dbg(isp_dev->dev,
-		"%s notify IRQ (0x%x) DMA status (0x%x) for frame_seq_no: %d\n",
+		"%s IRQ:0x%x DMA:0x%x seq: %d idx1: %d idx2: %d\n",
 		__func__,
 		(irqstatus & INT_ST_MASK_CAM),
 		(dmastatus & DMA_ST_MASK_CAM),
-		isp_dev->current_frame);
+		isp_dev->frame_seq_no,
+		isp_dev->meta0_vb2_index,
+		isp_dev->meta1_vb2_index);
 
 	return 0;
 }
@@ -260,8 +321,9 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	struct isp_p1_device *p1_dev = get_p1_device(isp_dev->dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	struct device *dev = isp_dev->dev;
-	unsigned int cardinalnum, cq_num, hw_frame_num;
-	unsigned int irqstatus, errstatus, warnstatus, dmastatus;
+	unsigned int cardinalnum, composed_seq_no, hw_frame_num,
+		pending_frame_cnt, meta0_vb2_index, meta1_vb2_index;
+	unsigned int irqstatus, errstatus, warnstatus, dmastatus, dma_en_status;
 	unsigned long flags;
 
 	/* Check the streaming is off or not */
@@ -269,12 +331,16 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 		return IRQ_HANDLED;
 
 	cardinalnum = isp_dev->isp_hw_module - ISP_CAM_A_IDX;
-	cq_num = 0;
+	composed_seq_no = 0;
+	pending_frame_cnt = atomic_read(&p1_dev->isp_ctx.pending_frm_cnt);
 
 	spin_lock_irqsave(&isp_dev->spinlock_irq, flags);
 	irqstatus = readl(isp_dev->regs + REG_CTL_RAW_INT_STAT);
 	dmastatus = readl(isp_dev->regs + REG_CTL_RAW_INT2_STAT);
+	dma_en_status = readl(isp_dev->regs + REG_CTL_DMA_EN);
 	hw_frame_num = readl(isp_dev->regs + REG_HW_FRAME_NUM);
+	meta0_vb2_index = readl(isp_dev->regs + REG_META0_VB2_INDEX);
+	meta1_vb2_index = readl(isp_dev->regs + REG_META1_VB2_INDEX);
 	spin_unlock_irqrestore(&isp_dev->spinlock_irq, flags);
 
 	/* Ignore unnecessary IRQ */
@@ -289,15 +355,20 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	spin_lock_irqsave(&isp_dev->spinlock_irq, flags);
 	if ((irqstatus & HW_PASS1_DON_ST) && (irqstatus & SOF_INT_ST)) {
 		dev_warn(dev,
-			 "isp sof_don block, %d\n",
+			 "isp sof_don block, sof_cnt(%d)\n",
 			 isp_dev->sof_count);
 
 		/* Notify IRQ event and enqueue ready frame */
 		irq_handle_notify_event(isp_dev, irqstatus, dmastatus);
-		isp_dev->current_frame = hw_frame_num;
+		isp_dev->frame_seq_no = hw_frame_num;
+		isp_dev->meta0_vb2_index = meta0_vb2_index;
+		isp_dev->meta1_vb2_index = meta1_vb2_index;
 	} else {
-		if (irqstatus & SOF_INT_ST)
-			isp_dev->current_frame = hw_frame_num;
+		if (irqstatus & SOF_INT_ST) {
+			isp_dev->frame_seq_no = hw_frame_num;
+			isp_dev->meta0_vb2_index = meta0_vb2_index;
+			isp_dev->meta1_vb2_index = meta1_vb2_index;
+		}
 
 		if ((irqstatus & INT_ST_MASK_CAM) ||
 		    (dmastatus & DMA_ST_MASK_CAM))
@@ -306,11 +377,11 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	spin_unlock_irqrestore(&isp_dev->spinlock_irq, flags);
 
 	if (irqstatus & SOF_INT_ST)
-		cq_num = irq_handle_sof(isp_dev, isp_ctx->scp_mem_iova,
-					hw_frame_num);
+		composed_seq_no = irq_handle_sof(isp_dev, isp_ctx->scp_mem_iova,
+						 hw_frame_num);
 
 	if (irqstatus & SW_PASS1_DON_ST) {
-		int num = atomic_dec_return(&isp_ctx->composing_frame);
+		int num = atomic_read(&isp_ctx->compose_frm);
 
 		dev_dbg(dev, "SW_PASS1_DON_ST queued frame:%d\n", num);
 		/* Notify TX thread to send if TX frame is blocked */
@@ -321,22 +392,25 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	/* check ISP error status */
 	if (errstatus) {
 		dev_err(dev,
-			"raw_int_err:0x%x/0x%x, raw_int3_err:0x%x\n",
-			irqstatus, warnstatus, errstatus);
+			"raw_int_err:0x%x/0x%x/0x%x, dma_en_status:0x%x\n",
+			irqstatus, warnstatus, errstatus, dma_en_status);
 
 		/* show DMA errors in detail */
 		if (errstatus & DMA_ERR_ST)
 			isp_dumpdmastat(isp_dev);
 	}
 
-	if (irqstatus & INT_ST_LOG_MASK_CAM)
+	if (irqstatus & INT_ST_LOG_MASK_CAM) {
 		dev_dbg(dev, IRQ_STAT_STR,
 			'A' + cardinalnum,
 			isp_dev->sof_count,
 			irqstatus,
 			dmastatus,
 			hw_frame_num,
-			cq_num);
+			composed_seq_no,
+			pending_frame_cnt,
+			dma_en_status);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -609,6 +683,23 @@ static int isp_uninit_context(struct isp_p1_device *p1_dev)
 	return 0;
 }
 
+static void isp_init_meta_dma(struct isp_p1_device *p1_dev)
+{
+	struct mtk_cam_dev *cam_dev = p1_dev->cam_dev;
+	unsigned int enabled_dma, i;
+
+	/* Get the enabled meta DMA ports */
+	enabled_dma = 0;
+	for (i = 0; i < cam_dev->dev_node_num; i++) {
+		if (cam_dev->mem2mem2_nodes[i].enabled)
+			enabled_dma |=
+				cam_dev->mem2mem2_nodes[i].desc.dma_port;
+	}
+	dev_dbg(&cam_dev->pdev->dev, "%s enable_dma:0x%x",
+		__func__, enabled_dma);
+	isp_composer_meta_config(&p1_dev->isp_ctx, enabled_dma);
+}
+
 /* Utility functions */
 static unsigned int get_sensor_pixel_id(unsigned int fmt)
 {
@@ -784,6 +875,8 @@ int mtk_isp_open(struct device *dev)
 		ret = isp_composer_hw_init(isp_ctx);
 		if (ret)
 			goto err;
+
+		isp_init_meta_dma(p1_dev);
 	}
 
 	return 0;
@@ -808,7 +901,7 @@ int mtk_isp_release(struct device *dev)
 	return 0;
 }
 
-int mtk_isp_streamon(struct device *dev)
+int mtk_isp_config(struct device *dev)
 {
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
@@ -819,11 +912,16 @@ int mtk_isp_streamon(struct device *dev)
 	unsigned int enable_dma, idx, i;
 	int ret;
 
-	p1_dev->isp_devs[isp_ctx->isp_hw_module].current_frame = 0;
+	p1_dev->isp_devs[isp_ctx->isp_hw_module].frame_seq_no = 0;
 	p1_dev->isp_devs[isp_ctx->isp_hw_module].sof_count = 0;
+	p1_dev->isp_devs[isp_ctx->isp_hw_module].ctl_raw_int2_en = 0;
+	p1_dev->isp_devs[isp_ctx->isp_hw_module].irq_status = 0;
+	p1_dev->isp_devs[isp_ctx->isp_hw_module].dma_status = 0;
+	p1_dev->isp_devs[isp_ctx->isp_hw_module].cam_ctl_dma_en = 0;
 
 	isp_ctx->frame_seq_no = 1;
-	atomic_set(&isp_ctx->composed_frame_id, 0);
+	atomic_set(&isp_ctx->composed_frm_seq, 0);
+	atomic_set(&isp_ctx->pending_frm_cnt, 0);
 
 	/* Get the enabled DMA ports */
 	enable_dma = 0;
@@ -977,24 +1075,36 @@ int mtk_isp_streamon(struct device *dev)
 	isp_composer_hw_config(isp_ctx, &config_param);
 
 	/* Stream on */
-	isp_composer_stream(isp_ctx, 1);
 	dev_dbg(dev, "%s done\n", __func__);
-	return 0;
-}
-
-int mtk_isp_streamoff(struct device *dev)
-{
-	struct isp_p1_device *p1_dev = get_p1_device(dev);
-	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
-
-	isp_composer_stream(isp_ctx, 0);
-	dev_dbg(dev, "%s done\n", __func__);
-
 	return 0;
 }
 
 int mtk_isp_enqueue(struct device *dev,
-		    struct mtk_cam_dev_start_param *frameparamsbase)
+		    unsigned int dma_port,
+		    struct mtk_cam_dev_buffer *buffer)
+{
+	struct isp_p1_device *p1_dev = get_p1_device(dev);
+	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
+	struct mtk_isp_scp_p1_cmd frameparams;
+
+	memset(&frameparams, 0, sizeof(frameparams));
+
+	frameparams.cmd_id = ISP_CMD_ENQUEUE_META;
+	frameparams.meta_frame.enabled_dma = dma_port;
+	frameparams.meta_frame.vb_index = buffer->vbb.vb2_buf.index;
+
+	frameparams.meta_frame.meta_addr.iova =
+		  buffer->daddr;
+	frameparams.meta_frame.meta_addr.scp_addr =
+		  buffer->scp_addr;
+
+	isp_composer_enqueue(isp_ctx, &frameparams, SCP_ISP_CMD);
+
+	return 0;
+}
+
+int mtk_isp_req_enqueue(struct device *dev,
+			struct mtk_cam_dev_start_param *frameparamsbase)
 {
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
@@ -1075,7 +1185,7 @@ int mtk_isp_enqueue(struct device *dev,
 	spin_unlock(&isp_ctx->p1_enqueue_list.lock);
 
 	isp_composer_enqueue(isp_ctx, &frameparams, SCP_ISP_FRAME);
-	dev_dbg(dev, "request fd(0x%x) frame_seq_no(%d) is queued cnt:(%d)\n",
+	dev_dbg(dev, "request fd(%d) frame_seq_no(%d) is queued cnt:(%d)\n",
 		frameparamsbase->request_fd,
 		frameparams.frame_seq_no,
 		atomic_read(&isp_ctx->p1_enqueue_list.queue_cnt));

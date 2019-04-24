@@ -45,6 +45,8 @@
 #define LSCI_ERR_ST	BIT(25)
 #define DMA_ERR_ST	BIT(29)
 
+#define FLKO_ERR_ST	BIT(16)
+
 /* CAM DMA done status */
 #define FLKO_DONE_ST	BIT(4)
 #define AFO_DONE_ST	BIT(5)
@@ -68,6 +70,9 @@
 				LCSO_ERR_ST |\
 				BNR_ERR_ST |\
 				LSCI_ERR_ST)
+
+#define INT_ST_MASK_CAM_WARN2	(\
+				FLKO_ERR_ST)
 
 /* IRQ Error Mask */
 #define INT_ST_MASK_CAM_ERR	(\
@@ -118,7 +123,6 @@
 #define REG_TG_SEN_GRAB_PIX	0x0238
 #define REG_TG_SEN_GRAB_LIN	0x023c
 #define REG_TG_VF_CON		0x0234
-#define REG_TG_INTER_ST		0x026c
 #define REG_TG_SUB_PERIOD	0x02a4
 
 #define REG_IMGO_BASE_ADDR	0x1020
@@ -141,7 +145,10 @@
 
 /* ISP command */
 #define REG_CQ_THR0_BASEADDR	0x0198
-#define REG_CTL_SPARE2		0x0058
 #define REG_HW_FRAME_NUM	0x13b8
+
+/* META */
+#define REG_META0_VB2_INDEX	0x14dc
+#define REG_META1_VB2_INDEX	0x151c
 
 #endif	/* _CAM_REGS_H */

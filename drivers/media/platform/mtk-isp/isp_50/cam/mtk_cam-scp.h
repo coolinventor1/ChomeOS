@@ -165,6 +165,12 @@ struct p1_frame_param {
 	struct img_buffer meta_addrs[MAX_META_DMA_NODES];
 } __packed;
 
+struct P1_meta_frame {
+	__u32  enabled_dma;
+	__u32 vb_index;
+	struct img_buffer meta_addr;
+} __packed;
+
 struct isp_init_info {
 	__u8 hw_module;
 	struct img_buffer cq_addr;
@@ -178,10 +184,11 @@ struct isp_ack_info {
 enum mtk_isp_scp_CMD {
 	ISP_CMD_INIT,
 	ISP_CMD_CONFIG,
+	ISP_CMD_CONFIG_META,
+	ISP_CMD_ENQUEUE_META,
 	ISP_CMD_STREAM,
 	ISP_CMD_DEINIT,
 	ISP_CMD_ACK,
-	ISP_CMD_SCP_STATE,
 	ISP_CMD_FRAME_ACK,
 	ISP_CMD_RESERVED,
 };
@@ -192,6 +199,8 @@ struct mtk_isp_scp_p1_cmd {
 	union {
 		struct isp_init_info frameparam;
 		struct p1_config_param config_param;
+		struct cfg_meta_out_param cfg_meta_out_param;
+		struct P1_meta_frame meta_frame;
 		__u8 is_stream_on;
 		struct isp_ack_info ack_info;
 	};

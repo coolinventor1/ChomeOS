@@ -70,7 +70,9 @@
 #define CQ_BUFFER_COUNT			3
 
 #define IRQ_STAT_STR "cam%c, SOF_%d irq(0x%x), " \
-			"dma(0x%x), frame_num(%d)/cq_num(%d)\n"
+			"dma(0x%x), cur_frame_num(%d), "\
+			"cq_num(composed_seq_no)(%d), pending_frame_cnt(%d), "\
+			"dma_en_status(0x%x)\n"
 
 /*
  * In order with the sequence of device nodes defined in dtsi rule,
@@ -160,9 +162,15 @@ struct isp_device {
 	void __iomem *regs;
 	int irq;
 	spinlock_t spinlock_irq; /* ISP reg setting integrity */
-	unsigned int current_frame;
+	unsigned int frame_seq_no;
+	unsigned int meta0_vb2_index;
+	unsigned int meta1_vb2_index;
 	u8 sof_count;
 	u8 isp_hw_module;
+	unsigned int ctl_raw_int2_en;
+	unsigned int irq_status;
+	unsigned int dma_status;
+	unsigned int cam_ctl_dma_en;
 };
 
 struct mtk_isp_p1_ctx {
@@ -179,9 +187,11 @@ struct mtk_isp_p1_ctx {
 	/* increase after ipi */
 	atomic_t ipi_occupied;
 	/* increase after frame enqueue */
-	atomic_t composing_frame;
+	atomic_t compose_frm;
 	/* current composed frame id */
-	atomic_t composed_frame_id;
+	atomic_t composed_frm_seq;
+	/* composed frame count */
+	atomic_t pending_frm_cnt;
 
 	struct isp_queue p1_enqueue_list;
 
@@ -233,6 +243,8 @@ static inline struct isp_p1_device *get_p1_device(struct device *dev)
 
 int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx);
 int isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx);
+void isp_composer_meta_config(struct mtk_isp_p1_ctx *isp_ctx,
+			      unsigned int dma);
 void isp_composer_hw_config(struct mtk_isp_p1_ctx *isp_ctx,
 			    struct p1_config_param *config_param);
 void isp_composer_stream(struct mtk_isp_p1_ctx *isp_ctx, int on);
@@ -259,29 +271,32 @@ int mtk_isp_open(struct device *dev);
 int mtk_isp_release(struct device *dev);
 
 /**
- * mtk_isp_streamon - start to output image & meta data.
+ * mtk_isp_config - output image & meta data configuration.
  *
  * @dev:	isp device.
  *
  */
-int mtk_isp_streamon(struct device *dev);
+int mtk_isp_config(struct device *dev);
 
 /**
- * mtk_isp_streamoff -  stop to output image & meta data.
- *
- * @dev:	isp device.
- *
- */
-int mtk_isp_streamoff(struct device *dev);
-
-/**
- * mtk_isp_enqueue - enqueue a frame bundle to ISP driver.
+ * mtk_isp_req_enqueue - enqueue a frame bundle (per-frame basis) to ISP driver.
  *
  * @dev:	isp device.
  * @frameparamsbase: pointer to &struct mtk_cam_dev_start_param.
  *
  */
-int mtk_isp_enqueue(struct device *dev,
-		    struct mtk_cam_dev_start_param *frameparamsbase);
+int mtk_isp_req_enqueue(struct device *dev,
+			struct mtk_cam_dev_start_param *frameparamsbase);
 
+/**
+ * mtk_isp_enqueue - enqueue a single frame to ISP driver
+ * for non-per-frame DMA.
+ *
+ * @dev:	isp device.
+ * @buffer: pointer to &struct mtk_cam_dev_buffer.
+ *
+ */
+int mtk_isp_enqueue(struct device *dev,
+		    unsigned int dma_idx,
+		    struct mtk_cam_dev_buffer *buffer);
 #endif /*__CAMERA_ISP_H*/

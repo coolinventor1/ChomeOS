@@ -102,7 +102,7 @@ static void isp_composer_deinit(struct mtk_isp_p1_ctx *isp_ctx)
 	}
 
 	atomic_set(&isp_ctx->ipi_occupied, 0);
-	atomic_set(&isp_ctx->composing_frame, 0);
+	atomic_set(&isp_ctx->compose_frm, 0);
 	mutex_destroy(&isp_ctx->composer_tx_lock);
 
 	dma_unmap_sg_attrs(&p1_dev->pdev->dev, isp_ctx->sgtable.sgl,
@@ -128,7 +128,7 @@ static void isp_composer_deinit(struct mtk_isp_p1_ctx *isp_ctx)
  * The priority of SCP_ISP_CMD is higher than SCP_ISP_FRAME.
  *
  * Case 2: Frame buffers flow control. The maximum number of frame buffers is 3.
- * It is controlled by composing_frame.
+ * It is controlled by compose_frm.
  * Frame buffer is sent by SCP_ISP_FRAME command.
  */
 static int isp_composer_tx_work(void *data)
@@ -144,10 +144,13 @@ static int isp_composer_tx_work(void *data)
 		ret = wait_event_interruptible
 			(isp_ctx->composer_tx_thread.wq,
 			 (atomic_read(&composer_txlist->queue_cnt) > 0 &&
-			 atomic_read(&isp_ctx->ipi_occupied) < 4 &&
-			 atomic_read(&isp_ctx->composing_frame) < 3) ||
-			 (atomic_read(&isp_ctx->cmd_queued) > 0 &&
-			 atomic_read(&isp_ctx->ipi_occupied) < 4) ||
+			 atomic_read(&isp_ctx->ipi_occupied)
+				< ISP_COMPOSING_MAX_NUM &&
+			 atomic_read(&isp_ctx->compose_frm)
+				< ISP_FRAME_COMPOSING_MAX_NUM) ||
+			 atomic_read(&isp_ctx->cmd_queued) > 0 &&
+			 atomic_read(&isp_ctx->ipi_occupied)
+				< ISP_COMPOSING_MAX_NUM ||
 			 kthread_should_stop());
 
 		if (kthread_should_stop())
@@ -169,7 +172,7 @@ static int isp_composer_tx_work(void *data)
 				}
 			}
 		} else {
-			if (atomic_read(&isp_ctx->composing_frame) >=
+			if (atomic_read(&isp_ctx->compose_frm) >=
 				ISP_FRAME_COMPOSING_MAX_NUM) {
 				spin_unlock(&composer_txlist->lock);
 				continue;
@@ -197,10 +200,11 @@ static int isp_composer_tx_work(void *data)
 			atomic_dec(&isp_ctx->cmd_queued);
 			atomic_inc(&isp_ctx->ipi_occupied);
 			dev_dbg(dev,
-				"%s cmd id %d sent, %d ipi buf occupied",
+				"%s cmd id %d sent, %d ipi occupied, size(%d)",
 				__func__,
 				isp_composer_work->cmd.cmd_id,
-				atomic_read(&isp_ctx->ipi_occupied));
+				atomic_read(&isp_ctx->ipi_occupied),
+				sizeof(isp_composer_work->cmd));
 		} else if (isp_composer_work->type == SCP_ISP_FRAME) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
 			scp_ipi_send
@@ -211,13 +215,14 @@ static int isp_composer_tx_work(void *data)
 				 0);
 			mutex_unlock(&isp_ctx->composer_tx_lock);
 			atomic_inc(&isp_ctx->ipi_occupied);
-			atomic_inc(&isp_ctx->composing_frame);
+			atomic_inc(&isp_ctx->compose_frm);
 			dev_dbg(dev,
-				"%s frame %d sent, %d ipi, %d CQ bufs occupied",
+				"%s frame sent seq_no(%d), %d ipi, %d frames occupied, size(%d)",
 				__func__,
 				isp_composer_work->frameparams.frame_seq_no,
 				atomic_read(&isp_ctx->ipi_occupied),
-				atomic_read(&isp_ctx->composing_frame));
+				atomic_read(&isp_ctx->compose_frm),
+				sizeof(isp_composer_work->frameparams));
 		} else {
 			dev_err(dev,
 				"ignore IPI type: %d!\n",
@@ -275,12 +280,32 @@ static int isp_composer_rx_work(void *data)
 
 			ack_cmd_id = ipi_msg.ack_info.cmd_id;
 			if (ack_cmd_id == ISP_CMD_FRAME_ACK) {
-				dev_dbg(dev,
-					"%s frame %d ack\n",
-					__func__,
-					ipi_msg.ack_info.frame_seq_no);
-				atomic_set(&isp_ctx->composed_frame_id,
+				int composed_frame_seq_no =
+					atomic_read(&isp_ctx->composed_frm_seq);
+				int pending_frame_cnt =
+					atomic_read(&isp_ctx->pending_frm_cnt);
+				int num =
+					atomic_dec_return(&isp_ctx->compose_frm
+					);
+
+				if (composed_frame_seq_no <
+						ipi_msg.ack_info.frame_seq_no)
+					atomic_inc(&isp_ctx->pending_frm_cnt);
+
+				atomic_set(&isp_ctx->composed_frm_seq,
 					   ipi_msg.ack_info.frame_seq_no);
+
+				composed_frame_seq_no =
+					atomic_read(&isp_ctx->composed_frm_seq);
+				pending_frame_cnt =
+					atomic_read(&isp_ctx->pending_frm_cnt);
+
+				dev_dbg(dev,
+					"%s frame %d ack, pending(%d), composing(%d)\n",
+					__func__,
+					composed_frame_seq_no,
+					pending_frame_cnt,
+					num);
 			} else {
 				dev_dbg(dev, "%s cmd id: %d",
 					__func__,
@@ -366,7 +391,7 @@ int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
 	spin_lock_init(&isp_ctx->composer_evts_lock);
 
 	atomic_set(&isp_ctx->ipi_occupied, 0);
-	atomic_set(&isp_ctx->composing_frame, 0);
+	atomic_set(&isp_ctx->compose_frm, 0);
 	atomic_set(&isp_ctx->cmd_queued, 0);
 
 	return 0;
@@ -408,7 +433,7 @@ void isp_composer_enqueue(struct mtk_isp_p1_ctx *isp_ctx,
 		atomic_inc(&isp_ctx->composer_txlist.queue_cnt);
 		spin_unlock(&isp_ctx->composer_txlist.lock);
 
-		dev_dbg(dev, "Enq ipi frame_num:%d\n",
+		dev_dbg(dev, "Enq ipi frame frame_num:%d\n",
 			isp_composer_work->frameparams.frame_seq_no);
 		wake_up_interruptible(&isp_ctx->composer_tx_thread.wq);
 		break;
@@ -437,6 +462,17 @@ int isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx)
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 
 	return 0;
+}
+
+void isp_composer_meta_config(struct mtk_isp_p1_ctx *isp_ctx,
+			      unsigned int dma)
+{
+	struct mtk_isp_scp_p1_cmd composer_tx_cmd;
+
+	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
+	composer_tx_cmd.cmd_id = ISP_CMD_CONFIG_META;
+	memcpy(&composer_tx_cmd.cfg_meta_out_param, &dma, sizeof(dma));
+	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 }
 
 void isp_composer_hw_config(struct mtk_isp_p1_ctx *isp_ctx,

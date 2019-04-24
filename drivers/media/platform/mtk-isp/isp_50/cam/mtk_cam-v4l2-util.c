@@ -132,6 +132,8 @@ static int mtk_cam_v4l2_discover_sensor(struct mtk_cam_dev *cam_dev)
 static int mtk_cam_cio_stream_on(struct mtk_cam_dev *cam_dev)
 {
 	struct device *dev = &cam_dev->pdev->dev;
+	struct isp_p1_device *p1_dev = get_p1_device(dev);
+	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	int ret;
 
 	/* Align vb2_core_streamon design */
@@ -151,6 +153,12 @@ static int mtk_cam_cio_stream_on(struct mtk_cam_dev *cam_dev)
 		return -EPERM;
 	}
 
+	ret = mtk_isp_config(dev);
+	if (ret) {
+		dev_err(dev, "Pass 1 config failed:%d\n", ret);
+		goto fail_cam_on;
+	}
+
 	/* seninf must stream on first */
 	dev_dbg(dev, "streamed on sensor-if:%s\n",
 		cam_dev->sensor_if->entity.name);
@@ -158,7 +166,7 @@ static int mtk_cam_cio_stream_on(struct mtk_cam_dev *cam_dev)
 	if (ret) {
 		dev_err(dev, "sensor-if:%s stream on failed:%d\n",
 			cam_dev->sensor_if->entity.name, ret);
-		return -EPERM;
+		goto fail_cam_on;
 	}
 
 	dev_dbg(dev, "streamed on sensor:%s\n",
@@ -167,24 +175,18 @@ static int mtk_cam_cio_stream_on(struct mtk_cam_dev *cam_dev)
 	if (ret) {
 		dev_err(dev, "sensor:%s stream on failed:%d\n",
 			cam_dev->sensor->entity.name, ret);
-		goto fail_sensor_on;
-	}
-
-	ret = mtk_isp_streamon(dev);
-	if (ret) {
-		dev_err(dev, "Pass 1 stream on failed:%d\n", ret);
 		goto fail_cam_on;
 	}
-	cam_dev->streaming = true;
 
+	cam_dev->streaming = true;
+	mtk_cam_dev_queue_req_buffers(cam_dev);
+	isp_composer_stream(isp_ctx, 1);
 	dev_dbg(dev, "streamed on Pass 1\n");
-	mtk_cam_dev_queue_buffers(cam_dev);
 
 	return 0;
 
 fail_cam_on:
 	v4l2_subdev_call(cam_dev->sensor, video, s_stream, 0);
-fail_sensor_on:
 	v4l2_subdev_call(cam_dev->sensor_if, video, s_stream, 0);
 	return -EPERM;
 }
@@ -192,6 +194,8 @@ fail_sensor_on:
 static int mtk_cam_cio_stream_off(struct mtk_cam_dev *cam_dev)
 {
 	struct device *dev = &cam_dev->pdev->dev;
+	struct isp_p1_device *p1_dev = get_p1_device(dev);
+	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	int ret;
 
 	if (!cam_dev->streaming) {
@@ -217,7 +221,7 @@ static int mtk_cam_cio_stream_off(struct mtk_cam_dev *cam_dev)
 		goto fail_sensor_off;
 	}
 
-	mtk_isp_streamoff(dev);
+	isp_composer_stream(isp_ctx, 0);
 	cam_dev->streaming = false;
 	dev_dbg(dev, "streamed off Pass 1\n");
 
@@ -271,6 +275,22 @@ static int mtk_cam_link_setup(struct media_entity *entity,
 	return 0;
 }
 
+static void mtk_cam_dev_queue_buffers(struct vb2_buffer *vb)
+{
+	struct mtk_cam_dev *cam_dev = vb2_get_drv_priv(vb->vb2_queue);
+	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
+	struct mtk_cam_dev_buffer *buf;
+
+	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
+	buf->daddr = vb2_dma_contig_plane_dma_addr(&buf->vbb.vb2_buf, 0);
+	buf->scp_addr = 0;
+
+	dev_dbg(&cam_dev->pdev->dev, "%pad:%pad\n",
+		&buf->daddr, &buf->scp_addr);
+
+	mtk_isp_enqueue(&cam_dev->pdev->dev, node->desc.dma_port, buf);
+}
+
 static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 {
 	struct mtk_cam_dev *mtk_cam_dev = vb2_get_drv_priv(vb->vb2_queue);
@@ -279,12 +299,19 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtk_cam_dev_buffer *buf;
 	struct vb2_v4l2_buffer *v4l2_buf;
 
-	dev_dbg(dev, "queue vb2_buf: Node(%s) queue id(%d)\n",
-		node->vdev.name,
-		node->id);
-
 	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
 	v4l2_buf = to_vb2_v4l2_buffer(vb);
+
+	dev_dbg(dev, "queue vb2_buf: (%s:queue id:%d) fd:%d idx:%d\n",
+		node->vdev.name,
+		node->id,
+		v4l2_buf->request_fd,
+		v4l2_buf->vb2_buf.index);
+
+	if (v4l2_buf->request_fd < 0) {
+		mtk_cam_dev_queue_buffers(vb);
+		return;
+	}
 
 	if (mtk_cam_dev->request_fd != v4l2_buf->request_fd) {
 		mtk_cam_dev->request_fd = v4l2_buf->request_fd;
@@ -304,9 +331,9 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 
 	if (!mtk_cam_dev->request_count) {
 		mtk_cam_dev->request_fd = -1;
-		dev_dbg(dev, "%s: mtk_cam_dev_queue_buffers\n",
+		dev_dbg(dev, "%s: mtk_cam_dev_queue_req_buffers\n",
 			node->vdev.name);
-		mtk_cam_dev_queue_buffers(mtk_cam_dev);
+		mtk_cam_dev_queue_req_buffers(mtk_cam_dev);
 	}
 }
 
@@ -387,8 +414,9 @@ static void mtk_cam_return_all_buffers(struct mtk_cam_dev *cam_dev,
 {
 	struct mtk_cam_dev_buffer *b, *b0;
 	unsigned int i;
+	struct device *dev = &cam_dev->pdev->dev;
 
-	dev_dbg(&cam_dev->pdev->dev, "%s: node:%s", __func__, node->vdev.name);
+	dev_dbg(dev, "%s, node(%s)", __func__, node->desc.name);
 
 	/* Return all buffers */
 	spin_lock(&node->slock);

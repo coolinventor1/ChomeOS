@@ -131,7 +131,7 @@ int mtk_cam_v4l2_unregister(struct mtk_cam_dev *cam_dev);
 int mtk_cam_mem2mem2_v4l2_register(struct mtk_cam_dev *cam_dev);
 int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam_dev);
 void mtk_cam_v4l2_async_unregister(struct mtk_cam_dev *cam_dev);
-int mtk_cam_dev_queue_buffers(struct mtk_cam_dev *cam_dev);
+int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev);
 int mtk_cam_dev_core_release(struct platform_device *pdev,
 			     struct mtk_cam_dev *cam_dev);
 

@@ -91,6 +91,8 @@ struct mtk_cam_dev_finish_param {
 /* For v4l2 event data, must smaller than 64 bytes */
 struct mtk_cam_dev_stat_event_data {
 	__u32 frame_seq_no;
+	__u32 meta0_vb2_index;
+	__u32 meta1_vb2_index;
 	__u32 irq_status_mask;
 	__u32 dma_status_mask;
 };

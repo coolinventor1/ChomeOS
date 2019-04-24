@@ -190,6 +190,9 @@ int mtk_cam_dev_core_job_finish(struct mtk_cam_dev *cam_dev,
 				struct mtk_cam_dev_finish_param *fram_param)
 {
 	struct mtk_cam_dev_buffer *buf, *b0;
+	__u32 seq_no;
+
+	seq_no = fram_param->frame_seq_no;
 
 	if (!cam_dev->streaming)
 		return 0;
@@ -205,10 +208,14 @@ int mtk_cam_dev_core_job_finish(struct mtk_cam_dev *cam_dev,
 	 * the buffer.
 	 */
 	list_for_each_entry_safe(buf, b0, fram_param->list_buf, list) {
+		if (buf->vbb.request_fd == -1)
+			break;
+
 		list_del(&buf->list);
 		buf->vbb.vb2_buf.timestamp = ktime_get_ns();
-		buf->vbb.sequence = fram_param->frame_seq_no;
-		vb2_buffer_done(&buf->vbb.vb2_buf, fram_param->state);
+		buf->vbb.sequence = seq_no;
+		if (buf->vbb.vb2_buf.state == VB2_BUF_STATE_ACTIVE)
+			vb2_buffer_done(&buf->vbb.vb2_buf, fram_param->state);
 	}
 
 	return 0;

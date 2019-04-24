@@ -421,21 +421,22 @@ mtk_cam_dev_get_pending_buf(struct mtk_cam_dev *cam_dev, int node)
 	}
 	vdev = &cam_dev->mem2mem2_nodes[node];
 
-	spin_lock(&cam_dev->mem2mem2_nodes[node].slock);
+	spin_lock(&vdev->slock);
 	buf = list_first_entry_or_null(&vdev->pending_list,
 				       struct mtk_cam_dev_buffer,
 				       list);
 	if (!buf) {
-		spin_unlock(&cam_dev->mem2mem2_nodes[node].slock);
+		spin_unlock(&vdev->slock);
 		return NULL;
 	}
+
 	list_del(&buf->list);
-	spin_unlock(&cam_dev->mem2mem2_nodes[node].slock);
+	spin_unlock(&vdev->slock);
 
 	return buf;
 }
 
-int mtk_cam_dev_queue_buffers(struct mtk_cam_dev *cam_dev)
+int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev)
 {
 	unsigned int node;
 	const int mtk_cam_dev_node_num = cam_dev->dev_node_num;
@@ -448,7 +449,16 @@ int mtk_cam_dev_queue_buffers(struct mtk_cam_dev *cam_dev)
 	dev_dbg(dev, "%s\n", __func__);
 
 	if (!cam_dev->streaming) {
-		dev_dbg(dev, "%s: stream off, no enqueue\n", __func__);
+		dev_warn(dev, "%s: stream off, no enqueue\n", __func__);
+		return 0;
+	}
+
+	/*
+	 * To check all buffers that are queued by request APIs.
+	 */
+	if (cam_dev->request_count) {
+		dev_warn(dev, "%s: need other buffers(count:%d)\n",
+			 __func__, cam_dev->request_count);
 		return 0;
 	}
 
@@ -467,6 +477,11 @@ int mtk_cam_dev_queue_buffers(struct mtk_cam_dev *cam_dev)
 			continue;
 		}
 
+		if (buf->vbb.request_fd == -1) {
+			dev_dbg(dev, "not a sync buffer");
+			continue;
+		}
+
 		buf->daddr =
 			vb2_dma_contig_plane_dma_addr(&buf->vbb.vb2_buf, 0);
 		if (cam_dev->mem2mem2_nodes[node].desc.smem_alloc) {
@@ -478,19 +493,21 @@ int mtk_cam_dev_queue_buffers(struct mtk_cam_dev *cam_dev)
 		}
 
 		dev_dbg(dev,
-			"Buf: fd:%d idx:%d state:%d daddr:0x%pK scp_addr:0x%pK",
+			"frame request_fd(%d) vb2_buf_idx(%d) state(%d) daddr:0x%pK scp_addr:0x%pK",
 			buf->vbb.request_fd,
 			buf->vbb.vb2_buf.index,
 			buf->vbb.vb2_buf.state,
 			buf->daddr,
 			buf->scp_addr);
 
+		if (buf->vbb.request_fd > 0 && s_param.request_fd == 0)
+			s_param.request_fd = buf->vbb.request_fd;
+
 		s_param.buffers[node] = buf;
-		s_param.request_fd = buf->vbb.request_fd;
 	}
 
 	/* Trigger en-queued job to driver */
-	mtk_isp_enqueue(dev, &s_param);
+	mtk_isp_req_enqueue(dev, &s_param);
 
 	return 0;
 }

@@ -30,6 +30,7 @@
 #include <drm/drmP.h>
 
 #include "i915_drv.h"
+#include "i915_vgpu.h"
 
 static struct drm_i915_gem_object *dma_buf_to_obj(struct dma_buf *buf)
 {
@@ -330,6 +331,26 @@ fail_detach:
 
 	return ERR_PTR(ret);
 }
+
+/* return object handler */
+int i915_gem_dmabuf_id(struct dma_buf *dma_buf, uint32_t *id)
+{
+	if (dma_buf->ops == &i915_dmabuf_ops) {
+		struct drm_i915_gem_object *obj;
+
+		obj = dma_buf_to_obj(dma_buf);
+		/*
+		 * call gvt helper to set object info to host via PVINFO,
+		 * return gem handler as id from gvt host
+		 */
+		if (i915_gem_gvt_export(obj, id))
+			return -1;
+
+		return 0;
+	} else
+		return -1; /* not i915 buf */
+}
+EXPORT_SYMBOL(i915_gem_dmabuf_id);
 
 #if IS_ENABLED(CONFIG_DRM_I915_SELFTEST)
 #include "selftests/mock_dmabuf.c"

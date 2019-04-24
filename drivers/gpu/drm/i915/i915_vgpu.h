@@ -44,5 +44,7 @@ intel_vgpu_has_huge_gtt(struct drm_i915_private *dev_priv)
 
 int intel_vgt_balloon(struct drm_i915_private *dev_priv);
 void intel_vgt_deballoon(struct drm_i915_private *dev_priv);
+int i915_gem_gvt_export(struct drm_i915_gem_object *obj, uint32_t *id);
+void i915_gem_gvt_export_release(struct drm_i915_gem_object *obj);
 
 #endif /* _I915_VGPU_H_ */

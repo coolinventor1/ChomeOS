@@ -273,3 +273,104 @@ err:
 	DRM_ERROR("VGT balloon fail\n");
 	return ret;
 }
+
+int i915_gem_gvt_export(struct drm_i915_gem_object *obj, uint32_t *id)
+{
+	struct drm_i915_private *dev_priv = to_i915(obj->base.dev);
+	struct sg_table *st;
+	struct scatterlist *sg, *start_sg;
+	unsigned int i, j, page_count;
+	int ret;
+	struct page **pages;
+	struct page *page;
+	unsigned int one_page_count = (PAGE_SIZE - 8) >> 3;
+
+	if (!intel_vgpu_active(dev_priv))
+		return -1;
+
+	/* XXX check obj pinned and dma mapped */
+	ret = i915_gem_object_pin_pages(obj);
+	if (ret) {
+		DRM_ERROR("obj pin pages failed\n");
+		return -1;
+	}
+
+	st = obj->mm.pages;
+	page_count = st->nents / one_page_count + 1;
+
+	pages = kmalloc(sizeof(struct page *), GFP_KERNEL);
+	if (!pages)
+		return -ENOMEM;
+	for (i = 0; i < page_count; i++) {
+		pages[i] = alloc_page(GFP_KERNEL | __GFP_ZERO);
+		if (IS_ERR_OR_NULL(pages[i]))
+			return -ENOMEM; //XXX
+	}
+
+	I915_WRITE(vgtif_reg(obj_info.size), obj->base.size);
+	I915_WRITE(vgtif_reg(obj_info.tiling), i915_gem_object_get_tiling(obj));
+	I915_WRITE(vgtif_reg(obj_info.stride), i915_gem_object_get_stride(obj));
+
+	DRM_DEBUG("export obj[%p]: s %lu, tiling and stride: %u, sg %u\n",
+		  obj, obj->base.size,
+		  obj->tiling_and_stride, st->nents);
+
+	start_sg = st->sgl;
+
+	for (j = 0; j < page_count; j++) {
+		u32 *data;
+		struct obj_info_page *p;
+
+		page = pages[j];
+
+		if (j == 0)
+			I915_WRITE(vgtif_reg(obj_info.info_gfn),
+				   page_to_pfn(page));
+
+		p = kmap_atomic(page);
+		data = (u32 *)(p + 1);
+		for_each_sg(start_sg, sg, one_page_count, i) {
+			if (!sg)
+				break;
+			*data++ = sg_dma_address(sg) >> PAGE_SHIFT;
+			*data++ = sg_dma_len(sg);
+		}
+		if (i >= one_page_count) {
+			p->sg_items = one_page_count;
+			p->next_gfn = page_to_pfn(pages[j+1]) | 1;
+		} else {
+			p->sg_items = i;
+			p->next_gfn = 0;
+		}
+		if (sg)
+			start_sg = sg;
+		kunmap_atomic(p);
+	}
+	/* send notify */
+	I915_WRITE(vgtif_reg(g2v_notify), VGT_G2V_OBJ_NEW);
+
+	*id = I915_READ(vgtif_reg(obj_info.id));
+	if (*id == 0)
+		DRM_DEBUG("return 0 id\n");
+
+	/* need to notify via PVINFO if object closed or invalid */
+	obj->gvt_info = (void *)(unsigned long)*id; /* shutup compiler */
+
+	for (i = 0; i < page_count; i++)
+		__free_page(pages[i]);
+
+	return 0;
+}
+
+void i915_gem_gvt_export_release(struct drm_i915_gem_object *obj)
+{
+	struct drm_i915_private *dev_priv = to_i915(obj->base.dev);
+	u32 id;
+
+	if (obj->gvt_info) {
+		i915_gem_object_unpin_pages(obj);
+		id = (u32)obj->gvt_info;
+		I915_WRITE(vgtif_reg(obj_info.id), id);
+		I915_WRITE(vgtif_reg(g2v_notify), VGT_G2V_OBJ_REMOVE);
+	}
+}

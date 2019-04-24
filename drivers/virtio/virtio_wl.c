@@ -704,6 +704,8 @@ static int encode_vfd_ids(struct virtwl_vfd **vfds, size_t vfd_count,
 	return 0;
 }
 
+extern int i915_gem_dmabuf_id(struct dma_buf *dma_buf, uint32_t *id);
+
 #ifdef SEND_VIRTGPU_RESOURCES
 static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 				  struct dma_buf **virtgpu_dma_bufs,
@@ -721,10 +723,20 @@ static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 			ret = virtio_gpu_dma_buf_to_handle(virtgpu_dma_bufs[i],
 							   false,
 							   &vfd_ids[i].id);
-			if (ret)
+			if (!ret) {
+				vfd_ids[i].kind =
+					VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU;
+				continue;
+			}
+			ret = i915_gem_dmabuf_id(virtgpu_dma_bufs[i],
+						 &vfd_ids[i].id);
+			if (ret) {
+				pr_warn("fail to find handle for virtgpu dmabuf\n");
 				return ret;
-			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU;
+			}
+			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VFIO;
 		} else {
+			pr_warn("bad foreign fd\n");
 			return -EBADFD;
 		}
 	}

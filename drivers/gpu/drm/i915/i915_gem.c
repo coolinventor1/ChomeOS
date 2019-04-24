@@ -4770,6 +4770,7 @@ static const struct drm_i915_gem_object_ops i915_gem_object_ops = {
 	.put_pages = i915_gem_object_put_pages_gtt,
 
 	.pwrite = i915_gem_object_pwrite_gtt,
+	.release = i915_gem_gvt_export_release,
 };
 
 static int i915_gem_object_create_shmem(struct drm_device *dev,

@@ -98,6 +98,8 @@ enum virtio_wl_ctrl_vfd_send_kind {
 	VIRTIO_WL_CTRL_VFD_SEND_KIND_LOCAL,
 	/* The id after this one is a virtio-gpu resource id. */
 	VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU,
+	/* vfio object id */
+	VIRTIO_WL_CTRL_VFD_SEND_KIND_VFIO,
 };
 
 struct virtio_wl_ctrl_vfd_send_vfd {

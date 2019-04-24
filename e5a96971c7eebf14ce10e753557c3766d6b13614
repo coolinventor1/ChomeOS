@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc48d2c9_c23f50a2",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-24T01:01:17Z",
+      "side": 1,
+      "message": "I don\u0027t think clk-provider is needed anymore. If anything does need it, we might want to remove that since we aren\u0027t registering a clk anymore.",
+      "revId": "e5a96971c7eebf14ce10e753557c3766d6b13614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

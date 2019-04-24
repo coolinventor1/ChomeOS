@@ -39,7 +39,7 @@
 #include <linux/mmc/sdio.h>
 #include <linux/mmc/slot-gpio.h>
 
-#include "mtk-sdio-proc.h"
+extern int sdio_proc_init(struct mmc_host *host_init);
 
 #define MAX_BD_NUM          1024
 
@@ -2008,6 +2008,10 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		if (ret == -EIO)
 			dev_err(host->dev, "Tune data fail!\n");
 	}
+
+	/* dump register */
+	dev_err(host->dev, "MSDC_CFG:%08x, MSDC_IOCON:%08x, \n",
+			readl(host->base + MSDC_CFG), readl(host->base + MSDC_IOCON));
 
 tune_done:
 	host->saved_tune_para.iocon = readl(host->base + MSDC_IOCON);

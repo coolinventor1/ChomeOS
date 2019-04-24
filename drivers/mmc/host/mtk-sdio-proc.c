@@ -11,10 +11,55 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
+#include <linux/kernel.h>
+#include <linux/sched.h>
+#include <linux/kthread.h>
+#include <linux/delay.h>
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/proc_fs.h>
+#include <linux/string.h>
+#include <linux/uaccess.h>
+#include <linux/mmc/host.h>
+#include <linux/vmalloc.h>
+#include <linux/fs.h>
+#include <linux/seq_file.h>
+#include <linux/slab.h>
+#include <linux/time.h>
+#include <linux/mmc/card.h>
+#include <linux/mmc/core.h>
+#include <linux/mmc/host.h>
+#include <linux/mmc/mmc.h>
+#include <linux/mmc/sd.h>
+#include <linux/mmc/sdio.h>
+#include <linux/mmc/sdio_func.h>
 
-#include "mtk-sdio-proc.h"
+int sdio_proc_init(struct mmc_host *host_init);
+
+enum {
+	Read = 0,
+	Write = 1,
+	Tune = 2,
+	Hqa_read = 3,
+	Hqa_write = 4,
+	Reset = 5,
+	Stress_read = 6,
+	Stress_write = 7,
+	add_host = 8,
+	remove_host = 9
+};
 
 static struct mmc_host *host;
+
+/**
+ * define some count timer.
+ */
+#define KAL_TIME_INTERVAL_DECLARATION()  struct timeval __rTs, __rTe
+#define KAL_REC_TIME_START()             do_gettimeofday(&__rTs)
+#define KAL_REC_TIME_END()	             do_gettimeofday(&__rTe)
+#define KAL_GET_TIME_INTERVAL() \
+((__rTe.tv_sec * USEC_PER_SEC + __rTe.tv_usec) - \
+(__rTs.tv_sec * USEC_PER_SEC + __rTs.tv_usec))
 
 /**
  * sdio_proc_show dispaly the common cccr and cis.
@@ -46,15 +91,19 @@ static int sdio_proc_show(struct seq_file *m, void *v)
 	seq_puts(m, "echo 0 0xReg 0xfunction> /proc/sdio\n");
 	seq_puts(m, "write cmd format:\n");
 	seq_puts(m, "echo 1 0xReg 0xfunction 0xValue> /proc/sdio\n");
-	seq_puts(m, "setspeed cmd format:\n");
-	seq_puts(m, "echo 2 0xclkfrequency > /proc/sdio\n");
 	seq_puts(m, "tune cmd format:\n");
-	seq_puts(m, "echo 3 0xloop_cycles > /proc/sdio\n");
+	seq_puts(m, "echo 2 0xloop_cycles > /proc/sdio\n");
 	seq_puts(m, "multi read cmd format:\n");
-	seq_puts(m, "echo 4 0x13 0x0 > /proc/sdio\n");
+	seq_puts(m, "echo 3 0x13 0x0 > /proc/sdio\n");
 	seq_puts(m, "multi write cmd format:\n");
-	seq_puts(m, "echo 5 0x13 0x0 0xvalue > /proc/sdio\n");
+	seq_puts(m, "echo 4 0x13 0x0 0xvalue > /proc/sdio\n");
 	seq_puts(m, "Notice:value is the read result!\n");
+	seq_puts(m, "reset sdio cmd format:\n");
+	seq_puts(m, "echo 5 0x0 0x0 > /proc/sdio\n");
+	seq_puts(m, "throughput read cmd format:\n");
+	seq_puts(m, "echo 6 0xb0 0x1 > /proc/sdio\n");
+	seq_puts(m, "throughtput write cmd format:\n");
+	seq_puts(m, "echo 7 0xb0 0x1 > /proc/sdio\n");
 	seq_puts(m, "=========================================\n");
 
 	return 0;
@@ -65,8 +114,6 @@ static int sdio_tuning(void)
 	int err = 0;
 
 	err = mmc_send_tuning(host, MMC_SEND_TUNING_BLOCK, NULL);
-	if (err)
-		pr_err("tuning result is %d.\n", err);
 	return err;
 }
 
@@ -79,46 +126,62 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 	struct mmc_card *card;
 	struct sdio_func *func;
 	struct mmc_ios *ios;
-	char *cmd_buf;
-	unsigned int cmd, addr, fn, value, hqa_result;
+	char *cmd_buf, *str_hand;
+	unsigned char *fac_buf = NULL;
+	unsigned int cmd, addr, fn, value, hqa_result, offset, option;
 	unsigned char result;
 	int i = 0, ret;
-	unsigned long long count_r = 0, count_w = 0, total = 0;
+	unsigned long count_r = 0, count_w = 0, total = 0;
+
+	KAL_TIME_INTERVAL_DECLARATION();
+	__kernel_suseconds_t usec;
 
 	WARN_ON(!host);
-	card = host->card;
 	ios = &host->ios;
+	card = host->card;
 
 	cmd_buf = kzalloc((count + 1), GFP_KERNEL);
 	if (!cmd_buf)
-		return -ENOMEM;
+		return count;
+
+	str_hand = kzalloc(2, GFP_KERNEL);
+	if (!str_hand) {
+		kfree(cmd_buf);
+		return count;
+	}
 
 	func = kzalloc(sizeof(struct sdio_func), GFP_KERNEL);
-	if (!func)
-		return -ENOMEM;
+	if (!func) {
+		kfree(cmd_buf);
+		kfree(str_hand);
+		return count;
+	}
 
 	ret = copy_from_user(cmd_buf, buf, count);
-	if (ret < 0) {
-		kfree(cmd_buf);
-		kfree(func);
-		return -EFAULT;
-	}
+	if (ret < 0)
+		goto end;
 
 	*(cmd_buf + count) = '\0';
-	ret = sscanf(cmd_buf, "%x %x %x %x",
-			&cmd, &addr, &fn, &value);
+	ret = sscanf(cmd_buf, "%x %x %x %x %x %x",
+			&cmd, &addr, &fn, &value, &offset, &option);
 	if (ret == 0) {
-		pr_err("please enter cmd.\n");
-		return ret;
+		ret = sscanf(cmd_buf, "%s", str_hand);
+		if (ret == 0)
+			dev_err(mmc_dev(host), "please enter cmd.\n");
+
+		goto end;
 	}
 
-	if ((cmd == tune) || (cmd == speed))
+	if ((cmd == remove_host) || (cmd == add_host)) {
+	} else {
+
+	if (cmd == Tune)
 		fn = 0;
 
 	/* Judge whether request fn is over the max functions. */
 	if (fn > card->sdio_funcs) {
-		pr_err("the fn is over the max sdio funcs.\n");
-		return -EFAULT;
+		dev_err(mmc_dev(host), "the fn is over the max sdio funcs.\n");
+		goto end;
 	}
 
 	if (fn) {
@@ -132,25 +195,37 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 			func->num = card->sdio_func[fn - 1]->num;
 			func->tuples = card->sdio_func[fn - 1]->tuples;
 			func->tmpbuf = card->sdio_func[fn - 1]->tmpbuf;
-			func->max_blksize = card->sdio_func[fn - 1]->max_blksize;
-			if ((cmd == hqa_read) || (cmd == hqa_write) || (cmd == burn))
+			hqa_result = card->sdio_func[fn - 1]->max_blksize;
+			func->max_blksize = hqa_result;
+			if ((cmd == Hqa_read) || (cmd == Hqa_write)) {
 				func->cur_blksize = 8;
-			else
+			} else if ((cmd == Stress_write) ||
+					(cmd == Stress_read)) {
+				func->cur_blksize = 0x200;
+				fac_buf = kmalloc(0x40000, GFP_KERNEL);
+				if (!fac_buf) {
+					kfree(func);
+					goto end;
+				}
+				//memset(fac_buf, 0x33CC33CC, 0x40000);
+				memset(fac_buf, 0x5a5a5a5a, 0x40000);
+			} else {
 				func->cur_blksize = 1;
-			func = card->sdio_func[fn - 1];
-		} else
-			pr_err("func %d is null,.\n", fn);
+			}
+		} else {
+			dev_err(mmc_dev(host), "func %d is null,.\n", fn);
+		}
 	} else {
 		/**
-		  * function 0 should not need struct func.
-		  * but the api need the parameter, so we create
-		  * the a new func for function 0.
-		  */
+		 * function 0 should not need struct func.
+		 * but the api need the parameter, so we create
+		 * the a new func for function 0.
+		 */
 		func->card = card;
 		func->tuples = card->tuples;
 		func->num = 0;
 		func->max_blksize = 16;
-		if ((cmd == hqa_read) || (cmd == hqa_write) || (cmd == burn))
+		if ((cmd == Hqa_read) || (cmd == Hqa_write))
 			func->cur_blksize = 16;
 		else
 			func->cur_blksize = 1;
@@ -158,17 +233,17 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 		func->tmpbuf = kmalloc(func->cur_blksize, GFP_KERNEL);
 		if (!func->tmpbuf) {
 			kfree(func);
-			return -ENOMEM;
+			goto end;
 		}
 		memset(func->tmpbuf, 0, func->cur_blksize);
 	}
 
 	sdio_claim_host(func);
-	pr_err("===========================================\n");
+	}
 
 	switch (cmd) {
-	case read:
-		pr_err("read addr:%x, fn:%d.\n", addr, fn);
+	case Read:
+		dev_err(mmc_dev(host), "read addr:%x, fn:%d.\n", addr, fn);
 		ret = 0;
 		if (fn == 0)
 			result = sdio_f0_readb(func, addr, &ret);
@@ -176,14 +251,13 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 			result = sdio_readb(func, addr, &ret);
 
 		if (ret)
-			pr_err("Read f%d reg(%x) fail(%d).\n",
-					func->num, addr, ret);
+			dev_err(mmc_dev(host), "Read fail(%d).\n", ret);
 		else
-			pr_err("f%d reg(%x) is 0x%02x.\n",
+			dev_err(mmc_dev(host), "f%d reg(%x) is 0x%02x.\n",
 					func->num, addr, result);
 		break;
-	case write:
-		pr_err("write addr:%x, value:%x, fn %d.\n",
+	case Write:
+		dev_err(mmc_dev(host), "write addr:%x, value:%x, fn:%d.\n",
 				addr, (u8)value, fn);
 		ret = 0;
 		if (fn == 0)
@@ -193,29 +267,13 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 			sdio_writeb(func, (u8)value, addr, &ret);
 
 		if (ret)
-			pr_err("write f%d reg(%x) fail(%d).\n",
-					func->num, addr, ret);
+			dev_err(mmc_dev(host), "write fail(%d).\n", ret);
 		else
-			pr_err("write f%d reg(%x) success(%d).\n",
-					func->num, addr, ret);
+			dev_err(mmc_dev(host), "write success(%d).\n", ret);
 
 		break;
-	case speed:
-		pr_err("set frequence:%x.\n", addr);
-
-		if (addr > 200000000)
-			addr = 200000000;
-		ios->clock = addr;
-		pr_err("%s: clock %uHz busmode %u powermode %u cs %u Vdd %u width %u timing %u\n",
-				mmc_hostname(host), ios->clock, ios->bus_mode,
-				ios->power_mode, ios->chip_select, ios->vdd,
-				ios->bus_width, ios->timing);
-
-		host->ops->set_ios(host, ios);
-		break;
-	case tune:
+	case Tune:
 		value = 0;
-		pr_err("read loop / 0x200:%x.\n", addr);
 
 		do {
 			result = sdio_tuning();
@@ -224,27 +282,27 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 
 			i = i + 1;
 		} while (i < addr);
-
-		pr_err("send tuning cmd is result (%d).\n", value);
+		if (value)
+			dev_err(mmc_dev(host), "test fail.\n");
+		else
+			dev_err(mmc_dev(host), "test well.\n");
 		break;
-	case hqa_read:
-		pr_err("hqa_r addr:%x, fn %d\n", addr, fn);
+	case Hqa_read:
+		dev_err(mmc_dev(host), "read addr:%x, fn %d\n", addr, fn);
 		i = 0;
 		hqa_result = 0;
 		do {
 			ret = 0;
 			hqa_result = sdio_readl(func, addr, &ret);
 			if (ret)
-				pr_err("Read f%d reg(%x) fail(%d).\n",
+				dev_err(mmc_dev(host), "Read f%d reg(%x) fail(%d).\n",
 						func->num, addr, ret);
-
 			i = i + 1;
 		} while (i < 0x10000);
-		pr_err("Read %d cycles success:f%d reg(%x) is 0x%02x.\n",
-				i, func->num, addr, hqa_result);
+		dev_err(mmc_dev(host), "Read result: 0x%02x.\n", hqa_result);
 		break;
-	case hqa_write:
-		pr_err("hqa_w addr:%x, value:%x, fn %d\n",
+	case Hqa_write:
+		dev_err(mmc_dev(host), "write addr:%x, value:%x, fn %d\n",
 				addr, value, fn);
 		i = 0;
 		hqa_result = 0;
@@ -252,55 +310,78 @@ static ssize_t sdio_proc_write(struct file *file, const char *buf,
 			ret = 0;
 			sdio_writel(func, value, addr, &ret);
 			if (ret)
-				pr_err("write f%d reg(%x) fail(%d).\n",
+				dev_err(mmc_dev(host), "write f%d reg(%x) fail(%d).\n",
 						func->num, addr, ret);
-
 			i = i + 1;
 		} while (i < 0x10000);
-		pr_err("write f%d reg(%x) success(%d).\n",
-				func->num, addr, ret);
+		dev_err(mmc_dev(host), "write success(%d).\n", ret);
 		break;
-	case burn:
+	case Reset:
+		mmc_hw_reset(host);
+		break;
+	case Stress_read:
+		//value = 0x33cc33cc;
+		hqa_result = 0;
+		value = 0x5a5a5a5a;
+		ret = sdio_writesb(func, 0xb8, &value, 0x4);
+		ret = sdio_readsb(func, &hqa_result, 0xb8, 0x4);
+		pr_err("hqa_result:%08x, ret:%d\n", hqa_result, ret);
+		i = 0;
+		/* byte to bit */
+		total = 0x6400000 * 8;
+		KAL_REC_TIME_START();
 		do {
-			ret = 0;
-			addr = 0x13;
-			value = sdio_readl(func, addr, &ret);
+			ret = sdio_readsb(func, fac_buf, addr, 0x40000);
 			if (ret)
-				pr_err("Read f%d reg(%x) fail(%d).\n",
-						func->num, addr, ret);
-			else {
-				pr_err("********read success********\n");
 				count_r = count_r + 1;
-			}
-			msleep(20);
-
-			ret = 0;
-			addr = 0x13;
-			func->cur_blksize = 4;
-			sdio_writel(func, value, addr, &ret);
+			i = i + 1;
+		} while (i < 0x190);
+		KAL_REC_TIME_END();
+		usec = KAL_GET_TIME_INTERVAL();
+		dev_err(mmc_dev(host), "%lu Kbps, err:%lx\n",
+				total / (usec / USEC_PER_MSEC), count_r);
+		break;
+	case Stress_write:
+		i = 0;
+		/* byte to bit */
+		total = 0x6400000 * 8;
+		KAL_REC_TIME_START();
+		do {
+			ret = sdio_writesb(func, addr, fac_buf, 0x40000);
 			if (ret)
-				pr_err("write f%d reg(%x) fail(%d).\n",
-						func->num, addr, ret);
-			else {
-				pr_err("********write success*******\n");
 				count_w = count_w + 1;
-			}
-			total = total + 1;
-			msleep(20);
-			pr_err("success read:%llx, write:%llx, total:%llx.\n",
-					count_r, count_w, total);
-		} while (1);
+			i = i + 1;
+		} while (i < 0x190);
+		KAL_REC_TIME_END();
+		usec = KAL_GET_TIME_INTERVAL();
+		dev_err(mmc_dev(host), "2 read %lu Kbps, err:%lx\n",
+				total / (usec / USEC_PER_MSEC), count_w);
+		break;
+	case add_host:
+		dev_err(mmc_dev(host), "add host.\n");
+		mmc_add_host(host);
+		dev_err(mmc_dev(host), "add host done.\n");
+		break;
+	case remove_host:
+		dev_err(mmc_dev(host), "remove host.\n");
+		mmc_remove_host(host);
+		dev_err(mmc_dev(host), "remove host done.\n");
 		break;
 	default:
-		pr_err("cmd is not valid.\n");
+		dev_err(mmc_dev(host), "cmd is not valid.\n");
 		break;
 	}
 
-	pr_err("\n===========================================\n");
-	sdio_release_host(func);
+	if ((cmd == remove_host) || (cmd == add_host)) {
+	} else
+		sdio_release_host(func);
 
+end:
+	kfree(str_hand);
 	kfree(cmd_buf);
-	kfree(func);
+	if ((cmd == remove_host) || (cmd == add_host)) {
+	} else
+		kfree(func);
 
 	return count;
 }
@@ -314,9 +395,9 @@ static int sdio_proc_open(struct inode *inode, struct file *file)
 }
 
 /**
-  * sdio pre is our own function.
-  * seq or single pre is the kernel function.
-  */
+ * sdio pre is our own function.
+ * seq or single pre is the kernel function.
+ */
 static const struct file_operations sdio_proc_fops = {
 	.owner = THIS_MODULE,
 	.open = sdio_proc_open,
@@ -334,9 +415,9 @@ int sdio_proc_init(struct mmc_host *host_init)
 
 	prEntry = proc_create("sdio", 0660, NULL, &sdio_proc_fops);
 	if (prEntry)
-		pr_err("[%s]/proc/sdio_proc is created.\n", __func__);
+		dev_err(mmc_dev(host), "/proc/sdio is created.\n");
 	else
-		pr_err("[%s]Create /proc/sdio_proc failed.\n", __func__);
+		dev_err(mmc_dev(host), "create /proc/sdio failed.\n");
 
 	return 0;
 }

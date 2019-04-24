@@ -46,6 +46,30 @@
       "revId": "bd2703d1bddc537498fd1ee0472bb889b56d66ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c2285c0_45da8e25",
+        "filename": "include/soc/rockchip/dmc-sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-24T00:42:38Z",
+      "side": 1,
+      "message": "I think you will still make Guenter unhappy here, but I\u0027m not 100% positive.  Specifically if ARCH_ROCKCHIP is set but _not_ \"PM_DEVFREQ\" then you will probably get a compile-time failure.  That\u0027s because the whole \"devfreq\" directory won\u0027t be processed:\n\n  obj-$(CONFIG_PM_DEVFREQ)        +\u003d devfreq/\n\nAs I see it you have two solutions:\n\n1. Change this ifdef to \"CONFIG_ARM_RK3288_DMC_DEVFREQ\" and then make \"CONFIG_ARM_RK3288_DMC_DEVFREQ\" a bool type.  It needs to be bool so that other kernel code can call directly into it.\n\n2. Move this file elsewhere (arch/arm/mach-rockchip?  drivers/soc/rockchip?)  Then you can keep this as ifdef CONFIG_ARCH_ROCKCHIP and now you can keep CONFIG_ARM_RK3288_DMC_DEVFREQ tristate.",
+      "parentUuid": "36ae79ed_7cd4ff05",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "bd2703d1bddc537498fd1ee0472bb889b56d66ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

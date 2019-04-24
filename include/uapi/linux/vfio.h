@@ -575,6 +575,13 @@ struct vfio_device_gfx_plane_info {
 
 #define VFIO_DEVICE_GET_GFX_DMABUF _IO(VFIO_TYPE, VFIO_BASE + 15)
 
+/*
+ * #define VFIO_DEVICE_GET_WL_DMABUF _IO(VFIO_TYPE, VFIO_BASE + 16)
+ *
+ * return dmabuf fd for target wl object id
+ */
+#define VFIO_DEVICE_GET_WL_DMABUF _IO(VFIO_TYPE, VFIO_BASE + 16)
+
 /**
  * VFIO_DEVICE_IOEVENTFD - _IOW(VFIO_TYPE, VFIO_BASE + 16,
  *                              struct vfio_device_ioeventfd)

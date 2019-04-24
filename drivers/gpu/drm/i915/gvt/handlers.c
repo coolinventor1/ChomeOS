@@ -1169,6 +1169,8 @@ static int pvinfo_mmio_read(struct intel_vgpu *vgpu, unsigned int offset,
 	case 0x78010:	/* vgt_caps */
 	case 0x7881c:
 		break;
+	case _vgtif_reg(obj_info.id):
+		break;
 	default:
 		invalid_read = true;
 		break;
@@ -1177,6 +1179,156 @@ static int pvinfo_mmio_read(struct intel_vgpu *vgpu, unsigned int offset,
 		gvt_vgpu_err("invalid pvinfo read: [%x:%x] = %x\n",
 				offset, bytes, *(u32 *)p_data);
 	vgpu->pv_notified = true;
+	return 0;
+}
+
+/*
+ * return 0 means end of process; return 1 with *next_gfn means next page
+ * to process, otherwise failure
+ */
+static int process_obj_info_page(struct intel_vgpu *vgpu,
+				 struct scatterlist **start_sg,
+				 unsigned long info_gfn,
+				 unsigned long *next_gfn)
+{
+	unsigned long info_mfn;
+	struct obj_info_page *op;
+	u32 *data;
+	struct page *info_page, *page;
+	unsigned int i, j;
+	unsigned long gfn, len, mfn;
+	unsigned long sg_page_sizes = 0;
+	int ret;
+	struct scatterlist *sg = *start_sg;
+
+	info_mfn = intel_gvt_hypervisor_gfn_to_mfn(vgpu, info_gfn);
+	if (info_mfn == INTEL_GVT_INVALID_ADDR)
+		return -EINVAL;
+
+	info_page = pfn_to_page(info_mfn);
+	op = kmap_atomic(info_page);
+	data = (u32 *)(op + 1);
+	for (i = 0; i < op->sg_items; i++) {
+		gfn = *data++;
+		len = *data++;
+		for (j = 0; j < len; j += PAGE_SIZE) {
+			mfn = intel_gvt_hypervisor_gfn_to_mfn(vgpu, gfn);
+			if (mfn == INTEL_GVT_INVALID_ADDR)
+				return -EINVAL;
+
+			page = pfn_to_page(mfn);
+			if (IS_ERR_OR_NULL(page))
+				return -EINVAL;
+
+			sg_set_page(sg, page, PAGE_SIZE, 0);
+			sg = sg_next(sg);
+			gfn++;
+			sg_page_sizes |= PAGE_SIZE;
+		}
+	}
+	*start_sg = sg;
+	if ((op->next_gfn & 1)) {
+		*next_gfn = op->next_gfn & ~1;
+		ret = 1;
+	} else {
+		*next_gfn = 0;
+		ret = 0;
+	}
+	kunmap_atomic(op);
+	return ret;
+}
+
+void vgpu_obj_get(struct vgpu_obj *obj)
+{
+	if (obj)
+		kref_get(&obj->refcount);
+}
+
+static void vgpu_obj_remove(struct kref *ref)
+{
+	struct vgpu_obj *obj =
+		container_of(ref, struct vgpu_obj, refcount);
+	sg_free_table(obj->st);
+	kfree(obj);
+}
+
+void vgpu_obj_put(struct vgpu_obj *obj)
+{
+	if (obj)
+		kref_put(&obj->refcount, vgpu_obj_remove);
+}
+
+static int intel_vgpu_obj_new(struct intel_vgpu *vgpu)
+{
+	struct vgpu_obj *obj;
+	int id;
+	unsigned int orig_nents, nents, i, j;
+	struct scatterlist *sg;
+	unsigned int sg_page_sizes = 0;
+	unsigned long info_gfn, next_gfn;
+	unsigned long gfn, mfn, last_mfn;
+	unsigned long len;
+	struct page *page;
+	unsigned int max_segment = i915_sg_segment_size();
+	int ret;
+
+	obj = kmalloc(sizeof(struct vgpu_obj), GFP_KERNEL);
+	if (!obj)
+		return -ENOMEM;
+
+	obj->size = vgpu_vreg_t(vgpu, vgtif_reg(obj_info.size));
+	obj->tiling = vgpu_vreg_t(vgpu, vgtif_reg(obj_info.tiling));
+	obj->stride = vgpu_vreg_t(vgpu, vgtif_reg(obj_info.stride));
+
+	obj->st = kmalloc(sizeof(*obj->st), GFP_KERNEL);
+	if (obj->st == NULL)
+		return -ENOMEM;
+	orig_nents = obj->size / PAGE_SIZE;
+	if (sg_alloc_table(obj->st, orig_nents, GFP_KERNEL)) {
+		kfree(obj->st);
+		return -ENOMEM;
+	}
+	pr_debug("gvt: handle obj export: s %u, t&s: %u\n",
+		 obj->size, obj->tiling | obj->stride);
+	sg = obj->st->sgl;
+
+	info_gfn = vgpu_vreg_t(vgpu, vgtif_reg(obj_info.info_gfn));
+
+more:
+	ret = process_obj_info_page(vgpu, &sg, info_gfn, &next_gfn);
+	if (ret < 0)
+		return ret;
+
+	if (ret == 1) {
+		info_gfn = next_gfn;
+		goto more;
+	}
+
+	/*
+	 * XXX currently just use PAGE_SIZE, optimize this
+	 * for more packed sg list
+	 */
+	obj->sg_page_sizes = PAGE_SIZE;
+	kref_init(&obj->refcount);
+
+	id = idr_alloc(&vgpu->wl_obj_idr, obj, 1, 0, GFP_KERNEL);
+	if (id < 0) {
+		kfree(obj);
+		return -EINVAL;
+	}
+	vgpu_vreg_t(vgpu, vgtif_reg(obj_info.id)) = id;
+
+	return 0;
+}
+
+static int intel_vgpu_obj_remove(struct intel_vgpu *vgpu)
+{
+	unsigned long id;
+	struct vgpu_obj *obj;
+
+	id = vgpu_vreg_t(vgpu, vgtif_reg(obj_info.id));
+	obj = idr_remove(&vgpu->wl_obj_idr, id);
+	vgpu_obj_put(obj);
 	return 0;
 }
 
@@ -1198,6 +1350,10 @@ static int handle_g2v_notification(struct intel_vgpu *vgpu, int notification)
 	case VGT_G2V_PPGTT_L3_PAGE_TABLE_DESTROY:
 	case VGT_G2V_PPGTT_L4_PAGE_TABLE_DESTROY:
 		return intel_vgpu_put_ppgtt_mm(vgpu, pdps);
+	case VGT_G2V_OBJ_NEW:
+		return intel_vgpu_obj_new(vgpu);
+	case VGT_G2V_OBJ_REMOVE:
+		return intel_vgpu_obj_remove(vgpu);
 	case VGT_G2V_EXECLIST_CONTEXT_CREATE:
 	case VGT_G2V_EXECLIST_CONTEXT_DESTROY:
 	case 1:	/* Remove this in guest driver. */
@@ -1240,6 +1396,12 @@ static int pvinfo_mmio_write(struct intel_vgpu *vgpu, unsigned int offset,
 		break;
 	case _vgtif_reg(g2v_notify):
 		ret = handle_g2v_notification(vgpu, data);
+		break;
+	case _vgtif_reg(obj_info.size):
+	case _vgtif_reg(obj_info.tiling):
+	case _vgtif_reg(obj_info.stride):
+	case _vgtif_reg(obj_info.info_gfn):
+	case _vgtif_reg(obj_info.id):
 		break;
 	/* add xhot and yhot to handled list to avoid error log */
 	case _vgtif_reg(cursor_x_hot):

@@ -46,6 +46,8 @@ enum vgt_g2v_type {
 	VGT_G2V_PPGTT_L4_PAGE_TABLE_DESTROY,
 	VGT_G2V_EXECLIST_CONTEXT_CREATE,
 	VGT_G2V_EXECLIST_CONTEXT_DESTROY,
+	VGT_G2V_OBJ_NEW,
+	VGT_G2V_OBJ_REMOVE,
 	VGT_G2V_MAX,
 };
 
@@ -107,8 +109,34 @@ struct vgt_if {
 	u32 execlist_context_descriptor_lo;
 	u32 execlist_context_descriptor_hi;
 
-	u32  rsv7[0x200 - 24];    /* pad to one page */
+	/* export object */
+	struct {
+		u32 size;
+		u32 tiling;
+		u32 stride;
+		/* starting gfn page for object info */
+		u32 info_gfn;
+		/*
+		 * when new, return id;
+		 * when remove, input id;
+		 */
+		u32 id;
+	} obj_info;
+
+	u32  rsv7[0x200 - 24 - 5];    /* pad to one page */
 } __packed;
+
+struct obj_info_page {
+	u32 sg_items; /* num of items in this page */
+	/*
+	 * next_gfn marks if there's chained page for
+	 * obj info (holding sg list items), using bit 1
+	 * as flag if there's next_gfn, bit 1 == 0 means
+	 * end of info page.
+	 */
+	u32 next_gfn;
+	/* following are each sg items data, (gfn, len) pair */
+};
 
 #define vgtif_reg(x) \
 	_MMIO((VGT_PVINFO_PAGE + offsetof(struct vgt_if, x)))

@@ -168,6 +168,16 @@ struct intel_vgpu_submission {
 	bool active;
 };
 
+struct vgpu_obj {
+	struct kref refcount;
+	struct drm_i915_gem_object *gem_obj;
+	unsigned int size;
+	unsigned int tiling;
+	unsigned int stride;
+	struct sg_table *st;
+	unsigned int sg_page_sizes;
+};
+
 struct intel_vgpu {
 	struct intel_gvt *gvt;
 	struct mutex vgpu_lock;
@@ -196,7 +206,7 @@ struct intel_vgpu {
 	struct intel_vgpu_submission submission;
 	struct radix_tree_root page_track_tree;
 	u32 hws_pga[I915_NUM_ENGINES];
-
+	struct idr wl_obj_idr;
 	struct dentry *debugfs;
 
 #if IS_ENABLED(CONFIG_DRM_I915_GVT_KVMGT)
@@ -553,6 +563,9 @@ void populate_pvinfo_page(struct intel_vgpu *vgpu);
 int intel_gvt_scan_and_shadow_workload(struct intel_vgpu_workload *workload);
 void enter_failsafe_mode(struct intel_vgpu *vgpu, int reason);
 
+void vgpu_obj_get(struct vgpu_obj *obj);
+void vgpu_obj_put(struct vgpu_obj *obj);
+
 struct intel_gvt_ops {
 	int (*emulate_cfg_read)(struct intel_vgpu *, unsigned int, void *,
 				unsigned int);
@@ -577,6 +590,7 @@ struct intel_gvt_ops {
 	int (*vgpu_get_dmabuf)(struct intel_vgpu *vgpu, unsigned int);
 	int (*write_protect_handler)(struct intel_vgpu *, u64, void *,
 				     unsigned int);
+	int (*vgpu_get_wl_dmabuf)(struct intel_vgpu *vgpu, unsigned int id);
 };
 
 

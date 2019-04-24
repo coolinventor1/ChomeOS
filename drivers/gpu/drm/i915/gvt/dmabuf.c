@@ -566,3 +566,91 @@ void intel_vgpu_dmabuf_cleanup(struct intel_vgpu *vgpu)
 	}
 	mutex_unlock(&vgpu->dmabuf_lock);
 }
+
+static int obj_gem_get_pages(struct drm_i915_gem_object *gem_obj)
+{
+	struct drm_i915_private *dev_priv = to_i915(gem_obj->base.dev);
+	int ret;
+	struct vgpu_obj *obj;
+
+	obj = (struct vgpu_obj *)gem_obj->gvt_info;
+	if (WARN_ON(!obj))
+		return -ENODEV;
+
+	/* need to do dma map on host as well */
+	ret = i915_gem_gtt_prepare_pages(gem_obj, obj->st);
+	if (ret)
+		return -EINVAL;
+
+	__i915_gem_object_set_pages(gem_obj, obj->st, obj->sg_page_sizes);
+
+	return 0;
+}
+
+static void obj_gem_put_pages(struct drm_i915_gem_object *obj,
+		struct sg_table *pages)
+{
+	/*
+	 * as it's guest memory backing this sg pages,
+	 * don't free here.
+	 */
+}
+
+static void obj_gem_release(struct drm_i915_gem_object *gem_obj)
+{
+	struct vgpu_obj *obj = gem_obj->gvt_info;
+
+	vgpu_obj_put(obj);
+}
+
+static const struct drm_i915_gem_object_ops intel_vgpu_obj_gem_ops = {
+	.flags = I915_GEM_OBJECT_IS_PROXY,
+	.get_pages = obj_gem_get_pages,
+	.put_pages = obj_gem_put_pages,
+	.release = obj_gem_release,
+};
+
+int intel_vgpu_obj_export(struct intel_vgpu *vgpu, u32 id)
+{
+	struct drm_device *dev = &vgpu->gvt->dev_priv->drm;
+	struct drm_i915_private *dev_priv = to_i915(dev);
+	struct drm_i915_gem_object *gem_obj;
+	struct vgpu_obj *obj;
+	struct dma_buf *dmabuf;
+	int ret;
+
+	obj = idr_find(&vgpu->wl_obj_idr, id);
+	if (!obj)
+		return -EINVAL;
+
+	gem_obj = i915_gem_object_alloc(dev_priv);
+	if (gem_obj == NULL)
+		return -ENOMEM;
+
+	drm_gem_private_object_init(dev, &gem_obj->base,
+				    obj->size);
+	i915_gem_object_init(gem_obj, &intel_vgpu_obj_gem_ops);
+	/* call i915_gem_object_set_tiling? */
+	gem_obj->tiling_and_stride = obj->tiling | obj->stride;
+
+	pr_debug("get wl obj: s %u, tiling and stride: %u\n",
+		 obj->size, obj->tiling | obj->stride);
+
+	obj->gem_obj = gem_obj;
+	gem_obj->gvt_info = (void *)obj;
+
+	dmabuf = i915_gem_prime_export(dev, &gem_obj->base,
+				       DRM_CLOEXEC | DRM_RDWR);
+	if (IS_ERR(dmabuf)) {
+		ret = PTR_ERR(dmabuf);
+		goto out;
+	}
+
+	ret = dma_buf_fd(dmabuf, DRM_CLOEXEC | DRM_RDWR);
+	if (ret < 0)
+		goto out;
+
+	vgpu_obj_get(obj);
+out:
+	return ret;
+}

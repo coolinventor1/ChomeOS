@@ -1396,6 +1396,15 @@ static long intel_vgpu_ioctl(struct mdev_device *mdev, unsigned int cmd,
 		dmabuf_fd = intel_gvt_ops->vgpu_get_dmabuf(vgpu, dmabuf_id);
 		return dmabuf_fd;
 
+	} else if (cmd == VFIO_DEVICE_GET_WL_DMABUF) {
+		__u32 id;
+		__s32 fd;
+
+		if (get_user(id, (__u32 __user *)arg))
+			return -EFAULT;
+
+		fd = intel_gvt_ops->vgpu_get_wl_dmabuf(vgpu, id);
+		return fd;
 	}
 
 	return -ENOTTY;

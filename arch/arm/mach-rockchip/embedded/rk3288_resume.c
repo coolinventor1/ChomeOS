@@ -45,7 +45,7 @@ struct rk3288_resume_params rk3288_resume_params
  * 16-bit) you'll get an imprecise data abort and it will be very hard to debug.
  * Keep everything in here as 32-bit wide and aligned.  YOU'VE BEEN WARNED.
  */
-static void __noreturn rk3288_resume_c(void)
+static void __noreturn __used rk3288_resume_c(void)
 {
 	u32 tmp;
 
@@ -107,23 +107,8 @@ static void __naked __noreturn rk3288_resume(void)
 {
 	/* Make sure we're on CPU0, no IRQs and get a stack setup */
 	asm volatile (
-			"msr	cpsr_cxf, %0\n"
-
-			/* Only cpu0 continues to run, the others halt here */
-			"mrc	p15, 0, r1, c0, c0, 5\n"
-			"and	r1, r1, #0xf\n"
-			"cmp	r1, #0\n"
-			"beq	cpu0run\n"
-		"secondary_loop:\n"
-			"wfe\n"
-			"b	secondary_loop\n"
-
-		"cpu0run:\n"
-			"mov	sp, %1\n"
-		:
-		: "i" (INIT_CPSR), "r" (&__stack_start)
-		: "cc", "r1", "sp");
-
+            "nop"
+);
 	/* Now get into a normal function that can use a stack */
-	rk3288_resume_c();
+//	rk3288_resume_c();
 }

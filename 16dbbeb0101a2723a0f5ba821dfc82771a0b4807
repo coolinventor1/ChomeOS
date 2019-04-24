@@ -234,6 +234,30 @@
       "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63ba4e09_d402351a",
+        "filename": "drivers/devfreq/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-24T00:43:48Z",
+      "side": 1,
+      "message": "I\u0027d kinda tend to agree, but for now matching the existing style makes sense.",
+      "parentUuid": "15a86be3_81cbd329",
+      "range": {
+        "startLine": 1439,
+        "startChar": 1,
+        "endLine": 1439,
+        "endChar": 26
+      },
+      "revId": "16dbbeb0101a2723a0f5ba821dfc82771a0b4807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

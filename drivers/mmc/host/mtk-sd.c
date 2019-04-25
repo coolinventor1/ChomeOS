@@ -848,7 +848,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 		sdr_set_field(host->base + tune_reg,
 			      MSDC_PAD_TUNE_CMDRRDLY,
 			      host->hs400_cmd_int_delay);
-	dev_dbg(host->dev, "sclk: %d, timing: %d\n", host->mmc->actual_clock,
+	dev_err(host->dev, "sclk: %d, timing: %d\n", host->mmc->actual_clock,
 		timing);
 }
 
@@ -980,8 +980,8 @@ static int msdc_auto_cmd_done(struct msdc_host *host, int events,
 static void msdc_track_cmd_data(struct msdc_host *host,
 				struct mmc_command *cmd, struct mmc_data *data)
 {
-	if (host->error)
-		dev_dbg(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
+	//if (host->error)
+		dev_err(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
 			__func__, cmd->opcode, cmd->arg, host->error);
 }
 
@@ -1127,6 +1127,7 @@ static void msdc_start_command(struct msdc_host *host,
 		dev_err(host->dev, "TX/RX FIFO non-empty before start of IO. Reset\n");
 		msdc_reset_hw(host);
 	}
+	dev_err(host->dev, "cmd:%d, arg:%08x\n", cmd->opcode, cmd->arg);
 
 	cmd->error = 0;
 	rawcmd = msdc_cmd_prepare_raw_cmd(host, mrq, cmd);
@@ -1984,6 +1985,9 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	struct msdc_host *host = mmc_priv(mmc);
 	int ret;
 	u32 tune_reg = host->dev_comp->pad_tune_reg;
+	/* dump register */
+	dev_err(host->dev, "MSDC_CFG:%08x, MSDC_IOCON:%08x, \n",
+			readl(host->base + MSDC_CFG), readl(host->base + MSDC_IOCON));
 
 	if (host->dev_comp->data_tune && host->dev_comp->async_fifo) {
 		ret = msdc_tune_together(mmc, opcode);
@@ -2008,10 +2012,6 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		if (ret == -EIO)
 			dev_err(host->dev, "Tune data fail!\n");
 	}
-
-	/* dump register */
-	dev_err(host->dev, "MSDC_CFG:%08x, MSDC_IOCON:%08x, \n",
-			readl(host->base + MSDC_CFG), readl(host->base + MSDC_IOCON));
 
 tune_done:
 	host->saved_tune_para.iocon = readl(host->base + MSDC_IOCON);
@@ -2150,6 +2150,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	host->src_clk_cg = devm_clk_get(&pdev->dev, "source_cg");
 	if (IS_ERR(host->src_clk_cg))
 		host->src_clk_cg = NULL;
+	dev_err(&pdev->dev, "clk is %d.\n", clk_get_rate(host->src_clk_cg));
 
 	host->irq = platform_get_irq(pdev, 0);
 	if (host->irq < 0) {

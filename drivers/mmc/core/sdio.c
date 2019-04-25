@@ -591,6 +591,7 @@ try_again:
 		if (err)
 			goto err;
 	}
+	pr_err("ocr:%08x, rocr:%08x. \n", ocr, rocr);
 
 	/*
 	 * For SPI, enable CRC as appropriate.

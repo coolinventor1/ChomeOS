@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7383d66_877afb1d",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "Needs docs",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e79f7c_1bd9dcf3",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "IMO, this should propagate the error from of_property_read_u32() instead of silently eating it",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86468576_a8771c5a",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "I think this should probably just set orientation to UNKNOWN since there\u0027s nothing in the bindings suggesting that (r % 90 !\u003d 0) is invalid.",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530c83e6_6b77efa4",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59287a0d_db386b1a",
+        "filename": "include/drm/drm_panel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "should be static inline",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56420e25_e87ce062",
+        "filename": "include/drm/drm_panel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:15:37Z",
+      "side": 1,
+      "message": "This can fit on one line",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

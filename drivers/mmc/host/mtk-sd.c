@@ -2150,6 +2150,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	host->src_clk_cg = devm_clk_get(&pdev->dev, "source_cg");
 	if (IS_ERR(host->src_clk_cg))
 		host->src_clk_cg = NULL;
+	pr_err("clk is %d.\n", clk_get_rate(host->src_clk_cg));
 
 	host->irq = platform_get_irq(pdev, 0);
 	if (host->irq < 0) {

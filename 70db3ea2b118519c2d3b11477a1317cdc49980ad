@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3d6a6c23_0fa3856c",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b124e463_3af25220",
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07561166_1cf04737",
         "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602675d9_d6e5b5a1",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07561166_1cf04737",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b67b2bfd_a2374eb1",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b24aa0_db617770",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12372e5c_5bc8892e",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.c",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763fe1fa_0e8a2c99",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12372e5c_5bc8892e",
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "f49304af_c58cb7e2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8abdee05_a3ab2512",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3f41d98_8722a9f5",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "47461ac0_d1bcbabe",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f41d98_8722a9f5",
+      "range": {
+        "startLine": 489,
+        "startChar": 64,
+        "endLine": 489,
+        "endChar": 65
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b67b13a_92bd534d",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -148,6 +280,30 @@
       "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c74ead06_b534e3e7",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 1,
+      "message": "Good catch, I just need sensor_num. ring and lid angle drivers do not need platform info.",
+      "parentUuid": "6b67b13a_92bd534d",
+      "range": {
+        "startLine": 495,
+        "startChar": 18,
+        "endLine": 495,
+        "endChar": 19
+      },
+      "revId": "70db3ea2b118519c2d3b11477a1317cdc49980ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

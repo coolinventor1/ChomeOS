@@ -16,6 +16,24 @@
       "revId": "96d317aa30f1525325a59097f62140d0904d83d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f62e83_22538f25",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-04-25T00:00:01Z",
+      "side": 0,
+      "message": "yes, it is done in cros_ec_sensors_core_init. I can put it in a different CL.",
+      "parentUuid": "bc1412c3_300ec4fe",
+      "revId": "96d317aa30f1525325a59097f62140d0904d83d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

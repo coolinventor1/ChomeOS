@@ -195,9 +195,6 @@ int dwc2_enter_partial_power_down(struct dwc2_hsotg *hsotg)
 	u32 pcgcctl;
 	int ret = 0;
 
-	if (!hsotg->params.power_down)
-		return -ENOTSUPP;
-
 	dev_dbg(hsotg->dev, "Start of Partial Power Down completed\n");
 
 	/* Backup all registers */
@@ -468,9 +465,6 @@ static bool dwc2_iddig_filter_enabled(struct dwc2_hsotg *hsotg)
  */
 int dwc2_enter_hibernation(struct dwc2_hsotg *hsotg, int is_host)
 {
-	if (hsotg->params.power_down != DWC2_POWER_DOWN_PARAM_HIBERNATION)
-		return -ENOTSUPP;
-
 	if (is_host)
 		return dwc2_host_enter_hibernation(hsotg);
 	else

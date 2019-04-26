@@ -325,9 +325,8 @@ static void dwc2_handle_session_req_intr(struct dwc2_hsotg *hsotg)
 		    hsotg->params.power_down ==
 		    DWC2_POWER_DOWN_PARAM_PARTIAL) {
 			ret = dwc2_exit_partial_power_down(hsotg, true);
-			if (ret && (ret != -ENOTSUPP))
-				dev_err(hsotg->dev,
-					"exit power_down failed\n");
+			if (ret)
+				dev_err(hsotg->dev, "exit power_down failed\n");
 		}
 
 		/*
@@ -532,10 +531,8 @@ static void dwc2_handle_usb_suspend_intr(struct dwc2_hsotg *hsotg)
 			case DWC2_POWER_DOWN_PARAM_PARTIAL:
 				ret = dwc2_enter_partial_power_down(hsotg);
 				if (ret) {
-					if (ret != -ENOTSUPP)
-						dev_err(hsotg->dev,
-							"%s: enter partial_power_down failed\n",
-							__func__);
+					dev_err(hsotg->dev,
+						"enter partial_power_down failed\n");
 					break;
 				}
 
@@ -547,10 +544,8 @@ static void dwc2_handle_usb_suspend_intr(struct dwc2_hsotg *hsotg)
 				break;
 			case DWC2_POWER_DOWN_PARAM_HIBERNATION:
 				ret = dwc2_enter_hibernation(hsotg, 0);
-				if (ret && ret != -ENOTSUPP)
-					dev_err(hsotg->dev,
-						"%s: enter hibernation failed\n",
-						__func__);
+				if (ret)
+					dev_err(hsotg->dev, "enter hibernation failed\n");
 				break;
 			}
 

@@ -4367,9 +4367,8 @@ static int _dwc2_hcd_suspend(struct usb_hcd *hcd)
 		/* Enter partial_power_down */
 		ret = dwc2_enter_partial_power_down(hsotg);
 		if (ret) {
-			if (ret != -ENOTSUPP)
-				dev_err(hsotg->dev,
-					"enter partial_power_down failed\n");
+			dev_err(hsotg->dev,
+				"enter partial_power_down failed\n");
 			goto skip_power_saving;
 		}
 
@@ -4439,7 +4438,7 @@ static int _dwc2_hcd_resume(struct usb_hcd *hcd)
 
 		/* Exit partial_power_down */
 		ret = dwc2_exit_partial_power_down(hsotg, true);
-		if (ret && (ret != -ENOTSUPP))
+		if (ret)
 			dev_err(hsotg->dev, "exit partial_power_down failed\n");
 	} else {
 		pcgctl = readl(hsotg->regs + PCGCTL);

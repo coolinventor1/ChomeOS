@@ -496,6 +496,11 @@ static void virtio_fs_percpu_release(struct percpu_ref *ref)
 	complete(&mi->completion);
 }
 
+static void virtio_fs_memremap_stub(struct percpu_ref *ref) {
+	// Requires some function pointer, or else DAX won't init.
+	// Not sure what to do in the function though...
+}
+
 static void virtio_fs_percpu_exit(void *data)
 {
 	struct virtio_fs_memremap_info *mi = data;
@@ -578,7 +583,7 @@ static int virtio_fs_setup_dax(struct virtio_device *vdev, struct virtio_fs *fs)
 	pgmap = &mi->pgmap;
 	pgmap->altmap_valid = false;
 	pgmap->ref = &mi->ref;
-//	pgmap->kill = virtio_fs_percpu_kill;
+	pgmap->kill = virtio_fs_memremap_stub;
 	pgmap->type = MEMORY_DEVICE_FS_DAX;
 
 	/* Ideally we would directly use the PCI BAR resource but

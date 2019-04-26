@@ -465,7 +465,7 @@ static struct miscdevice mdev = {
 
 static struct device_attribute sysfs_attr =
 	__ATTR(le_splitter_enabled,           /* file name */
-	0660,                                 /* file permissions */
+	0664,                                 /* file permissions */
 	hci_le_splitter_sysfs_enabled_show,   /* file read fn */
 	hci_le_splitter_sysfs_enabled_store); /* file write fn */
 

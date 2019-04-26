@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5c2b226_d5844796",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-04-26T23:43:35Z",
+      "side": 1,
+      "message": "bool check_remark_id \u003d ts-\u003eiap_version \u003e\u003d 0x60;",
+      "revId": "4401916e19a3145b06f58f13ac5303bf8873a341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0704f44a_ebe9f50d",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-04-26T23:43:35Z",
+      "side": 1,
+      "message": "This code block is repeated below, please factor into a separate function.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 0
+      },
+      "revId": "4401916e19a3145b06f58f13ac5303bf8873a341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

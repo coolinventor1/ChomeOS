@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fcfd8e_ce0445f2",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-04-26T23:43:35Z",
+      "side": 0,
+      "message": "Why this is not needed anymore? Don\u0027t we want to ensure we successfully entered IAP?",
+      "revId": "23ffade8dea9be34068d8bd1fba5d81416e7179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

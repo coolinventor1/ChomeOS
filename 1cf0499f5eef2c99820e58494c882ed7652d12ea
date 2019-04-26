@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "51631790_3dec5ecc",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-26T23:56:37Z",
+      "side": 1,
+      "message": "No need to respin for this. But if you do, you might possibly consider\n     else\n          enb \u0026\u003d host-\u003eclient_sdio_enb;\nThat would save an if and be closer to the comment.",
+      "parentUuid": "5aa07e76_6ba865af",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3ab4139_eadb0ee1",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a11d387a_0f01864a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-26T23:56:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31acb83b_43fe424a",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3856d19c_61e9c389",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -104,6 +140,24 @@
       "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313ff231_cc787e08",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-26T23:56:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d5c9919_05a0f499",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

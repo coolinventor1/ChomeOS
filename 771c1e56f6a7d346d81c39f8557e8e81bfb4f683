@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cdc676a1_13be2115",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:22:09Z",
+      "side": 1,
+      "message": "The Documentation/devicetree/bindings/display/panel/panel.txt documentation already specifies this. Do you want me to expand upon that (defining that mapping)?",
+      "parentUuid": "a7383d66_877afb1d",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04e79f7c_1bd9dcf3",
         "filename": "drivers/gpu/drm/drm_panel.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-04-25T13:15:37Z",
       "side": 1,
       "message": "IMO, this should propagate the error from of_property_read_u32() instead of silently eating it",
+      "range": {
+        "startLine": 179,
+        "startChar": 9,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9490ed1d_05b47eff",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:22:09Z",
+      "side": 1,
+      "message": "I\u0027ll add the code to figure out if the property exists. Do you think we should return different values if the rotation property doesn\u0027t exist for the device node?",
+      "parentUuid": "04e79f7c_1bd9dcf3",
       "range": {
         "startLine": 179,
         "startChar": 9,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "53733b51_85d5031b",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:22:09Z",
+      "side": 1,
+      "message": "Yes there is. The devicetree documentation for the panel rotation specifies that only 0, 90, 180, and 270 are valid. See Documentation/devicetree/bindings/display/panel/panel.txt",
+      "parentUuid": "86468576_a8771c5a",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "530c83e6_6b77efa4",
         "filename": "drivers/gpu/drm/drm_panel.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2019-04-25T13:15:37Z",
       "side": 1,
       "message": "EXPORT_SYMBOL",
+      "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b012b63_76301658",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:22:09Z",
+      "side": 1,
+      "message": "Oops",
+      "parentUuid": "530c83e6_6b77efa4",
       "revId": "771c1e56f6a7d346d81c39f8557e8e81bfb4f683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

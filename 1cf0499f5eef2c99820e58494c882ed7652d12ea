@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "91e9847f_167cc3bb",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-27T00:59:16Z",
+      "side": 1,
+      "message": "Ah, duh.  Good suggestion.  I\u0027ll do this and send a new version upstream on Monday.  It should be super quick.",
+      "parentUuid": "51631790_3dec5ecc",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3ab4139_eadb0ee1",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "31acb83b_43fe424a",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1f7f2bf_d6bc2d1b",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-27T00:59:16Z",
+      "side": 1,
+      "message": "Any ideas on how to make it less confusing?  One option would be just grab the spinlock and set client_sdio_enb directly in dw_mci_enable_sdio_irq().  Then I could get rid of the crazy extra parameter.  ...but then I either need to introduce a separate _dw_mci_enable_sdio_irq_locked() function where the spinlock is already held or I need to do an extra grab/release of the spinlock.",
+      "parentUuid": "a11d387a_0f01864a",
       "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e8e0da3_24e30021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-28T09:45:25Z",
+      "side": 1,
+      "message": "WIP: , we\u0027ll want to try to upstream this",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d86de8ce_b1e177d6",
         "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
         "patchSetId": 4
@@ -94,6 +117,30 @@
       "side": 1,
       "message": "I have no idea... You probably need to track this down a bit more.",
       "parentUuid": "ece051f6_ec2a41aa",
+      "range": {
+        "startLine": 444,
+        "startChar": 1,
+        "endLine": 445,
+        "endChar": 58
+      },
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2803cfd_5db382b5",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-28T09:45:25Z",
+      "side": 1,
+      "message": "Oh, like you said. I guess you can\u0027t call gpiod_get if the GPIO is not in... GPIO mode.\n\nMaybe passing the GPIO is device tree isn\u0027t ideal, and we could use interrupts-extended property instead? (which would allow to set edge sensitivity, too)",
+      "parentUuid": "798c962d_237ca4f8",
       "range": {
         "startLine": 444,
         "startChar": 1,

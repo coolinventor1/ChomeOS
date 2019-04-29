@@ -1315,8 +1315,12 @@ static void rproc_crash_handler_work(struct work_struct *work)
 
 	mutex_unlock(&rproc->lock);
 
-	if (!rproc->recovery_disabled)
-		rproc_trigger_recovery(rproc);
+	/*
+	 * If recovery is disabled or failed, assume that the rproc is powered
+	 * off.
+	 */
+	if (rproc->recovery_disabled || rproc_trigger_recovery(rproc) < 0)
+		atomic_set(&rproc->power, 0);
 }
 
 /**
@@ -1414,7 +1418,7 @@ void rproc_shutdown(struct rproc *rproc)
 	}
 
 	/* if the remote proc is still needed, bail out */
-	if (!atomic_dec_and_test(&rproc->power))
+	if (atomic_dec_if_positive(&rproc->power) != 0)
 		goto out;
 
 	ret = rproc_stop(rproc, false);

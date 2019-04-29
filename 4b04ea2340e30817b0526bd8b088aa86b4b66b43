@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdcc32a9_cb45198e",
+        "filename": "drivers/net/wireless/ath/ath10k/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-29T16:30:36Z",
+      "side": 0,
+      "message": "Wen, the commit which added this code: 5468e784c0600551ca03263f5255a375c05f88e7\n\ngives reasons for adding the mmc_hw_reset() call.\nThe commit message for removing gives different reason for removal.\nBoth are good but second one is incomplete.\n\nThe commit message for removal should ALSO explain why adding this call wasn\u0027t necessary in the first place OR move the call to a different code path.",
+      "revId": "4b04ea2340e30817b0526bd8b088aa86b4b66b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

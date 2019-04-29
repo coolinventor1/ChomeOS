@@ -46,6 +46,30 @@
       "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfaacae2_9b9597d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-29T16:30:36Z",
+      "side": 1,
+      "message": "I think Claire just meant the bug referenced is the wrong one. She meant \"b:131043339\"",
+      "parentUuid": "068d8961_d30acc12",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

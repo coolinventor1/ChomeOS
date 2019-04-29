@@ -70,6 +70,30 @@
       "revId": "bd2703d1bddc537498fd1ee0472bb889b56d66ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d3cf94b_3c855caf",
+        "filename": "include/soc/rockchip/dmc-sync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-29T19:44:04Z",
+      "side": 1,
+      "message": "ok, moved it to arch/arm/mach-rockchip",
+      "parentUuid": "1c2285c0_45da8e25",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "bd2703d1bddc537498fd1ee0472bb889b56d66ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

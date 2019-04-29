@@ -22,6 +22,30 @@
       "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068d8961_d30acc12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-04-29T12:54:32Z",
+      "side": 1,
+      "message": "\u003e should be b/131043339\n\nI think \"b:\" is correct, actually. The BUG\u003d line is generally in the form of \u003ctracker_id\u003e:\u003cbug_number\u003e, so for crbugs, we have BUG\u003dchromium:\u003cbug_number\u003e.\n\nSee http://crrev.com/c/1585220 for an example of this.",
+      "parentUuid": "5cd28348_8afd780d",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

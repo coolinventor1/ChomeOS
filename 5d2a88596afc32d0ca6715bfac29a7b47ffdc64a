@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1a61d8_354d4b89",
+        "filename": "drivers/net/wireless/ath/ath10k/txrx.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T05:26:49Z",
+      "side": 1,
+      "message": "I\u0027d use BITS_PER_TYPE(peer-\u003epeer_ids)",
+      "revId": "5d2a88596afc32d0ca6715bfac29a7b47ffdc64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

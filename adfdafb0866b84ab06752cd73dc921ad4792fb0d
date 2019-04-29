@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7f762a2_fb4d22b8",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-29T19:44:17Z",
+      "side": 1,
+      "message": "yes:\n\n/usr/x86_64-pc-linux-gnu/armv7a-cros-linux-gnueabihf/binutils-bin/2.27.0/ld.bfd.real: arch/arm/mach-rockchip/embedded/rk3288_sram.elf section `.rodata\u0027 will not fit in region `pmu_sram_code\u0027\n/usr/x86_64-pc-linux-gnu/armv7a-cros-linux-gnueabihf/binutils-bin/2.27.0/ld.bfd.real: region `pmu_sram_code\u0027 overflowed by 3680 bytes\nmake[3]: *** [/mnt/host/source/src/third_party/kernel/v4.19/arch/arm/mach-rockchip/embedded/Makefile:58: arch/arm/mach-rockchip/embedded/rk3288_sram.elf] Error 1",
+      "parentUuid": "e1382c1b_f371447c",
+      "revId": "adfdafb0866b84ab06752cd73dc921ad4792fb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7dd84895_2abe31eb",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds.S",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "adfdafb0866b84ab06752cd73dc921ad4792fb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee836d75_006714f8",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-04-29T19:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd84895_2abe31eb",
+      "range": {
+        "startLine": 6,
+        "startChar": 33,
+        "endLine": 6,
+        "endChar": 50
+      },
+      "revId": "adfdafb0866b84ab06752cd73dc921ad4792fb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "3e6ae74b_bc2de98a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-29T20:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e9847f_167cc3bb",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ab4139_eadb0ee1",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 1
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "Difficult. client_requested tells you something, but for me it is a Bohemian Valley (meaning I am clueless). Apparently the writers of mmc drivers know what the .enable_sdio_irq and .ack_sdio_irq callbacks are for exactly. The documentation is a bit marginal.\nIt would be much easier to understand if the flag was \"fromsuspend\" or similar, but I guess that would have been too easy.",
       "parentUuid": "e1f7f2bf_d6bc2d1b",
+      "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b91631f_26a810a5",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-29T20:44:48Z",
+      "side": 1,
+      "message": "Updated the comments in __dw_mci_enable_sdio_irq() to make it clearer that \"client_requested\" means we\u0027ve been called straight from dw_mci_ack_sdio_irq() and that means that the client SDIO card driver actually wants interrupts enabled or disabled.  Also tried to explain that other users are just temporarily masking.",
+      "parentUuid": "63aa514a_2f0faf8d",
       "revId": "1cf0499f5eef2c99820e58494c882ed7652d12ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

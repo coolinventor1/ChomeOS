@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee153ab6_ac452583",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-04-30T18:35:03Z",
+      "side": 1,
+      "message": "Is the toolchain always in the same place in the sdk? Maybe we can find in that directory for ${prefix}-cros-linux- and then not care?",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381f858d_12e01175",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-04-30T18:35:03Z",
+      "side": 1,
+      "message": "Isn\u0027t i386 gone on 4.19? We can remove this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

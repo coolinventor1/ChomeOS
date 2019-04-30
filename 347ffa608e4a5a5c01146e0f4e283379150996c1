@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c17a831e_8c9a1851",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-30T22:23:11Z",
+      "side": 1,
+      "message": "commit message for 5468e784c0600 which added the mmc_hwe_reset says:\n\"    The target device needs to be reset during power_down(), otherwise only the\n    first power_up() will work. And as ath10k calls power_up() during driver\n    initialisation the driver would be otherwise unusable.\n\"\n\nHow is this proposed change addressing the original problem?",
+      "revId": "347ffa608e4a5a5c01146e0f4e283379150996c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

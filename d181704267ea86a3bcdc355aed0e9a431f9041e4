@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a2ccb2e1_f6384e8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-30T20:23:31Z",
+      "side": 1,
+      "message": "We have a lot of variants of toolchains though.  Looking at arm32 support:\n* arm-none-eabi-\n* armv7a-cros-linux-gnueabihf-\n* armv7m-cros-eabi-",
+      "parentUuid": "8939406a_d51d49c3",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "381f858d_12e01175",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1

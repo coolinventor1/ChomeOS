@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "c252ba5b_9d54ac06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2019-04-30T20:36:17Z",
+      "side": 1,
+      "message": "I am not sure about the triplet naming history/conventions but llvm/clang generally understands the following format \u003carch\u003e-\u003cvendor\u003e-\u003cos\u003e-\u003cabi\u003e.\n\nNormally, though the toolchain names do not change. armv7a-cros-linux-gnueabi -\u003e armv7a-cros-linux-gnueabi can be considered an exception which was done because absence of \"hf\" in name was causing confusion in other places and forcing us to carry some local patches.\n\nNote that, I would not recommend in general to rely on names in /usr/bin because the cross-compilers are not installed when a new chroot is created. Only when cros_setup_toolchains is called (directly or via setup_board etc.), the cross-compilers are installed.\n\nIn any case, I think vapier is the right person to talk to about the naming conventions. I have just followed his recommendations about naming the newer toolchain or deprecating the armv7a-cros-linux-gnueabi one.",
+      "parentUuid": "3d461494_63fc7c24",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "381f858d_12e01175",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1

@@ -22,6 +22,30 @@
       "revId": "e7e04b5f9c06b7c56bb2f9ba9d68375831be64db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26bebd24_01ede270",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T05:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6898b2_84c20cf3",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "e7e04b5f9c06b7c56bb2f9ba9d68375831be64db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

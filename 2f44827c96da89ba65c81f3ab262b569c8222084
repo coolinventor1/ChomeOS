@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03feb460_5f600cf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T07:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9adbe5c_d0baba14",
+      "revId": "2f44827c96da89ba65c81f3ab262b569c8222084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8748c88f_66ec9125",
         "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
         "patchSetId": 7
@@ -65,6 +83,54 @@
     },
     {
       "key": {
+        "uuid": "7a00d596_0d3b6be6",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T07:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8748c88f_66ec9125",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "2f44827c96da89ba65c81f3ab262b569c8222084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dfc23ab_a1d49f67",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T07:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba26caa_be75eb84",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "2f44827c96da89ba65c81f3ab262b569c8222084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "791441e1_59c496fa",
         "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "2f44827c96da89ba65c81f3ab262b569c8222084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27573d57_4b5e0fb8",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T07:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791441e1_59c496fa",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "2f44827c96da89ba65c81f3ab262b569c8222084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

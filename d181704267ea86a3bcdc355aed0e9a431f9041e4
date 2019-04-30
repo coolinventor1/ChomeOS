@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "3d461494_63fc7c24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-04-30T20:25:12Z",
+      "side": 1,
+      "message": "The triplet would be ${arch}-cros-linux presumably",
+      "parentUuid": "a2ccb2e1_f6384e8b",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "381f858d_12e01175",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1

@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "204adeb1_9271aee4",
+        "filename": "Documentation/ABI/testing/sysfs-platform-wilco-ec",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "present tense might be best",
+      "range": {
+        "startLine": 91,
+        "startChar": 53,
+        "endLine": 91,
+        "endChar": 60
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfbb083_0b827f81",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "-",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504c7cf7_513696ad",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "peak-usage",
+      "range": {
+        "startLine": 47,
+        "startChar": 69,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4581cd_f15d0ccf",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "maximizes battery health",
+      "range": {
+        "startLine": 48,
+        "startChar": 60,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9ff986_dd6eb351",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "supports",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bbedded_9eb6cac4",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "Should add comments for these, not sure what they mean?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92314cc5_5705d7ea",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "0:1\n2:6\n\n(should use inclusive range to avoid confusion I think)",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4080ace_0af7c5b0",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "drop space",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4981d1f8_8b43b129",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "hour?",
+      "range": {
+        "startLine": 68,
+        "startChar": 68,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad56e3b_29daf369",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "How about:\n\nhour_valid()\nminute_valid()\n\nsince this is a function that checks if an hour is valid, not something that returns a list of valid hours",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07c744d_a9cb5f31",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "Remove space",
+      "range": {
+        "startLine": 174,
+        "startChar": 40,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe4a41a8_ea7091ef",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "/* 0..23 */",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e7ab5d_cc308138",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "shouldn\u0027t you return the return-value of strtobool?",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a072dc9_c6081959",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-04-30T19:01:06Z",
+      "side": 1,
+      "message": "How about an enum, or a comment as to which day is 0?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4786608c_e34f8c29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-30T22:58:42Z",
+      "side": 1,
+      "message": "Great idea, done.",
+      "parentUuid": "ccfd3d69_f7b8e03c",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3042b5fe_af9d22cd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-30T20:32:45Z",
       "side": 1,
       "message": "I recommend making this doc public viewable only (no edit/comment).",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d018a07a_ac989dc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-30T22:58:42Z",
+      "side": 1,
+      "message": "Enric is the owner of the doc, I sent him a message asking him to change this.",
+      "parentUuid": "3042b5fe_af9d22cd",
       "range": {
         "startLine": 27,
         "startChar": 4,

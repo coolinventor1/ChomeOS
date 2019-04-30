@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "495646cb_e90b4535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-30T19:35:27Z",
+      "side": 1,
+      "message": "It\u0027s just in \"/usr/bin/\".  I would be slightly worried about being dynamic in that way though.  At least for me I still have a leftover.\n\n $ ls /usr/bin/armv7a-cros-linux-gnueabi*-gcc\n /usr/bin/armv7a-cros-linux-gnueabi-gcc  /usr/bin/armv7a-cros-linux-gnueabihf-gcc",
+      "parentUuid": "ee153ab6_ac452583",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "381f858d_12e01175",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-30T18:35:03Z",
       "side": 1,
       "message": "Isn\u0027t i386 gone on 4.19? We can remove this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "d181704267ea86a3bcdc355aed0e9a431f9041e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7295430f_4368bfb5",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-04-30T19:35:27Z",
+      "side": 1,
+      "message": "Done.  CL:1590387",
+      "parentUuid": "381f858d_12e01175",
       "range": {
         "startLine": 61,
         "startChar": 1,

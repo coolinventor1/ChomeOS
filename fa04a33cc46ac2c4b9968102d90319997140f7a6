@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e70f555_a23e4734",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T07:13:54Z",
+      "side": 1,
+      "message": "when suspended. Note that ...",
+      "range": {
+        "startLine": 12,
+        "startChar": 69,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "fa04a33cc46ac2c4b9968102d90319997140f7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf332f7_c54f3e36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T07:13:54Z",
+      "side": 1,
+      "message": "falling, an interrupt is triggered, and the system leaves ...",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "fa04a33cc46ac2c4b9968102d90319997140f7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcbb710_6f86ce0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T07:13:54Z",
+      "side": 1,
+      "message": "the bluetooth driver",
+      "range": {
+        "startLine": 17,
+        "startChar": 74,
+        "endLine": 17,
+        "endChar": 76
+      },
+      "revId": "fa04a33cc46ac2c4b9968102d90319997140f7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

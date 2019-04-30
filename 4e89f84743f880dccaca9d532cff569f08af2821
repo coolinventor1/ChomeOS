@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ba7ffc4_3cdecd59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8e0da3_24e30021",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d86de8ce_b1e177d6",
         "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b4897190_97741bb3",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86de8ce_b1e177d6",
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1a8950b_70701bc9",
         "filename": "drivers/tty/serial/8250/8250_mtk.c",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd68df4_acf95fb5",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a8950b_70701bc9",
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -153,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "51f4f03e_b77d8ab2",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2803cfd_5db382b5",
+      "range": {
+        "startLine": 444,
+        "startChar": 1,
+        "endLine": 445,
+        "endChar": 58
+      },
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e28335d_72174d04",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e7fbb8_22898440",
+      "range": {
+        "startLine": 445,
+        "startChar": 9,
+        "endLine": 445,
+        "endChar": 23
+      },
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "689a6a24_b7f0da6e",
         "filename": "drivers/tty/serial/8250/8250_mtk.c",
         "patchSetId": 4
@@ -167,6 +275,24 @@
       "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a33e3a_a8d460a8",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689a6a24_b7f0da6e",
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "47811790_6d4c6803",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4517ab27_e53a187c",
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70bbd43b_f23a6c77",
         "filename": "drivers/tty/serial/8250/8250_mtk.c",
         "patchSetId": 4
@@ -201,6 +345,24 @@
       "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85cc2725_03bc4e92",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T03:38:30Z",
+      "side": 1,
+      "message": "It doesn\u0027t.",
+      "parentUuid": "70bbd43b_f23a6c77",
+      "revId": "4e89f84743f880dccaca9d532cff569f08af2821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

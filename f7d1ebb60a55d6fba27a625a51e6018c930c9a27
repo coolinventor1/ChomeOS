@@ -70,6 +70,30 @@
       "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2bc7dc_365a6b6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-30T01:27:41Z",
+      "side": 1,
+      "message": "Right, I meant the bug number is wrong. Sorry for the wrong format",
+      "parentUuid": "cfaacae2_9b9597d8",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "f7d1ebb60a55d6fba27a625a51e6018c930c9a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

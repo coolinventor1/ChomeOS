@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "970303c6_119abab7",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T03:44:17Z",
+      "side": 1,
+      "message": "* Returns Linux IRQ number on success, or 0 on the IRQ mapping failure, or\n * -EPROBE_DEFER if the IRQ domain is not yet created, or error code in case\n * of any other failure.\n\nSo 0 is actually bad, now.",
+      "revId": "1892bf6b8817b683eaf19c7c27f9eed074d35c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

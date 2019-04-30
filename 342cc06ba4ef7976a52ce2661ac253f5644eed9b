@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ccfd3d69_f7b8e03c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T20:32:45Z",
+      "side": 1,
+      "message": "Recommendation:  sounds like there is a nice logical way to split this patch into two.  One reason this would be better is that even if we eventually decide to change the sysfs interface during upstreaming, the \"EC communication\" part may go in as is, and any upstream review comments it receives on the way upstream will be easier to track and apply if the patch is already separated.",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3042b5fe_af9d22cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T20:32:45Z",
+      "side": 1,
+      "message": "I recommend making this doc public viewable only (no edit/comment).",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "342cc06ba4ef7976a52ce2661ac253f5644eed9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "204adeb1_9271aee4",
         "filename": "Documentation/ABI/testing/sysfs-platform-wilco-ec",
         "patchSetId": 2

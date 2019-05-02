@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f26c87d_f4c7918a",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-02T23:36:21Z",
+      "side": 1,
+      "message": "Aren\u0027t some of these here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf27e4b_11d9ea26",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-02T23:36:21Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55dc4c3_b1dfc9ac",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-02T23:36:21Z",
+      "side": 1,
+      "message": "Isn\u0027t it already 90 in rk3288.dtsi?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174a3886_a2b5a200",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-02T23:36:21Z",
+      "side": 1,
+      "message": "Sort this above pinctrl.  That\u0027s supposed to be last.",
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2330aae3_b51d441d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-02T23:36:21Z",
+      "side": 1,
+      "message": "Isn\u0027t it already 90 in rk3288.dtsi?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "aae825c35438f214954d5b1ad7114ef864c0bbc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ea2e7a_6d8e4f0d",
+        "filename": "sound/soc/intel/skylake/skl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-05-02T21:00:23Z",
+      "side": 1,
+      "message": "Sounds good. I reused CNL since it was an easier change. Is this work already on the lists somewhere or should I do it?",
+      "parentUuid": "f8448226_345362dc",
+      "range": {
+        "startLine": 1152,
+        "startChar": 15,
+        "endLine": 1152,
+        "endChar": 39
+      },
+      "revId": "aae825c35438f214954d5b1ad7114ef864c0bbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

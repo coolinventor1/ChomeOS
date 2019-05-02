@@ -16,6 +16,24 @@
       "revId": "347ffa608e4a5a5c01146e0f4e283379150996c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0445ee39_0cfbd54c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-05-02T02:11:26Z",
+      "side": 1,
+      "message": "Shall we move this discussion to public mailing list?\nhttps://patchwork.kernel.org/patch/10920563/",
+      "parentUuid": "c17a831e_8c9a1851",
+      "revId": "347ffa608e4a5a5c01146e0f4e283379150996c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

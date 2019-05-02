@@ -28,6 +28,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_drm_debugfs.h"
 
 /**
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -169,8 +170,12 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	int i;
 
-	mtk_ddp_comp_enable_vblank(comp, &mtk_crtc->base, NULL);
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		comp = mtk_crtc->ddp_comp[i];
+		mtk_ddp_comp_enable_vblank(comp, &mtk_crtc->base, NULL);
+	}
 
 	return 0;
 }
@@ -179,8 +184,12 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	int i;
 
-	mtk_ddp_comp_disable_vblank(comp, NULL);
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		comp = mtk_crtc->ddp_comp[i];
+		mtk_ddp_comp_disable_vblank(comp, NULL);
+	}
 }
 
 static int mtk_crtc_ddp_clk_enable(struct mtk_drm_crtc *mtk_crtc)
@@ -188,7 +197,7 @@ static int mtk_crtc_ddp_clk_enable(struct mtk_drm_crtc *mtk_crtc)
 	int ret;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		ret = clk_prepare_enable(mtk_crtc->ddp_comp[i]->clk);
 		if (ret) {
@@ -208,7 +217,7 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_drm_crtc *mtk_crtc)
 {
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		clk_disable_unprepare(mtk_crtc->ddp_comp[i]->clk);
 }
@@ -217,7 +226,7 @@ static void ddp_cmdq_cursor_cb(struct cmdq_cb_data data)
 {
         struct mtk_cmdq_cb_data *cb_data = data.data;
 
-        DRM_DEBUG_DRIVER("%s\n", __func__);
+        MTK_DRM_DEBUG_DRIVER("%s\n", __func__);
 
         cmdq_pkt_destroy(cb_data->cmdq_handle);
         kfree(cb_data);
@@ -231,7 +240,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 	struct drm_crtc *crtc = crtc_state->crtc;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-        DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s CRTC:%d\n", __func__, crtc->base.id);
 
 	if (mtk_crtc->pending_needs_vblank) {
 		/* cmdq_vblank_event must be read after cmdq_needs_event */
@@ -246,6 +255,29 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 	kfree(cb_data);
 }
 
+int mtk_crtc_disable_layer(struct mtk_drm_crtc *mtk_crtc)
+{
+	int i;
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+		struct mtk_plane_pending_state pending = { .enable = false };
+		unsigned int comp_layer_nr = mtk_ddp_comp_layer_nr(comp);
+		unsigned int local_layer;
+
+		if (i >= comp_layer_nr) {
+			comp = mtk_crtc->ddp_comp[1];
+			local_layer = i - comp_layer_nr;
+		} else
+			local_layer = i;
+
+		mtk_ddp_comp_layer_config(comp, local_layer,
+					  &pending, NULL);
+	}
+
+	return 0;
+}
+
 static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
@@ -257,7 +289,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	int ret;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s\n", __func__);
 	if (WARN_ON(!crtc->state))
 		return -EINVAL;
 
@@ -298,7 +330,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		goto err_mutex_unprepare;
 	}
 
-	DRM_DEBUG_DRIVER("mediatek_ddp_ddp_path_setup\n");
+	MTK_DRM_DEBUG_DRIVER("mediatek_ddp_ddp_path_setup\n");
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mtk_ddp_add_comp_to_path(mtk_crtc->config_regs,
 					 mtk_crtc->mmsys_reg_data,
@@ -312,7 +344,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 
 	drm_crtc_vblank_on(crtc);
 
-	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
+	MTK_DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
 	cmdq_handle = cmdq_pkt_create(mtk_crtc->cmdq_client,  PAGE_SIZE);
 	/*
 	 * During an atomic update, Mediatek DRM disables/enables crtcs and
@@ -383,7 +415,10 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	struct cmdq_pkt *cmdq_handle;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s\n", __func__);
+
+	//mtk_crtc_disable_layer(mtk_crtc);
+
 	cmdq_handle = cmdq_pkt_create(mtk_crtc->cmdq_client, PAGE_SIZE);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], cmdq_handle);
@@ -425,7 +460,7 @@ void mtk_drm_crtc_plane_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	unsigned int local_layer;
 	unsigned int plane_index = plane - mtk_crtc->planes;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	MTK_DRM_DEBUG_DRIVER("%s plane_index %d comp_layer_nr %d\n", __func__, plane_index, comp_layer_nr);
 	if (plane_index >= comp_layer_nr) {
 		comp = mtk_crtc->ddp_comp[1];
 		local_layer = plane_index - comp_layer_nr;
@@ -472,7 +507,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	struct cmdq_pkt *cmdq_handle = state->cmdq_handle;
 	struct mtk_cmdq_cb_data *cb_data;
 
-	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
+	MTK_DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
 			 old_crtc_state, old_crtc_state->state,
 			 crtc_state, crtc_state->state);
 
@@ -490,7 +525,7 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	MTK_DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
 	ret = mtk_crtc_ddp_hw_init(mtk_crtc);
 	if (ret) {
@@ -505,7 +540,7 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	MTK_DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 
@@ -519,7 +554,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-        DRM_DEBUG_DRIVER("%s event %d\n", __func__, mtk_crtc->cmdq_event);
+        MTK_DRM_DEBUG_DRIVER("%s event %d\n", __func__, mtk_crtc->cmdq_event);
 
 	if (mtk_crtc->event && state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
@@ -581,9 +616,13 @@ err_cleanup_crtc:
 	return ret;
 }
 
-void mtk_crtc_vblank_irq(struct drm_crtc *crtc)
+void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *comp)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_ddp_comp *comp_irq = mtk_crtc->ddp_comp[0];
+
+	if (comp_irq->id != comp->id)
+		return;
 
 	drm_crtc_handle_vblank(&mtk_crtc->base);
 }
@@ -696,7 +735,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 					   &mtk_crtc->cmdq_event);
 	}
 
-        DRM_DEBUG_DRIVER("%s event %d\n", __func__, mtk_crtc->cmdq_event);
+        MTK_DRM_DEBUG_DRIVER("%s event %d\n", __func__, mtk_crtc->cmdq_event);
 
 	return 0;
 }

@@ -218,6 +218,10 @@ static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 	}
 }
 
+extern unsigned int mtk_ovl_layer_disable;
+extern unsigned int mtk_ovl_layer_id;
+
+extern dma_addr_t ovl_test_addr;
 static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 				 struct mtk_plane_pending_state *pending,
 				 void *handle)
@@ -230,8 +234,12 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int con;
 
+	
 	if (!pending->enable)
 		mtk_ovl_layer_off(comp, idx, handle);
+
+	 if (mtk_ovl_layer_disable == 1)
+		addr = ovl_test_addr;
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (idx != 0)
@@ -248,8 +256,9 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	mtk_ddp_write_relaxed(handle, addr, comp,
 		       DISP_REG_OVL_ADDR(ovl, idx));
 
-	if (pending->enable)
+	if (pending->enable && (mtk_ovl_layer_id != comp->id && mtk_ovl_layer_disable <= 1))
 		mtk_ovl_layer_on(comp, idx, handle);
+
 }
 
 static void mtk_ovl_bgclr_in_on(struct mtk_ddp_comp *comp,

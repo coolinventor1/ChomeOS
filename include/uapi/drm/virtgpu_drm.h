@@ -46,6 +46,9 @@ extern "C" {
 #define DRM_VIRTGPU_TRANSFER_TO_HOST 0x07
 #define DRM_VIRTGPU_WAIT     0x08
 #define DRM_VIRTGPU_GET_CAPS  0x09
+#define DRM_VIRTGPU_MEMORY_CREATE 0x0a
+#define DRM_VIRTGPU_RESOURCE_ATTACH_MEMORY  0x0b
+#define DRM_VIRTGPU_RESOURCE_CREATE_V2  0x0c
 
 #define VIRTGPU_EXECBUF_FENCE_FD_IN	0x01
 #define VIRTGPU_EXECBUF_FENCE_FD_OUT	0x02
@@ -71,6 +74,7 @@ struct drm_virtgpu_execbuffer {
 
 #define VIRTGPU_PARAM_3D_FEATURES 1 /* do we have 3D features in the hw */
 #define VIRTGPU_PARAM_CAPSET_QUERY_FIX 2 /* do we have the capset fix */
+#define VIRTGPU_PARAM_MEMORY 3
 
 struct drm_virtgpu_getparam {
 	__u64 param;
@@ -146,6 +150,45 @@ struct drm_virtgpu_get_caps {
 	__u32 pad;
 };
 
+struct drm_virtgpu_memory_create {
+	__u32 memory_id;
+	__u32 gem_handle;
+	__u32 memory_type;
+	__u64 size;
+	__u32 pad;
+};
+
+struct drm_virtgpu_resource_attach_memory {
+	__u32 resource_id;
+	__u32 memory_id;
+	__u64 offsets[4];
+};
+
+struct drm_virtgpu_resource_create_v2 {
+	__u32 flags;
+	__u32 target;
+	__u32 format;
+	__u32 width;
+	__u32 height;
+	__u32 depth;
+	__u32 last_level;
+	__u32 array_size;
+	__u32 nr_samples;
+	__u32 tiling;
+	__u32 usage;
+	__u32 layout;
+	__u32 sharing_mode;
+	__u32 queue_family_index_count;
+	__u32 allocator;
+	__u32 allocate;
+	__u32 memory_index;
+	__u32 pad;
+	__u32 bo_handle;
+	__u32 res_handle;
+	__u64 queue_family_indices;
+	__u64 pnext;
+};
+
 #define DRM_IOCTL_VIRTGPU_MAP \
 	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_MAP, struct drm_virtgpu_map)
 
@@ -180,6 +223,18 @@ struct drm_virtgpu_get_caps {
 #define DRM_IOCTL_VIRTGPU_GET_CAPS \
 	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_GET_CAPS, \
 	struct drm_virtgpu_get_caps)
+
+#define DRM_IOCTL_VIRTGPU_MEMORY_CREATE \
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_MEMORY_CREATE, \
+	struct drm_virtgpu_memory_create)
+
+#define DRM_IOCTL_VIRTGPU_RESOURCE_ATTACH_MEMORY \
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_ATTACH_MEMORY, \
+	struct drm_virtgpu_resource_attach_memory)
+
+#define DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_V2 \
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_CREATE_V2, \
+	struct drm_virtgpu_resource_create_v2)
 
 #if defined(__cplusplus)
 }

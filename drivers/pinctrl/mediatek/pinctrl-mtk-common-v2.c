@@ -736,7 +736,7 @@ static int mtk_eint_resume(struct device *device)
 	return mtk_eint_do_resume(pctl->eint);
 }
 
-const struct dev_pm_ops mtk_eint_pm_ops = {
+const struct dev_pm_ops mtk_eint_pm_ops_v2 = {
 	.suspend_noirq = mtk_eint_suspend,
 	.resume_noirq = mtk_eint_resume,
 };

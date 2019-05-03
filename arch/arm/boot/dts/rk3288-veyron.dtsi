@@ -499,8 +499,14 @@
 			temperature = <725000>; /* millicelsius */
 		};
 	};
-};
 
+	cooling-maps {
+		map0 {
+			cooling-device =
+				<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+		};
+	};
+};
 
 &pinctrl {
 	pinctrl-names = "default", "sleep";

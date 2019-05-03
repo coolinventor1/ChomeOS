@@ -445,12 +445,12 @@
 			reg = <0 0x50000000 0 0x2300000>;
 			no-map;
 		};
-		reserve-memory-cam_smem {
+		cam_mem_reserved: cam_mem_region {
 			compatible = "mediatek,reserve-memory-cam_smem";
 			no-map;
-			size = <0 0x400000>;
+			size = <0 0x01400000>; /*20 MB share mem size */
 			alignment = <0 0x1000>;
-			alloc-ranges = <0 0x40000000 0 0x50000000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
 		reserve-memory-dip_smem {
 			compatible = "mediatek,reserve-memory-dip_smem";
@@ -459,7 +459,13 @@
 			alignment = <0 0x1000>;
 			alloc-ranges = <0 0x40000000 0 0x10000000>;
 		};
-
+		reserve-memory-fd_smem {
+			compatible = "mediatek,reserve-memory-fd_smem";
+			no-map;
+			size = <0 0x00100000>;  /*1 MB share mem size */
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
+		};
 	};
 
 	timer {
@@ -1879,15 +1885,6 @@
 			#clock-cells = <1>;
 		};
 
-		cam_smem: cam_smem {
-			compatible = "mediatek,mt8183-cam_smem";
-			mediatek,larb = <&larb3>,
-					<&larb6>;
-			iommus = <&iommu M4U_PORT_CAM_LSCI0>,
-				 <&iommu M4U_PORT_CAM_LSCI1>,
-				 <&iommu M4U_PORT_CAM_BPCI>;
-		};
-
 		camisp: camisp@1a000000 {
 			compatible = "mediatek,mt8183-camisp", "syscon";
 			reg = <0 0x1a000000 0 0x1000>,
@@ -1917,7 +1914,7 @@
 			mediatek,larb = <&larb3>,
 					<&larb6>;
 			mediatek,scp = <&scp>;
-			smem_device = <&cam_smem>;
+			memory-region = <&cam_mem_reserved>;
 		};
 
 		camsv: camsv@1a000000 {

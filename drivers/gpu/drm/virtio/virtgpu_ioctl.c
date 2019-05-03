@@ -572,6 +572,24 @@ copy_exit:
 	return 0;
 }
 
+static int virtio_memory_create_ioctl(struct drm_device *dev,
+				void *data, struct drm_file *file)
+{
+	return 0;
+}
+
+static int virtio_resource_attach_memory_ioctl(struct drm_device *dev,
+					void *data, struct drm_file *file)
+{
+	return 0;
+}
+
+static int virtio_gpu_resource_create_v2(struct drm_device *dev,
+				void *data, struct drm_file *file)
+{
+	return 0;
+}
+
 struct drm_ioctl_desc virtio_gpu_ioctls[DRM_VIRTIO_NUM_IOCTLS] = {
 	DRM_IOCTL_DEF_DRV(VIRTGPU_MAP, virtio_gpu_map_ioctl,
 			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
@@ -603,5 +621,16 @@ struct drm_ioctl_desc virtio_gpu_ioctls[DRM_VIRTIO_NUM_IOCTLS] = {
 			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
 
 	DRM_IOCTL_DEF_DRV(VIRTGPU_GET_CAPS, virtio_gpu_get_caps_ioctl,
+			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
+
+	DRM_IOCTL_DEF_DRV(VIRTGPU_MEMORY_CREATE, virtio_memory_create_ioctl,
+			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
+
+	DRM_IOCTL_DEF_DRV(VIRTGPU_RESOURCE_ATTACH_MEMORY,
+			  virtio_resource_attach_memory_ioctl,
+			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
+
+	DRM_IOCTL_DEF_DRV(VIRTGPU_RESOURCE_CREATE_V2,
+			  virtio_gpu_resource_create_v2,
 			  DRM_AUTH | DRM_UNLOCKED | DRM_RENDER_ALLOW),
 };

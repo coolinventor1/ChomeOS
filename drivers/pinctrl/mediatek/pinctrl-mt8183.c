@@ -583,7 +583,7 @@ static struct platform_driver mt8183_pinctrl_driver = {
 	.driver = {
 		.name = "mt8183-pinctrl",
 		.of_match_table = mt8183_pinctrl_of_match,
-		.pm = &mtk_eint_pm_ops,
+		.pm = &mtk_eint_pm_ops_v2,
 	},
 	.probe = mt8183_pinctrl_probe,
 };

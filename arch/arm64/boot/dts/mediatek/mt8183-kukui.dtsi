@@ -190,6 +190,10 @@
 	#size-cells = <0>;
 };
 
+&auxadc {
+		status = "okay";
+};
+
 &i2c1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c1_pins>;

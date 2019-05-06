@@ -123,6 +123,8 @@ int virtio_gpu_object_create(struct virtio_gpu_device *vgdev,
 		return ret;
 	}
 	bo->dumb = params->dumb;
+	bo->memory_region = params->memory_region;
+	bo->guest_memory_type = params->guest_memory_type;
 
 	if (params->virgl) {
 		virtio_gpu_cmd_resource_create_3d(vgdev, bo, params, fence);

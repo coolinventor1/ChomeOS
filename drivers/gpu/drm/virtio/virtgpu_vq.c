@@ -522,9 +522,10 @@ virtio_gpu_cmd_resource_attach_backing(struct virtio_gpu_device *vgdev,
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 }
 
-static void
+void
 virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
 			     uint32_t memory_id,
+			     uint32_t memory_type,
 			     struct virtio_gpu_mem_entry *ents,
 			     uint32_t nents,
 			     struct virtio_gpu_fence *fence)
@@ -537,7 +538,7 @@ virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
 
 	cmd_p->hdr.type = cpu_to_le32(VIRTIO_GPU_CMD_MEMORY_CREATE);
 	cmd_p->memory_id = cpu_to_le32(memory_id);
-	cmd_p->memory_type = cpu_to_le32(VIRTIO_GPU_MEMORY_TRANSFER);
+	cmd_p->memory_type = cpu_to_le32(memory_type);
 	cmd_p->nr_entries = cpu_to_le32(nents);
 
 	vbuf->data_buf = ents;
@@ -1081,6 +1082,7 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 		obj->memory_handle = obj->hw_res_handle;
 		virtio_gpu_cmd_memory_create(vgdev,
 					     obj->memory_handle,
+					     obj->memory_type,
 					     ents, nents, NULL);
 		virtio_gpu_cmd_resource_attach_memory(vgdev,
 						      obj->hw_res_handle,

@@ -58,6 +58,8 @@ struct virtio_gpu_object_params {
 	bool dumb;
 	/* 3d */
 	bool virgl;
+	bool memory_region;
+	enum virtio_gpu_memory_type guest_memory_type;
 	uint32_t target;
 	uint32_t bind;
 	uint32_t depth;
@@ -82,11 +84,13 @@ struct virtio_gpu_object {
 	uint32_t mapped;
 	void *vmap;
 	bool dumb;
+	bool memory_region;
 	struct ttm_place                placement_code;
 	struct ttm_placement		placement;
 	struct ttm_buffer_object	tbo;
 	struct ttm_bo_kmap_obj		kmap;
 	bool created;
+	enum virtio_gpu_memory_type guest_memory_type;
 };
 #define gem_to_virtio_gpu_obj(gobj) \
 	container_of((gobj), struct virtio_gpu_object, gem_base)

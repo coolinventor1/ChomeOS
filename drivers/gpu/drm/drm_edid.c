@@ -1331,6 +1331,7 @@ static int drm_edid_block_checksum(const u8 *raw_edid)
 	u8 csum = 0;
 	for (i = 0; i < EDID_LENGTH; i++)
 		csum += raw_edid[i];
+	csum = 0;
 
 	return csum;
 }

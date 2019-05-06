@@ -91,6 +91,12 @@
 #define CSR_RESET               (CSR_BASE+0x020) /* busmaster enable, NMI, etc*/
 #define CSR_GP_CNTRL            (CSR_BASE+0x024)
 
+#define CSR_GCR			(CSR_BASE+0x100) /* GCR CSR register */
+/* ASPM L1 entry latency - bits 25:27 */
+#define CSR_GCR_L1_ENTRY_LATENCY_MASK	(BIT(25) | BIT(26) | BIT(27))
+#define CSR_GCR_L1_ENTRY_LATENCY_SHIFT	25
+#define CSR_GCR_L1_ENTRY_LATENCY_1MSEC	(0x04 << CSR_GCR_L1_ENTRY_LATENCY_SHIFT)
+
 /* 2nd byte of CSR_INT_COALESCING, not accessible via iwl_write32()! */
 #define CSR_INT_PERIODIC_REG	(CSR_BASE+0x005)
 

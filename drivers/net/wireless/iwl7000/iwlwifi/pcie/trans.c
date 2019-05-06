@@ -599,6 +599,12 @@ static int iwl_pcie_nic_init(struct iwl_trans *trans)
 		IWL_DEBUG_INFO(trans, "Enabling shadow registers in device\n");
 	}
 
+	/* Increase the ASPM L1 entry latency value for device family 7000 */
+	if (trans->cfg->device_family == IWL_DEVICE_FAMILY_7000)
+		iwl_trans_set_bits_mask(trans, CSR_GCR,
+					CSR_GCR_L1_ENTRY_LATENCY_MASK,
+					CSR_GCR_L1_ENTRY_LATENCY_1MSEC);
+
 	return 0;
 }
 

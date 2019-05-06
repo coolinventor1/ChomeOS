@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464597f6_655ae40f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-05-06T10:31:28Z",
+      "side": 1,
+      "message": "Can you please move the sleep instruction to funcation \"btintel_retry_fw_download(hdev)\"",
+      "range": {
+        "startLine": 2381,
+        "startChar": 0,
+        "endLine": 2381,
+        "endChar": 1
+      },
+      "revId": "7d9fc8d83172b582b4da8832a874e8d910f68871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

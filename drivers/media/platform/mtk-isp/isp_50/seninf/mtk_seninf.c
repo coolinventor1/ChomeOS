@@ -45,6 +45,11 @@
 #include "seninf_reg.h"
 #include "seninf_drv_def.h"
 
+#define SUBDEV_SENSOR_MAIN_NAME		"sensor_main"
+
+#define MTK_CAM_SENINF_PAD_MAIN_SINK		0
+#define MTK_CAM_SENINF_PAD_SUB_SINK		1
+
 #define IS_4D1C (csi_info->port < CFG_CSI_PORT_0A)
 #define IS_CDPHY_COMBO (csi_info->port == CFG_CSI_PORT_0A ||\
 	csi_info->port == CFG_CSI_PORT_0B ||\
@@ -75,6 +80,7 @@ static struct sensor_vc_info_struct SENSOR_VC_INFO[2] = {
 
 struct _seninf {
 	struct v4l2_subdev subdev;
+	struct v4l2_async_notifier notifier;
 	struct device *dev;
 	struct v4l2_fwnode_endpoint ep[2];
 	struct v4l2_ctrl_handler ctrl_handler;
@@ -976,6 +982,52 @@ static const struct media_entity_operations seninf_media_ops = {
 	.link_validate = v4l2_subdev_link_validate,
 };
 
+static int mtk_seninf_notifier_bound(struct v4l2_async_notifier *notifier,
+				     struct v4l2_subdev *sd,
+				     struct v4l2_async_subdev *asd)
+{
+	struct _seninf *priv = container_of(notifier, struct _seninf, notifier);
+	struct device_node *node;
+	unsigned int pad, ret;
+
+	node = to_of_node(sd->fwnode);
+	pad = (node && !strcmp(node->name, SUBDEV_SENSOR_MAIN_NAME)) ?
+		MTK_CAM_SENINF_PAD_MAIN_SINK : MTK_CAM_SENINF_PAD_SUB_SINK;
+
+	dev_info(priv->dev, "%s bounded with pad:%d\n", sd->entity.name, pad);
+
+	ret = media_create_pad_link(&sd->entity, 0,
+				    &priv->subdev.entity, pad, 0);
+	if (ret) {
+		dev_err(priv->dev,
+			"failed to create link for %s\n", sd->entity.name);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void mtk_seninf_notifier_unbind(struct v4l2_async_notifier *notifier,
+				       struct v4l2_subdev *sd,
+				       struct v4l2_async_subdev *asd)
+{
+	struct _seninf *priv = container_of(notifier, struct _seninf, notifier);
+
+	dev_info(priv->dev, "%s is unbounded\n", sd->entity.name);
+}
+
+static const struct v4l2_async_notifier_operations mtk_seninf_async_ops = {
+	.bound = mtk_seninf_notifier_bound,
+	.unbind = mtk_seninf_notifier_unbind,
+};
+
+static int mtk_seninf_fwnode_parse(struct device *dev,
+				   struct v4l2_fwnode_endpoint *vep,
+				   struct v4l2_async_subdev *asd)
+{
+	return 0;
+}
+
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 static int seninf_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
@@ -1125,7 +1177,7 @@ static int seninf_probe(struct platform_device *pdev)
 	struct resource *res;
 	unsigned int irq;
 	int i = 0;
-	int ret = 0;
+	int ret;
 	struct _seninf *priv;
 	struct v4l2_subdev *sd;
 	struct device_node *endpoint = NULL;
@@ -1161,7 +1213,7 @@ static int seninf_probe(struct platform_device *pdev)
 			pr_err("invalid bus type, must be CSI2\n");
 			return -EINVAL;
 		}
-		pr_debug("bus.mipi_csi2.num_data_lanes %d\n",
+		dev_info(dev, "bus.mipi_csi2.num_data_lanes %d\n",
 			 priv->ep[i].bus.mipi_csi2.num_data_lanes);
 	}
 	/* get IRQ ID and request IRQ */
@@ -1249,17 +1301,38 @@ static int seninf_probe(struct platform_device *pdev)
 	if (ret < 0)
 		goto err_free_handler;
 #endif
+	ret = v4l2_async_notifier_parse_fwnode_endpoints
+		(dev, &priv->notifier, sizeof(struct v4l2_async_subdev),
+		 mtk_seninf_fwnode_parse);
+	if (ret < 0)
+		goto err_clean_entity;
+
+	if (!priv->notifier.num_subdevs) {
+		ret = -ENODEV;	/* no endpoint */
+		goto err_clean_entity;
+	}
+
+	priv->subdev.subdev_notifier = &priv->notifier;
+	priv->notifier.ops = &mtk_seninf_async_ops;
+	ret = v4l2_async_subdev_notifier_register(sd, &priv->notifier);
+	if (ret < 0) {
+		dev_err(dev, "v4l2 async notifier register failed\n");
+		goto err_clean_notififer;
+	}
+
 	ret = v4l2_async_register_subdev(sd);
 	if (ret < 0) {
 		dev_err(dev, "v4l2 async register subdev failed\n");
-		goto err_clean_entity;
+		goto err_clean_notififer;
 	}
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_idle(dev);
-	dev_dbg(dev, "seninf probe -\n");
+	dev_info(dev, "seninf probe -\n");
 	return 0;
 
+err_clean_notififer:
+	v4l2_async_notifier_cleanup(&priv->notifier);
 err_clean_entity:
 #if defined(CONFIG_MEDIA_CONTROLLER)
 	media_entity_cleanup(&sd->entity);

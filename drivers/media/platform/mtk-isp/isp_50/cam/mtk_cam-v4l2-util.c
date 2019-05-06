@@ -37,16 +37,8 @@
 #include "mtk_cam-dev.h"
 #include "mtk_cam-v4l2-util.h"
 
-#define MTK_CAM_SENSOR_MAIN_PAD_SRC		0
-#define MTK_CAM_SENSOR_SUB_PAD_SRC		0
-#define MTK_CAM_SENINF_PAD_MAIN_SINK		0
-#define MTK_CAM_SENINF_PAD_SUB_SINK		1
 #define MTK_CAM_SENINF_PAD_SRC			4
 #define MTK_CAM_P1_HUB_PAD_SINK			MTK_CAM_DEV_NODES
-
-#define SUBDEV_SENINF_NAME			"seninf"
-#define SUBDEV_SENSOR_MAIN_NAME			"sensor_main"
-#define SUBDEV_SENSOR_SUB_NAME			"sensor_sub"
 
 static int mtk_cam_subdev_open(struct v4l2_subdev *sd,
 			       struct v4l2_subdev_fh *fh)
@@ -993,85 +985,24 @@ int mtk_cam_v4l2_unregister(struct mtk_cam_dev *cam_dev)
 	return 0;
 }
 
-static struct v4l2_subdev *get_subdev_by_name(struct mtk_cam_dev *cam_dev,
-					      char *name)
-{
-	struct device_node *node;
-	struct v4l2_subdev *sd;
-
-	list_for_each_entry(sd, &cam_dev->v4l2_dev.subdevs, list) {
-		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
-			continue;
-		node = to_of_node(sd->fwnode);
-		if (node && !strcmp(node->name, name))
-			return sd;
-	}
-
-	dev_err(&cam_dev->pdev->dev, "%s: subdev is not found\n", name);
-
-	return NULL;
-}
-
 static int mtk_cam_dev_complete(struct v4l2_async_notifier *notifier)
 {
 	struct mtk_cam_dev *cam_dev =
 		container_of(notifier, struct mtk_cam_dev, notifier);
 	struct device *dev = &cam_dev->pdev->dev;
-	struct v4l2_subdev *src_sd, *sink_sd;
 	int ret;
 
-	/* Links among sensors, seninf and cio */
-	sink_sd = get_subdev_by_name(cam_dev, SUBDEV_SENINF_NAME);
-	src_sd = get_subdev_by_name(cam_dev, SUBDEV_SENSOR_MAIN_NAME);
+	ret = media_create_pad_link(&cam_dev->seninf->entity,
+				    MTK_CAM_SENINF_PAD_SRC,
+				    &cam_dev->subdev.entity,
+				    MTK_CAM_P1_HUB_PAD_SINK,
+				    0);
+	if (ret)
+		dev_err(dev, "fail to create pad link %s %s err:%d\n",
+			cam_dev->seninf->entity.name,
+			cam_dev->subdev.entity.name,
+			ret);
 
-	/* Link between main sensor & seninf */
-	if (src_sd && sink_sd) {
-		dev_dbg(dev, "Link create:%s-->%s\n",
-			src_sd->entity.name, sink_sd->entity.name);
-		ret = media_create_pad_link(&src_sd->entity,
-					    MTK_CAM_SENSOR_MAIN_PAD_SRC,
-					    &sink_sd->entity,
-					    MTK_CAM_SENINF_PAD_MAIN_SINK,
-					    0);
-		if (ret)
-			dev_err(dev,
-				"fail to create pad link:%d\n",
-				src_sd->entity.name, sink_sd->entity.name,
-				ret);
-	}
-
-	/* Link between sub sensor & seninf */
-	src_sd = get_subdev_by_name(cam_dev, SUBDEV_SENSOR_SUB_NAME);
-	if (src_sd && sink_sd) {
-		dev_dbg(dev, "Link create: %s --> %s\n",
-			src_sd->entity.name, sink_sd->entity.name);
-		ret = media_create_pad_link(&src_sd->entity,
-					    MTK_CAM_SENSOR_SUB_PAD_SRC,
-					    &sink_sd->entity,
-					    MTK_CAM_SENINF_PAD_SUB_SINK,
-					    0);
-		if (ret)
-			dev_err(dev,
-				"fail to create pad link %s %s, ret:%d:\n",
-				src_sd->entity.name, sink_sd->entity.name,
-				ret);
-	}
-
-	/* Link for camera IO connection */
-	if (sink_sd) {
-		ret = media_create_pad_link(&sink_sd->entity,
-					    MTK_CAM_SENINF_PAD_SRC,
-					    &cam_dev->subdev.entity,
-					    MTK_CAM_P1_HUB_PAD_SINK,
-					    0);
-		if (ret)
-			dev_err(dev, "fail to create pad link %s %s err:%d\n",
-				sink_sd->entity.name,
-				cam_dev->subdev.entity.name,
-				ret);
-	}
-
-	cam_dev->seninf = sink_sd;
 	dev_info(dev, "Complete the v4l2 registration\n");
 
 	ret = v4l2_device_register_subdev_nodes(&cam_dev->v4l2_dev);
@@ -1090,6 +1021,7 @@ static int mtk_cam_dev_notifier_bound(struct v4l2_async_notifier *notifier,
 	struct mtk_cam_dev *cam_dev =
 		container_of(notifier, struct mtk_cam_dev, notifier);
 
+	cam_dev->seninf = sd;
 	dev_info(&cam_dev->pdev->dev, "%s is bounded\n", sd->entity.name);
 	return 0;
 }

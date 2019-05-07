@@ -102,9 +102,16 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
 			 * Do not use IIO_DEGREE_TO_RAD to avoid precision
 			 * loss. Round to the nearest integer.
 			 */
+<<<<<<< HEAD   (d6114d CHROMIUM: Add config_version sysfs entry)
 			*val = div_s64(val64 * 314159 + 500ULL, 1000);
 			*val2 = 18000 << (CROS_EC_SENSOR_BITS - 1);
 			ret = IIO_VAL_FRACTIONAL;
+=======
+			*val = 0;
+			*val2 = div_s64(val64 * 3141592653ULL,
+					180 << (CROS_EC_SENSOR_BITS - 1));
+			ret = IIO_VAL_INT_PLUS_NANO;
+>>>>>>> BRANCH (fa5941 Linux 4.14.114)
 			break;
 		case MOTIONSENSE_TYPE_MAG:
 			/*

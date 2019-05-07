@@ -598,8 +598,12 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
 		return ret;
 
 	if (wake_event) {
+<<<<<<< HEAD   (d6114d CHROMIUM: Add config_version sysfs entry)
 		event_type =
 			ec_dev->event_data.event_type & EC_MKBP_EVENT_TYPE_MASK;
+=======
+		event_type = ec_dev->event_data.event_type;
+>>>>>>> BRANCH (fa5941 Linux 4.14.114)
 		host_event = cros_ec_get_host_event(ec_dev);
 
 		/*

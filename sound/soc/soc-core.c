@@ -1151,7 +1151,15 @@ static int soc_init_dai_link(struct snd_soc_card *card,
 		return ret;
 	}
 
+	dev_dbg(card->dev, "ASoC: go through all codecs\n");
 	for_each_link_codecs(link, i, codec) {
+		dev_dbg(card->dev, "ASoC: for_each_link_codecs in link named %s, codec %p\n",
+				link->name, codec);
+	}
+
+	for_each_link_codecs(link, i, codec) {
+		dev_dbg(card->dev, "ASoC: for_each_link_codecs check codec %p\n",
+			codec);
 		/*
 		 * Codec must be specified by 1 of name or OF node,
 		 * not both or neither.

@@ -17,7 +17,6 @@
  *
  */
 
-#define DEBUG 1
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
@@ -245,9 +244,6 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 			"Soc parse card name failed %d\n", ret);
 		return ret;
 	}
-
-	dev_dbg(&pdev->dev,
-		"@@ codecs[0] = %p, codecs[1] = %p\n", &rk_dailink.codecs[0], &rk_dailink.codecs[1]);
 
 	ret = devm_snd_soc_register_card(&pdev->dev, card);
 	if (ret) {

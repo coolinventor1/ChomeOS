@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1497365e_a943c3ea",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6740,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-05-07T20:26:28Z",
+      "side": 1,
+      "message": "Please use preceding MGMT opcode allocation since\n1. This is a waste of RAM memory \n2. btmon will not be able to parse other opcodes\n3. In case we have future clashes, anyhow we\u0027ll need to move the new command to the end...\n\nNo real gain in this...",
+      "revId": "08c61d3372ad6c3a988c74ad52f7382621d59b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

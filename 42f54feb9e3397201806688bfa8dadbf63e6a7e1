@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ab95c07_c0eecc53",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-07T01:21:19Z",
+      "side": 1,
+      "message": "The 3 functions look incredibly similar.\n\nCan you maybe create a put_volsw function that takes the register/shift/mask as parameter?",
+      "revId": "42f54feb9e3397201806688bfa8dadbf63e6a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812d421c_517e2f48",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-07T01:21:19Z",
+      "side": 1,
+      "message": "Or just return ret, since there is no cleanup needed under the err label.",
+      "revId": "42f54feb9e3397201806688bfa8dadbf63e6a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc03b774_fbf809f8",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-07T01:21:19Z",
+      "side": 1,
+      "message": "Either drop this, or downgrade to dev_dbg",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 29
+      },
+      "revId": "42f54feb9e3397201806688bfa8dadbf63e6a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

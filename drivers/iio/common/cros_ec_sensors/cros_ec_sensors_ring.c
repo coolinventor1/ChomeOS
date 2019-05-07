@@ -169,6 +169,9 @@ static ssize_t cros_ec_ring_attr_tight_timestamps_store(
 	return ret ? ret : len;
 }
 
+static s32 future_timestamp_count;
+static s64 future_timestamp_total_ns;
+
 static IIO_DEVICE_ATTR(tight_timestamps, 0644,
 			cros_ec_ring_attr_tight_timestamps_show,
 			cros_ec_ring_attr_tight_timestamps_store,
@@ -448,6 +451,7 @@ static bool cros_ec_ring_process_event(
 	/* Do not populate the filter based on asynchronous events. */
 	const int async_flags = in->flags &
 		(MOTIONSENSE_SENSOR_FLAG_ODR | MOTIONSENSE_SENSOR_FLAG_FLUSH);
+	s64 now = cros_ec_get_time_ns();
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP && !async_flags) {
 		s64 a = in->timestamp;
@@ -461,7 +465,6 @@ static bool cros_ec_ring_process_event(
 			cros_ec_ring_ts_filter_update(&state->filter, b, c);
 			*current_timestamp =
 				cros_ec_ring_ts_filter(&state->filter, a);
-
 		} else {
 			s64 new_timestamp;
 			/*
@@ -505,7 +508,25 @@ static bool cros_ec_ring_process_event(
 
 	/* Regular sample */
 	out->sensor_id = in->sensor_num;
-	out->timestamp = *current_timestamp;
+	if (*current_timestamp - now > 0) {
+		/*
+		 * This fix is needed to overcome the timestamp filter putting
+		 * events in the future.
+		 */
+		future_timestamp_total_ns += *current_timestamp - now;
+		if (++future_timestamp_count == 100) {
+			dev_warn(&state->core.indio_dev->dev,
+					"100 timestamps in the future, %lldns shaved on average\n",
+					div_s64(future_timestamp_total_ns,
+							future_timestamp_count)
+					);
+			future_timestamp_count = 0;
+			future_timestamp_total_ns = 0;
+		}
+		out->timestamp = now;
+	} else {
+		out->timestamp = *current_timestamp;
+	}
 	out->flag = in->flags;
 	for (axis = CROS_EC_SENSOR_X; axis < CROS_EC_SENSOR_MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];

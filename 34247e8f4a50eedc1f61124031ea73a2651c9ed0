@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96ba3239_8756af9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-05-07T05:46:01Z",
+      "side": 1,
+      "message": "You should follow dts commit message format.\nCHROMIUM: arm64: dts: mt8183: xxxx",
+      "revId": "34247e8f4a50eedc1f61124031ea73a2651c9ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

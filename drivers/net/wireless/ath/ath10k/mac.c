@@ -10,6 +10,7 @@
 #include <net/mac80211.h>
 #include <linux/etherdevice.h>
 #include <linux/acpi.h>
+#include <linux/bitfield.h>
 
 #include "hif.h"
 #include "core.h"
@@ -22,6 +23,7 @@
 #include "wmi-tlv.h"
 #include "wmi-ops.h"
 #include "wow.h"
+#include "vendor.h"
 
 /*********/
 /* Rates */
@@ -2911,6 +2913,119 @@ static int ath10k_mac_vif_recalc_txbf(struct ath10k *ar,
 	return 0;
 }
 
+static u32 ath10k_mac_get_5G_band_index(u16 freq)
+{
+	if (freq > 5150 && freq < 5250) /* 5G band1 */
+		return 1;
+	else if (freq > 5250 && freq < 5725) /* 5G band2 */
+		return 2;
+	else if (freq > 5725 && freq < 5850) /* 5G band3 */
+		return 3;
+	else if (freq > 5850 && freq < 5925) /* 5G band4 */
+		return 4;
+	else
+		return 0;
+}
+
+static bool ath10k_mac_get_connected(struct ath10k *ar)
+{
+	struct ath10k_vif *arvif;
+
+	list_for_each_entry(arvif, &ar->arvifs, list) {
+		if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA)
+			return true;
+	}
+
+	return false;
+}
+
+static u16 ath10k_mac_get_freq(struct ath10k *ar)
+{
+	struct ath10k_vif *arvif;
+	struct ieee80211_vif *vif;
+
+	list_for_each_entry(arvif, &ar->arvifs, list) {
+		if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA) {
+			vif = arvif->vif;
+			return vif->bss_conf.chandef.chan->center_freq;
+		}
+	}
+
+	return 0;
+}
+
+void ath10k_mac_set_sar_power_limit(struct ath10k *ar)
+{
+	u32 ret, limit, param, pwr_5G_arry[4] = {0}, pwr_limit_2G = 0, pwr_limit_5G = 0;
+	int index = 0;
+	u16 freq;
+	bool connected, tx_power_valid;
+
+	connected = ath10k_mac_get_connected(ar);
+	freq = ath10k_mac_get_freq(ar);
+	tx_power_valid = (ar->tx_power_2g_limit != 0 && ar->tx_power_5g_limit != 0);
+
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac connected %d, freq %d, tx_power_valid %d\n",
+		   connected, freq, tx_power_valid);
+
+	if (connected && freq != 0 && tx_power_valid) {
+		if (freq > 3000) {
+			index = ath10k_mac_get_5G_band_index(freq);
+			if (index == 0)
+				return;
+		}
+	} else {
+		return;
+	}
+
+	pwr_limit_2G = ar->tx_power_2g_limit;
+	limit = ar->tx_power_5g_limit;
+
+	if (FIELD_GET(ATH10K_WMI_SAR_5G_0_MASK, limit) <= ar->hw_max_tx_power)
+		pwr_5G_arry[0] = FIELD_GET(ATH10K_WMI_SAR_5G_0_MASK, limit);
+	if (FIELD_GET(ATH10K_WMI_SAR_5G_1_MASK, limit) <= ar->hw_max_tx_power)
+		pwr_5G_arry[1] = FIELD_GET(ATH10K_WMI_SAR_5G_1_MASK, limit);
+	if (FIELD_GET(ATH10K_WMI_SAR_5G_2_MASK, limit) <= ar->hw_max_tx_power)
+		pwr_5G_arry[2] = FIELD_GET(ATH10K_WMI_SAR_5G_2_MASK, limit);
+	if (FIELD_GET(ATH10K_WMI_SAR_5G_3_MASK, limit) <= ar->hw_max_tx_power)
+		pwr_5G_arry[3] = FIELD_GET(ATH10K_WMI_SAR_5G_3_MASK, limit);
+
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac sar limits max %d 2.4g %d 5g_1 %d 5g_2 %d 5g_3 %d 5g_4 %d\n",
+		   ar->hw_max_tx_power,
+		   pwr_limit_2G,
+		   pwr_5G_arry[0],
+		   pwr_5G_arry[1],
+		   pwr_5G_arry[2],
+		   pwr_5G_arry[3]);
+
+	if (index > 0) {
+		pwr_limit_5G = pwr_5G_arry[index - 1];
+	} else {
+		pwr_limit_5G = pwr_5G_arry[0];
+		pwr_limit_5G = min(pwr_limit_5G, pwr_5G_arry[1]);
+		pwr_limit_5G = min(pwr_limit_5G, pwr_5G_arry[2]);
+		pwr_limit_5G = min(pwr_limit_5G, pwr_5G_arry[3]);
+	}
+
+	param = ar->wmi.pdev_param->txpower_limit2g;
+	ret = ath10k_wmi_pdev_set_param(ar, param, pwr_limit_2G);
+	if (ret) {
+		ath10k_warn(ar, "failed to set 2g txpower %d: %d\n",
+			    pwr_limit_2G, ret);
+		return;
+	}
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac set 2g txpower=%d success\n", pwr_limit_2G);
+
+	param = ar->wmi.pdev_param->txpower_limit5g;
+	ret = ath10k_wmi_pdev_set_param(ar, param, pwr_limit_5G);
+	if (ret) {
+		ath10k_warn(ar, "failed to set 5g txpower %d: %d\n",
+			    pwr_limit_5G, ret);
+		return;
+	}
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac set 5g txpower=%d success\n", pwr_limit_5G);
+}
+
 /* can be called only in mac80211 callbacks due to `key_count` usage */
 static void ath10k_bss_assoc(struct ieee80211_hw *hw,
 			     struct ieee80211_vif *vif,
@@ -2993,6 +3108,8 @@ static void ath10k_bss_assoc(struct ieee80211_hw *hw,
 	}
 
 	arvif->is_up = true;
+
+	ath10k_mac_set_sar_power_limit(ar);
 
 	/* Workaround: Some firmware revisions (tested with qca6174
 	 * WLAN.RM.2.0-00073) have buggy powersave state machine and must be
@@ -8858,6 +8975,8 @@ int ath10k_mac_register(struct ath10k *ar)
 		ar->hw->wiphy->features |=
 			NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
 	}
+
+	ath10k_vendor_register(ar);
 
 	ar->hw->wiphy->cipher_suites = cipher_suites;
 

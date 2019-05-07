@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9340769_00aa3cdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-05-07T20:36:04Z",
+      "side": 1,
+      "message": "For future reference, we\u0027ve moved from chrome-os-partner: (for the old-style partner bug track) to Google\u0027s buganizer, so use b: for bugs in google buganizer (issuetracker.google.com?) and chromium: for the standard crbug.com.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "8263806016376b1528d67d566158ba964efe1a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b28cb917_716da72c",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-05-07T23:40:41Z",
+      "side": 1,
+      "message": "Redefinition of which one?",
+      "parentUuid": "54e2b609_bd92ff99",
+      "revId": "08c61d3372ad6c3a988c74ad52f7382621d59b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1497365e_a943c3ea",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "08c61d3372ad6c3a988c74ad52f7382621d59b51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe99ca0_31c94026",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6740,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-05-07T23:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1497365e_a943c3ea",
+      "revId": "08c61d3372ad6c3a988c74ad52f7382621d59b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

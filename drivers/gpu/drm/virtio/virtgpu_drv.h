@@ -343,6 +343,16 @@ virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
 				  struct virtio_gpu_object *bo,
 				  struct virtio_gpu_object_params *params,
 				  struct virtio_gpu_fence *fence);
+void
+virtio_gpu_cmd_memory_create(struct virtio_gpu_device *vgdev,
+			     uint32_t memory_id, uint32_t guest_memory_type,
+			     uint32_t nents, uint32_t memory_params_size,
+			     void *data, uint32_t data_size,
+			     struct virtio_gpu_fence *fence);
+void
+virtio_gpu_cmd_memory_unref(struct virtio_gpu_device *vgdev,
+			    uint32_t memory_id,
+			    struct virtio_gpu_fence *fence);
 void virtio_gpu_ctrl_ack(struct virtqueue *vq);
 void virtio_gpu_cursor_ack(struct virtqueue *vq);
 void virtio_gpu_fence_ack(struct virtqueue *vq);

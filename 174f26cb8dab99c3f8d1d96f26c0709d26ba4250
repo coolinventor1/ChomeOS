@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a3a6db0_d356735a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-07T16:57:36Z",
+      "side": 1,
+      "message": "Did you also run tests on actual systems ?",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7d403b_99cefd3e",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-07T16:57:36Z",
+      "side": 1,
+      "message": "We already know that the string is not too long (and that it is terminated), so kstrdup() should do here.",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "374ff1b6_1e61b492",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-07T16:57:36Z",
+      "side": 1,
+      "message": "leftover debug code ?",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0083fc3_72b3486c",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-07T16:57:36Z",
+      "side": 1,
+      "message": "This and dm_init_init are both late_initcall. There is an implied assumption that the late_initcall of dm_init_init is executed first. I would rather not make this assumption.\nIf dm_chrome_parse_devices() is executed first, dm_init_init() will run twice, the second time with create pointing to an already freed pointer (or, worse, be an error code). To avoid that, it would be prudent to set create to NULL after the out_devs: label.",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

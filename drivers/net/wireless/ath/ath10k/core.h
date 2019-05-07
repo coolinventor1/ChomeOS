@@ -27,6 +27,7 @@
 #include "thermal.h"
 #include "wow.h"
 #include "swap.h"
+#include "vendor.h"
 
 #define MS(_v, _f) (((_v) & _f##_MASK) >> _f##_LSB)
 #define SM(_v, _f) (((_v) << _f##_LSB) & _f##_MASK)
@@ -961,6 +962,9 @@ struct ath10k {
 	/* protected by conf_mutex */
 	u8 ps_state_enable;
 
+	bool tx_power_valid;
+	u32 tx_power_2g_limit;
+	u32 tx_power_5g_limit[4];
 	bool p2p;
 
 	struct {
@@ -1232,5 +1236,6 @@ int ath10k_core_register(struct ath10k *ar,
 void ath10k_core_unregister(struct ath10k *ar);
 int ath10k_core_fetch_board_file(struct ath10k *ar);
 void ath10k_core_free_board_files(struct ath10k *ar);
+int ath10k_core_set_sar_power_limit(struct ath10k *ar);
 
 #endif /* _CORE_H_ */

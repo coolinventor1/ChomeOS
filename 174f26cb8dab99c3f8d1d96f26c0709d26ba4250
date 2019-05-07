@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ae0501d0_ef43acb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1335960
+      },
+      "writtenOn": "2019-05-07T18:54:03Z",
+      "side": 1,
+      "message": "\u003e Did you also run tests on actual systems ?\n\nHi, no, I didn\u0027t test with the actual system, I was having some problems with the build.\nDo you think one of you could test it? Otherwise I can spend some more time in how to test it properly with the whole chromiumOs, but I would rather if you could test it so we can focus on upstreaming.",
+      "parentUuid": "1a3a6db0_d356735a",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e7d403b_99cefd3e",
         "filename": "drivers/md/dm-init.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1c09a8_3c17f410",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1335960
+      },
+      "writtenOn": "2019-05-07T18:54:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e7d403b_99cefd3e",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d9e164f5_dde3e6ff",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1335960
+      },
+      "writtenOn": "2019-05-07T18:54:03Z",
+      "side": 1,
+      "message": "\u003e leftover debug code ?\n\nYes, I\u0027ll update it to DMDEBUG",
+      "parentUuid": "374ff1b6_1e61b492",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0083fc3_72b3486c",
         "filename": "drivers/md/dm-init.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-05-07T16:57:36Z",
       "side": 1,
       "message": "This and dm_init_init are both late_initcall. There is an implied assumption that the late_initcall of dm_init_init is executed first. I would rather not make this assumption.\nIf dm_chrome_parse_devices() is executed first, dm_init_init() will run twice, the second time with create pointing to an already freed pointer (or, worse, be an error code). To avoid that, it would be prudent to set create to NULL after the out_devs: label.",
+      "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d2710a_bfd9a2d2",
+        "filename": "drivers/md/dm-init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1335960
+      },
+      "writtenOn": "2019-05-07T18:54:03Z",
+      "side": 1,
+      "message": "\u003e This and dm_init_init are both late_initcall. There is an implied assumption that the late_initcall of dm_init_init is executed first. I would rather not make this assumption.\n\u003e If dm_chrome_parse_devices() is executed first, dm_init_init() will run twice, the second time with create pointing to an already freed pointer (or, worse, be an error code). To avoid that, it would be prudent to set create to NULL after the out_devs: label.\n\nIndeed, that was sharp, thanks for that. I think I can set \"create\" to NULL just before \"return ret\".",
+      "parentUuid": "d0083fc3_72b3486c",
       "revId": "174f26cb8dab99c3f8d1d96f26c0709d26ba4250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -259,6 +259,9 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
 	case VIRTGPU_PARAM_CAPSET_QUERY_FIX:
 		value = 1;
 		break;
+	case VIRTGPU_PARAM_MEMORY:
+		value = vgdev->has_memory == true ? 1 : 0;
+		break;
 	default:
 		return -EINVAL;
 	}
@@ -575,7 +578,117 @@ copy_exit:
 static int virtio_gpu_memory_create_ioctl(struct drm_device *dev,
 				void *data, struct drm_file *file)
 {
+	void *buf;
+	int ret, si, nents;
+	uint32_t handle = 0;
+	struct scatterlist *sg;
+	size_t total_size, offset;
+	struct virtio_gpu_object *obj;
+	struct virtio_gpu_fence *fence;
+	struct virtio_gpu_mem_entry *ents;
+	struct drm_virtgpu_memory_create *mc = data;
+	struct virtio_gpu_object_params params = { 0 };
+	struct virtio_gpu_device *vgdev = dev->dev_private;
+	bool use_dma_api = !virtio_has_iommu_quirk(vgdev->vdev);
+	void __user *memory_params = u64_to_user_ptr(mc->memory_params);
+
+	total_size = offset = 0;
+	params.size = mc->size;
+	params.guest_memory_type = mc->guest_memory_type;
+	params.memory_region = true;
+
+	obj = virtio_gpu_alloc_object(dev, &params, NULL);
+	if (IS_ERR(obj))
+		return PTR_ERR(obj);
+
+	if (!obj->pages) {
+                int ret;
+                ret = virtio_gpu_object_get_sg_table(vgdev, obj);
+                if (ret)
+			goto err_free_obj;
+        }
+
+	if (mc->guest_memory_type == VIRTGPU_MEMORY_HOST_COHERENT) {
+		nents = 1;
+	} else if (use_dma_api) {
+                obj->mapped = dma_map_sg(vgdev->vdev->dev.parent,
+                                         obj->pages->sgl, obj->pages->nents,
+                                         DMA_TO_DEVICE);
+                nents = obj->mapped;
+        } else {
+                nents = obj->pages->nents;
+        }
+
+	total_size = nents * sizeof(struct virtio_gpu_mem_entry) +
+		     mc->memory_params_size;
+
+	buf = kzalloc(total_size, GFP_KERNEL);
+	if (!buf) {
+		ret = -ENOMEM;
+		goto err_free_obj;
+	}
+
+	ents = buf;
+	if (mc->guest_memory_type == VIRTGPU_MEMORY_HOST_COHERENT) {
+		ents[0].addr = vgdev->caddr + obj->tbo.offset;
+		ents[0].padding = 0;
+		ents[0].length = obj->gem_base.size;
+		offset += sizeof(struct virtio_gpu_mem_entry);
+	} else {
+		for_each_sg(obj->pages->sgl, sg, nents, si) {
+			ents[si].addr = cpu_to_le64(use_dma_api
+						    ? sg_dma_address(sg)
+						    : sg_phys(sg));
+			ents[si].length = cpu_to_le32(sg->length);
+			ents[si].padding = 0;
+			offset += sizeof(struct virtio_gpu_mem_entry);
+		}
+	}
+
+	if (mc->memory_params_size) {
+		if (copy_from_user(buf + offset, memory_params,
+				   mc->memory_params_size)) {
+			ret = -EFAULT;
+			goto err_free_buf;
+		}
+	}
+
+	fence = virtio_gpu_fence_alloc(vgdev);
+	if (!fence) {
+		ret = -ENOMEM;
+		goto err_free_buf;
+	}
+
+	ret = drm_gem_handle_create(file, &obj->gem_base, &handle);
+	if (ret)
+		goto err_fence_put;
+
+	virtio_gpu_cmd_memory_create(vgdev, obj->hw_res_handle,
+				     mc->guest_memory_type, nents,
+				     mc->memory_params_size,
+				     buf, total_size, fence);
+
+	/*
+	 * No need to call virtio_gpu_object_reserve since the buffer is not
+	 * being used for ttm validation and no other processes can access
+	 * the reservation object at this point.
+	 */
+	reservation_object_add_excl_fence(obj->tbo.resv, &fence->f);
+
+	dma_fence_put(&fence->f);
+	drm_gem_object_put_unlocked(&obj->gem_base);
+
+	mc->memory_id = obj->hw_res_handle;
+	mc->gem_handle = handle;
 	return 0;
+
+err_fence_put:
+	dma_fence_put(&fence->f);
+err_free_buf:
+	kfree(buf);
+err_free_obj:
+	drm_gem_object_release(&obj->gem_base);
+	return ret;
 }
 
 static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,

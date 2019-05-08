@@ -327,6 +327,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu1: cpu@1 {
@@ -341,6 +342,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu2: cpu@2 {
@@ -355,6 +357,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu3: cpu@3 {
@@ -369,6 +372,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu4: cpu@100 {
@@ -383,6 +387,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu5: cpu@101 {
@@ -397,6 +402,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu6: cpu@102 {
@@ -411,6 +417,7 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
 		};
 
 		cpu7: cpu@103 {
@@ -425,6 +432,20 @@
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster1_opp>;
 			#cooling-cells = <2>;
+			cpu-idle-states = <&MCDI_CPU>;
+		};
+
+		idle-states {
+			entry-method = "arm,psci";
+
+			MCDI_CPU: mcdi-cpu {
+				compatible = "arm,idle-state";
+				local-timer-stop;
+				arm,psci-suspend-param = <0x00010001>;
+				entry-latency-us = <300>;
+				exit-latency-us = <200>;
+				min-residency-us = <1000>;
+			};
 		};
 	};
 

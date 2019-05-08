@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bae7834c_6bf0ca7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-08T06:07:16Z",
+      "side": 1,
+      "message": "minor nit, this is missing\nSigned-off-by: Kalle Valo \u003ckvalo@codeaurora.org\u003e\n\nhttps://kernel.googlesource.com/pub/scm/linux/kernel/git/kvalo/ath/+/49ed34b835e231aa941257394716bc689bc98d9f",
+      "revId": "de6165d44d063161d7cbdde15bfdd75691e3dc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

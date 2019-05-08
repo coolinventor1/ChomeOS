@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4916310d_35e7be7c",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-08T01:03:37Z",
+      "side": 1,
+      "message": "cast not needed, private_value is void *",
+      "range": {
+        "startLine": 423,
+        "startChar": 3,
+        "endLine": 423,
+        "endChar": 31
+      },
+      "revId": "5b8303f887640f3950247804f80abe1645274514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5d4168_44239cae",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-08T01:03:37Z",
+      "side": 1,
+      "message": "Sounds like this could be moved out of the switch:\nregmap_read(priv-\u003eregmap, mc-\u003ereg, \u0026reg);",
+      "revId": "5b8303f887640f3950247804f80abe1645274514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d387e459_aeb181e8",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-08T01:03:37Z",
+      "side": 1,
+      "message": "move CON1 before CON2",
+      "revId": "5b8303f887640f3950247804f80abe1645274514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9728839f_894fe659",
+        "filename": "sound/soc/codecs/mt6358.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-08T01:03:37Z",
+      "side": 1,
+      "message": "I\u0027m not 100% comfortable with the idea of mapping mc-\u003ereg to some action in priv-\u003eana_gain, but as long as there is a single mc-\u003ereg per gain value, maybe that\u0027s ok.",
+      "revId": "5b8303f887640f3950247804f80abe1645274514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

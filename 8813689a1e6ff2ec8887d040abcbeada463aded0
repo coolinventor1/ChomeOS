@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "455f5f3f_eb5f8704",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-05-08T01:15:53Z",
+      "side": 0,
+      "message": "Do we really mean to take this out?  And why in this CL?  I remember adding the OOM_KILL count in an earlier backport.",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 26
+      },
+      "revId": "8813689a1e6ff2ec8887d040abcbeada463aded0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

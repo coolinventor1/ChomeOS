@@ -81,12 +81,6 @@ static int max98357a_component_probe(struct snd_soc_component *component)
 {
 	struct max98357a_priv *max98357a = snd_soc_component_get_drvdata(component);
 
-	max98357a->sdmode = devm_gpiod_get_optional(component->dev,
-						"sdmode", GPIOD_OUT_LOW);
-
-	if (IS_ERR(max98357a->sdmode))
-		return PTR_ERR(max98357a->sdmode);
-
 	snd_soc_component_set_drvdata(component, max98357a);
 
 	INIT_DELAYED_WORK(&max98357a->enable_sdmode_work,
@@ -157,16 +151,16 @@ static int max98357a_platform_probe(struct platform_device *pdev)
 			"no optional property 'sdmode-delay' found, default: no delay\n");
 	}
 
+	max98357a->sdmode = devm_gpiod_get_optional(&pdev->dev,
+						    "sdmode", GPIOD_OUT_LOW);
+	if (IS_ERR(max98357a->sdmode))
+		return PTR_ERR(max98357a->sdmode);
+
 	dev_set_drvdata(&pdev->dev, max98357a);
 
 	return devm_snd_soc_register_component(&pdev->dev,
 			&max98357a_component_driver,
 			&max98357a_dai_driver, 1);
-}
-
-static int max98357a_platform_remove(struct platform_device *pdev)
-{
-	return 0;
 }
 
 #ifdef CONFIG_OF
@@ -192,7 +186,6 @@ static struct platform_driver max98357a_platform_driver = {
 		.acpi_match_table = ACPI_PTR(max98357a_acpi_match),
 	},
 	.probe	= max98357a_platform_probe,
-	.remove = max98357a_platform_remove,
 };
 module_platform_driver(max98357a_platform_driver);
 

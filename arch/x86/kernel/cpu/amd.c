@@ -301,16 +301,16 @@ static int nearby_node(int apicid)
  * [0 .. cores_per_node - 1] range. Not really needed but
  * kept so as not to break existing setups.
  */
-static void legacy_fixup_core_id(struct cpuinfo_x86 *c)
-{
-	u32 cus_per_node;
+//static void legacy_fixup_core_id(struct cpuinfo_x86 *c)
+//{
+//	u32 cus_per_node;
+//pr_info("MICAH in legacy_fixup_core_id\n");
+//	if (c->x86 >= 0x17)
+//		return;
 
-	if (c->x86 >= 0x17)
-		return;
-
-	cus_per_node = c->x86_max_cores / nodes_per_socket;
-	c->cpu_core_id %= cus_per_node;
-}
+//	cus_per_node = c->x86_max_cores / nodes_per_socket;
+//	c->cpu_core_id %= cus_per_node;
+//}
 
 
 static void amd_get_topology_early(struct cpuinfo_x86 *c)
@@ -329,55 +329,60 @@ static void amd_get_topology(struct cpuinfo_x86 *c)
 {
 	u8 node_id;
 	int cpu = smp_processor_id();
-
+//MICAH crash in here
 	/* get information required for multi-node processors */
 	if (boot_cpu_has(X86_FEATURE_TOPOEXT)) {
 		u32 eax, ebx, ecx, edx;
-
+pr_info("MICAH amd_get_topo 0\n");
 		cpuid(0x8000001e, &eax, &ebx, &ecx, &edx);
-
+pr_info("MICAH amd_get_topo 1\n");
 		node_id  = ecx & 0xff;
-
+pr_info("MICAH amd_get_topo 2\n");
 		if (c->x86 == 0x15)
 			c->cu_id = ebx & 0xff;
-
+pr_info("MICAH amd_get_topo 3\n");
 		if (c->x86 >= 0x17) {
 			c->cpu_core_id = ebx & 0xff;
-
+pr_info("MICAH amd_get_topo 4\n");
 			if (smp_num_siblings > 1)
 				c->x86_max_cores /= smp_num_siblings;
 		}
-
+pr_info("MICAH amd_get_topo 5\n");
 		/*
 		 * We may have multiple LLCs if L3 caches exist, so check if we
 		 * have an L3 cache by looking at the L3 cache CPUID leaf.
-		 */
+		*/ 
 		if (cpuid_edx(0x80000006)) {
+pr_info("MICAH amd_get_topo 6\n");
 			if (c->x86 == 0x17) {
+pr_info("MICAH amd_get_topo 7\n");
 				/*
 				 * LLC is at the core complex level.
 				 * Core complex id is ApicId[3].
 				 */
 				per_cpu(cpu_llc_id, cpu) = c->apicid >> 3;
 			} else {
+pr_info("MICAH amd_get_topo 8\n");
 				/* LLC is at the node level. */
 				per_cpu(cpu_llc_id, cpu) = node_id;
 			}
 		}
 	} else if (cpu_has(c, X86_FEATURE_NODEID_MSR)) {
 		u64 value;
-
+pr_info("MICAH amd_get_topo 9\n");
 		rdmsrl(MSR_FAM10H_NODE_ID, value);
 		node_id = value & 7;
-
+pr_info("MICAH amd_get_topo 10\n");
 		per_cpu(cpu_llc_id, cpu) = node_id;
 	} else
 		return;
-
+pr_info("MICAH amd_get_topo 11\n");
 	if (nodes_per_socket > 1) {
 		set_cpu_cap(c, X86_FEATURE_AMD_DCM);
-		legacy_fixup_core_id(c);
+pr_info("MICAH amd_get_topo 11.5. nodes_per_socket: %d\n", nodes_per_socket);
+		//legacy_fixup_core_id(c);
 	}
+pr_info("MICAH amd_get_topo 12\n");
 }
 
 /*
@@ -388,7 +393,7 @@ static void amd_detect_cmp(struct cpuinfo_x86 *c)
 {
 	unsigned bits;
 	int cpu = smp_processor_id();
-
+pr_info("MICAH amd_detect_cmp 0\n");
 	bits = c->x86_coreid_bits;
 	/* Low order bits define the core id (index of core in socket) */
 	c->cpu_core_id = c->initial_apicid & ((1 << bits)-1);
@@ -396,7 +401,10 @@ static void amd_detect_cmp(struct cpuinfo_x86 *c)
 	c->phys_proc_id = c->initial_apicid >> bits;
 	/* use socket ID also for last level cache */
 	per_cpu(cpu_llc_id, cpu) = c->phys_proc_id;
+pr_info("MICAH amd_detect_cmp 1\n");
 	amd_get_topology(c);
+pr_info("MICAH amd_detect_cmp 2\n");
+
 }
 
 u16 amd_get_nb_id(int cpu)
@@ -805,24 +813,25 @@ static void init_amd_zn(struct cpuinfo_x86 *c)
 
 static void init_amd(struct cpuinfo_x86 *c)
 {
+	pr_info("MICAH 1\n");
 	early_init_amd(c);
-
+pr_info("MICAH 2\n");
 	/*
 	 * Bit 31 in normal CPUID used for nonstandard 3DNow ID;
 	 * 3DNow is IDd by bit 31 in extended CPUID (1*32+31) anyway
 	 */
 	clear_cpu_cap(c, 0*32+31);
-
+pr_info("MICAH 3\n");
 	if (c->x86 >= 0x10)
 		set_cpu_cap(c, X86_FEATURE_REP_GOOD);
-
+pr_info("MICAH 4\n");
 	/* get apicid instead of initial apic id from cpuid */
 	c->apicid = hard_smp_processor_id();
-
+pr_info("MICAH 5\n");
 	/* K6s reports MCEs but don't actually have all the MSRs */
 	if (c->x86 < 6)
 		clear_cpu_cap(c, X86_FEATURE_MCE);
-
+pr_info("MICAH 6\n");
 	switch (c->x86) {
 	case 4:    init_amd_k5(c); break;
 	case 5:    init_amd_k6(c); break;
@@ -833,21 +842,22 @@ static void init_amd(struct cpuinfo_x86 *c)
 	case 0x15: init_amd_bd(c); break;
 	case 0x17: init_amd_zn(c); break;
 	}
-
+pr_info("MICAH 7\n");
 	/*
 	 * Enable workaround for FXSAVE leak on CPUs
 	 * without a XSaveErPtr feature
 	 */
 	if ((c->x86 >= 6) && (!cpu_has(c, X86_FEATURE_XSAVEERPTR)))
 		set_cpu_bug(c, X86_BUG_FXSAVE_LEAK);
-
+pr_info("MICAH 8\n");
 	cpu_detect_cache_sizes(c);
-
+pr_info("MICAH 9\n");
 	amd_detect_cmp(c);
+pr_info("MICAH 9.5\n");
 	srat_detect_node(c);
-
+pr_info("MICAH 10\n");
 	init_amd_cacheinfo(c);
-
+pr_info("MICAH 11\n");
 	if (cpu_has(c, X86_FEATURE_XMM2)) {
 		unsigned long long val;
 		int ret;
@@ -876,19 +886,19 @@ static void init_amd(struct cpuinfo_x86 *c)
 			set_cpu_cap(c, X86_FEATURE_MFENCE_RDTSC);
 		}
 	}
-
+pr_info("MICAH 12\n");
 	/*
 	 * Family 0x12 and above processors have APIC timer
 	 * running in deep C states.
 	 */
 	if (c->x86 > 0x11)
 		set_cpu_cap(c, X86_FEATURE_ARAT);
-
+pr_info("MICAH 13\n");
 	/* 3DNow or LM implies PREFETCHW */
 	if (!cpu_has(c, X86_FEATURE_3DNOWPREFETCH))
 		if (cpu_has(c, X86_FEATURE_3DNOW) || cpu_has(c, X86_FEATURE_LM))
 			set_cpu_cap(c, X86_FEATURE_3DNOWPREFETCH);
-
+pr_info("MICAH 14\n");
 	/* AMD CPUs don't reset SS attributes on SYSRET, Xen does. */
 	if (!cpu_has(c, X86_FEATURE_XENPV))
 		set_cpu_bug(c, X86_BUG_SYSRET_SS_ATTRS);

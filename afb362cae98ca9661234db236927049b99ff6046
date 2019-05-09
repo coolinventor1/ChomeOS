@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c29b943_f4f6c55d",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-09T14:00:00Z",
+      "side": 1,
+      "message": "I still think this is overkill; it is just using a mutex as enhanced boolean. If I understand correctly, the notifier is called in the same contest, thus there should not be a concern about consistency. Even if there is, mb() would be much less costly than using a mutex.",
+      "revId": "afb362cae98ca9661234db236927049b99ff6046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

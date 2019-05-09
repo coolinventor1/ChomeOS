@@ -465,7 +465,7 @@
 		};
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2300000>;
+			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
 		cam_mem_reserved: cam_mem_region {

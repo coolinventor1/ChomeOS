@@ -34,6 +34,24 @@
       "revId": "afb362cae98ca9661234db236927049b99ff6046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ffc5ce_aaa0051d",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-05-09T18:44:23Z",
+      "side": 1,
+      "message": "I agree we should avoid having to think about memory barriers if we can avoid it :-)",
+      "parentUuid": "d4861035_964b23f2",
+      "revId": "afb362cae98ca9661234db236927049b99ff6046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

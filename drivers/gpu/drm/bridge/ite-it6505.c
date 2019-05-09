@@ -2502,6 +2502,31 @@ static int it6505_init_pdata(struct it6505 *it6505)
 	return PTR_ERR_OR_ZERO(pdata->gpiod_reset);
 }
 
+static ssize_t drv_hold_show(struct device *dev, struct device_attribute *attr,
+			     char *buf)
+{
+	struct it6505 *ctx = dev_get_drvdata(dev);
+
+	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->it6505_drv_hold);
+}
+
+static ssize_t drv_hold_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	struct it6505 *ctx = dev_get_drvdata(dev);
+
+	if (kstrtoint(buf, 10, &ctx->it6505_drv_hold) < 0)
+		return -EINVAL;
+	return count;
+}
+
+static DEVICE_ATTR_RW(drv_hold);
+
+static const struct attribute *it6505_attrs[] = {
+	&dev_attr_drv_hold.attr,
+	NULL,
+};
+
 static int it6505_i2c_probe(struct i2c_client *client,
 			const struct i2c_device_id *id)
 {
@@ -2562,10 +2587,16 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	ctx->powered = 0;
 	ctx->it6505_drv_hold = 0;
+
+	err = sysfs_create_files(&client->dev.kobj, it6505_attrs);
+	if (err)
+		return err;
+
 #ifdef TEST_MODE
 	err = it6505_poweron(ctx);
 	if (err) {
 		DRM_DEBUG_DRIVER("power on fail!");
+		sysfs_remove_files(&client->dev.kobj, it6505_attrs);
 		return err;
 	}
 	DRM_DEBUG_DRIVER("power on success!");
@@ -2585,6 +2616,7 @@ static int it6505_remove(struct i2c_client *client)
 
 	DRM_DEBUG_DRIVER("[%s]start", __func__);
 	drm_bridge_remove(&ctx->bridge);
+	sysfs_remove_files(&client->dev.kobj, it6505_attrs);
 	kfree(ctx->edid);
 	ctx->edid = NULL;
 	DRM_DEBUG_DRIVER("[%s]end", __func__);

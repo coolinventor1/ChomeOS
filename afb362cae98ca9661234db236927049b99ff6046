@@ -16,6 +16,24 @@
       "revId": "afb362cae98ca9661234db236927049b99ff6046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4861035_964b23f2",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-09T17:27:55Z",
+      "side": 1,
+      "message": "It is called in the same context, but _also_ not in the same context.  Specifically:\n\nCase A:\n* rk3288_dmcfreq_work starts, we set some variable (like this mutex) to indicate we want max freq.\n* We call cpufreq_update_policy() which will call this function before returning.\n* Some other CPU might also cause a CPU Freq change.  This function will get called again in another context.\n* We\u0027ll finish rk3288_dmcfreq_work and no longer want max freq.\n\nIn fact we know another CPU was causing a cpufreq change because I was seeing it with the code before this patch.  ...now sure, we could do a boolean with a memory barrier, but I like to code where you only use memory barriers like this as a last resort.  Reasoning about a mutex is much easier.\n\n\nNOTE: if we use memory barriers we also presumably would need one at the end of the function.  Specifically after rk3288_dmcfreq_work is done we want other contexts doing cpufreq work to no longer get their frequency set to max.\n\n\nIs the mutex really so expensive in this case?",
+      "parentUuid": "0c29b943_f4f6c55d",
+      "revId": "afb362cae98ca9661234db236927049b99ff6046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -468,6 +468,13 @@
 			reg = <0 0x50000000 0 0x2300000>;
 			no-map;
 		};
+		reserve-memory-cam_smem {
+			compatible = "mediatek,reserve-memory-cam_smem";
+			no-map;
+			size = <0 0x01400000>; /*20 MB share mem size */
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
+		};
 		dip_mem_reserved: dip_mem_region {
 			compatible = "mediatek,reserve-memory-dip-smem";
 			reg = <0 0x42000000 0 0x01A00000>;

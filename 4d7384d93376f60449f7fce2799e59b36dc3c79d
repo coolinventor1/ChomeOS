@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "989f8c6a_c090f135",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-10T17:06:08Z",
+      "side": 1,
+      "message": "As discussed, I would prefer the spi-core solution. If that doesn\u0027t work out, please consider removing \u0027high_pri_\u0027 from the variable names.",
+      "revId": "4d7384d93376f60449f7fce2799e59b36dc3c79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

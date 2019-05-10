@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76cf5758_4c3c0093",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-05-10T00:07:27Z",
+      "side": 1,
+      "message": "careful - this is 42 and not 44 like in other kernels",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 48
+      },
+      "revId": "aa09193c0785f7cdb929bcaf9b49583c15305b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

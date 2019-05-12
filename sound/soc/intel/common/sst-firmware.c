@@ -1252,7 +1252,11 @@ struct sst_dsp *sst_dsp_new(struct device *dev,
 
 	err = sst_dma_new(sst);
 	if (err)  {
+<<<<<<< HEAD   (980be8 Merge commit '547d1271b7bfb199378988a5bca305a4461d21eb' into)
 		dev_warn(dev, "sst_dma_new failed %d\n", err);
+=======
+		dev_err(dev, "sst_dma_new failed %d\n", err);
+>>>>>>> BRANCH (d92957 Linux 4.14.118)
 		goto dma_err;
 	}
 

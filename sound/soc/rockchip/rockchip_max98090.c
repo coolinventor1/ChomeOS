@@ -17,6 +17,7 @@
  *
  */
 
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>

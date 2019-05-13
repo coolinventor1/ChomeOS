@@ -21,6 +21,7 @@
 #include "mtk_fd-dev.h"
 #include "mtk_fd-hw.h"
 #include "mtk-mdp3-regs.h"
+#include "mtk_fd-smem.h"
 
 static int mtk_fd_subdev_open(struct v4l2_subdev *sd,
 			      struct v4l2_subdev_fh *fh)
@@ -139,7 +140,7 @@ static int mtk_fd_vb2_queue_setup(struct vb2_queue *vq,
 	*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
 
 	if (node->desc->smem_alloc) {
-		buf_alloc_ctx = &fd_pipe->smem_alloc_dev->dev;
+		buf_alloc_ctx = fd_pipe->smem_alloc_dev;
 		dev_dbg(dev, "%s:%s: select smem_vb2_alloc_ctx(%p)\n",
 			fd_pipe->desc->name,
 			node->desc->name,
@@ -1125,7 +1126,6 @@ int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 {
 	struct media_device *media_dev;
 	struct v4l2_device *v4l2_dev;
-	struct mtk_fd_smem_dev *smem_alloc_dev = &fd_dev->smem_alloc_dev;
 	int i;
 	int ret = 0;
 
@@ -1140,12 +1140,11 @@ int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 				       media_dev,
 					v4l2_dev);
 
-	ret = mtk_fd_smem_alloc_dev_init(smem_alloc_dev, &fd_dev->pdev->dev);
-
 	for (i = 0; i < MTK_FD_PIPE_ID_TOTAL_NUM; i++) {
 		ret = mtk_fd_pipe_init(&fd_dev->fd_pipe[i], fd_dev,
 				       &pipe_settings[i],
-					media_dev, v4l2_dev, smem_alloc_dev);
+					media_dev, v4l2_dev,
+					fd_dev->smem_alloc_dev);
 		if (ret) {
 			dev_err(&fd_dev->pdev->dev,
 				"%s: Pipe id(%d) init failed(%d)\n",
@@ -1166,6 +1165,6 @@ void mtk_fd_dev_v4l2_release(struct mtk_fd_dev *fd_dev)
 		for (i = 0; i < MTK_FD_PIPE_ID_TOTAL_NUM; i++)
 			mtk_fd_pipe_release(&fd_dev->fd_pipe[i]);
 
-	mtk_fd_smem_alloc_dev_release(&fd_dev->smem_alloc_dev);
+	mtk_fd_smem_alloc_dev_release(fd_dev->smem_alloc_dev);
 }
 

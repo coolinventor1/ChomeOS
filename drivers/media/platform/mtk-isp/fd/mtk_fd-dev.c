@@ -24,7 +24,7 @@ int mtk_fd_pipe_init(struct mtk_fd_pipe *fd_pipe,
 		     struct mtk_fd_pipe_desc *setting,
 		     struct media_device *media_dev,
 		     struct v4l2_device *v4l2_dev,
-		     struct mtk_fd_smem_dev *smem_alloc_dev)
+		     struct device *smem_alloc_dev)
 {
 	int ret, i;
 

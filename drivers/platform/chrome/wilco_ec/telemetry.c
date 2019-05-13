@@ -122,64 +122,57 @@ struct telem_args_get_batt_ext_info {
 	u8 var_args[5];
 } __packed;
 
-static const char TELEM_ARGS_ZERO[TELEM_ARGS_SIZE_MAX] = {0};
-
 /**
- * check_args_length() - Ensure that un-needed argument bytes are 0.
- * @rq:	Request to be validated.
- * @arg_size: Number of bytes of rq->args that are allowed to be non-zero.
- */
-static int check_args_length(struct wilco_ec_telem_request *rq, size_t arg_size)
-{
-	if (memcmp(rq->args + arg_size, TELEM_ARGS_ZERO,
-		   TELEM_ARGS_SIZE_MAX - arg_size) != 0)
-		return -EINVAL;
-
-	return 0;
-}
-
-/*
+ * check_telem_request() - Ensure that a request from userspace is valid.
+ * @rq: Request buffer copied from userspace.
+ * @size: Number of bytes copied from userspace.
+ *
+ * Return: 0 if valid, -EINVAL if bad command or reserved byte is non-zero,
+ *         -EMSGSIZE if the request is too long.
+ *
  * We do not want to allow userspace to send arbitrary telemetry commands to
  * the EC. Therefore we check to ensure that
  * 1. The request follows the format of struct wilco_ec_telem_request.
  * 2. The supplied command code is one of the whitelisted commands.
  * 3. The arguments only contain the necessary data. Each command takes a
- *    different format of arguments, and only these arguments can be non-zero.
- *    For instance, if the request uses command WILCO_EC_TELEM_GET_LOG, then
- *    the command uses the argument format of telem_args_get_log, which
- *    contains 2 bytes of arguments. Thus, everything in the args besides
- *    these two bytes had better be zero.
+ *    different format of arguments, and the request should only contain
+ *    bytes for the header and arguments.
  */
-static int check_telem_request(struct wilco_ec_telem_request *rq)
+static int check_telem_request(struct wilco_ec_telem_request *rq,
+			       size_t size)
 {
+	size_t max_size = offsetof(struct wilco_ec_telem_request, args);
+
 	if (rq->reserved)
 		return -EINVAL;
 
 	switch (rq->command) {
 	case WILCO_EC_TELEM_GET_LOG:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_log));
+		max_size += sizeof(struct telem_args_get_log);
+		break;
 	case WILCO_EC_TELEM_GET_VERSION:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_version));
+		max_size += sizeof(struct telem_args_get_version);
+		break;
 	case WILCO_EC_TELEM_GET_FAN_INFO:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_fan_info));
+		max_size += sizeof(struct telem_args_get_fan_info);
+		break;
 	case WILCO_EC_TELEM_GET_DIAG_INFO:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_diag_info));
+		max_size += sizeof(struct telem_args_get_diag_info);
+		break;
 	case WILCO_EC_TELEM_GET_TEMP_INFO:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_temp_info));
+		max_size += sizeof(struct telem_args_get_temp_info);
+		break;
 	case WILCO_EC_TELEM_GET_TEMP_READ:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_temp_read));
+		max_size += sizeof(struct telem_args_get_temp_read);
+		break;
 	case WILCO_EC_TELEM_GET_BATT_EXT_INFO:
-		return check_args_length(rq,
-				sizeof(struct telem_args_get_batt_ext_info));
+		max_size += sizeof(struct telem_args_get_batt_ext_info);
+		break;
 	default:
 		return -EINVAL;
 	}
+
+	return (size <= max_size) ? 0 : -EMSGSIZE;
 }
 
 /**
@@ -255,11 +248,11 @@ static ssize_t telem_write(struct file *filp, const char __user *buf,
 	struct wilco_ec_message msg = {};
 	int ret;
 
-	if (count != sizeof(sess_data->request))
-		return -EINVAL;
+	if (count > sizeof(sess_data->request))
+		return -EMSGSIZE;
 	if (copy_from_user(&sess_data->request, buf, count))
 		return -EFAULT;
-	ret = check_telem_request(&sess_data->request);
+	ret = check_telem_request(&sess_data->request, count);
 	if (ret < 0)
 		return ret;
 

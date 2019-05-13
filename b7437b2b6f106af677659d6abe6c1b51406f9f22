@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4d6ef00_450243a6",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-05-13T13:51:25Z",
+      "side": 1,
+      "message": "We should use vb2_dma_sg_memops regardless of whether we have buffer sharing or not, right?\n\nAccording to the log [1], it\u0027s failing on [2], which means that |dev| for vb2_dma_sg_alloc is null.\nSo, the next step for debugging is to figure out where the |dev| came from and how to set properly.\n\n[1] https://paste.googleplex.com/5117976204279808\n[2] https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/media/common/videobuf2/videobuf2-dma-sg.c?rcl\u003d42758b9cdd722aad418d5207a8b2ee348e29696b\u0026l\u003d108",
+      "range": {
+        "startLine": 1223,
+        "startChar": 15,
+        "endLine": 1223,
+        "endChar": 32
+      },
+      "revId": "b7437b2b6f106af677659d6abe6c1b51406f9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

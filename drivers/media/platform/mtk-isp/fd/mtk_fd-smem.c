@@ -13,24 +13,30 @@
  * GNU General Public License for more details.
  */
 
+#include <asm/cacheflush.h>
+#include <linux/iommu.h>
 #include <linux/module.h>
-#include <linux/device.h>
-#include <linux/platform_device.h>
-#include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
-#include <linux/dma-contiguous.h>
-#include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
+#include <linux/remoteproc/mtk_scp.h>
 #include <linux/slab.h>
-#include <linux/err.h>
-#include <linux/iommu.h>
-#include <asm/cacheflush.h>
+#include <media/videobuf2-dma-contig.h>
 #include "mtk_fd-smem.h"
 
-#define MTK_FD_SMEM_DEV_NAME "MTK-FD-SMEM"
-
-static struct reserved_mem *fd_reserved_smem;
 static struct dma_map_ops smem_dma_ops;
+
+struct mtk_fd_smem_dev {
+	struct device *dev;
+	struct sg_table sgt;
+	struct page **smem_pages;
+	int num_smem_pages;
+	phys_addr_t smem_base;
+	dma_addr_t smem_dma_base;
+	int smem_size;
+	struct dma_map_ops smem_dma_ops;
+};
 
 struct dma_coherent_mem {
 	void		*virt_base;
@@ -50,34 +56,30 @@ static struct dma_coherent_mem *dev_get_coherent_memory(struct device *dev)
 	return NULL;
 }
 
-phys_addr_t mtk_fd_smem_iova_to_phys(struct mtk_fd_smem_dev *smem_dev,
-				     dma_addr_t iova)
+phys_addr_t mtk_fd_smem_iova_to_phys(struct device *dev, dma_addr_t iova)
 {
-		struct iommu_domain *smem_dom;
-		phys_addr_t addr;
-		phys_addr_t limit;
+	struct iommu_domain *domain;
+	phys_addr_t addr;
+	phys_addr_t limit;
+	struct mtk_fd_smem_dev *smem_dev = dev_get_drvdata(dev);
 
-		if (!smem_dev)
-			return 0;
+	domain = iommu_get_domain_for_dev(dev);
+	if (!domain) {
+		dev_warn(dev, "No iommu group domain\n");
+		return 0;
+	}
 
-		smem_dom = iommu_get_domain_for_dev(smem_dev->dev.parent);
-
-		if (!smem_dom)
-			return 0;
-
-		addr = iommu_iova_to_phys(smem_dom, iova);
-
-		limit = smem_dev->smem_base + smem_dev->smem_size;
-
-		if (addr < smem_dev->smem_base || addr >= limit) {
-			dev_err(&smem_dev->dev,
-				"Unexpected scp_daddr %pa (must >= %pa and <%pa)\n",
-				&addr, &smem_dev->smem_base, &limit);
-			return 0;
-		}
-		dev_dbg(&smem_dev->dev, "Pa verifcation pass: %pa(>=%pa, <%pa)\n",
+	addr = iommu_iova_to_phys(domain, iova);
+	limit = smem_dev->smem_base + smem_dev->smem_size;
+	if (addr < smem_dev->smem_base || addr >= limit) {
+		dev_err(smem_dev->dev,
+			"Unexpected scp_daddr %pa (must >= %pa and <%pa)\n",
 			&addr, &smem_dev->smem_base, &limit);
-		return addr;
+		return 0;
+	}
+	dev_dbg(smem_dev->dev, "Pa verifcation pass: %pa(>=%pa, <%pa)\n",
+		&addr, &smem_dev->smem_base, &limit);
+	return addr;
 }
 
 /********************************************
@@ -95,23 +97,23 @@ static int mtk_fd_smem_get_sgtable(struct device *dev,
 	int page_start;
 	unsigned long long offset_p;
 
-	phys_addr_t paddr = mtk_fd_smem_iova_to_phys(smem_dev, dma_addr);
+	phys_addr_t paddr = mtk_fd_smem_iova_to_phys(smem_dev->dev, dma_addr);
 
 	offset_p = (unsigned long long)paddr -
 		(unsigned long long)smem_dev->smem_base;
 
-	dev_dbg(dev, "%s: dma_addr(%p), cpu_addr(%p), pa(%p), size(%d)\n",
-		__func__, dma_addr, cpu_addr, paddr, size);
+	dev_dbg(dev, "%s: dma_addr(%pad), cpu_addr(%p), pa(%pa), size(%d)\n",
+		__func__, &dma_addr, cpu_addr, &paddr, size);
 
 	size_align = round_up(size, PAGE_SIZE);
 	n_pages_align = size_align >> PAGE_SHIFT;
 	page_start = offset_p >> PAGE_SHIFT;
 
-	dev_dbg(dev, "%s: page_start(%d), page pa(%p), pa(%p), aligned size(%d)\n",
+	dev_dbg(dev, "%s: page_start(%d), page pa(%llx), pa(%pa), aligned size(%d)\n",
 		__func__,
 		page_start,
 		page_to_phys(*(smem_dev->smem_pages + page_start)),
-		paddr,
+		&paddr,
 		size_align
 		);
 
@@ -132,7 +134,7 @@ static int mtk_fd_smem_get_sgtable(struct device *dev,
 static void *mtk_fd_smem_get_cpu_addr(struct mtk_fd_smem_dev *smem_dev,
 				      struct scatterlist *sg)
 {
-	struct device *dev = &smem_dev->dev;
+	struct device *dev = smem_dev->dev;
 	struct dma_coherent_mem *dma_mem =
 		dev_get_coherent_memory(dev);
 
@@ -140,7 +142,8 @@ static void *mtk_fd_smem_get_cpu_addr(struct mtk_fd_smem_dev *smem_dev,
 
 	if (addr < smem_dev->smem_base ||
 	    addr > smem_dev->smem_base + smem_dev->smem_size) {
-		dev_err(dev, "%s: Invalid paddr %p from sg\n", __func__, addr);
+		dev_err(dev, "%s: Invalid paddr %pa from sg\n",
+			__func__, &addr);
 		return NULL;
 	}
 
@@ -183,114 +186,20 @@ static void mtk_fd_smem_sync_sg_for_device(struct device *dev,
 		__dma_map_area(cpu_addr, sgl->length, dir);
 }
 
-static int mtk_fd_smem_setup_dma_ops(struct device *dev,
-				     struct device *default_alloc_dev)
+static void mtk_fd_smem_setup_dma_ops(struct device *dev,
+				       struct dma_map_ops *smem_ops)
 {
-	memcpy((void *)&smem_dma_ops, default_alloc_dev->dma_ops,
-	       sizeof(smem_dma_ops));
-
-	smem_dma_ops.get_sgtable =
-		mtk_fd_smem_get_sgtable;
-	smem_dma_ops.sync_sg_for_device =
-		mtk_fd_smem_sync_sg_for_device;
-	smem_dma_ops.sync_sg_for_cpu =
-		mtk_fd_smem_sync_sg_for_cpu;
-
-	dev->dma_ops = &smem_dma_ops;
-
-	dev_dbg(dev, "setup smem_dma_ops: %p\n", dev->dma_ops);
-
-	return 0;
+	memcpy((void *)smem_ops, dev->dma_ops, sizeof(*smem_ops));
+	smem_ops->get_sgtable = mtk_fd_smem_get_sgtable;
+	smem_ops->sync_sg_for_device = mtk_fd_smem_sync_sg_for_device;
+	smem_ops->sync_sg_for_cpu = mtk_fd_smem_sync_sg_for_cpu;
+	set_dma_ops(dev, smem_ops);
 }
 
-void mtk_fd_smem_alloc_dev_release(struct mtk_fd_smem_dev *smem_dev)
+
+void mtk_fd_smem_alloc_dev_release(struct device *smem_dev)
 {
-	device_unregister(&smem_dev->dev);
-}
-
-int mtk_fd_smem_alloc_dev_init(struct mtk_fd_smem_dev *smem_dev,
-			       struct device *parent)
-{
-	int ret;
-	struct device *dev = &smem_dev->dev;
-
-	dev->parent  = parent;
-	dev_set_name(&smem_dev->dev, "fd-smem");
-
-	ret = device_register(dev);
-
-	if (ret)
-		dev_err(parent, "Failed to register smem device\n");
-
-	dev_dbg(dev, "init alloc dev(%p), parent(%p)\n", dev, dev->parent);
-
-	dev_set_drvdata(dev, smem_dev);
-
-	if (fd_reserved_smem) {
-		dma_addr_t dma_addr;
-		phys_addr_t addr;
-		struct iommu_domain *smem_dom;
-		int i;
-		int size_align;
-		struct page **pages;
-		int n_pages;
-		struct sg_table *sgt = &smem_dev->sgt;
-
-		size_align = round_down(fd_reserved_smem->size, PAGE_SIZE);
-		n_pages = size_align >> PAGE_SHIFT;
-		pages = kmalloc_array(n_pages, sizeof(struct page *),
-				      GFP_KERNEL);
-
-		if (!pages)
-			return -ENOMEM;
-
-		for (i = 0; i < n_pages; i++)
-			pages[i] = phys_to_page(fd_reserved_smem->base
-						+ i * PAGE_SIZE);
-
-		ret = sg_alloc_table_from_pages(sgt, pages, n_pages, 0,
-						size_align, GFP_KERNEL);
-
-		if (ret) {
-			dev_err(dev, "failed to get alloca sg table\n");
-			return -ENOMEM;
-		}
-
-		dma_map_sg_attrs(parent, sgt->sgl, sgt->nents,
-				 DMA_BIDIRECTIONAL,
-				 DMA_ATTR_SKIP_CPU_SYNC);
-
-		dma_addr = sg_dma_address(sgt->sgl);
-		smem_dom = iommu_get_domain_for_dev(parent);
-		addr = iommu_iova_to_phys(smem_dom, dma_addr);
-
-		if (addr != fd_reserved_smem->base)
-			dev_warn(dev,
-				 "incorrect pa(%p) from iommu_iova_to_phys, should be %p\n",
-				 addr, fd_reserved_smem->base);
-
-		ret = dma_declare_coherent_memory(dev,
-						  fd_reserved_smem->base,
-						  dma_addr, size_align,
-						  DMA_MEMORY_EXCLUSIVE);
-
-		dev_dbg(dev, "Coherent mem base(%p,%p),size(%lx),ret(%d)\n",
-			fd_reserved_smem->base, dma_addr, size_align, ret);
-
-		smem_dev->smem_base = fd_reserved_smem->base;
-		smem_dev->smem_size = size_align;
-		smem_dev->smem_pages = pages;
-		smem_dev->num_smem_pages = n_pages;
-		smem_dev->smem_dma_base = dma_addr;
-
-		dev_dbg(dev, "smem_dev setting (%p,%lx,%p,%d)\n",
-			smem_dev->smem_base, smem_dev->smem_size,
-			smem_dev->smem_pages, smem_dev->num_smem_pages);
-	}
-
-	ret = mtk_fd_smem_setup_dma_ops(dev, parent);
-
-	return ret;
+	device_unregister(smem_dev);
 }
 
 static int __init mtk_fd_smem_dma_setup(struct reserved_mem *rmem)
@@ -305,10 +214,145 @@ static int __init mtk_fd_smem_dma_setup(struct reserved_mem *rmem)
 		return -EINVAL;
 	}
 
-	fd_reserved_smem = rmem;
-
 	pr_debug("Reserved memory: created DMA memory pool at %pa, size %ld MiB\n",
 		 &rmem->base, (unsigned long)rmem->size / SZ_1M);
+	return 0;
+}
+
+static int mtk_fd_reserved_drm_sg_init(struct mtk_fd_smem_dev *smem_dev)
+{
+	u32 size_align, n_pages;
+	struct device *dev = smem_dev->dev;
+	struct sg_table *sgt = &smem_dev->sgt;
+	struct page **pages;
+	dma_addr_t dma_addr;
+	unsigned int i;
+	int ret;
+
+	smem_dev->smem_base = scp_get_reserved_mem_phys(SCP_FD_MEM2_ID);
+	smem_dev->smem_size = scp_get_reserved_mem_size(SCP_FD_MEM2_ID);
+	if (!smem_dev->smem_base || !smem_dev->smem_size)
+		return -EPROBE_DEFER;
+
+	dev_info(dev, "%s dev:0x%pK base:%pad size:%u MiB\n",
+		 __func__,
+		 smem_dev->dev,
+		 &smem_dev->smem_base,
+		 (smem_dev->smem_size / SZ_1M));
+
+	size_align = PAGE_ALIGN(smem_dev->smem_size);
+	n_pages = size_align >> PAGE_SHIFT;
+
+	pages = kmalloc_array(n_pages, sizeof(struct page *), GFP_KERNEL);
+	if (!pages)
+		return -ENOMEM;
+
+	for (i = 0; i < n_pages; i++)
+		pages[i] = phys_to_page(smem_dev->smem_base + i * PAGE_SIZE);
+
+	ret = sg_alloc_table_from_pages(sgt, pages, n_pages, 0,
+					size_align, GFP_KERNEL);
+	if (ret) {
+		dev_err(dev, "failed to alloca sg table:%d\n", ret);
+		goto fail_table_alloc;
+	}
+	sgt->nents = dma_map_sg_attrs(dev, sgt->sgl, sgt->orig_nents,
+				      DMA_BIDIRECTIONAL,
+				      DMA_ATTR_SKIP_CPU_SYNC);
+	if (!sgt->nents) {
+		dev_err(dev, "failed to dma sg map\n");
+		goto fail_map;
+	}
+
+	dma_addr = sg_dma_address(sgt->sgl);
+	ret = dma_declare_coherent_memory(dev, smem_dev->smem_base,
+					  dma_addr, size_align,
+					  DMA_MEMORY_EXCLUSIVE);
+	if (ret) {
+		dev_err(dev, "Unable to declare smem  memory:%d\n", ret);
+		goto fail_map;
+	}
+
+	dev_info(dev, "Coherent mem pa:%pad/%pad, size:%d\n",
+		 &smem_dev->smem_base, &dma_addr, size_align);
+
+	smem_dev->smem_size = size_align;
+	smem_dev->smem_pages = pages;
+	smem_dev->smem_dma_base = dma_addr;
+
+	return 0;
+
+fail_map:
+	sg_free_table(sgt);
+fail_table_alloc:
+	while (n_pages--)
+		__free_page(pages[n_pages]);
+	kfree(pages);
+
+	return -ENOMEM;
+}
+
+/* DMA memory related helper functions */
+static void mtk_fd_memdev_release(struct device *dev)
+{
+	vb2_dma_contig_clear_max_seg_size(dev);
+}
+
+static struct device *mtk_fd_alloc_smem_dev(struct device *dev,
+					     const char *name)
+{
+	struct device *child;
+	int ret;
+
+	child = devm_kzalloc(dev, sizeof(*child), GFP_KERNEL);
+	if (!child)
+		return NULL;
+
+	child->parent = dev;
+	child->iommu_group = dev->iommu_group;
+	child->release = mtk_fd_memdev_release;
+	dev_set_name(child, name);
+	set_dma_ops(child, get_dma_ops(dev));
+	child->dma_mask = dev->dma_mask;
+	ret = dma_set_coherent_mask(child, DMA_BIT_MASK(32));
+	if (ret)
+		return NULL;
+
+	vb2_dma_contig_set_max_seg_size(child, DMA_BIT_MASK(32));
+
+	if (device_register(child)) {
+		device_del(child);
+		return NULL;
+	}
+
+	return child;
+}
+
+int mtk_fd_reserved_memory_init(struct mtk_fd_dev *fd_dev)
+{
+	struct device *dev = &fd_dev->pdev->dev;
+	struct mtk_fd_smem_dev *smem_dev;
+	int ret;
+
+	/* Allocate context */
+	smem_dev = devm_kzalloc(dev, sizeof(*smem_dev), GFP_KERNEL);
+	if (!smem_dev)
+		return -ENOMEM;
+
+	smem_dev->dev = mtk_fd_alloc_smem_dev(dev, "fd-smem");
+	if (!smem_dev->dev) {
+		dev_err(dev, "failed to alloc smem device\n");
+		return -ENODEV;
+	}
+	dev_set_drvdata(smem_dev->dev, smem_dev);
+	fd_dev->smem_alloc_dev = smem_dev->dev;
+
+	ret = mtk_fd_reserved_drm_sg_init(smem_dev);
+	if (ret)
+		return ret;
+
+	mtk_fd_smem_setup_dma_ops(smem_dev->dev, &smem_dma_ops);
+
 	return 0;
 }
 

@@ -22,7 +22,6 @@
 #include <media/videobuf2-v4l2.h>
 
 #include "mtk_fd-hw.h"
-#include "mtk_fd-smem.h"
 
 #define MTK_FD_PIPE_ID_STREAM_0				0
 #define MTK_FD_PIPE_ID_STREAM_1				1
@@ -168,7 +167,7 @@ struct mtk_fd_pipe {
 	struct media_pipeline pipeline;
 	struct v4l2_subdev subdev;
 	struct v4l2_subdev_fh *fh;
-	struct mtk_fd_smem_dev *smem_alloc_dev;
+	struct device *smem_alloc_dev;
 	atomic_t pipe_job_sequence;
 	struct mtk_fd_pipe_job_info pipe_job_infos[VB2_MAX_FRAME];
 	int num_pipe_job_infos;
@@ -185,7 +184,7 @@ struct mtk_fd_dev {
 	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
 	struct mtk_fd_pipe fd_pipe[MTK_FD_PIPE_ID_TOTAL_NUM];
-	struct mtk_fd_smem_dev smem_alloc_dev;
+	struct device *smem_alloc_dev;
 	struct mtk_fd_hw fd_hw;
 };
 
@@ -217,7 +216,7 @@ int mtk_fd_pipe_init(struct mtk_fd_pipe *fd_pipe,
 		     struct mtk_fd_pipe_desc *setting,
 		     struct media_device *media_dev,
 		     struct v4l2_device *v4l2_dev,
-		     struct mtk_fd_smem_dev *smem_alloc_dev);
+		     struct device *smem_alloc_dev);
 
 int mtk_fd_pipe_release(struct mtk_fd_pipe *fd_pipe);
 

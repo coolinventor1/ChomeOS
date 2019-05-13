@@ -2012,6 +2012,7 @@ int hci_get_dev_info(void __user *arg)
 	}
 	di.link_policy = hdev->link_policy;
 	di.link_mode   = hdev->link_mode;
+	di.is_usb_alt6 = hdev->is_usb_alt6;
 
 	memcpy(&di.stat, &hdev->stat, sizeof(di.stat));
 	memcpy(&di.features, &hdev->features, sizeof(di.features));

@@ -3031,6 +3031,21 @@ static int btusb_config_oob_wake(struct hci_dev *hdev)
 }
 #endif
 
+static void btusb_check_alt6_support(struct btusb_data *data,
+					struct hci_dev *hdev)
+{
+	int i;
+
+	for (i = 0; i < data->isoc->num_altsetting; i++) {
+		if (data->isoc->altsetting[i].desc.bAlternateSetting == 6) {
+			hdev->is_usb_alt6 = true;
+			return;
+		}
+	}
+
+	hdev->is_usb_alt6 = false;
+}
+
 static int btusb_probe(struct usb_interface *intf,
 		       const struct usb_device_id *id)
 {
@@ -3359,6 +3374,7 @@ static int btusb_probe(struct usb_interface *intf,
 	if (err < 0)
 		goto out_free_dev;
 
+	btusb_check_alt6_support(data, hdev);
 	usb_set_intfdata(intf, data);
 
 	return 0;

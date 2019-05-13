@@ -286,6 +286,7 @@ struct hci_dev {
 	__u8		ssp_debug_mode;
 	__u8		hw_error_code;
 	__u32		clock;
+	bool		is_usb_alt6;
 
 	__u16		devid_source;
 	__u16		devid_vendor;

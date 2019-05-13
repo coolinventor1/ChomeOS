@@ -33,6 +33,8 @@
 #endif
 
 #include "mtk_fd-dev.h"
+#include "mtk_fd-smem.h"
+
 #define FD_DRVNAME	"mtk-fd-4.0"
 
 static int mtk_fd_wait_irq(struct mtk_fd_hw *fd_hw)
@@ -107,7 +109,7 @@ static int mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
 	ret = mtk_fd_pipe_job_finish(fd_pipe, fd_param->frame_id, vbf_state);
 
 	if (ret)
-		dev_dbg(&fd_dev->pdev->dev, "%s: finish CB failed(%d)\n",
+		dev_err(&fd_dev->pdev->dev, "%s: finish CB failed(%d)\n",
 			__func__, ret);
 
 	return ret;
@@ -115,20 +117,20 @@ static int mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
 
 static dma_addr_t mtk_fd_hw_alloc_rs_buf(struct mtk_fd_hw *fd_hw)
 {
-	u64 va;
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-
+	struct device *dev = &fd_dev->pdev->dev;
+	void *va;
 	dma_addr_t dma_handle;
-	u32 size = RS_BUF_SIZE_MAX;
 
-	va = (uint64_t)dma_alloc_coherent(&fd_dev->pdev->dev, size, &dma_handle,
-					  GFP_KERNEL);
-	if (va == 0) {
-		dev_err(&fd_dev->pdev->dev, "dma_alloc null va!\n");
-		return va;
+	va = dma_alloc_coherent(dev, RS_BUF_SIZE_MAX, &dma_handle, GFP_KERNEL);
+	if (!va) {
+		dev_err(dev, "fail to alloc dma buffer!\n");
+		return -ENOMEM;
 	}
 
-	memset((uint8_t *)va, 0, size);
+	memset((uint8_t *)va, 0, RS_BUF_SIZE_MAX);
+	fd_dev->fd_rs_dma_buf = va;
+	fd_dev->fd_rs_dma_handle = dma_handle;
 
 	return dma_handle;
 }
@@ -136,47 +138,31 @@ static dma_addr_t mtk_fd_hw_alloc_rs_buf(struct mtk_fd_hw *fd_hw)
 static int mtk_fd_hw_get_scp_mem(struct mtk_fd_hw *fd_hw,
 				 struct fd_buffer *scp_mem)
 {
-	u32 size;
-	u32 size_align;
-	struct sg_table *sgt;
-	int n_pages;
-	int i;
-	int ret;
-	struct page **pages;
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct platform_device *pdev = fd_dev->pdev;
+	struct device *dev = &fd_dev->pdev->dev;
+	u32 size;
+	dma_addr_t addr;
 
 	scp_mem->va = scp_get_reserved_mem_virt(SCP_FD_MEM_ID);
 	scp_mem->pa = scp_get_reserved_mem_phys(SCP_FD_MEM_ID);
-	size = (u32)scp_get_reserved_mem_size(SCP_FD_MEM_ID);
+	size = PAGE_ALIGN(scp_get_reserved_mem_size(SCP_FD_MEM_ID));
 
 	if (scp_mem->va != 0 && size > 0)
 		memset((void *)scp_mem->va, 0, size);
+	else
+		return -ENOMEM;
 
-	sgt = &fd_hw->sgtable;
-	sg_alloc_table(sgt, 1, GFP_KERNEL);
-
-	size_align = round_up(size, PAGE_SIZE);
-	n_pages = size_align >> PAGE_SHIFT;
-
-	pages = kmalloc_array(n_pages, sizeof(struct page *), GFP_KERNEL);
-
-	for (i = 0; i < n_pages; i++)
-		pages[i] = phys_to_page(scp_mem->pa + i * PAGE_SIZE);
-	ret = sg_alloc_table_from_pages(sgt, pages, n_pages,
-					0, size_align, GFP_KERNEL);
-
-	if (ret) {
-		dev_err(&pdev->dev, "failed to get allocate sg table\n");
-		kfree(pages);
-		return -EINVAL;
+	/* get iova address */
+	addr = dma_map_page_attrs(dev, phys_to_page(scp_mem->pa), 0,
+				  size, DMA_BIDIRECTIONAL,
+				  DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(dev, addr)) {
+		scp_mem->pa = 0;
+		dev_err(dev, "Failed to map scp iova\n");
+		return -ENOMEM;
 	}
-
-	dma_map_sg_attrs(&pdev->dev, sgt->sgl, sgt->nents,
-			 DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-	scp_mem->iova = sg_dma_address(sgt->sgl);
-	kfree(pages);
-
+	scp_mem->iova = addr;
+	fd_dev->fd_smem_dma_handle = addr;
 	return 0;
 }
 
@@ -266,6 +252,25 @@ static int mtk_fd_load_scp(struct mtk_fd_hw *fd_hw)
 	return ret;
 }
 
+static void mtk_fd_free_dma_handle(struct mtk_fd_dev *fd_dev)
+{
+	uint32_t pg_size = PAGE_ALIGN(scp_get_reserved_mem_size(SCP_FD_MEM_ID));
+
+	if (!IS_ERR(fd_dev->fd_rs_dma_buf)) {
+		dma_free_coherent(&fd_dev->pdev->dev, RS_BUF_SIZE_MAX,
+				  fd_dev->fd_rs_dma_buf,
+				  fd_dev->fd_rs_dma_handle);
+	}
+
+	if (fd_dev->fd_smem_dma_handle) {
+		dma_unmap_page_attrs(&fd_dev->pdev->dev,
+				     fd_dev->fd_smem_dma_handle,
+				     pg_size,
+				     DMA_BIDIRECTIONAL,
+				     DMA_ATTR_SKIP_CPU_SYNC);
+	}
+}
+
 static int mtk_fd_hw_enable(struct mtk_fd_hw *fd_hw)
 {
 	int ret;
@@ -275,16 +280,10 @@ static int mtk_fd_hw_enable(struct mtk_fd_hw *fd_hw)
 		return ret;
 
 	ret = mtk_fd_send_ipi_init(fd_hw, fd_hw->scp_pdev);
-	if (ret)
+	if (ret) {
+		mtk_fd_free_dma_handle(mtk_fd_hw_to_dev(fd_hw));
 		return ret;
-
-	return 0;
-}
-
-static int mtk_fd_hw_disable(struct mtk_fd_hw *fd_hw)
-{
-	atomic_set(&fd_hw->fd_user_cnt, 0);
-	sg_free_table(&fd_hw->sgtable);
+	}
 
 	return 0;
 }
@@ -303,10 +302,16 @@ int mtk_fd_hw_connect(struct mtk_fd_hw *fd_hw)
 	usercount = atomic_inc_return(&fd_hw->fd_user_cnt);
 
 	if (usercount == 1) {
-		pm_runtime_get_sync(&fd_dev->pdev->dev);
+		dev_dbg(&fd_dev->pdev->dev,
+			"%s: mtk_fd_hw_enable\n", __func__);
 
-		if (mtk_fd_hw_enable(fd_hw))
+		pm_runtime_get_sync(&fd_dev->pdev->dev);
+		if (mtk_fd_hw_enable(fd_hw)) {
+			pm_runtime_put_sync(&fd_dev->pdev->dev);
+			atomic_dec_return(&fd_hw->fd_user_cnt);
+			mutex_unlock(&fd_hw->fd_hw_lock);
 			return -EINVAL;
+		}
 		fd_hw->state = FD_INI;
 	}
 
@@ -331,7 +336,7 @@ int mtk_fd_hw_job_exec(struct mtk_fd_hw *fd_hw, struct fd_hw_param *fd_param)
 	ret = mtk_fd_send_ipi_cmd(fd_hw->scp_pdev, fd_param);
 	if (ret) {
 		mutex_unlock(&fd_hw->fd_hw_lock);
-		dev_dbg(&fd_dev->pdev->dev, "Failed to send FD ipi command\n");
+		dev_err(&fd_dev->pdev->dev, "Failed to send FD ipi command\n");
 		mtk_fd_hw_job_finish(fd_hw, fd_param, VB2_BUF_STATE_ERROR);
 		return ret;
 	}
@@ -357,22 +362,31 @@ int mtk_fd_hw_job_exec(struct mtk_fd_hw *fd_hw, struct fd_hw_param *fd_param)
 int mtk_fd_hw_disconnect(struct mtk_fd_hw *fd_hw)
 {
 	struct mtk_fd_dev *fd_dev;
+	s32 usercount;
 
 	fd_dev = mtk_fd_hw_to_dev(fd_hw);
 	mutex_lock(&fd_hw->fd_hw_lock);
 
 	dev_dbg(&fd_dev->pdev->dev, "release fd_hw: 0x%p\n", fd_hw);
 
-	if (atomic_dec_and_test(&fd_hw->fd_user_cnt)) {
+	usercount = atomic_read(&fd_hw->fd_user_cnt);
+	dev_dbg(&fd_dev->pdev->dev, "%s: usercount = %d\n",
+		__func__, atomic_read(&fd_hw->fd_user_cnt));
+
+	if (usercount == 1) {
+		dev_dbg(&fd_dev->pdev->dev,
+			"%s: mtk_fd_hw_disable\n", __func__);
 		if (fd_hw->state == FD_ENQ)
 			mtk_fd_wait_irq(fd_hw);
 
-		mtk_fd_hw_disable(fd_hw);
+		mtk_fd_free_dma_handle(fd_dev);
+		sg_free_table(&fd_hw->sgtable);
 		pm_runtime_put_sync(&fd_dev->pdev->dev);
 	}
+	atomic_dec_return(&fd_hw->fd_user_cnt);
 
-	dev_dbg(&fd_dev->pdev->dev, "usercount = %d\n",
-		atomic_read(&fd_hw->fd_user_cnt));
+	dev_dbg(&fd_dev->pdev->dev, "%s: usercount = %d\n",
+		__func__, atomic_read(&fd_hw->fd_user_cnt));
 	mutex_unlock(&fd_hw->fd_hw_lock);
 
 	return 0;
@@ -383,7 +397,6 @@ static int mtk_fd_probe(struct platform_device *pdev)
 	struct mtk_fd_dev *fd_dev;
 	struct mtk_fd_hw *fd_hw;
 	struct device_node *node;
-	struct platform_device *larb_pdev;
 	int irq_num;
 	int ret;
 
@@ -406,23 +419,11 @@ static int mtk_fd_probe(struct platform_device *pdev)
 	ret = request_irq(irq_num, (irq_handler_t)mtk_fd_irq,
 			  IRQF_TRIGGER_NONE, FD_DRVNAME, fd_hw);
 	if (ret) {
-		dev_dbg(&pdev->dev, "%s request_irq fail, irq=%d\n",
+		dev_err(&pdev->dev, "%s request_irq fail, irq=%d\n",
 			__func__, irq_num);
 		return ret;
 	}
 	dev_dbg(&pdev->dev, "irq_num=%d\n", irq_num);
-
-	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 0);
-	if (!node) {
-		dev_err(&pdev->dev, "no mediatek, larb found");
-		return -EINVAL;
-	}
-	larb_pdev = of_find_device_by_node(node);
-	if (!larb_pdev) {
-		dev_err(&pdev->dev, "no mediatek, larb device found");
-		return -EINVAL;
-	}
-	fd_hw->larb_dev = &larb_pdev->dev;
 
 	node = pdev->dev.of_node;
 	if (!node) {
@@ -452,13 +453,27 @@ static int mtk_fd_probe(struct platform_device *pdev)
 	mutex_init(&fd_hw->fd_hw_lock);
 	fd_hw->fd_irq_result = 0;
 
-	ret = mtk_fd_dev_v4l2_init(fd_dev);
-	if (ret)
-		dev_err(&pdev->dev, "v4l2 init failed: %d\n", ret);
+	ret = mtk_fd_reserved_memory_init(fd_dev);
+	if (ret) {
+		dev_err(&pdev->dev, "memory init failed: %d\n", ret);
+		goto err_init;
+	}
 
-	dev_info(&pdev->dev, "Mediatek Camera FD driver probe.\n");
+	ret = mtk_fd_dev_v4l2_init(fd_dev);
+	if (ret) {
+		dev_err(&pdev->dev, "v4l2 init failed: %d\n", ret);
+		goto err_init;
+	}
+
+	dev_dbg(&pdev->dev, "Mediatek Camera FD driver probe.\n");
 
 	return 0;
+
+err_init:
+	if (fd_dev->smem_alloc_dev)
+		device_unregister(fd_dev->smem_alloc_dev);
+
+	return ret;
 }
 
 static int mtk_fd_remove(struct platform_device *pdev)
@@ -486,17 +501,17 @@ static int mtk_fd_remove(struct platform_device *pdev)
 static int mtk_fd_suspend(struct device *dev)
 {
 	struct mtk_fd_dev *fd_dev;
-	int ret;
 
 	if (pm_runtime_suspended(dev))
 		return 0;
 
 	fd_dev = dev_get_drvdata(dev);
+	dev_dbg(&fd_dev->pdev->dev, "%s: usercount = %d",
+		__func__, atomic_read(&fd_dev->fd_hw.fd_user_cnt));
 
 	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) > 0) {
-		ret = pm_runtime_put_sync(fd_dev->fd_hw.larb_dev);
+		dev_dbg(&fd_dev->pdev->dev, "%s: close clock\n", __func__);
 		clk_disable_unprepare(fd_dev->fd_hw.fd_clk);
-		return ret;
 	}
 	return 0;
 }
@@ -510,20 +525,17 @@ static int mtk_fd_resume(struct device *dev)
 		return 0;
 
 	fd_dev = dev_get_drvdata(dev);
+	dev_dbg(&fd_dev->pdev->dev, "%s: usercount = %d",
+		__func__, atomic_read(&fd_dev->fd_hw.fd_user_cnt));
 
 	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) > 0) {
-		ret = pm_runtime_get_sync(fd_dev->fd_hw.larb_dev);
-		if (ret) {
-			dev_dbg(&fd_dev->pdev->dev, "open larb clk failed\n");
-			return ret;
-		}
+		dev_dbg(&fd_dev->pdev->dev, "%s: open clock\n", __func__);
 
 		ret = clk_prepare_enable(fd_dev->fd_hw.fd_clk);
-		if (ret) {
+		if (ret < 0) {
 			dev_dbg(&fd_dev->pdev->dev, "open fd clk failed\n");
 			return ret;
 		}
-		return ret;
 	}
 
 	return 0;

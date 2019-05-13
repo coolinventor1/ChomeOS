@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d84b2bb_5412da31",
+        "filename": "arch/arm64/mm/dma-mapping.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-13T06:38:05Z",
+      "side": 1,
+      "message": "Unnecessary (and incorrect) change.",
+      "revId": "f4e11daac576208af62a4ac743cdb8a1e4e46d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df390568_d81cfbcf",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-13T06:38:05Z",
+      "side": 1,
+      "message": "Missing space after \u0026.",
+      "revId": "f4e11daac576208af62a4ac743cdb8a1e4e46d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

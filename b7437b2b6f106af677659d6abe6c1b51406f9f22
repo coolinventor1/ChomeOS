@@ -22,6 +22,30 @@
       "revId": "b7437b2b6f106af677659d6abe6c1b51406f9f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e13832_00e5a512",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-05-14T05:16:15Z",
+      "side": 1,
+      "message": "The problem was that q-\u003edev wasn\u0027t initialized.",
+      "parentUuid": "a4d6ef00_450243a6",
+      "range": {
+        "startLine": 1223,
+        "startChar": 15,
+        "endLine": 1223,
+        "endChar": 32
+      },
+      "revId": "b7437b2b6f106af677659d6abe6c1b51406f9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

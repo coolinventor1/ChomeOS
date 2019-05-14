@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09db37b3_96634050",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 125
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-14T02:48:14Z",
+      "side": 1,
+      "message": "Let\u0027s attach this to b:126008306, along with the rest of the dtsi patches.",
+      "revId": "53c73ec34fc8006c756ed7a597efac8a767de972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

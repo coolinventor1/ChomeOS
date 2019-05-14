@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c25f7f3_33499276",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-14T21:58:01Z",
+      "side": 1,
+      "message": "72500",
+      "range": {
+        "startLine": 499,
+        "startChar": 18,
+        "endLine": 499,
+        "endChar": 24
+      },
+      "revId": "ae6e66af92f93483a920f519d4dce0fd2388216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

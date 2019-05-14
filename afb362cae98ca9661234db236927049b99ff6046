@@ -52,6 +52,24 @@
       "revId": "afb362cae98ca9661234db236927049b99ff6046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9129f68_b04cb2f8",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-14T18:25:41Z",
+      "side": 1,
+      "message": "Agreed on avoiding memory barriers.\n\nHow about using a spinlock to reduce the mutex overhead? spin_is_locked() could be used here instead of spin_trylock() + spin_unlock() to avoid spinning when the lock is held by  rk3288_dmcfreq_work().",
+      "parentUuid": "d0ffc5ce_aaa0051d",
+      "revId": "afb362cae98ca9661234db236927049b99ff6046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

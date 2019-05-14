@@ -70,6 +70,24 @@
       "revId": "afb362cae98ca9661234db236927049b99ff6046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5ab0b5_43729cae",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-14T19:48:42Z",
+      "side": 1,
+      "message": "spin_is_locked() won\u0027t work.  The docs say \"This function is NOT required to provide any memory ordering guarantees\", so I think that means it\u0027s just like a boolean.  It also talks about how in general you shouldn\u0027t use it.  ;-)\n\nI tried spin_trylock() but, unfortunately, I can\u0027t hold the spinlock the whole time of rk3288_dmcfreq_work() because then I get a \"scheduling while atomic\".  ...so I could switch to a spinlock and _then_ use that to protect a boolean that says whether rk3288_dmcfreq_work() is running (like how patch set #1 did but with a spinlock instead of a mutex).  Is that what you want me to do?",
+      "parentUuid": "c9129f68_b04cb2f8",
+      "revId": "afb362cae98ca9661234db236927049b99ff6046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

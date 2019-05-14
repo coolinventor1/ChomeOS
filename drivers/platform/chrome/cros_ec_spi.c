@@ -22,9 +22,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
-
 #include <uapi/linux/sched/types.h>
-
 
 /* The header byte, which follows the preamble */
 #define EC_MSG_HEADER			0xec
@@ -79,16 +77,14 @@
  *      is sent when we want to turn on CS at the start of a transaction.
  * @end_of_msg_delay: used to set the delay_usecs on the spi_transfer that
  *      is sent when we want to turn off CS at the end of a transaction.
- * @high_pri_worker: Used to give work to high_pri_thread.
- * @high_pri_thread: We'll do our transfers here to reduce preemption problems.
+ * @high_pri_worker: Used to schedule high priority work.
  */
 struct cros_ec_spi {
 	struct spi_device *spi;
 	s64 last_transfer_ns;
 	unsigned int start_of_msg_delay;
 	unsigned int end_of_msg_delay;
-	struct kthread_worker high_pri_worker;
-	struct task_struct *high_pri_thread;
+	struct kthread_worker *high_pri_worker;
 };
 
 typedef int (*cros_ec_xfer_fn_t) (struct cros_ec_device *ec_dev,
@@ -678,7 +674,7 @@ static int cros_ec_xfer_high_pri(struct cros_ec_device *ec_dev,
 	 * context switched out for too long and the EC giving up on
 	 * the transfer.
 	 */
-	kthread_queue_work(&ec_spi->high_pri_worker, &params.work);
+	kthread_queue_work(ec_spi->high_pri_worker, &params.work);
 	kthread_flush_work(&params.work);
 
 	return params.ret;
@@ -711,12 +707,9 @@ static void cros_ec_spi_dt_probe(struct cros_ec_spi *ec_spi, struct device *dev)
 		ec_spi->end_of_msg_delay = val;
 }
 
-static void cros_ec_spi_high_pri_release(struct device *dev, void *res)
+static void cros_ec_spi_high_pri_release(void *worker)
 {
-	struct cros_ec_spi *ec_spi = *(struct cros_ec_spi **)res;
-
-	kthread_stop(ec_spi->high_pri_thread);
-	kthread_destroy_worker(&ec_spi->high_pri_worker);
+	kthread_destroy_worker(worker);
 }
 
 static int cros_ec_spi_devm_high_pri_alloc(struct device *dev,
@@ -725,44 +718,26 @@ static int cros_ec_spi_devm_high_pri_alloc(struct device *dev,
 	struct sched_param sched_priority = {
 		.sched_priority = MAX_RT_PRIO - 1,
 	};
-	struct cros_ec_spi **ptr;
 	int err = 0;
 
-	ptr = devres_alloc(cros_ec_spi_high_pri_release, sizeof(*ptr),
-			   GFP_KERNEL);
-	if (!ptr)
-		return -ENOMEM;
-	*ptr = ec_spi;
+	ec_spi->high_pri_worker =
+		kthread_create_worker(0, "cros_ec_spi_high_pri");
 
-	kthread_init_worker(&ec_spi->high_pri_worker);
-	ec_spi->high_pri_thread = kthread_create(kthread_worker_fn,
-						 &ec_spi->high_pri_worker,
-						 "cros_ec_spi_high_pri");
-	if (IS_ERR(ec_spi->high_pri_thread)) {
-		err = PTR_ERR(ec_spi->high_pri_thread);
-		dev_err(dev, "Can't create cros_ec high pri thread: %d\n", err);
-		goto err_worker_initted;
+	if (IS_ERR(ec_spi->high_pri_worker)) {
+		err = PTR_ERR(ec_spi->high_pri_worker);
+		dev_err(dev, "Can't create cros_ec high pri worker: %d\n", err);
+		return err;
 	}
 
-	err = sched_setscheduler_nocheck(ec_spi->high_pri_thread,
+	err = devm_add_action_or_reset(dev, cros_ec_spi_high_pri_release,
+				       ec_spi->high_pri_worker);
+	if (err)
+		return err;
+
+	err = sched_setscheduler_nocheck(ec_spi->high_pri_worker->task,
 					 SCHED_FIFO, &sched_priority);
-	if (err) {
+	if (err)
 		dev_err(dev, "Can't set cros_ec high pri priority: %d\n", err);
-		goto err_thread_created;
-	}
-
-	wake_up_process(ec_spi->high_pri_thread);
-
-	devres_add(dev, ptr);
-
-	return 0;
-
-err_thread_created:
-	kthread_stop(ec_spi->high_pri_thread);
-
-err_worker_initted:
-	kthread_destroy_worker(&ec_spi->high_pri_worker);
-	devres_free(ptr);
 	return err;
 }
 

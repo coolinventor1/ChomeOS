@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a468c7a_0529cdbf",
+        "filename": "arch/arm64/mm/dma-mapping.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-05-14T06:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d84b2bb_5412da31",
+      "revId": "f4e11daac576208af62a4ac743cdb8a1e4e46d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df390568_d81cfbcf",
         "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
         "patchSetId": 104
@@ -33,6 +51,24 @@
       "revId": "f4e11daac576208af62a4ac743cdb8a1e4e46d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7fa9f7_8db8213d",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-05-14T06:00:46Z",
+      "side": 1,
+      "message": "I fixed it in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1610388/1 (The patch has been split like the original CLs.)",
+      "parentUuid": "df390568_d81cfbcf",
+      "revId": "f4e11daac576208af62a4ac743cdb8a1e4e46d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

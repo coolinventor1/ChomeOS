@@ -1863,16 +1863,18 @@ static int sha1_digest(u8 *sha1_input, unsigned int size, u8 *output_av)
 	struct crypto_shash *tfm;
 	int err;
 
-	desc = kzalloc(sizeof(*desc) + crypto_shash_descsize(tfm), GFP_KERNEL);
-	if (!desc)
-		return -ENOMEM;
-
 	tfm = crypto_alloc_shash("sha1", 0, 0);
 	if (IS_ERR(tfm)) {
 		DRM_ERROR("crypto_alloc_shash sha1 failed");
-		kfree(desc);
 		return PTR_ERR(tfm);
 	}
+
+	desc = kzalloc(sizeof(*desc) + crypto_shash_descsize(tfm), GFP_KERNEL);
+	if (!desc) {
+		crypto_free_shash(tfm);
+		return -ENOMEM;
+	}
+
 	desc->tfm = tfm;
 	DRM_DEBUG_DRIVER("[%s]crypto_shash_digest start", __func__);
 	err = crypto_shash_digest(desc, sha1_input, size, output_av);

@@ -32,7 +32,7 @@ config MTK_SENINF
 	    MT8183 SOCs. It is able to handle multiple cameras
 	    at the same time.
 
-		Choose y if you want to use Mediatek SoCs to create image
-		capture application such as video recording and still image
-		capture.
+	    Choose y if you want to use Mediatek SoCs to create image
+	    capture application such as video recording and still image
+	    capture.
 

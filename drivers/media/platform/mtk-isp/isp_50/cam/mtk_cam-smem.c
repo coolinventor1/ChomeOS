@@ -1,20 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <asm/cacheflush.h>
-#include <media/videobuf2-dma-contig.h>
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/iommu.h>
@@ -22,12 +10,11 @@
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
 #include <linux/platform_device.h>
+#include <linux/platform_data/mtk_scp.h>
+#include <media/videobuf2-dma-contig.h>
 
 #include "mtk_cam-smem.h"
 
-#define MTK_CAM_SMEM_DEV_NAME "cam-smem"
-
-static struct reserved_mem *cam_reserved_smem;
 static struct dma_map_ops smem_dma_ops;
 
 struct mtk_cam_smem_dev {
@@ -76,8 +63,8 @@ dma_addr_t mtk_cam_smem_iova_to_scp_addr(struct device *dev,
 
 static int mtk_cam_smem_get_sgtable(struct device *dev,
 				    struct sg_table *sgt,
-	void *cpu_addr, dma_addr_t dma_addr,
-	size_t size, unsigned long attrs)
+				    void *cpu_addr, dma_addr_t dma_addr,
+				    size_t size, unsigned long attrs)
 {
 	struct mtk_cam_smem_dev *smem_dev = dev_get_drvdata(dev);
 	size_t pages_count = PAGE_ALIGN(size) >> PAGE_SHIFT;
@@ -85,7 +72,7 @@ static int mtk_cam_smem_get_sgtable(struct device *dev,
 	u32 pages_start = (scp_addr - smem_dev->smem_base) >> PAGE_SHIFT;
 
 	dev_dbg(dev,
-		"%s:page:%u va:%pK scp addr:%pad, aligned size:%d pages:%u\n",
+		"%s:page:%u va:%pK scp addr:%pad, aligned size:%zu pages:%zu\n",
 		__func__, pages_start, cpu_addr, &scp_addr, size, pages_count);
 
 	return sg_alloc_table_from_pages(sgt,
@@ -136,16 +123,14 @@ static void mtk_cam_smem_sync_sg_for_device(struct device *dev,
 	__dma_map_area(cpu_addr, sgl->length, dir);
 }
 
-static int mtk_cam_smem_setup_dma_ops(struct device *dev,
-				      struct dma_map_ops *smem_ops)
+static void mtk_cam_smem_setup_dma_ops(struct device *dev,
+				       struct dma_map_ops *smem_ops)
 {
 	memcpy((void *)smem_ops, dev->dma_ops, sizeof(*smem_ops));
 	smem_ops->get_sgtable = mtk_cam_smem_get_sgtable;
 	smem_ops->sync_sg_for_device = mtk_cam_smem_sync_sg_for_device;
 	smem_ops->sync_sg_for_cpu = mtk_cam_smem_sync_sg_for_cpu;
 	set_dma_ops(dev, smem_ops);
-
-	return 0;
 }
 
 static int mtk_cam_reserved_drm_sg_init(struct mtk_cam_smem_dev *smem_dev)
@@ -157,6 +142,17 @@ static int mtk_cam_reserved_drm_sg_init(struct mtk_cam_smem_dev *smem_dev)
 	dma_addr_t dma_addr;
 	unsigned int i;
 	int ret;
+
+	smem_dev->smem_base = scp_get_reserve_mem_phys(SCP_ISP_MEM2_ID);
+	smem_dev->smem_size = scp_get_reserve_mem_size(SCP_ISP_MEM2_ID);
+	if (!smem_dev->smem_base || !smem_dev->smem_size)
+		return -EPROBE_DEFER;
+
+	dev_info(dev, "%s dev:0x%pK base:%pad size:%u MiB\n",
+		 __func__,
+		 smem_dev->dev,
+		 &smem_dev->smem_base,
+		 (smem_dev->smem_size / SZ_1M));
 
 	size_align = PAGE_ALIGN(smem_dev->smem_size);
 	n_pages = size_align >> PAGE_SHIFT;
@@ -186,12 +182,13 @@ static int mtk_cam_reserved_drm_sg_init(struct mtk_cam_smem_dev *smem_dev)
 	ret = dma_declare_coherent_memory(dev, smem_dev->smem_base,
 					  dma_addr, size_align,
 					  DMA_MEMORY_EXCLUSIVE);
+	if (ret) {
+		dev_err(dev, "Unable to declare smem  memory:%d\n", ret);
+		goto fail_map;
+	}
 
-	if (ret)
-		dev_err(dev, "Unable to declare smem  memory:\n", ret);
-	else
-		dev_info(dev, "Coherent mem pa:%pad/%pad, size:%d\n",
-			 &smem_dev->smem_base, &dma_addr, size_align);
+	dev_info(dev, "Coherent mem pa:%pad/%pad, size:%d\n",
+		 &smem_dev->smem_base, &dma_addr, size_align);
 
 	smem_dev->smem_size = size_align;
 	smem_dev->smem_pages = pages;
@@ -205,6 +202,7 @@ fail_table_alloc:
 	while (n_pages--)
 		__free_page(pages[n_pages]);
 	kfree(pages);
+
 	return -ENOMEM;
 }
 
@@ -212,14 +210,13 @@ fail_table_alloc:
 static void mtk_cam_memdev_release(struct device *dev)
 {
 	vb2_dma_contig_clear_max_seg_size(dev);
-	of_reserved_mem_device_release(dev);
 }
 
 static struct device *mtk_cam_alloc_smem_dev(struct device *dev,
 					     const char *name)
 {
 	struct device *child;
-	int rc = 0;
+	int ret;
 
 	child = devm_kzalloc(dev, sizeof(*child), GFP_KERNEL);
 	if (!child)
@@ -231,7 +228,10 @@ static struct device *mtk_cam_alloc_smem_dev(struct device *dev,
 	dev_set_name(child, name);
 	set_dma_ops(child, get_dma_ops(dev));
 	child->dma_mask = dev->dma_mask;
-	rc = dma_set_coherent_mask(child, DMA_BIT_MASK(32));
+	ret = dma_set_coherent_mask(child, DMA_BIT_MASK(32));
+	if (ret)
+		return NULL;
+
 	vb2_dma_contig_set_max_seg_size(child, DMA_BIT_MASK(32));
 
 	if (device_register(child)) {
@@ -242,58 +242,63 @@ static struct device *mtk_cam_alloc_smem_dev(struct device *dev,
 	return child;
 }
 
+static int mtk_cam_composer_dma_init(struct mtk_isp_p1_ctx *isp_ctx)
+{
+	struct isp_p1_device *p1_dev = p1_ctx_to_dev(isp_ctx);
+	struct device *dev = &p1_dev->pdev->dev;
+	u32 size;
+	dma_addr_t addr;
+
+	isp_ctx->scp_mem_pa = scp_get_reserve_mem_phys(SCP_ISP_MEM_ID);
+	size = PAGE_ALIGN(scp_get_reserve_mem_size(SCP_ISP_MEM_ID));
+	if (!isp_ctx->scp_mem_pa || !size)
+		return -EPROBE_DEFER;
+
+	dev_info(dev, "scp addr:%pad size:0x%x\n", &isp_ctx->scp_mem_pa, size);
+
+	/* get iova address */
+	addr = dma_map_page_attrs(dev, phys_to_page(isp_ctx->scp_mem_pa), 0,
+				  size, DMA_BIDIRECTIONAL,
+				  DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(dev, addr)) {
+		isp_ctx->scp_mem_pa = 0;
+		dev_err(dev, "Failed to map scp iova\n");
+		return -ENOMEM;
+	}
+
+	isp_ctx->scp_mem_iova = addr;
+
+	return 0;
+}
+
 int mtk_cam_reserved_memory_init(struct isp_p1_device *p1_dev)
 {
 	struct device *dev = &p1_dev->pdev->dev;
 	struct mtk_cam_smem_dev *smem_dev;
+	int ret;
+
+	ret = mtk_cam_composer_dma_init(&p1_dev->isp_ctx);
+	if (ret)
+		return ret;
 
 	/* Allocate context */
 	smem_dev = devm_kzalloc(dev, sizeof(*smem_dev), GFP_KERNEL);
 	if (!smem_dev)
 		return -ENOMEM;
 
-	smem_dev->dev = mtk_cam_alloc_smem_dev(dev, MTK_CAM_SMEM_DEV_NAME);
+	smem_dev->dev = mtk_cam_alloc_smem_dev(dev, "cam-smem");
 	if (!smem_dev->dev) {
 		dev_err(dev, "failed to alloc smem device\n");
 		return -ENODEV;
 	}
 	dev_set_drvdata(smem_dev->dev, smem_dev);
-	p1_dev->cam_dev->smem_dev = smem_dev->dev;
+	p1_dev->cam_dev.smem_dev = smem_dev->dev;
 
-	if (cam_reserved_smem) {
-		smem_dev->smem_base = cam_reserved_smem->base;
-		smem_dev->smem_size = cam_reserved_smem->size;
-		dev_info(dev, "%s dev:0x%pK base:%pad size:%u MiB\n",
-			 __func__,
-			 smem_dev->dev,
-			 &smem_dev->smem_base,
-			 (smem_dev->smem_size / SZ_1M));
-		mtk_cam_reserved_drm_sg_init(smem_dev);
-		mtk_cam_smem_setup_dma_ops(smem_dev->dev, &smem_dma_ops);
-	}
+	ret = mtk_cam_reserved_drm_sg_init(smem_dev);
+	if (ret)
+		return ret;
+
+	mtk_cam_smem_setup_dma_ops(smem_dev->dev, &smem_dma_ops);
 
 	return 0;
 }
-
-static int __init mtk_cam_smem_dma_setup(struct reserved_mem *rmem)
-{
-	unsigned long node = rmem->fdt_node;
-
-	if (of_get_flat_dt_prop(node, "reusable", NULL))
-		return -EINVAL;
-
-	if (!of_get_flat_dt_prop(node, "no-map", NULL)) {
-		pr_err("Reserved memory: no-map are not supported\n");
-		return -EINVAL;
-	}
-
-	cam_reserved_smem = rmem;
-
-	pr_info("%s:created DMA memory pool at %pa, size %u MiB\n",
-		__func__, &rmem->base, (rmem->size / SZ_1M));
-	return 0;
-}
-
-RESERVEDMEM_OF_DECLARE(mtk_cam_smem,
-		       "mediatek,reserve-memory-cam-smem",
-		       mtk_cam_smem_dma_setup);

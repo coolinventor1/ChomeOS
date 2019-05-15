@@ -46,6 +46,30 @@
       "revId": "b7437b2b6f106af677659d6abe6c1b51406f9f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd70a2f6_df9791f0",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-15T10:34:13Z",
+      "side": 1,
+      "message": "To close the loop: Yes, we should use vb2_dma_sg_memops here, because it\u0027s the least problematic to deal with (no need for physically contiguous memory).",
+      "parentUuid": "d7e13832_00e5a512",
+      "range": {
+        "startLine": 1223,
+        "startChar": 15,
+        "endLine": 1223,
+        "endChar": 32
+      },
+      "revId": "b7437b2b6f106af677659d6abe6c1b51406f9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

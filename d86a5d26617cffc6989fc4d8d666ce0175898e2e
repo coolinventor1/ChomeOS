@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "345fc14b_68b8533a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 126
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-15T03:03:44Z",
+      "side": 1,
+      "message": "I wonder. Should this be in mt8183-kukui.dtsi? Other projects may use the SCP differently, potentially.",
+      "revId": "d86a5d26617cffc6989fc4d8d666ce0175898e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

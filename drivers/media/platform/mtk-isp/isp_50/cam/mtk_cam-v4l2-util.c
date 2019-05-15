@@ -1057,15 +1057,13 @@ int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam_dev)
 {
 	int ret;
 
+	v4l2_async_notifier_init(&cam_dev->notifier);
 	ret = v4l2_async_notifier_parse_fwnode_endpoints
 		(&cam_dev->pdev->dev, &cam_dev->notifier,
 		 sizeof(struct v4l2_async_subdev),
 		 mtk_cam_dev_fwnode_parse);
 	if (ret < 0)
 		return ret;
-
-	if (!cam_dev->notifier.num_subdevs)
-		return -ENODEV;
 
 	cam_dev->notifier.ops = &mtk_cam_async_ops;
 	dev_info(&cam_dev->pdev->dev, "mtk_cam v4l2_async_notifier_register\n");

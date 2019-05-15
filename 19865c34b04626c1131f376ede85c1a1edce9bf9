@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1efaffaf_1581ba49",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-15T15:54:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f26c87d_f4c7918a",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf27e4b_11d9ea26",
         "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b0b1d29f_a07e0dd5",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-15T15:54:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bf27e4b_11d9ea26",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c55dc4c3_b1dfc9ac",
         "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef41b95_849ec864",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-15T15:54:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c55dc4c3_b1dfc9ac",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +180,30 @@
       "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e86091_2f1309dc",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-speedy.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-15T15:54:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2330aae3_b51d441d",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "19865c34b04626c1131f376ede85c1a1edce9bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef _CAM_REGS_H
@@ -97,11 +87,7 @@
 				DMA_ERR_ST)
 
 /* DMA Event Notification Mask */
-#define DMA_ST_MASK_CAM	(\
-			AFO_DONE_ST |\
-			AAO_DONE_ST |\
-			PSO_DONE_ST |\
-			FLKO_DONE_ST)
+#define DMA_ST_MASK_CAM	(AAO_DONE_ST)
 
 /* Status check */
 #define REG_CTL_EN		0x0004

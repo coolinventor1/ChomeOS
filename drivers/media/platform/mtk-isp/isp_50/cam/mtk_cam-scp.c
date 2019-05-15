@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Seraph Huang <seraph.huang@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <linux/atomic.h>
 #include <linux/kthread.h>
@@ -111,6 +100,7 @@ static void isp_composer_deinit(struct mtk_isp_p1_ctx *isp_ctx)
 	}
 
 	isp_ctx->composer_deinit_donecb(isp_ctx);
+	isp_ctx->composer_deinit_thread.thread = NULL;
 }
 
 /*
@@ -227,94 +217,52 @@ static int isp_composer_tx_work(void *data)
 	return ret;
 }
 
-static int isp_composer_rx_work(void *data)
+static int isp_composer_deinit_work(void *data)
 {
 	struct mtk_isp_p1_ctx *isp_ctx = (struct mtk_isp_p1_ctx *)data;
 	struct isp_p1_device *p1_dev = p1_ctx_to_dev(data);
 	struct device *dev = &p1_dev->pdev->dev;
-	struct mtk_isp_scp_p1_cmd ipi_msg;
-	int ret;
-	unsigned int ipi_queue_occupied, i;
-	unsigned long flags;
-	atomic_t *evts_end = &isp_ctx->composer_evts_end;
-	atomic_t *evts_start = &isp_ctx->composer_evts_start;
-	u8 ack_cmd_id;
 
-	while (1) {
-		ret = wait_event_interruptible(isp_ctx->composer_rx_thread.wq,
-					       (atomic_read(evts_end) !=
-					       atomic_read(evts_start)) ||
-					       kthread_should_stop());
+	wait_event_interruptible(isp_ctx->composer_deinit_thread.wq,
+				 isp_ctx->composer_deinit_donecb != NULL ||
+				 kthread_should_stop());
 
-		if (kthread_should_stop())
-			break;
+	if (kthread_should_stop())
+		return 0;
 
-		if (ret == ERESTARTSYS) {
-			dev_err(dev, "interrupted by a signal!\n");
-			continue;
-		}
+	dev_dbg(dev, "%s run deinit", __func__);
+	isp_composer_deinit(isp_ctx);
 
-		spin_lock_irqsave(&isp_ctx->composer_evts_lock, flags);
-		i = atomic_read(evts_start);
-		memcpy(&ipi_msg,
-		       &isp_ctx->composer_evts[i],
-		       sizeof(struct mtk_isp_scp_p1_cmd));
-		atomic_set(evts_start, ++i & 0x3);
-		spin_unlock_irqrestore(&isp_ctx->composer_evts_lock, flags);
-
-		switch (ipi_msg.cmd_id) {
-		case ISP_CMD_ACK:
-			ipi_queue_occupied =
-				atomic_dec_return(&isp_ctx->ipi_occupied);
-			if (ipi_queue_occupied < ISP_COMPOSING_MAX_NUM)
-				wake_up_interruptible
-					(&isp_ctx->composer_tx_thread.wq);
-
-			ack_cmd_id = ipi_msg.ack_info.cmd_id;
-			if (ack_cmd_id == ISP_CMD_FRAME_ACK) {
-				dev_dbg(dev,
-					"%s frame %d ack\n",
-					__func__,
-					ipi_msg.ack_info.frame_seq_no);
-				atomic_set(&isp_ctx->composed_frame_id,
-					   ipi_msg.ack_info.frame_seq_no);
-			} else {
-				dev_dbg(dev, "%s cmd id: %d",
-					__func__,
-					ack_cmd_id);
-				if (ack_cmd_id == ISP_CMD_DEINIT) {
-					isp_composer_deinit(isp_ctx);
-					isp_ctx->composer_rx_thread.thread =
-						NULL;
-					return -1;
-				}
-			}
-			break;
-		default:
-			break;
-		};
-	}
-	return ret;
+	return 0;
 }
 
 static void isp_composer_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_isp_p1_ctx *isp_ctx;
+	struct isp_p1_device *p1_dev;
+	struct device *dev;
 	struct mtk_isp_scp_p1_cmd *ipi_msg_ptr;
-	unsigned long flags;
-	unsigned int i;
 
 	ipi_msg_ptr = (struct mtk_isp_scp_p1_cmd *)data;
 	isp_ctx = (struct mtk_isp_p1_ctx *)priv;
+	p1_dev = p1_ctx_to_dev(isp_ctx);
+	dev = &p1_dev->pdev->dev;
 
-	spin_lock_irqsave(&isp_ctx->composer_evts_lock, flags);
-	i = atomic_read(&isp_ctx->composer_evts_end);
-	memcpy(&isp_ctx->composer_evts[i], data,
-	       sizeof(struct mtk_isp_scp_p1_cmd));
-	atomic_set(&isp_ctx->composer_evts_end, ++i & 0x3);
-	spin_unlock_irqrestore(&isp_ctx->composer_evts_lock, flags);
+	if (ipi_msg_ptr->cmd_id != ISP_CMD_ACK)
+		return;
 
-	wake_up_interruptible(&isp_ctx->composer_rx_thread.wq);
+	if (ipi_msg_ptr->ack_info.cmd_id == ISP_CMD_FRAME_ACK) {
+		atomic_set(&isp_ctx->composed_frame_id,
+			   ipi_msg_ptr->ack_info.frame_seq_no);
+		dev_dbg(dev, "ack frame_num:%d",
+			ipi_msg_ptr->ack_info.frame_seq_no);
+	} else if (ipi_msg_ptr->ack_info.cmd_id == ISP_CMD_DEINIT) {
+		dev_dbg(dev, "ISP_CMD_DEINIT is acked");
+		wake_up_interruptible(&isp_ctx->composer_deinit_thread.wq);
+	}
+
+	atomic_dec_return(&isp_ctx->ipi_occupied);
+	wake_up_interruptible(&isp_ctx->composer_tx_thread.wq);
 }
 
 int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
@@ -346,21 +294,18 @@ int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
 	}
 	atomic_set(&isp_ctx->composer_txlist.queue_cnt, 0);
 
-	if (!isp_ctx->composer_rx_thread.thread) {
-		init_waitqueue_head(&isp_ctx->composer_rx_thread.wq);
-		isp_ctx->composer_rx_thread.thread =
-			kthread_run(isp_composer_rx_work, (void *)isp_ctx,
-				    "isp_composer_rx");
-		if (IS_ERR(isp_ctx->composer_rx_thread.thread)) {
+	if (!isp_ctx->composer_deinit_thread.thread) {
+		init_waitqueue_head(&isp_ctx->composer_deinit_thread.wq);
+		isp_ctx->composer_deinit_donecb = NULL;
+		isp_ctx->composer_deinit_thread.thread =
+			kthread_run(isp_composer_deinit_work, (void *)isp_ctx,
+				    "isp_composer_deinit_work");
+		if (IS_ERR(isp_ctx->composer_deinit_thread.thread)) {
 			dev_err(dev, "unable to start kthread\n");
-			isp_ctx->composer_rx_thread.thread = NULL;
+			isp_ctx->composer_deinit_thread.thread = NULL;
 			return -ENOMEM;
 		}
 	}
-
-	atomic_set(&isp_ctx->composer_evts_start, 0);
-	atomic_set(&isp_ctx->composer_evts_end, 0);
-	spin_lock_init(&isp_ctx->composer_evts_lock);
 
 	atomic_set(&isp_ctx->ipi_occupied, 0);
 	atomic_set(&isp_ctx->composing_frame, 0);
@@ -416,7 +361,6 @@ void isp_composer_enqueue(struct mtk_isp_p1_ctx *isp_ctx,
 
 int isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx)
 {
-	struct img_buffer frameparam;
 	struct mtk_isp_scp_p1_cmd composer_tx_cmd;
 	int ret;
 
@@ -424,13 +368,11 @@ int isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx)
 	if (ret)
 		return ret;
 
-	frameparam.scp_addr = isp_ctx->scp_mem_pa;
-	frameparam.iova = isp_ctx->scp_mem_iova;
-
+	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_INIT;
 	composer_tx_cmd.frameparam.hw_module = isp_ctx->isp_hw_module;
-	memcpy(&composer_tx_cmd.frameparam.cq_addr, &frameparam,
-	       sizeof(struct img_buffer));
+	composer_tx_cmd.frameparam.cq_addr.iova = isp_ctx->scp_mem_iova;
+	composer_tx_cmd.frameparam.cq_addr.scp_addr = isp_ctx->scp_mem_pa;
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 
 	return 0;
@@ -443,7 +385,7 @@ void isp_composer_meta_config(struct mtk_isp_p1_ctx *isp_ctx,
 
 	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_CONFIG_META;
-	memcpy(&composer_tx_cmd.cfg_meta_out_param, &dma, sizeof(dma));
+	composer_tx_cmd.cfg_meta_out_param.enabled_meta_dmas = dma;
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
 }
 
@@ -454,10 +396,32 @@ void isp_composer_hw_config(struct mtk_isp_p1_ctx *isp_ctx,
 
 	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_CONFIG;
-	memcpy(&composer_tx_cmd.frameparam,
-	       config_param,
+	memcpy(&composer_tx_cmd.config_param, config_param,
 	       sizeof(*config_param));
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
+}
+
+void isp_composer_stream_off(struct mtk_isp_p1_ctx *isp_ctx)
+{
+	struct mtk_isp_queue_work *isp_composer_work, *tmp_ipi_job;
+	struct isp_queue *composer_txlist = &isp_ctx->composer_txlist;
+
+	if (!atomic_read(&isp_ctx->cmd_queued))
+		return;
+
+	spin_lock(&composer_txlist->lock);
+	list_for_each_entry_safe(isp_composer_work, tmp_ipi_job,
+				 &composer_txlist->queue,
+				 list_entry) {
+		if (isp_composer_work->type == SCP_ISP_CMD &&
+			isp_composer_work->cmd.cmd_id == ISP_CMD_ENQUEUE_META) {
+			list_del(&isp_composer_work->list_entry);
+			atomic_dec(&isp_ctx->cmd_queued);
+			atomic_dec(&composer_txlist->queue_cnt);
+			kfree(isp_composer_work);
+		}
+	}
+	spin_unlock(&composer_txlist->lock);
 }
 
 void isp_composer_stream(struct mtk_isp_p1_ctx *isp_ctx, int on)
@@ -466,8 +430,13 @@ void isp_composer_stream(struct mtk_isp_p1_ctx *isp_ctx, int on)
 
 	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
 	composer_tx_cmd.cmd_id = ISP_CMD_STREAM;
-	memcpy(&composer_tx_cmd.is_stream_on, &on, sizeof(on));
+	composer_tx_cmd.is_stream_on = on;
+
 	isp_composer_enqueue(isp_ctx, &composer_tx_cmd, SCP_ISP_CMD);
+
+	/* Remove ISP_CMD_ENQUEUE_META commands due to stream-off */
+	if (!on)
+		isp_composer_stream_off(isp_ctx);
 }
 
 void isp_composer_hw_deinit(struct mtk_isp_p1_ctx *isp_ctx,

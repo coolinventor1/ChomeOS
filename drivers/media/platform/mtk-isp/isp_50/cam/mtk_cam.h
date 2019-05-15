@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef __CAMERA_ISP_H
@@ -27,8 +17,6 @@
 
 #include "mtk_cam-dev.h"
 #include "mtk_cam-scp.h"
-
-#define ISP_DEV_NAME		"mtk-cam"
 
 #define CAM_A_MAX_WIDTH		3328U
 #define CAM_A_MAX_HEIGHT	2496U
@@ -63,7 +51,6 @@
 #define ISP_FRAME_COMPOSING_MAX_NUM	3
 
 #define IRQ_DATA_BUF_SIZE		4
-#define COMPOSRE_EVENT_BUF_SIZE		4
 
 #define CQ_ADDRESS_OFFSET		0x640
 #define CQ_BUFFER_COUNT			3
@@ -178,56 +165,37 @@ struct mtk_isp_p1_ctx {
 	struct isp_queue composer_txlist;
 	struct isp_thread composer_tx_thread;
 	atomic_t cmd_queued;
-	struct mutex composer_tx_lock; /* isp composer work protection */
-
-	struct isp_thread composer_rx_thread;
-	struct mtk_isp_scp_p1_cmd composer_evts[COMPOSRE_EVENT_BUF_SIZE];
-	atomic_t composer_evts_start;
-	atomic_t composer_evts_end;
-	spinlock_t composer_evts_lock; /* SCP events protection */
-	/* increase after ipi */
+	struct mutex composer_tx_lock;
+	struct isp_thread composer_deinit_thread;
 	atomic_t ipi_occupied;
-	/* increase after frame enqueue */
 	atomic_t composing_frame;
-	/* current composed frame id */
 	atomic_t composed_frame_id;
-
 	struct isp_queue p1_enqueue_list;
-
 	struct isp_thread isp_deque_thread;
 	struct mtk_cam_dev_stat_event_data irq_event_datas[IRQ_DATA_BUF_SIZE];
 	atomic_t irq_data_start;
 	atomic_t irq_data_end;
 	spinlock_t irq_dequeue_lock; /* ISP frame dequeuq protection */
-
 	dma_addr_t scp_mem_pa;
 	dma_addr_t scp_mem_iova;
 	struct sg_table sgtable;
-
-	/* increase after open, decrease when close */
 	atomic_t isp_user_cnt;
-	/* frame sequence number, increase per en-queue*/
 	int frame_seq_no;
 	unsigned int isp_hw_module;
 	unsigned int isp_raw_path;
 	unsigned int enable_dma_ports;
-
 	void (*composer_deinit_donecb)(void *isp_ctx);
-
 	struct list_head list;
 };
 
 struct isp_p1_device {
 	struct platform_device *pdev;
-
-	/* for SCP driver  */
 	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
-
 	struct mtk_isp_p1_ctx isp_ctx;
 	struct isp_clk_struct isp_clk;
-	struct mtk_cam_dev *cam_dev;
-	struct isp_device *isp_devs;
+	struct mtk_cam_dev cam_dev;
+	struct isp_device isp_devs[ISP_DEV_NODE_NUM];
 };
 
 static inline struct isp_p1_device *

@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef _CAM_REGS_H
@@ -58,19 +48,8 @@
 			HW_PASS1_DON_ST |\
 			SW_PASS1_DON_ST)
 
-/* IRQ Warning Mask */
-#define INT_ST_MASK_CAM_WARN	(\
-				RRZO_ERR_ST |\
-				AFO_ERR_ST |\
-				IMGO_ERR_ST |\
-				AAO_ERR_ST |\
-				PSO_ERR_ST | \
-				LCSO_ERR_ST |\
-				BNR_ERR_ST |\
-				LSCI_ERR_ST)
-
 /* IRQ Error Mask */
-#define INT_ST_MASK_CAM_ERR	(\
+#define INT_ST_MASK_CAM_ERR	( \
 				TG_ERR_ST |\
 				TG_GBERR_ST |\
 				CQ_CODE_ERR_ST |\
@@ -84,9 +63,10 @@
 				DMA_ERR_ST)
 
 /* IRQ Signal Log Mask */
-#define INT_ST_LOG_MASK_CAM	(\
+#define INT_ST_LOG_MASK_CAM	( \
 				SOF_INT_ST |\
 				SW_PASS1_DON_ST |\
+				HW_PASS1_DON_ST |\
 				VS_INT_ST |\
 				TG_ERR_ST |\
 				TG_GBERR_ST |\
@@ -97,11 +77,7 @@
 				DMA_ERR_ST)
 
 /* DMA Event Notification Mask */
-#define DMA_ST_MASK_CAM	(\
-			AFO_DONE_ST |\
-			AAO_DONE_ST |\
-			PSO_DONE_ST |\
-			FLKO_DONE_ST)
+#define DMA_ST_MASK_CAM	(AAO_DONE_ST)
 
 /* Status check */
 #define REG_CTL_EN		0x0004
@@ -145,5 +121,9 @@
 /* META */
 #define REG_META0_VB2_INDEX	0x14dc
 #define REG_META1_VB2_INDEX	0x151c
+
+/* FBC */
+#define	REG_AAO_FBC_STATUS	0x013c
+#define	REG_AFO_FBC_STATUS	0x0134
 
 #endif	/* _CAM_REGS_H */

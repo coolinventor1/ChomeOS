@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef __CAMERA_ISP_H
@@ -27,8 +17,6 @@
 
 #include "mtk_cam-dev.h"
 #include "mtk_cam-scp.h"
-
-#define ISP_DEV_NAME		"mtk-cam"
 
 #define CAM_A_MAX_WIDTH		3328U
 #define CAM_A_MAX_HEIGHT	2496U
@@ -63,13 +51,13 @@
 #define ISP_FRAME_COMPOSING_MAX_NUM	3
 
 #define IRQ_DATA_BUF_SIZE		4
-#define COMPOSRE_EVENT_BUF_SIZE		4
 
 #define CQ_ADDRESS_OFFSET		0x640
 #define CQ_BUFFER_COUNT			3
 
 #define IRQ_STAT_STR "cam%c, SOF_%d irq(0x%x), " \
-			"dma(0x%x), frame_num(%d)/cq_num(%d)\n"
+			"dma(0x%x), frame_num(%d)/cq_num(%d), " \
+			"fbc1(0x%x), fbc2(0x%x)\n"
 
 /*
  * In order with the sequence of device nodes defined in dtsi rule,
@@ -162,10 +150,22 @@ struct isp_clk_struct {
 	struct clk_bulk_data *clk_list;
 };
 
+/*
+ * struct isp_device - the ISP device information
+ *
+ * @dev: Pointer to struct device
+ * @regs: Camera ISP base register address
+ * @spinlock_irq: Used to protect register read/write data
+ * @current_frame: Current frame sequence number, set when SOF
+ * @meta0_vb2_index: Meta0 vb2 buffer index, set when SOF
+ * @meta1_vb2_index: Meta1 vb2 buffer index, set when SOF
+ * @sof_count: The accumulated SOF counter
+ * @isp_hw_module: Identity camera A or B
+ *
+ */
 struct isp_device {
 	struct device *dev;
 	void __iomem *regs;
-	int irq;
 	spinlock_t spinlock_irq; /* ISP reg setting integrity */
 	unsigned int current_frame;
 	unsigned int meta0_vb2_index;
@@ -174,60 +174,62 @@ struct isp_device {
 	u8 isp_hw_module;
 };
 
+/*
+ * struct mtk_isp_p1_ctx - the ISP device information
+ *
+ * @composer_txlist: Queue for SCP TX data including SCP_ISP_CMD & SCP_ISP_FRAME
+ * @composer_tx_thread: TX Thread for SCP data tranmission
+ * @cmd_queued: The number of SCP_ISP_CMD commands will be sent
+ * @ipi_occupied: The total number of SCP TX data has beent sent
+ * @composing_frame: The total number of SCP_ISP_FRAME has beent sent
+ * @deinit_flag: Indicate to run deinit procedure or not
+ * @composed_frame_id: The ack. frame sequence by SCP
+ * @composer_deinit_thread: The de-initialized thread
+ * @p1_enqueue_list: Queue for ISP frame buffers
+ * @isp_deque_thread: Thread for handling ISP frame buffers dequeue
+ * @irq_event_datas: Ring buffer for struct mtk_cam_dev_stat_event_data data
+ * @irq_data_start: Start index of irq_event_datas ring buffer
+ * @irq_data_end: End index of irq_event_datas ring buffer
+ * @irq_dequeue_lock: Lock to protect irq_event_datas ring buffer
+ * @scp_mem_pa: DMA address for SCP device
+ * @scp_mem_iova: DMA address for ISP HW DMA devices
+ * @frame_seq_no: Sequence number for ISP frame buffer
+ * @isp_hw_module: Active camera HW module
+ * @isp_raw_path: Indicate to perform processing RAW or not
+ * @enable_dma_ports: The overall enabled DMAs by media link setup
+ *
+ */
 struct mtk_isp_p1_ctx {
 	struct isp_queue composer_txlist;
 	struct isp_thread composer_tx_thread;
 	atomic_t cmd_queued;
-	struct mutex composer_tx_lock; /* isp composer work protection */
-
-	struct isp_thread composer_rx_thread;
-	struct mtk_isp_scp_p1_cmd composer_evts[COMPOSRE_EVENT_BUF_SIZE];
-	atomic_t composer_evts_start;
-	atomic_t composer_evts_end;
-	spinlock_t composer_evts_lock; /* SCP events protection */
-	/* increase after ipi */
 	atomic_t ipi_occupied;
-	/* increase after frame enqueue */
 	atomic_t composing_frame;
-	/* current composed frame id */
 	atomic_t composed_frame_id;
-
+	atomic_t deinit_flag;
+	struct isp_thread composer_deinit_thread;
 	struct isp_queue p1_enqueue_list;
-
 	struct isp_thread isp_deque_thread;
 	struct mtk_cam_dev_stat_event_data irq_event_datas[IRQ_DATA_BUF_SIZE];
 	atomic_t irq_data_start;
 	atomic_t irq_data_end;
 	spinlock_t irq_dequeue_lock; /* ISP frame dequeuq protection */
-
 	dma_addr_t scp_mem_pa;
 	dma_addr_t scp_mem_iova;
-	struct sg_table sgtable;
-
-	/* increase after open, decrease when close */
-	atomic_t isp_user_cnt;
-	/* frame sequence number, increase per en-queue*/
 	int frame_seq_no;
 	unsigned int isp_hw_module;
 	unsigned int isp_raw_path;
-	unsigned int enable_dma_ports;
-
-	void (*composer_deinit_donecb)(void *isp_ctx);
-
-	struct list_head list;
+	unsigned int enabled_dma_ports;
 };
 
 struct isp_p1_device {
 	struct platform_device *pdev;
-
-	/* for SCP driver  */
 	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
-
 	struct mtk_isp_p1_ctx isp_ctx;
 	struct isp_clk_struct isp_clk;
-	struct mtk_cam_dev *cam_dev;
-	struct isp_device *isp_devs;
+	struct mtk_cam_dev cam_dev;
+	struct isp_device isp_devs[ISP_DEV_NODE_NUM];
 };
 
 static inline struct isp_p1_device *
@@ -242,61 +244,25 @@ static inline struct isp_p1_device *get_p1_device(struct device *dev)
 }
 
 int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx);
-int isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx);
+void isp_composer_hw_init(struct mtk_isp_p1_ctx *isp_ctx);
 void isp_composer_meta_config(struct mtk_isp_p1_ctx *isp_ctx,
 			      unsigned int dma);
 void isp_composer_hw_config(struct mtk_isp_p1_ctx *isp_ctx,
 			    struct p1_config_param *config_param);
 void isp_composer_stream(struct mtk_isp_p1_ctx *isp_ctx, int on);
-void isp_composer_hw_deinit(struct mtk_isp_p1_ctx *isp_ctx,
-			    void (*donecb)(void *data));
+void isp_composer_hw_deinit(struct mtk_isp_p1_ctx *isp_ctx);
 void isp_composer_enqueue(struct mtk_isp_p1_ctx *isp_ctx,
 			  void *data,
 			  enum mtk_isp_scp_ipi_type type);
 
-/**
- * mtk_isp_open - open isp driver and initialize related resources.
- *
- * @dev:	isp device.
- *
- */
-int mtk_isp_open(struct device *dev);
-
-/**
- * mtk_isp_release - release isp driver and related resources.
- *
- * @dev:	isp device.
- *
- */
-int mtk_isp_release(struct device *dev);
-
-/**
- * mtk_isp_config - output image & meta data configuration.
- *
- * @dev:	isp device.
- *
- */
+int mtk_isp_power_init(struct mtk_cam_dev *cam_dev);
+int mtk_isp_power_release(struct device *dev);
 int mtk_isp_config(struct device *dev);
-
-/**
- * mtk_isp_req_enqueue - enqueue a frame bundle (per-frame basis) to ISP driver.
- *
- * @dev:	isp device.
- * @frameparamsbase: pointer to &struct mtk_cam_dev_start_param.
- *
- */
 int mtk_isp_req_enqueue(struct device *dev,
 			struct mtk_cam_dev_start_param *frameparamsbase);
-
-/**
- * mtk_isp_enqueue - enqueue a single frame to ISP driver
- * for non-per-frame DMA.
- *
- * @dev:	isp device.
- * @buffer: pointer to &struct mtk_cam_dev_buffer.
- *
- */
 int mtk_isp_enqueue(struct device *dev,
-		    unsigned int dma_idx,
+		    struct mtk_cam_video_device *node,
 		    struct mtk_cam_dev_buffer *buffer);
+void mtk_isp_req_flush_buffers(struct device *dev);
+
 #endif /*__CAMERA_ISP_H*/

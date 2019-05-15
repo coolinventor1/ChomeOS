@@ -19,27 +19,21 @@ config VIDEO_MEDIATEK_ISP_DIP_SUPPORT
 	    generate two or more output image with different effect
 	    based on a single input image at the same time.
 
-config VIDEO_MEDIATEK_ISP_PASS1_SUPPORT
-	bool "Mediatek pass 1 image processing function"
-
-	select DMA_SHARED_BUFFER
-	select VIDEO_V4L2_SUBDEV_API
+config VIDEO_MEDIATEK_ISP_PASS1
+	bool "Mediatek Pass 1 image processing function"
+	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	depends on MEDIA_CONTROLLER && VIDEO_V4L2_SUBDEV_API
+	select V4L2_FWNODE
 	select VIDEOBUF2_DMA_CONTIG
-	select VIDEOBUF2_CORE
-	select VIDEOBUF2_V4L2
-	select VIDEOBUF2_MEMOPS
-	select VIDEOBUF2_VMALLOC
-	select MEDIA_CONTROLLER
-
 	default n
 	help
-		Pass 1 driver controls 3A (autofocus, exposure,
-		and white balance) with tuning feature and output
-		the first capture image buffer in Mediatek's camera system.
+		Pass 1 driver controls 3A (auto-focus, exposure,
+		and white balance) with tuning feature and outputs
+		the captured image buffers in Mediatek's camera system.
 
 		Choose y if you want to use Mediatek SoCs to create image
-		vcapture application such as video recording and still image
-		capture.
+		captured application such as video recording and still image
+		capturing.
 
 config MTK_SENINF
 	bool "Mediatek mipi csi2 driver"

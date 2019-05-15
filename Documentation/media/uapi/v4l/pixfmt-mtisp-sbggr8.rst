@@ -1,23 +1,25 @@
 .. -*- coding: utf-8; mode: rst -*-
 
-.. _V4L2-PIX-FMT-MTISP_B8:
+.. _v4l2-pix-fmt-mtisp-sbggr8:
+.. _v4l2-pix-fmt-mtisp-sgbrg8:
+.. _v4l2-pix-fmt-mtisp-sgrbg8:
+.. _v4l2-pix-fmt-mtisp-srggb8:
 
 *******************************
-V4L2_PIX_FMT_MTISP_B8 ('MTB8')
+V4L2_PIX_FMT_MTISP_SBGGR8 ('MBB8'), V4L2_PIX_FMT_MTISP_SGBRG8('MBG8'), V4L2_PIX_FMT_MTISP_SGRBG8('MBg8'), V4L2_PIX_FMT_MTISP_SRGGB8('MBR8')
 *******************************
 
 8-bit Packed Bayer formats.
 
-
 Description
 ===========
 
-The four pixel formats are used by Mediatek ISP.
-This is a packed format, meaning all the data for a pixel lie
-next to each other in memory, with a depth of 8 bits per pixel.
-Each sample is stored in a byte.
+These four pixel formats are used by Mediatek ISP P1.
+This is a packed format, meaning all the data bits for a pixel lying
+next to each other with no padding in memory, with a depth of 8 bits per pixel.
 The least significant byte is stored at lower memory addresses (little-endian).
 The RGB byte order follows raw sRGB / Bayer format from sensor.
+They are conventionally described as GRGR... BGBG..., RGRG... GBGB..., etc.
 Below is an example of conventional RGB byte order BGGR.
 
 **Byte Order.**

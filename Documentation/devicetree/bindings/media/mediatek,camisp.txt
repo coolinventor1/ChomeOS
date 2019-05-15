@@ -16,7 +16,7 @@ Required properties:
 - power-domains : a phandle to the power domain of this local arbiter.
 - clocks: device clocks, see
   Documentation/devicetree/bindings/clock/clock-bindings.txt for details.
-- clock-names: must be "CAMSYS_CAM_CGPDN" and "CAMSYS_CAMTG_CGPDN".
+- clock-names: must be "camsys_cam_cgpdn" and "camsys_camtg_cgpdn".
 - mediatek,larb: must contain the local arbiters in the current SOCs, see
   Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.txt
   for details.

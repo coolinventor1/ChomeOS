@@ -1886,16 +1886,14 @@
 			interrupt-names = "cam1",
 					  "cam2",
 					  "cam3";
-			iommus = <&iommu M4U_PORT_CAM_LSCI0>,
-				 <&iommu M4U_PORT_CAM_LSCI1>,
-				 <&iommu M4U_PORT_CAM_BPCI>;
+			iommus = <&iommu M4U_PORT_CAM_IMGO>;
 			#clock-cells = <1>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
 			/* Camera CCF */
 			clocks = <&camsys CLK_CAM_CAM>,
 				 <&camsys CLK_CAM_CAMTG>;
-			clock-names = "CAMSYS_CAM_CGPDN",
-				      "CAMSYS_CAMTG_CGPDN";
+			clock-names = "camsys_cam_cgpdn",
+				      "camsys_camtg_cgpdn";
 			mediatek,larb = <&larb3>,
 					<&larb6>;
 			mediatek,scp = <&scp>;

@@ -1,23 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Seraph Huang <seraph.huang@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef _MTK_ISP_SCP_H
 #define _MTK_ISP_SCP_H
 
-#include <linux/platform_data/mtk_scp.h>
-#include <linux/remoteproc.h>
 #include <linux/types.h>
 
 #define MAX_IMG_DMA_PORT	2
@@ -180,7 +168,7 @@ struct isp_ack_info {
 	__u32 frame_seq_no;
 } __packed;
 
-enum mtk_isp_scp_CMD {
+enum mtk_isp_scp_cmds {
 	ISP_CMD_INIT,
 	ISP_CMD_CONFIG,
 	ISP_CMD_STREAM,
@@ -203,5 +191,20 @@ struct mtk_isp_scp_p1_cmd {
 		struct isp_ack_info ack_info;
 	};
 } __packed;
+
+enum mtk_isp_scp_type {
+	SCP_ISP_CMD = 0,
+	SCP_ISP_FRAME,
+};
+
+int isp_composer_init(struct device *dev);
+void isp_composer_hw_init(struct device *dev);
+void isp_composer_meta_config(struct device *dev, unsigned int dma);
+void isp_composer_hw_config(struct device *dev,
+			    struct p1_config_param *config_param);
+void isp_composer_stream(struct device *dev, int on);
+void isp_composer_hw_deinit(struct device *dev);
+void isp_composer_enqueue(struct device *dev, void *data,
+			  enum mtk_isp_scp_type type);
 
 #endif /* _MTK_ISP_SCP_H */

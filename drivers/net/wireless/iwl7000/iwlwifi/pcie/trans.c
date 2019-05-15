@@ -1488,6 +1488,8 @@ static int iwl_trans_pcie_start_fw(struct iwl_trans *trans,
 		ret = -ERFKILL;
 
 out:
+	iwl_trans_pcie_dump_regs(trans);
+
 	mutex_unlock(&trans_pcie->mutex);
 	return ret;
 }

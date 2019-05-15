@@ -1,27 +1,14 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Seraph Huang <seraph.huang@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef _MTK_ISP_SCP_H
 #define _MTK_ISP_SCP_H
 
-#include <linux/platform_data/mtk_scp.h>
-#include <linux/remoteproc.h>
 #include <linux/types.h>
 
-#define MAX_IMG_DMA_PORT	2
-#define MAX_META_DMA_NODES	4
+#include "mtk_cam-v4l2-util.h"
 
 /*
  * struct img_size - image size information.
@@ -159,9 +146,7 @@ struct p1_frame_param {
 	/* SOF index */
 	__u32 sof_idx;
 	/* The memory address of tuning buffer from user space */
-	struct img_buffer tuning_addr;
-	struct p1_img_output img_dma_buffers[MAX_IMG_DMA_PORT];
-	struct img_buffer meta_addrs[MAX_META_DMA_NODES];
+	struct img_buffer dma_buffers[MTK_CAM_P1_TOTAL_NODES];
 } __packed;
 
 struct P1_meta_frame {
@@ -180,7 +165,7 @@ struct isp_ack_info {
 	__u32 frame_seq_no;
 } __packed;
 
-enum mtk_isp_scp_CMD {
+enum mtk_isp_scp_cmds {
 	ISP_CMD_INIT,
 	ISP_CMD_CONFIG,
 	ISP_CMD_STREAM,
@@ -203,5 +188,21 @@ struct mtk_isp_scp_p1_cmd {
 		struct isp_ack_info ack_info;
 	};
 } __packed;
+
+enum mtk_isp_scp_type {
+	SCP_ISP_CMD = 0,
+	SCP_ISP_FRAME,
+};
+
+int isp_composer_init(struct device *dev);
+void isp_composer_enqueue(struct device *dev, void *data,
+			  enum mtk_isp_scp_type type);
+void isp_composer_hw_init(struct device *dev);
+void isp_composer_hw_config(struct device *dev,
+			    struct p1_config_param *config_param);
+void isp_composer_hw_deinit(struct device *dev);
+void isp_composer_meta_config(struct device *dev, unsigned int dma);
+void isp_composer_stream(struct device *dev, int on);
+
 
 #endif /* _MTK_ISP_SCP_H */

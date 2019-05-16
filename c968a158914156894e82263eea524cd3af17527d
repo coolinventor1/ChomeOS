@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "594b0069_cdab2001",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2019-05-16T13:07:39Z",
+      "side": 1,
+      "message": "not documented in properties",
+      "revId": "c968a158914156894e82263eea524cd3af17527d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ce4459_4395a759",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2019-05-16T13:07:39Z",
+      "side": 1,
+      "message": "not documented and please see my lengthy response on the mailinglist regarding not spreading the type-c extcon farther. Aka the cros-ec-pd should instead ideally hook into the kernel\u0027s typec-framework for alternate modes.\n\nThis already a pain on Rockchip as it makes drivers using this usable for cros-ec-based devices but nobody else.",
+      "revId": "c968a158914156894e82263eea524cd3af17527d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60f280e_cb368ed8",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2019-05-16T13:07:39Z",
+      "side": 1,
+      "message": "Needed ports should also be described.",
+      "revId": "c968a158914156894e82263eea524cd3af17527d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

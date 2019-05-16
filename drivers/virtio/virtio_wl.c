@@ -206,7 +206,7 @@ clear_queue:
 	return ret;
 }
 
-static bool vq_handle_new(struct virtwl_info *vi,
+static void vq_handle_new(struct virtwl_info *vi,
 			  struct virtio_wl_ctrl_vfd_new *new, unsigned int len)
 {
 	struct virtwl_vfd *vfd;
@@ -214,16 +214,16 @@ static bool vq_handle_new(struct virtwl_info *vi,
 	int ret;
 
 	if (id == 0)
-		return true; /* return the inbuf to vq */
+		return;
 
 	if (!(id & VFD_HOST_VFD_ID_BIT) || (id & VFD_ILLEGAL_SIGN_BIT)) {
 		pr_warn("virtwl: received a vfd with invalid id: %u\n", id);
-		return true; /* return the inbuf to vq */
+		return;
 	}
 
 	vfd = virtwl_vfd_alloc(vi);
 	if (!vfd)
-		return true; /* return the inbuf to vq */
+		return;
 
 	mutex_lock(&vi->vfds_lock);
 	ret = idr_alloc(&vi->vfds, vfd, id, id + 1, GFP_KERNEL);
@@ -232,18 +232,16 @@ static bool vq_handle_new(struct virtwl_info *vi,
 	if (ret <= 0) {
 		virtwl_vfd_free(vfd);
 		pr_warn("virtwl: failed to place received vfd: %d\n", ret);
-		return true; /* return the inbuf to vq */
+		return;
 	}
 
 	vfd->id = id;
 	vfd->size = new->size;
 	vfd->pfn = new->pfn;
 	vfd->flags = new->flags;
-
-	return true; /* return the inbuf to vq */
 }
 
-static bool vq_handle_recv(struct virtwl_info *vi,
+static void vq_handle_recv(struct virtwl_info *vi,
 			   struct virtio_wl_ctrl_vfd_recv *recv,
 			   unsigned int len)
 {
@@ -258,27 +256,25 @@ static bool vq_handle_recv(struct virtwl_info *vi,
 
 	if (!vfd) {
 		pr_warn("virtwl: recv for unknown vfd_id %u\n", recv->vfd_id);
-		return true; /* return the inbuf to vq */
+		return;
 	}
 
 	qentry = kzalloc(sizeof(*qentry), GFP_KERNEL);
 	if (!qentry) {
 		mutex_unlock(&vfd->lock);
 		pr_warn("virtwl: failed to allocate qentry for vfd\n");
-		return true; /* return the inbuf to vq */
+		return;
 	}
 
-	qentry->hdr = &recv->hdr;
+	qentry->hdr = kmemdup(&recv->hdr, len, GFP_KERNEL);
 	qentry->len = len;
 
 	list_add_tail(&qentry->list, &vfd->in_queue);
 	wake_up_interruptible_all(&vfd->in_waitq);
 	mutex_unlock(&vfd->lock);
-
-	return false; /* no return the inbuf to vq */
 }
 
-static bool vq_handle_hup(struct virtwl_info *vi,
+static void vq_handle_hup(struct virtwl_info *vi,
 			   struct virtio_wl_ctrl_vfd *vfd_hup,
 			   unsigned int len)
 {
@@ -292,7 +288,7 @@ static bool vq_handle_hup(struct virtwl_info *vi,
 
 	if (!vfd) {
 		pr_warn("virtwl: hup for unknown vfd_id %u\n", vfd_hup->vfd_id);
-		return true; /* return the inbuf to vq */
+		return;
 	}
 
 	if (vfd->hungup)
@@ -301,8 +297,6 @@ static bool vq_handle_hup(struct virtwl_info *vi,
 	vfd->hungup = true;
 	wake_up_interruptible_all(&vfd->in_waitq);
 	mutex_unlock(&vfd->lock);
-
-	return true;
 }
 
 static bool vq_dispatch_hdr(struct virtwl_info *vi, unsigned int len,
@@ -310,30 +304,22 @@ static bool vq_dispatch_hdr(struct virtwl_info *vi, unsigned int len,
 {
 	struct virtqueue *vq = vi->vqs[VIRTWL_VQ_IN];
 	struct mutex *vq_lock = &vi->vq_locks[VIRTWL_VQ_IN];
-	bool return_vq = true;
 	int ret;
 
 	switch (hdr->type) {
 	case VIRTIO_WL_CMD_VFD_NEW:
-		return_vq = vq_handle_new(vi,
-					  (struct virtio_wl_ctrl_vfd_new *)hdr,
-					  len);
+		vq_handle_new(vi, (struct virtio_wl_ctrl_vfd_new *)hdr, len);
 		break;
 	case VIRTIO_WL_CMD_VFD_RECV:
-		return_vq = vq_handle_recv(vi,
-			(struct virtio_wl_ctrl_vfd_recv *)hdr, len);
+		vq_handle_recv(vi, (struct virtio_wl_ctrl_vfd_recv *)hdr, len);
 		break;
 	case VIRTIO_WL_CMD_VFD_HUP:
-		return_vq = vq_handle_hup(vi, (struct virtio_wl_ctrl_vfd *)hdr,
-					  len);
+		vq_handle_hup(vi, (struct virtio_wl_ctrl_vfd *)hdr, len);
 		break;
 	default:
 		pr_warn("virtwl: unhandled ctrl command: %u\n", hdr->type);
 		break;
 	}
-
-	if (!return_vq)
-		return false; /* no kick the vq */
 
 	mutex_lock(vq_lock);
 	ret = vq_return_inbuf_locked(vq, hdr);
@@ -452,7 +438,7 @@ static void virtwl_vfd_lock_unlink(struct virtwl_vfd *vfd)
 
 /*
  * Only used to free a vfd that is not referenced any place else and contains
- * no queed virtio buffers. This must not be called while vfd is included in a
+ * no queued buffers. This must not be called while vfd is included in a
  * vi->vfd.
  */
 static void virtwl_vfd_free(struct virtwl_vfd *vfd)
@@ -461,35 +447,25 @@ static void virtwl_vfd_free(struct virtwl_vfd *vfd)
 }
 
 /*
- * Thread safe and also removes vfd from vi as well as any queued virtio buffers
+ * Thread safe and also removes vfd from vi as well as any queued buffers
  */
 static void virtwl_vfd_remove(struct virtwl_vfd *vfd)
 {
-	struct virtwl_info *vi = vfd->vi;
-	struct virtqueue *vq = vi->vqs[VIRTWL_VQ_IN];
-	struct mutex *vq_lock = &vi->vq_locks[VIRTWL_VQ_IN];
 	struct virtwl_vfd_qentry *qentry, *next;
 
 	virtwl_vfd_lock_unlink(vfd);
 
-	mutex_lock(vq_lock);
 	list_for_each_entry_safe(qentry, next, &vfd->in_queue, list) {
-		vq_return_inbuf_locked(vq, qentry->hdr);
+		kfree(qentry->hdr);
 		list_del(&qentry->list);
 		kfree(qentry);
 	}
-	mutex_unlock(vq_lock);
 
 	virtwl_vfd_free(vfd);
 }
 
-static void vfd_qentry_free_if_empty(struct virtwl_vfd *vfd,
-				     struct virtwl_vfd_qentry *qentry)
+static void vfd_qentry_free_if_empty(struct virtwl_vfd_qentry *qentry)
 {
-	struct virtwl_info *vi = vfd->vi;
-	struct virtqueue *vq = vi->vqs[VIRTWL_VQ_IN];
-	struct mutex *vq_lock = &vi->vq_locks[VIRTWL_VQ_IN];
-
 	if (qentry->hdr->type == VIRTIO_WL_CMD_VFD_RECV) {
 		struct virtio_wl_ctrl_vfd_recv *recv =
 			(struct virtio_wl_ctrl_vfd_recv *)qentry->hdr;
@@ -504,12 +480,9 @@ static void vfd_qentry_free_if_empty(struct virtwl_vfd *vfd,
 			return;
 	}
 
-	mutex_lock(vq_lock);
-	vq_return_inbuf_locked(vq, qentry->hdr);
-	mutex_unlock(vq_lock);
 	list_del(&qentry->list);
+	kfree(qentry->hdr);
 	kfree(qentry);
-	virtqueue_kick(vq);
 }
 
 static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
@@ -540,7 +513,7 @@ static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
 		read_count += to_read;
 
 		qentry->data_offset += to_read;
-		vfd_qentry_free_if_empty(vfd, qentry);
+		vfd_qentry_free_if_empty(qentry);
 
 		if (read_count >= len)
 			break;
@@ -588,7 +561,7 @@ static size_t vfd_out_vfds_locked(struct virtwl_vfd *vfd,
 			qentry->vfd_offset++;
 		}
 
-		vfd_qentry_free_if_empty(vfd, qentry);
+		vfd_qentry_free_if_empty(qentry);
 	}
 
 	return read_count;

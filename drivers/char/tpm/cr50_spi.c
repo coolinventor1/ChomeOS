@@ -393,6 +393,23 @@ static int cr50_spi_probe(struct spi_device *dev)
 	cr50_get_fw_version(&phy->priv, fw_ver);
 	dev_info(&dev->dev, "Cr50 firmware version: %s\n", fw_ver);
 
+	/*
+	 * The super old RW firmware that comes with the chip doesn't implement
+	 * the TPM ready IRQ, though they do still seem to come in. That
+	 * combination causes the driver to take 750ms for each transaction,
+	 * meaning the first firmware update takes half an hour. Blacklist this
+	 * firmware version and fallback to the noirq delays, so that the
+	 * firmware can be updated quickly to a better version where this works.
+	 */
+	if (strstr(fw_ver, ":0.0.22")) {
+		dev_warn(&dev->dev, "Ancient firmware: falling back to delays\n");
+		disable_irq(dev->irq);
+		phy->irq_needs_confirmation = false;
+		phy->irq_confirmed = false;
+		phy->access_delay_jiffies =
+			msecs_to_jiffies(CR50_NOIRQ_ACCESS_DELAY_MSEC);
+	}
+
 	return 0;
 }
 

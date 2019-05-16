@@ -22,6 +22,7 @@
 	/* SKU_ID: 0x40001 AUO_NT51021D8P for REV >=3 */
 	compatible =	"google,flapjack-rev3-sku262145",
 			"google,flapjack-rev4-sku262145",
+			"google,flapjack-rev5-sku262145",
 			"google,flapjack-sku262145",
 
 			"google,flapjack-rev3",

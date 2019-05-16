@@ -23,6 +23,7 @@
 	/* SKU_ID: 0x30003 INX OTA7290D10 for REV >=3 */
 	compatible =	"google,flapjack-rev3-sku196611",
 			"google,flapjack-rev4-sku196611",
+			"google,flapjack-rev5-sku196611",
 			"google,flapjack-sku196611",
 
 

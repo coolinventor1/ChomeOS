@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b2091b60_526000e2",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "This file should probably not be in this CL?",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99977116_61229b40",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -70,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "006c026f_1b9c08df",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "In print_vdec_host_req, you are calling this function on your local fourcc variable, which is not initialized! If any of the bytes in fourcc are zero, strlen will return \u003c 5, and your output value will be truncated.\n\nMore generally speaking, this is super dangerous. Make your function take an extra argument str_len so the caller can tell us the correct length of the string, and use it here instead.",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bd81b34_34567885",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -81,6 +121,97 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "Coding style nit: We should have 1 blank line between global blocks (functions, structs, etc.).",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16821f07_ae162d4f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "nit: in kernel naming fashion, this should rather be vdec_host_req_print() (i.e. subject_verb()). Applies to other functions as well.\n\nAlso req can (and therefore should) be const.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b24d0c_bd7c2828",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Let\u0027s use a switch statement here, in prevision of future request types.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9343b12_1e6978ca",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "req_query can be const.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03108be1_d950dffd",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Can\u0027t you use ARRAY_SIZE(req_query-\u003ecoded_formats) ? Same applies to raw_formats below.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910c0781_0ae52f6e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "reqonse?",
+      "range": {
+        "startLine": 90,
+        "startChar": 28,
+        "endLine": 90,
+        "endChar": 35
+      },
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +235,92 @@
     },
     {
       "key": {
+        "uuid": "9773fd22_7ba82d74",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "return (req-\u003einstance_id \u003d\u003d sub-\u003einstance_id) \u0026\u0026 (req-\u003eregister_buffer.type \u003d\u003d sub-\u003ebuffer_type)",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f87ecaf_2e8342c7",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "return (req-\u003einstance_id \u003d\u003d sub-\u003einstance_id) \u0026\u0026\n       (req-\u003eregister_buffer.type \u003d\u003d sub-\u003ebuffer_type) \u0026\u0026\n       (req-\u003eregister_buffer.index \u003d\u003d sub-\u003ebuffer_index);\n\nIt\u0027s just as legible, will return earlier if one of the expressions evaluates to false, and you can get rid of the ret variable.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 57
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d26c070_503310bd",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Use \"return false\" here, so all your switch matches consistently end with a return statement.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 7
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e0b7edd_bfee326b",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "You won\u0027t need this line anymore.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aadcbbfd_9ad71272",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -115,6 +332,29 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "In kernel coding style we prefer to avoid forward declarations in source files. Normally we should be able to reorder the code to avoid them. This let\u0027s you read the code top-down, because you read any code before it\u0027s being used later in the file.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "481485fd_39985843",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "typo: for",
+      "range": {
+        "startLine": 183,
+        "startChar": 29,
+        "endLine": 183,
+        "endChar": 32
+      },
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -149,6 +389,52 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "What\u0027s this?",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcea3b1d_8bcda301",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Please name this either INITIALIZING or INITIALIZED, since INITIALIZATION makes it ambiguous which one it actually is.",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 15
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3891702_54e5aa3c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Copy/paste mismatch. :) Use a macro to expand the enum into a string in order to avoid this, e.g.\n\n#define PRINT_STATE(state) case state: vdec_debug(\"STATE: \" #state); return;\n\n(untested)",
+      "range": {
+        "startLine": 220,
+        "startChar": 21,
+        "endLine": 220,
+        "endChar": 35
+      },
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +492,24 @@
     },
     {
       "key": {
+        "uuid": "06eea59a_99d85b9c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Agree here. Unless there is a good performance reason for doing so we should keep locking simple.",
+      "parentUuid": "ba7506c3_1faf320c",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de5c59e4_1cddae25",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -257,6 +561,46 @@
     },
     {
       "key": {
+        "uuid": "5dc5ac8e_4ffd057f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "fmt\u0027s declaration can be moved here.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376b7517_922691c9",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "BIT(i)",
+      "range": {
+        "startLine": 327,
+        "startChar": 33,
+        "endLine": 327,
+        "endChar": 41
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d1ee084_07038cca",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -268,6 +612,23 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "The recommendation is not to use the inline keyword anymore, as the compiler is normally smart enough to decide what\u0027s the best choice. Actually it can even uninline functions marked as inline, so the keyword doesn\u0027t have much meaning anymore.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf72242_279d20cd",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "need empty line after local variable declaration.",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -325,6 +686,47 @@
     },
     {
       "key": {
+        "uuid": "222a5b61_15d2946d",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Yeah, this function needs a return value to propagate this to the caller anyway.",
+      "parentUuid": "ff565e5c_6a2ed261",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee7a08e_544dbc90",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u003c\u003d?\n\nAlso since instance_id is what you are checking here, I think the form instance_id \u003e\u003d VIRTIO_VDEC_MAX_INSTANCE_NUM is easier to grasp.",
+      "range": {
+        "startLine": 377,
+        "startChar": 53,
+        "endLine": 377,
+        "endChar": 54
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c166018a_cdbf9cc3",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -342,6 +744,23 @@
     },
     {
       "key": {
+        "uuid": "63fd6145_50fbbe44",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Mmm, I wonder if you could not just have a struct virtio_vdec_host_req_stream_info in virtio_vdec_ctx instead of duplicating all the members? Then you could just do the same thing with just one line:\n\nctx-\u003estream_info \u003d *info;\n\nBut since virtio_vdec_host_req_stream_info is part of the UAPI, I\u0027m not sure about this. Tomasz, any thought?",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "181a1d73_eb52045b",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -353,6 +772,40 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "This should be sent after we\u0027re ready to continue decoding, i.e. have the buffers for the new format registered, etc.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f37b9c_ac7fb060",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "We probably want to propagate an error in this case.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282c478e_b5ac9f38",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Careful, \"check\" here suggests that this function only, well, checks - and thus has no side-effect. In reality it completes all subscribed requests? Maybe the name should reflect the fact that it takes action more explicitly.\n\nThis is also a good reason for using \"const\" on all the arguments that can be - that way the reader can quickly infer whether a state change is expected or not.",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -387,6 +840,23 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "I guess it might be a good idea to document that we expect 1 subscription to match exactly 1 request. Somewhere around the function for registering subscriptions maybe?",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80dad7f_030ff0d1",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Note: Tomasz\u0027 suggestion to use WARN_ON(!mutex_is_locked(...)) should also be used here in other _locked functions.",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -462,6 +932,29 @@
     },
     {
       "key": {
+        "uuid": "53a89467_2867252a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Maybe this is ok, but just want to highlight this unlock/lock pattern to make double-sure this is ok and expected. :)",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 22
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56f582bc_5f632e18",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -490,6 +983,70 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "Hmm, we allocate these in probe, so shouldn\u0027t we also free them in remove? We could even do away without storing those inside driver data, by using devm_kzalloc() to free them automatically after the driver removes.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1131a952_3f884e64",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Strongly agree. Memory allocation/free should be symmetric.",
+      "parentUuid": "c253518d_be339a99",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72479ffd_5fde2bfa",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Hi! What\u0027s up? :)",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 18
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012df0fb_d4583fa7",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Hi again!",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 18
+      },
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -564,6 +1121,40 @@
     },
     {
       "key": {
+        "uuid": "6c4e8e6d_034f2adc",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Nit: empty line before the label.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2449ad1d_aa7f42ae",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "This comment does not add more information than is contained in the method\u0027s name.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c612f066_5916998f",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -604,6 +1195,40 @@
     },
     {
       "key": {
+        "uuid": "98c2a9a5_0ba5ca4c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "suggestion: maybe have vdec_send_request() call kfree() on req if it fails, so you don\u0027t have to remember doing it in every caller? This should be acceptable if you make it clear that the function takes full ownership of req in its documentation.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b6aa11_981424ef",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Yep, definitely fix fourcc2str() since it is used in non-debug code as well. Here fourcc\u0027s content is also undefined so there are good chances this function will play funny.",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c26ba1f_dc6cf958",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -620,6 +1245,29 @@
         "startChar": 0,
         "endLine": 730,
         "endChar": 61
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee24aaed_5ccbdbcc",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "Well hello! (ok, it\u0027s the last one I do ;))",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 18
       },
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -990,6 +1638,23 @@
         "endLine": 1289,
         "endChar": 32
       },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e660515_42887d87",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-05-16T06:42:18Z",
+      "side": 1,
+      "message": "I\u0027d turn these initialization functions into macros that use designated initializers, e.g:\n\n#define INIT_HOST_REQ_SUBSCRIPTION_QUERY {\n    .type \u003d VIRTIO_VDEC_HOST_REQ_QUERY,\n}\n\nstruct host_req_subscription sub \u003d INIT_HOST_REQ_SUBSCRIPTION_INIT;\n\nUsing designated initializers has the advantage of setting the other members to 0. Currently you part of sub remains uninitialized, so we may be leaking information. To the host mind you, but still.\n\nIf you prefer to keep the current initialization functions, then make sure to memset() the data to 0 before anything to make sure we don\u0027t leak any information.",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -666,6 +666,7 @@ struct rtw_chip_ops {
 	void (*phy_calibration)(struct rtw_dev *rtwdev);
 	void (*dpk_track)(struct rtw_dev *rtwdev);
 	void (*cck_pd_set)(struct rtw_dev *rtwdev, u8 level);
+	void (*pwrtrack_check)(struct rtw_dev *rtwdev);
 };
 
 #define RTW_PWR_POLLING_CNT	20000
@@ -831,6 +832,27 @@ struct rtw_rfe_def {
 	.txpwr_lmt_tbl = &rtw ## chip ## _txpwr_lmt_type ## pwrlmt ## _tbl, \
 	}
 
+#define RTW_PWRTRACK_5G_BAND_SIZE 3
+#define RTW_PWRTRACK_TBL_SIZE 30
+/* This table stores the value of the tx power that will be adjusted by power
+ * tracking. For 5g there are 3 bands with different settings, and for 2.4g
+ * there are cck rate and ofdm rate with different settings.
+ */
+struct rtw_pwr_track_tbl {
+	const u8 *pwrtrk_5gb_n[RTW_PWRTRACK_5G_BAND_SIZE];
+	const u8 *pwrtrk_5gb_p[RTW_PWRTRACK_5G_BAND_SIZE];
+	const u8 *pwrtrk_5ga_n[RTW_PWRTRACK_5G_BAND_SIZE];
+	const u8 *pwrtrk_5ga_p[RTW_PWRTRACK_5G_BAND_SIZE];
+	const u8 *pwrtrk_2gb_n;
+	const u8 *pwrtrk_2gb_p;
+	const u8 *pwrtrk_2ga_n;
+	const u8 *pwrtrk_2ga_p;
+	const u8 *pwrtrk_2g_cckb_n;
+	const u8 *pwrtrk_2g_cckb_p;
+	const u8 *pwrtrk_2g_ccka_n;
+	const u8 *pwrtrk_2g_ccka_p;
+};
+
 /* hardware configuration for each IC */
 struct rtw_chip_info {
 	struct rtw_chip_ops *ops;
@@ -896,6 +918,7 @@ struct rtw_chip_info {
 	u8 bt_afh_span_bw40;
 	u8 gnt_debug_num;
 	u8 afh_5g_num;
+	u8 iqk_threshold;
 	const u8 *bt_rssi_step;
 	const u8 *wl_rssi_step;
 	const struct coex_table_para *table_nsant;
@@ -906,6 +929,7 @@ struct rtw_chip_info {
 	const u8 *wl_tx_power;
 	const struct coex_reg_byte_modify *gnt_debug;
 	const struct coex_5g_afh_map *afh_5g;
+	const struct rtw_pwr_track_tbl *pwr_track_tbl;
 };
 
 enum rtw_coex_bt_state_cnt {
@@ -1123,6 +1147,13 @@ struct rtw_phy_cck_pd_reg {
 #define DACK_MSBK_BACKUP_NUM	0xf
 #define DACK_DCK_BACKUP_NUM	0x2
 
+DECLARE_EWMA(thermal, 10, 4);
+
+struct rtw_swing_table {
+	u8 *tup[RTW_RF_PATH_MAX];
+	u8 *tdown[RTW_RF_PATH_MAX];
+};
+
 struct rtw_dm_info {
 	u32 cck_fa_cnt;
 	u32 ofdm_fa_cnt;
@@ -1154,6 +1185,17 @@ struct rtw_dm_info {
 	u16 dack_msbk[RTW_RF_PATH_MAX][2][DACK_MSBK_BACKUP_NUM];
 	u8 dack_dck[RTW_RF_PATH_MAX][2][DACK_DCK_BACKUP_NUM];
 
+	u8 tx_rate;
+	u8 thermal_avg[RTW_RF_PATH_MAX];
+	s8 delta_power_index[RTW_RF_PATH_MAX];
+	s8 delta_power_index_last[RTW_RF_PATH_MAX];
+	bool tm_trigger;
+	struct ewma_thermal avg_thermal[RTW_RF_PATH_MAX];
+	u8 default_ofdm_index;
+	u8 remnant_swing_idx[RTW_RF_PATH_MAX];
+	u8 swing_idx[RTW_RF_PATH_MAX];
+	bool initial_trigger;
+
 	u8 cck_tx_path;
 	bool is_dpk_in_progress;
 	struct rtw_dpk_info dpk_info;
@@ -1174,7 +1216,9 @@ struct rtw_efuse {
 	u8 country_code[2];
 	u8 rf_board_option;
 	u8 rfe_option;
-	u8 thermal_meter;
+	u8 power_track_type;
+	u8 thermal_meter[2];
+	u8 thermal_meter_k;
 	u8 crystal_cap;
 	u8 ant_div_cfg;
 	u8 ant_div_type;

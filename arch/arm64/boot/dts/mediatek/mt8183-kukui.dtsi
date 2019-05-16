@@ -406,6 +406,14 @@
 	Avdd-supply = <&mt6358_vaud28_reg>;
 };
 
+&camisp {
+	port@0 {
+		seninf_0: endpoint {
+			remote-endpoint = <&seninf_core>;
+		};
+	};
+};
+
 &seninf {
 	status = "okay";
 	ports {

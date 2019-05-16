@@ -24,6 +24,7 @@
 	/* SKU_ID: 0x10003 BOE_TV101WUM_NG0 for REV >=3 */
 	compatible =	"google,flapjack-rev3-sku65539",
 			"google,flapjack-rev4-sku65539",
+			"google,flapjack-rev5-sku65539",
 			"google,flapjack-sku65539",
 
 			/* SKU_ID: 0x3 for Rev 2 */
@@ -33,6 +34,7 @@
 			"google,flapjack-rev2-sku327683",
 			"google,flapjack-rev3-sku327683",
 			"google,flapjack-rev4-sku327683",
+			"google,flapjack-rev5-sku327683",
 			"google,flapjack-sku327683",
 
 			"google,flapjack-rev2",

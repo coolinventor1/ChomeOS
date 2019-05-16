@@ -262,6 +262,13 @@
 	};
 };
 
+&i2c4 {
+	sensor_sub: sensor_sub {
+		status = "okay";
+		reset-gpios = <&pio 107 1>;
+	};
+};
+
 &pio {
 	pen_default: pendefault {
 		pen_int_odl {

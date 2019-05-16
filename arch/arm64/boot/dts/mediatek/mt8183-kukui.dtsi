@@ -398,6 +398,31 @@
 	Avdd-supply = <&mt6358_vaud28_reg>;
 };
 
+&seninf {
+	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			ov2685_0: endpoint {
+				remote-endpoint = <&ov2685_core>;
+			};
+		};
+
+		port@1 {
+			ov5695_0: endpoint {
+				remote-endpoint = <&ov5695_core>;
+			};
+		};
+	};
+
+	port@2 {
+		seninf_core: endpoint {
+			remote-endpoint = <&seninf_0>;
+	   };
+	};
+};
+
 &pio {
 	aud_pins: audiopins {
 		pins_bus {

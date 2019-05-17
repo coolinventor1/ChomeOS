@@ -16,6 +16,24 @@
       "revId": "bbd0cfa0ec12aa8d73545cf5ba543d1ecf2da1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1b1072_640874ef",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-05-17T14:41:50Z",
+      "side": 1,
+      "message": "Ack, we shall create the another separate patch address all the commands defined.\n\nThe command used here is HCI Intel reset command.",
+      "parentUuid": "4dbdd1da_7ce320ad",
+      "revId": "bbd0cfa0ec12aa8d73545cf5ba543d1ecf2da1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

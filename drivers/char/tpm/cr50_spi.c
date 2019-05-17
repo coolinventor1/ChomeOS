@@ -81,6 +81,7 @@ static irqreturn_t cr50_spi_irq_handler(int dummy, void *dev_id)
 {
 	struct cr50_spi_phy *phy = dev_id;
 
+printk("EVAN IRQ\n");
 	phy->irq_confirmed = true;
 	complete(&phy->tpm_ready);
 
@@ -239,8 +240,10 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 
 	spi_xfer.cs_change = 0;
 	spi_xfer.len = len;
+printk("EVAN xfer addr %x len %x\n", addr, len);
 	if (tx) {
 		memcpy(phy->tx_buf, tx, len);
+print_hex_dump(KERN_ERR, "EVAN TX ", DUMP_PREFIX_NONE,16, 1, tx, len, false);
 		spi_xfer.rx_buf = NULL;
 	} else {
 		spi_xfer.tx_buf = NULL;
@@ -250,8 +253,10 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	spi_message_add_tail(&spi_xfer, &m);
 	reinit_completion(&phy->tpm_ready);
 	ret = spi_sync_locked(phy->spi_device, &m);
-	if (rx)
+	if (rx) {
 		memcpy(rx, phy->rx_buf, len);
+print_hex_dump(KERN_ERR, "EVAN RX ", DUMP_PREFIX_NONE,16, 1, rx, len, false);
+	}
 
 exit:
 	spi_bus_unlock(phy->spi_device->master);

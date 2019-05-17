@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57ba1307_90661648",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-05-17T22:26:24Z",
+      "side": 1,
+      "message": "BUG\u003db:132976494",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "7a05342bde13e64dad8d98f62ad2340c2b369680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc9d3bd_7ab6a6e7",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-05-17T22:26:24Z",
+      "side": 1,
+      "message": "nit: Please add a comment above to explain what command this is.",
+      "range": {
+        "startLine": 379,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "7a05342bde13e64dad8d98f62ad2340c2b369680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eb00ec8_7fe7e47e",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "Binding change must be a separate patch",
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5421112_d86beb97",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "one",
+      "range": {
+        "startLine": 27,
+        "startChar": 73,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767d9eb0_86fa7083",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "one would",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea13bf3_8c25ac30",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "pinctrl",
+      "range": {
+        "startLine": 28,
+        "startChar": 31,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b27b0c_3e41af54",
+        "filename": "Documentation/devicetree/bindings/serial/mtk-uart.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "suspend",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6019d472_66b732aa",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-17T15:43:08Z",
+      "side": 1,
+      "message": "I don\u0027t thing this is really necessary, I\u0027d just drop it.",
+      "range": {
+        "startLine": 689,
+        "startChar": 14,
+        "endLine": 689,
+        "endChar": 58
+      },
+      "revId": "c098c21af2514a4ab42b89dd5db0aacdc43d3399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

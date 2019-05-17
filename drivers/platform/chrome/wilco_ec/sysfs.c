@@ -43,6 +43,26 @@ struct usb_power_share_response {
 	u8 val;		/* When getting, set by EC to either 0 or 1 */
 } __packed;
 
+#define CMD_EC_INFO			0x38
+enum get_ec_info_op {
+	CMD_GET_EC_LABEL	= 0,
+	CMD_GET_EC_REV		= 1,
+	CMD_GET_EC_BUILD_DATE	= 2,
+	CMD_GET_EC_MODEL	= 3,
+};
+
+struct get_ec_info_req {
+	u8 cmd;			/* Always CMD_EC_INFO */
+	u8 reserved;
+	enum get_ec_info_op op;
+} __packed;
+
+struct get_ec_info_resp {
+	u8 reserved1[2];
+	char value[9]; /* __nonstring: might not be null terminated */
+	u8 reserved2[21];
+} __packed;
+
 static ssize_t boot_on_ac_store(struct device *dev,
 				struct device_attribute *attr,
 				const char *buf, size_t count)
@@ -148,9 +168,57 @@ static ssize_t usb_power_share_store(struct device *dev,
 
 static DEVICE_ATTR_RW(usb_power_share);
 
+static ssize_t version_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	int ret, i, len = 0;
+	struct wilco_ec_device *ec = dev_get_drvdata(dev);
+	static const enum get_ec_info_op ops[] = {
+		CMD_GET_EC_LABEL,
+		CMD_GET_EC_REV,
+		CMD_GET_EC_BUILD_DATE,
+		CMD_GET_EC_MODEL,
+	};
+	static const char * const key[] = {
+		"Label",
+		"Rev",
+		"Build Date",
+		"Model",
+	};
+
+	for (i = 0; i < ARRAY_SIZE(ops); ++i) {
+		struct get_ec_info_req req = {
+			.cmd = CMD_EC_INFO,
+			.op = ops[i]
+		};
+		struct get_ec_info_resp resp;
+
+		struct wilco_ec_message msg = {
+			.type = WILCO_EC_MSG_LEGACY,
+			.request_data = &req,
+			.request_size = sizeof(req),
+			.response_data = &resp,
+			.response_size = sizeof(resp),
+		};
+
+		ret = wilco_ec_mailbox(ec, &msg);
+		if (ret < 0)
+			return ret;
+
+		len += scnprintf(buf + len, PAGE_SIZE - len, "%s: %.*s\n",
+				 key[i], (int)sizeof(resp.value),
+				 (char *)&resp.value);
+	}
+
+	return len;
+}
+
+static DEVICE_ATTR_RO(version);
+
 static struct attribute *wilco_dev_attrs[] = {
 	&dev_attr_boot_on_ac.attr,
 	&dev_attr_usb_power_share.attr,
+	&dev_attr_version.attr,
 	NULL,
 };
 

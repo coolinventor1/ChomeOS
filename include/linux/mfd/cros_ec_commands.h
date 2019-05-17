@@ -4172,8 +4172,56 @@ struct __ec_align1 ec_response_i2c_passthru_protect {
 };
 
 /*****************************************************************************/
+/* Commands for audio codec. */
+#define EC_CMD_EC_CODEC 0x00BC
+
+enum ec_codec_subcmd {
+	EC_CODEC_GET_CAPABILITIES = 0,
+	EC_CODEC_GET_SHM_ADDR,
+	EC_CODEC_SUBCMD_COUNT,
+};
+
+enum ec_codec_cap {
+	EC_CODEC_CAP_WOV_AUDIO_SHM = 1,
+	EC_CODEC_CAP_WOV_LANG_SHM,
+	EC_CODEC_CAP_LAST = 31,
+};
+
+enum ec_codec_shm_id {
+	EC_CODEC_SHM_ID_WOV_AUDIO = 0,
+	EC_CODEC_SHM_ID_WOV_LANG,
+	EC_CODEC_SHM_ID_LAST,
+};
+
+enum ec_codec_shm_type {
+	EC_CODEC_SHM_TYPE_SYSTEM_RAM = 0,
+	EC_CODEC_SHM_TYPE_EC_RAM,
+};
+
+struct ec_param_ec_codec {
+	/* enum ec_codec_subcmd */
+	uint8_t cmd;
+
+	union {
+		struct ec_param_ec_codec_get_shm_addr {
+			uint8_t shm_id;
+		} __packed get_shm_addr_param;
+	};
+} __packed;
+
+struct ec_response_ec_codec_get_capabilities {
+	uint32_t capabilities;
+} __packed;
+
+struct ec_response_ec_codec_get_shm_addr {
+	uint64_t phys_addr;
+	uint32_t len;
+	uint8_t type;
+} __packed;
+
+/*****************************************************************************/
 /* Commands for DMIC on audio codec. */
-#define EC_CMD_EC_CODEC_DMIC 0x00BC
+#define EC_CMD_EC_CODEC_DMIC 0x00BD
 
 enum ec_codec_dmic_subcmd {
 	EC_CODEC_DMIC_SET_GAIN = 0,
@@ -4200,7 +4248,7 @@ struct ec_response_ec_codec_dmic_get_gain {
 
 /*****************************************************************************/
 /* Commands for I2S RX on audio codec. */
-#define EC_CMD_EC_CODEC_I2S_RX 0x00BD
+#define EC_CMD_EC_CODEC_I2S_RX 0x00BE
 
 enum ec_codec_i2s_rx_subcmd {
 	EC_CODEC_I2S_RX_ENABLE = 0,

@@ -34,6 +34,23 @@
       "revId": "bbd0cfa0ec12aa8d73545cf5ba543d1ecf2da1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36aa5e76_6664fa05",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-05-17T19:24:14Z",
+      "side": 1,
+      "message": "I guess the command above is some kind of a VS reset. What happens after it is sent, will new enumeration trigger another FW download attempt? \nIn any case, why 150 msec is needed?",
+      "revId": "bbd0cfa0ec12aa8d73545cf5ba543d1ecf2da1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

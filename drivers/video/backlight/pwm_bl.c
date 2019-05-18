@@ -59,9 +59,12 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 
 	pwm_enable(pb->pwm);
 
+<<<<<<< HEAD   (c6d7dd Revert "FROMGIT: ASoC: da7219: Add support for master mode B)
 	if (pb->post_pwm_on_delay)
 		msleep(pb->post_pwm_on_delay);
 
+=======
+>>>>>>> BRANCH (2af67d Linux 4.14.119)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 1);
 
@@ -76,9 +79,12 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 0);
 
+<<<<<<< HEAD   (c6d7dd Revert "FROMGIT: ASoC: da7219: Add support for master mode B)
 	if (pb->pwm_off_delay)
 		msleep(pb->pwm_off_delay);
 
+=======
+>>>>>>> BRANCH (2af67d Linux 4.14.119)
 	pwm_config(pb->pwm, 0, pb->period);
 	pwm_disable(pb->pwm);
 
@@ -424,7 +430,7 @@ static int pwm_backlight_initial_power_state(const struct pwm_bl_data *pb)
 	 */
 
 	/* if the enable GPIO is disabled, do not enable the backlight */
-	if (pb->enable_gpio && gpiod_get_value(pb->enable_gpio) == 0)
+	if (pb->enable_gpio && gpiod_get_value_cansleep(pb->enable_gpio) == 0)
 		return FB_BLANK_POWERDOWN;
 
 	/* The regulator is disabled, do not enable the backlight */

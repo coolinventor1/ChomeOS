@@ -423,7 +423,6 @@
 		pins_spi_mi {
 			pinmux = <PINMUX_GPIO158__FUNC_SPI1_A_MI>;
 			bias-pull-down;
-			//mediatek,pull-down-adv = <00>;
 		};
 	};
 
@@ -442,6 +441,7 @@
 		touchpad_int {
 			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
 			input-enable;
+			/* This doesn't work */
 			bias-pull-up;
 		};
 	};
@@ -485,10 +485,10 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchpad_pins>;
 
-		interrupt-parent = <&pio>;
-		interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
+		//interrupt-parent = <&pio>;
+		//interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
 
-		wakeup-source;
+		//wakeup-source;
 	};
 
 };

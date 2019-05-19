@@ -380,15 +380,12 @@ static int collect_cpu_info_early(struct ucode_cpu_info *uci)
 		native_rdmsr(MSR_IA32_PLATFORM_ID, val[0], val[1]);
 		csig.pf = 1 << ((val[1] >> 18) & 7);
 	}
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	native_wrmsrl(MSR_IA32_UCODE_REV, 0);
+=======
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
-	/* As documented in the SDM: Do a CPUID 1 here */
-	sync_core();
-
-	/* get the current revision from MSR 0x8B */
-	native_rdmsr(MSR_IA32_UCODE_REV, val[0], val[1]);
-
-	csig.rev = val[1];
+	csig.rev = intel_get_microcode_revision();
 
 	uci->cpu_sig = csig;
 	uci->valid = 1;
@@ -623,30 +620,57 @@ static inline void print_ucode(struct ucode_cpu_info *uci)
 
 static int apply_microcode_early(struct ucode_cpu_info *uci, bool early)
 {
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	struct microcode_intel *mc;
 	unsigned int val[2];
+=======
+	struct microcode_intel *mc_intel;
+	u32 rev;
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
 	mc = uci->mc;
 	if (!mc)
 		return 0;
 
+	/*
+	 * Save us the MSR write below - which is a particular expensive
+	 * operation - when the other hyperthread has updated the microcode
+	 * already.
+	 */
+	rev = intel_get_microcode_revision();
+	if (rev >= mc_intel->hdr.rev) {
+		uci->cpu_sig.rev = rev;
+		return 0;
+	}
+
 	/* write microcode via MSR 0x79 */
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	native_wrmsrl(MSR_IA32_UCODE_WRITE, (unsigned long)mc->bits);
 	native_wrmsrl(MSR_IA32_UCODE_REV, 0);
+=======
+	native_wrmsr(MSR_IA32_UCODE_WRITE,
+	      (unsigned long) mc_intel->bits,
+	      (unsigned long) mc_intel->bits >> 16 >> 16);
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	/* As documented in the SDM: Do a CPUID 1 here */
 	sync_core();
 
 	/* get the current revision from MSR 0x8B */
 	native_rdmsr(MSR_IA32_UCODE_REV, val[0], val[1]);
 	if (val[1] != mc->hdr.rev)
+=======
+	rev = intel_get_microcode_revision();
+	if (rev != mc_intel->hdr.rev)
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 		return -1;
 
 #ifdef CONFIG_X86_64
 	/* Flush global tlb. This is precaution. */
 	flush_tlb_early();
 #endif
-	uci->cpu_sig.rev = val[1];
+	uci->cpu_sig.rev = rev;
 
 	if (early)
 		print_ucode(uci);
@@ -894,8 +918,17 @@ static int apply_microcode_intel(int cpu)
 {
 	struct microcode_intel *mc;
 	struct ucode_cpu_info *uci;
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	struct cpuinfo_x86 *c;
 	unsigned int val[2];
+=======
+	u32 rev;
+	int cpu_num = raw_smp_processor_id();
+	struct cpuinfo_x86 *c = &cpu_data(cpu_num);
+
+	uci = ucode_cpu_info + cpu;
+	mc_intel = uci->mc;
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
 	/* We should bind the task to the CPU */
 	if (WARN_ON(raw_smp_processor_id() != cpu))
@@ -914,32 +947,62 @@ static int apply_microcode_intel(int cpu)
 	if (!get_matching_mc(mc, cpu))
 		return 0;
 
+	/*
+	 * Save us the MSR write below - which is a particular expensive
+	 * operation - when the other hyperthread has updated the microcode
+	 * already.
+	 */
+	rev = intel_get_microcode_revision();
+	if (rev >= mc_intel->hdr.rev)
+		goto out;
+
 	/* write microcode via MSR 0x79 */
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	wrmsrl(MSR_IA32_UCODE_WRITE, (unsigned long)mc->bits);
 	wrmsrl(MSR_IA32_UCODE_REV, 0);
+=======
+	wrmsr(MSR_IA32_UCODE_WRITE,
+	      (unsigned long) mc_intel->bits,
+	      (unsigned long) mc_intel->bits >> 16 >> 16);
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
-	/* As documented in the SDM: Do a CPUID 1 here */
-	sync_core();
+	rev = intel_get_microcode_revision();
 
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 	/* get the current revision from MSR 0x8B */
 	rdmsr(MSR_IA32_UCODE_REV, val[0], val[1]);
 
 	if (val[1] != mc->hdr.rev) {
+=======
+	if (rev != mc_intel->hdr.rev) {
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 		pr_err("CPU%d update to revision 0x%x failed\n",
 		       cpu, mc->hdr.rev);
 		return -1;
 	}
 
 	pr_info("CPU%d updated to revision 0x%x, date = %04x-%02x-%02x\n",
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 		cpu, val[1],
 		mc->hdr.date & 0xffff,
 		mc->hdr.date >> 24,
 		(mc->hdr.date >> 16) & 0xff);
 
 	c = &cpu_data(cpu);
+=======
+		cpu_num, rev,
+		mc_intel->hdr.date & 0xffff,
+		mc_intel->hdr.date >> 24,
+		(mc_intel->hdr.date >> 16) & 0xff);
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
-	uci->cpu_sig.rev = val[1];
-	c->microcode = val[1];
+out:
+	uci->cpu_sig.rev = rev;
+	c->microcode	 = rev;
+
+	/* Update boot_cpu_data's revision too, if we're on the BSP: */
+	if (c->cpu_index == boot_cpu_data.cpu_index)
+		boot_cpu_data.microcode = rev;
 
 	return 0;
 }

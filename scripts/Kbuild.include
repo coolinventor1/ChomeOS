@@ -165,8 +165,12 @@ cc-ldoption = $(call try-run,\
 
 # ld-option
 # Usage: LDFLAGS += $(call ld-option, -X)
+<<<<<<< HEAD   (33340c CHROMIUM: Bluetooth: print FW version after FW download)
 ld-option = $(call try-run,\
 	$(CC) -x c /dev/null -c -o "$$TMPO" ; $(LD) $(1) "$$TMPO" -o "$$TMP",$(1),$(2))
+=======
+ld-option = $(call try-run, $(LD) $(LDFLAGS) $(1) -v,$(1),$(2))
+>>>>>>> BRANCH (0f654c Linux 4.4.180)
 
 # ar-option
 # Usage: KBUILD_ARFLAGS := $(call ar-option,D)

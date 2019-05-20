@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "776197bd_b3e2641d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-05-20T23:05:57Z",
+      "side": 1,
+      "message": "There\u0027s more than one entry now",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "1f73e2f515971e238223065001677bc0beab2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0267988a_5f718800",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-05-20T23:05:57Z",
+      "side": 1,
+      "message": "Add the platform/chrome: tag as well before the wilco_ec: tag",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "1f73e2f515971e238223065001677bc0beab2350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

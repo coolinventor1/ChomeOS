@@ -22,6 +22,30 @@
       "revId": "a714d7f4e8e5626925d762c0c4a31cd1d545626e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f737dd4_cbeffff7",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-20T23:12:41Z",
+      "side": 1,
+      "message": "Good point, the duty cycle with 3.14 is 68 (0x44) and with this value 69 (0x45).\n\nApparently a rounding error in my linear interpolation, turns out with 1uV more the duty cycle is 44, lol.\n\nIf this was a new project I\u0027d be inclined to specify the voltages as a value in the middle of min and max for the corresponding duty cycle, and round it to a multiple of 100uV. Hm, since the DMC voltages are a downstream thing, maybe we could/should still do this?",
+      "parentUuid": "72600bc4_5ab0ee9f",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "a714d7f4e8e5626925d762c0c4a31cd1d545626e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

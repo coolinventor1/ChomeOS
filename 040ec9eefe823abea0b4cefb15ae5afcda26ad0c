@@ -22,6 +22,30 @@
       "revId": "040ec9eefe823abea0b4cefb15ae5afcda26ad0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664da00f_dfcf74c6",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1312069
+      },
+      "writtenOn": "2019-05-20T06:21:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a615fb3_a4d49c49",
+      "range": {
+        "startLine": 2373,
+        "startChar": 56,
+        "endLine": 2373,
+        "endChar": 57
+      },
+      "revId": "040ec9eefe823abea0b4cefb15ae5afcda26ad0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

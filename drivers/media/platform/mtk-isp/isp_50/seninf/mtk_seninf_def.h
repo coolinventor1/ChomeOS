@@ -1,16 +1,4 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-/*
- * Copyright (C) 2019 MediaTek Inc.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
 #ifndef __SENINF_DRV_DEF_H__
 #define __SENINF_DRV_DEF_H__
@@ -34,6 +22,7 @@
 #define SENSOR_CLOCK_POLARITY_HIGH	0
 #define SENSOR_CLOCK_POLARITY_LOW	1
 #define NUM_PADS			12
+#define NUM_PORTS			2
 #define DEFAULT_WIDTH			1600
 #define DEFAULT_HEIGHT			1200
 
@@ -45,8 +34,8 @@ enum {
 
 enum {
 	TEST_DISABLED = 0X0,
-	TEST_PATTERN_MODE,
-	TEST_DEBUG_MODE,
+	TEST_GEN_PATTERN,
+	TEST_DUMP_DEBUG_INFO,
 };
 
 enum {
@@ -158,13 +147,9 @@ struct seninf_csi_info {
 };
 
 struct seninf_csi_mipi {
-	unsigned int     enable;
 	struct seninf_csi_info  *csi_info;
-	unsigned int csi_type;
 	unsigned int     data_lane_num;
 	unsigned int     dpcm;
-	unsigned int     data_header_order;
-	unsigned int     pad_sel;
 };
 
 #endif /*__SENINF_DRV_DEF_H__ */

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d543e1de_55c730f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86d02d0_995faefa",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5c8aa4e_c5a5821a",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "65ca5b157249813de7a36208c742167c338f9411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82f86d1_40b91799",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "[mtk_video_dec_buf] and [mtk_video_end_buf] are 2 different structures.\nIt was necessary to create a new one.",
+      "parentUuid": "a5c8aa4e_c5a5821a",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "51ee707d_636e0a15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01855377_983a9ddd",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2147db2c_4a865d88",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "65ca5b157249813de7a36208c742167c338f9411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc49eabb_6f7d85bf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2147db2c_4a865d88",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9e981b3f_76bd70bb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee344e13_957a0362",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a38edc8b_e104ac77",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "65ca5b157249813de7a36208c742167c338f9411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9189d6cc_f1c12be6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "The decoder is already using a similar [lastframe] flag to determine whether if the current buffer in the last frame one or not.\nI decided to follow the same style.",
+      "parentUuid": "a38edc8b_e104ac77",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "d4b2a165_242944b0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "[v4l2_m2m_buf_done] function requires [vb2_v4l2_buffer] structure.\n[dst_buf] is of type [vb2_buffer].\nWill use [dst_vb2_v4l2] instead.",
+      "parentUuid": "f22069a2_b2fc7163",
+      "range": {
+        "startLine": 1194,
+        "startChar": 20,
+        "endLine": 1194,
+        "endChar": 37
+      },
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6cbfa2_b305aa8e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 1
@@ -138,6 +270,24 @@
       "writtenOn": "2019-04-22T09:37:21Z",
       "side": 1,
       "message": "This doesn\u0027t look like the right place for this. If the call on line 169 fails, we would end up freeing something that wasn\u0027t allocated yet.",
+      "revId": "65ca5b157249813de7a36208c742167c338f9411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e28114f_3442bb1a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-05-21T12:35:28Z",
+      "side": 1,
+      "message": "[empty_enc_flush_buf] (renamed [empty_enc_drain_buf]) variable is created higher up on line 142 and assigned at line 149.\nIf other initialization fail lower down, will be correctly freed.",
+      "parentUuid": "2d6cbfa2_b305aa8e",
       "revId": "65ca5b157249813de7a36208c742167c338f9411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

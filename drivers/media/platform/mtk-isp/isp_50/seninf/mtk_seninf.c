@@ -1103,6 +1103,7 @@ static int seninf_probe(struct platform_device *pdev)
 	struct _seninf *priv;
 	struct v4l2_subdev *sd;
 	struct device_node *endpoint;
+	struct device_node *np, *pp;
 	struct device *dev = &pdev->dev;
 	struct media_pad *pads;
 	unsigned int irq_info[3];
@@ -1119,31 +1120,32 @@ static int seninf_probe(struct platform_device *pdev)
 	sd = &priv->subdev;
 	pads = priv->pads;
 
-	/*
-	 * Cam0 <reg 0>
-	 * Cam1 <reg 1>
-	 */
-	for (i = 0; i < 2; i++) { /* Support upto two senosrs */
-		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, i, i);
-		if (!endpoint) {
-			dev_err(dev, "endpoint node not found\n");
-			return -EINVAL;
-		}
-		ret = v4l2_fwnode_endpoint_parse(of_fwnode_handle(endpoint),
-						 &priv->ep[i]);
-		of_node_put(endpoint);
+	for_each_endpoint_of_node(dev->of_node, endpoint) {
+		np = of_graph_get_remote_endpoint(endpoint);
+		pp = of_graph_get_port_parent(np);
+		if (pp != NULL)
+		{
+			dev_info(dev, "remote node name %s\n",pp->name);
+			i = (!strcmp(pp->name, SUBDEV_SENSOR_MAIN_NAME)) ?
+				0 : 1; /* ep index, main sensor:0 sub sensor:1 */
+			ret = v4l2_fwnode_endpoint_parse(of_fwnode_handle(np),
+				&priv->ep[i]);
 
+		}
+		of_node_put(np);
+		of_node_put(pp);
 		if (ret < 0) {
-			pr_err("parsing endpoint node failed\n");
+			dev_err(dev, "parsing endpoint node failed\n");
 			return ret;
 		}
 		if (priv->ep[i].bus_type != V4L2_MBUS_CSI2) {
-			pr_err("invalid bus type, must be CSI2\n");
+			dev_err(dev, "invalid bus type, must be CSI2\n");
 			return -EINVAL;
 		}
-		dev_info(dev, "bus.mipi_csi2.num_data_lanes %d\n",
-			 priv->ep[i].bus.mipi_csi2.num_data_lanes);
+		dev_info(dev, "ep %d, bus.mipi_csi2.num_data_lanes %d\n",
+			 i, priv->ep[i].bus.mipi_csi2.num_data_lanes);
 	}
+
 	/* Get IRQ ID and request IRQ */
 	irq = irq_of_parse_and_map(pdev->dev.of_node, 0);
 

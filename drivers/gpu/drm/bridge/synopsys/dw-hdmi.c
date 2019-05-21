@@ -2297,6 +2297,8 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 	struct dw_hdmi *hdmi = dev_id;
 	u8 intr_stat, phy_int_pol, phy_pol_mask, phy_stat;
 
+	printk(KERN_ERR "@@ HDMI dw_hdmi_irq\n");
+
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	phy_int_pol = hdmi_readb(hdmi, HDMI_PHY_POL0);
 	phy_stat = hdmi_readb(hdmi, HDMI_PHY_STAT0);
@@ -2341,6 +2343,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			if (hdmi->hdmi_notifier)
 				hdmi_event_connect(hdmi->hdmi_notifier);
 		} else {
+			printk(KERN_ERR "@@ HDMI dw_hdmi_irq plugout\n");
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 			if (hdmi->hdmi_notifier)
 				hdmi_event_disconnect(hdmi->hdmi_notifier);
@@ -2647,6 +2650,7 @@ __dw_hdmi_probe(struct platform_device *pdev,
 	}
 
 	hdmi->hdmi_notifier = hdmi_notifier_get(dev);
+	printk(KERN_ERR "@@ %s get HDMI notifier at %p\n", __func__, hdmi->hdmi_notifier);
 	if (!hdmi->hdmi_notifier) {
 		ret = -ENOMEM;
 		goto err_iahb;

@@ -817,6 +817,7 @@ int hdmi_codec_set_jack_detect(struct snd_soc_component *component,
 	int ret;
 
 	hcp->notifier = hdmi_notifier_get(dev);
+	printk(KERN_ERR "@@ %s get HDMI notifier at %p\n", __func__, hcp->notifier);
 	if (!hcp->notifier)
 		return -ENOMEM;
 

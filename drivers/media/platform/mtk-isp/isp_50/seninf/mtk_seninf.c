@@ -34,6 +34,7 @@
 #include "mtk_seninf_def.h"
 
 #define SUBDEV_SENSOR_MAIN_NAME		"sensor_main"
+#define SUBDEV_SENSOR_SUB_NAME		"sensor_sub"
 #define MTK_CAM_SENINF_PAD_MAIN_SINK		0
 #define MTK_CAM_SENINF_PAD_SUB_SINK		1
 
@@ -909,19 +910,40 @@ static int mtk_seninf_notifier_bound(struct v4l2_async_notifier *notifier,
 	struct _seninf *priv = container_of(notifier, struct _seninf, notifier);
 	struct device_node *node;
 	unsigned int pad, ret;
+	unsigned int is_sensor;
+	struct device_node *endpoint;
 
 	node = to_of_node(sd->fwnode);
-	pad = (node && !strcmp(node->name, SUBDEV_SENSOR_MAIN_NAME)) ?
-		MTK_CAM_SENINF_PAD_MAIN_SINK : MTK_CAM_SENINF_PAD_SUB_SINK;
+	dev_info(priv->dev, "%s bounded\n", sd->entity.name);
 
-	dev_info(priv->dev, "%s bounded with pad:%d\n", sd->entity.name, pad);
+	is_sensor = 0;
+	if (!strcmp(node->name, SUBDEV_SENSOR_MAIN_NAME)) {
+		pad = MTK_CAM_SENINF_PAD_MAIN_SINK;
+		is_sensor = 1;
+	}
 
-	ret = media_create_pad_link(&sd->entity, 0,
-				    &priv->subdev.entity, pad, 0);
-	if (ret) {
-		dev_err(priv->dev,
-			"failed to create link for %s\n", sd->entity.name);
-		return ret;
+	if (!strcmp(node->name, SUBDEV_SENSOR_SUB_NAME)) {
+		pad = MTK_CAM_SENINF_PAD_SUB_SINK;
+		is_sensor = 1;
+	}
+
+	if (is_sensor == 1) {
+		for_each_endpoint_of_node(node, endpoint) {
+			ret = v4l2_fwnode_endpoint_parse(of_fwnode_handle(endpoint),
+				&priv->ep[pad]);
+			of_node_put(endpoint);
+			dev_info(priv->dev, "ep %d, bus.mipi_csi2.num_data_lanes %d\n",
+				 pad, priv->ep[pad].bus.mipi_csi2.num_data_lanes);
+		}
+
+		ret = media_create_pad_link(&sd->entity, 0,
+					    &priv->subdev.entity, pad, 0);
+		dev_info(priv->dev, "%s bounded with pad:%d\n", sd->entity.name, pad);
+		if (ret) {
+			dev_err(priv->dev,
+				"failed to create link for %s\n", sd->entity.name);
+			return ret;
+		}
 	}
 
 	return 0;
@@ -1102,7 +1124,6 @@ static int seninf_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct _seninf *priv;
 	struct v4l2_subdev *sd;
-	struct device_node *endpoint;
 	struct device *dev = &pdev->dev;
 	struct media_pad *pads;
 	unsigned int irq_info[3];
@@ -1118,32 +1139,6 @@ static int seninf_probe(struct platform_device *pdev)
 	priv->dev = &pdev->dev;
 	sd = &priv->subdev;
 	pads = priv->pads;
-
-	/*
-	 * Cam0 <reg 0>
-	 * Cam1 <reg 1>
-	 */
-	for (i = 0; i < 2; i++) { /* Support upto two senosrs */
-		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, i, i);
-		if (!endpoint) {
-			dev_err(dev, "endpoint node not found\n");
-			return -EINVAL;
-		}
-		ret = v4l2_fwnode_endpoint_parse(of_fwnode_handle(endpoint),
-						 &priv->ep[i]);
-		of_node_put(endpoint);
-
-		if (ret < 0) {
-			pr_err("parsing endpoint node failed\n");
-			return ret;
-		}
-		if (priv->ep[i].bus_type != V4L2_MBUS_CSI2) {
-			pr_err("invalid bus type, must be CSI2\n");
-			return -EINVAL;
-		}
-		dev_info(dev, "bus.mipi_csi2.num_data_lanes %d\n",
-			 priv->ep[i].bus.mipi_csi2.num_data_lanes);
-	}
 	/* Get IRQ ID and request IRQ */
 	irq = irq_of_parse_and_map(pdev->dev.of_node, 0);
 

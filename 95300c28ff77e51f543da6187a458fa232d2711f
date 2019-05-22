@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e6f09f_9e5679d7",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2019-05-22T15:28:09Z",
+      "side": 1,
+      "message": "I notice this functions wasn\u0027t introduced in the upstream 2018 version. Is this patch going to send upstream in near future, or is there any fundamental difference so this is not needed in latest kernel?\nI\u0027m asking to understand if we could use this as FROMLIST patch or local CHROMIUM patch.",
+      "revId": "95300c28ff77e51f543da6187a458fa232d2711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

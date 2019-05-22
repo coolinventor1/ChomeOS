@@ -26,6 +26,7 @@ struct boe_hx_panel {
 	struct regulator *avee;
 	struct regulator *avdd;
 	struct gpio_desc *enable_gpio;
+	int orientation;
 
 	bool prepared;
 	bool enabled;
@@ -475,6 +476,18 @@ static int boe_hx_panel_unprepare(struct drm_panel *panel)
 	return 0;
 }
 
+static int boe_hx_panel_attach(struct drm_panel *panel)
+{
+	struct boe_hx_panel *boe_hx = to_boe_hx_panel(panel);
+
+	panel->connector->display_info.width_mm = 135;
+	panel->connector->display_info.height_mm = 216;
+	panel->connector->display_info.bpc = 8;
+	panel->connector->display_info.panel_orientation = boe_hx->orientation;
+
+	return 0;
+}
+
 static int boe_hx_panel_prepare(struct drm_panel *panel)
 {
 	struct boe_hx_panel *boe_hx = to_boe_hx_panel(panel);
@@ -579,16 +592,13 @@ static int boe_hx_panel_get_modes(struct drm_panel *panel)
 
 	drm_mode_probed_add(panel->connector, mode);
 
-	panel->connector->display_info.width_mm = 135;
-	panel->connector->display_info.height_mm = 216;
-	panel->connector->display_info.bpc = 8;
-
 	return 1;
 }
 
 static const struct drm_panel_funcs boe_hx_panel_funcs = {
 	.disable = boe_hx_panel_disable,
 	.unprepare = boe_hx_panel_unprepare,
+	.attach = boe_hx_panel_attach,
 	.prepare = boe_hx_panel_prepare,
 	.enable = boe_hx_panel_enable,
 	.get_modes = boe_hx_panel_get_modes,
@@ -597,6 +607,7 @@ static const struct drm_panel_funcs boe_hx_panel_funcs = {
 static int boe_hx_panel_add(struct boe_hx_panel *boe_hx)
 {
 	struct device *dev = &boe_hx->dsi->dev;
+	int ret;
 
 	boe_hx->avdd = devm_regulator_get(dev, "avdd");
 	if (IS_ERR(boe_hx->avdd))
@@ -622,6 +633,10 @@ static int boe_hx_panel_add(struct boe_hx_panel *boe_hx)
 	boe_hx->backlight = devm_of_find_backlight(dev);
 	if (IS_ERR(boe_hx->backlight))
 		return PTR_ERR(boe_hx->backlight);
+
+	ret = of_drm_get_panel_orientation(dev->of_node, &boe_hx->orientation);
+	if (ret < 0)
+		return ret;
 
 	drm_panel_init(&boe_hx->base);
 	boe_hx->base.funcs = &boe_hx_panel_funcs;

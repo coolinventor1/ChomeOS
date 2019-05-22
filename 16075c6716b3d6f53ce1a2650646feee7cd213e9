@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84099911_72a66a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-05-22T16:49:33Z",
+      "side": 1,
+      "message": "Given core_pattern is configure to a pipe to crash_sender, could the attacker overwrite crash_sender to write anywhere and achieve the same result?",
+      "revId": "16075c6716b3d6f53ce1a2650646feee7cd213e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

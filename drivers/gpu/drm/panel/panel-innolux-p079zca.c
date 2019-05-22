@@ -52,6 +52,7 @@ struct innolux_panel {
 	struct drm_panel base;
 	struct mipi_dsi_device *link;
 	const struct panel_desc *desc;
+	int orientation;
 
 	struct backlight_device *backlight;
 	struct regulator_bulk_data *supplies;
@@ -116,6 +117,20 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
 		return err;
 
 	innolux->prepared = false;
+
+	return 0;
+}
+
+static int innolux_panel_attach(struct drm_panel *panel)
+{
+	struct innolux_panel *innolux = to_innolux_panel(panel);
+
+	panel->connector->display_info.width_mm =
+			innolux->desc->size.width;
+	panel->connector->display_info.height_mm =
+			innolux->desc->size.height;
+	panel->connector->display_info.bpc = innolux->desc->bpc;
+	panel->connector->display_info.panel_orientation = innolux->orientation;
 
 	return 0;
 }
@@ -526,18 +541,13 @@ static int innolux_panel_get_modes(struct drm_panel *panel)
 
 	drm_mode_probed_add(panel->connector, mode);
 
-	panel->connector->display_info.width_mm =
-			innolux->desc->size.width;
-	panel->connector->display_info.height_mm =
-			innolux->desc->size.height;
-	panel->connector->display_info.bpc = innolux->desc->bpc;
-
 	return 1;
 }
 
 static const struct drm_panel_funcs innolux_panel_funcs = {
 	.disable = innolux_panel_disable,
 	.unprepare = innolux_panel_unprepare,
+	.attach = innolux_panel_attach,
 	.prepare = innolux_panel_prepare,
 	.enable = innolux_panel_enable,
 	.get_modes = innolux_panel_get_modes,
@@ -597,6 +607,10 @@ static int innolux_panel_add(struct mipi_dsi_device *dsi,
 	innolux->backlight = devm_of_find_backlight(dev);
 	if (IS_ERR(innolux->backlight))
 		return PTR_ERR(innolux->backlight);
+
+	err = of_drm_get_panel_orientation(dev->of_node, &innolux->orientation);
+	if (err < 0)
+		return err;
 
 	drm_panel_init(&innolux->base);
 	innolux->base.funcs = &innolux_panel_funcs;

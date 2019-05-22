@@ -133,6 +133,7 @@
 	pp1200-bridge-supply = <&pp1200_mipibrdg>;
 	vddio-bridge-supply = <&vddio_mipibrdg>;
 	backlight = <&backlight_lcd0>;
+	rotation = <0>;
 	status = "okay";
 	port {
 		panel_in: endpoint {

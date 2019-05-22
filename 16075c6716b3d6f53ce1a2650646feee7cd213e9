@@ -16,6 +16,24 @@
       "revId": "16075c6716b3d6f53ce1a2650646feee7cd213e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8088771_6080034c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2019-05-22T18:24:54Z",
+      "side": 1,
+      "message": "An attacker cannot as easily overwrite crash_sender, because it\u0027s covered by verified boot and in the RO root partition.\n\nNormally the attacker doesn\u0027t have full root code exec privileges, just access to a \"write something as root\". With only this primitive, they cannot bind-mount something over crash_sender, nor remount things RW. They need to overwrite something writable. Hence the use of |core_pattern|.",
+      "parentUuid": "84099911_72a66a64",
+      "revId": "16075c6716b3d6f53ce1a2650646feee7cd213e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c01bd78_1f6f1c4e",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-22T01:12:55Z",
+      "side": 1,
+      "message": "I wonder, could we have an enumeration in device tree, instead, so that we could just specify LEFT_UP, BOTTOM_UP, etc?\n\n180 is easy, but 90/270 would be flipped depending on how you define the rotation.\n\nAt the very least, we need to improve the binding documentation, it does not say anything...",
+      "revId": "a13395add8f042705f8af8c7c538acea024d59ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

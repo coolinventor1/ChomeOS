@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58a76789_062cba14",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-22T04:20:42Z",
+      "side": 1,
+      "message": "Looking at how this driver uses this ctx-\u003estate without any locking, it\u0027s a bit scary to touch it. ;/\n\nFor example, it seems to both read and write this field arbitrarily in both ioctl and workqueue (ctx-\u003edev-\u003eencode_workqueue) contexts, which can be clearly running in parallel. While all the ioctls are serialized using video_device::lock, I don\u0027t see anything that would serialize them with that workqueue...\n\nAlso, changing it may affect some other code which seem to have explicit checks for some particular state values.\n\nActually, to be 100% technically correct, the drain sequence doesn\u0027t end when the driver encodes the last buffer, but rather when the userspace dequeues it (or aborts). I think we should just add our own boolean flag that could be set here and cleared in vidioc_venc_dqbuf() when a CAPTURE buffer with V4L2_BUF_FLAG_LAST is dequeued or stop_streaming() on CAPTURE queue. Then all the flag accesses would happen only from the ioctl context and so be serialized.",
+      "revId": "fa86431b932ec22ee6bb6b6c137035f4d7ce2afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e2fc97_77dd3316",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-22T04:20:42Z",
+      "side": 1,
+      "message": "We need to handle the dummy buffer here, right?\n\nBy the way, we actually may need to signal the completion of the flush here, according to the last draft of the spec, but it\u0027s actually quite interesting, given that we may not have any CAPTURE buffers to return with the LAST flag here.., Let me try to clarify the behavior here.",
+      "revId": "fa86431b932ec22ee6bb6b6c137035f4d7ce2afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd41cf1_25421aed",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-22T04:20:42Z",
+      "side": 1,
+      "message": "Normally we would just embed this structure directly in ctx, so we don\u0027t need to allocate it dynamically. Is there any reason not to do it here too?",
+      "revId": "fa86431b932ec22ee6bb6b6c137035f4d7ce2afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d548c8_8992119a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-22T04:20:42Z",
+      "side": 1,
+      "message": "The convention is to use a single error path on the bottom of the function if there is more than 1 place which can fail. Please add a label on the bottom and jump there.\n\n(By the way, the existing labels are named incorrectly, because they should suggest what is the next cleanup step to happen, not what failed, because you see what failed when reading the code that jumps. Let\u0027s just stay consistent for now, though... A follow-up CL with clean-up would be appreciated.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "fa86431b932ec22ee6bb6b6c137035f4d7ce2afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21561c0_ef458622",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-22T04:20:42Z",
+      "side": 1,
+      "message": "Could we just use ctx-\u003eempty_enc_drain_buf directly without the mtk_buf variable?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "fa86431b932ec22ee6bb6b6c137035f4d7ce2afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

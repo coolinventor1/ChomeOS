@@ -2596,6 +2596,11 @@ static void _intel_edp_backlight_on(struct intel_dp *intel_dp)
 	 */
 	wait_backlight_on(intel_dp);
 
+	if (i915_modparams.enable_dpcd_backlight) {
+		set_aux_backlight_enable(intel_dp, true);
+		return;
+	}
+
 	pps_lock(intel_dp);
 
 	pp = ironlake_get_pp_control(intel_dp);

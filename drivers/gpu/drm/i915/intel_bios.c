@@ -317,6 +317,8 @@ parse_lfp_backlight(struct drm_i915_private *dev_priv,
 	entry = &backlight_data->data[panel_type];
 
 	dev_priv->vbt.backlight.present = entry->type == BDB_BACKLIGHT_TYPE_PWM;
+	if (i915_modparams.enable_dpcd_backlight)
+		dev_priv->vbt.backlight.present = true;
 	if (!dev_priv->vbt.backlight.present) {
 		DRM_DEBUG_KMS("PWM backlight not present in VBT (type %u)\n",
 			      entry->type);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49cc23c1_5c88bc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-05-22T07:48:05Z",
+      "side": 1,
+      "message": "use specific one, BUG\u003db:124274470",
+      "revId": "92d8216c5acfecb195bdcafcc69e84d0f00784e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

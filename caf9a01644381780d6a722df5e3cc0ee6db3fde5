@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85e6473d_f1600a9a",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2019-05-23T05:09:34Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t fit well into hci_dev, as it looks specific to USB bus.\nCan we made it more generic, or reuse the dev_flags below?",
+      "revId": "caf9a01644381780d6a722df5e3cc0ee6db3fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b78891c_10312194",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2019-05-23T05:09:34Z",
+      "side": 1,
+      "message": "How about we add controller WBS capability to this bitmap? For example use a new enum \u0027HCI_WBS_SUPPORTED\u0027 and set this bit in btusb_probe().\n\nThen we can expose this through mgmt interface (get_current_settings() in mgmt.c ) all the way up so that BlueZ can be aware of this controller capability.\n\nA BlueZ adapter new API work in progress, at\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/bluez/+/1598998",
+      "range": {
+        "startLine": 419,
+        "startChar": 16,
+        "endLine": 419,
+        "endChar": 25
+      },
+      "revId": "caf9a01644381780d6a722df5e3cc0ee6db3fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

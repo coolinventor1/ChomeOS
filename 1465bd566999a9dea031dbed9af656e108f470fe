@@ -22,6 +22,30 @@
       "revId": "1465bd566999a9dea031dbed9af656e108f470fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276af5ac_2ba36c83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-05-23T18:53:04Z",
+      "side": 1,
+      "message": "I believe there has been a lot of upstream divergence..",
+      "parentUuid": "1dc14827_2686871e",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "1465bd566999a9dea031dbed9af656e108f470fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

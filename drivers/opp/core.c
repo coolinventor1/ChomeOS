@@ -555,7 +555,7 @@ struct dev_pm_opp *dev_pm_opp_find_freq_floor(struct device *dev,
 EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_floor);
 
 /**
- * dev_pm_opp_find_max_freq_by_volt() - Search for a opp with max freq
+ * dev_pm_opp_find_freq_ceil_by_volt() - Search for a opp with max freq
  * under provided voltage
  * @dev:	device for which we do this operation
  * @u_volt:	provided voltage
@@ -572,7 +572,7 @@ EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_floor);
  * The callers are required to call dev_pm_opp_put() for the returned OPP after
  * use.
  */
-struct dev_pm_opp *dev_pm_opp_find_max_freq_by_volt(struct device *dev,
+struct dev_pm_opp *dev_pm_opp_find_freq_ceil_by_volt(struct device *dev,
 					      unsigned long u_volt)
 {
 	struct opp_table *opp_table;
@@ -607,7 +607,7 @@ struct dev_pm_opp *dev_pm_opp_find_max_freq_by_volt(struct device *dev,
 
 	return opp;
 }
-EXPORT_SYMBOL_GPL(dev_pm_opp_find_max_freq_by_volt);
+EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_ceil_by_volt);
 
 static int _set_opp_voltage(struct device *dev, struct regulator *reg,
 			    struct dev_pm_opp_supply *supply)

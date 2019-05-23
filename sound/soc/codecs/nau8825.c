@@ -2295,6 +2295,7 @@ static int nau8825_set_sysclk(struct snd_soc_codec *codec, int clk_id,
 static int nau8825_resume_setup(struct nau8825 *nau8825)
 {
 	struct regmap *regmap = nau8825->regmap;
+	int ret;
 
 	/* Close clock when jack type detection at manual mode */
 	nau8825_configure_sysclk(nau8825, NAU8825_CLK_DIS, 0);
@@ -2311,9 +2312,14 @@ static int nau8825_resume_setup(struct nau8825 *nau8825)
 		NAU8825_IRQ_OUTPUT_EN | NAU8825_IRQ_HEADSET_COMPLETE_EN);
 	regmap_update_bits(regmap, NAU8825_REG_JACK_DET_CTRL,
 		NAU8825_JACK_DET_DB_BYPASS, NAU8825_JACK_DET_DB_BYPASS);
-	regmap_update_bits(regmap, NAU8825_REG_INTERRUPT_DIS_CTRL,
+
+	printk(KERN_ERR "@@ cychiang nau8825_resume_setup set bit %d to 0\n", NAU8825_IRQ_EJECT_DIS);
+
+	ret = regmap_update_bits(regmap, NAU8825_REG_INTERRUPT_DIS_CTRL,
 		NAU8825_IRQ_INSERT_DIS | NAU8825_IRQ_EJECT_DIS, 0);
 
+
+	printk(KERN_ERR "@@ cychiang nau8825_resume_setup set bit %d to 0, ret: %d\n", NAU8825_IRQ_EJECT_DIS, ret);
 	return 0;
 }
 

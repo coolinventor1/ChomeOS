@@ -1969,6 +1969,9 @@ static SIMPLE_DEV_PM_OPS(ath10k_sdio_pm_ops, ath10k_sdio_pm_suspend,
 
 #endif /* CONFIG_PM_SLEEP */
 
+unsigned int sdio_count = 64;
+module_param_named(sdio_count, sdio_count, uint, 0644);
+
 static int ath10k_sdio_probe(struct sdio_func *func,
 			     const struct sdio_device_id *id)
 {
@@ -2043,7 +2046,7 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 		goto err_core_destroy;
 	}
 
-	for (i = 0; i < ATH10K_SDIO_BUS_REQUEST_MAX_NUM; i++)
+	for (i = 0; i < sdio_count; i++)
 		ath10k_sdio_free_bus_req(ar, &ar_sdio->bus_req[i]);
 
 	dev_id_base = FIELD_GET(QCA_MANUFACTURER_ID_BASE, id->device);

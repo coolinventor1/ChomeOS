@@ -16,6 +16,24 @@
       "revId": "95300c28ff77e51f543da6187a458fa232d2711f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ddcb86e_8c3562fa",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-05-23T08:37:21Z",
+      "side": 1,
+      "message": "This function is aligned with latest upstream kernel changes. And there is no difference between the old patch and the current one w.r.t implementation.",
+      "parentUuid": "c4e6f09f_9e5679d7",
+      "revId": "95300c28ff77e51f543da6187a458fa232d2711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

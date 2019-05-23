@@ -1137,7 +1137,7 @@ static int seninf_probe(struct platform_device *pdev)
 			pr_err("parsing endpoint node failed\n");
 			return ret;
 		}
-		if (priv->ep[i].bus_type != V4L2_MBUS_CSI2) {
+		if (priv->ep[i].bus_type != V4L2_MBUS_CSI2_DPHY) {
 			pr_err("invalid bus type, must be CSI2\n");
 			return -EINVAL;
 		}

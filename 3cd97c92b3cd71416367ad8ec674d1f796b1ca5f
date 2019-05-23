@@ -22,6 +22,30 @@
       "revId": "3cd97c92b3cd71416367ad8ec674d1f796b1ca5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39629c24_4158d7c7",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1309946
+      },
+      "writtenOn": "2019-05-23T01:46:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57181e41_afb9327c",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "3cd97c92b3cd71416367ad8ec674d1f796b1ca5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

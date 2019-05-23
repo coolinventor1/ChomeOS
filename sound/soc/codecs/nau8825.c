@@ -51,6 +51,8 @@
 static int nau8825_configure_sysclk(struct nau8825 *nau8825,
 		int clk_id, unsigned int freq);
 
+static void nau8825_restart_jack_detection(struct regmap *regmap);
+
 struct nau8825_fll {
 	int mclk_src;
 	int ratio;
@@ -1424,6 +1426,9 @@ int nau8825_enable_jack_detect(struct snd_soc_codec *codec,
 		NAU8825_HSD_AUTO_MODE | NAU8825_SPKR_DWN1R | NAU8825_SPKR_DWN1L,
 		NAU8825_HSD_AUTO_MODE | NAU8825_SPKR_DWN1R | NAU8825_SPKR_DWN1L);
 
+	printk(KERN_ERR "@@ cychiang nau8825_enable_jack_detect restart jack detection\n");
+	nau8825_restart_jack_detection(nau8825->regmap);
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(nau8825_enable_jack_detect);
@@ -1937,6 +1942,8 @@ static int nau8825_codec_probe(struct snd_soc_codec *codec)
 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
 
 	nau8825->dapm = dapm;
+	printk(KERN_ERR "@@ cychiang nau8825_codec_probe restart jack detection\n");
+	nau8825_restart_jack_detection(nau8825->regmap);
 
 	return 0;
 }
@@ -2598,6 +2605,9 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 		nau8825_setup_irq(nau8825);
 
 	printk(KERN_ERR "@@ cychiang nau8825_i2c_probe\n");
+
+	printk(KERN_ERR "@@ cychiang nau8825_i2c_probe restart jack detection\n");
+	nau8825_restart_jack_detection(nau8825->regmap);
 
 	return snd_soc_register_codec(&i2c->dev, &nau8825_codec_driver,
 		&nau8825_dai, 1);

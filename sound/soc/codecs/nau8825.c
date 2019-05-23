@@ -9,6 +9,8 @@
  * Licensed under the GPL-2.
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/init.h>
@@ -2594,6 +2596,8 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 
 	if (i2c->irq)
 		nau8825_setup_irq(nau8825);
+
+	printk(KERN_ERR "@@ cychiang nau8825_i2c_probe\n");
 
 	return snd_soc_register_codec(&i2c->dev, &nau8825_codec_driver,
 		&nau8825_dai, 1);

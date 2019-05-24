@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7673b0d1_b989eef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-24T07:27:53Z",
+      "side": 1,
+      "message": "Missing prefix, I think it\u0027s \"drm: something: \"\n\nAlso, maybe, s/disp-xxx/disp-*/?",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "d9e4290c67e35a190b60cc669c0a147b7447972f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca32d99e_62d78713",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-24T07:27:53Z",
+      "side": 1,
+      "message": "so 3 patches ,-P",
+      "revId": "d9e4290c67e35a190b60cc669c0a147b7447972f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,57 @@
       "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b23449b_38e529c7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-24T07:27:53Z",
+      "side": 0,
+      "message": "Why?\n\nIf anything, maybe we need to call clk_disable_unprepare (as I only see a prepare_enable call on these)",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca1c9e2_cad19f03",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-24T07:27:53Z",
+      "side": 0,
+      "message": "Why is this not required anymore?\n\n(this needs to be justified in commit message)",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf843ca_a0dcafe7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-24T07:27:53Z",
+      "side": 0,
+      "message": "Ditto, please justify.",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

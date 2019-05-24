@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08c3f9df_3ebc7b42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-24T07:20:28Z",
+      "side": 0,
+      "message": "This is to prevent many warnings \n[   19.416020] mm_disp_ovl0 already unprepared\n[   19.420279] WARNING: CPU: 7 PID: 3761 at /mnt/host/source/src/third_party/kernel/v4.19/drivers/clk/clk.c:687 clk_core_unprepare+0x1d8/0x220\n[   19.432799] Modules linked in: rfcomm uinput ath10k_sdio ath10k_core ax88179_178a usbnet ath mac80211 hci_uart btqca bluetooth ecdh_generic mtk_scp mtk_rpmsg mtk_scp_ipi rpmsg_core snd_seq_dummy bridge stp lv\n[   19.474753] CPU: 7 PID: 3761 Comm: bash Tainted: G S      W         4.19.43 #341\n[   19.482141] Hardware name: MediaTek kukui rev2 board (DT)\n[   19.487536] pstate: 60000005 (nZCv daif -PAN -UAO)\n[   19.492325] pc : clk_core_unprepare+0x1d8/0x220\n[   19.496851] lr : clk_core_unprepare+0x1d8/0x220\n[   19.501373] sp : ffffff8017bbba30\n[   19.504681] x29: ffffff8017bbba50 x28: fffffff3f7978000 \n[   19.509989] x27: 0000000000000000 x26: 0000000000000000 \n[   19.515298] x25: 0000000044000000 x24: fffffff3f7978000 \n[   19.520605] x23: 0000000000000060 x22: ffffff9688a89f48 \n[   19.525912] x21: fffffff3f8755540 x20: 0000000000000000 \n[   19.531219] x19: fffffff3f9d5ca00 x18: 00000000fffebd18 \n[   19.536526] x17: 000000000000003c x16: ffffff96881458e4 \n[   19.541833] x15: 0000000000000005 x14: 706572706e752079 \n[   19.547140] x13: ffffff80085cc950 x12: 0000000000000000 \n[   19.552446] x11: 0000000000000000 x10: 0000000000000000 \n[   19.557754] x9 : 1b0fa21f0ec0d800 x8 : 1b0fa21f0ec0d800 \n[   19.563060] x7 : 0000000000000000 x6 : ffffff9688b5dd07 \n[   19.568366] x5 : 0000000000000000 x4 : 0000000000000000 \n[   19.573673] x3 : 0000000000000000 x2 : fffffff3fffa0248 \n[   19.578979] x1 : fffffff3fff97a00 x0 : 000000000000001f \n[   19.584288] Call trace:\n[   19.586734]  clk_core_unprepare+0x1d8/0x220\n[   19.590914]  clk_unprepare+0x30/0x40\n[   19.594491]  mtk_drm_crtc_destroy+0x30/0x5c\n[   19.598672]  drm_mode_config_cleanup+0x124/0x290\n[   19.603286]  mtk_drm_unbind+0x44/0x5c\n[   19.606946]  take_down_master+0x40/0x54\n[   19.610775]  component_master_del+0x70/0x94\n[   19.614952]  mtk_drm_remove+0x28/0x44\n[   19.618612]  platform_drv_remove+0x28/0x50\n[   19.622702]  device_release_driver_internal+0x138/0x1ec\n[   19.627921]  device_release_driver+0x24/0x30\n[   19.632185]  unbind_store+0x90/0xdc\n[   19.635667]  drv_attr_store+0x3c/0x54\n[   19.639327]  sysfs_kf_write+0x50/0x68\n[   19.642986]  kernfs_fop_write+0x12c/0x1c8\n[   19.646997]  __vfs_write+0x54/0x15c\n[   19.650482]  vfs_write+0xcc/0x188\n[   19.653792]  ksys_write+0x78/0xd8\n[   19.657104]  __arm64_sys_write+0x20/0x2c\n[   19.661027]  el0_svc_common+0x9c/0xfc\n[   19.664686]  el0_svc_compat_handler+0x2c/0x38\n[   19.669039]  el0_svc_compat+0x8/0x18\n[   19.672609] ---[ end trace 41ce954855cda6f0 ]---",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -53,7 +53,9 @@ static void mdp_vpu_ipi_handle_deinit_ack(void *data, unsigned int len,
 static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 					 void *priv)
 {
-	struct img_ipi_frameparam *param = (struct img_ipi_frameparam *)data;
+	struct img_sw_addr *addr = (struct img_sw_addr *)data;
+	struct img_ipi_frameparam *param =
+		(struct img_ipi_frameparam *)addr->va;
 	struct mdp_vpu_ctx *ctx =
 		(struct mdp_vpu_ctx *)(unsigned long)param->drv_data;
 
@@ -266,12 +268,23 @@ int mdp_vpu_ctx_deinit(struct mdp_vpu_ctx *ctx)
 
 int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 {
+	struct img_sw_addr addr;
+
+	if (!ctx->vpu_dev->work || !ctx->vpu_dev->work_addr) {
+		ctx->vpu_dev->work = scp_get_reserve_mem_virt(SCP_MDP_MEM_ID);
+		ctx->vpu_dev->work_addr =
+			scp_get_reserve_mem_phys(SCP_MDP_MEM_ID);
+	}
 	memset((void *)ctx->vpu_dev->work, 0, ctx->vpu_dev->work_size);
 	memset(ctx->config, 0, sizeof(*ctx->config));
 	param->config_data.va = (unsigned long)ctx->config;
 	param->config_data.pa = ctx->inst_addr;
 	param->drv_data = (unsigned long)ctx;
+
+	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));
+	addr.pa = ctx->vpu_dev->work_addr;
+	addr.va = ctx->vpu_dev->work;
 	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
-		param, sizeof(*param));
+		&addr, sizeof(addr));
 }
 

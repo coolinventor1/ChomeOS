@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9bb48bb8_bf552421",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-24T09:39:42Z",
+      "side": 0,
+      "message": "clk_prepare isn\u0027t called correspondingly with clk_unprepare, when mtk_drm_crtc_destroy() is called, clk-\u003ecore-\u003eprepare_count is 0.\n\nwe can either add clk_prepare() in mtk_drm_crtc_reset() or remove clk_unprepare() from mtk_drm_crtc_destroy().",
+      "parentUuid": "9b23449b_38e529c7",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bca1c9e2_cad19f03",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "37f131da_2b8c9e04",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-24T09:39:42Z",
+      "side": 0,
+      "message": "It\u0027s moved to .unbind() function, component_master_del() will also call .unbind(), and .unbind() already have these 3 lines, don\u0027t have to call again here.",
+      "parentUuid": "bca1c9e2_cad19f03",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcf843ca_a0dcafe7",
         "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
         "patchSetId": 2
@@ -64,6 +100,24 @@
       "writtenOn": "2019-05-24T07:27:53Z",
       "side": 0,
       "message": "Ditto, please justify.",
+      "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad0f031_6b98127b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-24T09:39:42Z",
+      "side": 0,
+      "message": "mtk_dsi_stop(dsi);\nmtk_dsi_poweroff(dsi);\nis added in another fromlist patch (vblank wait timeout), I\u0027ll remove this 2 lines. mtk_output_dsi_disable(dsi); is fine to be here, and no need to add drm_panel_detach(dsi-\u003epanel); above.",
+      "parentUuid": "bcf843ca_a0dcafe7",
       "revId": "6589101a27597d05798f3a3d4d70007e3f30d378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

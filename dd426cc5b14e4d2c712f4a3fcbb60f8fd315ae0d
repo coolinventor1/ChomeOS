@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97eaa8c9_0b42bd0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-05-24T16:05:01Z",
+      "side": 1,
+      "message": "Earlier in the commit message I describe",
+      "parentUuid": "332bf838_847a0fd4",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "dd426cc5b14e4d2c712f4a3fcbb60f8fd315ae0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d7405d1_e9aa05d7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-24T06:18:28Z",
       "side": 1,
       "message": "Don\u0027t need to Cq-Depend on patches earlier in the same patch stack.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 81
+      },
+      "revId": "dd426cc5b14e4d2c712f4a3fcbb60f8fd315ae0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2e673c_bf5935f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-05-24T16:05:01Z",
+      "side": 1,
+      "message": "That makes sense. I figured that in the git history though it would make it a bit more obvious that this is supposed to be an atomic operation, because when reviewing on local git it\u0027s not obvious this is one patch stack. Think I should still remove them?",
+      "parentUuid": "7d7405d1_e9aa05d7",
       "range": {
         "startLine": 45,
         "startChar": 0,

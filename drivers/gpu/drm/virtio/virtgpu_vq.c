@@ -931,6 +931,33 @@ finish_pending:
 	wake_up_all(&vgdev->resp_wq);
 }
 
+static void virtio_gpu_cmd_resource_create_v2_cb(struct virtio_gpu_device *vgdev,
+						 struct virtio_gpu_vbuffer *vbuf)
+{
+	struct virtio_gpu_resource_response *response;
+	struct virtio_gpu_resp_resource_info *resp =
+		(struct virtio_gpu_resp_resource_info *)vbuf->resp_buf;
+	uint32_t resp_type = le32_to_cpu(resp->hdr.type);
+	uint32_t handle = le32_to_cpu(resp->message_id);
+	size_t total_size = sizeof(struct virtio_gpu_resp_resource_info) +
+			    le32_to_cpu(resp->resource_response_size);
+
+	if (resp_type != VIRTIO_GPU_RESP_OK_RESOURCE_INFO)
+		goto finish_pending;
+
+	spin_lock(&vgdev->message_idr_lock);
+	response = idr_find(&vgdev->message_idr, handle);
+	if (response) {
+		memcpy(&response->info, resp, total_size);
+	}
+
+	spin_unlock(&vgdev->message_idr_lock);
+
+finish_pending:
+	response->callback_done = true;
+	wake_up_all(&vgdev->resp_wq);
+}
+
 int
 virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
 				  struct virtio_gpu_object *bo,
@@ -970,6 +997,46 @@ virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
 	drm_gem_object_get(&bo->gem_base);
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 	bo->created = true;
+	return 0;
+}
+
+int
+virtio_gpu_cmd_resource_create_v2(struct virtio_gpu_device *vgdev,
+				  uint32_t message_id,
+				  uint32_t resource_params_size,
+				  uint32_t resource_response_size,
+				  void *resource_params,
+				  struct virtio_gpu_fence *fence)
+{
+	struct virtio_gpu_vbuffer *vbuf;
+	struct virtio_gpu_cmd_resource_create_v2 *cmd_p;
+
+	if (resource_response_size) {
+		void *resp_buf;
+		size_t resp_size = sizeof(struct virtio_gpu_resp_resource_info) +
+				   resource_response_size;
+		resp_buf = kzalloc(resp_size, GFP_KERNEL);
+		if (!resp_buf)
+			return -ENOMEM;
+
+		cmd_p = virtio_gpu_alloc_cmd_resp(vgdev,
+				&virtio_gpu_cmd_resource_create_v2_cb, &vbuf,
+				sizeof(*cmd_p), resp_size,
+				resp_buf);
+	} else {
+		cmd_p = virtio_gpu_alloc_cmd(vgdev, &vbuf, sizeof(*cmd_p));
+	}
+
+	memset(cmd_p, 0, sizeof(*cmd_p));
+	cmd_p->hdr.type = cpu_to_le32(VIRTIO_GPU_CMD_RESOURCE_CREATE_V2);
+	cmd_p->message_id = cpu_to_le32(message_id);
+	cmd_p->resource_params_size = resource_params_size;
+	cmd_p->resource_response_size = resource_response_size;
+
+	vbuf->data_buf = resource_params;
+	vbuf->data_size = resource_params_size;
+
+	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 	return 0;
 }
 

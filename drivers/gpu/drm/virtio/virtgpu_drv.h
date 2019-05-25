@@ -187,6 +187,12 @@ struct virtio_gpu_drv_cap_cache {
 	atomic_t is_valid;
 };
 
+struct virtio_gpu_resource_response {
+	bool callback_done;
+	struct virtio_gpu_resp_resource_info info;
+	uint32_t response_data[];
+};
+
 struct virtio_gpu_device {
 	struct device *dev;
 	struct drm_device *ddev;
@@ -356,6 +362,13 @@ void
 virtio_gpu_cmd_memory_unref(struct virtio_gpu_device *vgdev,
 			    uint32_t memory_id,
 			    struct virtio_gpu_fence *fence);
+int
+virtio_gpu_cmd_resource_create_v2(struct virtio_gpu_device *vgdev,
+				  uint32_t message_id,
+				  uint32_t resource_params_size,
+				  uint32_t resource_response_size,
+				  void *resource_params,
+				  struct virtio_gpu_fence *fence);
 void virtio_gpu_ctrl_ack(struct virtqueue *vq);
 void virtio_gpu_cursor_ack(struct virtqueue *vq);
 void virtio_gpu_fence_ack(struct virtqueue *vq);

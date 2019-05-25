@@ -694,13 +694,89 @@ err_free_obj:
 static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 				void *data, struct drm_file *file)
 {
+	void *resource_params;
+	uint32_t message_id;
+	struct drm_virtgpu_resource_create_v2 *rc = data;
+	struct virtio_gpu_device *vgdev = dev->dev_private;
+	struct virtio_gpu_resource_response *response;
+	void __user *params = u64_to_user_ptr(rc->resource_params);
+
+	if (!rc->resource_params_size)
+		return -EINVAL;
+
+	resource_params = kzalloc(rc->resource_params_size, GFP_KERNEL);
+	if (!resource_params) {
+		return -ENOMEM;
+	}
+
+	if (copy_from_user(resource_params, params,
+			   rc->resource_params_size)) {
+		kfree(resource_params);
+		return -EFAULT;
+	}
+
+	if (rc->resource_response_size) {
+		response = kzalloc(sizeof(struct virtio_gpu_resource_response) +
+			           rc->resource_response_size, GFP_KERNEL);
+		if (!response) {
+			kfree(resource_params);
+			return -ENOMEM;
+		}
+
+		response->callback_done = false;
+		idr_preload(GFP_KERNEL);
+		spin_lock(&vgdev->message_idr_lock);
+		message_id = idr_alloc(&vgdev->message_idr, response, 1, 0,
+				       GFP_NOWAIT);
+		spin_unlock(&vgdev->message_idr_lock);
+		idr_preload_end();
+		rc->message_id = message_id;
+	}
+
+	virtio_gpu_cmd_resource_create_v2(vgdev, message_id,
+					  rc->resource_params_size,
+					  rc->resource_response_size,
+					  resource_params,
+					  NULL);
 	return 0;
 }
 
 static int virtio_gpu_resource_create_response_ioctl(struct drm_device *dev,
 					void *data, struct drm_file *file)
 {
-	return 0;
+	int ret = -EINVAL;
+	struct virtio_gpu_resource_response *response;
+	struct virtio_gpu_device *vgdev = dev->dev_private;
+	struct drm_virtgpu_resource_create_response *rcr = data;
+	void __user *user_data = u64_to_user_ptr(rcr->resource_response);
+
+	spin_lock(&vgdev->message_idr_lock);
+	response = idr_find(&vgdev->message_idr, rcr->message_id);
+	spin_unlock(&vgdev->message_idr_lock);
+
+	if (!response)
+		goto out;
+
+	ret = wait_event_interruptible(vgdev->resp_wq,
+				       response->callback_done);
+	if (ret)
+		goto out_remove;
+
+	if (copy_to_user(user_data, &response->response_data,
+			 rcr->resource_response_size)) {
+		ret = -EFAULT;
+		goto out_remove;
+	}
+
+	ret = 0;
+
+out_remove:
+	spin_lock(&vgdev->message_idr_lock);
+	response = idr_remove(&vgdev->message_idr, rcr->message_id);
+	spin_unlock(&vgdev->message_idr_lock);
+	kfree(response);
+out:
+	return ret;
 }
 
 struct drm_ioctl_desc virtio_gpu_ioctls[DRM_VIRTIO_NUM_IOCTLS] = {

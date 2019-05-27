@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e0c9d10_bde96220",
+        "filename": "chromeos/config/x86_64/chromeos-intel-denverton.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:39:14Z",
+      "side": 1,
+      "message": "Why y here and below instead of m, but SPI_INTEL_SPI_PCI\u003dm below ? Is there reason to believe that MTD and MTD_SPI_NOR will always be needed, but not SPI_INTEL_SPI_PCI ? If yes, that should be explained in the commit message.",
+      "revId": "d2d9b29e64661f8e3f60fdf6d8a6276cdb12d312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,23 @@
       "revId": "16075c6716b3d6f53ce1a2650646feee7cd213e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f37f1af7_c6ce6215",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:45:47Z",
+      "side": 1,
+      "message": "bool. The variable can be defined as static inside proc_dostring_coredump(). I would name it core_pattern_written and initialize with false, ie reverse the logic.\nOn a higher level, I would also prefer a backport of the usermode helper code for consistency, but this seems like an acceptable workaround if that is too expensive/risky.",
+      "revId": "16075c6716b3d6f53ce1a2650646feee7cd213e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

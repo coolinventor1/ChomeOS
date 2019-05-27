@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6298b425_c6ab3618",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:33:40Z",
+      "side": 1,
+      "message": "This configuration flag is not appropriate for this platform either.",
+      "revId": "0b03e970195ff6366af665e45b94badcc949e5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

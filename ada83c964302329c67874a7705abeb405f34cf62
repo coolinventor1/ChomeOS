@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23317056_ce9fc404",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:33:40Z",
+      "side": 0,
+      "message": "This set of changes doesn\u0027t look like it is relasted. \"kernelconfig olddefconfig\" before making the actual changes might make sense.",
+      "revId": "ada83c964302329c67874a7705abeb405f34cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95fd33a_d2a3f877",
+        "filename": "chromeos/config/x86_64/chromeos-intel-denverton.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:33:40Z",
+      "side": 0,
+      "message": "\"Acer Aspire One temperature and fan driver\" ?",
+      "revId": "ada83c964302329c67874a7705abeb405f34cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad411486_b48c2da5",
+        "filename": "chromeos/config/x86_64/chromeos-intel-denverton.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:33:40Z",
+      "side": 0,
+      "message": "\"Intel 440LX/BX/GX, I8xx and E7x05 chipset support\"",
+      "revId": "ada83c964302329c67874a7705abeb405f34cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead984d6_a1f5b25a",
+        "filename": "chromeos/config/x86_64/chromeos-intel-denverton.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-27T20:33:40Z",
+      "side": 0,
+      "message": "Many of the PINCTRL configurations don\u0027t seem to be appropriate either.",
+      "revId": "ada83c964302329c67874a7705abeb405f34cf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

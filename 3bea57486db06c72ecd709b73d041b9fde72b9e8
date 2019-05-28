@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e14423ed_ba2cf372",
+        "filename": "drivers/soc/rockchip/rk3288_panic_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-28T19:45:58Z",
+      "side": 1,
+      "message": "RK3288_NUM_CORES",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "3bea57486db06c72ecd709b73d041b9fde72b9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e25e67a_07992672",
+        "filename": "drivers/soc/rockchip/rk3288_panic_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-28T19:45:58Z",
+      "side": 1,
+      "message": "Worth doing PTR_ERR(pclk_dbg) ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "3bea57486db06c72ecd709b73d041b9fde72b9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb99cfb7_5487af4f",
+        "filename": "drivers/soc/rockchip/rk3288_panic_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-28T19:45:58Z",
+      "side": 1,
+      "message": "...and here.",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "3bea57486db06c72ecd709b73d041b9fde72b9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

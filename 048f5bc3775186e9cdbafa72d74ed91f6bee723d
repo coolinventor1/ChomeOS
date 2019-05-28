@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3aee2fa_05a381a1",
+        "filename": "include/uapi/linux/sysctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-28T21:39:27Z",
+      "side": 1,
+      "message": "This conflicts with KERN_PANIC_ON_WARN\u003d77 on later kernels.",
+      "revId": "048f5bc3775186e9cdbafa72d74ed91f6bee723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1585de13_6db3c679",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-28T21:39:27Z",
+      "side": 1,
+      "message": "unconditionally assigned below.",
+      "revId": "048f5bc3775186e9cdbafa72d74ed91f6bee723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b20127_fd9739ad",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-28T21:39:27Z",
+      "side": 1,
+      "message": "Why not pr_err() ? Also, is there any value in this message ?",
+      "revId": "048f5bc3775186e9cdbafa72d74ed91f6bee723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

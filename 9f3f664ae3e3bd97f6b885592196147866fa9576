@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51f37344_e28a1493",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-05-28T06:42:11Z",
+      "side": 1,
+      "message": "how about POST_PMD?",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 26
+      },
+      "revId": "9f3f664ae3e3bd97f6b885592196147866fa9576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

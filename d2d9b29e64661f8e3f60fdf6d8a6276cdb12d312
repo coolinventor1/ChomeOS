@@ -16,6 +16,24 @@
       "revId": "d2d9b29e64661f8e3f60fdf6d8a6276cdb12d312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527a0111_653776bf",
+        "filename": "chromeos/config/x86_64/chromeos-intel-denverton.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2019-05-28T19:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0c9d10_bde96220",
+      "revId": "d2d9b29e64661f8e3f60fdf6d8a6276cdb12d312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

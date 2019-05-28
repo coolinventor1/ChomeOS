@@ -229,6 +229,9 @@ struct virtio_gpu_device {
 	int cbar;
 	unsigned long caddr;
 	unsigned long csize;
+
+	struct idr message_idr;
+	spinlock_t message_idr_lock;
 };
 
 struct virtio_gpu_fpriv {

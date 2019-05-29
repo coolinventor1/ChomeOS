@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07e6d6d6_c88b4495",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-05-29T18:42:22Z",
+      "side": 1,
+      "message": "Please address this, thanks.",
+      "parentUuid": "e4019210_a376c513",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88dcd730_9a3463ca",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-23T20:22:54Z",
       "side": 1,
       "message": "nit: The length of lines should be \u003c\u003d 80 characters.",
+      "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9cfa29_3961a529",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-05-29T18:42:22Z",
+      "side": 1,
+      "message": "Ignored.",
+      "parentUuid": "88dcd730_9a3463ca",
       "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -86,6 +128,30 @@
       "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f43621_d40b8dba",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-05-29T18:42:22Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "46d54873_863afd00",
+      "range": {
+        "startLine": 398,
+        "startChar": 8,
+        "endLine": 398,
+        "endChar": 13
+      },
+      "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

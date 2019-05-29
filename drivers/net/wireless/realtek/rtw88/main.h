@@ -29,6 +29,7 @@
 
 extern unsigned int rtw_debug_mask;
 extern bool rtw_bf_support;
+extern bool rtw_disable_msi;
 extern const struct ieee80211_ops rtw_ops;
 extern struct rtw_chip_info rtw8822b_hw_spec;
 extern struct rtw_chip_info rtw8822c_hw_spec;

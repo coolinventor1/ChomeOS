@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eb9d327_6e0d2995",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-29T03:50:21Z",
+      "side": 1,
+      "message": "What about private dirty and clean?",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 28
+      },
+      "revId": "a6ee2fec8a4103e964e27d4790f149695d95ef36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

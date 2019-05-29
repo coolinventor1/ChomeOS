@@ -503,6 +503,8 @@ static u8 rtw_hw_queue_mapping(struct sk_buff *skb)
 
 	if (unlikely(ieee80211_is_beacon(fc)))
 		queue = RTW_TX_QUEUE_BCN;
+	else if (ieee80211_is_deauth(fc))
+		queue = RTW_TX_QUEUE_BE;
 	else if (unlikely(ieee80211_is_mgmt(fc) || ieee80211_is_ctl(fc)))
 		queue = RTW_TX_QUEUE_MGMT;
 	else if (WARN_ON_ONCE(q_mapping >= ARRAY_SIZE(ac_to_hwq)))

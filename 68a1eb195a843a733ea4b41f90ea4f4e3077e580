@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a739cba_6a3b0ed1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-29T23:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "565305bc_5ea595e0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "68a1eb195a843a733ea4b41f90ea4f4e3077e580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70c3f137_59457e4e",
         "filename": "Documentation/devicetree/bindings/gpu/arm,mali-midgard.txt",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Not suggesting you fix it (since that would involve code changes), just saying that it\u0027s really weird that it\u0027s a string when it really seems to be the name of a node.",
       "parentUuid": "70c3f137_59457e4e",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "68a1eb195a843a733ea4b41f90ea4f4e3077e580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f519312c_b7c1f197",
+        "filename": "Documentation/devicetree/bindings/gpu/arm,mali-midgard.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-29T23:51:45Z",
+      "side": 1,
+      "message": "agreed, if it is needed at all, the GPU could be used in as cooling device in more than one thermal zone.",
+      "parentUuid": "726246f6_4034117e",
       "range": {
         "startLine": 54,
         "startChar": 1,

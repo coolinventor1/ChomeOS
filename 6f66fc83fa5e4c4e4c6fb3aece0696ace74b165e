@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b79a2960_36c8002f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-29T17:43:26Z",
+      "side": 1,
+      "message": "This commit message doesn\u0027t match the one from 9dc1a38ef1925d23c2933c5867df816386d92ff8 which is a little confusing to me.  One from the commit was:\n\n\"We do not restart a controller in a deleting state for timeout errors.\nWhen in this state, unblock potential request dispatchers with failed\ncompletions by shutting down the controller on timeout detection.\n\"",
+      "revId": "6f66fc83fa5e4c4e4c6fb3aece0696ace74b165e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

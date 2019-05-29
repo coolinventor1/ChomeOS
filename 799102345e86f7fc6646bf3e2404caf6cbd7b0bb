@@ -62,6 +62,30 @@
       "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d54873_863afd00",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-05-29T09:00:25Z",
+      "side": 1,
+      "message": "USB soft disconnect is not recognized by intel xHCI when it is asserted for 2ms seldom. Hence it should be held at least for 150ms, Lesser than that timing would be treated as noise on the bus.",
+      "parentUuid": "69691bb2_fac20d6c",
+      "range": {
+        "startLine": 398,
+        "startChar": 8,
+        "endLine": 398,
+        "endChar": 13
+      },
+      "revId": "799102345e86f7fc6646bf3e2404caf6cbd7b0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

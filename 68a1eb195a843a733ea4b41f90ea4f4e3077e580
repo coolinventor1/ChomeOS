@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565305bc_5ea595e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-29T15:33:02Z",
+      "side": 1,
+      "message": "I\u0027d be tempted to do \"CHROMIUM: FROMLIST:\" here since it was posted to list but has been rejected.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "68a1eb195a843a733ea4b41f90ea4f4e3077e580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c3f137_59457e4e",
+        "filename": "Documentation/devicetree/bindings/gpu/arm,mali-midgard.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-29T15:33:02Z",
+      "side": 1,
+      "message": "This really ought to be a phandle.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "68a1eb195a843a733ea4b41f90ea4f4e3077e580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

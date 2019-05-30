@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a327f439_fbe71186",
+        "filename": "drivers/cpufreq/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1b69bb_424e812b",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3311ab4_e1e702ed",
         "filename": "drivers/input/OWNERS",
         "patchSetId": 3
@@ -138,6 +156,24 @@
       "revId": "3242678309796549bd40fb1a699e348af25d7b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20977bca_17f589ba",
+        "filename": "drivers/opp/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c860e0_125455f8",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

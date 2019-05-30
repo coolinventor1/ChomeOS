@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532e8a65_267da3ae",
+        "filename": "arch/arm64/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-30T21:34:28Z",
+      "side": 1,
+      "message": "drinkcat@\ndjkurtz@",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3311ab4_e1e702ed",
+        "filename": "drivers/input/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-30T21:34:28Z",
+      "side": 1,
+      "message": "djkurtz@",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6283e03a_5a1411e0",
+        "filename": "drivers/media/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-30T21:34:28Z",
+      "side": 1,
+      "message": "posciak?",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd56bb3_724aa389",
+        "filename": "mm/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-30T21:34:28Z",
+      "side": 1,
+      "message": "yuzhao@",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dca8b51_ba688295",
+        "filename": "sound/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-30T21:34:28Z",
+      "side": 1,
+      "message": "cychiang@\ndgried@",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

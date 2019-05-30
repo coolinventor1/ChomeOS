@@ -551,11 +551,11 @@ static int boe_hx_panel_enable(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode default_mode = {
-	.clock = 159420,
+	.clock = 159425,
 	.hdisplay = 1200,
-	.hsync_start = 1200 + 80,
-	.hsync_end = 1200 + 80 + 60,
-	.htotal = 1200 + 80 + 60 + 24,
+	.hsync_start = 1200 + 100,
+	.hsync_end = 1200 + 100 + 40,
+	.htotal = 1200 + 100 + 40 + 24,
 	.vdisplay = 1920,
 	.vsync_start = 1920 + 10,
 	.vsync_end = 1920 + 10 + 14,

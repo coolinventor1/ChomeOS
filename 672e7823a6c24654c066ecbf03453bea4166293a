@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6e6a52_7ee2f2dd",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-30T01:31:48Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 3
+      },
+      "revId": "672e7823a6c24654c066ecbf03453bea4166293a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca3c4a8_1b33409c",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-30T01:31:48Z",
+      "side": 1,
+      "message": "pss / mapcount",
+      "range": {
+        "startLine": 554,
+        "startChar": 46,
+        "endLine": 554,
+        "endChar": 49
+      },
+      "revId": "672e7823a6c24654c066ecbf03453bea4166293a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f08fc722_cb16b102",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-30T01:31:48Z",
+      "side": 1,
+      "message": "mapcount \u003c 2",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 555,
+        "endChar": 16
+      },
+      "revId": "672e7823a6c24654c066ecbf03453bea4166293a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

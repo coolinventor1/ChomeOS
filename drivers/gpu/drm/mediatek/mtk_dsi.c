@@ -248,7 +248,7 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 
 	timing->lpx = NS_TO_CYCLE(60, cycle_time);
 	timing->da_hs_prepare = NS_TO_CYCLE((40 + 5 * ui), cycle_time);
-	timing->da_hs_zero = NS_TO_CYCLE((110 + 6 * ui), cycle_time);
+	timing->da_hs_zero = NS_TO_CYCLE((180 + 6 * ui), cycle_time);
 	timing->da_hs_trail = NS_TO_CYCLE(((0x4 * ui) + 80), cycle_time);
 
 	if (timing->da_hs_zero > timing->da_hs_prepare)

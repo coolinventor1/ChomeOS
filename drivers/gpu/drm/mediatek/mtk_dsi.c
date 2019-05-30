@@ -748,7 +748,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
-	int ret;
+	int ret, i;
 
 	if (dsi->enabled)
 		return;
@@ -770,6 +770,9 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 			goto err_dsi_power_off;
 		}
 	}
+
+	for (i = 0; i < 0x200; i = i + 4)
+		dev_info(dsi->dev, "DSI REG DUMP DSI[0x%x] = 0x%x\n", i, readl(dsi->regs + i));
 
 	dsi->enabled = true;
 

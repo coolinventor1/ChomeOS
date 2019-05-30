@@ -1812,6 +1812,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog)
 	unsigned int tmp_idx;
 	unsigned int image_size;
 	u8 *image_ptr;
+	static int count = 0;
 
 	/* If BPF JIT was not enabled then we must fall back to
 	 * the interpreter.
@@ -1883,6 +1884,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog)
 	/* there's nothing about the epilogue on ARMv7 */
 	build_epilogue(&ctx);
 #endif
+
 	/* Now we can get the actual image size of the JITed arm code.
 	 * Currently, we are not considering the THUMB-2 instructions
 	 * for jit, although it can decrease the size of the image.
@@ -1936,8 +1938,13 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog)
 
 	bpf_jit_binary_lock_ro(header);
 	prog->bpf_func = (void *)ctx.target;
+	if (count < 3)
+		print_hex_dump(KERN_INFO, "BPF: ", DUMP_PREFIX_NONE,
+			       16, 1, ctx.target, image_size, false);
 	prog->jited = 1;
 	prog->jited_len = image_size;
+
+	count++;
 
 out_imms:
 #if __LINUX_ARM_ARCH__ < 7

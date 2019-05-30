@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "286c87aa_37fab138",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-05-30T23:07:27Z",
+      "side": 1,
+      "message": "This file doesn\u0027t seem like it belongs here, you might need to rebase and clean up the parent.",
+      "range": {
+        "startLine": 1172,
+        "startChar": 2,
+        "endLine": 1182,
+        "endChar": 28
+      },
+      "revId": "7652bf8d1553d4ec7356a4b9fa73a22f79548865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

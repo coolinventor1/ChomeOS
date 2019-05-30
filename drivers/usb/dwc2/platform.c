@@ -240,7 +240,7 @@ static int dwc2_check_dr_mode(struct dwc2_hsotg *hsotg)
 {
 	enum usb_dr_mode old_mode, mode;
 
-	mode = of_usb_get_dr_mode(hsotg->dev->of_node);
+	mode = usb_get_dr_mode(hsotg->dev);
 	if (mode == USB_DR_MODE_UNKNOWN)
 		mode = USB_DR_MODE_OTG;
 

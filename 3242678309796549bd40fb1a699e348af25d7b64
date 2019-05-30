@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5eef7f1_820f43b5",
+        "filename": "arch/arm64/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "532e8a65_267da3ae",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3311ab4_e1e702ed",
         "filename": "drivers/input/OWNERS",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "3242678309796549bd40fb1a699e348af25d7b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abdfddb_f0bb5500",
+        "filename": "drivers/input/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3311ab4_e1e702ed",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eeb5aa20_5977f382",
+        "filename": "drivers/media/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:48:55Z",
+      "side": 1,
+      "message": "Added with a chance to back out ...",
+      "parentUuid": "6283e03a_5a1411e0",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd56bb3_724aa389",
         "filename": "mm/OWNERS",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f2213c2a_cf2dd422",
+        "filename": "mm/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd56bb3_724aa389",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dca8b51_ba688295",
         "filename": "sound/OWNERS",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "3242678309796549bd40fb1a699e348af25d7b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07025c81_d527beb9",
+        "filename": "sound/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-05-30T21:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dca8b51_ba688295",
+      "revId": "3242678309796549bd40fb1a699e348af25d7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

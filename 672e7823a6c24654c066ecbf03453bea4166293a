@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4058d05_b2296de5",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-05-30T01:45:27Z",
+      "side": 1,
+      "message": "Are we totally sure that mapcount won\u0027t be 0?  The original code protects from that and I wanted to preserve that property.",
+      "parentUuid": "0e6e6a52_7ee2f2dd",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 3
+      },
+      "revId": "672e7823a6c24654c066ecbf03453bea4166293a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ca3c4a8_1b33409c",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 5
@@ -59,6 +83,30 @@
       "writtenOn": "2019-05-30T01:31:48Z",
       "side": 1,
       "message": "mapcount \u003c 2",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 555,
+        "endChar": 16
+      },
+      "revId": "672e7823a6c24654c066ecbf03453bea4166293a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d45a903_8442fdd0",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-05-30T01:45:27Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "f08fc722_cb16b102",
       "range": {
         "startLine": 555,
         "startChar": 3,

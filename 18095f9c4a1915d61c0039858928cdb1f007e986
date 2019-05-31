@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18048284_782472d4",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-31T20:53:06Z",
+      "side": 1,
+      "message": "I think the convention is that __maybe_unused comes after the type?  So:\n  void __maybe_unused __noreturn rk3288_resume_c(void)\n\n...also: can it still be \"static\", or does that somehow prevent the assembly from seeing it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "18095f9c4a1915d61c0039858928cdb1f007e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

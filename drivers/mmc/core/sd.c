@@ -10,6 +10,8 @@
  * published by the Free Software Foundation.
  */
 
+#define DEBUG 1
+
 #include <linux/err.h>
 #include <linux/sizes.h>
 #include <linux/slab.h>

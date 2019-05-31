@@ -12,6 +12,8 @@
  *     - JMicron (hardware and technical support)
  */
 
+#define DEBUG 1
+
 #include <linux/bitfield.h>
 #include <linux/string.h>
 #include <linux/delay.h>

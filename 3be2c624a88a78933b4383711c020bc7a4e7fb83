@@ -22,6 +22,30 @@
       "revId": "3be2c624a88a78933b4383711c020bc7a4e7fb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b863cd4_20cdf217",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-05-31T21:53:16Z",
+      "side": 1,
+      "message": "I looked again, and I sort of mis-described this in the commit message. There are two commits in linux-next now, but they are actually v1 and v2 of drinkcat\u0027s patch:\n\n5f72d324d7cb scripts-decode_stacktrace-look-for-modules-with-kodebug-extension-v2\n3ff48ba402fb scripts/decode_stacktrace: look for modules with .ko.debug extension\n\nSo it would be a FIXUP followed by my change, which didn\u0027t seem like it was needed. I should probably fix the commit message though.",
+      "parentUuid": "dc8a7914_a7342b85",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "3be2c624a88a78933b4383711c020bc7a4e7fb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

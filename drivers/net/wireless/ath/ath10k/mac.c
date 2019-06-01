@@ -4112,6 +4112,9 @@ static u16 ath10k_mac_update_airtime(struct ath10k *ar,
 	}
 	spin_unlock_bh(&ar->data_lock);
 
+	ieee80211_sta_register_pending_airtime(txq->sta, txq->tid, airtime,
+					       false);
+	ieee80211_sta_register_airtime(txq->sta, txq->tid, airtime, 0);
 	return airtime;
 }
 
@@ -9403,7 +9406,7 @@ int ath10k_mac_register(struct ath10k *ar)
 
 	ar->hw->weight_multiplier = ATH10K_AIRTIME_WEIGHT_MULTIPLIER;
 	wiphy_ext_feature_isset(ar->hw->wiphy,
-			        NL80211_EXT_FEATURE_AIRTIME_FAIRNESS);
+				NL80211_EXT_FEATURE_AIRTIME_FAIRNESS);
 
 	ret = ieee80211_register_hw(ar->hw);
 	if (ret) {

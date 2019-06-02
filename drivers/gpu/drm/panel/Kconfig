@@ -206,4 +206,13 @@ config DRM_PANEL_BOE_TV101WUM
 	  Say Y here if you want to enable support for boe TV101WUM WUXGA
 	  (1920x1200) DSI panel
 
+config DRM_PANEL_AUO_KD101N80_45NA
+	tristate "AUO KD101N80 45NA WUXGA video mode panel"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	depends on BACKLIGHT_CLASS_DEVICE
+	help
+	  Say Y here if you want to enable support for AUO KD101N80 45NA WUXGA
+	  (1920x1200) DSI panel
+
 endmenu

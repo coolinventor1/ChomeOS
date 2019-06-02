@@ -120,37 +120,17 @@ static int mtk_dip_pipe_next_job_id(struct mtk_dip_pipe *dip_pipe)
 	return global_job_id;
 }
 
-int mtk_dip_pipe_init_job_infos(struct mtk_dip_pipe *dip_pipe)
-{
-	int i;
-
-	spin_lock(&dip_pipe->job_lock);
-
-	dip_pipe->num_pipe_job_infos = ARRAY_SIZE(dip_pipe->pipe_job_infos);
-	INIT_LIST_HEAD(&dip_pipe->pipe_job_running_list);
-	INIT_LIST_HEAD(&dip_pipe->pipe_job_free_list);
-
-	for (i = 0; i < dip_pipe->num_pipe_job_infos; i++) {
-		struct mtk_dip_pipe_job_info *pipe_job_info =
-			&dip_pipe->pipe_job_infos[i];
-		list_add_tail(&pipe_job_info->list,
-			      &dip_pipe->pipe_job_free_list);
-	}
-
-	spin_unlock(&dip_pipe->job_lock);
-
-	return 0;
-}
-
 static int mtk_dip_pipe_process_pipe_job_info(struct mtk_dip_pipe *dip_pipe,
 					      struct mtk_dip_pipe_job_info
 					      *pipe_job_info)
 {
 	spin_lock(&dip_pipe->job_lock);
-
-	list_del(&pipe_job_info->list);
 	list_add_tail(&pipe_job_info->list, &dip_pipe->pipe_job_running_list);
-
+	dip_pipe->num_jobs++;
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"%s:%s: current num of jobs(%d)\n",
+			__func__, dip_pipe->desc->name,
+			dip_pipe->num_jobs);
 	spin_unlock(&dip_pipe->job_lock);
 	return 0;
 }
@@ -159,7 +139,7 @@ struct mtk_dip_pipe_job_info *
 mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *dip_pipe,
 				  int pipe_job_id)
 {
-	struct mtk_dip_pipe_job_info *pipe_job_info = NULL;
+	struct mtk_dip_pipe_job_info *pipe_job_info;
 
 	spin_lock(&dip_pipe->job_lock);
 
@@ -176,6 +156,16 @@ mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *dip_pipe,
 	return NULL;
 }
 
+struct mtk_dip_pipe_job_info *
+mtk_dip_dev_get_running_job_info(struct mtk_dip_dev *dip_dev,
+				 int pipe_job_id)
+{
+	int pipe_id = mtk_dip_pipe_get_pipe_from_job_id(pipe_job_id);
+	struct mtk_dip_pipe *dip_pipe = mtk_dip_dev_get_pipe(dip_dev, pipe_id);
+
+	return mtk_dip_pipe_get_running_job_info(dip_pipe, pipe_job_id);
+}
+
 static int
 mtk_dip_pipe_free_job_info(struct mtk_dip_pipe *dip_pipe,
 			   struct mtk_dip_pipe_job_info *pipe_job_info)
@@ -183,32 +173,14 @@ mtk_dip_pipe_free_job_info(struct mtk_dip_pipe *dip_pipe,
 	spin_lock(&dip_pipe->job_lock);
 
 	list_del(&pipe_job_info->list);
-	list_add_tail(&pipe_job_info->list, &dip_pipe->pipe_job_free_list);
-
+	dip_pipe->num_jobs--;
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"%s:%s: num of jobs(%d)\n",
+			__func__, dip_pipe->desc->name,
+			dip_pipe->num_jobs);
 	spin_unlock(&dip_pipe->job_lock);
 
 	return 0;
-}
-
-static struct mtk_dip_pipe_job_info *
-mtk_dip_pipe_get_free_job_info(struct mtk_dip_pipe *dip_pipe)
-{
-	struct mtk_dip_pipe_job_info *pipe_job_info = NULL;
-
-	spin_lock(&dip_pipe->job_lock);
-	list_for_each_entry(pipe_job_info,
-			    &dip_pipe->pipe_job_free_list, list) {
-		dev_dbg(&dip_pipe->dip_dev->pdev->dev, "Found free pipe job\n");
-		spin_unlock(&dip_pipe->job_lock);
-		return pipe_job_info;
-	}
-	spin_unlock(&dip_pipe->job_lock);
-
-	dev_err(&dip_pipe->dip_dev->pdev->dev,
-		"%s: can't found free pipe job\n",
-		dip_pipe->desc->name);
-
-	return NULL;
 }
 
 static void
@@ -231,18 +203,6 @@ mtk_dip_pipe_update_job_info(struct mtk_dip_pipe *dip_pipe,
 			 dip_pipe->desc->name,
 			 node->desc->name);
 
-	if (node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
-		pipe_job_info->num_img_capture_bufs++;
-
-	if (node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-		pipe_job_info->num_img_output_bufs++;
-
-	if (node->desc->buf_type == V4L2_BUF_TYPE_META_OUTPUT)
-		pipe_job_info->num_meta_output_bufs++;
-
-	if (node->desc->buf_type == V4L2_BUF_TYPE_META_CAPTURE)
-		pipe_job_info->num_meta_capture_bufs++;
-
 	pipe_job_info->buf_map[node->desc->id] = dev_buf;
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
@@ -260,15 +220,10 @@ static void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *dip_pipe,
 		return;
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"%s: pipe-job(%p),id(%d),req(%p)buf nums(%d,%d,%d,%d)\n",
+		"%s: pipe-job(%p),id(%d)\n",
 		dip_pipe->desc->name,
 		pipe_job_info,
-		pipe_job_info->id,
-		pipe_job_info->req,
-		pipe_job_info->num_img_capture_bufs,
-		pipe_job_info->num_img_output_bufs,
-		pipe_job_info->num_meta_capture_bufs,
-		pipe_job_info->num_meta_output_bufs);
+		pipe_job_info->id);
 
 	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM ; i++) {
 		if (pipe_job_info->buf_map[i])
@@ -370,8 +325,11 @@ int mtk_dip_pipe_queue_buffers(struct media_request *req,
 {
 	struct media_request_object *obj;
 	struct mtk_dip_pipe *dip_pipe;
-	struct mtk_dip_pipe_job_info *pipe_job_info = NULL;
+	struct mtk_dip_request *dip_req = (struct mtk_dip_request *)req;
 	int ret = 0;
+
+	memset(&dip_req->job_info.buf_map, 0,
+	       sizeof(dip_req->job_info.buf_map));
 
 	list_for_each_entry(obj, &req->objects, list) {
 		struct vb2_buffer *vb;
@@ -387,54 +345,44 @@ int mtk_dip_pipe_queue_buffers(struct media_request *req,
 			dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
 			buf = dev_buf;
 
-			if (!pipe_job_info) {
-				pipe_job_info = mtk_dip_pipe_get_free_job_info
-					(dip_pipe);
-
-				if (!pipe_job_info)
-					goto FAILE_JOB_NOT_TRIGGER;
-
-				memset(pipe_job_info->buf_map, 0,
-				       sizeof(pipe_job_info->buf_map));
-				pipe_job_info->num_img_capture_bufs = 0;
-				pipe_job_info->num_img_output_bufs = 0;
-				pipe_job_info->num_meta_capture_bufs = 0;
-				pipe_job_info->num_meta_output_bufs = 0;
-			}
-
 			mtk_dip_dev_buf_fill_info(dip_pipe,
 						  buf);
 
 			mtk_dip_pipe_update_job_info(dip_pipe,
-						     pipe_job_info,
+						     &dip_req->job_info,
 						     node,
 						     buf);
 		}
 	}
 
-	if (!pipe_job_info)
-		return -EINVAL;
+	dip_req->job_info.id = mtk_dip_pipe_next_job_id(dip_pipe);
+	dip_req->dip_pipe = dip_pipe;
+	dip_req->working_buf =
+		mtk_dip_hw_working_buf_alloc(&dip_pipe->dip_dev->dip_hw);
 
-	pipe_job_info->id =
-		mtk_dip_pipe_next_job_id(dip_pipe);
+	if (!dip_req->working_buf) {
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"%s:%s:req(%p): no free working buffer\n",
+			__func__, dip_pipe->desc->name, req);
+		goto FAILE_JOB_NOT_TRIGGER;
+	}
 
-	mtk_dip_pipe_debug_job(dip_pipe, pipe_job_info);
+	mtk_dip_pipe_debug_job(dip_pipe, &dip_req->job_info);
 
 	mutex_lock(&dip_pipe->lock);
-
 	if (!dip_pipe->streaming) {
 		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-			"%s:%s:  stream is off, no hw enqueue triggered\n",
+			"%s:%s: stream is off, no hw enqueue triggered\n",
 			__func__, dip_pipe->desc->name);
 		mutex_unlock(&dip_pipe->lock);
 		return 0;
 	}
 
-	if (mtk_dip_pipe_process_pipe_job_info(dip_pipe, pipe_job_info)) {
+	if (mtk_dip_pipe_process_pipe_job_info(dip_pipe, &dip_req->job_info)) {
 		dev_err(&dip_pipe->dip_dev->pdev->dev,
 			"%s:%s: can't start to run pipe job id(%d)\n",
 			__func__, dip_pipe->desc->name,
-			pipe_job_info->id);
+			dip_req->job_info.id);
 		mutex_unlock(&dip_pipe->lock);
 		goto FAILE_JOB_NOT_TRIGGER;
 	}
@@ -444,7 +392,7 @@ int mtk_dip_pipe_queue_buffers(struct media_request *req,
 		dip_pipe->desc->name,
 		dip_pipe->desc->id);
 
-	if (mtk_dip_pipe_job_start(dip_pipe, pipe_job_info)) {
+	if (mtk_dip_pipe_job_start(dip_pipe, dip_req)) {
 		mutex_unlock(&dip_pipe->lock);
 		goto FAILE_JOB_NOT_TRIGGER;
 	}
@@ -457,7 +405,7 @@ FAILE_JOB_NOT_TRIGGER:
 	if (initial)
 		return ret;
 
-	mtk_dip_pipe_job_finish(dip_pipe, pipe_job_info->id,
+	mtk_dip_pipe_job_finish(dip_pipe, dip_req->job_info.id,
 				VB2_BUF_STATE_ERROR);
 
 	return -EINVAL;
@@ -782,8 +730,7 @@ int mtk_dip_pipe_streamon(struct mtk_dip_pipe *dip_pipe)
 
 	mutex_lock(&dip_pipe->lock);
 
-	ret = mtk_dip_hw_streamon(&dip_dev->dip_hw,
-				  dip_pipe->desc->id);
+	ret = mtk_dip_hw_streamon(dip_pipe);
 
 	if (ret) {
 		dev_err(&dip_pipe->dip_dev->pdev->dev,
@@ -817,8 +764,7 @@ int mtk_dip_pipe_streamoff(struct mtk_dip_pipe *dip_pipe)
 
 	mutex_lock(&dip_pipe->lock);
 
-	ret = mtk_dip_hw_streamoff(&dip_dev->dip_hw,
-				   dip_pipe->desc->id);
+	ret = mtk_dip_hw_streamoff(dip_pipe);
 
 	if (ret) {
 		dev_err(&dip_pipe->dip_dev->pdev->dev,
@@ -1151,12 +1097,14 @@ static int fill_output_ipi_param(struct mtk_dip_pipe *dip_pipe,
 }
 
 int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
-			   struct mtk_dip_pipe_job_info *pipe_job_info)
+			   struct mtk_dip_request *req)
 {
 	struct platform_device *pdev = dip_pipe->dip_dev->pdev;
+	struct mtk_dip_pipe_job_info *pipe_job_info = &req->job_info;
 	int ret;
 	int out_img_buf_idx;
-	struct img_ipi_frameparam dip_param;
+	int in_img_buf_idx;
+	struct img_ipi_frameparam *dip_param = &req->img_fparam.frameparam;
 	struct mtk_dip_dev_buffer *dev_buf_in;
 	struct mtk_dip_dev_buffer *dev_buf_out;
 	struct mtk_dip_dev_buffer *dev_buf_tuning;
@@ -1188,12 +1136,10 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 		pipe_job_info->id);
 
 	/* Fill ipi params for DIP driver */
-	memset(&dip_param, 0, sizeof(struct img_ipi_frameparam));
+	memset(dip_param, 0, sizeof(*dip_param));
 
-	dip_param.index = pipe_job_info->id;
-	dip_param.num_outputs = pipe_job_info->num_img_capture_bufs;
-	dip_param.num_inputs = pipe_job_info->num_img_output_bufs;
-	dip_param.type = STREAM_ISP_IC;
+	dip_param->index = pipe_job_info->id;
+	dip_param->type = STREAM_ISP_IC;
 
 	/* Tuning buffer */
 	dev_buf_tuning =
@@ -1204,25 +1150,28 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 			&dev_buf_tuning->scp_daddr,
 			dev_buf_tuning->vaddr,
 			&dev_buf_tuning->isp_daddr);
-		dip_param.tuning_data.pa = (uint32_t)dev_buf_tuning->scp_daddr;
-		dip_param.tuning_data.va = (uint64_t)dev_buf_tuning->vaddr;
-		dip_param.tuning_data.iova =
+		dip_param->tuning_data.pa = (uint32_t)dev_buf_tuning->scp_daddr;
+		dip_param->tuning_data.va = (uint64_t)dev_buf_tuning->vaddr;
+		dip_param->tuning_data.iova =
 			(uint32_t)dev_buf_tuning->isp_daddr;
 	} else {
 		dev_dbg(&pdev->dev,
 			"Doesn't enqueued tuning buffer, by-pass\n");
-	dip_param.tuning_data.pa = 0;
-	dip_param.tuning_data.va = 0;
-	dip_param.tuning_data.iova = 0;
+		dip_param->tuning_data.pa = 0;
+		dip_param->tuning_data.va = 0;
+		dip_param->tuning_data.iova = 0;
 	}
+
+	in_img_buf_idx = 0;
 
 	/* Raw-in buffer */
 	dev_buf_in =
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT];
 	if (dev_buf_in) {
-		struct img_input *iin = &dip_param.inputs[0];
+		struct img_input *iin = &dip_param->inputs[in_img_buf_idx];
 
 		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "RAW");
+		in_img_buf_idx++;
 	}
 
 	out_img_buf_idx = 0;
@@ -1231,7 +1180,7 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	dev_buf_out =
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE];
 	if (dev_buf_out) {
-		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+		struct img_output *iout = &dip_param->outputs[out_img_buf_idx];
 
 		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
 				      dev_buf_in, "MDP0");
@@ -1242,14 +1191,17 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	dev_buf_out =
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE];
 	if (dev_buf_out) {
-		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+		struct img_output *iout = &dip_param->outputs[out_img_buf_idx];
 
 		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
 				      dev_buf_in, "MDP1");
 		out_img_buf_idx++;
 	}
 
-	ret = mtk_dip_hw_enqueue(&dip_pipe->dip_dev->dip_hw, &dip_param);
+	dip_param->num_outputs = out_img_buf_idx;
+	dip_param->num_inputs = in_img_buf_idx;
+
+	ret = mtk_dip_hw_enqueue(&dip_pipe->dip_dev->dip_hw, req);
 
 	if (ret) {
 		dev_dbg(&pdev->dev,

@@ -82,17 +82,6 @@ struct mtk_dip_hw_thread {
 	wait_queue_head_t wq;
 };
 
-struct mtk_dip_hw_work {
-	struct list_head list_entry;
-	struct img_ipi_frameparam frameparams;
-	struct mtk_dip_hw_user_id *user_id;
-};
-
-struct mtk_dip_hw_submit_work {
-	struct work_struct frame_work;
-	struct mtk_dip_hw *dip_hw;
-};
-
 struct mtk_dip_hw_mdpcb_work {
 	struct work_struct frame_work;
 	struct img_ipi_frameparam *frameparams;
@@ -121,7 +110,6 @@ struct mtk_dip_hw {
 	struct mtk_dip_hw_queue dip_usedbufferlist;
 	struct mtk_dip_hw_thread dip_runner_thread;
 	struct mtk_dip_hw_queue dip_useridlist;
-	struct mtk_dip_hw_queue dip_worklist;
 	struct workqueue_struct *composer_wq;
 	wait_queue_head_t composing_wq;
 	wait_queue_head_t flushing_wq;
@@ -148,8 +136,6 @@ struct mtk_dip_hw {
 	struct mutex hw_op_lock;
 };
 
-int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
-		       struct img_ipi_frameparam *frameparams);
 int mtk_dip_hw_connect(struct mtk_dip_hw *dip_hw);
 int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw);
 int mtk_dip_hw_streamon(struct mtk_dip_hw *dip_hw, u16 id);

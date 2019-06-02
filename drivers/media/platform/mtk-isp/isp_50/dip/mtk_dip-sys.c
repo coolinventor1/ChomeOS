@@ -492,11 +492,9 @@ static int dip_runner_func(void *data)
 
 static void dip_submit_worker(struct work_struct *work)
 {
-	struct mtk_dip_hw_submit_work *dip_submit_work =
-		container_of(work, struct mtk_dip_hw_submit_work, frame_work);
-	struct mtk_dip_hw  *dip_hw = dip_submit_work->dip_hw;
+	struct mtk_dip_request *req = mtk_dip_hw_fw_work_to_req(work);
+	struct mtk_dip_hw *dip_hw = req->dip_hw;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	struct mtk_dip_hw_work *dip_work;
 	struct mtk_dip_hw_subframe *buf;
 	struct img_ipi_param ipi_param;
 	u32 len, num;
@@ -504,28 +502,20 @@ static void dip_submit_worker(struct work_struct *work)
 
 	num  = atomic_read(&dip_hw->num_composing);
 
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	dip_work = list_first_entry(&dip_hw->dip_worklist.queue,
-				    struct mtk_dip_hw_work, list_entry);
-	list_del(&dip_work->list_entry);
-	dip_hw->dip_worklist.queue_cnt--;
-	len = dip_hw->dip_worklist.queue_cnt;
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
-
 	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	if (dip_work->user_id->state == DIP_STATE_STREAMOFF) {
-		dip_work->user_id->num--;
+	if (req->user_id->state == DIP_STATE_STREAMOFF) {
+		req->user_id->num--;
 		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
 
-		dip_work->frameparams.state = FRAME_STATE_STREAMOFF;
-		call_mtk_dip_pipe_finish(dip_hw, &dip_work->frameparams);
+		req->ipi_param.state = FRAME_STATE_STREAMOFF;
+		call_mtk_dip_pipe_finish(dip_hw, &req->ipi_param);
 
 		dev_dbg(&dip_dev->pdev->dev,
 			"%s: user_id(%x) is streamoff,num(%d),frame_no(%d),idx:0x%x\n",
-			 __func__, dip_work->user_id->id,
-			 dip_work->user_id->num,
-			dip_work->frameparams.frame_no,
-			dip_work->frameparams.index);
+			 __func__, req->user_id->id,
+			 req->user_id->num,
+			req->ipi_param.frame_no,
+			req->ipi_param.index);
 
 		goto free_work_list;
 	}
@@ -542,12 +532,12 @@ static void dip_submit_worker(struct work_struct *work)
 		else if (ret == 0)
 			dev_dbg(&dip_dev->pdev->dev,
 				"%s: timeout frame_no(%d),num(%d)\n",
-				__func__, dip_work->frameparams.frame_no,
+				__func__, req->ipi_param.frame_no,
 				num);
 		else
 			dev_dbg(&dip_dev->pdev->dev,
 				"%s: wakeup frame_no(%d),num(%d)\n",
-				__func__, dip_work->frameparams.frame_no, num);
+				__func__, req->ipi_param.frame_no, num);
 
 		num = atomic_read(&dip_hw->num_composing);
 	};
@@ -558,19 +548,19 @@ static void dip_submit_worker(struct work_struct *work)
 
 		dev_err(&dip_dev->pdev->dev,
 			"%s: frame_no(%d), idx(0x%x), no free buffer(%d)\n",
-			__func__, dip_work->frameparams.frame_no,
-			dip_work->frameparams.index,
+			__func__, req->ipi_param.frame_no,
+			req->ipi_param.index,
 			dip_hw->dip_freebufferlist.queue_cnt);
 
 		/*
 		 * Call callback to notify V4L2 common framework
 		 * for failure of enqueue
 		 */
-		dip_work->frameparams.state = FRAME_STATE_ERROR;
-		call_mtk_dip_pipe_finish(dip_hw, &dip_work->frameparams);
+		req->ipi_param.state = FRAME_STATE_ERROR;
+		call_mtk_dip_pipe_finish(dip_hw, &req->ipi_param);
 
 		mutex_lock(&dip_hw->dip_useridlist.queuelock);
-		dip_work->user_id->num--;
+		req->user_id->num--;
 		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
 
 		goto free_work_list;
@@ -588,19 +578,19 @@ static void dip_submit_worker(struct work_struct *work)
 	dip_hw->dip_usedbufferlist.queue_cnt++;
 	mutex_unlock(&dip_hw->dip_usedbufferlist.queuelock);
 
-	memcpy(&dip_work->frameparams.subfrm_data,
+	memcpy(&req->ipi_param.subfrm_data,
 	       &buf->buffer, sizeof(buf->buffer));
 	memset((char *)buf->buffer.va, 0, DIP_SUB_FRM_SZ);
-	memcpy(&dip_work->frameparams.config_data,
+	memcpy(&req->ipi_param.config_data,
 	       &buf->config_data, sizeof(buf->config_data));
 	memset((char *)buf->config_data.va, 0, DIP_COMP_SZ);
 
-	if (dip_work->frameparams.tuning_data.pa == 0) {
+	if (req->ipi_param.tuning_data.pa == 0) {
 		dev_dbg(&dip_dev->pdev->dev,
 			"%s: frame_no(%d) has no tuning_data\n",
-			__func__, dip_work->frameparams.frame_no);
+			__func__, req->ipi_param.frame_no);
 
-		memcpy(&dip_work->frameparams.tuning_data,
+		memcpy(&req->ipi_param.tuning_data,
 		       &buf->tuning_buf, sizeof(buf->tuning_buf));
 		memset((char *)buf->tuning_buf.va, 0, DIP_TUNING_SZ);
 		/*
@@ -608,17 +598,17 @@ static void dip_submit_worker(struct work_struct *work)
 		 * it would use driver internal buffer.
 		 * So, tuning_data.va should be 0
 		 */
-		dip_work->frameparams.tuning_data.va = 0;
+		req->ipi_param.tuning_data.va = 0;
 	}
 
-	dip_work->frameparams.drv_data = (u64)dip_hw;
-	dip_work->frameparams.state = FRAME_STATE_COMPOSING;
+	req->ipi_param.drv_data = (u64)dip_hw;
+	req->ipi_param.state = FRAME_STATE_COMPOSING;
 
-	dip_work->frameparams.self_data.va = buf->frameparam.va;
-	dip_work->frameparams.self_data.pa = buf->frameparam.pa;
+	req->ipi_param.self_data.va = buf->frameparam.va;
+	req->ipi_param.self_data.pa = buf->frameparam.pa;
 
-	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
-	       sizeof(dip_work->frameparams));
+	memcpy((void *)buf->frameparam.va, &req->ipi_param,
+	       sizeof(req->ipi_param));
 
 	ipi_param.usage = IMG_IPI_FRAME;
 	ipi_param.frm_param.va = buf->frameparam.va;
@@ -632,14 +622,10 @@ static void dip_submit_worker(struct work_struct *work)
 	num = atomic_inc_return(&dip_hw->num_composing);
 
 free_work_list:
-
 	dev_dbg(&dip_dev->pdev->dev,
 		"%s, free: frame_no(%d),idx(0x%x),worklist cnt(%d),composing num(%d)\n",
-		__func__, dip_work->frameparams.frame_no,
-		dip_work->frameparams.index, len, num);
-
-	kfree(dip_work);
-	kfree(work);
+		__func__, req->ipi_param.frame_no,
+		req->ipi_param.index, len, num);
 }
 
 static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
@@ -692,10 +678,6 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 	}
 	init_waitqueue_head(&dip_hw->composing_wq);
 	init_waitqueue_head(&dip_hw->flushing_wq);
-
-	INIT_LIST_HEAD(&dip_hw->dip_worklist.queue);
-	mutex_init(&dip_hw->dip_worklist.queuelock);
-	dip_hw->dip_worklist.queue_cnt = 0;
 
 	INIT_LIST_HEAD(&dip_hw->dip_useridlist.queue);
 	mutex_init(&dip_hw->dip_useridlist.queuelock);
@@ -814,7 +796,6 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 
 err_create_thread:
 	mutex_destroy(&dip_hw->dip_useridlist.queuelock);
-	mutex_destroy(&dip_hw->dip_worklist.queuelock);
 	mutex_destroy(&dip_hw->dip_usedbufferlist.queuelock);
 	mutex_destroy(&dip_hw->dip_freebufferlist.queuelock);
 
@@ -832,28 +813,7 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 	u32 i;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	struct mtk_dip_hw_subframe *buf, *tmpbuf;
-	struct mtk_dip_hw_work *dip_work, *tmp_work;
 	struct mtk_dip_hw_user_id  *dip_userid, *tmp_id;
-
-	dev_dbg(&dip_dev->pdev->dev, "%s: composer work queue(%d)\n",
-		__func__, dip_hw->dip_worklist.queue_cnt);
-
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	list_for_each_entry_safe(dip_work, tmp_work,
-				 &dip_hw->dip_worklist.queue,
-				 list_entry) {
-		list_del(&dip_work->list_entry);
-		dev_dbg(&dip_dev->pdev->dev, "%s: dip work frame no(%d)\n",
-			__func__, dip_work->frameparams.frame_no);
-		kfree(dip_work);
-		dip_hw->dip_worklist.queue_cnt--;
-	}
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
-
-	if (dip_hw->dip_worklist.queue_cnt != 0)
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: dip_worklist is not empty(%d)\n",
-			__func__, dip_hw->dip_worklist.queue_cnt);
 
 	mutex_lock(&dip_hw->dip_useridlist.queuelock);
 	list_for_each_entry_safe(dip_userid, tmp_id,
@@ -919,7 +879,6 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 			__func__, dip_hw->dip_freebufferlist.queue_cnt, i);
 
 	mutex_destroy(&dip_hw->dip_useridlist.queuelock);
-	mutex_destroy(&dip_hw->dip_worklist.queuelock);
 	mutex_destroy(&dip_hw->dip_usedbufferlist.queuelock);
 	mutex_destroy(&dip_hw->dip_freebufferlist.queuelock);
 
@@ -1195,14 +1154,13 @@ int mtk_dip_hw_streamoff(struct mtk_dip_hw  *dip_hw, u16 id)
 }
 
 int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
-		       struct img_ipi_frameparam *frameparams)
+		       struct mtk_dip_request *req)
 {
-	struct mtk_dip_hw_work *framework = NULL;
+	struct img_ipi_frameparam *frameparams = &req->ipi_param;
 	struct mtk_dip_hw_user_id *user_id = NULL;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	struct mtk_dip_hw_submit_work *submit_work;
+
 	bool found = false;
-	u32 tmpcount;
 	int ret;
 
 	dev_dbg(&dip_dev->pdev->dev, "%s: frame idx(0x%x)",
@@ -1232,33 +1190,22 @@ int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
 		return -EINVAL;
 	}
 
-	framework = kzalloc(sizeof(*framework), GFP_KERNEL);
-	if (!framework)
-		return -ENOMEM;
-
-	memcpy(&framework->frameparams, frameparams, sizeof(*frameparams));
-	framework->frameparams.state = FRAME_STATE_INIT;
-	framework->frameparams.frame_no =
+	frameparams->state = FRAME_STATE_INIT;
+	frameparams->frame_no =
 		atomic_inc_return(&dip_hw->dip_enque_cnt);
-	framework->user_id = user_id;
+	req->user_id = user_id;
 
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	list_add_tail(&framework->list_entry, &dip_hw->dip_worklist.queue);
-	dip_hw->dip_worklist.queue_cnt++;
-	tmpcount = dip_hw->dip_worklist.queue_cnt;
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
 	dev_dbg(&dip_dev->pdev->dev,
-		"%s: frame_no(%d) into worklist, cnt(%d)\n",
-		__func__, framework->frameparams.frame_no, tmpcount);
+		"%s: frame_no(%d) into worklist\n",
+		__func__, frameparams->frame_no);
 
-	submit_work = kzalloc(sizeof(*submit_work), GFP_KERNEL);
-	INIT_WORK(&submit_work->frame_work, dip_submit_worker);
-	submit_work->dip_hw = dip_hw;
-	ret = queue_work(dip_hw->composer_wq, &submit_work->frame_work);
+	INIT_WORK(&req->fw_work, dip_submit_worker);
+	req->dip_hw = dip_hw;
+	ret = queue_work(dip_hw->composer_wq, &req->fw_work);
 	if (!ret) {
 		dev_dbg(&dip_dev->pdev->dev,
 			"frame_no(%d) queue_work failed, already on a queue\n",
-			framework->frameparams.frame_no, ret);
+			frameparams->frame_no, ret);
 
 		return -EINVAL;
 	}
@@ -1314,7 +1261,6 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	atomic_set(&dip_hw->dip_state, 0);
 	atomic_set(&dip_hw->num_composing, 0);
 	atomic_set(&dip_hw->num_running, 0);
-	dip_hw->dip_worklist.queue_cnt = 0;
 	mutex_init(&dip_hw->hw_op_lock);
 
 	ret = mtk_dip_dev_v4l2_init(dip_dev);

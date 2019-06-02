@@ -36,7 +36,7 @@ static int mtk_dip_subdev_open(struct v4l2_subdev *sd,
 
 	dip_pipe->fh = fh;
 
-	mtk_dip_pipe_init_job_infos(dip_pipe);
+	INIT_LIST_HEAD(&dip_pipe->pipe_job_running_list);
 
 	return mtk_dip_hw_connect(&dip_dev->dip_hw);
 }
@@ -564,6 +564,16 @@ static int mtk_dip_request_buf_validate(struct media_request *req,
 	return vb2_request_validate(req);
 }
 
+static struct media_request *mtk_dip_request_alloc(struct media_device *mdev)
+{
+	return kzalloc(sizeof(struct mtk_dip_request), GFP_KERNEL);
+}
+
+static void mtk_dip_request_free(struct media_request *req)
+{
+	kfree(req);
+}
+
 static int mtk_dip_vb2_request_validate(struct media_request *req)
 {
 	return mtk_dip_request_buf_validate(req, 0);
@@ -578,6 +588,8 @@ static void mtk_dip_vb2_request_queue(struct media_request *req)
 static const struct media_device_ops mtk_dip_media_req_ops = {
 	.req_validate = mtk_dip_vb2_request_validate,
 	.req_queue = mtk_dip_vb2_request_queue,
+	.req_alloc = mtk_dip_request_alloc,
+	.req_free = mtk_dip_request_free,
 };
 
 static const struct vb2_ops mtk_dip_vb2_ops = {

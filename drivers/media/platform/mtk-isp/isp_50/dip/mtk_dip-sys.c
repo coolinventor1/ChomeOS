@@ -57,44 +57,6 @@ static inline struct mtk_dip_hw *get_dip_device(struct device *dev)
 		return NULL;
 }
 
-static struct img_frameparam *dip_create_framejob(int sequence)
-{
-	struct mtk_dip_hw_frame_job *fjob;
-
-	fjob = kzalloc(sizeof(*fjob), GFP_ATOMIC);
-
-	if (!fjob)
-		return NULL;
-
-	fjob->sequence = sequence;
-
-	return &fjob->fparam;
-}
-
-static void dip_free_framejob(struct img_frameparam *fparam)
-{
-	struct mtk_dip_hw_frame_job *fjob;
-
-	fjob = mtk_dip_fparam_to_job(fparam);
-	fjob->sequence = -1;
-
-	kfree(fjob);
-}
-
-static int dip_send(struct platform_device *pdev, enum scp_ipi_id id,
-		    void *buf, unsigned int  len, unsigned int wait)
-{
-	return scp_ipi_send(pdev, id, buf, len, wait);
-}
-
-static struct mtk_dip_pipe *get_mtk_dip_pipe(struct mtk_dip_dev *dip_dev,
-					     unsigned int pipe_id)
-{
-	if (pipe_id < 0 && pipe_id >= MTK_DIP_PIPE_ID_TOTAL_NUM)
-		return NULL;
-	return &dip_dev->dip_pipe[pipe_id];
-}
-
 static void call_mtk_dip_pipe_finish(struct mtk_dip_hw *dip_hw,
 				     struct img_ipi_frameparam *iparam)
 {
@@ -119,7 +81,7 @@ static void call_mtk_dip_pipe_finish(struct mtk_dip_hw *dip_hw,
 	}
 
 	pipe_id = mtk_dip_pipe_get_pipe_from_job_id(iparam->index);
-	dip_pipe = get_mtk_dip_pipe(dip_dev, pipe_id);
+	dip_pipe = mtk_dip_dev_get_pipe(dip_dev, pipe_id);
 	if (!dip_pipe) {
 		dev_dbg(&dip_dev->pdev->dev,
 			"%s: unknown pipe id(%d)\n", __func__, pipe_id);
@@ -141,33 +103,16 @@ static void call_mtk_dip_pipe_finish(struct mtk_dip_hw *dip_hw,
 			__func__, ret);
 }
 
-static void mtk_dip_notify(void *data)
+static void mtk_dip_notify(struct mtk_dip_request *req)
 {
-	struct mtk_dip_hw *dip_hw;
-	struct mtk_dip_dev *dip_dev;
-	struct img_frameparam *framejob;
-	struct mtk_dip_hw_user_id *user_id;
+	struct mtk_dip_hw *dip_hw = &req->dip_pipe->dip_dev->dip_hw;
+	struct mtk_dip_dev *dip_dev = req->dip_pipe->dip_dev;
 	struct mtk_dip_hw_subframe *buf, *tmpbuf;
-	struct img_ipi_frameparam *frameparam;
-	struct img_ipi_param ipi_param;
+	struct img_ipi_frameparam *frameparam = &req->img_fparam.frameparam;
 	u32 num;
 	bool found = false;
 
-	frameparam = (struct img_ipi_frameparam *)data;
-	dip_hw = (struct mtk_dip_hw *)frameparam->drv_data;
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	framejob = container_of(frameparam,
-				struct img_frameparam,
-				frameparam);
-	if (frameparam->state == FRAME_STATE_HW_TIMEOUT) {
-		ipi_param.usage = IMG_IPI_DEBUG;
-		dip_send(dip_hw->scp_pdev, SCP_IPI_DIP,
-			 (void *)&ipi_param, sizeof(ipi_param), 0);
-		dev_err(&dip_dev->pdev->dev, "%s: frame no(%d) HW timeout\n",
-			__func__, frameparam->frame_no);
-	}
-
-	mutex_lock(&dip_hw->dip_usedbufferlist.queuelock);
+	spin_lock(&dip_hw->dip_usedbufferlist.queuelock);
 	list_for_each_entry_safe(buf, tmpbuf,
 				 &dip_hw->dip_usedbufferlist.queue,
 				 list_entry) {
@@ -181,7 +126,7 @@ static void mtk_dip_notify(void *data)
 			break;
 		}
 	}
-	mutex_unlock(&dip_hw->dip_usedbufferlist.queuelock);
+	spin_unlock(&dip_hw->dip_usedbufferlist.queuelock);
 
 	if (!found) {
 		dev_err(&dip_dev->pdev->dev,
@@ -193,343 +138,176 @@ static void mtk_dip_notify(void *data)
 		frameparam->state = FRAME_STATE_ERROR;
 
 	} else {
-		mutex_lock(&dip_hw->dip_freebufferlist.queuelock);
+		spin_lock(&dip_hw->dip_freebufferlist.queuelock);
 		list_add_tail(&buf->list_entry,
 			      &dip_hw->dip_freebufferlist.queue);
 		dip_hw->dip_freebufferlist.queue_cnt++;
-		mutex_unlock(&dip_hw->dip_freebufferlist.queuelock);
+		spin_unlock(&dip_hw->dip_freebufferlist.queuelock);
 
 		frameparam->state = FRAME_STATE_DONE;
 	}
 
 	call_mtk_dip_pipe_finish(dip_hw, frameparam);
-
-	found = false;
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	list_for_each_entry(user_id,
-			    &dip_hw->dip_useridlist.queue,
-			    list_entry) {
-		if (mtk_dip_pipe_get_pipe_from_job_id(frameparam->index)
-			== user_id->id) {
-			user_id->num--;
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: user_id(%x) found, cnt(%d)\n",
-				__func__, user_id->id, user_id->num);
-			found = true;
-			break;
-		}
-	}
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
 	wake_up(&dip_hw->flushing_wq);
+
 	dev_dbg(&dip_dev->pdev->dev,
 		"%s: frame_no(%d) is finished\n",
-		__func__, framejob->frameparam.frame_no);
-	dip_free_framejob(framejob);
+		__func__, req->img_fparam.frameparam.frame_no);
 
 	num = atomic_dec_return(&dip_hw->num_running);
 	dev_dbg(&dip_dev->pdev->dev, "%s: running cnt(%d)\n", __func__, num);
 }
 
-static void mdp_cb_worker(struct work_struct *work)
+static void mdp_cb_timeout_worker(struct work_struct *work)
 {
-	struct mtk_dip_hw_mdpcb_work *mdpcb_work;
+	struct mtk_dip_request *req = mtk_dip_hw_mdpcb_work_to_req(work);
+	struct img_ipi_param ipi_param;
 
-	mdpcb_work = container_of(work, struct mtk_dip_hw_mdpcb_work,
-				  frame_work);
-	mtk_dip_notify(mdpcb_work->frameparams);
-	kfree(mdpcb_work);
-}
+	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
+		"%s: send frame no(%d) HW timeout dbg IPI\n",
+		__func__, req->img_fparam.frameparam.frame_no);
 
-static struct img_ipi_frameparam *convert_to_fparam(struct cmdq_cb_data *data)
-{
-	struct mtk_dip_hw *dip_hw;
-	struct mtk_dip_dev *dip_dev;
-	struct mtk_dip_hw_frame_job *fjob;
-	struct img_ipi_frameparam *ipi_fparam;
-
-	if (!data) {
-		pr_err("%s: cmdq_cb_data can't be NULL\n",
-		       __func__);
-		return NULL;
-	}
-
-	if (data->sta != CMDQ_CB_NORMAL)
-		pr_debug("%s: got CMDQ CB(%d) without CMDQ_CB_NORMAL\n",
-			 __func__, data->sta);
-
-	if (!data->data) {
-		pr_err("%s: got NULL in cmdq_cb_data\n",
-		       __func__);
-		return NULL;
-	}
-
-	fjob = mtk_dip_ipi_fparam_to_job(data->data);
-	if (fjob->sequence == -1) {
-		pr_err("%s: Invalid cmdq_cb_data(%p)\n",
-		       __func__, data);
-		ipi_fparam = NULL;
-	} else {
-		ipi_fparam = &fjob->fparam.frameparam;
-		dip_hw = (struct mtk_dip_hw *)ipi_fparam->drv_data;
-		dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	}
-
-	dev_dbg(&dip_dev->pdev->dev, "%s: framejob(%p), seq(%d)\n",
-		__func__, fjob, fjob->sequence);
-	dev_dbg(&dip_dev->pdev->dev, "%s: idx(%d), no(%d), s(%d), n_in(%d), n_out(%d), drv(%p)\n",
-		__func__,
-		fjob->fparam.frameparam.index,
-		fjob->fparam.frameparam.frame_no,
-		fjob->fparam.frameparam.state,
-		fjob->fparam.frameparam.num_inputs,
-		fjob->fparam.frameparam.num_outputs,
-		fjob->fparam.frameparam.drv_data
-	);
-
-	return ipi_fparam;
+	ipi_param.usage = IMG_IPI_DEBUG;
+	scp_ipi_send(req->dip_pipe->dip_dev->dip_hw.scp_pdev, SCP_IPI_DIP,
+		     (void *)&ipi_param, sizeof(ipi_param), 0);
+	mtk_dip_notify(req);
 }
 
 /* Maybe in IRQ context of cmdq */
 static void dip_mdp_cb_func(struct cmdq_cb_data data)
 {
-	struct img_ipi_frameparam *frameparam;
-	struct mtk_dip_hw *dip_hw;
+	struct mtk_dip_request *req;
 	struct mtk_dip_dev *dip_dev;
-	struct mtk_dip_hw_mdpcb_work *mdpcb_work;
 
-	frameparam = convert_to_fparam(&data);
-	if (!frameparam) {
-		pr_err("%s: return due to NULL cmdq_cb_data)",
-		       __func__, &data);
+	if (!data.data) {
+		pr_err("%s: data->data is NULL\n",
+		       __func__);
 		return;
 	}
 
-	dip_hw = (struct mtk_dip_hw *)frameparam->drv_data;
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
+	req = data.data;
+	dip_dev = req->dip_pipe->dip_dev;
 
-	mdpcb_work = kzalloc(sizeof(*mdpcb_work), GFP_ATOMIC);
+	dev_dbg(&dip_dev->pdev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d), drv(%p)\n",
+		__func__,
+		req,
+		req->img_fparam.frameparam.index,
+		req->img_fparam.frameparam.frame_no,
+		req->img_fparam.frameparam.state,
+		req->img_fparam.frameparam.num_inputs,
+		req->img_fparam.frameparam.num_outputs,
+		req->img_fparam.frameparam.drv_data
+	);
 
-	if (WARN_ONCE(!mdpcb_work, "%s: frame_no(%d) is lost",
-		      __func__, frameparam->frame_no))
-		return;
+	if (data.sta != CMDQ_CB_NORMAL) {
+		dev_err(&dip_dev->pdev->dev, "%s: frame no(%d) HW timeout\n",
+			__func__, req->img_fparam.frameparam.frame_no);
+		req->img_fparam.frameparam.state = FRAME_STATE_HW_TIMEOUT;
+		INIT_WORK(&req->mdpcb_work, mdp_cb_timeout_worker);
+		queue_work(req->dip_pipe->dip_dev->dip_hw.mdpcb_workqueue,
+			   &req->mdpcb_work);
+	} else {
+		mtk_dip_notify(req);
+	}
+}
 
-	INIT_WORK(&mdpcb_work->frame_work, mdp_cb_worker);
-	mdpcb_work->frameparams = frameparam;
-	if (data.sta != CMDQ_CB_NORMAL)
-		mdpcb_work->frameparams->state = FRAME_STATE_HW_TIMEOUT;
+static void dip_runner_func(struct work_struct *work)
+{
+	struct img_frameparam *framejob;
+	struct mtk_dip_request *req;
+	struct mtk_dip_hw *dip_hw;
+	struct mtk_dip_dev *dip_dev;
+	u32 num;
 
-	queue_work(dip_hw->mdpcb_workqueue, &mdpcb_work->frame_work);
+	req = mtk_dip_hw_mdp_work_to_req(work);
+	framejob = &req->img_fparam;
+	dip_hw = &req->dip_pipe->dip_dev->dip_hw;
+	dip_dev = req->dip_pipe->dip_dev;
+
+	/*
+	 * Call MDP/GCE API to do HW excecution
+	 * Pass the framejob to MDP driver
+	 */
+	framejob->frameparam.state = FRAME_STATE_COMPOSING;
+	mdp_cmdq_sendtask(dip_hw->mdp_pdev,
+			  (struct img_config *)
+			  framejob->frameparam.config_data.va,
+			  &framejob->frameparam, NULL, false,
+			  dip_mdp_cb_func,
+			  req);
+	num = atomic_inc_return(&dip_hw->num_running);
+	dev_dbg(&dip_dev->pdev->dev,
+		"%s,MDP running num(%d)\n", __func__, num);
 }
 
 static void dip_scp_handler(void *data, unsigned int len, void *priv)
 {
-	struct img_frameparam *framejob;
+	struct mtk_dip_pipe_job_info *pipe_job_info;
+	struct mtk_dip_pipe *dip_pipe;
+	int pipe_id;
+	struct mtk_dip_request *req;
 	struct img_ipi_frameparam *frameparam;
 	struct mtk_dip_hw *dip_hw;
 	struct mtk_dip_dev *dip_dev;
 	struct img_ipi_param *ipi_param;
-	unsigned long flags;
 	u32 num;
+	int ret;
 
 	if (WARN_ONCE(!data, "%s: failed due to NULL data\n", __func__))
 		return;
 
 	ipi_param = (struct img_ipi_param *)data;
 	frameparam = (struct img_ipi_frameparam *)ipi_param->frm_param.va;
-	framejob = dip_create_framejob(frameparam->index);
-
-	if (WARN_ONCE(!framejob, "%s: frame_no(%d) is lost\n",
-		      __func__, frameparam->frame_no))
-		return;
-
 	dip_hw = (struct mtk_dip_hw *)frameparam->drv_data;
 	dip_dev = mtk_dip_hw_to_dev(dip_hw);
 
-	wake_up(&dip_hw->composing_wq);
-	memcpy(&framejob->frameparam, frameparam, sizeof(framejob->frameparam));
-	num = atomic_dec_return(&dip_hw->num_composing);
+	pipe_id = mtk_dip_pipe_get_pipe_from_job_id(frameparam->index);
+	dip_pipe = mtk_dip_dev_get_pipe(dip_dev, pipe_id);
 
-	spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock, flags);
-	list_add_tail(&framejob->list_entry, &dip_hw->dip_gcejoblist.queue);
-	dip_hw->dip_gcejoblist.queue_cnt++;
-	spin_unlock_irqrestore(&dip_hw->dip_gcejoblist.queuelock, flags);
+	if (!dip_pipe) {
+		dev_warn(&dip_dev->pdev->dev,
+			 "%s: get invalid img_ipi_frameparam index(%d) from firmware\n",
+			 __func__, frameparam->frame_no);
+		return;
+	}
+
+	pipe_job_info =	mtk_dip_pipe_get_running_job_info(dip_pipe,
+							  frameparam->index);
+
+	if (WARN_ONCE(!pipe_job_info, "%s: frame_no(%d) is lost\n",
+		      __func__, frameparam->frame_no))
+		return;
+
+	req = mtk_dip_pipe_job_info_to_req(pipe_job_info);
+	memcpy(&req->img_fparam.frameparam, frameparam,
+	       sizeof(req->img_fparam.frameparam));
+	num = atomic_dec_return(&dip_hw->num_composing);
+	wake_up(&dip_hw->composing_wq);
 
 	dev_dbg(&dip_dev->pdev->dev,
 		"%s: frame_no(%d) is back, composing num(%d)\n",
 		__func__, frameparam->frame_no, num);
 
-	wake_up(&dip_hw->dip_runner_thread.wq);
-}
-
-static int dip_runner_func(void *data)
-{
-	struct img_frameparam *framejob;
-	struct mtk_dip_hw *dip_hw;
-	struct mtk_dip_dev *dip_dev;
-	struct mtk_dip_hw_user_id *user_id;
-	unsigned long flags;
-	bool found;
-	u32 queuecnt, num;
-	int ret;
-
-	dip_hw = (struct mtk_dip_hw *)data;
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
-
-	while (1) {
-		spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock, flags);
-		queuecnt = dip_hw->dip_gcejoblist.queue_cnt;
-		spin_unlock_irqrestore(&dip_hw->dip_gcejoblist.queuelock,
-				       flags);
-
-		ret = wait_event_interruptible_timeout
-			(dip_hw->dip_runner_thread.wq,
-			 queuecnt || kthread_should_stop(),
-			 msecs_to_jiffies(DIP_COMPOSER_THREAD_TIMEOUT));
-
-		if (kthread_should_stop())
-			break;
-
-		if (!ret) {
-			/* Timeout */
-			ret = -ETIME;
-		} else if (ret == -ERESTARTSYS) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: interrupted by a signal\n", __func__);
-		}
-
-		if (queuecnt > 0) {
-			spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock,
-					  flags);
-			framejob = list_first_entry
-				(&dip_hw->dip_gcejoblist.queue,
-				 struct img_frameparam, list_entry);
-
-			dip_hw->dip_gcejoblist.queue_cnt--;
-			list_del(&framejob->list_entry);
-			spin_unlock_irqrestore
-				(&dip_hw->dip_gcejoblist.queuelock, flags);
-
-			found = false;
-			mutex_lock(&dip_hw->dip_useridlist.queuelock);
-			list_for_each_entry(user_id,
-					    &dip_hw->dip_useridlist.queue,
-					    list_entry) {
-				int id = framejob->frameparam.index;
-
-				if (mtk_dip_pipe_get_pipe_from_job_id(id) ==
-					user_id->id) {
-					found = true;
-					break;
-				}
-			}
-			mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-			if (!found) {
-				dev_err(&dip_dev->pdev->dev,
-					"%s: frame_no(%d), idx(0x%x) is abnormal\n",
-					__func__,
-					framejob->frameparam.frame_no,
-					framejob->frameparam.index);
-				/*
-				 * Due to error index, DIP driver could NOT
-				 * notify the V4L2 common driver to
-				 * return buffer
-				 */
-				dip_free_framejob(framejob);
-				continue;
-			}
-
-			mutex_lock(&dip_hw->dip_useridlist.queuelock);
-			if (user_id->state == DIP_STATE_STREAMOFF) {
-				user_id->num--;
-				mutex_unlock
-					(&dip_hw->dip_useridlist.queuelock);
-				framejob->frameparam.state =
-					FRAME_STATE_STREAMOFF;
-				call_mtk_dip_pipe_finish(dip_hw,
-							 &framejob->frameparam);
-
-				dev_dbg(&dip_dev->pdev->dev,
-					"%s: user_id(%x) streamoff, current num(%d); frame_no(%d) flushed\n",
-					__func__, user_id->id, user_id->num,
-					framejob->frameparam.frame_no);
-
-				dip_free_framejob(framejob);
-				continue;
-			}
-			mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: MDP run frame_no(%d) and the rest joblist cnt(%d)\n",
-				__func__, framejob->frameparam.frame_no,
-				dip_hw->dip_gcejoblist.queue_cnt);
-
-			/*
-			 * Call MDP/GCE API to do HW excecution
-			 * Pass the framejob to MDP driver
-			 */
-			framejob->frameparam.state = FRAME_STATE_COMPOSING;
-
-			mdp_cmdq_sendtask
-				(dip_hw->mdp_pdev,
-				 (struct img_config *)
-					framejob->frameparam.config_data.va,
-				 &framejob->frameparam, NULL, false,
-				 dip_mdp_cb_func,
-				 (void *)&framejob->frameparam);
-
-			num = atomic_inc_return(&dip_hw->num_running);
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s,MDP running num(%d)\n", __func__, num);
-		}
-
-	};
-	dev_dbg(&dip_dev->pdev->dev,
-		"%s: runner thread terminated\n", __func__);
-
-	return 0;
+	INIT_WORK(&req->mdp_work, dip_runner_func);
+	ret = queue_work(dip_hw->mdp_wq, &req->mdp_work);
+	if (!ret) {
+		dev_dbg(&dip_dev->pdev->dev,
+			"frame_no(%d) queue_work failed to mdp_wq: %d\n",
+			frameparam->frame_no, ret);
+	}
 }
 
 static void dip_submit_worker(struct work_struct *work)
 {
-	struct mtk_dip_hw_submit_work *dip_submit_work =
-		container_of(work, struct mtk_dip_hw_submit_work, frame_work);
-	struct mtk_dip_hw  *dip_hw = dip_submit_work->dip_hw;
-	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	struct mtk_dip_hw_work *dip_work;
+	struct mtk_dip_request *req = mtk_dip_hw_fw_work_to_req(work);
+	struct mtk_dip_hw *dip_hw = &req->dip_pipe->dip_dev->dip_hw;
+	struct mtk_dip_dev *dip_dev = req->dip_pipe->dip_dev;
 	struct mtk_dip_hw_subframe *buf;
 	struct img_ipi_param ipi_param;
-	u32 len, num;
+	u32 num;
 	int ret;
 
 	num  = atomic_read(&dip_hw->num_composing);
-
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	dip_work = list_first_entry(&dip_hw->dip_worklist.queue,
-				    struct mtk_dip_hw_work, list_entry);
-	list_del(&dip_work->list_entry);
-	dip_hw->dip_worklist.queue_cnt--;
-	len = dip_hw->dip_worklist.queue_cnt;
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
-
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	if (dip_work->user_id->state == DIP_STATE_STREAMOFF) {
-		dip_work->user_id->num--;
-		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-		dip_work->frameparams.state = FRAME_STATE_STREAMOFF;
-		call_mtk_dip_pipe_finish(dip_hw, &dip_work->frameparams);
-
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: user_id(%x) is streamoff,num(%d),frame_no(%d),idx:0x%x\n",
-			 __func__, dip_work->user_id->id,
-			 dip_work->user_id->num,
-			dip_work->frameparams.frame_no,
-			dip_work->frameparams.index);
-
-		goto free_work_list;
-	}
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
 
 	while (num >= DIP_COMPOSING_MAX_NUM) {
 		ret = wait_event_interruptible_timeout
@@ -542,38 +320,35 @@ static void dip_submit_worker(struct work_struct *work)
 		else if (ret == 0)
 			dev_dbg(&dip_dev->pdev->dev,
 				"%s: timeout frame_no(%d),num(%d)\n",
-				__func__, dip_work->frameparams.frame_no,
+				__func__, req->img_fparam.frameparam.frame_no,
 				num);
 		else
 			dev_dbg(&dip_dev->pdev->dev,
 				"%s: wakeup frame_no(%d),num(%d)\n",
-				__func__, dip_work->frameparams.frame_no, num);
+				__func__, req->img_fparam.frameparam.frame_no,
+				num);
 
 		num = atomic_read(&dip_hw->num_composing);
 	};
 
-	mutex_lock(&dip_hw->dip_freebufferlist.queuelock);
+	spin_lock(&dip_hw->dip_freebufferlist.queuelock);
 	if (list_empty(&dip_hw->dip_freebufferlist.queue)) {
-		mutex_unlock(&dip_hw->dip_freebufferlist.queuelock);
+		spin_unlock(&dip_hw->dip_freebufferlist.queuelock);
 
 		dev_err(&dip_dev->pdev->dev,
 			"%s: frame_no(%d), idx(0x%x), no free buffer(%d)\n",
-			__func__, dip_work->frameparams.frame_no,
-			dip_work->frameparams.index,
+			__func__, req->img_fparam.frameparam.frame_no,
+			req->img_fparam.frameparam.index,
 			dip_hw->dip_freebufferlist.queue_cnt);
 
 		/*
 		 * Call callback to notify V4L2 common framework
 		 * for failure of enqueue
 		 */
-		dip_work->frameparams.state = FRAME_STATE_ERROR;
-		call_mtk_dip_pipe_finish(dip_hw, &dip_work->frameparams);
+		req->img_fparam.frameparam.state = FRAME_STATE_ERROR;
+		call_mtk_dip_pipe_finish(dip_hw, &req->img_fparam.frameparam);
 
-		mutex_lock(&dip_hw->dip_useridlist.queuelock);
-		dip_work->user_id->num--;
-		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-		goto free_work_list;
+		return;
 	}
 
 	buf = list_first_entry(&dip_hw->dip_freebufferlist.queue,
@@ -581,26 +356,26 @@ static void dip_submit_worker(struct work_struct *work)
 			       list_entry);
 	list_del(&buf->list_entry);
 	dip_hw->dip_freebufferlist.queue_cnt--;
-	mutex_unlock(&dip_hw->dip_freebufferlist.queuelock);
+	spin_unlock(&dip_hw->dip_freebufferlist.queuelock);
 
-	mutex_lock(&dip_hw->dip_usedbufferlist.queuelock);
+	spin_lock(&dip_hw->dip_usedbufferlist.queuelock);
 	list_add_tail(&buf->list_entry, &dip_hw->dip_usedbufferlist.queue);
 	dip_hw->dip_usedbufferlist.queue_cnt++;
-	mutex_unlock(&dip_hw->dip_usedbufferlist.queuelock);
+	spin_unlock(&dip_hw->dip_usedbufferlist.queuelock);
 
-	memcpy(&dip_work->frameparams.subfrm_data,
+	memcpy(&req->img_fparam.frameparam.subfrm_data,
 	       &buf->buffer, sizeof(buf->buffer));
 	memset((char *)buf->buffer.va, 0, DIP_SUB_FRM_SZ);
-	memcpy(&dip_work->frameparams.config_data,
+	memcpy(&req->img_fparam.frameparam.config_data,
 	       &buf->config_data, sizeof(buf->config_data));
 	memset((char *)buf->config_data.va, 0, DIP_COMP_SZ);
 
-	if (dip_work->frameparams.tuning_data.pa == 0) {
+	if (req->img_fparam.frameparam.tuning_data.pa == 0) {
 		dev_dbg(&dip_dev->pdev->dev,
 			"%s: frame_no(%d) has no tuning_data\n",
-			__func__, dip_work->frameparams.frame_no);
+			__func__, req->img_fparam.frameparam.frame_no);
 
-		memcpy(&dip_work->frameparams.tuning_data,
+		memcpy(&req->img_fparam.frameparam.tuning_data,
 		       &buf->tuning_buf, sizeof(buf->tuning_buf));
 		memset((char *)buf->tuning_buf.va, 0, DIP_TUNING_SZ);
 		/*
@@ -608,38 +383,33 @@ static void dip_submit_worker(struct work_struct *work)
 		 * it would use driver internal buffer.
 		 * So, tuning_data.va should be 0
 		 */
-		dip_work->frameparams.tuning_data.va = 0;
+		req->img_fparam.frameparam.tuning_data.va = 0;
 	}
 
-	dip_work->frameparams.drv_data = (u64)dip_hw;
-	dip_work->frameparams.state = FRAME_STATE_COMPOSING;
+	req->img_fparam.frameparam.drv_data = (u64)dip_hw;
+	req->img_fparam.frameparam.state = FRAME_STATE_COMPOSING;
 
-	dip_work->frameparams.self_data.va = buf->frameparam.va;
-	dip_work->frameparams.self_data.pa = buf->frameparam.pa;
+	req->img_fparam.frameparam.self_data.va = buf->frameparam.va;
+	req->img_fparam.frameparam.self_data.pa = buf->frameparam.pa;
 
-	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
-	       sizeof(dip_work->frameparams));
+	memcpy((void *)buf->frameparam.va, &req->img_fparam.frameparam,
+	       sizeof(req->img_fparam.frameparam));
 
 	ipi_param.usage = IMG_IPI_FRAME;
 	ipi_param.frm_param.va = buf->frameparam.va;
 	ipi_param.frm_param.pa = buf->frameparam.pa;
-	ret = dip_send(dip_hw->scp_pdev, SCP_IPI_DIP,
-		       (void *)&ipi_param, sizeof(ipi_param), 0);
+	ret = scp_ipi_send(dip_hw->scp_pdev, SCP_IPI_DIP,
+			   (void *)&ipi_param, sizeof(ipi_param), 0);
 	if (ret)
 		dev_dbg(&dip_dev->pdev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, ret);
 
 	num = atomic_inc_return(&dip_hw->num_composing);
 
-free_work_list:
-
 	dev_dbg(&dip_dev->pdev->dev,
-		"%s, free: frame_no(%d),idx(0x%x),worklist cnt(%d),composing num(%d)\n",
-		__func__, dip_work->frameparams.frame_no,
-		dip_work->frameparams.index, len, num);
-
-	kfree(dip_work);
-	kfree(work);
+		"%s: frame_no(%d),idx(0x%x), composing num(%d)\n",
+		__func__, req->img_fparam.frameparam.frame_no,
+		req->img_fparam.frameparam.index, num);
 }
 
 static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
@@ -658,19 +428,13 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		return -EINVAL;
 	}
 
-	init_waitqueue_head(&dip_hw->dip_runner_thread.wq);
-
 	/*  All lists in DIP initialization */
-	INIT_LIST_HEAD(&dip_hw->dip_gcejoblist.queue);
-	spin_lock_init(&dip_hw->dip_gcejoblist.queuelock);
-	dip_hw->dip_gcejoblist.queue_cnt = 0;
-
 	INIT_LIST_HEAD(&dip_hw->dip_freebufferlist.queue);
-	mutex_init(&dip_hw->dip_freebufferlist.queuelock);
+	spin_lock_init(&dip_hw->dip_freebufferlist.queuelock);
 	dip_hw->dip_freebufferlist.queue_cnt = 0;
 
 	INIT_LIST_HEAD(&dip_hw->dip_usedbufferlist.queue);
-	mutex_init(&dip_hw->dip_usedbufferlist.queuelock);
+	spin_lock_init(&dip_hw->dip_usedbufferlist.queuelock);
 	dip_hw->dip_usedbufferlist.queue_cnt = 0;
 
 	dip_hw->mdpcb_workqueue =
@@ -688,28 +452,20 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		dev_err(&dip_dev->pdev->dev,
 			"%s: unable to alloc composer workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto err_alloc_composer_wq;
+		goto destroy_dip_composer_wq;
 	}
+
+	dip_hw->mdp_wq =
+		create_singlethread_workqueue("dip_runner");
+	if (!dip_hw->mdp_wq) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: unable to alloc dip_runner\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_dip_runner_wq;
+	}
+
 	init_waitqueue_head(&dip_hw->composing_wq);
 	init_waitqueue_head(&dip_hw->flushing_wq);
-
-	INIT_LIST_HEAD(&dip_hw->dip_worklist.queue);
-	mutex_init(&dip_hw->dip_worklist.queuelock);
-	dip_hw->dip_worklist.queue_cnt = 0;
-
-	INIT_LIST_HEAD(&dip_hw->dip_useridlist.queue);
-	mutex_init(&dip_hw->dip_useridlist.queuelock);
-	dip_hw->dip_useridlist.queue_cnt = 0;
-
-	dip_hw->dip_runner_thread.thread =
-		kthread_run(dip_runner_func, (void *)dip_hw, "dip_runner");
-	if (IS_ERR(dip_hw->dip_runner_thread.thread)) {
-		dev_err(&dip_dev->pdev->dev, "%s: unable to alloc workqueue\n",
-			__func__);
-		ret = PTR_ERR(dip_hw->dip_runner_thread.thread);
-		dip_hw->dip_runner_thread.thread = NULL;
-		goto err_create_thread;
-	}
 
 	scp_mem_va = scp_get_reserve_mem_virt(SCP_DIP_MEM_ID);
 	scp_daddr = scp_get_reserve_mem_phys(SCP_DIP_MEM_ID);
@@ -730,7 +486,7 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		buf = kzalloc(sizeof(*buf), GFP_KERNEL);
 		if (!buf) {
 			ret = -ENOMEM;
-			goto err_create_thread;
+			goto destroy_dip_composer_wq;
 		}
 
 		/*
@@ -760,7 +516,7 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		if (!pages) {
 			kfree(buf);
 			ret = -ENOMEM;
-			goto err_create_thread;
+			goto destroy_dip_composer_wq;
 		}
 
 		sgt = &buf->table;
@@ -778,7 +534,7 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 			ret = -ENOMEM;
 			kfree(pages);
 			kfree(buf);
-			goto err_create_thread;
+			goto destroy_dip_composer_wq;
 		}
 
 		dma_map_sg_attrs(&dip_dev->pdev->dev, sgt->sgl, sgt->nents,
@@ -812,14 +568,11 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 	atomic_set(&dip_hw->dip_state, DIP_STATE_OPENED);
 	return 0;
 
-err_create_thread:
-	mutex_destroy(&dip_hw->dip_useridlist.queuelock);
-	mutex_destroy(&dip_hw->dip_worklist.queuelock);
-	mutex_destroy(&dip_hw->dip_usedbufferlist.queuelock);
-	mutex_destroy(&dip_hw->dip_freebufferlist.queuelock);
-
-err_alloc_composer_wq:
+destroy_dip_composer_wq:
 	destroy_workqueue(dip_hw->composer_wq);
+
+destroy_dip_runner_wq:
+	destroy_workqueue(dip_hw->mdp_wq);
 
 err_alloc_mdpcb_wq:
 	destroy_workqueue(dip_hw->mdpcb_workqueue);
@@ -832,45 +585,16 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 	u32 i;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	struct mtk_dip_hw_subframe *buf, *tmpbuf;
-	struct mtk_dip_hw_work *dip_work, *tmp_work;
-	struct mtk_dip_hw_user_id  *dip_userid, *tmp_id;
+	int count = atomic_read(&dip_hw->dip_stream_cnt);
 
-	dev_dbg(&dip_dev->pdev->dev, "%s: composer work queue(%d)\n",
-		__func__, dip_hw->dip_worklist.queue_cnt);
-
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	list_for_each_entry_safe(dip_work, tmp_work,
-				 &dip_hw->dip_worklist.queue,
-				 list_entry) {
-		list_del(&dip_work->list_entry);
-		dev_dbg(&dip_dev->pdev->dev, "%s: dip work frame no(%d)\n",
-			__func__, dip_work->frameparams.frame_no);
-		kfree(dip_work);
-		dip_hw->dip_worklist.queue_cnt--;
-	}
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
-
-	if (dip_hw->dip_worklist.queue_cnt != 0)
+	if (count != 0)
 		dev_dbg(&dip_dev->pdev->dev,
-			"%s: dip_worklist is not empty(%d)\n",
-			__func__, dip_hw->dip_worklist.queue_cnt);
+			"%s: dip_hw->dip_stream_cnt is not empty(%d)\n",
+			__func__, count);
 
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	list_for_each_entry_safe(dip_userid, tmp_id,
-				 &dip_hw->dip_useridlist.queue,
-				 list_entry) {
-		list_del(&dip_userid->list_entry);
-		dev_dbg(&dip_dev->pdev->dev, "%s: dip user id(0x%x)\n",
-			__func__, dip_userid->id);
-		kfree(dip_userid);
-		dip_hw->dip_useridlist.queue_cnt--;
-	}
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-	if (dip_hw->dip_useridlist.queue_cnt != 0)
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: dip_useridlist is not empty(%d)\n",
-			__func__, dip_hw->dip_useridlist.queue_cnt);
+	flush_workqueue(dip_hw->mdp_wq);
+	destroy_workqueue(dip_hw->mdp_wq);
+	dip_hw->mdp_wq = NULL;
 
 	flush_workqueue(dip_hw->mdpcb_workqueue);
 	destroy_workqueue(dip_hw->mdpcb_workqueue);
@@ -882,10 +606,6 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 
 	atomic_set(&dip_hw->num_composing, 0);
 	atomic_set(&dip_hw->num_running, 0);
-
-	kthread_stop(dip_hw->dip_runner_thread.thread);
-	dip_hw->dip_runner_thread.thread = NULL;
-
 	atomic_set(&dip_hw->dip_user_cnt, 0);
 	atomic_set(&dip_hw->dip_stream_cnt, 0);
 	atomic_set(&dip_hw->dip_enque_cnt, 0);
@@ -918,31 +638,23 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 			"%s: dip_freebufferlist is not empty (%d/%d)\n",
 			__func__, dip_hw->dip_freebufferlist.queue_cnt, i);
 
-	mutex_destroy(&dip_hw->dip_useridlist.queuelock);
-	mutex_destroy(&dip_hw->dip_worklist.queuelock);
-	mutex_destroy(&dip_hw->dip_usedbufferlist.queuelock);
-	mutex_destroy(&dip_hw->dip_freebufferlist.queuelock);
-
 	return 0;
 }
 
-static int mtk_dip_hw_flush_by_id(struct mtk_dip_hw *dip_hw,
-				  u16 id,
-			       struct mtk_dip_hw_user_id *user_id)
+static int mtk_dip_hw_flush_by_id(struct mtk_dip_pipe *dip_pipe)
 {
-	struct mtk_dip_dev *dip_dev;
+	struct mtk_dip_dev *dip_dev = dip_pipe->dip_dev;
 	u32 num, err_cnt;
 	int ret;
 
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	err_cnt = 0;
 	do {
-		mutex_lock(&dip_hw->dip_useridlist.queuelock);
-		num = user_id->num;
-		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
+		spin_lock(&dip_pipe->job_lock);
+		num = dip_pipe->num_jobs;
+		spin_unlock(&dip_pipe->job_lock);
 
 		ret = wait_event_interruptible_timeout
-			(dip_hw->flushing_wq,
+			(dip_dev->dip_hw.flushing_wq,
 			 (num == 0),
 			 msecs_to_jiffies(DIP_FLUSHING_WQ_TIMEOUT));
 		if (ret == -ERESTARTSYS)
@@ -1037,8 +749,8 @@ int mtk_dip_hw_connect(struct mtk_dip_hw *dip_hw)
 		frameparam.drv_data = (u64)dip_hw;
 		frameparam.state = FRAME_STATE_INIT;
 		ipi_param.usage = IMG_IPI_INIT;
-		dip_send(dip_hw->scp_pdev, SCP_IPI_DIP,
-			 (void *)&ipi_param, sizeof(ipi_param), 0);
+		scp_ipi_send(dip_hw->scp_pdev, SCP_IPI_DIP,
+			     (void *)&ipi_param, sizeof(ipi_param), 0);
 		ret = mtk_dip_hw_res_init(dip_hw);
 		if (ret)
 			goto failed_hw_connect;
@@ -1100,165 +812,112 @@ failed_hw_disconnect:
 	return  -EINVAL;
 }
 
-int mtk_dip_hw_streamon(struct mtk_dip_hw  *dip_hw, u16 id)
+int mtk_dip_hw_streamon(struct mtk_dip_pipe *dip_pipe)
 {
-	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	struct mtk_dip_hw_user_id *user_id;
-	s32 count, len;
+	struct mtk_dip_dev *dip_dev = dip_pipe->dip_dev;
+	int count;
 
-	if (atomic_read(&dip_hw->dip_state) == DIP_STATE_INIT) {
+	if (atomic_read(&dip_dev->dip_hw.dip_state) == DIP_STATE_INIT) {
 		dev_dbg(&dip_dev->pdev->dev,
-			"%s id: %x failed due to incomplete open\n",
-			__func__, id);
+			"%s: %s: failed due to incomplete open id(%d)\n",
+			__func__, dip_pipe->desc->name,
+			dip_pipe->desc->id);
 		return -EBUSY;
 	}
 
-	count = atomic_inc_return(&dip_hw->dip_stream_cnt);
-
-	dev_dbg(&dip_dev->pdev->dev, "%s: id(0x%x)\n", __func__, id);
-
-	user_id = kzalloc(sizeof(*user_id), GFP_KERNEL);
-	if (!user_id)
-		return -ENOMEM;
-
-	user_id->id = id;
-	user_id->state = DIP_STATE_STREAMON;
-
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	list_add_tail(&user_id->list_entry, &dip_hw->dip_useridlist.queue);
-	dip_hw->dip_useridlist.queue_cnt++;
-	len = dip_hw->dip_useridlist.queue_cnt;
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
+	count = atomic_inc_return(&dip_dev->dip_hw.dip_stream_cnt);
 	dev_dbg(&dip_dev->pdev->dev,
-		"%s: stream count(%d),id(0x%x),len(%d)\n", __func__,
-		count, id, len);
+		"%s:%s: stream id(%d), count(%d)\n", __func__,
+		__func__, dip_pipe->desc->name, dip_pipe->desc->id,
+		count);
 
 	return 0;
 }
 
-int mtk_dip_hw_streamoff(struct mtk_dip_hw  *dip_hw, u16 id)
+int mtk_dip_hw_streamoff(struct mtk_dip_pipe *dip_pipe)
 {
-	struct mtk_dip_hw_user_id *user_id;
-	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
+	struct mtk_dip_dev *dip_dev = dip_pipe->dip_dev;
+	struct mtk_dip_pipe_job_info *job_info;
+	struct mtk_dip_pipe_job_info *tmp_job_info;
 	s32 count = -1;
-	bool found = false;
 	int ret;
 
-	dev_dbg(&dip_dev->pdev->dev, "%s: streamoff id(0x%x)\n",
-		__func__, id);
+	dev_dbg(&dip_dev->pdev->dev,
+		"%s:%s: streamoff, removing all running jobs\n",
+		__func__, dip_pipe->desc->name);
 
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	list_for_each_entry(user_id,
-			    &dip_hw->dip_useridlist.queue, list_entry) {
-		if (user_id->id == id) {
-			user_id->state = DIP_STATE_STREAMOFF;
-			found = true;
-			break;
-		}
-	}
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
+	spin_lock(&dip_pipe->job_lock);
+	list_for_each_entry_safe(job_info, tmp_job_info,
+				 &dip_pipe->pipe_job_running_list,
+				 list) {
+		struct mtk_dip_request *req =
+			mtk_dip_pipe_job_info_to_req(job_info);
+		int i;
 
-	if (found) {
-		ret = mtk_dip_hw_flush_by_id(dip_hw, id, user_id);
-		if (ret != 0) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: stream id(0x%x), streamoff err(%d)\n",
-				__func__, id, ret);
-			WARN_ON(1);
-		}
-
-		mutex_lock(&dip_hw->dip_useridlist.queuelock);
-		list_del(&user_id->list_entry);
-		dip_hw->dip_useridlist.queue_cnt--;
 		dev_dbg(&dip_dev->pdev->dev,
-			"%s: stream id(%x), user_id cnt(%d)\n",
-			__func__, id, dip_hw->dip_useridlist.queue_cnt);
-		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
+			"%s: DIP not run frame_no(%d), stream was off\n",
+			__func__, req->img_fparam.frameparam.frame_no);
 
-		kfree(user_id);
-		user_id = NULL;
-		count = atomic_dec_return(&dip_hw->dip_stream_cnt);
+		for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
+			struct mtk_dip_dev_buffer *dev_buf =
+							job_info->buf_map[i];
 
-		dev_dbg(&dip_dev->pdev->dev, "%s: stream id(%d),cnt(%d)\n",
-			__func__, id, count);
-	} else {
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: stream id(%x) not found\n",
-			__func__, id);
+			if (!dev_buf)
+				continue;
+			else
+				mtk_dip_v4l2_buffer_done(&dev_buf->vbb.vb2_buf,
+							 VB2_BUF_STATE_ERROR);
+		}
+		dip_pipe->num_jobs--;
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"%s:%s: finish pipe-job, id(%d), vb state(%d), num of jobs(%d)\n",
+			__func__, dip_pipe->desc->name, job_info->id,
+			VB2_BUF_STATE_ERROR, dip_pipe->num_jobs);
+		list_del(&job_info->list);
+	}
+	spin_unlock(&dip_pipe->job_lock);
+
+	ret = mtk_dip_hw_flush_by_id(dip_pipe);
+	if (ret != 0) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s:%s: mtk_dip_hw_flush_by_id err(%d)\n",
+			__func__, dip_pipe->desc->name, ret);
+		WARN_ON(1);
 	}
 
-	if (count < 0)
-		return -EINVAL;
+	count = atomic_dec_return(&dip_dev->dip_hw.dip_stream_cnt);
+
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"%s:%s: finish pipe-job, stream id(%d), cnt(%d)\n",
+		__func__, dip_pipe->desc->name, dip_pipe->desc->id, count);
 
 	return 0;
 }
 
 int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
-		       struct img_ipi_frameparam *frameparams)
+		       struct mtk_dip_request *req)
 {
-	struct mtk_dip_hw_work *framework = NULL;
-	struct mtk_dip_hw_user_id *user_id = NULL;
+	struct img_ipi_frameparam *frameparams = &req->img_fparam.frameparam;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	struct mtk_dip_hw_submit_work *submit_work;
-	bool found = false;
-	u32 tmpcount;
 	int ret;
 
 	dev_dbg(&dip_dev->pdev->dev, "%s: frame idx(0x%x)",
 		__func__, frameparams->index);
 
-	mutex_lock(&dip_hw->dip_useridlist.queuelock);
-	list_for_each_entry(user_id, &dip_hw->dip_useridlist.queue,
-			    list_entry) {
-		if (mtk_dip_pipe_get_pipe_from_job_id(frameparams->index) ==
-			user_id->id) {
-			user_id->num++;
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: user_id(%x) found, current num(%d)\n",
-				__func__, user_id->id, user_id->num);
-			found = true;
-			break;
-		}
-	}
-	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
-
-	if (!found) {
-		dev_err(&dip_dev->pdev->dev,
-			"%s: user_id(0x%x) not found, idx(0x%x)\n",
-			__func__,
-			mtk_dip_pipe_get_pipe_from_job_id(frameparams->index),
-			frameparams->index);
-		return -EINVAL;
-	}
-
-	framework = kzalloc(sizeof(*framework), GFP_KERNEL);
-	if (!framework)
-		return -ENOMEM;
-
-	memcpy(&framework->frameparams, frameparams, sizeof(*frameparams));
-	framework->frameparams.state = FRAME_STATE_INIT;
-	framework->frameparams.frame_no =
+	frameparams->state = FRAME_STATE_INIT;
+	frameparams->frame_no =
 		atomic_inc_return(&dip_hw->dip_enque_cnt);
-	framework->user_id = user_id;
 
-	mutex_lock(&dip_hw->dip_worklist.queuelock);
-	list_add_tail(&framework->list_entry, &dip_hw->dip_worklist.queue);
-	dip_hw->dip_worklist.queue_cnt++;
-	tmpcount = dip_hw->dip_worklist.queue_cnt;
-	mutex_unlock(&dip_hw->dip_worklist.queuelock);
 	dev_dbg(&dip_dev->pdev->dev,
-		"%s: frame_no(%d) into worklist, cnt(%d)\n",
-		__func__, framework->frameparams.frame_no, tmpcount);
+		"%s: frame_no(%d) into worklist\n",
+		__func__, frameparams->frame_no);
 
-	submit_work = kzalloc(sizeof(*submit_work), GFP_KERNEL);
-	INIT_WORK(&submit_work->frame_work, dip_submit_worker);
-	submit_work->dip_hw = dip_hw;
-	ret = queue_work(dip_hw->composer_wq, &submit_work->frame_work);
+	INIT_WORK(&req->fw_work, dip_submit_worker);
+	ret = queue_work(dip_hw->composer_wq, &req->fw_work);
 	if (!ret) {
 		dev_dbg(&dip_dev->pdev->dev,
 			"frame_no(%d) queue_work failed, already on a queue\n",
-			framework->frameparams.frame_no, ret);
+			frameparams->frame_no, ret);
 
 		return -EINVAL;
 	}
@@ -1314,7 +973,6 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	atomic_set(&dip_hw->dip_state, 0);
 	atomic_set(&dip_hw->num_composing, 0);
 	atomic_set(&dip_hw->num_running, 0);
-	dip_hw->dip_worklist.queue_cnt = 0;
 	mutex_init(&dip_hw->hw_op_lock);
 
 	ret = mtk_dip_dev_v4l2_init(dip_dev);

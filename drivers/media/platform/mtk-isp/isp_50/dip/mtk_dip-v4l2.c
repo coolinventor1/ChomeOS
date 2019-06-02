@@ -19,6 +19,7 @@
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
+#include "mtk_dip-smem.h"
 #include "mtk_dip-hw.h"
 #include "mtk-mdp3-regs.h"
 
@@ -35,8 +36,6 @@ static int mtk_dip_subdev_open(struct v4l2_subdev *sd,
 		dip_pipe->desc->id);
 
 	dip_pipe->fh = fh;
-
-	mtk_dip_pipe_init_job_infos(dip_pipe);
 
 	return mtk_dip_hw_connect(&dip_dev->dip_hw);
 }
@@ -127,9 +126,52 @@ static int mtk_dip_vb2_buf_out_validate(struct vb2_buffer *vb)
 
 static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
 {
-	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb);
+	struct vb2_v4l2_buffer *b = to_vb2_v4l2_buffer(vb);
+	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
+	struct mtk_dip_request *req = (struct mtk_dip_request *)vb->request;
+	struct mtk_dip_video_device *node =
+		mtk_dip_vbq_to_node(vb->vb2_queue);
+	int buf_count;
 
-	v4l2_buf->field = V4L2_FIELD_NONE;
+	dev_buf->fmt = node->vdev_fmt;
+	dev_buf->dev_fmt = node->dev_q.dev_fmt;
+	dev_buf->isp_daddr =
+		vb2_dma_contig_plane_dma_addr(vb, 0);
+	dev_buf->buffer_usage = node->dev_q.buffer_usage;
+	dev_buf->rotation = node->dev_q.rotation;
+
+	if (node->desc->smem_alloc) {
+		dev_buf->scp_daddr =
+			mtk_dip_smem_iova_to_phys
+			(req->dip_pipe->smem_alloc_dev,
+			 dev_buf->isp_daddr);
+	} else {
+		dev_buf->scp_daddr = 0;
+	}
+
+	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
+		"%s:%s: buf type(%d), idx(%d), mem(%d), isp_daddr(%pad), scp_daddr(%pad)\n",
+		req->dip_pipe->desc->name,
+		node->desc->name,
+		b->vb2_buf.type,
+		b->vb2_buf.index,
+		b->vb2_buf.memory,
+		&dev_buf->isp_daddr,
+		&dev_buf->scp_daddr);
+
+	buf_count = atomic_dec_return(&req->buf_count);
+	if (!buf_count) {
+		mutex_lock(&req->dip_pipe->lock);
+		mtk_dip_pipe_try_enqueue(req->dip_pipe);
+		mutex_unlock(&req->dip_pipe->lock);
+	}
+
+	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
+		"%s:%s:%s:%s:buf_count(%d)\n",
+		__func__, req->dip_pipe->desc->name,
+		node->desc->name,
+		req->req.debug_str,
+		buf_count);
 }
 
 static int mtk_dip_vb2_queue_setup(struct vb2_queue *vq,
@@ -143,8 +185,6 @@ static int mtk_dip_vb2_queue_setup(struct vb2_queue *vq,
 		mtk_dip_vbq_to_node(vq);
 	struct device *dev = &dip_pipe->dip_dev->pdev->dev;
 	struct device *buf_alloc_ctx;
-
-	/* Get V4L2 format with the following method */
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	unsigned int size;
 
@@ -504,80 +544,89 @@ static const struct media_entity_operations mtk_dip_media_ops = {
 	.link_validate = v4l2_subdev_link_validate,
 };
 
-static int mtk_dip_request_buf_validate(struct media_request *req,
-					int all_enable_node_need_buf)
+static struct media_request *mtk_dip_request_alloc(struct media_device *mdev)
+{
+	return kzalloc(sizeof(struct mtk_dip_request), GFP_KERNEL);
+}
+
+static void mtk_dip_request_free(struct media_request *req)
+{
+	kfree(req);
+}
+
+static int mtk_dip_vb2_request_validate(struct media_request *req)
 {
 	struct media_request_object *obj;
-	struct mtk_dip_pipe *dip_pipe;
-	struct mtk_dip_pipe *dip_dev_first;
-	struct vb2_buffer *vbs[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {};
-	int count = 0;
+	struct mtk_dip_dev *dip_dev = mtk_dip_mdev_to_dev(req->mdev);
+	struct mtk_dip_request *dip_req = (struct mtk_dip_request *)req;
+	struct mtk_dip_pipe *pipe = NULL;
+	struct mtk_dip_pipe *pipe_prev = NULL;
+	struct mtk_dip_dev_buffer **map = dip_req->job_info.buf_map;
+	int buf_count = 0;
 
-	if (!all_enable_node_need_buf)
-		return	vb2_request_validate(req);
+	memset(&dip_req->job_info.buf_map, 0,
+	       sizeof(dip_req->job_info.buf_map));
 
 	list_for_each_entry(obj, &req->objects, list) {
 		struct vb2_buffer *vb;
 
 		if (vb2_request_object_is_buffer(obj)) {
+			struct mtk_dip_dev_buffer *buf;
+			struct mtk_dip_dev_buffer *dev_buf;
 			struct mtk_dip_video_device *node;
 
 			vb = container_of(obj, struct vb2_buffer, req_obj);
 			node = mtk_dip_vbq_to_node(vb->vb2_queue);
-			dip_pipe = vb2_get_drv_priv(vb->vb2_queue);
-			vbs[node->desc->id] = vb;
-
-			if (count == 0)
-				dip_dev_first = dip_pipe;
-
-			if (dip_dev_first != dip_pipe) {
-				pr_err("Req(%p):found buf of different pipes(%p,%p)",
-				       req, dip_dev_first, dip_pipe);
+			pipe = vb2_get_drv_priv(vb->vb2_queue);
+			if (pipe_prev && pipe != pipe_prev) {
+				dev_warn(&dip_dev->pdev->dev,
+					 "%s:%s:%s:found buf of different pipes(%p,%p)\n",
+					__func__, node->desc->name,
+					req->debug_str, pipe, pipe_prev);
 				return -EINVAL;
 			}
+			pipe_prev = pipe;
+			dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
+			buf = dev_buf;
+			mtk_dip_pipe_update_job_info(pipe,
+						     &dip_req->job_info,
+						     node, buf);
+			buf_count++;
 		}
 	}
 
-	if (!dip_pipe) {
-		pr_debug("No dip dev found for the request\n");
+	if (!pipe) {
+		dev_warn(&dip_dev->pdev->dev,
+			 "%s: no buffer in the request(%p)\n",
+			 req->debug_str, req);
 		return -EINVAL;
 	}
 
-	for (count = 0; count < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; count++) {
-		if (dip_pipe->nodes[count].enabled) {
-			pr_debug("Node(%d:%s): vb(0x%x)\n",
-				 count, dip_pipe->nodes[count].desc->name,
-				 vbs[count]);
-
-			if (!vbs[count]) {
-				pr_debug("Node(%s) enable and no buf enqueue\n",
-					 dip_pipe->nodes[count].desc->name);
-				return -EINVAL;
-			}
-		}
+	if (!map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT] ||
+	    (!map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE] &&
+	     !map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE])){
+		dev_dbg(&dip_dev->pdev->dev,
+			"can't trigger job: raw(%p), mdp0(%p), mdp1(%p)\n",
+			map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT],
+			map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE],
+			map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE]);
+		return -EINVAL;
 	}
 
-	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"%s:%s: all bufs found, ready for req(%p) enqueue\n",
-		__func__, dip_pipe->desc->name, req);
+	atomic_set(&dip_req->buf_count, buf_count);
+	dip_req->job_info.id = mtk_dip_pipe_next_job_id(pipe);
+	dip_req->dip_pipe = pipe;
+	mtk_dip_pipe_debug_job(pipe, &dip_req->job_info);
+	mtk_dip_pipe_schedule_job(pipe, &dip_req->job_info);
 
 	return vb2_request_validate(req);
 }
 
-static int mtk_dip_vb2_request_validate(struct media_request *req)
-{
-	return mtk_dip_request_buf_validate(req, 0);
-}
-
-static void mtk_dip_vb2_request_queue(struct media_request *req)
-{
-	vb2_request_queue(req);
-	mtk_dip_pipe_queue_buffers(req, 0);
-}
-
 static const struct media_device_ops mtk_dip_media_req_ops = {
 	.req_validate = mtk_dip_vb2_request_validate,
-	.req_queue = mtk_dip_vb2_request_queue,
+	.req_queue = vb2_request_queue,
+	.req_alloc = mtk_dip_request_alloc,
+	.req_free = mtk_dip_request_free,
 };
 
 static const struct vb2_ops mtk_dip_vb2_ops = {

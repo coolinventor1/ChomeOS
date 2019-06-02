@@ -105,14 +105,9 @@ struct mtk_dip_dev_format {
 };
 
 struct mtk_dip_pipe_job_info {
-	struct media_request *req;
 	int id;
 	struct mtk_dip_dev_buffer*
 		buf_map[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM];
-	int num_img_capture_bufs;
-	int num_img_output_bufs;
-	int num_meta_capture_bufs;
-	int num_meta_output_bufs;
 	struct list_head list;
 };
 
@@ -191,10 +186,10 @@ struct mtk_dip_pipe {
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct mtk_dip_smem_dev *smem_alloc_dev;
 	atomic_t pipe_job_sequence;
-	struct mtk_dip_pipe_job_info pipe_job_infos[VB2_MAX_FRAME];
-	int num_pipe_job_infos;
+	struct list_head pipe_job_pending_list;
+	int num_pending_jobs;
 	struct list_head pipe_job_running_list;
-	struct list_head pipe_job_free_list;
+	int num_jobs;
 	/* Serializes pipe's stream on/off and buffers enqueue operations */
 	struct mutex lock;
 	spinlock_t job_lock; /* protect the pipe job list */
@@ -208,6 +203,21 @@ struct mtk_dip_dev {
 	struct mtk_dip_pipe dip_pipe[MTK_DIP_PIPE_ID_TOTAL_NUM];
 	struct mtk_dip_smem_dev smem_alloc_dev;
 	struct mtk_dip_hw dip_hw;
+};
+
+struct mtk_dip_request {
+	struct media_request req;
+	struct mtk_dip_pipe *dip_pipe;
+	struct mtk_dip_pipe_job_info job_info;
+	/* moved from mtk_dip_hw_work */
+	struct img_frameparam img_fparam;
+	/* moved from mtk_dip_hw_submit_work */
+	struct work_struct fw_work;
+	struct work_struct mdp_work;
+	/* It is used only in timeout handling flow */
+	struct work_struct mdpcb_work;
+	struct mtk_dip_hw_subframe *working_buf;
+	atomic_t buf_count;
 };
 
 int mtk_dip_dev_media_register(struct device *dev,
@@ -242,14 +252,33 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *dip_pipe,
 
 int mtk_dip_pipe_release(struct mtk_dip_pipe *dip_pipe);
 
+void
+mtk_dip_pipe_schedule_job(struct mtk_dip_pipe *dip_pipe,
+			  struct mtk_dip_pipe_job_info *
+							pipe_job_info);
+struct mtk_dip_pipe_job_info *
+mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *dip_pipe,
+				  int pipe_job_id);
+
+void mtk_dip_dev_buf_fill_info(struct mtk_dip_pipe *dip_pipe,
+			       struct mtk_dip_dev_buffer *dev_buf);
+
+int mtk_dip_pipe_next_job_id(struct mtk_dip_pipe *dip_pipe);
+
+void
+mtk_dip_pipe_update_job_info(struct mtk_dip_pipe *dip_pipe,
+			     struct mtk_dip_pipe_job_info *pipe_job_info,
+			     struct mtk_dip_video_device *node,
+			     struct mtk_dip_dev_buffer *dev_buf);
+void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *dip_pipe,
+			    struct mtk_dip_pipe_job_info *pipe_job_info);
+
 int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *dip_pipe,
 			    unsigned int pipe_job_info_id,
 			    enum vb2_buffer_state state);
 
 int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
-			   struct mtk_dip_pipe_job_info *pipe_job_info);
-
-int mtk_dip_pipe_init_job_infos(struct mtk_dip_pipe *dip_pipe);
+			   struct mtk_dip_request *req);
 
 struct mtk_dip_dev_format *
 mtk_dip_pipe_find_fmt(struct mtk_dip_pipe *dip_pipe,
@@ -274,28 +303,45 @@ int mtk_dip_pipe_streamon(struct mtk_dip_pipe *dip_pipe);
 
 int mtk_dip_pipe_streamoff(struct mtk_dip_pipe *dip_pipe);
 
+void mtk_dip_pipe_try_enqueue(struct mtk_dip_pipe *dip_pipe);
+
 int mtk_dip_ctrl_init(struct mtk_dip_pipe *dip_pipe);
 
-static inline struct mtk_dip_video_device *
+static inline struct mtk_dip_pipe*
+mtk_dip_dev_get_pipe(struct mtk_dip_dev *dip_dev, unsigned int pipe_id)
+{
+	if (pipe_id < 0 && pipe_id >= MTK_DIP_PIPE_ID_TOTAL_NUM)
+		return NULL;
+
+	return &dip_dev->dip_pipe[pipe_id];
+}
+
+static inline struct mtk_dip_video_device*
 mtk_dip_file_to_node(struct file *file)
 {
 	return container_of(video_devdata(file),
 			    struct mtk_dip_video_device, vdev);
 }
 
-static inline struct mtk_dip_pipe *
+static inline struct mtk_dip_pipe*
 mtk_dip_subdev_to_pipe(struct v4l2_subdev *sd)
 {
 	return container_of(sd, struct mtk_dip_pipe, subdev);
 }
 
-static inline struct mtk_dip_video_device *
+static inline struct mtk_dip_dev*
+mtk_dip_mdev_to_dev(struct media_device *mdev)
+{
+	return container_of(mdev, struct mtk_dip_dev, mdev);
+}
+
+static inline struct mtk_dip_video_device*
 mtk_dip_vbq_to_node(struct vb2_queue *vq)
 {
 	return container_of(vq, struct mtk_dip_video_device, dev_q.vbq);
 }
 
-static inline struct mtk_dip_dev_buffer *
+static inline struct mtk_dip_dev_buffer*
 mtk_dip_vb2_buf_to_dev_buf(struct vb2_buffer *vb)
 {
 	return container_of(vb, struct mtk_dip_dev_buffer, vbb.vb2_buf);
@@ -304,6 +350,30 @@ mtk_dip_vb2_buf_to_dev_buf(struct vb2_buffer *vb)
 static inline struct mtk_dip_dev *mtk_dip_hw_to_dev(struct mtk_dip_hw *dip_hw)
 {
 	return container_of(dip_hw, struct mtk_dip_dev, dip_hw);
+}
+
+static inline struct mtk_dip_request*
+mtk_dip_pipe_job_info_to_req(struct mtk_dip_pipe_job_info *job_info)
+{
+	return container_of(job_info, struct mtk_dip_request, job_info);
+}
+
+static inline struct mtk_dip_request*
+mtk_dip_hw_fw_work_to_req(struct work_struct *fw_work)
+{
+	return container_of(fw_work, struct mtk_dip_request, fw_work);
+}
+
+static inline struct mtk_dip_request*
+mtk_dip_hw_mdp_work_to_req(struct work_struct *mdp_work)
+{
+	return container_of(mdp_work, struct mtk_dip_request, mdp_work);
+}
+
+static inline struct mtk_dip_request *
+mtk_dip_hw_mdpcb_work_to_req(struct work_struct *mdpcb_work)
+{
+	return container_of(mdpcb_work, struct mtk_dip_request, mdpcb_work);
 }
 
 static inline int mtk_dip_buf_is_meta(u32 type)
@@ -316,5 +386,9 @@ static inline int mtk_dip_pipe_get_pipe_from_job_id(int pipe_job_id)
 {
 	return (pipe_job_id >> 16) & 0x0000FFFF;
 }
+
+void mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw, struct mtk_dip_request *req);
+int mtk_dip_hw_streamoff(struct mtk_dip_pipe *dip_pipe);
+int mtk_dip_hw_streamon(struct mtk_dip_pipe *dip_pipe);
 
 #endif /* _MTK_DIP_DEV_H_ */

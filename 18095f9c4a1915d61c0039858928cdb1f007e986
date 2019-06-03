@@ -22,6 +22,30 @@
       "revId": "18095f9c4a1915d61c0039858928cdb1f007e986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f02815bc_42d52e8b",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-06-03T19:28:32Z",
+      "side": 1,
+      "message": "\u003e I think the convention is that __maybe_unused comes after the type?  So:\n\u003e   void __maybe_unused __noreturn rk3288_resume_c(void)\n\nack\n\n\u003e ...also: can it still be \"static\", or does that somehow prevent the assembly from seeing it?\n\nnope, the linker is unhappy when the function is static.",
+      "parentUuid": "18048284_782472d4",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "18095f9c4a1915d61c0039858928cdb1f007e986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

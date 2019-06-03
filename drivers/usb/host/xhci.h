@@ -1013,6 +1013,7 @@ struct xhci_virt_device {
 	/* The current max exit latency for the enabled USB3 link states. */
 	u16				current_mel;
 	/* Used for the debugfs interfaces. */
+	bool				error;
 	void				*debugfs_private;
 };
 

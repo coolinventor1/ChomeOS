@@ -33,6 +33,23 @@
       "revId": "bc4058bc68a77ceb2149ba212d0096e6e6398ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e72e3b94_fa1f520a",
+        "filename": "mm/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2019-06-03T09:00:01Z",
+      "side": 1,
+      "message": "vovoy@chromium.org\nI\u0027ll volunteer to be an mm owner.",
+      "revId": "bc4058bc68a77ceb2149ba212d0096e6e6398ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

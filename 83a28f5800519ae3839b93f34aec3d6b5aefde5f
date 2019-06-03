@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5926f2_f7c82254",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "What\u0027s the difference between dma_addr_offset and dma_addr_offsetmask? The offsetmask here looks like an offset to me.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 0,
+        "endLine": 1078,
+        "endChar": 72
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456fa877_48fc7946",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "Wrong indent.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 2
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0976499b_7ff0a018",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 1,
+        "endLine": 1137,
+        "endChar": 51
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba13c3d1_407ee5df",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1142,
+        "startChar": 1,
+        "endLine": 1142,
+        "endChar": 42
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5ab20c_ddc5c947",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this get overwritten by line 1273?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 0,
+        "endLine": 1260,
+        "endChar": 23
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980f36fa_17c37786",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "Isn\u0027t this 0x0? Any reason that we should write this BIT(0) \u0026 ~BIT(0)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70bf8d8_39331a27",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410ae288_bd0f9ae1",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "This function is used only in this file. Make it static?",
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce306037_b3170478",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2019-06-03T13:52:20Z",
+      "side": 1,
+      "message": "Just for my own education, why is the difference of the two addresses the size of the encoded JPEG binary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "83a28f5800519ae3839b93f34aec3d6b5aefde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

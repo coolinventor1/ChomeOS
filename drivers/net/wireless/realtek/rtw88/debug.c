@@ -467,7 +467,7 @@ static void rtw_print_cck_rate_txt(struct seq_file *m, u8 rate)
 	cck_rate[] = {"1M", "2M", "5.5M", "11M"};
 	u8 idx = rate - DESC_RATE1M;
 
-	seq_printf(m, "%5s%-5s", "CCK_", cck_rate[idx]);
+	seq_printf(m, " CCK_%-5s", cck_rate[idx]);
 }
 
 static void rtw_print_ofdm_rate_txt(struct seq_file *m, u8 rate)
@@ -476,14 +476,14 @@ static void rtw_print_ofdm_rate_txt(struct seq_file *m, u8 rate)
 	ofdm_rate[] = {"6M", "9M", "12M", "18M", "24M", "36M", "48M", "54M"};
 	u8 idx = rate - DESC_RATE6M;
 
-	seq_printf(m, "%6s%-4s", "OFDM_", ofdm_rate[idx]);
+	seq_printf(m, " OFDM_%-4s", ofdm_rate[idx]);
 }
 
 static void rtw_print_ht_rate_txt(struct seq_file *m, u8 rate)
 {
 	u8 mcs_n = rate - DESC_RATEMCS0;
 
-	seq_printf(m, "%4s%-6u", "MCS", mcs_n);
+	seq_printf(m, " MCS%-6u", mcs_n);
 }
 
 static void rtw_print_vht_rate_txt(struct seq_file *m, u8 rate)
@@ -495,7 +495,7 @@ static void rtw_print_vht_rate_txt(struct seq_file *m, u8 rate)
 	n_ss = 1 + idx / 10;
 	/* MCS n */
 	mcs_n = idx % 10;
-	seq_printf(m, "%4s%u%s%u", "VHT", n_ss, "SMCS", mcs_n);
+	seq_printf(m, " VHT%uSMCS%u", n_ss, mcs_n);
 }
 
 static int rtw_debugfs_get_tx_pwr_tbl(struct seq_file *m, void *v)

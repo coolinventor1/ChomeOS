@@ -40,6 +40,8 @@
 #define TPM_CR50_FW_VER(l)			(0x0F90 | ((l) << 12))
 #define TPM_CR50_MAX_FW_VER_LEN			64
 
+#define CR50_MAX_MISSED_IRQS			10
+
 static unsigned short rng_quality = 1022;
 module_param(rng_quality, ushort, 0644);
 MODULE_PARM_DESC(rng_quality,
@@ -59,9 +61,11 @@ struct cr50_spi_phy {
 
 	struct completion tpm_ready;
 
+	unsigned int missed_irqs;
 	unsigned int irq_confirmation_attempt;
 	bool irq_needs_confirmation;
 	bool irq_confirmed;
+	bool flaky_irq;
 
 	u8 tx_buf[MAX_SPI_FRAMESIZE] ____cacheline_aligned;
 	u8 rx_buf[MAX_SPI_FRAMESIZE] ____cacheline_aligned;
@@ -108,9 +112,22 @@ static void cr50_ensure_access_delay(struct cr50_spi_phy *phy)
 		unsigned long remaining =
 			wait_for_completion_timeout(&phy->tpm_ready,
 						    allowed_access - time_now);
-		if (remaining == 0 && phy->irq_confirmed) {
+		if (remaining == 0 && phy->irq_confirmed &&
+		    (phy->missed_irqs < CR50_MAX_MISSED_IRQS)) {
+
 			dev_warn(&phy->spi_device->dev,
 				 "Timeout waiting for TPM ready IRQ");
+
+			if (phy->flaky_irq &&
+			    (++phy->missed_irqs >= CR50_MAX_MISSED_IRQS)) {
+
+				dev_warn(&phy->spi_device->dev,
+					 "Too many IRQs missed, falling back to delays");
+
+				phy->irq_needs_confirmation = false;
+				phy->access_delay_jiffies =
+					msecs_to_jiffies(CR50_NOIRQ_ACCESS_DELAY_MSEC);
+			}
 		}
 	}
 	if (phy->irq_needs_confirmation) {
@@ -392,6 +409,19 @@ static int cr50_spi_probe(struct spi_device *dev)
 
 	cr50_get_fw_version(&phy->priv, fw_ver);
 	dev_info(&dev->dev, "Cr50 firmware version: %s\n", fw_ver);
+
+	/*
+	 * CR50 pulses its IRQ line. This happens right at the edge of
+	 * observability for recent Intel CPUs. For some reason, very old
+	 * firmware is even faster with this pulse, causing IRQs to be missed
+	 * regularly. As a result the TPM update in the factory takes ~30
+	 * minutes to be completed. Watch out for this condition and fall back
+	 * to delays to get through the first factory update faster.
+	 */
+	if (strstr(fw_ver, ":0.0.22")) {
+		dev_warn(&dev->dev, "Old firmware: IRQs with shorter pulses may be missed\n");
+		phy->flaky_irq = true;
+	}
 
 	return 0;
 }

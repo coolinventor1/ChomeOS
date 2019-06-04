@@ -39,6 +39,30 @@
       "revId": "caf9a01644381780d6a722df5e3cc0ee6db3fde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f96d01_47f8b174",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1312069
+      },
+      "writtenOn": "2019-06-04T10:06:50Z",
+      "side": 1,
+      "message": "I concur with the approach for exposing WBS capability via mgmt interface to BlueZ.\n\nHowever, dev_flags is currently used to represent the controller state. \nSo, I am not sure if we should add a feature support flag to this enum.\nLet me know your opinion...",
+      "parentUuid": "9b78891c_10312194",
+      "range": {
+        "startLine": 419,
+        "startChar": 16,
+        "endLine": 419,
+        "endChar": 25
+      },
+      "revId": "caf9a01644381780d6a722df5e3cc0ee6db3fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

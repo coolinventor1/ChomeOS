@@ -70,6 +70,30 @@
       "revId": "48f22eeb5abe11f0587c85294998e5c46b83322c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf008043_e547f47a",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2019-06-04T17:31:45Z",
+      "side": 1,
+      "message": "Fair enough, I removed the check altogether, I guess an atomic_set shouldn\u0027t be expensive enough if we are just setting it afterwards?",
+      "parentUuid": "2b17f171_192feae5",
+      "range": {
+        "startLine": 2322,
+        "startChar": 10,
+        "endLine": 2322,
+        "endChar": 22
+      },
+      "revId": "48f22eeb5abe11f0587c85294998e5c46b83322c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

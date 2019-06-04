@@ -1,0 +1,526 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee2eb43_27a2d640",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "ARRAY_SIZE?",
+      "range": {
+        "startLine": 308,
+        "startChar": 27,
+        "endLine": 308,
+        "endChar": 33
+      },
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b70e2d7_f23bd8a5",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Perhaps we could just use something like idr instead? My previous comment mentioned ida, but if we need to store a look-up from ID to some data, idr would provide that.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce7a8f9_fe5bf6ec",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "This function seems to be only called from the file release handler, which has access to the virtio_vdec_ctx pointer. Why not just pass it to this function?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2672acdc_1162782e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "I guess it\u0027s unlikely that we ever overflow this, but perhaps for validation purposes it would make sense to use something like ida instead?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77494643_75965d48",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "We can trust v4l2_fh to hold the right thing for us.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59b3c18_27cb052d",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Why is the list of formats protected by a mutex for the virtqueue?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f751759_b031c8cb",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Is it okay to access the list of contexts and later ctx itself in this function without any locking?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dcb6e48_1a3585d5",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Perhaps it could be worth explaining that they\u0027re handled via subscriptions?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c15da0c_712b777f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "nit: Why not just use \u0026dev-\u003evq_in_lock directly? Reading \"vq_lock\" suggests some global lock of all virtqueues.\n\nSame for \"vq\". There is not much benefit of having a local variable for something short like \"dev-\u003evq_in\".",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb3b23f_6b740413",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "There is no need to move the string to next line if it doesn\u0027t fit.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b70418_b4196f07",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "nit: const for arguments passed by values is not a common practice in the kernel.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b69a168_fb60b186",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "This isn\u0027t exactly the right behavior, because for CAPTURE, we must only return a pixel format that includes the current OUTPUT pixel format in its mask.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294a39fe_3bddb0f1",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Actually this behavior is not there anymore.\n\nCAPTURE format should start with some arbitrary (but sane) default. If a non-zero resolution was given to S_FMT(OUTPUT), it should be propagated to the CAPTURE format (with appropriate alignments). G_FMT(CAPTURE) should just return the current CAPTURE format.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b467d0_9afe01db",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "We need to adjust the request here, not fail.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e097eec_3a33a315",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "We should also adjust it here to some sensible default, maybe SZ_1M?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c667a7_b8f12699",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Actually why do you need this message? V4L2 already includes logs for any ioctl handlers.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3055a0ec_e9c7a65e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "OUTPUT queue doesn\u0027t have much to do with dynamic resolution change. It only has the pixelformat for the coded format.\n\nRegardless of that, an attempt to change the format on OUTPUT when any of the queues has buffers should fail with -EBUSY (as per https://hverkuil.home.xs4all.nl/codec-api/uapi/v4l/dev-decoder.html#commit-points), which should correspond to the existence of a host session for the context I think?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76efe7b1_626abd2a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Why is this conditional? If REQBUFS is called at wrong time, it should just fail early without doing anything.\n\nWe also need to handle a case when we get count \u003d 0 here, to free all the buffers.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1da575_34a6dff5",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "We don\u0027t need m.offset, because we only support the multiplane API.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c941b8_cf692bc0",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "No need to print things like this. The generic V4L2 debugging logs include ioctl tracing. Generally same applies to any tracing-like logs at the beginning or end of any ioctl handler in this driver.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37bff661_35885d5a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Why not have it inside of the equivalent vb2 callback? Also, shouldn\u0027t this depend on the queue it\u0027s called for?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 0,
+        "endLine": 1331,
+        "endChar": 0
+      },
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbd287f_3067902f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Actually, this should be a simple copy/paste from any other driver, since the values to set here come from the current format set on the queue. I don\u0027t see a reason not to just implement it right away.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f03fac8_37416907",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Why couldn\u0027t we just get the values from the buffer we got here? It\u0027s just a matter of calling 2 vb2 helpers.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84bba6e_23d3352c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": ".buf_queue must not fail unless it\u0027s really impossible to prevent earlier (e.g. hardware failure). If such failure happens, the buffer must be returned to vb2 with the ERROR state.\n\nPerhaps this should happen in .buf_prepare instead?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807477b7_38829065",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "See above about any failures in this callback. Perhaps we can allocate the request in .buf_prepare and only send it here? Or maybe just have the request struct embedded in the virtio_vdec_buffer struct?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c80a93_97e8f231",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Perhaps it would make sense to have different vb2_ops for each queue?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a9abfe_ac6074c0",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Note that vb2_ops are called separately for each queue, including this one. Should this be conditional depending on the queue it\u0027s called on?",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58dfaa17_bd6ec4c2",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Please favor static inline functions instead, for the benefits of additional compile-time validation.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce12e5aa_6db8b43c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Let\u0027s just use the same lock as for video_device. Otherwise you would need to synchronize ioctls and vb2 callbacks on your own.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35702ba8_9019cccc",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "The default values are only expected to be valid (i.e. the application could work without changing them), no other specific requirements.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

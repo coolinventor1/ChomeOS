@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3714a992_3fca6140",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5eab2df_1a4f146e",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "006c026f_1b9c08df",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -719,6 +737,24 @@
     },
     {
       "key": {
+        "uuid": "8150fe53_2236ce2a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611a991d_702ec6f8",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcea3b1d_8bcda301",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -976,6 +1012,24 @@
       "side": 1,
       "message": "Should we add prefixes even for static functions?",
       "parentUuid": "98c2ba14_96d3b401",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "435fa818_9099355f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Yes, for the reason of ctags I mentioned in my comment (or other code indexing tools).",
+      "parentUuid": "e9666e30_0e71aac0",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1332,6 +1386,24 @@
     },
     {
       "key": {
+        "uuid": "88ebc4b2_bde580ee",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543d9a23_fe74a158",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63fd6145_50fbbe44",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -1414,6 +1486,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29270f0_1c513a26",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4155c9_8cebc4db",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2819,6 +2909,24 @@
     },
     {
       "key": {
+        "uuid": "cc58df08_4d4dcd57",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "No strong preference, but one would then make it a function macro, e.g.\n\nDEFINE_HOST_REQ_SUBSCRIPTION_QUERY(sub);\n\n(e.g. DEFINE_WAIT(name): https://elixir.bootlin.com/linux/latest/source/include/linux/wait.h#L1125)\n\nFunction is a bit more flexible (can be called in the middle of the scope and with arbitrary arguments) and the cost of the added memset() insignificant, though.",
+      "parentUuid": "8e660515_42887d87",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21c4e5e5_0e8b796d",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -2836,6 +2944,24 @@
     },
     {
       "key": {
+        "uuid": "bd28daa5_42e63277",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c4e5e5_0e8b796d",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26fbc0c8_2c52f0c2",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -2850,6 +2976,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc56e474_e11f7bf1",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-04T08:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fbc0c8_2c52f0c2",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "48f22eeb5abe11f0587c85294998e5c46b83322c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bd2607_ff30ba9a",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-04T14:44:44Z",
+      "side": 1,
+      "message": "FWIW, the message seems worthless to me. The caller gets EPERM and will know. The log gets nothing valuable. Even the value of returning EPERM for what is effectively a no-op seems questionable. The already locked pattern is being locked again. So what ?",
+      "parentUuid": "3d944976_fb658860",
+      "range": {
+        "startLine": 2322,
+        "startChar": 10,
+        "endLine": 2322,
+        "endChar": 22
+      },
+      "revId": "48f22eeb5abe11f0587c85294998e5c46b83322c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

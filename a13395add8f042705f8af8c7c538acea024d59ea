@@ -16,6 +16,24 @@
       "revId": "a13395add8f042705f8af8c7c538acea024d59ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef22ade_102cede8",
+        "filename": "drivers/gpu/drm/drm_panel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-06-05T02:41:39Z",
+      "side": 1,
+      "message": "binding documentation does specify that the settings are 0, 90, 180, and 270. I\u0027ll add documentation to clarify the difference between 90 and 270. It\u0027s in another part of the code, but I\u0027ll add it in the dt-bindings doc.",
+      "parentUuid": "2c01bd78_1f6f1c4e",
+      "revId": "a13395add8f042705f8af8c7c538acea024d59ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

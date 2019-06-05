@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ae31f7_353f4bb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "Maybe polite to preserve authorship even though you\u0027ve done a bunch of porting / adapting?  ...especially since Colin still has the first Signed-off-by.\n\n git commit --amend --author\u003d\"Colin Cross \u003cccross@android.com\u003e\"",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 48
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a715f76_696679af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "Just in case patchwork throws out all IDs again, might not hurt to refer to the magic message ID too:\n\nhttps://lkml.kernel.org/r/1357941108-14138-1-git-send-email-ccross@android.com",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe3c488_f1a12656",
+        "filename": "arch/powerpc/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "HARDLOCKUP_DETECTOR_NMI ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 65
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea3401e_36b0d8db",
+        "filename": "arch/powerpc/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "HARDLOCKUP_DETECTOR_NMI ?",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62551eb_632ea3c0",
+        "filename": "include/linux/nmi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "Convention in this file appears to be to use spaces after the # to indicate indentation level.  AKA:\n\n #if a\n # define ...\n # if b\n #  define ...\n # endif \n #endif\n\n...even better would be to figure out how to use \"#elif\" to reduce nesting.  See my comment in the .c file.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af3b8360_cd4630e5",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "This is wrong.  Matches with CONFIG_HARDLOCKUP_DETECTOR without \"_NMI\"",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cc9f11_84eb3780",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "nit reduce nesting:\n\n #if defined(CONFIG_HARDLOCKUP_DETECTOR_NMI)\n ...\n #elif defined(CONFIG_HARDLOCKUP_DETECTOR_OTHER_CPU)\n ...\n #else\n ...\n #endif\n\n...but I don\u0027t think you need the last \"else\" case anyway, right?  In 4.4 the code was preserving an existing \"else\".  In 4.19 that\u0027s not there.  So really you want:\n\n #ifdef CONFIG_HARDLOCKUP_DETECTOR_OTHER_CPU\n ... your stuff ...\n #else\n ...the existing weak functions ...\n #endif\n\n...even further, though, since those functions are purposely marked as __weak does it make more sense to create a new file called watchdog_othercpu.c and just implement the weak functions there?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690d7235_72e33ee2",
+        "filename": "kernel/watchdog.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "This is super confusing that we still use a whole bunch of functions with \"nmi\" in them even though we don\u0027t have the \"NMI\" config turned on.  ...but I guess it\u0027s worth it to keep the diff down since this is downstream...",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 23
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac797d0_557c9b9e",
+        "filename": "lib/Kconfig.debug",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "Because of this rename, do we care to update all of the \"arch/*/configs/*_defconfig\" files out there?  It might be nice?  Maybe Guenter would have an opinion?",
+      "range": {
+        "startLine": 850,
+        "startChar": 7,
+        "endLine": 850,
+        "endChar": 30
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d4d7b6_d169215c",
+        "filename": "lib/Kconfig.debug",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "You don\u0027t need this explicitly.  The only way HARDLOCKUP_DETECTOR_PERF can be set is if it was selected by HARDLOCKUP_DETECTOR_NMI, which you already have a check for.",
+      "range": {
+        "startLine": 870,
+        "startChar": 4,
+        "endLine": 872,
+        "endChar": 26
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09fae18f_9f43cb0c",
+        "filename": "lib/Kconfig.debug",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T20:35:06Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s worth it, but I would have put this next to \"LOCKUP_DETECTOR\" and then selected it from HARDLOCKUP_DETECTOR_NMI and HARDLOCKUP_DETECTOR_OTHER_CPU.  Using \"def_bool\" implies you can turn this symbol off even when one of the other symbols is set (though that\u0027s probably not actually true since I don\u0027t think you get a choice when there\u0027s no description).",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 68
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

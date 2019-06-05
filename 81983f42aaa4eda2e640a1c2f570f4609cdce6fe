@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "2484ecef_322aff07",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-05T21:17:20Z",
+      "side": 1,
+      "message": "Since you renamed this it suddenly gets turned off for x86.  You need to rename.  In general we try not to mix Chrome OS config and code changes, but I guess in this case it\u0027s a CHROMIUM change so you probably should to keep it from breaking?\n\n...or maybe we just don\u0027t rename this and call the new option something else?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "81983f42aaa4eda2e640a1c2f570f4609cdce6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d62551eb_632ea3c0",
         "filename": "include/linux/nmi.h",
         "patchSetId": 2

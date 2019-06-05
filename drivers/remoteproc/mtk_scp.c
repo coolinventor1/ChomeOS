@@ -124,7 +124,7 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 	int ret;
 
 	ret = clk_prepare_enable(scp->clk);
-	if(ret) {
+	if (ret) {
 		dev_err(scp->dev, "failed to enable clocks\n");
 		return IRQ_NONE;
 	}

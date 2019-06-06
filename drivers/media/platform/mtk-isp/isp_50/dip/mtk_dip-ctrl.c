@@ -18,16 +18,7 @@
 
 static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
 {
-	struct mtk_dip_video_device *node =
-		container_of(ctrl->handler,
-			     struct mtk_dip_video_device, ctrl_handler);
-
-	if (ctrl->val < MTK_DIP_V4l2_BUF_USAGE_DEFAULT ||
-	    ctrl->val >= MTK_DIP_V4l2_BUF_USAGE_NONE) {
-		pr_err("Invalid buffer usage id %d", ctrl->val);
-		return;
-	}
-	node->dev_q.buffer_usage = ctrl->val;
+	pr_err("Buffer usage ctrl will be phased out soon\n");
 }
 
 static int handle_buf_rotate_config(struct v4l2_ctrl *ctrl)

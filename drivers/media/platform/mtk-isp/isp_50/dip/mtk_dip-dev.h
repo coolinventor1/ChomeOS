@@ -42,7 +42,7 @@
 #define MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE		4
 #define MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE		5
 #define MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE		6
-#define MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE		4
+#define MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE		7
 #define MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM		4
 #define MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM \
 	(MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM + \
@@ -171,6 +171,7 @@ struct mtk_dip_video_device_desc {
 	int default_height;
 	const struct v4l2_ioctl_ops *ops;
 	int default_fmt_idx;
+	int dma_port;
 };
 
 struct mtk_dip_dev_queue {
@@ -178,8 +179,6 @@ struct mtk_dip_dev_queue {
 	/* Serializes vb2 queue and video device operations */
 	struct mutex lock;
 	struct mtk_dip_dev_format *dev_fmt;
-	/* Firmware uses buffer_usage to select suitable DMA ports */
-	unsigned int buffer_usage;
 };
 
 struct mtk_dip_video_device {

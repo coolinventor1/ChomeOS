@@ -1367,6 +1367,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 0,
 		.description = "Main image source",
 	},
 	{
@@ -1381,6 +1382,7 @@ static struct mtk_dip_video_device_desc
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.dma_port = 0xf,
 		.description = "Tuning data",
 	},
 	{
@@ -1388,7 +1390,7 @@ static struct mtk_dip_video_device_desc
 		.name = "Vipi Input",
 		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.default_enable = 0,
 		.fmts = img3_fmts,
@@ -1397,6 +1399,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 1,
 		.description = "Vipi image source",
 	},
 	{
@@ -1404,7 +1407,7 @@ static struct mtk_dip_video_device_desc
 		.name = "LCEI Input",
 		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.default_enable = 0,
 		.fmts = lcei_fmts,
@@ -1413,6 +1416,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 2,
 		.description = "Vipi image source",
 	},
 
@@ -1434,6 +1438,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 0,
 		.description = "Source image to be process",
 
 	},
@@ -1449,6 +1454,7 @@ static struct mtk_dip_video_device_desc
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.dma_port = 0xf,
 		.description = "Tuning data for image enhancement",
 	},
 	{
@@ -1456,7 +1462,7 @@ static struct mtk_dip_video_device_desc
 		.name = "Vipi Input",
 		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.default_enable = 0,
 		.fmts = img3_fmts,
@@ -1465,6 +1471,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 1,
 		.description = "Vipi image source",
 	},
 	{
@@ -1472,7 +1479,7 @@ static struct mtk_dip_video_device_desc
 		.name = "LCEI Input",
 		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.default_enable = 0,
 		.fmts = lcei_fmts,
@@ -1481,6 +1488,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 2,
 		.description = "Vipi image source",
 	},
 };
@@ -1500,6 +1508,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 0,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1515,6 +1524,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 0,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1522,7 +1532,7 @@ static struct mtk_dip_video_device_desc
 		.name = "IMG2",
 		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.fmts = img2_fmts,
 		.num_fmts = ARRAY_SIZE(img2_fmts),
@@ -1530,6 +1540,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 1,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1537,7 +1548,7 @@ static struct mtk_dip_video_device_desc
 		.name = "IMG3",
 		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
-		.dynamic = 0,
+		.dynamic = 1,
 		.smem_alloc = 0,
 		.fmts = img3_fmts,
 		.num_fmts = ARRAY_SIZE(img3_fmts),
@@ -1545,6 +1556,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 2,
 		.description = "Output quality enhanced image",
 
 	},

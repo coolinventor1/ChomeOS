@@ -22,6 +22,30 @@
       "revId": "f5dc6d6ba75354209973e44e97cbbca6815a6b08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed26da5_5caeb8f5",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-06T17:03:46Z",
+      "side": 1,
+      "message": "See commit 07f08d9cee45 (\"ARM: dts: rockchip: bulk convert gpios to their constant counterparts\") upstream.  In general having a define that maps \"FUNC_2\" to 2 was considered useless so we removed it.  On the other hand, everyone was always having to do math to convert \"PC4\" into ((\u0027C\u0027-\u0027A\u0027) * 8 + 4), so adding a map there was good.  :-)",
+      "parentUuid": "d71ec76b_645511e7",
+      "range": {
+        "startLine": 1597,
+        "startChar": 16,
+        "endLine": 1597,
+        "endChar": 17
+      },
+      "revId": "f5dc6d6ba75354209973e44e97cbbca6815a6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

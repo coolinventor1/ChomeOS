@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32874c80_b1acc743",
+        "filename": "lib/Kconfig.debug",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2019-06-06T18:17:47Z",
+      "side": 1,
+      "message": "I think this should be `depends on CONFIG_CC_IS_CLANG \u0026\u0026 CLANG_VERSION \u003e\u003d 40000`?",
+      "revId": "1c37170797e761c478ce3e6d3c90ba42feb5bff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f66888_ccc57e13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-06-06T17:29:46Z",
+      "side": 1,
+      "message": "arg, I did the a reset of the author, but it seems I discarded my WIP and started again with the \u0027old\u0027 version as base ...",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 48
+      },
+      "revId": "b0979a437a82c83504c373bc58947563335e29d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

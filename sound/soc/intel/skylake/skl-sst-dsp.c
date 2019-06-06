@@ -61,6 +61,7 @@ unsigned int skl_dsp_get_enabled_cores(struct sst_dsp *ctx)
 	u32 val;
 
 	core_mask = SKL_DSP_CORES_MASK(skl->cores.count);
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	val = sst_dsp_shim_read_unlocked(ctx, SKL_ADSP_REG_ADSPCS);
 
@@ -86,6 +87,8 @@ static int
 skl_dsp_core_set_reset_state(struct sst_dsp *ctx, unsigned int core_mask)
 {
 	int ret;
+
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	/* update bits */
 	sst_dsp_shim_update_bits_unlocked(ctx,
@@ -115,7 +118,8 @@ int skl_dsp_core_unset_reset_state(
 {
 	int ret;
 
-	dev_dbg(ctx->dev, "In %s\n", __func__);
+//	dev_dbg(ctx->dev, "In %s\n", __func__);
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	/* update bits */
 	sst_dsp_shim_update_bits_unlocked(ctx, SKL_ADSP_REG_ADSPCS,
@@ -145,6 +149,8 @@ is_skl_dsp_core_enable(struct sst_dsp *ctx, unsigned int core_mask)
 	int val;
 	bool is_enable;
 
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
+
 	val = sst_dsp_shim_read_unlocked(ctx, SKL_ADSP_REG_ADSPCS);
 
 	is_enable = ((val & SKL_ADSPCS_CPA_MASK(core_mask)) &&
@@ -160,6 +166,8 @@ is_skl_dsp_core_enable(struct sst_dsp *ctx, unsigned int core_mask)
 
 static int skl_dsp_reset_core(struct sst_dsp *ctx, unsigned int core_mask)
 {
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
+
 	/* stall core */
 	sst_dsp_shim_update_bits_unlocked(ctx, SKL_ADSP_REG_ADSPCS,
 			SKL_ADSPCS_CSTALL_MASK(core_mask),
@@ -172,6 +180,8 @@ static int skl_dsp_reset_core(struct sst_dsp *ctx, unsigned int core_mask)
 int skl_dsp_start_core(struct sst_dsp *ctx, unsigned int core_mask)
 {
 	int ret;
+
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	/* unset reset state */
 	ret = skl_dsp_core_unset_reset_state(ctx, core_mask);
@@ -196,6 +206,8 @@ int skl_dsp_start_core(struct sst_dsp *ctx, unsigned int core_mask)
 int skl_dsp_core_power_up(struct sst_dsp *ctx, unsigned int core_mask)
 {
 	int ret;
+
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	/* update bits */
 	sst_dsp_shim_update_bits_unlocked(ctx, SKL_ADSP_REG_ADSPCS,
@@ -223,6 +235,8 @@ int skl_dsp_core_power_up(struct sst_dsp *ctx, unsigned int core_mask)
 
 int skl_dsp_core_power_down(struct sst_dsp  *ctx, unsigned int core_mask)
 {
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
+
 	/* update bits */
 	sst_dsp_shim_update_bits_unlocked(ctx, SKL_ADSP_REG_ADSPCS,
 				SKL_ADSPCS_SPA_MASK(core_mask), 0);
@@ -240,6 +254,8 @@ int skl_dsp_enable_core(struct sst_dsp  *ctx, unsigned int core_mask)
 {
 	int ret;
 
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
+
 	/* power up */
 	ret = skl_dsp_core_power_up(ctx, core_mask);
 	if (ret < 0) {
@@ -254,6 +270,7 @@ int skl_dsp_enable_core(struct sst_dsp  *ctx, unsigned int core_mask)
 int skl_dsp_disable_core(struct sst_dsp *ctx, unsigned int core_mask)
 {
 	int ret;
+	dev_warn(ctx->dev, "In %s : core_mask = %d\n", __func__, core_mask);
 
 	ret = skl_dsp_reset_core(ctx, core_mask);
 	if (ret < 0) {

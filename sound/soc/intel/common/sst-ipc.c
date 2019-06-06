@@ -192,6 +192,11 @@ int sst_ipc_tx_message_wait(struct sst_generic_ipc *ipc, u64 header,
 {
 	int ret;
 
+	dev_err(ipc->dev, "In %s header=%#x\n", __func__, header);
+	if (tx_data)
+		print_hex_dump(KERN_WARNING, "sst_ipc_tx_message_wait payload: ",
+					DUMP_PREFIX_OFFSET, 8, 4,
+					tx_data, tx_bytes, false);
 	/*
 	 * DSP maybe in lower power active state, so
 	 * check if the DSP supports DSP lp On method

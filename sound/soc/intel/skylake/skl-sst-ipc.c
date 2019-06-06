@@ -354,6 +354,11 @@ static int skl_ipc_process_notification(struct sst_generic_ipc *ipc,
 {
 	struct skl_sst *skl = container_of(ipc, struct skl_sst, ipc);
 
+	unsigned int msg_type = IPC_GLB_NOTIFY_MSG_TYPE(header.primary);
+	unsigned int notify_type = IPC_GLB_NOTIFY_TYPE(header.primary);
+
+	dev_warn(ipc->dev, "In %s : msg_type: %d, notify_type: %d\n", __func__, msg_type, notify_type);
+
 	if (IPC_GLB_NOTIFY_MSG_TYPE(header.primary)) {
 		switch (IPC_GLB_NOTIFY_TYPE(header.primary)) {
 
@@ -450,13 +455,13 @@ static void skl_ipc_process_reply(struct sst_generic_ipc *ipc,
 	msg = skl_ipc_reply_get_msg(ipc, *ipc_header);
 	spin_unlock_irqrestore(&ipc->dsp->spinlock, flags);
 	if (msg == NULL) {
-		dev_dbg(ipc->dev, "ipc: rx list is empty\n");
+		dev_warn(ipc->dev, "ipc: rx list is empty\n");
 		return;
 	}
 
 	/* first process the header */
 	if (reply == IPC_GLB_REPLY_SUCCESS) {
-		dev_dbg(ipc->dev, "ipc FW reply %x: success\n", header.primary);
+		dev_warn(ipc->dev, "ipc FW reply %x: success\n", header.primary);
 		/* copy the rx data from the mailbox */
 		sst_dsp_inbox_read(ipc->dsp, msg->rx_data, msg->rx_size);
 		switch (IPC_GLB_NOTIFY_MSG_TYPE(header.primary)) {
@@ -533,16 +538,16 @@ irqreturn_t skl_dsp_irq_thread_handler(int irq, void *context)
 		hipcte = sst_dsp_shim_read_unlocked(dsp, SKL_ADSP_REG_HIPCTE);
 		header.primary = hipct;
 		header.extension = hipcte;
-		dev_dbg(dsp->dev, "IPC irq: Firmware respond primary:%x",
+		dev_warn(dsp->dev, "IPC irq: Firmware respond primary:%x",
 						header.primary);
-		dev_dbg(dsp->dev, "IPC irq: Firmware respond extension:%x",
+		dev_warn(dsp->dev, "IPC irq: Firmware respond extension:%x",
 						header.extension);
 
 		if (IPC_GLB_NOTIFY_RSP_TYPE(header.primary)) {
 			/* Handle Immediate reply from DSP Core */
 			skl_ipc_process_reply(ipc, header);
 		} else {
-			dev_dbg(dsp->dev, "IPC irq: Notification from firmware\n");
+			dev_warn(dsp->dev, "IPC irq: Notification from firmware\n");
 			skl_ipc_process_notification(ipc, header);
 		}
 		/* clear  busy interrupt */
@@ -655,7 +660,9 @@ int skl_ipc_create_pipeline(struct sst_generic_ipc *ipc,
 
 	header.extension = IPC_PPL_LP_MODE(lp_mode);
 
-	dev_dbg(ipc->dev, "In %s header=%d\n", __func__, header.primary);
+	dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+		header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
 		dev_err(ipc->dev, "ipc: create pipeline fail, err: %d\n", ret);
@@ -677,7 +684,9 @@ int skl_ipc_delete_pipeline(struct sst_generic_ipc *ipc, u8 instance_id)
 	header.primary |= IPC_GLB_TYPE(IPC_GLB_DELETE_PPL);
 	header.primary |= IPC_INSTANCE_ID(instance_id);
 
-	dev_dbg(ipc->dev, "In %s header=%d\n", __func__, header.primary);
+        dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+                header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
 		dev_err(ipc->dev, "ipc: delete pipeline failed, err %d\n", ret);
@@ -701,7 +710,9 @@ int skl_ipc_set_pipeline_state(struct sst_generic_ipc *ipc,
 	header.primary |= IPC_INSTANCE_ID(instance_id);
 	header.primary |= IPC_PPL_STATE(state);
 
-	dev_dbg(ipc->dev, "In %s header=%d\n", __func__, header.primary);
+        dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+                header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
 		dev_err(ipc->dev, "ipc: set pipeline state failed, err: %d\n", ret);
@@ -724,7 +735,9 @@ skl_ipc_save_pipeline(struct sst_generic_ipc *ipc, u8 instance_id, int dma_id)
 	header.primary |= IPC_INSTANCE_ID(instance_id);
 
 	header.extension = IPC_DMA_ID(dma_id);
-	dev_dbg(ipc->dev, "In %s header=%d\n", __func__, header.primary);
+        dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+                header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
 		dev_err(ipc->dev, "ipc: save pipeline failed, err: %d\n", ret);
@@ -746,7 +759,9 @@ int skl_ipc_restore_pipeline(struct sst_generic_ipc *ipc, u8 instance_id)
 	header.primary |= IPC_GLB_TYPE(IPC_GLB_RESTORE_PPL);
 	header.primary |= IPC_INSTANCE_ID(instance_id);
 
-	dev_dbg(ipc->dev, "In %s header=%d\n", __func__, header.primary);
+        dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+                header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
 		dev_err(ipc->dev, "ipc: restore  pipeline failed, err: %d\n", ret);
@@ -770,7 +785,7 @@ int skl_ipc_set_dx(struct sst_generic_ipc *ipc, u8 instance_id,
 	header.primary |= IPC_MOD_INSTANCE_ID(instance_id);
 	header.primary |= IPC_MOD_ID(module_id);
 
-	dev_dbg(ipc->dev, "In %s primary =%x ext=%x\n", __func__,
+	dev_warn(ipc->dev, "In %s primary =%x ext=%x\n", __func__,
 			 header.primary, header.extension);
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header,
 				dx, sizeof(*dx), NULL, 0);
@@ -789,12 +804,8 @@ int skl_ipc_init_instance(struct sst_generic_ipc *ipc,
 	struct skl_ipc_header header = {0};
 	u64 *ipc_header = (u64 *)(&header);
 	int ret;
-	u32 *buffer = (u32 *)param_data;
 	 /* param_block_size must be in dwords */
 	u16 param_block_size = msg->param_data_size / sizeof(u32);
-
-	print_hex_dump_debug("Param data:", DUMP_PREFIX_NONE,
-		16, 4, buffer, param_block_size, false);
 
 	header.primary = IPC_MSG_TARGET(IPC_MOD_MSG);
 	header.primary |= IPC_MSG_DIR(IPC_MSG_REQUEST);
@@ -807,7 +818,7 @@ int skl_ipc_init_instance(struct sst_generic_ipc *ipc,
 	header.extension |= IPC_PARAM_BLOCK_SIZE(param_block_size);
 	header.extension |= IPC_DOMAIN(msg->domain);
 
-	dev_dbg(ipc->dev, "In %s primary =%x ext=%x\n", __func__,
+	dev_warn(ipc->dev, "In %s primary =%x ext=%x\n", __func__,
 			 header.primary, header.extension);
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, param_data,
 			msg->param_data_size, NULL, 0);
@@ -840,7 +851,7 @@ int skl_ipc_bind_unbind(struct sst_generic_ipc *ipc,
 	header.extension |= IPC_DST_QUEUE(msg->dst_queue);
 	header.extension |= IPC_SRC_QUEUE(msg->src_queue);
 
-	dev_dbg(ipc->dev, "In %s hdr=%x ext=%x\n", __func__, header.primary,
+	dev_warn(ipc->dev, "In %s hdr=%x ext=%x\n", __func__, header.primary,
 			 header.extension);
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, NULL, 0, NULL, 0);
 	if (ret < 0) {
@@ -891,6 +902,9 @@ int skl_ipc_unload_modules(struct sst_generic_ipc *ipc, u8 module_cnt,
 	header.primary |= IPC_GLB_TYPE(IPC_GLB_UNLOAD_MULTIPLE_MODS);
 	header.primary |= IPC_LOAD_MODULE_CNT(module_cnt);
 
+       dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+               header.primary, header.extension);
+
 	ret = sst_ipc_tx_message_wait(ipc, *ipc_header, data,
 				(sizeof(u16) * module_cnt), NULL, 0);
 	if (ret < 0)
@@ -927,9 +941,9 @@ int skl_ipc_set_large_config(struct sst_generic_ipc *ipc,
 		if (tx_size == sz_remaining)
 			header.extension |= IPC_FINAL_BLOCK(1);
 
-		dev_dbg(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+		dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
 			header.primary, header.extension);
-		dev_dbg(ipc->dev, "transmitting offset: %#x, size: %#x\n",
+		dev_warn(ipc->dev, "transmitting offset: %#x, size: %#x\n",
 			(unsigned)data_offset, (unsigned)tx_size);
 		ret = sst_ipc_tx_message_wait(ipc, *ipc_header,
 					  ((char *)param) + data_offset,
@@ -1017,6 +1031,9 @@ int skl_sst_ipc_load_library(struct sst_generic_ipc *ipc,
 	header.primary |= IPC_GLB_TYPE(IPC_GLB_LOAD_LIBRARY);
 	header.primary |= IPC_MOD_INSTANCE_ID(table_id);
 	header.primary |= IPC_MOD_ID(dma_id);
+
+       dev_warn(ipc->dev, "In %s primary=%#x ext=%#x\n", __func__,
+               header.primary, header.extension);
 
 	if (wait)
 		ret = sst_ipc_tx_message_wait(ipc, *ipc_header,

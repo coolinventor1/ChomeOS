@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d71ec76b_645511e7",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-06-06T15:38:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that be RK_FUNC_2? In functional terms there is no difference since RK_FUNC_2 resolves to 2, but we probably don\u0027t really want to use the literal here.\n\nin any case we want to land the change as is, since that\u0027s in the upstream repository, but maybe send a separate patch to \u0027fix\u0027 it. While you are at it you could also consider to use constants for the pin numbers in the node above.",
+      "range": {
+        "startLine": 1597,
+        "startChar": 16,
+        "endLine": 1597,
+        "endChar": 17
+      },
+      "revId": "f5dc6d6ba75354209973e44e97cbbca6815a6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

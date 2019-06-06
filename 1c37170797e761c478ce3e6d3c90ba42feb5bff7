@@ -16,6 +16,24 @@
       "revId": "1c37170797e761c478ce3e6d3c90ba42feb5bff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f4c43a_3f3748df",
+        "filename": "lib/Kconfig.debug",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-06-06T18:20:09Z",
+      "side": 1,
+      "message": "I figured it was redundant since the version wouldn\u0027t be set.",
+      "parentUuid": "32874c80_b1acc743",
+      "revId": "1c37170797e761c478ce3e6d3c90ba42feb5bff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

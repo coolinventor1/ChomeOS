@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59c78633_f1af60c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-06T16:10:54Z",
+      "side": 1,
+      "message": "We can easily avoid the backport with a small extra pick.  Let\u0027s do that.\n\n 3a03284dd4e7 (\"media: uvcvideo: Store device information pointer in struct uvc_device\")",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e9796d33d8f90a593cc44acc95aa7075aa95bab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

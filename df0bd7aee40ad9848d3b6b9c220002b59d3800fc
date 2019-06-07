@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e73ace5e_41db5a22",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-07T09:41:53Z",
+      "side": 1,
+      "message": "Constrained Baseline is supposed to be a subset of Baseline, so in theory it should work with this hardware. Extended is Baseline + some additional features that are not present in other profiles, so it might not be supported indeed. But I\u0027m afraid we may need to try playing some videos to know for sure.\n\nHigh 10 and 4:2:2 are not supported by the driver (software limitation), as it only supports the NV12 format for the frame buffers, so we can just ignore them for now.",
+      "parentUuid": "e77a8454_6be17041",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b3debd2_6d929649",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
         "patchSetId": 1

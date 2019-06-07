@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e77a8454_6be17041",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-07T09:18:27Z",
+      "side": 1,
+      "message": "RK3288\u0027s datasheet (p.1012) says that it supports H.264\u0027s\n* Baseline Profile, levels 1-4.1\n* Main Profile, levels 1-4.1\n* High Profile, levels 1-4.1\n\nRK3399\u0027s datasheet (p.297) says it supports\n* Baseline Profile\n* Main Profile\n* High Profile\n* High 10 profule\n* High 4:2:2 Profile (MBAFF feature is not supported)\n\nI\u0027m not sure if I can share links of these documents\u0027 URL publicly, though",
+      "parentUuid": "643da8df_295eb738",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b3debd2_6d929649",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
         "patchSetId": 1

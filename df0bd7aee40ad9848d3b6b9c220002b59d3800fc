@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a9872bc_71f0329e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-07T08:55:56Z",
+      "side": 1,
+      "message": "Aka has a Chrome-side change that can test this CL. So, I asked him to test this CL together with it.",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5aa7f37_18b7d45c",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-07T08:55:56Z",
+      "side": 1,
+      "message": "How can we change this value depending on a type of chip?",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

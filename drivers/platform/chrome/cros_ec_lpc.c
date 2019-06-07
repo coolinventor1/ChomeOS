@@ -443,10 +443,10 @@ static int __init cros_ec_lpc_init(void)
 	int ret;
 	acpi_status status;
 
-	if (!dmi_check_system(cros_ec_lpc_dmi_table)) {
-		pr_err(DRV_NAME ": unsupported system.\n");
-		return -ENODEV;
-	}
+	//if (!dmi_check_system(cros_ec_lpc_dmi_table)) {
+	//	pr_err(DRV_NAME ": unsupported system.\n");
+	//	return -ENODEV;
+	//}
 
 	cros_ec_lpc_reg_init();
 

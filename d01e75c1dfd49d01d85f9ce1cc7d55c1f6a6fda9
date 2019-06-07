@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1161f8_70374f16",
+        "filename": "kernel/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-07T16:58:32Z",
+      "side": 1,
+      "message": "optional nit: O comes before P. Even though not everything is sorted, if we have to order these arbitrarily it might as well be alphabetical.",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "d01e75c1dfd49d01d85f9ce1cc7d55c1f6a6fda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

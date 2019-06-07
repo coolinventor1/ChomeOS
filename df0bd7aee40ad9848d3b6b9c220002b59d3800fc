@@ -33,6 +33,41 @@
       "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643da8df_295eb738",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-07T09:07:34Z",
+      "side": 1,
+      "message": "I think we would have to move out this control from the array and just register manually with all the values given explicitly. But this driver supports only YUV 4:2:0, so I don\u0027t think we can handle V4L2_MPEG_VIDEO_H264_PROFILE_HIGH_422. Where did you get it from?",
+      "parentUuid": "d5aa7f37_18b7d45c",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3debd2_6d929649",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-07T09:07:34Z",
+      "side": 1,
+      "message": "Why aren\u0027t these profiles supported?",
+      "revId": "df0bd7aee40ad9848d3b6b9c220002b59d3800fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

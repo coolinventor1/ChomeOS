@@ -2835,7 +2835,7 @@ void intel_ddi_init(struct drm_i915_private *dev_priv, enum port port)
 	 * wasn't lit up at boot.  Force this bit set when needed
 	 * so we use the proper lane count for our calculations.
 	 */
-	if (intel_ddi_a_force_4_lanes(intel_dig_port)) {
+	if (true) {
 		DRM_DEBUG_KMS("Forcing DDI_A_4_LANES for port A\n");
 		intel_dig_port->saved_port_bits |= DDI_A_4_LANES;
 		max_lanes = 4;

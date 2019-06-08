@@ -1268,7 +1268,7 @@ int drm_connector_update_edid_property(struct drm_connector *connector,
 void drm_connector_set_link_status_property(struct drm_connector *connector,
 					    uint64_t link_status);
 int drm_connector_init_panel_orientation_property(
-	struct drm_connector *connector, int width, int height);
+		struct drm_connector *connector);
 
 /**
  * struct drm_tile_group - Tile group metadata

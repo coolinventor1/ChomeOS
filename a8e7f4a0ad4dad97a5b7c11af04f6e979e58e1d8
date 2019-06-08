@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c3d6cde_28342b61",
+        "filename": "drivers/gpu/drm/i915/intel_dp_aux_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2019-06-08T18:52:47Z",
+      "side": 1,
+      "message": "As a precaution, I think it might be good to check (f \u003c\u003c pn) is still within the valid range.",
+      "revId": "a8e7f4a0ad4dad97a5b7c11af04f6e979e58e1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

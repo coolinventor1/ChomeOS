@@ -31,6 +31,8 @@
 #include <linux/seq_file.h>
 #include <linux/device.h>
 
+#include <drm/drm.h>
+
 /**
  * DOC: print
  *

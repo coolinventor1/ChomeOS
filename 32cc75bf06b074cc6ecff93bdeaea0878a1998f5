@@ -22,6 +22,30 @@
       "revId": "32cc75bf06b074cc6ecff93bdeaea0878a1998f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81f3ae8_1141f29b",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-10T16:54:31Z",
+      "side": 1,
+      "message": "Possibly, but not as part of this CL. I had not realized that the original patch was not normalized, and got enough heat for that already.",
+      "parentUuid": "d84b7d58_d671a74c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "32cc75bf06b074cc6ecff93bdeaea0878a1998f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "772f5fb9_7eb09f60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-10T17:08:46Z",
+      "side": 1,
+      "message": "Probably not quite what shows up anymore, but not a huge deal.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "882a84c2563d2c101ef72d65617738b6d74e6024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

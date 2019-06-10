@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1eb2cf5_8d755f4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2019-06-10T21:12:58Z",
+      "side": 1,
+      "message": "This commit hash doesn\u0027t exist in lee\u0027s tree.\n\nPlease use 2769bd79a9154b933cc774ee773dd78b04d2be60.",
+      "range": {
+        "startLine": 16,
+        "startChar": 27,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "a3290d04d056e000dfc32714231bb5603d6f7092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3585256_283176d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2019-06-10T21:12:58Z",
+      "side": 1,
+      "message": "You\u0027ll want to use the immutable branch that Lee created this morning.\n\ngit://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-cros-v5.3",
+      "revId": "a3290d04d056e000dfc32714231bb5603d6f7092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

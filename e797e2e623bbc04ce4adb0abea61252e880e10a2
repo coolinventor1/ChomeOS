@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9894d584_55bef266",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-10T21:43:05Z",
+      "side": 1,
+      "message": "This explains what you are doing but not why. I\u0027m assuming there is a performance advantage or security advantage. If performance, please point at evidence of an improvement. For security, there is probably an upstream commit that explains why SSSE3 variant is better.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "e797e2e623bbc04ce4adb0abea61252e880e10a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c39cbf_81a06a43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-10T21:43:05Z",
+      "side": 1,
+      "message": "Please do not line break URLs - upload with checking disabled or create a \"go/\" link which is short enough to fit on one line.\n\nAnd if possible, please change the permissions so anyone at Google can read the document.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "e797e2e623bbc04ce4adb0abea61252e880e10a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

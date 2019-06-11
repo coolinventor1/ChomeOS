@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ebd487f_7f4a4dc8",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee2eb43_27a2d640",
+      "range": {
+        "startLine": 308,
+        "startChar": 27,
+        "endLine": 308,
+        "endChar": 33
+      },
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b70e2d7_f23bd8a5",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 11
@@ -93,6 +117,24 @@
     },
     {
       "key": {
+        "uuid": "48e71fa9_a26ee703",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "I\u0027d like to confirm that I passed a right pointer to fh_to_ctx.\nAnyway, this is only for debugging as I wrote a comment at its definition.",
+      "parentUuid": "77494643_75965d48",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a59b3c18_27cb052d",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 11
@@ -110,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "71105637_21d8d33c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "by mistake:P\nFixed",
+      "parentUuid": "a59b3c18_27cb052d",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f751759_b031c8cb",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 11
@@ -124,6 +184,24 @@
       "revId": "36a08682a05747e6bc890170eb89618f04337741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a5d92d_b4d43609",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Nope. Thanks for catching this!",
+      "parentUuid": "3f751759_b031c8cb",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +236,24 @@
       "revId": "36a08682a05747e6bc890170eb89618f04337741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a0b9e2_d6c8f574",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c15da0c_712b777f",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "bb55999d_6777b712",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Ah, I overlooked \"If the client sets width and height of the OUTPUT format to 0,\" in the document.",
+      "parentUuid": "294a39fe_3bddb0f1",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6b467d0_9afe01db",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 11
@@ -240,6 +354,24 @@
       "writtenOn": "2019-06-04T08:56:44Z",
       "side": 1,
       "message": "We need to adjust the request here, not fail.",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c309fc2b_3f884b69",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Does it make sense to adjust OUTPUT buffer\u0027s format when it\u0027s not supported?\nRockchip\u0027s driver returns -EINVAL here.\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c?rcl\u003d33fabb9e6ee475d5757cc3a7fd93a35251541f74\u0026l\u003d382",
+      "parentUuid": "b6b467d0_9afe01db",
       "revId": "36a08682a05747e6bc890170eb89618f04337741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -504,6 +636,24 @@
       "revId": "36a08682a05747e6bc890170eb89618f04337741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c73c6b_d9520b78",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-11T16:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce12e5aa_6db8b43c",
+      "revId": "36a08682a05747e6bc890170eb89618f04337741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

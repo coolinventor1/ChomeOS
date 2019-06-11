@@ -2122,6 +2122,12 @@ static SIMPLE_DEV_PM_OPS(ath10k_sdio_pm_ops, ath10k_sdio_pm_suspend,
 unsigned int sdio_count = 64;
 module_param_named(sdio_count, sdio_count, uint, 0644);
 
+unsigned int tx_queue_muti = 0;
+module_param_named(tx_queue_muti, tx_queue_muti, uint, 0644);
+
+unsigned int rx_queue_muti = 0;
+module_param_named(rx_queue_muti, rx_queue_muti, uint, 0644);
+
 static int ath10k_sdio_probe(struct sdio_func *func,
 			     const struct sdio_device_id *id)
 {
@@ -2196,7 +2202,10 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 	INIT_LIST_HEAD(&ar_sdio->wr_asyncq);
 
 	INIT_WORK(&ar_sdio->wr_async_work, ath10k_sdio_write_async_work);
-	ar_sdio->workqueue = create_singlethread_workqueue("ath10k_sdio_wq");
+	if (tx_queue_muti)
+		ar_sdio->workqueue = create_workqueue("ath10k_sdio_wq");
+	else
+		ar_sdio->workqueue = create_singlethread_workqueue("ath10k_sdio_wq");
 	if (!ar_sdio->workqueue) {
 		ret = -ENOMEM;
 		goto err_core_destroy;
@@ -2211,7 +2220,11 @@ static int ath10k_sdio_probe(struct sdio_func *func,
 	INIT_LIST_HEAD(&ar_sdio->wr_asyncq_rx);
 
 	INIT_WORK(&ar_sdio->wr_async_work_rx, ath10k_rx_indication_async_work);
-	ar_sdio->workqueue_rx = create_singlethread_workqueue("rx_ath10k_sdio_wq");
+	if (rx_queue_muti)
+		ar_sdio->workqueue_rx = create_workqueue("ath10k_sdio_wq_rx");
+	else
+		ar_sdio->workqueue_rx = create_singlethread_workqueue("ath10k_sdio_wq_rx");
+
 	if (!ar_sdio->workqueue_rx) {
 		ret = -ENOMEM;
 		goto err_core_destroy;

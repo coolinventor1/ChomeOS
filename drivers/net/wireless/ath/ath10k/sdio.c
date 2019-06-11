@@ -1379,12 +1379,26 @@ static void ath10k_sdio_free_bus_req(struct ath10k *ar,
 	spin_unlock_bh(&ar_sdio->lock);
 }
 
+unsigned int rx_thread_mask = 0;
+module_param_named(rx_thread_mask, rx_thread_mask, uint, 0644);
+
+unsigned int tx_thread_mask = 0;
+module_param_named(tx_thread_mask, tx_thread_mask, uint, 0644);
+
 static void __ath10k_sdio_write_async(struct ath10k *ar,
 				      struct ath10k_sdio_bus_request *req)
 {
 	struct ath10k_htc_ep *ep;
 	struct sk_buff *skb;
 	int ret;
+	struct task_struct *task;
+	struct cpumask mask = {0};
+
+	if (tx_thread_mask) {
+		task = current;
+		memcpy((void*)&mask, (void*)&tx_thread_mask, min(sizeof(mask), sizeof(tx_thread_mask)));
+		set_cpus_allowed_ptr(task, &mask);
+	}
 
 	skb = req->skb;
 	ret = ath10k_sdio_write(ar, req->address, skb->data, skb->len);
@@ -1408,6 +1422,14 @@ static void ath10k_rx_indication_async_work(struct work_struct *work)
 						   wr_async_work_rx);
 	struct ath10k *ar = ar_sdio->ar;
 	struct ath10k_sdio_rx_request *req, *tmp_req;
+	struct task_struct *task;
+	struct cpumask mask = {0};
+
+	if (rx_thread_mask) {
+		task = current;
+		memcpy((void*)&mask, (void*)&rx_thread_mask, min(sizeof(mask), sizeof(rx_thread_mask)));
+		set_cpus_allowed_ptr(task, &mask);
+	}
 
 	spin_lock_bh(&ar_sdio->wr_async_lock_rx);
 
@@ -1473,6 +1495,8 @@ static int ath10k_sdio_prep_async_req(struct ath10k *ar, u32 addr,
 }
 
 /* IRQ handler */
+unsigned int irq_thread_mask = 0;
+module_param_named(irq_thread_mask, irq_thread_mask, uint, 0644);
 
 static void ath10k_sdio_irq_handler(struct sdio_func *func)
 {
@@ -1481,6 +1505,14 @@ static void ath10k_sdio_irq_handler(struct sdio_func *func)
 	unsigned long timeout;
 	bool done = false;
 	int ret;
+	struct task_struct *task;
+	struct cpumask mask = {0};
+
+	if (irq_thread_mask) {
+		task = current;
+		memcpy((void*)&mask, (void*)&irq_thread_mask, min(sizeof(mask), sizeof(irq_thread_mask)));
+		set_cpus_allowed_ptr(task, &mask);
+	}
 
 	/* Release the host during interrupts so we can pick it back up when
 	 * we process commands.

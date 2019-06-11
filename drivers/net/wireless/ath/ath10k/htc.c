@@ -269,6 +269,9 @@ ath10k_htc_process_lookahead(struct ath10k_htc *htc,
 	return 0;
 }
 
+unsigned int max_rx_bundle_count = HTC_HOST_MAX_MSG_PER_RX_BUNDLE;
+module_param_named(max_rx_bundle_count, max_rx_bundle_count, uint, 0644);
+
 static int
 ath10k_htc_process_lookahead_bundle(struct ath10k_htc *htc,
 				    const struct ath10k_htc_lookahead_bundle *report,
@@ -280,7 +283,7 @@ ath10k_htc_process_lookahead_bundle(struct ath10k_htc *htc,
 	struct ath10k *ar = htc->ar;
 	int bundle_cnt = len / sizeof(*report);
 
-	if (!bundle_cnt || (bundle_cnt > HTC_HOST_MAX_MSG_PER_RX_BUNDLE)) {
+	if (!bundle_cnt || (bundle_cnt > max_rx_bundle_count)) {
 		ath10k_warn(ar, "Invalid lookahead bundle count: %d\n",
 			    bundle_cnt);
 		return -EINVAL;
@@ -661,7 +664,7 @@ int ath10k_htc_wait_target(struct ath10k_htc *htc)
 	    sizeof(msg->hdr) + sizeof(msg->ready_ext)) {
 		htc->max_msgs_per_htc_bundle =
 			min_t(u8, msg->ready_ext.max_msgs_per_htc_bundle,
-			      HTC_HOST_MAX_MSG_PER_RX_BUNDLE);
+			      max_rx_bundle_count);
 		ath10k_dbg(ar, ATH10K_DBG_HTC,
 			   "Extended ready message. RX bundle size: %d\n",
 			   htc->max_msgs_per_htc_bundle);

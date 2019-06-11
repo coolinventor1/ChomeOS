@@ -35,8 +35,8 @@
 #include "trace.h"
 #include "sdio.h"
 
-#define ATH10K_SDIO_DMA_BUF_SIZE	(32 * 1024)
-#define ATH10K_SDIO_VSG_BUF_SIZE	(32 * 1024)
+#define ATH10K_SDIO_DMA_BUF_SIZE	(64 * 1024)
+#define ATH10K_SDIO_VSG_BUF_SIZE	(64 * 1024)
 
 /* inlined helper functions */
 
@@ -486,6 +486,7 @@ static int ath10k_sdio_prep_async_rx_req(struct ath10k *ar,
 	spin_unlock_bh(&ar_sdio->wr_async_lock_rx);
 
 	return 0;
+
 }
 
 static int ath10k_sdio_mbox_rx_process_packets(struct ath10k *ar,
@@ -570,6 +571,11 @@ out:
 	return ret;
 }
 
+unsigned int max_rx_bundle_count = HTC_HOST_MAX_MSG_PER_RX_BUNDLE;
+module_param_named(max_rx_bundle_count, max_rx_bundle_count, uint, 0644);
+
+#define BUNDLE_COUNT_HIGH(f) ((f & 0x0C) << 2)
+
 static int ath10k_sdio_mbox_alloc_bundle(struct ath10k *ar,
 					 struct ath10k_sdio_rx_data *rx_pkts,
 					 struct ath10k_htc_hdr *htc_hdr,
@@ -579,12 +585,14 @@ static int ath10k_sdio_mbox_alloc_bundle(struct ath10k *ar,
 	int ret, i;
 
 	*bndl_cnt = FIELD_GET(ATH10K_HTC_FLAG_BUNDLE_MASK, htc_hdr->flags);
+	if (max_rx_bundle_count > HTC_HOST_MAX_MSG_PER_RX_BUNDLE * 2)
+		*bndl_cnt += BUNDLE_COUNT_HIGH(htc_hdr->flags);
 
-	if (*bndl_cnt > HTC_HOST_MAX_MSG_PER_RX_BUNDLE) {
+	if (*bndl_cnt > max_rx_bundle_count) {
 		ath10k_warn(ar,
 			    "HTC bundle length %u exceeds maximum %u\n",
 			    le16_to_cpu(htc_hdr->len),
-			    HTC_HOST_MAX_MSG_PER_RX_BUNDLE);
+			    max_rx_bundle_count);
 		return -ENOMEM;
 	}
 

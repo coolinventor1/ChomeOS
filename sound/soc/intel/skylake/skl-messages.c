@@ -1159,6 +1159,12 @@ int skl_delete_pipe(struct skl_sst *ctx, struct skl_pipe *pipe)
 
 		pipe->state = SKL_PIPE_PAUSED;
 	}
+	if((pipe->ppl_id == 4) && (pipe->state == SKL_PIPE_STARTED)){
+		dev_dbg(ctx->dev, "Force stop of Echo ref pipe\n");
+                ret = skl_stop_pipe(ctx, pipe);
+                if (ret < 0)
+                        return ret;
+	}
 
 	/* If pipe was not created in FW, do not try to delete it */
 	if (pipe->state < SKL_PIPE_CREATED)

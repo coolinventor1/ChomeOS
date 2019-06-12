@@ -3227,6 +3227,16 @@ int usb_port_suspend(struct usb_device *udev, pm_message_t msg)
 			goto err_ltm;
 	}
 
+	/* Some devices have trouble with LPM when suspend/resume */
+	if (udev->quirks & USB_QUIRK_NO_LPM_SUSPEND) {
+		if (usb_unlocked_disable_lpm(udev)) {
+			dev_err(&udev->dev, "Failed to disable LPM before suspend\n.");
+			status = -ENOMEM;
+			if (PMSG_IS_AUTO(msg))
+				goto err_lpm3;
+		}
+	}
+
 	/* see 7.1.7.6 */
 	if (hub_is_superspeed(hub->hdev))
 		status = hub_set_port_link_state(hub, port1, USB_SS_PORT_LS_U3);
@@ -3252,6 +3262,11 @@ int usb_port_suspend(struct usb_device *udev, pm_message_t msg)
 	if (status) {
 		dev_dbg(&port_dev->dev, "can't suspend, status %d\n", status);
 
+		/* Try to enable USB3 LPM again */
+		/* Some devices have trouble with LPM when suspend/resume */
+		if (udev->quirks & USB_QUIRK_NO_LPM_SUSPEND)
+			usb_unlocked_enable_lpm(udev);
+ err_lpm3:
 		/* Try to enable USB3 LTM again */
 		usb_enable_ltm(udev);
  err_ltm:
@@ -3543,6 +3558,10 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 
 		/* Try to enable USB3 LTM */
 		usb_enable_ltm(udev);
+		/* Try to enable USB3 LPM */
+		/* Some devices have trouble with LPM when suspend/resume */
+		if (udev->quirks & USB_QUIRK_NO_LPM_SUSPEND)
+			usb_unlocked_enable_lpm(udev);
 	}
 
 	usb_unlock_port(port_dev);

@@ -489,6 +489,9 @@ static int ath10k_sdio_prep_async_rx_req(struct ath10k *ar,
 
 }
 
+unsigned int drop_copy = 0;
+module_param_named(drop_copy, drop_copy, uint, 0644);
+
 static int ath10k_sdio_mbox_rx_process_packets(struct ath10k *ar,
 					       u32 lookaheads[],
 					       int *n_lookahead)
@@ -543,13 +546,16 @@ static int ath10k_sdio_mbox_rx_process_packets(struct ath10k *ar,
 			goto out;
 
 		if (!pkt->trailer_only) {
-			ret = ath10k_sdio_prep_async_rx_req(ar, pkt->skb, ep);
-			if (ret)
+			if (!(drop_copy &&  pkt->skb->len > 1550 && pkt->skb->len < 1650)) {
+				ret = ath10k_sdio_prep_async_rx_req(ar, pkt->skb, ep);
+				if (ret)
+					kfree_skb(pkt->skb);
+				else
+					queue_work(ar_sdio->workqueue_rx,
+						   &ar_sdio->wr_async_work_rx);
+			} else {
 				kfree_skb(pkt->skb);
-
-			else
-				queue_work(ar_sdio->workqueue_rx,
-					   &ar_sdio->wr_async_work_rx);
+			}
 		}
 		else
 			kfree_skb(pkt->skb);
@@ -763,6 +769,7 @@ static int ath10k_sdio_mbox_rx_fetch_bundle(struct ath10k *ar)
 	for (i = 0; i < ar_sdio->n_rx_pkts; i++) {
 		struct sk_buff *skb = ar_sdio->rx_pkts[i].skb;
 		pkt = &ar_sdio->rx_pkts[i];
+		if (!(drop_copy &&  pkt->alloc_len > 1550 && pkt->alloc_len < 1650))
 		memcpy(skb->data, ar_sdio->vsg_buffer + pkt_offset,
 		       pkt->alloc_len);
 		pkt->status = 0;

@@ -324,78 +324,6 @@ error:
 	kfree(msg);
 }
 
-#define CROS_EC_SENSOR_LEGACY_NUM 2
-
-static struct mfd_cell cros_ec_accel_legacy_cells[CROS_EC_SENSOR_LEGACY_NUM];
-
-static void cros_ec_accel_legacy_register(struct cros_ec_dev *ec)
-{
-	struct cros_ec_device *ec_dev = ec->ec_dev;
-	u8 status;
-	int i, ret;
-	struct cros_ec_sensor_platform
-		sensor_platforms[CROS_EC_SENSOR_LEGACY_NUM];
-
-	/*
-	 * EC that need legacy support are the main EC, directly connected to
-	 * the AP.
-	 */
-	if (ec->cmd_offset != 0)
-		return;
-
-	/*
-	 * Check if EC supports direct memory reads and if EC has
-	 * accelerometers.
-	 */
-	if (ec_dev->cmd_readmem) {
-		ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_ACC_STATUS, 1,
-					  &status);
-		if (ret < 0) {
-			dev_warn(ec->dev, "EC direct read error %d.\n", ret);
-			return;
-		}
-
-		/* Check if EC has accelerometers. */
-		if (!(status & EC_MEMMAP_ACC_STATUS_PRESENCE_BIT)) {
-			dev_info(ec->dev, "EC does not have accelerometers.\n");
-			return;
-		}
-	} else {
-		ret = cros_ec_get_sensor_count(ec);
-		if (ret <= 0)
-			return;
-		if (ret != CROS_EC_SENSOR_LEGACY_NUM) {
-			/*
-			 * We expect one accelerometer in the lid, one in the
-			 * base.
-			 * If we have more than 2, one will not be an
-			 * accelerometer. If we have less, this is not a
-			 * device we support.
-			 */
-			dev_warn(ec->dev,
-				 "EC support more than %d sensors: %d.\n",
-				 CROS_EC_SENSOR_LEGACY_NUM, ret);
-			return;
-		}
-	}
-
-	/*
-	 * Register 2 accelerometers
-	 */
-	for (i = 0; i < CROS_EC_SENSOR_LEGACY_NUM; i++) {
-		cros_ec_accel_legacy_cells[i].name = "cros-ec-accel-legacy";
-		sensor_platforms[i].sensor_num = i;
-		cros_ec_accel_legacy_cells[i].platform_data =
-			&sensor_platforms[i];
-		cros_ec_accel_legacy_cells[i].pdata_size =
-			sizeof(struct cros_ec_sensor_platform);
-	}
-	ret = mfd_add_hotplug_devices(ec->dev, cros_ec_accel_legacy_cells,
-				      ARRAY_SIZE(cros_ec_accel_legacy_cells));
-	if (ret)
-		dev_err(ec_dev->dev, "failed to add EC sensors\n");
-}
-
 static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOMEM;
@@ -452,9 +380,6 @@ static int ec_device_probe(struct platform_device *pdev)
 	/* check whether this EC is a sensor hub. */
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE))
 		cros_ec_sensors_register(ec);
-	else
-		/* Workaroud for older EC firmware */
-		cros_ec_accel_legacy_register(ec);
 
 	/*
 	 * The following subdevices can be detected by sending the

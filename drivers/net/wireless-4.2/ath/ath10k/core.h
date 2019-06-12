@@ -586,7 +586,8 @@ struct ath10k_debug {
 
 	struct ath10k_fw_crash_data *fw_crash_data;
 	struct dentry *debugfs_smartant;
-	struct ath10k_tx_delay_stats *tx_delay_stats[IEEE80211_NUM_ACS];
+	/* TX delay stats per 802.1D User Priority (UP) */
+	struct ath10k_tx_delay_stats *tx_delay_stats[8];
 };
 
 enum ath10k_state {

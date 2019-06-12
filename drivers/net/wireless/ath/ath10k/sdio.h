@@ -217,6 +217,7 @@ struct ath10k_sdio {
 	spinlock_t rx_lock;
 
 	struct ath10k_sdio_rx_data rx_pkts[ATH10K_SDIO_MAX_RX_MSGS];
+	u32 lookaheads[ATH10K_SDIO_MAX_RX_MSGS];
 	size_t n_rx_pkts;
 
 	struct ath10k *ar;

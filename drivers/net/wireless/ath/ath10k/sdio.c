@@ -585,8 +585,7 @@ static int ath10k_sdio_mbox_alloc_bundle(struct ath10k *ar,
 	int ret, i;
 
 	*bndl_cnt = FIELD_GET(ATH10K_HTC_FLAG_BUNDLE_MASK, htc_hdr->flags);
-	if (max_rx_bundle_count > HTC_HOST_MAX_MSG_PER_RX_BUNDLE * 2)
-		*bndl_cnt += BUNDLE_COUNT_HIGH(htc_hdr->flags);
+	*bndl_cnt += BUNDLE_COUNT_HIGH(htc_hdr->flags);
 
 	if (*bndl_cnt > max_rx_bundle_count) {
 		ath10k_warn(ar,
@@ -794,7 +793,6 @@ static int ath10k_sdio_mbox_rxmsg_pending_handler(struct ath10k *ar,
 						  u32 msg_lookahead, bool *done)
 {
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
-	u32 lookaheads[ATH10K_SDIO_MAX_RX_MSGS];
 	int n_lookaheads = 1;
 	unsigned long timeout;
 	int ret;
@@ -804,14 +802,14 @@ static int ath10k_sdio_mbox_rxmsg_pending_handler(struct ath10k *ar,
 	/* Copy the lookahead obtained from the HTC register table into our
 	 * temp array as a start value.
 	 */
-	lookaheads[0] = msg_lookahead;
+	ar_sdio->lookaheads[0] = msg_lookahead;
 
 	timeout = jiffies + SDIO_MBOX_PROCESSING_TIMEOUT_HZ;
 	do {
 		/* Try to allocate as many HTC RX packets indicated by
 		 * n_lookaheads.
 		 */
-		ret = ath10k_sdio_mbox_rx_alloc(ar, lookaheads,
+		ret = ath10k_sdio_mbox_rx_alloc(ar, ar_sdio->lookaheads,
 						n_lookaheads);
 		if (ret)
 			break;
@@ -833,7 +831,7 @@ static int ath10k_sdio_mbox_rxmsg_pending_handler(struct ath10k *ar,
 		 */
 		n_lookaheads = 0;
 		ret = ath10k_sdio_mbox_rx_process_packets(ar,
-							  lookaheads,
+							  ar_sdio->lookaheads,
 							  &n_lookaheads);
 
 		if (!n_lookaheads || ret)

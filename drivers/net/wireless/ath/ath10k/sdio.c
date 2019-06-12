@@ -1133,6 +1133,9 @@ out:
 	return ret;
 }
 
+unsigned int mbox_block_size = ATH10K_HIF_MBOX_BLOCK_SIZE;
+module_param_named(mbox_block_size, mbox_block_size, uint, 0644);
+
 static void ath10k_sdio_set_mbox_info(struct ath10k *ar)
 {
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
@@ -1140,8 +1143,8 @@ static void ath10k_sdio_set_mbox_info(struct ath10k *ar)
 	u16 device = ar_sdio->func->device, dev_id_base, dev_id_chiprev;
 
 	mbox_info->htc_addr = ATH10K_HIF_MBOX_BASE_ADDR;
-	mbox_info->block_size = ATH10K_HIF_MBOX_BLOCK_SIZE;
-	mbox_info->block_mask = ATH10K_HIF_MBOX_BLOCK_SIZE - 1;
+	mbox_info->block_size = mbox_block_size;
+	mbox_info->block_mask = mbox_block_size - 1;
 	mbox_info->gmbox_addr = ATH10K_HIF_GMBOX_BASE_ADDR;
 	mbox_info->gmbox_sz = ATH10K_HIF_GMBOX_WIDTH;
 

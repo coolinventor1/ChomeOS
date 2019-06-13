@@ -51,6 +51,31 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *dip_pipe,
 		dip_pipe->nodes[i].immutable = 0;
 		dip_pipe->nodes[i].enabled =
 			dip_pipe->nodes[i].desc->default_enable;
+		dip_pipe->nodes[i].crop.left = 0;
+		dip_pipe->nodes[i].crop.top = 0;
+		dip_pipe->nodes[i].compose.left = 0;
+		dip_pipe->nodes[i].compose.top = 0;
+
+		if (V4L2_TYPE_IS_OUTPUT(dip_pipe->nodes[i].desc->buf_type)) {
+			dip_pipe->nodes[i].crop.width =
+				MTK_DIP_OUTPUT_MAX_WIDTH;
+			dip_pipe->nodes[i].crop.height =
+				MTK_DIP_OUTPUT_MAX_HEIGHT;
+			dip_pipe->nodes[i].compose.width =
+				MTK_DIP_OUTPUT_MAX_WIDTH;
+			dip_pipe->nodes[i].compose.height =
+				MTK_DIP_OUTPUT_MAX_HEIGHT;
+		} else {
+			dip_pipe->nodes[i].crop.width =
+				MTK_DIP_CAPTURE_MAX_WIDTH;
+			dip_pipe->nodes[i].crop.height =
+				MTK_DIP_CAPTURE_MAX_HEIGHT;
+			dip_pipe->nodes[i].compose.width =
+				MTK_DIP_CAPTURE_MAX_WIDTH;
+			dip_pipe->nodes[i].compose.height =
+				MTK_DIP_CAPTURE_MAX_HEIGHT;
+		}
+
 		atomic_set(&dip_pipe->nodes[i].sequence, 0);
 
 		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
@@ -342,8 +367,10 @@ static void mtk_dip_dev_buf_fill_info(struct mtk_dip_pipe *dip_pipe,
 	dev_buf->isp_daddr =
 		vb2_dma_contig_plane_dma_addr(&b->vb2_buf, 0);
 	dev_buf->vaddr = vb2_plane_vaddr(&b->vb2_buf, 0);
-	dev_buf->buffer_usage = node->dev_q.buffer_usage;
-	dev_buf->rotation = node->dev_q.rotation;
+	dev_buf->buffer_usage = desc->dma_port;
+	dev_buf->rotation = node->rotation;
+	dev_buf->crop.c = node->crop;
+	dev_buf->compose = node->compose;
 
 	if (desc->smem_alloc) {
 		dev_buf->scp_daddr =
@@ -608,14 +635,16 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 		int sizeimage;
 
 		if (mfmt_to_fill->pixelformat ==
-			V4L2_PIX_FMT_MTISP_B10) {
+		    V4L2_PIX_FMT_MTISP_B10 ||
+		    mfmt_to_fill->pixelformat ==
+		    V4L2_PIX_FMT_MTISP_B8) {
 			bpl = mtk_dip_pass1_cal_main_stride
 				(mfmt_to_fill->width,
 				 mfmt_to_fill->pixelformat,
 				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
 		} else if (mfmt_to_fill->pixelformat ==
-			V4L2_PIX_FMT_MTISP_F10) {
+			   V4L2_PIX_FMT_MTISP_F10) {
 			bpl = mtk_dip_pass1_cal_pack_stride
 				(mfmt_to_fill->width,
 				 mfmt_to_fill->pixelformat,
@@ -1012,6 +1041,11 @@ static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 	}
 
 	b->usage = dev_buf->buffer_usage;
+	if (b->usage == 0xf) {
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"Invalid usage as 0xf for buf(%s)\n", buf_name);
+		b->usage = 0;
+	}
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"Contiguous-mp-buf(%s),v4l2-sizeimage(%d),total-plane-size(%d)\n",
@@ -1053,14 +1087,15 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 	img->format.plane_fmt[0].size =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
 
-	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10) {
+	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10 ||
+	    dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B8) {
 		bpl = mtk_dip_pass1_cal_main_stride
 			(img->format.width,
 			 dev_buf->fmt.fmt.pix_mp.pixelformat,
 			 mtk_dip_pixel_mode_1);
 		bpl = ALIGN(bpl, 4);
 	} else if (dev_buf->fmt.fmt.pix_mp.pixelformat ==
-		V4L2_PIX_FMT_MTISP_F10) {
+		   V4L2_PIX_FMT_MTISP_F10) {
 		bpl = mtk_dip_pass1_cal_pack_stride
 			(img->format.width,
 			 dev_buf->fmt.fmt.pix_mp.pixelformat,
@@ -1073,6 +1108,11 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 	img->format.plane_fmt[0].stride = bpl;
 	img->iova[0] = dev_buf->isp_daddr;
 	img->usage = dev_buf->buffer_usage;
+	if (img->usage == 0xf) {
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"Invalid usage as 0xf for img(%s)\n", buf_name);
+		img->usage = 0;
+	}
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"size(%d), stride(%d),ycbcr(%d),iova(%p),u(%d)\n",
@@ -1120,6 +1160,11 @@ static int fill_output_ipi_param(struct mtk_dip_pipe *dip_pipe,
 		ret = fill_ipi_img_param(dip_pipe, img, dev_buf_out,
 					 buf_name);
 
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"%s: buf(%s):img_output(%p),dev_buf_out(%p),dev_buf_in(%p)\n",
+		dip_pipe->desc->name,
+		buf_name, iout, dev_buf_out, dev_buf_in);
+
 	iout->crop.left = 0;
 	iout->crop.top = 0;
 	iout->crop.width = dev_buf_in->fmt.fmt.pix_mp.width;
@@ -1128,7 +1173,7 @@ static int fill_output_ipi_param(struct mtk_dip_pipe *dip_pipe,
 	iout->crop.top_subpix = 0;
 	iout->crop.width_subpix = 0;
 	iout->crop.height_subpix = 0;
-	iout->rotation = dev_buf_out->rotation;
+	iout->rotation = 0;
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"%s: buf(%s) IPI-ext:c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
@@ -1150,12 +1195,97 @@ static int fill_output_ipi_param(struct mtk_dip_pipe *dip_pipe,
 	return ret;
 }
 
+static u32 dip_to_fixed(u32 *r, struct v4l2_fract *f)
+{
+	u32 q;
+
+	if (f->denominator == 0) {
+		*r = 0;
+		return 0;
+	}
+
+	q = f->numerator / f->denominator;
+	*r = (((u64)f->numerator - q * f->denominator) << IMG_SUBPIXEL_SHIFT)
+		/ f->denominator;
+	return q;
+}
+
+static void dip_set_src_crop(struct img_crop *c, struct mtk_dip_crop *crop)
+{
+	c->left = crop->c.left
+		+ dip_to_fixed(&c->left_subpix, &crop->left_subpix);
+	c->top = crop->c.top
+		+ dip_to_fixed(&c->top_subpix, &crop->top_subpix);
+	c->width = crop->c.width
+		+ dip_to_fixed(&c->width_subpix, &crop->width_subpix);
+	c->height = crop->c.height
+		+ dip_to_fixed(&c->height_subpix, &crop->height_subpix);
+}
+
+static void dip_set_orientation(struct img_output *out,
+				s32 rotation, bool hflip, bool vflip)
+{
+	u8 flip = 0;
+
+	if (hflip)
+		flip ^= 1;
+	if (vflip) {
+		/*
+		 * A vertical flip is equivalent to
+		 * a 180-degree rotation with a horizontal flip
+		 */
+		rotation += 180;
+		flip ^= 1;
+	}
+
+	out->rotation = rotation % 360;
+	if (flip != 0)
+		out->flags |= IMG_CTRL_FLAG_HFLIP;
+	else
+		out->flags &= ~IMG_CTRL_FLAG_HFLIP;
+}
+
+static void dip_set_crop_config(struct mtk_dip_dev *dip_dev,
+				struct mtk_dip_dev_buffer *dev_buf_out,
+				struct img_output *iout, char *buf_name)
+{
+	iout->buffer.format.width = dev_buf_out->compose.width;
+	iout->buffer.format.height = dev_buf_out->compose.height;
+
+	dip_set_src_crop(&iout->crop, &dev_buf_out->crop);
+
+	dev_dbg(&dip_dev->pdev->dev,
+		"IPI-ext(%s):c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
+		buf_name, iout->crop.left, iout->crop.top,
+		iout->crop.width,
+		iout->crop.height);
+
+	dev_dbg(&dip_dev->pdev->dev,
+		"c_ls(%d),c_ts(%d),c_ws(%d),c_hs(%d)\n",
+		iout->crop.left_subpix,
+		iout->crop.top_subpix,
+		iout->crop.width_subpix, iout->crop.height_subpix);
+}
+
+static void dip_set_rotate_config(struct mtk_dip_dev *dev_ctx,
+				  struct mtk_dip_dev_buffer *dev_buf_in,
+				  struct mtk_dip_dev_buffer *dev_buf_out,
+				  struct img_output *iout, char *buf_name)
+{
+	dip_set_orientation(iout, dev_buf_out->rotation,
+			    dev_buf_out->hflip, dev_buf_out->vflip);
+
+	dev_dbg(&dev_ctx->pdev->dev,
+		"IPI-ext(%s)r(%d)\n", buf_name, iout->rotation);
+}
+
 int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 			   struct mtk_dip_pipe_job_info *pipe_job_info)
 {
 	struct platform_device *pdev = dip_pipe->dip_dev->pdev;
 	int ret;
 	int out_img_buf_idx;
+	int in_img_buf_idx;
 	struct img_ipi_frameparam dip_param;
 	struct mtk_dip_dev_buffer *dev_buf_in;
 	struct mtk_dip_dev_buffer *dev_buf_out;
@@ -1191,8 +1321,6 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	memset(&dip_param, 0, sizeof(struct img_ipi_frameparam));
 
 	dip_param.index = pipe_job_info->id;
-	dip_param.num_outputs = pipe_job_info->num_img_capture_bufs;
-	dip_param.num_inputs = pipe_job_info->num_img_output_bufs;
 	dip_param.type = STREAM_ISP_IC;
 
 	/* Tuning buffer */
@@ -1217,12 +1345,14 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	}
 
 	/* Raw-in buffer */
+	in_img_buf_idx = 0;
 	dev_buf_in =
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT];
 	if (dev_buf_in) {
-		struct img_input *iin = &dip_param.inputs[0];
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
 
 		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "RAW");
+		in_img_buf_idx++;
 	}
 
 	out_img_buf_idx = 0;
@@ -1235,6 +1365,10 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 
 		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
 				      dev_buf_in, "MDP0");
+		dip_set_crop_config(dip_pipe->dip_dev, dev_buf_out, iout,
+				    "MPD0");
+		dip_set_rotate_config(dip_pipe->dip_dev, dev_buf_in,
+				      dev_buf_out, iout, "MPD0");
 		out_img_buf_idx++;
 	}
 
@@ -1246,8 +1380,62 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 
 		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
 				      dev_buf_in, "MDP1");
+		dip_set_crop_config(dip_pipe->dip_dev, dev_buf_out, iout,
+				    "MPD1");
 		out_img_buf_idx++;
 	}
+
+	/* IMG2O buffer */
+	dev_buf_out =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE];
+	if (dev_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
+				      dev_buf_in,  "IMG2O");
+		out_img_buf_idx++;
+	}
+
+	/* IMG3O buffer */
+	dev_buf_out =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE];
+	if (dev_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
+				      dev_buf_in,  "IMG3O");
+		out_img_buf_idx++;
+	}
+
+	/* VIPI buffer */
+	dev_buf_in =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT];
+	if (dev_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "VIPI");
+		in_img_buf_idx++;
+	}
+
+	/* LCEI buffer */
+	dev_buf_in =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT];
+	if (dev_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "LCEI");
+		in_img_buf_idx++;
+	}
+
+	dip_param.num_outputs = out_img_buf_idx;
+	dip_param.num_inputs = in_img_buf_idx;
+
+	dev_dbg(&pdev->dev, "%s:%s: dip frame buf(frame=%d), img-in(%d), img-out(%d):\n",
+		__func__,
+		dip_pipe->desc->name,
+		pipe_job_info->id,
+		dip_param.num_inputs,
+		dip_param.num_outputs);
 
 	ret = mtk_dip_hw_enqueue(&dip_pipe->dip_dev->dip_hw, &dip_param);
 

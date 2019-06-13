@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0098c160_f302e31e",
+        "filename": "drivers/net/wireless/marvell/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-06-13T16:40:40Z",
+      "side": 1,
+      "message": "these probably all should have been \u0027total_ie_len\u0027. but that\u0027s not functional change, just a readability change, so I\u0027ll make that suggestion upstream if anywhere",
+      "range": {
+        "startLine": 1272,
+        "startChar": 7,
+        "endLine": 1272,
+        "endChar": 22
+      },
+      "revId": "9ace2608ed412b14f067942251a7b2bd8cc4ecfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8153af84_6cc4eeeb",
+        "filename": "drivers/net/wireless/marvell/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-06-13T16:40:40Z",
+      "side": 1,
+      "message": "reading the spec, I\u0027m not totally sure this IE is actually correct. So there\u0027s a chance that we\u0027d be rejecting valid headers. I\u0027d have to look closer.",
+      "range": {
+        "startLine": 1364,
+        "startChar": 43,
+        "endLine": 1364,
+        "endChar": 51
+      },
+      "revId": "9ace2608ed412b14f067942251a7b2bd8cc4ecfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -98,6 +98,11 @@ struct mtk_dip_hw_mdpcb_work {
 	struct img_ipi_frameparam *frameparams;
 };
 
+struct mtk_dip_hw_pm_work {
+	struct delayed_work work;
+	struct mtk_dip_hw *dip_hw;
+};
+
 struct mtk_dip_hw_clk {
 	struct clk *img_larb5;
 	struct clk *img_dip;
@@ -144,8 +149,11 @@ struct mtk_dip_hw {
 	atomic_t dip_user_cnt;
 	/* driver internal state */
 	atomic_t dip_state;
+	int abnormal_stop;
 	/* To serialize request opertion to DIP co-procrosser and hadrware */
 	struct mutex hw_op_lock;
+	/* To restrict the max number of request be send to SCP */
+	struct semaphore sem;
 };
 
 int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,

@@ -22,6 +22,30 @@
       "revId": "2d60d0cd3d00bf7e00c3d4fc72b6f8d218b30fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89186f93_a46e42cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-13T19:04:46Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md  also recommends \"BACKPORT: FROMLIST/FROMGIT\"",
+      "parentUuid": "a14e64dc_5f831741",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2d60d0cd3d00bf7e00c3d4fc72b6f8d218b30fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

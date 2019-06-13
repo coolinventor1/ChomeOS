@@ -35,10 +35,15 @@
 
 #define MTK_DIP_VIDEO_NODE_ID_RAW_OUT			0
 #define MTK_DIP_VIDEO_NODE_ID_TUNING_OUT		1
-#define MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM		2
-#define MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE		2
-#define MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE		3
-#define MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM		2
+#define MTK_DIP_VIDEO_NODE_ID_VIPI_OUT			2
+#define MTK_DIP_VIDEO_NODE_ID_LCEI_OUT			3
+#define MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM		4
+
+#define MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE		4
+#define MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE		5
+#define MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE		6
+#define MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE		7
+#define MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM		4
 #define MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM \
 	(MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM + \
 	MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM)
@@ -116,6 +121,14 @@ struct mtk_dip_pipe_job_info {
 	struct list_head list;
 };
 
+struct mtk_dip_crop {
+	struct v4l2_rect	c;
+	struct v4l2_fract	left_subpix;
+	struct v4l2_fract	top_subpix;
+	struct v4l2_fract	width_subpix;
+	struct v4l2_fract	height_subpix;
+};
+
 struct mtk_dip_dev_buffer {
 	struct vb2_v4l2_buffer vbb;
 	struct v4l2_format fmt;
@@ -125,7 +138,11 @@ struct mtk_dip_dev_buffer {
 	dma_addr_t isp_daddr;
 	dma_addr_t scp_daddr;
 	unsigned int buffer_usage;
+	struct mtk_dip_crop crop;
+	struct v4l2_rect compose;
 	int rotation;
+	bool hflip;
+	bool vflip;
 	struct list_head list;
 };
 
@@ -154,6 +171,7 @@ struct mtk_dip_video_device_desc {
 	int default_height;
 	const struct v4l2_ioctl_ops *ops;
 	int default_fmt_idx;
+	int dma_port;
 };
 
 struct mtk_dip_dev_queue {
@@ -161,9 +179,6 @@ struct mtk_dip_dev_queue {
 	/* Serializes vb2 queue and video device operations */
 	struct mutex lock;
 	struct mtk_dip_dev_format *dev_fmt;
-	/* Firmware uses buffer_usage to select suitable DMA ports */
-	unsigned int buffer_usage;
-	int rotation;
 };
 
 struct mtk_dip_video_device {
@@ -177,6 +192,9 @@ struct mtk_dip_video_device {
 	int enabled;
 	struct mtk_dip_video_device_desc *desc;
 	atomic_t sequence;
+	struct v4l2_rect crop;
+	struct v4l2_rect compose;
+	int rotation;
 };
 
 struct mtk_dip_pipe {

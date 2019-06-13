@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ee1e098_e227cfe7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-06-13T10:55:21Z",
+      "side": 1,
+      "message": "Since this is actually for wifi\u0027s power sequence, does wifi_pwrseq make more sense?",
+      "range": {
+        "startLine": 365,
+        "startChar": 16,
+        "endLine": 365,
+        "endChar": 27
+      },
+      "revId": "a8e71ede6a59ceaafbb5ea096d2018e9d80bd1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1addd78_ad09b1b3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-06-13T10:55:21Z",
+      "side": 1,
+      "message": "I think it\u0027s active low on P1?\nhttps://docs.google.com/spreadsheets/d/199-jIIxA8_654TyFwC870Lz7nAg05GfEETlp3swaTEA/edit#gid\u003d1336524366\u0026range\u003dH121",
+      "range": {
+        "startLine": 657,
+        "startChar": 3,
+        "endLine": 657,
+        "endChar": 14
+      },
+      "revId": "a8e71ede6a59ceaafbb5ea096d2018e9d80bd1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

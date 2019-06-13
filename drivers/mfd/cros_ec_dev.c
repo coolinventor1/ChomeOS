@@ -92,6 +92,9 @@ static const struct mfd_cell cros_ec_rtc_cells[] = {
 static const struct mfd_cell cros_usbpd_charger_cells[] = {
 	{ .name = "cros-usbpd-charger", },
 	{ .name = "cros-usbpd-logger", },
+#ifndef CONFIG_ACPI
+	{ .name = "cros-ec-pd-notify", },
+#endif
 };
 
 static const struct cros_feature_to_cells cros_subdevices[] = {

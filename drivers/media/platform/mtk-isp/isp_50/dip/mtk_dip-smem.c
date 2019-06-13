@@ -210,7 +210,7 @@ int mtk_dip_smem_alloc_dev_init(struct mtk_dip_smem_dev *smem_dev,
 	struct device *dev;
 	struct device_node *node;
 	struct iommu_domain *smem_dom;
-	struct resource r;
+	struct reserved_mem *r_mem;
 	phys_addr_t reserved_mem_base;
 	phys_addr_t addr;
 	int reserved_mem_size;
@@ -245,12 +245,14 @@ int mtk_dip_smem_alloc_dev_init(struct mtk_dip_smem_dev *smem_dev,
 		return -EINVAL;
 	}
 
-	ret = of_address_to_resource(node, 0, &r);
-	if (ret)
+	r_mem = of_reserved_mem_lookup(node);
+	if (!r_mem) {
+		dev_err(parent, "of_reserved_mem_lookup failed\n");
 		return ret;
+	}
 
-	reserved_mem_base = r.start;
-	reserved_mem_size = resource_size(&r);
+	reserved_mem_base = r_mem->base;
+	reserved_mem_size = r_mem->size;
 	sgt = &smem_dev->sgt;
 	size_align = round_down(reserved_mem_size, PAGE_SIZE);
 	n_pages = size_align >> PAGE_SHIFT;

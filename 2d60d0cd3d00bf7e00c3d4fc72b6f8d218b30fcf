@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bf37f775_ff535c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-13T20:03:16Z",
+      "side": 1,
+      "message": "Done, plus this is now actually FROMGIT, so I changed that.",
+      "parentUuid": "89186f93_a46e42cc",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2d60d0cd3d00bf7e00c3d4fc72b6f8d218b30fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb6dc7d_9e889e6f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "2d60d0cd3d00bf7e00c3d4fc72b6f8d218b30fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a5e0c4_fa0d97b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-13T20:03:16Z",
+      "side": 1,
+      "message": "Whoops, just saw this, I\u0027ll tweak this now",
+      "parentUuid": "7bb6dc7d_9e889e6f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "2d60d0cd3d00bf7e00c3d4fc72b6f8d218b30fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

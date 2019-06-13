@@ -82,6 +82,153 @@ static int mtk_dip_subdev_subscribe_event(struct v4l2_subdev *subdev,
 	}
 }
 
+static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
+				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_format *fmt)
+{
+	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
+	struct v4l2_mbus_framefmt *mf;
+
+	u32 pad = fmt->pad;
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
+		fmt->format = dip_pipe->nodes[pad].pad_fmt;
+	} else {
+		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+		fmt->format = *mf;
+	}
+
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"get(try:%d) node:%s(pad:%d)fmt: %dx%d",
+		fmt->which, dip_pipe->nodes[pad].desc->name, pad,
+		fmt->format.width, fmt->format.height);
+
+	return 0;
+}
+
+static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
+				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_format *fmt)
+{
+	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
+	struct v4l2_mbus_framefmt *mf;
+	u32 pad = fmt->pad;
+
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev, "set(try:%d) node:%s(pad:%d)fmt: %dx%d",
+		fmt->which, dip_pipe->nodes[pad].desc->name, pad,
+		fmt->format.width, fmt->format.height);
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+	else
+		mf = &dip_pipe->nodes[pad].pad_fmt;
+
+	fmt->format.code = mf->code;
+
+	/* Clamp the w and h based on the hardware capabilities */
+	if (dip_pipe->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
+		fmt->format.width = clamp(fmt->format.width,
+					  MTK_DIP_CAPTURE_MIN_WIDTH,
+					  MTK_DIP_CAPTURE_MAX_WIDTH);
+		fmt->format.height = clamp(fmt->format.height,
+					   MTK_DIP_CAPTURE_MIN_HEIGHT,
+					   MTK_DIP_CAPTURE_MAX_HEIGHT);
+	} else {
+		fmt->format.width = clamp(fmt->format.width,
+					  MTK_DIP_OUTPUT_MIN_WIDTH,
+					  MTK_DIP_OUTPUT_MAX_WIDTH);
+		fmt->format.height = clamp(fmt->format.height,
+					   MTK_DIP_OUTPUT_MIN_WIDTH,
+					   MTK_DIP_OUTPUT_MAX_WIDTH);
+	}
+
+	*mf = fmt->format;
+
+	return 0;
+}
+
+static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
+					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_selection *sel)
+{
+	struct v4l2_rect *try_sel, *r;
+	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
+
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"get subdev %s sel which %d target 0x%4x rect [%dx%d]",
+		dip_pipe->desc->name, sel->which, sel->target,
+		sel->r.width, sel->r.height);
+
+	if (sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
+	    sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"g_select failed(%s:%d):not support\n",
+			dip_pipe->nodes[sel->pad].desc->name, sel->pad);
+		return -EINVAL;
+	}
+
+	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP:
+		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		r = &dip_pipe->nodes[sel->pad].crop;  /* effective resolution */
+		break;
+	default:
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"s_select failed(%s:%d):target(%d) not support\n",
+			dip_pipe->nodes[sel->pad].desc->name, sel->pad,
+			sel->target);
+		return -EINVAL;
+	}
+
+	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
+		sel->r = *try_sel;
+	else
+		sel->r = *r;
+
+	return 0;
+}
+
+static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
+					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_selection *sel)
+{
+	struct v4l2_rect *rect, *try_sel;
+	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
+
+	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		"set subdev %s sel which %d target 0x%4x rect [%dx%d]",
+		dip_pipe->desc->name, sel->which, sel->target,
+		sel->r.width, sel->r.height);
+
+	if (sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
+	    sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"g_select failed(%s:%d):not support\n",
+			dip_pipe->nodes[sel->pad].desc->name, sel->pad);
+		return -EINVAL;
+	}
+
+	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP:
+		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		rect = &dip_pipe->nodes[sel->pad].crop;
+		break;
+	default:
+		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+			"s_select failed(%s:%d):target(%d) not support\n",
+			dip_pipe->nodes[sel->pad].desc->name, sel->pad,
+			sel->target);
+		return -EINVAL;
+	}
+
+	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
+		*try_sel = sel->r;
+	else
+		*rect = sel->r;
+
+	return 0;
+}
+
 static int mtk_dip_link_setup(struct media_entity *entity,
 			      const struct media_pad *local,
 			      const struct media_pad *remote, u32 flags)
@@ -382,8 +529,18 @@ static int mtk_dip_videoc_s_fmt(struct file *file, void *fh,
 
 	ret = mtk_dip_videoc_try_fmt(file, fh, f);
 
-	if (!ret)
+	if (!ret) {
 		node->vdev_fmt = *f;
+		/* reset crop setting of nodes */
+		node->crop.left = 0;
+		node->crop.top = 0;
+		node->crop.width = f->fmt.pix_mp.width;
+		node->crop.height = f->fmt.pix_mp.height;
+		node->compose.left = 0;
+		node->compose.top = 0;
+		node->compose.width = f->fmt.pix_mp.width;
+		node->compose.height = f->fmt.pix_mp.height;
+	}
 
 	return 0;
 }
@@ -494,9 +651,18 @@ static const struct v4l2_subdev_video_ops mtk_dip_subdev_video_ops = {
 	.s_stream = mtk_dip_subdev_s_stream,
 };
 
+static const struct v4l2_subdev_pad_ops mtk_dip_subdev_pad_ops = {
+	.link_validate = v4l2_subdev_link_validate_default,
+	.get_fmt = mtk_dip_subdev_get_fmt,
+	.set_fmt = mtk_dip_subdev_set_fmt,
+	.get_selection = mtk_dip_subdev_get_selection,
+	.set_selection = mtk_dip_subdev_set_selection,
+};
+
 static const struct v4l2_subdev_ops mtk_dip_subdev_ops = {
 	.core = &mtk_dip_subdev_core_ops,
 	.video = &mtk_dip_subdev_video_ops,
+	.pad = &mtk_dip_subdev_pad_ops,
 };
 
 static const struct media_entity_operations mtk_dip_media_ops = {
@@ -1007,6 +1173,18 @@ static struct mtk_dip_dev_format fw_param_fmts[] = {
 	},
 };
 
+static struct mtk_dip_dev_format lcei_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_MTISP_B8,
+			.mdp_color = MDP_COLOR_BAYER8,
+			.depth = { 8 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	},
+};
+
 static struct mtk_dip_dev_format in_fmts[] = {
 	{
 		.fmt.img = {
@@ -1070,7 +1248,67 @@ static struct mtk_dip_dev_format in_fmts[] = {
 	}
 };
 
-static struct mtk_dip_dev_format out_fmts[] = {
+static struct mtk_dip_dev_format mdp_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_VYUY,
+			.mdp_color = MDP_COLOR_VYUY,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YUYV,
+			.mdp_color = MDP_COLOR_YUYV,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YVYU,
+			.mdp_color = MDP_COLOR_YVYU,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YVU420,
+			.mdp_color = MDP_COLOR_YV12,
+			.depth = { 12 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_NV12,
+			.mdp_color = MDP_COLOR_NV12,
+			.depth = { 12 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	}
+};
+
+static struct mtk_dip_dev_format img2_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YUYV,
+			.mdp_color = MDP_COLOR_YUYV,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+};
+
+static struct mtk_dip_dev_format img3_fmts[] = {
 	{
 		.fmt.img = {
 			.pixelformat = V4L2_PIX_FMT_VYUY,
@@ -1139,6 +1377,7 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 0,
 		.description = "Main image source",
 	},
 	{
@@ -1153,8 +1392,44 @@ static struct mtk_dip_video_device_desc
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.dma_port = 0xf,
 		.description = "Tuning data",
 	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
+		.name = "Vipi Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.default_enable = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 1,
+		.description = "Vipi image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
+		.name = "LCEI Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.default_enable = 0,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 2,
+		.description = "Vipi image source",
+	},
+
 };
 
 static struct mtk_dip_video_device_desc
@@ -1173,22 +1448,58 @@ static struct mtk_dip_video_device_desc
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 0,
 		.description = "Source image to be process",
 
 	},
 	{
 		.id = MTK_DIP_VIDEO_NODE_ID_TUNING_OUT,
 		.name = "Tuning",
-		.dynamic = 0,
 		.cap = V4L2_CAP_META_OUTPUT,
 		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
+		.dynamic = 0,
 		.smem_alloc = 1,
 		.default_enable = 0,
 		.fmts = fw_param_fmts,
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.dma_port = 0xf,
 		.description = "Tuning data for image enhancement",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
+		.name = "Vipi Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.default_enable = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 1,
+		.description = "Vipi image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
+		.name = "LCEI Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.default_enable = 0,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.dma_port = 2,
+		.description = "Vipi image source",
 	},
 };
 
@@ -1201,13 +1512,13 @@ static struct mtk_dip_video_device_desc
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
 		.dynamic = 1,
 		.smem_alloc = 0,
-		.default_enable = 1,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
 		.default_fmt_idx = 1,
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 0,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1217,13 +1528,45 @@ static struct mtk_dip_video_device_desc
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
 		.dynamic = 1,
 		.smem_alloc = 0,
-		.default_enable = 0,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
 		.default_fmt_idx = 1,
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 0,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE,
+		.name = "IMG2",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.fmts = img2_fmts,
+		.num_fmts = ARRAY_SIZE(img2_fmts),
+		.default_fmt_idx = 0,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 1,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE,
+		.name = "IMG3",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.dynamic = 1,
+		.smem_alloc = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.dma_port = 2,
 		.description = "Output quality enhanced image",
 
 	},

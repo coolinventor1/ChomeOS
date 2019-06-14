@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "407bf471_6e9f7bc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-06-14T03:37:11Z",
+      "side": 1,
+      "message": "The format should be \"b:128805085, b:133641908\".\nHowever, this CL is only for b:133641908, since driver still prints a lot of \"ath10k_sdio mmc1:0001:1: Got RX ind from invalid peer: 65535\" and \"ath10k_sdio mmc1:0001:1: MPDU range status: 10\"",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "5a21ee5ab3f3d862b1b2b8aaa4cf4e745f9b5960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

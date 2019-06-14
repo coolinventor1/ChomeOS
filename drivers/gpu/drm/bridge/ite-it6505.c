@@ -915,21 +915,23 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 static int it6505_send_video_infoframe(struct it6505 *it6505,
 				       struct hdmi_avi_infoframe *frame)
 {
-	u8 buffer[HDMI_INFOFRAME_HEADER_SIZE + HDMI_AVI_INFOFRAME_SIZE];
-	int err;
+	u8 buffer[HDMI_INFOFRAME_SIZE(AVI)];
+	int err, len;
 	struct device *dev = &it6505->client->dev;
 
-	err = hdmi_avi_infoframe_pack(frame, buffer, sizeof(buffer));
-	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to pack AVI infoframe: %d\n", err);
-		return err;
+	len = hdmi_avi_infoframe_pack(frame, buffer, sizeof(buffer));
+	if (len < 0) {
+		DRM_DEV_ERROR(dev, "Failed to pack AVI infoframe: %d\n", len);
+		return len;
 	}
 
 	err = dptxset(it6505, 0xe8, 1, 0);
 	if (err)
 		return err;
 
-	err = regmap_bulk_write(it6505->regmap, 0xe9, buffer, frame->length);
+	err = regmap_bulk_write(it6505->regmap, 0xe9,
+				buffer + HDMI_INFOFRAME_HEADER_SIZE,
+				len - HDMI_INFOFRAME_HEADER_SIZE);
 	if (err)
 		return err;
 

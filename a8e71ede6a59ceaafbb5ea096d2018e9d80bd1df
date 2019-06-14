@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16a1652f_fae099d4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-14T01:33:37Z",
+      "side": 1,
+      "message": "Yeah I hesitated, but I agree. Changed.",
+      "parentUuid": "7ee1e098_e227cfe7",
+      "range": {
+        "startLine": 365,
+        "startChar": 16,
+        "endLine": 365,
+        "endChar": 27
+      },
+      "revId": "a8e71ede6a59ceaafbb5ea096d2018e9d80bd1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1addd78_ad09b1b3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-13T10:55:21Z",
       "side": 1,
       "message": "I think it\u0027s active low on P1?\nhttps://docs.google.com/spreadsheets/d/199-jIIxA8_654TyFwC870Lz7nAg05GfEETlp3swaTEA/edit#gid\u003d1336524366\u0026range\u003dH121",
+      "range": {
+        "startLine": 657,
+        "startChar": 3,
+        "endLine": 657,
+        "endChar": 14
+      },
+      "revId": "a8e71ede6a59ceaafbb5ea096d2018e9d80bd1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750b294c_b7ae6d8e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-14T01:33:37Z",
+      "side": 1,
+      "message": "Confusing. So we checked with Ayo and the _naming_ was wrong on P1.\n\nAlso, we used to have output-high on all revisions (pins_wlan_en), and that worked fine, so the polarity is the same on rev1, rev2, and krane-rev3.",
+      "parentUuid": "b1addd78_ad09b1b3",
       "range": {
         "startLine": 657,
         "startChar": 3,

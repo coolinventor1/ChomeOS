@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f54b0c72_f5fa31ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-14T01:54:33Z",
+      "side": 1,
+      "message": "Done. I wonder if we should add g72, like mt8183-g72-mali. Maybe not.",
+      "parentUuid": "310dab2d_b1e25045",
+      "range": {
+        "startLine": 1351,
+        "startChar": 16,
+        "endLine": 1351,
+        "endChar": 34
+      },
+      "revId": "8eccaaf606e4b7c57b7a3f50a4f72507a0ce1605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df88d544_cbb35759",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f6b0916_385db684",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-14T01:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df88d544_cbb35759",
+      "range": {
+        "startLine": 1357,
+        "startChar": 3,
+        "endLine": 1357,
+        "endChar": 41
+      },
+      "revId": "8eccaaf606e4b7c57b7a3f50a4f72507a0ce1605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5d4d69b_0e81c000",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "8eccaaf606e4b7c57b7a3f50a4f72507a0ce1605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a09224_f65fe8b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-14T01:54:33Z",
+      "side": 1,
+      "message": "Done, also in the OPP table below.",
+      "parentUuid": "b5d4d69b_0e81c000",
+      "range": {
+        "startLine": 1358,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 4
+      },
+      "revId": "8eccaaf606e4b7c57b7a3f50a4f72507a0ce1605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

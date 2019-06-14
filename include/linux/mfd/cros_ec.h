@@ -51,4 +51,10 @@ struct cros_ec_dev {
  */
 int cros_ec_check_features(struct cros_ec_dev *ec, int feature);
 
+/*
+ * Return the number of MEMS sensors supported.
+ * Return < 0 in case of error.
+ */
+int cros_ec_get_sensor_count(struct cros_ec_dev *ec);
+
 #endif /* __LINUX_MFD_CROS_EC_H */

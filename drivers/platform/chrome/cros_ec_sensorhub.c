@@ -25,9 +25,12 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 
+#include <linux/platform_data/cros_ec_sensorhub.h>
+
 #define DRV_NAME		"cros-ec-sensorhub"
 
-static void cros_ec_sensors_register(struct cros_ec_dev *ec)
+static int cros_ec_sensors_register(struct device *dev,
+		struct cros_ec_dev *ec)
 {
 	int ret, i, id, sensor_num;
 	struct mfd_cell *sensor_cells;
@@ -39,7 +42,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 
 	sensor_num = cros_ec_get_sensor_count(ec);
 	if (sensor_num <= 0) {
-		dev_err(ec->dev,
+		dev_err(dev,
 			"Unable to retrieve sensor information (err:%d)\n",
 			sensor_num);
 		return sensor_num;
@@ -50,7 +53,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	 */
 	msg = kzalloc(sizeof(struct cros_ec_command) +
 		      max(sizeof(*params), sizeof(*resp)), GFP_KERNEL);
-	if (msg == NULL) {
+	if (!msg) {
 		ret = -ENOMEM;
 		goto error;
 	}
@@ -67,7 +70,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	 */
 	sensor_cells = kcalloc(sensor_num + 2, sizeof(struct mfd_cell),
 			       GFP_KERNEL);
-	if (sensor_cells == NULL) {
+	if (!sensor_cells)
 		ret = -ENOMEM;
 		goto error;
 	}
@@ -75,7 +78,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	sensor_platforms = kcalloc(sensor_num,
 				   sizeof(struct cros_ec_sensor_platform),
 				   GFP_KERNEL);
-	if (sensor_platforms == NULL) {
+	if (!sensor_platforms) {
 		ret = -ENOMEM;
 		goto error_platforms;
 	}
@@ -88,7 +91,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		params->info.sensor_num = i;
 		ret = cros_ec_cmd_xfer_status(ec->ec_dev, msg);
 		if (ret < 0) {
-			dev_warn(ec->dev, "no info for EC sensor %d : %d/%d\n",
+			dev_warn(dev, "no info for EC sensor %d : %d/%d\n",
 				 i, ret, msg->result);
 			continue;
 		}
@@ -118,11 +121,10 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 			sensor_cells[id].name = "cros-ec-sync";
 			break;
 		default:
-			dev_warn(ec->dev, "unknown type %d\n", resp->info.type);
+			dev_warn(dev, "unknown type %d\n", resp->info.type);
 			continue;
 		}
 		sensor_platforms[id].sensor_num = i;
-		sensor_cells[id].id = sensor_type[resp->info.type];
 		sensor_cells[id].platform_data = &sensor_platforms[id];
 		sensor_cells[id].pdata_size =
 			sizeof(struct cros_ec_sensor_platform);
@@ -145,8 +147,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		id++;
 	}
 
-	ret = mfd_add_devices(hub, 0, sensor_cells, id,
-			      NULL, 0, NULL);
+	ret = mfd_add_hotplug_devices(dev, sensor_cells, id);
 	kfree(sensor_platforms);
 error_platforms:
 	kfree(sensor_cells);
@@ -179,18 +180,26 @@ static int cros_ec_sensorhub_probe(struct platform_device *pdev)
 {
 	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	int ret;
+	struct cros_ec_sensorhub *data =
+		kzalloc(sizeof(struct cros_ec_sensorhub), GFP_KERNEL);
+
+	if (!data)
+		return -ENOMEM;
+
+	data->ec = ec;
+	dev_set_drvdata(&pdev->dev, data);
 
 	/* check whether this EC is a sensor hub. */
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE)) {
-		ret = cros_ec_sensors_register(ec);
+		ret = cros_ec_sensors_register(&pdev->dev, ec);
 	} else {
 		/* Workaroud for older EC firmware */
-		ret = mfd_add_hotplug_devices(ec->dev,
+		ret = mfd_add_hotplug_devices(&pdev->dev,
 				cros_ec_accel_legacy_cells,
 				ARRAY_SIZE(cros_ec_accel_legacy_cells));
 	}
 	if (ret)
-		dev_err(ec->dev, "failed to add EC sensors: error %d\n", ret);
+		dev_err(&pdev->dev, "failed to add EC sensors: error %d\n", ret);
 	return ret;
 }
 

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98fcc0c0_3bc3585f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-14T18:12:46Z",
+      "side": 1,
+      "message": "enumerated",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "e3ef5a73acf409acd797ca643c9bdf25bd1f559c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2471eac2_c43c69e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-14T18:12:46Z",
+      "side": 1,
+      "message": "While interesting to folks with access to \"partner issues\", this should be removed from the commit message.\n\nBetter to update those issues directly with a link to this code change.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "e3ef5a73acf409acd797ca643c9bdf25bd1f559c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ce66cc_883017c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-14T18:12:46Z",
+      "side": 1,
+      "message": "Since this is not any form of cherry-pick, please move the S-o-B line right after the author\u0027s S-o-B.",
+      "revId": "e3ef5a73acf409acd797ca643c9bdf25bd1f559c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

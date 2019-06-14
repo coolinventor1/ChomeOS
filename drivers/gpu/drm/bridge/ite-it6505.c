@@ -871,6 +871,8 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 		goto unregister_connector;
 	}
 
+	schedule_work(&ctx->port->extcon_wq);
+
 	return 0;
 
 unregister_connector:

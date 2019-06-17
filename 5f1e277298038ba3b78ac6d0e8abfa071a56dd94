@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33a1de43_62153228",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-06-17T22:31:21Z",
+      "side": 1,
+      "message": "Why do we detect directly from the chip model? Doesn\u0027t Intel provide an Intel-specific HCI command to test this?",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b006d2_0d767456",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-06-17T22:31:21Z",
+      "side": 1,
+      "message": "Should this be in bredr_init(), (called by __hci_init(). called at line 1428 above), together with the other feature detections? For example, in bredr_init(), there is a call to HCI_OP_READ_LOCAL_FEATURES. I see similarity of the purpose of this initialization part which is to detect local features, so it may be better implemented at the same function.",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

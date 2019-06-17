@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ae628c_89818f9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:42:35Z",
+      "side": 1,
+      "message": "I\u0027m also confused. But if this is just for rev2, the whole definition should be moved there.",
+      "revId": "854f7bebefc58bb8d5112700d0f29019c14f3733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bbf5b89_2562f305",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:42:35Z",
+      "side": 1,
+      "message": "missing pinctrl for GPIO 111",
+      "revId": "854f7bebefc58bb8d5112700d0f29019c14f3733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d797c4d_73584117",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:42:35Z",
+      "side": 1,
+      "message": "missing pinctrl for GPIO 112",
+      "revId": "854f7bebefc58bb8d5112700d0f29019c14f3733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e96f440_584f2fbd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:42:35Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 261,
+        "startChar": 3,
+        "endLine": 261,
+        "endChar": 5
+      },
+      "revId": "854f7bebefc58bb8d5112700d0f29019c14f3733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add06fa5_a67d2bb9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:42:35Z",
+      "side": 1,
+      "message": "alphabetical order",
+      "revId": "854f7bebefc58bb8d5112700d0f29019c14f3733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

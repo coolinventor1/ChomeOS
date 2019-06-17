@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0aa2ce8a_1f2387b4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:40:45Z",
+      "side": 1,
+      "message": "missing pinctrl for GPIO 107.",
+      "revId": "aa3406df9a88b04542f46151b472a7797fdbdb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbfd5a4d_c4104422",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
         "patchSetId": 15
@@ -13,6 +30,23 @@
       "writtenOn": "2019-06-17T08:38:56Z",
       "side": 1,
       "message": "If this is only for rev2, please move the change to rev2 dts.",
+      "revId": "aa3406df9a88b04542f46151b472a7797fdbdb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c38602e3_045432d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:40:45Z",
+      "side": 1,
+      "message": "missing pinctrl for GPIO 110.",
       "revId": "aa3406df9a88b04542f46151b472a7797fdbdb1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -2095,7 +2095,7 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 			if (is_vm_hugetlb_page(vma))
 				continue;
 
-			if (vma->vm_flags & VM_LOCKED)
+			if (vma->vm_flags & (VM_LOCKED|VM_HUGETLB|VM_PFNMAP))
 				continue;
 
 			if (type == RECLAIM_ANON && !vma_is_anonymous(vma))

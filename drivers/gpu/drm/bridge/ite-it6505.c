@@ -214,13 +214,16 @@ static int dptxrd(struct it6505 *it6505, unsigned int reg_addr,
 
 static void it6505_dump(struct it6505 *it6505)
 {
-	unsigned int value[16], i, j;
+	unsigned char buf[16];
+	int i, j, value;
 	struct device *dev = &it6505->client->dev;
 
 	for (i = 0; i <= 0xff; i += 16) {
-		for (j = 0; j < 16; j++)
-			dptxrd(it6505, i + j, value + j);
-		DRM_DEV_DEBUG_DRIVER(dev, "[0x%02x] = %16ph", i, value);
+		for (j = 0; j < 16; j++) {
+			dptxrd(it6505, i + j, &value);
+			buf[j] = value;
+		}
+		DRM_DEV_DEBUG_DRIVER(dev, "[0x%02x] = %16ph", i, buf);
 	}
 }
 

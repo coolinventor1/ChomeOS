@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbfd5a4d_c4104422",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:38:56Z",
+      "side": 1,
+      "message": "If this is only for rev2, please move the change to rev2 dts.",
+      "revId": "aa3406df9a88b04542f46151b472a7797fdbdb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad24111d_b8b0ee2c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-17T08:38:56Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 275,
+        "startChar": 2,
+        "endLine": 275,
+        "endChar": 5
+      },
+      "revId": "aa3406df9a88b04542f46151b472a7797fdbdb1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

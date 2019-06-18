@@ -2189,12 +2189,23 @@ static void it6505_bridge_enable(struct drm_bridge *bridge)
 	dptx_sys_chg(ctx, SYS_HPD);
 }
 
+static void it6505_bridge_disable(struct drm_bridge *bridge)
+{
+	struct it6505 *ctx = bridge_to_it6505(bridge);
+
+	DRM_DEV_DEBUG_DRIVER(&ctx->client->dev, "inside disable");
+
+	dptx_sys_chg(ctx, SYS_UNPLUG);
+	it6505_int_mask_off(ctx);
+}
+
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.attach = it6505_bridge_attach,
 	.detach = it6505_bridge_detach,
 	.mode_valid = it6505_bridge_mode_valid,
 	.mode_set = it6505_bridge_mode_set,
 	.enable = it6505_bridge_enable,
+	.disable = it6505_bridge_disable,
 };
 
 static void it6505_clear_int(struct it6505 *it6505)

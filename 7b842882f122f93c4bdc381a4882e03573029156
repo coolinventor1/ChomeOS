@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ffa9b8_c75960f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-06-18T07:37:44Z",
+      "side": 1,
+      "message": "This will only work after merging crrev.com/c/1635115. Before that, this command will just return empty",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "7b842882f122f93c4bdc381a4882e03573029156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ad1fc6f_9c45b6d2",
+        "filename": "include/net/bluetooth/hci.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-06-18T07:37:44Z",
+      "side": 1,
+      "message": "nit: 0x0c5b",
+      "range": {
+        "startLine": 1047,
+        "startChar": 40,
+        "endLine": 1047,
+        "endChar": 46
+      },
+      "revId": "7b842882f122f93c4bdc381a4882e03573029156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

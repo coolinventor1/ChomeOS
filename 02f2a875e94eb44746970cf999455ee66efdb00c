@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d07d00bc_3ea72bcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-06-18T22:18:43Z",
+      "side": 1,
+      "message": "The commit message sounds a slight bit confusing to me. This patch changes the way TX latency samples are stored, from per-AC to per-TID. TID is retrieved from the SKB when recording latency stats, so it doesn\u0027t make any assumption about how priority is mapped into TID. The priory mapping is done in Mac80211 driver and currently based 802.1D UP, however, the per TID TX latency stats still works if other priority mapping scheme is used.",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47d3e6a_00909ea8",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-06-18T22:18:43Z",
+      "side": 1,
+      "message": "I suggest use IEEE80211_NUM_TIDS, which is 16.",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa766e9_f768c780",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-06-18T22:18:43Z",
+      "side": 1,
+      "message": "TID has the value from 0-15. 8-15 are used for TSPEC, so mask with 0x7 doesn\u0027t work.",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

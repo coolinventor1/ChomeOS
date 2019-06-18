@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "6d69d0f8_205ac2d0",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-06-18T16:55:45Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation!",
+      "parentUuid": "d19937f7_02cb1d51",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b006d2_0d767456",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -110,6 +128,24 @@
       "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37b8dcc_074c1337",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-06-18T16:55:45Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation!",
+      "parentUuid": "cddf647f_257b3fba",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

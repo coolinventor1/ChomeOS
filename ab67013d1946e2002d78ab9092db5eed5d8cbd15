@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "91a215c2_9d8a06f2",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-18T22:12:22Z",
+      "side": 1,
+      "message": "So? You release the lock, somebody adds or removes data from the buffer, the state is now very different from what it was.\n\nThe pattern:\n\nlock\nfetch copy of the state\nunlock\nact upon the stale copy of the state\n\nis generally very broken. The checks and action should either go into critical section, or fetching does not require to be in critical section (or you need to explain exactly why it is fine to act upon potentially stale data).",
+      "parentUuid": "9e622f13_f1f46bd1",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d17f6cd6_649f329b",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "It could be empty if enqueueing the event above fails. I could instead check the return code from enqueue_events(), if it\u0027s 0 then there is guaranteed to be an event. Which one do you think is better? Regardless, should probably should check for -ENOMEM and if so stop doing everything.\n\nThere was this check so that if a process was waiting for an event in event_poll(), it wouldn\u0027t awake before an event was ready. Do you not think that\u0027s a valid need, or just always wake?",
       "parentUuid": "d17f6cd6_649f329b",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb16968e_877de4b1",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-18T22:12:22Z",
+      "side": 1,
+      "message": "If you want to be fancy you can skip waking up the reader if you did not add anything to the buffer. Do not try to check the state if the buffer itself as it is usually racy, if you wake reader one extra time it is not the end of the world, but not waking reader up when there is actually data is much worse.",
+      "parentUuid": "9f372099_3f914f21",
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

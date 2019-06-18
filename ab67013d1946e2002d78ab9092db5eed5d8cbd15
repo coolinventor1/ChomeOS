@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbae505e_99726c9d",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-18T19:27:24Z",
+      "side": 1,
+      "message": "The lock is useless here, the data will be obsolete the moment you drop the lock.",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17f6cd6_649f329b",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-18T19:27:24Z",
+      "side": 1,
+      "message": "How can it be empty here? Just wake up the reader and have it sort the state out. Extra wakeup is much much better than missed one.",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

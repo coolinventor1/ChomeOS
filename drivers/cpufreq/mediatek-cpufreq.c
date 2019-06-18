@@ -125,7 +125,7 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 				vproc = new_vproc;
 			} else {
 				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram + VOLT_TOL);
+							    MAX_VOLT_LIMIT);
 
 				vproc = vsram - MIN_VOLT_SHIFT;
 			}
@@ -133,10 +133,10 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 				return ret;
 
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    vproc + VOLT_TOL);
+						    MAX_VOLT_LIMIT);
 			if (ret) {
 				regulator_set_voltage(sram_reg, old_vsram,
-						      old_vsram);
+						      MAX_VOLT_LIMIT);
 				return ret;
 			}
 		} while (vproc < new_vproc || vsram < new_vsram);
@@ -163,7 +163,7 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 
 			vproc = max(new_vproc, old_vsram - MAX_VOLT_SHIFT);
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    vproc + VOLT_TOL);
+						    MAX_VOLT_LIMIT);
 			if (ret)
 				return ret;
 
@@ -187,7 +187,7 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 							vsram);
 			} else {
 				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram + VOLT_TOL);
+							    MAX_VOLT_LIMIT);
 			}
 
 			if (ret) {
@@ -208,7 +208,7 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 		return mtk_cpufreq_voltage_tracking(info, vproc);
 	else
 		return regulator_set_voltage(info->proc_reg, vproc,
-					     vproc + VOLT_TOL);
+					     MAX_VOLT_LIMIT);
 }
 
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,

@@ -14,10 +14,13 @@
 
 #include "governor.h"
 
+#define MAX_VOLT_LIMIT		(1150000)
+
 struct cci_devfreq {
 	struct devfreq *devfreq;
 	struct regulator *proc_reg;
 	struct clk *cci_clk;
+	struct mutex lock;
 };
 
 static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
@@ -25,9 +28,26 @@ static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
 {
 	int ret;
 	struct cci_devfreq *cci_df = dev_get_drvdata(dev);
+	struct dev_pm_opp *opp;
+	unsigned long opp_rate, opp_voltage, old_voltage;
 
 	if (!cci_df)
 		return -EINVAL;
+
+	opp_rate = *freq;
+	opp = dev_pm_opp_find_freq_floor(dev, &opp_rate);
+	opp_voltage = dev_pm_opp_get_voltage(opp);
+	dev_pm_opp_put(opp);
+
+	mutex_lock(&cci_df->lock);
+
+	old_voltage = regulator_get_voltage(cci_df->proc_reg);
+
+	// scale up: set voltage first then freq
+	if (opp_voltage > old_voltage) {
+		regulator_set_voltage(cci_df->proc_reg, opp_voltage,
+						MAX_VOLT_LIMIT);
+	}
 
 	ret = clk_set_rate(cci_df->cci_clk, *freq);
 	if (ret) {
@@ -35,6 +55,14 @@ static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
 		       ret);
 		return ret;
 	}
+
+	// scale down: set freq first then voltage
+	if (opp_voltage < old_voltage) {
+		regulator_set_voltage(cci_df->proc_reg, opp_voltage,
+						MAX_VOLT_LIMIT);
+	}
+
+	mutex_unlock(&cci_df->lock);
 
 	return 0;
 }
@@ -75,6 +103,8 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 		dev_err(cci_dev, "Fail to init CCI OPP table: %d\n", ret);
 		return ret;
 	}
+
+	mutex_init(&cci_df->lock);
 
 	platform_set_drvdata(pdev, cci_df);
 

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "00a55575_1f5dd36b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-06-18T05:52:23Z",
+      "side": 1,
+      "message": "nit: ID",
+      "range": {
+        "startLine": 7,
+        "startChar": 62,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33a1de43_62153228",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -30,6 +53,24 @@
       "writtenOn": "2019-06-18T05:49:34Z",
       "side": 1,
       "message": "Yoni would like me to use a black list for all vendors. Please also refer to our email thread \"About hiding Erroneous Data Reporting flag\" for more context. Thanks!",
+      "parentUuid": "33a1de43_62153228",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19937f7_02cb1d51",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-06-18T05:52:23Z",
+      "side": 1,
+      "message": "This is a tradeoff we need to make between detecting the controllers in realtime and backlisting the unsupported controllers statically. In this case, I vote for having a back list instead of querying the controller info for the following reason.\n1) We are not expecting the growth on this list down the road when new controllers are introduced to CrOS, since we plan to add WBS support in AVL. This CL will include only old controller.\n2) The commands to query the chip model may be different when it comes to different vendors, which introduce complication to kernel code while VID and PID are already available.",
       "parentUuid": "33a1de43_62153228",
       "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

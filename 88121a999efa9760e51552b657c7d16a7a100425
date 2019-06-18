@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd63eb7_891e211a",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-06-18T06:05:02Z",
+      "side": 1,
+      "message": "Is it better that we store an max element in mtk_emi struct{}, so that we don\u0027t need to scan entire array to find max? Though array size only 67. this max element can be update in emi_update_bw_array()",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "88121a999efa9760e51552b657c7d16a7a100425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9234c0c_23893f61",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-06-18T06:05:02Z",
+      "side": 1,
+      "message": "Is the sequence important for emi_update_bw_array? If not, we don\u0027t need to memmove.\nOr if the sequence is important, is adding a pointer point(point to oldest element) to current head of array better? So we can O(1) update.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 59
+      },
+      "revId": "88121a999efa9760e51552b657c7d16a7a100425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

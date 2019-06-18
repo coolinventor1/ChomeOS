@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64e483a3_a048f823",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-18T05:49:34Z",
+      "side": 1,
+      "message": "Yoni would like me to use a black list for all vendors. Please also refer to our email thread \"About hiding Erroneous Data Reporting flag\" for more context. Thanks!",
+      "parentUuid": "33a1de43_62153228",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b006d2_0d767456",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-17T22:31:21Z",
       "side": 1,
       "message": "Should this be in bredr_init(), (called by __hci_init(). called at line 1428 above), together with the other feature detections? For example, in bredr_init(), there is a call to HCI_OP_READ_LOCAL_FEATURES. I see similarity of the purpose of this initialization part which is to detect local features, so it may be better implemented at the same function.",
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddf647f_257b3fba",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-18T05:49:34Z",
+      "side": 1,
+      "message": "__hci_init() goes through all of the init1, init2, init3, and init4 procedures to bring up the controller. The br_edr() is part of the init2 procedure. All these procedures are *required* to succeed in order to bring up the controller.\n\nHowever, the check_wide_band_speech_capability(), which will includes a HCI_OP_WRITE_ERR_DATA_REPORT HCI cmd in next patch, is allowed to fail. This is the reason why we are placing this wbs function out of __hci_init(). Thanks.",
+      "parentUuid": "14b006d2_0d767456",
       "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

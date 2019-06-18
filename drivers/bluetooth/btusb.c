@@ -2311,9 +2311,27 @@ static int btusb_setup_intel_new(struct hci_dev *hdev)
 
 	/* Start firmware downloading and get boot parameter */
 	err = btintel_download_firmware(hdev, fw, &boot_param);
-	if (err < 0)
-		goto done;
+	if (err < 0) {
+		struct btusb_data *data = hci_get_drvdata(hdev);
+		struct gpio_desc *reset_gpio = data->reset_gpio;
+		/*
+		* Toggle the hard reset line if the platform provides one. The reset
+		* is going to yank the device off the USB and then replug. So doing
+		* once is enough. The cleanup is handled correctly on the way out
+		* (standard USB disconnect), and the new device is detected cleanly
+		* and bound to the driver again like it should be.
+		*/
+		if (test_and_set_bit(BTUSB_HW_RESET_ACTIVE, &data->flags)) {
+			bt_dev_err(hdev, "last reset failed? Not resetting again");
+			return -EINVAL;
+		}
 
+		bt_dev_err(hdev, "Initiating HW reset via gpio");
+		gpiod_set_value(reset_gpio, 1);
+		mdelay(100);
+		gpiod_set_value(reset_gpio, 0);
+		goto done;
+	}
 	set_bit(BTUSB_FIRMWARE_LOADED, &data->flags);
 
 	bt_dev_info(hdev, "Waiting for firmware download to complete");

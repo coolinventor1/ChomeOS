@@ -26,7 +26,7 @@
 /* The platform clock outputs 24Mhz clock to codec as I2S MCLK */
 #define CML_REALTEK_CODEC_DAI "rt5682-aif1"
 #define CML_MAXIM_CODEC_DAI "HiFi"
-#define MAXIM_DEV0_NAME "MX98357A:00"
+//#define MAXIM_DEV0_NAME "MX98357A:00"
 #define DUAL_CHANNEL 2
 #define QUAD_CHANNEL 4
 #define NAME_SIZE 32
@@ -47,13 +47,13 @@ struct cml_card_private {
 static const struct snd_kcontrol_new cml_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
-	SOC_DAPM_PIN_SWITCH("Spk"),
+//	SOC_DAPM_PIN_SWITCH("Spk"),
 };
 
 static const struct snd_soc_dapm_widget cml_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
-	SND_SOC_DAPM_SPK("Spk", NULL),
+//	SND_SOC_DAPM_SPK("Spk", NULL),
 };
 
 static const struct snd_soc_dapm_route cml_map[] = {
@@ -62,7 +62,7 @@ static const struct snd_soc_dapm_route cml_map[] = {
 	{ "Headphone Jack", NULL, "HPOR" },
 
 	/* speaker */
-	{ "Spk", NULL, "Speaker" },
+//	{ "Spk", NULL, "Speaker" },
 
 	/* HS Mic jacks */
 	{ "IN1P", NULL, "Headset Mic" },
@@ -270,8 +270,8 @@ static struct snd_soc_dai_link cml_dais[] = {
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
 	},
-	{
-		/* SSP1 - Codec */
+/*	{
+		 SSP1 - Codec 
 		.name = "SSP1-Codec",
 		.id = 1,
 		.cpu_dai_name = "SSP1 Pin",
@@ -284,7 +284,7 @@ static struct snd_soc_dai_link cml_dais[] = {
 			SND_SOC_DAIFMT_CBS_CFS,
 		.ignore_pmdown_time = 1,
 		.dpcm_playback = 1,
-	},
+	},*/
 	{
 		.name = "dmic01",
 		.id = 2,

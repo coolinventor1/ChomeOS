@@ -208,7 +208,7 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 		return mtk_cpufreq_voltage_tracking(info, vproc);
 	else
 		return regulator_set_voltage(info->proc_reg, vproc,
-					     vproc + VOLT_TOL);
+					     MAX_VOLT_LIMIT);
 }
 
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,

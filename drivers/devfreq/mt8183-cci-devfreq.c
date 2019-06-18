@@ -11,8 +11,11 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/regulator/consumer.h>
+#include <linux/time.h>
 
 #include "governor.h"
+
+#define MAX_VOLT_LIMIT		(1150000)
 
 struct cci_devfreq {
 	struct devfreq *devfreq;
@@ -20,20 +23,52 @@ struct cci_devfreq {
 	struct clk *cci_clk;
 };
 
+static struct timeval cur, prev;
+
 static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
 				  u32 flags)
 {
 	int ret;
 	struct cci_devfreq *cci_df = dev_get_drvdata(dev);
+	struct dev_pm_opp *opp;
+	unsigned long opp_rate, opp_voltage, old_voltage;
+	unsigned long interval;
 
 	if (!cci_df)
 		return -EINVAL;
+
+	/* temporary hack, make sure vproc12 is changed > 600 microsec */
+	do_gettimeofday(&cur);
+	interval = (cur.tv_sec - prev.tv_sec) * 1000000UL +
+		(cur.tv_usec - prev.tv_usec) / 1000;
+	if (interval < 600)
+		return 0;
+	prev = cur;
+
+	opp_rate = *freq;
+	opp = dev_pm_opp_find_freq_floor(dev, &opp_rate);
+	opp_voltage = dev_pm_opp_get_voltage(opp);
+	dev_pm_opp_put(opp);
+
+	old_voltage = regulator_get_voltage(cci_df->proc_reg);
+
+	// scale up: set voltage first then freq
+	if (opp_voltage > old_voltage) {
+		regulator_set_voltage(cci_df->proc_reg, opp_voltage,
+						MAX_VOLT_LIMIT);
+	}
 
 	ret = clk_set_rate(cci_df->cci_clk, *freq);
 	if (ret) {
 		pr_err("%s: failed cci to set rate: %d\n", __func__,
 		       ret);
 		return ret;
+	}
+
+	// scale down: set freq first then voltage
+	if (opp_voltage < old_voltage) {
+		regulator_set_voltage(cci_df->proc_reg, opp_voltage,
+						MAX_VOLT_LIMIT);
 	}
 
 	return 0;
@@ -75,6 +110,8 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 		dev_err(cci_dev, "Fail to init CCI OPP table: %d\n", ret);
 		return ret;
 	}
+
+	do_gettimeofday(&prev);
 
 	platform_set_drvdata(pdev, cci_df);
 

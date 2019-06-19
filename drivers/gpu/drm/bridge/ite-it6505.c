@@ -298,6 +298,11 @@ static bool dptx_getsinkhpd(struct it6505 *it6505)
 	return (value & 2) == 2;
 }
 
+static void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
+{
+	dptxset(it6505, 0x0F, 0x01, bank_id & BIT(0));
+}
+
 static void show_vid_info(struct it6505 *it6505)
 {
 	int hsync_pol, vsync_pol, interlaced;
@@ -307,7 +312,7 @@ static void show_vid_info(struct it6505 *it6505)
 	int pclk, sum;
 
 	usleep_range(10000, 15000);
-	dptxwr(it6505, 0x0F, 0x00);
+	dptx_chgbank(it6505, 0);
 	dptxrd(it6505, 0xa0, &rddata);
 	hsync_pol = rddata & BIT(0);
 	vsync_pol = (rddata & BIT(2)) >> 2;
@@ -1266,11 +1271,6 @@ static void it6505_lane_config(struct it6505 *it6505)
 	it6505_lane_swap(it6505);
 }
 
-static void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
-{
-	dptxset(it6505, 0x0F, 0x01, bank_id & BIT(0));
-}
-
 static void it6505_set_ssc(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
@@ -1303,11 +1303,11 @@ static void pclk_phase(struct it6505 *it6505)
 
 static void afe_driving_setting(struct it6505 *it6505)
 {
-	dptxset(it6505, 0x0F, 0x01, 0x01);
+	dptx_chgbank(it6505, 1);
 	dptxwr(it6505, 0x7E, 0x93);
 	dptxwr(it6505, 0x7F, 0x2A);
 	dptxwr(it6505, 0x81, 0x85);
-	dptxset(it6505, 0x0F, 0x01, 0x00);
+	dptx_chgbank(it6505, 0);
 }
 
 static void dptx_output(struct it6505 *it6505, unsigned int hbr,

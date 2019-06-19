@@ -114,13 +114,6 @@ struct it6505_platform_data {
 	struct gpio_desc *gpiod_reset;
 };
 
-struct it6505_dp_port {
-	struct it6505 *it6505_dp;
-	struct notifier_block event_nb;
-	struct extcon_dev *extcon;
-	struct work_struct extcon_wq;
-};
-
 struct it6505 {
 	struct drm_dp_aux aux;
 	struct drm_bridge bridge;
@@ -131,10 +124,13 @@ struct it6505 {
 	struct it6505_platform_data pdata;
 	struct mutex lock;
 	struct regmap *regmap;
-	struct it6505_dp_port *port;
 	struct drm_display_mode vid_info;
 	/* thread sequence control */
 	struct semaphore sem_notifier;
+
+	struct notifier_block event_nb;
+	struct extcon_dev *extcon;
+	struct work_struct extcon_wq;
 
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
 	enum sys_status status;
@@ -657,20 +653,17 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 static int it6505_extcon_notifier(struct notifier_block *self,
 				  unsigned long event, void *ptr)
 {
-	struct it6505_dp_port *port =
-		container_of(self, struct it6505_dp_port, event_nb);
+	struct it6505 *it6505 = container_of(self, struct it6505, event_nb);
 
-	schedule_work(&port->extcon_wq);
+	schedule_work(&it6505->extcon_wq);
 	return NOTIFY_DONE;
 }
 
 static void it6505_extcon_work(struct work_struct *work)
 {
-	struct it6505_dp_port *port =
-		container_of(work, struct it6505_dp_port, extcon_wq);
-	struct it6505 *ctx = port->it6505_dp;
+	struct it6505 *ctx = container_of(work, struct it6505, extcon_wq);
 	int reg06;
-	int state = extcon_get_state(port->extcon, EXTCON_DISP_DP);
+	int state = extcon_get_state(ctx->extcon, EXTCON_DISP_DP);
 	unsigned int pwroffretry = 0;
 	struct device *dev = &ctx->client->dev;
 
@@ -705,14 +698,13 @@ no_power:
 
 static int it6505_use_notifier_module(struct it6505 *ctx)
 {
-	struct it6505_dp_port *port = ctx->port;
 	int ret;
 	struct device *dev = &ctx->client->dev;
 
-	port->event_nb.notifier_call = it6505_extcon_notifier;
-	INIT_WORK(&port->extcon_wq, it6505_extcon_work);
-	ret = devm_extcon_register_notifier(&ctx->client->dev, port->extcon,
-					    EXTCON_DISP_DP, &port->event_nb);
+	ctx->event_nb.notifier_call = it6505_extcon_notifier;
+	INIT_WORK(&ctx->extcon_wq, it6505_extcon_work);
+	ret = devm_extcon_register_notifier(&ctx->client->dev, ctx->extcon,
+					    EXTCON_DISP_DP, &ctx->event_nb);
 	if (ret) {
 		DRM_DEV_ERROR(dev, "failed to register notifier for DP");
 		return ret;
@@ -758,7 +750,11 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 		goto unregister_connector;
 	}
 
-	schedule_work(&ctx->port->extcon_wq);
+	err = it6505_use_notifier_module(ctx);
+	if (err < 0)
+		goto unregister_connector;
+
+	schedule_work(&ctx->extcon_wq);
 
 	return 0;
 
@@ -772,15 +768,11 @@ unregister_aux:
 static void it6505_bridge_detach(struct drm_bridge *bridge)
 {
 	struct it6505 *ctx = bridge_to_it6505(bridge);
-	struct it6505_dp_port *port = ctx->port;
 
-	if (port) {
-		devm_extcon_unregister_notifier(&ctx->client->dev, port->extcon,
-						EXTCON_DISP_DP,
-						&port->event_nb);
-		flush_work(&port->extcon_wq);
-		ctx->port = NULL;
-	}
+	devm_extcon_unregister_notifier(&ctx->client->dev, ctx->extcon,
+					EXTCON_DISP_DP,
+					&ctx->event_nb);
+	flush_work(&ctx->extcon_wq);
 	drm_connector_unregister(&ctx->connector);
 	drm_dp_aux_unregister(&ctx->aux);
 }
@@ -1240,7 +1232,7 @@ static void it6505_lane_swap(struct it6505 *it6505)
 	union extcon_property_value property;
 	struct device *dev = &it6505->client->dev;
 
-	err = extcon_get_property(it6505->port->extcon, EXTCON_DISP_DP,
+	err = extcon_get_property(it6505->extcon, EXTCON_DISP_DP,
 				  EXTCON_PROP_USB_TYPEC_POLARITY, &property);
 	if (err) {
 		DRM_DEV_ERROR(dev, "get property fail!");
@@ -1914,7 +1906,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		dptxrd(it6505, 0x0D, &rddata);
 		if (rddata & BIT(1)) {
 			err = extcon_get_property(
-				it6505->port->extcon, EXTCON_DISP_DP,
+				it6505->extcon, EXTCON_DISP_DP,
 				EXTCON_PROP_USB_TYPEC_POLARITY, &property);
 			if (err) {
 				DRM_DEV_DEBUG_DRIVER(dev, "get property fail");
@@ -2362,7 +2354,6 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	struct it6505_platform_data *pdata;
 	struct device *dev = &client->dev;
 	struct extcon_dev *extcon;
-	struct it6505_dp_port *port;
 	int err = 0, hpd_irq, intp_irq;
 
 	ctx = devm_kzalloc(&client->dev, sizeof(*ctx), GFP_KERNEL);
@@ -2386,15 +2377,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		return -EINVAL;
 	}
 
-	port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
-	if (!port)
-		return -ENOMEM;
-	port->extcon = extcon;
-	port->it6505_dp = ctx;
-	ctx->port = port;
-	err = it6505_use_notifier_module(ctx);
-	if (err < 0)
-		return err;
+	ctx->extcon = extcon;
 
 	err = it6505_init_pdata(ctx);
 	if (err) {

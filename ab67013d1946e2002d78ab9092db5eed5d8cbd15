@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d7ed333_86495b67",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T17:16:35Z",
+      "side": 1,
+      "message": "can",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6385a9_f890fd93",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T17:16:35Z",
+      "side": 1,
+      "message": "instead of tracking this as a bool, can you just:\n  (1) assign old tail to NULL after pop\n  (2) use full \u003d (head !\u003d NULL)\n\nThen, \"pushing to a full queue\" could be as simple as:\n  (1) pop\n  (2) discard old (just-popped) tail\n  (3) push",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbae505e_99726c9d",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -88,6 +134,69 @@
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de70b975_9cc987ee",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T17:16:35Z",
+      "side": 1,
+      "message": "So in general this is racy.\n\nImage there is 1 element in the queue, but two CPUs start executing \"event_queue_pop()\", at the same time.  For both, event_queue_pop() would return true, and then they\u0027d both try to remove the same event.\n\nInstead, grab the lock first, and then call _empty(); and to make that work, don\u0027t take the lock w/in _empty().  \n\nLooking at the other callers you have of _empty(), this should be ok, since in the other cases, the \"_empty()\" check is more suggestive - the result is more of an indication that \"the queue wasn\u0027t empty at some point in time in the recent past\".",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031708fa_6f79fc1b",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T17:16:35Z",
+      "side": 1,
+      "message": "q-\u003eentries[q-\u003etail] \u003d NULL;",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 26
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef1338c_3604a4bf",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T17:16:35Z",
+      "side": 1,
+      "message": "Maybe just move wake_up_interruptible() here, just after you know you pushed each event.",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

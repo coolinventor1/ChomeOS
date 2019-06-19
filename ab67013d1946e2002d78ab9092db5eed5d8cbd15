@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6c2873ad_7f0413d6",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-19T16:02:08Z",
+      "side": 1,
+      "message": "Thanks for explaining Dmitry, that make sense. I\u0027ll remove these locks. Is this how you would have done this (with the lock internal to the queue), or would you have made the lock external to the queue, so the users are responsible for holding the lock when required? I like how the lock is hidden away internally in the queue, but I see how that makes it impossible to prevent the pattern you describe above.",
+      "parentUuid": "91a215c2_9d8a06f2",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17f6cd6_649f329b",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "If you want to be fancy you can skip waking up the reader if you did not add anything to the buffer. Do not try to check the state if the buffer itself as it is usually racy, if you wake reader one extra time it is not the end of the world, but not waking reader up when there is actually data is much worse.",
       "parentUuid": "9f372099_3f914f21",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e462e3_f1ad9b49",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-19T16:02:08Z",
+      "side": 1,
+      "message": "OK, I\u0027ll wake unconditionally.\n\nIf I get -ENOMEM form enqueue_events(), I think I actually still want to kfree(obj) to give the system memory back? I searched around for what to do/not do when OOM, and everything just unhelpfully says \"handle the error\". I know there are certain things you shouldn\u0027t do when you get -ENOMEM, such as logging. Should I kfree(obj)? Thanks.",
+      "parentUuid": "fb16968e_877de4b1",
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

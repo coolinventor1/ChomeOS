@@ -96,6 +96,52 @@
     },
     {
       "key": {
+        "uuid": "8b2a5615_23443f68",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-06-19T17:38:42Z",
+      "side": 1,
+      "message": "We need to go through the existing controllers used by CrOS platforms and add the ones without WBS support. I can think of other controllers from Broadcom for instance should to be in this list. If those will be added later after getting the conformation from vendors about WBS support, a TODO comment would be helpful.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 36,
+        "endLine": 1286,
+        "endChar": 62
+      },
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd9b3ae_435a5f33",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-06-19T17:38:42Z",
+      "side": 1,
+      "message": "It\u0027d be helpful to create a bug describing the actions need to be taken for new controllers and mention the bug number in the comment.",
+      "range": {
+        "startLine": 1301,
+        "startChar": 1,
+        "endLine": 1301,
+        "endChar": 67
+      },
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b006d2_0d767456",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2

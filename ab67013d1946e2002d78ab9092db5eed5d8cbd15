@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "85865f19_20468904",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-19T17:00:31Z",
+      "side": 1,
+      "message": "I think I\u0027d use external lock as the locking is pretty much dictated by the code using the queue...",
+      "parentUuid": "6c2873ad_7f0413d6",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17f6cd6_649f329b",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "OK, I\u0027ll wake unconditionally.\n\nIf I get -ENOMEM form enqueue_events(), I think I actually still want to kfree(obj) to give the system memory back? I searched around for what to do/not do when OOM, and everything just unhelpfully says \"handle the error\". I know there are certain things you shouldn\u0027t do when you get -ENOMEM, such as logging. Should I kfree(obj)? Thanks.",
       "parentUuid": "fb16968e_877de4b1",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c2e612_31fd9190",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-06-19T17:00:31Z",
+      "side": 1,
+      "message": "Yes, you need to free the obj here regardless of outcome of enqueue_events() as you parse and allocate/copy individual events there. \"obj\" here is a temporary memory you asked ACPI to allocate by specifying ACPI_ALLOCATE_BUFFER above.",
+      "parentUuid": "38e462e3_f1ad9b49",
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

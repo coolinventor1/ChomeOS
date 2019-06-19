@@ -592,11 +592,6 @@ static int it6505_get_modes(struct drm_connector *connector)
 	unsigned int reg9f, reg0d;
 	struct device *dev = &ctx->client->dev;
 
-	err = it6505_poweron(ctx);
-	if (err) {
-		DRM_DEV_ERROR(dev, "power on fail");
-		goto unlock;
-	}
 	ctx->train_fail_hpd = TRAINFAILHPD;
 	if (ctx->edid)
 		return drm_add_edid_modes(connector, ctx->edid);

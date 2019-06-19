@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf001ed3_2f7e3aa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-19T08:26:24Z",
+      "side": 1,
+      "message": "Please add the bug that is referenced in the FROMLIST you\u0027re picking here, and add a link to the patchwork where you asked to make that change.\n\nThanks.",
+      "revId": "15ae08dd17aa02877a53df42def0a9500c3a5849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -7,8 +7,8 @@
 #include "mt8183-kukui.dtsi"
 
 / {
-	model = "MediaTek krane rev3 board";
-	compatible = "google,krane-rev3", "google,krane", "google,kukui", "mediatek,mt8183";
+	model = "MediaTek krane rev3 sku16 board";
+	compatible = "google,krane-rev3-sku16", "google,krane-rev3", "google,krane", "google,kukui", "mediatek,mt8183";
 };
 
 &i2c0 {

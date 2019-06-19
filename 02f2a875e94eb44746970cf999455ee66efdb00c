@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5454e9ea_e3fcfcf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-19T19:34:29Z",
+      "side": 1,
+      "message": "I changed the text to say the stats are accounted\nper TID value.\n\nIn the description of debugfs file names I still\nmention that first 8 TIDs encode 802.1D UP and those\nare mapped to our extended set of WMM class names.\n\nLet me know if you think it\u0027s still confusing.",
+      "parentUuid": "d07d00bc_3ea72bcc",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c47d3e6a_00909ea8",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b1e91246_062ae14f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-19T19:34:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47d3e6a_00909ea8",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fa766e9_f768c780",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f18178_7d79eb6c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-19T19:34:29Z",
+      "side": 1,
+      "message": "Now that tx_delay_stats array has been extended to cover full\nset of 16 TID values I have eliminated this masking of the\nlower three bits.\n\nDone.",
+      "parentUuid": "5fa766e9_f768c780",
+      "revId": "02f2a875e94eb44746970cf999455ee66efdb00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f9422b_5ff6e901",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Can be single line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d79f6c_5dc90bbe",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Line 65 check seem be useless since timeout should not be 0.\nIt is the same code logic with line 58.",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa44643_b22a5646",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Extra check due to fd_param should not be NULL.",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7d8ff6_e4468add",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "No blank line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9201fc31_6ed19745",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Please remove cast type and change the type of va from u64 to void *",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623dd7f7_85bf12e1",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad52da85_61d73f4f",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Please remove type casting",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf891089_938d3b0d",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Need to add error handling for \"!smem_dev-\u003esmem_base || !smem_dev-\u003esmem_size\"",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdbb9765_84f1abed",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Need to add error handling",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d762f119_76e7c80a",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Please use goto for error handling\n\twhile (n_pages--)\n\t\t__free_page(pages[n_pages]);\n\tkfree(pages);",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f482cb_906d0d36",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Just return ret",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a00f18_d56d1aea",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef5d66e_332fb17b",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "It is better to return ENOMEM?",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef150a2_6c44000d",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "single line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4b05f0_7a3e2540",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "single line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15403b44_2a77a209",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Remove blank line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db61241_4f782648",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Please use %pk to print",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f5ca8ce_864cdfc6",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "single line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1171d04_e3d56649",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Need to add error handling here",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0f5049_f740dbd2",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Suggest to use goto",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12cf7465_7c452508",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69ff693_7026ab6f",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Remove blank line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d5820a_27461539",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Remove blank line",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13391d88_ffd321a7",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "extra checking here, please remove it",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac15afe_c3fc5eeb",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-06-20T10:09:57Z",
+      "side": 1,
+      "message": "Please use \n1. irq \u003d platform_get_irq(pdev, i - 1);\n2. devm_request_irq",
+      "revId": "f17ccbe89b2e7d65889f412e39cb3ad06b561395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

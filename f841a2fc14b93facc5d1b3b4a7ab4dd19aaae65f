@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02b0932_8ea48d12",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-20T18:46:25Z",
+      "side": 1,
+      "message": "Kirtika tells me other platforms have this same issue - it\u0027s a problem with Intel SoC, not this particular platform. Can we rename this to \"FILTER_AUDIO_PLL_NOISE\" or something like that?",
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8318079_8cf80b97",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-20T18:46:25Z",
+      "side": 1,
+      "message": "Feasible to use ACPI to get/set special attributes related to specific SoC/chipset issues?\nI\u0027m looking at use of CONFIG_ACPI in pcie/drv.c:splc_get_pwr_limit() as an example of asking the platform for parameters specific to the HW iwlwifi is operating with.",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 47
+      },
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed766871_773a56f5",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-20T18:46:25Z",
+      "side": 1,
+      "message": "To support this long term, formally define the bit in a header file and explain what that bit does. If \"4 antennas\" was never used AND the no FW ever looked at this bit, Intel internal design documents will need to be updated for the day when someone does create an iwlwifi device which supports 4 antennas.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 46
+      },
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

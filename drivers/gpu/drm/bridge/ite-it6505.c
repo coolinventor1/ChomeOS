@@ -404,6 +404,9 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 			newstate = SYS_UNPLUG;
 	}
 
+	if (it6505->status == newstate)
+		return;
+
 	it6505->status = newstate;
 
 	switch (it6505->status) {
@@ -413,7 +416,6 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 		kfree(it6505->edid);
 		it6505->edid = NULL;
 		DRM_DEV_DEBUG_DRIVER(dev, "Free it6505 EDID memory");
-		it6505_int_mask_off(it6505);
 		it6505_termination_off(it6505);
 		break;
 	case SYS_HPD:
@@ -656,26 +658,16 @@ static int it6505_extcon_notifier(struct notifier_block *self,
 static void it6505_extcon_work(struct work_struct *work)
 {
 	struct it6505 *ctx = container_of(work, struct it6505, extcon_wq);
-	int reg06;
 	int state = extcon_get_state(ctx->extcon, EXTCON_DISP_DP);
 	unsigned int pwroffretry = 0;
 	struct device *dev = &ctx->client->dev;
 
-	if (dptxrd(ctx, 0x06, &reg06) < 0)
-		goto no_power;
-	if (!(reg06 & BIT(0))) {
-		DRM_DEV_DEBUG_DRIVER(dev, "no extcon event and return");
-		return;
-	}
-no_power:
 	down(&ctx->sem_notifier);
 	DRM_DEV_DEBUG_DRIVER(dev, "EXTCON_DISP_DP = %d", state);
 	if (state > 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		it6505_poweron(ctx);
-		drm_helper_hpd_irq_event(ctx->connector.dev);
 	} else {
-		drm_helper_hpd_irq_event(ctx->connector.dev);
 		if (ctx->en_pwronoff) {
 			DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
 			while (it6505_poweroff(ctx) &&
@@ -1596,6 +1588,8 @@ static int it6505_poweron(struct it6505 *it6505)
 	usleep_range(10000, 20000);
 
 	dptx_init(it6505);
+	it6505_init_fsm(it6505);
+	it6505_int_mask_on(it6505);
 	it6505->powered = true;
 	return 0;
 }
@@ -1610,6 +1604,7 @@ static int it6505_poweroff(struct it6505 *it6505)
 		DRM_DEV_DEBUG_DRIVER(dev, "power had been already off");
 		return 0;
 	}
+	it6505_int_mask_off(it6505);
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 	err = regulator_disable(pdata->pwr18);
 	DRM_DEV_DEBUG_DRIVER(dev, "%s to disable pwr18 regulator",
@@ -1851,6 +1846,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 	if (reg06 & BIT(0)) {
 		/* hpd pin status change */
 		DRM_DEV_DEBUG_DRIVER(dev, "HPD Change Interrupt");
+		drm_helper_hpd_irq_event(it6505->connector.dev);
 		dptxrd(it6505, 0x0D, &rddata);
 		if (rddata & BIT(1)) {
 			err = extcon_get_property(
@@ -2003,8 +1999,6 @@ static void it6505_bridge_enable(struct drm_bridge *bridge)
 {
 	struct it6505 *ctx = bridge_to_it6505(bridge);
 
-	it6505_init_fsm(ctx);
-	it6505_int_mask_on(ctx);
 	dptx_sys_chg(ctx, SYS_HPD);
 }
 
@@ -2012,10 +2006,7 @@ static void it6505_bridge_disable(struct drm_bridge *bridge)
 {
 	struct it6505 *ctx = bridge_to_it6505(bridge);
 
-	DRM_DEV_DEBUG_DRIVER(&ctx->client->dev, "inside disable");
-
 	dptx_sys_chg(ctx, SYS_UNPLUG);
-	it6505_int_mask_off(ctx);
 }
 
 static const struct drm_bridge_funcs it6505_bridge_funcs = {

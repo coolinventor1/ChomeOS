@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eb1d0ed6_c0c6aa6a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-20T07:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2a5615_23443f68",
+      "range": {
+        "startLine": 1286,
+        "startChar": 36,
+        "endLine": 1286,
+        "endChar": 62
+      },
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd9b3ae_435a5f33",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -139,6 +163,30 @@
       "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1364bf_ce62ac89",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-20T07:04:28Z",
+      "side": 1,
+      "message": "Done. This is the same TODO item as above on line 1286. Hence, a bug is created and attach above.",
+      "parentUuid": "8fd9b3ae_435a5f33",
+      "range": {
+        "startLine": 1301,
+        "startChar": 1,
+        "endLine": 1301,
+        "endChar": 67
+      },
+      "revId": "5f1e277298038ba3b78ac6d0e8abfa071a56dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

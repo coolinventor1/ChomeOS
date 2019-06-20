@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ceaa497_9c8c41da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-20T07:06:16Z",
+      "side": 1,
+      "message": "Done. Removed the test procedure.",
+      "parentUuid": "e7ffa9b8_c75960f7",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "7b842882f122f93c4bdc381a4882e03573029156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ad1fc6f_9c45b6d2",
         "filename": "include/net/bluetooth/hci.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "7b842882f122f93c4bdc381a4882e03573029156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8caf041_547f29d4",
+        "filename": "include/net/bluetooth/hci.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2019-06-20T07:06:16Z",
+      "side": 1,
+      "message": "Done. Thanks for catching it!",
+      "parentUuid": "8ad1fc6f_9c45b6d2",
+      "range": {
+        "startLine": 1047,
+        "startChar": 40,
+        "endLine": 1047,
+        "endChar": 46
+      },
+      "revId": "7b842882f122f93c4bdc381a4882e03573029156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

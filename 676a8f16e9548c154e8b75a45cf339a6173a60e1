@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d153f98_0a4258ec",
+        "filename": "net/bridge/br_netfilter_hooks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1313748
+      },
+      "writtenOn": "2019-06-20T08:03:18Z",
+      "side": 1,
+      "message": "This is a UAF I introduced (Which reminds me: Always test with KASAN! :)) and which syzkaller caught. I already sent a fix. So you need:\n\nhttps://lkml.org/lkml/2019/6/19/725\n\nor simply change this to\n\n static void br_netfilter_sysctl_exit_net(struct net *net,\n \t\t\t\t\t struct brnf_net *brnet)\n {\n\tstruct ctl_table *table \u003d brnet-\u003ectl_hdr-\u003ectl_table_arg;\n\n \tunregister_net_sysctl_table(brnet-\u003ectl_hdr);\n \tif (!net_eq(net, \u0026init_net))\n\t\tkfree(table);\n }",
+      "revId": "676a8f16e9548c154e8b75a45cf339a6173a60e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

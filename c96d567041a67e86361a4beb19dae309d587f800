@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a14cdfb6_b83ad757",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-20T14:54:28Z",
+      "side": 1,
+      "message": "For commits from maintainers\u0027 trees, we should still use FROMGIT.",
+      "revId": "c96d567041a67e86361a4beb19dae309d587f800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

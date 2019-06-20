@@ -16,6 +16,24 @@
       "revId": "fd75428e42b34985a4f0114510268efda8ec8094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a5f606_d0325a14",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-06-20T04:42:56Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "6f7c4986_0aa98561",
+      "revId": "fd75428e42b34985a4f0114510268efda8ec8094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

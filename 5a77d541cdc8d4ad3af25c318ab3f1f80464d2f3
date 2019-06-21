@@ -16,6 +16,24 @@
       "revId": "5a77d541cdc8d4ad3af25c318ab3f1f80464d2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d803ea41_2b3b6b47",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-06-21T22:13:18Z",
+      "side": 1,
+      "message": "Actually, if Mediatek used coupled-with, they could make this work. sram_reg should not be set to MAX_VOLT_LIMIT. Only proc_reg should.",
+      "parentUuid": "e42c3a91_2e68f5c0",
+      "revId": "5a77d541cdc8d4ad3af25c318ab3f1f80464d2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

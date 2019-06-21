@@ -166,10 +166,6 @@ struct it6505 {
 	unsigned int drv_hold;
 };
 
-static int it6505_poweron(struct it6505 *it6505);
-static int it6505_poweroff(struct it6505 *it6505);
-static void it6505_int_mask_off(struct it6505 *it6505);
-
 static const struct regmap_range it6505_bridge_volatile_ranges[] = {
 	{ .range_min = 0, .range_max = 0xFF },
 };
@@ -269,6 +265,14 @@ static void it6505_init_fsm(struct it6505 *it6505)
 	it6505->laneswap = LANESWAP;
 }
 
+static void dptx_init(struct it6505 *it6505)
+{
+	dptxwr(it6505, 0x05, 0x3B);
+	usleep_range(1000, 2000);
+	dptxwr(it6505, 0x05, 0x1F);
+	usleep_range(1000, 1500);
+}
+
 static void it6505_termination_on(struct it6505 *it6505)
 {
 #if (CHIP_VERSION == BX)
@@ -284,6 +288,90 @@ static void it6505_termination_off(struct it6505 *it6505)
 	dptxset(it6505, 0x5E, 0x02, 0x00);
 	dptxset(it6505, 0x5C, 0xF0, 0x00);
 #endif
+}
+
+static void it6505_int_mask_on(struct it6505 *it6505)
+{
+	dptxwr(it6505, 0x09, 0x1F);
+	dptxwr(it6505, 0x0A, 0x07);
+	dptxwr(it6505, 0x0B, 0x90);
+}
+
+static void it6505_int_mask_off(struct it6505 *it6505)
+{
+	dptxwr(it6505, 0x09, 0x00);
+	dptxwr(it6505, 0x0A, 0x00);
+	dptxwr(it6505, 0x0B, 0x00);
+}
+
+static int it6505_poweron(struct it6505 *it6505)
+{
+	struct it6505_platform_data *pdata = &it6505->pdata;
+	int err = 0;
+	struct device *dev = &it6505->client->dev;
+
+	if (it6505->powered) {
+		DRM_DEV_DEBUG_DRIVER(dev, "it6505 already powered on");
+		return 0;
+	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "it6505 start to power on");
+
+	err = regulator_enable(pdata->pwr18);
+	DRM_DEV_DEBUG_DRIVER(dev, "%s to enable pwr18 regulator",
+			     err ? "Failed" : "Succeeded");
+	if (err)
+		return err;
+	/* time interval between IVDD and OVDD at least be 1ms */
+	usleep_range(1000, 2000);
+	err = regulator_enable(pdata->ovdd);
+	DRM_DEV_DEBUG_DRIVER(dev, "%s to enable ovdd regulator",
+			     err ? "Failed" : "Succeeded");
+	if (err) {
+		regulator_disable(pdata->pwr18);
+		return err;
+	}
+	/* time interval between OVDD and SYSRSTN at least be 10ms */
+	usleep_range(10000, 20000);
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
+	usleep_range(1000, 2000);
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
+	usleep_range(10000, 20000);
+
+	dptx_init(it6505);
+	it6505_init_fsm(it6505);
+	it6505_int_mask_on(it6505);
+	it6505->powered = true;
+	return 0;
+}
+
+static int it6505_poweroff(struct it6505 *it6505)
+{
+	struct it6505_platform_data *pdata = &it6505->pdata;
+	int err = 0;
+	struct device *dev = &it6505->client->dev;
+
+	if (!(it6505->powered)) {
+		DRM_DEV_DEBUG_DRIVER(dev, "power had been already off");
+		return 0;
+	}
+	it6505_int_mask_off(it6505);
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
+	err = regulator_disable(pdata->pwr18);
+	DRM_DEV_DEBUG_DRIVER(dev, "%s to disable pwr18 regulator",
+			     err ? "Failed" : "Succeeded");
+	if (err)
+		return err;
+	err = regulator_disable(pdata->ovdd);
+	DRM_DEV_DEBUG_DRIVER(dev, "%s to disable ovdd regulator",
+			     err ? "Failed" : "Succeeded");
+	if (err)
+		return err;
+
+	kfree(it6505->edid);
+	it6505->edid = NULL;
+	it6505->powered = false;
+	return 0;
 }
 
 static bool dptx_getsinkhpd(struct it6505 *it6505)
@@ -840,28 +928,6 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 
 unlock:
 	mutex_unlock(&it6505->lock);
-}
-
-static void dptx_init(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x05, 0x3B);
-	usleep_range(1000, 2000);
-	dptxwr(it6505, 0x05, 0x1F);
-	usleep_range(1000, 1500);
-}
-
-static void it6505_int_mask_on(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x09, 0x1F);
-	dptxwr(it6505, 0x0A, 0x07);
-	dptxwr(it6505, 0x0B, 0x90);
-}
-
-static void it6505_int_mask_off(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x09, 0x00);
-	dptxwr(it6505, 0x0A, 0x00);
-	dptxwr(it6505, 0x0B, 0x00);
 }
 
 static void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
@@ -1556,76 +1622,6 @@ static void it6505_sys_fsm_work(struct work_struct *work)
 	default:
 		break;
 	}
-}
-
-static int it6505_poweron(struct it6505 *it6505)
-{
-	struct it6505_platform_data *pdata = &it6505->pdata;
-	int err = 0;
-	struct device *dev = &it6505->client->dev;
-
-	if (it6505->powered) {
-		DRM_DEV_DEBUG_DRIVER(dev, "it6505 already powered on");
-		return 0;
-	}
-
-	DRM_DEV_DEBUG_DRIVER(dev, "it6505 start to power on");
-
-	err = regulator_enable(pdata->pwr18);
-	DRM_DEV_DEBUG_DRIVER(dev, "%s to enable pwr18 regulator",
-			     err ? "Failed" : "Succeeded");
-	if (err)
-		return err;
-	/* time interval between IVDD and OVDD at least be 1ms */
-	usleep_range(1000, 2000);
-	err = regulator_enable(pdata->ovdd);
-	DRM_DEV_DEBUG_DRIVER(dev, "%s to enable ovdd regulator",
-			     err ? "Failed" : "Succeeded");
-	if (err) {
-		regulator_disable(pdata->pwr18);
-		return err;
-	}
-	/* time interval between OVDD and SYSRSTN at least be 10ms */
-	usleep_range(10000, 20000);
-	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
-	usleep_range(1000, 2000);
-	gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
-	usleep_range(10000, 20000);
-
-	dptx_init(it6505);
-	it6505_init_fsm(it6505);
-	it6505_int_mask_on(it6505);
-	it6505->powered = true;
-	return 0;
-}
-
-static int it6505_poweroff(struct it6505 *it6505)
-{
-	struct it6505_platform_data *pdata = &it6505->pdata;
-	int err = 0;
-	struct device *dev = &it6505->client->dev;
-
-	if (!(it6505->powered)) {
-		DRM_DEV_DEBUG_DRIVER(dev, "power had been already off");
-		return 0;
-	}
-	it6505_int_mask_off(it6505);
-	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
-	err = regulator_disable(pdata->pwr18);
-	DRM_DEV_DEBUG_DRIVER(dev, "%s to disable pwr18 regulator",
-			     err ? "Failed" : "Succeeded");
-	if (err)
-		return err;
-	err = regulator_disable(pdata->ovdd);
-	DRM_DEV_DEBUG_DRIVER(dev, "%s to disable ovdd regulator",
-			     err ? "Failed" : "Succeeded");
-	if (err)
-		return err;
-
-	kfree(it6505->edid);
-	it6505->edid = NULL;
-	it6505->powered = false;
-	return 0;
 }
 
 static int sha1_digest(struct it6505 *it6505, u8 *sha1_input, unsigned int size,

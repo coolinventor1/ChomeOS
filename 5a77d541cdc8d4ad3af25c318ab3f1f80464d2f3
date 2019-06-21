@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42c3a91_2e68f5c0",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-06-21T22:03:50Z",
+      "side": 1,
+      "message": "I would not touch the sram voltage code. The CCI DVFS code will conflict with the intended usage of this, so it\u0027s best not to make it look like it\u0027s working.",
+      "revId": "5a77d541cdc8d4ad3af25c318ab3f1f80464d2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

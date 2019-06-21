@@ -2406,19 +2406,7 @@ struct i2c_driver it6505_i2c_driver = {
 	.id_table = it6505_id,
 };
 
-static int __init it6505_init(void)
-{
-	i2c_add_driver(&it6505_i2c_driver);
-	return 0;
-}
-
-static void __exit it6505_exit(void)
-{
-	i2c_del_driver(&it6505_i2c_driver);
-}
-
-module_init(it6505_init);
-module_exit(it6505_exit);
+module_i2c_driver(it6505_i2c_driver);
 
 MODULE_AUTHOR("Jitao Shi <jitao.shi@mediatek.com>");
 MODULE_DESCRIPTION("IT6505 DisplayPort Transmitter driver");

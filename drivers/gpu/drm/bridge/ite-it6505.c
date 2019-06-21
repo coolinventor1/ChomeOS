@@ -163,7 +163,7 @@ struct it6505 {
 	u8 bv[5][4];
 	bool powered;
 	/* it6505 driver hold option */
-	unsigned int it6505_drv_hold;
+	unsigned int drv_hold;
 };
 
 static int it6505_poweron(struct it6505 *it6505);
@@ -585,33 +585,34 @@ static int dptx_get_edidblock(void *data, u8 *buf, unsigned int blockno,
 
 static int it6505_get_modes(struct drm_connector *connector)
 {
-	struct it6505 *ctx = connector_to_it6505(connector);
+	struct it6505 *it6505 = connector_to_it6505(connector);
 	int err, num_modes = 0;
-	struct device *dev = &ctx->client->dev;
+	struct device *dev = &it6505->client->dev;
 
-	ctx->train_fail_hpd = TRAINFAILHPD;
-	if (ctx->edid)
-		return drm_add_edid_modes(connector, ctx->edid);
+	it6505->train_fail_hpd = TRAINFAILHPD;
+	if (it6505->edid)
+		return drm_add_edid_modes(connector, it6505->edid);
 
-	mutex_lock(&ctx->lock);
-	it6505_termination_on(ctx);
+	mutex_lock(&it6505->lock);
+	it6505_termination_on(it6505);
 
-	ctx->edid = drm_do_get_edid(&ctx->connector, dptx_get_edidblock, ctx);
-	if (!ctx->edid) {
+	it6505->edid =
+		drm_do_get_edid(&it6505->connector, dptx_get_edidblock, it6505);
+	if (!it6505->edid) {
 		DRM_DEV_ERROR(dev, "Failed to read EDID");
 		goto unlock;
 	}
 
-	err = drm_connector_update_edid_property(connector, ctx->edid);
+	err = drm_connector_update_edid_property(connector, it6505->edid);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to update EDID property: %d", err);
 		goto unlock;
 	}
 
-	num_modes = drm_add_edid_modes(connector, ctx->edid);
+	num_modes = drm_add_edid_modes(connector, it6505->edid);
 
 unlock:
-	mutex_unlock(&ctx->lock);
+	mutex_unlock(&it6505->lock);
 
 	return num_modes;
 }
@@ -623,9 +624,9 @@ static const struct drm_connector_helper_funcs it6505_connector_helper_funcs = {
 static enum drm_connector_status it6505_detect(struct drm_connector *connector,
 					       bool force)
 {
-	struct it6505 *ctx = connector_to_it6505(connector);
+	struct it6505 *it6505 = connector_to_it6505(connector);
 
-	if (gpiod_get_value(ctx->pdata.gpiod_hpd))
+	if (gpiod_get_value(it6505->pdata.gpiod_hpd))
 		return connector_status_disconnected;
 
 	return connector_status_connected;
@@ -657,21 +658,21 @@ static int it6505_extcon_notifier(struct notifier_block *self,
 
 static void it6505_extcon_work(struct work_struct *work)
 {
-	struct it6505 *ctx = container_of(work, struct it6505, extcon_wq);
-	int state = extcon_get_state(ctx->extcon, EXTCON_DISP_DP);
+	struct it6505 *it6505 = container_of(work, struct it6505, extcon_wq);
+	int state = extcon_get_state(it6505->extcon, EXTCON_DISP_DP);
 	unsigned int pwroffretry = 0;
-	struct device *dev = &ctx->client->dev;
+	struct device *dev = &it6505->client->dev;
 
-	down(&ctx->sem_notifier);
+	down(&it6505->sem_notifier);
 	DRM_DEV_DEBUG_DRIVER(dev, "EXTCON_DISP_DP = %d", state);
 	if (state > 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
-		it6505_poweron(ctx);
+		it6505_poweron(it6505);
 	} else {
-		drm_helper_hpd_irq_event(ctx->connector.dev);
-		if (ctx->en_pwronoff) {
+		drm_helper_hpd_irq_event(it6505->connector.dev);
+		if (it6505->en_pwronoff) {
 			DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
-			while (it6505_poweroff(ctx) &&
+			while (it6505_poweroff(it6505) &&
 			       pwroffretry++ < PWROFFRETRYTIME) {
 				DRM_DEV_DEBUG_DRIVER(dev,
 						     "power off fail %d times",
@@ -680,18 +681,19 @@ static void it6505_extcon_work(struct work_struct *work)
 			DRM_DEV_DEBUG_DRIVER(dev, "power off it6505 success!");
 		}
 	}
-	up(&ctx->sem_notifier);
+	up(&it6505->sem_notifier);
 }
 
-static int it6505_use_notifier_module(struct it6505 *ctx)
+static int it6505_use_notifier_module(struct it6505 *it6505)
 {
 	int ret;
-	struct device *dev = &ctx->client->dev;
+	struct device *dev = &it6505->client->dev;
 
-	ctx->event_nb.notifier_call = it6505_extcon_notifier;
-	INIT_WORK(&ctx->extcon_wq, it6505_extcon_work);
-	ret = devm_extcon_register_notifier(&ctx->client->dev, ctx->extcon,
-					    EXTCON_DISP_DP, &ctx->event_nb);
+	it6505->event_nb.notifier_call = it6505_extcon_notifier;
+	INIT_WORK(&it6505->extcon_wq, it6505_extcon_work);
+	ret = devm_extcon_register_notifier(&it6505->client->dev,
+					    it6505->extcon, EXTCON_DISP_DP,
+					    &it6505->event_nb);
 	if (ret) {
 		DRM_DEV_ERROR(dev, "failed to register notifier for DP");
 		return ret;
@@ -701,17 +703,17 @@ static int it6505_use_notifier_module(struct it6505 *ctx)
 
 static int it6505_bridge_attach(struct drm_bridge *bridge)
 {
-	struct it6505 *ctx = bridge_to_it6505(bridge);
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 	struct device *dev;
 	int err;
 
-	dev = &ctx->client->dev;
+	dev = &it6505->client->dev;
 	if (!bridge->encoder) {
 		DRM_DEV_ERROR(dev, "Parent encoder object not found");
 		return -ENODEV;
 	}
 
-	err = drm_connector_init(bridge->dev, &ctx->connector,
+	err = drm_connector_init(bridge->dev, &it6505->connector,
 				 &it6505_connector_funcs,
 				 DRM_MODE_CONNECTOR_DisplayPort);
 	if (err) {
@@ -719,49 +721,48 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 		goto unregister_aux;
 	}
 
-	drm_connector_helper_add(&ctx->connector,
+	drm_connector_helper_add(&it6505->connector,
 				 &it6505_connector_helper_funcs);
 
-	err = drm_connector_register(&ctx->connector);
+	err = drm_connector_register(&it6505->connector);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to register connector: %d", err);
 		goto unregister_aux;
 	}
 
-	ctx->connector.polled = DRM_CONNECTOR_POLL_HPD;
+	it6505->connector.polled = DRM_CONNECTOR_POLL_HPD;
 
-	err = drm_connector_attach_encoder(&ctx->connector, bridge->encoder);
+	err = drm_connector_attach_encoder(&it6505->connector, bridge->encoder);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to link up connector to encoder: %d",
 			      err);
 		goto unregister_connector;
 	}
 
-	err = it6505_use_notifier_module(ctx);
+	err = it6505_use_notifier_module(it6505);
 	if (err < 0)
 		goto unregister_connector;
 
-	schedule_work(&ctx->extcon_wq);
+	schedule_work(&it6505->extcon_wq);
 
 	return 0;
 
 unregister_connector:
-	drm_connector_unregister(&ctx->connector);
+	drm_connector_unregister(&it6505->connector);
 unregister_aux:
-	drm_dp_aux_unregister(&ctx->aux);
+	drm_dp_aux_unregister(&it6505->aux);
 	return err;
 }
 
 static void it6505_bridge_detach(struct drm_bridge *bridge)
 {
-	struct it6505 *ctx = bridge_to_it6505(bridge);
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-	devm_extcon_unregister_notifier(&ctx->client->dev, ctx->extcon,
-					EXTCON_DISP_DP,
-					&ctx->event_nb);
-	flush_work(&ctx->extcon_wq);
-	drm_connector_unregister(&ctx->connector);
-	drm_dp_aux_unregister(&ctx->aux);
+	devm_extcon_unregister_notifier(&it6505->client->dev, it6505->extcon,
+					EXTCON_DISP_DP, &it6505->event_nb);
+	flush_work(&it6505->extcon_wq);
+	drm_connector_unregister(&it6505->connector);
+	drm_dp_aux_unregister(&it6505->aux);
 }
 
 static enum drm_mode_status
@@ -812,28 +813,29 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 				   struct drm_display_mode *mode,
 				   struct drm_display_mode *adjusted_mode)
 {
-	struct it6505 *ctx = bridge_to_it6505(bridge);
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 	struct hdmi_avi_infoframe frame;
 	int err;
-	struct device *dev = &ctx->client->dev;
+	struct device *dev = &it6505->client->dev;
 
-	mutex_lock(&ctx->lock);
+	mutex_lock(&it6505->lock);
 	err = drm_hdmi_avi_infoframe_from_display_mode(&frame, adjusted_mode,
 						       false);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to setup AVI infoframe: %d", err);
 		goto unlock;
 	}
-	ctx->vid_info.base.id = adjusted_mode->base.id;
-	strlcpy(ctx->vid_info.name, adjusted_mode->name, DRM_DISPLAY_MODE_LEN);
-	ctx->vid_info.type = adjusted_mode->type;
-	ctx->vid_info.flags = adjusted_mode->flags;
-	err = it6505_send_video_infoframe(ctx, &frame);
+	it6505->vid_info.base.id = adjusted_mode->base.id;
+	strlcpy(it6505->vid_info.name, adjusted_mode->name,
+		DRM_DISPLAY_MODE_LEN);
+	it6505->vid_info.type = adjusted_mode->type;
+	it6505->vid_info.flags = adjusted_mode->flags;
+	err = it6505_send_video_infoframe(it6505, &frame);
 	if (err)
 		DRM_DEV_ERROR(dev, "Failed to send AVI infoframe: %d", err);
 
 unlock:
-	mutex_unlock(&ctx->lock);
+	mutex_unlock(&it6505->lock);
 }
 
 static void dptx_init(struct it6505 *it6505)
@@ -1993,16 +1995,16 @@ static void it6505_dptx_irq(struct it6505 *it6505)
 
 static void it6505_bridge_enable(struct drm_bridge *bridge)
 {
-	struct it6505 *ctx = bridge_to_it6505(bridge);
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-	dptx_sys_chg(ctx, SYS_HPD);
+	dptx_sys_chg(it6505, SYS_HPD);
 }
 
 static void it6505_bridge_disable(struct drm_bridge *bridge)
 {
-	struct it6505 *ctx = bridge_to_it6505(bridge);
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-	dptx_sys_chg(ctx, SYS_UNPLUG);
+	dptx_sys_chg(it6505, SYS_UNPLUG);
 }
 
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
@@ -2023,20 +2025,20 @@ static void it6505_clear_int(struct it6505 *it6505)
 
 static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 {
-	struct it6505 *ctx = data;
-	struct device *dev = &ctx->client->dev;
+	struct it6505 *it6505 = data;
+	struct device *dev = &it6505->client->dev;
 
-	down(&ctx->sem_notifier);
+	down(&it6505->sem_notifier);
 
-	if (ctx->it6505_drv_hold)
-		it6505_clear_int(ctx);
+	if (it6505->drv_hold)
+		it6505_clear_int(it6505);
 
-	if (ctx->it6505_drv_hold == 0 && ctx->powered) {
+	if (it6505->drv_hold == 0 && it6505->powered) {
 		DRM_DEV_DEBUG_DRIVER(dev, "into it6505_dptx_irq");
-		it6505_dptx_irq(ctx);
+		it6505_dptx_irq(it6505);
 	}
 
-	up(&ctx->sem_notifier);
+	up(&it6505->sem_notifier);
 	return IRQ_HANDLED;
 }
 
@@ -2072,17 +2074,17 @@ static int it6505_init_pdata(struct it6505 *it6505)
 static ssize_t drv_hold_show(struct device *dev, struct device_attribute *attr,
 			     char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->it6505_drv_hold);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->drv_hold);
 }
 
 static ssize_t drv_hold_store(struct device *dev, struct device_attribute *attr,
 			      const char *buf, size_t count)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (kstrtoint(buf, 10, &ctx->it6505_drv_hold) < 0)
+	if (kstrtoint(buf, 10, &it6505->drv_hold) < 0)
 		return -EINVAL;
 	return count;
 }
@@ -2090,8 +2092,8 @@ static ssize_t drv_hold_store(struct device *dev, struct device_attribute *attr,
 static ssize_t print_timing_show(struct device *dev,
 				 struct device_attribute *attr, char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
-	struct drm_display_mode *vid = &ctx->vid_info;
+	struct it6505 *it6505 = dev_get_drvdata(dev);
+	struct drm_display_mode *vid = &it6505->vid_info;
 	char *str = buf, *end = buf + PAGE_SIZE;
 
 	str += scnprintf(str, end - str, "---video timing---\n");
@@ -2122,19 +2124,20 @@ static ssize_t sha_debug_show(struct device *dev, struct device_attribute *attr,
 {
 	int i = 0;
 	char *str = buf, *end = buf + PAGE_SIZE;
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
 	str += scnprintf(str, end - str, "sha input:\n");
-	for (i = 0; i < ARRAY_SIZE(ctx->shainput); i += 16)
-		str += scnprintf(str, end - str, "%16ph\n", ctx->shainput + i);
+	for (i = 0; i < ARRAY_SIZE(it6505->shainput); i += 16)
+		str += scnprintf(str, end - str, "%16ph\n",
+				 it6505->shainput + i);
 
 	str += scnprintf(str, end - str, "av:\n");
-	for (i = 0; i < ARRAY_SIZE(ctx->av); i++)
-		str += scnprintf(str, end - str, "%4ph\n", ctx->av[i]);
+	for (i = 0; i < ARRAY_SIZE(it6505->av); i++)
+		str += scnprintf(str, end - str, "%4ph\n", it6505->av[i]);
 
 	str += scnprintf(str, end - str, "bv:\n");
-	for (i = 0; i < ARRAY_SIZE(ctx->bv); i++)
-		str += scnprintf(str, end - str, "%4ph\n", ctx->bv[i]);
+	for (i = 0; i < ARRAY_SIZE(it6505->bv); i++)
+		str += scnprintf(str, end - str, "%4ph\n", it6505->bv[i]);
 
 	return end - str;
 }
@@ -2142,40 +2145,40 @@ static ssize_t sha_debug_show(struct device *dev, struct device_attribute *attr,
 static ssize_t en_hdcp_show(struct device *dev, struct device_attribute *attr,
 			    char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->en_hdcp);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_hdcp);
 }
 
 static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 			     const char *buf, size_t count)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 	unsigned int reg3f, hdcp;
 
-	if (!ctx->powered || ctx->status == SYS_UNPLUG) {
+	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
 		DRM_DEV_DEBUG_DRIVER(dev, "can not set en_hdcp");
 		return -EINVAL;
 	}
-	if (kstrtoint(buf, 10, &ctx->en_hdcp) < 0)
+	if (kstrtoint(buf, 10, &it6505->en_hdcp) < 0)
 		return -EINVAL;
 
-	if (ctx->en_hdcp) {
-		if (ctx->cp_capable) {
-			dptx_sys_chg(ctx, SYS_ReHDCP);
+	if (it6505->en_hdcp) {
+		if (it6505->cp_capable) {
+			dptx_sys_chg(it6505, SYS_ReHDCP);
 		} else {
 			DRM_DEV_ERROR(dev, "sink not support HDCP");
-			ctx->en_hdcp = 0;
+			it6505->en_hdcp = 0;
 		}
 	} else {
-		dptxset(ctx, 0x05, 0x10, 0x10);
-		dptxset(ctx, 0x05, 0x10, 0x00);
-		dptxrd(ctx, 0x3F, &reg3f);
+		dptxset(it6505, 0x05, 0x10, 0x10);
+		dptxset(it6505, 0x05, 0x10, 0x00);
+		dptxrd(it6505, 0x3F, &reg3f);
 		hdcp = (reg3f & BIT(7)) >> 7;
 		DRM_DEV_DEBUG_DRIVER(dev, "%s to disable hdcp",
 				     hdcp ? "failed" : "succeeded");
 		if (hdcp)
-			ctx->en_hdcp = 1;
+			it6505->en_hdcp = 1;
 	}
 	return count;
 }
@@ -2183,18 +2186,18 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 static ssize_t en_pwronoff_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->en_pwronoff);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_pwronoff);
 }
 
 static ssize_t en_pwronoff_store(struct device *dev,
 				 struct device_attribute *attr, const char *buf,
 				 size_t count)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (kstrtoint(buf, 10, &ctx->en_pwronoff) < 0)
+	if (kstrtoint(buf, 10, &it6505->en_pwronoff) < 0)
 		return -EINVAL;
 	return count;
 }
@@ -2202,31 +2205,31 @@ static ssize_t en_pwronoff_store(struct device *dev,
 static ssize_t en_audio_show(struct device *dev, struct device_attribute *attr,
 			     char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->en_audio);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_audio);
 }
 
 static ssize_t en_audio_store(struct device *dev, struct device_attribute *attr,
 			      const char *buf, size_t count)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (!ctx->powered || ctx->status == SYS_UNPLUG) {
+	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
 		DRM_DEV_DEBUG_DRIVER(dev, "can not set en_audio");
 		return -EINVAL;
 	}
-	if (kstrtoint(buf, 10, &ctx->en_audio) < 0)
+	if (kstrtoint(buf, 10, &it6505->en_audio) < 0)
 		return -EINVAL;
-	if (ctx->en_audio) {
-		it6505_set_audio(ctx, ctx->aud_sel, ctx->aud_type, ctx->aud_fs,
-				 ctx->aud_ch);
+	if (it6505->en_audio) {
+		it6505_set_audio(it6505, it6505->aud_sel, it6505->aud_type,
+				 it6505->aud_fs, it6505->aud_ch);
 	} else {
-		dptxset(ctx, 0x05, 0x02, 0x02);
-		dptxset(ctx, 0x05, 0x02, 0x00);
+		dptxset(it6505, 0x05, 0x02, 0x02);
+		dptxset(it6505, 0x05, 0x02, 0x00);
 	}
 	DRM_DEV_DEBUG_DRIVER(dev, "%s audio",
-			     ctx->en_audio ? "Enable" : "Disable");
+			     it6505->en_audio ? "Enable" : "Disable");
 	return count;
 }
 
@@ -2234,24 +2237,24 @@ static ssize_t force_pwronoff_store(struct device *dev,
 				    struct device_attribute *attr,
 				    const char *buf, size_t count)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 	int pwr;
 
 	if (kstrtoint(buf, 10, &pwr) < 0)
 		return -EINVAL;
 	if (pwr)
-		it6505_poweron(ctx);
+		it6505_poweron(it6505);
 	else
-		it6505_poweroff(ctx);
+		it6505_poweroff(it6505);
 	return count;
 }
 
 static ssize_t pwr_status_show(struct device *dev,
 			       struct device_attribute *attr, char *buf)
 {
-	struct it6505 *ctx = dev_get_drvdata(dev);
+	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", ctx->powered);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->powered);
 }
 
 static DEVICE_ATTR_RO(print_timing);
@@ -2278,23 +2281,23 @@ static const struct attribute *it6505_attrs[] = {
 static int it6505_i2c_probe(struct i2c_client *client,
 			    const struct i2c_device_id *id)
 {
-	struct it6505 *ctx;
+	struct it6505 *it6505;
 	struct it6505_platform_data *pdata;
 	struct device *dev = &client->dev;
 	struct extcon_dev *extcon;
 	int err = 0, hpd_irq, intp_irq;
 
-	ctx = devm_kzalloc(&client->dev, sizeof(*ctx), GFP_KERNEL);
-	if (!ctx)
+	it6505 = devm_kzalloc(&client->dev, sizeof(*it6505), GFP_KERNEL);
+	if (!it6505)
 		return -ENOMEM;
 
-	mutex_init(&ctx->lock);
+	mutex_init(&it6505->lock);
 
-	pdata = &ctx->pdata;
+	pdata = &it6505->pdata;
 
-	ctx->bridge.of_node = client->dev.of_node;
-	ctx->client = client;
-	i2c_set_clientdata(client, ctx);
+	it6505->bridge.of_node = client->dev.of_node;
+	it6505->client = client;
+	i2c_set_clientdata(client, it6505);
 
 	/* get extcon device from DTS */
 	extcon = extcon_get_edev_by_phandle(dev, 0);
@@ -2305,20 +2308,20 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		return -EINVAL;
 	}
 
-	ctx->extcon = extcon;
-	INIT_WORK(&ctx->sys_fsm_wq, it6505_sys_fsm_work);
+	it6505->extcon = extcon;
+	INIT_WORK(&it6505->sys_fsm_wq, it6505_sys_fsm_work);
 
-	err = it6505_init_pdata(ctx);
+	err = it6505_init_pdata(it6505);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to initialize pdata: %d", err);
 		return err;
 	}
 
-	ctx->regmap =
+	it6505->regmap =
 		devm_regmap_init_i2c(client, &it6505_bridge_regmap_config);
-	if (IS_ERR(ctx->regmap)) {
+	if (IS_ERR(it6505->regmap)) {
 		DRM_DEV_ERROR(dev, "regmap i2c init failed");
-		return PTR_ERR(ctx->regmap);
+		return PTR_ERR(it6505->regmap);
 	}
 
 	hpd_irq = gpiod_to_irq(pdata->gpiod_hpd);
@@ -2338,7 +2341,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	err = devm_request_threaded_irq(&client->dev, intp_irq, NULL,
 					it6505_intp_threaded_handler,
 					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-					"it6505-intp", ctx);
+					"it6505-intp", it6505);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to request INTP threaded IRQ: %d",
 			      err);
@@ -2346,41 +2349,41 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	}
 
 	/* Register aux channel */
-	ctx->aux.name = "DP-AUX";
-	ctx->aux.dev = dev;
-	ctx->aux.transfer = it6505_aux_transfer;
-	err = drm_dp_aux_register(&ctx->aux);
+	it6505->aux.name = "DP-AUX";
+	it6505->aux.dev = dev;
+	it6505->aux.transfer = it6505_aux_transfer;
+	err = drm_dp_aux_register(&it6505->aux);
 	if (err < 0) {
 		DRM_DEV_ERROR(dev, "Failed to register aux: %d", err);
 		return err;
 	}
 
 	/* thread sequence control */
-	sema_init(&ctx->sem_notifier, 1);
-	ctx->en_pwronoff = 1;
-	ctx->powered = 0;
-	ctx->it6505_drv_hold = 0;
+	sema_init(&it6505->sem_notifier, 1);
+	it6505->en_pwronoff = 1;
+	it6505->powered = 0;
+	it6505->drv_hold = 0;
 	err = sysfs_create_files(&client->dev.kobj, it6505_attrs);
 	if (err) {
-		drm_dp_aux_unregister(&ctx->aux);
+		drm_dp_aux_unregister(&it6505->aux);
 		return err;
 	}
 
-	ctx->bridge.funcs = &it6505_bridge_funcs;
-	drm_bridge_add(&ctx->bridge);
+	it6505->bridge.funcs = &it6505_bridge_funcs;
+	drm_bridge_add(&it6505->bridge);
 	return 0;
 }
 
 static int it6505_remove(struct i2c_client *client)
 {
-	struct it6505 *ctx = i2c_get_clientdata(client);
+	struct it6505 *it6505 = i2c_get_clientdata(client);
 
-	drm_bridge_remove(&ctx->bridge);
+	drm_bridge_remove(&it6505->bridge);
 	sysfs_remove_files(&client->dev.kobj, it6505_attrs);
-	kfree(ctx->edid);
-	ctx->edid = NULL;
-	drm_connector_unregister(&ctx->connector);
-	drm_dp_aux_unregister(&ctx->aux);
+	kfree(it6505->edid);
+	it6505->edid = NULL;
+	drm_connector_unregister(&it6505->connector);
+	drm_dp_aux_unregister(&it6505->aux);
 	return 0;
 }
 

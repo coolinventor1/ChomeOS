@@ -1513,7 +1513,6 @@ static void dptx_process_sys_rehdcp(struct it6505 *it6505)
 	struct device *dev = &it6505->client->dev;
 	unsigned int ar0_low, ar0_high, br0_low, br0_high;
 
-	msleep(500);
 	dptxrd(it6505, 0x3B, &ar0_low);
 	dptxrd(it6505, 0x3C, &ar0_high);
 	dptxrd(it6505, 0x45, &br0_low);
@@ -1524,7 +1523,6 @@ static void dptx_process_sys_rehdcp(struct it6505 *it6505)
 	DRM_DEV_DEBUG_DRIVER(dev, "Br0_low:%x, Br0_high:%x", br0_low,
 			     br0_high);
 	it6505_enable_hdcp(it6505);
-	msleep(200);
 	DRM_DEV_DEBUG_DRIVER(dev, "SYS_ReHDCP end");
 }
 
@@ -1789,7 +1787,6 @@ static void hpd_irq(struct it6505 *it6505)
 			if (aux_busy) {
 				DRM_DEV_DEBUG_DRIVER(dev, "AUX Busy Period!");
 			} else {
-				msleep(1000);
 				dptxrd(it6505, 0x55, &bstatus);
 				DRM_DEV_DEBUG_DRIVER(dev, "bstatus = %d",
 						     bstatus);
@@ -1833,7 +1830,6 @@ static void hpd_irq(struct it6505 *it6505)
 			DRM_DEV_DEBUG_DRIVER(dev, "Link Re-Training");
 			dptxset(it6505, 0xD3, 0x30, 0x30);
 			dptxset(it6505, 0xE8, 0x33, 0x00);
-			msleep(500);
 			dptx_sys_chg(it6505, SYS_HPD);
 		}
 	}
@@ -2031,7 +2027,6 @@ static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 	struct it6505 *ctx = data;
 	struct device *dev = &ctx->client->dev;
 
-	msleep(100);
 	down(&ctx->sem_notifier);
 
 	if (ctx->it6505_drv_hold)

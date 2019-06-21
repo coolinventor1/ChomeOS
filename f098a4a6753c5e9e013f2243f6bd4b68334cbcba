@@ -22,6 +22,30 @@
       "revId": "f098a4a6753c5e9e013f2243f6bd4b68334cbcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8329f77_00af6f5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2019-06-21T07:04:29Z",
+      "side": 1,
+      "message": "will do in crrev.com/c/1627073 which resolves the issue",
+      "parentUuid": "8c39ef68_a63682a8",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 98
+      },
+      "revId": "f098a4a6753c5e9e013f2243f6bd4b68334cbcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -312,6 +312,9 @@ static void show_vid_info(struct it6505 *it6505)
 	int rddata, rddata1, i;
 	int pclk, sum;
 
+	if (!(drm_debug & DRM_UT_DRIVER))
+		return;
+
 	usleep_range(10000, 15000);
 	dptx_chgbank(it6505, 0);
 	dptxrd(it6505, 0xa0, &rddata);

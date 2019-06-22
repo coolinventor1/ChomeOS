@@ -34,6 +34,24 @@
       "revId": "5a77d541cdc8d4ad3af25c318ab3f1f80464d2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec45d102_f6005924",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-06-22T10:04:18Z",
+      "side": 1,
+      "message": "I\u0027ll restore these in next patch. Also in mt8183, currently there\u0027s no vsram, so we can\u0027t test it either. I\u0027ll just keep L#211.\nBut there\u0027s a rule that 100mV \u003c Vsram - Vproc \u003c 200mV in L#37, so we probably have to tell mtk about this.",
+      "parentUuid": "d803ea41_2b3b6b47",
+      "revId": "5a77d541cdc8d4ad3af25c318ab3f1f80464d2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

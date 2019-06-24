@@ -43,17 +43,19 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 	 * and we know an IRQ was signaled then call irq handler directly.
 	 * Otherwise do the full probe.
 	 */
-	func = card->sdio_single_irq;
-	if (func && host->sdio_irq_pending) {
-		func->irq_handler(func);
-		return 1;
-	}
-
 	ret = mmc_io_rw_direct(card, 0, 0, SDIO_CCCR_INTx, 0, &pending);
 	if (ret) {
-		pr_debug("%s: error %d reading SDIO_CCCR_INTx\n",
+		pr_info("%s: error %d reading SDIO_CCCR_INTx\n",
 		       mmc_card_id(card), ret);
 		return ret;
+	}
+
+	func = card->sdio_single_irq;
+	if (func && host->sdio_irq_pending) {
+		pr_info("%s: single function, pending:%02x\n",
+				mmc_card_id(card), pending);
+		func->irq_handler(func);
+		return 1;
 	}
 
 	if (pending && mmc_card_broken_irq_polling(card) &&
@@ -85,6 +87,8 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 			}
 		}
 	}
+
+	pr_info("%s: pending:0x%02x, count:%d. \n", mmc_card_id(card), pending, count);
 
 	if (count)
 		return count;
@@ -134,9 +138,10 @@ static int sdio_irq_thread(void *_host)
 	 * asynchronous notification of pending SDIO card interrupts
 	 * hence we poll for them in that case.
 	 */
-	idle_period = msecs_to_jiffies(10);
-	period = (host->caps & MMC_CAP_SDIO_IRQ) ?
-		MAX_SCHEDULE_TIMEOUT : idle_period;
+	idle_period = msecs_to_jiffies(100);
+	//period = (host->caps & MMC_CAP_SDIO_IRQ) ?
+	//	MAX_SCHEDULE_TIMEOUT : idle_period;
+    period = idle_period;
 
 	pr_debug("%s: IRQ thread started (poll period = %lu jiffies)\n",
 		 mmc_hostname(host), period);

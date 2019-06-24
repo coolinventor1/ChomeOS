@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db71e38c_2d2c8979",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7ed333_86495b67",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6385a9_f890fd93",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb8ef02_7f8f8e75",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "Great idea, thanks!",
+      "parentUuid": "9a6385a9_f890fd93",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +185,23 @@
     },
     {
       "key": {
+        "uuid": "70bd52ba_da9c972c",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "This probably isn\u0027t good to kfree() while holding a spinlock.",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de70b975_9cc987ee",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -157,6 +222,30 @@
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a02dff_05b11dbb",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de70b975_9cc987ee",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -183,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "9815d5d8_db47bb25",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031708fa_6f79fc1b",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 26
+      },
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ef1338c_3604a4bf",
         "filename": "drivers/platform/chrome/wilco_ec/event.c",
         "patchSetId": 2
@@ -197,6 +310,24 @@
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbd29dd_c8599e7c",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef1338c_3604a4bf",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -286,6 +417,24 @@
       "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7c3f12_aab61997",
+        "filename": "drivers/platform/chrome/wilco_ec/event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-06-24T20:11:04Z",
+      "side": 1,
+      "message": "I just moved this to enqueue events so it always wakes after pushing",
+      "parentUuid": "b2c2e612_31fd9190",
+      "revId": "ab67013d1946e2002d78ab9092db5eed5d8cbd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

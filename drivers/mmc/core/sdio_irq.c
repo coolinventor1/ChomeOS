@@ -45,13 +45,14 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 	 */
 	func = card->sdio_single_irq;
 	if (func && host->sdio_irq_pending) {
+		pr_info("%s: just one function\n", mmc_card_id(card));
 		func->irq_handler(func);
 		return 1;
 	}
 
 	ret = mmc_io_rw_direct(card, 0, 0, SDIO_CCCR_INTx, 0, &pending);
 	if (ret) {
-		pr_debug("%s: error %d reading SDIO_CCCR_INTx\n",
+		pr_info("%s: error %d reading SDIO_CCCR_INTx\n",
 		       mmc_card_id(card), ret);
 		return ret;
 	}
@@ -85,6 +86,8 @@ static int process_sdio_pending_irqs(struct mmc_host *host)
 			}
 		}
 	}
+
+	pr_info("%s: pending:0x%02x, count:%d. \n", mmc_card_id(card), pending, count);
 
 	if (count)
 		return count;

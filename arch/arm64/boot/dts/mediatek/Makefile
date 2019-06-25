@@ -11,5 +11,6 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-krane-rev3-sku16.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-krane-rev3-sku176.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-krane-rev4-sku16.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-krane-rev4-sku176.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-rev1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-rev2.dtb

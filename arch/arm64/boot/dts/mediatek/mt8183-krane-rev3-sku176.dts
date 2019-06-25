@@ -12,8 +12,8 @@
 	 * Strapping on rev3 display is wrong, and appears as 0 instead of 176,
 	 * so match both here.
 	 */
-	compatible = "google,krane-sku0", "google,krane-sku176", "google,krane",
-		"google,kukui", "mediatek,mt8183";
+	compatible = "google,krane-rev3-sku0", "google,krane-rev3-sku176",
+		"google,krane-rev3", "google,kukui", "mediatek,mt8183";
 };
 
 /* If needed, we can include a mt8183-krane-rev3.dtsi fragment here. */

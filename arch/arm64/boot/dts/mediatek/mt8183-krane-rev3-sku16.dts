@@ -8,7 +8,7 @@
 
 / {
 	model = "MediaTek krane rev3 sku16 board";
-	compatible = "google,krane-sku16", "google,krane",
+	compatible = "google,krane-rev3-sku16", "google,krane-rev3",
 		"google,kukui", "mediatek,mt8183";
 };
 

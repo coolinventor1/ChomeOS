@@ -7,8 +7,9 @@
 #include "mt8183-kukui.dtsi"
 
 / {
-	model = "MediaTek krane rev3 sku16 board";
-	compatible = "google,krane-rev3-sku16", "google,krane-rev3", "google,krane", "google,kukui", "mediatek,mt8183";
+	/* boe strapping can be either 0x10 (incorrect) or 0xb0 (correct) */
+	model = "MediaTek krane rev4 sku176 board";
+	compatible = "google,krane-rev4-sku16", "google,krane-rev4-sku176", "google,krane-rev4", "google,krane-sku16", "google,krane-sku176", "google,krane", "google,kukui", "mediatek,mt8183";
 };
 
 &i2c0 {

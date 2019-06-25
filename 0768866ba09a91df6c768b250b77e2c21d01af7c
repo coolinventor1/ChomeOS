@@ -16,6 +16,24 @@
       "revId": "0768866ba09a91df6c768b250b77e2c21d01af7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e1185b_391f3d73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-06-25T17:38:50Z",
+      "side": 1,
+      "message": "That\u0027s specific to 4.19, the patchset was rebase on a more recent version of this function.",
+      "parentUuid": "04622021_0fe98098",
+      "revId": "0768866ba09a91df6c768b250b77e2c21d01af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

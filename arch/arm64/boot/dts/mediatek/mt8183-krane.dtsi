@@ -1,14 +1,44 @@
 // SPDX-License-Identifier: (GPL-2.0 OR MIT)
 /*
- * Copyright (c) 2018 Google LLC
+ * Copyright 2019 Google LLC
  */
 
 /dts-v1/;
 #include "mt8183-kukui.dtsi"
 
 / {
-	model = "MediaTek krane rev3 board";
-	compatible = "google,krane-rev3", "google,krane", "google,kukui", "mediatek,mt8183";
+	ppvarn_lcd: ppvarn-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvarn_lcd";
+		pinctrl-names = "default";
+		pinctrl-0 = <&ppvarn_lcd_en>;
+
+		enable-active-high;
+
+		gpio = <&pio 66 GPIO_ACTIVE_HIGH>;
+	};
+
+	ppvarp_lcd: ppvarp-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "ppvarp_lcd";
+		pinctrl-names = "default";
+		pinctrl-0 = <&ppvarp_lcd_en>;
+
+		enable-active-high;
+
+		gpio = <&pio 166 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp1800_lcd: pp1800-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_lcd";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1800_lcm_en>;
+
+		enable-active-high;
+
+		gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &i2c0 {
@@ -227,56 +257,7 @@
 		"",
 		"",
 		"";
-};
 
-/ {
-	ppvarn_lcd: ppvarn-lcd {
-		compatible = "regulator-fixed";
-		regulator-name = "ppvarn_lcd";
-		pinctrl-names = "default";
-		pinctrl-0 = <&ppvarn_lcd_en>;
-
-		enable-active-high;
-
-		gpio = <&pio 66 GPIO_ACTIVE_HIGH>;
-	};
-
-	ppvarp_lcd: ppvarp-lcd {
-		compatible = "regulator-fixed";
-		regulator-name = "ppvarp_lcd";
-		pinctrl-names = "default";
-		pinctrl-0 = <&ppvarp_lcd_en>;
-
-		enable-active-high;
-
-		gpio = <&pio 166 GPIO_ACTIVE_HIGH>;
-	};
-
-	pp1800_lcd: pp1800-lcd {
-		compatible = "regulator-fixed";
-		regulator-name = "pp1800_lcd";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pp1800_lcm_en>;
-
-		enable-active-high;
-
-		gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
-	};
-};
-
-&panel {
-	status = "okay";
-	compatible = "boe,tv101wum-nl6";
-	reg = <0>;
-	enable-gpios = <&pio 45 0>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&panel_pins_default>;
-	avdd-supply = <&ppvarn_lcd>;
-	avee-supply = <&ppvarp_lcd>;
-	pp1800-supply = <&pp1800_lcd>;
-};
-
-&pio {
 	ppvarp_lcd_en: ppvarp-lcd-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO66__FUNC_GPIO66>;
@@ -322,4 +303,3 @@
 		};
 	};
 };
-

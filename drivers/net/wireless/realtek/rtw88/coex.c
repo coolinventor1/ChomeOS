@@ -654,7 +654,7 @@ static void rtw_coex_set_bt_rx_gain(struct rtw_dev *rtwdev, u8 bt_lna_lvl)
 	coex_dm->cur_bt_lna_lvl = bt_lna_lvl;
 }
 
-static u32 rtw_coex_read_indirect_reg(struct rtw_dev *rtwdev, u16 addr)
+u32 rtw_coex_read_indirect_reg(struct rtw_dev *rtwdev, u16 addr)
 {
 	u32 val;
 
@@ -666,8 +666,8 @@ static u32 rtw_coex_read_indirect_reg(struct rtw_dev *rtwdev, u16 addr)
 	return val;
 }
 
-static void rtw_coex_write_indirect_reg(struct rtw_dev *rtwdev, u16 addr,
-					u32 mask, u32 val)
+void rtw_coex_write_indirect_reg(struct rtw_dev *rtwdev, u16 addr, u32 mask,
+				 u32 val)
 {
 	u32 shift = __ffs(mask);
 	u32 tmp;

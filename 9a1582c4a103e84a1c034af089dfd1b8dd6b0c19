@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b5d589_b95a3fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-26T21:09:11Z",
+      "side": 1,
+      "message": "I believe \u0027wireless-4.2\u0027 is an incorrect name for\nthis change, just say \u0027wireless\u0027.  My understanding\nis the wireless-4.2 was a port of the Linux-v4.2\nwireless stack into Linux-v3.18 for use on Gale.\nIn this case you\u0027re just directly patching the\nLinux-v4.14 wireless stack.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "9a1582c4a103e84a1c034af089dfd1b8dd6b0c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c61e299_686e36ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-26T21:09:11Z",
+      "side": 1,
+      "message": "Consider adding a reference link back to the original\nchromium:1676933 CL, and note that this CL is a\nporting of that functionality to Linux-v4.14.",
+      "revId": "9a1582c4a103e84a1c034af089dfd1b8dd6b0c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6525425d_7c7d4f87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-26T21:09:11Z",
+      "side": 1,
+      "message": "This should probably be Cq-Depend on chromium:1677132.",
+      "revId": "9a1582c4a103e84a1c034af089dfd1b8dd6b0c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ebcb6a_c13aa71c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-06-26T21:09:11Z",
+      "side": 1,
+      "message": "I think Signed-off-by should likely be yourself\nrather than Kan?",
+      "range": {
+        "startLine": 16,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "9a1582c4a103e84a1c034af089dfd1b8dd6b0c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

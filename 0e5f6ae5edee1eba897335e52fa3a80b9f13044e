@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5320d46f_c8d8e4e4",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-06-26T17:03:25Z",
+      "side": 1,
+      "message": "this partially undoes:\n\ncommit 08bf5c5133f01fa17eb4921a56ef9885f2c2e3fc\nAuthor: Masahiro Yamada \u003cyamada.masahiro@socionext.com\u003e\nDate:   Fri May 10 23:10:09 2019 +0900\n\n    BACKPORT: kbuild: add all Clang-specific flags unconditionally\n\n\nnot that it really matters, but since we picked the commit we probably shouldn\u0027t re-introduce the \u0027cc-option\u0027 and \u0027cc-disable-warning\u0027 calls.\n\nIIRC I mainly picked this CL to avoid a conflict, only to create another conflict in the merge, oh well ...",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 69
+      },
+      "revId": "0e5f6ae5edee1eba897335e52fa3a80b9f13044e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -4593,6 +4593,23 @@ static void bfq_exit_icq_bfqq(struct bfq_io_cq *bic, bool is_sync)
 		unsigned long flags;
 
 		spin_lock_irqsave(&bfqd->lock, flags);
+
+		// I believe that the bic (also known as the icq) is not
+		// allowed to be referred to after this function runs.
+		// Normally that's fine because bfq_exit_bfqq() will free
+		// the bfqq, but there are _some_ cases where it doesn't.
+		// Specifically note that in bfq_put_queue() there is a case
+		// where we don't free bfqq is there is still a reference
+		// pending.
+		//
+		// NOTE: even though you're not really supposed to access the
+		// bic after here, it might work most of the time.  It looks
+		// as if the freeing goes through some rcu hoops so might be
+		// delayed for a little while.  For testing, show that if we
+		// put a value of 0x7 here (which won't count as NULL but
+		// will crash if dereferenced) will cause pretty quick crashes.
+		bfqq->bic = (void*)0x7;
+
 		bfq_exit_bfqq(bfqd, bfqq);
 		bic_set_bfqq(bic, NULL, is_sync);
 		spin_unlock_irqrestore(&bfqd->lock, flags);

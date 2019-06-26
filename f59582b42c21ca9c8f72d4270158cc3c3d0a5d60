@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56e28b54_f090f62c",
+        "filename": "block/bfq-iosched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4611,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-26T20:50:42Z",
+      "side": 1,
+      "message": "I am running tests now with this \u003d NULL; I\u0027m assuming that this will get rid of the use-after-free.  No idea if there are other bad side effects.",
+      "range": {
+        "startLine": 4611,
+        "startChar": 2,
+        "endLine": 4611,
+        "endChar": 25
+      },
+      "revId": "f59582b42c21ca9c8f72d4270158cc3c3d0a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

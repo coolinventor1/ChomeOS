@@ -80,6 +80,30 @@
       "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a394ef_3b3b0f50",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-06-27T06:49:40Z",
+      "side": 1,
+      "message": "Any updates on this comment Luca? \nI second the idea of future-proofing this, unless we are confident that we can take this workaround out within 1-2 6-week releases.",
+      "parentUuid": "ed766871_773a56f5",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 46
+      },
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

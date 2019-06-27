@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eb9c2ec3_0e214019",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-27T18:38:45Z",
+      "side": 1,
+      "message": "Ok - thanks for clarification.\n\nIf Intel commits to a rough timeline (e.g. Q3 2019) to backing this out, I won\u0027t care what it\u0027s called. My mindset when originally reading this was \"this is a long term fix\" and that\u0027s not the case.",
+      "parentUuid": "52d8ffba_b36eae96",
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8318079_8cf80b97",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
         "patchSetId": 1
@@ -57,6 +75,30 @@
       "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9672540_18f66a76",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-27T18:38:45Z",
+      "side": 1,
+      "message": "Let\u0027s move design choices to a \"post-mortem\" or something like that which Intel can do internally initially and share with us later.",
+      "parentUuid": "d8318079_8cf80b97",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 47
+      },
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "Kirtika, this was discussed in the thread between Johannes, Grant, you and myself.  Briefly, this was a very quick change for the specific noise in this platform, due to the urgency you had in merging it.  We will provide the future-proof solution, which will be flexible enough to work in other platforms in a future Core release.  I\u0027m not the right person to give you the commitment of which core release will get it (Dor is), but I think 2 releases (2 x 6 weeks) is a reasonable assumption.",
       "parentUuid": "32a394ef_3b3b0f50",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 46
+      },
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ab5ee1_c6139e55",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-06-27T18:38:45Z",
+      "side": 1,
+      "message": "I think we should commit this as-is when Dor commits to backing this out, providing a proper fix for the class of problem, and some timeline for all this to happen.\n\nI\u0027m satisfied with the technical aspects of this workaround.",
+      "parentUuid": "96fdc4cd_3fdd833e",
       "range": {
         "startLine": 543,
         "startChar": 0,

@@ -247,6 +247,7 @@ struct dw_hdmi {
 	struct cec_notifier *cec_notifier;
 
 	hdmi_codec_plugged_cb plugged_cb;
+	bool plugged;
 };
 
 #define HDMI_IH_PHY_STAT0_RX_SENSE \
@@ -274,6 +275,8 @@ static inline u8 hdmi_readb(struct dw_hdmi *hdmi, int offset)
 static int hdmi_set_plugged_cb(struct dw_hdmi *hdmi, hdmi_codec_plugged_cb fn)
 {
 	hdmi->plugged_cb = fn;
+	if (hdmi->audio && !IS_ERR(hdmi->audio))
+		fn(hdmi->audio, hdmi->plugged);
 	return 0;
 }
 
@@ -2347,12 +2350,14 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			    hdmi->plugged_cb) {
 				hdmi->plugged_cb(hdmi->audio, true);
 			}
+			hdmi->plugged = true;
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 			if (hdmi->audio && !IS_ERR(hdmi->audio) &&
 			    hdmi->plugged_cb) {
 				hdmi->plugged_cb(hdmi->audio, false);
 			}
+			hdmi->plugged = false;
 		}
 		if (hdmi->bridge.dev)
 			drm_helper_hpd_irq_event(hdmi->bridge.dev);
@@ -2514,6 +2519,7 @@ __dw_hdmi_probe(struct platform_device *pdev,
 	hdmi->rxsense = true;
 	hdmi->phy_mask = (u8)~(HDMI_PHY_HPD | HDMI_PHY_RX_SENSE);
 	hdmi->mc_clkdis = 0x7f;
+	hdmi->plugged = false;
 
 	mutex_init(&hdmi->mutex);
 	mutex_init(&hdmi->audio_mutex);

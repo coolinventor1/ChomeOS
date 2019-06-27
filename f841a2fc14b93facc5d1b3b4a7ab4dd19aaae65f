@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52d8ffba_b36eae96",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-06-27T01:15:14Z",
+      "side": 1,
+      "message": "Other platforms do have the noise issue, but StP2 firmware is already optimized for mitigating noise.\nYour comment will apply when we have multiple ThP2 platforms shipping. Perhaps the variable should be ThP2/9260 specific since this is enabling the workaround for a specific firmware.",
+      "parentUuid": "a02b0932_8ea48d12",
+      "revId": "f841a2fc14b93facc5d1b3b4a7ab4dd19aaae65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8318079_8cf80b97",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
         "patchSetId": 1

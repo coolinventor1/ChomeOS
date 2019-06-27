@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2019 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8183-krane.dtsi"
+
+/ {
+	model = "MediaTek krane rev3 sku176 board";
+	/*
+	 * Strapping on rev3 display is wrong, and appears as 0 instead of 176,
+	 * so match both here.
+	 */
+	compatible = "google,krane-rev3-sku0", "google,krane-rev3-sku176",
+		"google,krane-rev3",
+		"google,krane-sku0", "google,krane-sku176",
+		"google,krane", "google,kukui", "mediatek,mt8183";
+};
+
+#include "mt8183-krane-sku176.dtsi"

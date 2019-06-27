@@ -89,6 +89,8 @@ struct io_cq {
 	};
 
 	unsigned int		flags;
+
+	int doug;
 };
 
 /*

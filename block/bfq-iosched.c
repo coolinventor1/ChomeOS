@@ -133,6 +133,8 @@
 #include <linux/sbitmap.h>
 #include <linux/delay.h>
 
+#include <linux/kgdb.h>
+
 #include "blk.h"
 #include "blk-mq.h"
 #include "blk-mq-tag.h"
@@ -4163,7 +4165,14 @@ check_queue:
 	 */
 	if (bfq_bfqq_wait_request(bfqq) ||
 	    (bfqq->dispatched != 0 && bfq_better_to_idle(bfqq))) {
-		struct bfq_queue *async_bfqq =
+		struct bfq_queue *async_bfqq;
+
+		if (bfqq->bic && (bfqq->bic->icq.doug & 0x1200)) {
+			pr_info("DOUG: turd says: %#x\n", bfqq->bic->icq.doug);
+			kgdb_breakpoint();
+		}
+
+		async_bfqq =
 			bfqq->bic && bfqq->bic->bfqq[0] &&
 			bfq_bfqq_busy(bfqq->bic->bfqq[0]) ?
 			bfqq->bic->bfqq[0] : NULL;
@@ -4593,23 +4602,7 @@ static void bfq_exit_icq_bfqq(struct bfq_io_cq *bic, bool is_sync)
 		unsigned long flags;
 
 		spin_lock_irqsave(&bfqd->lock, flags);
-
-		// I believe that the bic (also known as the icq) is not
-		// allowed to be referred to after this function runs.
-		// Normally that's fine because bfq_exit_bfqq() will free
-		// the bfqq, but there are _some_ cases where it doesn't.
-		// Specifically note that in bfq_put_queue() there is a case
-		// where we don't free bfqq is there is still a reference
-		// pending.
-		//
-		// NOTE: even though you're not really supposed to access the
-		// bic after here, it might work most of the time.  It looks
-		// as if the freeing goes through some rcu hoops so might be
-		// delayed for a little while.  For testing, show that if we
-		// put a value of 0x7 here (which won't count as NULL but
-		// will crash if dereferenced) will cause pretty quick crashes.
-		bfqq->bic = (void*)0x7;
-
+		bic->icq.doug = 1 + is_sync;
 		bfq_exit_bfqq(bfqd, bfqq);
 		bic_set_bfqq(bic, NULL, is_sync);
 		spin_unlock_irqrestore(&bfqd->lock, flags);
@@ -4622,6 +4615,8 @@ static void bfq_exit_icq(struct io_cq *icq)
 
 	bfq_exit_icq_bfqq(bic, true);
 	bfq_exit_icq_bfqq(bic, false);
+
+	icq->doug |= 8;
 }
 
 /*

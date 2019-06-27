@@ -34,7 +34,8 @@ static void icq_free_icq_rcu(struct rcu_head *head)
 {
 	struct io_cq *icq = container_of(head, struct io_cq, __rcu_head);
 
-	kmem_cache_free(icq->__rcu_icq_cache, icq);
+	icq->doug |= 0x1000;
+	//kmem_cache_free(icq->__rcu_icq_cache, icq);
 }
 
 /*
@@ -52,6 +53,7 @@ static void ioc_exit_icq(struct io_cq *icq)
 		et->ops.mq.exit_icq(icq);
 	else if (!et->uses_mq && et->ops.sq.elevator_exit_icq_fn)
 		et->ops.sq.elevator_exit_icq_fn(icq);
+	icq->doug |= 0x100;
 
 	icq->flags |= ICQ_EXITED;
 }
@@ -87,6 +89,7 @@ static void ioc_destroy_icq(struct io_cq *icq)
 	 * making it impossible to determine icq_cache.  Record it in @icq.
 	 */
 	icq->__rcu_icq_cache = et->icq_cache;
+	icq->doug |= 0x200;
 	call_rcu(&icq->__rcu_head, icq_free_icq_rcu);
 }
 
@@ -196,9 +199,11 @@ retry:
 		et = icq->q->elevator->type;
 		if (et->uses_mq) {
 			ioc_exit_icq(icq);
+			icq->doug |= 0x400;
 		} else {
 			if (spin_trylock(icq->q->queue_lock)) {
 				ioc_exit_icq(icq);
+				icq->doug |= 0x4000;
 				spin_unlock(icq->q->queue_lock);
 			} else {
 				spin_unlock_irqrestore(&ioc->lock, flags);

@@ -60,7 +60,7 @@
 #define I2C_HID_PWR_SLEEP	0x01
 
 /* debug option */
-static bool debug;
+static bool debug=1;
 module_param(debug, bool, 0444);
 MODULE_PARM_DESC(debug, "print a lot of debug information");
 
@@ -753,6 +753,7 @@ static int i2c_hid_start(struct hid_device *hid)
 	int ret;
 	unsigned int bufsize = HID_MIN_BUFFER_SIZE;
 
+	printk("%s", __func__);
 	i2c_hid_find_max_report(hid, HID_INPUT_REPORT, &bufsize);
 	i2c_hid_find_max_report(hid, HID_OUTPUT_REPORT, &bufsize);
 	i2c_hid_find_max_report(hid, HID_FEATURE_REPORT, &bufsize);
@@ -773,6 +774,7 @@ static int i2c_hid_start(struct hid_device *hid)
 
 static void i2c_hid_stop(struct hid_device *hid)
 {
+	printk("%s", __func__);
 	hid->claimed = 0;
 }
 
@@ -782,6 +784,7 @@ static int i2c_hid_open(struct hid_device *hid)
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	int ret = 0;
 
+	printk("%s", __func__);
 	ret = pm_runtime_get_sync(&client->dev);
 	if (ret < 0)
 		return ret;
@@ -795,6 +798,7 @@ static void i2c_hid_close(struct hid_device *hid)
 	struct i2c_client *client = hid->driver_data;
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 
+	printk("%s", __func__);
 	clear_bit(I2C_HID_STARTED, &ihid->flags);
 
 	/* Save some power */
@@ -1170,6 +1174,7 @@ static int i2c_hid_remove(struct i2c_client *client)
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid;
 
+	printk("%s", __func__);
 	if (!(ihid->quirks & I2C_HID_QUIRK_NO_RUNTIME_PM))
 		pm_runtime_get_sync(&client->dev);
 	pm_runtime_disable(&client->dev);
@@ -1194,6 +1199,7 @@ static void i2c_hid_shutdown(struct i2c_client *client)
 {
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 
+	printk("%s", __func__);
 	i2c_hid_set_power(client, I2C_HID_PWR_SLEEP);
 	free_irq(client->irq, ihid);
 }
@@ -1207,6 +1213,7 @@ static int i2c_hid_suspend(struct device *dev)
 	int ret;
 	int wake_status;
 
+	printk("%s", __func__);
 	if (hid->driver && hid->driver->suspend) {
 		/*
 		 * Wake up the device so that IO issues in
@@ -1251,6 +1258,7 @@ static int i2c_hid_resume(struct device *dev)
 	struct hid_device *hid = ihid->hid;
 	int wake_status;
 
+	printk("%s", __func__);
 	if (!device_may_wakeup(&client->dev)) {
 		ret = regulator_bulk_enable(ARRAY_SIZE(ihid->pdata.supplies),
 					    ihid->pdata.supplies);
@@ -1298,6 +1306,7 @@ static int i2c_hid_runtime_suspend(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 
+	printk("%s", __func__);
 	i2c_hid_set_power(client, I2C_HID_PWR_SLEEP);
 	disable_irq(client->irq);
 	return 0;
@@ -1307,6 +1316,7 @@ static int i2c_hid_runtime_resume(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 
+	printk("%s", __func__);
 	enable_irq(client->irq);
 	i2c_hid_set_power(client, I2C_HID_PWR_ON);
 	return 0;

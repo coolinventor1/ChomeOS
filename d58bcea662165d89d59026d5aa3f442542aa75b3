@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b5e17c_2366e938",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev4-sku16.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-28T03:39:10Z",
+      "side": 1,
+      "message": "Please match google,krane-rev4-sku176 here, too, in can OEM/ODM fixes the strapping for the BOE panel",
+      "revId": "d58bcea662165d89d59026d5aa3f442542aa75b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

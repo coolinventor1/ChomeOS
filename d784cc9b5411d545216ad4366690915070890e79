@@ -16,6 +16,24 @@
       "revId": "d784cc9b5411d545216ad4366690915070890e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067f3229_48024661",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2019-06-28T02:45:22Z",
+      "side": 1,
+      "message": "nit: could match google,krane-rev3-sku0 instead if it\u0027s only this particular revision?",
+      "parentUuid": "0c03afdc_65d4fffe",
+      "revId": "d784cc9b5411d545216ad4366690915070890e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

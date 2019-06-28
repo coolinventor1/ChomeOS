@@ -5256,8 +5256,7 @@ static void port_event(struct usb_hub *hub, int port1)
 	 */
 	if (hub_port_warm_reset_required(hub, port1, portstatus)) {
 		dev_dbg(&port_dev->dev, "do warm reset\n");
-		if (!udev || !(portstatus & USB_PORT_STAT_CONNECTION)
-				|| udev->state == USB_STATE_NOTATTACHED) {
+		if (!udev || udev->state == USB_STATE_NOTATTACHED) {
 			if (hub_port_reset(hub, port1, NULL,
 					HUB_BH_RESET_TIME, true) < 0)
 				hub_port_disable(hub, port1, 1);
@@ -5267,8 +5266,9 @@ static void port_event(struct usb_hub *hub, int port1)
 			usb_reset_device(udev);
 			usb_unlock_device(udev);
 			usb_lock_port(port_dev);
-			connect_change = 0;
 		}
+		/* don't call hub_port_connect_change with stale values */
+		connect_change = 0;
 	}
 
 	if (connect_change)

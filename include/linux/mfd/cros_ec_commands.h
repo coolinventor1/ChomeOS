@@ -4304,8 +4304,13 @@ struct ec_response_ec_codec_get_shm_addr {
 #define EC_CMD_EC_CODEC_DMIC 0x00BD
 
 enum ec_codec_dmic_subcmd {
-	EC_CODEC_DMIC_SET_GAIN = 0,
-	EC_CODEC_DMIC_GET_GAIN,
+	EC_CODEC_DMIC_GET_MAX_GAIN = 0,
+	EC_CODEC_DMIC_SET_GAIN_IDX,
+	EC_CODEC_DMIC_GET_GAIN_IDX,
+	EC_CODEC_DMIC_SET_GAIN_MONO,
+	EC_CODEC_DMIC_GET_GAIN_MONO,
+	EC_CODEC_DMIC_SET_GAIN_DUAL,
+	EC_CODEC_DMIC_GET_GAIN_DUAL,
 	EC_CODEC_DMIC_SUBCMD_COUNT,
 };
 
@@ -4314,14 +4319,39 @@ struct ec_param_ec_codec_dmic {
 	uint8_t cmd;
 
 	union {
-		struct ec_param_ec_codec_dmic_set_gain {
+		struct ec_param_ec_codec_dmic_set_gain_idx {
+			uint8_t channel;
+			uint8_t gain;
+		} __packed set_gain_idx_param;
+
+		struct ec_param_ec_codec_dmic_get_gain_idx {
+			uint8_t channel;
+		} __packed get_gain_idx_param;
+
+		struct ec_param_ec_codec_dmic_set_gain_mono {
+			uint8_t gain;
+		} __packed set_gain_mono_param;
+
+		struct ec_param_ec_codec_dmic_set_gain_dual {
 			uint8_t left;
 			uint8_t right;
-		} __packed set_gain_param;
+		} __packed set_gain_dual_param;
 	};
 } __packed;
 
-struct ec_response_ec_codec_dmic_get_gain {
+struct ec_response_ec_codec_dmic_get_max_gain {
+	uint8_t max_gain;
+} __packed;
+
+struct ec_response_ec_codec_dmic_get_gain_idx {
+	uint8_t gain;
+} __packed;
+
+struct ec_response_ec_codec_dmic_get_gain_mono {
+	uint8_t gain;
+} __packed;
+
+struct ec_response_ec_codec_dmic_get_gain_dual {
 	uint8_t left;
 	uint8_t right;
 } __packed;

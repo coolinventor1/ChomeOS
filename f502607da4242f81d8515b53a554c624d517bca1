@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38c31c87_640de9ce",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-06-28T23:34:59Z",
+      "side": 1,
+      "message": "is there a reason we are enabling this in both config files?",
+      "revId": "f502607da4242f81d8515b53a554c624d517bca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

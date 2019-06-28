@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97241290_7490df26",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3-sku16.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-28T04:17:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0add01be_10275e81",
+      "revId": "7b8c2db1bfc8cab688c4e86aaa53865ad23dab72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf1a6f3a_cba0fe70",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3-sku176.dts",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "7b8c2db1bfc8cab688c4e86aaa53865ad23dab72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17adbae_3a32efdc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3-sku176.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-28T04:17:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cf1a6f3a_cba0fe70",
+      "revId": "7b8c2db1bfc8cab688c4e86aaa53865ad23dab72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

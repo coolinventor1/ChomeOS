@@ -16,6 +16,29 @@
       "revId": "d58bcea662165d89d59026d5aa3f442542aa75b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe520f3_0779db1c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev4-sku176.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-28T03:39:54Z",
+      "side": 1,
+      "message": "drop all matches for sku176 here. AUO is 0 and should always be 0.",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "d58bcea662165d89d59026d5aa3f442542aa75b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

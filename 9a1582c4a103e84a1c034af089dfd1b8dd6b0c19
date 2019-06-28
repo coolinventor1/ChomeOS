@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "4fd448d4_9ca4f191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-06-28T04:54:07Z",
+      "side": 1,
+      "message": "Cq-Depend is not needed here because chromium:1677132 is for the same repo.",
+      "parentUuid": "56a357f6_45b867ae",
+      "revId": "9a1582c4a103e84a1c034af089dfd1b8dd6b0c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7ebcb6a_c13aa71c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

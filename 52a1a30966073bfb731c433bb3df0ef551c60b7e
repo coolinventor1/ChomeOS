@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db9e79a4_f4b92c52",
+        "filename": "drivers/staging/media/ipu3/include/intel-ipu3.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-28T08:12:32Z",
+      "side": 1,
+      "message": "Upstream is 0x10c0.",
+      "revId": "52a1a30966073bfb731c433bb3df0ef551c60b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

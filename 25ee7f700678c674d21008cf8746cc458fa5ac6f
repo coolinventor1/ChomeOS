@@ -22,6 +22,30 @@
       "revId": "25ee7f700678c674d21008cf8746cc458fa5ac6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55aed5de_a1cbbd6c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-28T15:13:45Z",
+      "side": 1,
+      "message": "Done\nPTAL",
+      "parentUuid": "99aea329_1dd7ed9c",
+      "range": {
+        "startLine": 1022,
+        "startChar": 31,
+        "endLine": 1022,
+        "endChar": 49
+      },
+      "revId": "25ee7f700678c674d21008cf8746cc458fa5ac6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

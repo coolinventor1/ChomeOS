@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc886431_e8179281",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-06-28T15:13:45Z",
+      "side": 1,
+      "message": "+tfiga@\nWe should calculate this in driver side, shouldn\u0027t we? How can we compute bytesperline?\n\nIs it okay to use same expressions as the rockchip driver?\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c?rcl\u003dd8e1d7057e3f20474a9c8d9c8035e47d700a1df8\u0026l\u003d327",
+      "range": {
+        "startLine": 1303,
+        "startChar": 10,
+        "endLine": 1303,
+        "endChar": 34
+      },
+      "revId": "e007d3c9dbca4fd88cc2304c2ffe2df3b08b6b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

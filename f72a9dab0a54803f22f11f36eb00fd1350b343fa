@@ -16,6 +16,24 @@
       "revId": "f72a9dab0a54803f22f11f36eb00fd1350b343fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09eea77b_bef9868f",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_prime.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-28T08:24:31Z",
+      "side": 1,
+      "message": "The then case is for buffers which don\u0027t have shadow buffers allocated, while the else case is for those which do. In both cases the DMA address for other drivers is expected to be the resource handle.",
+      "parentUuid": "1c05e621_2b4c5f76",
+      "revId": "f72a9dab0a54803f22f11f36eb00fd1350b343fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -138,47 +138,30 @@ static dma_addr_t mtk_fd_hw_alloc_rs_buf(struct mtk_fd_hw *fd_hw)
 static int mtk_fd_hw_get_scp_mem(struct mtk_fd_hw *fd_hw,
 				 struct fd_buffer *scp_mem)
 {
-	u32 size;
-	u32 size_align;
-	struct sg_table *sgt;
-	int n_pages;
-	int i;
-	int ret;
-	struct page **pages;
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct platform_device *pdev = fd_dev->pdev;
+	struct device *dev = &fd_dev->pdev->dev;
+	u32 size;
+	dma_addr_t addr;
 
 	scp_mem->va = scp_get_reserve_mem_virt(SCP_FD_MEM_ID);
 	scp_mem->pa = scp_get_reserve_mem_phys(SCP_FD_MEM_ID);
-	size = (u32)scp_get_reserve_mem_size(SCP_FD_MEM_ID);
+	size = PAGE_ALIGN(scp_get_reserve_mem_size(SCP_FD_MEM_ID));
 
 	if (scp_mem->va != 0 && size > 0)
 		memset((void *)scp_mem->va, 0, size);
+	else
+		return -ENOMEM;
 
-	sgt = &fd_hw->sgtable;
-	sg_alloc_table(sgt, 1, GFP_KERNEL);
-
-	size_align = round_up(size, PAGE_SIZE);
-	n_pages = size_align >> PAGE_SHIFT;
-
-	pages = kmalloc_array(n_pages, sizeof(struct page *), GFP_KERNEL);
-
-	for (i = 0; i < n_pages; i++)
-		pages[i] = phys_to_page(scp_mem->pa + i * PAGE_SIZE);
-	ret = sg_alloc_table_from_pages(sgt, pages, n_pages,
-					0, size_align, GFP_KERNEL);
-
-	if (ret) {
-		dev_err(&pdev->dev, "failed to get allocate sg table\n");
-		kfree(pages);
-		return -EINVAL;
+	/* get iova address */
+	addr = dma_map_page_attrs(dev, phys_to_page(scp_mem->pa), 0,
+				  size, DMA_BIDIRECTIONAL,
+				  DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(dev, addr)) {
+		scp_mem->pa = 0;
+		dev_err(dev, "Failed to map scp iova\n");
+		return -ENOMEM;
 	}
-
-	dma_map_sg_attrs(&pdev->dev, sgt->sgl, sgt->nents,
-			 DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-	scp_mem->iova = sg_dma_address(sgt->sgl);
-	kfree(pages);
-
+	scp_mem->iova = addr;
 	return 0;
 }
 

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f241139_ec76049d",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-01T23:44:13Z",
+      "side": 1,
+      "message": "Is this just a dummy ?",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b48d06a_03cbcf19",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-01T23:44:13Z",
+      "side": 1,
+      "message": "dev_info and return -EINVAL conflict with each other.",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e708a53a_41bf5cf3",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-01T23:44:13Z",
+      "side": 1,
+      "message": "Might want to retain the comment from v4.14.",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ec1653_e89ffc8b",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-01T23:44:13Z",
+      "side": 1,
+      "message": "That might be an explanation why it was dropped. The semantics does not match expected semantics.",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

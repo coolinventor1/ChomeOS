@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85452d7d_3a147068",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-01T04:30:17Z",
+      "side": 1,
+      "message": "The current version of my script shouls add this tag at the correct location, ie just before Change-Id:. Can you give it a try ?",
+      "revId": "69cec6293ff796fee1e8a10d331e8b915ffc0ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -563,8 +563,8 @@ static int dptx_auxwait(struct it6505 *it6505)
 	return 0;
 }
 
-static int dptx_aux_r_edid(struct it6505 *it6505,
-			   unsigned int block, unsigned int offset)
+static int dptx_aux_r_edid(struct it6505 *it6505, unsigned int block,
+			   unsigned int offset)
 {
 	unsigned int value, status;
 	int ret;
@@ -1100,8 +1100,7 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 		break;
 
 	default:
-		DRM_DEV_ERROR(dev, "Unknown Maximum Link Rate: %u",
-			      dpcd[1]);
+		DRM_DEV_ERROR(dev, "Unknown Maximum Link Rate: %u", dpcd[1]);
 		break;
 	}
 

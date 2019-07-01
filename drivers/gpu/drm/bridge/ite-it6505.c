@@ -238,7 +238,6 @@ static inline struct it6505 *bridge_to_it6505(struct drm_bridge *bridge)
 
 static void it6505_init_fsm(struct it6505 *it6505)
 {
-	it6505->en_audio = 1;
 	it6505->aud_sel = AUDSEL;
 	it6505->aud_fs = AUDFS;
 	it6505->aud_ch = AUDCH;
@@ -255,7 +254,6 @@ static void it6505_init_fsm(struct it6505 *it6505)
 	it6505->lane = LANE;
 	it6505->en_ssc = ENSSC;
 	it6505->en_hframe = ENHFRAME;
-	it6505->en_hdcp = 1;
 	it6505->laneswap = LANESWAP;
 }
 
@@ -1277,13 +1275,8 @@ static void dptx_output(struct it6505 *it6505, unsigned int hbr,
 			unsigned int lane, unsigned int laneswap,
 			unsigned int en_ssc, unsigned int en_hframe)
 {
-	dptxwr(it6505, 0x05, 0x13);
 	/* change bank 0 */
 	dptxset(it6505, 0x0F, 0x01, 0x00);
-	/* RegTxFFRst set */
-	dptxset(it6505, 0x61, 0x02, 0x02);
-	/* RegTxFFRst clear */
-	dptxset(it6505, 0x61, 0x02, 0x00);
 	dptxwr(it6505, 0x64, 0x10);
 	dptxwr(it6505, 0x65, 0x80);
 	dptxwr(it6505, 0x66, 0x10);
@@ -1590,7 +1583,7 @@ static void it6505_check_sha1_result(struct it6505 *it6505)
 static void hpd_irq(struct it6505 *it6505)
 {
 	unsigned int dpcd201, dpcd202, dpcd203, dpcd204;
-	unsigned int aux_busy_cnt, aux_busy, value;
+	unsigned int reg38;
 	unsigned int bstatus;
 	int len;
 	struct device *dev = &it6505->client->dev;
@@ -1602,29 +1595,15 @@ static void hpd_irq(struct it6505 *it6505)
 			     dpcd204);
 
 	if (dpcd201 & BIT(2)) {
-		dptxrd(it6505, 0x38, &value);
+		dptxrd(it6505, 0x38, &reg38);
 		bstatus = dptx_dpcdrd(it6505, 0x68029);
-		DRM_DEV_DEBUG_DRIVER(dev, "reg38 = 0x%x, bstatus = 0x%x", value,
+		DRM_DEV_DEBUG_DRIVER(dev, "reg38 = 0x%x, bstatus = 0x%x", reg38,
 				     bstatus);
-		if (value & BIT(0) &&
-		    (!it6505->cp_done || bstatus & BIT(2))) {
-			/* Trigger CP_IRQ to HDCP engine */
-			dptxset(it6505, 0x39, 0x02, 0x02);
-			aux_busy_cnt = 0;
-			do {
-				usleep_range(1000, 1500);
-				aux_busy_cnt++;
-				dptxrd(it6505, 0x2B, &value);
-				aux_busy = (value & BIT(5)) >> 5;
-			} while (aux_busy && aux_busy_cnt < 20);
+		dptxset(it6505, 0x39, 0x02, 0x02);
 
-			if (aux_busy) {
-				DRM_DEV_ERROR(dev, "AUX Busy Period!");
-			} else {
-				bstatus = dptx_dpcdrd(it6505, 0x68029);
-				DRM_DEV_DEBUG_DRIVER(dev, "bstatus = 0x%x",
-						     bstatus);
-			}
+		if (bstatus & BIT(2)) {
+			/* Link Integrity Fail, restart HDCP */
+			return;
 		}
 
 		if (bstatus & BIT(0)) {
@@ -1634,10 +1613,6 @@ static void hpd_irq(struct it6505 *it6505)
 				    (u8 *)it6505->av);
 
 			it6505_check_sha1_result(it6505);
-		}
-		if (bstatus & BIT(2)) {
-			// Link Integrity Fail, restart HDCP
-			dptx_sys_chg(it6505, SYS_ReHDCP);
 		}
 	}
 
@@ -1656,7 +1631,7 @@ static void hpd_irq(struct it6505 *it6505)
 		    (it6505->lane == 4 &&
 		     ((dpcd203 & 0x44) != 0x44 || (dpcd202 & 0x44) != 0x44)) ||
 		    (dpcd204 & 0x01) != 0x01) {
-			// Link Re-Training
+			/* Link Re-Training */
 			dptxset(it6505, 0xD3, 0x30, 0x30);
 			dptxset(it6505, 0xE8, 0x33, 0x00);
 			dptx_sys_chg(it6505, SYS_HPD);
@@ -1685,9 +1660,11 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 			} else {
 				it6505->laneswap = property.intval;
 				dptx_sys_chg(it6505, SYS_HPD);
+				dptxwr(it6505, 0x05, 0x00);
 			}
 		} else {
 			dptx_sys_chg(it6505, SYS_UNPLUG);
+			return;
 		}
 	}
 
@@ -1695,15 +1672,13 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		if (reg06 & BIT(3)) {
 			/* HDCP encryption Fail Interrupt */
 			it6505->cp_done = 0;
-			it6505->en_hdcp = 0;
-			if (it6505->downstream_repeater)
-				hpd_irq(it6505);
+			dptx_init(it6505);
+			it6505_int_mask_on(it6505);
 		}
 
 		if (reg06 & BIT(4)) {
 			/* HDCP encryption Done Interrupt */
 			it6505->cp_done = 1;
-			it6505->en_hdcp = 1;
 			dptx_sys_chg(it6505, SYS_NOROP);
 		}
 	}
@@ -1711,6 +1686,15 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 	if (reg06 & BIT(1)) {
 		/* HPD IRQ Interrupt */
 		hpd_irq(it6505);
+	}
+
+	if (reg06 & BIT(2)) {
+		dptxrd(it6505, 0x0D, &rddata);
+
+		if ((rddata & BIT(2)) >> 2) {
+			/* Video Stable On Interrupt */
+			dptx_sys_chg(it6505, SYS_AUTOTRAIN);
+		}
 	}
 }
 
@@ -1905,31 +1889,32 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 			     const char *buf, size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
-	unsigned int reg3f, hdcp;
-
-	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
-		DRM_DEV_ERROR(dev, "can not set en_hdcp");
-		return -EINVAL;
-	}
+	unsigned int reg3f;
 
 	if (kstrtoint(buf, 10, &it6505->en_hdcp) < 0)
 		return -EINVAL;
+
+	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
+		DRM_DEV_ERROR(dev, "power down or unplug, can not fire HDCP");
+		return -EINVAL;
+	}
 
 	if (it6505->en_hdcp) {
 		if (it6505->cp_capable) {
 			dptx_sys_chg(it6505, SYS_ReHDCP);
 		} else {
-			// sink not support HDCP
-			it6505->en_hdcp = 0;
+			/* sink not support HDCP */
+			it6505->cp_done = 0;
 		}
 	} else {
 		dptxset(it6505, 0x05, 0x10, 0x10);
 		dptxset(it6505, 0x05, 0x10, 0x00);
 		dptxrd(it6505, 0x3F, &reg3f);
-		hdcp = (reg3f & BIT(7)) >> 7;
-		if (hdcp) {
+		if (reg3f & BIT(7)) {
 			DRM_DEV_ERROR(dev, "Failed to disable hdcp");
-			it6505->en_hdcp = 1;
+			it6505->cp_done = 1;
+		} else {
+			it6505->cp_done = 0;
 		}
 	}
 	return count;
@@ -1948,13 +1933,14 @@ static ssize_t en_audio_store(struct device *dev, struct device_attribute *attr,
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
-		DRM_DEV_ERROR(dev, "can not set en_audio");
-		return -EINVAL;
-	}
-
 	if (kstrtoint(buf, 10, &it6505->en_audio) < 0)
 		return -EINVAL;
+
+	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
+		DRM_DEV_ERROR(dev,
+			      "power down or unplug, can not output audio");
+		return -EINVAL;
+	}
 
 	if (it6505->en_audio) {
 		it6505_set_audio(it6505, it6505->aud_sel, it6505->aud_type,
@@ -2090,6 +2076,10 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	/* thread sequence control */
 	sema_init(&it6505->sem_notifier, 1);
+
+	it6505->en_hdcp = 1;
+	it6505->en_audio = 1;
+
 	err = sysfs_create_files(&client->dev.kobj, it6505_attrs);
 	if (err) {
 		drm_dp_aux_unregister(&it6505->aux);

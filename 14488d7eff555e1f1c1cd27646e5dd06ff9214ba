@@ -16,6 +16,24 @@
       "revId": "14488d7eff555e1f1c1cd27646e5dd06ff9214ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f5169e_f94bbb00",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-02T03:49:58Z",
+      "side": 1,
+      "message": "Because after unprepare, there should be no other functions that would be reusing this without calling .prepare, and it would reinitialize the ns_ept while .prepare is called.\n\nOr maybe not, if info-\u003ens_ipi_id is \u003e\u003d 0, prepare / unprepare is called, and info-\u003ens_ipi_id is changed to \u003c 0 and prepare is called again, then we have a problem :(\nDon\u0027t think this case would happen, but still also add a \u003d NULL here to be on the safe side.",
+      "parentUuid": "2609bf4c_ffb7c117",
+      "revId": "14488d7eff555e1f1c1cd27646e5dd06ff9214ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -311,6 +311,8 @@ static int scp_stop(struct rproc *rproc)
 		return ret;
 	}
 
+	/* Disable SCP watchdog */
+	writel(0, scp->reg_base + MT8183_WDT_CFG);
 	scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
 

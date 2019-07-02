@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f4456fc_357b3f07",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-02T15:38:07Z",
+      "side": 1,
+      "message": "o \u003c r, alphabetical order please.",
+      "revId": "069bd3b1bcc25546657cfc0988a7a7fa6ad099b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c719ded4_410c1bae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-02T15:38:07Z",
+      "side": 1,
+      "message": "Please remove this file, and rename kodama.dtsi to kodama.dts.\n\nWe don\u0027t really need to match rev0 explicitly.\n\nIn kodama.dts, just do this:\n/ {\n\tmodel \u003d \"MediaTek kodama board\";\n\tcompatible \u003d \"google,kodama\", \"google,kukui\", \"mediatek,mt8183\";\n};",
+      "revId": "069bd3b1bcc25546657cfc0988a7a7fa6ad099b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7840cc97_5fd76faa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-02T15:38:07Z",
+      "side": 1,
+      "message": "Please move this to kodama.dtsi.",
+      "revId": "069bd3b1bcc25546657cfc0988a7a7fa6ad099b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15e935b_f4a702d5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-02T15:38:07Z",
+      "side": 1,
+      "message": "You could put your own company copyright here. Up to you.",
+      "revId": "069bd3b1bcc25546657cfc0988a7a7fa6ad099b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342c0229_a5976d98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-02T15:38:07Z",
+      "side": 1,
+      "message": "cpu \u003c pio, alphabetical order",
+      "revId": "069bd3b1bcc25546657cfc0988a7a7fa6ad099b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

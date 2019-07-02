@@ -1969,7 +1969,8 @@ static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 	if (mpdu_ranges->mpdu_range_status !=
 	    HTT_RX_IND_MPDU_STATUS_OK &&
 	    mpdu_ranges->mpdu_range_status !=
-	    HTT_RX_IND_MPDU_STATUS_TKIP_MIC_ERR) {
+	    HTT_RX_IND_MPDU_STATUS_TKIP_MIC_ERR &&
+            printk_ratelimit()) {
 		ath10k_warn(ar, "MPDU range status: %d\n",
 			    mpdu_ranges->mpdu_range_status);
 		goto err;

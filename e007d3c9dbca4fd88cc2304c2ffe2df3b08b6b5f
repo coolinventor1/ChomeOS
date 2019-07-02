@@ -22,6 +22,30 @@
       "revId": "e007d3c9dbca4fd88cc2304c2ffe2df3b08b6b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54dc825_d7270005",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-02T05:35:07Z",
+      "side": 1,
+      "message": "bytesperline should be |plane width| * |bytes per pixel|.",
+      "parentUuid": "cc886431_e8179281",
+      "range": {
+        "startLine": 1303,
+        "startChar": 10,
+        "endLine": 1303,
+        "endChar": 34
+      },
+      "revId": "e007d3c9dbca4fd88cc2304c2ffe2df3b08b6b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dceb8950_0597c77a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-03T03:51:56Z",
+      "side": 1,
+      "message": "hsinyi/micheal.kao@MTK: any opinion on this one? I find it a bit suprising that this number is 3 times larger than the one in mt8183.dtsi.",
+      "revId": "2ccc952dd26c8fbf35c2031471865cbbdea285ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

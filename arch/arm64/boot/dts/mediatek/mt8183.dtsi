@@ -1784,9 +1784,8 @@
 					<&imgsys CLK_IMG_LARB5>,
 					<&imgsys CLK_IMG_DIP>;
 			clock-names =
-					"DIP_CG_IMG_LARB5",
-					"DIP_CG_IMG_DIP";
-			memory-region = <&dip_mem_reserved>;
+					"larb5",
+					"dip";
 		};
 
 		larb5: larb@15021000 {

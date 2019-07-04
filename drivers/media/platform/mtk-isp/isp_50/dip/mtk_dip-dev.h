@@ -19,7 +19,6 @@
 #include <media/videobuf2-v4l2.h>
 
 #include "mtk_dip-hw.h"
-#include "mtk_dip-smem.h"
 
 #define MTK_DIP_PIPE_ID_PREVIEW				0
 #define MTK_DIP_PIPE_ID_CAPTURE				1
@@ -54,6 +53,8 @@
 #define MTK_DIP_DEV_DIP_REPROCESS_NAME		"MTK-ISP-DIP-REP-V4L2"
 
 #define MTK_DIP_DEV_META_BUF_DEFAULT_SIZE	(1024 * 128)
+#define MTK_DIP_DEV_META_BUF_POOL_MAX_SIZE	(1024 * 1024* 6)
+
 
 #define V4L2_CID_MTK_DIP_MAX			100
 
@@ -160,7 +161,6 @@ struct mtk_dip_pipe {
 	struct media_pipeline pipeline;
 	struct v4l2_subdev subdev;
 	struct v4l2_subdev_fh *fh;
-	struct mtk_dip_smem_dev *smem_alloc_dev;
 	atomic_t pipe_job_sequence;
 	struct list_head pipe_job_pending_list;
 	int num_pending_jobs;
@@ -177,7 +177,6 @@ struct mtk_dip_dev {
 	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
 	struct mtk_dip_pipe dip_pipe[MTK_DIP_PIPE_ID_TOTAL_NUM];
-	struct mtk_dip_smem_dev smem_alloc_dev;
 	struct mtk_dip_hw dip_hw;
 };
 
@@ -198,8 +197,6 @@ int mtk_dip_dev_media_register(struct device *dev,
 			       struct media_device *media_dev,
 			       const char *model);
 
-int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev);
-
 void mtk_dip_dev_v4l2_release(struct mtk_dip_dev *dip_dev);
 
 int mtk_dip_dev_v4l2_register(struct device *dev,
@@ -218,8 +215,7 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *pipe,
 		      struct mtk_dip_dev *dip_dev,
 		      const struct mtk_dip_pipe_desc *setting,
 		      struct media_device *media_dev,
-		      struct v4l2_device *v4l2_dev,
-		      struct mtk_dip_smem_dev *smem_alloc_dev);
+		      struct v4l2_device *v4l2_dev);
 
 void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req);
 

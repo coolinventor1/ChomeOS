@@ -11,7 +11,6 @@
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
-#include "mtk_dip-smem.h"
 #include "mtk-mdp3-regs.h"
 #include "mtk-img-ipi.h"
 
@@ -19,14 +18,12 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *pipe,
 		      struct mtk_dip_dev *dip_dev,
 		      const struct mtk_dip_pipe_desc *setting,
 		      struct media_device *media_dev,
-		      struct v4l2_device *v4l2_dev,
-		      struct mtk_dip_smem_dev *smem_alloc_dev)
+		      struct v4l2_device *v4l2_dev)
 {
 	int ret, i, count = 0;
 
 	pipe->dip_dev = dip_dev;
 	pipe->desc = setting;
-	pipe->smem_alloc_dev = smem_alloc_dev;
 	pipe->num_nodes = MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM;
 
 	atomic_set(&pipe->pipe_job_sequence, 0);

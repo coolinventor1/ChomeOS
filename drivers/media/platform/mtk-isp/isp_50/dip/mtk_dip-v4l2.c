@@ -18,7 +18,6 @@
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
-#include "mtk_dip-smem.h"
 #include "mtk_dip-hw.h"
 #include "mtk-mdp3-regs.h"
 
@@ -167,15 +166,18 @@ static int mtk_dip_vb2_queue_buf_init(struct vb2_buffer *vb)
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
 
-	dev_buf->isp_daddr =
-		vb2_dma_contig_plane_dma_addr(vb, 0);
-
-	if (node->desc->smem_alloc)
-		dev_buf->scp_daddr =
-			mtk_dip_smem_iova_to_phys(pipe->smem_alloc_dev,
-						  dev_buf->isp_daddr);
-	else
+	if (node->desc->smem_alloc) {
+		dev_buf->scp_daddr = vb2_dma_contig_plane_dma_addr(vb, 0);
+		dev_buf->isp_daddr =
+			dma_map_page_attrs(&pipe->dip_dev->pdev->dev,
+					   phys_to_page(dev_buf->scp_daddr),
+					   0, vb->planes[0].length,
+					   DMA_BIDIRECTIONAL,
+					   DMA_ATTR_SKIP_CPU_SYNC);
+	} else {
 		dev_buf->scp_daddr = 0;
+		dev_buf->isp_daddr = vb2_dma_contig_plane_dma_addr(vb, 0);
+	}
 
 	dev_dbg(&pipe->dip_dev->pdev->dev,
 		"%s:%s: buf type(%d), idx(%d), mem(%d), i_daddr(%pad), s_daddr(%pad)\n",
@@ -184,6 +186,20 @@ static int mtk_dip_vb2_queue_buf_init(struct vb2_buffer *vb)
 		&dev_buf->scp_daddr);
 
 	return 0;
+}
+
+static void mtk_dip_vb2_queue_buf_cleanup(struct vb2_buffer *vb)
+{
+	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
+	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
+	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
+
+	if (node->desc->smem_alloc)
+		dma_unmap_page_attrs(&pipe->dip_dev->pdev->dev,
+				     dev_buf->isp_daddr,
+				     dev_buf->vbb.vb2_buf.planes[0].length,
+				     DMA_BIDIRECTIONAL,
+				     DMA_ATTR_SKIP_CPU_SYNC);
 }
 
 static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
@@ -247,7 +263,7 @@ static int mtk_dip_vb2_queue_setup(struct vb2_queue *vq,
 
 		size = fmt->fmt.meta.buffersize;
 		max_meta_bufs_per_pipe =
-			pipe->dip_dev->smem_alloc_dev.smem_size /
+			MTK_DIP_DEV_META_BUF_POOL_MAX_SIZE /
 			round_up(size, PAGE_SIZE) / MTK_DIP_PIPE_ID_TOTAL_NUM;
 		*num_buffers = clamp_val(*num_buffers, 1,
 					 max_meta_bufs_per_pipe);
@@ -677,6 +693,7 @@ static const struct vb2_ops mtk_dip_vb2_ops = {
 	.buf_init = mtk_dip_vb2_queue_buf_init,
 	.buf_prepare  = mtk_dip_vb2_buf_prepare,
 	.buf_out_validate = mtk_dip_vb2_buf_out_validate,
+	.buf_cleanup = mtk_dip_vb2_queue_buf_cleanup,
 	.start_streaming = mtk_dip_vb2_start_streaming,
 	.stop_streaming = mtk_dip_vb2_stop_streaming,
 	.wait_prepare = vb2_ops_wait_prepare,
@@ -807,11 +824,11 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 		VFL_DIR_TX : VFL_DIR_RX;
 
 	if (node->desc->smem_alloc) {
-		vdev->queue->dev = &pipe->smem_alloc_dev->dev;
+		vdev->queue->dev = &pipe->dip_dev->dip_hw.scp_pdev->dev;
 		dev_dbg(&pipe->dip_dev->pdev->dev,
 			"%s:%s: select smem_vb2_alloc_ctx(%p)\n",
 			pipe->desc->name, node->desc->name,
-			&pipe->smem_alloc_dev->dev);
+			vdev->queue->dev);
 	} else {
 		vdev->queue->dev = &pipe->dip_dev->pdev->dev;
 		dev_dbg(&pipe->dip_dev->pdev->dev,
@@ -1385,11 +1402,10 @@ pipe_settings[MTK_DIP_PIPE_ID_TOTAL_NUM] = {
 	},
 };
 
-int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
+static int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
 {
 	struct media_device *media_dev = &dip_dev->mdev;
 	struct v4l2_device *v4l2_dev = &dip_dev->v4l2_dev;
-	struct mtk_dip_smem_dev *smem_alloc_dev = &dip_dev->smem_alloc_dev;
 	int i;
 	int ret;
 
@@ -1413,18 +1429,9 @@ int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
 		goto err_release_media_device;
 	}
 
-	ret = mtk_dip_smem_alloc_dev_init(smem_alloc_dev, &dip_dev->pdev->dev);
-	if (ret) {
-		dev_err(&dip_dev->pdev->dev,
-			"%s: v4l2 device register failed(%d)\n",
-			__func__, ret);
-		goto err_release_v4l2_device;
-	}
-
 	for (i = 0; i < MTK_DIP_PIPE_ID_TOTAL_NUM; i++) {
 		ret = mtk_dip_pipe_init(&dip_dev->dip_pipe[i], dip_dev,
-					&pipe_settings[i],
-					media_dev, v4l2_dev, smem_alloc_dev);
+					&pipe_settings[i], media_dev, v4l2_dev);
 		if (ret) {
 			dev_err(&dip_dev->pdev->dev,
 				"%s: Pipe id(%d) init failed(%d)\n",
@@ -1440,9 +1447,6 @@ err_release_pipe:
 	for (i = i - 1; i >= 0; i--)
 		mtk_dip_pipe_release(&dip_dev->dip_pipe[i]);
 
-	mtk_dip_smem_alloc_dev_release(&dip_dev->smem_alloc_dev);
-
-err_release_v4l2_device:
 	v4l2_device_unregister(v4l2_dev);
 
 err_release_media_device:
@@ -1459,7 +1463,6 @@ void mtk_dip_dev_v4l2_release(struct mtk_dip_dev *dip_dev)
 	for (i = 0; i < MTK_DIP_PIPE_ID_TOTAL_NUM; i++)
 		mtk_dip_pipe_release(&dip_dev->dip_pipe[i]);
 
-	mtk_dip_smem_alloc_dev_release(&dip_dev->smem_alloc_dev);
 	v4l2_device_unregister(&dip_dev->v4l2_dev);
 	media_device_unregister(&dip_dev->mdev);
 	media_device_cleanup(&dip_dev->mdev);

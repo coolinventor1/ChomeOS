@@ -16,6 +16,24 @@
       "revId": "24bdaaeb0022e758e29c0f87db72736a66fa8a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5aae0ef_4f25d3e7",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-07-04T09:05:01Z",
+      "side": 1,
+      "message": "I think this is okay, since 8183 doesn\u0027t have sram_reg. And the cci devfreq is for 8183. \nBut if there are some SoC that cci and cpu share same proc (like 8183) and also have sram_reg, cci would fail to get proc since it\u0027s exclusive. In this case might need to modify mtk_cpufreq_voltage_tracking().",
+      "parentUuid": "d6b04017_dd77f95f",
+      "revId": "24bdaaeb0022e758e29c0f87db72736a66fa8a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

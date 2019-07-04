@@ -14,7 +14,6 @@ obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP) += mtk_dip-v4l2.o
 mtk_dip_util-objs := \
 mtk_dip-dev.o \
 mtk_dip-sys.o \
-mtk_dip-ctrl.o \
-mtk_dip-smem.o
+mtk_dip-ctrl.o
 
 obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP) += mtk_dip_util.o

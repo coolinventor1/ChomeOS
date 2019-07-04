@@ -16,6 +16,24 @@
       "revId": "2ccc952dd26c8fbf35c2031471865cbbdea285ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef027040_49cf089c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-07-04T01:53:38Z",
+      "side": 1,
+      "message": "- sustainable-power:    An estimate of the sustainable power (in mW) that the\n  Type: unsigned        thermal zone can dissipate at the desired\n  Size: one cell        control temperature.  For reference, the\n                        sustainable power of a 4\u0027\u0027 phone is typically\n                        2000mW, while on a 10\u0027\u0027 tablet is around\n                        4500mW.",
+      "parentUuid": "dceb8950_0597c77a",
+      "revId": "2ccc952dd26c8fbf35c2031471865cbbdea285ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

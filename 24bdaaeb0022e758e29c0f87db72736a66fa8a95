@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6b04017_dd77f95f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-07-04T04:05:18Z",
+      "side": 1,
+      "message": "Since the code needs to handle both cases, I would add a branch based on whether sram_reg is valid. If sram_reg exists, then make a call to regulator_get_exclusive for proc. If it doesn\u0027t exist, call regulator_get_optional.",
+      "revId": "24bdaaeb0022e758e29c0f87db72736a66fa8a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

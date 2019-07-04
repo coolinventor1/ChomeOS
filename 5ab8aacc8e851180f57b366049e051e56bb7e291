@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74903b4e_680761f4",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-07-04T08:53:45Z",
+      "side": 1,
+      "message": "drinkcat@, should we move more configs here?\n\ne.g. CM4_MODIFICATION and CM4_DCM_FEATURE",
+      "revId": "5ab8aacc8e851180f57b366049e051e56bb7e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

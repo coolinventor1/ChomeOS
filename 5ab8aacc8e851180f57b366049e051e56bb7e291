@@ -16,6 +16,24 @@
       "revId": "5ab8aacc8e851180f57b366049e051e56bb7e291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6025f3f9_335673b6",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T00:01:46Z",
+      "side": 1,
+      "message": "I wish I knew what these are... ,-)",
+      "parentUuid": "74903b4e_680761f4",
+      "revId": "5ab8aacc8e851180f57b366049e051e56bb7e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

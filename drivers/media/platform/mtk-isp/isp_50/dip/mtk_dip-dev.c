@@ -640,8 +640,6 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 	mfmt_to_fill->pixelformat = dev_fmt->fmt.img.pixelformat;
 	mfmt_to_fill->num_planes = dev_fmt->fmt.img.num_planes;
 	mfmt_to_fill->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
-	mfmt_to_fill->quantization = V4L2_QUANTIZATION_DEFAULT;
-	mfmt_to_fill->colorspace = dev_fmt->fmt.img.colorspace;
 
 	memset(mfmt_to_fill->reserved, 0, sizeof(mfmt_to_fill->reserved));
 
@@ -814,6 +812,9 @@ int mtk_dip_pipe_set_img_fmt(struct mtk_dip_pipe *dip_pipe,
 	node->dev_q.dev_fmt = dev_fmt;
 	dest_fmt->width = user_fmt->width;
 	dest_fmt->height = user_fmt->height;
+	dest_fmt->num_planes = user_fmt->num_planes;
+	dest_fmt->quantization = user_fmt->quantization;
+	dest_fmt->colorspace = user_fmt->colorspace;
 	dest_fmt->field = V4L2_FIELD_NONE;
 
 	set_img_fmt(dest_fmt, dev_fmt);
@@ -895,10 +896,9 @@ static enum mdp_ycbcr_profile
 map_ycbcr_prof_mplane(struct v4l2_pix_format_mplane *pix_mp,
 		      u32 mdp_color)
 {
-	if (MDP_COLOR_IS_RGB(mdp_color))
-		return MDP_YCBCR_PROFILE_FULL_BT601;
-
 	switch (pix_mp->colorspace) {
+	case V4L2_COLORSPACE_DEFAULT:
+		return MDP_YCBCR_PROFILE_BT601;
 	case V4L2_COLORSPACE_JPEG:
 		return MDP_YCBCR_PROFILE_JPEG;
 	case V4L2_COLORSPACE_REC709:
@@ -911,9 +911,13 @@ map_ycbcr_prof_mplane(struct v4l2_pix_format_mplane *pix_mp,
 			return MDP_YCBCR_PROFILE_FULL_BT2020;
 		return MDP_YCBCR_PROFILE_BT2020;
 	}
-	/* V4L2_COLORSPACE_SRGB or else */
+
+	if (MDP_COLOR_IS_RGB(mdp_color))
+		return MDP_YCBCR_PROFILE_FULL_BT601;
+
 	if (pix_mp->quantization == V4L2_QUANTIZATION_FULL_RANGE)
 		return MDP_YCBCR_PROFILE_FULL_BT601;
+
 	return MDP_YCBCR_PROFILE_BT601;
 }
 
@@ -1016,12 +1020,13 @@ static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 				      dev_buf->dev_fmt->fmt.img.mdp_color);
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"%s: buf(%s), IPI: w(%d),h(%d),c(0x%x)\n",
+		"%s: buf(%s), IPI: w(%d),h(%d),c(0x%x),cp(%d)\n",
 		dip_pipe->desc->name,
 		buf_name,
 		b->format.width,
 		b->format.height,
-		b->format.colorformat);
+		b->format.colorformat,
+		b->format.ycbcr_prof);
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
 		u32 stride =
@@ -1098,13 +1103,18 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 		return -EINVAL;
 	}
 
+	img->format.ycbcr_prof =
+		map_ycbcr_prof_mplane(&dev_buf->fmt.fmt.pix_mp,
+				      dev_buf->dev_fmt->fmt.img.mdp_color);
+
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"%s: buf(%s) IPI: w(%d),h(%d),c(0x%x)\n",
+		"%s: buf(%s) IPI: w(%d),h(%d),c(0x%x),cp(%d)\n",
 		dip_pipe->desc->name,
 		buf_name,
 		img->format.width,
 		img->format.height,
-		img->format.colorformat);
+		img->format.colorformat,
+		img->format.ycbcr_prof);
 
 	img->format.plane_fmt[0].size =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
@@ -1156,8 +1166,6 @@ static int fill_input_ipi_param(struct mtk_dip_pipe *dip_pipe,
 {
 	struct img_image_buffer *img = &iin->buffer;
 
-	/* Will map the vale with V4L2 color space in the future */
-	img->format.ycbcr_prof = 1;
 	if (is_contig_mp_buffer(dev_buf))
 		return fill_ipi_img_param_mp(dip_pipe, img, dev_buf,
 					     buf_name);
@@ -1174,8 +1182,6 @@ static int fill_output_ipi_param(struct mtk_dip_pipe *dip_pipe,
 {
 	int ret;
 	struct img_image_buffer *img = &iout->buffer;
-
-	img->format.ycbcr_prof = 0;
 
 	if (is_contig_mp_buffer(dev_buf_out))
 		ret = fill_ipi_img_param_mp(dip_pipe, img, dev_buf_out,

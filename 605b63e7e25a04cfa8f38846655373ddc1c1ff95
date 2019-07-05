@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26e3a50b_cdcbaf36",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi-tlv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T00:19:23Z",
+      "side": 1,
+      "message": "This is not the right way to print a physical address.\n\n%pad https://www.kernel.org/doc/Documentation/printk-formats.txt",
+      "range": {
+        "startLine": 1546,
+        "startChar": 6,
+        "endLine": 1546,
+        "endChar": 53
+      },
+      "revId": "605b63e7e25a04cfa8f38846655373ddc1c1ff95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

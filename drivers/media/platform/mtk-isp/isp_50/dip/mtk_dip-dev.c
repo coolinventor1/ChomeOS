@@ -916,26 +916,7 @@ static enum mdp_ycbcr_profile
 map_ycbcr_prof_mplane(struct v4l2_pix_format_mplane *pix_mp,
 		      u32 mdp_color)
 {
-	if (MDP_COLOR_IS_RGB(mdp_color))
-		return MDP_YCBCR_PROFILE_FULL_BT601;
-
-	switch (pix_mp->colorspace) {
-	case V4L2_COLORSPACE_JPEG:
-		return MDP_YCBCR_PROFILE_JPEG;
-	case V4L2_COLORSPACE_REC709:
-	case V4L2_COLORSPACE_DCI_P3:
-		if (pix_mp->quantization == V4L2_QUANTIZATION_FULL_RANGE)
-			return MDP_YCBCR_PROFILE_FULL_BT709;
-		return MDP_YCBCR_PROFILE_BT709;
-	case V4L2_COLORSPACE_BT2020:
-		if (pix_mp->quantization == V4L2_QUANTIZATION_FULL_RANGE)
-			return MDP_YCBCR_PROFILE_FULL_BT2020;
-		return MDP_YCBCR_PROFILE_BT2020;
-	}
-	/* V4L2_COLORSPACE_SRGB or else */
-	if (pix_mp->quantization == V4L2_QUANTIZATION_FULL_RANGE)
-		return MDP_YCBCR_PROFILE_FULL_BT601;
-	return MDP_YCBCR_PROFILE_BT601;
+	return MDP_YCBCR_PROFILE_FULL_BT601;
 }
 
 /* Stride that is accepted by MDP HW */

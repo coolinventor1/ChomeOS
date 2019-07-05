@@ -34,6 +34,24 @@
       "revId": "5ab8aacc8e851180f57b366049e051e56bb7e291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd76844e_1f25b116",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2019-07-05T02:44:46Z",
+      "side": 1,
+      "message": "#define CM4_MOIFICATION_EMABLE      0xE00FE000\n#define CM4_DCM_FEATURE             0xE00FE004\n\nThese are for power saving (designed by MTK\u0027s designer)\nCM4 Modification Change list:\n1.       FPU freeze  - freeze FPU operand when FPU is not used. \n2.       LSU gating- gate LSU clock when not LSU operation.\n3.       Trace clock disable – gate trace clock.\n4.       DCM  for CPU stall – gate CPU clock when CPU stall.\nYou can set them in CM4 initial stage if you want to save power",
+      "parentUuid": "6025f3f9_335673b6",
+      "revId": "5ab8aacc8e851180f57b366049e051e56bb7e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

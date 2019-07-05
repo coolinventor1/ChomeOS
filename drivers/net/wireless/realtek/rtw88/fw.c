@@ -9,6 +9,7 @@
 #include "reg.h"
 #include "debug.h"
 #include "util.h"
+#include "wow.h"
 
 static void rtw_fw_c2h_cmd_handle_ext(struct rtw_dev *rtwdev,
 				      struct sk_buff *skb)
@@ -470,6 +471,55 @@ void rtw_fw_set_pwr_mode(struct rtw_dev *rtwdev)
 	SET_PWR_MODE_SET_AWAKE_INTERVAL(h2c_pkt, conf->awake_interval);
 	SET_PWR_MODE_SET_PORT_ID(h2c_pkt, conf->port_id);
 	SET_PWR_MODE_SET_PWR_STATE(h2c_pkt, conf->state);
+
+	rtw_fw_send_h2c_command(rtwdev, h2c_pkt);
+}
+
+void rtw_fw_set_keep_alive_cmd(struct rtw_dev *rtwdev,
+			       struct rtw_fw_wow_keep_alive_para *mode)
+{
+	u8 h2c_pkt[H2C_PKT_SIZE] = {0};
+
+	SET_H2C_CMD_ID_CLASS(h2c_pkt, H2C_CMD_KEEP_ALIVE);
+
+	SET_KEEP_ALIVE_ENABLE(h2c_pkt, mode->enable);
+	SET_KEEP_ALIVE_ADOPT(h2c_pkt, mode->adopt);
+	SET_KEEP_ALIVE_PKT_TYPE(h2c_pkt, mode->pkt_type);
+	SET_KEEP_ALIVE_CHECK_PERIOD(h2c_pkt, mode->period);
+
+	rtw_fw_send_h2c_command(rtwdev, h2c_pkt);
+}
+
+void rtw_fw_set_wowlan_ctrl_cmd(struct rtw_dev *rtwdev, bool enable)
+{
+	u8 h2c_pkt[H2C_PKT_SIZE] = {0};
+	u8 mode = rtwdev->suspend_mode;
+
+	SET_H2C_CMD_ID_CLASS(h2c_pkt, H2C_CMD_WOWLAN);
+
+	SET_WOWLAN_FUNC_ENABLE(h2c_pkt, enable);
+
+	if (mode == RTW_SUSPEND_LINKED) {
+		SET_WOWLAN_MAGIC_PKT_ENABLE(h2c_pkt, enable);
+		SET_WOWLAN_REKEY_WAKEUP_ENABLE(h2c_pkt, enable);
+		SET_WOWLAN_DEAUTH_WAKEUP_ENABLE(h2c_pkt, enable);
+		SET_WOWLAN_PATTERN_MATCH_ENABLE(h2c_pkt, enable);
+	}
+
+	rtw_fw_send_h2c_command(rtwdev, h2c_pkt);
+}
+
+void rtw_fw_set_remote_wake_ctrl_cmd(struct rtw_dev *rtwdev, bool enable)
+{
+	u8 h2c_pkt[H2C_PKT_SIZE] = {0};
+	u8 mode = rtwdev->suspend_mode;
+
+	SET_H2C_CMD_ID_CLASS(h2c_pkt, H2C_CMD_REMOTE_WAKE_CTRL);
+
+	SET_REMOTE_WAKECTRL_ENABLE(h2c_pkt, enable);
+
+	if (mode == RTW_SUSPEND_NO_LINK)
+		SET_REMOTE_WAKE_CTRL_NLO_OFFLOAD_EN(h2c_pkt, enable);
 
 	rtw_fw_send_h2c_command(rtwdev, h2c_pkt);
 }

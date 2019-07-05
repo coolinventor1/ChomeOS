@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cccc56c2_1606d65f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T04:41:08Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dtb: ERROR (phandle_references): /soc/i2c@11008000/sensor_sub/port@0/endpoint: Reference to non-existent node or label \"ov2685_0\"",
+      "revId": "f78ffa4d977e31d61b9e9799ba80ecc49c994a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,738 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "380e171c_4b54a8f3",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Alphabetical order",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2684087e_bed15bcd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe9c675_7ac48e64",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "no need to initialize to 0",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946e9fff_d4d206b8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "nit: drop this blank line",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b455fcd3_daa9a3d3",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Use a static inline function, please, not a macro.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b15d80_df652d06",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "space around \u0026.\n\nDid you run this through checkpatch? I think it\u0027d complain.",
+      "range": {
+        "startLine": 471,
+        "startChar": 51,
+        "endLine": 471,
+        "endChar": 52
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247a80ca_26a3efbb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "parenthesis not needed.",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 7
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3270ae8a_1d01c873",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Use dev_dbg instead?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2edcc90_7457be41",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "pBuf[i] is a bit clearer?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc683f8_9f581abd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "space after /* and before */",
+      "range": {
+        "startLine": 548,
+        "startChar": 2,
+        "endLine": 548,
+        "endChar": 3
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1d7127_ec74dd3c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Sounds like you should do this instead?\n\ncCount \u003d min(cCount, 15); ?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5aeebeb_973d0f65",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Why not just pass the bandwidth as parameter of this function? (instead of going through an enum)",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167bb608_d911e288",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "c \u003c\u003c 16 is a bit clearer (even if you need a cast beforehand)",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3187f3a6_f405970b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "What does \"API\" mean here?\n\nanx7625_video_mute_control is a better name, and fits without Linux coding style.",
+      "range": {
+        "startLine": 760,
+        "startChar": 12,
+        "endLine": 760,
+        "endChar": 34
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa6ff95c_38ba5dd1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Either:\n 1. drop support for REV_AA\n 2. Probe at runtime for revision and apply this only if required.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "280fa359_6f97f5a4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "API_Video_Mute_Control(ctx, mute_flag);\n\nBut then what\u0027s the point of this function?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3682c433_a1db9755",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "const",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dd5571_dfc9421c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "sizeof(buf)",
+      "range": {
+        "startLine": 1356,
+        "startChar": 48,
+        "endLine": 1356,
+        "endChar": 50
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c35cf67_2229707b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "memcmp",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29693de_5fa6170b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Indentation in this function looks wrong.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae05d1eb_a492823e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "lowercase please",
+      "range": {
+        "startLine": 1394,
+        "startChar": 14,
+        "endLine": 1394,
+        "endChar": 19
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c70aab74_5ca424f7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "No need to init those to 0",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8878de74_2bda8342",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "dev_err",
+      "range": {
+        "startLine": 1401,
+        "startChar": 2,
+        "endLine": 1401,
+        "endChar": 8
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3054eae_13ce13d6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "for loop please\nfor (cnt \u003d 0; cnt \u003c 3; cnt++)",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c94c7a_d764665b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "I\u0027m having a _very_ hard time figuring out what this function does.\n\nSo first c \u003d 0, so the else branch is called, which runs the for loop, then returns 0.\n\nHow can the while loop be executed more than once?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed0a2db_55346663",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Is there already a function in the kernel to check EDID kernel?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434d735d_14aa1808",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "If you _really_ need this.\n\n#define XTAL_FREQ_MHZ 27\n#define XTAL_FREQ (XTAL_FREQ_MHZ*1000000)",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1368e701_7a329c74",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "useless",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338c1f7d_a9dfe1f7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Please #include linux/gcd.h and use the function provided.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d93c55_a70a0c07",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Not necessary, you should do that with pinctrl setting instead.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea4043a_057d112a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Please drop this, instead, make the gpio hpd intr in device tree optional.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1c8357_e3d5465c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "do you really need that cast?",
+      "range": {
+        "startLine": 2137,
+        "startChar": 9,
+        "endLine": 2137,
+        "endChar": 20
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b59c26f_25c3f3b6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Is that even possible?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf389de6_922b71be",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Why after 1ms?",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3466b96_4f5564a3",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Please replace this with a proper debugfs interface.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb2d953_3283b3d6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Use kzalloc instead",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84050a5f_0e0d7e4e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "You already have the SPDX line so you can drop this",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650693c8_c788d311",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "? Drop this.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5f56be_cc0a14fd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "Drop these and use dev_dbg in the code.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80db6eca_ea6a9dc7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-07T05:10:28Z",
+      "side": 1,
+      "message": "No. Please drop these 4 #define and use the normal kernel types in the code.",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

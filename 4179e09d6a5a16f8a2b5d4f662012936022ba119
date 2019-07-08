@@ -22,6 +22,30 @@
       "revId": "4179e09d6a5a16f8a2b5d4f662012936022ba119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b38c5d_70a7bdc5",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-08T23:41:40Z",
+      "side": 1,
+      "message": "The break of loop at \u0027i \u003c ATH10K_DELAY_STATS_MAX_BIN\u0027 is\nthe correct behavior.  The original CL\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/541625\nthat this is supposed to duplicate does have that change,\nso looks like a slip-up during the porting process.\n\nI believe the output of\n\u0027cat /sys/kernel/debug/ieee80211/phyX/ath10k/tx_delay_histogram\u0027\nshould also provide a visual cue.  Either crash or the last two\nbuckets would report interval \u0027[1000 - 1010]\u0027 followed by \u0027[\u003e 1000]\u0027.",
+      "parentUuid": "9661add4_4e8c8ff1",
+      "range": {
+        "startLine": 2857,
+        "startChar": 4,
+        "endLine": 2857,
+        "endChar": 22
+      },
+      "revId": "4179e09d6a5a16f8a2b5d4f662012936022ba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

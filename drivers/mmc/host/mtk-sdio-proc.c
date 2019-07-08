@@ -325,12 +325,47 @@ static const struct file_operations sdio_proc_fops = {
 	.read = seq_read,
 	.llseek = seq_lseek,
 };
+int sdio_thread = 0;
+static ssize_t sdio_proc_write_thread(struct file *file, const char *buf,
+		size_t count, loff_t *f_pos)
+{
+	char *cmd_buf;
+	int ret;
+
+	cmd_buf = kzalloc((count + 1), GFP_KERNEL);
+	if (!cmd_buf)
+		return -ENOMEM;
+
+	ret = copy_from_user(cmd_buf, buf, count);
+	if (ret < 0) {
+		kfree(cmd_buf);
+		return -EFAULT;
+	}
+
+	*(cmd_buf + count) = '\0';
+	ret = sscanf(cmd_buf, "%d",
+			&sdio_thread);
+	if (ret == 0) {
+		pr_err("please enter cmd.\n");
+		return ret;
+	}
+
+	kfree(cmd_buf);
+	return count;
+}
+
+
+static const struct file_operations sdio_proc_fops_thread = {
+	.owner = THIS_MODULE,
+	.write = sdio_proc_write_thread,
+};
 
 int sdio_proc_init(struct mmc_host *host_init)
 {
 	struct proc_dir_entry *prEntry;
 
 	host = host_init;
+	proc_create("sdio_thread", 0660, NULL, &sdio_proc_fops_thread);
 
 	prEntry = proc_create("sdio", 0660, NULL, &sdio_proc_fops);
 	if (prEntry)

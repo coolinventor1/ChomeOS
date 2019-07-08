@@ -355,6 +355,7 @@ EXPORT_SYMBOL(mmc_of_parse);
  *
  *	Initialise the per-host structure.
  */
+struct workqueue_struct *sdio_workqueue = NULL;
 struct mmc_host *mmc_alloc_host(int extra, struct device *dev)
 {
 	int err;
@@ -393,6 +394,7 @@ struct mmc_host *mmc_alloc_host(int extra, struct device *dev)
 	spin_lock_init(&host->lock);
 	init_waitqueue_head(&host->wq);
 	INIT_DELAYED_WORK(&host->detect, mmc_rescan);
+	sdio_workqueue = create_singlethread_workqueue("sdio_rx");
 	INIT_DELAYED_WORK(&host->sdio_irq_work, sdio_irq_work);
 	timer_setup(&host->retune_timer, mmc_retune_timer, 0);
 

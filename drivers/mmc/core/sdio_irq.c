@@ -112,10 +112,14 @@ void sdio_irq_work(struct work_struct *work)
 
 	sdio_run_irqs(host);
 }
-
+extern struct workqueue_struct *sdio_workqueue;
+extern int sdio_thread;
 void sdio_signal_irq(struct mmc_host *host)
 {
-	queue_delayed_work(system_wq, &host->sdio_irq_work, 0);
+	if (!sdio_thread)
+		queue_delayed_work(system_wq, &host->sdio_irq_work, 0);
+	else
+		queue_delayed_work(sdio_workqueue, &host->sdio_irq_work, 0);
 }
 EXPORT_SYMBOL_GPL(sdio_signal_irq);
 

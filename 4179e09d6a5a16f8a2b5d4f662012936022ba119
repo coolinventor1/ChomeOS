@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9661add4_4e8c8ff1",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1276087
+      },
+      "writtenOn": "2019-07-08T19:50:37Z",
+      "side": 1,
+      "message": "When you reach this point \"i\" will be 101, but there\u0027s only 101 items in this array, so you\u0027re accessing the element just outside the array. So presumably you should have either extended the ath10k_tx_delay_state to match a firmware update, or you should have broken the loop at i \u003c ATH10K_DELAY_STATS_MAX_BIN.",
+      "range": {
+        "startLine": 2857,
+        "startChar": 4,
+        "endLine": 2857,
+        "endChar": 22
+      },
+      "revId": "4179e09d6a5a16f8a2b5d4f662012936022ba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

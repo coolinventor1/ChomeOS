@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81b1c19f_c0abd36b",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1276087
+      },
+      "writtenOn": "2019-07-08T20:13:25Z",
+      "side": 1,
+      "message": "msa_va is not 32-bit on arm64. If you only care about the lower 32 bits you can case msa_va to unsigned long before passing it to cpu_to_le32().",
+      "revId": "58ce43aca03b7ee2da312906591f16b25f058371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "8d476730_863dffbf",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-08T21:48:36Z",
+      "side": 0,
+      "message": "Oh, I can\u0027t common-ize it farther than arm64/common.config because armel/chromiumos-rockchip.flavour.config has it set to y. Doug, I\u0027m guessing that was done for a reason, and we should leave Rockchip that way?",
+      "parentUuid": "f5f16fc4_568331dd",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe16f7a_d184d5d8",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 2

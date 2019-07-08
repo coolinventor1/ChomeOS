@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0de9d653_c30c5986",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "Should be fine to remove--presumably it would be super obvious if we needed this for some reason.",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad19323d_aeef010c",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "All mrvl ones are obviously not needed here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9610810_e220bc20",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "I question removing this one, but check with dtor@ to be sure.  It seems likely this could be used to support external USB-connected trackpads as per the description:\n\n        Support for Synaptics RMI4 touchpads.\n        Say Y here if you have a Synaptics RMI4 touchpads over i2c-hid or usbhid\n        and want support for its special functionalities.\n\n...though perhaps that means we should move it to the base config.",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe16f7a_d184d5d8",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "Right, this was needed for rockchip but certainly not qcom.",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9320fa5_c1408b12",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "Should be super obvious if we need this, so fine to get rid of for now.",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6fb191_109b2568",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "sure",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2bdb71_5f1b33cc",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T16:39:43Z",
+      "side": 0,
+      "message": "Should be obvious if we need this, so sounds good.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

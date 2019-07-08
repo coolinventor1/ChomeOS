@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "f5f16fc4_568331dd",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-08T19:49:02Z",
+      "side": 0,
+      "message": "Oh, I guess I imagined it was because some other chromebook had the i2c version of this touchpad. But you\u0027re right, this is probably useful for USB touchpads. I notice x86_64 enables this, too. So maybe it should go back into the base config.",
+      "parentUuid": "d9610810_e220bc20",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe16f7a_d184d5d8",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 2

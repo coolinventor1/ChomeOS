@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48bf8ab9_d8e7ebff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-07-08T17:08:11Z",
+      "side": 1,
+      "message": "I know I am a little late to the party, but this should have been a FROMLIST. No worries though :) Thanks for upstreaming.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "30705a3966e7c56bc4a769a43a520d9b9b40759b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

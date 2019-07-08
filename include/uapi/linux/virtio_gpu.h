@@ -47,9 +47,10 @@
  * VIRTIO_GPU_CMD_MEMORY_CREATE
  * VIRTIO_GPU_CMD_MEMORY_UNREF
  * VIRTIO_GPU_CMD_RESOURCE_CREATE_V2
- * VIRTIO_GPU_CMD_RESOURCE_ATTACH_MEMORY
  */
 #define VIRTIO_GPU_F_MEMORY              2
+#define VIRTIO_GPU_F_SHARED_GUEST        3
+#define VIRTIO_GPU_F_HOST_COHERENT       4
 
 enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_UNDEFINED = 0,
@@ -69,7 +70,6 @@ enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_CMD_GET_EDID,
 	VIRTIO_GPU_CMD_MEMORY_CREATE,
 	VIRTIO_GPU_CMD_MEMORY_UNREF,
-	VIRTIO_GPU_CMD_RESOURCE_ATTACH_MEMORY,
 	VIRTIO_GPU_CMD_RESOURCE_CREATE_V2,
 
 	/* 3d commands */
@@ -118,6 +118,8 @@ enum virtio_gpu_memory_type {
 	 * Created using VIRTIO_GPU_CMD_MEMORY_CREATE.
 	 */
 	VIRTIO_GPU_MEMORY_TRANSFER,
+	VIRTIO_GPU_MEMORY_SHARED_GUEST,
+	VIRTIO_GPU_MEMORY_HOST_COHERENT,
 };
 
 #define VIRTIO_GPU_FLAG_FENCE (1 << 0)
@@ -300,10 +302,12 @@ struct virtio_gpu_cmd_submit {
 struct virtio_gpu_cmd_memory_create {
 	struct virtio_gpu_ctrl_hdr hdr;
 	__le32 memory_id;
-	__le32 memory_type;
-	__le32 flags;
+	__le32 guest_memory_type;
+	__le32 memory_params_size;
 	__le32 nr_entries;
-	/* struct virtio_gpu_mem_entry entries follow here */
+	/* ('nr_entries' * struct virtio_gpu_mem_entry) + 'memory_params_size'
+	 * bytes follow here.
+	 */
 };
 
 /* VIRTIO_GPU_CMD_MEMORY_UNREF */
@@ -313,38 +317,22 @@ struct virtio_gpu_cmd_memory_unref {
 	__le32 padding;
 };
 
-/* VIRTIO_GPU_CMD_RESOURCE_ATTACH_MEMORY */
-struct virtio_gpu_cmd_resource_attach_memory {
-	struct virtio_gpu_ctrl_hdr hdr;
-	__le32 resource_id;
-	__le32 memory_id;
-	__le64 offset[4];
-};
-
 /* VIRTIO_GPU_CMD_RESOURCE_CREATE_V2 */
 struct virtio_gpu_cmd_resource_create_v2 {
 	struct virtio_gpu_ctrl_hdr hdr;
-	__le32 resource_id;
-	__le32 memory_type;
-	__le32 format;
-	__le32 width;
-	__le32 height;
-	/* 3d only */
-	__le32 target;
-	__le32 bind;
-	__le32 depth;
-	__le32 array_size;
-	__le32 last_level;
-	__le32 nr_samples;
-	__le32 flags;
+	__le32 message_id;
+	__le32 pad;
+	__le32 resource_params_size;
+	__le32 resource_response_size;
+	/* 'resource_params_size' bytes go here */
 };
 
 /* VIRTIO_GPU_RESP_OK_RESOURCE_INFO */
 struct virtio_gpu_resp_resource_info {
 	struct virtio_gpu_ctrl_hdr hdr;
-	__le32 align[4];
-	__le32 stride[4];
-	__le32 size[4];
+	__le32 message_id;
+	__le32 resource_response_size;
+	/* 'resource_response_size' bytes go here */
 };
 
 #define VIRTIO_GPU_CAPSET_VIRGL 1

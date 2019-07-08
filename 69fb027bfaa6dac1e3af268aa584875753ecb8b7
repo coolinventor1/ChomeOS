@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "68dc81fa_c67243e3",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-08T22:19:00Z",
+      "side": 0,
+      "message": "Research shows CL:258820\n\nI\u0027m not 100% sure we ever shipped veyron devices with this, but I do have one sitting on my desk.  Probably best to keep as \u003dy for rockchip.",
+      "parentUuid": "8d476730_863dffbf",
+      "revId": "69fb027bfaa6dac1e3af268aa584875753ecb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe16f7a_d184d5d8",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 2

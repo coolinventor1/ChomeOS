@@ -1079,6 +1079,30 @@ static int qca_recv_event_data(struct hci_dev *hdev, struct sk_buff *skb)
 	    (get_unaligned_be16((skb->data) + 2) == QCA_SSR_DUMP_HANDLE))
 		return qca_controller_memdump_event(hdev, skb);
 
+<<<<<<< HEAD   (9097bd CHROMIUM: ath10k: Update last_tx_bitrate when fixed rate is )
+=======
+	if (test_bit(QCA_DROP_VENDOR_EVENT, &qca->flags)) {
+		struct hci_event_hdr *hdr = (void *)skb->data;
+
+		/* For the WCN3990 the vendor command for a baudrate change
+		 * isn't sent as synchronous HCI command, because the
+		 * controller sends the corresponding vendor event with the
+		 * new baudrate. The event is received and properly decoded
+		 * after changing the baudrate of the host port. It needs to
+		 * be dropped, otherwise it can be misinterpreted as
+		 * response to a later firmware download command (also a
+		 * vendor command).
+		 */
+
+		if (hdr->evt == HCI_EV_VENDOR)
+			complete(&qca->drop_ev_comp);
+
+		kfree_skb(skb);
+
+		return 0;
+	}
+
+>>>>>>> CHANGE (745d77 UPSTREAM: Bluetooth: hci_qca: Use kfree_skb() instead of kfr)
 	return hci_recv_frame(hdev, skb);
 }
 

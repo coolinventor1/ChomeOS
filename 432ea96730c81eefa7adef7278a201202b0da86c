@@ -22,6 +22,30 @@
       "revId": "432ea96730c81eefa7adef7278a201202b0da86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3702e2eb_0b9da144",
+        "filename": "net/bluetooth/hci_le_splitter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-07-09T21:36:29Z",
+      "side": 1,
+      "message": "Done, added some clarification in the comment.",
+      "parentUuid": "fb833133_eabbe742",
+      "range": {
+        "startLine": 795,
+        "startChar": 2,
+        "endLine": 795,
+        "endChar": 29
+      },
+      "revId": "432ea96730c81eefa7adef7278a201202b0da86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -79,50 +79,114 @@ static void mtk_cg_clr_bit_no_setclr(struct clk_hw *hw)
 
 static int mtk_cg_enable(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+	
 	mtk_cg_clr_bit(hw);
+	
+	if (strcmp(clk_name, "img_larb5"))
+		pr_debug("%s: larb5\n", __func__);
 
+	if (strcmp(clk_name, "img_dip"))
+		pr_debug("%s: img_dip\n", __func__);
+		
 	return 0;
 }
 
 static void mtk_cg_disable(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+
 	mtk_cg_set_bit(hw);
+
+	if (strcmp(clk_name, "img_larb5"))
+		pr_debug("%s: larb5\n", __func__);
+
+	if (strcmp(clk_name, "img_dip"))
+		pr_debug("%s: img_dip\n", __func__);
 }
 
 static int mtk_cg_enable_inv(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+	
 	mtk_cg_set_bit(hw);
+	
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
 
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
+		
 	return 0;
 }
 
 static void mtk_cg_disable_inv(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+
 	mtk_cg_clr_bit(hw);
+
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
+
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
 }
 
 static int mtk_cg_enable_no_setclr(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+	
 	mtk_cg_clr_bit_no_setclr(hw);
+	
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
 
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
+		
 	return 0;
 }
 
 static void mtk_cg_disable_no_setclr(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+
 	mtk_cg_set_bit_no_setclr(hw);
+
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
+
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
 }
 
 static int mtk_cg_enable_inv_no_setclr(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+	
 	mtk_cg_set_bit_no_setclr(hw);
+	
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
 
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
+		
 	return 0;
 }
 
 static void mtk_cg_disable_inv_no_setclr(struct clk_hw *hw)
 {
+	const char *clk_name = __clk_get_name(hw->clk);
+
 	mtk_cg_clr_bit_no_setclr(hw);
+
+	if (strcmp(clk_name, "img_larb5"))
+		pr_info("%s: larb5\n", __func__);
+
+	if (strcmp(clk_name, "img_dip"))
+		pr_info("%s: img_dip\n", __func__);
 }
 
 const struct clk_ops mtk_clk_gate_ops_setclr = {

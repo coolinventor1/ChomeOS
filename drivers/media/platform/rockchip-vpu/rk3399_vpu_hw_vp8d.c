@@ -64,8 +64,8 @@ static const struct vp8d_reg vp8d_dct_base[8] = {
 	{ VDPU_REG_VP8_DCT_BASE(2), 0, 0xffffffff },
 	{ VDPU_REG_VP8_DCT_BASE(3), 0, 0xffffffff },
 	{ VDPU_REG_VP8_DCT_BASE(4), 0, 0xffffffff },
-	{ VDPU_REG_VP8_DCT_BASE(5), 0, 0xffffffff },
 	{ VDPU_REG_VP8_DCT_BASE(6), 0, 0xffffffff },
+	{ VDPU_REG_VP8_DCT_BASE(7), 0, 0xffffffff },
 };
 
 /* loop filter level regs */

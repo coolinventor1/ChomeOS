@@ -16,6 +16,24 @@
       "revId": "58ce43aca03b7ee2da312906591f16b25f058371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5718f729_0f0886f6",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1283282
+      },
+      "writtenOn": "2019-07-10T14:08:36Z",
+      "side": 1,
+      "message": "Hi Bjorn,\nv4 has this change, is there any example to bring the delta change or shall i revert the v3 and bring v4?",
+      "parentUuid": "81b1c19f_c0abd36b",
+      "revId": "58ce43aca03b7ee2da312906591f16b25f058371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

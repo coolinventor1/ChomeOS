@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "89145d47_ef551861",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-10T22:23:30Z",
+      "side": 1,
+      "message": "Which, req? No, we set .override_port below to say which port we want to charge from.",
+      "parentUuid": "3f241139_ec76049d",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b48d06a_03cbcf19",
         "filename": "drivers/power/supply/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-01T23:44:13Z",
       "side": 1,
       "message": "dev_info and return -EINVAL conflict with each other.",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cc24b7_93a2c4f2",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-10T22:23:30Z",
+      "side": 1,
+      "message": "Ok, so you\u0027d suggest dev_warn? Will do.",
+      "parentUuid": "2b48d06a_03cbcf19",
       "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "922388e7_306ff5c0",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-10T22:23:30Z",
+      "side": 1,
+      "message": "It seemed like this was never going to happen, nor was it in anyone\u0027s plans to do it, so I cleaned it up as a useless comment. I think the plan is to switch to the new type-C framework upstream, so it\u0027s looking like this will be a CHROMIUM patch to be dropped in the next rebase. If you still want the comment back in, I can add it.",
+      "parentUuid": "e708a53a_41bf5cf3",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0ec1653_e89ffc8b",
         "filename": "drivers/power/supply/cros_usbpd-charger.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2019-07-01T23:44:13Z",
       "side": 1,
       "message": "That might be an explanation why it was dropped. The semantics does not match expected semantics.",
+      "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddb6fbd_8d7a0150",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-10T22:23:30Z",
+      "side": 1,
+      "message": "Yikes, yeah. I\u0027m told there\u0027s a work in progress to switch to the new type C framework, so I\u0027m thinking it\u0027s not worth trying to duplicate the effort of coming up with an upstream-friendly solution here.",
+      "parentUuid": "f0ec1653_e89ffc8b",
       "revId": "7f61b3d34d3c889235fcf7b218260051ffbfd991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

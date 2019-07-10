@@ -5930,6 +5930,7 @@ static void __meminit calculate_node_totalpages(struct pglist_data *pgdat,
 	pgdat->node_present_pages = realtotalpages;
 	printk(KERN_DEBUG "On node %d totalpages: %lu\n", pgdat->node_id,
 							realtotalpages);
+	printk(KERN_DEBUG "[calculate_node_totalpages] This is just to try!\n");
 }
 
 #ifndef CONFIG_SPARSEMEM
@@ -6040,6 +6041,7 @@ static void __paginginit free_area_init_core(struct pglist_data *pgdat)
 	enum zone_type j;
 	int nid = pgdat->node_id;
 
+    printk(KERN_DEBUG "[free_area_init_core] started!\n");
 	pgdat_resize_init(pgdat);
 #ifdef CONFIG_NUMA_BALANCING
 	spin_lock_init(&pgdat->numabalancing_migrate_lock);

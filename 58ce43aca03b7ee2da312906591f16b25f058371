@@ -34,6 +34,24 @@
       "revId": "58ce43aca03b7ee2da312906591f16b25f058371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72423c8d_c26adbcf",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2019-07-10T19:29:05Z",
+      "side": 1,
+      "message": "will there be a new CL to fix?",
+      "parentUuid": "5718f729_0f0886f6",
+      "revId": "58ce43aca03b7ee2da312906591f16b25f058371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

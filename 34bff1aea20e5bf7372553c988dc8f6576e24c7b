@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4605890_206f7176",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:27:32Z",
+      "side": 1,
+      "message": "This looks wrong.  Caller will call phy_restore_page() for you, won\u0027t it?  ...and you\u0027re passing page, not oldpage right?",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a686d3f_3f45befb",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:27:32Z",
+      "side": 1,
+      "message": "oldpage",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb898e6_e966d819",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:27:32Z",
+      "side": 1,
+      "message": "u16?\n\nIt seems like it\u0027d be nice to avoid the C++ reserved variable name, too?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f36cc3_7f645059",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:27:32Z",
+      "side": 1,
+      "message": "Should you also be restoring the \"ext page\"?  Not sure if it\u0027s worth it or not...",
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

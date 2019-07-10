@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "56570056_2f18736f",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T19:54:33Z",
+      "side": 1,
+      "message": "no need for the _changed() version actually, just __phy_modify() is good enough.",
+      "parentUuid": "5fd239c6_f3fe0c27",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f36cc3_7f645059",
         "filename": "drivers/net/phy/realtek.c",
         "patchSetId": 1

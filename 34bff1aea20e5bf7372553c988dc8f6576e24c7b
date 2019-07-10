@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "15d274ef_2dbc3661",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T20:41:15Z",
+      "side": 1,
+      "message": "\u003e \u003e We need to call phy_restore_page() here though\n\u003e \n\u003e Won\u0027t you unlock the mutex twice though?\n\nindeed, I think the right course of action would be to return the error when rtl8211e_select_ext_page() fails, skipping the 2nd phy_restore_page() call.",
+      "parentUuid": "3c6a54cc_039756ba",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a686d3f_3f45befb",
         "filename": "drivers/net/phy/realtek.c",
         "patchSetId": 1

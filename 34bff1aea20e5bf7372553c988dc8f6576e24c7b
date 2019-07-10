@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "317f2110_b17d26ce",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T19:00:36Z",
+      "side": 1,
+      "message": "you are right, oldpage needs to be passed.\n\nWe need to call phy_restore_page() here though, if we return the error code the caller doesn\u0027t know which page to restore, if we return oldpage the caller doesn\u0027t know that an error occurred.",
+      "parentUuid": "f4605890_206f7176",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a686d3f_3f45befb",
         "filename": "drivers/net/phy/realtek.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-10T18:27:32Z",
       "side": 1,
       "message": "oldpage",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6baade08_69e88681",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T19:00:36Z",
+      "side": 1,
+      "message": "ouch, yes, looks like it worked because 0 is the default page.",
+      "parentUuid": "7a686d3f_3f45befb",
       "range": {
         "startLine": 80,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5fd239c6_f3fe0c27",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T19:00:36Z",
+      "side": 1,
+      "message": "using int would require a bunch of casts below. Could be done, but this is stolen from  __phy_modify_changed(), and I stuck to the original implementation.\n\nlooking at it again I conclude that we should just call __phy_modify_changed(). In the v1 I copied it using the locked versions phy_read() and phy_write(), now that we hold the bus lock we can call the function instead of re-implementing it.",
+      "parentUuid": "9eb898e6_e966d819",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65f36cc3_7f645059",
         "filename": "drivers/net/phy/realtek.c",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2019-07-10T18:27:32Z",
       "side": 1,
       "message": "Should you also be restoring the \"ext page\"?  Not sure if it\u0027s worth it or not...",
+      "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fcdf2d_5b4400b8",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-10T19:00:36Z",
+      "side": 1,
+      "message": "I didn\u0027t consider it worthwhile. A switch back to the same ext page would/should be done through rtl8211e_select_ext_page(), which selects the correct ext page.",
+      "parentUuid": "65f36cc3_7f645059",
       "revId": "34bff1aea20e5bf7372553c988dc8f6576e24c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a02cb96_98c318c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-11T03:45:06Z",
+      "side": 1,
+      "message": "Both of the patches here are abandoned. We still need the kernel headers to be updated atomically with this patch.",
+      "revId": "0c1a955c68b1e2e30d3827ec47d1ebdb1bfc9609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

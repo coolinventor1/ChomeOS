@@ -52,6 +52,24 @@
       "revId": "c24d79914bb5b1335fdc750102092671698ea2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94806954_93c1fda1",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1123360
+      },
+      "writtenOn": "2019-07-11T02:16:07Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "2bb1a2c0_08fe6ee6",
+      "revId": "c24d79914bb5b1335fdc750102092671698ea2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

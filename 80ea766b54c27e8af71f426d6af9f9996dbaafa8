@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4374e619_b3645736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-07-11T01:39:34Z",
+      "side": 1,
+      "message": "Normally, for UPSTREAM (and BACKPORT, and similar), we put the BUG\u003d and TEST\u003d after the upstream tags. It\u0027s sort of a chronological order, where the existing upstream stuff stays together, and we only append new tags below.\n\nSo:\n\nSigned-off-by: Original Author \u003cfoo@bar.com\u003e\n...\n(cherry picked from ...)\n\nBUG\u003d\nTEST\u003d\n\nAny-additional-signed-off-by: Someone New \u003c...\u003e\n\nNot a big deal, so you don\u0027t have to rewrite all those commit messages right now.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "80ea766b54c27e8af71f426d6af9f9996dbaafa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d198bc_cd6a828c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-07-11T01:39:34Z",
+      "side": 1,
+      "message": "this was before Kalle\u0027s sign-off and should probably have stayed up there. You don\u0027t need to repeat it down here.\n\nAlso not a blocker, so I won\u0027t insist you change that now.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 54
+      },
+      "revId": "80ea766b54c27e8af71f426d6af9f9996dbaafa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

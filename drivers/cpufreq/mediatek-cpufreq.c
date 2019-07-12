@@ -475,6 +475,7 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	info->cpu_clk = cpu_clk;
 	info->inter_clk = inter_clk;
 	info->opp_freq = clk_get_rate(cpu_clk);
+	mutex_init(&info->lock);
 
 	/*
 	 * If SRAM regulator is present, software "voltage tracking" is needed

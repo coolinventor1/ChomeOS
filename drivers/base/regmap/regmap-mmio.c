@@ -101,6 +101,7 @@ static void regmap_mmio_write16be(struct regmap_mmio_context *ctx,
 	iowrite16be(val, ctx->regs + reg);
 }
 
+extern int blabla;
 static void regmap_mmio_write32le(struct regmap_mmio_context *ctx,
 				  unsigned int reg,
 				  unsigned int val)
@@ -128,6 +129,12 @@ static int regmap_mmio_write(void *context, unsigned int reg, unsigned int val)
 {
 	struct regmap_mmio_context *ctx = context;
 	int ret;
+
+	if (READ_ONCE(blabla)) {
+		printk(KERN_INFO "(%d) %lx %x = %x", ctx->val_bytes, ctx->regs, reg, val);
+		dump_stack();
+		trace_printk("(%d) %lx %x = %x", ctx->val_bytes, ctx->regs, reg, val);
+	}
 
 	if (!IS_ERR(ctx->clk)) {
 		ret = clk_enable(ctx->clk);
@@ -185,6 +192,8 @@ static int regmap_mmio_read(void *context, unsigned int reg, unsigned int *val)
 {
 	struct regmap_mmio_context *ctx = context;
 	int ret;
+
+	if (READ_ONCE(blabla)) trace_printk("(%d) %lx %x", ctx->val_bytes, ctx->regs, reg);
 
 	if (!IS_ERR(ctx->clk)) {
 		ret = clk_enable(ctx->clk);

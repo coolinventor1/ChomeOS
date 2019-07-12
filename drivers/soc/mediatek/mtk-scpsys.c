@@ -11,6 +11,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
 #include <linux/regulator/consumer.h>
+#include <linux/regmap.h>
 #include <linux/soc/mediatek/infracfg.h>
 #include <linux/soc/mediatek/scpsys-ext.h>
 
@@ -110,7 +111,7 @@ static const char * const clk_names[] = {
 	NULL,
 };
 
-#define MAX_CLKS	3
+#define MAX_CLKS	7
 #define MAX_SUBSYS_CLKS 10
 
 /**
@@ -307,8 +308,11 @@ static int scpsys_sram_disable(struct scp_domain *scpd, void __iomem *ctl_addr)
 		udelay(1);
 	}
 
+	trace_printk("In scpsys_sram_disable a\n");
 	val = readl(ctl_addr) | scpd->data->sram_pdn_bits;
+	trace_printk("In scpsys_sram_disable b\n");
 	writel(val, ctl_addr);
+	trace_printk("In scpsys_sram_disable c\n");
 
 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
 	return readl_poll_timeout(ctl_addr, tmp,
@@ -360,6 +364,8 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	void __iomem *ctl_addr = scp->base + scpd->data->ctl_offs;
 	u32 val;
 	int ret, tmp;
+
+	trace_printk("%s\n", genpd->name);
 
 	ret = scpsys_regulator_enable(scpd);
 	if (ret < 0)
@@ -417,6 +423,8 @@ err_clk:
 	return ret;
 }
 
+int blabla = 0;
+
 static int scpsys_power_off(struct generic_pm_domain *genpd)
 {
 	struct scp_domain *scpd = container_of(genpd, struct scp_domain, genpd);
@@ -424,43 +432,69 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	void __iomem *ctl_addr = scp->base + scpd->data->ctl_offs;
 	u32 val;
 	int ret, tmp;
+	static int cnt = 0;
+	bool bb = (strcmp(genpd->name, "mfg_2d") == 0);
 
+	trace_printk("1, %s\n", genpd->name);
+
+	if (bb) cnt++;
+
+	if (bb && cnt == 4)
+		WRITE_ONCE(blabla, 1);
 	ret = scpsys_bus_protect_enable(scpd);
 	if (ret < 0)
 		goto out;
+	trace_printk("1a, %s\n", genpd->name);
 
 	ret = scpsys_sram_disable(scpd, ctl_addr);
 	if (ret < 0)
 		goto out;
+	trace_printk("1b, %s\n", genpd->name);
 
 	ret = scpsys_clk_disable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
+
+	trace_printk("2, %s\n", genpd->name);
 
 	/* subsys power off */
 	val = readl(ctl_addr);
 	val |= PWR_ISO_BIT;
 	writel(val, ctl_addr);
+	trace_printk("2a, %s\n", genpd->name);
 
 	val &= ~PWR_RST_B_BIT;
 	writel(val, ctl_addr);
+	trace_printk("2b, %s\n", genpd->name);
 
 	val |= PWR_CLK_DIS_BIT;
 	writel(val, ctl_addr);
+	trace_printk("2c, %s\n", genpd->name);
 
 	val &= ~PWR_ON_BIT;
 	writel(val, ctl_addr);
+	trace_printk("2d, %s\n", genpd->name);
 
 	val &= ~PWR_ON_2ND_BIT;
 	writel(val, ctl_addr);
+
+	trace_printk("3, %s\n", genpd->name);
 
 	/* wait until PWR_ACK = 0 */
 	ret = readx_poll_timeout(scpsys_domain_is_on, scpd, tmp, tmp == 0,
 				 MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
 	if (ret < 0)
 		goto out;
+	trace_printk("4, %s\n", genpd->name);
 
 	scpsys_clk_disable(scpd->clk, MAX_CLKS);
+	trace_printk("5, %s\n", genpd->name);
 
 	scpsys_regulator_disable(scpd);
+	trace_printk("6, %s\n", genpd->name);
+
+	if (strcmp(genpd->name, "mfg") == 0 && cnt == 4) {
+		WRITE_ONCE(blabla, 0);
+		ftrace_dump(DUMP_ALL);
+	}
 
 	return 0;
 

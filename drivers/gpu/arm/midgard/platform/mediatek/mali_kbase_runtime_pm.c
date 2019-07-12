@@ -67,11 +67,13 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int error, i;
 	struct mfg_base *mfg = kbdev->platform_context;
+	trace_printk("pm_callback_power_on");
 
 	if (mfg->is_powered) {
 		dev_dbg(kbdev->dev, "mali_device is already powered\n");
 		return 0;
 	}
+	trace_printk("pm_callback_power_on 1");
 
 	for (i = 0; i < kbdev->regulator_num; i++) {
 		error = regulator_enable(kbdev->regulator[i]);
@@ -135,11 +137,13 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 {
 	struct mfg_base *mfg = kbdev->platform_context;
 	int error, i;
+	trace_printk("pm_callback_power_off");
 
 	if (!mfg->is_powered) {
 		dev_dbg(kbdev->dev, "mali_device is already powered off\n");
 		return;
 	}
+	trace_printk("pm_callback_power_off 1");
 
 	mfg->is_powered = false;
 
@@ -148,21 +152,25 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	clk_disable_unprepare(mfg->clk_mux);
 
 	clk_disable_unprepare(mfg->clk_main_parent);
+	trace_printk("pm_callback_power_on 2");
 
 	error = pm_runtime_put_sync(&mfg->gpu_core2_dev->dev);
 	if (error < 0)
 		dev_err(kbdev->dev,
 		"Power off core 2 failed (err: %d)\n", error);
+	trace_printk("pm_callback_power_on 2a");
 
 	error = pm_runtime_put_sync(&mfg->gpu_core1_dev->dev);
 	if (error < 0)
 		dev_err(kbdev->dev,
 		"Power off core 1 failed (err: %d)\n", error);
+	trace_printk("pm_callback_power_on 2b");
 
 	error = pm_runtime_put_sync(kbdev->dev);
 	if (error < 0)
 		dev_err(kbdev->dev,
 		"Power off core 0 failed (err: %d)\n", error);
+	trace_printk("pm_callback_power_on 2c");
 
 	for (i = 0; i < kbdev->regulator_num; i++) {
 		error = regulator_disable(kbdev->regulator[i]);

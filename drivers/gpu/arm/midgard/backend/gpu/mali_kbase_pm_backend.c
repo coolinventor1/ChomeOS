@@ -292,6 +292,7 @@ void kbase_pm_do_poweroff(struct kbase_device *kbdev, bool is_suspend)
 
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 		/*Kick off wq here. Callers will have to wait*/
+		/* dump_stack(); */
 		queue_work(kbdev->pm.backend.gpu_poweroff_wait_wq,
 				&kbdev->pm.backend.gpu_poweroff_wait_work);
 	} else {

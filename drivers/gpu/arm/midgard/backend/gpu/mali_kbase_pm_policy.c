@@ -142,9 +142,11 @@ kbasep_pm_do_gpu_poweroff_callback(struct hrtimer *timer)
 	 * this call will succeed as a work item can be requeued once it has
 	 * started processing.
 	 */
-	if (kbdev->pm.backend.gpu_poweroff_pending)
+	if (kbdev->pm.backend.gpu_poweroff_pending) {
+		/* dump_stack(); */
 		queue_work(kbdev->pm.backend.gpu_poweroff_wq,
 					&kbdev->pm.backend.gpu_poweroff_work);
+	}
 
 	if (kbdev->pm.backend.shader_poweroff_pending ||
 			kbdev->pm.backend.tiler_poweroff_pending) {

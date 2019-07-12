@@ -836,10 +836,12 @@ static void clk_core_disable(struct clk_core *core)
 		return;
 
 	trace_clk_disable_rcuidle(core);
+	/* trace_printk("clk_core_disable %s start", core->name); */
 
 	if (core->ops->disable)
 		core->ops->disable(core->hw);
 
+	/* trace_printk("clk_core_disable %s done", core->name); */
 	trace_clk_disable_complete_rcuidle(core);
 
 	clk_core_disable(core->parent);
@@ -895,10 +897,12 @@ static int clk_core_enable(struct clk_core *core)
 			return ret;
 
 		trace_clk_enable_rcuidle(core);
+		/* trace_printk("clk_core_enable %s start", core->name); */
 
 		if (core->ops->enable)
 			ret = core->ops->enable(core->hw);
 
+		/* trace_printk("clk_core_enable %s done", core->name); */
 		trace_clk_enable_complete_rcuidle(core);
 
 		if (ret) {

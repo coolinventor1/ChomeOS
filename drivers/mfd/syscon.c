@@ -66,6 +66,8 @@ static struct syscon *of_syscon_register(struct device_node *np)
 	}
 
 	base = ioremap(res.start, resource_size(&res));
+	printk(KERN_INFO "%lx -> %lx", (long)base, (long)res.start);
+	trace_printk("%lx -> %lx", (long)base, (long)res.start);
 	if (!base) {
 		ret = -ENOMEM;
 		goto err_map;

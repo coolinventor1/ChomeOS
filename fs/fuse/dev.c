@@ -21,11 +21,36 @@
 #include <linux/swap.h>
 #include <linux/splice.h>
 #include <linux/sched.h>
+#include <linux/freezer.h>
 
 MODULE_ALIAS_MISCDEV(FUSE_MINOR);
 MODULE_ALIAS("devname:fuse");
 
 static struct kmem_cache *fuse_req_cachep;
+
+/*
+ * Freezer-compatible wait_event macros. Only use these when the other side
+ * of the wait is the FUSE program. Since the program is user-space, it can
+ * be frozen while the wait is occurring, which prevents the current process
+ * from being frozen. To overcome this, treat the wait as "frozen enough" so
+ * that the freezer will skip the task. If the system is in a freezing state,
+ * the FUSE program won't resolve the wait until the system is thawed.
+ */
+#define __fuse_wait_event(wq, condition)				\
+	do {								\
+		freezer_do_not_count();					\
+		wait_event(wq, (condition));				\
+		freezer_count_unsafe();					\
+	} while (0)
+
+#define __fuse_wait_event_killable(wq, condition)			\
+({									\
+	int retval = 0;							\
+	freezer_do_not_count();						\
+	retval = wait_event_killable(wq, (condition));			\
+	freezer_count_unsafe();						\
+	retval;								\
+})
 
 static struct fuse_dev *fuse_get_dev(struct file *file)
 {
@@ -461,7 +486,7 @@ static void request_wait_answer(struct fuse_conn *fc, struct fuse_req *req)
 
 	if (!test_bit(FR_FORCE, &req->flags)) {
 		/* Only fatal signals may interrupt this */
-		err = wait_event_killable(req->waitq,
+		err = __fuse_wait_event_killable(req->waitq,
 					test_bit(FR_FINISHED, &req->flags));
 		if (!err)
 			return;
@@ -482,7 +507,7 @@ static void request_wait_answer(struct fuse_conn *fc, struct fuse_req *req)
 	 * Either request is already in userspace, or it was forced.
 	 * Wait it out.
 	 */
-	wait_event(req->waitq, test_bit(FR_FINISHED, &req->flags));
+	__fuse_wait_event(req->waitq, test_bit(FR_FINISHED, &req->flags));
 }
 
 static void __fuse_request_send(struct fuse_conn *fc, struct fuse_req *req)

@@ -110,6 +110,7 @@ static const u16 mgmt_commands[] = {
 	MGMT_OP_SET_EVENT_MASK,
 	MGMT_OP_SET_BLOCKED_LTKS,
 	MGMT_OP_READ_SUPPORTED_CAPABILITIES,
+	MGMT_OP_SET_KERNEL_DEBUG,
 };
 
 static const u16 mgmt_events[] = {
@@ -6648,6 +6649,8 @@ static int read_supported_capabilities(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_rp_read_supported_capabilities rp;
 	int err;
 
+	BT_DBG("%s", hdev->name);
+
 	rp.wide_band_speech = hdev->wide_band_speech;
 
 	err = mgmt_cmd_complete(sk, hdev->id,
@@ -6655,6 +6658,19 @@ static int read_supported_capabilities(struct sock *sk, struct hci_dev *hdev,
 				MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
 
 	return err;
+}
+
+static int set_kernel_debug(struct sock *sk, struct hci_dev *hdev,
+			    void *data, u16 data_len)
+{
+	struct mgmt_cp_set_kernel_debug *cp = data;
+
+	BT_DBG("%s", hdev->name);
+
+	bt_set_debug(cp->enabled);
+
+	return mgmt_cmd_complete(sk, MGMT_INDEX_NONE, MGMT_OP_SET_KERNEL_DEBUG,
+				 MGMT_STATUS_SUCCESS, NULL, 0);
 }
 
 static const struct hci_mgmt_handler mgmt_handlers[] = {
@@ -6753,6 +6769,7 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
 	{ set_event_mask,	   MGMT_SET_EVENT_MASK_CP_SIZE },
 	{ set_blocked_ltks,	   MGMT_SET_BLOCKED_LTKS_CP_SIZE },
 	{ read_supported_capabilities, MGMT_READ_SUPPORTED_CAPABILITIES_SIZE },
+	{ set_kernel_debug,	   MGMT_SET_KERNEL_DEBUG_SIZE },
 };
 
 void mgmt_index_added(struct hci_dev *hdev)

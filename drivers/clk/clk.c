@@ -871,6 +871,7 @@ void clk_disable(struct clk *clk)
 	if (IS_ERR_OR_NULL(clk))
 		return;
 
+	trace_printk("clk_disable, %s", clk->core->name);
 	clk_core_disable_lock(clk->core);
 }
 EXPORT_SYMBOL_GPL(clk_disable);
@@ -941,6 +942,7 @@ int clk_enable(struct clk *clk)
 	if (!clk)
 		return 0;
 
+	trace_printk("clk_enable, %s", clk->core->name);
 	return clk_core_enable_lock(clk->core);
 }
 EXPORT_SYMBOL_GPL(clk_enable);

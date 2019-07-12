@@ -846,10 +846,13 @@ struct kvm_arch {
 
 	spinlock_t pvclock_gtod_sync_lock;
 	bool use_master_clock;
+	bool pv_timekeeper_enabled;
 	u64 master_kernel_ns;
 	u64 master_cycle_now;
 	struct delayed_work kvmclock_update_work;
 	struct delayed_work kvmclock_sync_work;
+	struct pvclock_timekeeper pv_timekeeper;
+	struct gfn_to_hva_cache pv_timekeeper_g2h;
 
 	struct kvm_xen_hvm_config xen_hvm_config;
 

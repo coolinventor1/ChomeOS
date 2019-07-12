@@ -1795,7 +1795,7 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 	if (unlikely(vcpu->hw_tsc_khz != this_tsc_khz)) {
 		tgt_tsc_khz = kvm_has_tsc_control ?
 			vcpu->virtual_tsc_khz : this_tsc_khz;
-		kvm_get_time_scale(NSEC_PER_SEC / 1000, tgt_tsc_khz,
+		kvm_get_time_scale(NSEC_PER_SEC / 1000, tsc_khz,
 				   &vcpu->hv_clock.tsc_shift,
 				   &vcpu->hv_clock.tsc_to_system_mul);
 		vcpu->hw_tsc_khz = this_tsc_khz;
@@ -2163,6 +2163,15 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 
 		break;
 	}
+	case MSR_KVM_TIMEKEEPER_EN:
+		if (kvm_gfn_to_hva_cache_init(vcpu->kvm,
+		    &vcpu->arch.pv_timekeeper_g2h, data,
+		    sizeof(struct pvclock_timekeeper)))
+			vcpu->arch.pv_timekeeper_enabled = false;
+		else
+			vcpu->arch.pv_timekeeper_enabled = true;
+		kvm_make_request(KVM_REQ_PV_TIMEKEEPER_UPDATE, vcpu);
+		break;
 	case MSR_KVM_ASYNC_PF_EN:
 		if (kvm_pv_enable_async_pf(vcpu, data))
 			return 1;
@@ -5811,6 +5820,90 @@ static void kvm_set_mmio_spte_mask(void)
 	kvm_mmu_set_mmio_spte_mask(mask);
 }
 
+static void
+pvclock_copy_read_base(struct kvm_vcpu *vcpu, struct pvclock_read_base *pvtkr,
+    struct tk_read_base *tkr)
+{
+	/* XXX this assumes cs is tsc */
+	pvtkr->cycle_last = tkr->cycle_last;
+	pvtkr->mult = tkr->mult;
+	pvtkr->shift = tkr->shift;
+	pvtkr->mask = tkr->mask;
+	pvtkr->xtime_nsec = tkr->xtime_nsec;
+	pvtkr->base = tkr->base.tv64;
+}
+
+static void
+kvm_copy_into_pvtk(struct kvm_vcpu *vcpu)
+{
+	struct pvclock_timekeeper *pvtk;
+
+	if (!vcpu->arch.pv_timekeeper_enabled)
+		return;
+
+	pvtk = &vcpu->arch.pv_timekeeper;
+	pvtk->flags |= PVCLOCK_TIMEKEEPER_ENABLED;
+
+	/*
+	 * We have to do this here instead of in pvclock_update_timekeeper()
+	 * because we can only call read_tsc_offset() when the vcpu isn't
+	 * running.
+	 */
+	pvtk->tsc_offset = kvm_x86_ops->read_tsc_offset(vcpu);
+
+	/*
+	 * See comment in kvm_guest_time_update() for why we have to do
+	 * multiple writes.
+	 * Odd means the data is being updated.
+	 */
+	BUILD_BUG_ON(offsetof(struct pvclock_timekeeper, gen) != 0);
+
+	if (vcpu->arch.pv_timekeeper.gen & 1)
+		vcpu->arch.pv_timekeeper.gen++;
+
+	vcpu->arch.pv_timekeeper.gen++;
+
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
+	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper.gen));
+
+	smp_wmb();
+
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
+	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper));
+
+	smp_wmb();
+
+	vcpu->arch.pv_timekeeper.gen++;
+
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
+	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper.gen));
+}
+
+static void
+pvclock_update_timekeeper(struct kvm_vcpu *vcpu, struct timekeeper *tk)
+{
+	struct pvclock_timekeeper *pvtk;
+
+	pvtk = &vcpu->arch.pv_timekeeper;
+
+	if (!vcpu->arch.pv_timekeeper_enabled)
+		return;
+
+	pvclock_copy_read_base(vcpu, &pvtk->tkr_mono, &tk->tkr_mono);
+	pvclock_copy_read_base(vcpu, &pvtk->tkr_raw, &tk->tkr_raw);
+
+	pvtk->xtime_sec = tk->xtime_sec;
+	pvtk->ktime_sec = tk->ktime_sec;
+	pvtk->wall_to_monotonic_sec = tk->wall_to_monotonic.tv_sec;
+	pvtk->wall_to_monotonic_nsec = tk->wall_to_monotonic.tv_nsec;
+	pvtk->offs_real = tk->offs_real.tv64;
+	pvtk->offs_boot = tk->offs_boot.tv64;
+	pvtk->offs_tai = tk->offs_tai.tv64;
+	pvtk->raw_sec = tk->raw_sec;
+
+	kvm_make_request(KVM_REQ_PV_TIMEKEEPER_UPDATE, vcpu);
+}
+
 #ifdef CONFIG_X86_64
 static void pvclock_gtod_update_fn(struct work_struct *work)
 {
@@ -5837,6 +5930,9 @@ static int pvclock_gtod_notify(struct notifier_block *nb, unsigned long unused,
 {
 	struct pvclock_gtod_data *gtod = &pvclock_gtod_data;
 	struct timekeeper *tk = priv;
+	struct kvm *kvm;
+	struct kvm_vcpu *vcpu;
+	int i;
 
 	update_pvclock_gtod(tk);
 
@@ -5846,6 +5942,12 @@ static int pvclock_gtod_notify(struct notifier_block *nb, unsigned long unused,
 	if (gtod->clock.vclock_mode != VCLOCK_TSC &&
 	    atomic_read(&kvm_guest_has_master_clock) != 0)
 		queue_work(system_long_wq, &pvclock_gtod_work);
+
+	spin_lock(&kvm_lock);
+	list_for_each_entry(kvm, &vm_list, vm_list)
+		kvm_for_each_vcpu(i, vcpu, kvm)
+			pvclock_update_timekeeper(vcpu, tk);
+	spin_unlock(&kvm_lock);
 
 	return 0;
 }
@@ -6483,6 +6585,8 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 			if (unlikely(r))
 				goto out;
 		}
+		if (kvm_check_request(KVM_REQ_PV_TIMEKEEPER_UPDATE, vcpu))
+			kvm_copy_into_pvtk(vcpu);
 		if (kvm_check_request(KVM_REQ_MMU_SYNC, vcpu))
 			kvm_mmu_sync_roots(vcpu);
 		if (kvm_check_request(KVM_REQ_TLB_FLUSH, vcpu))

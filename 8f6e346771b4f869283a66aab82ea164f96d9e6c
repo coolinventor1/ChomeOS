@@ -610,6 +610,24 @@
     },
     {
       "key": {
+        "uuid": "b40290ac_dc927835",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-12T09:26:17Z",
+      "side": 1,
+      "message": "I mean, this if/else can be simplified to:\n\nAPI_Video_Mute_Control(ctx, mute_flag);\n\nAnd then you don\u0027t even need the command_Mute_Video function (since you can directly call API_Video_Mute_Control).",
+      "parentUuid": "f8aeae93_4258f24d",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3682c433_a1db9755",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -1317,6 +1335,24 @@
       "side": 1,
       "message": "not understand what you mean.",
       "parentUuid": "a3466b96_4f5564a3",
+      "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3cfd63_3354130c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-12T09:26:17Z",
+      "side": 1,
+      "message": "https://lwn.net/Articles/334546/",
+      "parentUuid": "fa732997_2b8f5617",
       "revId": "8f6e346771b4f869283a66aab82ea164f96d9e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -46,6 +46,30 @@
       "revId": "4179e09d6a5a16f8a2b5d4f662012936022ba119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcb61c9_5b4e0518",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-12T20:46:11Z",
+      "side": 1,
+      "message": "omkarvijay@ is addressing this in chromium:1700428.",
+      "parentUuid": "73b38c5d_70a7bdc5",
+      "range": {
+        "startLine": 2857,
+        "startChar": 4,
+        "endLine": 2857,
+        "endChar": 22
+      },
+      "revId": "4179e09d6a5a16f8a2b5d4f662012936022ba119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

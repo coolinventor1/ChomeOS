@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "18f40a35_4301b9eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "You\u0027re missing the subject of the patch. Please add something to the effect of:\n\ndrm/bridge: Add anx7625 dsi-\u003eDP bridge driver",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "750fbfc5_73d18ce7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +30,125 @@
       "writtenOn": "2019-07-12T09:26:17Z",
       "side": 1,
       "message": "Please create a binding document as a separate patch",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8971175c_2df225c8",
+        "filename": "drivers/gpu/drm/bridge/analogix/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "You can just use anx7625.o directly here.\n\nCan you also add on a patch to move the anx78xx files into the analogix/ dir?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e37809e_3259efb4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a642eb5_698706fd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "This is legacy, you should use the gpio descriptor library (include/linux/gpio/consumer.h)\n\n\nhttps://www.kernel.org/doc/html/v5.2/driver-api/gpio/consumer.html",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82371d7a_3bd84fc0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Why do you need the crtc headers?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f77671_b68d1209",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Opaque register value tables such as these are frowned upon. Doing a scan of them, there are definitely a lot of similarities:\n\n- the last 5 rows are all zero and can be coded with a loop if it\u0027s actually needed\n- 7 rows about the zeros are all the same in each table\n- of the 4 rows that are different, there are many values that are the same\n\nSo:\n- Please properly define the registers and their values\n- Factor out the identical values and set them directly in the config code\n- Calculate or #define the different values and set those directly as well\n\nAlso, PPS_1080P isn\u0027t used.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a10c8e6_37667826",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "As mentioned above, this can be accomplished with a for loop",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f130f71f_71c2d17b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "What determines whether this is needed for timing? The better way to do this would be to put these register writes in a function and only call it for timings that require it.\n\nsomething like:\n\n  static void anx78xx_configure_bit_matrix(struct anx78xx_data *anx78xx)\n  {\n          int i;\n          anx7625_i2c_write(TX_P2, AUDIO_CONTROL_REGISTER, \u003cDEFINED_VAL\u003e);\n          for (i \u003d 0; i \u003c 13; i++) {\n                  anx7625_i2c_write(TX_P2, VIDEO_BIT_MATRIX_12 + i,\n                                    \u003cDEFINED_VAL\u003e + i);\n  }\n\n  static bool anx78xx_use_bit_matrix(struct anx78xx_data *anx78xx)\n  {\n          return \u003cbit_matrix_criteria\u003e;\n  }\n\nthen in your enable function, call:\n\n  if (anx78xx_use_bit_matrix(anx78xx))\n          anx78xx_configure_bit_matrix(anx78xx);",
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +206,57 @@
     },
     {
       "key": {
+        "uuid": "9f70b9fb_26e343d6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Can you elaborate on what the workaround is? For starters, it\u0027d be nice to know where the new_addr values came from (and while you\u0027re at it, #define them)",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f76f4f_3c14fb6a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "This should be a DRM_DEV_* message. Also, if it\u0027s worth logging an error, you should probably return that error to the caller.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2227181_8744822c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "This is passed by value, so this doesn\u0027t do anything",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "467e104e_3a568427",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -81,6 +268,40 @@
       "writtenOn": "2019-07-12T09:26:17Z",
       "side": 1,
       "message": "no need to init to zero.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875f8274_26f7bc5c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "You really shouldn\u0027t be reaching into the client and changing the address. The correct approach is to use devm_i2c_new_dummy_device() in probe() to create new clients for every i2c address the chip uses. Then instead of passing slave_addr around, you pass the pointer to the correct client.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cffacf5_528a0615",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "nit: extra line, please delete",
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +331,40 @@
     },
     {
       "key": {
+        "uuid": "4c8c1a0d_c5dbb5e7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "DRM_DEV_* functions print the device and the function already, so printing LOG_TAG and __func__ every time is redundant.\n\nPlease remove LOG_TAG and __func__ from all log printing",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67991e9b_d1908b18",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "All of these functions need to return success/error and every time they are called the caller needs to check the result.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da041b92_81781de8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -127,6 +382,103 @@
     },
     {
       "key": {
+        "uuid": "0442f6a4_967e6154",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Why not just return an int or bool?",
+      "range": {
+        "startLine": 472,
+        "startChar": 58,
+        "endLine": 472,
+        "endChar": 73
+      },
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655593dd_312ae764",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Please use u8 instead of unchar (and unsigned char)",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66088c83_6462e215",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Open coding polls is usually a honeypot for bugs. For instance you\u0027re decrementing and underflowing cnt, which could lead to bugs down the line if someone changes this slightly.\n\nCould you please use readx_poll_timeout instead?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802869a0_0aa0c8f2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "this cast is unnecessary (and please no uint either)",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 10
+      },
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9b7327_37252635",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "If you _really_ need this inline, please create a static inline function. However I\u0027d argue that a regular old static function will be just fine here",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e77a6d47_3a2cb699",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -138,6 +490,23 @@
       "writtenOn": "2019-07-12T09:26:17Z",
       "side": 1,
       "message": "No macro functions",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a6079c_8c1f9f66",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Same comment here for all of the unchar types. Please use u8 instead.\n\nTo simplify things, you should really only need to use the following types for numeric values in this driver:\n\nu8/u16/u32/u64\nint\n\nEverything else should be one of those.",
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -435,6 +804,57 @@
     },
     {
       "key": {
+        "uuid": "c4355704_9321225b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "This all has to be changed. You\u0027re asking userspace to send in table_ids which are hardcoded in the kernel source. \n\nEven more concerning is that there is no bounds checking whatsoever, so this is just one big attack surface.\n\nI\u0027m leaning towards just deleting the entire debugfs interface, to be honest. It\u0027s adding a bunch of code and complexity, and it\u0027s really not providing much more value than you could get by using drm tests.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40a2a9b_4ea70c84",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "You can use i2c tools to talk with the device directly, please delete these as well.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdfa81b_c5f5003e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "sysfs is considered UAPI, we definitely don\u0027t want to expose this stuff to sysfs. Please delete",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43724368_0e386446",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 2
@@ -514,6 +934,142 @@
       "writtenOn": "2019-07-12T09:26:17Z",
       "side": 1,
       "message": "Why do we need to poke the TCPC interface?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f05f04d_f54488dc",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "These aren\u0027t used anywhere",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f8ef0a_e6b5deae",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "How much of these fields can be calculated from the timing information?",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac36b6ef_1dde81c9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "custom_reg1 is never used. Please see the suggestion below for handling the bit matrix and remove these 2 fields.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf8acfd_765dc42a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Use struct display_timing {} from video/display_timing.h for timing information",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce16191_8bc1745e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Unused please delete",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af893337_0000112c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Unused, please delete",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92bb8bd1_65645708",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "Use DRM_MODE_FLAG_3D_* instead of defining these",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717a1397_7ab6967d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-12T18:28:10Z",
+      "side": 1,
+      "message": "You should just call usleep_range() directly. Choosing a delay function really depends on the caller (ie: atomic context, length of delay), so this shouldn\u0027t be wrapped.",
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

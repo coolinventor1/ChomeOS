@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4455b73f_b22d9ab6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-07-15T23:11:32Z",
+      "side": 1,
+      "message": "Is there a functional need for firmware to be requested at part of resume? I\u0027d expect the controller to maintain the firmware image during suspend",
+      "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

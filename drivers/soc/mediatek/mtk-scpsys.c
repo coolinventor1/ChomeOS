@@ -469,6 +469,13 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 
 	trace_printk("In scpsys_power_off 3, %s\n", genpd->name);
 
+	if (
+		//strncmp(genpd->name, "mfg", 3) == 0 &&
+		(((long)scp) & (BIT(27) | BIT(23))) == 0) {
+		trace_printk("HERE %s", genpd->name);
+		usleep_range(5000, 10000);
+	}
+
 	/* wait until PWR_ACK = 0 */
 	ret = readx_poll_timeout(scpsys_domain_is_on, scpd, tmp, tmp == 0,
 				 MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
@@ -1201,6 +1208,13 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0338,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+		.bp_table = {
+			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
+				BIT(19) | BIT(20) | BIT(21),
+				BIT(19) | BIT(20) | BIT(21)),
+			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
+				BIT(21) | BIT(22), BIT(21) | BIT(22)),
+		},
 	},
 	[MT8183_POWER_DOMAIN_MFG_CORE0] = {
 		.name = "mfg_core0",
@@ -1222,13 +1236,6 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0348,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
-				BIT(19) | BIT(20) | BIT(21),
-				BIT(19) | BIT(20) | BIT(21)),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				BIT(21) | BIT(22), BIT(21) | BIT(22)),
-		},
 	},
 	[MT8183_POWER_DOMAIN_DISP] = {
 		.name = "disp",

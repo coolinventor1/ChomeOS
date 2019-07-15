@@ -79,6 +79,9 @@ int mtk_scpsys_ext_clear_bus_protection(const struct bus_prot *bp_table,
 		struct regmap *map;
 		int ret;
 
+		if (!bp_table[i].mask)
+			continue;
+
 		if (bp_table[i].type == IFR_TYPE)
 			map = infracfg;
 		else if (bp_table[i].type == SMI_TYPE)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f08d3201_f01dc2db",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-15T22:05:20Z",
+      "side": 1,
+      "message": "You forgot a break;",
+      "revId": "4faaf8d2a20aea921814d6dc0973460bd11c7bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

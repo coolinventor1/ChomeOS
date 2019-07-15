@@ -9,6 +9,7 @@ Required properties :
 - compatible : must be one of:
 	       "qcom,sdm845-rpmh-clk"
 	       "qcom,sm8150-rpmh-clk"
+	       "qcom,sc7180-rpmh-clk"
 
 - #clock-cells : must contain 1
 - clocks: a list of phandles and clock-specifier pairs,

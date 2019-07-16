@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ccd5a743_373ad06f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2019-07-16T18:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3cec05_9c397a1f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "3f75b255353bcac8b3ee1d641a643ca0936d17a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a219cd_ec8a2d45",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d194a776_a70ed16f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2019-07-16T18:24:22Z",
+      "side": 1,
+      "message": "Done. I\u0027m not the maintainer of this kernel, or any kernel, so I\u0027m not used to the customs in kernel-land. Thanks for the actionable review!\n\nWhile I understand that there should be a different path for patches to flow between trees, I\u0027d like to keep this one the way it is right now to un-break the mistral build.",
+      "parentUuid": "6b1f2fb7_3d1b936d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "3f75b255353bcac8b3ee1d641a643ca0936d17a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddbbe1db_2f9a0bef",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7d5816ab_4e837f18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2019-07-16T18:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddbbe1db_2f9a0bef",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "3f75b255353bcac8b3ee1d641a643ca0936d17a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a6436a3_a8e996b9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -109,6 +181,24 @@
       "revId": "3f75b255353bcac8b3ee1d641a643ca0936d17a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251e53fe_159133d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2019-07-16T18:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a6436a3_a8e996b9",
+      "revId": "3f75b255353bcac8b3ee1d641a643ca0936d17a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

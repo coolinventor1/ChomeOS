@@ -197,17 +197,20 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 		}
 		state->type = state->resp->info.type;
 		state->loc = state->resp->info.location;
+
+		/* 0 is a correct value used to stop the device */
+		state->frequencies[0] = 0;
 		if (state->msg->version < 3) {
 			get_default_min_max_freq_and_fifo_size(
 					state->resp->info.type,
-					&state->min_freq,
-					&state->max_freq,
+					&state->frequencies[1],
+					&state->frequencies[2],
 					&state->fifo_max_event_count);
 		} else {
-			state->min_freq =
-				state->resp->info_3.min_frequency;
-			state->max_freq =
-				state->resp->info_3.max_frequency;
+			state->frequencies[1] =
+			    state->resp->info_3.min_frequency;
+			state->frequencies[2] =
+			    state->resp->info_3.max_frequency;
 			state->fifo_max_event_count =
 				state->resp->info_3.fifo_max_event_count;
 		}
@@ -348,8 +351,6 @@ static ssize_t cros_ec_sensors_##_name(struct iio_dev *indio_dev, \
 }
 
 DEVICE_STATE_INT_ATTR(id, param.info.sensor_num);
-DEVICE_STATE_INT_ATTR(min_freq, min_freq);
-DEVICE_STATE_INT_ATTR(max_freq, max_freq);
 DEVICE_STATE_INT_ATTR(max_events, fifo_max_event_count);
 
 const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
@@ -374,16 +375,6 @@ const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
 		.name = "location",
 		.shared = IIO_SHARED_BY_ALL,
 		.read = cros_ec_sensors_loc
-	},
-	{
-		.name = "min_frequency",
-		.shared = IIO_SHARED_BY_ALL,
-		.read = cros_ec_sensors_min_freq
-	},
-	{
-		.name = "max_frequency",
-		.shared = IIO_SHARED_BY_ALL,
-		.read = cros_ec_sensors_max_freq
 	},
 	{
 		.name = "max_events",
@@ -678,6 +669,27 @@ int cros_ec_sensors_core_read(struct cros_ec_sensors_core_state *st,
 	return ret;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensors_core_read);
+
+int cros_ec_sensors_core_read_avail(struct iio_dev *indio_dev,
+				    struct iio_chan_spec const *chan,
+				    const int **vals,
+				    int *type,
+				    int *length,
+				    long mask)
+{
+	struct cros_ec_sensors_core_state *state = iio_priv(indio_dev);
+
+	switch (mask) {
+	case IIO_CHAN_INFO_SAMP_FREQ:
+		*length = ARRAY_SIZE(state->frequencies);
+		*vals = (const int *)&state->frequencies;
+		*type = IIO_VAL_INT;
+		return IIO_AVAIL_LIST;
+	}
+
+	return -EINVAL;
+}
+EXPORT_SYMBOL_GPL(cros_ec_sensors_core_read_avail);
 
 int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
 			       struct iio_chan_spec const *chan,

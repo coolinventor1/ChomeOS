@@ -1053,6 +1053,57 @@
     },
     {
       "key": {
+        "uuid": "f64a39b2_076a8fb7",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "All 3 of the above functions should be properly error-checked",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b3ed41_fde81f7e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "These AUX_ERR and AUX_OK #defines should go. Return proper -errno\u0027s on failure and 0 on success (also int return type).\n\nSame comment for the rest of the functions returning AUX_*",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15dd35f1_32a200ba",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "If cCount is \u003e MAX_BUF_CNT, you will do an incomplete read and return success, this doesn\u0027t seem right to me.\n\nYou should do one of 2 things:\n\nCheck if cCount \u003e MAX_BUF_CNT at the beginning of the function and return a failure\n\nor\n\nPut the block read in a loop such that you read MAX_BUF_CNT sized blocks until you\u0027ve reached cCount",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "850c6c84_abe5cc14",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -1217,6 +1268,104 @@
     },
     {
       "key": {
+        "uuid": "4dbca930_f3dedd14",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "Also should make sure temp is not 0 before doing this",
+      "parentUuid": "1cbe7f0b_4abad9b8",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b5423d_ea2a4554",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "refresh_rate",
+      "range": {
+        "startLine": 608,
+        "startChar": 7,
+        "endLine": 608,
+        "endChar": 17
+      },
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a372034c_82dd0f45",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "\"LC\" isn\u0027t an established acronym, best to spell it out \"Lane Count \u003d \".\n\nIt should also be printed using base 10 instead of 16",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2106e942_e53daf18",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "You can replace this entire switch statement with:\n\nDRM_DEV_DEBUG_DRIVER(dev, \"BW \u003d %dkHz\\n\", drm_dp_bw_code_to_link_rate(c));\nsp_tx_pclk_calc(ctx, drm_dp_bw_code_to_link_rate(c) / 1000, \u0026pclk, \u0026M_val, \u0026N_val);",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3f969f_471ab192",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "Extra space",
+      "range": {
+        "startLine": 647,
+        "startChar": 29,
+        "endLine": 647,
+        "endChar": 30
+      },
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9e9b894_97fc7bf5",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -1249,6 +1398,126 @@
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1f6cad7_e92b51cc",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "or get rid of c1 and just do:\n\nv_res \u003d (anx7625_i2c_read(TX_P2, SP_TX_TOTAL_LINE_STA_H) \u003c\u003c 8) | \n        anx7625_i2c_read(TX_P2, SP_TX_TOTAL_LINE_STA_L);",
+      "parentUuid": "c9e9b894_97fc7bf5",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de5d8ad_29fd36fc",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "Just do direct assignments for the 3 above, there\u0027s no benefit to assigning to c first",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c07c96_c618ed4a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "Missing braces (if one part of the conditional requires braces, all do)",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cd9499_12dbcaf9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "refresh_rate \u003d ((pclk * 1000) / hres) * 1000 / v_res;\n\nThen you don\u0027t need to add the braces above",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c918c8a1_ffa995cb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "if ((c \u0026 DP_TEST_COLOR_FORMAT_MASK) \u003d\u003d DP_COLOR_FORMAT_RGB)\n\nUse the same mask for the conditionals below with different DP_COLOR_FORMAT_* #defines",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d71087d_e9a999d2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "This read isn\u0027t necessary, c already contains this value.",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2e9ef2_b4e65a9b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "If you read this from dpcd, you can use drm_dp_downstream_max_bpc() to get this number.\n\nIf you want to continue using the 7625 version, these hardcoded values should be #defined with a proper name",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1682,6 +1951,24 @@
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57a97206_71eff947",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T13:52:41Z",
+      "side": 1,
+      "message": "The \"show\" information is perhaps the one exception to what I\u0027ve said above since this can\u0027t be surfaced to userspace without some kernel help. \n\nSo keep \"show\" around, but use drm_debugfs_create_files() to create this node.",
+      "parentUuid": "c4355704_9321225b",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

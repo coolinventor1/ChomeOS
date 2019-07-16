@@ -901,6 +901,24 @@
     },
     {
       "key": {
+        "uuid": "2217609a_02b30811",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-16T14:05:37Z",
+      "side": 1,
+      "message": "You can, just requires a bit of work (and probably fixes the slave_id issue). Just make read/write functions for each slave address like so:\n\nstatic inline ssize_t anx7625_i2c_read_p0(u8 reg) {\n        return anx7625_i2c_read(RX_P0, reg);\n}\n\nThe return value will be \u003c 0 if error, or \u003e\u003d 0 for success.\n\nthen here you can do:\n\nint ret;\nssize_t val;\n\nret \u003d readx_poll_timeout(anx7625_i2c_read_p0, AP_AUX_CTRL_STATUS, val,\n                         val \u003e\u003d 0 \u0026\u0026 val \u0026 AP_AUX_CTRL_OP_EN, 2000,\n                         2000 * 150);\nif (ret) {\n        \u003cfail here\u003e\n}",
+      "parentUuid": "3aac8fd2_e965d9c6",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802869a0_0aa0c8f2",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2

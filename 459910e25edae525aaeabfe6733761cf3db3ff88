@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794a524a_f594b7de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-07-16T00:16:58Z",
+      "side": 1,
+      "message": "tied ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "459910e25edae525aaeabfe6733761cf3db3ff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bff639_23e61a25",
+        "filename": "drivers/platform/chrome/cros_ec_sensorhub_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-07-16T00:16:58Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 0
+      },
+      "revId": "459910e25edae525aaeabfe6733761cf3db3ff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783a71d6_427aa013",
+        "filename": "drivers/platform/chrome/cros_ec_sensorhub_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-07-16T00:16:58Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need this anymore; just send a,b,c, and c-b+a",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 0
+      },
+      "revId": "459910e25edae525aaeabfe6733761cf3db3ff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8288697e_a4b5444d",
+        "filename": "drivers/platform/chrome/cros_ec_sensorhub_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-07-16T00:16:58Z",
+      "side": 1,
+      "message": "Does this matter anymore?",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 0
+      },
+      "revId": "459910e25edae525aaeabfe6733761cf3db3ff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

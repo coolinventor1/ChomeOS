@@ -22,6 +22,30 @@
       "revId": "a32e43143c78ba12f978cf5c281b53e15cf613a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d412c4_e6250da5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118539
+      },
+      "writtenOn": "2019-07-16T18:33:07Z",
+      "side": 1,
+      "message": "oops, sorry. had to restart the cherry-pick, lost existing edits and didn\u0027t notice.",
+      "parentUuid": "32d20f83_e6b4fcfd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "a32e43143c78ba12f978cf5c281b53e15cf613a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

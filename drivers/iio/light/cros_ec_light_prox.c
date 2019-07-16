@@ -44,6 +44,8 @@ static void cros_ec_light_channel_common(struct iio_chan_spec *channel)
 	channel->info_mask_shared_by_all =
 		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
 		BIT(IIO_CHAN_INFO_FREQUENCY);
+	channel->info_mask_shared_by_all_available =
+		BIT(IIO_CHAN_INFO_SAMP_FREQ);
 	channel->info_mask_separate =
 		BIT(IIO_CHAN_INFO_RAW) |
 		BIT(IIO_CHAN_INFO_CALIBBIAS) |
@@ -417,6 +419,7 @@ done:
 static const struct iio_info cros_ec_light_prox_info = {
 	.read_raw = &cros_ec_light_prox_read,
 	.write_raw = &cros_ec_light_prox_write,
+	.read_avail = &cros_ec_sensors_core_read_avail,
 };
 
 
@@ -443,7 +446,6 @@ static int cros_ec_light_prox_probe(struct platform_device *pdev)
 	state->core.type = state->core.resp->info.type;
 	state->core.loc = state->core.resp->info.location;
 
-	/* Check if we need more sensors for RGB (or XYZ). */
 	state->core.param.cmd = MOTIONSENSE_CMD_INFO;
 	if (cros_ec_light_extra_send_host_cmd(&state->core, 1, 0) == 0 &&
 	    state->core.resp->info.type == MOTIONSENSE_TYPE_LIGHT_RGB)

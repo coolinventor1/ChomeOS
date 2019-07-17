@@ -587,9 +587,11 @@ static void rtw_ops_flush(struct ieee80211_hw *hw,
 {
 	struct rtw_dev *rtwdev = hw->priv;
 
+	mutex_lock(&rtwdev->mutex);
 	rtw_leave_lps_deep(rtwdev);
 
 	rtw_mac_flush_queues(rtwdev, queues, drop);
+	mutex_unlock(&rtwdev->mutex);
 }
 
 struct rtw_iter_bitrate_mask_data {

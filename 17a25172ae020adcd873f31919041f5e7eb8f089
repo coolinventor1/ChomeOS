@@ -937,6 +937,24 @@
     },
     {
       "key": {
+        "uuid": "ae138e97_a47b2f38",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-17T17:12:41Z",
+      "side": 1,
+      "message": "\u003e anx7625_reg_read(struct anx7625_data *ctx, u8 slave_addr, u8 reg_addr)\n\nPlease don\u0027t pass slave_addr around any longer. The only time you need slave_addr is when you set up the dummy client in probe. From that point forward, everything should use the dummy client pointer directly (no addresses, no ids, just the pointer).\n\n\nAs for readx_poll_timeout, just add a new static function to specifically read the CTRL_STATUS reg from P0 slave:\n\nstatic ssize_t anx7625_read_ctrl_status(struct anx7625_data *ctx)\n{\n        return anx7625_reg_read(ctx, ctx-\u003eclient_rxp0, AP_AUX_CTRL_STATUS);\n}\n\nthen use anx7625_read_ctrl_status in readx_poll_timeout.",
+      "parentUuid": "e965a17f_692783bf",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802869a0_0aa0c8f2",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -1505,6 +1523,24 @@
       "side": 1,
       "message": "cannot use drm_dp_bw_code_to_link_rate to replace, because it doesn\u0027t have 6.75G define.",
       "parentUuid": "2106e942_e53daf18",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0c144a_3449ed09",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-07-17T17:12:41Z",
+      "side": 1,
+      "message": "I fixed this upstream today and posted the backport for you to base on here:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1707089",
+      "parentUuid": "99976221_5e360c1c",
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

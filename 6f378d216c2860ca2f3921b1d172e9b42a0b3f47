@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b9834b_a207bebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-17T18:22:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure about pulling this Cq-Depend message forward\nfrom the original CL?  If you really want to express the\ndependency for this current CL then it should point to the\nearlier cherrypick into R76 branch (i.e. chromium:1700245),\nbut since that CL is already landed in the branch there\u0027s\nreally no CQ dependency to express.",
+      "revId": "6f378d216c2860ca2f3921b1d172e9b42a0b3f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -374,6 +374,10 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret)
 		goto err_clk;
 
+	ret = scpsys_bus_protect_disable(scpd);
+	if (ret < 0)
+		goto err_protect;
+
 	/* subsys power on */
 	val = readl(ctl_addr);
 	val |= PWR_ON_BIT;
@@ -404,15 +408,13 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err_sram;
 
-	ret = scpsys_bus_protect_disable(scpd);
-	if (ret < 0)
-		goto err_sram;
-
 	return 0;
 
 err_sram:
 	scpsys_clk_disable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
 err_pwr_ack:
+	scpsys_bus_protect_enable(scpd);
+err_protect:
 	scpsys_clk_disable(scpd->clk, MAX_CLKS);
 err_clk:
 	scpsys_regulator_disable(scpd);
@@ -432,10 +434,9 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 
 	trace_printk("In scpsys_power_off 1, %s\n", genpd->name);
 
-	ret = scpsys_bus_protect_enable(scpd);
-	if (ret < 0)
-		goto out;
-	trace_printk("In scpsys_power_off 1a, %s\n", genpd->name);
+	/* dev_err(scp->dev, "Power off domain %s\n", genpd->name); */
+	/* for (ret = 0; ret < 300; ret++) */
+	/*         usleep_range(10, 20); */
 
 	ret = scpsys_sram_disable(scpd, ctl_addr);
 	if (ret < 0)
@@ -475,6 +476,11 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto out;
 	trace_printk("In scpsys_power_off 4, %s\n", genpd->name);
+
+	ret = scpsys_bus_protect_enable(scpd);
+	if (ret < 0)
+		goto out;
+	trace_printk("In scpsys_power_off 4a, %s\n", genpd->name);
 
 	scpsys_clk_disable(scpd->clk, MAX_CLKS);
 	trace_printk("In scpsys_power_off 5, %s\n", genpd->name);

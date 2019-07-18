@@ -955,6 +955,24 @@
     },
     {
       "key": {
+        "uuid": "69c05e90_3b4fdee0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-07-18T03:11:29Z",
+      "side": 1,
+      "message": "I\u0027ll use the dummy client pointer in the patchset 4, and will use readx_poll_timeout to replace.",
+      "parentUuid": "ae138e97_a47b2f38",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802869a0_0aa0c8f2",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 2
@@ -1544,6 +1562,24 @@
       "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2bedda_e90894b8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-07-18T03:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0c144a_3449ed09",
+      "revId": "17a25172ae020adcd873f31919041f5e7eb8f089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

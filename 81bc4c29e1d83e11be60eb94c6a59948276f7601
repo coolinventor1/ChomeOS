@@ -34,6 +34,24 @@
       "revId": "81bc4c29e1d83e11be60eb94c6a59948276f7601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1a4fdb_fc80e0d9",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-07-19T12:53:03Z",
+      "side": 1,
+      "message": "compare original and this version, you would find the behavior is change\n\nto not change the behavior, you need (for example):\n\nif (IS_ERR(priv-\u003epin_states[PIN_STATE_DEFAULT]))\n  return PTR_ERR(priv-\u003epin_states[PIN_STATE_DEFAULT]);\n\nret \u003d pinctrl_select_state(...);\nif (ret)\n  return ret;",
+      "parentUuid": "7314ba38_939c0cf1",
+      "revId": "81bc4c29e1d83e11be60eb94c6a59948276f7601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -63,6 +63,10 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/vmscan.h>
 
+
+//#define clear_page(page)	memset((page), 0, PAGE_SIZE)
+
+
 struct scan_control {
 	/* How many pages shrink_list() should reclaim */
 	unsigned long nr_to_reclaim;
@@ -1539,6 +1543,7 @@ int __isolate_lru_page(struct page *page, isolate_mode_t mode)
 		 * page release code relies on it.
 		 */
 		ClearPageLRU(page);
+
 		ret = 0;
 	}
 

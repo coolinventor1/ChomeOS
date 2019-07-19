@@ -69,6 +69,7 @@
 #include <linux/nmi.h>
 #include <linux/low-mem-notify.h>
 #include <linux/mm_metrics.h>
+#include <linux/jump_label.h>
 
 #include <asm/sections.h>
 #include <asm/tlbflush.h>
@@ -131,7 +132,28 @@ unsigned long totalcma_pages __read_mostly;
 
 int percpu_pagelist_fraction;
 gfp_t gfp_allowed_mask __read_mostly = GFP_BOOT_MASK;
+DEFINE_STATIC_KEY_TRUE(init_on_free);
 
+static void kernel_init_free_pages(struct page *page, int numpages);
+
+static int __init early_init_on_free(char *buf)
+{
+	int ret;
+	bool bool_result;
+
+	if (!buf){
+		return -EINVAL;
+	}
+	ret = kstrtobool(buf, &bool_result);
+	if (bool_result){
+		static_branch_enable(&init_on_free);
+	}
+	else{
+		static_branch_disable(&init_on_free);
+	}
+	return ret;
+}
+early_param("init_on_free", early_init_on_free);
 /*
  * A cached value of the page's pageblock's migratetype, used when the page is
  * put on a pcplist. Used to avoid the pageblock migratetype lookup when
@@ -1078,7 +1100,11 @@ static __always_inline bool free_pages_prepare(struct page *page,
 					   PAGE_SIZE << order);
 	}
 	arch_free_page(page, order);
-	kernel_poison_pages(page, 1 << order, 0);
+       if (want_init_on_free() && (order > 0)){
+           kernel_init_free_pages(page, 1 << order);
+           printk(KERN_DEBUG "[free_pages_prepare] After kernel_init_free_pages completed:\n");
+       }
+
 	kernel_map_pages(page, 1 << order, 0);
 	kasan_free_pages(page, order);
 
@@ -1295,6 +1321,19 @@ static void __init __free_pages_boot_core(struct page *page, unsigned int order)
 	page_zone(page)->managed_pages += nr_pages;
 	set_page_refcounted(page);
 	__free_pages(page, order);
+}
+
+static void kernel_init_free_pages(struct page *page, int numpages)
+{
+	int i;
+
+    printk(KERN_DEBUG "[kernel_init_free_pages] starts:\n");
+    printk(KERN_DEBUG "[kernel_init_free_pages] Number of pages to be cleared: %d: \n", numpages);   
+	for (i = 0; i < numpages; i++){
+		clear_highpage(page + i);
+	}
+    printk(KERN_DEBUG "[kernel_init_free_pages] cleaning completed.\n");
+
 }
 
 #if defined(CONFIG_HAVE_ARCH_EARLY_PFN_TO_NID) || \
@@ -6200,6 +6239,7 @@ void __paginginit free_area_init_node(int nid, unsigned long *zones_size,
 				  zones_size, zholes_size);
 
 	alloc_node_mem_map(pgdat);
+	printk(KERN_DEBUG "[free_area_init_node] Line 5464: Node %d:\n", pgdat->node_id);
 #ifdef CONFIG_FLAT_NODE_MEM_MAP
 	printk(KERN_DEBUG "free_area_init_node: node %d, pgdat %08lx, node_mem_map %08lx\n",
 		nid, (unsigned long)pgdat,

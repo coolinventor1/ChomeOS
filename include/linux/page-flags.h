@@ -108,7 +108,9 @@ enum pageflags {
 #endif
 	__NR_PAGEFLAGS,
 
-	/* Filesystems */
+	PG_freed_uninitialized,		/*Page is previously added to inactive list but not initalized. This flag is defined to be used free_on_logout*/
+
+		/* Filesystems */
 	PG_checked = PG_owner_priv_1,
 
 	/* SwapBacked */

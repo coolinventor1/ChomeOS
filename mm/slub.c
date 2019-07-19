@@ -1283,7 +1283,13 @@ check_slabs:
 	if (*str == ',')
 		slub_debug_slabs = str + 1;
 out:
-	return 1;
+       if ( static_branch_unlikely(&init_on_free) &&
+           (slub_debug & SLAB_POISON)) {
+               pr_warn("disabling SLAB_POISON: can't be used together with memory auto-initialization\n");
+               slub_debug &= ~SLAB_POISON;
+       }
+
+        return 1;
 }
 
 __setup("slub_debug", setup_slub_debug);

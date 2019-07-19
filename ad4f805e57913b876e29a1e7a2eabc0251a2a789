@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cafda89_4d34fd90",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-07-19T23:56:46Z",
+      "side": 1,
+      "message": "Also, if you\u0027re going to do suspend/resume hooks, you might try the new callbacks (.driver.pm), not the legacy ones.",
+      "range": {
+        "startLine": 1230,
+        "startChar": 0,
+        "endLine": 1231,
+        "endChar": 26
+      },
+      "revId": "ad4f805e57913b876e29a1e7a2eabc0251a2a789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

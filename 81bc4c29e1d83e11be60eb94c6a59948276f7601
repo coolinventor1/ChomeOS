@@ -16,6 +16,24 @@
       "revId": "81bc4c29e1d83e11be60eb94c6a59948276f7601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7314ba38_939c0cf1",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T09:23:30Z",
+      "side": 1,
+      "message": "Do you mean if default pin select state failed, there must return PTR_ERR directly?",
+      "parentUuid": "48daf3ef_f47caa06",
+      "revId": "81bc4c29e1d83e11be60eb94c6a59948276f7601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

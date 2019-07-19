@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86bb786b_f448be9f",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-07-19T22:54:49Z",
+      "side": 1,
+      "message": "the \u0027save_adapter\u0027 comment wasn\u0027t meaningful any more. And I don\u0027t think you need the clear_bit() stuff any more -- we\u0027re getting removed/re-probed right? So the \u0027card\u0027 object will be totally destroyed. (And anyway, these flags are cleared immediately before by the caller.)",
+      "range": {
+        "startLine": 2214,
+        "startChar": 0,
+        "endLine": 2218,
+        "endChar": 61
+      },
+      "revId": "cd027da7451d0df7918b77d126202b63e57a58af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

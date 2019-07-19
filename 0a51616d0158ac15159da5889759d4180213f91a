@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "686c607d_f07096fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c7d855b_12be0ac0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ee2dbe_f9123369",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "0a51616d0158ac15159da5889759d4180213f91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f858798_1db1ef93",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ee2dbe_f9123369",
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "45bf4b0d_ce3f55f3",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "return PTR_ERR().",
+      "parentUuid": "44d3b5bb_dacd8e77",
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ef7bbc_d3742b23",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "0a51616d0158ac15159da5889759d4180213f91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3e72f7_ccab3a1d",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ef7bbc_d3742b23",
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "3e29274e_b1f7cb45",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b8c188_b26b2a3b",
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57b6c8bd_eb391aec",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -104,6 +200,30 @@
       "writtenOn": "2019-07-18T14:23:40Z",
       "side": 1,
       "message": "structure of the two functions are very similar\nmaybe you could use a common function and accept an argument e.g. PIN_STATE_TDM_OUT_ON and PIN_STATE_TDM_OUT_OFF",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 57
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbedd458_af1b5461",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "these two functions has different definition.\nint (*startup)(struct snd_pcm_substream *);\nvoid (*shutdown)(struct snd_pcm_substream *);",
+      "parentUuid": "57b6c8bd_eb391aec",
       "range": {
         "startLine": 158,
         "startChar": 0,
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "991884ed_abdfd281",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "b50f222c_5ec6c320",
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcd9cb4d_7eb1bdaa",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -170,6 +308,30 @@
       "revId": "0a51616d0158ac15159da5889759d4180213f91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6008b629_c0577f63",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd9cb4d_7eb1bdaa",
+      "range": {
+        "startLine": 448,
+        "startChar": 10,
+        "endLine": 448,
+        "endChar": 19
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +358,30 @@
     },
     {
       "key": {
+        "uuid": "019089dd_527fc4e4",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c523ea_3b2c00e5",
+      "range": {
+        "startLine": 458,
+        "startChar": 12,
+        "endLine": 458,
+        "endChar": 21
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed49306_66b00a70",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -219,6 +405,30 @@
     },
     {
       "key": {
+        "uuid": "c8a2309e_77d057fa",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ed49306_66b00a70",
+      "range": {
+        "startLine": 467,
+        "startChar": 12,
+        "endLine": 467,
+        "endChar": 21
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3320c28_04b27648",
         "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
         "patchSetId": 2
@@ -230,6 +440,30 @@
       "writtenOn": "2019-07-18T14:23:40Z",
       "side": 1,
       "message": "can be removed, but need to select default pins (i.e. PIN_STATE_DEFAULT), right?",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 478,
+        "endChar": 2
+      },
+      "revId": "0a51616d0158ac15159da5889759d4180213f91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185f021f_ad4d7abb",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-07-19T04:01:33Z",
+      "side": 1,
+      "message": "Yes, we also need to select default pins except TDM pins.So these can\u0027t be removed.",
+      "parentUuid": "e3320c28_04b27648",
       "range": {
         "startLine": 472,
         "startChar": 1,

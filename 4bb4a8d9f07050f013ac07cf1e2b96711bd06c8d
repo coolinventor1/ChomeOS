@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b24037ab_b993afff",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-cnl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1310296
+      },
+      "writtenOn": "2019-07-19T07:43:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be the last item of struct?",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "4bb4a8d9f07050f013ac07cf1e2b96711bd06c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

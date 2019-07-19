@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53016086_5b83eb49",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-07-19T05:34:18Z",
+      "side": 1,
+      "message": "remove the extra empty line",
+      "revId": "c0340f07cad023443a0d80ac5b32ed5feeb019fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b91317_b70bd3af",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-07-19T05:34:18Z",
+      "side": 1,
+      "message": "consistent, what I have overlooked before",
+      "range": {
+        "startLine": 442,
+        "startChar": 34,
+        "endLine": 442,
+        "endChar": 43
+      },
+      "revId": "c0340f07cad023443a0d80ac5b32ed5feeb019fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

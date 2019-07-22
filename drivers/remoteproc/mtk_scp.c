@@ -368,18 +368,6 @@ phys_addr_t scp_mem_size;
 
 static struct scp_reserve_mblock scp_reserve_mblock[] = {
 	{
-		.num = SCP_ISP_MEM_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x200000, /*2MB*/
-	},
-	{
-		.num = SCP_ISP_MEM2_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x800000, /*8MB*/
-	},
-	{
 		.num = SCP_MDP_MEM_ID,
 		.start_phys = 0x0,
 		.start_virt = 0x0,

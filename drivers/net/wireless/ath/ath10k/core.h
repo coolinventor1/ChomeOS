@@ -94,7 +94,9 @@ static inline const char *ath10k_bus_str(enum ath10k_bus bus)
 		return "usb";
 	case ATH10K_BUS_SNOC:
 		return "snoc";
-	}
+	default:
+		return "unknown";
+}
 
 	return "unknown";
 }

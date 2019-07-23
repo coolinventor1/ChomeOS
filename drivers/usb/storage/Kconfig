@@ -200,6 +200,13 @@ config USB_STORAGE_ENE_UB6250
 	  To compile this driver as a module, choose M here: the
 	  module will be called ums-eneub6250.
 
+config USB_STORAGE_CROS_AOA
+	tristate "TODO: CrOS AOA"
+	default y #TODO: change!
+	depends on USB_STORAGE
+	help
+	  TODO: add help text
+
 config USB_UAS
 	tristate "USB Attached SCSI"
 	depends on SCSI && USB_STORAGE

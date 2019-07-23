@@ -810,8 +810,7 @@ int mtk_dip_pipe_set_img_fmt(struct mtk_dip_pipe *dip_pipe,
 	}
 
 	/* Only MDP 0 and MDP 1 allow the color space change */
-	if (node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
-	    node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
+	if (MTK_DIP_VIDEO_NODE_ID_RAW_OUT == node->desc->id) {
 		user_fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
 		user_fmt->colorspace = V4L2_COLORSPACE_DEFAULT;
 	}

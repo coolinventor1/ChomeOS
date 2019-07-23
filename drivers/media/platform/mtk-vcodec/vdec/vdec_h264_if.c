@@ -34,6 +34,9 @@
 #define H264_MAX_FB_NUM				17
 #define HDR_PARSING_BUF_SZ			1024
 
+#define DEC_ERR_RET(ret)			((ret) >> 16)
+#define H264_ERR_NOT_VALID			3
+
 /**
  * struct h264_fb - h264 decode frame buffer information
  * @vdec_fb_va  : virtual address of struct vdec_fb
@@ -321,12 +324,21 @@ static void vdec_h264_deinit(unsigned long h_vdec)
 
 static int find_start_code(unsigned char *data, unsigned int data_sz)
 {
+	unsigned int index = 0;
 	if (data_sz > 3 && data[0] == 0 && data[1] == 0 && data[2] == 1)
 		return 3;
 
 	if (data_sz > 4 && data[0] == 0 && data[1] == 0 && data[2] == 0 &&
 	    data[3] == 1)
 		return 4;
+
+	if (data_sz > 3) {
+		for (index = 0; index < (data_sz - 3); index++) {
+			if (data[index] == 0 && data[index + 1] == 0 && data[index + 2] == 1) {
+				return index + 3;
+			}
+		}
+	}
 
 	return -1;
 }
@@ -382,8 +394,13 @@ static int vdec_h264_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 	data[0] = buf_sz;
 	data[1] = nal_start;
 	err = vpu_dec_start(vpu, data, 2);
-	if (err)
+	if (err) {
+		if (H264_ERR_NOT_VALID == DEC_ERR_RET(err)) {
+			mtk_vcodec_err(inst, "- error bitstream - err = %d -", err);
+			err = -EIO;
+		}
 		goto err_free_fb_out;
+	}
 
 	*res_chg = inst->vsi->dec.resolution_changed;
 	if (*res_chg) {

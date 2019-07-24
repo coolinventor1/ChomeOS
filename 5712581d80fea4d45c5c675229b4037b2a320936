@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28675de4_bc85133b",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T09:50:59Z",
+      "side": 1,
+      "message": "How is the access to this field synchronized?",
+      "range": {
+        "startLine": 923,
+        "startChar": 5,
+        "endLine": 923,
+        "endChar": 26
+      },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53faa680_2b38f02b",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T09:50:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this work be scheduled _after_ the device consumes the request, i.e. the virtqueue callback?\n\nActually, the most efficient method wouldn\u0027t involve a work at all. The virtqueue callback would simply wake a waitqueue and the thread currently waiting for the free slot (or next one to ask for a free slot) would do the virtqueue_get_buf() loop.",
+      "range": {
+        "startLine": 937,
+        "startChar": 0,
+        "endLine": 937,
+        "endChar": 34
+      },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

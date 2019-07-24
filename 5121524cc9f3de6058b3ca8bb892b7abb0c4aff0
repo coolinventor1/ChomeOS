@@ -46,6 +46,30 @@
       "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0eba53_07447ac1",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2019-07-24T17:53:25Z",
+      "side": 0,
+      "message": "Sathya, just to make sure I understand this correctly -- Is adding a new ACPI device a possibility here? Or are there some challenges that prevent doing that?",
+      "parentUuid": "77c2a1af_fbf773ca",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

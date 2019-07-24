@@ -896,8 +896,6 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 
 	if (node->desc.smem_alloc)
 		vq->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;
-	else
-		vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 
 	if (vq->type == V4L2_BUF_TYPE_META_OUTPUT ||
 	    vq->type == V4L2_BUF_TYPE_META_CAPTURE)

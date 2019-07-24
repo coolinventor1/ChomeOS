@@ -22,6 +22,30 @@
       "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c2a1af_fbf773ca",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2019-07-24T17:14:06Z",
+      "side": 0,
+      "message": "Since this machine driver is shared by other platforms, the device name only can provide the quirk details.\n\nI can think of only 1 scenario of this breaking :\nwe have same codecs with Google as vendor but they are on different SSP / need a different clk.\n\nI think 1 more approach is to match VENDOR and also 1 more parameter\nSo if we can check which parameters can say its a CML GOOGLE device -then we limit our search.",
+      "parentUuid": "c150749f_6d04fdf9",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

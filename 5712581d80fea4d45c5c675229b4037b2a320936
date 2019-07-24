@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "f379160e_3004370a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "Hmm, if we don\u0027t delete buffers from those lists, we would end up adding them multiple times, resulting in corrupted lists. That sounds like a recipe for problems, even in current state of the driver.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f60711_0ade7bfd",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "I think we might have a race condition here. If the work is still running but completed the virtqueue_get_buf() loop just before a new used buffer arrived, this schedule_work() wouldn\u0027t do anything and we could end up not handling that new used buffer until next buffer is used.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28675de4_bc85133b",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -42,6 +76,108 @@
         "endLine": 937,
         "endChar": 34
       },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a126f7bd_4cca3b1f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "This needs to be set for the vb2 buffer before calling vb2_buffer_done() on it, not here.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4903c12_c33e58c5",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "We should do this in .buf_prepare(), which can return an error.\n\nAlso, depending on how the device is implemented, waiting for this request synchronously might mean that all the currently enqueued decoding task would have to be completed, which would make things very slow. How would the host handle this in our current implementation?",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e90b62_0f643893",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add the buffer to the list before sending the request? We might end up getting preempted here for indefinite time, which could be possibly long enough for the host to complete with the buffer and send it back to us.\n\nI guess the reason is that sending the request could fail, but generally that shouldn\u0027t be the case after addressing my other comments.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9304be42_f8b76fda",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c75a46_80dae36b",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "We need to issue the FLUSH guest request and wait for it to complete to make sure that buffers are not used anymore. Note that FLUSH would empty both bitstream and framebuffer queues on host side, so we may need to requeue the buffers from the other queue back to the host, because operations on one V4L2 queue must not affect the other V4L2 queue.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b2a2a6_1bb7d653",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T10:38:14Z",
+      "side": 1,
+      "message": "The code below is correct.",
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

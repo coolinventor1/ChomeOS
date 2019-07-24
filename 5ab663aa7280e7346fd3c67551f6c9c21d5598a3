@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd321454_2320244d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T04:19:36Z",
+      "side": 1,
+      "message": "Please follow the commit subject conventions.\n\nCHROMIUM: media: mtk-vcodec: Handle...",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d645fa8_9ca079ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T04:19:36Z",
+      "side": 1,
+      "message": "Your sign-off is missing.",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b15ea4d_3a24a719",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T04:19:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. The V4L2_PIX_FMT_H264 is expected to be Annex B, which means that we expect the start code to be at the beginning of the buffer.\n\nWe shouldn\u0027t scan the whole buffer to find it. Instead, if there is no start code, the decoding of the buffer should be aborted and the buffer returned back to the userspace with the ERROR state.",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f007e79e_f4be9e97",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T04:19:36Z",
+      "side": 1,
+      "message": "Looking at the rest of the code, it can be a negative error code. A negative error code occupies all the 32 bits, but DEC_ERR_RET() seems to assume that upper 16 bits are for some special code. What\u0027s exactly the value returned by vpu_dec_start()?\n\nAlso, the kernel coding style convention is that right side is used for constants.",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e49aec_51ae80ea",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-24T04:19:36Z",
+      "side": 1,
+      "message": "Please wrap the \", err\" to new line.",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

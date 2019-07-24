@@ -70,6 +70,30 @@
       "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537f0ad0_9d898b0b",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2019-07-24T17:59:44Z",
+      "side": 0,
+      "message": "I think the approach to setting the quirk here cannot be done via ACPI.\nVia ACPI we already know the codecs and hence reached this machine driver. This match table is more to add different variations (SSP and CLK) to the same ACPI match - which wont work. it\u0027ll result in having different m/c drivers which defeats the purpose.\n\nI would prefer a better DMI MATCH to better address this problem here.",
+      "parentUuid": "de0eba53_07447ac1",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c150749f_6d04fdf9",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2019-07-24T16:56:30Z",
+      "side": 0,
+      "message": "Why are we relying on DMI_MATCH here? Is it not possible to add a ACPI device for getting this information? I am just worried that if different quirks need to be applied for a Google device, then this will break.",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "5121524cc9f3de6058b3ca8bb892b7abb0c4aff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

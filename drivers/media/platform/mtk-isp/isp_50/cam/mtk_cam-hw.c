@@ -117,6 +117,19 @@ static void isp_composer_uninit(struct mtk_isp_p1_device *p1_dev)
 	scp_ipi_unregister(p1_dev->scp_pdev, SCP_IPI_ISP_FRAME);
 }
 
+static void isp_composer_meta_config(struct mtk_isp_p1_device *p1_dev,
+				     unsigned int dma)
+{
+	struct mtk_isp_scp_p1_cmd composer_tx_cmd;
+
+	memset(&composer_tx_cmd, 0, sizeof(composer_tx_cmd));
+	composer_tx_cmd.cmd_id = ISP_CMD_CONFIG_META;
+	composer_tx_cmd.enabled_dmas = dma;
+
+	scp_ipi_send(p1_dev->scp_pdev, SCP_IPI_ISP_CMD, &composer_tx_cmd,
+		     sizeof(composer_tx_cmd), MTK_ISP_IPI_SEND_TIMEOUT);
+}
+
 static void isp_composer_hw_init(struct mtk_isp_p1_device *p1_dev)
 {
 	struct mtk_isp_scp_p1_cmd composer_tx_cmd;
@@ -195,7 +208,9 @@ int mtk_isp_hw_init(struct mtk_cam_dev *cam)
 		return ret;
 
 	pm_runtime_get_sync(dev);
+
 	isp_composer_hw_init(p1_dev);
+	isp_composer_meta_config(p1_dev, cam->enabled_dmas);
 
 	p1_dev->enqueue_frame_seq_no = 0;
 	p1_dev->dequeue_frame_seq_no = 0;
@@ -222,6 +237,23 @@ int mtk_isp_hw_release(struct mtk_cam_dev *cam)
 	return 0;
 }
 
+void mtk_isp_enqueue(struct mtk_cam_dev *cam, unsigned int dma_port,
+		     struct mtk_cam_dev_buffer *buffer)
+{
+	struct mtk_isp_p1_device *p1_dev = dev_get_drvdata(cam->dev);
+	struct mtk_isp_scp_p1_cmd cmd_params;
+
+	memset(&cmd_params, 0, sizeof(cmd_params));
+	cmd_params.cmd_id = ISP_CMD_ENQUEUE_META;
+	cmd_params.meta_frame.enabled_dma = dma_port;
+	cmd_params.meta_frame.vb_index = buffer->vbb.vb2_buf.index;
+	cmd_params.meta_frame.meta_addr.iova = buffer->daddr;
+	cmd_params.meta_frame.meta_addr.scp_addr = buffer->scp_addr;
+
+	scp_ipi_send(p1_dev->scp_pdev, SCP_IPI_ISP_CMD,
+		     &cmd_params, sizeof(cmd_params), MTK_ISP_IPI_SEND_TIMEOUT);
+}
+
 void mtk_isp_req_enqueue(struct mtk_cam_dev *cam,
 			 struct mtk_cam_dev_request *req)
 {
@@ -237,8 +269,40 @@ void mtk_isp_req_enqueue(struct mtk_cam_dev *cam,
 		cam->running_job_count);
 }
 
+static void isp_irq_handle_event(struct mtk_isp_p1_device *p1_dev,
+				 unsigned int irq_status,
+				 unsigned int dma_status)
+{
+	if (irq_status & HW_PASS1_DON_ST && dma_status & AAO_DONE_ST)
+		mtk_cam_dev_dequeue_frame(&p1_dev->cam_dev,
+					  MTK_CAM_P1_META_OUT_0,
+					  p1_dev->meta0_vb2_index);
+
+	if (dma_status & AFO_DONE_ST)
+		mtk_cam_dev_dequeue_frame(&p1_dev->cam_dev,
+					  MTK_CAM_P1_META_OUT_1,
+					  p1_dev->meta1_vb2_index);
+
+	if (irq_status & SW_PASS1_DON_ST) {
+		mtk_cam_dev_dequeue_frame(&p1_dev->cam_dev,
+					  MTK_CAM_P1_META_OUT_0,
+					  p1_dev->meta0_vb2_index);
+		mtk_cam_dev_dequeue_req_frame(&p1_dev->cam_dev,
+					      p1_dev->dequeue_frame_seq_no);
+		mtk_cam_dev_req_try_queue(&p1_dev->cam_dev);
+	}
+
+	dev_dbg(p1_dev->dev,
+		"%s IRQ:0x%x DMA:0x%x seq:%d idx0:%d idx1:%d\n",
+		__func__, irq_status, dma_status,
+		p1_dev->dequeue_frame_seq_no, p1_dev->meta0_vb2_index,
+		p1_dev->meta1_vb2_index);
+}
+
 static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
-			       unsigned int dequeue_frame_seq_no)
+			       unsigned int dequeue_frame_seq_no,
+			       unsigned int meta0_vb2_index,
+			       unsigned int meta1_vb2_index)
 {
 	dma_addr_t base_addr = p1_dev->composer_iova;
 	int composed_frame_seq_no = p1_dev->composed_frame_seq_no;
@@ -250,6 +314,8 @@ static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
 	p1_dev->sof_count += 1;
 	/* Save frame information */
 	p1_dev->dequeue_frame_seq_no = dequeue_frame_seq_no;
+	p1_dev->meta0_vb2_index = meta0_vb2_index;
+	p1_dev->meta1_vb2_index = meta1_vb2_index;
 
 	/* Update CQ base address if needed */
 	if (composed_frame_seq_no <= dequeue_frame_seq_no) {
@@ -258,6 +324,7 @@ static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
 			composed_frame_seq_no, dequeue_frame_seq_no);
 		return;
 	}
+
 	addr_offset = MTK_ISP_CQ_ADDRESS_OFFSET *
 		(dequeue_frame_seq_no % MTK_ISP_CQ_BUFFER_COUNT);
 	writel(base_addr + addr_offset, p1_dev->regs + REG_CQ_THR0_BASEADDR);
@@ -296,7 +363,9 @@ static irqreturn_t isp_irq_cam(int irq, void *data)
 	struct mtk_isp_p1_device *p1_dev = (struct mtk_isp_p1_device *)data;
 	struct device *dev = p1_dev->dev;
 	unsigned int dequeue_frame_seq_no;
+	unsigned int meta0_vb2_index, meta1_vb2_index;
 	unsigned int irq_status, err_status, dma_status;
+	unsigned int aao_fbc, afo_fbc;
 	unsigned long flags;
 
 	spin_lock_irqsave(&p1_dev->spinlock_irq, flags);
@@ -304,6 +373,10 @@ static irqreturn_t isp_irq_cam(int irq, void *data)
 	err_status = irq_status & INT_ST_MASK_CAM_ERR;
 	dma_status = readl(p1_dev->regs + REG_CTL_RAW_INT2_STAT);
 	dequeue_frame_seq_no = readl(p1_dev->regs + REG_FRAME_SEQ_NUM);
+	meta0_vb2_index = readl(p1_dev->regs + REG_META0_VB2_INDEX);
+	meta1_vb2_index = readl(p1_dev->regs + REG_META1_VB2_INDEX);
+	aao_fbc = readl(p1_dev->regs + REG_AAO_FBC_STATUS);
+	afo_fbc = readl(p1_dev->regs + REG_AFO_FBC_STATUS);
 	spin_unlock_irqrestore(&p1_dev->spinlock_irq, flags);
 
 	/*
@@ -314,15 +387,12 @@ static irqreturn_t isp_irq_cam(int irq, void *data)
 		dev_warn(dev, "sof_done block cnt:%d\n", p1_dev->sof_count);
 
 	/* De-queue frame */
-	if (irq_status & SW_PASS1_DON_ST) {
-		mtk_cam_dev_dequeue_req_frame(&p1_dev->cam_dev,
-					      dequeue_frame_seq_no);
-		mtk_cam_dev_req_try_queue(&p1_dev->cam_dev);
-	}
+	isp_irq_handle_event(p1_dev, irq_status, dma_status);
 
 	/* Save frame info. & update CQ address for frame HW en-queue */
 	if (irq_status & SOF_INT_ST)
-		isp_irq_handle_sof(p1_dev, dequeue_frame_seq_no);
+		isp_irq_handle_sof(p1_dev, dequeue_frame_seq_no,
+				   meta0_vb2_index, meta1_vb2_index);
 
 	/* Check ISP error status */
 	if (err_status) {
@@ -332,9 +402,9 @@ static irqreturn_t isp_irq_cam(int irq, void *data)
 			isp_irq_handle_dma_err(p1_dev);
 	}
 
-	dev_dbg(dev, "SOF:%d irq:0x%x, dma:0x%x, frame_num:%d",
+	dev_dbg(dev, "SOF:%d irq:0x%x, dma:0x%x, frame_num:%d, fbc1:0x%x , fbc2:0x%x",
 		p1_dev->sof_count, irq_status, dma_status,
-		dequeue_frame_seq_no);
+		dequeue_frame_seq_no, aao_fbc, afo_fbc);
 
 	return IRQ_HANDLED;
 }

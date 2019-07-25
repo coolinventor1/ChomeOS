@@ -34,6 +34,24 @@
       "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81eac81_697aff7f",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-07-25T04:55:37Z",
+      "side": 1,
+      "message": "My question is not about the \"unlikely\" optimization. Just wondering if we had a test case for TCP besides the UDP test.",
+      "parentUuid": "846af7a9_2aeb3bbd",
+      "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

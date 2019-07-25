@@ -1031,6 +1031,7 @@ static void clk_disable_unused_subtree(struct clk_core *core)
 	 */
 	if (clk_core_is_enabled(core)) {
 		trace_clk_disable(core);
+		trace_printk("Disable unused %s", core->name);
 		if (core->ops->disable_unused)
 			core->ops->disable_unused(core->hw);
 		else if (core->ops->disable)

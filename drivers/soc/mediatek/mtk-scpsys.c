@@ -111,7 +111,7 @@ static const char * const clk_names[] = {
 	NULL,
 };
 
-#define MAX_CLKS	7
+#define MAX_CLKS	32
 #define MAX_SUBSYS_CLKS 10
 
 /**
@@ -445,6 +445,7 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto out;
 	trace_printk("1a, %s\n", genpd->name);
+	if (bb) msleep(100);
 
 	ret = scpsys_sram_disable(scpd, ctl_addr);
 	if (ret < 0)
@@ -1207,7 +1208,9 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0334,
 		.sram_pdn_bits = 0,
 		.sram_pdn_ack_bits = 0,
-		.basic_clk_name = {"mfg"},
+		.basic_clk_name = {"mfg",
+			"d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14","d15","d16","d17","d18","d19","d20","d21","d22","d23","d24","d25","d26","d27","d28","d29","d30"
+		},
 	},
 	[MT8183_POWER_DOMAIN_MFG] = {
 		.name = "mfg",

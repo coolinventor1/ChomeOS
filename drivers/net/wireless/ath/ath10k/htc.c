@@ -101,28 +101,32 @@ static int ath10k_htc_consume_credit(struct ath10k_htc_ep *ep,
 	struct ath10k_htc *htc = ep->htc;
 	struct ath10k *ar = htc->ar;
 	enum ath10k_htc_ep_id eid = ep->eid;
+	int ret = 0;
 
-	if (ep->tx_credit_flow_enabled) {
-		credits = DIV_ROUND_UP(len, ep->tx_credit_size);
-		spin_lock_bh(&htc->tx_lock);
+	if (!ep->tx_credit_flow_enabled)
+		return 0;
 
-		if (ep->tx_credits < credits) {
-			ath10k_dbg(ar, ATH10K_DBG_HTC,
-				   "htc insufficient credits ep %d required %d available %d consume %d\n",
-				   eid, credits, ep->tx_credits, consume);
-			spin_unlock_bh(&htc->tx_lock);
-			return -EAGAIN;
-		}
-		if (consume) {
-			ep->tx_credits -= credits;
-			ath10k_dbg(ar, ATH10K_DBG_HTC,
-				   "htc ep %d consumed %d credits (total %d)\n",
-				   eid, credits, ep->tx_credits);
-		}
-		spin_unlock_bh(&htc->tx_lock);
+	credits = DIV_ROUND_UP(len, ep->tx_credit_size);
+	spin_lock_bh(&htc->tx_lock);
+
+	if (ep->tx_credits < credits) {
+		ath10k_dbg(ar, ATH10K_DBG_HTC,
+			   "htc insufficient credits ep %d required %d available %d consume %d\n",
+			   eid, credits, ep->tx_credits, consume);
+		ret = -EAGAIN;
+		goto unlock;
 	}
 
-	return 0;
+	if (consume) {
+		ep->tx_credits -= credits;
+		ath10k_dbg(ar, ATH10K_DBG_HTC,
+			   "htc ep %d consumed %d credits (total %d)\n",
+			   eid, credits, ep->tx_credits);
+	}
+
+unlock:
+	spin_unlock_bh(&htc->tx_lock);
+	return ret;
 }
 
 static void ath10k_htc_release_credit(struct ath10k_htc_ep *ep, unsigned int len)
@@ -132,18 +136,19 @@ static void ath10k_htc_release_credit(struct ath10k_htc_ep *ep, unsigned int len
 	struct ath10k *ar = htc->ar;
 	enum ath10k_htc_ep_id eid = ep->eid;
 
-	if (ep->tx_credit_flow_enabled) {
-		credits = DIV_ROUND_UP(len, ep->tx_credit_size);
-		spin_lock_bh(&htc->tx_lock);
-		ep->tx_credits += credits;
-		ath10k_dbg(ar, ATH10K_DBG_HTC,
-			   "htc ep %d reverted %d credits back (total %d)\n",
-			   eid, credits, ep->tx_credits);
-		spin_unlock_bh(&htc->tx_lock);
+	if (!ep->tx_credit_flow_enabled)
+		return;
 
-		if (ep->ep_ops.ep_tx_credits)
-			ep->ep_ops.ep_tx_credits(htc->ar);
-	}
+	credits = DIV_ROUND_UP(len, ep->tx_credit_size);
+	spin_lock_bh(&htc->tx_lock);
+	ep->tx_credits += credits;
+	ath10k_dbg(ar, ATH10K_DBG_HTC,
+		   "htc ep %d reverted %d credits back (total %d)\n",
+		   eid, credits, ep->tx_credits);
+	spin_unlock_bh(&htc->tx_lock);
+
+	if (ep->ep_ops.ep_tx_credits)
+		ep->ep_ops.ep_tx_credits(htc->ar);
 }
 
 int ath10k_htc_send(struct ath10k_htc *htc,
@@ -626,7 +631,7 @@ static int ath10k_htc_send_bundle(struct ath10k_htc_ep *ep,
 	struct ath10k_htc *htc = ep->htc;
 	struct ath10k *ar = htc->ar;
 	struct sk_buff *skb;
-	int ret = 0;
+	int ret;
 	int cn = 0;
 	unsigned int skb_len;
 
@@ -648,12 +653,7 @@ static int ath10k_htc_send_bundle(struct ath10k_htc_ep *ep,
 	if (ret)
 		dev_kfree_skb_any(bundle_skb);
 
-	while (true) {
-		skb = skb_dequeue_tail(tx_save_head);
-		if (!skb)
-			break;
-
-		cn++;
+	for (cn = 0; (skb = skb_dequeue_tail(tx_save_head)); cn++) {
 		if (ret) {
 			skb_pull(skb, sizeof(struct ath10k_htc_hdr));
 			skb_queue_head(&ep->tx_req_head, skb);
@@ -799,20 +799,22 @@ static void ath10k_htc_bundle_tx_work(struct work_struct *work)
 	for (i = 0; i < ARRAY_SIZE(ar->htc.endpoint); i++) {
 		ep = &ar->htc.endpoint[i];
 		eid = ep->eid;
-		if (ep->bundle_tx) {
-			ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle tx work, eid:%d, count:%d\n",
-				   ep->eid, skb_queue_len(&ep->tx_req_head));
 
-			if (skb_queue_len(&ep->tx_req_head) >=
-			    HTC_HOST_MIN_MSG_PER_TX_BUNDLE) {
-				ath10k_htc_send_bundle_skbs(ep);
-			} else {
-				skb = skb_dequeue(&ep->tx_req_head);
+		if (!ep->bundle_tx)
+			continue;
 
-				if (!skb)
-					continue;
-				ath10k_htc_send_one_skb(ep, skb);
-			}
+		ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle tx work, eid:%d, count:%d\n",
+			   ep->eid, skb_queue_len(&ep->tx_req_head));
+
+		if (skb_queue_len(&ep->tx_req_head) >=
+		    HTC_HOST_MIN_MSG_PER_TX_BUNDLE) {
+			ath10k_htc_send_bundle_skbs(ep);
+		} else {
+			skb = skb_dequeue(&ep->tx_req_head);
+
+			if (!skb)
+				continue;
+			ath10k_htc_send_one_skb(ep, skb);
 		}
 	}
 }
@@ -939,12 +941,16 @@ int ath10k_htc_wait_target(struct ath10k_htc *htc)
 	 */
 	if (htc->control_resp_len >=
 	    sizeof(msg->hdr) + sizeof(msg->ready_ext)) {
+		htc->alt_data_credit_size =
+			__le16_to_cpu(msg->ready_ext.reserved) &
+			ATH10K_HTC_MSG_READY_EXT_ALT_DATA_MASK;
 		htc->max_msgs_per_htc_bundle =
 			min_t(u8, msg->ready_ext.max_msgs_per_htc_bundle,
 			      HTC_HOST_MAX_MSG_PER_RX_BUNDLE);
 		ath10k_dbg(ar, ATH10K_DBG_HTC,
-			   "Extended ready message. RX bundle size: %d\n",
-			   htc->max_msgs_per_htc_bundle);
+			   "Extended ready message. RX bundle size: %d, alt size:%d\n",
+			   htc->max_msgs_per_htc_bundle,
+			   htc->alt_data_credit_size);
 	}
 
 	INIT_WORK(&ar->bundle_tx_work, ath10k_htc_bundle_tx_work);
@@ -1095,6 +1101,10 @@ setup:
 	ep->max_ep_message_len = __le16_to_cpu(resp_msg->max_msg_size);
 	ep->tx_credits = tx_alloc;
 	ep->tx_credit_size = htc->target_credit_size;
+
+	if (conn_req->service_id == ATH10K_HTC_SVC_ID_HTT_DATA_MSG &&
+	    htc->alt_data_credit_size != 0)
+		ep->tx_credit_size = htc->alt_data_credit_size;
 
 	/* copy all the callbacks */
 	ep->ep_ops = conn_req->ep_ops;

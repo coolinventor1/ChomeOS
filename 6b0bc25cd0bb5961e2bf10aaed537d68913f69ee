@@ -16,6 +16,24 @@
       "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "846af7a9_2aeb3bbd",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-25T03:22:54Z",
+      "side": 1,
+      "message": "This \u0027if\u0027 is expected to evaluate to True 1 time for the entire life\nof the flow.  To me that classifies as \u0027unlikely\u0027 if on a flow\nforwarding 10\u0027s, 100\u0027s, 1000\u0027s packets.  If average flow is only ~3-5\nor 10 packets then it may not be worthwhile tagging the likely/unlikely\nattribute.",
+      "parentUuid": "8936c72f_5220b9ac",
+      "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

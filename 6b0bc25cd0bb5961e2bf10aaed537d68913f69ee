@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8936c72f_5220b9ac",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-07-25T00:42:50Z",
+      "side": 1,
+      "message": "Has this part being tested with some TCP traffic?",
+      "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e71bbcc3_5fca8aaa",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-25T02:38:33Z",
+      "side": 0,
+      "message": "This should stay as is. Rebase conflict?",
+      "revId": "0bd0bd2e1f78044f67475abf417e9b95ecd0854c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

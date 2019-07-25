@@ -52,6 +52,24 @@
       "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39148ab3_4ea475fa",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-25T18:17:57Z",
+      "side": 1,
+      "message": "I was thinking later maybe that\u0027s what you were asking...\nThere\u0027s no formalized \"test suite\" for either of UDP or\nTCP, but document below captures my notes from testing.\nBasically just shows DSCP marking is as expected for\nPrioritizedDevice feature independent of which direction\nis \u0027original\u0027 vs. \u0027reply\u0027, and for both UDP and TCP.\nhttps://docs.google.com/document/d/15nPJSRkniTQXYmwDCFhYSGqKi1IBIYM9W_zcI0Gpk80/edit?usp\u003dsharing",
+      "parentUuid": "c81eac81_697aff7f",
+      "revId": "6b0bc25cd0bb5961e2bf10aaed537d68913f69ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

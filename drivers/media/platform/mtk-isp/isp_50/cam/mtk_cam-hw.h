@@ -25,6 +25,8 @@
  * @enqueue_frame_seq_no: The frame sequence number of enqueue frame
  * @dequeue_frame_seq_no: The frame sequence number of dequeue frame
  * @composed_frame_seq_no: The frame sequence number of composed frame
+ * @meta0_vb2_index: Meta0 vb2 buffer index, set when SOF
+ * @meta1_vb2_index: Meta1 vb2 buffer index, set when SOF
  * @sof_count: The accumulated SOF counter
  * @composer_wq: The work queue for frame request composing
  * @composer_scp_addr: SCP address of ISP composer memory
@@ -45,6 +47,8 @@ struct mtk_isp_p1_device {
 	unsigned int enqueue_frame_seq_no;
 	unsigned int dequeue_frame_seq_no;
 	unsigned int composed_frame_seq_no;
+	unsigned int meta0_vb2_index;
+	unsigned int meta1_vb2_index;
 	u8 sof_count;
 	struct workqueue_struct *composer_wq;
 	dma_addr_t composer_scp_addr;
@@ -57,6 +61,8 @@ int mtk_isp_hw_release(struct mtk_cam_dev *cam_dev);
 void mtk_isp_hw_config(struct mtk_cam_dev *cam_dev,
 		       struct p1_config_param *config_param);
 void mtk_isp_stream(struct mtk_cam_dev *cam_dev, int on);
+void mtk_isp_enqueue(struct mtk_cam_dev *cam_dev, unsigned int dma_port,
+		     struct mtk_cam_dev_buffer *buffer);
 void mtk_isp_req_enqueue(struct mtk_cam_dev *cam_dev,
 			 struct mtk_cam_dev_request *req);
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8835c8f5_978ef3d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2019-07-25T09:29:08Z",
+      "side": 1,
+      "message": "Sigh...  whatever happened to \"/* 192 lines */\". And this is why the bug was opened.",
+      "range": {
+        "startLine": 298,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 0
+      },
+      "revId": "2c1c2cca8caa2a2d1dc4c42ed8cf63e9d12ab33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

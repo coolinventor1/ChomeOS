@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "551d05f4_2e1df7d6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-25T07:57:47Z",
+      "side": 1,
+      "message": "I\u0027d still suggest to make it like this\n\nif (err \u003e 0 \u0026\u0026 DEC_ERR_RET(err) \u003d\u003d H264_ERR_NOT_VALID)\n\nto make it obvious from reading the code that it could be both negative and positive code.",
+      "parentUuid": "85174290_379626f8",
+      "revId": "5ab663aa7280e7346fd3c67551f6c9c21d5598a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7e49aec_51ae80ea",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
         "patchSetId": 2

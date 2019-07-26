@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f33c3883_f2866a79",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f379160e_3004370a",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f60711_0ade7bfd",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1b65079a_c678f090",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "Are you talking about a situation where schedule_work() is called while vq_in_work_handler() is running for the previous request?\nI think schedule_work() will enqueue a work even in such case.\nIt\u0027s because a handler will be executed [1] _after_ the pending flag is unset [2].\n\nNote that this implementation is based on virtio_wl\u0027s one [3].\n\n[1] https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/kernel/workqueue.c?rcl\u003da491b9eaf95b1a999741c41b1ee0691d396f51b8\u0026l\u003d2153\n[2] https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/kernel/workqueue.c?rcl\u003da491b9eaf95b1a999741c41b1ee0691d396f51b8\u0026l\u003d2124\n[3] https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/virtio/virtio_wl.c?rcl\u003da491b9eaf95b1a999741c41b1ee0691d396f51b8\u0026l\u003d398",
+      "parentUuid": "41f60711_0ade7bfd",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28675de4_bc85133b",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -47,6 +83,30 @@
       "writtenOn": "2019-07-24T09:50:59Z",
       "side": 1,
       "message": "How is the access to this field synchronized?",
+      "range": {
+        "startLine": 923,
+        "startChar": 5,
+        "endLine": 923,
+        "endChar": 26
+      },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c98c67_0d728092",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "nice catch! Thanks!\nWhat\u0027s the best way to read a value atomically? Is atomic_read enough? \nShould we get vq_out_lock every time whento read num_free?\n\nNote that it seems that virtio_gpu/virtio_wl make same mistakes? \n* https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/gpu/drm/virtio/virtgpu_vq.c?rcl\u003da491b9eaf95b1a999741c41b1ee0691d396f51b8\u0026l\u003d287\n* https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/virtio/virtio_wl.c?rcl\u003da491b9eaf95b1a999741c41b1ee0691d396f51b8\u0026l\u003d173",
+      "parentUuid": "28675de4_bc85133b",
       "range": {
         "startLine": 923,
         "startChar": 5,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a1793ca2_8bac551e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "Fixed the first part and added TODO comments in vq_out_cb.",
+      "parentUuid": "53faa680_2b38f02b",
+      "range": {
+        "startLine": 937,
+        "startChar": 0,
+        "endLine": 937,
+        "endChar": 34
+      },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a126f7bd_4cca3b1f",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -93,6 +177,24 @@
       "writtenOn": "2019-07-24T10:38:14Z",
       "side": 1,
       "message": "This needs to be set for the vb2 buffer before calling vb2_buffer_done() on it, not here.",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3759268c_f35a7d1b",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "We need to fix the guest-side at the same time. \nI\u0027ll fix here when we reach consensus about the protocol at ag/8682299.",
+      "parentUuid": "a126f7bd_4cca3b1f",
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "c46a3dfc_2a511598",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "When the host device gets guest_req_register_buffer, it just registers data in hash maps and returns response immediately. [1]\nIt won\u0027t send any requests to Chrome. So, this shouldn\u0027t be slow.\n\nBut, if we use VD instead of VDA, this might be implemented in an asynchronous way eventually. \n\n[1] https://chromium-review.googlesource.com/c/chromiumos/platform/crosvm/+/1679794/11/devices/src/virtio/vdec/mod.rs#112",
+      "parentUuid": "d4903c12_c33e58c5",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e90b62_0f643893",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "14dbe1e3_db90f1df",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e90b62_0f643893",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9304be42_f8b76fda",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -147,6 +285,24 @@
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad7d66e_33c7e7eb",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-26T15:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9304be42_f8b76fda",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

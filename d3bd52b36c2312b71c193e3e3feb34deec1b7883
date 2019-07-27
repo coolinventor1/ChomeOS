@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bac25e86_46a1e50e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-27T03:27:41Z",
+      "side": 1,
+      "message": "No need to sign off again if your sign-off is already included in the tags.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "d3bd52b36c2312b71c193e3e3feb34deec1b7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f8941c_578d004a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-27T03:27:41Z",
+      "side": 1,
+      "message": "These don\u0027t come from the mailing list. Once we set verified and code-review on gerrit, the commit queue will add the right tags automatically.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "d3bd52b36c2312b71c193e3e3feb34deec1b7883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

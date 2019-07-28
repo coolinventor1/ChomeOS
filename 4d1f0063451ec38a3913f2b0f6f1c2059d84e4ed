@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "848b30d5_4bf7c402",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-28T04:32:43Z",
+      "side": 1,
+      "message": "A descriptive flag name would be better (can\u0027t come up with a good one now, though, something like discharge_on_disable).\n\nOr some enumeration to indicate the type of shutdown sequence.",
+      "revId": "4d1f0063451ec38a3913f2b0f6f1c2059d84e4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

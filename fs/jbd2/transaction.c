@@ -2564,6 +2564,24 @@ int jbd2_journal_inode_add_wait(handle_t *handle, struct jbd2_inode *jinode)
 {
 	return jbd2_journal_file_inode(handle, jinode, JI_WAIT_DATA, 0,
 			LLONG_MAX);
+<<<<<<< HEAD   (d1f468 FROMGIT: video: amba-clcd: Spout an error if of_get_display_)
+=======
+}
+
+int jbd2_journal_inode_ranged_write(handle_t *handle,
+		struct jbd2_inode *jinode, loff_t start_byte, loff_t length)
+{
+	return jbd2_journal_file_inode(handle, jinode,
+			JI_WRITE_DATA | JI_WAIT_DATA, start_byte,
+			start_byte + length - 1);
+}
+
+int jbd2_journal_inode_ranged_wait(handle_t *handle, struct jbd2_inode *jinode,
+		loff_t start_byte, loff_t length)
+{
+	return jbd2_journal_file_inode(handle, jinode, JI_WAIT_DATA,
+			start_byte, start_byte + length - 1);
+>>>>>>> BRANCH (64f469 Linux 4.19.62)
 }
 
 int jbd2_journal_inode_ranged_write(handle_t *handle,

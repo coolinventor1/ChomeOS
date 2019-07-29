@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e4af450d_d1191717",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-29T03:58:14Z",
+      "side": 1,
+      "message": "Okay, it should work fine indeed then. Thanks for double checking.",
+      "parentUuid": "1b65079a_c678f090",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28675de4_bc85133b",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -116,6 +134,30 @@
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5160cc4f_6a7d9cbc",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-29T03:58:14Z",
+      "side": 1,
+      "message": "Actually, this is correct, because the wake_up() call has appropriate memory barriers, so we would always see some change here. It\u0027s still possible that another thread running vdec_send_request() could steal the free slot from us, but then we would just end up finding that in virtqueue_add_outbuf() and enter the wait_event_timeout() wait again.",
+      "parentUuid": "44c98c67_0d728092",
+      "range": {
+        "startLine": 923,
+        "startChar": 5,
+        "endLine": 923,
+        "endChar": 26
+      },
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "9c09f924_e10ad0d6",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-29T03:58:14Z",
+      "side": 1,
+      "message": "That\u0027s a good point, however it also affects the general behavior, because there is some handling of this flag in the vb2 core, but we end up bypassing that completely, because vb2 doesn\u0027t have a chance to know about this flag set for this buffer.\n\nThat said, the V4L2 spec is clear about the behavior here, so the guest side client needs to be fixed as per the above CL.",
+      "parentUuid": "3759268c_f35a7d1b",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4903c12_c33e58c5",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -230,6 +290,24 @@
       "side": 1,
       "message": "When the host device gets guest_req_register_buffer, it just registers data in hash maps and returns response immediately. [1]\nIt won\u0027t send any requests to Chrome. So, this shouldn\u0027t be slow.\n\nBut, if we use VD instead of VDA, this might be implemented in an asynchronous way eventually. \n\n[1] https://chromium-review.googlesource.com/c/chromiumos/platform/crosvm/+/1679794/11/devices/src/virtio/vdec/mod.rs#112",
       "parentUuid": "d4903c12_c33e58c5",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bf844a5_c2c2951f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-29T03:58:14Z",
+      "side": 1,
+      "message": "How about the device implementation aspect I mentioned? Would this have to wait for all the previous requests to be handled?\n\nRegardless of that, even just the full guest-host-guest round trip is not cheap.\n\nThere is also the failure handling aspect and if there is no strong reason against, any potentially failing operations should be done in .buf_prepare, as per the VB2 ops design.",
+      "parentUuid": "c46a3dfc_2a511598",
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -437,6 +437,24 @@
     },
     {
       "key": {
+        "uuid": "50bd9f28_7b5415f3",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-30T13:34:29Z",
+      "side": 1,
+      "message": "We means you, me and anyone else looking into this driver. :)\n\nThe comments are specifically for the driver, so here it means that we may need to make the driver queue buffers again to the host on the other queue than the queue being currently stopped. It\u0027s because in V4L2 STREAMOFF on one queue (e.g. CAPTURE) must return all the buffers from that queue to vb2, but at the same time must not change the state of the other queue (e.g. OUTPUT).\n\nAnother alternative would be to make the FLUSH command take an argument that selects which buffers should be flushed. Perhaps that\u0027s even better, because it gives more flexibility, although I\u0027m not sure how implementable that would be on the host side.",
+      "parentUuid": "724af24b_bd3c213d",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1b2a2a6_1bb7d653",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18

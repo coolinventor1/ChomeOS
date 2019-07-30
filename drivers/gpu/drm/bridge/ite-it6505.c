@@ -981,41 +981,37 @@ static int it6505_bridge_attach(struct drm_bridge *bridge)
 	err = drm_connector_init(bridge->dev, &it6505->connector,
 				 &it6505_connector_funcs,
 				 DRM_MODE_CONNECTOR_DisplayPort);
-	if (err) {
+	if (err < 0) {
 		DRM_DEV_ERROR(dev, "Failed to initialize connector: %d", err);
-		goto unregister_aux;
+		return err;
 	}
 
 	drm_connector_helper_add(&it6505->connector,
 				 &it6505_connector_helper_funcs);
 
-	err = drm_connector_register(&it6505->connector);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Failed to register connector: %d", err);
-		goto unregister_aux;
-	}
-
 	it6505->connector.polled = DRM_CONNECTOR_POLL_HPD;
 
 	err = drm_connector_attach_encoder(&it6505->connector, bridge->encoder);
-	if (err) {
+	if (err < 0) {
 		DRM_DEV_ERROR(dev, "Failed to link up connector to encoder: %d",
 			      err);
-		goto unregister_connector;
+		return err;
+	}
+
+	err = drm_connector_register(&it6505->connector);
+	if (err < 0) {
+		DRM_DEV_ERROR(dev, "Failed to register connector: %d", err);
+		return err;
 	}
 
 	err = it6505_use_notifier_module(it6505);
-	if (err < 0)
-		goto unregister_connector;
+	if (err < 0) {
+		drm_connector_unregister(&it6505->connector);
+		return err;
+	}
 	schedule_work(&it6505->extcon_wq);
 
 	return 0;
-
-unregister_connector:
-	drm_connector_unregister(&it6505->connector);
-unregister_aux:
-	drm_dp_aux_unregister(&it6505->aux);
-	return err;
 }
 
 static void it6505_bridge_detach(struct drm_bridge *bridge)
@@ -1027,7 +1023,6 @@ static void it6505_bridge_detach(struct drm_bridge *bridge)
 					EXTCON_DISP_DP, &it6505->event_nb);
 	flush_work(&it6505->extcon_wq);
 	drm_connector_unregister(&it6505->connector);
-	drm_dp_aux_unregister(&it6505->aux);
 }
 
 static enum drm_mode_status

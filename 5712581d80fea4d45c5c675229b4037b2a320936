@@ -419,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "724af24b_bd3c213d",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-07-30T10:58:22Z",
+      "side": 1,
+      "message": "\u003e we may need to requeue the buffers from the other queue back to the host, because operations on one V4L2 queue must not affect the other V4L2 queue.\n\nHmm, I cannot get the point. What does \"we\" mean here? driver?\n\nAlso, what does \"requeue the buffers from the other queue back to the host,\" mean?\nIs \"requeue\" a typo of \"dequeue\"?\nDo you mean that the client should DQBUF(CAPTURE) when stop_streaming is called for OUTPUT, for example?",
+      "parentUuid": "f0c75a46_80dae36b",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1b2a2a6_1bb7d653",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18

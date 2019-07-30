@@ -1260,7 +1260,7 @@ static void kvm_get_time_scale(uint32_t scaled_khz, uint32_t base_khz,
 static atomic_t kvm_guest_has_master_clock = ATOMIC_INIT(0);
 #endif
 
-static DEFINE_PER_CPU(unsigned long, cpu_tsc_khz);
+static DEFINE_PER_CPU(long, cpu_tsc_khz);
 static unsigned long max_tsc_khz;
 
 static inline u64 nsec_to_cycles(struct kvm_vcpu *vcpu, u64 nsec)
@@ -1730,7 +1730,8 @@ static void kvm_gen_update_masterclock(struct kvm *kvm)
 
 static int kvm_guest_time_update(struct kvm_vcpu *v)
 {
-	unsigned long flags, this_tsc_khz, tgt_tsc_khz;
+	unsigned long flags, tgt_tsc_khz;
+	long this_tsc_khz;
 	struct kvm_vcpu_arch *vcpu = &v->arch;
 	struct kvm_arch *ka = &v->kvm->arch;
 	s64 kernel_ns;
@@ -1761,7 +1762,8 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 		local_irq_restore(flags);
 		kvm_make_request(KVM_REQ_CLOCK_UPDATE, v);
 		return 1;
-	}
+	} else if (this_tsc_khz == -1)
+		this_tsc_khz = tsc_khz;
 	if (!use_master_clock) {
 		host_tsc = rdtsc();
 		kernel_ns = get_kernel_ns();
@@ -1795,7 +1797,8 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 	if (unlikely(vcpu->hw_tsc_khz != this_tsc_khz)) {
 		tgt_tsc_khz = kvm_has_tsc_control ?
 			vcpu->virtual_tsc_khz : this_tsc_khz;
-		kvm_get_time_scale(NSEC_PER_SEC / 1000, tsc_khz,
+
+		kvm_get_time_scale(NSEC_PER_SEC / 1000, tgt_tsc_khz,
 				   &vcpu->hv_clock.tsc_shift,
 				   &vcpu->hv_clock.tsc_to_system_mul);
 		vcpu->hw_tsc_khz = this_tsc_khz;
@@ -5595,14 +5598,19 @@ static void tsc_bad(void *info)
 static void tsc_khz_changed(void *data)
 {
 	struct cpufreq_freqs *freq = data;
-	unsigned long khz = 0;
+	long khz = 0;
 
 	if (data)
 		khz = freq->new;
 	else if (!boot_cpu_has(X86_FEATURE_CONSTANT_TSC))
 		khz = cpufreq_quick_get(raw_smp_processor_id());
+	/*
+	 * Use -1 to indicate that we haven't seen a change of frequency.
+	 * We can't just set tsc_khz here because tsc_khz might get refined
+	 * later in the boot than when we get called the first time.
+	 */
 	if (!khz)
-		khz = tsc_khz;
+		khz = -1;
 	__this_cpu_write(cpu_tsc_khz, khz);
 }
 

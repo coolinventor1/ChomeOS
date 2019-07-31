@@ -157,6 +157,7 @@ struct mdp_comp_ops {
 };
 
 struct mdp_dev;
+void set_cur_tile_no(int cur_t_no);
 
 int mdp_component_init(struct device *dev, struct mdp_dev *mdp);
 void mdp_component_deinit(struct device *dev, struct mdp_dev *mdp);

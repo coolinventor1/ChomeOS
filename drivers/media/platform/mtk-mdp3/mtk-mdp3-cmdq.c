@@ -338,6 +338,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 
 	/* Config path sub-frames */
 	for (count = 0; count < config->num_subfrms; count++) {
+		set_cur_tile_no(count);
 		ret = mdp_path_config_subfrm(cmd, path, count);
 		if (ret)
 			return ret;
@@ -375,6 +376,7 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	int i;
 
 	if (!data.data) {
 		mdp_err("%s:no callback data\n", __func__);
@@ -383,6 +385,12 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 	cb_param = (struct mdp_cmdq_cb_param *)data.data;
 	mdp = cb_param->mdp;
+	for (i = 0; i<3; i++) {
+		pr_err("%s:tile[%d]0x180:%#lx=%#x\n", __func__, i, mdp->va + i * sizeof(u32), *(u32 *)(mdp->va + i * sizeof(u32)));
+		pr_err("%s:tile[%d]0x184:%#lx=%#x\n", __func__, i, mdp->va + (i+4)*sizeof(u32), *(u32 *)(mdp->va + (i+4)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x188:%#lx=%#x\n", __func__, i, mdp->va + (i+8)*sizeof(u32), *(u32 *)(mdp->va + (i+8)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x18c:%#lx=%#x\n", __func__, i, mdp->va + (i+12)*sizeof(u32), *(u32 *)(mdp->va + (i+12)*sizeof(u32)));
+	}
 #ifdef MDP_DEBUG
 	if (data.sta == CMDQ_CB_ERROR) {
 		struct mdp_func_struct *p_func = mdp_get_func();

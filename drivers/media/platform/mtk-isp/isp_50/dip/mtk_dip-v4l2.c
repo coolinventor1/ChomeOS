@@ -431,7 +431,11 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 		mtk_dip_vbq_to_node(vq);
 	int ret;
 
-	WARN_ON(!node->enabled);
+	if (WARN_ON(!node->enabled)) {
+		mutex_lock(&dip_pipe->dip_dev->dip_hw.hw_op_lock);
+		dip_pipe->dip_dev->dip_hw.abnormal_stop = true;
+		mutex_unlock(&dip_pipe->dip_dev->dip_hw.hw_op_lock);
+	}
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"%s:%s:%s\n",

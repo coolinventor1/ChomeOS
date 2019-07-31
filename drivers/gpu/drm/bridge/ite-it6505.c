@@ -215,21 +215,6 @@ static int dptxrd(struct it6505 *it6505, unsigned int reg_addr,
 	return 0;
 }
 
-static void it6505_dump(struct it6505 *it6505)
-{
-	unsigned int temp[16], i, j;
-	u8 value[16];
-	struct device *dev = &it6505->client->dev;
-
-	for (i = 0; i <= 0xff; i += 16) {
-		for (j = 0; j < 16; j++) {
-			dptxrd(it6505, i + j, temp + j);
-			value[j] = temp[j];
-		}
-		DRM_DEV_DEBUG_DRIVER(dev, "[0x%02x] = %16ph", i, value);
-	}
-}
-
 static int dptxwr(struct it6505 *it6505, unsigned int reg_addr,
 		  unsigned int reg_val)
 {
@@ -664,36 +649,35 @@ static int dptx_auxwait(struct it6505 *it6505)
 	return 0;
 }
 
-static int dptx_aux_r_edid(struct it6505 *it6505, unsigned int nosegw,
+static int dptx_aux_r_edid(struct it6505 *it6505,
 			   unsigned int block, unsigned int offset)
 {
 	unsigned int value, status;
 	int ret;
 	struct device *dev = &it6505->client->dev;
 
-	/* enable pc aux access */
-	dptxwr(it6505, 0x23, (nosegw << 6) + 0x03);
 	/* edid fifo clr */
-	dptxwr(it6505, 0x23, (nosegw << 6) + 0x82);
+	dptxset(it6505, 0x23, 0x01, 0x01);
+	dptxset(it6505, 0x23, 0x01, 0x00);
 	/* start address[7:0] */
 	dptxwr(it6505, 0x24, (block % 2) * 128 + offset);
 	/* start address[15:8] */
 	dptxwr(it6505, 0x25, block / 256);
 	/* writenum[3:0]+startadr[19:16] */
-	dptxwr(it6505, 0x26, 0xf0);
+	dptxwr(it6505, 0x26, 0x80);
 	/* aux edid read fire */
 	dptxwr(it6505, 0x2b, 0x0b);
 	dptx_auxwait(it6505);
 
 	ret = dptxrd(it6505, 0x07, &value);
-	if (ret)
+	if (ret < 0)
 		return ret;
 
 	if (value & BIT(0)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "aux channel request fail interrupt");
 
 		ret = dptxrd(it6505, 0x9f, &status);
-		if (ret) {
+		if (ret < 0) {
 			DRM_DEV_DEBUG_DRIVER(dev, "AUX channel failed: %d",
 					     ret);
 			return ret;
@@ -722,129 +706,34 @@ static int dptx_aux_r_edid(struct it6505 *it6505, unsigned int nosegw,
 	return 0;
 }
 
-static int dptx_get_edidblock(struct it6505 *it6505, u8 *pedidbuff,
-			      unsigned int blockno, unsigned int *chk)
+static int dptx_get_edidblock(void *data, u8 *buf, unsigned int blockno,
+			      size_t len)
 {
-	ushort i;
-	unsigned int offset, value, reg0d;
+	struct it6505 *it6505 = data;
+	int i;
+	unsigned int offset, value;
 	struct device *dev = &it6505->client->dev;
-
-	if (pedidbuff == NULL)
-		return -ENOMEM;
 
 	dptxset(it6505, 0x05, 0x08, 0x08);
 	dptxset(it6505, 0x05, 0x08, 0x00);
 	DRM_DEV_DEBUG_DRIVER(dev, "blocknum = %d", blockno);
-	for (offset = 0; offset < 0x80; offset += 8) {
-		dptxrd(it6505, 0x0D, &reg0d);
-		if (!(reg0d & BIT(1))) {
-			dptx_sys_chg(it6505, SYS_UNPLUG);
-			return -ENXIO;
-		}
-		dptx_aux_r_edid(it6505, 1, blockno, offset);
+
+	/* enable pc aux access */
+	dptxwr(it6505, 0x23, 0xC2);
+	for (offset = 0; offset < EDID_LENGTH; offset += 8) {
+		dptx_aux_r_edid(it6505, blockno, offset);
 
 		for (i = 0; i < 8; i++) {
 			dptxrd(it6505, 0x2f, &value);
-			pedidbuff[offset + i] = value;
+			buf[offset + i] = value;
 		}
 		DRM_DEV_DEBUG_DRIVER(dev, "[0x%02x]: %8ph", offset,
-				     pedidbuff + offset);
+				     buf + offset);
 	}
 	/* disable pc aux access */
-	dptxwr(it6505, 0x23, 1 << 6);
-
-	*chk = 0;
-	for (i = 0; i < 0x80; i++)
-		*chk += pedidbuff[i];
-
-	*chk &= 0xff;
+	dptxwr(it6505, 0x23, 0x40);
 
 	return 0;
-}
-
-static int it6505_get_extension_num(struct it6505 *it6505, u8 *block)
-{
-	unsigned int checksum = 0, retrytime = 0, reg0d;
-	int err;
-	u8 buff[EDID_LENGTH];
-	struct device *dev = &it6505->client->dev;
-
-	do {
-		dptxrd(it6505, 0x0D, &reg0d);
-		if (!(reg0d & BIT(1))) {
-			dptx_sys_chg(it6505, SYS_UNPLUG);
-			return -ENXIO;
-		}
-		err = dptx_get_edidblock(it6505, buff, 0, &checksum);
-		if (err < 0)
-			return err;
-		retrytime++;
-		DRM_DEV_DEBUG_DRIVER(dev, "read EDID %d time", retrytime);
-	} while (checksum != 0 && retrytime < EDIDRETRYTIME);
-
-	if (checksum)
-		return -EINVAL;
-	*block = buff[0x7e];
-	DRM_DEV_DEBUG_DRIVER(dev, "extension number: %d", *block);
-	return 0;
-}
-
-static struct edid *it6505_get_edid(struct it6505 *it6505)
-{
-	unsigned int checksum = 0, retrytime = 0;
-	unsigned int i, reg0d, total_size;
-	u8 block;
-	u8 *pedidbuff = kmalloc(EDID_LENGTH, GFP_KERNEL);
-	u8 *pedidbuff1;
-	struct device *dev = &it6505->client->dev;
-
-	if (!pedidbuff)
-		return NULL;
-
-	it6505_dump(it6505);
-	if (it6505_get_extension_num(it6505, &block) < 0)
-		return NULL;
-	/* dp does not have the hdmi tx four block test requirement */
-	if (block > 2)
-		block = 2;
-
-	total_size = (block + 1) * EDID_LENGTH;
-	if (total_size > EDID_LENGTH) {
-		pedidbuff1 = krealloc(pedidbuff, total_size, GFP_KERNEL);
-		if (!pedidbuff1) {
-			kfree(pedidbuff);
-			return NULL;
-		}
-		pedidbuff = pedidbuff1;
-	}
-
-	for (i = 0; i <= block; i++) {
-		DRM_DEV_DEBUG_DRIVER(dev, "Read block 0x%x", i);
-		retrytime = 0;
-		do {
-			dptxrd(it6505, 0x0D, &reg0d);
-			if (!(reg0d & BIT(1))) {
-				dptx_sys_chg(it6505, SYS_UNPLUG);
-				kfree(pedidbuff);
-				return NULL;
-			}
-			if (dptx_get_edidblock(it6505,
-					       pedidbuff + i * EDID_LENGTH, i,
-					       &checksum) < 0)
-				return NULL;
-			DRM_DEV_DEBUG_DRIVER(dev, "%s in block %d %s!",
-					     checksum ? "Fake" : "True", i,
-					     checksum ? "and read again" : "");
-			retrytime++;
-			DRM_DEV_DEBUG_DRIVER(dev, "read EDID %d time",
-					     retrytime);
-		} while (checksum != 0 && retrytime < EDIDRETRYTIME);
-		if (checksum) {
-			kfree(pedidbuff);
-			return NULL;
-		}
-	}
-	return (struct edid *)pedidbuff;
 }
 
 static int it6505_get_modes(struct drm_connector *connector)
@@ -861,7 +750,8 @@ static int it6505_get_modes(struct drm_connector *connector)
 
 	dptxrd(it6505, 0x9F, &reg9f);
 	DRM_DEV_DEBUG_DRIVER(dev, "Aux status reg9F = 0x%02x", reg9f);
-	it6505->edid = it6505_get_edid(it6505);
+	it6505->edid =
+		drm_do_get_edid(&it6505->connector, dptx_get_edidblock, it6505);
 	if (!it6505->edid) {
 		DRM_DEV_ERROR(dev, "Failed to read EDID");
 		goto unlock;

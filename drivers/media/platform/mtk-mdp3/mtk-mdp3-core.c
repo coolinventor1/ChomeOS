@@ -122,10 +122,35 @@ static int mdp_probe(struct platform_device *pdev)
 	struct mdp_dev *mdp;
 	phandle rproc_phandle;
 	int ret;
+	void *pVA;
+	dma_addr_t PA;
+	//int i;
+	struct device_node *gce_node;
+	struct platform_device *gce_pdev;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
 		return -ENOMEM;
+
+	gce_node = of_parse_phandle(dev->of_node, "mediatek,mailbox-gce", 0);
+	if (!gce_node) {
+		pr_err("%s:get gce node failed\n", __func__);
+		return -EINVAL;
+	}
+	gce_pdev = of_find_device_by_node(gce_node);
+	if (!gce_pdev)
+		pr_err("%s:no gce_pdev\n", __func__);
+	mdp->gce_dev = &gce_pdev->dev;
+	pr_err("%s:\n", __func__);
+
+	pVA = dma_alloc_coherent(mdp->gce_dev, 32*sizeof(u32), &PA, GFP_KERNEL);
+	if (pVA) {
+		pr_err("%s:[%d]va=%#lx PA=%pad\n", __func__, 0, pVA, &PA);
+		mdp->va = pVA;
+		mdp->pa = PA;
+		memset(pVA, 0xab, 32*sizeof(u32));
+		pr_err("\e[31m %s:0x%lx=%#x 0x%lx=%#x \e[0m\n", __func__, (u32 *)mdp->va, *(u32 *)mdp->va, (u32 *)(mdp->va + sizeof(u32)), *(u32 *)(mdp->va + sizeof(u32)));
+	}
 
 	mdp->pdev = pdev;
 	ret = mdp_component_init(dev, mdp);

@@ -54,6 +54,9 @@ struct mdp_dev {
 	struct v4l2_m2m_dev	*m2m_dev;
 	/* synchronization protect for m2m device operation */
 	struct mutex		m2m_lock;
+	void			*va;
+	dma_addr_t		pa;
+	struct device		*gce_dev;
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

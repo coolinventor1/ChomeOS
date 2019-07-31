@@ -30,6 +30,12 @@
 #include "mdp_reg_wdma.h"
 #include "isp_reg.h"
 
+static int cur_tile_number;
+
+void set_cur_tile_no(int cur_t_no)
+{
+	cur_tile_number = cur_t_no;
+}
 static s64 get_comp_flag(const struct mdp_comp_ctx *ctx)
 {
 #if RDMA0_RSZ1_SRAM_SHARING
@@ -767,6 +773,7 @@ static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	const struct isp_data *isp = &ctx->param->isp;
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+	struct mdp_dev *mdp_dev = ctx->comp->mdp_dev;
 
 	/* MDP_DL_SEL: select MDP_CROP */
 	if (isp->dl_flags & (1 << MDP_CAMIN))
@@ -782,6 +789,36 @@ static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, 0x0001,
 				  0x00000001);
 		MM_REG_WAIT(cmd, ISP_P2_0_DONE);
+
+		//pr_err("%s:cur_tile_number=%d pa=%#lx\n", __func__, cur_tile_number, mdp_dev->pa + cur_tile_number * sizeof(u32));
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + cur_tile_number * sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 4, 0x180, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		//pr_err("%s:cur_tile_number=%d pa=%#lx\n", __func__, cur_tile_number, mdp_dev->pa + (cur_tile_number + 4) * sizeof(u32));
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (cur_tile_number+4)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 4, 0x184, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		//pr_err("%s:cur_tile_number=%d pa=%#lx\n", __func__, cur_tile_number, mdp_dev->pa + (cur_tile_number + 8) * sizeof(u32));
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (cur_tile_number+8)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 4, 0x188, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		//pr_err("%s:cur_tile_number=%d pa=%#lx\n", __func__, cur_tile_number, mdp_dev->pa + (cur_tile_number + 12) * sizeof(u32));
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (cur_tile_number+12)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 4, 0x18c, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (16 + cur_tile_number)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 1, 0x99c, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (16 + cur_tile_number + 4)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 1, 0x4010, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (16 + cur_tile_number + 8)*sizeof(u32));
+		cmdq_pkt_read(cmd->pkt, 1, 0x4014, GCE_GPRR2);
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+
 		break;
 	case ISP_DRV_DIP_CQ_THRE1:
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, 0x0002,

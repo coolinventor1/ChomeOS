@@ -338,6 +338,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 
 	/* Config path sub-frames */
 	for (count = 0; count < config->num_subfrms; count++) {
+		set_cur_tile_no(count);
 		ret = mdp_path_config_subfrm(cmd, path, count);
 		if (ret)
 			return ret;
@@ -375,6 +376,8 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	int i;
+	static u32 mm99c[3];
 
 	if (!data.data) {
 		mdp_err("%s:no callback data\n", __func__);
@@ -383,6 +386,20 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 	cb_param = (struct mdp_cmdq_cb_param *)data.data;
 	mdp = cb_param->mdp;
+	if ((mm99c[0] != *(u32 *)(mdp->va + (16 + 0)*sizeof(u32))) ||
+	    (mm99c[1] != *(u32 *)(mdp->va + (16 + 1)*sizeof(u32))) ||
+	    (mm99c[2] != *(u32 *)(mdp->va + (16 + 2)*sizeof(u32)))) {
+		for (i = 0; i<3; i++) {
+			pr_err("%s:tile[%d]0x15020180:%#lx=%#x\n", __func__, i, mdp->va + i * sizeof(u32), *(u32 *)(mdp->va + i * sizeof(u32)));
+			pr_err("%s:tile[%d]0x15020184:%#lx=%#x\n", __func__, i, mdp->va + (i+4)*sizeof(u32), *(u32 *)(mdp->va + (i+4)*sizeof(u32)));
+			//pr_err("%s:tile[%d]0x15020188:%#lx=%#x\n", __func__, i, mdp->va + (i+8)*sizeof(u32), *(u32 *)(mdp->va + (i+8)*sizeof(u32)));
+			//pr_err("%s:tile[%d]0x1502018c:%#lx=%#x\n", __func__, i, mdp->va + (i+12)*sizeof(u32), *(u32 *)(mdp->va + (i+12)*sizeof(u32)));
+			pr_err("%s:tile[%d]0x1400099c:%#lx=%#x\n", __func__, i, mdp->va + (16 + i)*sizeof(u32), *(u32 *)(mdp->va + (16 + i)*sizeof(u32)));
+			pr_err("%s:tile[%d]0x14004010:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 4)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 4)*sizeof(u32)));
+			pr_err("%s:tile[%d]0x14004014:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 8)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 8)*sizeof(u32)));
+			mm99c[i] = *(u32 *)(mdp->va + (16 + i)*sizeof(u32));
+		}
+	}
 #ifdef MDP_DEBUG
 	if (data.sta == CMDQ_CB_ERROR) {
 		struct mdp_func_struct *p_func = mdp_get_func();

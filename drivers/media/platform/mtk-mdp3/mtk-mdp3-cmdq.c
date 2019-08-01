@@ -372,6 +372,56 @@ static void mdp_auto_release_work(struct work_struct *work)
 	kfree(cb_param);
 }
 
+static void smi_cmdq_debug_dump(void *dump_addr) {
+	int smi_common_reg_addr[] = {0x14019400, 0x14019404, 0x14019408,
+				     0x1401940c, 0x14019410, 0x14019414,
+				     0x14019418, 0x1401941c, 0x14019440};
+	int larb5_reg_addr[] = {0x15021000, 0x150210b0, 0x150210b4,
+				0x150210b8, 0x150210bc, 0x15021060,
+				0x15021200, 0x15021280, 0x15021280,
+				0x15021280, 0x15021280,	0x15021280};
+
+	pr_info("SMI-COMMON: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		smi_common_reg_addr[0], *(u32 *)(dump_addr),
+		smi_common_reg_addr[1], *(u32 *)(dump_addr + 1 * sizeof(u32)),
+		smi_common_reg_addr[2], *(u32 *)(dump_addr + 2 * sizeof(u32)),
+		smi_common_reg_addr[3], *(u32 *)(dump_addr + 3 * sizeof(u32)),
+		smi_common_reg_addr[4], *(u32 *)(dump_addr + 4 * sizeof(u32)));
+
+	pr_info("SMI-COMMON: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		smi_common_reg_addr[5], *(u32 *)(dump_addr + 5 * sizeof(u32)),
+		smi_common_reg_addr[6], *(u32 *)(dump_addr + 6 * sizeof(u32)),
+		smi_common_reg_addr[7], *(u32 *)(dump_addr + 7 * sizeof(u32)),
+		smi_common_reg_addr[8], *(u32 *)(dump_addr + 8 * sizeof(u32)));
+
+	pr_info("Larb 5: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		larb5_reg_addr[0], *(u32 *)(dump_addr + 9 * sizeof(u32)),
+		larb5_reg_addr[1], *(u32 *)(dump_addr + 10 * sizeof(u32)),
+		larb5_reg_addr[2], *(u32 *)(dump_addr + 11 * sizeof(u32)),
+		larb5_reg_addr[3], *(u32 *)(dump_addr + 12 * sizeof(u32)),
+		larb5_reg_addr[4], *(u32 *)(dump_addr + 13 * sizeof(u32)));
+
+	pr_info("Larb 5: [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		larb5_reg_addr[5], *(u32 *)(dump_addr + 14 * sizeof(u32)),
+		larb5_reg_addr[6], *(u32 *)(dump_addr + 15 * sizeof(u32)));
+
+	pr_info("Larb 5 Mon: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		larb5_reg_addr[7], *(u32 *)(dump_addr + 16 * sizeof(u32)),
+		larb5_reg_addr[8], *(u32 *)(dump_addr + 17 * sizeof(u32)),
+		larb5_reg_addr[9], *(u32 *)(dump_addr + 18 * sizeof(u32)),
+		larb5_reg_addr[10], *(u32 *)(dump_addr + 19 * sizeof(u32)),
+		larb5_reg_addr[11], *(u32 *)(dump_addr + 20 * sizeof(u32)));
+}
+
+static void dip_cmdq_debug_dump(void *dump_addr) {
+	int dip_dbg_reg_addr[] = {0x15022510, 0x15022514, 0x15027500, 0x15027504};
+
+	pr_info("DIP: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		dip_dbg_reg_addr[0], *(u32 *)(dump_addr),
+		dip_dbg_reg_addr[1], *(u32 *)(dump_addr + 1 * sizeof(u32)),
+		dip_dbg_reg_addr[2], *(u32 *)(dump_addr + 2 * sizeof(u32)),
+		dip_dbg_reg_addr[3], *(u32 *)(dump_addr + 3 * sizeof(u32)));
+}
 void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
@@ -391,6 +441,10 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		pr_err("%s:tile[%d]0x188:%#lx=%#x\n", __func__, i, mdp->va + (i+8)*sizeof(u32), *(u32 *)(mdp->va + (i+8)*sizeof(u32)));
 		pr_err("%s:tile[%d]0x18c:%#lx=%#x\n", __func__, i, mdp->va + (i+12)*sizeof(u32), *(u32 *)(mdp->va + (i+12)*sizeof(u32)));
 	}
+
+	smi_cmdq_debug_dump(mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_SMI);
+	dip_cmdq_debug_dump(mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP);
+
 #ifdef MDP_DEBUG
 	if (data.sta == CMDQ_CB_ERROR) {
 		struct mdp_func_struct *p_func = mdp_get_func();

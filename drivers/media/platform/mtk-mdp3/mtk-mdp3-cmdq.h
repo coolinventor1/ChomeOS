@@ -21,6 +21,9 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk-img-ipi.h"
 
+#define MDP_CMDQ_DEBUG_DUMP_OFFSET_SMI	40
+#define MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP	256
+
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 
 int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,

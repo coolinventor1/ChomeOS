@@ -261,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "002dc7ca_1a5eb591",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-08-01T08:47:33Z",
+      "side": 1,
+      "message": "Fixed at PS24",
+      "parentUuid": "9c09f924_e10ad0d6",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4903c12_c33e58c5",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -455,6 +473,24 @@
     },
     {
       "key": {
+        "uuid": "36ed7157_050b792a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-08-01T08:47:33Z",
+      "side": 1,
+      "message": "Thanks for the clear explanation. Now I understand what you concerned. \nI added error message for the situation you mentioned and add TODO comment to handle such case.",
+      "parentUuid": "50bd9f28_7b5415f3",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1b2a2a6_1bb7d653",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 18
@@ -469,6 +505,24 @@
       "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e0208c_604f4a45",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-08-01T08:47:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1b2a2a6_1bb7d653",
+      "revId": "5712581d80fea4d45c5c675229b4037b2a320936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

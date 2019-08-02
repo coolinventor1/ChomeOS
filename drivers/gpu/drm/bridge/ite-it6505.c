@@ -67,6 +67,8 @@
 #define DEFAULTDRVHOLD 0
 #define DEFAULTPWRON 0
 
+#define AUX_FIFO_MAX_SIZE 0xF
+
 /* AX or BX */
 #define CHIP_VERSION BX
 
@@ -619,9 +621,7 @@ static bool it6505_aux_op_finished(struct it6505 *it6505)
 
 static int dptx_auxwait(struct it6505 *it6505)
 {
-	unsigned int status;
 	unsigned long timeout;
-	int err;
 	struct device *dev = &it6505->client->dev;
 
 	timeout = jiffies + msecs_to_jiffies(AUX_WAIT_TIMEOUT_MS) + 1;
@@ -634,104 +634,166 @@ static int dptx_auxwait(struct it6505 *it6505)
 		usleep_range(1000, 2000);
 	}
 
-	err = dptxrd(it6505, 0x9f, &status);
-	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to read AUX channel: %d", err);
-		return err;
-	}
-
-	if (status & 0x03) {
-		DRM_DEV_ERROR(dev, "Failed to wait for AUX (status: 0x%x)",
-			      status);
-		return -ETIMEDOUT;
-	}
-
 	return 0;
 }
 
-static int dptx_aux_r_edid(struct it6505 *it6505,
-			   unsigned int block, unsigned int offset)
+enum aux_cmd_type {
+	CMD_AUX_NATIVE_READ = 0x0,
+	CMD_AUX_NATIVE_WRITE = 0x5,
+	CMD_AUX_I2C_EDID_READ = 0xB,
+};
+
+enum aux_cmd_reply {
+	REPLY_ACK,
+	REPLY_NACK,
+	REPLY_DEFER,
+};
+
+static ssize_t it6505_aux_do_transfer(struct it6505 *it6505,
+				      enum aux_cmd_type cmd,
+				      unsigned int address, u8 *buffer,
+				      size_t size, enum aux_cmd_reply *reply)
 {
-	unsigned int value, status;
 	int ret;
+	int i;
 	struct device *dev = &it6505->client->dev;
+	int status, val;
 
-	/* edid fifo clr */
-	dptxset(it6505, 0x23, 0x01, 0x01);
-	dptxset(it6505, 0x23, 0x01, 0x00);
-	/* start address[7:0] */
-	dptxwr(it6505, 0x24, (block % 2) * 128 + offset);
-	/* start address[15:8] */
-	dptxwr(it6505, 0x25, block / 256);
-	/* writenum[3:0]+startadr[19:16] */
-	dptxwr(it6505, 0x26, 0x80);
-	/* aux edid read fire */
-	dptxwr(it6505, 0x2b, 0x0b);
-	dptx_auxwait(it6505);
+	DRM_DEV_DEBUG_DRIVER(dev, "size = %d, cmd = %#x, address = %#x", size,
+			     cmd, address);
 
-	ret = dptxrd(it6505, 0x07, &value);
+	if (cmd == CMD_AUX_NATIVE_WRITE) {
+		/* The DP AUX transmit buffer has 4 bytes. */
+		size = min_t(size_t, size, 4);
+
+		dptxwr(it6505, 0x23, 0x42);
+	} else {
+		/* The DP AUX receive FIFO has maximum length of 15 bytes. */
+		size = min_t(size_t, size, AUX_FIFO_MAX_SIZE);
+
+		/* Enable AUX FIFO read back and clear FIFO */
+		dptxwr(it6505, 0x23, 0xC3);
+		dptxwr(it6505, 0x23, 0xC2);
+	}
+
+	/* Start Address[7:0] */
+	dptxwr(it6505, 0x24, (address >> 0) & 0xFF);
+	/* Start Address[15:8] */
+	dptxwr(it6505, 0x25, (address >> 8) & 0xFF);
+	/* WriteNum[3:0]+StartAdr[19:16] */
+	dptxwr(it6505, 0x26, ((address >> 16) & 0x0F) | (size << 4));
+
+	if (cmd == CMD_AUX_NATIVE_WRITE)
+		regmap_bulk_write(it6505->regmap, 0x27, buffer, size);
+
+	/* Aux Fire */
+	dptxwr(it6505, 0x2B, cmd);
+
+	ret = dptx_auxwait(it6505);
 	if (ret < 0)
 		return ret;
 
-	if (value & BIT(0)) {
-		DRM_DEV_DEBUG_DRIVER(dev, "aux channel request fail interrupt");
+	ret = dptxrd(it6505, 0x9F, &status);
+	if (ret < 0)
+		return ret;
 
-		ret = dptxrd(it6505, 0x9f, &status);
-		if (ret < 0) {
-			DRM_DEV_DEBUG_DRIVER(dev, "AUX channel failed: %d",
-					     ret);
-			return ret;
-		}
-
-		switch ((status & 0xc0) >> 6) {
+	switch ((status >> 6) & 0x3) {
 		case 0:
-			DRM_DEV_DEBUG_DRIVER(dev, "no error !!!");
-			return 0;
+			*reply = REPLY_ACK;
+			break;
 		case 1:
-			DRM_DEV_DEBUG_DRIVER(
-				dev, "defer > 7 times status: 0x%x!", status);
-			return -ETIMEDOUT;
-
+			*reply = REPLY_NACK;
+			return 0;
 		case 2:
-			DRM_DEV_DEBUG_DRIVER(dev, "Nack response status: 0x%x!",
-					     status);
+			*reply = REPLY_DEFER;
+			return 0;
+		case 3:
 			return -ETIMEDOUT;
-
-		default:
-			DRM_DEV_DEBUG_DRIVER(dev, "timeout status: 0x%x!",
-					     status);
-			return -ETIMEDOUT;
-		}
 	}
-	return 0;
+
+	if (cmd == CMD_AUX_NATIVE_WRITE)
+		goto out;
+
+	for (i = 0; i < size; i++) {
+		ret = dptxrd(it6505, 0x2F, &val);
+		if (ret < 0)
+			return ret;
+		buffer[i] = val;
+	}
+
+out:
+	dptxwr(it6505, 0x23, 0x40);
+	return size;
+}
+
+static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
+				   struct drm_dp_aux_msg *msg)
+{
+	struct it6505 *it6505 = container_of(aux, struct it6505, aux);
+	u8 cmd;
+	bool is_i2c = !(msg->request & DP_AUX_NATIVE_WRITE);
+	int ret;
+	enum aux_cmd_reply reply;
+
+	/* IT6505 doesn't support arbitrary I2C read / write. */
+	if (is_i2c)
+		return -EINVAL;
+
+	switch (msg->request) {
+		case DP_AUX_NATIVE_READ:
+			cmd = CMD_AUX_NATIVE_READ;
+			break;
+		case DP_AUX_NATIVE_WRITE:
+			cmd = CMD_AUX_NATIVE_WRITE;
+			break;
+		default:
+			return -EINVAL;
+	}
+
+	ret = it6505_aux_do_transfer(it6505, cmd, msg->address, msg->buffer,
+				     msg->size, &reply);
+	if (ret < 0)
+		return ret;
+
+	switch (reply) {
+		case REPLY_ACK:
+			msg->reply = DP_AUX_NATIVE_REPLY_ACK;
+			break;
+		case REPLY_NACK:
+			msg->reply = DP_AUX_NATIVE_REPLY_NACK;
+			break;
+		case REPLY_DEFER:
+			msg->reply = DP_AUX_NATIVE_REPLY_DEFER;
+			break;
+	}
+
+	return ret;
 }
 
 static int dptx_get_edidblock(void *data, u8 *buf, unsigned int blockno,
 			      size_t len)
 {
 	struct it6505 *it6505 = data;
-	int i;
-	unsigned int offset, value;
+	int offset, ret;
 	struct device *dev = &it6505->client->dev;
+	enum aux_cmd_reply reply;
 
 	dptxset(it6505, 0x05, 0x08, 0x08);
 	dptxset(it6505, 0x05, 0x08, 0x00);
 	DRM_DEV_DEBUG_DRIVER(dev, "blocknum = %d", blockno);
 
-	/* enable pc aux access */
-	dptxwr(it6505, 0x23, 0xC2);
 	for (offset = 0; offset < EDID_LENGTH; offset += 8) {
-		dptx_aux_r_edid(it6505, blockno, offset);
+		ret = it6505_aux_do_transfer(it6505, CMD_AUX_I2C_EDID_READ,
+					     blockno * EDID_LENGTH + offset,
+					     buf + offset, 8, &reply);
+		if (ret < 0)
+			return ret;
+		if (reply != REPLY_ACK)
+			return -EIO;
 
-		for (i = 0; i < 8; i++) {
-			dptxrd(it6505, 0x2f, &value);
-			buf[offset + i] = value;
-		}
 		DRM_DEV_DEBUG_DRIVER(dev, "[0x%02x]: %8ph", offset,
 				     buf + offset);
 	}
-	/* disable pc aux access */
-	dptxwr(it6505, 0x23, 0x40);
 
 	return 0;
 }
@@ -794,12 +856,6 @@ static const struct drm_connector_funcs it6505_connector_funcs = {
 	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
-
-static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
-				   struct drm_dp_aux_msg *msg)
-{
-	return 0;
-}
 
 static int it6505_extcon_notifier(struct notifier_block *self,
 				  unsigned long event, void *ptr)
@@ -1266,84 +1322,59 @@ static int it6505_register_audio_driver(struct device *dev)
  * DPCD Read and EDID
  ***************************************************************************/
 
-static unsigned int dptx_dpcdrd(struct it6505 *it6505, unsigned long offset)
+static u8 dptx_dpcdrd(struct it6505 *it6505, unsigned long offset)
 {
-	unsigned int startadr0, startadr1, startadr2;
+	u8 value;
+	int ret;
+	struct device *dev = &it6505->client->dev;
 
-	startadr0 = (unsigned int)((offset >> 0) & 0xFF);
-	startadr1 = (unsigned int)((offset >> 8) & 0xFF);
-	startadr2 = (unsigned int)((offset >> 16) & 0x0F);
-	/* Enable PC Aux Access */
-	dptxwr(it6505, 0x23, (0 << 6) + 0x02);
-	/* Start Address[7:0] */
-	dptxwr(it6505, 0x24, startadr0);
-	/* Start Address[15:8] */
-	dptxwr(it6505, 0x25, startadr1);
-	/* WriteNum[3:0]+StartAdr[19:16] */
-	dptxwr(it6505, 0x26, startadr2);
-	/* Aux Read Fire */
-	dptxwr(it6505, 0x2B, 0x00);
-	dptx_auxwait(it6505);
-	/* Disable PC Aux Access */
-	dptxwr(it6505, 0x23, (0 << 6) + 0x00);
-
-	dptxrd(it6505, 0x2C, &startadr0);
-
-	return startadr0;
+	ret = drm_dp_dpcd_readb(&it6505->aux, offset, &value);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "DPCD read failed [0x%x] ret: %d",
+			      offset, ret);
+		return 0;
+	}
+	return value;
 }
 
-static int dptx_dpcdwr(struct it6505 *it6505, unsigned long offset,
-		       unsigned long datain)
+static int dptx_dpcdwr(struct it6505 *it6505, unsigned long offset, u8 datain)
 {
-	unsigned int startadr0, startadr1, startadr2;
+	int ret;
+	struct device *dev = &it6505->client->dev;
 
-	startadr0 = (unsigned int)(offset >> 0) & 0xFF;
-	startadr1 = (unsigned int)(offset >> 8) & 0xFF;
-	startadr2 = (unsigned int)(offset >> 16) & 0x0F;
-	/* Enable PC Aux Access */
-	dptxwr(it6505, 0x23, (1 << 6) + 0x02);
-	/* Start Address[7:0] */
-	dptxwr(it6505, 0x24, startadr0);
-	/* Start Address[15:8] */
-	dptxwr(it6505, 0x25, startadr1);
-	/* WriteNum[3:0]+StartAdr[19:16] */
-	dptxwr(it6505, 0x26, startadr2);
-	/* WriteData Byte 1 */
-	dptxwr(it6505, 0x27, datain);
-	/* Aux Write Fire */
-	dptxwr(it6505, 0x2B, 0x05);
-	dptx_auxwait(it6505);
-	/* Aux Read Fire */
-	dptxwr(it6505, 0x2B, 0x00);
-	dptx_auxwait(it6505);
-	/* Disable PC Aux Access */
-	dptxwr(it6505, 0x23, (1 << 6) + 0x00);
-
-	dptxrd(it6505, 0x2C, &startadr0);
-
-	if (startadr0 != datain)
-		return -EINVAL;
-
+	ret = drm_dp_dpcd_writeb(&it6505->aux, offset, datain);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "DPCD write failed [0x%x] ret: %d",
+			      offset, ret);
+		return ret;
+	}
 	return 0;
 }
 
-static void it6505_get_dpcd(struct it6505 *it6505, u8 *dpcd, u8 num)
+static int it6505_get_dpcd(struct it6505 *it6505, int offset, u8 *dpcd, int num)
 {
-	unsigned int offset = 0;
+	int i, ret;
 	struct device *dev = &it6505->client->dev;
 
-	for (offset = 0; offset < num; offset++)
-		dpcd[offset] = dptx_dpcdrd(it6505, offset);
+	for (i = 0; i < num; i += AUX_FIFO_MAX_SIZE) {
+		ret = drm_dp_dpcd_read(&it6505->aux, offset + i, dpcd + i,
+				       min(num - i, AUX_FIFO_MAX_SIZE));
+		if (ret < 0)
+			return ret;
+		if (ret != AUX_FIFO_MAX_SIZE)
+			return -EPROTO;
+	}
 
-	DRM_DEV_DEBUG_DRIVER(dev, "DPCD[0x00] = %*ph", num, dpcd);
+	DRM_DEV_DEBUG_DRIVER(dev, "DPCD[0x%x] = %*ph", offset, num, dpcd);
+	return 0;
 }
 
 static void it6505_parse_dpcd(struct it6505 *it6505)
 {
-	u8 max_lanes, dpcd_rev, dpcd[16];
+	u8 max_lanes, dpcd_rev, dpcd[DP_RECEIVER_CAP_SIZE];
 	struct device *dev = &it6505->client->dev;
 
-	it6505_get_dpcd(it6505, dpcd, ARRAY_SIZE(dpcd));
+	it6505_get_dpcd(it6505, 0, dpcd, ARRAY_SIZE(dpcd));
 	dpcd_rev = dpcd[0];
 	DRM_DEV_DEBUG_DRIVER(dev, "#########DPCD Rev.: %d.%d###########",
 			     dpcd_rev >> 4, dpcd_rev & 0x0F);

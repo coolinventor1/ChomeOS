@@ -29,9 +29,16 @@
 #define SSC_IP_SLEEP_EN	BIT(4)
 #define SSC_SPM_INT_EN		BIT(1)
 
+/* mt8183 etc */
+#define PERI_SSUSB_WK_CTRL0	0x20
+#define SSUSB0_CD_DEBOUNCE	(0xf << 28)
+#define SSUSB4_CD_DEBOUNCE_B0	BIT(12)
+#define SSUSB0_CDEN		BIT(6)
+
 enum ssusb_uwk_vers {
 	SSUSB_UWK_V1 = 1,
 	SSUSB_UWK_V2,
+	SSUSB_UWK_V3
 };
 
 /*
@@ -51,6 +58,12 @@ static void ssusb_wakeup_ip_sleep_set(struct ssusb_mtk *ssusb, bool enable)
 	case SSUSB_UWK_V2:
 		reg = ssusb->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
+		val = enable ? msk : 0;
+		break;
+	case SSUSB_UWK_V3:
+		reg = ssusb->uwk_reg_base + PERI_SSUSB_WK_CTRL0;
+		msk &= ~SSUSB4_CD_DEBOUNCE_B0;
+		msk |= SSUSB0_CD_DEBOUNCE | SSUSB0_CDEN;
 		val = enable ? msk : 0;
 		break;
 	default:

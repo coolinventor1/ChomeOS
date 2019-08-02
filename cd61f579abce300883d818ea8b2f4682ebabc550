@@ -16,6 +16,23 @@
       "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c277a3_e8338143",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-08-02T20:59:04Z",
+      "side": 1,
+      "message": "Do you load a new FW every time the system resume, and this change is the save the FW in memory instead of reading it from the disk?",
+      "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

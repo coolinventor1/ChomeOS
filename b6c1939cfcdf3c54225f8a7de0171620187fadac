@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76f7b779_e120105c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-08-02T20:17:27Z",
+      "side": 1,
+      "message": "Hope this won\u0027t get lost in the next rebase.",
+      "revId": "b6c1939cfcdf3c54225f8a7de0171620187fadac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,9 +19,13 @@
 #define NAL_TYPE(value)				((value) & 0x1F)
 
 #define BUF_PREDICTION_SZ			(64 * 4096)
-
 #define MB_UNIT_LEN				16
 
+/* get used parameters for sps/pps */
+#define GET_MTK_VDEC_FLAG(cond, flag) \
+		dst_param->cond = ((src_param->flags & flag) ? (1) : (0))
+#define GET_MTK_VDEC_PARAM(param) \
+		dst_param->param = src_param->param
 /* motion vector size (bytes) for every macro block */
 #define HW_MB_STORE_SZ				64
 
@@ -44,13 +48,56 @@ struct mtk_h264_dpb_info {
 };
 
 /**
+ * struct mtk_h264_sps_param  - parameters for sps
+ */
+struct mtk_h264_sps_param {
+	unsigned char chroma_format_idc;
+	unsigned char bit_depth_luma_minus8;
+	unsigned char bit_depth_chroma_minus8;
+	unsigned char log2_max_frame_num_minus4;
+	unsigned char pic_order_cnt_type;
+	unsigned char log2_max_pic_order_cnt_lsb_minus4;
+	unsigned char max_num_ref_frames;
+	unsigned char separate_colour_plane_flag;
+	unsigned short pic_width_in_mbs_minus1;
+	unsigned short pic_height_in_map_units_minus1;
+	unsigned int max_frame_nums;
+	unsigned char qpprime_y_zero_transform_bypass_flag;
+	unsigned char delta_pic_order_always_zero_flag;
+	unsigned char frame_mbs_only_flag;
+	unsigned char mb_adaptive_frame_field_flag;
+	unsigned char direct_8x8_inference_flag;
+	unsigned char reserved[3];
+};
+
+/**
+ * struct mtk_h264_pps_param  - parameters for pps
+ */
+struct mtk_h264_pps_param {
+	unsigned char num_ref_idx_l0_default_active_minus1;
+	unsigned char num_ref_idx_l1_default_active_minus1;
+	unsigned char weighted_bipred_idc;
+	char pic_init_qp_minus26;
+	char chroma_qp_index_offset;
+	char second_chroma_qp_index_offset;
+	unsigned char entropy_coding_mode_flag;
+	unsigned char pic_order_present_flag;
+	unsigned char deblocking_filter_control_present_flag;
+	unsigned char constrained_intra_pred_flag;
+	unsigned char weighted_pred_flag;
+	unsigned char redundant_pic_cnt_present_flag;
+	unsigned char transform_8x8_mode_flag;
+	unsigned char scaling_matrix_present_flag;
+	unsigned char reserved[2];
+};
+
+/**
  * struct mtk_h264_dec_slice_param  - parameters for decode current frame
  */
-struct mtk_h264_dec_slice_params {
-	struct v4l2_ctrl_h264_sps			sps;
-	struct v4l2_ctrl_h264_pps			pps;
+struct mtk_h264_dec_slice_param {
+	struct mtk_h264_sps_param			sps;
+	struct mtk_h264_pps_param			pps;
 	struct v4l2_ctrl_h264_scaling_matrix			scaling_matrix;
-	struct v4l2_ctrl_h264_slice_params		slice_params;
 	struct v4l2_ctrl_h264_decode_params	decode_params;
 	struct mtk_h264_dpb_info h264_dpb_info[16];
 };
@@ -113,7 +160,7 @@ struct vdec_h264_vsi {
 	struct vdec_h264_dec_info dec;
 	struct vdec_pic_info pic;
 	struct v4l2_rect crop;
-	struct mtk_h264_dec_slice_params h264_slice_params;
+	struct mtk_h264_dec_slice_param h264_slice_params;
 };
 
 /**
@@ -132,7 +179,7 @@ struct vdec_h264_slice_inst {
 	struct mtk_vcodec_mem mv_buf[H264_MAX_MV_NUM];
 	struct vdec_vpu_inst vpu;
 	struct vdec_h264_vsi *vsi;
-	struct mtk_h264_dec_slice_params h264_slice_params;
+	struct mtk_h264_dec_slice_param h264_slice_param;
 };
 
 static void *get_ctrl_ptr(struct mtk_vcodec_ctx *ctx,
@@ -146,8 +193,8 @@ static void *get_ctrl_ptr(struct mtk_vcodec_ctx *ctx,
 static void get_h264_dpb_list(struct vdec_h264_slice_inst *inst)
 {
 	struct v4l2_ctrl_h264_decode_params *decode_params =
-		&inst->h264_slice_params.decode_params;
-	struct mtk_h264_dec_slice_params *slice_params = &inst->h264_slice_params;
+		&inst->h264_slice_param.decode_params;
+	struct mtk_h264_dec_slice_param *slice_param = &inst->h264_slice_param;
 	const struct v4l2_h264_dpb_entry *dpb;
 	struct vb2_queue *vq;
 	struct vb2_buffer *vb;
@@ -162,7 +209,7 @@ static void get_h264_dpb_list(struct vdec_h264_slice_inst *inst)
 
 		dpb = &decode_params->dpb[index];
 		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)) {
-			slice_params->h264_dpb_info[index].reference_flag = 0;
+			slice_param->h264_dpb_info[index].reference_flag = 0;
 			continue;
 		}
 
@@ -174,46 +221,96 @@ static void get_h264_dpb_list(struct vdec_h264_slice_inst *inst)
 		}
 		/* 1 for short term reference, 2 for long term reference */
 		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM))
-			slice_params->h264_dpb_info[index].reference_flag = 1;
+			slice_param->h264_dpb_info[index].reference_flag = 1;
 		else
-			slice_params->h264_dpb_info[index].reference_flag = 2;
+			slice_param->h264_dpb_info[index].reference_flag = 2;
 
 		vb = vq->bufs[vb2_index];
 		vb2_v4l2 = container_of(vb, struct vb2_v4l2_buffer, vb2_buf);
-		slice_params->h264_dpb_info[index].field = vb2_v4l2->field;
+		slice_param->h264_dpb_info[index].field = vb2_v4l2->field;
 
-		slice_params->h264_dpb_info[index].y_dma_addr =
+		slice_param->h264_dpb_info[index].y_dma_addr =
 			vb2_dma_contig_plane_dma_addr(vb, 0);
 		if (inst->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2) {
-			slice_params->h264_dpb_info[index].c_dma_addr =
+			slice_param->h264_dpb_info[index].c_dma_addr =
 				vb2_dma_contig_plane_dma_addr(vb, 1);
 		}
 	}
 }
 
+static void get_h264_sps_parameters(struct mtk_h264_sps_param *dst_param,
+	const struct v4l2_ctrl_h264_sps *src_param)
+{
+	GET_MTK_VDEC_PARAM(chroma_format_idc);
+	GET_MTK_VDEC_PARAM(bit_depth_luma_minus8);
+	GET_MTK_VDEC_PARAM(bit_depth_chroma_minus8);
+	GET_MTK_VDEC_PARAM(log2_max_frame_num_minus4);
+	GET_MTK_VDEC_PARAM(pic_order_cnt_type);
+	GET_MTK_VDEC_PARAM(log2_max_pic_order_cnt_lsb_minus4);
+	GET_MTK_VDEC_PARAM(max_num_ref_frames);
+	GET_MTK_VDEC_PARAM(pic_width_in_mbs_minus1);
+	GET_MTK_VDEC_PARAM(pic_height_in_map_units_minus1);
+
+	GET_MTK_VDEC_FLAG(separate_colour_plane_flag,
+		V4L2_H264_SPS_FLAG_SEPARATE_COLOUR_PLANE);
+	GET_MTK_VDEC_FLAG(qpprime_y_zero_transform_bypass_flag,
+		V4L2_H264_SPS_FLAG_QPPRIME_Y_ZERO_TRANSFORM_BYPASS);
+	GET_MTK_VDEC_FLAG(delta_pic_order_always_zero_flag,
+		V4L2_H264_SPS_FLAG_DELTA_PIC_ORDER_ALWAYS_ZERO);
+	GET_MTK_VDEC_FLAG(frame_mbs_only_flag,
+		V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY);
+	GET_MTK_VDEC_FLAG(mb_adaptive_frame_field_flag,
+		V4L2_H264_SPS_FLAG_MB_ADAPTIVE_FRAME_FIELD);
+	GET_MTK_VDEC_FLAG(direct_8x8_inference_flag,
+		V4L2_H264_SPS_FLAG_DIRECT_8X8_INFERENCE);
+}
+
+static void get_h264_pps_parameters(struct mtk_h264_pps_param *dst_param,
+	const struct v4l2_ctrl_h264_pps *src_param)
+{
+	GET_MTK_VDEC_PARAM(num_ref_idx_l0_default_active_minus1);
+	GET_MTK_VDEC_PARAM(num_ref_idx_l1_default_active_minus1);
+	GET_MTK_VDEC_PARAM(weighted_bipred_idc);
+	GET_MTK_VDEC_PARAM(pic_init_qp_minus26);
+	GET_MTK_VDEC_PARAM(chroma_qp_index_offset);
+	GET_MTK_VDEC_PARAM(second_chroma_qp_index_offset);
+
+	GET_MTK_VDEC_FLAG(entropy_coding_mode_flag,
+		V4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE);
+	GET_MTK_VDEC_FLAG(pic_order_present_flag,
+		V4L2_H264_PPS_FLAG_BOTTOM_FIELD_PIC_ORDER_IN_FRAME_PRESENT);
+	GET_MTK_VDEC_FLAG(weighted_pred_flag,
+		V4L2_H264_PPS_FLAG_WEIGHTED_PRED);
+	GET_MTK_VDEC_FLAG(deblocking_filter_control_present_flag,
+		V4L2_H264_PPS_FLAG_DEBLOCKING_FILTER_CONTROL_PRESENT);
+	GET_MTK_VDEC_FLAG(constrained_intra_pred_flag,
+		V4L2_H264_PPS_FLAG_CONSTRAINED_INTRA_PRED);
+	GET_MTK_VDEC_FLAG(redundant_pic_cnt_present_flag,
+		V4L2_H264_PPS_FLAG_REDUNDANT_PIC_CNT_PRESENT);
+	GET_MTK_VDEC_FLAG(transform_8x8_mode_flag,
+		V4L2_H264_PPS_FLAG_TRANSFORM_8X8_MODE);
+	GET_MTK_VDEC_FLAG(scaling_matrix_present_flag,
+		V4L2_H264_PPS_FLAG_PIC_SCALING_MATRIX_PRESENT);
+}
+
 static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst)
 {
-	struct mtk_h264_dec_slice_params *slice_params = &inst->h264_slice_params;
+	struct mtk_h264_dec_slice_param *slice_param = &inst->h264_slice_param;
 
-	memcpy(&slice_params->sps,
-		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SPS),
-		sizeof(struct v4l2_ctrl_h264_sps));
-	memcpy(&slice_params->pps,
-		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_PPS),
-		sizeof(struct v4l2_ctrl_h264_pps));
-	memcpy(&slice_params->scaling_matrix,
+	get_h264_sps_parameters(&slice_param->sps,
+		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SPS));
+	get_h264_pps_parameters(&slice_param->pps,
+		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_PPS));
+	memcpy(&slice_param->scaling_matrix,
 	       get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX),
 		sizeof(struct v4l2_ctrl_h264_scaling_matrix));
-	memcpy(&slice_params->slice_params,
-		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAMS),
-		sizeof(struct v4l2_ctrl_h264_slice_params));
-	memcpy(&slice_params->decode_params,
+	memcpy(&slice_param->decode_params,
 		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAMS),
 		sizeof(struct v4l2_ctrl_h264_decode_params));
 
 	get_h264_dpb_list(inst);
-	memcpy(&inst->vsi->h264_slice_params, slice_params,
-		sizeof(struct mtk_h264_dec_slice_params));
+	memcpy(&inst->vsi->h264_slice_params, slice_param,
+		sizeof(struct mtk_h264_dec_slice_param));
 }
 
 static unsigned int get_mv_buf_size(unsigned int width, unsigned int height)
@@ -304,9 +401,8 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 	mtk_vcodec_debug(inst, "pic(%d, %d), buf(%d, %d)",
 			 ctx->picinfo.pic_w, ctx->picinfo.pic_h,
 			 ctx->picinfo.buf_w, ctx->picinfo.buf_h);
-	mtk_vcodec_debug(inst, "Y(%d, %d), C(%d, %d)", ctx->picinfo.y_bs_sz,
-			 ctx->picinfo.y_len_sz, ctx->picinfo.c_bs_sz,
-			 ctx->picinfo.c_len_sz);
+	mtk_vcodec_debug(inst, "Y/C(%d, %d)", ctx->picinfo.fb_sz[0],
+		ctx->picinfo.fb_sz[1]);
 
 	if ((ctx->last_decoded_picinfo.pic_w != ctx->picinfo.pic_w) ||
 		(ctx->last_decoded_picinfo.pic_h != ctx->picinfo.pic_h)) {
@@ -370,12 +466,10 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 	if (err)
 		goto error_deinit;
 
-	mtk_v4l2_debug(0, "struct size = %d,%d,%d,%d,%d,%d\n",
-		sizeof(struct v4l2_ctrl_h264_sps),
-		sizeof(struct v4l2_ctrl_h264_pps),
-		sizeof(struct v4l2_ctrl_h264_scaling_matrix),
-		sizeof(struct v4l2_ctrl_h264_slice_param),
-		sizeof(struct v4l2_ctrl_h264_decode_param),
+	mtk_vcodec_debug(inst, "struct size = %d,%d,%d,%d\n",
+		sizeof(struct mtk_h264_sps_param),
+		sizeof(struct mtk_h264_pps_param),
+		sizeof(struct mtk_h264_dec_slice_param),
 		sizeof(struct mtk_h264_dpb_info));
 
 	mtk_vcodec_debug(inst, "H264 Instance >> %p", inst);

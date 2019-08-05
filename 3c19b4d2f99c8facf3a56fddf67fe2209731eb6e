@@ -22,6 +22,30 @@
       "revId": "3c19b4d2f99c8facf3a56fddf67fe2209731eb6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9526b7_dccdd489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-08-05T18:15:08Z",
+      "side": 1,
+      "message": "Please find more info on the bug.",
+      "parentUuid": "ce714128_9c005303",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "3c19b4d2f99c8facf3a56fddf67fe2209731eb6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

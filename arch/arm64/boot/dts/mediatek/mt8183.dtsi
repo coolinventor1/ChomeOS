@@ -1927,6 +1927,7 @@
 			interrupts = <GIC_SPI 269 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&imgsys CLK_IMG_FDVT>;
 			clock-names = "fd";
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_ISP>;
 		};
 
 		larb2: larb@1502f000 {

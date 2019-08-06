@@ -158,6 +158,7 @@ struct it6505 {
 	u8 lane;
 	u8 en_ssc;
 	bool en_hframe;
+	bool laneswap_disabled;
 	bool laneswap;
 
 	enum it6505_aud_sel aud_sel;
@@ -1529,13 +1530,16 @@ static void it6505_lane_swap(struct it6505 *it6505)
 	union extcon_property_value property;
 	struct device *dev = &it6505->client->dev;
 
-	err = extcon_get_property(it6505->extcon, EXTCON_DISP_DP,
-				  EXTCON_PROP_USB_TYPEC_POLARITY, &property);
-	if (err) {
-		DRM_DEV_ERROR(dev, "get property fail!");
-		return;
+	if (!it6505->laneswap_disabled) {
+		err = extcon_get_property(it6505->extcon, EXTCON_DISP_DP,
+					  EXTCON_PROP_USB_TYPEC_POLARITY,
+					  &property);
+		if (err) {
+			DRM_DEV_ERROR(dev, "get property fail!");
+			return;
+		}
+		it6505->laneswap = property.intval;
 	}
-	it6505->laneswap = property.intval;
 
 	dptxset(it6505, 0x16, 0x08, it6505->laneswap ? 0x08 : 0x00);
 	dptxset(it6505, 0x16, 0x06, (it6505->lane - 1) << 1);
@@ -2577,6 +2581,9 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	}
 
 	it6505->extcon = extcon;
+
+	it6505->laneswap_disabled =
+		device_property_read_bool(dev, "no-laneswap");
 
 	err = it6505_init_pdata(it6505);
 	if (err) {

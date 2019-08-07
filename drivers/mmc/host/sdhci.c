@@ -112,7 +112,10 @@ void sdhci_dumpregs(struct sdhci_host *host)
 				   sdhci_readl(host, SDHCI_ADMA_ADDRESS));
 		}
 	}
-
+	SDHCI_DUMP("Host register 0x1A8:   0x%08x | 0x1AC:  0x%08x\n",
+		   sdhci_readl(host, 0x1A8),sdhci_readl(host, 0x1AC));
+	SDHCI_DUMP("Host register 0x1B0:   0x%08x | 0x1CC:  0x%08x\n",
+		   sdhci_readl(host, 0x1B0),sdhci_readl(host, 0x1CC));
 	SDHCI_DUMP("============================================\n");
 }
 EXPORT_SYMBOL_GPL(sdhci_dumpregs);
@@ -2836,6 +2839,10 @@ static irqreturn_t sdhci_irq(int irq, void *dev_id)
 		goto out;
 	}
 
+	if(intmask & 0x8000)
+	{
+		sdhci_dumpregs(host);
+	}
 	do {
 		DBG("IRQ status 0x%08x\n", intmask);
 

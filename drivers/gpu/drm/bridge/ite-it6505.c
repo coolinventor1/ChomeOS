@@ -1752,13 +1752,11 @@ static void dptx_process_sys_wait(struct it6505 *it6505)
 static void dptx_sys_fsm(struct it6505 *it6505)
 {
 	unsigned int i;
-	int reg0e, reg0d, reg9f;
+	int reg0e, reg9f;
 	struct device *dev = &it6505->client->dev;
 	unsigned int ar0_low, ar0_high, br0_low, br0_high;
 
-	dptxrd(it6505, 0x0D, &reg0d);
-
-	if (it6505->status != SYS_UNPLUG && !(reg0d & BIT(1)))
+	if (it6505->status != SYS_UNPLUG && !dptx_getsinkhpd(it6505))
 		dptx_sys_chg(it6505, SYS_UNPLUG);
 	DRM_DEV_DEBUG_DRIVER(dev, "state: %s", state_string[it6505->status]);
 	switch (it6505->status) {
@@ -2039,8 +2037,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 	if (reg06 & BIT(0)) {
 		/* hpd pin status change */
 		DRM_DEV_DEBUG_DRIVER(dev, "HPD Change Interrupt");
-		dptxrd(it6505, 0x0D, &rddata);
-		if (rddata & BIT(1)) {
+		if (dptx_getsinkhpd(it6505)) {
 			err = extcon_get_property(
 				it6505->extcon, EXTCON_DISP_DP,
 				EXTCON_PROP_USB_TYPEC_POLARITY, &property);
@@ -2052,6 +2049,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 					     it6505->laneswap);
 			dptx_sys_chg(it6505, SYS_HPD);
 			dptx_sys_fsm(it6505);
+			dptxrd(it6505, 0x0D, &rddata);
 			if (rddata & BIT(2)) {
 				go_on_fsm(it6505);
 			} else {

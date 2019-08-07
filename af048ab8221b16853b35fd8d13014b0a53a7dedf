@@ -1,0 +1,402 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81162b10_4cd4897c",
+        "filename": "drivers/staging/media/hantro/hantro.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "nit: I\u0027d put this in hantro_h1_vp8_enc.c, as it should be only used there.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d6093d_c03d12be",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Could we enable USERPTR only if it\u0027s an encoder?",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabcb84f_5595ddc2",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "I think we can remove this and the comment above too, but we also need to remove the DMA_ATTR_NO_KERNEL_MAPPING flag for encoder, otherwise the driver won\u0027t be able to access the contents of the buffers.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c704e8f_4764c2bd",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need to handle the default case here. The control framework calls this callback only for the controls we registered explicitly.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8eb16a5_9f8a6781",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6509bc5c_a086dd18",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "nit: You can just merge the initialization with the declaration.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b829c397_bba04cdd",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "No need for explicit return in void functions.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cce265c_dcbe9405",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "I believe we can remove .type or .name for any standard controls.\n\nAlso for boolean we only need .id.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 3
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa10a53_92d8077c",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Some accidental change?",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892d7337_ac261049",
+        "filename": "drivers/staging/media/hantro/hantro_h1_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "This is weird, because bit 3 seems to be defined already in the 3 lines above. Perhaps you want to use H1_REG_ENC_PIC_INTRA in the code instead?",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65cb4e85_a46e745b",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be called from here, because hantro_finish_run() takes care of it. Please check the run implementation of the JPEG encoder.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa86ba7_3db7925e",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "We should call hantro_finish_run() here.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10a1b9e_77ee4115",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Something wrong with indentation here. Please check your editor settings.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da3e7b4_f6ecf6a2",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Why don\u0027t we just return -EINVAL here?",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d1097a_dc448b2f",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "699e3a6a_3ef9e3d9",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ff1b97_981b7f17",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "The checks below cover all the conditions, so we don\u0027t need the one above.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a3de78_1477d1a9",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "We should only add the copyrights here. The other changes shouldn\u0027t be here. Also note that this file also has code for the vp8 decoder.",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c462539_bc2b7b13",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "There is probably not much point in having these helpers, as we can just call dma_alloc/free_*() directly and the code wouldn\u0027t be much longer.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b48a4b62_0c8339e3",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "This is all specific to the H1 VP8 encoder, so I\u0027d say it should be in hantro_h1_vp8_enc.c.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d05c946_f5658c55",
+        "filename": "drivers/staging/media/hantro/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "Note that nobody calls this in current code.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e3239d_751960f5",
+        "filename": "drivers/staging/media/hantro/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-07T04:20:53Z",
+      "side": 1,
+      "message": "nit: Perhaps wrap this line?",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

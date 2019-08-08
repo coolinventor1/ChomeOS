@@ -1314,9 +1314,28 @@ static void it6505_audio_shutdown(struct device *dev, void *data)
 	it6505->en_audio = 0;
 }
 
+static int it6505_audio_trigger(struct device *dev, int event)
+{
+	printk(KERN_ERR "===%s %d\n", __func__, event);
+
+	switch (event) {
+	case HDMI_CODEC_TRIGGER_EVENT_START:
+	case HDMI_CODEC_TRIGGER_EVENT_RESUME:
+		break;
+	case HDMI_CODEC_TRIGGER_EVENT_STOP:
+	case HDMI_CODEC_TRIGGER_EVENT_SUSPEND:
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static const struct hdmi_codec_ops it6505_audio_codec_ops = {
 	.hw_params = it6505_audio_hw_params,
 	.audio_shutdown = it6505_audio_shutdown,
+	.trigger = it6505_audio_trigger,
 };
 
 static int it6505_register_audio_driver(struct device *dev)

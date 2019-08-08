@@ -599,6 +599,7 @@ static int hdmi_codec_trigger(struct snd_pcm_substream *substream, int cmd,
 		return -EINVAL;
 	}
 
+	printk(KERN_ERR "===%s %d\n", __func__, event);
 	return hcp->hcd.ops->trigger(dai->dev->parent, event);
 }
 

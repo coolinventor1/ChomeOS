@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d1c9fff_43180d69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-08-08T16:43:55Z",
+      "side": 1,
+      "message": "Did you verify that it fixed the issue?\n\nThere still seem to be outstanding comments on the change. Let\u0027s wait until we get the ACK so we don\u0027t have to pull in any later changes to the patch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "0bb96346460361cf9f6394041069d39836c66d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

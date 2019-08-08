@@ -2690,6 +2690,8 @@ void ath10k_dbg_dump(struct ath10k *ar,
 	size_t linebuflen;
 	const void *ptr;
 
+	return;
+
 	if (ath10k_debug_mask & mask) {
 		if (msg)
 			__ath10k_dbg(ar, mask, "%s\n", msg);

@@ -22,6 +22,30 @@
       "revId": "0bb96346460361cf9f6394041069d39836c66d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "123c8a16_10cf71db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2019-08-09T01:21:36Z",
+      "side": 1,
+      "message": "yes, I try to replace kernel on failed M/B, factory run-in stress test (30 minutes) and eMMC stress test could be done. thanks.",
+      "parentUuid": "3d1c9fff_43180d69",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "0bb96346460361cf9f6394041069d39836c66d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

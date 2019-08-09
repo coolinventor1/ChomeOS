@@ -341,14 +341,6 @@ static const struct hantro_ctrl controls[] = {
 			.id = V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX,
 		},
 	}, {
-		.codec = HANTRO_H264_DECODER,
-		.cfg = {
-			.id = V4L2_CID_MPEG_VIDEO_H264_DECODING_MODE,
-			.max = V4L2_MPEG_VIDEO_H264_FRAME_BASED_DECODING,
-			.menu_skip_mask = BIT(V4L2_MPEG_VIDEO_H264_SLICE_BASED_DECODING),
-			.def = V4L2_MPEG_VIDEO_H264_FRAME_BASED_DECODING,
-		},
-	}, {
 	},
 };
 

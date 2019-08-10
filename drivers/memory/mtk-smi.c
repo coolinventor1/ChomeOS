@@ -13,6 +13,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/timer.h>
 #include <soc/mediatek/smi.h>
 #include <dt-bindings/memory/mt2701-larb-port.h>
 
@@ -47,6 +48,8 @@
 /* All are MMU0 defaultly. Only specialize mmu1 here. */
 #define F_MMU1_LARB(larbid)		(0x1 << SMI_BUS_LARB_SHIFT(larbid))
 
+#define SMI_DISP_TIMEOUT		msecs_to_jiffies(800)
+
 enum mtk_smi_gen {
 	MTK_SMI_GEN1,
 	MTK_SMI_GEN2
@@ -63,6 +66,7 @@ struct mtk_smi_larb_gen {
 	void (*config_port)(struct device *);
 	unsigned int larb_direct_to_common_mask;
 	bool             has_gals;
+	unsigned int     disp_larbid;
 };
 
 struct mtk_smi {
@@ -82,6 +86,7 @@ struct mtk_smi_larb { /* larb: local arbiter */
 	const struct mtk_smi_larb_gen	*larb_gen;
 	int				larbid;
 	u32				*mmu;
+	struct timer_list		disp_timer;
 };
 
 static int mtk_smi_clk_enable(const struct mtk_smi *smi)
@@ -123,21 +128,46 @@ static void mtk_smi_clk_disable(const struct mtk_smi *smi)
 	clk_disable_unprepare(smi->clk_apb);
 }
 
+static void mtk_smi_disp_timeout(struct timer_list *t)
+{
+	struct mtk_smi_larb *larb = from_timer(larb, t, disp_timer);
+
+	pm_runtime_put(larb->smi.dev);
+	dev_err(larb->smi.dev, "mtk smi disp timeout\n");
+}
+
 static int
 mtk_smi_larb_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	struct mtk_smi_iommu *smi_iommu = data;
-	unsigned int         i;
+	int i, ret;
 
 	for (i = 0; i < MTK_LARB_NR_MAX; i++) {
 		if (dev == smi_iommu->larb_imu[i].dev) {
 			larb->larbid = i;
 			larb->mmu = &smi_iommu->larb_imu[i].mmu;
-			return 0;
+			break;
 		}
 	}
-	return -ENODEV;
+	if (larb->larb_gen->disp_larbid != larb->larbid)
+		return 0;
+
+	/*
+	 * The display driver will run after smi. After adding device_link_add
+	 * between display and larb device, the display larb clock will be
+	 * gated. If the screen is showed before kernel, the display HW will
+	 * abnormal when bootup. Here smi help get display power and clock, then
+	 * put them later(display driver will handle it at that time).
+	 */
+	ret = pm_runtime_get_sync(dev);
+	if (ret < 0) {
+		dev_err(dev, "smi help disp pm get fail(%d)\n", ret);
+		return ret;
+	}
+	timer_setup(&larb->disp_timer, mtk_smi_disp_timeout, 0);
+	mod_timer(&larb->disp_timer, jiffies + SMI_DISP_TIMEOUT);
+	return 0;
 }
 
 static void mtk_smi_larb_config_port_gen2_general(struct device *dev)
@@ -197,7 +227,9 @@ static void mtk_smi_larb_config_port_gen1(struct device *dev)
 static void
 mtk_smi_larb_unbind(struct device *dev, struct device *master, void *data)
 {
-	/* Do nothing as the iommu is always enabled. */
+	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
+
+	del_timer(&larb->disp_timer);
 }
 
 static const struct component_ops mtk_smi_larb_component_ops = {
@@ -208,6 +240,7 @@ static const struct component_ops mtk_smi_larb_component_ops = {
 static const struct mtk_smi_larb_gen mtk_smi_larb_mt8173 = {
 	/* mt8173 do not need the port in larb */
 	.config_port = mtk_smi_larb_config_port_mt8173,
+	.disp_larbid                = 0,
 };
 
 static const struct mtk_smi_larb_gen mtk_smi_larb_mt2701 = {
@@ -216,16 +249,19 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt2701 = {
 		LARB2_PORT_OFFSET, LARB3_PORT_OFFSET
 	},
 	.config_port = mtk_smi_larb_config_port_gen1,
+	.disp_larbid                = 0,
 };
 
 static const struct mtk_smi_larb_gen mtk_smi_larb_mt2712 = {
 	.config_port                = mtk_smi_larb_config_port_gen2_general,
+	.disp_larbid                = 0,
 	.larb_direct_to_common_mask = BIT(8) | BIT(9),      /* bdpsys */
 };
 
 static const struct mtk_smi_larb_gen mtk_smi_larb_mt8183 = {
 	.has_gals                   = true,
 	.config_port                = mtk_smi_larb_config_port_gen2_general,
+	.disp_larbid                = 0,
 	.larb_direct_to_common_mask = BIT(2) | BIT(3) | BIT(7),
 				      /* IPU0 | IPU1 | CCU */
 };

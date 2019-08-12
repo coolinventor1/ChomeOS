@@ -22,6 +22,30 @@
       "revId": "892a3b0a9b4f9516c32707f969291e11b88f6530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4a271d_bfa093ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-08-12T18:01:08Z",
+      "side": 1,
+      "message": "Updated CL:1679355, used a meep.",
+      "parentUuid": "0021a19c_7bae92e1",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "892a3b0a9b4f9516c32707f969291e11b88f6530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

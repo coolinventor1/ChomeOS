@@ -1594,9 +1594,7 @@ static void afe_driving_setting(struct it6505 *it6505)
 	}
 }
 
-static void dptx_output(struct it6505 *it6505, unsigned int hbr,
-			unsigned int lane, unsigned int laneswap,
-			unsigned int en_ssc, unsigned int en_hframe)
+static void dptx_output(struct it6505 *it6505)
 {
 	/* change bank 0 */
 	dptx_chgbank(it6505, 0);
@@ -1646,7 +1644,7 @@ static void dptx_output(struct it6505 *it6505, unsigned int hbr,
 
 	it6505_set_ssc(it6505);
 
-	if (en_hframe) {
+	if (it6505->en_hframe) {
 		dptxwr(it6505, 0xD3, 0x33);
 		dptx_dpcdwr(it6505, DP_LANE_COUNT_SET,
 			    DP_LANE_COUNT_ENHANCED_FRAME_EN);
@@ -1786,8 +1784,7 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		break;
 
 	case SYS_AUTOTRAIN:
-		dptx_output(it6505, it6505->hbr, it6505->lane, it6505->laneswap,
-			    it6505->en_ssc, it6505->en_hframe);
+		dptx_output(it6505);
 
 		/*
 		 * waiting for training down flag

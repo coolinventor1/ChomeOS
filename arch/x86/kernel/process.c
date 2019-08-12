@@ -582,11 +582,12 @@ bool xen_set_default_idle(void)
 
 void stop_this_cpu(void *dummy)
 {
+	bool unstopped = true;
+
 	local_irq_disable();
 	/*
 	 * Remove this CPU:
 	 */
-	set_cpu_online(smp_processor_id(), false);
 	disable_local_APIC();
 	mcheck_cpu_clear(this_cpu_ptr(&cpu_info));
 
@@ -602,6 +603,10 @@ void stop_this_cpu(void *dummy)
 	if (boot_cpu_has(X86_FEATURE_SME))
 		native_wbinvd();
 	for (;;) {
+		if (unstopped) {
+			set_cpu_unstopped(smp_processor_id(), false);
+			unstopped = false;
+		}
 		/*
 		 * Use native_halt() so that memory contents don't change
 		 * (stack usage and variables) after possibly issuing the

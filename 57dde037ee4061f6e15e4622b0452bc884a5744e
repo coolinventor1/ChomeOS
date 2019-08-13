@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e5e5b24_45b2a3ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-08-13T17:13:03Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:1729092",
+      "revId": "57dde037ee4061f6e15e4622b0452bc884a5744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c3c6da_2feac90d",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-08-13T17:13:03Z",
+      "side": 1,
+      "message": "Introducing an extra blank line?",
+      "revId": "57dde037ee4061f6e15e4622b0452bc884a5744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

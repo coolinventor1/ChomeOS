@@ -100,11 +100,18 @@
 #define CTS_RTS_SORTED	BIT(1)
 #define RX_TX_CTS_RTS_SORTED	(RX_TX_SORTED | CTS_RTS_SORTED)
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/serial.h>
+
 #ifdef CONFIG_CONSOLE_POLL
 #define CONSOLE_RX_BYTES_PW 1
 #else
 #define CONSOLE_RX_BYTES_PW 4
 #endif
+
+bool tx_done = 1;
+bool rx_done = 1;
+bool rx_last;
 
 struct qcom_geni_serial_port {
 	struct uart_port uport;
@@ -231,6 +238,7 @@ static void qcom_geni_serial_set_mctrl(struct uart_port *uport,
 	if (!(mctrl & TIOCM_RTS))
 		uart_manual_rfr = UART_MANUAL_RFR_EN | UART_RFR_NOT_READY;
 	writel(uart_manual_rfr, uport->membase + SE_UART_MANUAL_RFR);
+	trace_serial_info(__func__, "uart_manual_rfr", uart_manual_rfr);
 }
 
 static const char *qcom_geni_serial_get_type(struct uart_port *uport)
@@ -531,7 +539,30 @@ static int handle_rx_uart(struct uart_port *uport, u32 bytes, bool drop)
 	}
 	uport->icount.rx += ret;
 	tty_flip_buffer_push(tport);
+
+	if (rx_done) {
+		trace_serial_transmit_data_rx(buf, bytes);
+		rx_done = 0;
+	}
+
+	if (rx_last)
+		rx_done = 1;
+
 	return ret;
+}
+
+static void log_tx_transfer(struct uart_port *uport)
+{
+	struct circ_buf *xmit = &uport->state->xmit;
+	size_t pending = uart_circ_chars_pending(xmit);
+
+	if (pending) {
+		trace_serial_info(__func__, "TX transfer length",
+			pending);
+		trace_serial_transmit_data_tx(
+			(char *)&xmit->buf[xmit->tail], pending);
+		tx_done = 0;
+	}
 }
 
 static void qcom_geni_serial_start_tx(struct uart_port *uport)
@@ -542,6 +573,8 @@ static void qcom_geni_serial_start_tx(struct uart_port *uport)
 	status = readl(uport->membase + SE_GENI_STATUS);
 	if (status & M_GENI_CMD_ACTIVE)
 		return;
+	if (tx_done && !uart_console(uport))
+		log_tx_transfer(uport);
 
 	if (!qcom_geni_serial_tx_empty(uport))
 		return;
@@ -620,6 +653,10 @@ static void qcom_geni_serial_stop_rx(struct uart_port *uport)
 	if (!(status & S_GENI_CMD_ACTIVE))
 		return;
 
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "Cancel RX command. Geni_Status",
+			status);
+
 	geni_se_cancel_s_cmd(&port->se);
 	qcom_geni_serial_poll_bit(uport, SE_GENI_S_IRQ_STATUS,
 					S_CMD_CANCEL_EN, true);
@@ -630,8 +667,12 @@ static void qcom_geni_serial_stop_rx(struct uart_port *uport)
 	writel(s_irq_status, uport->membase + SE_GENI_S_IRQ_CLEAR);
 
 	status = readl(uport->membase + SE_GENI_STATUS);
-	if (status & S_GENI_CMD_ACTIVE)
+	if (status & S_GENI_CMD_ACTIVE) {
+		if (!uart_console(uport))
+			trace_serial_info(__func__, "Cancel failed, abort Rx."
+				"Geni_Status:", status);
 		qcom_geni_serial_abort_rx(uport);
+	}
 }
 
 static void qcom_geni_serial_handle_rx(struct uart_port *uport, bool drop)
@@ -652,10 +693,13 @@ static void qcom_geni_serial_handle_rx(struct uart_port *uport, bool drop)
 	if (!word_cnt)
 		return;
 	total_bytes = port->rx_bytes_pw * (word_cnt - 1);
-	if (last_word_partial && last_word_byte_cnt)
+	if (last_word_partial && last_word_byte_cnt) {
 		total_bytes += last_word_byte_cnt;
-	else
+		rx_last = 1;
+	} else {
 		total_bytes += port->rx_bytes_pw;
+		rx_last = 0;
+	}
 	port->handle_rx(uport, total_bytes, drop);
 }
 
@@ -684,6 +728,7 @@ static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
 	/* All data has been transmitted and acknowledged as received */
 	if (!pending && !status && done) {
 		qcom_geni_serial_stop_tx(uport);
+		tx_done = 1;
 		goto out_write_wakeup;
 	}
 
@@ -778,6 +823,12 @@ static irqreturn_t qcom_geni_serial_isr(int isr, void *dev)
 	if (s_irq_status & S_RX_FIFO_WR_ERR_EN) {
 		uport->icount.overrun++;
 		tty_insert_flip_char(tport, 0, TTY_OVERRUN);
+		if (!uart_console(uport)) {
+			trace_serial_info(__func__, "buff_overrun:s_irq:",
+				s_irq_status);
+			trace_serial_info(__func__, "buff_overrun:",
+				uport->icount.buf_overrun);
+		}
 	}
 
 	if (m_irq_status & m_irq_en & (M_TX_FIFO_WATERMARK_EN | M_CMD_DONE_EN))
@@ -787,10 +838,22 @@ static irqreturn_t qcom_geni_serial_isr(int isr, void *dev)
 	if (s_irq_status & S_GP_IRQ_0_EN || s_irq_status & S_GP_IRQ_1_EN) {
 		if (s_irq_status & S_GP_IRQ_0_EN)
 			uport->icount.parity++;
+		if (!uart_console(uport)) {
+			trace_serial_info(__func__, "parity:s_irq:",
+				s_irq_status);
+			trace_serial_info(__func__, "parity:",
+				uport->icount.parity);
+		}
 		drop_rx = true;
 	} else if (s_irq_status & S_GP_IRQ_2_EN ||
 					s_irq_status & S_GP_IRQ_3_EN) {
 		uport->icount.brk++;
+		if (!uart_console(uport)) {
+			trace_serial_info(__func__, "break:s_irq:",
+				s_irq_status);
+			trace_serial_info(__func__, "break:",
+				uport->icount.brk);
+		}
 		port->brk = true;
 	}
 
@@ -830,6 +893,9 @@ static void qcom_geni_serial_shutdown(struct uart_port *uport)
 	qcom_geni_serial_stop_tx(uport);
 	qcom_geni_serial_stop_rx(uport);
 	spin_unlock_irqrestore(&uport->lock, flags);
+
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "ret", 0);
 }
 
 static int qcom_geni_serial_port_setup(struct uart_port *uport)
@@ -891,6 +957,9 @@ static int qcom_geni_serial_startup(struct uart_port *uport)
 			return ret;
 	}
 	enable_irq(uport->irq);
+
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "ret", ret);
 
 	return 0;
 }
@@ -1031,6 +1100,13 @@ static void qcom_geni_serial_set_termios(struct uart_port *uport,
 	writel(stop_bit_len, uport->membase + SE_UART_TX_STOP_BIT_LEN);
 	writel(ser_clk_cfg, uport->membase + GENI_SER_M_CLK_CFG);
 	writel(ser_clk_cfg, uport->membase + GENI_SER_S_CLK_CFG);
+
+	if (!uart_console(uport))
+		trace_serial_termios(__func__, "Baud-Rate", baud,
+			"Tx: trans_cfg", tx_trans_cfg, "Rx: trans_cfg",
+			rx_trans_cfg, "bits_per_char", bits_per_char,
+			"stop_bit_len", stop_bit_len);
+
 out_restart_rx:
 	qcom_geni_serial_start_rx(uport);
 }
@@ -1339,6 +1415,9 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 		}
 	}
 
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "ret:", ret);
+
 	return 0;
 }
 
@@ -1359,6 +1438,9 @@ static int __maybe_unused qcom_geni_serial_sys_suspend(struct device *dev)
 	struct qcom_geni_serial_port *port = dev_get_drvdata(dev);
 	struct uart_port *uport = &port->uport;
 
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "ret:", 0);
+
 	return uart_suspend_port(uport->private_data, uport);
 }
 
@@ -1366,6 +1448,9 @@ static int __maybe_unused qcom_geni_serial_sys_resume(struct device *dev)
 {
 	struct qcom_geni_serial_port *port = dev_get_drvdata(dev);
 	struct uart_port *uport = &port->uport;
+
+	if (!uart_console(uport))
+		trace_serial_info(__func__, "ret:", 0);
 
 	return uart_resume_port(uport->private_data, uport);
 }

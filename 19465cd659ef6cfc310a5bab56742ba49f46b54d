@@ -22,6 +22,30 @@
       "revId": "19465cd659ef6cfc310a5bab56742ba49f46b54d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b6a5370_e879fbbc",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-08-13T15:04:16Z",
+      "side": 1,
+      "message": "Probably, but question is where, and if the cleanup from above functions is complete. Looking at the code, I suspect that references to the table may remain because there is no real cleanup anywhere. Maybe dm_table_destroy() would take care of that. As it is, leaving things as-is may be less risky, especially since the memory leak is not really a concern in the real world.",
+      "parentUuid": "96167743_962ecb71",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 14
+      },
+      "revId": "19465cd659ef6cfc310a5bab56742ba49f46b54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

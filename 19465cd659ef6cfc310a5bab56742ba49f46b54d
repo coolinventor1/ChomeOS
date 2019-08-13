@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96167743_962ecb71",
+        "filename": "init/do_mounts_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-08-13T10:03:23Z",
+      "side": 1,
+      "message": "Should we still need to free table at fail path?\ndm_table_destroy(table);",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 14
+      },
+      "revId": "19465cd659ef6cfc310a5bab56742ba49f46b54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

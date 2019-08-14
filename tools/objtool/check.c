@@ -166,6 +166,10 @@ static int __dead_end_function(struct objtool_file *file, struct symbol *func,
 		"lbug_with_loc",
 		"fortify_panic",
 		"machine_real_restart",
+<<<<<<< HEAD   (e56f40 CHROMIUM: Merge 'v4.14.137' into release-R73-11647.B-chromeo)
+=======
+		"rewind_stack_do_exit",
+>>>>>>> BRANCH (3ffe1e Linux 4.14.138)
 	};
 
 	if (func->bind == STB_WEAK)

@@ -1050,8 +1050,7 @@ unlock:
 	mutex_unlock(&it6505->lock);
 }
 
-static void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
-			     unsigned int audch)
+static void dptx_set_aud_fmt(struct it6505 *it6505)
 {
 	unsigned int audsrc;
 	/* I2S MODE */
@@ -1060,7 +1059,7 @@ static void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
 		       (it6505->i2s_ws_channel << 3) |
 		       (it6505->i2s_data_delay << 2) |
 		       (it6505->i2s_justified << 1) | it6505->i2s_input_fmt);
-	if (audsel == SPDIF) {
+	if (it6505->aud_sel == SPDIF) {
 		dptxwr(it6505, 0xBA, 0x00);
 		/* 0x30 = 128*FS */
 		dptxset(it6505, 0x11, 0xF0, 0x30);
@@ -1072,26 +1071,26 @@ static void dptx_set_aud_fmt(struct it6505 *it6505, enum it6505_aud_sel audsel,
 	dptxwr(it6505, 0xBC, 0x00);
 	audsrc = 1;
 
-	if (audch > 2)
+	if (it6505->aud_ch > 2)
 		audsrc |= 2;
 
-	if (audch > 4)
+	if (it6505->aud_ch > 4)
 		audsrc |= 4;
 
-	if (audch == 8)
+	if (it6505->aud_ch == 8)
 		audsrc |= 8;
 
-	audsrc |= audsel << 4;
+	audsrc |= it6505->aud_sel << 4;
 
 	dptxwr(it6505, 0xB8, audsrc);
 }
 
-static void dptx_set_aud_chsts(struct it6505 *it6505,
-			       enum it6505_aud_type audtype,
-			       enum it6505_aud_fs audfs)
+static void dptx_set_aud_chsts(struct it6505 *it6505)
 {
+	enum it6505_aud_fs audfs = it6505->aud_fs;
+
 	/* Channel Status */
-	dptxwr(it6505, 0xBF, audtype << 1);
+	dptxwr(it6505, 0xBF, it6505->aud_type << 1);
 	dptxwr(it6505, 0xC0, 0x00);
 	dptxwr(it6505, 0xC1, 0x00);
 	dptxwr(it6505, 0xC2, audfs);
@@ -1114,13 +1113,13 @@ static void dptx_set_aud_chsts(struct it6505 *it6505,
 	}
 }
 
-static void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
+static void dptx_set_audio_infoframe(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
 
-	dptxwr(it6505, 0xf7, audch - 1);
+	dptxwr(it6505, 0xf7, it6505->aud_ch - 1);
 
-	switch (audch) {
+	switch (it6505->aud_ch) {
 	case 2:
 		dptxwr(it6505, 0xF9, 0x00);
 		break;
@@ -1143,15 +1142,14 @@ static void dptx_set_audio_infoframe(struct it6505 *it6505, unsigned int audch)
 		dptxwr(it6505, 0xF9, 0x1F);
 		break;
 	default:
-		DRM_DEV_ERROR(dev, "audio channel number error: %u", audch);
+		DRM_DEV_ERROR(dev, "audio channel number error: %u",
+			      it6505->aud_ch);
 	}
 	/* Enable Audio InfoFrame */
 	dptxset(it6505, 0xE8, 0x22, 0x22);
 }
 
-static void it6505_set_audio(struct it6505 *it6505, enum it6505_aud_sel audsel,
-			     enum it6505_aud_type audtype,
-			     enum it6505_aud_fs audfs, unsigned int audch)
+static void it6505_set_audio(struct it6505 *it6505)
 {
 	/* Audio Clock Domain Reset */
 	dptxset(it6505, 0x05, 0x02, 0x02);
@@ -1160,9 +1158,9 @@ static void it6505_set_audio(struct it6505 *it6505, enum it6505_aud_sel audsel,
 	/* Release Audio Clock Domain Reset */
 	dptxset(it6505, 0x05, 0x02, 0x00);
 
-	dptx_set_aud_chsts(it6505, audtype, audfs);
-	dptx_set_audio_infoframe(it6505, audch);
-	dptx_set_aud_fmt(it6505, audsel, audch);
+	dptx_set_aud_chsts(it6505);
+	dptx_set_audio_infoframe(it6505);
+	dptx_set_aud_fmt(it6505);
 	/* Enable Enhanced Audio TimeStmp Mode */
 	dptxset(it6505, 0xD4, 0x04, 0x04);
 	/* Disable Full Audio Packet */
@@ -1246,8 +1244,7 @@ static int it6505_audio_hw_params(struct device *dev, void *data,
 	}
 	it6505->aud_ch = channel_num;
 
-	it6505_set_audio(it6505, it6505->aud_sel, it6505->aud_type,
-			 it6505->aud_fs, it6505->aud_ch);
+	it6505_set_audio(it6505);
 	it6505->en_audio = 1;
 
 	return 0;
@@ -1701,9 +1698,7 @@ static void dptx_process_sys_wait(struct it6505 *it6505)
 		DRM_DEV_DEBUG_DRIVER(dev, "Link State: 0x%x", reg0e & 0x1F);
 		if (it6505->en_audio) {
 			DRM_DEV_DEBUG_DRIVER(dev, "Enable audio!");
-			it6505_set_audio(it6505, it6505->aud_sel,
-					 it6505->aud_type, it6505->aud_fs,
-					 it6505->aud_ch);
+			it6505_set_audio(it6505);
 		}
 		DRM_DEV_DEBUG_DRIVER(dev, "it6505->VidStable_Done = %02x",
 				     it6505->vidstable_done);
@@ -2112,8 +2107,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 		dptxset(it6505, 0xE8, 0x22, 0x00);
 		dptxset(it6505, 0xB8, 0x80, 0x80);
 		dptxset(it6505, 0xB8, 0x80, 0x00);
-		it6505_set_audio(it6505, it6505->aud_sel, it6505->aud_type,
-				 it6505->aud_fs, it6505->aud_ch);
+		it6505_set_audio(it6505);
 	}
 	if (it6505->en_audio && (reg07 & BIT(5)))
 		DRM_DEV_DEBUG_DRIVER(dev, "Audio infoframe packet done");
@@ -2416,8 +2410,7 @@ static ssize_t en_audio_store(struct device *dev, struct device_attribute *attr,
 	}
 
 	if (it6505->en_audio) {
-		it6505_set_audio(it6505, it6505->aud_sel, it6505->aud_type,
-				 it6505->aud_fs, it6505->aud_ch);
+		it6505_set_audio(it6505);
 	} else {
 		dptxset(it6505, 0x05, 0x02, 0x02);
 		dptxset(it6505, 0x05, 0x02, 0x00);

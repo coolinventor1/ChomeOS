@@ -332,12 +332,37 @@ static bool dptx_getsinkhpd(struct it6505 *it6505)
 	return (value & BIT(1)) == BIT(1);
 }
 
+static void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
+{
+	dptxset(it6505, 0x0F, 0x01, bank_id & BIT(0));
+}
+
+static void it6505_int_mask_on(struct it6505 *it6505)
+{
+	dptxwr(it6505, 0x09, 0x1F);
+	dptxwr(it6505, 0x0A, 0x07);
+	dptxwr(it6505, 0x0B, 0x90);
+}
+
+static void it6505_int_mask_off(struct it6505 *it6505)
+{
+	dptxwr(it6505, 0x09, 0x00);
+	dptxwr(it6505, 0x0A, 0x00);
+	dptxwr(it6505, 0x0B, 0x00);
+}
+
 static void dptx_init(struct it6505 *it6505)
 {
 	dptxwr(it6505, 0x05, 0x3B);
 	usleep_range(1000, 2000);
 	dptxwr(it6505, 0x05, 0x1F);
 	usleep_range(1000, 1500);
+}
+
+static void it6505_init_and_mask_on(struct it6505 *it6505)
+{
+	dptx_init(it6505);
+	it6505_int_mask_on(it6505);
 }
 
 static int it6505_poweron(struct it6505 *it6505)
@@ -374,7 +399,7 @@ static int it6505_poweron(struct it6505 *it6505)
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
 	usleep_range(10000, 20000);
 
-	dptx_init(it6505);
+	it6505_init_and_mask_on(it6505);
 	it6505->powered = true;
 	return 0;
 }
@@ -405,25 +430,6 @@ static int it6505_poweroff(struct it6505 *it6505)
 	it6505->edid = NULL;
 	it6505->powered = false;
 	return 0;
-}
-
-static void dptx_chgbank(struct it6505 *it6505, unsigned int bank_id)
-{
-	dptxset(it6505, 0x0F, 0x01, bank_id & BIT(0));
-}
-
-static void it6505_int_mask_on(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x09, 0x1F);
-	dptxwr(it6505, 0x0A, 0x07);
-	dptxwr(it6505, 0x0B, 0x90);
-}
-
-static void it6505_int_mask_off(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x09, 0x00);
-	dptxwr(it6505, 0x0A, 0x00);
-	dptxwr(it6505, 0x0B, 0x00);
 }
 
 static void show_vid_info(struct it6505 *it6505)
@@ -595,9 +601,8 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 		kfree(it6505->edid);
 		it6505->edid = NULL;
 		DRM_DEV_DEBUG_DRIVER(dev, "Free it6505 EDID memory");
-		dptx_init(it6505);
+		it6505_init_and_mask_on(it6505);
 		it6505_termination_off(it6505);
-		it6505_int_mask_on(it6505);
 		break;
 	case SYS_HPD:
 		it6505_termination_on(it6505);
@@ -892,7 +897,6 @@ static void it6505_extcon_work(struct work_struct *work)
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		msleep(1000);
 		it6505_poweron(it6505);
-		it6505_int_mask_on(it6505);
 	} else {
 		if (it6505->en_pwronoff) {
 			DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
@@ -2080,8 +2084,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 			DRM_DEV_DEBUG_DRIVER(
 				dev, "HDCP encryption Fail Interrupt, retry");
 			it6505->cp_done = 0;
-			dptx_init(it6505);
-			it6505_int_mask_on(it6505);
+			it6505_init_and_mask_on(it6505);
 		}
 	}
 

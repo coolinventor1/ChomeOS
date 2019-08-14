@@ -86,7 +86,6 @@ enum sys_status {
 	SYS_WAIT,
 	SYS_TRAINFAIL,
 	SYS_ReHDCP,
-	SYS_PWRDN,
 	SYS_NOROP,
 	SYS_Unknown,
 };
@@ -565,7 +564,6 @@ static const char *const state_string[] = {
 	[SYS_WAIT] = "SYS_WAIT",
 	[SYS_TRAINFAIL] = "SYS_TRAINFAIL",
 	[SYS_ReHDCP] = "SYS_ReHDCP",
-	[SYS_PWRDN] = "SYS_PWRDN",
 	[SYS_NOROP] = "SYS_NOROP",
 	[SYS_Unknown] = "SYS_Unknown",
 };

@@ -39,6 +39,61 @@
 #define RG_DSI_PLL_EN			BIT(4)
 #define RG_DSI_PLL_POSDIV		(0x7 << 8)
 
+#define MIPITX_CKP_RTCODE0	(0x0300UL)
+#define MIPITX_CKP_RTCODE1	(0x0304UL)
+#define MIPITX_CKP_RTCODE2	(0x0308UL)
+#define MIPITX_CKP_RTCODE3	(0x030cUL)
+#define MIPITX_CKP_RTCODE4	(0x0310UL)
+#define MIPITX_CKN_RTCODE0	(0x0314UL)
+#define MIPITX_CKN_RTCODE1	(0x0318UL)
+#define MIPITX_CKN_RTCODE2	(0x031cUL)
+#define MIPITX_CKN_RTCODE3	(0x0320UL)
+#define MIPITX_CKN_RTCODE4	(0x0324UL)
+
+#define MIPITX_D0P_RTCODE0	(0x0200UL)
+#define MIPITX_D0P_RTCODE1	(0x0204UL)
+#define MIPITX_D0P_RTCODE2	(0x0208UL)
+#define MIPITX_D0P_RTCODE3	(0x020CUL)
+#define MIPITX_D0P_RTCODE4	(0x0210UL)
+#define MIPITX_D0N_RTCODE0	(0x0214UL)
+#define MIPITX_D0N_RTCODE1	(0x0218UL)
+#define MIPITX_D0N_RTCODE2	(0x021CUL)
+#define MIPITX_D0N_RTCODE3	(0x0220UL)
+#define MIPITX_D0N_RTCODE4	(0x0224UL)
+
+#define MIPITX_D1P_RTCODE0	(0x0400UL)
+#define MIPITX_D1P_RTCODE1	(0x0404UL)
+#define MIPITX_D1P_RTCODE2	(0x0408UL)
+#define MIPITX_D1P_RTCODE3	(0x040CUL)
+#define MIPITX_D1P_RTCODE4	(0x0410UL)
+#define MIPITX_D1N_RTCODE0	(0x0414UL)
+#define MIPITX_D1N_RTCODE1	(0x0418UL)
+#define MIPITX_D1N_RTCODE2	(0x041CUL)
+#define MIPITX_D1N_RTCODE3	(0x0420UL)
+#define MIPITX_D1N_RTCODE4	(0x0424UL)
+
+#define MIPITX_D2P_RTCODE0	(0x0100UL)
+#define MIPITX_D2P_RTCODE1	(0x0104UL)
+#define MIPITX_D2P_RTCODE2	(0x0108UL)
+#define MIPITX_D2P_RTCODE3	(0x010CUL)
+#define MIPITX_D2P_RTCODE4	(0x0110UL)
+#define MIPITX_D2N_RTCODE0	(0x0114UL)
+#define MIPITX_D2N_RTCODE1	(0x0118UL)
+#define MIPITX_D2N_RTCODE2	(0x011CUL)
+#define MIPITX_D2N_RTCODE3	(0x0120UL)
+#define MIPITX_D2N_RTCODE4	(0x0124UL)
+
+#define MIPITX_D3P_RTCODE0	(0x0500UL)
+#define MIPITX_D3P_RTCODE1	(0x0504UL)
+#define MIPITX_D3P_RTCODE2	(0x0508UL)
+#define MIPITX_D3P_RTCODE3	(0x050CUL)
+#define MIPITX_D3P_RTCODE4	(0x0510UL)
+#define MIPITX_D3N_RTCODE0	(0x0514UL)
+#define MIPITX_D3N_RTCODE1	(0x0518UL)
+#define MIPITX_D3N_RTCODE2	(0x051CUL)
+#define MIPITX_D3N_RTCODE3	(0x0520UL)
+#define MIPITX_D3N_RTCODE4	(0x0524UL)
+
 static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
@@ -120,6 +175,7 @@ static const struct clk_ops mtk_mipi_tx_pll_ops = {
 static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+	int i;
 
 	/* BG_LPF_EN / BG_CORE_EN */
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN,
@@ -134,6 +190,78 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKP_RTCODE0, 0);//CKP RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKP_RTCODE1, 0);//CKP RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKP_RTCODE2, 0);//CKP RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKP_RTCODE3, 1);//CKP RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKP_RTCODE4, 1);//CKP RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKN_RTCODE0, 0);//CKN RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKN_RTCODE1, 0);//CKN RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKN_RTCODE2, 0);//CKN RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKN_RTCODE3, 1);//CKN RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CKN_RTCODE4, 1);//CKN RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0P_RTCODE0, 0);//D0P RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0P_RTCODE1, 0);// D0P RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0P_RTCODE2, 0);// D0P RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0P_RTCODE3, 1);// D0P RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0P_RTCODE4, 1);// D0P RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0N_RTCODE0, 0);// D0N RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0N_RTCODE1, 0);// D0N RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0N_RTCODE2, 1);// D0N RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0N_RTCODE3, 1);// D0N RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0N_RTCODE4, 1);// D0N RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1P_RTCODE0, 0);// D1P RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1P_RTCODE1, 0);// D1P RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1P_RTCODE2, 1);// D1P RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1P_RTCODE3, 1);// D1P RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1P_RTCODE4, 1);// D1P RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1N_RTCODE0, 0);// D1N RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1N_RTCODE1, 0);// D1N RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1N_RTCODE2, 1);// D1N RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1N_RTCODE3, 1);// D1N RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D1N_RTCODE4, 1);// D1N RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2P_RTCODE0, 0);// D2P RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2P_RTCODE1, 0);// D2P RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2P_RTCODE2, 1);// D2P RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2P_RTCODE3, 1);// D2P RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2P_RTCODE4, 1);// D2P RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2N_RTCODE0, 0);// D2N RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2N_RTCODE1, 0);// D2N RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2N_RTCODE2, 1);// D2N RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2N_RTCODE3, 1);// D2N RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D2N_RTCODE4, 1);// D2N RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3P_RTCODE0, 0);// D3P RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3P_RTCODE1, 0);// D3P RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3P_RTCODE2, 1);// D3P RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3P_RTCODE3, 1);// D3P RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3P_RTCODE4, 1);// D3P RT CODE bit4
+
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3N_RTCODE0, 0);// D3N RT CODE bit0
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3N_RTCODE1, 0);// D3N RT CODE bit1
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3N_RTCODE2, 1);// D3N RT CODE bit2
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3N_RTCODE3, 1);// D3N RT CODE bit3
+	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D3N_RTCODE4, 1);// D3N RT CODE bit4
+
+	for (i = 0; i < 0x28; i = i + 4)
+		dev_err(mipi_tx->dev, "readl(0x%x) = 0x%x\n", MIPITX_D2P_RTCODE0 + i, readl(mipi_tx->regs + MIPITX_D2P_RTCODE0 + i));
+	for (i = 0; i < 0x28; i = i + 4)
+		dev_err(mipi_tx->dev, "readl(0x%x) = 0x%x\n", MIPITX_D0P_RTCODE0 + i, readl(mipi_tx->regs + MIPITX_D0P_RTCODE0 + i));
+	for (i = 0; i < 0x28; i = i + 4)
+		dev_err(mipi_tx->dev, "readl(0x%x) = 0x%x\n", MIPITX_CKP_RTCODE0 + i, readl(mipi_tx->regs + MIPITX_CKP_RTCODE0 + i));
+	for (i = 0; i < 0x28; i = i + 4)
+		dev_err(mipi_tx->dev, "readl(0x%x) = 0x%x\n", MIPITX_D1P_RTCODE0 + i, readl(mipi_tx->regs + MIPITX_D1P_RTCODE0 + i));
+	for (i = 0; i < 0x28; i = i + 4)
+		dev_err(mipi_tx->dev, "readl(0x%x) = 0x%x\n", MIPITX_D3P_RTCODE0 + i, readl(mipi_tx->regs + MIPITX_D3P_RTCODE0 + i));
+
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
 }

@@ -2060,23 +2060,13 @@ static void go_on_fsm(struct it6505 *it6505)
 
 static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 {
-	unsigned int rddata, err;
-	union extcon_property_value property;
+	unsigned int rddata;
 	struct device *dev = &it6505->client->dev;
 
 	if (reg06 & BIT(0)) {
 		/* hpd pin status change */
 		DRM_DEV_DEBUG_DRIVER(dev, "HPD Change Interrupt");
 		if (dptx_getsinkhpd(it6505)) {
-			err = extcon_get_property(
-				it6505->extcon, EXTCON_DISP_DP,
-				EXTCON_PROP_USB_TYPEC_POLARITY, &property);
-			if (err)
-				DRM_DEV_DEBUG_DRIVER(dev, "get property fail");
-
-			it6505->laneswap = property.intval;
-			DRM_DEV_DEBUG_DRIVER(dev, "laneswap: %d",
-					     it6505->laneswap);
 			dptx_sys_chg(it6505, SYS_HPD);
 			dptx_sys_fsm(it6505);
 			dptxrd(it6505, 0x0D, &rddata);

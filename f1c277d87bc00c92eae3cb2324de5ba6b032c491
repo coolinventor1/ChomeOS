@@ -1,0 +1,503 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "219bf84c_72e95693",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Only one of these entries is used, please delete the table and use the [0] entries directly in anx7625_config_audio_input",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4363ad38_e10777bd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Please delete all of these macros",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "778996f7_327dede5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Delete this and just instantiate all the dummies in a new static function",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb141f65_ec620113",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "table_id is always 0, just use those values directly below",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d622cda_0ee0f5ac",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This is always true, please remove",
+      "range": {
+        "startLine": 670,
+        "startChar": 3,
+        "endLine": 670,
+        "endChar": 57
+      },
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49e4f11_c5cf9ec2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This is never true",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca15a7f4_b514e1ff",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "What\u0027s the unit of this time?",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12ca6a6_cda57d67",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This can be deleted",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41953f59_534c3995",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "unused, please delete",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da8b8cb_046afa6c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Why don\u0027t you just use TCPC_INTERFACE directly?",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c62b11_85578639",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "unused, please delete",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f14ad5_e3b5b3ce",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This isn\u0027t needed, just use 27 in the calc below",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcc8957_71591e73",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Please delete these, you can use the BIT() macro provided in the kernel to isolate bits.",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337bb1e2_e32dee30",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "All of these /* bit positions */ #defines should probably be converted to BIT(x), that will help keep a bunch of \"1 \u003c\u003c \" boilerplate out of the code if these are ever used",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0016594f_f7e69a37",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "All 3 of these should be UPPERCASE",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74d1c72_0ca03271",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "All of these need better names.\n\nUsually you prefix the name of the value with the register, so this would be:\n\nSTATUS_REGISTER_WEL\n\nA bonus would be to prefix with the driver name so they\u0027re completely unambiguous, ie:\n\nANX7625_STATUS_REGISTER and ANX7625_STATUS_REGISTER_WEL",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a31b31_3109029c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "UPPERCASE for these 2",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5012692_dc2f0093",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "UPPERCASE for these 3, and the 3 below. Just please check that all #define names are UPPERCASE, I won\u0027t pick out every single one.",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf797a1_9da22fc9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This is unused",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bdbd8af_f984d21b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "It\u0027d be much nicer if we just calculated all of these values based on the pixel clock",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458063e6_10c9f222",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "*matrix\n\nThis seems to correlate to dpi/dsi, can you just use pdata.dsi_supported instead?",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3fdb5f_b56c4350",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "I2S is the only one used, please delete this enum",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83caf87d_083c1739",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "All 3 of these enums should be #define\u0027d instead of enum since they\u0027re register values. The same applies to other instances of reg values in enums",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d873ea7_19f0c872",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "layout 1 is never used, please delete this enum",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "594f5a63_9273a520",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This whole struct and the lookup table should be deleted",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14966905_97550103",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This name isn\u0027t terribly descriptive. Could you please change it to MAX_DPCD_BUFFER_SIZE",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e8cc8a_310e21d6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "You could just look up the resolution in the table and delete this. Ideally, though, we would just calculate the m/n/post_div values based on pixel clock and delete the look up table and fixed timings as well.",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d2068d4_274ce038",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "Please delete",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399b2bcc_6b5af17c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-15T19:23:55Z",
+      "side": 1,
+      "message": "This enum isn\u0027t needed, please delete",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

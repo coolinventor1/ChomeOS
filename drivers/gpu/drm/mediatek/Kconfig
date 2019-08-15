@@ -12,6 +12,7 @@ config DRM_MEDIATEK
 	select MEMORY
 	select MTK_SMI
 	select VIDEOMODE_HELPERS
+	select MTK_CMDQ
 	help
 	  Choose this option if you have a Mediatek SoCs.
 	  The module will be called mediatek-drm

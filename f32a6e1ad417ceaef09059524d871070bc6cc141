@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "5fc27e2b_50572511",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-16T09:14:03Z",
+      "side": 1,
+      "message": "I\u0027d also be ok with that ,-P",
+      "parentUuid": "5e430623_7ac6c9f6",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3838b002_2bd6601b",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
         "patchSetId": 1

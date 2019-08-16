@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "5e430623_7ac6c9f6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-16T09:07:49Z",
+      "side": 1,
+      "message": "I think the type should be cmdq_pkt",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3838b002_2bd6601b",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
         "patchSetId": 1

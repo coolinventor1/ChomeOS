@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "41bca0ff_8e003f6c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2019-08-16T05:57:21Z",
+      "side": 1,
+      "message": "struct mtk_ddp_comp_funcs {\n\tvoid (*config)(struct mtk_ddp_comp *comp, unsigned int w,\n\t\t       unsigned int h, unsigned int vrefresh,\n\t\t       unsigned int bpc, void *handle);\n\tvoid (*start)(struct mtk_ddp_comp *comp, void *handle);\n\tvoid (*stop)(struct mtk_ddp_comp *comp, void *handle);\n\tvoid (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc,\n\t\t\t      void *handle);\n\tvoid (*disable_vblank)(struct mtk_ddp_comp *comp,\n\t\t\t       void *handle);\n\tunsigned int (*layer_nr)(struct mtk_ddp_comp *comp);\n\tvoid (*layer_on)(struct mtk_ddp_comp *comp, unsigned int idx,\n\t\t\t void *handle);\n\tvoid (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx,\n\t\t\t  void *handle);\n\tvoid (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,\n\t\t\t     struct mtk_plane_state *state,\n\t\t\t     void *handle);\n\tvoid (*gamma_set)(struct mtk_ddp_comp *comp,\n\t\t\t  struct drm_crtc_state *state, void *handle);\n        void (*bgclr_in_on)(struct mtk_ddp_comp *comp,\n\t\t\t    enum mtk_ddp_comp_id prev, void *handle);\n        void (*bgclr_in_off)(struct mtk_ddp_comp *comp, void *handle);\n};",
+      "parentUuid": "d6d2d7a9_a8bbb065",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dff8ab4_644e3b6d",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1

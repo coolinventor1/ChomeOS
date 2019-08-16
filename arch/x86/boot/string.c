@@ -39,7 +39,11 @@ int memcmp(const void *s1, const void *s2, size_t len)
  */
 int bcmp(const void *s1, const void *s2, size_t len)
 {
+<<<<<<< HEAD   (1da05e BACKPORT: FROMGIT: drm/i915: Enable hotplug retry)
        return memcmp(s1, s2, len);
+=======
+	return memcmp(s1, s2, len);
+>>>>>>> BRANCH (a5aa80 Linux 4.19.67)
 }
 
 int strcmp(const char *str1, const char *str2)

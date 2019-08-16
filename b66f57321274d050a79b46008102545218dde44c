@@ -22,6 +22,30 @@
       "revId": "b66f57321274d050a79b46008102545218dde44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e475d87a_7c84b4d6",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-08-16T07:35:37Z",
+      "side": 1,
+      "message": "I replied \"IEEE80211_HW_SUPPORTS_DYNAMIC_PS\" stuff at 1736732.\n\nThe \u0027count\u0027 check is for drivers that do not support \"IEEE80211_HW_SUPPORTS_DYNAMIC_PS\".\nSo mac80211 will start ieee80211_local::dynamic_ps_timer for them. And here rtw88 should take care of it by itself.",
+      "parentUuid": "b331338d_82582045",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "b66f57321274d050a79b46008102545218dde44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -263,6 +263,7 @@ static void __force_fw_fetch_failures(struct intel_uc_fw *uc_fw,
  */
 int intel_uc_fw_fetch(struct intel_uc_fw *uc_fw, struct drm_i915_private *i915)
 {
+	static const unsigned rootfs_timeout_ms = 60 * 1000;
 	struct device *dev = i915->drm.dev;
 	struct drm_i915_gem_object *obj;
 	const struct firmware *fw = NULL;
@@ -279,6 +280,11 @@ int intel_uc_fw_fetch(struct intel_uc_fw *uc_fw, struct drm_i915_private *i915)
 
 	__force_fw_fetch_failures(uc_fw, i915, -EINVAL);
 	__force_fw_fetch_failures(uc_fw, i915, -ESTALE);
+
+	WARN(_wait_for(system_state == SYSTEM_RUNNING,
+		rootfs_timeout_ms * 1000, 10 * 1000, 100 * 1000),
+		"Timing out after waiting %dms for SYSTEM_RUNNING",
+		rootfs_timeout_ms);
 
 	err = request_firmware(&fw, uc_fw->path, dev);
 	if (err)

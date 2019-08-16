@@ -92,24 +92,13 @@ static int parse_hex_sentence(const char *in, int isize, u8 *out, int osize)
 /* The message type takes up two bytes*/
 #define TYPE_AND_DATA_SIZE ((EC_MAILBOX_DATA_SIZE) + 2)
 
-static ssize_t raw_write(struct file *file, const char __user *user_buf,
-			 size_t count, loff_t *ppos)
+static ssize_t parse_and_write_to_mailbox(const char *buf, size_t count)
 {
-	char *buf = debug_info->formatted_data;
 	struct wilco_ec_message msg;
 	u8 request_data[TYPE_AND_DATA_SIZE];
-	ssize_t kcount;
 	int ret;
 
-	if (count > FORMATTED_BUFFER_SIZE)
-		return -EINVAL;
-
-	kcount = simple_write_to_buffer(buf, FORMATTED_BUFFER_SIZE, ppos,
-					user_buf, count);
-	if (kcount < 0)
-		return kcount;
-
-	ret = parse_hex_sentence(buf, kcount, request_data, TYPE_AND_DATA_SIZE);
+	ret = parse_hex_sentence(buf, count, request_data, TYPE_AND_DATA_SIZE);
 	if (ret < 0)
 		return ret;
 	/* Need at least two bytes for message type and one byte of data */
@@ -130,6 +119,23 @@ static ssize_t raw_write(struct file *file, const char __user *user_buf,
 	debug_info->response_size = ret;
 
 	return count;
+}
+
+static ssize_t raw_write(struct file *file, const char __user *user_buf,
+			 size_t count, loff_t *ppos)
+{
+	char *buf = debug_info->formatted_data;
+	ssize_t kcount;
+
+	if (count > FORMATTED_BUFFER_SIZE)
+		return -EINVAL;
+
+	kcount = simple_write_to_buffer(buf, FORMATTED_BUFFER_SIZE, ppos,
+					user_buf, count);
+	if (kcount < 0)
+		return kcount;
+
+	return parse_and_write_to_mailbox(buf, kcount);
 }
 
 static ssize_t raw_read(struct file *file, char __user *user_buf, size_t count,
@@ -203,6 +209,18 @@ static int h1_gpio_get(void *arg, u64 *val)
 
 DEFINE_DEBUGFS_ATTRIBUTE(fops_h1_gpio, h1_gpio_get, NULL, "0x%02llx\n");
 
+static ssize_t test_event_write(struct file *file, const char *user_buf,
+			 size_t count, loff_t *ppos)
+{
+	return parse_and_write_to_mailbox("00 f0 88 00 0b", 15);
+}
+
+static const struct file_operations fops_test_event = {
+	.owner = THIS_MODULE,
+	.write = test_event_write,
+	.llseek = no_llseek,
+};
+
 /**
  * wilco_ec_debugfs_probe() - Create the debugfs node
  * @pdev: The platform device, probably created in core.c
@@ -226,6 +244,8 @@ static int wilco_ec_debugfs_probe(struct platform_device *pdev)
 	debugfs_create_file("raw", 0644, debug_info->dir, NULL, &fops_raw);
 	debugfs_create_file("h1_gpio", 0444, debug_info->dir, ec,
 			    &fops_h1_gpio);
+	debugfs_create_file("test_event", 0200, debug_info->dir, ec,
+			    &fops_test_event);
 
 	return 0;
 }

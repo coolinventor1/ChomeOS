@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b331338d_82582045",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-08-16T00:31:00Z",
+      "side": 1,
+      "message": "BTW, I noted elsewhere that you\u0027re handling PS mode wrong. I\u0027ll add here (unfortunately this got through review before): the \"single station\" thing is already handled in mac80211 -- see ieee80211_recalc_ps(), and its \u0027count\u0027 check (it\u0027s counting number of running STATION interfaces).\n\nSo if you just implement sta_notify() and look for IEEE80211_CONF_CHANGE_PS, then you\u0027re set.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "b66f57321274d050a79b46008102545218dde44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

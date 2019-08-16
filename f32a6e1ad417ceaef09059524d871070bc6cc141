@@ -164,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "961ddc53_bd18d9a8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-16T06:06:21Z",
+      "side": 1,
+      "message": "If every component does not need cmdq to start, I think we should define as\n\n\tvoid (*start)(struct mtk_ddp_comp *comp);",
+      "parentUuid": "41bca0ff_8e003f6c",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dff8ab4_644e3b6d",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1

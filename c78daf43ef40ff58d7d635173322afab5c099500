@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c84f41c_c53ab1c3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-19T20:52:46Z",
+      "side": 1,
+      "message": "latest list post 2 days prior (https://patchwork.kernel.org/patch/11088913/) has 90, does that need to be updated to 77 as well?",
+      "range": {
+        "startLine": 253,
+        "startChar": 35,
+        "endLine": 253,
+        "endChar": 37
+      },
+      "revId": "c78daf43ef40ff58d7d635173322afab5c099500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "838cb12b_2b463323",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-19T19:55:43Z",
+      "side": 1,
+      "message": "Not done?",
+      "parentUuid": "8db3e2b6_ed9e755f",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb141f65_ec620113",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 4
@@ -294,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "a604e2ca_aa3af08f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-19T19:55:43Z",
+      "side": 1,
+      "message": "I mentioned this in a previous version, but instead of passing slave_id everywhere, just pass the appropriate i2c_client pointer. So delete this enum and explicitly declare each i2c dummy client in the data struct.",
+      "parentUuid": "fba72c68_553857c3",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41953f59_534c3995",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 4
@@ -469,6 +505,24 @@
     },
     {
       "key": {
+        "uuid": "29d2e518_2da98593",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-19T19:55:43Z",
+      "side": 1,
+      "message": "The BIT() macro isn\u0027t explicitly typed, although it is 32-bits long. You don\u0027t need an explicit cast to use it.\n\nBesides, you don\u0027t even use _BIT[0127] anywhere in the code and the others are only used once each. So if you _must_ avoid BIT(), just use (1 \u003c\u003c x) directly in those #defines",
+      "parentUuid": "234d1cfa_ca2fe34b",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "337bb1e2_e32dee30",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 4
@@ -501,6 +555,24 @@
       "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ae3ca47_0b7a604a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-08-19T19:55:43Z",
+      "side": 1,
+      "message": "If you\u0027re going to remove unused #defines, you should remove _all_ unused #defines, not just the ones I specifically pointed out in my review :)",
+      "parentUuid": "46996520_c8bb5be2",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

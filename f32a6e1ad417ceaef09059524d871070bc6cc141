@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "bd4f7176_99dc2228",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c448a118_aa03eb78",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ffee2a6_8d2554ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0038549_7594867f",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3e7bf6e_477bb242",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01588ce7_13dcb216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e7bf6e_477bb242",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +207,48 @@
     },
     {
       "key": {
+        "uuid": "4e9ac273_a42e6ede",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6eec11_a3ef04c4",
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9747702_54b24225",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc27e2b_50572511",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3838b002_2bd6601b",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
         "patchSetId": 1
@@ -158,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "29939848_767fa6f5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3838b002_2bd6601b",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e810b6a0_530cac10",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 1
@@ -169,6 +307,30 @@
       "writtenOn": "2019-08-15T08:28:47Z",
       "side": 1,
       "message": "remove it, instead of mtk_ddp_write_mask",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6273bd8d_6711a32a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "keep it.",
+      "parentUuid": "e810b6a0_530cac10",
       "range": {
         "startLine": 97,
         "startChar": 0,
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "17551da9_b43680e4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "keep it.",
+      "parentUuid": "8e14de50_c5c0844e",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3ca5b09_38014c9d",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 1
@@ -215,6 +401,30 @@
       "writtenOn": "2019-08-15T08:28:47Z",
       "side": 1,
       "message": "instead of mtk_ddp_write_mask",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 73
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f5b245_f37591c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "keep it.",
+      "parentUuid": "e3ca5b09_38014c9d",
       "range": {
         "startLine": 123,
         "startChar": 1,
@@ -321,6 +531,30 @@
     },
     {
       "key": {
+        "uuid": "a06fa824_a1af7331",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961ddc53_bd18d9a8",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 66
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dff8ab4_644e3b6d",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1
@@ -367,6 +601,30 @@
     },
     {
       "key": {
+        "uuid": "213c7c4a_7aae1a85",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45f932b_bee05b16",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 50
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba878152_d1b59ddb",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1
@@ -387,6 +645,30 @@
       "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83d7453_3d8b4e6b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-19T08:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba878152_d1b59ddb",
+      "range": {
+        "startLine": 262,
+        "startChar": 12,
+        "endLine": 262,
+        "endChar": 26
+      },
+      "revId": "f32a6e1ad417ceaef09059524d871070bc6cc141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

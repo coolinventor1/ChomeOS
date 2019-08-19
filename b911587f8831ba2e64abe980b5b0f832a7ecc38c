@@ -16,6 +16,24 @@
       "revId": "b911587f8831ba2e64abe980b5b0f832a7ecc38c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086f5305_6fd78208",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4965,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-19T19:48:23Z",
+      "side": 1,
+      "message": "I would preserve the original diff so if I extracted this change as a patch and compared with the original, only the meta data (e.g. line numbers) would be different and all hunks (content) are identical. This is more important for upstream patchsets than our own - so I think it\u0027s your call if you want to fix it.",
+      "parentUuid": "a0fdca52_a559c085",
+      "revId": "b911587f8831ba2e64abe980b5b0f832a7ecc38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

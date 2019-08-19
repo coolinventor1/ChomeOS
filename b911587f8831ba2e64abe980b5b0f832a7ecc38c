@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0fdca52_a559c085",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4965,
+      "author": {
+        "id": 1165609
+      },
+      "writtenOn": "2019-08-19T18:20:44Z",
+      "side": 1,
+      "message": "@Grant: this is giving me an upload error saying it shouldn\u0027t be 2 blank lines. Should I modify this, or preserve the original diff/patch?",
+      "revId": "b911587f8831ba2e64abe980b5b0f832a7ecc38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

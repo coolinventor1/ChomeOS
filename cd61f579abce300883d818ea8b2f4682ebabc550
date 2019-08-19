@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f7d5b404_305bace3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356106
+      },
+      "writtenOn": "2019-08-19T06:04:48Z",
+      "side": 1,
+      "message": "If USB host send \"global suspend\"(USB suspend signal without remote wake up), controller would drop the firmware patch and stay in very low power consumption until USB host send resume signal.\nIf USB host send \"selective suspend\"(USB suspend signal with remote wake up), controller will keep the firmware patch and able to wake up Host by USB in-band.",
+      "parentUuid": "4455b73f_b22d9ab6",
+      "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7c277a3_e8338143",
         "filename": "drivers/bluetooth/btrtl.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-02T20:59:04Z",
       "side": 1,
       "message": "Do you load a new FW every time the system resume, and this change is the save the FW in memory instead of reading it from the disk?",
+      "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c840767_b37191dd",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1356106
+      },
+      "writtenOn": "2019-08-19T06:04:48Z",
+      "side": 1,
+      "message": "yes. Because if access file system during resuming from suspend, it may meet error in request_firmware(). Actually, upstream maintainer concerns this modification, so we\u0027re still discuss with them.",
+      "parentUuid": "e7c277a3_e8338143",
       "revId": "cd61f579abce300883d818ea8b2f4682ebabc550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

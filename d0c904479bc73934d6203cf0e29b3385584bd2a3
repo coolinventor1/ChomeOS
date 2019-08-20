@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9a7a3ea_15e086ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-20T04:32:51Z",
+      "side": 1,
+      "message": "Please add:\nPorted from chromeos-3.18 commit 816d449092cc2491e419ac5a6bfc900703a2e29c",
+      "revId": "d0c904479bc73934d6203cf0e29b3385584bd2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

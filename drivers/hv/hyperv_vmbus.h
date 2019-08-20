@@ -146,8 +146,6 @@ struct hv_context {
 	*/
 	u64 guestid;
 
-	void *tsc_page;
-
 	bool synic_initialized;
 
 	void *synic_message_page[NR_CPUS];

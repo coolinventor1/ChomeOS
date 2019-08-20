@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "e6875092_7f7551b1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "The I2C index is easy for management, it is the same purpose with using i2c_client pointer, but it is easy for interface \"i2c_access_workaround(...)\" to check all the I2C slave. So I don\u0027t want to replacing the I2C index to i2c_client pointer.",
+      "parentUuid": "838cb12b_2b463323",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb141f65_ec620113",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 4
@@ -330,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "47a4af43_d069c113",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "The I2C index is easy for management, it is the same purpose with using i2c_client pointer, and it is easy for interface \"i2c_access_workaround(...)\" to check all the I2C slave. So I don\u0027t want to replacing the I2C index to i2c_client pointer.",
+      "parentUuid": "a604e2ca_aa3af08f",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41953f59_534c3995",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 4
@@ -523,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "1d0b247e_ee44b42c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "OK, I\u0027ll use (1\u003c\u003cx) to instead.",
+      "parentUuid": "29d2e518_2da98593",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "337bb1e2_e32dee30",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 4
@@ -573,6 +627,24 @@
       "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89490fe4_bf62c1b0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "OK, I\u0027ll try to remove all the unused #defines.",
+      "parentUuid": "2ae3ca47_0b7a604a",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

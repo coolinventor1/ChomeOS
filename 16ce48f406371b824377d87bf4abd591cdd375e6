@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5efe591_95b3f5ec",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc29bfe1_6ec90183",
+      "revId": "16ce48f406371b824377d87bf4abd591cdd375e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c9a766a_2bd8c941",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a556be0a_5e3b8287",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "6c9a766a_2bd8c941",
+      "revId": "16ce48f406371b824377d87bf4abd591cdd375e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fd44ef1_a851d010",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 5
@@ -47,6 +83,30 @@
       "writtenOn": "2019-08-19T19:55:43Z",
       "side": 1,
       "message": "Every call in this driver which can return an error should be checked before continuing. \n\nI don\u0027t really want to go through the whole driver to call out each one, so I\u0027ll leave that to you :)",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "16ce48f406371b824377d87bf4abd591cdd375e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cf4eca_7371b63b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T03:34:08Z",
+      "side": 1,
+      "message": "I don\u0027t agree, the I2C hardware abnormal issue can happened at any time, does that mean I need to check every each I2C operation? If that, it would be huge redundant coding check.",
+      "parentUuid": "3fd44ef1_a851d010",
       "range": {
         "startLine": 165,
         "startChar": 8,

@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "1f0c450e_458ca31e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T09:02:26Z",
+      "side": 1,
+      "message": "I\u0027ll delete it.",
+      "parentUuid": "e6875092_7f7551b1",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb141f65_ec620113",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 4
@@ -363,6 +381,24 @@
       "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b465a9_a1ca91ef",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2019-08-20T09:02:26Z",
+      "side": 1,
+      "message": "OK, I\u0027ll remove it at next patchset.",
+      "parentUuid": "47a4af43_d069c113",
+      "revId": "f1c277d87bc00c92eae3cb2324de5ba6b032c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

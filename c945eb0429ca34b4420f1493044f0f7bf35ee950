@@ -46,6 +46,30 @@
       "revId": "c945eb0429ca34b4420f1493044f0f7bf35ee950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd699c4_7efaae34",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-08-21T16:45:43Z",
+      "side": 0,
+      "message": "ah, that\u0027s fine. can you add BACKPORT: to the beginning of the commit subject. Then add a paragraph explaining what had to be backported. These comments help when doing a kernel rebase.",
+      "parentUuid": "297b81a4_d58ca0da",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "c945eb0429ca34b4420f1493044f0f7bf35ee950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

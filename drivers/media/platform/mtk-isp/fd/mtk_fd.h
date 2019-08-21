@@ -85,8 +85,12 @@ enum fd_scp_cmd {
 	FD_CMD_ENQUEUE,
 };
 
+struct fd_face_result {
+	char data[16];
+};
+
 struct fd_user_output {
-	__u64 results[MAX_FD_SEL_NUM];
+	struct fd_face_result results[MAX_FD_SEL_NUM];
 	__u16 number;
 };
 

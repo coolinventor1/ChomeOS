@@ -10,7 +10,7 @@
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
-#include <linux/platform_data/mtk_scp.h>
+#include <linux/remoteproc/mtk_scp.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
@@ -240,7 +240,6 @@ static void mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
 	struct mtk_fd_ctx *ctx;
 	struct device *dev = &fd_dev->pdev->dev;
-	struct vb2_buffer *src_vb, *dst_vb;
 	struct vb2_v4l2_buffer *src_vbuf = NULL, *dst_vbuf = NULL;
 
 	ctx = v4l2_m2m_get_curr_priv(fd_dev->m2m_dev);
@@ -249,15 +248,13 @@ static void mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
 		return;
 	}
 
-	src_vb = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
-	if (WARN_ON(!src_vb))
+	src_vbuf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
+	if (WARN_ON(!src_vbuf))
 		return;
-	src_vbuf = to_vb2_v4l2_buffer(src_vb);
 
-	dst_vb = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-	if (WARN_ON(!dst_vb))
+	dst_vbuf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
+	if (WARN_ON(!dst_vbuf))
 		return;
-	dst_vbuf = to_vb2_v4l2_buffer(dst_vb);
 
 	dst_vbuf->vb2_buf.timestamp = src_vbuf->vb2_buf.timestamp;
 	dst_vbuf->timecode = src_vbuf->timecode;
@@ -409,7 +406,7 @@ static int mtk_fd_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 static void mtk_fd_vb2_stop_streaming(struct vb2_queue *vq)
 {
 	struct mtk_fd_ctx *ctx = vb2_get_drv_priv(vq);
-	struct vb2_buffer *vb;
+	struct vb2_v4l2_buffer *vb;
 
 	if (V4L2_TYPE_IS_OUTPUT(vq->type))
 		vb = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
@@ -417,7 +414,7 @@ static void mtk_fd_vb2_stop_streaming(struct vb2_queue *vq)
 		vb = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
 
 	while (vb) {
-		v4l2_m2m_buf_done(to_vb2_v4l2_buffer(vb), VB2_BUF_STATE_ERROR);
+		v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);
 		if (V4L2_TYPE_IS_OUTPUT(vq->type))
 			vb = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
 		else
@@ -604,7 +601,7 @@ static const struct vb2_ops mtk_fd_vb2_ops = {
 
 static const struct v4l2_ioctl_ops mtk_fd_v4l2_video_out_ioctl_ops = {
 	.vidioc_querycap = mtk_fd_m2m_querycap,
-	.vidioc_enum_fmt_vid_out_mplane = mtk_fd_m2m_enum_fmt_out_mp,
+	.vidioc_enum_fmt_vid_out = mtk_fd_m2m_enum_fmt_out_mp,
 	.vidioc_g_fmt_vid_out_mplane = mtk_fd_m2m_g_fmt_out_mp,
 	.vidioc_s_fmt_vid_out_mplane = mtk_fd_m2m_s_fmt_out_mp,
 	.vidioc_try_fmt_vid_out_mplane = mtk_fd_m2m_try_fmt_out_mp,
@@ -1100,8 +1097,8 @@ static int mtk_fd_hw_get_scp_mem(struct mtk_fd_hw *fd_hw,
 	dma_addr_t addr;
 	u32 size;
 
-	scp_mem->scp_addr = scp_get_reserve_mem_phys(SCP_FD_MEM_ID);
-	size = scp_get_reserve_mem_size(SCP_FD_MEM_ID);
+	scp_mem->scp_addr = scp_get_reserved_mem_phys(SCP_FD_MEM_ID);
+	size = scp_get_reserved_mem_size(SCP_FD_MEM_ID);
 	if (!scp_mem->scp_addr || !size)
 		return -EPROBE_DEFER;
 

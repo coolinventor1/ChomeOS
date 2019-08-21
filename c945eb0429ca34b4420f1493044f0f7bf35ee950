@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24907b44_983574d8",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-08-21T15:56:22Z",
+      "side": 0,
+      "message": "these changes don\u0027t seem to be part of the patch. Did you need to BACKPORT something?",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "c945eb0429ca34b4420f1493044f0f7bf35ee950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

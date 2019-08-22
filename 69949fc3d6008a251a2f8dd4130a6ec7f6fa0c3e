@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "761d68b7_4aff0c92",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-08-22T07:47:23Z",
+      "side": 0,
+      "message": "do not change",
+      "revId": "69949fc3d6008a251a2f8dd4130a6ec7f6fa0c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

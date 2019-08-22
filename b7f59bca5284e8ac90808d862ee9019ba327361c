@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e8aa972_883afc67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:41:59Z",
+      "side": 1,
+      "message": "drop this blank line?",
+      "revId": "b7f59bca5284e8ac90808d862ee9019ba327361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d386ece8_9d94f4af",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:41:59Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused why you can\u0027t use mtk_crtc-\u003ecmdq_client (but I didn\u0027t try to understand how the structures are put together, just wondering if we need a new variable, really).",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "b7f59bca5284e8ac90808d862ee9019ba327361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

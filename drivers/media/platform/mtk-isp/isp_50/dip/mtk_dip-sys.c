@@ -203,9 +203,6 @@ static void mtk_dip_notify(struct mtk_dip_request *req)
 	else
 		vbf_state = VB2_BUF_STATE_ERROR;
 
-	pm_runtime_mark_last_busy(dip_dev->dev);
-	pm_runtime_put_autosuspend(dip_dev->dev);
-
 	/*
 	 * The job may be aleady removed by streamoff, so I need to check
 	 * it by id here.
@@ -285,7 +282,6 @@ static void dip_runner_func(struct work_struct *work)
 	 * Call MDP/GCE API to do HW excecution
 	 * Pass the framejob to MDP driver
 	 */
-	pm_runtime_get_sync(dip_dev->dev);
 	mdp_cmdq_sendtask(dip_dev->mdp_pdev, config_data,
 			  &req->img_fparam.frameparam, NULL, false,
 			  dip_mdp_cb_func, req);
@@ -488,8 +484,6 @@ static int mtk_dip_hw_connect(struct mtk_dip_dev *dip_dev)
 			__func__, ret);
 		return -EBUSY;
 	}
-	pm_runtime_mark_last_busy(dip_dev->dev);
-	pm_runtime_put_autosuspend(dip_dev->dev);
 
 	return 0;
 }
@@ -507,6 +501,8 @@ static void mtk_dip_hw_disconnect(struct mtk_dip_dev *dip_dev)
 			"%s: SCP IMG_IPI_DEINIT failed(%d)\n", __func__, ret);
 
 	scp_ipi_unregister(dip_dev->scp_pdev, SCP_IPI_DIP);
+
+	pm_runtime_put(dip_dev->dev);
 }
 
 int mtk_dip_hw_streamon(struct mtk_dip_pipe *pipe)

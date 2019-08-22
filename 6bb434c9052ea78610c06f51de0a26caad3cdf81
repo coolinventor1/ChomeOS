@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbab2064_2c915a1b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "I wonder, should you convert all rdma_update_bits to mtk_ddp_write_mask and get rid of rdma_update_bits function above?",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad7d81a_e1429a7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "struct cmdq_pkt, and avoid the cast below.",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e76123c_68edd6fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "Not sure if that\u0027s going to work, but can you do this instead?\n\nif (IS_ENABLED(CONFIG_MTK_CMDQ) \u0026\u0026 cmdq_pkt)\n\nThe code for cmdq_pkt_write should not be generated if CONFIG_MTK_CMDQ is disabled, so the linker won\u0027t try to find cmdq_pkt_write.",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9acd63b_ef9df388",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "cast is not needed, anyway (whether or not you change the type above).",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210cff8f_d40bce92",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "This should be outside the if block",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7f282b_23b2c86a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "readl returns a u32, use that.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fd84de_40ade4b5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "Why? Sounds like this should be in another change, this almost looks sneaky ,-P",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3777a9c5_35c5d61f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "Yeah, I understand... but I wouldn\u0027t do that change and the one above.",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df13ff7_4a6a2365",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:21:12Z",
+      "side": 1,
+      "message": "If you do that, why don\u0027t you use it in the callback instead of void *?",
+      "revId": "6bb434c9052ea78610c06f51de0a26caad3cdf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

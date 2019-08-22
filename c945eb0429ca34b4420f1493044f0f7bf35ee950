@@ -70,6 +70,30 @@
       "revId": "c945eb0429ca34b4420f1493044f0f7bf35ee950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afa2980_c82c97cf",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2019-08-22T02:48:50Z",
+      "side": 0,
+      "message": "Done. thank you for the tip!",
+      "parentUuid": "7dd699c4_7efaae34",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "c945eb0429ca34b4420f1493044f0f7bf35ee950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

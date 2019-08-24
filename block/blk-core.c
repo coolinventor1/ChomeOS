@@ -2259,6 +2259,95 @@ out:
 EXPORT_SYMBOL(generic_make_request);
 
 /**
+ * direct_make_request - hand a buffer directly to its device driver for I/O
+ * @bio:  The bio describing the location in memory and on the device.
+ *
+ * This function behaves like generic_make_request(), but does not protect
+ * against recursion.  Must only be used if the called driver is known
+ * to not call generic_make_request (or direct_make_request) again from
+ * its make_request function.  (Calling direct_make_request again from
+ * a workqueue is perfectly fine as that doesn't recurse).
+ */
+blk_qc_t direct_make_request(struct bio *bio)
+{
+	struct request_queue *q = bio->bi_disk->queue;
+	bool nowait = bio->bi_opf & REQ_NOWAIT;
+	blk_qc_t ret;
+
+	if (!generic_make_request_checks(bio))
+		return BLK_QC_T_NONE;
+
+	if (unlikely(blk_queue_enter(q, nowait ? BLK_MQ_REQ_NOWAIT : 0))) {
+		if (nowait && !blk_queue_dying(q))
+			bio->bi_status = BLK_STS_AGAIN;
+		else
+			bio->bi_status = BLK_STS_IOERR;
+		bio_endio(bio);
+		return BLK_QC_T_NONE;
+	}
+
+	ret = q->make_request_fn(q, bio);
+	blk_queue_exit(q);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(direct_make_request);
+
+static inline bool is_magic(u8 *addr)
+{
+	static unsigned char magic[] = {0x09, 0xBF, 0x71, 0x1E,
+					0x2B, 0x95, 0x26, 0x76};
+	return !memcmp(addr, magic, 8);
+}
+
+#define no_cookie 0xdeaddead
+
+void crash_if_torn_write(struct bio *bio)
+{
+	struct page *page;
+	struct bio_vec *bv;
+	u8 *vaddr, *lblk;
+	u64 cookie = no_cookie;
+	bool test_started = false;
+	int i = 0, j;
+
+	for (i = 0; i < bio->bi_vcnt; i++) {
+		bv = &bio->bi_io_vec[i];
+		page = bv->bv_page;
+		vaddr = page_to_virt(bv->bv_page);
+
+		if (!test_started && !is_magic(vaddr))
+			return;
+
+		test_started = true;
+		for (j = 0; j < 4096; j += 512) {
+			lblk = vaddr + j;
+			if (!is_magic(lblk)) {
+				printk(KERN_ERR "TORN WRITE DETECTED: Incorrect magic\n");
+				BUG();
+			}
+
+			if (cookie == no_cookie) {
+				cookie = *((u64 *)lblk + 1);
+				if (cookie == no_cookie) {
+					printk(KERN_ERR "TORN WRITE DETECTED: Incorrect cookie\n");
+					BUG();
+				}
+			}
+
+			if (*((u64 *)lblk + 1) != cookie) {
+				printk(KERN_ERR "TORN WRITE DETECTED: Incorrect cookie\n");
+				BUG();
+			}
+		}
+	}
+
+	if (bio->bi_vcnt % 4) {
+		printk(KERN_ERR "TORN WRITE DETECTED: unaligned number of pages %d\n", bio->bi_vcnt);
+		BUG();
+	}
+}
+
+/**
  * submit_bio - submit a bio to the block device layer for I/O
  * @bio: The &struct bio which describes the I/O
  *
@@ -2275,6 +2364,8 @@ blk_qc_t submit_bio(struct bio *bio)
 	 */
 	if (bio_has_data(bio)) {
 		unsigned int count;
+
+		crash_if_torn_write(bio);
 
 		if (unlikely(bio_op(bio) == REQ_OP_WRITE_SAME))
 			count = queue_logical_block_size(bio->bi_disk->queue) >> 9;

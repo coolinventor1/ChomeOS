@@ -46,6 +46,30 @@
       "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d60ebac_7edfe596",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-26T22:53:03Z",
+      "side": 1,
+      "message": "Unless you can find evidence \"/8\" wrong, stick with what the realtek source is doing, especially if it matches current upstream driver. It\u0027s very likely correct.\n\nI\u0027m wondering if the 16*1024 or 32*1024 RX buffer sizes are to support \"LRO\" (Large packet Receive Offload).",
+      "parentUuid": "ebac7d18_c2e7a89b",
+      "range": {
+        "startLine": 2415,
+        "startChar": 10,
+        "endLine": 2415,
+        "endChar": 22
+      },
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

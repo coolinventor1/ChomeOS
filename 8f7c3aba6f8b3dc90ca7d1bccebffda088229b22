@@ -22,6 +22,30 @@
       "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebac7d18_c2e7a89b",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-08-26T21:23:35Z",
+      "side": 1,
+      "message": "on further thought: RTL_VERSION-03,04,05,06,08,09 all have the same |rx_buf_sz| (32*1024) , so perhaps the divisors should remain as they are (earlier agg_buf_sz  was 16 * 1024).",
+      "parentUuid": "6a737841_75e4c620",
+      "range": {
+        "startLine": 2415,
+        "startChar": 10,
+        "endLine": 2415,
+        "endChar": 22
+      },
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

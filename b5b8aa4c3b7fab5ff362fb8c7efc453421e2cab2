@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "341f1868_37af5c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-08-26T22:16:02Z",
+      "side": 1,
+      "message": "Looks like this patch should be sent upstream (when it is ready), and picked as FROMGIT/FROMLIST.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "b5b8aa4c3b7fab5ff362fb8c7efc453421e2cab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ec7aa6_72da6538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-08-26T22:16:02Z",
+      "side": 1,
+      "message": "nit: judging from the git log this should be \"Bluetooth: hci_bcm\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "b5b8aa4c3b7fab5ff362fb8c7efc453421e2cab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05997de2_b4462064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-08-26T22:16:02Z",
+      "side": 1,
+      "message": "Slightly more concise: \"Add support for reading the GPIO configuration for Broadcom Bluetooth controllers (UART) from the device tree.\" (or something along these lines).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "b5b8aa4c3b7fab5ff362fb8c7efc453421e2cab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

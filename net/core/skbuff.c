@@ -4828,12 +4828,18 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
 	if (skb_cloned(to))
 		return false;
 
+	trace_printk("%s tailroom %d %d\n", __func__, len, (int)skb_tailroom(to));
 	if (len <= skb_tailroom(to)) {
+		trace_printk("%s before head %px tail %d %px\n",
+			__func__, to->head, to->tail, skb_tail_pointer(to));
 		if (len)
 			BUG_ON(skb_copy_bits(from, 0, skb_put(to, len), len));
+		trace_printk("%s after tail %d %px\n", __func__, to->tail, skb_tail_pointer(to));
 		*delta_truesize = 0;
 		return true;
 	}
+
+	trace_printk("%s !tailroom\n", __func__);
 
 	to_shinfo = skb_shinfo(to);
 	from_shinfo = skb_shinfo(from);
@@ -4890,6 +4896,11 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
 	to->data_len += len;
 
 	*delta_truesize = delta;
+
+	trace_printk("%s %p to->len=%d %*phN\n",
+		__func__, to, to->len,
+		min((int)to->len, 64), to->data);
+
 	return true;
 }
 EXPORT_SYMBOL(skb_try_coalesce);

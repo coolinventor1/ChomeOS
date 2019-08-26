@@ -1941,6 +1941,8 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int nonblock,
 	    (sk->sk_state == TCP_ESTABLISHED))
 		sk_busy_loop(sk, nonblock);
 
+	trace_printk("%s len %zu\n", __func__, len);
+
 	lock_sock(sk);
 
 	err = -ENOTCONN;
@@ -2085,6 +2087,10 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int nonblock,
 		used = skb->len - offset;
 		if (len < used)
 			used = len;
+
+		trace_printk("%s ok_skb %p skb->len=%d (%lu) %*phN\n",
+			__func__, skb, skb->len, used,
+			min((int)skb->len, 64), skb->data);
 
 		/* Do we have urgent data here? */
 		if (tp->urg_data) {

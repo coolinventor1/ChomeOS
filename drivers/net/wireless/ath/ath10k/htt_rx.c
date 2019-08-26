@@ -1983,6 +1983,11 @@ static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 			goto err;
 	}
 
+	trace_printk("%s before %p skb->len=%d %px %px\n",
+		__func__, skb, skb->len,
+		skb->data+skb->len,
+		skb_tail_pointer(skb));
+
 	/* Strip off all headers before the MAC header before delivery to
 	 * mac80211
 	 */
@@ -2045,6 +2050,11 @@ static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 
 	if (mpdu_ranges->mpdu_range_status == HTT_RX_IND_MPDU_STATUS_TKIP_MIC_ERR)
 		rx_status->flag |= RX_FLAG_MMIC_ERROR;
+
+	trace_printk("%s %p skb->len=%d %px %px\n",
+		__func__, skb, skb->len,
+		skb->data+skb->len,
+		skb_tail_pointer(skb));
 
 	ieee80211_rx_ni(ar->hw, skb);
 
@@ -2921,6 +2931,11 @@ void ath10k_htt_htc_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 {
 	bool release;
 
+	trace_printk("%s %p skb->len=%d %px %px\n",
+		__func__, skb, skb->len,
+		skb->data+skb->len,
+		skb_tail_pointer(skb));
+
 	release = ath10k_htt_t2h_msg_handler(ar, skb);
 
 	/* Free the indication buffer */
@@ -3294,6 +3309,11 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 	/* confirm alignment */
 	if (!IS_ALIGNED((unsigned long)skb->data, 4))
 		ath10k_warn(ar, "unaligned htt message, expect trouble\n");
+
+	trace_printk("%s %p skb->len=%d %px %px\n",
+		__func__, skb, skb->len,
+		skb->data+skb->len,
+		skb_tail_pointer(skb));
 
 	ath10k_dbg(ar, ATH10K_DBG_HTT, "htt rx, msg_type: 0x%0X\n",
 		   resp->hdr.msg_type);

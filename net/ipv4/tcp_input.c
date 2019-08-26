@@ -4372,6 +4372,13 @@ static bool tcp_try_coalesce(struct sock *sk,
 		return false;
 #endif
 
+	trace_printk("%s %px from->len=%d %*phN\n",
+		__func__, from->data, from->len,
+		min((int)from->len, 64), from->data);
+	trace_printk("%s %px pre to->len=%d %*phN\n",
+		__func__, to->data, to->len,
+		min((int)to->len, 64), to->data);
+
 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
 		return false;
 
@@ -4387,6 +4394,10 @@ static bool tcp_try_coalesce(struct sock *sk,
 		to->tstamp = from->tstamp;
 		skb_hwtstamps(to)->hwtstamp = skb_hwtstamps(from)->hwtstamp;
 	}
+
+	trace_printk("%s %px to->len=%d %*phN\n",
+		__func__, to->data, to->len,
+		min((int)to->len, 64), to->data);
 
 	return true;
 }
@@ -4631,6 +4642,11 @@ static int __must_check tcp_queue_rcv(struct sock *sk, struct sk_buff *skb, int 
 	struct sk_buff *tail = skb_peek_tail(&sk->sk_receive_queue);
 
 	__skb_pull(skb, hdrlen);
+
+	trace_printk("%s %p skb->len=%d %*phN\n",
+		__func__, skb, skb->len,
+		min((int)skb->len, 64), skb->data);
+
 	eaten = (tail &&
 		 tcp_try_coalesce(sk, tail,
 				  skb, fragstolen)) ? 1 : 0;
@@ -4721,6 +4737,10 @@ static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
 	tcp_ecn_accept_cwr(sk, skb);
 
 	tp->rx_opt.dsack = 0;
+
+	trace_printk("%s %p skb->len=%d %*phN\n",
+		__func__, skb, skb->len,
+		min((int)skb->len, 64), skb->data);
 
 	/*  Queue data for delivery to the user.
 	 *  Packets in sequence go to the receive queue.
@@ -5507,6 +5527,13 @@ void tcp_rcv_established(struct sock *sk, struct sk_buff *skb)
 
 	/* TCP congestion window tracking */
 	trace_tcp_probe(sk, skb);
+
+	trace_printk("%s %p skb->len=%d %*phN\n",
+		__func__, skb, skb->len,
+		min((int)skb->len, 64), skb->data);
+
+	if (skb->len == 33)
+		WARN_ON_ONCE(skb->data+skb->len != skb_tail_pointer(skb));
 
 	tcp_mstamp_refresh(tp);
 	if (unlikely(!sk->sk_rx_dst))

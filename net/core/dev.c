@@ -5025,6 +5025,11 @@ static int __netif_receive_skb(struct sk_buff *skb)
 {
 	int ret;
 
+	trace_printk("%s %p skb->len=%d %px %px\n",
+		__func__, skb, skb->len,
+		skb->data+skb->len,
+		skb_tail_pointer(skb));
+
 	if (sk_memalloc_socks() && skb_pfmemalloc(skb)) {
 		unsigned int noreclaim_flag;
 

@@ -384,9 +384,13 @@ static int ath10k_sdio_mbox_rx_process_packet(struct ath10k *ar,
 	u16 payload_len;
 	u8 *trailer;
 	int ret;
+	int newlen;
 
 	payload_len = le16_to_cpu(htc_hdr->len);
-	skb->len = payload_len + sizeof(struct ath10k_htc_hdr);
+	/* HACK */
+	newlen = payload_len + sizeof(struct ath10k_htc_hdr);
+	if (!WARN_ON_ONCE(newlen < skb->len))
+		skb_put(skb, newlen - skb->len);
 
 	if (trailer_present) {
 		trailer = skb->data + sizeof(*htc_hdr) +

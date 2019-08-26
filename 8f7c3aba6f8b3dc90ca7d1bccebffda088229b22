@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a737841_75e4c620",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-08-26T21:19:19Z",
+      "side": 1,
+      "message": "open: not sure if this divisor should no longer be different, especially since we are not using agg_buf_sz here anymore. This is how the code is in the realtek source.",
+      "range": {
+        "startLine": 2415,
+        "startChar": 10,
+        "endLine": 2415,
+        "endChar": 22
+      },
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

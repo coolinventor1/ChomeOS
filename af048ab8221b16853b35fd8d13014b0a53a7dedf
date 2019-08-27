@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fd0ff273_74fd1ac6",
+        "filename": "drivers/staging/media/hantro/hantro.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81162b10_4cd4897c",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72d6093d_c03d12be",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb699c3_668d5b8b",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d6093d_c03d12be",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ab0231ee_905f64d8",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabcb84f_5595ddc2",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c704e8f_4764c2bd",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654d2c7b_f3ba9f07",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c704e8f_4764c2bd",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "840db912_0f8fcd5b",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8eb16a5_9f8a6781",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6509bc5c_a086dd18",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c4f2dd9b_32f91630",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6509bc5c_a086dd18",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b829c397_bba04cdd",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60888a31_3673d4fb",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b829c397_bba04cdd",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "53370fac_447b1560",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cce265c_dcbe9405",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 3
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afa10a53_92d8077c",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -158,6 +308,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1471f578_5fc506c8",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "indeed",
+      "parentUuid": "afa10a53_92d8077c",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "623b99ce_bac964f9",
+        "filename": "drivers/staging/media/hantro/hantro_h1_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892d7337_ac261049",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65cb4e85_a46e745b",
         "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
         "patchSetId": 2
@@ -192,6 +378,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb7ab8a_4c1ef5bb",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cb4e85_a46e745b",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "da5601b0_7710ada2",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa86ba7_3db7925e",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f10a1b9e_77ee4115",
         "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
         "patchSetId": 2
@@ -226,6 +448,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee717c30_eb5c9698",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f10a1b9e_77ee4115",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "82a84a4a_f18e0371",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da3e7b4_f6ecf6a2",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79d1097a_dc448b2f",
         "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
         "patchSetId": 2
@@ -260,6 +518,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8e609b_416541b2",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d1097a_dc448b2f",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +556,24 @@
     },
     {
       "key": {
+        "uuid": "e58ed633_4b9a7f4c",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699e3a6a_3ef9e3d9",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77ff1b97_981b7f17",
         "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
         "patchSetId": 2
@@ -297,6 +591,24 @@
     },
     {
       "key": {
+        "uuid": "246f2103_d6652021",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ff1b97_981b7f17",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0a3de78_1477d1a9",
         "filename": "drivers/staging/media/hantro/hantro_vp8.c",
         "patchSetId": 2
@@ -311,6 +623,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedc193f_c715b370",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a3de78_1477d1a9",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -337,6 +667,30 @@
     },
     {
       "key": {
+        "uuid": "be290ab3_d75d08ee",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Those functions are called in \"hantro_vp8_enc_init\" and \"hantro_vp8_enc_exit\" functions.\nEach are called 5 times.\nFunction moved to hantro/hantro_h1_vp8_enc.c",
+      "parentUuid": "3c462539_bc2b7b13",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b48a4b62_0c8339e3",
         "filename": "drivers/staging/media/hantro/hantro_vp8.c",
         "patchSetId": 2
@@ -357,6 +711,30 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e710dd_3efb9ae5",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "To match the decoder style, those functions were added here instead of \"hantro_h1_vp8_enc.c\".\nFunctions moved to \"hantro_h1_vp8_enc.c\".",
+      "parentUuid": "b48a4b62_0c8339e3",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -383,6 +761,30 @@
     },
     {
       "key": {
+        "uuid": "40823ab4_8276b4a8",
+        "filename": "drivers/staging/media/hantro/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Added done calling function in hantro_irq_done function in hantro_drv.c",
+      "parentUuid": "4d05c946_f5658c55",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4e3239d_751960f5",
         "filename": "drivers/staging/media/hantro/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -397,6 +799,24 @@
       "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0817d854_d67af717",
+        "filename": "drivers/staging/media/hantro/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-27T03:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e3239d_751960f5",
+      "revId": "af048ab8221b16853b35fd8d13014b0a53a7dedf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

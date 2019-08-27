@@ -20,11 +20,12 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *pipe,
 		      struct media_device *media_dev,
 		      struct v4l2_device *v4l2_dev)
 {
-	int ret, i, count = 0;
+	int ret, i;
 
 	pipe->dip_dev = dip_dev;
 	pipe->desc = setting;
-	pipe->num_nodes = MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM;
+	pipe->nodes_enabled = 0;
+	pipe->nodes_streaming = 0;
 
 	atomic_set(&pipe->pipe_job_sequence, 0);
 	INIT_LIST_HEAD(&pipe->pipe_job_running_list);
@@ -32,63 +33,28 @@ int mtk_dip_pipe_init(struct mtk_dip_pipe *pipe,
 	spin_lock_init(&pipe->job_lock);
 	mutex_init(&pipe->lock);
 
-	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
-		if (i < MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM) {
-			pipe->nodes[i].desc =
-			&pipe->desc->output_queue_descs[i];
-		} else {
-			int cap_idx = i - MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM;
-
-			pipe->nodes[i].desc =
-				&pipe->desc->capture_queue_descs[cap_idx];
-		}
-
-		pipe->nodes[i].flags =
-			pipe->nodes[i].desc->flags;
-		atomic_set(&pipe->nodes[i].sequence, 0);
+	for (i = 0; i < pipe->desc->total_queues; i++) {
+		pipe->nodes[i].desc = &pipe->desc->queue_descs[i];
+		pipe->nodes[i].flags = pipe->nodes[i].desc->flags;
 		spin_lock_init(&pipe->nodes[i].buf_list_lock);
 		INIT_LIST_HEAD(&pipe->nodes[i].buf_list);
 
 		if (pipe->nodes[i].flags & MEDIA_LNK_FL_ENABLED)
-			count++;
+			pipe->nodes_enabled |= 1 << i;
 
 		pipe->nodes[i].crop.left = 0;
 		pipe->nodes[i].crop.top = 0;
+		pipe->nodes[i].crop.width =
+			pipe->nodes[i].desc->frmsizeenum->stepwise.max_width;
+		pipe->nodes[i].crop.height =
+			pipe->nodes[i].desc->frmsizeenum->stepwise.max_height;
 		pipe->nodes[i].compose.left = 0;
 		pipe->nodes[i].compose.top = 0;
-
-		if (V4L2_TYPE_IS_OUTPUT(pipe->nodes[i].desc->buf_type)) {
-			pipe->nodes[i].crop.width =
-				MTK_DIP_OUTPUT_MAX_WIDTH;
-			pipe->nodes[i].crop.height =
-				MTK_DIP_OUTPUT_MAX_HEIGHT;
-			pipe->nodes[i].compose.width =
-				MTK_DIP_OUTPUT_MAX_WIDTH;
-			pipe->nodes[i].compose.height =
-				MTK_DIP_OUTPUT_MAX_HEIGHT;
-		} else {
-			pipe->nodes[i].crop.width =
-				MTK_DIP_CAPTURE_MAX_WIDTH;
-			pipe->nodes[i].crop.height =
-				MTK_DIP_CAPTURE_MAX_HEIGHT;
-			pipe->nodes[i].compose.width =
-				MTK_DIP_CAPTURE_MAX_WIDTH;
-			pipe->nodes[i].compose.height =
-				MTK_DIP_CAPTURE_MAX_HEIGHT;
-		}
+		pipe->nodes[i].compose.width =
+			pipe->nodes[i].desc->frmsizeenum->stepwise.max_width;
+		pipe->nodes[i].compose.height =
+			pipe->nodes[i].desc->frmsizeenum->stepwise.max_height;
 	}
-
-	if (pipe->desc->master >= 0 &&
-	    pipe->desc->master < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM) {
-		if (!(pipe->nodes[pipe->desc->master].flags &
-		    MEDIA_LNK_FL_ENABLED))
-			count++;
-
-		pipe->nodes[pipe->desc->master].flags |=
-			MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE;
-	}
-
-	atomic_set(&pipe->cnt_nodes_not_streaming, count);
 
 	ret = mtk_dip_pipe_v4l2_register(pipe, media_dev, v4l2_dev);
 	if (ret) {
@@ -140,6 +106,17 @@ mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *pipe, int pipe_job_id)
 	return NULL;
 }
 
+void mtk_dip_pipe_remove_job_info(struct mtk_dip_request *req)
+{
+	spin_lock(&req->dip_pipe->job_lock);
+	list_del(&req->job_info.list);
+	req->dip_pipe->num_jobs = req->dip_pipe->num_jobs - 1;
+	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
+		"%s:%s: num of running jobs(%d)\n", __func__,
+		req->dip_pipe->desc->name, req->dip_pipe->num_jobs);
+	spin_unlock(&req->dip_pipe->job_lock);
+}
+
 void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 			    struct mtk_dip_pipe_job_info *job_info)
 {
@@ -148,7 +125,7 @@ void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 	dev_dbg(&pipe->dip_dev->pdev->dev, "%s:%s: pipe-job(%p),id(%d)\n",
 		__func__, pipe->desc->name, job_info, job_info->id);
 
-	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM ; i++) {
+	for (i = 0; i < pipe->desc->total_queues ; i++) {
 		if (job_info->buf_map[i])
 			dev_dbg(&pipe->dip_dev->pdev->dev, "%s:%s:buf(%p)\n",
 				pipe->desc->name, pipe->nodes[i].desc->name,
@@ -156,33 +133,24 @@ void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 	}
 }
 
-int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
-			    unsigned int pipe_job_info_id,
-			    enum vb2_buffer_state vbf_state)
+void mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
+			     enum vb2_buffer_state vbf_state)
 {
-	struct mtk_dip_pipe_job_info *job_info;
+	struct mtk_dip_pipe *pipe = req->dip_pipe;
+	struct mtk_dip_pipe_job_info *job_info = &req->job_info;
 	struct mtk_dip_dev_buffer *in_buf;
-	int i, num_running_jobs;
+	int i;
 
-	job_info = mtk_dip_pipe_get_running_job_info(pipe, pipe_job_info_id);
 	in_buf = job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT];
 
-	spin_lock(&pipe->job_lock);
-	list_del(&job_info->list);
-	num_running_jobs = --pipe->num_jobs;
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s: num of running jobs(%d)\n",
-		__func__, pipe->desc->name, pipe->num_jobs);
-	spin_unlock(&pipe->job_lock);
-
-	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
+	for (i = 0; i < pipe->desc->total_queues; i++) {
 		struct mtk_dip_dev_buffer *dev_buf = job_info->buf_map[i];
 		struct mtk_dip_video_device *node;
 
 		if (!dev_buf)
 			continue;
 
-		if (in_buf && dev_buf != in_buf)
+		if (dev_buf != in_buf)
 			dev_buf->vbb.vb2_buf.timestamp =
 				in_buf->vbb.vb2_buf.timestamp;
 
@@ -200,74 +168,22 @@ int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
 	}
 
 	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s: finished job id(%d), vbf_state(%d), running jobs(%d)\n",
-		__func__, pipe->desc->name, pipe_job_info_id, vbf_state,
-		num_running_jobs);
-
-	return 0;
+		"%s:%s: finished job id(%d), vbf_state(%d)\n",
+		__func__, pipe->desc->name, req->job_info.id, vbf_state);
 }
 
-static __u32 get_pixel_byte_by_fmt(__u32 pix_fmt)
+static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
+				    const struct mtk_dip_dev_format *fmt,
+				    unsigned int plane)
 {
-	switch (pix_fmt) {
-	case V4L2_PIX_FMT_MTISP_SBGGR10:
-	case V4L2_PIX_FMT_MTISP_SGBRG10:
-	case V4L2_PIX_FMT_MTISP_SGRBG10:
-	case V4L2_PIX_FMT_MTISP_SRGGB10:
-	case V4L2_PIX_FMT_MTISP_SBGGR10F:
-	case V4L2_PIX_FMT_MTISP_SGBRG10F:
-	case V4L2_PIX_FMT_MTISP_SGRBG10F:
-	case V4L2_PIX_FMT_MTISP_SRGGB10F:
-		return 10;
-	default:
-		return 0;
-	}
-}
+	unsigned int stride;
+	unsigned int width;
 
-static __u32
-mtk_dip_pass1_cal_main_stride(__u32 width, __u32 pix_fmt)
-{
-	__u32 stride;
-	__u32 pixel_byte = get_pixel_byte_by_fmt(pix_fmt);
+	width = ALIGN(mfmt->width, 4);
+	stride = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
+	stride = DIV_ROUND_UP(stride * fmt->depth[0], 8);
 
-	width = ALIGN(width, 4);
-	stride = ALIGN(DIV_ROUND_UP(width * pixel_byte, 8), 2);
-
-	return ALIGN(stride, 4);
-}
-
-static __u32
-mtk_dip_pass1_cal_pack_stride(__u32 width, __u32 pix_fmt)
-{
-	__u32 stride;
-	__u32 pixel_byte = get_pixel_byte_by_fmt(pix_fmt);
-
-	width = ALIGN(width, 4);
-	stride = DIV_ROUND_UP(width * 3, 2);
-	stride = DIV_ROUND_UP(stride * pixel_byte, 8);
-
-	if (pix_fmt == V4L2_PIX_FMT_MTISP_SBGGR10F ||
-	    pix_fmt == V4L2_PIX_FMT_MTISP_SGBRG10F ||
-	    pix_fmt == V4L2_PIX_FMT_MTISP_SGRBG10F ||
-	    pix_fmt == V4L2_PIX_FMT_MTISP_SRGGB10F)
-		stride =  ALIGN(stride, 4);
-	else
-		stride =  ALIGN(stride, 8);
-
-	return stride;
-}
-
-static int is_stride_need_to_align(u32 format, u32 *need_aligned_fmts,
-				   int length)
-{
-	int i;
-
-	for (i = 0; i < length; i++) {
-		if (format == need_aligned_fmts[i])
-			return true;
-	}
-
-	return false;
+	return ALIGN(stride, fmt->hw_align);
 }
 
 /* Stride that is accepted by MDP HW */
@@ -344,28 +260,9 @@ static int mtk_dip_pipe_get_stride(struct mtk_dip_pipe *pipe,
 				   char *buf_name)
 {
 	int bpl;
-	u32 fmts_pass1_main[] = {
-		V4L2_PIX_FMT_MTISP_SBGGR10,
-		V4L2_PIX_FMT_MTISP_SGBRG10,
-		V4L2_PIX_FMT_MTISP_SGRBG10,
-		V4L2_PIX_FMT_MTISP_SRGGB10,
-	};
 
-	u32 fmts_pass1_pack[] = {
-		V4L2_PIX_FMT_MTISP_SBGGR10F,
-		V4L2_PIX_FMT_MTISP_SGBRG10F,
-		V4L2_PIX_FMT_MTISP_SGRBG10F,
-		V4L2_PIX_FMT_MTISP_SRGGB10F,
-	};
-
-	if (is_stride_need_to_align(mfmt->pixelformat, fmts_pass1_main,
-				    ARRAY_SIZE(fmts_pass1_main)))
-		bpl = mtk_dip_pass1_cal_main_stride(mfmt->width,
-						    mfmt->pixelformat);
-	else if (is_stride_need_to_align(mfmt->pixelformat, fmts_pass1_pack,
-					 ARRAY_SIZE(fmts_pass1_pack)))
-		bpl = mtk_dip_pass1_cal_pack_stride(mfmt->width,
-						    mfmt->pixelformat);
+	if (dfmt->hw_align)
+		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
 	else
 		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
 

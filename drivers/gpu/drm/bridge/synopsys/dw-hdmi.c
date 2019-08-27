@@ -600,22 +600,30 @@ static void hdmi_set_cts_n(struct dw_hdmi *hdmi, unsigned int cts,
 	hdmi_writeb(hdmi, n3, HDMI_AUD_N3);
 	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N3\n", n3);
 
+	printk(KERN_ERR "@@ hdmi_set_cts_n, cts = %d, n = %d\n", cts, n);
+
 	/* Must be set/cleared first */
 	hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+	printk(KERN_ERR "@@ hdmi_modb, val = 0, mask = 0x%x, reg = HDMI_AUD_CTS3\n", HDMI_AUD_CTS3_CTS_MANUAL);
 
 	/* nshift factor = 0 */
 	hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_N_SHIFT_MASK, HDMI_AUD_CTS3);
+	printk(KERN_ERR "@@ hdmi_modb, val = 0, mask = 0x%x, reg = HDMI_AUD_CTS3\n", HDMI_AUD_CTS3_N_SHIFT_MASK);
 
-	hdmi_writeb(hdmi, ((cts >> 16) & HDMI_AUD_CTS3_AUDCTS19_16_MASK) |
-		    HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+	hdmi_writeb(hdmi, ((cts >> 16) & HDMI_AUD_CTS3_AUDCTS19_16_MASK) | HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_CTS3\n", ((cts >> 16) & HDMI_AUD_CTS3_AUDCTS19_16_MASK) | HDMI_AUD_CTS3_CTS_MANUAL);
 	hdmi_writeb(hdmi, (cts >> 8) & 0xff, HDMI_AUD_CTS2);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_CTS2\n", (cts >> 8) & 0xff);
 	hdmi_writeb(hdmi, cts & 0xff, HDMI_AUD_CTS1);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_CTS1\n", cts & 0xff);
 
 	n3 |= (n >> 16) & 0x0f,
 	hdmi_writeb(hdmi, n3, HDMI_AUD_N3);
 	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N3\n", n3);
 	hdmi_writeb(hdmi, (n >> 8) & 0xff, HDMI_AUD_N2);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N2\n", (n >> 8) & 0xff);
 	hdmi_writeb(hdmi, n & 0xff, HDMI_AUD_N1);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N1\n", n & 0xff);
 }
 
 static int hdmi_match_tmds_n_table(struct dw_hdmi *hdmi, unsigned int freq,
@@ -758,6 +766,7 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 	spin_lock_irq(&hdmi->audio_lock);
 	hdmi->audio_n = n;
 	hdmi->audio_cts = cts;
+	printk(KERN_ERR "@@ n = %d, cts = %d\n", n, cts);
 	hdmi_set_cts_n(hdmi, cts, hdmi->audio_enable ? n : 0);
 	spin_unlock_irq(&hdmi->audio_lock);
 }

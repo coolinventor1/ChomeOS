@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "799254d6_a1a32ba9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-08-27T23:39:11Z",
+      "side": 1,
+      "message": "Add some sort of cq-depends?",
+      "revId": "08422f4bce1088c8bb84dd408167fc202f6e8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -594,6 +594,12 @@ static struct i2c_adapter *dw_hdmi_i2c_adapter(struct dw_hdmi *hdmi)
 static void hdmi_set_cts_n(struct dw_hdmi *hdmi, unsigned int cts,
 			   unsigned int n)
 {
+	u8 n3 = 0;
+	// should do this when version is 0x2000 ?
+	n3 = HDMI_AUD_N3_NCTS_ATOMIC_WRITE;
+	hdmi_writeb(hdmi, n3, HDMI_AUD_N3);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N3\n", n3);
+
 	/* Must be set/cleared first */
 	hdmi_modb(hdmi, 0, HDMI_AUD_CTS3_CTS_MANUAL, HDMI_AUD_CTS3);
 
@@ -605,7 +611,9 @@ static void hdmi_set_cts_n(struct dw_hdmi *hdmi, unsigned int cts,
 	hdmi_writeb(hdmi, (cts >> 8) & 0xff, HDMI_AUD_CTS2);
 	hdmi_writeb(hdmi, cts & 0xff, HDMI_AUD_CTS1);
 
-	hdmi_writeb(hdmi, (n >> 16) & 0x0f, HDMI_AUD_N3);
+	n3 |= (n >> 16) & 0x0f,
+	hdmi_writeb(hdmi, n3, HDMI_AUD_N3);
+	printk(KERN_ERR "@@ hdmi_writeb, val = 0x%x, reg = HDMI_AUD_N3\n", n3);
 	hdmi_writeb(hdmi, (n >> 8) & 0xff, HDMI_AUD_N2);
 	hdmi_writeb(hdmi, n & 0xff, HDMI_AUD_N1);
 }

@@ -809,6 +809,18 @@ static void dw_hdmi_i2s_audio_disable(struct dw_hdmi *hdmi)
 	hdmi_enable_audio_clk(hdmi, false);
 }
 
+void dw_hdmi_audio_restore(struct dw_hdmi *hdmi)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&hdmi->audio_lock, flags);
+	if (hdmi->enable_audio)
+		hdmi->enable_audio(hdmi);
+        else
+		hdmi->disable_audio(hdmi);
+	spin_unlock_irqrestore(&hdmi->audio_lock, flags);
+}
+
 void dw_hdmi_audio_enable(struct dw_hdmi *hdmi)
 {
 	unsigned long flags;
@@ -1977,9 +1989,9 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 	if (hdmi->sink_has_audio) {
 		dev_dbg(hdmi->dev, "sink has audio support\n");
 
+		dw_hdmi_audio_restore(hdmi);
 		/* HDMI Initialization Step E - Configure audio */
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
-		hdmi_enable_audio_clk(hdmi, true);
 	}
 
 	/* not for DVI mode */

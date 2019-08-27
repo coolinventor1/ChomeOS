@@ -61,10 +61,6 @@
 	};
 };
 
-&it6505dptx {
-	no-laneswap;
-};
-
 &i2c2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;

@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "84044bee_ee8783aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-27T00:24:30Z",
+      "side": 1,
+      "message": "Add rx_buf_sz field to struct r8152\n\n(This is more specific and shorter. Text below should explain what it does.)",
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3f435d_34399130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-27T00:24:30Z",
+      "side": 1,
+      "message": "tp-\u003erx_buf_sz is set according to the specific version of HW being used.\n\nagg_buf_sz was originally added to support LSO and then seems to have been coopted for LRO. But RX large buffer size can be larger than TX large buffer size with newer HW. Using larger buffers can result in fewer \"large RX packets\" processed by the rest of the networking stack to reduce RX CPU utilization.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2f251a_0a89dfd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-27T00:24:30Z",
+      "side": 1,
+      "message": "not useful - can drop this sentence I think.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b93ad95_d9f109a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-27T00:24:30Z",
+      "side": 1,
+      "message": "Can add\nReviewed-by: Grant Grundler \u003cgrundler@chromium.org\u003e",
+      "revId": "8f7c3aba6f8b3dc90ca7d1bccebffda088229b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a737841_75e4c620",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 1

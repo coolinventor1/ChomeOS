@@ -234,7 +234,15 @@ static void mtk_dip_notify(struct mtk_dip_request *req)
 	else
 		vbf_state = VB2_BUF_STATE_ERROR;
 
-	ret = mtk_dip_pipe_job_finish(pipe, iparam->index, vbf_state);
+	spin_lock(&pipe->job_lock);
+	list_del(&req->job_info.list);
+	pipe->num_jobs = pipe->num_jobs - 1;
+	dev_dbg(&pipe->dip_dev->pdev->dev,
+		"%s:%s: num of running jobs(%d)\n",
+		__func__, pipe->desc->name, pipe->num_jobs);
+	spin_unlock(&pipe->job_lock);
+
+	ret = mtk_dip_pipe_job_finish(req, vbf_state);
 	if (ret)
 		dev_dbg(&dip_dev->pdev->dev, "%s: finish CB failed(%d)\n",
 			__func__, ret);
@@ -719,43 +727,26 @@ int mtk_dip_hw_streamoff(struct mtk_dip_pipe *pipe)
 {
 	struct mtk_dip_dev *dip_dev = pipe->dip_dev;
 	struct mtk_dip_pipe_job_info *job_info;
-	struct mtk_dip_pipe_job_info *tmp_job_info;
+	struct list_head job_list = LIST_HEAD_INIT(job_list);
 	s32 count;
 	int ret;
 
 	mutex_lock(&pipe->lock);
+
 	dev_dbg(&dip_dev->pdev->dev,
 		"%s:%s: streamoff, removing all running jobs\n",
 		__func__, pipe->desc->name);
 
 	spin_lock(&pipe->job_lock);
-	list_for_each_entry_safe(job_info, tmp_job_info,
-				 &pipe->pipe_job_running_list, list) {
+	list_splice_init(&pipe->pipe_job_running_list, &job_list);
+	pipe->num_jobs = 0;
+	spin_unlock(&pipe->job_lock);
+
+	list_for_each_entry(job_info, &job_list, list) {
 		struct mtk_dip_request *req =
 			mtk_dip_pipe_job_info_to_req(job_info);
-		int i;
 
-		for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
-			struct mtk_dip_dev_buffer *dev_buf =
-				job_info->buf_map[i];
-			struct mtk_dip_video_device *node;
-
-			if (!dev_buf)
-				continue;
-
-			node = mtk_dip_vbq_to_node
-				(dev_buf->vbb.vb2_buf.vb2_queue);
-			vb2_buffer_done(&dev_buf->vbb.vb2_buf,
-					VB2_BUF_STATE_ERROR);
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s:%s: return buf, idx(%d), state(%d)\n",
-				pipe->desc->name, node->desc->name,
-				dev_buf->vbb.vb2_buf.index,
-				VB2_BUF_STATE_ERROR);
-		}
-
-		pipe->num_jobs--;
-		list_del(&job_info->list);
+		mtk_dip_pipe_job_finish(req, VB2_BUF_STATE_ERROR);
 
 		dev_dbg(&pipe->dip_dev->pdev->dev,
 			"%s:%s: not run job, id(%d), no(%d), state(%d), job cnt(%d)\n",
@@ -763,7 +754,6 @@ int mtk_dip_hw_streamoff(struct mtk_dip_pipe *pipe)
 			req->img_fparam.frameparam.frame_no,
 			VB2_BUF_STATE_ERROR, pipe->num_jobs);
 	}
-	spin_unlock(&pipe->job_lock);
 
 	ret = mtk_dip_hw_flush_pipe_jobs(pipe);
 	if (WARN_ON(ret != 0)) {
@@ -798,26 +788,6 @@ void mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
 	struct img_ipi_frameparam *frameparams = &req->img_fparam.frameparam;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	int ret;
-	struct mtk_dip_dev_buffer **map = req->job_info.buf_map;
-
-	/*
-	 * Workaround to pass v4l2 compliance test when it pass only one buffer
-	 * to DIP. The check is already done in request_validate().
-	 */
-	if (!map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT] ||
-	    (!map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE] &&
-	     !map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE] &&
-	     !map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE])) {
-		dev_dbg(&dip_dev->pdev->dev,
-			"won't trigger hw job: raw(%p), mdp0(%p), mdp1(%p), img3(%p)\n",
-			map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT],
-			map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE],
-			map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE],
-			map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE]);
-		mtk_dip_pipe_job_finish(req->dip_pipe, req->job_info.id,
-					VB2_BUF_STATE_DONE);
-		return;
-	}
 
 	mtk_dip_pipe_ipi_params_config(req);
 	frameparams->state = FRAME_STATE_INIT;

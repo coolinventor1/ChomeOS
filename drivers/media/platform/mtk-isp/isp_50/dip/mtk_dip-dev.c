@@ -156,24 +156,15 @@ void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 	}
 }
 
-int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
-			    unsigned int pipe_job_info_id,
+int mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
 			    enum vb2_buffer_state vbf_state)
 {
-	struct mtk_dip_pipe_job_info *job_info;
+	struct mtk_dip_pipe *pipe = req->dip_pipe;
+	struct mtk_dip_pipe_job_info *job_info = &req->job_info;
 	struct mtk_dip_dev_buffer *in_buf;
-	int i, num_running_jobs;
+	int i;
 
-	job_info = mtk_dip_pipe_get_running_job_info(pipe, pipe_job_info_id);
 	in_buf = job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT];
-
-	spin_lock(&pipe->job_lock);
-	list_del(&job_info->list);
-	num_running_jobs = --pipe->num_jobs;
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s: num of running jobs(%d)\n",
-		__func__, pipe->desc->name, pipe->num_jobs);
-	spin_unlock(&pipe->job_lock);
 
 	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
 		struct mtk_dip_dev_buffer *dev_buf = job_info->buf_map[i];
@@ -200,9 +191,8 @@ int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
 	}
 
 	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s: finished job id(%d), vbf_state(%d), running jobs(%d)\n",
-		__func__, pipe->desc->name, pipe_job_info_id, vbf_state,
-		num_running_jobs);
+		"%s:%s: finished job id(%d), vbf_state(%d)\n",
+		__func__, pipe->desc->name, req->job_info.id, vbf_state);
 
 	return 0;
 }

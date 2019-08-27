@@ -247,9 +247,8 @@ int mtk_dip_pipe_next_job_id(struct mtk_dip_pipe *pipe);
 void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 			    struct mtk_dip_pipe_job_info *pipe_job_info);
 
-int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
-			    unsigned int pipe_job_info_id,
-			    enum vb2_buffer_state state);
+int mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
+			    enum vb2_buffer_state vbf_state);
 
 const struct mtk_dip_dev_format *
 mtk_dip_pipe_find_fmt(struct mtk_dip_pipe *pipe,

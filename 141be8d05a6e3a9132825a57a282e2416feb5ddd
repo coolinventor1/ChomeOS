@@ -22,6 +22,30 @@
       "revId": "141be8d05a6e3a9132825a57a282e2416feb5ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdd5e8f_45dcc23b",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2019-08-28T17:11:16Z",
+      "side": 1,
+      "message": "My bad. Thanks for catching it.",
+      "parentUuid": "0f17c0fb_89bda497",
+      "range": {
+        "startLine": 1192,
+        "startChar": 18,
+        "endLine": 1192,
+        "endChar": 34
+      },
+      "revId": "141be8d05a6e3a9132825a57a282e2416feb5ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "96a3acdc3724f30aa0cc1e5337109a5d9c9ed3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4be4f70_d86aed3e",
+        "filename": "drivers/staging/media/hantro/hantro_hw.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-28T23:45:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8f7319d4_60898b57",
+      "revId": "96a3acdc3724f30aa0cc1e5337109a5d9c9ed3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

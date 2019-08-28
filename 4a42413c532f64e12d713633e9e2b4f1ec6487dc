@@ -1,0 +1,282 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7dea6_b7ae796e",
+        "filename": "drivers/staging/media/hantro/hantro.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "nit: Need 1 blank line here.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c140d960_830b99f2",
+        "filename": "drivers/staging/media/hantro/hantro.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Why do we need to move this function here?",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feea6140_96678d54",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Why do we need to move this?",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308b615f_dc303edf",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Unnecessary change.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a79094_1e725c6b",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Do we need to change this code so much? Should be enough to just change the return -EINVAL to break.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ece9580_5adfea1d",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "dev is unused",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546285d9_8a67e5bf",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need these type ops anymore with V4L2_CTRL_TYPE_PRIVATE.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005206ce_c4a1998e",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Unnecessary change.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24fc0f04_418ec7a9",
+        "filename": "drivers/staging/media/hantro/hantro_h1_regs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Can we keep this as is and just add a comment in the code that writes the registers? The code here is not incorrect and we don\u0027t want to unnecessarily diverge from upstream.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00facaba_8581ea4e",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Is the indentation good here? It shows incorrect on gerrit.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd061db4_3d5b4c73",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "nit: You could merge these 2 lines.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 34
+      },
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73d04ab_aa8546f1",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "I think the whole call fits into 80 cols.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70142d06_6d266213",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Unnecessary change.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e08e44f6_92db6837",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Note for the future: We need to convert this to the SELECTION API, as per https://hverkuil.home.xs4all.nl/codec-api/uapi/v4l/dev-encoder.html .",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde96ff1_f5ef729f",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Can we just define this next to the custom control IDs?",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b016359c_0ede0d3f",
+        "filename": "drivers/staging/media/hantro/hantro_vp8.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 1,
+      "message": "Why do we need to include this header here? We didn\u0027t make any changes in this file.",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

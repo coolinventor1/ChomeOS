@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f7319d4_60898b57",
+        "filename": "drivers/staging/media/hantro/hantro_hw.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-28T15:22:37Z",
+      "side": 0,
+      "message": "Unnecessary change.",
+      "revId": "96a3acdc3724f30aa0cc1e5337109a5d9c9ed3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

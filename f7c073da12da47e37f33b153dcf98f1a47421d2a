@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103b60fe_fd618bee",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_prime.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2019-08-28T16:57:33Z",
+      "side": 1,
+      "message": "Nit: Why not nest that second if to avoid re-checking it?",
+      "revId": "f7c073da12da47e37f33b153dcf98f1a47421d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "f7c073da12da47e37f33b153dcf98f1a47421d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e679cbcd_4bafc8a6",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_prime.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-29T04:15:54Z",
+      "side": 1,
+      "message": "I bet the compiler would actually generate exactly the same code, but David\u0027s version just looks better indeed. Let me change it.",
+      "parentUuid": "11957f81_06090ef0",
+      "revId": "f7c073da12da47e37f33b153dcf98f1a47421d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

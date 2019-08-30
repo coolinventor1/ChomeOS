@@ -48,7 +48,6 @@ struct mtk_isp_p1_device {
 	unsigned int enqueued_frame_seq_no;
 	unsigned int dequeued_frame_seq_no;
 	unsigned int composed_frame_seq_no;
-	u64 timestamp;
 	unsigned int meta0_vb2_index;
 	unsigned int meta1_vb2_index;
 	u8 sof_count;

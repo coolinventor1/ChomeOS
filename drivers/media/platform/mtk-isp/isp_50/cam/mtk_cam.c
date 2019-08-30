@@ -66,17 +66,19 @@ mtk_cam_vb2_buf_to_dev_buf(struct vb2_buffer *__vb)
 
 static void mtk_cam_dev_job_done(struct mtk_cam_dev *cam,
 				 struct mtk_cam_dev_request *req,
-				 u64 tstamp_soe, enum vb2_buffer_state state)
+				 enum vb2_buffer_state state)
 {
 	struct media_request_object *obj, *obj_prev;
 	unsigned long flags;
-	u64 tstamp_eof = ktime_get_ns();
+	u64 ts_eof = ktime_get_boot_ns();
 
 	if (!cam->streaming)
 		return;
 
-	dev_dbg(cam->dev, "job done request:%s frame_seq:%d state:%d\n",
-		req->req.debug_str, req->frame_params.frame_seq_no, state);
+	dev_dbg(cam->dev, "job done request:%s frame_seq:%dimgo:0x%x rrzo:0x%x\n",
+		req->req.debug_str, req->frame_params.frame_seq_no,
+		req->frame_params.dma_bufs[MTK_CAM_P1_MAIN_STREAM_OUT].iova,
+		req->frame_params.dma_bufs[MTK_CAM_P1_PACKED_BIN_OUT].iova);
 
 	list_for_each_entry_safe(obj, obj_prev, &req->req.objects, list) {
 		struct vb2_buffer *vb;
@@ -93,9 +95,9 @@ static void mtk_cam_dev_job_done(struct mtk_cam_dev *cam,
 		spin_unlock_irqrestore(&node->buf_list_lock, flags);
 		buf->vbb.sequence = req->frame_params.frame_seq_no;
 		if (V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type))
-			vb->timestamp = tstamp_eof;
+			vb->timestamp = ts_eof;
 		else
-			vb->timestamp = tstamp_soe;
+			vb->timestamp = req->timestamp;
 		vb2_buffer_done(&buf->vbb.vb2_buf, state);
 	}
 }
@@ -119,7 +121,7 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 		if (!vb->vb2_queue->uses_requests &&
 		    vb->index == vb2_index) {
 			dev_dbg(dev, "%s:%d:%d", __func__, node_id, vb2_index);
-			vb->timestamp = ktime_get_ns();
+			vb->timestamp = ktime_get_boot_ns();
 			/* AFO seq. num usage */
 			buf->vbb.sequence = frame_seq_no;
 			list_del(&buf->list);
@@ -130,8 +132,29 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 	spin_unlock_irqrestore(&node->buf_list_lock, flags);
 }
 
+struct mtk_cam_dev_request *mtk_cam_dev_get_req(struct mtk_cam_dev *cam,
+						unsigned int frame_seq_no)
+{
+	struct mtk_cam_dev_request *req, *req_prev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cam->running_job_lock, flags);
+	list_for_each_entry_safe(req, req_prev, &cam->running_job_list, list) {
+		dev_dbg(cam->dev, "frame_seq:%d, get frame_seq:%d\n",
+			req->frame_params.frame_seq_no, frame_seq_no);
+
+		/* Match by the en-queued request number */
+		if (req->frame_params.frame_seq_no == frame_seq_no) {
+			spin_unlock_irqrestore(&cam->running_job_lock, flags);
+			return req;
+		}
+	}
+	spin_unlock_irqrestore(&cam->running_job_lock, flags);
+
+	return NULL;
+}
 void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam,
-				   unsigned int frame_seq_no, u64 tstamp)
+				   unsigned int frame_seq_no)
 {
 	struct mtk_cam_dev_request *req, *req_prev;
 	unsigned long flags;
@@ -145,15 +168,13 @@ void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam,
 		if (req->frame_params.frame_seq_no == frame_seq_no) {
 			cam->running_job_count--;
 			/* Pass to user space */
-			mtk_cam_dev_job_done(cam, req, tstamp,
-					     VB2_BUF_STATE_DONE);
+			mtk_cam_dev_job_done(cam, req, VB2_BUF_STATE_DONE);
 			list_del(&req->list);
 			break;
 		} else if (req->frame_params.frame_seq_no < frame_seq_no) {
 			cam->running_job_count--;
 			/* Pass to user space for frame drop */
-			mtk_cam_dev_job_done(cam, req, tstamp,
-					     VB2_BUF_STATE_ERROR);
+			mtk_cam_dev_job_done(cam, req, VB2_BUF_STATE_ERROR);
 			dev_warn(cam->dev, "frame_seq:%d drop\n",
 				 req->frame_params.frame_seq_no);
 			list_del(&req->list);
@@ -231,14 +252,15 @@ static void mtk_cam_req_queue(struct media_request *req)
 					       media_dev);
 	unsigned long flags;
 
-	cam_req->buf_count = vb2_request_buffer_cnt(req);
+	/* update frame_params's dma_bufs in mtk_cam_vb2_buf_queue */
+	vb2_request_queue(req);
 
 	/* add to pending job list */
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
 	list_add_tail(&cam_req->list, &cam->pending_job_list);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
 
-	vb2_request_queue(req);
+	mtk_cam_dev_req_try_queue(cam);
 }
 
 static unsigned int get_pixel_bits(unsigned int pix_fmt)
@@ -819,9 +841,6 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	/* update buffer internal address */
 	req->frame_params.dma_bufs[buf->node_id].iova = buf->daddr;
 	req->frame_params.dma_bufs[buf->node_id].scp_addr = buf->scp_addr;
-
-	if (!--req->buf_count)
-		mtk_cam_dev_req_try_queue(cam);
 }
 
 static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
@@ -1247,7 +1266,6 @@ static const struct v4l2_file_operations mtk_cam_v4l2_fops = {
 };
 
 static const struct media_device_ops mtk_cam_media_ops = {
-	.link_notify = v4l2_pipeline_link_notify,
 	.req_alloc = mtk_cam_req_alloc,
 	.req_free = mtk_cam_req_free,
 	.req_validate = vb2_request_validate,
@@ -1355,7 +1373,7 @@ mtk_cam_video_register_device(struct mtk_cam_dev *cam,
 	vbq->ops = &mtk_cam_vb2_ops;
 	vbq->mem_ops = &vb2_dma_contig_memops;
 	vbq->buf_struct_size = sizeof(struct mtk_cam_dev_buffer);
-	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_BOOTIME;
 	if (output)
 		vbq->timestamp_flags |= V4L2_BUF_FLAG_TSTAMP_SRC_EOF;
 	else

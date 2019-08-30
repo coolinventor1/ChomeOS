@@ -7,9 +7,6 @@
 #include "mt8183-kukui.dtsi"
 
 / {
-	model = "MediaTek kodama board";
-	compatible = "google,kodama", "mediatek,mt8183";
-
 	ppvarn_lcd: ppvarn-lcd {
 		compatible = "regulator-fixed";
 		regulator-name = "ppvarn_lcd";

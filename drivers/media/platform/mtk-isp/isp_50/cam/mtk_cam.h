@@ -77,7 +77,7 @@ struct mtk_p1_frame_param {
  * @frame_work: work queue entry for frame transmission to SCP.
  * @list: List entry of the object for @struct mtk_cam_dev:
  *        pending_job_list or running_job_list.
- * @buf_count: Buffer count in this media request.
+ * @timestamp: Start of frame timestamp in ns
  *
  */
 struct mtk_cam_dev_request {
@@ -85,7 +85,7 @@ struct mtk_cam_dev_request {
 	struct mtk_p1_frame_param frame_params;
 	struct work_struct frame_work;
 	struct list_head list;
-	unsigned int buf_count;
+	u64 timestamp;
 };
 
 /*
@@ -238,8 +238,10 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam_dev,
 			       unsigned int node_id, unsigned int frame_seq_no,
 			       int vb2_index);
 void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam_dev,
-				   unsigned int frame_seq_no, u64 tstamp);
+				   unsigned int frame_seq_no);
 void mtk_cam_dev_event_frame_sync(struct mtk_cam_dev *cam_dev,
 				  unsigned int frame_seq_no);
+struct mtk_cam_dev_request *mtk_cam_dev_get_req(struct mtk_cam_dev *cam,
+						unsigned int frame_seq_no);
 
 #endif /* __MTK_CAM_H__ */

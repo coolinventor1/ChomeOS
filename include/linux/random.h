@@ -31,6 +31,16 @@ static inline void add_latent_entropy(void)
 static inline void add_latent_entropy(void) {}
 #endif
 
+#define RNG_MAX_LEN 128
+extern char bootloader_rng[RNG_MAX_LEN] __initdata;
+extern int bootloader_rng_len __initdata;
+static inline void __init add_bootloader_entropy(void)
+{
+	if (bootloader_rng_len > 0)
+		add_bootloader_randomness(bootloader_rng,
+					  bootloader_rng_len);
+}
+
 extern void add_input_randomness(unsigned int type, unsigned int code,
 				 unsigned int value) __latent_entropy;
 extern void add_interrupt_randomness(int irq, int irq_flags) __latent_entropy;

@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a9e8acb_17949946",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-30T21:55:54Z",
+      "side": 1,
+      "message": "r8152: init PLA misc regs, MAC Clk, aldps, u2p3\n\n(and drop \"Additionally, \" below.)\n\nCommit message should explain what PLA_MISC_2 and PLA_MISC_3 are setting/clearing. E.g why are they needed?",
+      "revId": "2d6611f3937fcbaa5c30dbbae1ad745ee7e3d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd0ee3e_f3997340",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-30T21:55:54Z",
+      "side": 1,
+      "message": "This is not defined the Realtek v2.12 driver. Unless we know this is what the documentation calls the register, just use Hex address.",
+      "revId": "2d6611f3937fcbaa5c30dbbae1ad745ee7e3d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9c26b1_34133552",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-30T21:55:54Z",
+      "side": 1,
+      "message": "This is not defined the Realtek v2.12 driver. Do we have a \"Programmer\u0027s Guide\" for RTL8153 that defines this register?\n\nIf not, then just take the original sequence.",
+      "revId": "2d6611f3937fcbaa5c30dbbae1ad745ee7e3d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b96236c_1dddbedf",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-30T21:55:54Z",
+      "side": 1,
+      "message": "It would be really good to add a comment to explain what this sequence actually does. Do we have a programming guide which explains the register?",
+      "range": {
+        "startLine": 3708,
+        "startChar": 0,
+        "endLine": 3710,
+        "endChar": 56
+      },
+      "revId": "2d6611f3937fcbaa5c30dbbae1ad745ee7e3d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f379939_97548693",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-30T21:55:54Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 3712,
+        "startChar": 0,
+        "endLine": 3714,
+        "endChar": 56
+      },
+      "revId": "2d6611f3937fcbaa5c30dbbae1ad745ee7e3d72f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

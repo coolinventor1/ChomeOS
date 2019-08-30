@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "00d37b97_09898390",
+        "filename": "drivers/staging/media/hantro/hantro.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-30T08:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0db4974c_267adfbd",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feea6140_96678d54",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 6
@@ -104,6 +122,24 @@
       "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c46b9c_47a230bf",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-30T08:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3b276d_1ae30045",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "Change to return EINVAL if ID is not V4L2_CID_JPEG_COMPRESSION_QUALITY.\nThat said, we probably don\u0027t need a while switch for one value.",
       "parentUuid": "65a79094_1e725c6b",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5e0004c_59a33153",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-30T08:32:12Z",
+      "side": 1,
+      "message": "The principle is to keep the code as close to upstream as possible. Would you be able to keep the original code and just replace \"return -EINVAL\" with \"break\", as I suggested, to minimize the amount of changes from upstream?",
+      "parentUuid": "a06d3cda_30d5e42d",
       "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

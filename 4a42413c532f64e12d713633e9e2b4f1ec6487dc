@@ -231,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "671d72ba_00a0bb9b",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-08-30T10:24:49Z",
+      "side": 1,
+      "message": "Returned to it\u0027s original form.",
+      "parentUuid": "a5e0004c_59a33153",
+      "revId": "4a42413c532f64e12d713633e9e2b4f1ec6487dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ece9580_5adfea1d",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 6

@@ -299,8 +299,7 @@ static void isp_irq_handle_event(struct mtk_isp_p1_device *p1_dev,
 					  p1_dev->dequeued_frame_seq_no,
 					  p1_dev->meta0_vb2_index);
 		mtk_cam_dev_dequeue_req_frame(&p1_dev->cam_dev,
-					      p1_dev->dequeued_frame_seq_no,
-					      p1_dev->timestamp);
+					      p1_dev->dequeued_frame_seq_no);
 		mtk_cam_dev_req_try_queue(&p1_dev->cam_dev);
 	}
 
@@ -317,6 +316,8 @@ static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
 			       unsigned int meta1_vb2_index)
 {
 	dma_addr_t base_addr = p1_dev->composer_iova;
+	struct device *dev = p1_dev->dev;
+	struct mtk_cam_dev_request *req;
 	int composed_frame_seq_no = p1_dev->composed_frame_seq_no;
 	unsigned int addr_offset;
 
@@ -326,13 +327,16 @@ static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
 	p1_dev->sof_count += 1;
 	/* Save frame information */
 	p1_dev->dequeued_frame_seq_no = dequeued_frame_seq_no;
-	p1_dev->timestamp = ktime_get_ns();
 	p1_dev->meta0_vb2_index = meta0_vb2_index;
 	p1_dev->meta1_vb2_index = meta1_vb2_index;
 
+	req = mtk_cam_dev_get_req(&p1_dev->cam_dev, dequeued_frame_seq_no);
+	if (req)
+		req->timestamp = ktime_get_boot_ns();
+
 	/* Update CQ base address if needed */
 	if (composed_frame_seq_no <= dequeued_frame_seq_no) {
-		dev_dbg(p1_dev->dev,
+		dev_dbg(dev,
 			"SOF_INT_ST, no update, cq_num:%d, frame_seq:%d\n",
 			composed_frame_seq_no, dequeued_frame_seq_no);
 		return;
@@ -341,7 +345,7 @@ static void isp_irq_handle_sof(struct mtk_isp_p1_device *p1_dev,
 	addr_offset = MTK_ISP_CQ_ADDRESS_OFFSET *
 		(dequeued_frame_seq_no % MTK_ISP_CQ_BUFFER_COUNT);
 	writel(base_addr + addr_offset, p1_dev->regs + REG_CQ_THR0_BASEADDR);
-	dev_dbg(p1_dev->dev,
+	dev_dbg(dev,
 		"SOF_INT_ST, update next, cq_num:%d, frame_seq:%d cq_addr:0x%x\n",
 		composed_frame_seq_no, dequeued_frame_seq_no, addr_offset);
 }
@@ -501,15 +505,13 @@ static int mtk_isp_pm_suspend(struct device *dev)
 	if (pm_runtime_suspended(dev))
 		return 0;
 
-	/* Disable ISP's view finder and wait for TG idle */
+	/* Disable ISP's view finder and wait for TG idle if possible */
 	dev_dbg(dev, "cam suspend, disable VF\n");
 	val = readl(p1_dev->regs + REG_TG_VF_CON);
 	writel(val & (~TG_VF_CON_VFDATA_EN), p1_dev->regs + REG_TG_VF_CON);
-	ret = readl_poll_timeout_atomic(p1_dev->regs + REG_TG_INTER_ST, val,
-					(val & TG_CS_MASK) == TG_IDLE_ST,
-					USEC_PER_MSEC, MTK_ISP_STOP_HW_TIMEOUT);
-	if (ret)
-		dev_warn(dev, "can't stop HW:%d:0x%x\n", ret, val);
+	readl_poll_timeout_atomic(p1_dev->regs + REG_TG_INTER_ST, val,
+				  (val & TG_CS_MASK) == TG_IDLE_ST,
+				  USEC_PER_MSEC, MTK_ISP_STOP_HW_TIMEOUT);
 
 	/* Disable CMOS */
 	val = readl(p1_dev->regs + REG_TG_SEN_MODE);
@@ -517,10 +519,20 @@ static int mtk_isp_pm_suspend(struct device *dev)
 
 	/* Force ISP HW to idle */
 	ret = pm_runtime_force_suspend(dev);
-	if (ret)
-		return ret;
+	if (ret) {
+		dev_err(dev, "failed to force suspend:%d\n", ret);
+		goto reenable_hw;
+	}
 
 	return 0;
+
+reenable_hw:
+	val = readl(p1_dev->regs + REG_TG_SEN_MODE);
+	writel(val | TG_SEN_MODE_CMOS_EN, p1_dev->regs + REG_TG_SEN_MODE);
+	val = readl(p1_dev->regs + REG_TG_VF_CON);
+	writel(val | TG_VF_CON_VFDATA_EN, p1_dev->regs + REG_TG_VF_CON);
+
+	return ret;
 }
 
 static int mtk_isp_pm_resume(struct device *dev)

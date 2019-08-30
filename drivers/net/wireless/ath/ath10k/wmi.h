@@ -6653,6 +6653,7 @@ struct wmi_mgmt_rx_ev_arg {
 	__le32 buf_len;
 	__le32 status; /* %WMI_RX_STATUS_ */
 	struct wmi_mgmt_rx_ext_info ext_info;
+	__le32 rssi[IEEE80211_MAX_CHAINS];
 };
 
 struct wmi_ch_info_ev_arg {

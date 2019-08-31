@@ -29,7 +29,7 @@
 	cmdq_pkt_set_event(cmd->pkt, cmd->event[(evt)])
 
 #define MM_REG_POLL_MASK(cmd, id, base, ofst, val, mask, ...) \
-	cmdq_pkt_poll(cmd->pkt, id, \
+	cmdq_pkt_poll_mask(cmd->pkt, id, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
 #define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \
 	MM_REG_POLL_MASK(cmd, id, base, ofst, val, \

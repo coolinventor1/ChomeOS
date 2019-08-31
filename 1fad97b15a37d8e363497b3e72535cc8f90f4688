@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8be58914_5847e054",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 283
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T13:15:05Z",
+      "side": 1,
+      "message": "Unrelated",
+      "revId": "1fad97b15a37d8e363497b3e72535cc8f90f4688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3477cb5_f814cf84",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 283
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T13:15:05Z",
+      "side": 1,
+      "message": "Unrelated",
+      "revId": "1fad97b15a37d8e363497b3e72535cc8f90f4688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d682f596_82294f56",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 283
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T13:15:05Z",
+      "side": 1,
+      "message": "Unrelated",
+      "revId": "1fad97b15a37d8e363497b3e72535cc8f90f4688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

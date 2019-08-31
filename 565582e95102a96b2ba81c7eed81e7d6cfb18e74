@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f799d7c_366cea91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T12:52:56Z",
+      "side": 1,
+      "message": "This looks incomplete, missing some sensors?\n\nAlso, missing these 2 lines:\n\nEOF\n\n./chromeos/scripts/kernelconfig olddefconfig\n\nAlways a good idea to renorm after pushing, to make sure config changes stick.",
+      "revId": "565582e95102a96b2ba81c7eed81e7d6cfb18e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8f2948_66849dcf",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T12:52:56Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "revId": "565582e95102a96b2ba81c7eed81e7d6cfb18e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

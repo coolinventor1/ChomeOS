@@ -355,6 +355,7 @@
 #define HDMI_AUD_CONF1                          0x3101
 #define HDMI_AUD_INT                            0x3102
 #define HDMI_AUD_CONF2                          0x3103
+#define HDMI_AUD_INT1                           0x3104
 #define HDMI_AUD_N1                             0x3200
 #define HDMI_AUD_N2                             0x3201
 #define HDMI_AUD_N3                             0x3202
@@ -942,6 +943,7 @@ enum {
 
 /* MC_SWRSTZ field values */
 	HDMI_MC_SWRSTZ_TMDSSWRST_REQ = 0x02,
+	HDMI_MC_SWRSTZ_II2SSWRST_REQ = 0x08,
 
 /* MC_FLOWCTRL field values */
 	HDMI_MC_FLOWCTRL_FEED_THROUGH_OFF_MASK = 0x1,
@@ -1046,6 +1048,10 @@ enum {
 /* AUD_N3 field values */
 	HDMI_AUD_N3_NCTS_ATOMIC_WRITE = 0x80,
 	HDMI_AUD_N3_AUDN19_16_MASK = 0x0f,
+
+/* AUD_CONF0 field values */
+	HDMI_AUD_CONF0_SW_AUDIO_FIFO_RST = 0x80,
+
 };
 
 /*

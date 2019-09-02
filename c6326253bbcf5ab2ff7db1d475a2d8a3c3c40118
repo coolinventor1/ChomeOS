@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83e38db7_9f30b0e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2019-09-02T05:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f617a308_7991d624",
+      "revId": "c6326253bbcf5ab2ff7db1d475a2d8a3c3c40118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d33fbe3_f7e7e68b",
         "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "c6326253bbcf5ab2ff7db1d475a2d8a3c3c40118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d397e8_437079b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2019-09-02T05:51:41Z",
+      "side": 1,
+      "message": "Done\nRemoved this log. But i add some comment for this change.",
+      "parentUuid": "7d33fbe3_f7e7e68b",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "c6326253bbcf5ab2ff7db1d475a2d8a3c3c40118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

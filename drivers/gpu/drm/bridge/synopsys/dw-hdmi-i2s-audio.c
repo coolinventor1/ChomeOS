@@ -46,6 +46,7 @@ static int dw_hdmi_i2s_hw_params(struct device *dev, void *data,
 	u8 conf1 = 0;
 	u8 inputclkfs = 0;
 
+        printk(KERN_ERR "@@ dw_hdmi_i2s_hw_params\n");
 	/* it cares I2S only */
 	if ((fmt->fmt != HDMI_I2S) ||
 	    (fmt->bit_clk_master | fmt->frame_clk_master)) {
@@ -66,10 +67,14 @@ static int dw_hdmi_i2s_hw_params(struct device *dev, void *data,
 		break;
 	}
 
+        printk(KERN_ERR "@@ dw_hdmi_i2s_hw_params set sample rate\n");
 	dw_hdmi_set_sample_rate(hdmi, hparms->sample_rate);
 
+        printk(KERN_ERR "@@ dw_hdmi_i2s_hw_params set HDMI_AUD_INPUTCLKFS\n");
 	hdmi_write(audio, inputclkfs, HDMI_AUD_INPUTCLKFS);
+        printk(KERN_ERR "@@ dw_hdmi_i2s_hw_params set HDMI_AUD_CONF0\n");
 	hdmi_write(audio, conf0, HDMI_AUD_CONF0);
+        printk(KERN_ERR "@@ dw_hdmi_i2s_hw_params set HDMI_AUD_CONF1\n");
 	hdmi_write(audio, conf1, HDMI_AUD_CONF1);
 
 	return 0;

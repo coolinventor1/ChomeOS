@@ -273,6 +273,7 @@ struct dw_hdmi {
 
 static inline void hdmi_writeb(struct dw_hdmi *hdmi, u8 val, int offset)
 {
+	printk(KERN_ERR "@@@ hdmi_writeb val=0x%x, offset=0x%x", val, offset);
 	regmap_write(hdmi->regm, offset << hdmi->reg_shift, val);
 }
 
@@ -309,12 +310,14 @@ EXPORT_SYMBOL_GPL(dw_hdmi_set_plugged_cb);
 
 static void hdmi_modb(struct dw_hdmi *hdmi, u8 data, u8 mask, unsigned reg)
 {
+	printk(KERN_ERR "@@@ hdmi_modb data=0x%x, mask=0x%x, reg=0x%x", data, mask, reg);
 	regmap_update_bits(hdmi->regm, reg << hdmi->reg_shift, mask, data);
 }
 
 static void hdmi_mask_writeb(struct dw_hdmi *hdmi, u8 data, unsigned int reg,
 			     u8 shift, u8 mask)
 {
+	printk(KERN_ERR "@@@ hdmi_mask_writeb data=0x%x, reg=0x%x, shift=0x%x, mask=0x%x", data, reg, shift, mask);
 	hdmi_modb(hdmi, data << shift, mask, reg);
 }
 
@@ -817,6 +820,8 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 	printk(KERN_ERR "@@ n = %d, cts = %d\n", n, cts);
 	hdmi_set_cts_n(hdmi, cts, hdmi->audio_enable ? n : 0);
 	spin_unlock_irq(&hdmi->audio_lock);
+
+	printk(KERN_ERR "@@ set_schnl\n");
 
 	hdmi_set_schnl(hdmi);
 }

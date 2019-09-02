@@ -418,6 +418,7 @@
 };
 
 &mipi_tx0 {
+	mipitx-current-drive = <0xa>;
 	status = "okay";
 };
 

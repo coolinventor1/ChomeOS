@@ -378,6 +378,7 @@ err_res:
 }
 
 static const struct mtk_vcodec_enc_pdata mt8173_pdata = {
+	.chip = MTK_MT8173,
 	.supports_vp8 = true,
 };
 

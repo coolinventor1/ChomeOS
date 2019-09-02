@@ -133,12 +133,21 @@ void hantro_irq_done(struct hantro_dev *vpu, unsigned int bytesused,
 	 * the timeout expired. The watchdog is running,
 	 * and will take care of finishing the job.
 	 */
-	if (cancel_delayed_work(&vpu->watchdog_work)) {
-		hantro_job_finish(vpu, ctx, bytesused, result);
-		if (result == VB2_BUF_STATE_DONE &&
-		    ctx->codec_ops && ctx->codec_ops->done)
-			ctx->codec_ops->done(ctx, result);
+	if (!cancel_delayed_work(&vpu->watchdog_work))
+		return;
+
+	if (ctx->dummy_ctx_run) {
+		pm_runtime_mark_last_busy(vpu->dev);
+		pm_runtime_put_autosuspend(vpu->dev);
+		clk_bulk_disable(vpu->variant->num_clocks, vpu->clocks);
+		schedule_work(&ctx->dev->job_rerun);
+		return;
 	}
+
+	hantro_job_finish(vpu, ctx, bytesused, result);
+	if (result == VB2_BUF_STATE_DONE &&
+	    ctx->codec_ops && ctx->codec_ops->done)
+		ctx->codec_ops->done(ctx, result);
 }
 
 void hantro_watchdog(struct work_struct *work)
@@ -169,9 +178,11 @@ void hantro_finish_run(struct hantro_ctx *ctx)
 {
 	struct vb2_v4l2_buffer *src_buf;
 
-	src_buf = hantro_get_src_buf(ctx);
-	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req,
-				   &ctx->ctrl_handler);
+	if (!hantro_ctx_is_dummy_encode(ctx)) {
+		src_buf = hantro_get_src_buf(ctx);
+		v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req,
+					   &ctx->ctrl_handler);
+	}
 
 	/* Kick the watchdog. */
 	schedule_delayed_work(&ctx->dev->watchdog_work,
@@ -184,9 +195,6 @@ static void device_run(void *priv)
 	struct vb2_v4l2_buffer *src, *dst;
 	int ret;
 
-	src = hantro_get_src_buf(ctx);
-	dst = hantro_get_dst_buf(ctx);
-
 	ret = clk_bulk_enable(ctx->dev->variant->num_clocks, ctx->dev->clocks);
 	if (ret)
 		goto err_cancel_job;
@@ -194,13 +202,37 @@ static void device_run(void *priv)
 	if (ret < 0)
 		goto err_cancel_job;
 
-	v4l2_m2m_buf_copy_metadata(src, dst, true);
+	if (ctx->dev->was_decoding && hantro_is_encoder_ctx(ctx)) {
+		vpu_debug(4, "Running dummy context.\n");
+		ctx->dummy_ctx_run = true;
+		ctx->dev->was_decoding = false;
+		ctx->codec_ops->run(ctx->dev->dummy_encode_ctx);
+	} else {
+		src = hantro_get_src_buf(ctx);
+		dst = hantro_get_dst_buf(ctx);
+		v4l2_m2m_buf_copy_metadata(src, dst, true);
+		ctx->codec_ops->run(ctx);
+		ctx->dev->was_decoding = !hantro_is_encoder_ctx(ctx);
+	}
 
-	ctx->codec_ops->run(ctx);
 	return;
 
 err_cancel_job:
 	hantro_job_finish(ctx->dev, ctx, 0, VB2_BUF_STATE_ERROR);
+}
+
+void hantro_job_rerun(struct work_struct *work)
+{
+	struct hantro_dev *vpu;
+	struct hantro_ctx *ctx;
+
+	vpu = container_of(work,
+			   struct hantro_dev, job_rerun);
+	ctx = v4l2_m2m_get_curr_priv(vpu->m2m_dev);
+	if (ctx->dummy_ctx_run) {
+		ctx->dummy_ctx_run = false;
+		device_run(ctx);
+	}
 }
 
 bool hantro_is_encoder_ctx(const struct hantro_ctx *ctx)
@@ -471,9 +503,9 @@ static const struct hantro_ctrl controls[] = {
 	},
 };
 
-static int hantro_ctrls_setup(struct hantro_dev *vpu,
-			      struct hantro_ctx *ctx,
-			      int allowed_codecs)
+int hantro_ctrls_setup(struct hantro_dev *vpu,
+			struct hantro_ctx *ctx,
+			int allowed_codecs)
 {
 	int i, num_ctrls = ARRAY_SIZE(controls);
 
@@ -553,6 +585,8 @@ static int hantro_open(struct file *filp)
 		goto err_fh_free;
 	}
 	ctx->fh.ctrl_handler = &ctx->ctrl_handler;
+
+	ctx->dummy_ctx_run = false;
 
 	return 0;
 
@@ -863,6 +897,7 @@ static int hantro_probe(struct platform_device *pdev)
 	vpu->variant = match->data;
 
 	INIT_DELAYED_WORK(&vpu->watchdog_work, hantro_watchdog);
+	INIT_WORK(&vpu->job_rerun, hantro_job_rerun);
 
 	vpu->clocks = devm_kcalloc(&pdev->dev, vpu->variant->num_clocks,
 				   sizeof(*vpu->clocks), GFP_KERNEL);
@@ -974,6 +1009,13 @@ static int hantro_probe(struct platform_device *pdev)
 		goto err_rm_enc_func;
 	}
 
+	ret = hantro_dummy_enc_init(vpu);
+	if (ret) {
+		v4l2_err(&vpu->v4l2_dev, "Failed to create dummy encode context\n");
+		goto err_dummy_enc;
+	}
+	vpu->was_decoding = false;
+
 	ret = media_device_register(&vpu->mdev);
 	if (ret) {
 		v4l2_err(&vpu->v4l2_dev, "Failed to register mem2mem media device\n");
@@ -984,6 +1026,8 @@ static int hantro_probe(struct platform_device *pdev)
 
 err_rm_dec_func:
 	hantro_remove_dec_func(vpu);
+err_dummy_enc:
+	hantro_dummy_enc_release(vpu->dummy_encode_ctx);
 err_rm_enc_func:
 	hantro_remove_enc_func(vpu);
 err_m2m_rel:

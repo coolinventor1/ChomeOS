@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f617a308_7991d624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T03:12:47Z",
+      "side": 1,
+      "message": "BUG\u003db:139329521",
+      "revId": "c6326253bbcf5ab2ff7db1d475a2d8a3c3c40118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d33fbe3_f7e7e68b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T03:12:47Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "c6326253bbcf5ab2ff7db1d475a2d8a3c3c40118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acf0c7cd_63649e1a",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-02T08:11:51Z",
+      "side": 1,
+      "message": "Unnecessary change. Please always ignore any style changes in code that you don\u0027t touch anyway.",
+      "revId": "9fb4e7d4c987748fbca9b36e1e9065196dab2152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11926a8_b4e63efc",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-02T08:11:51Z",
+      "side": 1,
+      "message": "We also need to check if this is an encoder context.",
+      "revId": "9fb4e7d4c987748fbca9b36e1e9065196dab2152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6c470f_b796421c",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-02T08:11:51Z",
+      "side": 1,
+      "message": "We also need to check if this is an encoder context.",
+      "revId": "9fb4e7d4c987748fbca9b36e1e9065196dab2152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

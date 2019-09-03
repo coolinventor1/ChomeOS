@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4416c8ee_42a329fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 73
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-09-03T02:51:33Z",
+      "side": 1,
+      "message": "FROMLIST: media: pixfmt: Add Mediatek ISP P1 image \u0026 meta formats",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "aff26877ff122daa78e393d5f0d6746781903131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

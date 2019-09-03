@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d6c972e_1c9afa35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-03T07:14:20Z",
+      "side": 1,
+      "message": "Please add BUG\u003db:140396437 too.",
+      "revId": "92212f2aca7e9054a676f87676c7f7fb3def9da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "bbc6ace1336e51d96130244574f24e9a8f30912d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42a7248_5762f701",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-03T07:55:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9c166117_507aeced",
+      "revId": "bbc6ace1336e51d96130244574f24e9a8f30912d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

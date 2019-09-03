@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e212622_2ceb93b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 159
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-03T07:15:32Z",
+      "side": 1,
+      "message": "Please use b:111289971 and b:140396437.",
+      "revId": "db5f0bc121efa4c123a369d56a08caefe34a1005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

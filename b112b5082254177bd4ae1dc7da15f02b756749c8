@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3838a38_ae856b97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-03T02:10:18Z",
+      "side": 1,
+      "message": "Please _add_ BUG\u003db:140364776, refresh to FROMLIST, and merge.",
+      "revId": "b112b5082254177bd4ae1dc7da15f02b756749c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

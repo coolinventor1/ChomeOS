@@ -5,6 +5,8 @@
  */
 
 #include "mtk_mipi_tx.h"
+#include <linux/nvmem-consumer.h>
+#include <linux/slab.h>
 
 #define MIPITX_LANE_CON		0x000c
 #define RG_DSI_CPHY_T1DRV_EN		BIT(0)
@@ -28,6 +30,7 @@
 #define MIPITX_PLL_CON4	0x003c
 #define RG_DSI_PLL_IBIAS		(3 << 10)
 
+#define MIPITX_D2P_RTCODE	0x0100
 #define MIPITX_D2_SW_CTL_EN	0x0144
 #define MIPITX_D0_SW_CTL_EN	0x0244
 #define MIPITX_CK_CKMODE_EN	0x0328
@@ -41,6 +44,64 @@
 
 #define RG_DSI_PLL_EN			BIT(4)
 #define RG_DSI_PLL_POSDIV		(0x7 << 8)
+
+static int mtk_mipi_tx_config_calibration_data(struct mtk_mipi_tx *mipi_tx)
+{
+	struct nvmem_cell *cell;
+	struct device *dev = mipi_tx->dev;
+	u32 *buf;
+	size_t len;
+	int i, j, ret = 0;
+
+	cell = nvmem_cell_get(dev, "calibration-data");
+	if (IS_ERR(cell)) {
+		dev_warn(dev, "nvmem_cell_get fail\n");
+		if (PTR_ERR(cell) == -EPROBE_DEFER)
+			return PTR_ERR(cell);
+		return 0;
+	}
+
+	buf = (u32 *)nvmem_cell_read(cell, &len);
+
+	nvmem_cell_put(cell);
+
+	if (IS_ERR(buf)) {
+		dev_warn(dev, "can't get data\n");
+		return PTR_ERR(buf);
+	}
+
+	if (len < 3 * sizeof(u32)) {
+		dev_warn(dev, "invalid calibration data\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	dev_warn(dev, "buf[0]=0x%x\n", buf[0]);
+	dev_warn(dev, "buf[1]=0x%x\n", buf[1]);
+	dev_warn(dev, "buf[2]=0x%x\n", buf[2]);
+
+	mipi_tx->rt_code[0] = ((buf[0] >> 6 & 0x1F) << 5) | (buf[0] >> 11 & 0x1F);
+	mipi_tx->rt_code[1] = ((buf[1] >> 27 & 0x1F) << 5) | (buf[0] >> 1 & 0x1F);
+	mipi_tx->rt_code[2] = ((buf[1] >> 17 & 0x1F) << 5) | (buf[1] >> 22 & 0x1F);
+	mipi_tx->rt_code[3] = ((buf[1] >> 7 & 0x1F) << 5) | (buf[1] >> 12 & 0x1F);
+	mipi_tx->rt_code[4] = ((buf[2] >> 27 & 0x1F) << 5) | (buf[1] >> 2 & 0x1F);
+
+	dev_warn(dev, "mipi_tx->rt_code[0]=0x%x\n", mipi_tx->rt_code[0]);
+	dev_warn(dev, "mipi_tx->rt_code[1]=0x%x\n", mipi_tx->rt_code[1]);
+	dev_warn(dev, "mipi_tx->rt_code[2]=0x%x\n", mipi_tx->rt_code[2]);
+	dev_warn(dev, "mipi_tx->rt_code[3]=0x%x\n", mipi_tx->rt_code[3]);
+	dev_warn(dev, "mipi_tx->rt_code[4]=0x%x\n", mipi_tx->rt_code[4]);
+
+	for (i = 0; i < 5; i++) {
+		for (j = 0; j < 10; j++)
+			mtk_mipi_tx_update_bits(mipi_tx, MIPITX_D2P_RTCODE * (i + 1) + j * 4, 1, mipi_tx->rt_code[i] >> j & 1);
+	}
+
+out:
+	kfree(buf);
+
+	return ret;
+}
 
 static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 {
@@ -141,6 +202,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_update_bits(mipi_tx, MIPITX_VOLTAGE_SEL,
 				RG_DSI_HSTX_LDO_REF_SEL,
 				mipi_tx->mipitx_drive << 6);
+
+	mtk_mipi_tx_config_calibration_data(mipi_tx);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
 }

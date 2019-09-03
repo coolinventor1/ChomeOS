@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ffc62bf_b4523acf",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-09-03T10:48:27Z",
+      "side": 1,
+      "message": "not related with topic, but this mutex should be initialized before scp_ipi_register().",
+      "revId": "f557c364473123ed9e5845608cc6a82df3de1c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

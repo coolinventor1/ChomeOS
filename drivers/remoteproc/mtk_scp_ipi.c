@@ -28,10 +28,10 @@ int scp_ipi_register(struct platform_device *pdev,
 	    WARN_ON(handler == NULL))
 		return -EINVAL;
 
-	mutex_lock(&scp->desc_lock);
+	scp_ipi_lock(scp, id);
 	scp->ipi_desc[id].handler = handler;
 	scp->ipi_desc[id].priv = priv;
-	mutex_unlock(&scp->desc_lock);
+	scp_ipi_unlock(scp, id);
 
 	return 0;
 }
@@ -47,10 +47,10 @@ void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id)
 	if (WARN_ON(id < 0) || WARN_ON(id >= SCP_IPI_MAX))
 		return;
 
-	mutex_lock(&scp->desc_lock);
+	scp_ipi_lock(scp, id);
 	scp->ipi_desc[id].handler = NULL;
 	scp->ipi_desc[id].priv = NULL;
-	mutex_unlock(&scp->desc_lock);
+	scp_ipi_unlock(scp, id);
 }
 EXPORT_SYMBOL_GPL(scp_ipi_unregister);
 
@@ -86,6 +86,22 @@ void scp_memcpy_aligned(void *dst, const void *src, unsigned int len)
 	}
 }
 EXPORT_SYMBOL_GPL(scp_memcpy_aligned);
+
+void scp_ipi_lock(struct mtk_scp *scp, u32 id)
+{
+	if (WARN_ON(id >= SCP_IPI_MAX))
+		return;
+	mutex_lock(&scp->ipi_desc[id].lock);
+}
+EXPORT_SYMBOL_GPL(scp_ipi_lock);
+
+void scp_ipi_unlock(struct mtk_scp *scp, u32 id)
+{
+	if (WARN_ON(id >= SCP_IPI_MAX))
+		return;
+	mutex_unlock(&scp->ipi_desc[id].lock);
+}
+EXPORT_SYMBOL_GPL(scp_ipi_unlock);
 
 int scp_ipi_send(struct platform_device *pdev,
 		 enum scp_ipi_id id,

@@ -68,23 +68,31 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 	struct scp_ipi_desc *ipi_desc = scp->ipi_desc;
 	u8 tmp_data[SCP_SHARE_BUFFER_SIZE];
 	scp_ipi_handler_t handler;
+	u32 id = rcv_obj->id;
 
 	if (rcv_obj->len > SCP_SHARE_BUFFER_SIZE) {
 		dev_err(scp->dev, "ipi message too long (len %d, max %d)",
 			rcv_obj->len, SCP_SHARE_BUFFER_SIZE);
 		return;
 	}
-	mutex_lock(&scp->desc_lock);
-	handler = ipi_desc[rcv_obj->id].handler;
-	mutex_unlock(&scp->desc_lock);
-	if (rcv_obj->id >= SCP_IPI_MAX || !handler) {
-		dev_err(scp->dev, "No such ipi id = %d\n", rcv_obj->id);
+	if (id >= SCP_IPI_MAX) {
+		dev_err(scp->dev, "No such ipi id = %d\n", id);
+		return;
+	}
+
+	scp_ipi_lock(scp, id);
+	handler = ipi_desc[id].handler;
+	if (!handler) {
+		dev_err(scp->dev, "No such ipi id = %d\n", id);
+		scp_ipi_unlock(scp, id);
 		return;
 	}
 
 	memcpy_fromio(tmp_data, &rcv_obj->share_buf, rcv_obj->len);
-	handler(tmp_data, rcv_obj->len, ipi_desc[rcv_obj->id].priv);
-	scp->ipi_id_ack[rcv_obj->id] = true;
+	handler(tmp_data, rcv_obj->len, ipi_desc[id].priv);
+	scp_ipi_unlock(scp, id);
+
+	scp->ipi_id_ack[id] = true;
 	wake_up(&scp->ack_wq);
 }
 
@@ -575,7 +583,7 @@ static int scp_probe(struct platform_device *pdev)
 	struct rproc *rproc;
 	struct resource *res;
 	char *fw_name = "scp.img";
-	int ret;
+	int ret, i;
 
 	rproc = rproc_alloc(dev,
 			    np->name,
@@ -644,7 +652,8 @@ static int scp_probe(struct platform_device *pdev)
 	}
 
 	mutex_init(&scp->send_lock);
-	mutex_init(&scp->desc_lock);
+	for (i = 0; i < SCP_IPI_MAX; i++)
+		mutex_init(&scp->ipi_desc[i].lock);
 
 	init_waitqueue_head(&scp->run.wq);
 	init_waitqueue_head(&scp->ack_wq);
@@ -668,7 +677,8 @@ static int scp_probe(struct platform_device *pdev)
 
 remove_subdev:
 	scp_remove_rpmsg_subdev(scp);
-	mutex_destroy(&scp->desc_lock);
+	for (i = 0; i < SCP_IPI_MAX; i++)
+		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
 free_rproc:
 	rproc_free(rproc);
@@ -679,9 +689,11 @@ free_rproc:
 static int scp_remove(struct platform_device *pdev)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
+	int i;
 
 	scp_remove_rpmsg_subdev(scp);
-	mutex_destroy(&scp->desc_lock);
+	for (i = 0; i < SCP_IPI_MAX; i++)
+		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
 	rproc_del(scp->rproc);
 	rproc_free(scp->rproc);

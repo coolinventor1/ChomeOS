@@ -43,6 +43,8 @@ struct scp_run {
 };
 
 struct scp_ipi_desc {
+	/* For protecting handler. */
+	struct mutex lock;
 	scp_ipi_handler_t handler;
 	void *priv;
 };
@@ -60,8 +62,6 @@ struct mtk_scp {
 	struct scp_run run;
 	/* To prevent multiple ipi_send run concurrently. */
 	struct mutex send_lock;
-	/* For protecting ipi_desc field. */
-	struct mutex desc_lock;
 	struct scp_ipi_desc ipi_desc[SCP_IPI_MAX];
 	bool ipi_id_ack[SCP_IPI_MAX];
 	wait_queue_head_t ack_wq;
@@ -88,5 +88,7 @@ struct share_obj {
 };
 
 void scp_memcpy_aligned(void *dst, const void *src, unsigned int len);
+void scp_ipi_lock(struct mtk_scp *scp, u32 id);
+void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
 #endif

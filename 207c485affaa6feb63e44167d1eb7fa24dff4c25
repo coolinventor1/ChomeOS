@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6336e7b_017110ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-03T00:24:35Z",
+      "side": 1,
+      "message": "Please copy this comment over from krane:\n\n\t\t\t/*\n\t\t\t * The touchscreen driver doesn\u0027t currently support driving\n\t\t\t * this reset line.  By specifying output-high here\n\t\t\t * we\u0027re relying on the fact that this pin has a default\n\t\t\t * pulldown at boot (which makes sure the controller was in\n\t\t\t * reset if it was powered) and then we set it high here\n\t\t\t * to take it out of reset.  Better would be if the touchscreen\n\t\t\t * driver could control this and we could remove\n\t\t\t * \"output-high\" here.\n\t\t\t */",
+      "revId": "207c485affaa6feb63e44167d1eb7fa24dff4c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

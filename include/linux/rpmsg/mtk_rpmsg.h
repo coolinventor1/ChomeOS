@@ -8,6 +8,7 @@
 
 #include <linux/device.h>
 #include <linux/remoteproc.h>
+#include <linux/remoteproc/mtk_scp.h>
 
 typedef void (*ipi_handler_t)(void *data, unsigned int len, void *priv);
 
@@ -21,10 +22,10 @@ typedef void (*ipi_handler_t)(void *data, unsigned int len, void *priv);
  *             supported.
  */
 struct mtk_rpmsg_info {
-	int (*register_ipi)(struct platform_device *pdev, u32 id,
+	int (*register_ipi)(struct platform_device *pdev, enum scp_ipi_id id,
 			    ipi_handler_t handler, void *priv);
-	void (*unregister_ipi)(struct platform_device *pdev, u32 id);
-	int (*send_ipi)(struct platform_device *pdev, u32 id,
+	void (*unregister_ipi)(struct platform_device *pdev, enum scp_ipi_id id);
+	int (*send_ipi)(struct platform_device *pdev, enum scp_ipi_id id,
 			void *buf, unsigned int len, unsigned int wait);
 	int ns_ipi_id;
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "852886b1_dea10227",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T05:57:43Z",
+      "side": 1,
+      "message": "Hmm, we shouldn\u0027t need to provide our own DMA ops here. The default arch ones should work.",
+      "revId": "860f07992bcbe41c9bb5c5543da9442606fbe6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

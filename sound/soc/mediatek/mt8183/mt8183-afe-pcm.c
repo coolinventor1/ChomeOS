@@ -1126,6 +1126,18 @@ static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	/* toprgu_regmap init */
+	afe->toprgu_regmap = syscon_regmap_lookup_by_phandle(dev->of_node,
+							      "toprgu-regmap");
+	if (IS_ERR(afe->toprgu_regmap)) {
+		dev_err(dev, "could not get toprgu_regmap from dev\n");
+		return PTR_ERR(afe->toprgu_regmap);
+	}
+
+	/* reset audio domain regs when boot to kernel*/
+	regmap_write(afe->toprgu_regmap, TOPRGUWDT_SWSYSRST, 0x88020000);
+	regmap_write(afe->toprgu_regmap, TOPRGUWDT_SWSYSRST, 0x88000000);
+
 	/* enable clock for regcache get default value from hw */
 	afe_priv->pm_runtime_bypass_reg_ctl = true;
 	pm_runtime_get_sync(&pdev->dev);

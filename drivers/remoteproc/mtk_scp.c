@@ -82,7 +82,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 		return;
 	}
 
-	memcpy_fromio(tmp_data, &rcv_obj->share_buf, rcv_obj->len);
+	memcpy_fromio(tmp_data, (void __iomem *)&rcv_obj->share_buf, rcv_obj->len);
 	handler(tmp_data, rcv_obj->len, ipi_desc[rcv_obj->id].priv);
 	scp->ipi_id_ack[rcv_obj->id] = true;
 	wake_up(&scp->ack_wq);
@@ -101,8 +101,8 @@ static int scp_ipi_init(struct mtk_scp *scp)
 						recv_offset);
 	scp->send_buf = (__force struct share_obj *)(scp->sram_base +
 						send_offset);
-	memset_io(scp->recv_buf, 0, sizeof(scp->recv_buf));
-	memset_io(scp->send_buf, 0, sizeof(scp->send_buf));
+	memset_io((void __iomem *)scp->recv_buf, 0, sizeof(scp->recv_buf));
+	memset_io((void __iomem *)scp->send_buf, 0, sizeof(scp->send_buf));
 
 	return 0;
 }
@@ -196,7 +196,7 @@ static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 		}
 
 		/* grab the kernel address for this device address */
-		ptr = rproc_da_to_va(rproc, da, memsz);
+		ptr = (void __iomem *)rproc_da_to_va(rproc, da, memsz);
 		if (!ptr) {
 			dev_err(dev, "bad phdr da 0x%x mem 0x%x\n", da, memsz);
 			ret = -EINVAL;
@@ -302,11 +302,11 @@ static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
 	if (da < scp->sram_size) {
 		offset = da;
 		if (offset >= 0 && (offset + len) < scp->sram_size)
-			return scp->sram_base + offset;
+			return (void __force *)scp->sram_base + offset;
 	} else {
 		offset = da - scp->phys_addr;
 		if (offset >= 0 && (offset + len) < scp->dram_size)
-			return scp->cpu_addr + offset;
+			return (void __force *)scp->cpu_addr + offset;
 	}
 
 	return NULL;

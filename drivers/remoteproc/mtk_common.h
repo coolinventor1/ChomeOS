@@ -87,6 +87,6 @@ struct share_obj {
 	u8 share_buf[SCP_SHARE_BUFFER_SIZE];
 };
 
-void scp_memcpy_aligned(void *dst, const void *src, unsigned int len);
+void scp_memcpy_aligned(void __iomem *dst, const void *src, unsigned int len);
 
 #endif

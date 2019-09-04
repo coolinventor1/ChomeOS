@@ -91,7 +91,7 @@ static int mtk_atomic_get_crtcs(struct drm_device *drm,
 	uint32_t crtc_mask, needs_modeset, has_cursor_plane;
 	struct drm_plane *plane;
 	struct drm_plane_state *plane_state;
-	struct drm_crtc *crtc;
+	struct drm_crtc *crtc = NULL;
 	struct drm_crtc_state *crtc_state;
 	int i;
 	int ret;

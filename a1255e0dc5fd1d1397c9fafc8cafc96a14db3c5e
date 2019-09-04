@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d00ef88_11e64c4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-04T11:50:15Z",
+      "side": 1,
+      "message": "Please enable for the generic arm64 too.",
+      "revId": "a1255e0dc5fd1d1397c9fafc8cafc96a14db3c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

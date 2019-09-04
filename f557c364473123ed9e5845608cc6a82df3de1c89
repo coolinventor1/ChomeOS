@@ -16,6 +16,24 @@
       "revId": "f557c364473123ed9e5845608cc6a82df3de1c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ce93ef_0f40d1ed",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-09-04T06:06:25Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in new version of SCP driver. (CL:1784302)",
+      "parentUuid": "0ffc62bf_b4523acf",
+      "revId": "f557c364473123ed9e5845608cc6a82df3de1c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

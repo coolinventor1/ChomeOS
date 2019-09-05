@@ -22,6 +22,8 @@
 #include <linux/slab.h>
 #include <linux/suspend.h>
 
+#include <linux/mmc/core.h>
+#include <linux/mmc/card.h>
 #include <linux/mmc/sdio_ids.h>
 #include <linux/mmc/sdio_func.h>
 #include <linux/module.h>
@@ -58,6 +60,12 @@ static const struct of_device_id btmrvl_sdio_of_match_table[] = {
 	{ .compatible = "marvell,sd8997-bt" },
 	{ }
 };
+
+static void btmrvl_sdio_card_reset(struct btmrvl_sdio_card *card)
+{
+	BT_ERR("resetting SDIO card!");
+	schedule_work(&card->reset_work);
+}
 
 static irqreturn_t btmrvl_wake_irq_bt(int irq, void *priv)
 {
@@ -703,6 +711,7 @@ static int btmrvl_sdio_card_to_host(struct btmrvl_private *priv)
 	ret = btmrvl_sdio_read_rx_len(card, &buf_len);
 	if (ret < 0) {
 		BT_ERR("read rx_len failed");
+		btmrvl_sdio_card_reset(card);
 		ret = -EIO;
 		goto exit;
 	}
@@ -738,6 +747,7 @@ static int btmrvl_sdio_card_to_host(struct btmrvl_private *priv)
 			  num_blocks * blksz);
 	if (ret < 0) {
 		BT_ERR("readsb failed: %d", ret);
+		btmrvl_sdio_card_reset(card);
 		ret = -EIO;
 		goto exit;
 	}
@@ -842,6 +852,7 @@ static int btmrvl_sdio_read_to_clear(struct btmrvl_sdio_card *card, u8 *ireg)
 	ret = sdio_readsb(card->func, adapter->hw_regs, 0, SDIO_BLOCK_SIZE);
 	if (ret) {
 		BT_ERR("sdio_readsb: read int hw_regs failed: %d", ret);
+		btmrvl_sdio_card_reset(card);
 		return ret;
 	}
 
@@ -1494,31 +1505,10 @@ done:
 	BT_INFO("== btmrvl firmware dump to /sys/class/devcoredump end");
 }
 
-static int btmrvl_sdio_probe(struct sdio_func *func,
-					const struct sdio_device_id *id)
+static int btmrvl_sdio_card_init(struct btmrvl_sdio_card *card)
 {
-	int ret = 0;
-	struct btmrvl_private *priv = NULL;
-	struct btmrvl_sdio_card *card = NULL;
-
-	BT_INFO("vendor=0x%x, device=0x%x, class=%d, fn=%d",
-			id->vendor, id->device, id->class, func->num);
-
-	card = devm_kzalloc(&func->dev, sizeof(*card), GFP_KERNEL);
-	if (!card)
-		return -ENOMEM;
-
-	card->func = func;
-
-	if (id->driver_data) {
-		struct btmrvl_sdio_device *data = (void *) id->driver_data;
-		card->helper = data->helper;
-		card->firmware = data->firmware;
-		card->reg = data->reg;
-		card->sd_blksz_fw_dl = data->sd_blksz_fw_dl;
-		card->support_pscan_win_report = data->support_pscan_win_report;
-		card->supports_fw_dump = data->supports_fw_dump;
-	}
+	int ret;
+	struct btmrvl_private *priv;
 
 	if (btmrvl_sdio_register_dev(card) < 0) {
 		BT_ERR("Failed to register BT device!");
@@ -1535,9 +1525,6 @@ static int btmrvl_sdio_probe(struct sdio_func *func,
 	}
 
 	btmrvl_sdio_enable_host_int(card);
-
-	/* Device tree node parsing and platform specific configuration*/
-	btmrvl_sdio_probe_of(&func->dev, card);
 
 	priv = btmrvl_add_card(card);
 	if (!priv) {
@@ -1566,6 +1553,67 @@ disable_host_int:
 unreg_dev:
 	btmrvl_sdio_unregister_dev(card);
 	return ret;
+}
+
+static void btmrvl_sdio_card_reset_work(struct work_struct *work)
+{
+	struct btmrvl_sdio_card *card =
+		container_of(work, struct btmrvl_sdio_card, reset_work);
+	struct sdio_func *func = card->func;
+	int ret;
+
+	sdio_claim_host(func);
+	ret = mmc_hw_reset(func->card->host);
+	switch(ret) {
+	case 1:
+		dev_dbg(&func->dev, "SDIO HW reset asychronous\n");
+		break;
+	case 0:
+		dev_warn(&func->dev, "SDIO HW reset synchronous\n");
+		card->priv->surprise_removed = true;
+		btmrvl_sdio_unregister_dev(card);
+		btmrvl_remove_card(card->priv);
+		ret = btmrvl_sdio_card_init(card);
+		if (ret)
+			dev_err(&func->dev, "reinit failed: %d\n", ret);
+		break;
+	default:
+		dev_err(&func->dev, "SDIO HW reset failed: %d\n", ret);
+		break;
+	}
+	sdio_release_host(func);
+}
+
+static int btmrvl_sdio_probe(struct sdio_func *func,
+					const struct sdio_device_id *id)
+{
+	struct btmrvl_sdio_card *card = NULL;
+
+	BT_INFO("vendor=0x%x, device=0x%x, class=%d, fn=%d",
+			id->vendor, id->device, id->class, func->num);
+
+	card = devm_kzalloc(&func->dev, sizeof(*card), GFP_KERNEL);
+	if (!card)
+		return -ENOMEM;
+
+	card->func = func;
+
+	if (id->driver_data) {
+		struct btmrvl_sdio_device *data = (void *) id->driver_data;
+		card->helper = data->helper;
+		card->firmware = data->firmware;
+		card->reg = data->reg;
+		card->sd_blksz_fw_dl = data->sd_blksz_fw_dl;
+		card->support_pscan_win_report = data->support_pscan_win_report;
+		card->supports_fw_dump = data->supports_fw_dump;
+	}
+
+	INIT_WORK(&card->reset_work, btmrvl_sdio_card_reset_work);
+
+	/* Device tree node parsing and platform specific configuration*/
+	btmrvl_sdio_probe_of(&func->dev, card);
+
+	return btmrvl_sdio_card_init(card);
 }
 
 static void btmrvl_sdio_remove(struct sdio_func *func)

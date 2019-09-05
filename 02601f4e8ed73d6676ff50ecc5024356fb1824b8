@@ -22,6 +22,30 @@
       "revId": "02601f4e8ed73d6676ff50ecc5024356fb1824b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c059f2_f388c0fb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-09-05T09:19:01Z",
+      "side": 1,
+      "message": "I think we do not have to check crtc in second loop.\nI uploda a patch to fixup it.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1787312",
+      "parentUuid": "dcbef6d6_1e310490",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "02601f4e8ed73d6676ff50ecc5024356fb1824b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

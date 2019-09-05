@@ -898,6 +898,15 @@ static int mtk_drm_sys_resume(struct device *dev)
 static SIMPLE_DEV_PM_OPS(mtk_drm_pm_ops, mtk_drm_sys_suspend,
 			 mtk_drm_sys_resume);
 
+static void mtk_drm_shutdown(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+
+	DRM_DEBUG_DRIVER("%s %s\n", __func__, dev_name(dev));
+
+	mtk_drm_sys_suspend(dev);
+}
+
 static const struct of_device_id mtk_drm_of_ids[] = {
 	{ .compatible = "mediatek,mt2701-mmsys",
 	  .data = &mt2701_mmsys_driver_data},
@@ -913,6 +922,7 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 static struct platform_driver mtk_drm_platform_driver = {
 	.probe	= mtk_drm_probe,
 	.remove	= mtk_drm_remove,
+	.shutdown = mtk_drm_shutdown,
 	.driver	= {
 		.name	= "mediatek-drm",
 		.of_match_table = mtk_drm_of_ids,

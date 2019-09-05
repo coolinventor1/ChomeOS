@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcbef6d6_1e310490",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-09-05T08:03:55Z",
+      "side": 1,
+      "message": "crtc won\u0027t be modified in 2nd loop, so has_cursor_plane is only useful if drm_atomic_crtc_needs_modeset(crtc_state) is false for all crtc. Otherwise we only need needs_modeset. \nBut it would be weird to use the index of last crtc from 1st loop for has_cursor_plane. Agree that drm_crtc_index(plane-\u003ecrtc) makes more sense.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "02601f4e8ed73d6676ff50ecc5024356fb1824b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

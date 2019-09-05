@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c51ee5b9_e21600f9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-09-05T09:21:06Z",
+      "side": 1,
+      "message": "No need to check if crtc is null here",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 10
+      },
+      "revId": "1956c588896f513a8e442d1e98e43d9eb043d127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

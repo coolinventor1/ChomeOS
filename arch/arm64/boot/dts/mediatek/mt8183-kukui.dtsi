@@ -1093,6 +1093,7 @@
 &ssusb {
 	maximum-speed = "high-speed";
 	enable-manual-drd;
+	wakeup-source;
 	vusb33-supply = <&mt6358_vusb_reg>;
 	status = "okay";
 };

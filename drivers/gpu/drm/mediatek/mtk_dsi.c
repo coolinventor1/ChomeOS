@@ -625,8 +625,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	DRM_INFO("mtk_dsi_poweron 00 \n");
+
 	if (++dsi->refcount != 1)
 		return 0;
+
+	DRM_INFO("mtk_dsi_poweron 11 \n");
 
 	switch (dsi->format) {
 	case MIPI_DSI_FMT_RGB565:
@@ -705,11 +709,16 @@ err_refcount:
 
 static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
+	DRM_INFO("mtk_dsi_poweroff the panel00\n");
+
 	if (WARN_ON(dsi->refcount == 0))
 		return;
 
+	DRM_INFO("mtk_dsi_poweroff the panel11\n");
+
 	if (--dsi->refcount != 0)
 		return;
+	DRM_INFO("mtk_dsi_poweroff the panel22\n");
 
 	/*
 	 * mtk_dsi_stop() and mtk_dsi_start() is asymmetric, since
@@ -743,10 +752,14 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
-	int ret;
+	int ret, i;
+	
+	DRM_INFO("mtk_output_dsi_enable 00 \n");
 
 	if (dsi->enabled)
 		return;
+
+	DRM_INFO("mtk_output_dsi_enable 11 \n");
 
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0) {
@@ -766,6 +779,9 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 		}
 	}
 
+	for (i = 0; i < 0x220; i = i + 4)
+		dev_warn(dsi->dev, "dsi->reg[0x%x]=0x%x\n", i, readl(dsi->regs + i));
+
 	dsi->enabled = true;
 
 	return;
@@ -776,8 +792,11 @@ err_dsi_power_off:
 
 static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
+	DRM_INFO("mtk_output_dsi_disable 00\n");
+
 	if (!dsi->enabled)
 		return;
+	DRM_INFO("mtk_output_dsi_disable 11\n");
 
 	if (dsi->panel) {
 		if (drm_panel_disable(dsi->panel)) {
@@ -826,6 +845,8 @@ static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
 static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
+
+	DRM_INFO("mtk_dsi_encoder_enable\n");
 
 	mtk_output_dsi_enable(dsi);
 }
@@ -951,12 +972,16 @@ static void mtk_dsi_ddp_start(struct mtk_ddp_comp *comp, void *handle)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
+	DRM_INFO("mtk_dsi_ddp_start  \n");
+
 	mtk_dsi_poweron(dsi);
 }
 
 static void mtk_dsi_ddp_stop(struct mtk_ddp_comp *comp, void *handle)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
+
+	DRM_INFO("mtk_dsi_ddp_stop  \n");
 
 	mtk_dsi_poweroff(dsi);
 }
@@ -1066,6 +1091,8 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
 				     const struct mipi_dsi_msg *msg, u8 flag)
 {
+	DRM_INFO("mtk_dsi_host_send_cmd  \n");
+
 	mtk_dsi_wait_for_idle(dsi);
 	mtk_dsi_irq_data_clear(dsi, flag);
 	mtk_dsi_cmdq(dsi, msg);
@@ -1085,6 +1112,8 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	u8 read_data[16];
 	void *src_addr;
 	u8 irq_flag = CMD_DONE_INT_FLAG;
+
+	DRM_INFO("mtk_dsi_host_transfer  \n");
 
 	if (readl(dsi->regs + DSI_MODE_CTRL) & MODE) {
 		DRM_ERROR("dsi engine is not command mode\n");

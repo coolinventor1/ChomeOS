@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ec7d37_957d162a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-06T01:07:33Z",
+      "side": 1,
+      "message": "I know this commit should be refreshed later.  But having a sign-off is still better.",
+      "revId": "29dfcace7836c09496d14bd56d4280d270307525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2a1b4e_e57bf206",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-06T01:07:33Z",
+      "side": 1,
+      "message": "Do we need to:\n- regcache_sync()\n- sleep for some time\n\n?",
+      "revId": "29dfcace7836c09496d14bd56d4280d270307525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

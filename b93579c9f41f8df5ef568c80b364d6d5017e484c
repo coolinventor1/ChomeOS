@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99917c48_e9296ce6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-09-06T20:57:02Z",
+      "side": 1,
+      "message": "The commit number doesn\u0027t match with the one in upstream, please update it to 240b64a83165dde816664b50900aa12f1db92359.\n\n[1] https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d240b64a83165dde816664b50900aa12f1db92359",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196e7d93_4b1f1dfa",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-09-06T20:57:02Z",
+      "side": 1,
+      "message": "Should this be -PTR_ERROR(skb) instead?",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 20
+      },
+      "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

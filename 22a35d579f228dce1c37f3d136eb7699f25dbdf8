@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "854b5927_bc79c756",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0-rev4.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:44:34Z",
+      "side": 1,
+      "message": "Let\u0027s still add \"google,krane\", \"mediatek,mt8183\";",
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d364ba4_5bebf74d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176-rev4.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:44:34Z",
+      "side": 1,
+      "message": "Let\u0027s still add \"google,krane\", \"mediatek,mt8183\";",
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d79827a_6ac1e396",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:44:34Z",
+      "side": 1,
+      "message": "you can delete this, now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c22194_0aa61028",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:44:34Z",
+      "side": 1,
+      "message": "Hopefully there is no rev5 with incorrect strapping?",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

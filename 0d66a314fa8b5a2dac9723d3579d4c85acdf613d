@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ef8448e_70faf9e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0-rev5.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T01:25:22Z",
+      "side": 1,
+      "message": "Rename this file to -rev3.dts",
+      "revId": "0d66a314fa8b5a2dac9723d3579d4c85acdf613d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a77125d_dff600b5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0-rev5.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T01:25:22Z",
+      "side": 1,
+      "message": "match rev3+rev4 here",
+      "revId": "0d66a314fa8b5a2dac9723d3579d4c85acdf613d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1660ea_ee1269a0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0-rev5.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T01:25:22Z",
+      "side": 1,
+      "message": "Then add the delete-property here.",
+      "revId": "0d66a314fa8b5a2dac9723d3579d4c85acdf613d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c058c54e_001a9f83",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T01:25:22Z",
+      "side": 1,
+      "message": "Move this change to -rev4.dts",
+      "revId": "0d66a314fa8b5a2dac9723d3579d4c85acdf613d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

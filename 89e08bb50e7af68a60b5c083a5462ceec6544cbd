@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e68c17fb_6b52475c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-06T01:07:48Z",
+      "side": 1,
+      "message": "Line 432 ~ 434 has extra indentation.",
+      "revId": "89e08bb50e7af68a60b5c083a5462ceec6544cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a50ddd_b8eacce2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:50:06Z",
+      "side": 1,
+      "message": "Can we delete this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "59c773a6fc1eb77839dd2373a20088b4754eb41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

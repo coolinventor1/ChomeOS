@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "7553a876_afcb7745",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:47:23Z",
+      "side": 1,
+      "message": "Blank line after title.",
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76825f35_e0fec680",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:47:23Z",
+      "side": 1,
+      "message": "Fix this (add rev4, actually)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "22a35d579f228dce1c37f3d136eb7699f25dbdf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "854b5927_bc79c756",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0-rev4.dts",
         "patchSetId": 5

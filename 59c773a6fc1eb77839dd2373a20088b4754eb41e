@@ -46,6 +46,30 @@
       "revId": "59c773a6fc1eb77839dd2373a20088b4754eb41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa2d2e7_727f0c9c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku176.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T10:25:53Z",
+      "side": 1,
+      "message": "Yeah I think it\u0027s enough to keep it in rev3/rev4. I wouldn\u0027t mind breaking rev5 at this stage, it\u0027s also good to know if the strapping is still wrong.",
+      "parentUuid": "64aec3b2_66dc5362",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "59c773a6fc1eb77839dd2373a20088b4754eb41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

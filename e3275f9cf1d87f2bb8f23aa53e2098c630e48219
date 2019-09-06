@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2c2e5f_5c17e9b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-06T03:07:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand this statement. I believe sku0 is the correct strapping for AUO.",
+      "revId": "e3275f9cf1d87f2bb8f23aa53e2098c630e48219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "revId": "29dfcace7836c09496d14bd56d4280d270307525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1868a269_bdf343f3",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2019-09-06T01:42:17Z",
+      "side": 1,
+      "message": "TOPRGU owner said there is no need to sleep for reset audio.\nWe don\u0027t need to regcache_sync here.We need to regmap_reinit_cache first after audio reset.",
+      "parentUuid": "2f2a1b4e_e57bf206",
+      "revId": "29dfcace7836c09496d14bd56d4280d270307525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

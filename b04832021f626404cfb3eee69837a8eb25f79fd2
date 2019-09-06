@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e62b2907_311d9ed2",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3255,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-09-06T00:34:02Z",
+      "side": 1,
+      "message": "We probably need RTK to provide some sanitization function to check that these *really are* SRAM functions.\n\nAlso, as per DaveM\u0027s previous feedback, he\u0027ll likely have a problem with all the register programming going on. I\u0027m not quite sure if there is a way around that.....\nhttps://lkml.org/lkml/2014/8/25/8",
+      "range": {
+        "startLine": 3255,
+        "startChar": 2,
+        "endLine": 3255,
+        "endChar": 12
+      },
+      "revId": "b04832021f626404cfb3eee69837a8eb25f79fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

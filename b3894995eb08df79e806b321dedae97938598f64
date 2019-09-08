@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc4ca7c1_5ef9a9fb",
+        "filename": "sound/usb/mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2019-09-08T16:35:29Z",
+      "side": 1,
+      "message": "I think to we also need to check bLength here like this :\n\nhttps://github.com/torvalds/linux/blob/6525771f58cbc6ab97b5cff9069865cde8283346/sound/usb/mixer.c#L747\n\nso the case that https://patchwork.kernel.org/patch/11124571/ want to fix can be properly checked.",
+      "revId": "b3894995eb08df79e806b321dedae97938598f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95951d26_63a355d9",
+        "filename": "sound/usb/mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2019-09-08T16:35:29Z",
+      "side": 1,
+      "message": "It makes sense to do the same for UAC3 so this backport \n\nhttps://patchwork.kernel.org/patch/11124573/\n\nof looks good to me.",
+      "revId": "b3894995eb08df79e806b321dedae97938598f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

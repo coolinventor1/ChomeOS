@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d72b31f_0ebac55d",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-09-08T23:37:08Z",
+      "side": 1,
+      "message": "can possibly be reduced to one line:\n\n return !(offset + num_bytes \u003e limit);\n\nif we don\u0027t want to print a warning message.",
+      "range": {
+        "startLine": 3324,
+        "startChar": 1,
+        "endLine": 3330,
+        "endChar": 13
+      },
+      "revId": "e45435cd10c0b117ffb5096a3018d075d9908359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

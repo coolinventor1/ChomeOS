@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c5019bf_74f80f30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356106
+      },
+      "writtenOn": "2019-09-09T03:35:06Z",
+      "side": 1,
+      "message": "Sorry for my bad for incorrect hash on the series of CL. I exactly used cherry-pick to merge the patch from the remote repository, but I didn\u0027t check the hash.\nI already correct all of the CLS and will do for the future CLS.\nThanks.",
+      "parentUuid": "99917c48_e9296ce6",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "196e7d93_4b1f1dfa",
         "filename": "drivers/bluetooth/btrtl.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-06T20:57:02Z",
       "side": 1,
       "message": "Should this be -PTR_ERROR(skb) instead?",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 20
+      },
+      "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea176858_9a3936c8",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1356106
+      },
+      "writtenOn": "2019-09-09T03:35:06Z",
+      "side": 1,
+      "message": "No. It will return the negative value here.",
+      "parentUuid": "196e7d93_4b1f1dfa",
       "range": {
         "startLine": 436,
         "startChar": 8,

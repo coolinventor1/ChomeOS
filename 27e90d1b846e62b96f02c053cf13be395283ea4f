@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "120a57d1_d4e453c3",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T17:52:21Z",
+      "side": 0,
+      "message": "kstaled.c doesn\u0027t use functions from kstaled.h ? Really ?",
+      "revId": "27e90d1b846e62b96f02c053cf13be395283ea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0228e5d8_2e6d9984",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-09-09T04:15:18Z",
+      "side": 1,
+      "message": "Sorry for the trouble. Forward-declaring pmd_t as\n\nstruct pmd_t;\n\nshould work. We don\u0027t need to know its internal, the type is only used for pointers.\n\nI can post another patch if you wish. Thanks.",
+      "revId": "0281fc4a15a129d84a894372457021b73623384d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

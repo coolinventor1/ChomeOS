@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65641a04_cb98c548",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T05:18:14Z",
+      "side": 1,
+      "message": "No. Some architectures define:\n\ntypedef unsigned long pmd_t;\n\nYou may not care about those, but I do.",
+      "revId": "af55989b33c3aad44cf746288e41723c410d86c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

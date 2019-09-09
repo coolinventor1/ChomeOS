@@ -16,6 +16,24 @@
       "revId": "27e90d1b846e62b96f02c053cf13be395283ea4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff1996b_07092bed",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-09-09T18:04:08Z",
+      "side": 0,
+      "message": "It does, and it\u0027s already included indirectly from other header files (at list from mm_inline.h, pagemap.h, rmap.h and swap.h).\n\nActually that\u0027s how I created the problem. I added kstaled.h to a low level header file mmzone.h and made it difficult if not impossible to include pgtable.h directly.",
+      "parentUuid": "120a57d1_d4e453c3",
+      "revId": "27e90d1b846e62b96f02c053cf13be395283ea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -367,6 +367,7 @@ static int mtk_dip_vb2_meta_queue_setup(struct vb2_queue *vq,
 		sizes[0] = fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
 	}
 
+	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 	size = fmt->fmt.meta.buffersize;
 	*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
 	sizes[0] = size;

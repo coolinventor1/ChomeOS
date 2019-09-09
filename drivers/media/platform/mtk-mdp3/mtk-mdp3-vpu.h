@@ -52,8 +52,8 @@ struct mdp_vpu_dev {
 	struct mutex		*lock;
 	struct platform_device	*pdev;
 	struct completion	ipi_acked;
-	phys_addr_t		work;
-	phys_addr_t		work_addr;
+	void			*work;
+	dma_addr_t		work_addr;
 	size_t			work_size;
 	struct mdp_config_pool	*pool;
 	u32			status;
@@ -66,6 +66,7 @@ struct mdp_vpu_ctx {
 	u32			inst_addr;
 };
 
+void mdp_vpu_shared_mem_free(struct mdp_vpu_dev *vpu);
 int mdp_vpu_register(struct platform_device *pdev);
 void mdp_vpu_unregister(struct platform_device *pdev);
 int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,

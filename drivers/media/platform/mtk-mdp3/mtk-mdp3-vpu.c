@@ -10,10 +10,33 @@
 #include "mtk-mdp3-core.h"
 
 #define MDP_VPU_MESSAGE_TIMEOUT 500U
+#define vpu_alloc_size		0x600000
 
 static inline struct mdp_dev *vpu_to_mdp(struct mdp_vpu_dev *vpu)
 {
 	return container_of(vpu, struct mdp_dev, vpu);
+}
+
+static int mdp_vpu_shared_mem_alloc(struct mdp_vpu_dev *vpu)
+{
+	if (vpu->work && vpu->work_addr)
+		return 0;
+
+	vpu->work = dma_alloc_coherent(&vpu->pdev->dev, vpu_alloc_size,
+				       &vpu->work_addr,
+				       GFP_KERNEL);
+
+	if (!vpu->work)
+		return -ENOMEM;
+	else
+		return 0;
+}
+
+void mdp_vpu_shared_mem_free(struct mdp_vpu_dev *vpu)
+{
+	if (vpu->work && vpu->work_addr)
+		dma_free_coherent(&vpu->pdev->dev, vpu_alloc_size, vpu->work,
+				  vpu->work_addr);
 }
 
 static void mdp_vpu_ipi_handle_init_ack(void *data, unsigned int len,
@@ -132,7 +155,8 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,
 	struct mdp_ipi_init_msg msg = {
 		.drv_data = (unsigned long)vpu,
 	};
-	phys_addr_t mem_size, pool;
+	size_t mem_size;
+	phys_addr_t pool;
 	const size_t pool_size = sizeof(struct mdp_config_pool);
 	struct mdp_dev *mdp = vpu_to_mdp(vpu);
 	int err;
@@ -146,11 +170,14 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,
 		goto err_work_size;
 	/* vpu work_size was set in mdp_vpu_ipi_handle_init_ack */
 
-	vpu->work = scp_get_reserved_mem_virt(SCP_MDP_MEM_ID);
-	vpu->work_addr = scp_get_reserved_mem_phys(SCP_MDP_MEM_ID);
-	mem_size = scp_get_reserved_mem_size(SCP_MDP_MEM_ID);
-	pool = ALIGN(vpu->work + vpu->work_size, 8);
-	if (pool + pool_size - vpu->work > mem_size) {
+	mem_size = vpu_alloc_size;
+	if (mdp_vpu_shared_mem_alloc(vpu)) {
+		dev_err(&mdp->pdev->dev, "VPU memory alloc fail!");
+		goto err_mem_alloc;
+	}
+
+	pool = ALIGN((phys_addr_t)vpu->work + vpu->work_size, 8);
+	if (pool + pool_size - (phys_addr_t)vpu->work > mem_size) {
 		dev_err(&mdp->pdev->dev,
 			"VPU memory insufficient: %lx + %lx > %llx",
 			vpu->work_size, pool_size, mem_size);
@@ -168,6 +195,7 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,
 	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_INIT, &msg, sizeof(msg));
 	if (err)
 		goto err_work_size;
+
 	memset(vpu->pool, 0, sizeof(*vpu->pool));
 	return 0;
 
@@ -180,7 +208,9 @@ err_work_size:
 		err = -ENOSPC;	/* -ENOMEM */
 		break;
 	}
+	return err;
 err_mem_size:
+err_mem_alloc:
 	return err;
 }
 
@@ -205,7 +235,8 @@ static struct img_config *mdp_config_get(struct mdp_vpu_dev *vpu,
 	mutex_lock(vpu->lock);
 	vpu->pool->cfg_count[id]++;
 	config = &vpu->pool->configs[id];
-	*addr = vpu->work_addr + ((unsigned long)config - vpu->work);
+	*addr = vpu->work_addr +
+		((unsigned long)config - (phys_addr_t)vpu->work);
 	mutex_unlock(vpu->lock);
 
 	return config;
@@ -257,12 +288,15 @@ int mdp_vpu_ctx_deinit(struct mdp_vpu_ctx *ctx)
 
 int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 {
+	struct mdp_vpu_dev *vpu = ctx->vpu_dev;
+	struct mdp_dev *mdp = vpu_to_mdp(vpu);
 	struct img_sw_addr addr;
 
 	if (!ctx->vpu_dev->work || !ctx->vpu_dev->work_addr) {
-		ctx->vpu_dev->work = scp_get_reserved_mem_virt(SCP_MDP_MEM_ID);
-		ctx->vpu_dev->work_addr =
-			scp_get_reserved_mem_phys(SCP_MDP_MEM_ID);
+		if (mdp_vpu_shared_mem_alloc(vpu)) {
+			dev_err(&mdp->pdev->dev, "VPU memory alloc fail!");
+			return -ENOMEM;
+		}
 	}
 	memset((void *)ctx->vpu_dev->work, 0, ctx->vpu_dev->work_size);
 	memset(ctx->config, 0, sizeof(*ctx->config));
@@ -272,7 +306,7 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 
 	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));
 	addr.pa = ctx->vpu_dev->work_addr;
-	addr.va = ctx->vpu_dev->work;
+	addr.va = (phys_addr_t)ctx->vpu_dev->work;
 	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
 		&addr, sizeof(addr));
 }

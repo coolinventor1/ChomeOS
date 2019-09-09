@@ -223,6 +223,8 @@ static int mdp_remove(struct platform_device *pdev)
 	vb2_dma_contig_clear_max_seg_size(&pdev->dev);
 	mdp_component_deinit(mdp);
 
+	mdp_vpu_shared_mem_free(&mdp->vpu);
+
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
 #ifdef MDP_UT
 	device_remove_file(&pdev->dev, &dev_attr_ut);

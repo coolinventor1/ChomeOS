@@ -377,12 +377,6 @@ static size_t scp_mem_size;
 
 static struct scp_reserve_mblock scp_reserve_mblock[] = {
 	{
-		.num = SCP_MDP_MEM_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x600000, /*6MB*/
-	},
-	{
 		.num = SCP_DIP_MEM_ID,
 		.start_phys = 0x0,
 		.start_virt = 0x0,

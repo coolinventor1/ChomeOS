@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdd326db_a44895ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-09T09:36:37Z",
+      "side": 1,
+      "message": "alphabetical order please",
+      "revId": "9e9d19d69b066b417df9c605ecc6394d63862310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c37bfa_b4625eaa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-09T09:36:37Z",
+      "side": 1,
+      "message": "those are not needed",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 37
+      },
+      "revId": "9e9d19d69b066b417df9c605ecc6394d63862310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e3d335_bb64c661",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-09T09:36:37Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 460,
+        "startChar": 1,
+        "endLine": 460,
+        "endChar": 2
+      },
+      "revId": "9e9d19d69b066b417df9c605ecc6394d63862310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9443cad_e63da623",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-09T09:36:37Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 37
+      },
+      "revId": "9e9d19d69b066b417df9c605ecc6394d63862310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

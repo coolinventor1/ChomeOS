@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e324e146_f085aa27",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-09T09:34:40Z",
+      "side": 0,
+      "message": "Why?\n\nSince the max is 4096 we can technically report some value a little less than 0 C.",
+      "revId": "1cf377d9d0467ce4a3e08373807350d06d1822ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

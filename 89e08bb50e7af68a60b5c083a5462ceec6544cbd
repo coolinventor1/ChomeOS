@@ -16,6 +16,24 @@
       "revId": "89e08bb50e7af68a60b5c083a5462ceec6544cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4722eb65_d87639c3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-09T14:54:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e68c17fb_6b52475c",
+      "revId": "89e08bb50e7af68a60b5c083a5462ceec6544cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

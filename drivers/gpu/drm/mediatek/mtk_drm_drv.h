@@ -63,6 +63,7 @@ struct mtk_drm_private {
 
 	struct drm_atomic_state *suspend_state;
 
+<<<<<<< HEAD   (79d3ec FIXUP: CHROMIUM: mm: kstaled: a kswapd alternative)
 	struct {
 		struct work_struct	work;
 		struct list_head	list;
@@ -71,6 +72,8 @@ struct mtk_drm_private {
 
 	struct mutex hw_lock;
 
+=======
+>>>>>>> BRANCH (ee809c Linux 4.19.72)
 	bool dma_parms_allocated;
 };
 

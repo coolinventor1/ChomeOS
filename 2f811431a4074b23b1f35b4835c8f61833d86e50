@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48ab593_4354a4bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-10T17:20:15Z",
+      "side": 1,
+      "message": "That should be a separate patch, and not be merged into this one. \"eventually fix this upstream\" is almost a guarantee that it will get lost.",
+      "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

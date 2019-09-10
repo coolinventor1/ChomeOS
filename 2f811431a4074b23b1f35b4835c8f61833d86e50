@@ -16,6 +16,24 @@
       "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7938b7da_ef7ac8ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2019-09-10T17:23:20Z",
+      "side": 1,
+      "message": "Alright does the separate commit need to go into my SafeSetID tree (which will eventually get sent as a pull request to Linus) and then added here as a FROMGIT commit, or is it fine do just submit a commit here for 4.14 and a separate one upstream? The bug needs to be fixed, so it won\u0027t be forgotten, but yeah I guess sneaking it into this backport could be confusing.",
+      "parentUuid": "e48ab593_4354a4bf",
+      "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

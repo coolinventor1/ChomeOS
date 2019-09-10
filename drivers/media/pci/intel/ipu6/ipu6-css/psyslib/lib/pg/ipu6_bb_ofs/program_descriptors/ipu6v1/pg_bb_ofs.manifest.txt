@@ -1,0 +1,17 @@
+CACHED PARAMETER TERMINAL SECTIONS
+Terminal ID = 5 (PG_BB_OFS_TERMINAL_ID_CACHED_PARAMETER_IN)
+type	size	param_id_str	kernel id	region id
+struct ofs_formatter_shared_section	20	PIN_MAIN_OFS_OF0_FORMATTER_SHARED_SECTION_ID	1	0
+struct ofs_formatter_pin_config_section	20	PIN_MAIN_OFS_OF0_FORMATTER_PIN_CONFIG_SECTION_ID	1	1
+struct ofs_formatter_pin_config_section	20	PIN_DISPLAY_OFS_OF1_FORMATTER_PIN_CONFIG_SECTION_ID	2	0
+struct ofs_scaler_private_lut	256	PIN_DISPLAY_OFS_OF1_SCALER_PRIVATE_LUT_ID	2	1
+struct ofs_formatter_pin_config_section	20	PIN_PP_OFS_OF2_FORMATTER_PIN_CONFIG_SECTION_ID	3	0
+struct ofs_scaler_private_lut	256	PIN_PP_OFS_OF2_SCALER_PRIVATE_LUT_ID	3	1
+
+CACHED PARAMETER OUT TERMINAL SECTIONS
+
+PROGRAM INIT TERMINAL SECTIONS
+Terminal ID = 6 (PG_BB_OFS_TERMINAL_ID_PROGRAM_INIT)
+type	size	param_id_str	kernel id	region id
+struct ofs_scaler_private_mode_config	92	PIN_DISPLAY_OFS_OF1_SCALER_PRIVATE_MODE_CONFIG_ID	2	0
+struct ofs_scaler_private_mode_config	92	PIN_PP_OFS_OF2_SCALER_PRIVATE_MODE_CONFIG_ID	3	0

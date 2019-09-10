@@ -1,0 +1,48 @@
+ifneq ($(EXTERNAL_BUILD), 1)
+srcpath := $(srctree)
+endif
+
+PROGRAMS = isys_fw
+IPU_ISYSLIB_ROOT_REL = ipu6-css/isyslib
+IPU_ISYSLIB_ROOT = $(srcpath)/$(src)/$(IPU_ISYSLIB_ROOT_REL)
+
+include $(srcpath)/$(src)/ipu6-css/Makefile.ipu6isys_inc
+include $(srcpath)/$(src)/ipu6-css/Makefile.ipu6isys_src
+
+intel-ipu6-isys-csslib-objs := \
+		ipu6-css/libintel-ipu6.o \
+		$(IPU_ISYSLIB_SRC)
+
+ifeq ($(CONFIG_VIDEO_INTEL_IPU), m)
+intel-ipu6-isys-csslib-objs += ipu6-css/ipu-wrapper.o
+endif
+obj-$(CONFIG_VIDEO_INTEL_IPU)	+= intel-ipu6-isys-csslib.o
+
+INCLUDES := -I$(srcpath)/$(src)/$(IPU_ISYSLIB_ROOT_REL) \
+	-I$(srcpath)/$(src) \
+	$(IPU_ISYSLIB_INC)
+
+DEFINES:= -D__HOST__ -D__KERNEL__ -DISYS_FPGA -DPSYS_FPGA
+
+DEFINES += -DSSID=1
+DEFINES += -DMMID=1
+DEFINES += -DREGMEM_SIZE=64
+DEFINES += -DREGMEM_SECURE_OFFSET=0
+DEFINES += -DREGMEM_WORD_BYTES=4
+DEFINES += -DREGMEM_OFFSET=0
+DEFINES += -DPROGNAME=isys_fw
+DEFINES += -DPROGMAP=\"isys_fw.map.h\"
+DEFINES += -DSUBSYSTEM_INCLUDE=\<isys.h\>
+DEFINES += -DCELL=input_system_unis_logic_sp_control_tile_sp
+DEFINES += -DSPMAIN=isys_fw
+DEFINES += -DRUN_INTEGRATION
+DEFINES += -DDEBUG_SP_NCI
+DEFINES += -DCFG_VIED_SUBSYSTEM_ACCESS_LIB_IMPL=1
+DEFINES += -DHRT_ON_VIED_SUBSYSTEM_ACCESS=0
+DEFINES += -DHRT_USE_VIR_ADDRS
+DEFINES += -DHRT_HW
+DEFINES += -DHAS_BUTTRESS_FW_BOOT_PARAM_SUPPORT=1
+DEFINES += -DHAS_DEC400=1
+DEFINES += -DUSE_DEC400=1
+
+ccflags-y += $(INCLUDES) $(DEFINES) -fno-common

@@ -1,0 +1,90 @@
+CACHED PARAMETER TERMINAL SECTIONS
+Terminal ID = 0 (PG_LB_VIDEO_TERMINAL_ID_CACHED_PARAMETER_IN)
+type	size	param_id_str	kernel id	region id
+struct espa_param_in_terminal_section_0	56	RYNR_ACC_ESPA_V2S_PSA_1_FF_PAR0_ID	30	0
+struct ia_css_bnlm_parameter	852	RYNR_ACC_BNLM_FF_PAR_ID	3	0
+struct ia_css_gltm_parameter0	4	GLTM_ACC_GLTM_FF_PAR0_ID	18	0
+struct ia_css_gltm_parameter1	56	GLTM_ACC_GLTM_FF_PAR1_ID	18	1
+struct ia_css_gltm_parameter2	768	GLTM_ACC_GLTM_FF_PAR2_ID	18	2
+struct xnr5_lfe_param_in_terminal_section_0	28	XNR_ACC_XNR5_LFE_FF_PAR0_ID	26	0
+struct xnr5_lfe_param_in_terminal_section_1	28	XNR_ACC_XNR5_LFE_FF_PAR1_ID	26	1
+struct xnr5_vlf_param_in_terminal_section_0	4	XNR_ACC_XNR5_VLF_FF_PAR0_ID	27	0
+struct xnr5_vlf_param_in_terminal_section_1	28	XNR_ACC_XNR5_VLF_FF_PAR1_ID	27	1
+struct xnr5_vlf_param_in_terminal_section_2	328	XNR_ACC_XNR5_VLF_FF_PAR2_ID	27	2
+struct xnr5_se_vlf_param_in_terminal_section_0	384	XNR_ACC_XNR5_SE_VLF_FF_PAR0_ID	28	0
+struct xnr5_lf_param_in_terminal_section_0	4	XNR_ACC_XNR5_LF_FF_PAR0_ID	24	0
+struct xnr5_lf_param_in_terminal_section_1	28	XNR_ACC_XNR5_LF_FF_PAR1_ID	24	1
+struct xnr5_lf_param_in_terminal_section_2	384	XNR_ACC_XNR5_LF_FF_PAR2_ID	24	2
+struct xnr5_se_lf_param_in_terminal_section_0	384	XNR_ACC_XNR5_SE_LF_FF_PAR0_ID	25	0
+struct xnr5_mf_param_in_terminal_section_0	4	XNR_ACC_XNR5_MF_FF_PAR0_ID	22	0
+struct xnr5_mf_param_in_terminal_section_1	28	XNR_ACC_XNR5_MF_FF_PAR1_ID	22	1
+struct xnr5_mf_param_in_terminal_section_2	412	XNR_ACC_XNR5_MF_FF_PAR2_ID	22	2
+struct xnr5_se_mf_param_in_terminal_section_0	384	XNR_ACC_XNR5_SE_MF_FF_PAR0_ID	23	0
+struct xnr5_hf_param_in_terminal_section_0	24	XNR_ACC_XNR5_HF_FF_PAR0_ID	20	0
+struct xnr5_hf_param_in_terminal_section_1	424	XNR_ACC_XNR5_HF_FF_PAR1_ID	20	1
+struct xnr5_se_param_in_terminal_section_0	384	XNR_ACC_XNR5_SE_FF_PAR0_ID	21	0
+struct xnr5_vhf_param_in_terminal_section_0	12	XNR_ACC_XNR5_VHF_FF_PAR0_ID	19	0
+struct xnr5_vhf_param_in_terminal_section_1	60	XNR_ACC_XNR5_VHF_FF_PAR1_ID	19	1
+struct ia_css_vcr2_parameter	16	ACM_ACC_VCR2_FF_PAR_ID	7	0
+struct ia_css_ccm_parameter0	4	ACM_ACC_CCM_FF_PAR0_ID	5	0
+struct ia_css_ccm_parameter1	24	ACM_ACC_CCM_FF_PAR1_ID	5	1
+struct ia_css_glim_parameter0	4	ACM_ACC_GLIM_FF_PAR0_ID	31	0
+struct ia_css_glim_parameter1	36	ACM_ACC_GLIM_FF_PAR1_ID	31	1
+struct ia_css_glim_parameter2	768	ACM_ACC_GLIM_FF_PAR2_ID	31	2
+struct ia_css_acm_parameter0	4	ACM_ACC_ACM_FF_PAR0_ID	6	0
+struct ia_css_acm_parameter1	856	ACM_ACC_ACM_FF_PAR1_ID	6	1
+struct ia_css_gammastar_parameter1	200	GAMMASTAR_ACC_GAMMASTAR_FF_PAR1_ID	8	0
+struct ff_Gamma_TM_param_in_terminal_section_0	3076	GTC_ACC_FF_GAMMA_TM_FF_PAR0_ID	10	0
+struct ff_Gamma_TM_param_in_terminal_section_1	4100	GTC_ACC_FF_GAMMA_TM_FF_PAR1_ID	10	1
+struct ff_Gamma_TM_param_in_terminal_section_2	52	GTC_ACC_FF_GAMMA_TM_FF_PAR2_ID	10	2
+struct ia_css_csc_cds_parameter0	4	GTC_ACC_CSC_CDS_FF_PAR0_ID	9	0
+struct ia_css_csc_cds_parameter1	24	GTC_ACC_CSC_CDS_FF_PAR1_ID	9	1
+struct ia_css_iefd_parameter0	4	YUV1_ACC_IEFD_FF_PAR0_ID	12	0
+struct ia_css_iefd_parameter1	112	YUV1_ACC_IEFD_FF_PAR1_ID	12	1
+struct ia_css_iefd_parameter2	52	YUV1_ACC_IEFD_FF_PAR2_ID	12	2
+struct ia_css_iefd_parameter3	52	YUV1_ACC_IEFD_FF_PAR3_ID	12	3
+struct espa_param_in_terminal_section_0	56	YUV1_ACC_ESPA_FF_PAR0_ID	29	0
+struct ia_css_y_bin_private_config	4	DVS_ACC_Y_BIN_FF_PARAM_ID	15	0
+
+CACHED PARAMETER OUT TERMINAL SECTIONS
+Terminal ID = 12 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_OUT_L0)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l0	6160	DVS_FE_L0_CACHEDOUT_ID	33	0
+Terminal ID = 13 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_OUT_L1)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l1	4800	DVS_FE_L1_CACHEDOUT_ID	34	0
+Terminal ID = 14 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_OUT_L2)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l2	3400	DVS_FE_L2_CACHEDOUT_ID	35	0
+
+PROGRAM INIT TERMINAL SECTIONS
+Terminal ID = 1 (PG_LB_VIDEO_TERMINAL_ID_PROGRAM_INIT)
+type	size	param_id_str	kernel id	region id
+struct ia_css_bnlm_proginit	12	RYNR_ACC_BNLM_FF_PROGINIT_ID	3	0
+struct xnr5_lfe_program_terminal_section_0	4	XNR_ACC_XNR5_LFE_FF_PROGINIT0_ID	26	0
+struct xnr5_vlf_program_terminal_section_0	4	XNR_ACC_XNR5_VLF_FF_PROGINIT0_ID	27	0
+struct xnr5_vlf_program_terminal_section_1	16	XNR_ACC_XNR5_VLF_FF_PROGINIT1_ID	27	1
+struct xnr5_lf_program_terminal_section_0	4	XNR_ACC_XNR5_LF_FF_PROGINIT0_ID	24	0
+struct xnr5_lf_program_terminal_section_1	16	XNR_ACC_XNR5_LF_FF_PROGINIT1_ID	24	1
+struct xnr5_mf_program_terminal_section_0	4	XNR_ACC_XNR5_MF_FF_PROGINIT0_ID	22	0
+struct xnr5_mf_program_terminal_section_1	16	XNR_ACC_XNR5_MF_FF_PROGINIT1_ID	22	1
+struct xnr5_hf_program_terminal_section_0	4	XNR_ACC_XNR5_HF_FF_PROGINIT0_ID	20	0
+struct xnr5_hf_program_terminal_section_1	16	XNR_ACC_XNR5_HF_FF_PROGINIT1_ID	20	1
+struct xnr5_vhf_program_terminal_section_0	4	XNR_ACC_XNR5_VHF_FF_PROGINIT0_ID	19	0
+struct xnr5_vhf_program_terminal_section_1	16	XNR_ACC_XNR5_VHF_FF_PROGINIT1_ID	19	1
+struct ia_css_vcr2_proginit	4	ACM_ACC_VCR2_FF_PROGINIT_ID	7	0
+struct ia_css_gammastar_parameter0	8	GAMMASTAR_ACC_GAMMASTAR_FF_PAR0_ID	8	0
+struct ia_css_yuv_splitter_private_config	4	YUV1_ACC_YUV_SPLITTER_FF_PARAM_ID	11	0
+struct ia_css_iefd_proginit0	12	YUV1_ACC_IEFD_FF_PROGINIT0_ID	12	0
+struct ia_css_dvs_private_config	52	DVS_ACC_DVS_FF_PARAM_ID	16	0
+struct StrmCrop_program_terminal_section_0	12	STRM_CROP_PSA_STRMCROP_FF_PSA_H_PROGINIT0_ID	32	0
+struct StrmCrop_program_terminal_section_1	4	STRM_CROP_PSA_STRMCROP_FF_PSA_H_PROGINIT1_ID	32	1
+Terminal ID = 9 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_IN_L0)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l0	6160	DVS_FE_L0_PROGINIT_ID	33	0
+Terminal ID = 10 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_IN_L1)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l1	4800	DVS_FE_L1_PROGINIT_ID	34	0
+Terminal ID = 11 (PG_LB_VIDEO_TERMINAL_ID_DVS_FE_IN_L2)
+type	size	param_id_str	kernel id	region id
+struct ia_css_dvs_private_fe_l2	3400	DVS_FE_L2_PROGINIT_ID	35	0

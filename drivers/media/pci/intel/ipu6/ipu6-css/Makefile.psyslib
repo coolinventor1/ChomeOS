@@ -1,0 +1,15 @@
+ifneq ($(EXTERNAL_BUILD), 1)
+srcpath := $(srctree)
+endif
+
+# note: this file only defines INCLUDES paths for psyslib
+include $(srcpath)/$(src)/ipu6-css/Makefile.ipu6psys_inc
+
+IPU_PSYSLIB_ROOT = $(srcpath)/$(src)/ipu6-css/psyslib/lib
+HOST_DEFINES += -DPSYS_SERVER_ON_SPC
+HOST_DEFINES += -DHAS_DEC400=1
+HOST_DEFINES += -DUSE_DEC400=1
+
+ccflags-y += $(IPU_PSYSLIB_INC) $(HOST_DEFINES)
+
+obj-$(CONFIG_VIDEO_INTEL_IPU6)		+= ipu6-css/psyslib/

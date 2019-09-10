@@ -1,0 +1,348 @@
+/*
+ * Support for Intel Camera Imaging ISP subsystem.
+ * Copyright (c) 2010 - 2016, Intel Corporation.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms and conditions of the GNU General Public License,
+ * version 2, as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+ * more details.
+ */
+
+/*! \file */
+
+#ifndef __VIED_NCI_TUNIT_CONFIG_DEP_H
+#define __VIED_NCI_TUNIT_CONFIG_DEP_H
+
+#include <type_support.h>
+
+#define VIED_NCI_TUNIT_GPC_MAX_CNT_SOURCE_BITS  8u
+#define VIED_NCI_TUNIT_GPC_MAX_CNT_TYPE_BITS    2u
+#define VIED_NCI_TUNIT_GPC_MAX_CNT_COUNT_BITS   2u
+#define VIED_NCI_TUNIT_GPC_MAX_COUNTERS         7u
+
+enum vied_nci_tunit_eqm_register_trace_addrs {
+	VIED_NCI_TUNIT_TRACE_PER_PC         = 0x0918u, /**< PC trace timer count */
+	VIED_NCI_TUNIT_TRACE_ENABLE_NPK     = 0x0910u, /**< Individual trace enable for tracing to NPK */
+	VIED_NCI_TUNIT_TRACE_ENABLE_DDR     = 0x0914u, /**< Individual trace enable for tracing to DDR */
+	VIED_NCI_TUNIT_TRACE_CFG            = 0x0924u, /**< Address of Trace Config register lossy/lossless */
+	VIED_NCI_TUNIT_TRACE_LP_CLEAR       = 0x092Cu, /**< Clear the lost packets counter in lossy mode */
+	VIED_NCI_TUNIT_TRACE_LMRUN_MASK     = 0x0930u, /**< Mask which lmrun inputs are used for counting */
+	VIED_NCI_TUNIT_TRACE_LMRUN_PC_LOW   = 0x0934u, /**< Lower range of PC enabled for lmrun counting */
+	VIED_NCI_TUNIT_TRACE_LMRUN_PC_HIGH  = 0x0938u, /**< Upper range of PC enabled for lmrun counting */
+	VIED_NCI_TUNIT_TRACE_PER_BRANCH     = 0x091Cu, /**< Branch trace timer count */
+	VIED_NCI_TUNIT_TRACE_MMIO_SEL       = 0x093Cu, /**< MMIO for watch-point */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP0_LOW   = 0x0940u, /**< Watch-point address 0 low */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP1_LOW   = 0x0944u, /**< Watch-point address 1 low */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP2_LOW   = 0x0948u, /**< Watch-point address 2 low */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP3_LOW   = 0x094Cu, /**< Watch-point address 3 low */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP0_HIGH  = 0x0950u, /**< Watch-point address 0 high */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP1_HIGH  = 0x0954u, /**< Watch-point address 1 high */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP2_HIGH  = 0x0958u, /**< Watch-point address 2 high */
+	VIED_NCI_TUNIT_TRACE_MMIO_WP3_HIGH  = 0x095Cu, /**< Watch-point address 3 high */
+};
+
+/** Trace Unit Monitor Capabilities
+ *  Capabilities exposed by the monitors, irrespective of the subsystem they
+ *  belong to.
+ */
+typedef enum {
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_FLUSH_TRACING = 0,       /**< Enable flush tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_EQ_ENTRY_TRACING,        /**< Enable EQ entry tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_EQ_EXIT_TRACING,         /**< Enable EQ exit tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_EQ_PROMOTION_TRACING,    /**< Enable EQ promotion tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_BQ_ENTRY_TRACING,        /**< Enable BQ entry tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_BQ_EXIT_TRACING,         /**< Enable BQ exit tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_BQ_BLOCKED_EXIT_TRACING, /**< Enable BQ blocked exit tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_PC_TRACING,              /**< Enable PC tracing. */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_BRANCH_TRACING,		   /**< Enable branch tracing, starting B0 */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_PROGRAM_START_TRACING,   /**< Enable Program start tracing, starting B0 */
+	VIED_NCI_TUNIT_MONITOR_CAP_ENABLE_CELL_TRACING,            /**< Enable (I)SP / firmware tracing. */
+	VIED_NCI_TUNIT_MONITOR_N_CAP
+} vied_nci_tunit_monitor_cap_t;
+
+/** Trace Unit MMIO input selector
+ */
+typedef enum {
+	VIED_NCI_TUNIT_MMIO_PMEM_ICACHE = 0,
+	VIED_NCI_TUNIT_MMIO_DMEM,
+	VIED_NCI_TUNIT_MMIO_EQ_MASTER,
+	VIED_NCI_TUNIT_MMIO_CONFIG_MASTER,
+	VIED_NCI_TUNIT_MMIO_EXTERNAL_MASTER,
+	VIED_NCI_TUNIT_MMIO_BAMEM,			/* ISP only */
+	VIED_NCI_TUNIT_MMIO_VMEM,			/* ISP only */
+	VIED_NCI_TUNIT_MMIO_EXTERNAL_VMEM_MASTER	/* ISP only */
+} vied_nci_tunit_mmio_selector;
+
+/** Trace Unit watch-point hit operation
+ */
+typedef enum {
+	VIED_NCI_TUNIT_WP_READ = 0,
+	VIED_NCI_TUNIT_WP_WRITE,
+	VIED_NCI_TUNIT_WP_READ_WRITE
+} vied_nci_tunit_wp_opr;
+
+/** Trace Unit GPC input signals for IS SP, PS SPx and PS ISPx
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_SIGNAL_IFETCH = 0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_BRANCH,
+	VIED_NCI_TUNIT_GPC_SIGNAL_BRANCH_TAKEN,
+	VIED_NCI_TUNIT_GPC_SIGNAL_ICACHE_MISS_REQUEST,
+	VIED_NCI_TUNIT_GPC_SIGNAL_ICACHE_MISS_SERVICED,
+	VIED_NCI_TUNIT_GPC_SIGNAL_RUN,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN2,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN3,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN4,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_EVENT,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN5 = VIED_NCI_TUNIT_GPC_SIGNAL_IS_EVENT,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN6,
+	VIED_NCI_TUNIT_GPC_SIGNAL_LMRUN7,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_EVENT
+} vied_nci_tunit_gpc_sp_isp_signals;
+
+/** Trace Unit GPC ISL signals for IS
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE0_SOP = 0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE0_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE0_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE0_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE1_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE1_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE1_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE1_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE2_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE2_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE2_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE2_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE3_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE3_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE3_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_BE3_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M0_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M0_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M0_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M0_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M1_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M1_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M1_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_SOC_S2M1_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC0_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC0_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC0_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC0_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC1_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC1_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC1_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_IS_MIPI_STR_TO_VEC1_FE,
+} vied_nci_tunit_gpc_isl_is_signals;
+
+/** Trace Unit GPC ISL signals for PS
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE0_SOP = 0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE0_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE0_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE0_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE1_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE1_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE1_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_BE1_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC0_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC0_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC0_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC0_FE,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC1_SOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC1_EOP,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC1_FS,
+	VIED_NCI_TUNIT_GPC_SIGNAL_PS_MIPI_STR_TO_VEC1_FE,
+} vied_nci_tunit_gpc_isl_ps_signals;
+
+/** Trace Unit GPC input signals for IS and PS MMU
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_SIGNAL_TLB_MISS_MMU0 = 0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_TLB_MISS_MMU1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_WRITE_MT0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_WRITE_MT1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_WRITE_MT2,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_READ_MT0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_READ_MT1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_READ_MT2,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_WRITE_MT0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_WRITE_MT1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_WRITE_MT2,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_READ_MT0,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_READ_MT1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_READ_MT2,
+	VIED_NCI_TUNIT_GPC_SIGNAL_ZLW_MT1,
+	VIED_NCI_TUNIT_GPC_SIGNAL_TLB_MISS_MMU1R,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_WRITE_MT1R,
+	VIED_NCI_TUNIT_GPC_SIGNAL_FULL_READ_MT1R,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_WRITE_MT1R,
+	VIED_NCI_TUNIT_GPC_SIGNAL_NOFULL_READ_MT1R,
+	VIED_NCI_TUNIT_GPC_SIGNAL_ZLW_MT1R
+} vied_nci_tunit_gpc_mmu_signals;
+
+/** Trace Unit CSI2 / CSI2_3PH events
+ */
+typedef enum {
+	VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_FE = 0, VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P0_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P0_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P0_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P0_VC3_EVENT_LS,
+
+	VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_FE, VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P1_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P1_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P1_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P1_VC3_EVENT_LS,
+
+	VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_FE, VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P2_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P2_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P2_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P2_VC3_EVENT_LS,
+
+	VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_FE, VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P3_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P3_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P3_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P3_VC3_EVENT_LS,
+
+	VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_FE, VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P4_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P4_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P4_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P4_VC3_EVENT_LS,
+
+	VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_FE, VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_FS, VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_PE, VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_LE, VIED_NCI_TUNIT_CSI2_P5_VC0_EVENT_LS, VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_FE, VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_PE, VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_PS, VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_LE, VIED_NCI_TUNIT_CSI2_P5_VC1_EVENT_LS,
+	VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_FE, VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_FS, VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_PE, VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_PS,
+	VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_LE, VIED_NCI_TUNIT_CSI2_P5_VC2_EVENT_LS, VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_FE, VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_FS,
+	VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_PE, VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_PS, VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_LE, VIED_NCI_TUNIT_CSI2_P5_VC3_EVENT_LS
+} vied_nci_tunit_csi2_signals;
+
+/** Trace Unit GPC counter enable
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_REG_RESET            = 0x0u,
+	VIED_NCI_TUNIT_GPC_REG_WRAP_AROUND      = 0x0u,
+	VIED_NCI_TUNIT_GPC_REG_NORESET_ON_MATCH = 0x0u,
+	VIED_NCI_TUNIT_GPC_REG_ENABLE           = 0x1u,
+	VIED_NCI_TUNIT_GPC_REG_HALT             = 0x2u,
+	VIED_NCI_TUNIT_GPC_REG_RESET_ON_MATCH   = 0x4u,
+} vied_nci_tunit_gpc_reg_enable;
+
+/** Trace Unit GPC source select
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_SOURCE_INPUT = 0,
+	VIED_NCI_TUNIT_GPC_SOURCE_OUTPUT,
+	VIED_NCI_TUNIT_GPC_SOURCE_HIGH_LEVEL,
+	VIED_NCI_TUNIT_GPC_SOURCE_LOW_LEVEL
+} vied_nci_tunit_gpc_source;
+
+/** Trace Unit GPC count criteria
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_COUNT_HIGH_LEVEL = 0,
+	VIED_NCI_TUNIT_GPC_COUNT_LOW_LEVEL,
+	VIED_NCI_TUNIT_GPC_COUNT_RISING_EDGE,
+	VIED_NCI_TUNIT_GPC_COUNT_FALLING_EDGE,
+} vied_nci_tunit_gpc_count;
+
+/** Trace Unit CSI2 / CSI2_3PH event type
+ */
+typedef enum {
+	VIED_NCI_TUNIT_GPC_COUNTER_0 = 0x01,
+	VIED_NCI_TUNIT_GPC_COUNTER_1 = 0x02,
+	VIED_NCI_TUNIT_GPC_COUNTER_2 = 0x04,
+	VIED_NCI_TUNIT_GPC_COUNTER_3 = 0x08
+} vied_nci_tunit_gpc_counters;
+
+/** Trace Unit CSI2 / CSI2_3PH event type
+ */
+typedef enum {
+	VIED_NCI_TUNIT_CSI2_EVENT_FE = 0x01,
+	VIED_NCI_TUNIT_CSI2_EVENT_FS = 0x02,
+	VIED_NCI_TUNIT_CSI2_EVENT_PE = 0x04,
+	VIED_NCI_TUNIT_CSI2_EVENT_PS = 0x08,
+	VIED_NCI_TUNIT_CSI2_EVENT_LE = 0x10,
+	VIED_NCI_TUNIT_CSI2_EVENT_LS = 0x20
+} vied_nci_tunit_csi2_vc_event_type;
+
+/** Trace Unit GPC counter configuration - source, type and count
+ */
+struct vied_nci_tunit_gpc_cnt_config {
+	uint16_t                  source; /* holds values from enums vied_nci_tunit_xxx_signals */
+	vied_nci_tunit_gpc_source type;
+	vied_nci_tunit_gpc_count  count;
+};
+
+/** Trace Unit Configuration - HW events options.
+ *  For each of its fields, if not null will cause the configure
+ *  NCI to set the value to the relevant register, else the
+ *  register will not be programmed and hold default value. if
+ *  the corresponding HW event is not enabled, there is no need
+ *  to set values to its corresponding fields.
+ */
+typedef struct {
+	uint32_t hw_options_enabled;			/**< To be set if hw_options is enabled */
+	struct {
+		uint8_t  lmrun_mask;			/**< If configured and PC HW events are enabled,
+							     this will set the lmrun mask to decide which inputs are used for incrementing
+							     the the lmrun counter. */
+		uint32_t sampling_interval;		/**< If configured and PC HW events are enabled,
+							     this is the interval to use for PC sampling when PC HW events are enabled. */
+		uint32_t lmrun_low;			/**< Lower range of PC which is enabled for lmrun counting */
+		uint32_t lmrun_high;			/**< Upper range of PC which is enabled for lmrun counting */
+		uint32_t cond_branch_aging_interval;	/**< If configured and Conditional Branch HW events are enabled,
+							     when this timeout has passed the conditional branch event will
+							     be generated even if 32 branches were not accumulated yet. */
+	} program_counter;
+	struct {
+		vied_nci_tunit_mmio_selector mmio_sel;	/**< Watch-point selection */
+		vied_nci_tunit_wp_opr wp0_opr, wp1_opr,	/**< Watch-point hit operation */
+				      wp2_opr, wp3_opr;
+		uint32_t mmio_wp0_low;			/**< Watch-point address 0 low  */
+		uint32_t mmio_wp1_low;			/**< Watch-point address 1 low  */
+		uint32_t mmio_wp2_low;			/**< Watch-point address 2 low  */
+		uint32_t mmio_wp3_low;			/**< Watch-point address 3 low  */
+		uint32_t mmio_wp0_high;			/**< Watch-point address 0 high */
+		uint32_t mmio_wp1_high;			/**< Watch-point address 1 high */
+		uint32_t mmio_wp2_high;			/**< Watch-point address 2 high */
+		uint32_t mmio_wp3_high;			/**< Watch-point address 3 high */
+	} wp;
+	struct {
+		vied_nci_tunit_gpc_reg_enable cnt_enable[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];            /**< Enable counters with vied_nci_tunit_gpc_reg_enable */
+		uint8_t  ddr_enable;                                                                  /**< Enable counters (GPC) / ports (CSI2) using
+																								vied_nci_tunit_gpc_counters or vied_nci_tunit_csi2_vc_event_type */
+		uint8_t  npk_enable;                                                                  /**< Enable counters (GPC) / ports (CSI2) using
+																								vied_nci_tunit_gpc_counters or vied_nci_tunit_csi2_vc_event_type */
+		uint8_t  cnt_msg_payload_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];                     /**< Select counter to be reported in trace packet */
+		uint8_t  irq_timer_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];                           /**< Select which counter will be used for matching */
+		uint8_t  irq_enable[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];                                 /**< Enable assertion of pulse */
+		struct   vied_nci_tunit_gpc_cnt_config input_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS]; /**< Configuration for counting */
+		struct   vied_nci_tunit_gpc_cnt_config start_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS]; /**< Configuration for start event */
+		struct   vied_nci_tunit_gpc_cnt_config stop_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];  /**< Configuration for stop event */
+		struct   vied_nci_tunit_gpc_cnt_config msg_select[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];   /**< Configuration for sending message */
+		uint32_t irq_trigger_value[VIED_NCI_TUNIT_GPC_MAX_COUNTERS];                          /**< Counter value to compare against for trigger */
+	} gpc;
+} vied_nci_tunit_config_hw_options_t;
+
+
+#endif /* __VIED_NCI_TUNIT_CONFIG_DEP_H */

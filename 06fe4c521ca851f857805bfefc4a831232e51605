@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef41eff4_3f04a368",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-10T11:56:07Z",
+      "side": 1,
+      "message": "No, this belongs in a different change (ok to mark as CHROMIUM)",
+      "revId": "06fe4c521ca851f857805bfefc4a831232e51605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ce6d80_2ae046ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-10T11:56:07Z",
+      "side": 1,
+      "message": "s \u003c t, so move above",
+      "revId": "06fe4c521ca851f857805bfefc4a831232e51605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

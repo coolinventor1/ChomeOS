@@ -52,6 +52,24 @@
       "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daca038e_bd836b75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2019-09-10T17:43:00Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll be sending the patch to the linux security mailing list soon enough so I can just wait until then and then do a FROMGIT from my tree.",
+      "parentUuid": "6836e338_302f05d9",
+      "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

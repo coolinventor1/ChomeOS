@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3e0f324_c9f59657",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-10T04:43:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be included in the upstream patch. Normally the format (and related documentation) would be added by one more patch in the series. No need to re-spin v4, but please move to a separate CL.",
+      "revId": "90a67e7f47a6688f30ed7f81edd4e66fd44b4575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

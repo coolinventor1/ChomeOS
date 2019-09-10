@@ -34,6 +34,24 @@
       "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6836e338_302f05d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-10T17:33:49Z",
+      "side": 1,
+      "message": "I would expect the patch to be submitted to a mailing list and included here as FROMLIST:. If you don\u0027t rebase the SafeSetID tree and include the patch there, FROMGIT: would be acceptable (it should have a stable SHA). What I don\u0027t want to see is CHROMIUM: tagged patches fixing upstream problems, and what I _really_ don\u0027t want to see is hiding such fixes in a BACKPORT: tagged patch. Sure, you are the maintainer, but it is still a recipe for disaster.",
+      "parentUuid": "7938b7da_ef7ac8ce",
+      "revId": "2f811431a4074b23b1f35b4835c8f61833d86e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

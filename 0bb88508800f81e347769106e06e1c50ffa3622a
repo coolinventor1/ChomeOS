@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb711a8_82d3cc2e",
+        "filename": "drivers/media/platform/mtk-isp/fd/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-10T06:29:27Z",
+      "side": 1,
+      "message": "This needs to be done in a FIXUP patch, instead",
+      "revId": "0bb88508800f81e347769106e06e1c50ffa3622a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

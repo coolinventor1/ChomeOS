@@ -1190,18 +1190,22 @@ static int usb_resume_device(struct usb_device *udev, pm_message_t msg)
 }
 
 static int usb_suspend_interface(struct usb_device *udev,
-		struct usb_interface *intf, pm_message_t msg)
+		struct usb_interface *intf, pm_message_t msg, bool noirq)
 {
 	struct usb_driver	*driver;
 	int			status = 0;
 
 	if (udev->state == USB_STATE_NOTATTACHED ||
-			intf->condition == USB_INTERFACE_UNBOUND)
+			(intf->condition == USB_INTERFACE_UNBOUND && !noirq))
 		goto done;
 	driver = to_usb_driver(intf->dev.driver);
 
 	/* at this time we know the driver supports suspend */
-	status = driver->suspend(intf, msg);
+	if (noirq && driver->suspend_noirq)
+		status = driver->suspend_noirq(intf, msg);
+	else if (!noirq)
+		status = driver->suspend(intf, msg);
+
 	if (status && !PMSG_IS_AUTO(msg))
 		dev_err(&intf->dev, "suspend error %d\n", status);
 
@@ -1268,6 +1272,7 @@ done:
  * usb_suspend_both - suspend a USB device and its interfaces
  * @udev: the usb_device to suspend
  * @msg: Power Management message describing this state transition
+ * @noirq: Run during suspend_noirq (no interference from interrupt handler)
  *
  * This is the central routine for suspending USB devices.  It calls the
  * suspend methods for all the interface drivers in @udev and then calls
@@ -1291,14 +1296,15 @@ done:
  *
  * Return: 0 if the suspend succeeded.
  */
-static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
+static int usb_suspend_both_irq(struct usb_device *udev, pm_message_t msg,
+				bool noirq)
 {
 	int			status = 0;
 	int			i = 0, n = 0;
 	struct usb_interface	*intf;
 
 	if (udev->state == USB_STATE_NOTATTACHED ||
-			udev->state == USB_STATE_SUSPENDED)
+			(udev->state == USB_STATE_SUSPENDED && !noirq))
 		goto done;
 
 	/* Suspend all the interfaces and then udev itself */
@@ -1306,7 +1312,7 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
 		n = udev->actconfig->desc.bNumInterfaces;
 		for (i = n - 1; i >= 0; --i) {
 			intf = udev->actconfig->interface[i];
-			status = usb_suspend_interface(udev, intf, msg);
+			status = usb_suspend_interface(udev, intf, msg, noirq);
 
 			/* Ignore errors during system sleep transitions */
 			if (!PMSG_IS_AUTO(msg))
@@ -1315,7 +1321,7 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
 				break;
 		}
 	}
-	if (status == 0) {
+	if (status == 0 && !noirq) {
 		status = usb_suspend_device(udev, msg);
 
 		/*
@@ -1357,9 +1363,10 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
 		}
 
 	/* If the suspend succeeded then prevent any more URB submissions
-	 * and flush any outstanding URBs.
+	 * and flush any outstanding URBs. Don't need to call this if called
+	 * again with noirq.
 	 */
-	} else {
+	} else if (!noirq) {
 		udev->can_submit = 0;
 		for (i = 0; i < 16; ++i) {
 			usb_hcd_flush_endpoint(udev, udev->ep_out[i]);
@@ -1370,6 +1377,12 @@ static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
  done:
 	dev_vdbg(&udev->dev, "%s: status %d\n", __func__, status);
 	return status;
+}
+
+
+static int usb_suspend_both(struct usb_device *udev, pm_message_t msg)
+{
+	return usb_suspend_both_irq(udev, msg, false);
 }
 
 /**
@@ -1457,19 +1470,23 @@ int usb_suspend(struct device *dev, pm_message_t msg)
 {
 	struct usb_device	*udev = to_usb_device(dev);
 	int r;
+	bool noirq = PMSG_IS_NOIRQ(msg);
 
-	unbind_no_pm_drivers_interfaces(udev);
+	if (!noirq) {
+		unbind_no_pm_drivers_interfaces(udev);
 
-	/* From now on we are sure all drivers support suspend/resume
-	 * but not necessarily reset_resume()
-	 * so we may still need to unbind and rebind upon resume
-	 */
-	choose_wakeup(udev, msg);
-	r = usb_suspend_both(udev, msg);
+		/* From now on we are sure all drivers support suspend/resume
+		 * but not necessarily reset_resume()
+		 * so we may still need to unbind and rebind upon resume
+		 */
+		choose_wakeup(udev, msg);
+	}
+
+	r = usb_suspend_both_irq(udev, msg, noirq);
 	if (r)
 		return r;
 
-	if (udev->quirks & USB_QUIRK_DISCONNECT_SUSPEND)
+	if (!noirq && (udev->quirks & USB_QUIRK_DISCONNECT_SUSPEND))
 		usb_port_disable(udev);
 
 	return 0;

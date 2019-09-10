@@ -34,6 +34,24 @@
       "revId": "90a67e7f47a6688f30ed7f81edd4e66fd44b4575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61579c59_c160a56e",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1317356
+      },
+      "writtenOn": "2019-09-10T08:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affb2785_ab5a155b",
+      "revId": "90a67e7f47a6688f30ed7f81edd4e66fd44b4575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

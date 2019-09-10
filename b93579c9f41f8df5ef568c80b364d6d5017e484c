@@ -117,6 +117,30 @@
       "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721805d4_abba7612",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1356106
+      },
+      "writtenOn": "2019-09-10T11:38:14Z",
+      "side": 1,
+      "message": "This is from upstream for the above line ,\"ret \u003d -PTR_ERR(skb);\". Please check \"https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/drivers/bluetooth/btrtl.c?id\u003ddb33c77dddc2ed2cff3061d0b096a9f5ab0c3647\".\nI will create another CL for correcting the ret after upstream submit is approved.",
+      "parentUuid": "c28753dc_874a1827",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 20
+      },
+      "revId": "b93579c9f41f8df5ef568c80b364d6d5017e484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -115,6 +115,11 @@
 };
 
 &i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "okay";
+	clock-frequency = <400000>;
+
 	sensor_sub: sensor_sub {
 		status = "okay";
 		compatible = "ovti,ov02a10";
@@ -141,8 +146,8 @@
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
 		port@0 {
-		   ov02a10_core: endpoint {
-		       remote-endpoint = <&ov02a10_0>;
+		   ov02a10_endpoint: endpoint {
+		       remote-endpoint = <&seninf_port0_endpoint>;
 		       data-lanes = <1>;
 		       link-frequencies = /bits/ 64 <390000000>;
 		   };
@@ -157,8 +162,9 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 		port@0 {
-			ov02a10_0: endpoint {
-				remote-endpoint = <&ov02a10_core>;
+			seninf_port0_endpoint: endpoint {
+				remote-endpoint = <&ov02a10_endpoint>;
+				data-lanes = <1>;
 			};
 		};
 		port@1 {
@@ -170,12 +176,6 @@
 			dw9768_0: endpoint {
 				remote-endpoint = <&main_af_0>;
 			};
-		};
-	};
-
-	port@2 {
-		seninf_core: endpoint {
-			remote-endpoint = <&seninf_0>;
 		};
 	};
 };

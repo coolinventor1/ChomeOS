@@ -64,6 +64,45 @@
 	};
 };
 
+&i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "okay";
+	clock-frequency = <400000>;
+
+	sensor_sub: sensor_sub {
+		status = "okay";
+		compatible = "ovti,ov02a10";
+		reg = <0x3d>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+		rotation = <180>;
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		pwdn-gpios = <&pio 107 1>;
+		reset-gpios = <&pio 109 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam1_mclk_on>;
+
+		avdd-supply = <&mt6358_vcama1_reg>;
+		dvdd-supply = <&mt6358_vcn18_reg>;
+		dovdd-supply = <&mt6358_vcamio_reg>;
+		port@0 {
+			ov02a10_endpoint: endpoint {
+				remote-endpoint = <&seninf_port0_endpoint>;
+				data-lanes = <1>;
+			};
+		};
+	};
+};
+
 &panel {
 	status = "okay";
 	compatible = "boe,tv101wum-nl6";
@@ -74,6 +113,19 @@
 	avdd-supply = <&ppvarn_lcd>;
 	avee-supply = <&ppvarp_lcd>;
 	pp1800-supply = <&pp1800_lcd>;
+};
+
+&seninf {
+	status = "okay";
+
+	ports {
+		port@0 {
+			seninf_port0_endpoint: endpoint {
+				remote-endpoint = <&ov02a10_endpoint>;
+				data-lanes = <1>;
+			};
+		};
+	};
 };
 
 &pio {

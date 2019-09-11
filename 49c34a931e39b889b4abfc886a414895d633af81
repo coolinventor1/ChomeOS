@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc7876bf_f7683ed6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-09-11T21:30:03Z",
+      "side": 1,
+      "message": "Details on manual testing: flash the two linux-firmware CLs and this CL onto atlas in the RF lab. \n\n(1) Check that firmware version matches what we have on R75: \nlocalhost ~ # md5sum /lib/firmware/iwlwifi-9260-th-b0-jf-b0-46.ucode \n2a1e526b0d3449f18b374ce5b75467cc  /lib/firmware/iwlwifi-9260-th-b0-jf-b0-46.ucode\n\n(2) Check that driver applies the Atlas platform workaround \n\nlocalhost ~ # dmesg | grep iwl\n[    2.396997] iwlwifi 0000:01:00.0: base HW address: 38:00:25:7f:4f:db\n[    2.397484] iwlwifi 0000:01:00.0: Enabling platform workaround on board \u0027Atlas\u0027\n[    2.466168] ieee80211 phy0: Selected rate control algorithm \u0027iwl-mvm-rs\u0027\n[    4.028364] iwlwifi 0000:01:00.0: Applying debug destination EXTERNAL_DRAM\n[    4.068686] iwlwifi 0000:01:00.0: Enabling platform workaround on board \u0027Atlas\u0027\n[    4.145083] iwlwifi 0000:01:00.0: Applying debug destination EXTERNAL_DRAM\n[    4.218492] iwlwifi 0000:01:00.0: FW already configured (0) - re-configuring\n[    4.225411] iwlwifi 0000:01:00.0: Enabling platform workaround on board \u0027Atlas\u0027\n\n\nRun `network_WiFi_BgscanBackoff.5760_noise_check` for a sanity check.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "49c34a931e39b889b4abfc886a414895d633af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

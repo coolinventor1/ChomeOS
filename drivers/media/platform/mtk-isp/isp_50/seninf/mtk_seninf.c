@@ -646,14 +646,10 @@ static const struct media_entity_operations seninf_media_ops = {
 	.link_validate = v4l2_subdev_link_validate,
 };
 
-struct mtk_seninf_bus_info {
-	u32 port;
-	u32 lanes;
-};
-
 struct sensor_async_subdev {
 	struct v4l2_async_subdev asd;
-	struct mtk_seninf_bus_info csi2;
+	u32 port;
+	u32 lanes;
 };
 
 static int mtk_seninf_notifier_bound
@@ -661,26 +657,26 @@ static int mtk_seninf_notifier_bound
 			 struct v4l2_subdev *sd,
 			 struct v4l2_async_subdev *asd)
 {
-	struct mtk_seninf *priv = container_of(notifier
-		, struct mtk_seninf, notifier);
-	struct sensor_async_subdev *s_asd = container_of(asd,
-					struct sensor_async_subdev, asd);
-	unsigned int ret = 0;
+	struct mtk_seninf *priv =
+		container_of(notifier, struct mtk_seninf, notifier);
+	struct sensor_async_subdev *s_asd =
+		container_of(asd, struct sensor_async_subdev, asd);
+	int ret;
 
 	dev_dbg(priv->dev, "%s bounded with port:%d lanes: %d\n",
-		sd->entity.name, s_asd->csi2.port, s_asd->csi2.lanes);
+		sd->entity.name, s_asd->port, s_asd->lanes);
 
-	priv->sensor[s_asd->csi2.port].num_data_lanes = s_asd->csi2.lanes;
+	priv->sensor[s_asd->port].num_data_lanes = s_asd->lanes;
 
-	ret = media_create_pad_link(&sd->entity, 0
-		, &priv->subdev.entity, s_asd->csi2.port, 0);
+	ret = media_create_pad_link(&sd->entity, 0, &priv->subdev.entity,
+				    s_asd->port, 0);
 	if (ret) {
-		dev_err(priv->dev,
-			"failed to create link for %s\n",
+		dev_err(priv->dev, "failed to create link for %s\n",
 			sd->entity.name);
+		return ret;
 	}
 
-	return ret;
+	return 0;
 }
 
 static const struct v4l2_async_notifier_operations mtk_seninf_async_ops = {
@@ -699,8 +695,8 @@ static int mtk_seninf_fwnode_parse(struct device *dev,
 		return -EINVAL;
 	}
 
-	s_asd->csi2.port = vep->base.port;
-	s_asd->csi2.lanes = vep->bus.mipi_csi2.num_data_lanes;
+	s_asd->port = vep->base.port;
+	s_asd->lanes = vep->bus.mipi_csi2.num_data_lanes;
 
 	return 0;
 }
@@ -850,11 +846,14 @@ static int mtk_seninf_media_register(struct mtk_seninf *priv)
 		goto err_free_handler;
 
 	v4l2_async_notifier_init(&priv->notifier);
-	ret = v4l2_async_notifier_parse_fwnode_endpoints
-		(dev, &priv->notifier, sizeof(struct sensor_async_subdev),
-		 mtk_seninf_fwnode_parse);
-	if (ret < 0)
-		goto err_clean_entity;
+
+	for (i = 0; i < NUM_SENSORS; ++i) {
+		ret = v4l2_async_notifier_parse_fwnode_endpoints_by_port
+			(dev, &priv->notifier, sizeof(struct sensor_async_subdev), i,
+			 mtk_seninf_fwnode_parse);
+		if (ret < 0)
+			goto err_clean_entity;
+	}
 
 	priv->subdev.subdev_notifier = &priv->notifier;
 	priv->notifier.ops = &mtk_seninf_async_ops;

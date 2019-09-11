@@ -63,6 +63,11 @@
 };
 
 &i2c2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2_pins>;
+	status = "okay";
+	clock-frequency = <400000>;
+
 	at24@58 {
 		compatible = "atmel,24c32";
 		reg = <0x58>;
@@ -86,7 +91,7 @@
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		reset-gpios = <&pio 111 1>;
+		reset-gpios = <&pio 111 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0_mclk_on>;
 
@@ -94,14 +99,27 @@
 		dvdd-supply = <&mt6358_vcamd_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
+		#address-cells = <1>;
+		#size-cells = <0>;
+
 		port@0 {
-		   ov8856_core: endpoint {
-		       remote-endpoint = <&ov8856_0>;
-		       data-lanes = <0 1 3 4>;
-		       clock-lanes = <2>;
-		       clock-noncontinuous;
-		       link-frequencies = /bits/ 64 <360000000 180000000>;
-		   };
+			reg = <0>;
+
+			ov8856_endpoint: endpoint {
+				remote-endpoint = <&seninf_port0_endpoint>;
+				data-lanes = <1 2 3 4>;
+				clock-lanes = <0>;
+				clock-noncontinuous;
+				link-frequencies = /bits/ 64 <360000000 180000000>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			ov8856_vcm_endpoint: endpoint {
+				remote-endpoint = <&dw9768_endpoint>;
+			};
 		};
 	};
 
@@ -112,15 +130,20 @@
 		vin-supply = <&mt6358_vcamio_reg>;
 		vdd-supply = <&mt6358_vcama2_reg>;
 
-		port@0 {
-		   main_af_0: endpoint {
-		       remote-endpoint = <&dw9768_0>;
-		   };
+		port {
+			dw9768_endpoint: endpoint {
+				remote-endpoint = <&ov8856_vcm_endpoint>;
+			};
 		};
 	};
 };
 
 &i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "okay";
+	clock-frequency = <400000>;
+
 	at24@54 {
 		compatible = "atmel,24c32";
 		reg = <0x54>;
@@ -154,12 +177,14 @@
 		dvdd-supply = <&mt6358_vcn18_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
-		port@0 {
-		   ov02a10_core: endpoint {
-		       remote-endpoint = <&ov02a10_0>;
-		       data-lanes = <1>;
-		       link-frequencies = /bits/ 64 <390000000>;
-		   };
+		port {
+			reg = <0>;
+
+			ov02a10_endpoint: endpoint {
+				remote-endpoint = <&seninf_port1_endpoint>;
+				data-lanes = <1>;
+				link-frequencies = /bits/ 64 <390000000>;
+			};
 		};
 	};
 };
@@ -168,28 +193,25 @@
 	status = "okay";
 
 	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
 		port@0 {
-			ov8856_0: endpoint {
-				remote-endpoint = <&ov8856_core>;
-			};
-		};
-		port@1 {
-			ov02a10_0: endpoint {
-				remote-endpoint = <&ov02a10_core>;
-			};
-		};
-		port@2 {
-			dw9768_0: endpoint {
-				remote-endpoint = <&main_af_0>;
-			};
-		};
-	};
+			reg = <0>;
 
-	port@2 {
-		seninf_core: endpoint {
-			remote-endpoint = <&seninf_0>;
+			seninf_port0_endpoint: endpoint {
+				remote-endpoint = <&ov8856_endpoint>;
+				data-lanes = <0 1 3 4>;
+				clock-lanes = <2>;
+				clock-noncontinuous;
+				link-frequencies = /bits/ 64 <360000000 180000000>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			seninf_port1_endpoint: endpoint {
+				remote-endpoint = <&ov02a10_endpoint>;
+				data-lanes = <1>;
+			};
 		};
 	};
 };

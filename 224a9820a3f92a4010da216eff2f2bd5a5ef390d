@@ -16,6 +16,24 @@
       "revId": "224a9820a3f92a4010da216eff2f2bd5a5ef390d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f1fe76a_68bb7146",
+        "filename": "include/uapi/linux/mtk-fd-v4l2-controls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1317356
+      },
+      "writtenOn": "2019-09-12T02:11:23Z",
+      "side": 1,
+      "message": "\u003e From 0day:\n\u003e \n\u003e \u003e\u003e ./usr/include/linux/mtk-fd-v4l2-controls.h:21: found __[us]{8,16,32,64} type without #include \u003clinux/types.h\u003e\n\nHi Niclolas,\n\nThanks for the comment,\nWould this be necessary for the comment area instead of the actual code in the file?\nOr should I make it u16?\n\nThanks",
+      "parentUuid": "c755f07f_7cc2a6c5",
+      "revId": "224a9820a3f92a4010da216eff2f2bd5a5ef390d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6501290e_a51ca181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-12T09:17:26Z",
+      "side": 1,
+      "message": "Please also add\n\nBUG\u003db:111289971\n\nfor any kernel CLs related to camera bring-up.",
+      "revId": "d8c8d240b989788a7ad9af2ddd8c858bf8c57272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

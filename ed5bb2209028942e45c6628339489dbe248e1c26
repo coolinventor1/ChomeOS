@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05851d4_573009a9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-12T14:22:33Z",
+      "side": 1,
+      "message": "No, this belongs in a CHROMIUM change.\n\n(and we should backport the -evb change as part of this).",
+      "revId": "ed5bb2209028942e45c6628339489dbe248e1c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91722040_13173eab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-12T14:22:33Z",
+      "side": 1,
+      "message": "Sorry I just see this now, is it expected that the registers are the same as thermal below?",
+      "range": {
+        "startLine": 821,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 33
+      },
+      "revId": "ed5bb2209028942e45c6628339489dbe248e1c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

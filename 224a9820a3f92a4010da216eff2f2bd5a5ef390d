@@ -34,6 +34,24 @@
       "revId": "224a9820a3f92a4010da216eff2f2bd5a5ef390d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9c2f43_5637f204",
+        "filename": "include/uapi/linux/mtk-fd-v4l2-controls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-12T03:22:25Z",
+      "side": 1,
+      "message": "Already fixed here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1798389",
+      "parentUuid": "0f1fe76a_68bb7146",
+      "revId": "224a9820a3f92a4010da216eff2f2bd5a5ef390d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

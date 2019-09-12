@@ -22,6 +22,29 @@
       "revId": "49c34a931e39b889b4abfc886a414895d633af81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beaf8c7e_bf1e0c07",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-09-12T21:54:58Z",
+      "side": 1,
+      "message": "that\u0027s amusing. I hope the latter wins :)",
+      "range": {
+        "startLine": 544,
+        "startChar": 10,
+        "endLine": 544,
+        "endChar": 24
+      },
+      "revId": "49c34a931e39b889b4abfc886a414895d633af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

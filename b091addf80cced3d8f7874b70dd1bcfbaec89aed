@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "7fdc0c0a_ef3c5e80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-12T09:16:18Z",
+      "side": 1,
+      "message": "What kind of changes had to be done as a part of the backport? AFAICT we shouldn\u0027t need any. Please mention them in the commit description.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b091addf80cced3d8f7874b70dd1bcfbaec89aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe13056_2077332b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-12T09:16:18Z",
+      "side": 1,
+      "message": "Please use\n\nBUG\u003db:111289971\n\nfor any kukui camera drivers. Also for DIP please add this one too:\n\nBUG\u003db:140012892\n\nPlease make sure the other related CLs refer to the right bugs too.",
+      "revId": "b091addf80cced3d8f7874b70dd1bcfbaec89aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3c26a64_21680cdf",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-sys.c",
         "patchSetId": 29

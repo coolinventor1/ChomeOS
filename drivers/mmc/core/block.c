@@ -45,6 +45,7 @@
 #include <linux/mmc/sd.h>
 
 #include <linux/uaccess.h>
+#include <linux/mmc/ffu.h>
 
 #include "queue.h"
 #include "block.h"
@@ -598,6 +599,11 @@ static int mmc_blk_ioctl_cmd(struct mmc_blk_data *md,
 	card = md->queue.card;
 	if (IS_ERR(card)) {
 		err = PTR_ERR(card);
+		goto cmd_done;
+	}
+
+	if (idata->ic.opcode == MMC_FFU_INVOKE_OP) {
+		err = mmc_ffu_invoke(card, (struct mmc_ffu_args *)idata->buf);
 		goto cmd_done;
 	}
 

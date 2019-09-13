@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d899d88_5607a9f5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-13T00:23:12Z",
+      "side": 1,
+      "message": "I\u0027m surprised by this one, why is the compiler not happy with the type of ARRAY_SIZE (should be size_t, right, and that should make perfect sense as a parameter to %*ph?",
+      "revId": "60242aa826f72495a29175aa469a299490425caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

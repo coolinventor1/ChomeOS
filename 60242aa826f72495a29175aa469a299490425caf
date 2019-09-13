@@ -16,6 +16,24 @@
       "revId": "60242aa826f72495a29175aa469a299490425caf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd3e841_67b688ce",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-13T00:27:03Z",
+      "side": 1,
+      "message": "size_t would be long, and the compiler says that \"*\" expects an int.",
+      "parentUuid": "5d899d88_5607a9f5",
+      "revId": "60242aa826f72495a29175aa469a299490425caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

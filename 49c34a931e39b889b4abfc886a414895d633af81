@@ -45,6 +45,30 @@
       "revId": "49c34a931e39b889b4abfc886a414895d633af81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b64a0c_26db74df",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2019-09-13T06:31:23Z",
+      "side": 1,
+      "message": "Haha, well, I can\u0027t say for sure now, but I was probably thinking \"usually (always clear)\" where the \"always clear\" refers to the bit being part of the antenna bitmap, and \"usually\" is referring to the fact that we\u0027re now re-using that bit for some other meaning and then it can be set ... anyway, that surely could\u0027ve been worded better. But yes, before this workaround the bit is antenna 4 (or 3 if you count from 0) and that has never existed on any Intel HW.",
+      "parentUuid": "beaf8c7e_bf1e0c07",
+      "range": {
+        "startLine": 544,
+        "startChar": 10,
+        "endLine": 544,
+        "endChar": 24
+      },
+      "revId": "49c34a931e39b889b4abfc886a414895d633af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

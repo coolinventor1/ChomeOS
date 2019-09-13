@@ -69,6 +69,30 @@
       "revId": "49c34a931e39b889b4abfc886a414895d633af81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b7483f_9de8c4e8",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-09-13T16:58:01Z",
+      "side": 1,
+      "message": "\u003e anyway, that surely could\u0027ve been worded better.\n\nEh, I think I got the point anyway, and you gave me and Kirtika a bit of a laugh. No harm done!\n\n\u003e But yes, before this workaround the bit is antenna 4 (or 3 if you count from 0) and that has never existed on any Intel HW.\n\nRight, that\u0027s the key point I got out of this. (+ \"firmware previously ignored it\".)",
+      "parentUuid": "39b64a0c_26db74df",
+      "range": {
+        "startLine": 544,
+        "startChar": 10,
+        "endLine": 544,
+        "endChar": 24
+      },
+      "revId": "49c34a931e39b889b4abfc886a414895d633af81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

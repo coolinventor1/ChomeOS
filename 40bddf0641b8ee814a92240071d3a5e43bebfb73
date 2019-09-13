@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4afd0ca6_d18805e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-09-13T21:19:02Z",
+      "side": 1,
+      "message": "we typically leave the upstream commit message unchanged. Please put this below the \u0027cherry-picked from ...\u0027 line that the seanbot complained about.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "40bddf0641b8ee814a92240071d3a5e43bebfb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353bc767_61316e83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-09-13T21:19:02Z",
+      "side": 1,
+      "message": "put this below the change id.\n\nThe format should be:\n\n\u003coriginal\u003e commit message\n(cherry-picked from ...)\n\nBUG\u003d\nTEST\u003d\n\nChange-Id: xyz\nSigned-off-by: xyz",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "40bddf0641b8ee814a92240071d3a5e43bebfb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

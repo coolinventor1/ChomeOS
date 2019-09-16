@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58c0c9fb_7405b3ec",
+        "filename": "drivers/gpu/drm/i915/intel_fbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2019-09-16T18:48:08Z",
+      "side": 0,
+      "message": "1. What was the original intention of waiting for vblank here?\n2. The sequence sounds strange. Should it wait for vblank and then update??",
+      "range": {
+        "startLine": 1129,
+        "startChar": 3,
+        "endLine": 1129,
+        "endChar": 24
+      },
+      "revId": "48ea501949573a1e5df1c75f7cbe4da9563fd102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

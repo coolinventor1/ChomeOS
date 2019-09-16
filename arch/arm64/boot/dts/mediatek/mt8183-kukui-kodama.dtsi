@@ -118,28 +118,30 @@
 
 		clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
 			<&topckgen CLK_TOP_UNIVP_192M_D8>;
-		clock-names = "xvclk", "freq_mux";
+		clock-names = "eclk", "freq_mux";
 		clock-frequency = <24000000>;
 		rotation = <180>;
 
 		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
-			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		pwdn-gpios = <&pio 107 1>;
-		reset-gpios = <&pio 109 1>;
+		powerdown-gpios = <&pio 107 1>;
+		reset-gpios = <&pio 109 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1_mclk_on>;
 
 		avdd-supply = <&mt6358_vcama1_reg>;
 		dvdd-supply = <&mt6358_vcn18_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
+
 		port@0 {
-			ov02a10_core: endpoint {
-				remote-endpoint = <&ov02a10_0>;
-				data-lanes = <1>;
-			};
+		   ov02a10_core: endpoint {
+		       remote-endpoint = <&ov02a10_0>;
+		       data-lanes = <1>;
+		       link-frequencies = /bits/ 64 <390000000>;
+		   };
 		};
 	};
 };

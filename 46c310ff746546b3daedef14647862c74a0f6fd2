@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a9fe12d2_5f5378c5",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T23:27:02Z",
+      "side": 1,
+      "message": "In patch version 2 (when the two were combined) you were very explicit about _not_ doing this in the noirq case.  See:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1796387/2/drivers/usb/core/driver.c#1199",
+      "parentUuid": "8492ee25_420269b7",
+      "range": {
+        "startLine": 1221,
+        "startChar": 42,
+        "endLine": 1222,
+        "endChar": 43
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce9cc3f1_243801a8",
         "filename": "drivers/usb/core/driver.c",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Depends on whether that debug statement is useful.",
       "parentUuid": "ce9cc3f1_243801a8",
+      "range": {
+        "startLine": 1223,
+        "startChar": 2,
+        "endLine": 1223,
+        "endChar": 12
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfed3015_f07941a4",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T23:27:02Z",
+      "side": 1,
+      "message": "IMO it\u0027s not.  ftrace can accomplish tracing functions.",
+      "parentUuid": "bb00eaac_dfe2c943",
       "range": {
         "startLine": 1223,
         "startChar": 2,

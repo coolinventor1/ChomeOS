@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10420265_e394e8f6",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T22:26:03Z",
+      "side": 1,
+      "message": "It is never auto for noirq.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 15,
+        "endLine": 1228,
+        "endChar": 33
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541a6f9b_610cb5f9",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T22:26:03Z",
+      "side": 1,
+      "message": "See below, but I think this function should be \"void\".",
+      "range": {
+        "startLine": 1230,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 15
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de2c6592_ab860605",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T22:26:03Z",
+      "side": 1,
+      "message": "For usb_suspend_both() we ignore the status unless it\u0027s an \"auto\".  Here we can\u0027t have an \"auto\".  So should we just drop the whole \"status\" from this function?",
+      "range": {
+        "startLine": 1429,
+        "startChar": 0,
+        "endLine": 1431,
+        "endChar": 10
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1dacb7b_71a2dfd5",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T22:26:03Z",
+      "side": 1,
+      "message": "Avoid unrelated changes.",
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1c51da_f8c4a19a",
+        "filename": "include/linux/pm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T22:26:03Z",
+      "side": 1,
+      "message": "Match of defines below ordering, so put SUSPEND_NOIRQ here?",
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

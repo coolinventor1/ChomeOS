@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8492ee25_420269b7",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:19:33Z",
+      "side": 1,
+      "message": "I noticed in usb_suspend_interface, it checks for both NOTATTACHED and UNBOUND -- the unbound check isn\u0027t done earlier in the callchain so I wanted to make sure to capture it here.\n\nI missed it before.",
+      "parentUuid": "4ac8e63f_a209c4d8",
+      "range": {
+        "startLine": 1221,
+        "startChar": 42,
+        "endLine": 1222,
+        "endChar": 43
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce9cc3f1_243801a8",
         "filename": "drivers/usb/core/driver.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-16T23:12:44Z",
       "side": 1,
       "message": "Just return?",
+      "range": {
+        "startLine": 1223,
+        "startChar": 2,
+        "endLine": 1223,
+        "endChar": 12
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb00eaac_dfe2c943",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:19:33Z",
+      "side": 1,
+      "message": "Depends on whether that debug statement is useful.",
+      "parentUuid": "ce9cc3f1_243801a8",
       "range": {
         "startLine": 1223,
         "startChar": 2,
@@ -68,6 +116,30 @@
       "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9617faed_5eb4fae1",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:19:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b838bb11_b4e96a39",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 59
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

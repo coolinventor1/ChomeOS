@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c56ec05a_67216a86",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:02:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10420265_e394e8f6",
+      "range": {
+        "startLine": 1228,
+        "startChar": 15,
+        "endLine": 1228,
+        "endChar": 33
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541a6f9b_610cb5f9",
         "filename": "drivers/usb/core/driver.c",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7920ad2_157484f0",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:02:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "541a6f9b_610cb5f9",
+      "range": {
+        "startLine": 1230,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 15
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4786c12b_2c50775e",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:02:37Z",
+      "side": 1,
+      "message": "Yes. I will also add a comment on why.",
+      "parentUuid": "de2c6592_ab860605",
+      "range": {
+        "startLine": 1429,
+        "startChar": 0,
+        "endLine": 1431,
+        "endChar": 10
+      },
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1dacb7b_71a2dfd5",
         "filename": "drivers/usb/core/driver.c",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f8451f_3a62be52",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-09-16T23:02:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1dacb7b_71a2dfd5",
+      "revId": "3a36e84cf82c9cb178a9e3cdf38553d6560bc68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

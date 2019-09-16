@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac8e63f_a209c4d8",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T23:12:44Z",
+      "side": 1,
+      "message": "Earlier you _didn\u0027t_ want this part, presumably because the normal suspend caused the device to become unbound so it would always trigger.  Did that change?",
+      "range": {
+        "startLine": 1221,
+        "startChar": 42,
+        "endLine": 1222,
+        "endChar": 43
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9cc3f1_243801a8",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T23:12:44Z",
+      "side": 1,
+      "message": "Just return?",
+      "range": {
+        "startLine": 1223,
+        "startChar": 2,
+        "endLine": 1223,
+        "endChar": 12
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b838bb11_b4e96a39",
+        "filename": "drivers/usb/core/driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T23:12:44Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 59
+      },
+      "revId": "46c310ff746546b3daedef14647862c74a0f6fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

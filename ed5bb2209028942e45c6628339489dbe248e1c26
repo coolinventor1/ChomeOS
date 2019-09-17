@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fb2ec6c0_3f1db2b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-17T05:13:33Z",
+      "side": 1,
+      "message": "No.\n\nThis change (BACKPORT: FROMLIST:)\n - mt8183.dtsi\n - mt8183-evb.dts\n\nAdd another change (CHROMIUM):\n - mt8183-kukui.dtsi",
+      "parentUuid": "abf6f2da_6dd8ad24",
+      "revId": "ed5bb2209028942e45c6628339489dbe248e1c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91722040_13173eab",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 8

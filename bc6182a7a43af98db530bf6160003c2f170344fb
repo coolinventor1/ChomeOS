@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20925f28_16e9d88f",
+        "filename": "drivers/media/platform/mtk-mdp3/mdp-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "If these are platform options, shouldn\u0027t them be defined as flags in mdp_comp (or the most relevant structure) and be set via the device tree instead of being set in stone like this?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed858d0_5c66f768",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "Is this expected? Why aren\u0027t we doing the PM get operation?",
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358f197f_59678382",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "Same question here.",
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d52cbc4_25e47e6b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "Do you plan on removing this code? If so, please don\u0027t leave it commented like this.",
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71a5692_2b0475f2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "This function is not used anywhere.",
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ffe3e3_bf2fba32",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "Neither is this one.",
+      "revId": "bc6182a7a43af98db530bf6160003c2f170344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

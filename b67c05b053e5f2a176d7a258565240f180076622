@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bf5f70d_42efd6d5",
+        "filename": "drivers/media/platform/mtk-mdp3/isp_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "nit: missing space.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "b67c05b053e5f2a176d7a258565240f180076622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52994510_6bcf1140",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-img-ipi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-17T03:54:29Z",
+      "side": 1,
+      "message": "nit: s/by/for (also valid for other instances in this file).",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "b67c05b053e5f2a176d7a258565240f180076622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

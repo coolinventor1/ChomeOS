@@ -22,6 +22,30 @@
       "revId": "48ea501949573a1e5df1c75f7cbe4da9563fd102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e5359d_9bc08a65",
+        "filename": "drivers/gpu/drm/i915/intel_fbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1241302
+      },
+      "writtenOn": "2019-09-17T03:16:01Z",
+      "side": 0,
+      "message": "As per the display workaround #1200 in Intel Bspec, FBC needs wait for vblank\nbefore enabling and before disabling FBC.\n\nI can try what you are suggesting in the second point, will update it here.",
+      "parentUuid": "58c0c9fb_7405b3ec",
+      "range": {
+        "startLine": 1129,
+        "startChar": 3,
+        "endLine": 1129,
+        "endChar": 24
+      },
+      "revId": "48ea501949573a1e5df1c75f7cbe4da9563fd102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

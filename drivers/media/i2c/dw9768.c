@@ -23,7 +23,8 @@
  */
 #define DW9768_REG_MASK_MSB			0x03
 #define DW9768_REG_MASK_LSB			0xff
-#define DW9768_SET_POSITION_ADDR                0x03
+#define DW9768_SET_POSITION_ADDR_H		0x03
+#define DW9768_SET_POSITION_ADDR_L		0x04
 
 #define DW9768_CMD_DELAY			0xff
 #define DW9768_CTRL_DELAY_US			5000
@@ -100,12 +101,22 @@ static int dw9768_set_position(struct dw9768 *dw9768, u16 val)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&dw9768->sd);
 	u8 addr[2];
+	int ret = 0;
 
 	addr[0] = (val >> DW9768_DAC_SHIFT) & DW9768_REG_MASK_MSB;
 	addr[1] = val & DW9768_REG_MASK_LSB;
 
-	return i2c_smbus_write_block_data(client, DW9768_SET_POSITION_ADDR,
-					  ARRAY_SIZE(addr), addr);
+	ret = i2c_smbus_write_byte_data(client, DW9768_SET_POSITION_ADDR_H,
+					addr[0]);
+	if (ret < 0)
+		return ret;
+
+	ret = i2c_smbus_write_byte_data(client, DW9768_SET_POSITION_ADDR_L,
+					addr[1]);
+	if (ret < 0)
+		return ret;
+
+	return ret;
 }
 
 static int dw9768_release(struct dw9768 *dw9768)
@@ -234,6 +245,8 @@ static int dw9768_probe(struct i2c_client *client)
 	struct dw9768 *dw9768;
 	int ret;
 
+	dev_info(dev, "dw9768 probe ++\n");
+
 	dw9768 = devm_kzalloc(dev, sizeof(*dw9768), GFP_KERNEL);
 	if (!dw9768)
 		return -ENOMEM;
@@ -273,6 +286,8 @@ static int dw9768_probe(struct i2c_client *client)
 		goto err_cleanup;
 
 	pm_runtime_enable(dev);
+
+	dev_info(dev, "dw9768 probe --\n");
 
 	return 0;
 

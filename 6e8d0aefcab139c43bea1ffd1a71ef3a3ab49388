@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad857424_d901e9f2",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Could we move this check to hantro_job_finish() instead, so that we don\u0027t need to repeat the power management code below?",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f4e139_08236004",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "We could call this from inside of hantro_vp8_enc_done(), which is already specific to rk3288. (It should actually be renamed to rk3288_vp8_enc_done().)",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cc1720_d0d96526",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Since this is a special case, could you return here and move the normal case outside of the else block?",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7b9d67_b227c54e",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "If we move this outside of the else block and also keep the blank line between the 2 lines above, the diff should be simplified.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95ed2f7_f51033aa",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "No need to wrap the line here.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62ac311_f3d826d1",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Is it possible for this function to be called with this set to false?",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a777d39c_3c085c65",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "ctx was zeroed at allocation time, so no need to explicitly set this.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2746bda_436a3237",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "We failed to initialize here, so shouldn\u0027t be anything to clean-up from dummy enc. However, we need to clean up after the previous step.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 7,
+        "endLine": 1015,
+        "endChar": 20
+      },
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3407140a_f78cbc7e",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9477a82e_8af24a87",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "src_buf is not used further in the code if hantro_ctx_is_dummy_encode().",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f697539a_c50ca883",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this fit within the previous line?",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1b3ec9_a91cbb51",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "We haven\u0027t allocated the source at this point yet.",
+      "range": {
+        "startLine": 626,
+        "startChar": 7,
+        "endLine": 626,
+        "endChar": 19
+      },
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b110b2_0e96f65a",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "Why do we need this? We don\u0027t use controls for the dummy context in the code above.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf83e881_2f287a86",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:50:33Z",
+      "side": 1,
+      "message": "We should pass hantro_dev here for consistency with hantro_dummy_enc_init() and so that hantro_remove() doesn\u0027t have to know anything about dummy_encode_ctx.",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

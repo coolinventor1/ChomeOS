@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4064e18a_4c370b62",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-09-17T23:11:49Z",
+      "side": 0,
+      "message": "are you intentionally dropping this minimum? is there any chance of getting bogus values here?",
+      "range": {
+        "startLine": 1640,
+        "startChar": 10,
+        "endLine": 1640,
+        "endChar": 22
+      },
+      "revId": "a7a5b9a6853035cf43de16bb6292802942ee014c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

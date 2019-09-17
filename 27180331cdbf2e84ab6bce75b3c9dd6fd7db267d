@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f37e8e3_1da5c5db",
+        "filename": "drivers/media/platform/mtk-isp/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T09:05:23Z",
+      "side": 1,
+      "message": "Ah, drinkcat@ already fixed it up in CL:1808606.",
+      "parentUuid": "c6050771_8fe7fc1f",
+      "revId": "27180331cdbf2e84ab6bce75b3c9dd6fd7db267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb2d730a_f3169e42",
         "filename": "drivers/media/platform/mtk-isp/Kconfig",
         "patchSetId": 6

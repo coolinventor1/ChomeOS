@@ -23,7 +23,8 @@
  */
 #define DW9768_REG_MASK_MSB			0x03
 #define DW9768_REG_MASK_LSB			0xff
-#define DW9768_SET_POSITION_ADDR                0x03
+#define DW9768_SET_POSITION_ADDR_H		0x03
+#define DW9768_SET_POSITION_ADDR_L		0x04
 
 #define DW9768_CMD_DELAY			0xff
 #define DW9768_CTRL_DELAY_US			5000
@@ -32,6 +33,7 @@
 
 /* dw9768 device structure */
 struct dw9768 {
+	struct mutex lock;
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_subdev sd;
 	struct regulator *vin;
@@ -89,7 +91,7 @@ static int dw9768_write_array(struct dw9768 *dw9768, struct regval_list *vals,
 	int ret;
 
 	for (i = 0; i < len; i++) {
-		ret = dw9768_write_smbus(dw9768, vals->reg_num, vals->value);
+		ret = dw9768_write_smbus(dw9768, vals[i].reg_num, vals[i].value);
 		if (ret < 0)
 			return ret;
 	}
@@ -100,24 +102,57 @@ static int dw9768_set_position(struct dw9768 *dw9768, u16 val)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&dw9768->sd);
 	u8 addr[2];
+	int ret = 0;
 
 	addr[0] = (val >> DW9768_DAC_SHIFT) & DW9768_REG_MASK_MSB;
 	addr[1] = val & DW9768_REG_MASK_LSB;
 
-	return i2c_smbus_write_block_data(client, DW9768_SET_POSITION_ADDR,
-					  ARRAY_SIZE(addr), addr);
+	mutex_lock(&dw9768->lock);
+
+	ret = i2c_smbus_write_byte_data(client, DW9768_SET_POSITION_ADDR_H,
+					addr[0]);
+	if (ret < 0)
+		goto done;
+
+	ret = i2c_smbus_write_byte_data(client, DW9768_SET_POSITION_ADDR_L,
+					addr[1]);
+	if (ret < 0)
+		goto done;
+
+done:
+	mutex_unlock(&dw9768->lock);
+	return ret;
 }
 
 static int dw9768_release(struct dw9768 *dw9768)
 {
-	return dw9768_write_array(dw9768, dw9768_release_regs,
+	int ret = 0;
+
+	mutex_lock(&dw9768->lock);
+	ret = dw9768_write_array(dw9768, dw9768_release_regs,
 				  ARRAY_SIZE(dw9768_release_regs));
+	if (ret < 0)
+		goto done;
+
+done:
+	mutex_unlock(&dw9768->lock);
+	return ret;
 }
 
 static int dw9768_init(struct dw9768 *dw9768)
 {
-	return dw9768_write_array(dw9768, dw9768_init_regs,
+	int ret = 0;
+
+	mutex_lock(&dw9768->lock);
+	ret = dw9768_write_array(dw9768, dw9768_init_regs,
 				  ARRAY_SIZE(dw9768_init_regs));
+
+	if (ret < 0)
+		goto done;
+
+done:
+	mutex_unlock(&dw9768->lock);
+	return ret;
 }
 
 /* Power handling */
@@ -139,6 +174,7 @@ static int dw9768_power_off(struct dw9768 *dw9768)
 
 static int dw9768_power_on(struct dw9768 *dw9768)
 {
+	struct i2c_client *client = v4l2_get_subdevdata(&dw9768->sd);
 	int ret;
 
 	ret = regulator_enable(dw9768->vin);
@@ -149,9 +185,14 @@ static int dw9768_power_on(struct dw9768 *dw9768)
 	if (ret < 0)
 		return ret;
 
+	usleep_range(DW9768_CTRL_DELAY_US,
+			DW9768_CTRL_DELAY_US + 100);
+
 	ret = dw9768_init(dw9768);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(&client->dev, "dw9768 init failed, ret: %d\n", ret);
 		goto fail;
+	}
 
 	return 0;
 
@@ -169,7 +210,7 @@ static int dw9768_set_ctrl(struct v4l2_ctrl *ctrl)
 	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE)
 		return dw9768_set_position(dw9768, ctrl->val);
 
-	return 0;
+	return -EINVAL;
 }
 
 static const struct v4l2_ctrl_ops dw9768_vcm_ctrl_ops = {
@@ -234,6 +275,8 @@ static int dw9768_probe(struct i2c_client *client)
 	struct dw9768 *dw9768;
 	int ret;
 
+	dev_info(dev, "dw9768 probe ++\n");
+
 	dw9768 = devm_kzalloc(dev, sizeof(*dw9768), GFP_KERNEL);
 	if (!dw9768)
 		return -ENOMEM;
@@ -254,6 +297,7 @@ static int dw9768_probe(struct i2c_client *client)
 		return ret;
 	}
 
+	mutex_init(&dw9768->lock);
 	v4l2_i2c_subdev_init(&dw9768->sd, client, &dw9768_ops);
 	dw9768->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 	dw9768->sd.internal_ops = &dw9768_int_ops;
@@ -274,9 +318,12 @@ static int dw9768_probe(struct i2c_client *client)
 
 	pm_runtime_enable(dev);
 
+	dev_info(dev, "dw9768 probe --\n");
+
 	return 0;
 
 err_cleanup:
+	mutex_destroy(&dw9768->lock);
 	dw9768_subdev_cleanup(dw9768);
 	return ret;
 }
@@ -291,7 +338,7 @@ static int dw9768_remove(struct i2c_client *client)
 	if (!pm_runtime_status_suspended(&client->dev))
 		dw9768_power_off(dw9768);
 	pm_runtime_set_suspended(&client->dev);
-
+	mutex_destroy(&dw9768->lock);
 	return 0;
 }
 

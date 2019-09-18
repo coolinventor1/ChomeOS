@@ -137,7 +137,7 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 		DISP_REG_OVL_ROI_SIZE);
 	mtk_ddp_write_relaxed(handle, 0x0, comp, DISP_REG_OVL_ROI_BGCLR);
 
-	mtk_ddp_write(handle, 0x1, comp, DISP_REG_OVL_RST);
+	mtk_ddp_write(handle, 0xf0000001, comp, DISP_REG_OVL_RST);
 	mtk_ddp_write(handle, 0x0, comp, DISP_REG_OVL_RST);
 }
 

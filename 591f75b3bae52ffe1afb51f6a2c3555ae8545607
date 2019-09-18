@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b462b9c_b8a6e652",
+        "filename": "drivers/media/media-device.c",
+        "patchSetId": 168
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-18T03:59:30Z",
+      "side": 1,
+      "message": "This is incorrect. One cannot just memset() user memory. User access helpers must be used, such as the copy_to_user() above.\n\nAlso, the whole |links| struct is zeroed by the memset() at line 507. Then |links.reserved| is copied to |ulinks-\u003ereserved|. If ulinks-\u003ereserved ends up with some non-zero bytes, it sounds like media_device_enum_links() ends up with links.reserved being non-zero. Perhaps the problem is there, not here?",
+      "revId": "591f75b3bae52ffe1afb51f6a2c3555ae8545607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1589,6 +1589,72 @@ static void qca_serdev_remove(struct serdev_device *serdev)
 	hci_uart_unregister_device(&qcadev->serdev_hu);
 }
 
+static int __maybe_unused qca_suspend(struct device *dev)
+{
+	struct hci_dev *hdev = container_of(dev, struct hci_dev, dev);
+	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
+	unsigned long flags;
+	int ret = 0;
+
+	spin_lock_irqsave_nested(&qca->hci_ibs_lock,
+				 flags, SINGLE_DEPTH_NESTING);
+
+	cancel_work_sync(&qca->ws_awake_rx);
+	cancel_work_sync(&qca->ws_awake_device);
+
+	switch (qca->rx_ibs_state) {
+	case HCI_IBS_RX_AWAKE:
+		qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
+		qca_wq_serial_rx_clock_vote_off(&qca->ws_rx_vote_off);
+		break;
+
+	case HCI_IBS_RX_ASLEEP:
+		break;
+
+	default:
+		BT_ERR("Spurious rx state %d", qca->rx_ibs_state);
+		ret = -EINVAL;
+		goto error;
+	}
+
+	switch (qca->tx_ibs_state) {
+	case HCI_IBS_TX_WAKING:
+		del_timer(&qca->wake_retrans_timer);
+		/* Fall through */
+
+	case HCI_IBS_TX_AWAKE:
+		del_timer(&qca->tx_idle_timer);
+		ret = send_hci_ibs_cmd(HCI_IBS_SLEEP_IND, hu);
+
+		if (ret < 0) {
+			BT_ERR("Failed to send SLEEP to device");
+			goto error;
+		}
+
+		qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
+		qca->ibs_sent_slps++;
+
+		qca_wq_serial_tx_clock_vote_off(&qca->ws_tx_vote_off);
+		break;
+
+	case HCI_IBS_TX_ASLEEP:
+		break;
+
+	default:
+		BT_ERR("Spurious tx state %d", qca->tx_ibs_state);
+		ret = -EINVAL;
+		goto error;
+	}
+
+error:
+	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
+
+	return ret;
+}
+
+static SIMPLE_DEV_PM_OPS(qca_pm_ops, qca_suspend, NULL);
+
 static const struct of_device_id qca_bluetooth_of_match[] = {
 	{ .compatible = "qcom,qca6174-bt" },
 	{ .compatible = "qcom,wcn3990-bt", .data = &qca_soc_data_wcn3990},
@@ -1603,6 +1669,7 @@ static struct serdev_device_driver qca_serdev_driver = {
 	.driver = {
 		.name = "hci_uart_qca",
 		.of_match_table = qca_bluetooth_of_match,
+		.pm = &qca_pm_ops,
 	},
 };
 

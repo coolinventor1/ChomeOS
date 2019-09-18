@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56be8d9a_15f9475f",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-09-18T00:25:28Z",
+      "side": 1,
+      "message": "FYI, this could have just been part of the \u0027para\u0027 initialization:\n\n    struct ... para \u003d {\n        .clear \u003d 1,\n    };",
+      "range": {
+        "startLine": 1883,
+        "startChar": 0,
+        "endLine": 1883,
+        "endChar": 16
+      },
+      "revId": "3853d93d12a59d852508ea21881d9e68516052e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

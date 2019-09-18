@@ -16,6 +16,24 @@
       "revId": "3b0793ddbaa268f91c53b7bcfc5a689b682bf23d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eed781_2b68c980",
+        "filename": "security/safesetid/securityfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2019-09-18T19:59:02Z",
+      "side": 1,
+      "message": "The side affect of line 182 here is tricky. I commented in more detail in the 4.14 CL",
+      "parentUuid": "78822bb6_d1ffb177",
+      "revId": "3b0793ddbaa268f91c53b7bcfc5a689b682bf23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "2a90a7e5459855e420a241d8ca7671addba6a263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c2672e_5b4c12f6",
+        "filename": "sound/pci/hda/hda_intel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2019-09-18T23:23:32Z",
+      "side": 1,
+      "message": "sorry, my bad! Previous rebase some how caused the issue. I corrected it now. Thank you.",
+      "parentUuid": "963d24bc_18190926",
+      "range": {
+        "startLine": 1829,
+        "startChar": 1,
+        "endLine": 1830,
+        "endChar": 34
+      },
+      "revId": "2a90a7e5459855e420a241d8ca7671addba6a263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "a7a5b9a6853035cf43de16bb6292802942ee014c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a702a904_72029d28",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-09-18T02:14:25Z",
+      "side": 0,
+      "message": "No, because RTL8822C is different with RTL8822B, it can actually get two path\u0027s signals.",
+      "parentUuid": "4064e18a_4c370b62",
+      "range": {
+        "startLine": 1640,
+        "startChar": 10,
+        "endLine": 1640,
+        "endChar": 22
+      },
+      "revId": "a7a5b9a6853035cf43de16bb6292802942ee014c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "34742fd803568845fc0be99f4b77f39e385615f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fef6b20_2bd7eb43",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-19T21:56:28Z",
+      "side": 1,
+      "message": "It is now used in line 406. If you have a better idea on how to fix the compile warning about the unassigned src_buf, let me know.",
+      "parentUuid": "95db22d9_c16c7d83",
+      "range": {
+        "startLine": 626,
+        "startChar": 40,
+        "endLine": 626,
+        "endChar": 57
+      },
+      "revId": "34742fd803568845fc0be99f4b77f39e385615f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

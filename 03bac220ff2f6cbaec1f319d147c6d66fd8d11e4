@@ -22,6 +22,30 @@
       "revId": "03bac220ff2f6cbaec1f319d147c6d66fd8d11e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a84877_0546833e",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-09-19T02:38:08Z",
+      "side": 1,
+      "message": "I think HW members just wanted to grab only one PATH_A here. But the reason I am not so sure. And one thing I know is they cannot average the signal strengths but to choose one.",
+      "parentUuid": "8083ec1e_5e3c3b73",
+      "range": {
+        "startLine": 1643,
+        "startChar": 0,
+        "endLine": 1644,
+        "endChar": 23
+      },
+      "revId": "03bac220ff2f6cbaec1f319d147c6d66fd8d11e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

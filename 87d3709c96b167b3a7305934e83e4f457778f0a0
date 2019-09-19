@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f331200_d5313053",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-19T22:45:07Z",
+      "side": 1,
+      "message": "We did it in 3.14 too",
+      "parentUuid": "3051df61_d794947d",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e096896e_53e879c4",
         "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "31067260_6308360c",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-19T22:45:07Z",
+      "side": 1,
+      "message": "This is only in 5.4+.  It makes sense to do this for upstream but probably not to backport to 4.19?  Presumably our userspace doesn\u0027t take advantage of it anyway yet?\n\nFor now I\u0027ll make another function of the same name that will purposely conflict if someone tries to put this patch on a newer kernel.  Do you think this is OK?",
+      "parentUuid": "e096896e_53e879c4",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4dd93d54_b405fa29",
         "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-09-19T19:05:19Z",
       "side": 1,
       "message": "Userspace might take a different path if there\u0027s no CP property than if there is one and it always fails (ie: better messaging). Not a huge deal, but they\u0027re not strictly equivalent.",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075ce578_f7f97dca",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-19T22:45:07Z",
+      "side": 1,
+      "message": "Moved this to be in the function that stores the key.  Confirmed this works OK.",
+      "parentUuid": "4dd93d54_b405fa29",
       "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

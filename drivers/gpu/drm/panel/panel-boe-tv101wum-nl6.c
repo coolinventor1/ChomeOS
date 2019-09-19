@@ -446,6 +446,8 @@ static int boe_panel_init(struct boe_panel *boe)
 		for (i = 0; init_cmds[i].len != 0; i++) {
 			const struct panel_init_cmd *cmd = &init_cmds[i];
 
+			err = -EINVAL;
+
 			switch (cmd->type) {
 			case DELAY_CMD:
 				msleep(cmd->data[0]);

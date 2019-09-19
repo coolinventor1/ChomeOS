@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71fd768a_2f74a2a1",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-09-19T04:33:07Z",
+      "side": 1,
+      "message": "No.\nReturned as it was before.",
+      "parentUuid": "5ae712fb_0aa71944",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab31e191_759d36fd",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a4e467_71f0a08e",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-09-19T04:33:07Z",
+      "side": 1,
+      "message": "Moved down after removing the media.",
+      "parentUuid": "ab31e191_759d36fd",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "3051df61_d794947d",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-19T19:05:19Z",
+      "side": 1,
+      "message": "Huh, that\u0027s a neat trick!",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e096896e_53e879c4",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-19T19:05:19Z",
+      "side": 1,
+      "message": "Best to use drm_hdcp_update_content_protection to update the property since that\u0027ll also generate a uevent.",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd93d54_b405fa29",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-19T19:05:19Z",
+      "side": 1,
+      "message": "Userspace might take a different path if there\u0027s no CP property than if there is one and it always fails (ie: better messaging). Not a huge deal, but they\u0027re not strictly equivalent.",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ef546e6_911f471f",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 1

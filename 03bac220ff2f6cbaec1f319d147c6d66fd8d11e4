@@ -46,6 +46,30 @@
       "revId": "03bac220ff2f6cbaec1f319d147c6d66fd8d11e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692cfdb9_7796c94c",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-09-19T02:41:03Z",
+      "side": 1,
+      "message": "Also that PATH_[A|B] are not symmetrical, maybe it is why they just want to look at the \u0027main\u0027 path",
+      "parentUuid": "48a84877_0546833e",
+      "range": {
+        "startLine": 1643,
+        "startChar": 0,
+        "endLine": 1644,
+        "endChar": 23
+      },
+      "revId": "03bac220ff2f6cbaec1f319d147c6d66fd8d11e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

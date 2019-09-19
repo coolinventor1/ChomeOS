@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae712fb_0aa71944",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T03:38:00Z",
+      "side": 1,
+      "message": "Is this change necessary?",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab31e191_759d36fd",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T03:38:00Z",
+      "side": 1,
+      "message": "At this point the userspace can be still encoding. This should be done after unregistering all the userspace interfaces. Normally the order should be the opposite to probe.",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c28e2ea4_00173c0d",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T03:38:00Z",
+      "side": 1,
+      "message": "Well, we need a part of it, which you duplicated below. We just don\u0027t need the remaining operations happening there. It\u0027s mostly a change to reduce the diff a bit, though. (And reduce the probability of conflicts when picking upstream patches in the future.)",
+      "parentUuid": "cb4921e0_d7972049",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f4e139_08236004",
         "filename": "drivers/staging/media/hantro/hantro_drv.c",
         "patchSetId": 1
@@ -487,6 +505,24 @@
       "side": 1,
       "message": "We need the control setup because the V4L2_CID_PRIVATE_HANTRO_HEADER and V4L2_CID_PRIVATE_HANTRO_HW_PARAMS controls are used in the hantro_h1_vp8_enc_run(...) function.",
       "parentUuid": "98b110b2_0e96f65a",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "415c5f9a_4cc99d78",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T03:38:00Z",
+      "side": 1,
+      "message": "Is that correct? What values would that code use?",
+      "parentUuid": "162ba790_28bea3e3",
       "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

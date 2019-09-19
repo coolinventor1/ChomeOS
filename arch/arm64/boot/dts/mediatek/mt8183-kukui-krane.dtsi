@@ -109,7 +109,7 @@
 				remote-endpoint = <&seninf_port0_endpoint>;
 				data-lanes = <1 2 3 4>;
 				clock-lanes = <0>;
-				clock-noncontinuous;
+				clock-continuous;
 				link-frequencies = /bits/ 64 <360000000 180000000>;
 			};
 		};
@@ -198,9 +198,9 @@
 
 			seninf_port0_endpoint: endpoint {
 				remote-endpoint = <&ov8856_endpoint>;
-				data-lanes = <0 1 3 4>;
-				clock-lanes = <2>;
-				clock-noncontinuous;
+				data-lanes = <1 2 3 4>;
+				clock-lanes = <0>;
+				clock-continuous;
 				link-frequencies = /bits/ 64 <360000000 180000000>;
 			};
 		};

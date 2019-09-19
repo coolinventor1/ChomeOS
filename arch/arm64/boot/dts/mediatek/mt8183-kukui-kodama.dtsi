@@ -92,13 +92,27 @@
 		dvdd-supply = <&mt6358_vcamd_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
+		#address-cells = <1>;
+		#size-cells = <0>;
+
 		port@0 {
-		   ov5695_core: endpoint {
-		       remote-endpoint = <&ov5695_0>;
+			reg = <0>;
+
+			ov5695_endpoint: endpoint {
+		       remote-endpoint = <&seninf_port0_endpoint>;
 		       data-lanes = <1 3>;
 		   };
 		};
+
+		port@1 {
+			reg = <1>;
+
+			ov5695_vcm_endpoint: endpoint {
+				remote-endpoint = <&dw9768_endpoint>;
+			};
+		};
 	};
+
 	camera_main_af: camera_main_af {
 		compatible = "dongwoon,dw9768";
 		reg = <0x0c>;
@@ -106,10 +120,10 @@
 		vin-supply = <&mt6358_vcamio_reg>;
 		vdd-supply = <&mt6358_vcama2_reg>;
 
-		port@0 {
-		   main_af_0: endpoint {
-		       remote-endpoint = <&dw9768_0>;
-		   };
+		port {
+			dw9768_endpoint: endpoint {
+				remote-endpoint = <&ov5695_vcm_endpoint>;
+			};
 		};
 	};
 };
@@ -145,12 +159,14 @@
 		dvdd-supply = <&mt6358_vcn18_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
-		port@0 {
-		   ov02a10_endpoint: endpoint {
-		       remote-endpoint = <&seninf_port0_endpoint>;
-		       data-lanes = <1>;
-		       link-frequencies = /bits/ 64 <390000000>;
-		   };
+		port {
+			reg = <0>;
+
+			ov02a10_endpoint: endpoint {
+				remote-endpoint = <&seninf_port1_endpoint>;
+				data-lanes = <1>;
+				link-frequencies = /bits/ 64 <390000000>;
+			};
 		};
 	};
 };
@@ -159,22 +175,21 @@
 	status = "okay";
 
 	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
 		port@0 {
+			reg = <0>;
+
 			seninf_port0_endpoint: endpoint {
+				remote-endpoint = <&ov5695_endpoint>;
+				data-lanes = <1 3>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			seninf_port1_endpoint: endpoint {
 				remote-endpoint = <&ov02a10_endpoint>;
 				data-lanes = <1>;
-			};
-		};
-		port@1 {
-			ov5695_0: endpoint {
-				remote-endpoint = <&ov5695_core>;
-			};
-		};
-		port@2 {
-			dw9768_0: endpoint {
-				remote-endpoint = <&main_af_0>;
 			};
 		};
 	};

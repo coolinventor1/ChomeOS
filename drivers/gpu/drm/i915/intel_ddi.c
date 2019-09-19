@@ -3756,6 +3756,7 @@ intel_ddi_init_hdmi_connector(struct intel_digital_port *intel_dig_port)
 	return connector;
 }
 
+#if 0
 static bool intel_ddi_a_force_4_lanes(struct intel_digital_port *dport)
 {
 	struct drm_i915_private *dev_priv = to_i915(dport->base.base.dev);
@@ -3783,6 +3784,7 @@ static bool intel_ddi_a_force_4_lanes(struct intel_digital_port *dport)
 
 	return false;
 }
+#endif
 
 static int
 intel_ddi_max_lanes(struct intel_digital_port *intel_dport)
@@ -3807,7 +3809,8 @@ intel_ddi_max_lanes(struct intel_digital_port *intel_dport)
 	 * wasn't lit up at boot.  Force this bit set when needed
 	 * so we use the proper lane count for our calculations.
 	 */
-	if (intel_ddi_a_force_4_lanes(intel_dport)) {
+	//if (intel_ddi_a_force_4_lanes(intel_dport)) {
+	if (true) {
 		DRM_DEBUG_KMS("Forcing DDI_A_4_LANES for port A\n");
 		intel_dport->saved_port_bits |= DDI_A_4_LANES;
 		max_lanes = 4;

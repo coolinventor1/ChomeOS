@@ -87,6 +87,24 @@
       "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91da594e_aae8b317",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-09-19T06:19:41Z",
+      "side": 1,
+      "message": "Dummy content initialization moved before encoder function being registered.",
+      "parentUuid": "92b16d65_75817b82",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

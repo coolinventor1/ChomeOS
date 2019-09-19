@@ -565,6 +565,24 @@
     },
     {
       "key": {
+        "uuid": "e44b5c86_3f72b717",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-09-19T06:19:41Z",
+      "side": 1,
+      "message": "It is via rk3288_vpu_enc_prepare_run(...) function [1].\n\n[1] https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-3.14/drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c#1298",
+      "parentUuid": "94729b87_4d97b552",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf83e881_2f287a86",
         "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
         "patchSetId": 1

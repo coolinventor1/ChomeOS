@@ -1967,11 +1967,19 @@ static void ath10k_sdio_hif_stop(struct ath10k *ar)
 
 static int ath10k_sdio_hif_suspend(struct ath10k *ar)
 {
-	return -EOPNOTSUPP;
+	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
+
+	ar_sdio->wow = true;
+
+	return 0;
 }
 
 static int ath10k_sdio_hif_resume(struct ath10k *ar)
 {
+	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
+
+	ar_sdio->wow = false;
+
 	switch (ar->state) {
 	case ATH10K_STATE_OFF:
 		ath10k_dbg(ar, ATH10K_DBG_SDIO,
@@ -2118,12 +2126,58 @@ static const struct ath10k_hif_ops ath10k_sdio_hif_ops = {
  */
 static int ath10k_sdio_pm_suspend(struct device *device)
 {
-	return 0;
+	struct sdio_func *func = dev_to_sdio_func(device);
+	struct ath10k_sdio *ar_sdio = sdio_get_drvdata(func);
+	struct ath10k *ar = ar_sdio->ar;
+	mmc_pm_flag_t pm_flag, pm_caps;
+	int ret;
+
+	if (!ar_sdio->wow)
+		return 0;
+
+	pm_flag = MMC_PM_KEEP_POWER | MMC_PM_WAKE_SDIO_IRQ;
+
+	ret = sdio_set_host_pm_flags(func, pm_flag);
+	if (ret) {
+		ar_sdio->wow = false;
+		pm_caps = sdio_get_host_pm_caps(func);
+		ath10k_warn(ar, "failed to set host pm flags : 0x%x, pm caps : 0x%x\n",
+			    pm_flag, pm_caps);
+		return ret;
+	}
+
+	sdio_claim_host(func);
+
+	ret = sdio_release_irq(func);
+	if (ret) {
+		ar_sdio->wow = false;
+		ath10k_warn(ar, "failed to release sdio interrupt: %d\n", ret);
+	}
+
+	sdio_release_host(func);
+
+	return ret;
 }
 
 static int ath10k_sdio_pm_resume(struct device *device)
 {
-	return 0;
+	struct sdio_func *func = dev_to_sdio_func(device);
+	struct ath10k_sdio *ar_sdio = sdio_get_drvdata(func);
+	struct ath10k *ar = ar_sdio->ar;
+	int ret;
+
+	if (!ar_sdio->wow)
+		return 0;
+
+	sdio_claim_host(func);
+
+	ret = sdio_claim_irq(ar_sdio->func, ath10k_sdio_irq_handler);
+	if (ret)
+		ath10k_warn(ar, "failed to claim sdio interrupt: %d\n", ret);
+
+	sdio_release_host(func);
+
+	return ret;
 }
 
 static SIMPLE_DEV_PM_OPS(ath10k_sdio_pm_ops, ath10k_sdio_pm_suspend,

@@ -22,6 +22,30 @@
       "revId": "34742fd803568845fc0be99f4b77f39e385615f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95db22d9_c16c7d83",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-09-19T20:39:43Z",
+      "side": 1,
+      "message": "I see you changed hantro.h as well.\nAt this point, if dummy_src is not used for anything anywhere, it should be better to remove it all together throughout the code.",
+      "parentUuid": "2a164508_ae75d016",
+      "range": {
+        "startLine": 626,
+        "startChar": 40,
+        "endLine": 626,
+        "endChar": 57
+      },
+      "revId": "34742fd803568845fc0be99f4b77f39e385615f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -69,6 +69,24 @@
       "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92b16d65_75817b82",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T04:53:03Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m blind. First of all, we should initialize this before we expose the encoder node in the probe itself.",
+      "parentUuid": "22a4e467_71f0a08e",
+      "revId": "170afa0b617cbbf02601ac361c6be96f9454240e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

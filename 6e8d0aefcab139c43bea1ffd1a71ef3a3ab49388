@@ -547,6 +547,24 @@
     },
     {
       "key": {
+        "uuid": "94729b87_4d97b552",
+        "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T04:53:03Z",
+      "side": 1,
+      "message": "Just to make sure, what did the original 3.14 code use for those? Header shouldn\u0027t matter because it\u0027s only used for finish_buf, but priv_src is some kind of input data for the encoder.",
+      "parentUuid": "2b1c2180_d3f123e8",
+      "revId": "6e8d0aefcab139c43bea1ffd1a71ef3a3ab49388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf83e881_2f287a86",
         "filename": "drivers/staging/media/hantro/hantro_h1_vp8_enc.c",
         "patchSetId": 1

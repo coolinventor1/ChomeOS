@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75e24a7_9a682414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T13:16:20Z",
+      "side": 1,
+      "message": "media: mtk-mdp3:",
+      "revId": "13286ebbcee7c0547b876f765a7721688b77add1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366be39a_986c98c0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T13:16:20Z",
+      "side": 1,
+      "message": "Okay, so the hardware didn\u0027t actually support NV12MT and this was just a placeholder?",
+      "revId": "13286ebbcee7c0547b876f765a7721688b77add1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -232,7 +232,7 @@ struct hantro_dev {
 	struct hantro_ctx *dummy_encode_ctx;
 	struct hantro_aux_buf dummy_encode_src[VIDEO_MAX_PLANES];
 	struct hantro_aux_buf dummy_encode_dst;
-	struct vb2_v4l2_buffer dummy_src;
+	struct vb2_buffer dummy_src;
 	struct vb2_v4l2_buffer dummy_dst;
 	struct work_struct job_rerun;
 	bool was_decoding;

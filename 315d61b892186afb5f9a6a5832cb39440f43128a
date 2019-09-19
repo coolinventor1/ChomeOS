@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "505c0583_279aaf36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-19T13:18:09Z",
+      "side": 1,
+      "message": "[...]ARM64: dts: Add[...]",
+      "revId": "315d61b892186afb5f9a6a5832cb39440f43128a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

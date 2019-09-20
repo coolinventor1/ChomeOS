@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f8c2cb_717dcb7e",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-20T18:27:38Z",
+      "side": 1,
+      "message": "Should we #include \"drm_hdcp.h\" in this file to make the collision more obvious/forceful?",
+      "revId": "7de5c5d6fc1d77d2b28c6f5b6ec47ee4f8c33dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

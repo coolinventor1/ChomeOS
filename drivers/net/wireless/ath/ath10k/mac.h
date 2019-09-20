@@ -10,6 +10,35 @@
 #include <net/mac80211.h>
 #include "core.h"
 
+#define ATH10K_RATE_VAL              0x7f
+#define ATH10K_RV(v) ((v) & ATH10K_RATE_VAL)
+
+#define ATH10K_STA_MGMT_RATE_11M              22
+#define ATH10K_STA_MGMT_RATE_5_5M             11
+#define ATH10K_STA_MGMT_RATE_2M               4
+#define ATH10K_STA_MGMT_RATE_1M               2
+#define ATH10K_STA_MGMT_RATE_48M              96
+#define ATH10K_STA_MGMT_RATE_24M              48
+#define ATH10K_STA_MGMT_RATE_12M              24
+#define ATH10K_STA_MGMT_RATE_6M               12
+#define ATH10K_STA_MGMT_RATE_54M              108
+#define ATH10K_STA_MGMT_RATE_36M              72
+#define ATH10K_STA_MGMT_RATE_18M              36
+#define ATH10K_STA_MGMT_RATE_9M               18
+
+#define ATH10K_LOWEST_MGMT_RATE_11M             0x40
+#define ATH10K_LOWEST_MGMT_RATE_5_5M            0x41
+#define ATH10K_LOWEST_MGMT_RATE_2M              0x42
+#define ATH10K_LOWEST_MGMT_RATE_1M              0x43
+#define ATH10K_LOWEST_MGMT_RATE_48M             0x00
+#define ATH10K_LOWEST_MGMT_RATE_24M             0x01
+#define ATH10K_LOWEST_MGMT_RATE_12M             0x02
+#define ATH10K_LOWEST_MGMT_RATE_6M              0x03
+#define ATH10K_LOWEST_MGMT_RATE_54M             0x04
+#define ATH10K_LOWEST_MGMT_RATE_36M             0x05
+#define ATH10K_LOWEST_MGMT_RATE_18M             0x06
+#define ATH10K_LOWEST_MGMT_RATE_9M              0x07
+
 #define WEP_KEYID_SHIFT 6
 
 enum wmi_tlv_tx_pause_id;

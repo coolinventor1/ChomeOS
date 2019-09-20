@@ -2240,6 +2240,89 @@ static void ath10k_peer_assoc_h_rates(struct ath10k *ar,
 	}
 }
 
+static u8 ath10k_mac_select_lowest_rate(struct wmi_rate_set_arg *rrs)
+{
+	int i;
+
+	u8 rate = ATH10K_RV(rrs->rates[0]);
+
+	for (i = 0; i < rrs->num_rates; i++) {
+		if (ATH10K_RV(rrs->rates[i]) < rate)
+			rate = ATH10K_RV(rrs->rates[i]);
+	}
+
+	return rate;
+}
+
+static u32 ath10k_mac_rate_to_rc(u8 rate)
+{
+	u32 rc = ATH10K_LOWEST_MGMT_RATE_1M;
+
+	switch (rate) {
+	case ATH10K_STA_MGMT_RATE_11M:
+		rc = ATH10K_LOWEST_MGMT_RATE_11M;
+		break;
+	case ATH10K_STA_MGMT_RATE_5_5M:
+		rc = ATH10K_LOWEST_MGMT_RATE_5_5M;
+		break;
+	case ATH10K_STA_MGMT_RATE_2M:
+		rc = ATH10K_LOWEST_MGMT_RATE_2M;
+		break;
+	case ATH10K_STA_MGMT_RATE_1M:
+		rc = ATH10K_LOWEST_MGMT_RATE_1M;
+		break;
+	case ATH10K_STA_MGMT_RATE_48M:
+		rc = ATH10K_LOWEST_MGMT_RATE_48M;
+		break;
+	case ATH10K_STA_MGMT_RATE_24M:
+		rc = ATH10K_LOWEST_MGMT_RATE_24M;
+		break;
+	case ATH10K_STA_MGMT_RATE_12M:
+		rc = ATH10K_LOWEST_MGMT_RATE_12M;
+		break;
+	case ATH10K_STA_MGMT_RATE_6M:
+		rc = ATH10K_LOWEST_MGMT_RATE_6M;
+		break;
+	case ATH10K_STA_MGMT_RATE_54M:
+		rc = ATH10K_LOWEST_MGMT_RATE_54M;
+		break;
+	case ATH10K_STA_MGMT_RATE_36M:
+		rc = ATH10K_LOWEST_MGMT_RATE_36M;
+		break;
+	case ATH10K_STA_MGMT_RATE_18M:
+		rc = ATH10K_LOWEST_MGMT_RATE_18M;
+		break;
+	case ATH10K_STA_MGMT_RATE_9M:
+		rc = ATH10K_LOWEST_MGMT_RATE_9M;
+		break;
+	}
+
+	return rc;
+}
+
+static int ath10k_mac_set_mgmt_tx_rate(struct ieee80211_vif *vif,
+				       struct ieee80211_sta *sta)
+{
+	struct ath10k_vif *arvif = (void *)vif->drv_priv;
+	struct ath10k *ar = arvif->ar;
+	struct wmi_peer_assoc_complete_arg arg;
+	int ret;
+	u32 rc;
+	u8 rate;
+
+	ath10k_peer_assoc_h_rates(ar, vif, sta, &arg);
+	rate = ath10k_mac_select_lowest_rate(&arg.peer_legacy_rates);
+	rc = ath10k_mac_rate_to_rc(rate);
+
+	ret = ath10k_wmi_vdev_set_param(ar, arvif->vdev_id,
+					ar->wmi.vdev_param->mgmt_tx_rate, rc);
+	if (ret)
+		ath10k_warn(ar, "failed to set vdev %i mgmt tx rate: %d\n",
+			    arvif->vdev_id, rc);
+
+	return ret;
+}
+
 static bool
 ath10k_peer_assoc_h_ht_masked(const u8 ht_mcs_mask[IEEE80211_HT_MCS_MASK_LEN])
 {
@@ -6368,6 +6451,9 @@ static int ath10k_sta_state(struct ieee80211_hw *hw,
 			kfree(arsta->tx_stats);
 			goto exit;
 		}
+
+		if (vif->type == NL80211_IFTYPE_STATION)
+			ath10k_mac_set_mgmt_tx_rate(vif, sta);
 
 		spin_lock_bh(&ar->data_lock);
 

@@ -16,6 +16,24 @@
       "revId": "7de5c5d6fc1d77d2b28c6f5b6ec47ee4f8c33dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d862ac5_5e61dd63",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-20T18:31:49Z",
+      "side": 1,
+      "message": "I already do.  ;-)  See above:\n\n #include \u003cdrm/drm_hdcp.h\u003e\n\nSpecifically I get DRM_HDCP_CHECK_PERIOD_MS from there.",
+      "parentUuid": "19f8c2cb_717dcb7e",
+      "revId": "7de5c5d6fc1d77d2b28c6f5b6ec47ee4f8c33dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

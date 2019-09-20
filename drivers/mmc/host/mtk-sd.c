@@ -297,7 +297,7 @@
 #define MSDC_ASYNC_FLAG (0x1 << 1)
 #define MSDC_MMAP_FLAG (0x1 << 2)
 
-#define MTK_MMC_AUTOSUSPEND_DELAY	50
+#define MTK_MMC_AUTOSUSPEND_DELAY	900
 #define CMD_TIMEOUT         (HZ/10 * 5)	/* 100ms x5 */
 #define DAT_TIMEOUT         (HZ    * 5)	/* 1000ms x5 */
 
@@ -1375,6 +1375,7 @@ static void msdc_enable_sdio_irq(struct mmc_host *mmc, int enb)
 	__msdc_enable_sdio_irq(host, enb);
 	spin_unlock_irqrestore(&host->lock, flags);
 
+	pr_err("---sdio sdio irq enable:%d\n", enb);
 	if (enb)
 		pm_runtime_get_noresume(host->dev);
 	else
@@ -2354,6 +2355,7 @@ static int msdc_runtime_suspend(struct device *dev)
 	struct mmc_host *mmc = dev_get_drvdata(dev);
 	struct msdc_host *host = mmc_priv(mmc);
 
+	pr_err("---sdio runtime suspend ps:0x%08x\n", readl(host->base + MSDC_PS));
 	msdc_save_reg(host);
 	msdc_gate_clock(host);
 	return 0;
@@ -2366,6 +2368,7 @@ static int msdc_runtime_resume(struct device *dev)
 
 	msdc_ungate_clock(host);
 	msdc_restore_reg(host);
+	pr_err("---sdio runtime resume ps:0x%08x\n", readl(host->base + MSDC_PS));
 	return 0;
 }
 #endif

@@ -41,15 +41,6 @@
 		clock-output-names = "clk32k";
 	};
 
-	it6505_pp18_reg: regulator@0 {
-		compatible = "regulator-fixed";
-		regulator-name = "it6505_pp18";
-		regulator-min-microvolt = <1800000>;
-		regulator-max-microvolt = <1800000>;
-		gpio = <&pio 178 0>;
-		enable-active-high;
-	};
-
 	lcd_pp3300: regulator@1 {
 		compatible = "regulator-fixed";
 		regulator-name = "lcd_pp3300";
@@ -247,18 +238,6 @@
 	proc-supply = <&mt6358_vproc11_reg>;
 };
 
-&dpi0 {
-	pinctrl-names = "default", "dpimode";
-	pinctrl-0 = <&dpi_pin_default>;
-	pinctrl-1 = <&dpi_pin_func>;
-	status = "okay";
-	port {
-		dpi_out: endpoint {
-			remote-endpoint = <&it6505_in>;
-		};
-	};
-};
-
 &dsi0 {
 	status = "okay";
 	#address-cells = <1>;
@@ -327,28 +306,6 @@
 	pinctrl-0 = <&i2c3_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	it6505dptx: it6505dptx@5c {
-		compatible = "ite,it6505";
-		status = "okay";
-		interrupt-parent = <&pio>;
-		interrupts = <152 IRQ_TYPE_EDGE_RISING 152 0>;
-		reg = <0x5c>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&it6505_pins>;
-		ovdd-supply = <&mt6358_vsim2_reg>;
-		pwr18-supply = <&it6505_pp18_reg>;
-		reset-gpios = <&pio 179 1>;
-		hpd-gpios = <&pio 9 0>;
-		extcon = <&usbc_extcon>;
-		port {
-			it6505_in: endpoint {
-				remote-endpoint = <&dpi_out>;
-			};
-		};
-	};
 };
 
 &i2c5 {
@@ -514,6 +471,7 @@
 		};
 	};
 
+<<<<<<< HEAD
 	dpi_pin_default: dpi_pin_default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>,
@@ -559,6 +517,8 @@
 		};
 	};
 
+=======
+>>>>>>> parent of 09e07e20b9d1... WIP: arm64: dts: add it6505 node and dpi node
 	ec_ap_int_odl: ec_ap_int_odl {
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
@@ -641,22 +601,6 @@
 			pinmux = <PINMUX_GPIO108__FUNC_SCL8>,
 				 <PINMUX_GPIO109__FUNC_SDA8>;
 			bias-disable;
-		};
-	};
-
-	it6505_pins: it6505_pins {
-		pins_cmd_dat {
-			pinmux = <PINMUX_GPIO178__FUNC_GPIO178>,
-					<PINMUX_GPIO179__FUNC_GPIO179>;
-			output-low;
-			bias-pull-up;
-		};
-
-		pins_cmd_dat1 {
-			pinmux = <PINMUX_GPIO9__FUNC_GPIO9>,
-					<PINMUX_GPIO152__FUNC_GPIO152>;
-			input-enable;
-			bias-pull-up;
 		};
 	};
 
@@ -980,12 +924,6 @@
 			google,remote-bus = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-		};
-
-		usbc_extcon: extcon@0 {
-			compatible = "google,extcon-usbc-cros-ec";
-			google,usb-port-id = <0>;
-			#extcon-cells = <0>;
 		};
 	};
 };

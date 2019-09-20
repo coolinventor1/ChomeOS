@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "3c38d977_8f648ef4",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-20T15:27:14Z",
+      "side": 1,
+      "message": "I think this leaks the property drm_object if you do it after the drm device is registered.\n\nIf we were to upstream it, we could need to create the property here and then attach it later on when we get the key. Since this is CHROMIUM, it\u0027s probably better to just keep it here.\n\nIf not, we\u0027d stumble on a WARN if/once 4f5368b5541a is backported",
+      "parentUuid": "075ce578_f7f97dca",
+      "revId": "87d3709c96b167b3a7305934e83e4f457778f0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ef546e6_911f471f",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 1

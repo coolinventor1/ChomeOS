@@ -1981,6 +1981,9 @@ struct hci_ev_si_security {
 
 /* vendor events */
 #define HCI_EV_VENDOR           0xff
+struct hci_ev_vendor {
+	__u8	subevent;
+} __packed;
 
 /* ---- HCI Packet structures ---- */
 #define HCI_COMMAND_HDR_SIZE 3

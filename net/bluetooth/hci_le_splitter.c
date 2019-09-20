@@ -971,6 +971,17 @@ static bool hci_le_splitter_filter_num_comp_pkt(struct hci_ev_num_comp_pkts *evt
 	return !evt->num_hndl;
 }
 
+/* always called with hci_state_lock held */
+static bool hci_le_splitter_filter_vendor(const struct hci_ev_vendor *vendor)
+{
+	// Intel Write BD Data Complete, belongs to btusb.
+	if (vendor->subevent == 0x19)
+		return false;
+
+	// Everything else is ours.
+	return true;
+}
+
 /* called with lock held, return true to let bluez have the event. if we return false, WE must free packet */
 static bool hci_le_splitter_should_allow_bluez_rx_evt(struct sk_buff *skb)
 {
@@ -983,6 +994,7 @@ static bool hci_le_splitter_should_allow_bluez_rx_evt(struct sk_buff *skb)
 	struct hci_ev_disconn_complete *disconn = evt_data;
 	struct hci_ev_num_comp_pkts *num_comp_pkts = evt_data;
 	struct hci_ev_key_refresh_complete *key_refr = evt_data;
+	struct hci_ev_vendor *vendor = evt_data;
 	bool isours = false, enq_if_ours = true;
 	int len_chng = 0;
 
@@ -1015,8 +1027,7 @@ static bool hci_le_splitter_should_allow_bluez_rx_evt(struct sk_buff *skb)
 		isours = hci_le_splitter_filter_le_meta(le_meta);
 		break;
 	case HCI_EV_VENDOR:
-		/* always ours */
-		isours = true;
+		isours = hci_le_splitter_filter_vendor(vendor);
 		break;
 	}
 

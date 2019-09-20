@@ -34,6 +34,24 @@
       "revId": "7de5c5d6fc1d77d2b28c6f5b6ec47ee4f8c33dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc794627_7d3592d7",
+        "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-09-20T18:36:36Z",
+      "side": 1,
+      "message": "and that\u0027s what i get for doing a patchset 1..4 diff :)",
+      "parentUuid": "8d862ac5_5e61dd63",
+      "revId": "7de5c5d6fc1d77d2b28c6f5b6ec47ee4f8c33dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

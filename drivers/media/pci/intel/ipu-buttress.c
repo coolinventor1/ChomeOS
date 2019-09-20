@@ -1264,6 +1264,48 @@ static void ipu_buttress_read_psys_fused_freqs(struct ipu_device *isp)
 	fused_freq->efficient_freq = efficient_ratio * BUTTRESS_PS_FREQ_STEP;
 }
 
+#ifdef I2C_DYNAMIC
+/*
+ * The dev_id was hard code in platform data, as i2c bus number
+ * may change dynamiclly, we need to update this bus id
+ * accordingly.
+ *
+ * @adapter_id: hardware i2c adapter id, this was fixed in platform data
+ * return: i2c bus id registered in system
+ */
+int ipu_get_i2c_bus_id(int adapter_id, char *adapter_bdf, int bdf_len)
+{
+	struct i2c_adapter *adapter;
+	char name[32];
+	int i = 0;
+
+	if (adapter_bdf) {
+		while ((adapter = i2c_get_adapter(i)) != NULL) {
+			struct device *parent = adapter->dev.parent;
+			struct device *pp = parent->parent;
+
+			if (pp && !strncmp(adapter_bdf, dev_name(pp), bdf_len))
+				return i;
+			i++;
+		}
+	}
+
+	i = 0;
+	snprintf(name, sizeof(name), "i2c_designware.%d", adapter_id);
+	while ((adapter = i2c_get_adapter(i)) != NULL) {
+		struct device *parent = adapter->dev.parent;
+
+		if (parent && !strncmp(name, dev_name(parent), sizeof(name)))
+			return i;
+		i++;
+	}
+
+	/* Not found, should never happen! */
+	WARN_ON_ONCE(1);
+	return -1;
+}
+EXPORT_SYMBOL_GPL(ipu_get_i2c_bus_id);
+#endif
 
 static int ipu_buttress_clk_init(struct ipu_device *isp)
 {
@@ -1351,6 +1393,14 @@ static int ipu_buttress_clk_init(struct ipu_device *isp)
 		return 0;
 
 	while (clkmap->clkdev_data.dev_id) {
+#ifdef I2C_DYNAMIC
+		char *dev_id = kstrdup(clkmap->clkdev_data.dev_id, GFP_KERNEL);
+		int adapter_id = clkmap->clkdev_data.dev_id[0] - '0';
+		char *addr = strpbrk(clkmap->clkdev_data.dev_id, "-");
+		int bus_id = ipu_get_i2c_bus_id(adapter_id, NULL, 0);
+
+		snprintf(dev_id, PAGE_SIZE, "%d-%s", bus_id, addr + 1);
+#endif
 
 		/*
 		 * Lookup table must be NULL terminated

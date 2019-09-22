@@ -72,6 +72,7 @@ static bool psr_global_enabled(u32 debug)
 static bool intel_psr2_enabled(struct drm_i915_private *dev_priv,
 			       const struct intel_crtc_state *crtc_state)
 {
+	return false;
 	switch (dev_priv->psr.debug & I915_PSR_DEBUG_MODE_MASK) {
 	case I915_PSR_DEBUG_DISABLE:
 	case I915_PSR_DEBUG_FORCE_PSR1:
@@ -222,7 +223,7 @@ void intel_psr_irq_handler(struct drm_i915_private *dev_priv, u32 psr_iir)
 		schedule_work(&dev_priv->psr.work);
 	}
 }
-
+/*
 static bool intel_dp_get_colorimetry_status(struct intel_dp *intel_dp)
 {
 	uint8_t dprx = 0;
@@ -242,7 +243,7 @@ static bool intel_dp_get_alpm_status(struct intel_dp *intel_dp)
 		return false;
 	return alpm_caps & DP_ALPM_CAP;
 }
-
+*/
 static u8 intel_dp_get_sink_sync_latency(struct intel_dp *intel_dp)
 {
 	u8 val = 8; /* assume the worst if we can't read the value */
@@ -254,7 +255,7 @@ static u8 intel_dp_get_sink_sync_latency(struct intel_dp *intel_dp)
 		DRM_DEBUG_KMS("Unable to get sink synchronization latency, assuming 8 frames\n");
 	return val;
 }
-
+#if 0
 static u16 intel_dp_get_su_x_granulartiy(struct intel_dp *intel_dp)
 {
 	u16 val;
@@ -280,7 +281,7 @@ static u16 intel_dp_get_su_x_granulartiy(struct intel_dp *intel_dp)
 
 	return val;
 }
-
+#endif
 void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 {
 	struct drm_i915_private *dev_priv =
@@ -310,6 +311,7 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 
 	WARN_ON(dev_priv->psr.dp);
 	dev_priv->psr.dp = intel_dp;
+#if 0
 
 	if (INTEL_GEN(dev_priv) >= 9 &&
 	    (intel_dp->psr_dpcd[0] == DP_PSR2_WITH_Y_COORD_IS_SUPPORTED)) {
@@ -339,6 +341,7 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 				intel_dp_get_su_x_granulartiy(intel_dp);
 		}
 	}
+#endif
 }
 
 static void intel_psr_setup_vsc(struct intel_dp *intel_dp,

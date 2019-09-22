@@ -379,4 +379,10 @@ void cros_ec_debugfs_resume(struct cros_ec_dev *ec);
  */
 s64 cros_ec_get_time_ns(void);
 
+/*
+ * Return the number of MEMS sensors supported.
+ * Return < 0 in case of error.
+ */
+int cros_ec_get_sensor_count(struct cros_ec_dev *ec);
+
 #endif  /* __LINUX_MFD_CROS_EC_H */

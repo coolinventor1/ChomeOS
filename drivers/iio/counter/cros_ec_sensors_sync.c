@@ -117,7 +117,7 @@ static int cros_ec_sensors_sync_probe(struct platform_device *pdev)
 	channel = state->channels;
 	/* common part */
 	channel->info_mask_separate = BIT(IIO_CHAN_INFO_RAW);
-	channel->info_mask_shared_by_all = BIT(IIO_CHAN_INFO_FREQUENCY);
+	channel->info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ);
 	channel->scan_type.realbits = CROS_EC_SENSOR_BITS;
 	channel->scan_type.storagebits = CROS_EC_SENSOR_BITS;
 	channel->scan_type.shift = 0;

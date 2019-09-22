@@ -187,7 +187,7 @@ static int cros_ec_sensorhub_probe(struct platform_device *pdev)
 	data->ec = ec;
 	dev_set_drvdata(dev, data);
 
-	/* check whether this EC is a sensor hub. */
+	/* Check whether this EC is a sensor hub. */
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE)) {
 		ret = cros_ec_sensors_register(dev, ec);
 	} else {

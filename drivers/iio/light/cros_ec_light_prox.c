@@ -42,8 +42,7 @@ struct cros_ec_light_prox_state {
 static void cros_ec_light_channel_common(struct iio_chan_spec *channel)
 {
 	channel->info_mask_shared_by_all =
-		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
-		BIT(IIO_CHAN_INFO_FREQUENCY);
+		BIT(IIO_CHAN_INFO_SAMP_FREQ);
 	channel->info_mask_shared_by_all_available =
 		BIT(IIO_CHAN_INFO_SAMP_FREQ);
 	channel->info_mask_separate =

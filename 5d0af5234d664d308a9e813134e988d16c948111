@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e06f581_6c612954",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-23T21:33:07Z",
+      "side": 1,
+      "message": "Unless you are referring to a specific range, \"out of range\" is normally used.",
+      "range": {
+        "startLine": 1599,
+        "startChar": 3,
+        "endLine": 1599,
+        "endChar": 6
+      },
+      "revId": "5d0af5234d664d308a9e813134e988d16c948111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

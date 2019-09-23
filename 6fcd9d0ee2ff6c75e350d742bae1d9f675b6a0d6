@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e9c3fc1_cc1c1982",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-23T20:52:47Z",
+      "side": 1,
+      "message": "break?\nThis would be consistent with tests above.\n\nCan then change the while to be \"while (1)\".",
+      "revId": "6fcd9d0ee2ff6c75e350d742bae1d9f675b6a0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

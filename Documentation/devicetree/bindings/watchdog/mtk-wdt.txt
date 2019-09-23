@@ -13,12 +13,15 @@ Required properties:
 - reg : Specifies base physical address and size of the registers.
 
 Optional properties:
-- timeout-sec: contains the watchdog timeout in seconds.
+- compatible = "mediatek,mt6589-wdt", "mediatek,mt8183-wdt";
+- reg: register location and size
+- #reset-cells: sw reset for other modules
 
 Example:
 
-wdt: watchdog@10000000 {
-	compatible = "mediatek,mt6589-wdt";
-	reg = <0x10000000 0x18>;
-	timeout-sec = <10>;
+watchdog: watchdog@10007000 {
+	compatible = "mediatek,mt6589-wdt",
+		     "mediatek,mt8183-wdt";
+	reg = <0x10007000 0x18>;
+	#reset-cells = <1>;
 };

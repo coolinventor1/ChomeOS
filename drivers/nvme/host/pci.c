@@ -2630,6 +2630,13 @@ static int nvme_deep_state(struct nvme_dev *dev)
 	if (ret < 0)
 		goto unfreeze;
 
+	/*
+	 * A saved state prevents pci pm from generically controlling
+	 * the device's power. If we're using protocol specific
+	 * settings, we don't want pci interfering.
+	 */
+	pci_save_state(pdev);
+
 	ret = nvme_set_features(ctrl, NVME_FEAT_POWER_MGMT, dev->ctrl.npss,
 				NULL, 0, NULL);
 	if (ret < 0)
@@ -2642,13 +2649,6 @@ static int nvme_deep_state(struct nvme_dev *dev)
 		ctrl->npss = 0;
 		nvme_dev_disable(dev, true);
 		ret = 0;
-	} else {
-		/*
-		 * A saved state prevents pci pm from generically controlling
-		 * the device's power. If we're using protocol specific
-		 * settings, we don't want pci interfering.
-		 */
-		pci_save_state(pdev);
 	}
 unfreeze:
 	nvme_unfreeze(ctrl);

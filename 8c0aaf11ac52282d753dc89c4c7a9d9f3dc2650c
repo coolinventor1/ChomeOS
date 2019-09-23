@@ -16,6 +16,24 @@
       "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e989d95_6f5f5ecd",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-09-23T23:05:54Z",
+      "side": 1,
+      "message": "I don\u0027t totally follow. There appear to be enough codepaths that it\u0027s at least not immediately obvious to me what state the IRQ is in at suspend time. For instance, mxt_acquire_irq() can fail, leaving the IRQ enabled, but mxt_soft_reset() still returns 0. Or for instance mxt_soft_reset() may disable the IRQ, mxt_t6_command() fails, then the IRQ is left disabled out of mxt_update_cfg(). \n\nCan you elaborate a bit more on what you have in mind? Will it really prevent all instances of an IRQ coming in before resume()?",
+      "parentUuid": "845c52f1_6a823528",
+      "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,8 @@
 
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
+#define OVL_RDMA0_SMI_UNDERFLOW_INT			BIT(9)
+#define OVL_ABNORMAL_SOF_INT				BIT(13)
 #define DISP_REG_OVL_INTSTA			0x0008
 #define DISP_REG_OVL_EN				0x000c
 #define DISP_REG_OVL_RST			0x0014
@@ -42,6 +44,7 @@
 #define DISP_REG_OVL_ADDR_MT2701		0x0040
 #define DISP_REG_OVL_ADDR_MT8173		0x0f40
 #define DISP_REG_OVL_ADDR(ovl, n)		((ovl)->data->addr + 0x20 * (n))
+#define DISP_REG_OVL_FLOW_CTRL_DBG		0x240
 
 #define GMC_THRESHOLD_BITS	16
 #define GMC_THRESHOLD_HIGH	((1 << GMC_THRESHOLD_BITS) / 4)
@@ -84,16 +87,39 @@ static inline struct mtk_disp_ovl *comp_to_ovl(struct mtk_ddp_comp *comp)
 	return container_of(comp, struct mtk_disp_ovl, ddp_comp);
 }
 
+static inline unsigned comp_to_ovl_idx(enum mtk_ddp_comp_id comp_id)
+{
+	unsigned ovl_id;
+
+	if (comp_id == DDP_COMPONENT_OVL0)
+		ovl_id = 0;
+	else if (comp_id == DDP_COMPONENT_OVL_2L0)
+		ovl_id = 1;
+	else if (comp_id == DDP_COMPONENT_OVL_2L1)
+		ovl_id = 2;
+
+	return ovl_id;
+}
+
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_ovl *priv = dev_id;
 	struct mtk_ddp_comp *ovl = &priv->ddp_comp;
+	unsigned status = readl(ovl->regs + DISP_REG_OVL_INTSTA);
+	unsigned ovl_id = comp_to_ovl_idx(ovl->id);
+	unsigned ovl_ctrl_dbg = readl(ovl->regs + DISP_REG_OVL_FLOW_CTRL_DBG);
 
 	/* Clear frame completion interrupt */
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
 
 	if (!priv->crtc)
 		return IRQ_NONE;
+
+	if ((status & OVL_RDMA0_SMI_UNDERFLOW_INT) && (status & OVL_ABNORMAL_SOF_INT)) {
+		DRM_ERROR("OVL%d FRAME_UNDERFLOW 0x%X 0x%X\n", ovl_id, status, ovl_ctrl_dbg);
+		mtk_ddp_write(NULL, 0xf0000000, ovl, DISP_REG_OVL_RST);
+		mtk_ddp_write(NULL, 0x0, ovl, DISP_REG_OVL_RST);
+	}
 
 	mtk_crtc_ddp_irq(priv->crtc, ovl);
 

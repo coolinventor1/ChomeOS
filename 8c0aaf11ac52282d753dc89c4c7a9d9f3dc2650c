@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845c52f1_6a823528",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-09-23T18:48:39Z",
+      "side": 1,
+      "message": "We should know the IRQ state without a flag and should not really leave them off. The Chrome OS kernel driver attempts to block on FW mutex  to prevent suspending while calibrating or updating firmware, I think upstream shoul be doing the same.",
+      "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

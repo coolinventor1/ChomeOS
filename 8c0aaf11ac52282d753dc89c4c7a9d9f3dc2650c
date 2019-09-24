@@ -52,6 +52,24 @@
       "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d25621d_908f932e",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-09-24T16:14:10Z",
+      "side": 1,
+      "message": "Ah, ok. I can spin the patch to unconditionally disable on suspend, and unconditionally enable on resume. Then we can fix any contradicting cases separately. Holler if I\u0027ve misunderstood.",
+      "parentUuid": "f729a3f7_28b0a562",
+      "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

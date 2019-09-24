@@ -22,6 +22,30 @@
       "revId": "4da4558dce990d3886b7b9752d5665afd5c5bbd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cd6ba11_7ef441b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-24T00:30:54Z",
+      "side": 1,
+      "message": "Sure, thanks for the reminder.",
+      "parentUuid": "7ce578e8_f7c10683",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "4da4558dce990d3886b7b9752d5665afd5c5bbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

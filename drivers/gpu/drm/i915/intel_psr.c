@@ -527,6 +527,8 @@ static void hsw_activate_psr2(struct intel_dp *intel_dp)
 	else
 		val |= EDP_PSR2_TP2_TIME_2500us;
 
+	if(dev_priv->psr.is_helios_auo_panel)
+		val |= ~EDP_PSR2_IDLE_FRAME_MASK;
 	/*
 	 * PSR2 HW is incorrectly using EDP_PSR_TP1_TP3_SEL and BSpec is
 	 * recommending keep this bit unset while PSR2 is enabled.

@@ -34,6 +34,24 @@
       "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f729a3f7_28b0a562",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-09-24T02:51:33Z",
+      "side": 1,
+      "message": "If we are leaving IRQ off in certain paths, I would say that it is a bug that we should fix separately from this issue.",
+      "parentUuid": "4e989d95_6f5f5ecd",
+      "revId": "8c0aaf11ac52282d753dc89c4c7a9d9f3dc2650c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

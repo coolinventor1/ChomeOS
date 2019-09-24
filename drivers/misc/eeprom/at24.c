@@ -778,6 +778,8 @@ static int at24_probe(struct i2c_client *client)
 	return 0;
 
 err_clients:
+	if (at24->has_supplies)
+		regulator_bulk_disable(AT24_NUM_SUPPLIES, at24->supplies);
 	at24_remove_dummy_clients(at24);
 	pm_runtime_disable(dev);
 

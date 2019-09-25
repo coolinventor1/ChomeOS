@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e36fb136_aca75a49",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-25T10:51:17Z",
+      "side": 1,
+      "message": "I wonder if there is a simpler way to just prevent the driver from receiving any data in suspend, so that you don\u0027t need that special handling.\n\n(flow control maybe?)",
+      "revId": "240a2dd47362a9db9adae00b8cfb1034ea99187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

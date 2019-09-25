@@ -141,6 +141,11 @@
 };
 
 &i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "okay";
+	clock-frequency = <100000>;
+
 	anx_bridge: anx7625@58 {
 		compatible = "analogix,anx7625";
 		reg = <0x58>;

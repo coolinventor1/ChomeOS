@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c226fbd_0fb844ab",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-25T03:15:34Z",
+      "side": 1,
+      "message": "nit: I would use \"dev\"",
+      "range": {
+        "startLine": 1131,
+        "startChar": 31,
+        "endLine": 1131,
+        "endChar": 41
+      },
+      "revId": "fc4b7525ae833948c88c7a5be98ce07920b44165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394193eb_51560493",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-25T03:15:34Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 1132,
+        "startChar": 3,
+        "endLine": 1132,
+        "endChar": 4
+      },
+      "revId": "fc4b7525ae833948c88c7a5be98ce07920b44165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae2303e_1f659c45",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-25T03:15:34Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "fc4b7525ae833948c88c7a5be98ce07920b44165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5023e6f_9bedbcc7",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-25T03:15:34Z",
+      "side": 1,
+      "message": "don\u0027t we need to check the return value?",
+      "range": {
+        "startLine": 1138,
+        "startChar": 1,
+        "endLine": 1138,
+        "endChar": 20
+      },
+      "revId": "fc4b7525ae833948c88c7a5be98ce07920b44165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

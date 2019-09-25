@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8287b6f_a79dff41",
+        "filename": "drivers/gpu/drm/i915/intel_psr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2019-09-25T04:57:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a separate patch \u0026 be upstream?  Can you provide more details why this was added as well.  Here\u0027s what I could dig up but I don\u0027t grok what it has to do w/ disabling PSR2 on helios panel.\n\n00071h PANEL SELF REFRESH CAPABILITIES\n\n0 \u003d Needs training on PSR exit when the Main-Link is disabled (default).\n1 \u003d No Link Training is needed on PSR exit when the Main-Link is disabled.\nThe Sink device must be able to lock within five Idle Patterns after the Main-Link\nis turned ON.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "2840ef9205d97c9ff80d8917da0b982a62d8fdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

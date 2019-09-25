@@ -22,6 +22,30 @@
       "revId": "2840ef9205d97c9ff80d8917da0b982a62d8fdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78552898_62bf9dc7",
+        "filename": "drivers/gpu/drm/i915/intel_psr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1241302
+      },
+      "writtenOn": "2019-09-25T05:47:25Z",
+      "side": 1,
+      "message": "Had a offline chat with Todd and putting the details in abbreviated version here:\n\nthe reason why i added this was just to return from there \notherwsie psr2 related functions will be called which we are trying to avoid.\nonly this AUO PSR2 panel has bit 0 of 0x71 DPCD set to 1\nwhile for innolux PSR2 where we are not seeing any issue, bit 0 is 0.\nAlso, we cannot use edid details here since the reading edid reated functions gets called later.",
+      "parentUuid": "b8287b6f_a79dff41",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "2840ef9205d97c9ff80d8917da0b982a62d8fdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

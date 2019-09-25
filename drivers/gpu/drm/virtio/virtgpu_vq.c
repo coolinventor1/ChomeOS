@@ -1183,6 +1183,9 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 	struct scatterlist *sg;
 	int si, nents;
 
+	if (obj->resource_v2)
+		return 0;
+
 	if (WARN_ON_ONCE(!obj->created))
 		return -EINVAL;
 
@@ -1229,6 +1232,9 @@ void virtio_gpu_object_detach(struct virtio_gpu_device *vgdev,
 			      struct virtio_gpu_object *obj)
 {
 	bool use_dma_api = !virtio_has_iommu_quirk(vgdev->vdev);
+
+	if (obj->resource_v2)
+		return;
 
 	if (use_dma_api && obj->mapped) {
 		struct virtio_gpu_fence *fence = virtio_gpu_fence_alloc(vgdev);

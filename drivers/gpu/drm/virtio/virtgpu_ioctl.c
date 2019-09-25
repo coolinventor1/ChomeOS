@@ -358,6 +358,9 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 	ri->res_handle = qobj->hw_res_handle;
 	ri->size = qobj->gem_base.size;
 
+	if (qobj->resource_v2)
+		return 0;
+
 	if (!qobj->create_callback_done) {
 		ret = wait_event_interruptible(vgdev->resp_wq,
 					       qobj->create_callback_done);

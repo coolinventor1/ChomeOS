@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c885622_7485d02a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-25T05:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75e24a7_9a682414",
+      "revId": "13286ebbcee7c0547b876f765a7721688b77add1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "366be39a_986c98c0",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "13286ebbcee7c0547b876f765a7721688b77add1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09bae530_5ef1183a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-09-25T05:25:15Z",
+      "side": 1,
+      "message": "Yes. As you can see mdp_color below is using the format for MM21 (MDP_COLOR_420_BLK).",
+      "parentUuid": "366be39a_986c98c0",
+      "revId": "13286ebbcee7c0547b876f765a7721688b77add1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

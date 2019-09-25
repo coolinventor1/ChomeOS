@@ -68,6 +68,7 @@
 enum qca_flags {
 	QCA_IBS_ENABLED,
 	QCA_DROP_VENDOR_EVENT,
+	QCA_SUSPEND,
 };
 
 /* HCI_IBS transmit side sleep protocol states */
@@ -870,10 +871,12 @@ static int qca_ibs_sleep_ind(struct hci_dev *hdev, struct sk_buff *skb)
 static int qca_ibs_wake_ind(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
 
 	BT_DBG("hu %p recv hci ibs cmd 0x%x", hu, HCI_IBS_WAKE_IND);
 
-	device_want_to_wakeup(hu);
+	if (!test_bit(QCA_SUSPEND, &qca->flags))
+		device_want_to_wakeup(hu);
 
 	kfree_skb(skb);
 	return 0;
@@ -882,10 +885,12 @@ static int qca_ibs_wake_ind(struct hci_dev *hdev, struct sk_buff *skb)
 static int qca_ibs_wake_ack(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
 
 	BT_DBG("hu %p recv hci ibs cmd 0x%x", hu, HCI_IBS_WAKE_ACK);
 
-	device_woke_up(hu);
+	if (!test_bit(QCA_SUSPEND, &qca->flags))
+		device_woke_up(hu);
 
 	kfree_skb(skb);
 	return 0;
@@ -1597,6 +1602,8 @@ static int __maybe_unused qca_suspend(struct device *dev)
 	unsigned long flags;
 	int ret = 0;
 
+	set_bit(QCA_SUSPEND, &qca->flags);
+
 	spin_lock_irqsave_nested(&qca->hci_ibs_lock,
 				 flags, SINGLE_DEPTH_NESTING);
 
@@ -1657,11 +1664,19 @@ static int __maybe_unused qca_suspend(struct device *dev)
 error:
 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
 
+	if (ret < 0)
+		clear_bit(QCA_SUSPEND, &qca->flags);
+
 	return ret;
 }
 
 static int __maybe_unused qca_resume(struct device *dev)
 {
+	struct hci_dev *hdev = container_of(dev, struct hci_dev, dev);
+	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
+
+	clear_bit(QCA_SUSPEND, &qca->flags);
 	return 0;
 }
 

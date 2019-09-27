@@ -1,0 +1,12 @@
+ChromeOS Hammer's Base Attached Switch
+
+On some ChromeOS devices with a foldable variant of Hammer base, SW_TABLE_MODE
+event should be generated with proper consideration of current device state.
+This device senses "base attached" signal from EC (Embedded Controller)
+and generates SW_TABLET_MODE event when Hammer is not attached.
+
+The node for this device must be under a cros-ec node like google,cros-ec-spi
+or google,cros-ec-i2c.
+
+Required properties:
+- compatible: "google,cros-cbas"

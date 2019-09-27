@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "17710cd7_890a41f2",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2019-09-27T08:43:52Z",
+      "side": 1,
+      "message": "Hello sirs\nwhy remove this change?\n\n/* Skip the plane if already verified */\n\t\tif (vb-\u003eplanes[plane].m.userptr \u0026\u0026\n\t\t\tvb-\u003eplanes[plane].m.userptr \u003d\u003d planes[plane].m.userptr\n\t\t\t\u0026\u0026 vb-\u003eplanes[plane].length \u003d\u003d planes[plane].length)\n\t\t\tcontinue;\n\n\t\tdprintk(3, \"userspace address for plane %d changed, reacquiring memory\\n\",\n\t\t\tplane);\n\n\t\t/* Check if the provided plane buffer is large enough */",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 983,
+        "endChar": 60
+      },
+      "revId": "11c3564b666aa314ec9803f2538a104e4121cee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e6ec30a_0bf6ba87",
         "filename": "drivers/mmc/host/sdhci-msm.c",
         "patchSetId": 1

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c6525b_c7409fac",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-27T04:13:29Z",
+      "side": 0,
+      "message": "Does the hardware have some queue of pending ranges? If so, how many ranges can be pending at the same time?",
+      "revId": "676dd4daf0f66e43e5b2823ebf81f27be075123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15841a29_57153860",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-27T04:13:29Z",
+      "side": 0,
+      "message": "What\u0027s the behavior of the REG_MMU_CPE_DONE register? Does it start at 0 at reset and only have some bits set once you actually queue an operation and it completes? If so, is there no register that has the opposite meaning, i.e. bits set only if there is some operation pending at the moment?\n\nAlso, if the register signals when the operation completes, what guarantee do we have that the following scenario doesn\u0027t occur?\n\n- mtk_iommu_tlb_add_flush_nosync() #1\n\u003csome delay\u003e\n- REG_MMU_CPE_DONE set\n- mtk_iommu_tlb_add_flush_nosync() #2\n- mtk_iommu_tlb_sync() - returns instantly without waiting for #2, because REG_MMU_CPE_DONE was already set when #1 completed.",
+      "revId": "676dd4daf0f66e43e5b2823ebf81f27be075123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

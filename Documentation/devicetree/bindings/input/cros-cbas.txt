@@ -1,0 +1,7 @@
+ChromeOS Whisker's Base Attached Switch
+
+Support SW_TABLE_MODE event of Whiskers HID combining with
+EC(Embedded Controller).
+
+Required properties:
+- compatible: "google,cros-cbas"

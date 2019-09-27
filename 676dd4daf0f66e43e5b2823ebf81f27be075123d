@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0b407c2_f243abf0",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-09-27T05:45:53Z",
+      "side": 0,
+      "message": "NO. the Hardware don\u0027t have the queue for it. The hardware expect flush one by one.",
+      "parentUuid": "36c6525b_c7409fac",
+      "revId": "676dd4daf0f66e43e5b2823ebf81f27be075123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15841a29_57153860",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 100
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-27T04:13:29Z",
       "side": 0,
       "message": "What\u0027s the behavior of the REG_MMU_CPE_DONE register? Does it start at 0 at reset and only have some bits set once you actually queue an operation and it completes? If so, is there no register that has the opposite meaning, i.e. bits set only if there is some operation pending at the moment?\n\nAlso, if the register signals when the operation completes, what guarantee do we have that the following scenario doesn\u0027t occur?\n\n- mtk_iommu_tlb_add_flush_nosync() #1\n\u003csome delay\u003e\n- REG_MMU_CPE_DONE set\n- mtk_iommu_tlb_add_flush_nosync() #2\n- mtk_iommu_tlb_sync() - returns instantly without waiting for #2, because REG_MMU_CPE_DONE was already set when #1 completed.",
+      "revId": "676dd4daf0f66e43e5b2823ebf81f27be075123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef54d11_60464f5c",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-09-27T05:45:53Z",
+      "side": 0,
+      "message": "1. REG_MMU_CPE_DONE will help clear the \"flush done\" status. (we don\u0027t have the queue...)\n2. I use \"writel for F_MMU_INV_RANGE\". It means, all the register has already done(include REG_MMU_CPE_DONE) before trigger flush range. Right?.\n   the flow should call this two functions one by one:\n   mtk_iommu_tlb_add_flush_nosync()\n   mtk_iommu_tlb_sync()\n   Am I misunderstand your question?",
+      "parentUuid": "15841a29_57153860",
       "revId": "676dd4daf0f66e43e5b2823ebf81f27be075123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

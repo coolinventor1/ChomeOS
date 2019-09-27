@@ -933,6 +933,7 @@ void tick_broadcast(const struct cpumask *mask)
 void smp_send_stop(void)
 {
 	unsigned long timeout;
+	int cpu;
 
 	if (num_online_cpus() > 1) {
 		cpumask_t mask;
@@ -942,7 +943,12 @@ void smp_send_stop(void)
 
 		if (system_state <= SYSTEM_RUNNING)
 			pr_crit("SMP: stopping secondary CPUs\n");
-		smp_cross_call(&mask, IPI_CPU_STOP);
+
+		if (IS_ENABLED(CONFIG_HOTPLUG_CPU))
+			for_each_cpu(cpu, &mask)
+				cpu_down(cpu);
+		else
+			smp_cross_call(&mask, IPI_CPU_STOP);
 	}
 
 	/* Wait up to one second for other CPUs to stop */

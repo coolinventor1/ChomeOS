@@ -119,6 +119,11 @@
 	};
 };
 
+&mt6358_vcama2_reg {
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+};
+
 &i2c2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
@@ -149,7 +154,7 @@
 		port {
 			ov5695_endpoint: endpoint {
 				data-lanes = <1 3>;
-				remote-endpoint = <&seninf_port1_endpoint>;
+				remote-endpoint = <&seninf_port0_endpoint>;
 			};
 		};
 	};
@@ -185,7 +190,7 @@
 		port {
 			ov2685_endpoint: endpoint {
 				data-lanes = <1 3>;
-				remote-endpoint = <&seninf_port0_endpoint>;
+				remote-endpoint = <&seninf_port1_endpoint>;
 			};
 		};
 	};
@@ -524,7 +529,7 @@
 
 			seninf_port0_endpoint: endpoint {
 				data-lanes = <1 3>;
-				remote-endpoint = <&ov2685_endpoint>;
+				remote-endpoint = <&ov5695_endpoint>;
 			};
 		};
 
@@ -533,7 +538,7 @@
 
 			seninf_port1_endpoint: endpoint {
 				data-lanes = <1 3>;
-				remote-endpoint = <&ov5695_endpoint>;
+				remote-endpoint = <&ov2685_endpoint>;
 			};
 		};
 	};

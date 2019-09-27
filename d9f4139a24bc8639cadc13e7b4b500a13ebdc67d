@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd7333e9_3f2c901a",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-27T09:00:16Z",
+      "side": 1,
+      "message": "drivers/base/platform.o: In function `devm_platform_ioremap_resource\u0027:\n\u003e\u003e (.text+0x270): undefined reference to `devm_ioremap_resource\u0027\n   (.text+0x290): undefined reference to `devm_ioremap_resource\u0027\n\nAre we missing some other cherry-pick?",
+      "revId": "d9f4139a24bc8639cadc13e7b4b500a13ebdc67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

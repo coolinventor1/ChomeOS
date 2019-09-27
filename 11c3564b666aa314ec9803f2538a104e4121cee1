@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99cdc4cf_b374e2db",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-27T12:30:26Z",
+      "side": 1,
+      "message": "Please see commit 5b47324d523d (\"CHROMIUM: vb2: Don\u0027t reuse USERPTR buffers.\"). You would have to ask the patch author and our media team for the reason. The change is completely unrelated to this merge.",
+      "parentUuid": "17710cd7_890a41f2",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 983,
+        "endChar": 60
+      },
+      "revId": "11c3564b666aa314ec9803f2538a104e4121cee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e6ec30a_0bf6ba87",
         "filename": "drivers/mmc/host/sdhci-msm.c",
         "patchSetId": 1

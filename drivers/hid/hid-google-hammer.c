@@ -21,6 +21,7 @@
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
 #include <linux/pm_wakeup.h>
+#include <linux/of.h>
 #include <asm/unaligned.h>
 
 #include "hid-ids.h"
@@ -182,8 +183,10 @@ static int __cbas_ec_probe(struct platform_device *pdev)
 	if (error)
 		return error;
 
-	if (!base_supported)
+	if (!base_supported) {
+		dev_warn(&pdev->dev, "This device does not support Whiskers switch.\n");
 		return -ENXIO;
+	}
 
 	input = devm_input_allocate_device(&pdev->dev);
 	if (!input)
@@ -264,12 +267,21 @@ static const struct acpi_device_id cbas_ec_acpi_ids[] = {
 };
 MODULE_DEVICE_TABLE(acpi, cbas_ec_acpi_ids);
 
+#ifdef CONFIG_OF
+static const struct of_device_id cbas_ec_of_match[] = {
+	{ .compatible = "google,cros-cbas" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, cbas_ec_of_match);
+#endif
+
 static struct platform_driver cbas_ec_driver = {
 	.probe = cbas_ec_probe,
 	.remove = cbas_ec_remove,
 	.driver = {
 		.name = "cbas_ec",
 		.acpi_match_table = ACPI_PTR(cbas_ec_acpi_ids),
+		.of_match_table = of_match_ptr(cbas_ec_of_match),
 		.pm = &cbas_ec_pm_ops,
 	},
 };
@@ -464,7 +476,6 @@ static int hammer_probe(struct hid_device *hdev,
 
 	return 0;
 }
-
 
 static const struct hid_device_id hammer_devices[] = {
 	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,

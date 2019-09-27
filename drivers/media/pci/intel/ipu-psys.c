@@ -177,14 +177,6 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 		goto error_up_read;
 	}
 
-	if (vma->vm_end < start + attach->len) {
-		dev_err(attach->dev,
-			"vma at %lu is too small for %llu bytes\n",
-			start, attach->len);
-		ret = -EFAULT;
-		goto error_up_read;
-	}
-
 	/*
 	 * For buffers from Gralloc, VM_PFNMAP is expected,
 	 * but VM_IO is set. Possibly bug in Gralloc.
@@ -193,6 +185,14 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 
 	if (attach->vma_is_io) {
 		unsigned long io_start = start;
+
+		if (vma->vm_end < start + attach->len) {
+			dev_err(attach->dev,
+				"vma at %lu is too small for %llu bytes\n",
+				start, attach->len);
+			ret = -EFAULT;
+			goto error_up_read;
+		}
 
 		for (nr = 0; nr < npages; nr++, io_start += PAGE_SIZE) {
 			unsigned long pfn;

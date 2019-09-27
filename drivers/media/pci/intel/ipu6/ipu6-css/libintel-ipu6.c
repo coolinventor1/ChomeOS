@@ -180,7 +180,7 @@ struct ipu_fw_isys_resp_info_abi *ipu_fw_isys_get_resp(
 	response->timestamp[0] = apiresp.timestamp[0];
 	response->timestamp[1] = apiresp.timestamp[1];
 	response->stream_handle = apiresp.stream_handle;
-	response->error_info.error = apiresp.error;
+	response->error_info.error = (enum ipu_fw_isys_error) apiresp.error;
 	response->error_info.error_details = apiresp.error_details;
 	response->pin.out_buf_id = apiresp.pin.out_buf_id;
 	response->pin.addr = apiresp.pin.addr;
@@ -291,7 +291,7 @@ static void stream_cfg_abi_to_api(struct ipu_fw_isys_stream_cfg_data_abi *abi,
 	api->isl_use = abi->isl_use;
 	api->compfmt = abi->compfmt;
 
-	cropping_abi_to_api(&abi->crop, &api->crop);
+	cropping_abi_to_api(&abi->crop, &api->crop[0]);
 
 	api->send_irq_sof_discarded = abi->send_irq_sof_discarded;
 	api->send_irq_eof_discarded = abi->send_irq_eof_discarded;

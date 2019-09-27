@@ -16,7 +16,12 @@
 #include <media/ipu-isys.h>
 #include <media/v4l2-mc.h>
 #include <media/v4l2-subdev.h>
-
+#include <media/v4l2-fwnode.h>
+#include <media/v4l2-ctrls.h>
+#include <media/v4l2-device.h>
+#include <media/v4l2-event.h>
+#include <media/v4l2-ioctl.h>
+#include <media/v4l2-async.h>
 #include "ipu.h"
 #include "ipu-bus.h"
 #include "ipu-cpd.h"
@@ -32,7 +37,6 @@
 #include "ipu-platform-buttress-regs.h"
 
 #define ISYS_PM_QOS_VALUE	300
-
 /*
  * The param was passed from module to indicate if port
  * could be optimized.
@@ -119,89 +123,6 @@ skip_unregister_subdev:
 	v4l2_device_unregister_subdev(sd);
 	return rval;
 }
-
-static int isys_register_ext_subdev(struct ipu_isys *isys,
-				    struct ipu_isys_subdev_info *sd_info)
-{
-	struct i2c_adapter *adapter;
-	struct v4l2_subdev *sd;
-	struct i2c_client *client;
-	int rval;
-	int bus;
-
-#ifdef I2C_DYNAMIC
-	bus = ipu_get_i2c_bus_id(sd_info->i2c.i2c_adapter_id);
-	if (bus < 0) {
-		dev_err(&isys->adev->dev, "Failed to find adapter!");
-		return -ENOENT;
-	}
-#else
-	bus = sd_info->i2c.i2c_adapter_id;
-#endif
-	adapter = i2c_get_adapter(bus);
-	if (!adapter) {
-		dev_warn(&isys->adev->dev, "can't find adapter\n");
-		return -ENOENT;
-	}
-
-	dev_info(&isys->adev->dev,
-		 "creating new i2c subdev for %s (address %2.2x, bus %d)",
-		 sd_info->i2c.board_info.type, sd_info->i2c.board_info.addr,
-		 bus);
-
-	if (sd_info->csi2) {
-		dev_info(&isys->adev->dev, "sensor device on CSI port: %d\n",
-			 sd_info->csi2->port);
-		if (sd_info->csi2->port >= isys->pdata->ipdata->csi2.nports ||
-		    !isys->csi2[sd_info->csi2->port].isys) {
-			dev_warn(&isys->adev->dev, "invalid csi2 port %u\n",
-				 sd_info->csi2->port);
-			rval = -EINVAL;
-			goto skip_put_adapter;
-		}
-	} else {
-		dev_info(&isys->adev->dev, "non camera subdevice\n");
-	}
-
-	client = isys_find_i2c_subdev(adapter, sd_info);
-	if (client) {
-		dev_dbg(&isys->adev->dev, "Device exists\n");
-		rval = 0;
-		goto skip_put_adapter;
-	}
-
-	sd = v4l2_i2c_new_subdev_board(&isys->v4l2_dev, adapter,
-				       &sd_info->i2c.board_info, NULL);
-	if (!sd) {
-		dev_warn(&isys->adev->dev, "can't create new i2c subdev\n");
-		rval = -EINVAL;
-		goto skip_put_adapter;
-	}
-
-	if (!sd_info->csi2)
-		return 0;
-
-	return isys_complete_ext_device_registration(isys, sd, sd_info->csi2);
-
-skip_put_adapter:
-	i2c_put_adapter(adapter);
-
-	return rval;
-}
-
-static void isys_register_ext_subdevs(struct ipu_isys *isys)
-{
-	struct ipu_isys_subdev_pdata *spdata = isys->pdata->spdata;
-	struct ipu_isys_subdev_info **sd_info;
-
-	if (!spdata) {
-		dev_info(&isys->adev->dev, "no subdevice info provided\n");
-		return;
-	}
-	for (sd_info = spdata->subdevs; *sd_info; sd_info++)
-		isys_register_ext_subdev(isys, *sd_info);
-}
-
 static void isys_unregister_subdevices(struct ipu_isys *isys)
 {
 	const struct ipu_isys_internal_tpg_pdata *tpg =
@@ -358,6 +279,96 @@ fail:
 	return rval;
 }
 
+struct sensor_async_subdev {
+	struct v4l2_async_subdev asd;
+	struct ipu_isys_csi2_config csi2;
+};
+
+/* The .bound() notifier callback when a match is found */
+static int isys_notifier_bound(struct v4l2_async_notifier *notifier,
+			       struct v4l2_subdev *sd,
+			       struct v4l2_async_subdev *asd)
+{
+
+	struct ipu_isys *isys = container_of(notifier,
+					struct ipu_isys, notifier);
+
+	struct sensor_async_subdev *s_asd = container_of(asd,
+					struct sensor_async_subdev, asd);
+
+	dev_info(&isys->adev->dev, "bind %s nlanes is %d port is %d\n",
+			sd->name, s_asd->csi2.nlanes, s_asd->csi2.port);
+	isys_complete_ext_device_registration(isys, sd, &s_asd->csi2);
+
+	return v4l2_device_register_subdev_nodes(&isys->v4l2_dev);
+}
+
+static void isys_notifier_unbind(struct v4l2_async_notifier *notifier,
+				 struct v4l2_subdev *sd,
+				 struct v4l2_async_subdev *asd)
+{
+	struct ipu_isys *isys = container_of(notifier,
+					struct ipu_isys, notifier);
+
+	dev_info(&isys->adev->dev, "unbind %s\n", sd->name);
+}
+
+static int isys_notifier_complete(struct v4l2_async_notifier *notifier)
+{
+	struct ipu_isys *isys = container_of(notifier,
+					struct ipu_isys, notifier);
+
+	dev_info(&isys->adev->dev, "All sensor registration completed.\n");
+
+	return 0;
+}
+
+static const struct v4l2_async_notifier_operations isys_async_ops = {
+	.bound = isys_notifier_bound,
+	.unbind = isys_notifier_unbind,
+	.complete = isys_notifier_complete,
+};
+
+static int isys_fwnode_parse(struct device *dev,
+			     struct v4l2_fwnode_endpoint *vep,
+			     struct v4l2_async_subdev *asd)
+{
+	struct sensor_async_subdev *s_asd =
+			container_of(asd, struct sensor_async_subdev, asd);
+
+	s_asd->csi2.port = vep->base.port;
+	s_asd->csi2.nlanes = vep->bus.mipi_csi2.num_data_lanes;
+
+	return 0;
+}
+
+static int isys_notifier_init(struct ipu_isys *isys)
+{
+	int ret;
+
+	v4l2_async_notifier_init(&isys->notifier);
+	ret = v4l2_async_notifier_parse_fwnode_endpoints(
+		&isys->adev->isp->pdev->dev, &isys->notifier,
+		sizeof(struct sensor_async_subdev),
+		isys_fwnode_parse);
+
+	if (ret < 0)
+		return ret;
+
+	if (list_empty(&isys->notifier.asd_list))
+		return -ENODEV;	/* no endpoint */
+
+	isys->notifier.ops = &isys_async_ops;
+	ret = v4l2_async_notifier_register(&isys->v4l2_dev, &isys->notifier);
+	if (ret) {
+		dev_err(&isys->adev->dev,
+			"failed to register async notifier : %d\n", ret);
+		v4l2_async_notifier_cleanup(&isys->notifier);
+	}
+
+	return ret;
+}
+
 static struct media_device_ops isys_mdev_ops = {
 	.link_notify = v4l2_pipeline_link_notify,
 };
@@ -394,9 +405,9 @@ static int isys_register_devices(struct ipu_isys *isys)
 	rval = isys_register_subdevices(isys);
 	if (rval)
 		goto out_v4l2_device_unregister;
-
-	isys_register_ext_subdevs(isys);
-
+	rval = isys_notifier_init(isys);
+	if (rval)
+		goto out_isys_unregister_subdevices;
 	rval = v4l2_device_register_subdev_nodes(&isys->v4l2_dev);
 	if (rval)
 		goto out_isys_unregister_subdevices;

@@ -145,6 +145,7 @@ struct ipu_isys {
 	spinlock_t listlock;	/* Protect framebuflist */
 	struct list_head framebuflist;
 	struct list_head framebuflist_fw;
+	struct v4l2_async_notifier notifier;
 };
 
 struct isys_fw_msgs {

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a091266_8d5227c2",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-09-30T22:24:17Z",
+      "side": 1,
+      "message": "Current EC firmware let\u0027s us populate part of this field, but not all of it. Not sure if it\u0027s better to have a partially populated field or one that\u0027s not populated at all.",
+      "revId": "3364557e48316d30a6dcc2299bbd4c0454ce1bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9ac576_490f8534",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-09-30T22:24:17Z",
+      "side": 1,
+      "message": "Same deal as above",
+      "revId": "3364557e48316d30a6dcc2299bbd4c0454ce1bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf279adb_909fd12b",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-09-30T22:24:17Z",
+      "side": 1,
+      "message": "These are all just placeholders. I\u0027ll probably just get rid of them since I don\u0027t think we\u0027ll be using them.",
+      "revId": "3364557e48316d30a6dcc2299bbd4c0454ce1bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

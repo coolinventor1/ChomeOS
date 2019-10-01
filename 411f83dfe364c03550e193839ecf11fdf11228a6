@@ -63,6 +63,24 @@
       "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7ec621_48ed06e4",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2019-10-01T06:50:37Z",
+      "side": 1,
+      "message": "Please check latest patchset to see if the change is expected.",
+      "parentUuid": "c0243016_3c489468",
+      "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

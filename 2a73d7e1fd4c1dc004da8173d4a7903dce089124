@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "54d34ee3_3b928bdf",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2019-10-01T22:18:07Z",
+      "side": 1,
+      "message": "Prashant: what Jon has done here is reasonable. id_header is a u32 that represents the ID Header VDO (section 6.4.4.3.1.1)  The bottom 16 bits of ID Header VDO is the USB Vendor ID, which Jon has from the response, so we can populate it.\n\nJon: ec_params_usb_pd_discovery_entry has a ptype, which the EC populates with the contents of 29...27 Product Type (UFP) and (Cable). Go ahead and OR that into this at the right offset. \n\nTake a look at chromiumos/src/platform/ec/include/usb_pd.h, line 448.\n\nFor the other fields in the top 16 bits of ID Header VDO, this is really unfortunate. The following fields are just going to be missing until we rev the ec:\n\nB31 - USB Host Capable\nB30 - USB Device Capable\nB26 - Modal Operation Supported\nB25...23 Product Type (DFP)\n\nWe really should have just passed the entire ID Header VDO up. :(",
+      "parentUuid": "27b17f51_d0cc58a3",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bbdd11a_1f6d047d",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5

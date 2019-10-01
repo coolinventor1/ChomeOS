@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15b32204_c7049c59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "Add",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a2004b_9c3ef6f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "nit: Perhaps use a different verb, like \"introduce\", to differentiate it from the commit message header. Also, perhaps a line or two about what data of the connector class structs is currently being filled out, and motivations regarding why this is useful.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3baa6002_b87e3430",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "copy-pasta: Please update to reflect the new file (and also match the format followed by other files in this directory).",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382fdab4_eee7fe85",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "Let\u0027s get these fixed. |id_header| refers to the msg header of the VDO. Whereas |product| refers to the VDO itself.\n\nBenson, can we surface the data regarding the port partner from the EC?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbdd11a_1f6d047d",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "nit: Can you move this function to be just above cros_typec_port_update_v1() ? Since they provide related functionality, I think it\u0027ll be better to have them adjacent (it helps the reader to reason about the differences without having to jump back and forth a few screens of text)",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6957fa3_231196a8",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "If this returns an error, do we want to still leave the port partner registered?",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 33
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429ab0fa_b0679290",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "nit: remove commented variable.",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd734c9d_213c501b",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "Is this a safe cast? Probably, since it\u0027s all |__packed|.\nIf that\u0027s the case, can you perform the cast in-line on L282?",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a9adb5_9e9f1972",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "I\u0027m slightly confused. The comment on L374 suggests we aren\u0027t supporting v2. If so, can we remove the _v2 prefix for now (it can be added later when v2 support is added)?",
+      "range": {
+        "startLine": 287,
+        "startChar": 37,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3402a422_2b514364",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "nit: Please follow the comment format specified in the style guide (https://www.kernel.org/doc/html/v4.17/process/coding-style.html#commenting)",
+      "range": {
+        "startLine": 374,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 4
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f76ca8_430ff592",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "Same question as the previous patchset: In this case, if notifier registration fails, does it make sense to succeed in registering the driver device? The Type C data structures will never get updated, so it is arguably better to not present the typec sysfs nodes at all..",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f184d53c_49b6a3aa",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T19:02:31Z",
+      "side": 1,
+      "message": "nit: connector class?",
+      "range": {
+        "startLine": 455,
+        "startChar": 38,
+        "endLine": 455,
+        "endChar": 48
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

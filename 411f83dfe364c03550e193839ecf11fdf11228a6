@@ -22,6 +22,23 @@
       "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0243016_3c489468",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2019-10-01T02:56:14Z",
+      "side": 1,
+      "message": "It seems that you can add a static function to load these four clocks to save a lot of duplicated code.",
+      "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

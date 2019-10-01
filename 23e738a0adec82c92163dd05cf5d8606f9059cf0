@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f3603baf_1a67ca95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T19:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646c104d_db47b8e7",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "23e738a0adec82c92163dd05cf5d8606f9059cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2881f7b4_9e64b75c",
         "filename": "drivers/power/supply/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Thanks for the explanation. Best to keep as is, since this patch shouldn\u0027t concern itself with the behaviour here. FWIW, I guess the current behaviour makes sense.",
       "parentUuid": "3229807e_174796f6",
+      "range": {
+        "startLine": 548,
+        "startChar": 1,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "23e738a0adec82c92163dd05cf5d8606f9059cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681e1900_789a8fd9",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T19:01:39Z",
+      "side": 1,
+      "message": "To clarify the current behavior is broken. For example nothing from kernel space triggers the udev events for the charger, this only happens once user space reads the sysfs attributes. powerd does this regularly it seems, so everything is happy on ChromeOS. It\u0027s possible the upstream version of this driver is just broken on some distros, but none that I\u0027ve seen so far :)",
+      "parentUuid": "b6f14ec9_3e82e946",
       "range": {
         "startLine": 548,
         "startChar": 1,

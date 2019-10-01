@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "646c104d_db47b8e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T17:22:58Z",
+      "side": 1,
+      "message": "Thanks for clarifying.\n\nIn that case, Please change L15 to use the imperative, i.e:\n\"...non-ACPI platforms, update the charger driver to use the new notifier\".",
+      "parentUuid": "b479d020_446269ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "23e738a0adec82c92163dd05cf5d8606f9059cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2881f7b4_9e64b75c",
         "filename": "drivers/power/supply/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I think in the case of the notifier driver itself, you\u0027re right, there\u0027s no point in completing the probe. In this case it\u0027s maybe a different story. Without the notifier this driver still works, at least as well as it does today, which is to say it needs some user space entity, such as powerd, to provoke these updates. So I\u0027m not sure what the philosophy is in these situations. Technically this means the driver will be buggy, so is it best to fail the probe? I\u0027m not sure.",
       "parentUuid": "2881f7b4_9e64b75c",
+      "range": {
+        "startLine": 548,
+        "startChar": 1,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "23e738a0adec82c92163dd05cf5d8606f9059cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f14ec9_3e82e946",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T17:22:58Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Best to keep as is, since this patch shouldn\u0027t concern itself with the behaviour here. FWIW, I guess the current behaviour makes sense.",
+      "parentUuid": "3229807e_174796f6",
       "range": {
         "startLine": 548,
         "startChar": 1,

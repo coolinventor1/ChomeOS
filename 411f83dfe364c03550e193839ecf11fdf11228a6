@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "417020e5_65630013",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1271167
+      },
+      "writtenOn": "2019-10-01T02:52:34Z",
+      "side": 1,
+      "message": "Should this returns -EINVAL?",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

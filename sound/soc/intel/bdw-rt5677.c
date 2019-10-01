@@ -262,6 +262,7 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 			SND_SOC_DPCM_TRIGGER_POST
 		},
 		.dpcm_capture = 1,
+		.dpcm_merged_chan = 1,
 	},
 
 	/* Non-DPCM links */

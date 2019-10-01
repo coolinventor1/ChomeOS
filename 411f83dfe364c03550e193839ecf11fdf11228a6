@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d78b6bdd_7b96adc6",
+        "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2019-10-01T06:48:39Z",
+      "side": 1,
+      "message": "The error code does not populate. The dapm_seq_check_event function prints dev_err message when return value of a widget\u0027s handler is smaller than zero.",
+      "parentUuid": "417020e5_65630013",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "411f83dfe364c03550e193839ecf11fdf11228a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0243016_3c489468",
         "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
         "patchSetId": 3

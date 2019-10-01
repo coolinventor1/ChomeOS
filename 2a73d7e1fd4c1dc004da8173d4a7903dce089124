@@ -312,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "82448954_ad36d4d0",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T21:34:47Z",
+      "side": 1,
+      "message": "My (personal) reasoning is as follows: All the information regarding why the cast is occurring, and what is the variable being cast to, is isolated to one location (the function call). Also, it\u0027s one less variable for the reader to keep track of and a line of code saved.",
+      "parentUuid": "f99b2623_1f32fc27",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0a9adb5_9e9f1972",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5

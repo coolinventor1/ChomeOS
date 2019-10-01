@@ -8,6 +8,7 @@
  *   Intel I2S Machine driver for RT5682 + Maxim98357a
  */
 
+#include <linux/firmware/google/google_vpd.h>
 #include <linux/input.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
@@ -35,7 +36,10 @@
 #define DUAL_CHANNEL 2
 #define QUAD_CHANNEL 4
 #define NAME_SIZE 32
+#define DSM_CALIB_KEY "dsm_calib"
+#define DSM_CALIB_VALUE_SIZE 128
 
+static struct snd_soc_codec_conf cml_rt1011_conf[];
 static struct snd_soc_jack sof_hdmi[3];
 
 struct cml_hdmi_pcm {
@@ -56,6 +60,8 @@ struct cml_card_private {
 	struct clk *mclk;
 	struct snd_soc_jack cml_headset;
 	struct list_head hdmi_pcm_list;
+	unsigned int r0_calibs[4];
+	unsigned int temp_calib;
 };
 
 static const struct snd_kcontrol_new cml_controls[] = {
@@ -67,11 +73,14 @@ static const struct snd_kcontrol_new cml_controls[] = {
 	SOC_DAPM_PIN_SWITCH("WR Ext Spk"),
 };
 
+static int cml_rt1011_set_r0_temperature(struct snd_soc_dapm_widget *w,
+					 struct snd_kcontrol *k, int event);
+
 static const struct snd_soc_dapm_widget cml_rt1011_rt5682_widgets[] = {
-	SND_SOC_DAPM_SPK("TL Ext Spk", NULL),
-	SND_SOC_DAPM_SPK("TR Ext Spk", NULL),
-	SND_SOC_DAPM_SPK("WL Ext Spk", NULL),
-	SND_SOC_DAPM_SPK("WR Ext Spk", NULL),
+	SND_SOC_DAPM_SPK("TL Ext Spk", cml_rt1011_set_r0_temperature),
+	SND_SOC_DAPM_SPK("TR Ext Spk", cml_rt1011_set_r0_temperature),
+	SND_SOC_DAPM_SPK("WL Ext Spk", cml_rt1011_set_r0_temperature),
+	SND_SOC_DAPM_SPK("WR Ext Spk", cml_rt1011_set_r0_temperature),
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 };
@@ -247,6 +256,118 @@ static int sof_card_late_probe(struct snd_soc_card *card)
 	return hdac_hdmi_jack_port_init(component, &card->dapm);
 }
 
+static int apply_calibration_data(struct snd_soc_dapm_widget *w)
+{
+	struct snd_soc_card *card = w->dapm->card;
+	struct cml_card_private *ctx = snd_soc_card_get_drvdata(card);
+	struct snd_soc_dai_link *dai_link;
+	struct snd_soc_dai *codec_dai;
+	struct snd_soc_dai_link_component *codecs;
+	struct snd_soc_component *comp;
+	int i, j, ret;
+	char widget_name[NAME_SIZE];
+
+	if (!ctx->temp_calib)
+		return 0;
+
+	/*
+	 * Apply r0_calibs[0]~r0_calibes[3] and temp_calib to four codecs based
+	 * on matching of widget name.
+	 */
+	for_each_card_links(card, dai_link) {
+		if (strcmp(dai_link->name, "SSP1-Codec"))
+			continue;
+
+		for_each_link_codecs(dai_link, i, codecs) {
+			codec_dai = snd_soc_find_dai(codecs);
+			comp = codec_dai->component;
+
+			for (j = 0; j < 4; j++) {
+				snprintf(widget_name, sizeof(widget_name),
+					 "%s Ext Spk",
+					 cml_rt1011_conf[j].name_prefix);
+				if (strcmp(comp->name,
+					   cml_rt1011_conf[j].dev_name) ||
+				    strcmp(w->name, widget_name))
+					continue;
+
+				ret = rt1011_r0_config(comp, ctx->r0_calibs[j]);
+				if (ret)
+					return ret;
+				ret = rt1011_temperature_config(
+					comp, ctx->temp_calib);
+				if (ret)
+					return ret;
+				break;
+			}
+		}
+	}
+	return ret;
+}
+
+static int cml_rt1011_set_r0_temperature(struct snd_soc_dapm_widget *w,
+					 struct snd_kcontrol *k, int event)
+{
+	if (SND_SOC_DAPM_EVENT_ON(event))
+		return apply_calibration_data(w);
+	return 0;
+}
+
+static int load_calibration_data(struct cml_card_private *ctx)
+{
+	char *data = NULL;
+	char *pos, *token;
+	int ret;
+	int i;
+	unsigned long val;
+
+	/* Read calibration data from VPD. */
+	ret = vpd_attribute_read_value(1, DSM_CALIB_KEY,
+				       &data, DSM_CALIB_VALUE_SIZE);
+
+	if (ret)
+		return ret;
+
+	/* Parse data to r0_calibs[0] to r0_calib[3] and temp_calib. */
+	i = 0;
+	pos = data;
+	while (pos) {
+		token = strsep(&pos, " ");
+		/* Can not find the next token. */
+		if (!token) {
+			if (i != 5)
+				ret = -EINVAL;
+			break;
+		}
+
+		ret = kstrtoul(token, 0, &val);
+		if (ret)
+			break;
+
+		if (i < 4) {
+			ctx->r0_calibs[i++] = (unsigned int)val;
+			continue;
+		}
+
+		if (i == 4) {
+			ctx->temp_calib = (unsigned int)val;
+			/*
+			 * Temperature should be changed to Celcius
+			 * and be validated.
+			 */
+			if (ctx->temp_calib <= 273 ||
+			    ctx->temp_calib >= 273 + 255)
+				ctx->temp_calib = 0;
+			else
+				ctx->temp_calib -= 273;
+			i++;
+			continue;
+		}
+	}
+
+	return ret;
+}
+
 static int cml_codec_init(struct snd_soc_pcm_runtime *runtime)
 {
 	struct cml_card_private *ctx = snd_soc_card_get_drvdata(runtime->card);
@@ -265,6 +386,10 @@ static int cml_codec_init(struct snd_soc_pcm_runtime *runtime)
 
 	if (ret)
 		dev_err(runtime->dev, "unable to set MCLK rate\n");
+
+	/* Load calibration data from VPD. */
+	if (dmi_match(DMI_PRODUCT_NAME, "Helios"))
+		ret = load_calibration_data(ctx);
 
 	return ret;
 }
@@ -492,6 +617,8 @@ static int snd_cml_rt1011_probe(struct platform_device *pdev)
 							platform_name);
 	if (ret_val)
 		return ret_val;
+
+	ctx->temp_calib = 0;
 
 	snd_soc_card_set_drvdata(card, ctx);
 

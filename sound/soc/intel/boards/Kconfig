@@ -402,6 +402,7 @@ config SND_SOC_INTEL_CML_DA7219_MAX98357A_MACH
         select SND_SOC_DMIC
         select SND_SOC_MAX98357A
         select SND_SOC_HDAC_HDMI if SND_SOC_SOF_HDA_COMMON
+	select GOOGLE_FIRMWARE
         help
           This adds support for ASoC machine driver for CML platform
           with DA7219 + MAX98357A I2S codec.

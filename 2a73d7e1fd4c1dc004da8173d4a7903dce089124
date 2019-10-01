@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "f4259591_97af64d3",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3baa6002_b87e3430",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "382fdab4_eee7fe85",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
@@ -76,6 +94,30 @@
       "writtenOn": "2019-10-01T19:02:31Z",
       "side": 1,
       "message": "Let\u0027s get these fixed. |id_header| refers to the msg header of the VDO. Whereas |product| refers to the VDO itself.\n\nBenson, can we surface the data regarding the port partner from the EC?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b17f51_d0cc58a3",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "I think this along with a bunch of other information should get surfaced from the EC. There\u0027s still the question of what to do with these fields on this version of the EC fw.",
+      "parentUuid": "382fdab4_eee7fe85",
       "range": {
         "startLine": 174,
         "startChar": 1,
@@ -105,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "2c3cd8fe_790902c7",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8bbdd11a_1f6d047d",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6957fa3_231196a8",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
@@ -116,6 +176,30 @@
       "writtenOn": "2019-10-01T19:02:31Z",
       "side": 1,
       "message": "If this returns an error, do we want to still leave the port partner registered?",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 33
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357dba29_f65d5dc4",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6957fa3_231196a8",
       "range": {
         "startLine": 234,
         "startChar": 7,
@@ -145,6 +229,42 @@
     },
     {
       "key": {
+        "uuid": "cd5d4b4d_c86e792c",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "429ab0fa_b0679290",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168b47a8_434b7a66",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "429ab0fa_b0679290",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd734c9d_213c501b",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
@@ -156,6 +276,30 @@
       "writtenOn": "2019-10-01T19:02:31Z",
       "side": 1,
       "message": "Is this a safe cast? Probably, since it\u0027s all |__packed|.\nIf that\u0027s the case, can you perform the cast in-line on L282?",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99b2623_1f32fc27",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "I think the structs are intentionally laid out so this can be done. This is also what ectool does.\n\nAny reason to prefer the inline cast? This seems more readable.",
+      "parentUuid": "fd734c9d_213c501b",
       "range": {
         "startLine": 278,
         "startChar": 0,
@@ -191,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "0ab2ab9e_cd1a21bd",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Fair enough, I think the only reason I named it that is because there\u0027s nothing interesting in v2, so the same function would be used to unpack the results even if v2 were called.",
+      "parentUuid": "c0a9adb5_9e9f1972",
+      "range": {
+        "startLine": 287,
+        "startChar": 37,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3402a422_2b514364",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
@@ -202,6 +370,30 @@
       "writtenOn": "2019-10-01T19:02:31Z",
       "side": 1,
       "message": "nit: Please follow the comment format specified in the style guide (https://www.kernel.org/doc/html/v4.17/process/coding-style.html#commenting)",
+      "range": {
+        "startLine": 374,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 4
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7c99c0_375346fa",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3402a422_2b514364",
       "range": {
         "startLine": 374,
         "startChar": 1,
@@ -231,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "34a65cbf_ac40224f",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52f76ca8_430ff592",
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f184d53c_49b6a3aa",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
@@ -242,6 +452,30 @@
       "writtenOn": "2019-10-01T19:02:31Z",
       "side": 1,
       "message": "nit: connector class?",
+      "range": {
+        "startLine": 455,
+        "startChar": 38,
+        "endLine": 455,
+        "endChar": 48
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c52ae5b_6860a449",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T20:08:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f184d53c_49b6a3aa",
       "range": {
         "startLine": 455,
         "startChar": 38,

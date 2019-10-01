@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "430548ca_c286c6c5",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T22:28:08Z",
+      "side": 1,
+      "message": "Thanks for clarifying,Benson. It is indeed unfortunate that we are only populating a section of the ID Header VDO here.",
+      "parentUuid": "54d34ee3_3b928bdf",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "2a73d7e1fd4c1dc004da8173d4a7903dce089124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bbdd11a_1f6d047d",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5

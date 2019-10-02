@@ -106,6 +106,7 @@ int ipu_isys_csi2_get_link_freq(struct ipu_isys_csi2 *csi2, __s64 *link_freq)
 		return -ENODEV;
 	}
 	rval = v4l2_g_ext_ctrls(ext_sd->ctrl_handler,
+				&csi2->av.vdev,
 				ext_sd->v4l2_dev->mdev,
 				&cs);
 	if (rval) {

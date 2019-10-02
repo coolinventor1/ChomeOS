@@ -626,7 +626,7 @@ struct i915_psr {
 
 	u32 debug;
 	bool sink_support;
-	bool enabled;
+	bool prepared, enabled;
 	struct intel_dp *dp;
 	enum pipe pipe;
 	bool active;

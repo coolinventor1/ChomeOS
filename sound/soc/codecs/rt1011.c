@@ -1335,12 +1335,15 @@ int rt1011_r0_config(struct snd_soc_component *component, unsigned int r0)
 	struct device *dev;
 	unsigned int r0_integer, r0_factor, format;
 
+	printk(KERN_ERR "@@ rt1011_r0_config get 0x%x on %s", r0, component->name);
+
 	if (!component->card->instantiated)
 		return 0;
 
 	if (!r0)
 		return -EINVAL;
 
+	printk(KERN_ERR "@@ rt1011_r0_config %s start loading", component->name);
 	dev = regmap_get_device(rt1011->regmap);
 	rt1011->r0_reg = r0;
 
@@ -1348,7 +1351,7 @@ int rt1011_r0_config(struct snd_soc_component *component, unsigned int r0)
 	r0_integer = format / rt1011->r0_reg / 128;
 	r0_factor = ((format / rt1011->r0_reg * 100) / 128)
 					- (r0_integer * 100);
-	dev_dbg(dev,	"New r0 resistance about %d.%02d ohm, reg=0x%X\n",
+	dev_err(dev,	"@@ New r0 resistance about %d.%02d ohm, reg=0x%X\n",
 		r0_integer, r0_factor, rt1011->r0_reg);
 
 	if (rt1011->r0_reg)
@@ -1361,6 +1364,7 @@ EXPORT_SYMBOL_GPL(rt1011_r0_config);
 int rt1011_temperature_config(struct snd_soc_component *component,
 	unsigned int temp)
 {
+	printk(KERN_ERR "@@ got temp %d", temp);
 	snd_soc_component_update_bits(component,
 		RT1011_STP_INITIAL_RESISTANCE_TEMP, 0x3ff,
 		(temp << 2));

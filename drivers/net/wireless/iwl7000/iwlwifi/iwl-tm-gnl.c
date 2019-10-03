@@ -1098,7 +1098,11 @@ static __genl_const struct genl_ops iwl_tm_gnl_ops[] = {
 
 		.doit = iwl_tm_gnl_cmd_subscribe,
 #if CFG80211_VERSION < KERNEL_VERSION(5,2,0)
+<<<<<<< HEAD   (48ec83 CHROMIUM: ASoC: rockchip: Set MICBIAS for headset detection)
 		.policy = iwl_tm_gnl_msg_policy,
+=======
+		.policy	= iwl_tm_gnl_msg_policy,
+>>>>>>> BRANCH (e4a70a Merge remote-tracking branch 'upstream/chromeos-4.19' into c)
 #endif
 	},
 };

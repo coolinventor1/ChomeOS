@@ -20,9 +20,10 @@
  * GNU General Public License for more details.
  */
 
+#include "rockchip_vpu_common.h"
 #include "rockchip_vpu_hw.h"
 #include "rk3399_vpu_regs.h"
-#include "rockchip_vpu_common.h"
+
 
 #define DEC_8190_ALIGN_MASK	0x07U
 
@@ -434,6 +435,11 @@ static void rk3399_vp8d_prob_update(struct rockchip_vpu_ctx *ctx)
 			}
 		}
 	}
+
+	print_hex_dump(KERN_DEBUG, "ctx->hw.vp8d.prob_tbl.cpu: ",
+		DUMP_PREFIX_OFFSET, 16, 1, ctx->hw.vp8d.prob_tbl.cpu,
+		55 + (4 * 8 * 3), true);
+
 }
 
 /*
@@ -764,6 +770,9 @@ void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx)
 	u32 reg;
 
 	rk3399_vp8d_dump_hdr(ctx);
+	print_hex_dump(KERN_DEBUG, "ctx->hw.vp8d.segment_map.cpu: ",
+		DUMP_PREFIX_OFFSET, 16, 1, ctx->hw.vp8d.segment_map.cpu,
+		ctx->hw.vp8d.segment_map.size, true);
 
 	/* reset segment_map buffer in keyframe */
 	if (!hdr->key_frame && ctx->hw.vp8d.segment_map.cpu)

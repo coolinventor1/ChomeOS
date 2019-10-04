@@ -34,6 +34,24 @@
       "revId": "240a2dd47362a9db9adae00b8cfb1034ea99187c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5e07ee_0954e82d",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-04T05:03:20Z",
+      "side": 1,
+      "message": "I haven\u0027t. I uploaded this patch again because I modified https://crrev.com/c/1810276. I will check later.\nSorry for confusing.",
+      "parentUuid": "c42cedde_ad5b1444",
+      "revId": "240a2dd47362a9db9adae00b8cfb1034ea99187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

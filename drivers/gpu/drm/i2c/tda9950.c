@@ -463,7 +463,11 @@ static int tda9950_probe(struct i2c_client *client,
 
 	ret = cec_register_adapter(priv->adap, priv->hdmi);
 	if (ret < 0) {
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 		cec_notifier_put(priv->notify);
+=======
+		cec_notifier_cec_adap_unregister(priv->notify, priv->adap);
+>>>>>>> CHANGE (fcfb1d BACKPORT: cec: add cec_adapter to cec_notifier_cec_adap_unre)
 		return ret;
 	}
 
@@ -482,6 +486,10 @@ static int tda9950_remove(struct i2c_client *client)
 {
 	struct tda9950_priv *priv = i2c_get_clientdata(client);
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
+=======
+	cec_notifier_cec_adap_unregister(priv->notify, priv->adap);
+>>>>>>> CHANGE (fcfb1d BACKPORT: cec: add cec_adapter to cec_notifier_cec_adap_unre)
 	cec_unregister_adapter(priv->adap);
 	cec_notifier_put(priv->notify);
 

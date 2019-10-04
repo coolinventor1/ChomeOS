@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eca17c2_f67a1eca",
+        "filename": "fs/ext4/xattr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-04T19:17:42Z",
+      "side": 1,
+      "message": "it should be -EFSCORRUPTED to match the test on line 898. \nIt will be compliant with https://chromium-review.googlesource.com/673754 \n\"BACKPORT: ext4: call out CRC and corruption errors with specific error codes\"",
+      "revId": "5b52569039076f76e0af5860d35e30a51b2cf234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

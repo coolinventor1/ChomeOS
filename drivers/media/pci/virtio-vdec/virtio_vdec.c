@@ -18,6 +18,7 @@
 #include <linux/delay.h>
 #include <linux/dma-buf.h>
 #include <linux/fs.h>
+#include <linux/jiffies.h>
 #include <linux/module.h>
 #include <linux/net.h>
 #include <linux/pci_ids.h>
@@ -399,6 +400,12 @@ struct virtio_vdec_ctx {
 #define VB2_MAX_BUFFER_COUNT 30
 	struct vb2_buffer *vb2_output_buffers[VB2_MAX_BUFFER_COUNT];
 	struct vb2_buffer *vb2_capture_buffers[VB2_MAX_BUFFER_COUNT];
+
+	/* Fields to measure round-trip times*/
+	u64 start_j;
+	u64 current_bitstream_id;
+	u64 accumlated_elapsed_time;
+	u64 total_accumlated_count;
 };
 
 struct virtio_vdec_buf {
@@ -702,6 +709,11 @@ static void process_host_req_buffer_locked(struct virtio_vdec *dev,
 			list_del_init(&cur->list);
 			break;
 		}
+	}
+
+	if (output_buffer && buffer_id == 1) {
+		ctx->accumlated_elapsed_time += get_jiffies_64() - ctx->start_j;
+		ctx->total_accumlated_count += 1;
 	}
 
 	vdec_vb2_buffer_done_locked(ctx, output_buffer, buffer_id, timestamp);
@@ -1143,6 +1155,11 @@ static int vdec_send_request_bitstream_buffer(struct virtio_vdec_ctx *ctx,
 {
 	struct virtio_vdec_guest_req *req;
 	struct virtio_vdec_guest_req_bitstream_buffer *bb;
+
+	if (vb->index == 1) {
+		ctx->start_j = get_jiffies_64();
+		ctx->current_bitstream_id = vb->timestamp / NSEC_PER_SEC;
+	}
 
 	req = vdec_allocate_guest_req(VIRTIO_VDEC_GUEST_REQ_BITSTREAM_BUFFER,
 				      ctx->instance_id);
@@ -1817,12 +1834,6 @@ static int virtio_vdec_queue_setup(struct vb2_queue *vq,
 		vdec_debug("plane size[%d]: %d", i, sizes[i]);
 	}
 
-	/* TODO(keiichiw): Don't hardcode */
-	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		sizes[0] = 98304;
-		sizes[1] = 98304;
-	}
-
 	return 0;
 }
 
@@ -1965,6 +1976,10 @@ static void virtio_vdec_stop_streaming(struct vb2_queue *vq)
 		   V4L2_TYPE_IS_OUTPUT(vq->type) ? "OUTPUT" : "CAPTURE",
 		   ctx->state);
 
+
+	pr_err("virtio_vdec: round-trip time: (# of samples=%llu): %llu ns",
+	       ctx->total_accumlated_count,
+	       jiffies_to_nsecs(ctx->accumlated_elapsed_time) / ctx->total_accumlated_count);
 
 	/* Check decoder state. */
 	debug_print_state(ctx->state);

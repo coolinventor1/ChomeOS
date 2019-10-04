@@ -1099,7 +1099,8 @@ static void mtk_jpeg_set_enc_dst(struct mtk_jpeg_ctx *ctx,
 {
 	bs->dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0) &
 		      (~JPEG_ENC_DST_ADDR_OFFSET_MASK);
-	bs->dma_addr_offset = mtk_jpeg_align(ctx->jpeg_param->enable_exif, 128);
+	bs->dma_addr_offset = mtk_jpeg_align(ctx->jpeg_param.enable_exif, 16);
+	bs->dma_addr += bs->dma_addr_offset;
 	bs->dma_addr_offsetmask = bs->dma_addr & JPEG_ENC_DST_ADDR_OFFSET_MASK;
 	bs->size = mtk_jpeg_align(vb2_plane_size(dst_buf, 0), 128);
 }

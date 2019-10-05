@@ -34,11 +34,36 @@
 static int sdio_get_pending_irqs(struct mmc_host *host, u8 *pending)
 {
 	struct mmc_card *card = host->card;
+<<<<<<< HEAD   (c3cd53 UPSTREAM: PM: sleep: Drop dpm_noirq_begin() and dpm_noirq_en)
 	int ret;
+=======
+	int i, ret, count;
+	bool sdio_irq_pending = host->sdio_irq_pending;
+	unsigned char pending;
+	struct sdio_func *func;
+>>>>>>> BRANCH (6cad9d Linux 4.19.77)
 
 	WARN_ON(!host->claimed);
 
+<<<<<<< HEAD   (c3cd53 UPSTREAM: PM: sleep: Drop dpm_noirq_begin() and dpm_noirq_en)
 	ret = mmc_io_rw_direct(card, 0, 0, SDIO_CCCR_INTx, 0, pending);
+=======
+	/* Clear the flag to indicate that we have processed the IRQ. */
+	host->sdio_irq_pending = false;
+
+	/*
+	 * Optimization, if there is only 1 function interrupt registered
+	 * and we know an IRQ was signaled then call irq handler directly.
+	 * Otherwise do the full probe.
+	 */
+	func = card->sdio_single_irq;
+	if (func && sdio_irq_pending) {
+		func->irq_handler(func);
+		return 1;
+	}
+
+	ret = mmc_io_rw_direct(card, 0, 0, SDIO_CCCR_INTx, 0, &pending);
+>>>>>>> BRANCH (6cad9d Linux 4.19.77)
 	if (ret) {
 		pr_debug("%s: error %d reading SDIO_CCCR_INTx\n",
 		       mmc_card_id(card), ret);

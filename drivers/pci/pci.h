@@ -696,4 +696,8 @@ static inline int pci_acpi_program_hp_params(struct pci_dev *dev)
 
 bool pci_allowed_to_attach(struct pci_driver *drv, struct pci_dev *dev);
 
+#ifdef CONFIG_PCIEASPM
+extern const struct attribute_group aspm_ctrl_attr_group;
+#endif
+
 #endif /* DRIVERS_PCI_H */

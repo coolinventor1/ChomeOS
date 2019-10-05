@@ -70,6 +70,24 @@
       "revId": "240a2dd47362a9db9adae00b8cfb1034ea99187c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d379ff1d_1f232c0d",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-05T10:34:17Z",
+      "side": 1,
+      "message": "\u003e potential solutions:\n\u003e \n\u003e 1) hci_uart_set_flow_control\n\u003e hci_uart_set_flow_control(hu, false) will prevent BTSOC from sending _any_ packet, which makes the host unable to detect wakeup event on uart Rx pin.\n\nNot a solution then ,-P\n\n\u003e 2) abort suspension once receiving 0xFD\n\u003e I can\u0027t find the API for this\n\nSounds like exactly what 3 does? ,-)\n\n\u003e 3) use pm_system_wakeup() to wake the system up once receiving 0xFD\n\u003e We still need to ignore 0xFC in qca_ibs_wake_ack() and I think it\u0027d be better to keep the same logic.\n\nI think we can do that.\n\n\u003e 4) ignore 0xFD and let uart driver handle it\n\u003e This is the current solution\n\nYeah this is quite reasonable too.",
+      "parentUuid": "a0188dba_8ec09b1a",
+      "revId": "240a2dd47362a9db9adae00b8cfb1034ea99187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

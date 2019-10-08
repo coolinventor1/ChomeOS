@@ -13,6 +13,7 @@
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
 #include <linux/types.h>
@@ -144,6 +145,9 @@ struct it6505 {
 	struct mutex mode_lock;
 	struct regmap *regmap;
 	struct drm_display_mode vid_info;
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *pins_conf_6ma;
+	struct pinctrl_state *pins_conf_8ma;
 
 	struct notifier_block event_nb;
 	struct extcon_dev *extcon;
@@ -1099,6 +1103,12 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 		DRM_DEV_ERROR(dev, "Failed to setup AVI infoframe: %d", err);
 		goto unlock;
 	}
+
+	if (mode->clock > 75000)
+		pinctrl_select_state(it6505->pinctrl, it6505->pins_conf_8ma);
+	else
+		pinctrl_select_state(it6505->pinctrl, it6505->pins_conf_6ma);
+
 	it6505->vid_info.base.id = adjusted_mode->base.id;
 	strlcpy(it6505->vid_info.name, adjusted_mode->name,
 		DRM_DISPLAY_MODE_LEN);
@@ -2622,6 +2632,26 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	if (IS_ERR(it6505->regmap)) {
 		DRM_DEV_ERROR(dev, "regmap i2c init failed");
 		return PTR_ERR(it6505->regmap);
+	}
+
+	it6505->pinctrl = devm_pinctrl_get(dev);
+	if (IS_ERR(it6505->pinctrl)) {
+		dev_err(dev, "Cannot find pinctrl!\n");
+		return PTR_ERR(it6505->pinctrl);
+	}
+
+	it6505->pins_conf_6ma = pinctrl_lookup_state(it6505->pinctrl,
+						 "input_pin_conf6ma");
+	if (IS_ERR(it6505->pins_conf_6ma)) {
+		dev_err(dev, "Cannot find pinctrl pins_conf_6ma!\n");
+		return PTR_ERR(it6505->pins_conf_6ma);
+	}
+
+	it6505->pins_conf_8ma = pinctrl_lookup_state(it6505->pinctrl,
+						     "input_pin_conf8ma");
+	if (IS_ERR(it6505->pins_conf_8ma)) {
+		dev_err(dev, "Cannot find pinctrl pins_conf_8ma!\n");
+		return PTR_ERR(it6505->pins_conf_8ma);
 	}
 
 	intp_irq = client->irq;

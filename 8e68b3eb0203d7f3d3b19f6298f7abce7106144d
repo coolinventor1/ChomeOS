@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d422250_653459b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-10-08T20:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a2fa89f_3b62bea9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b910b7_9f42a6fb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I haven\u0027t tried this CL -- I can try it -- it just looked it it was removing a larger part of the CL you landed in 4.14 to fix the THP crash.  So  I was wondering if Yu tried this CL on 4.4",
       "parentUuid": "2f4f70f0_dbaf1de5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7947d41d_ad29664b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-10-08T20:55:47Z",
+      "side": 1,
+      "message": "Yeah, I tested the two commits together on 4.4 and didn\u0027t see any crashes. 4.4 and 4.14 are very different in terms of thp implementation. While this code fixes crashes on 4.14, it actually causes crashes on 4.4.",
+      "parentUuid": "2937d7b5_3a87ef50",
       "range": {
         "startLine": 8,
         "startChar": 0,

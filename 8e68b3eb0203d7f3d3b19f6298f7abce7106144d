@@ -69,6 +69,30 @@
       "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2937d7b5_3a87ef50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-10-08T20:34:50Z",
+      "side": 1,
+      "message": "I haven\u0027t tried this CL -- I can try it -- it just looked it it was removing a larger part of the CL you landed in 4.14 to fix the THP crash.  So  I was wondering if Yu tried this CL on 4.4",
+      "parentUuid": "2f4f70f0_dbaf1de5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

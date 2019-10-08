@@ -45,6 +45,30 @@
       "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4f70f0_dbaf1de5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2019-10-08T20:29:38Z",
+      "side": 1,
+      "message": "Hey Sonny,\n\nThat piece of code this CL removed aims for handling pte-mapped THP which was introduced at 4.5 IIRC. So, I think you shouldn\u0027t see any kernel panic with this CL.\n\nDo you still see kernel crash with this CL?",
+      "parentUuid": "07b910b7_9f42a6fb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "8e68b3eb0203d7f3d3b19f6298f7abce7106144d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

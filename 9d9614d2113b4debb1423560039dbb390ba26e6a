@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cc101bb_711a39f8",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-08T10:42:38Z",
+      "side": 1,
+      "message": "Let\u0027s point this to b/140396437, which tracks the whole upstreaming effort of cached mmap support.",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "9d9614d2113b4debb1423560039dbb390ba26e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4e09f3_a1abe090",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-08T10:42:38Z",
+      "side": 1,
+      "message": "Should we use sg_dma_address() instead?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "9d9614d2113b4debb1423560039dbb390ba26e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a8a206_f1b9166c",
+        "filename": "kernel/dma/coherent.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-08T10:42:38Z",
+      "side": 1,
+      "message": "Do we have any use of this function outside of this file? If not, could the two functions above be merged into one static function?",
+      "revId": "9d9614d2113b4debb1423560039dbb390ba26e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

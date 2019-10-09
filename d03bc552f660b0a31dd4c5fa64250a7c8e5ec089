@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01b1cb33_8a47bcb0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362396
+      },
+      "writtenOn": "2019-10-09T10:16:41Z",
+      "side": 1,
+      "message": "tab",
+      "revId": "d03bc552f660b0a31dd4c5fa64250a7c8e5ec089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be86643f_27deb257",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1362396
+      },
+      "writtenOn": "2019-10-09T10:16:41Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "d03bc552f660b0a31dd4c5fa64250a7c8e5ec089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

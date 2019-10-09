@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09909075_0df5e5ad",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-10-09T01:50:13Z",
+      "side": 1,
+      "message": "@Matthias, you could see that mt8183 mdp also share register 0x14000000. I\u0027ve an idea to put mmsys device driver in drivers/soc/mediatek/top/mtk_mmsys.c, and this driver would probe clk, drm, and mdp driver. If this take too much effort, maybe we could achieve this step by step.",
+      "range": {
+        "startLine": 1571,
+        "startChar": 0,
+        "endLine": 1572,
+        "endChar": 41
+      },
+      "revId": "2a186927cf60b1f329dd34117aba44b014e65c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

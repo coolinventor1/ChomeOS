@@ -100,11 +100,26 @@ int intel_uc_init_hw(struct drm_i915_private *dev_priv)
 	/* We need to notify the guc whenever we change the GGTT */
 	i915_ggtt_enable_guc(dev_priv);
 
-	if (i915.enable_guc_submission) {
-		ret = i915_guc_submission_init(dev_priv);
-		if (ret)
-			goto err;
-	}
+	/*
+	 * http://crbug.com/965320
+	 * Init all GuC resources even if submission disabled.
+	 *
+	 * There is a requirement to load GuC to authenticate HuC, but do not
+	 * enable GuC submission. However, steps required for GuC loading are
+	 * placed to i915_guc_submission_init(), so GuC can't operate properly
+	 * without submission init. GuC initialization was refactored later in
+	 * [c24f0c1de481 drm/i915/guc : Decoupling ADS and logs from submission].
+	 * Backporting this patch pulls a long chain of unrelated dependencies.
+	 *
+	 * Removed check for i915.enable_guc_submission parameter as an alternate
+	 * solution. GuC submission resources are initialized,
+	 * but i915_guc_submission_enable() is still called only if
+	 * i915.enable_guc_submission != 0.
+	 */
+	ret = i915_guc_submission_init(dev_priv);
+	if (ret)
+		goto err;
+	/* http://crbug.com/965320 end */
 
 	/* init WOPCM */
 	I915_WRITE(GUC_WOPCM_SIZE, intel_guc_wopcm_size(dev_priv));

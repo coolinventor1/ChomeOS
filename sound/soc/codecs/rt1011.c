@@ -2248,6 +2248,33 @@ static void rt1011_calibration_work(struct work_struct *work)
 
 	/* initial */
 	rt1011_reg_init(component);
+
+	/* Apply calibration data from device property. */
+	if (rt1011->temperature_calib) {
+		printk(KERN_ERR "@@ apply calibration data from device property\n");
+		rt1011_r0_config(component, rt1011->r0_calib);
+		rt1011_temperature_config(component, rt1011->temperature_calib);
+	}
+}
+
+static int rt1011_parse_dp(struct rt1011_priv *rt1011, struct device *dev)
+{
+	int ret;
+	ret = device_property_read_u32(dev, "realtek,temperature_calib",
+		&rt1011->temperature_calib);
+	if (ret) {
+		rt1011->temperature_calib = 0;
+		return ret;
+	}
+
+	ret = device_property_read_u32(dev, "realtek,r0_calib", &rt1011->r0_calib);
+	if (ret) {
+		rt1011->temperature_calib = 0;
+		return ret;
+	}
+
+	printk(KERN_ERR "@@ Got r0_calib: 0x%x, temperture_calib: 0x%x from property\n", rt1011->r0_calib, rt1011->temperature_calib);
+	return 0;
 }
 
 static int rt1011_i2c_probe(struct i2c_client *i2c,
@@ -2277,6 +2304,13 @@ static int rt1011_i2c_probe(struct i2c_client *i2c,
 		dev_err(&i2c->dev,
 			"Device with ID register %x is not rt1011\n", val);
 		return -ENODEV;
+	}
+
+	ret = rt1011_parse_dp(rt1011, &i2c->dev);
+	if (ret) {
+		dev_err(&i2c->dev,
+			"Failed to load device property: %d\n", ret);
+		return ret;
 	}
 
 	INIT_WORK(&rt1011->cali_work, rt1011_calibration_work);

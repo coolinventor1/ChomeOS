@@ -1345,7 +1345,7 @@ int rt1011_r0_config(struct snd_soc_component *component, unsigned int r0)
 	r0_integer = format / rt1011->r0_reg / 128;
 	r0_factor = ((format / rt1011->r0_reg * 100) / 128)
 					- (r0_integer * 100);
-	dev_dbg(dev,	"New r0 resistance about %d.%02d ohm, reg=0x%X\n",
+	dev_info(dev,	"New r0 resistance about %d.%02d ohm, reg=0x%X\n",
 		r0_integer, r0_factor, rt1011->r0_reg);
 
 	if (rt1011->r0_reg)

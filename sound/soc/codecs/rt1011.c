@@ -1335,9 +1335,6 @@ int rt1011_r0_config(struct snd_soc_component *component, unsigned int r0)
 	struct device *dev;
 	unsigned int r0_integer, r0_factor, format;
 
-	if (!component->card->instantiated)
-		return 0;
-
 	if (!r0)
 		return -EINVAL;
 

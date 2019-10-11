@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9d8e4f7_2d756f96",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-11T12:33:00Z",
+      "side": 1,
+      "message": "How about just having dom-\u003eflush_lock and always acquiring it here and everywhere the mtk_iommu_tlb_add_flush_nosync()/mtk_iommu_tlb_sync() pair is called?\n\nIt would let us remove data-\u003etlb_flush_active and ensure consistent locking, regardless of what the caller does.",
+      "revId": "0f7da6cf8edf2f824c9d9370b0f8135394616106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccf323e_1175e2e7",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-11T12:33:00Z",
+      "side": 1,
+      "message": "It looks like we will always use mtk_iommu_tlb_add_flush_nosync() and mtk_iommu_tlb_sync() in pairs now. Perhaps they should be merged into one function, e.g. mtk_iommu_tlb_flush_range_sync()?\n\n(If we go with dom-\u003eflush_lock from my suggestion above, we could then just acquire and release that from the new unified function.)",
+      "revId": "0f7da6cf8edf2f824c9d9370b0f8135394616106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

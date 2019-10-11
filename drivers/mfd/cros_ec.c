@@ -210,7 +210,6 @@ static irqreturn_t ec_irq_handler(int irq, void *data) {
 static bool ec_handle_event(struct cros_ec_device *ec_dev)
 {
 	int wake_event = 1;
-	u8 event_type;
 	u32 host_event;
 	int ret;
 	bool ec_has_more_events = false;
@@ -219,11 +218,11 @@ static bool ec_handle_event(struct cros_ec_device *ec_dev)
 		ret = cros_ec_get_next_event(ec_dev);
 
 		if (ret > 0) {
-			event_type = ec_dev->event_data.event_type &
-				EC_MKBP_EVENT_TYPE_MASK;
 			ec_has_more_events =
 				ec_dev->event_data.event_type &
 					EC_MKBP_HAS_MORE_EVENTS;
+			ec_dev->event_data.event_type &=
+				EC_MKBP_EVENT_TYPE_MASK;
 			host_event = cros_ec_get_host_event(ec_dev);
 
 			/*
@@ -231,7 +230,8 @@ static bool ec_handle_event(struct cros_ec_device *ec_dev)
 			 * sub-device. Defer them, and don't report the
 			 * wakeup here.
 			 */
-			if (event_type == EC_MKBP_EVENT_SENSOR_FIFO)
+			if (ec_dev->event_data.event_type ==
+			    EC_MKBP_EVENT_SENSOR_FIFO)
 				wake_event = 0;
 			/*
 			 * Masked host-events should not count as

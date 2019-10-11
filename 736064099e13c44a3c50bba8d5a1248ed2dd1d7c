@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "467cc820_0c568683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-10-11T16:42:10Z",
+      "side": 1,
+      "message": "Since this only backports a tiny fraction of the patch I think it would be better to make this a CHROMIUM patch with it\u0027s dedicated commit message and a reference to the upstream commit.\n\nThe partial BACKPORT can cause confusion in case the full patch is needed for something else (seems unlikely in this case, but still ...), since from the git history it seems it is already there (especially if git log --oneline is used).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "736064099e13c44a3c50bba8d5a1248ed2dd1d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

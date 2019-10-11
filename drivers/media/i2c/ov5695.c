@@ -1096,6 +1096,7 @@ static int ov5695_set_ctrl(struct v4l2_ctrl *ctrl)
 					     struct ov5695, ctrl_handler);
 	struct i2c_client *client = ov5695->client;
 	s64 max;
+	u32 val_gain_read = 0;
 	int ret = 0;
 
 	/* Propagate change of current control to all related controls */
@@ -1120,8 +1121,20 @@ static int ov5695_set_ctrl(struct v4l2_ctrl *ctrl)
 				       OV5695_REG_VALUE_24BIT, ctrl->val << 4);
 		break;
 	case V4L2_CID_ANALOGUE_GAIN:
+		dev_info(&client->dev, "%s received hal analog gain value: 0x%x\n",
+			 __func__, ctrl->val);
 		ret = ov5695_write_reg(ov5695->client, OV5695_REG_ANALOG_GAIN,
 				       OV5695_REG_VALUE_08BIT, ctrl->val);
+		usleep_range(5000, 10000);
+
+		ret = ov5695_read_reg(client, OV5695_REG_ANALOG_GAIN,
+				      OV5695_REG_VALUE_08BIT, &val_gain_read);
+		if (ret) {
+			dev_err(&client->dev, "OV5695_REG_ANALOG_GAIN read failed, ret: %d\n", ret);
+			return ret;
+		}
+
+		dev_info(&client->dev, "R3509 val is %02X\n", val_gain_read);
 		break;
 	case V4L2_CID_DIGITAL_GAIN:
 		ret = ov5695_write_reg(ov5695->client, OV5695_REG_DIGI_GAIN_L,

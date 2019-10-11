@@ -25,11 +25,10 @@
 
 /* Defines for the routing bitmap in the program group manifest.
  */
-#define VIED_NCI_RBM_MAX_MUX_COUNT			42
-#define VIED_NCI_RBM_MAX_VALIDATION_RULE_COUNT		14
+#define VIED_NCI_RBM_MAX_MUX_COUNT			46
+#define VIED_NCI_RBM_MAX_VALIDATION_RULE_COUNT		16
 #define VIED_NCI_RBM_MAX_TERMINAL_DESC_COUNT		4
 #define N_PADDING_UINT8_IN_RBM_MANIFEST			2
-#define	VIED_NCI_DEVICE_ID_DDR_DMEM_DDR_DUMMY VIED_NCI_PSA_ACC_XNR_ID
 
 /* The amount of padding bytes needed to make
  * ia_css_process_s/ia_css_process_ext_s/
@@ -80,8 +79,6 @@ typedef enum {
 } vied_nci_cell_ID_t;
 
 #define VIED_NCI_N_CELL_ID (VIED_NCI_BB_ACC_TNR_ID + 1)
-
-#define VIED_NCI_DEVICE_ID_DDR_DMEM_DDR_DUMMY VIED_NCI_PSA_ACC_XNR_ID
 
 /*
  * In several places we don't need to size the look up tables for the full amount of cells

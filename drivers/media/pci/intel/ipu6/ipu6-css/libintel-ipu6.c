@@ -180,7 +180,7 @@ struct ipu_fw_isys_resp_info_abi *ipu_fw_isys_get_resp(
 	response->timestamp[0] = apiresp.timestamp[0];
 	response->timestamp[1] = apiresp.timestamp[1];
 	response->stream_handle = apiresp.stream_handle;
-	response->error_info.error = (enum ipu_fw_isys_error) apiresp.error;
+	response->error_info.error = apiresp.error;
 	response->error_info.error_details = apiresp.error_details;
 	response->pin.out_buf_id = apiresp.pin.out_buf_id;
 	response->pin.addr = apiresp.pin.addr;

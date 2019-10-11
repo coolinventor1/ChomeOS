@@ -5,6 +5,7 @@ IPU_PSYSLIB_SRC = \
 	$(IPU_PSYSLIB_ROOT_REL)/buffer/src/cpu/ia_css_output_buffer.o \
 	$(IPU_PSYSLIB_ROOT_REL)/buffer/src/cpu/ia_css_shared_buffer.o \
 	$(IPU_PSYSLIB_ROOT_REL)/client_pkg/src/ia_css_client_pkg.o \
+	$(IPU_PSYSLIB_ROOT_REL)/dai_files/ipu6v1_dai_include_host/ipu6v1_dai_host_include.o \
 	$(IPU_PSYSLIB_ROOT_REL)/dev_api_wpt/src/v1/dev_api_wpt.o \
 	$(IPU_PSYSLIB_ROOT_REL)/dev_api_wpt/src/v1/dev_api_wpt_create.o \
 	$(IPU_PSYSLIB_ROOT_REL)/dev_api_wpt/src/v1/dev_api_wpt_print.o \
@@ -31,7 +32,6 @@ IPU_PSYSLIB_SRC = \
 	$(IPU_PSYSLIB_ROOT_REL)/reg_dump/src/reg_dump_generic_bridge.o \
 	$(IPU_PSYSLIB_ROOT_REL)/routing_bitmap/src/ia_css_rbm.o \
 	$(IPU_PSYSLIB_ROOT_REL)/routing_bitmap/src/ia_css_rbm_manifest.o \
-	$(IPU_PSYSLIB_ROOT_REL)/dai_files/ipu6v1_dai_include_host/ipu6v1_dai_host_include.o \
 	$(IPU_PSYSLIB_ROOT_REL)/syscom/src/ia_css_syscom.o \
 	$(IPU_PSYSLIB_ROOT_REL)/vied_parameters/src/ia_css_terminal.o \
 	$(IPU_PSYSLIB_ROOT_REL)/vied_parameters/src/ia_css_terminal_manifest.o

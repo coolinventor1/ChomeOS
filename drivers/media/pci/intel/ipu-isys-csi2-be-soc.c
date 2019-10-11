@@ -156,8 +156,7 @@ static void csi2_be_soc_set_ffmt(struct v4l2_subdev *sd,
 				    fmt->which);
 
 #ifdef IPU_ISYS_YUV422_I420
-			struct ipu_isys_csi2_be_soc *csi2_be_soc =
-						to_ipu_isys_csi2_be_soc(sd);
+	struct ipu_isys_csi2_be_soc *csi2_be_soc = to_ipu_isys_csi2_be_soc(sd);
 #endif
 
 	if (sd->entity.pads[fmt->pad].flags & MEDIA_PAD_FL_SINK) {
@@ -213,7 +212,7 @@ void ipu_isys_csi2_be_soc_cleanup(struct ipu_isys_csi2_be_soc *csi2_be_soc)
 }
 
 int ipu_isys_csi2_be_soc_init(struct ipu_isys_csi2_be_soc *csi2_be_soc,
-			      struct ipu_isys *isys)
+			      struct ipu_isys *isys, int index)
 {
 	struct v4l2_subdev_format fmt = {
 		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
@@ -256,8 +255,7 @@ int ipu_isys_csi2_be_soc_init(struct ipu_isys_csi2_be_soc *csi2_be_soc,
 	csi2_be_soc->asd.sd.internal_ops = &csi2_be_soc_sd_internal_ops;
 
 	snprintf(csi2_be_soc->asd.sd.name, sizeof(csi2_be_soc->asd.sd.name),
-		 IPU_ISYS_ENTITY_PREFIX " CSI2 BE SOC");
-
+		 IPU_ISYS_ENTITY_PREFIX " CSI2 BE SOC %d", index);
 	v4l2_set_subdevdata(&csi2_be_soc->asd.sd, &csi2_be_soc->asd);
 
 	mutex_lock(&csi2_be_soc->asd.mutex);
@@ -269,9 +267,9 @@ int ipu_isys_csi2_be_soc_init(struct ipu_isys_csi2_be_soc *csi2_be_soc,
 	}
 
 	mutex_unlock(&csi2_be_soc->asd.mutex);
-	strlcpy(csi2_be_soc->av.vdev.name,
-		IPU_ISYS_ENTITY_PREFIX " BE SOC capture",
-		sizeof(csi2_be_soc->av.vdev.name));
+	snprintf(csi2_be_soc->av.vdev.name, sizeof(csi2_be_soc->av.vdev.name),
+		 IPU_ISYS_ENTITY_PREFIX " BE SOC capture %d", index);
+
 	/*
 	 * Pin type could be overwritten for YUV422 to I420 case, at
 	 * set_format phase

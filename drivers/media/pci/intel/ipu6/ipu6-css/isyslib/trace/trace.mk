@@ -21,14 +21,6 @@ IA_CSS_TRACE_SUPPORT = $${MODULES_DIR}/support
 IA_CSS_TRACE = $${MODULES_DIR}/trace
 
 
-ifdef XTENSA
-
-include $(MODULES_DIR)/devices/interface/$(IPU_SYSVER)/xtensa_version.mk
-ifndef XTENSA_POC
-USE_XTENSA_TRACE ?= 0
-endif
-endif
-
 IA_CSS_TRACE_INTERFACE = $(IA_CSS_TRACE)/interface
 
 ifeq ($(USE_XTENSA_TRACE), 1)

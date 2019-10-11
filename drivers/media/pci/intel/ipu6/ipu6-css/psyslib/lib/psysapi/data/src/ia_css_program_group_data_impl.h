@@ -320,6 +320,15 @@ int ia_css_frame_descriptor_print(
 		"\t%4d ]\n", frame_descriptor->plane_offsets[i]);
 
 	IA_CSS_TRACE_1(PSYSAPI_DATA, INFO,
+		"\tts_offsets[%d]: [\n", frame_plane_count);
+	for (i = 0; i < (int)frame_plane_count - 1; i++) {
+		IA_CSS_TRACE_1(PSYSAPI_DATA, INFO,
+			"\t%4d,\n", frame_descriptor->ts_offsets[i]);
+	}
+	IA_CSS_TRACE_1(PSYSAPI_DATA, INFO,
+		"\t%4d ]\n", frame_descriptor->ts_offsets[i]);
+
+	IA_CSS_TRACE_1(PSYSAPI_DATA, INFO,
 		"\tdimension[%d] = {\n", IA_CSS_N_DATA_DIMENSION);
 	for (i = 0; i < (int)IA_CSS_N_DATA_DIMENSION - 1; i++) {
 		IA_CSS_TRACE_1(PSYSAPI_DATA, INFO,

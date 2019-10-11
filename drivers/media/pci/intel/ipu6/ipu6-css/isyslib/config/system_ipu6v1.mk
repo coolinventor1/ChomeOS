@@ -28,6 +28,9 @@ USE_GPREG_DAI  = 1
 HAS_DEC400                              = 1
 USE_DEC400                              = 1
 
+# Version of DEC400 NCI
+NCI_DEC400_VERSION                 = v2
+
 # Version of VSI DEC400 utilities (VSI and proprietary together) that we use for validation
 VSI_DEC400_UTIL_VERSION                 = v2
 
@@ -45,11 +48,8 @@ FW_LOAD_DMA_INSTANCE		= NCI_DMA_EXT0
 MANIFEST_TOOL_VERSION                   = v3
 PSYS_SERVER_VERSION                     = v5
 PSYS_SERVER_EQ_CONFIGURATION_VERSION = v1
-ifneq ($(XTENSA), 1) #spc
 PSYS_DISPATCHER_VERSION                 = v1
-else #xtensa
-PSYS_DISPATCHER_VERSION                 = v1_xtensa
-endif
+
 
 ISYS_INIT_DEVICE						= v1
 PSYS_CON_MGR_TOOL_VERSION               = v2
@@ -199,7 +199,6 @@ HAS_MBR              = 1
 HAS_GDC              = 1
 HAS_STR2MMIO         = 1
 HAS_PF               = 1
-HAS_SIG2CIO          = 1
 HAS_VP				 = 0
 HAS_PMEM			 = 1
 ACB_CONTROL_INIT_VER = v2
@@ -238,6 +237,12 @@ SIM_ENGINE = hivesim
 XTENSA_ASSERT_SUPPORTED = 0
 HAS_PROGCTRLINIT_DFM_DMA_SECTIONS = 1
 CPD_RELEASE_VERSION = v1
+
+# Select CPD Sub-Partition Directory Header Version
+# v1: CSE Layout 1.6
+# v2: CSE Layout 1.7
+CPD_SUB_PARTITION_DIR_HDR_VERSION = v2
+
 PG_CONTROL_INIT_VERSION = v1
 CELL_VERSION = v1
 CELL_PROGRAM_LOAD_VERSION = v1
@@ -245,6 +250,7 @@ HAS_FW_OTF_SUPPORT = 1
 HAS_IRQ = 1
 STIMULI_EOL_MESSAGE_IN_NEW_LINE = 1
 REGMEM_ACCESS_VERSION = v1
+HAS_STREAM2GEN_LINK = 1
 ################## PLATFORM TEST VERSIONS ################
 SYSCOM_TEST_VER = v1
 REGMEM_TEST_VER = v1

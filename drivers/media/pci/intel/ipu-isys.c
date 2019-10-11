@@ -123,91 +123,6 @@ skip_unregister_subdev:
 	v4l2_device_unregister_subdev(sd);
 	return rval;
 }
-
-static int isys_register_ext_subdev(struct ipu_isys *isys,
-				    struct ipu_isys_subdev_info *sd_info)
-{
-	struct i2c_adapter *adapter;
-	struct v4l2_subdev *sd;
-	struct i2c_client *client;
-	int rval;
-	int bus;
-
-#ifdef I2C_DYNAMIC
-	bus = ipu_get_i2c_bus_id(sd_info->i2c.i2c_adapter_id,
-			sd_info->i2c.i2c_adapter_bdf,
-			sizeof(sd_info->i2c.i2c_adapter_bdf));
-	if (bus < 0) {
-		dev_err(&isys->adev->dev, "Failed to find adapter!");
-		return -ENOENT;
-	}
-#else
-	bus = sd_info->i2c.i2c_adapter_id;
-#endif
-	adapter = i2c_get_adapter(bus);
-	if (!adapter) {
-		dev_warn(&isys->adev->dev, "can't find adapter\n");
-		return -ENOENT;
-	}
-
-	dev_info(&isys->adev->dev,
-		 "creating new i2c subdev for %s (address %2.2x, bus %d)",
-		 sd_info->i2c.board_info.type, sd_info->i2c.board_info.addr,
-		 bus);
-
-	if (sd_info->csi2) {
-		dev_info(&isys->adev->dev, "sensor device on CSI port: %d\n",
-			 sd_info->csi2->port);
-		if (sd_info->csi2->port >= isys->pdata->ipdata->csi2.nports ||
-		    !isys->csi2[sd_info->csi2->port].isys) {
-			dev_warn(&isys->adev->dev, "invalid csi2 port %u\n",
-				 sd_info->csi2->port);
-			rval = -EINVAL;
-			goto skip_put_adapter;
-		}
-	} else {
-		dev_info(&isys->adev->dev, "non camera subdevice\n");
-	}
-
-	client = isys_find_i2c_subdev(adapter, sd_info);
-	if (client) {
-		dev_dbg(&isys->adev->dev, "Device exists\n");
-		rval = 0;
-		goto skip_put_adapter;
-	}
-
-	sd = v4l2_i2c_new_subdev_board(&isys->v4l2_dev, adapter,
-				       &sd_info->i2c.board_info, NULL);
-	if (!sd) {
-		dev_warn(&isys->adev->dev, "can't create new i2c subdev\n");
-		rval = -EINVAL;
-		goto skip_put_adapter;
-	}
-
-	if (!sd_info->csi2)
-		return 0;
-
-	return isys_complete_ext_device_registration(isys, sd, sd_info->csi2);
-
-skip_put_adapter:
-	i2c_put_adapter(adapter);
-
-	return rval;
-}
-
-static void isys_register_ext_subdevs(struct ipu_isys *isys)
-{
-	struct ipu_isys_subdev_pdata *spdata = isys->pdata->spdata;
-	struct ipu_isys_subdev_info **sd_info;
-
-	if (!spdata) {
-		dev_info(&isys->adev->dev, "no subdevice info provided\n");
-		return;
-	}
-	for (sd_info = spdata->subdevs; *sd_info; sd_info++)
-		isys_register_ext_subdev(isys, *sd_info);
-}
-
 static void isys_unregister_subdevices(struct ipu_isys *isys)
 {
 	const struct ipu_isys_internal_tpg_pdata *tpg =
@@ -217,7 +132,8 @@ static void isys_unregister_subdevices(struct ipu_isys *isys)
 	unsigned int i;
 
 	ipu_isys_csi2_be_cleanup(&isys->csi2_be);
-	ipu_isys_csi2_be_soc_cleanup(&isys->csi2_be_soc);
+	for (i = 0; i < NR_OF_CSI2_BE_SOC_DEV; i++)
+		ipu_isys_csi2_be_soc_cleanup(&isys->csi2_be_soc[i]);
 
 
 	for (i = 0; i < tpg->ntpgs; i++)
@@ -236,7 +152,7 @@ static int isys_register_subdevices(struct ipu_isys *isys)
 	struct ipu_isys_subdev_pdata *spdata = isys->pdata->spdata;
 	struct ipu_isys_subdev_info **sd_info;
 	DECLARE_BITMAP(csi2_enable, 32);
-	unsigned int i;
+	unsigned int i, k;
 	int rval;
 
 	/*
@@ -298,11 +214,14 @@ static int isys_register_subdevices(struct ipu_isys *isys)
 			goto fail;
 	}
 
-	rval = ipu_isys_csi2_be_soc_init(&isys->csi2_be_soc, isys);
-	if (rval) {
-		dev_info(&isys->adev->dev,
-			 "can't register soc csi2 be device\n");
-		goto fail;
+	for (k = 0; k < NR_OF_CSI2_BE_SOC_DEV; k++) {
+		rval = ipu_isys_csi2_be_soc_init(&isys->csi2_be_soc[k],
+						 isys, k);
+		if (rval) {
+			dev_info(&isys->adev->dev,
+				 "can't register csi2 soc be device %d\n", k);
+			goto fail;
+		}
 	}
 
 	rval = ipu_isys_csi2_be_init(&isys->csi2_be, isys);
@@ -325,14 +244,16 @@ static int isys_register_subdevices(struct ipu_isys *isys)
 				 "can't create link csi2 <=> csi2_be\n");
 			goto fail;
 		}
-		rval = media_create_pad_link(
-			&isys->csi2[i].asd.sd.entity, CSI2_PAD_SOURCE,
-			&isys->csi2_be_soc.asd.sd.entity,
-			CSI2_BE_SOC_PAD_SINK, 0);
-		if (rval) {
-			dev_info(&isys->adev->dev,
-				 "can't create link csi2->be_soc\n");
-			goto fail;
+		for (k = 0; k < NR_OF_CSI2_BE_SOC_DEV; k++) {
+			rval = media_create_pad_link(
+				&isys->csi2[i].asd.sd.entity, CSI2_PAD_SOURCE,
+				&isys->csi2_be_soc[k].asd.sd.entity,
+				CSI2_BE_SOC_PAD_SINK, 0);
+			if (rval) {
+				dev_info(&isys->adev->dev,
+					 "can't create link csi2->be_soc\n");
+				goto fail;
+			}
 		}
 	}
 
@@ -347,13 +268,16 @@ static int isys_register_subdevices(struct ipu_isys *isys)
 			goto fail;
 		}
 
-		rval = media_create_pad_link(
-			&isys->tpg[i].asd.sd.entity, TPG_PAD_SOURCE,
-			&isys->csi2_be_soc.asd.sd.entity, CSI2_BE_SOC_PAD_SINK, 0);
-		if (rval) {
-			dev_info(&isys->adev->dev,
-				 "can't create link tpg->be_soc\n");
-			goto fail;
+		for (k = 0; k < NR_OF_CSI2_BE_SOC_DEV; k++) {
+			rval = media_create_pad_link(
+				&isys->tpg[i].asd.sd.entity, TPG_PAD_SOURCE,
+				&isys->csi2_be_soc[k].asd.sd.entity,
+				CSI2_BE_SOC_PAD_SINK, 0);
+			if (rval) {
+				dev_info(&isys->adev->dev,
+					 "can't create link tpg->be_soc\n");
+				goto fail;
+			}
 		}
 	}
 

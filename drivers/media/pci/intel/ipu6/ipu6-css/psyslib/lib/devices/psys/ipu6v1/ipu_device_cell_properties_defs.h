@@ -17,7 +17,7 @@
 #define _IPU_DEVICE_CELL_PROPERTIES_DEFS_H_
 #ifdef XTENSA
 #define SPC0_REGS_CBUS_ADDRESS 0x118000
-#define SPC0_DMEM_CBUS_ADDRESS 0x140000
+#define SPC0_DMEM_CBUS_ADDRESS _hrt_master_to_slave_address_host_op0_to_ipu_uc_tile_ps_cioat_dm_sp
 #else
 #define SPC0_REGS_CBUS_ADDRESS 0x118000
 #define SPC0_DMEM_CBUS_ADDRESS 0x100000

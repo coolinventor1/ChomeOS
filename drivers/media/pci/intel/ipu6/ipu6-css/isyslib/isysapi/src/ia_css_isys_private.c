@@ -400,7 +400,7 @@ STORAGE_CLASS_INLINE void output_pin_payload_host_to_css(
 	output_pin_payload_css->out_buf_id =
 			output_pin_payload_host->out_buf_id;
 	output_pin_payload_css->addr = output_pin_payload_host->addr;
-#ifdef HAS_DEC400
+#if HAS_DEC400 == 1
 	output_pin_payload_css->compress = output_pin_payload_host->compress;
 #else
 	output_pin_payload_css->compress = 0;
@@ -427,7 +427,7 @@ STORAGE_CLASS_INLINE void output_pin_info_host_to_css(
 	output_pin_info_css->send_irq = output_pin_info_host->send_irq;
 	output_pin_info_css->ft = output_pin_info_host->ft;
 	output_pin_info_css->link_id = output_pin_info_host->link_id;
-#ifdef HAS_DEC400
+#if HAS_DEC400 == 1
 	output_pin_info_css->reserve_compression = output_pin_info_host->reserve_compression;
 	COMPILATION_ERROR_IF(ARRAY_SIZE(output_pin_info_css->ts_offsets) !=
 						 ARRAY_SIZE(output_pin_info_host->ts_offsets));
@@ -604,7 +604,7 @@ STORAGE_CLASS_INLINE void output_pin_payload_css_to_host(
 	output_pin_payload_host->out_buf_id =
 				output_pin_payload_css->out_buf_id;
 	output_pin_payload_host->addr = output_pin_payload_css->addr;
-#ifdef HAS_DEC400
+#if HAS_DEC400 == 1
 	output_pin_payload_host->compress = output_pin_payload_css->compress;
 #else
 	output_pin_payload_host->compress = 0;

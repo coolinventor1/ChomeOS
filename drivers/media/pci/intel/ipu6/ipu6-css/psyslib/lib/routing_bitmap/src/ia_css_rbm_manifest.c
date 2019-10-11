@@ -161,7 +161,7 @@ ia_css_rbm_manifest_check_rbm_validity(
 		if (rules[i].expected_value == 1) {
 			final_rbm = ia_css_rbm_union(final_rbm, rules[i].match);
 		} else {
-			IA_CSS_TRACE_1(RBM, INFO, "ia_css_rbm_manifest_check_rbm_validity: failes on rule %d\n", i);
+			IA_CSS_TRACE_1(RBM, INFO, "ia_css_rbm_manifest_check_rbm_validity: fails on rule %d\n", i);
 			return false;
 		}
 	}

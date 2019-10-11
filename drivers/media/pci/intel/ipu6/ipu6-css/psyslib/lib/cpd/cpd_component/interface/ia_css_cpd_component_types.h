@@ -20,6 +20,7 @@
  */
 
 #include "type_support.h"
+#include "ia_css_cpd_component_types_dep.h"
 
 #define SIZE_OF_FW_ARCH_VERSION		7
 #define SIZE_OF_SYSTEM_VERSION		11
@@ -64,30 +65,9 @@ typedef struct {
 } ia_css_header_component_t;
 
 /** Module Data Directory  = Directory Header + Directory Entry (0..n)
- * Layout Version: 1.7 - <CSE Layout 1 7 v.07>
- * 7.3.2 Sub-Partition Directory Header
+ * Sub-Partition Directory Header
+ * See 'ia_css_cpd_component_types_dep.h'
  */
-typedef struct {
-	/**< Must be 0x44504324 ("$CPD") for this version */
-	uint32_t	header_marker;
-	uint32_t	number_of_entries;
-	/**< Must be 2 for Layout 1.7
-	 * Note: Layout 2.0, 1.6, 1.5 use header version as 1
-	 */
-	uint8_t		header_version;
-	/**< Must be 1 for this version */
-	uint8_t		entry_version;
-	/**< 0x14 (20) for this version */
-	uint8_t		header_length;
-	/**< was checksum */
-	uint8_t		rsvd;
-	/**< ascii short name for the partition */
-	uint32_t	sub_partition_name;
-	/**< CRC32 checksum of entire CPD structure (Header and Entries )
-	 * (New for Layout 1.7)
-	 */
-	uint32_t	crc32_checksum;
-} ia_css_directory_header_component_t;
 
 /** Module Date Directory Entry
  * Layout Version: 1.7 - <CSE Layout 1 7 v.07>

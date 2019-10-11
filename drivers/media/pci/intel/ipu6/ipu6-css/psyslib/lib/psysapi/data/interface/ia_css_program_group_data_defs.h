@@ -218,6 +218,24 @@ typedef enum ia_css_frame_format_type {
 	/** MSB aligned version of P012*/
 	IA_CSS_DATA_FORMAT_P012_MSB,
 
+	/* Each tile is stored in consecutive addresses in DDR.
+	 * The scanning walking order within a tile is raster order
+	 * (line-by-line).
+	 */
+	/* NV12 is a semi-planar (two planes) format: A plane of 8 bit Y samples
+	 * followed by an interleaved 8 bit U/V
+	 * samples plane.
+	 */
+	IA_CSS_DATA_FORMAT_NV12_TILE,
+	/*P010 is similar to NV12, but with 10 bit values,
+	 * each stored in a 16b container (msb aligned, 6 lsb are zero).
+	 */
+	IA_CSS_DATA_FORMAT_P010_TILE,
+	/* P012 is similar to P010, but with 12 bit values,
+	 * each stored in a 16b containers (msb aligned, 4 lsb are zero).
+	 */
+	IA_CSS_DATA_FORMAT_P012_TILE,
+
 	IA_CSS_N_FRAME_FORMAT_TYPES
 } ia_css_frame_format_type_t;
 

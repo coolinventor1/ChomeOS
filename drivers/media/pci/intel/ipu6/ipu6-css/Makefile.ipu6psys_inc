@@ -9,6 +9,7 @@ IPU_PSYSLIB_INC = \
 	-I$(IPU_PSYSLIB_ROOT)/client_pkg/src \
 	-I$(IPU_PSYSLIB_ROOT)/cpd/ \
 	-I$(IPU_PSYSLIB_ROOT)/cpd/cpd_component/interface \
+	-I$(IPU_PSYSLIB_ROOT)/cpd/cpd_component/interface/v2 \
 	-I$(IPU_PSYSLIB_ROOT)/cpd/cpd_metadata/interface \
 	-I$(IPU_PSYSLIB_ROOT)/dai_files/ipu6v1_dai_include_host \
 	-I$(IPU_PSYSLIB_ROOT)/dai_files/ipu6v1_dai_include_host/default_system \

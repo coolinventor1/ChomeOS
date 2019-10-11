@@ -546,39 +546,44 @@ Terminal ID = 23
 |     5|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_SEL|        9|              14|           3|Select from LSC:<BR>001 - from LSC,<BR>010 - from Input correction,<BR>100 - from X2B
 |     6|IPU_DEVICE_GP_ISA_STATIC                |               1|                    IPU_DEVICE_GP_ISA_STATIC_DPC_DEMUX_SEL|        8|              17|           3|Select to B2B:<BR>001 - to LSC,<BR>010 - to B2B,<BR>100 - to X2B
 |     7|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL|        2|              20|           2|Select to B2B:<BR>01 - from Input Correction,<BR>10 - from B2B
-|     8|IPU_DEVICE_GP_ISA_STATIC                |               1|  IPU_DEVICE_GP_ISA_STATIC_3A_STAT_INPUT_CORR_MUX_PORT_BLK|       45|              22|           2|Stat Input correction Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
-|     9|IPU_DEVICE_GP_ISA_STATIC                |               1|                       IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL|        4|              24|           2|Select to B2B:<BR>001 - to LSC,<BR>010 - to DPC,<BR>100 - to X2B
-|    10|IPU_DEVICE_GP_ISA_STATIC                |               1|                       IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL|        3|              26|           2|Select to B2B:<BR>01 - from Input Correction,<BR>10 - from B2B
-|    11|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_LSC_DEMUX_PORT_BLK|       37|              28|           2|X2B Mux LSC Demux port block
-|    12|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_DPC_DEMUX_PORT_BLK|       38|              30|           2|X2B Mux DPC Demux port block
-|    13|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK|       39|              32|           2|X2B Mux Input Corr Demux port block
-|    14|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_ISA_SCALED_A_OUT_DEMUX_SEL|        1|              34|           2|01 - to ISL.S2V,<BR>10 - to PSA
-|    15|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_SEL|       10|              36|           3|001 - LSC,<BR>010 - X2B,<BR>100 - Input correction
-|    16|IPU_DEVICE_GP_ISA_STATIC                |               1|                    IPU_DEVICE_GP_ISA_STATIC_X2B_DEMUX_SEL|       11|              39|           3|001 - to LSC,<BR>010 - to DPC,<BR>100 - to B2B
-|    17|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_SVE_RGBIR_BP_MUX_DEMUX_SEL|       13|              42|           2|01 - Through X2B SVE RGBIR,<BR>10 - Bypass
-|    18|IPU_DEVICE_GP_ISA_STATIC                |               1|                 IPU_DEVICE_GP_ISA_STATIC_IR_DEPTH_MUX_SEL|       14|              44|           2|01 - X2B SVE RGBIR,<BR>10- X2B MD
-|    19|IPU_DEVICE_GP_ISA_STATIC                |               1|         IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL|       16|              46|           2|01 - to DOL Mux,<BR>10 - to DOL
-|    20|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL|       17|              48|           2|01 - Main Input,<BR>10 - DOL
-|    21|IPU_DEVICE_GP_ISA_STATIC                |               1|    IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK|       54|              50|           2|Main Input DOL Demux port block
-|    22|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_PAF_SRC_SEL|       15|              52|           3|001 - External; <BR>010 - DPC extracted; <BR>100 - X2B extracted
-|    23|IPU_DEVICE_GP_ISA_STATIC                |               1|              IPU_DEVICE_GP_ISA_STATIC_PAF_STREAM_SYNC_CFG|       25|              55|           4|PAF stream sync configuration
-|    24|IPU_DEVICE_GP_ISA_STATIC                |               1|               IPU_DEVICE_GP_ISA_STATIC_PAF_GDDPC_PORT_BLK|       26|              59|           2|PAF Mux GDDPC port block
-|    25|IPU_DEVICE_GP_ISA_STATIC                |               1|          IPU_DEVICE_GP_ISA_STATIC_PAF_ISA_STREAM_PORT_BLK|       27|              61|           2|PAF Mux Input ISA port block
-|    26|IPU_DEVICE_GP_ISA_STATIC                |               1|                 IPU_DEVICE_GP_ISA_STATIC_PAF_X2B_PORT_BLK|       28|              63|           2|PAF Mux X2B port block
-|    27|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_INPUT_CORR_DEMUX_PORT_BLK|       31|              65|           2|LSC Mux Input Corr Demux port block
-|    28|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_INPUT_CORR_DEMUX_PORT_BLK|       32|              67|           2|DPC Mux Input Corr Demux port block
-|    29|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_X2B_DEMUX_PORT_BLK|       36|              69|           2|LSC Mux X2B Demux port block
-|    30|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_DPC_DEMUX_PORT_BLK|       35|              71|           2|DPC Mux LSC Demux port block
-|    31|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_X2B_DEMUX_PORT_BLK|       34|              73|           2|DPC Mux X2B Demux port block
-|    32|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_LSC_DEMUX_PORT_BLK|       40|              75|           2|B2B Mux LSC Demux port block
-|    33|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_LSC_DEMUX_PORT_BLK|       33|              77|           2|DPC Mux LSC Demux port block
-|    34|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_DPC_DEMUX_PORT_BLK|       42|              79|           2|B2B Mux DPC Demux port block
-|    35|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_X2B_DEMUX_PORT_BLK|       41|              81|           2|B2B Mux X2B Demux port block
-|    36|IPU_DEVICE_GP_PSA                       |               0|                           IPU_DEVICE_GP_PSA_3_VCSC_BP_MUX|        5|              83|           2|VSCS BP mux:<BR>01 – VCSC output is chosen, 10 – BNLM output is chosen
-|    37|IPU_DEVICE_GP_PSA                       |               0|                       IPU_DEVICE_GP_PSA_2_STILLS_MODE_MUX|        1|              85|           2|Still mode mux:<BR>01 – to XNR, 10 – WB/DM
-|    38|IPU_DEVICE_GP_PSA                       |               0|                      IPU_DEVICE_GP_PSA_3_VCSC_TO_GLTM_BLK|       10|              87|           2|VCSC pixel stream to GLTM block:<BR>01 – UNBLOCK,<BR>10 – BLOCK
-|    39|IPU_DEVICE_GP_PSA                       |               0|                      IPU_DEVICE_GP_PSA_3_BNLM_TO_GLTM_BLK|       11|              89|           2|BNLM pixel stream to GLTM block:<BR>01 – UNBLOCK,<BR>10 – BLOCK
-|    40|IPU_DEVICE_GP_PSA                       |               0|                       IPU_DEVICE_GP_LBFF_V2S_1_OUTPUT_MUX|        6|              91|           3|BNLM input mux:<BR>001 – V2S_1 output,<BR>010 – ISA downscaled stream,<BR>100 – ISA orig stream
+|     8|IPU_DEVICE_GP_ISA_STATIC                |               1|          IPU_DEVICE_GP_ISA_STATIC_AWBMUX_B2B_MUX_PORT_BLK|       22|              22|           2|Stat B2B AWB Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|     9|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_AWBMUX_INPUT_CORR_PORT_BLK|       19|              24|           2|Stat Input correction AWB Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|    10|IPU_DEVICE_GP_ISA_STATIC                |               1|                       IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL|        4|              26|           2|Select to B2B:<BR>001 - to LSC,<BR>010 - to DPC,<BR>100 - to X2B
+|    11|IPU_DEVICE_GP_ISA_STATIC                |               1|           IPU_DEVICE_GP_ISA_STATIC_AFMUX_B2B_MUX_PORT_BLK|       24|              28|           2|Stat B2B AF Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|    12|IPU_DEVICE_GP_ISA_STATIC                |               1|        IPU_DEVICE_GP_ISA_STATIC_AFMUX_INPUT_CORR_PORT_BLK|       21|              30|           2|Stat Input correction AF Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|    13|IPU_DEVICE_GP_ISA_STATIC                |               1|                       IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL|        3|              32|           2|Select to B2B:<BR>01 - from Input Correction,<BR>10 - from B2B
+|    14|IPU_DEVICE_GP_ISA_STATIC                |               1|           IPU_DEVICE_GP_ISA_STATIC_AEMUX_B2B_MUX_PORT_BLK|       23|              34|           2|Stat B2B AE Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|    15|IPU_DEVICE_GP_ISA_STATIC                |               1|        IPU_DEVICE_GP_ISA_STATIC_AEMUX_INPUT_CORR_PORT_BLK|       20|              36|           2|Stat Input correction AE Mux port block:<BR>01 - UNBLOCK<BR>10 - BLOCK
+|    16|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_LSC_DEMUX_PORT_BLK|       37|              38|           2|X2B Mux LSC Demux port block
+|    17|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_DPC_DEMUX_PORT_BLK|       38|              40|           2|X2B Mux DPC Demux port block
+|    18|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK|       39|              42|           2|X2B Mux Input Corr Demux port block
+|    19|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_ISA_SCALED_A_OUT_DEMUX_SEL|        1|              44|           2|01 - to ISL.S2V,<BR>10 - to PSA
+|    20|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_X2B_MUX_SEL|       10|              46|           3|001 - LSC,<BR>010 - X2B,<BR>100 - Input correction
+|    21|IPU_DEVICE_GP_ISA_STATIC                |               1|                    IPU_DEVICE_GP_ISA_STATIC_X2B_DEMUX_SEL|       11|              49|           3|001 - to LSC,<BR>010 - to DPC,<BR>100 - to B2B
+|    22|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_SVE_RGBIR_BP_MUX_DEMUX_SEL|       13|              52|           2|01 - Through X2B SVE RGBIR,<BR>10 - Bypass
+|    23|IPU_DEVICE_GP_ISA_STATIC                |               1|                 IPU_DEVICE_GP_ISA_STATIC_IR_DEPTH_MUX_SEL|       14|              54|           2|01 - X2B SVE RGBIR,<BR>10- X2B MD
+|    24|IPU_DEVICE_GP_ISA_STATIC                |               1|         IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL|       16|              56|           2|01 - to DOL Mux,<BR>10 - to DOL
+|    25|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL|       17|              58|           2|01 - Main Input,<BR>10 - DOL
+|    26|IPU_DEVICE_GP_ISA_STATIC                |               1|    IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK|       54|              60|           2|Main Input DOL Demux port block
+|    27|IPU_DEVICE_GP_ISA_STATIC                |               1|                      IPU_DEVICE_GP_ISA_STATIC_PAF_SRC_SEL|       15|              62|           3|001 - External; <BR>010 - DPC extracted; <BR>100 - X2B extracted
+|    28|IPU_DEVICE_GP_ISA_STATIC                |               1|              IPU_DEVICE_GP_ISA_STATIC_PAF_STREAM_SYNC_CFG|       25|              65|           4|PAF stream sync configuration
+|    29|IPU_DEVICE_GP_ISA_STATIC                |               1|               IPU_DEVICE_GP_ISA_STATIC_PAF_GDDPC_PORT_BLK|       26|              69|           2|PAF Mux GDDPC port block
+|    30|IPU_DEVICE_GP_ISA_STATIC                |               1|          IPU_DEVICE_GP_ISA_STATIC_PAF_ISA_STREAM_PORT_BLK|       27|              71|           2|PAF Mux Input ISA port block
+|    31|IPU_DEVICE_GP_ISA_STATIC                |               1|                 IPU_DEVICE_GP_ISA_STATIC_PAF_X2B_PORT_BLK|       28|              73|           2|PAF Mux X2B port block
+|    32|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_INPUT_CORR_DEMUX_PORT_BLK|       31|              75|           2|LSC Mux Input Corr Demux port block
+|    33|IPU_DEVICE_GP_ISA_STATIC                |               1|IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_INPUT_CORR_DEMUX_PORT_BLK|       32|              77|           2|DPC Mux Input Corr Demux port block
+|    34|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_X2B_DEMUX_PORT_BLK|       36|              79|           2|LSC Mux X2B Demux port block
+|    35|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_LSC_MUX_DPC_DEMUX_PORT_BLK|       35|              81|           2|DPC Mux LSC Demux port block
+|    36|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_X2B_DEMUX_PORT_BLK|       34|              83|           2|DPC Mux X2B Demux port block
+|    37|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_LSC_DEMUX_PORT_BLK|       40|              85|           2|B2B Mux LSC Demux port block
+|    38|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_DPC_MUX_LSC_DEMUX_PORT_BLK|       33|              87|           2|DPC Mux LSC Demux port block
+|    39|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_DPC_DEMUX_PORT_BLK|       42|              89|           2|B2B Mux DPC Demux port block
+|    40|IPU_DEVICE_GP_ISA_STATIC                |               1|       IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_X2B_DEMUX_PORT_BLK|       41|              91|           2|B2B Mux X2B Demux port block
+|    41|IPU_DEVICE_GP_PSA                       |               0|                           IPU_DEVICE_GP_PSA_3_VCSC_BP_MUX|        5|              93|           2|VSCS BP mux:<BR>01 – VCSC output is chosen, 10 – BNLM output is chosen
+|    42|IPU_DEVICE_GP_PSA                       |               0|                       IPU_DEVICE_GP_PSA_2_STILLS_MODE_MUX|        1|              95|           2|Still mode mux:<BR>01 – to XNR, 10 – WB/DM
+|    43|IPU_DEVICE_GP_PSA                       |               0|                      IPU_DEVICE_GP_PSA_3_VCSC_TO_GLTM_BLK|       10|              97|           2|VCSC pixel stream to GLTM block:<BR>01 – UNBLOCK,<BR>10 – BLOCK
+|    44|IPU_DEVICE_GP_PSA                       |               0|                      IPU_DEVICE_GP_PSA_3_BNLM_TO_GLTM_BLK|       11|              99|           2|BNLM pixel stream to GLTM block:<BR>01 – UNBLOCK,<BR>10 – BLOCK
+|    45|IPU_DEVICE_GP_PSA                       |               0|                       IPU_DEVICE_GP_LBFF_V2S_1_OUTPUT_MUX|        6|             101|           3|BNLM input mux:<BR>001 – V2S_1 output,<BR>010 – ISA downscaled stream,<BR>100 – ISA orig stream
 
 
 
@@ -593,17 +598,13 @@ Each rule represents a certain feature/sensor/input/output selection (not a comp
 
 Select one of the following rules to setup the route to PSA:
 
-Link to source 
+Link to source
 [isa_lb.manifest_private.hpp](../src/isa_lb.manifest_private.hpp)
 
 ```cpp
-    /* Basic ISA only video & still -> DDR */
+    /* Basic ISA video & still -> DDR */
 	_rbm_manifest_cpp_class.add_rule({
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_ORIG_OUT_DEMUX_SEL)           , 0},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL)                      , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_3A_STAT_INPUT_CORR_MUX_PORT_BLK)  , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL)                       , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL)                       , 1},
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_SCALED_A_OUT_DEMUX_SEL)       , 0},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_LBFF_V2S_1_OUTPUT_MUX)       , 0},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_VCSC_BP_MUX),      1 },
@@ -612,13 +613,9 @@ Link to source
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_BNLM_TO_GLTM_BLK), 0 },
 	});
 
-	/* Basic ISA still -> direct connection to PSA still */
+	/* Basic still -> PSA still */
 	_rbm_manifest_cpp_class.add_rule({
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_ORIG_OUT_DEMUX_SEL)           , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL)                      , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_3A_STAT_INPUT_CORR_MUX_PORT_BLK)  , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL)                       , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL)                       , 1},
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_SCALED_A_OUT_DEMUX_SEL)       , 0},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_LBFF_V2S_1_OUTPUT_MUX)       , 2},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_VCSC_BP_MUX),      0 },
@@ -627,19 +624,53 @@ Link to source
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_BNLM_TO_GLTM_BLK), 1 },
 	});
 
-	/* Basic ISA video -> direct connection to PSA video */
+	/* Basic video -> PSA video */
 	_rbm_manifest_cpp_class.add_rule({
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_ORIG_OUT_DEMUX_SEL)           , 0},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL)                      , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_3A_STAT_INPUT_CORR_MUX_PORT_BLK)  , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL)                       , 1},
-			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL)                       , 1},
 			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_ISA_SCALED_A_OUT_DEMUX_SEL)       , 1},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_LBFF_V2S_1_OUTPUT_MUX)       , 1},
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_VCSC_BP_MUX),      1 },
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_2_STILLS_MODE_MUX),  0 },
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_VCSC_TO_GLTM_BLK), 1 },
 			{NVP(IPU_DEVICE_GP_PSA), NVP(IPU_DEVICE_GP_PSA_3_BNLM_TO_GLTM_BLK), 0 },
+	});
+	/* Non RGB-IR/SVE statistics */
+	_rbm_manifest_cpp_class.add_rule({
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL)                      , 1},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWBMUX_B2B_MUX_PORT_BLK)          , 0},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWBMUX_INPUT_CORR_PORT_BLK)       , 1},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL)                       , 1},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AFMUX_B2B_MUX_PORT_BLK)           , 0},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AFMUX_INPUT_CORR_PORT_BLK)        , 1},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL)                       , 1},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AEMUX_B2B_MUX_PORT_BLK)           , 0},
+			{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AEMUX_INPUT_CORR_PORT_BLK)        , 1},
+	});
+	/* RGB-IR/SVE statistics */
+	_rbm_manifest_cpp_class.add_rule({
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWB_MUX_SEL)                      , 0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWBMUX_B2B_MUX_PORT_BLK)          , 1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AWBMUX_INPUT_CORR_PORT_BLK)       , 0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AF_MUX_SEL)                       , 1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AFMUX_B2B_MUX_PORT_BLK)           , 0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AFMUX_INPUT_CORR_PORT_BLK)        , 1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AE_MUX_SEL)                       , 1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AEMUX_B2B_MUX_PORT_BLK)           , 0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_AEMUX_INPUT_CORR_PORT_BLK)        , 1},
+	});
+Select one of the following rules to enable/disable DOL:
+	/* DOL Disabled */
+	_rbm_manifest_cpp_class.add_rule({
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL),		0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL),			0},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK),	1},
+	});
+
+	/* DOL Enabled */
+	_rbm_manifest_cpp_class.add_rule({
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL),		1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL),			1},
+		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK),	0},
 	});
 
 Select one of the following rules to setup the sensor type:
@@ -721,21 +752,6 @@ Select one of the following rules to setup the sensor type:
 		{NVP(IPU_DEVICE_GP_ISA_STATIC), NVP(IPU_DEVICE_GP_ISA_STATIC_B2B_MUX_X2B_DEMUX_PORT_BLK),	1},
 	});
 
-Select one of the following rules to enable/disable DOL:
-	/* DOL Disabled */
-	_rbm_manifest_cpp_class.add_rule({
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL),		0},
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL),			0},
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK),	1},
-	});
-
-	/* DOL Enabled */
-	_rbm_manifest_cpp_class.add_rule({
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_SEL),		1},
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_DOL_MUX_SEL),			1},
-		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_MAIN_INPUT_DOL_DEMUX_PORT_BLK),	0},
-	});
-
 Select one of the following rules to setup PAF mode:
 	/* PAF_MD_INTERLEAVED */
 	_rbm_manifest_cpp_class.add_rule({
@@ -790,6 +806,8 @@ Select one of the following rules to setup PAF mode:
 		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_PAF_ISA_STREAM_PORT_BLK),		1},
 		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_PAF_X2B_PORT_BLK),			1},
 	});
+
+
 The following blockers can be blocked/unblocked according the pipe that you run:
 Note: try to block unused path to avoid pipe back pressure when you run different pipes sequentially.
 	_rbm_manifest_cpp_class.add_rule({
@@ -880,16 +898,6 @@ Note: try to block unused path to avoid pipe back pressure when you run differen
 		{NVP(IPU_DEVICE_GP_ISA_STATIC),	NVP(IPU_DEVICE_GP_ISA_STATIC_AWBMUX_B2B_MUX_PORT_BLK),		1},
 	});
 ```
-
-Use cases:
-
-|Use case                            | routing_bitmap                  |
-|------------------------------------|---------------------------------|
-|Bayer sensor ISA still only         | 0x2CD2D54D4265A91AAAAAAA454899A |
-|Bayer sensor ISA video scaled_b only| 0x2CD2D54D4265A91A6AAAAA454896A |
-|Bayer sensor ISA video full only    | 0x2CD2D54D4265A919AAAAAA454896A |
-|Bayer sensor ISA + PSA still        | 0x9332D54D4265A91AAAAAAA464899A |
-|Bayer sensor ISA + PSA video        | 0x4CD2D54D4265A92A9AAAAA454896A |
 
 
 # Compression
@@ -1380,7 +1388,7 @@ There are three types of structures used by this ISA_LB:
 
 
 
-##### routing_bitmap=0x24CCB55350996A46AAA46489
+##### routing_bitmap=0x9332D54D4265A91AA69A646489
 <table id="rbm">
   <tr>
 	<th><div>LBFF_V2S_1_OUTPUT_MUX</div></th>
@@ -1413,9 +1421,14 @@ There are three types of structures used by this ISA_LB:
 	<th><div>X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK</div></th>
 	<th><div>X2B_MUX_DPC_DEMUX_PORT_BLK</div></th>
 	<th><div>X2B_MUX_LSC_DEMUX_PORT_BLK</div></th>
+	<th><div>AEMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AEMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AE_MUX_SEL</div></th>
+	<th><div>AFMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AFMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AF_MUX_SEL</div></th>
-	<th><div>3A_STAT_INPUT_CORR_MUX_PORT_BLK</div></th>
+	<th><div>AWBMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AWBMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AWB_MUX_SEL</div></th>
 	<th><div>DPC_DEMUX_SEL</div></th>
 	<th><div>DPC_MUX_SEL</div></th>
@@ -1456,9 +1469,14 @@ There are three types of structures used by this ISA_LB:
 	<td>10</td>			<!-- X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK  -->
 	<td>10</td>			<!-- X2B_MUX_DPC_DEMUX_PORT_BLK  -->
 	<td>10</td>			<!-- X2B_MUX_LSC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- AEMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AEMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AE_MUX_SEL  -->
+	<td>10</td>			<!-- AFMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AFMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AF_MUX_SEL  -->
-	<td>10</td>			<!-- 3A_STAT_INPUT_CORR_MUX_PORT_BLK  -->
+	<td>10</td>			<!-- AWBMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AWBMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AWB_MUX_SEL  -->
 	<td>010</td>			<!-- DPC_DEMUX_SEL  -->
 	<td>001</td>			<!-- DPC_MUX_SEL  -->
@@ -1752,7 +1770,7 @@ There are three types of structures used by this ISA_LB:
 
 
 
-##### routing_bitmap=0x24CCB55350996A46AAA46489
+##### routing_bitmap=0x9332D54D4265A91AA69A646489
 <table id="rbm">
   <tr>
 	<th><div>LBFF_V2S_1_OUTPUT_MUX</div></th>
@@ -1785,9 +1803,14 @@ There are three types of structures used by this ISA_LB:
 	<th><div>X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK</div></th>
 	<th><div>X2B_MUX_DPC_DEMUX_PORT_BLK</div></th>
 	<th><div>X2B_MUX_LSC_DEMUX_PORT_BLK</div></th>
+	<th><div>AEMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AEMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AE_MUX_SEL</div></th>
+	<th><div>AFMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AFMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AF_MUX_SEL</div></th>
-	<th><div>3A_STAT_INPUT_CORR_MUX_PORT_BLK</div></th>
+	<th><div>AWBMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AWBMUX_B2B_MUX_PORT_BLK</div></th>
 	<th><div>AWB_MUX_SEL</div></th>
 	<th><div>DPC_DEMUX_SEL</div></th>
 	<th><div>DPC_MUX_SEL</div></th>
@@ -1828,9 +1851,396 @@ There are three types of structures used by this ISA_LB:
 	<td>10</td>			<!-- X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK  -->
 	<td>10</td>			<!-- X2B_MUX_DPC_DEMUX_PORT_BLK  -->
 	<td>10</td>			<!-- X2B_MUX_LSC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- AEMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AEMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AE_MUX_SEL  -->
+	<td>10</td>			<!-- AFMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AFMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AF_MUX_SEL  -->
-	<td>10</td>			<!-- 3A_STAT_INPUT_CORR_MUX_PORT_BLK  -->
+	<td>10</td>			<!-- AWBMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AWBMUX_B2B_MUX_PORT_BLK  -->
+	<td>10</td>			<!-- AWB_MUX_SEL  -->
+	<td>010</td>			<!-- DPC_DEMUX_SEL  -->
+	<td>001</td>			<!-- DPC_MUX_SEL  -->
+	<td>10</td>			<!-- ISA_ORIG_OUT_DEMUX_SEL  -->
+	<td>010</td>			<!-- B2B_MUX_SEL  -->
+	<td>010</td>			<!-- LSC_DEMUX_SEL  -->
+	<td>001</td>			<!-- LSC_MUX_SEL  -->
+	<td>001</td>			<!-- ISA_INPUT_CORR_DEMUX_SEL  -->
+  </tr>
+</table>
+
+#### Test ID: ipu6_isa_lb_still_1024x768_espa_O_P1_bypass_10bpp_GRBG_ate_in_out_compress_use_both_toolkit
+**description:** Test compression of PSA output.
+
+**usecase:** stills
+
+**compression:** (Format, Resolution/stride, bpp/bpe)
+	Input:    BAYER,  1024x768/2048,     10/16.
+	Output:   YUV420, 384x192/512,       8/8.
+
+
+|Inputs              |Active
+|:-------------------|---:
+|KERNEL_ID_GET_PAF   |<span style="color:red">No</span>
+|KERNEL_ID_GET_MEDIUM|<span style="color:red">No</span>
+|KERNEL_ID_GET_SHORT |<span style="color:red">No</span>
+|KERNEL_ID_GET_HIGH  |<span style="color:green">Yes</span>
+
+<br></br>
+
+|Outputs                               |Active
+|:-------------------------------------|---:
+|KERNEL_ID_CACHED_PARAMETER_OUT_AE_STAT|<span style="color:red">No</span>
+|KERNEL_ID_PUT                         |<span style="color:green">Yes</span>
+|KERNEL_ID_SPT_PAF                     |<span style="color:red">No</span>
+|KERNEL_ID_SPT_3A_STAT_AWB             |<span style="color:red">No</span>
+|KERNEL_ID_SPT_3A_STAT_AF              |<span style="color:red">No</span>
+|KERNEL_ID_PUT_IR_DEPTH                |<span style="color:red">No</span>
+|KERNEL_ID_PUT_VIDEO_FULL              |<span style="color:red">No</span>
+|KERNEL_ID_PUT_YUV_B                   |<span style="color:red">No</span>
+|KERNEL_ID_PUT_BAYER                   |<span style="color:red">No</span>
+|KERNEL_ID_PUT_SIS_B                   |<span style="color:red">No</span>
+|KERNEL_ID_PUT_SIS_A                   |<span style="color:red">No</span>
+
+##### kernel_bitmask=0x04017800060408400CFB117FFE1FF8
+
+<table id="keb">
+  <tr>
+	<th><div>KERNEL_ID_GET_PAF</div></th>
+	<th><div>KERNEL_ID_GET_MEDIUM</div></th>
+	<th><div>KERNEL_ID_GET_SHORT</div></th>
+	<th><div>KERNEL_ID_CACHED_PARAMETER_OUT_AE_STAT</div></th>
+	<th><div>KERNEL_ID_PUT</div></th>
+	<th><div>KERNEL_ID_SPT_PAF</div></th>
+	<th><div>KERNEL_ID_SPT_3A_STAT_AWB</div></th>
+	<th><div>KERNEL_ID_SPT_3A_STAT_AF</div></th>
+	<th><div>KERNEL_ID_PUT_IR_DEPTH</div></th>
+	<th><div>KERNEL_ID_PUT_VIDEO_FULL</div></th>
+	<th><div>KERNEL_ID_PUT_YUV_B</div></th>
+	<th><div>KERNEL_ID_PUT_BAYER</div></th>
+	<th><div>KERNEL_ID_PUT_SIS_B</div></th>
+	<th><div>KERNEL_ID_PUT_SIS_A</div></th>
+	<th><div>KERNEL_ID_LSC_GRID</div></th>
+	<th><div>KERNEL_ID_BLC_GRID</div></th>
+	<th><div>KERNEL_ID_GET_HIGH</div></th>
+	<th><div>KERNEL_ID_PROGRAM_CONTROL_INIT</div></th>
+	<th><div>KERNEL_ID_PROGRAM_INIT</div></th>
+	<th><div>KERNEL_ID_CACHED_PARAMETER_IN</div></th>
+	<th><div>KERNEL_ID_PAF</div></th>
+	<th><div>KERNEL_ID_X2B_RGBIR</div></th>
+	<th><div>KERNEL_ID_X2B_SVE</div></th>
+	<th><div>KERNEL_ID_PIXEL_FORMATTER_MEDIUM</div></th>
+	<th><div>KERNEL_ID_PIXEL_FORMATTER_SHORT</div></th>
+	<th><div>KERNEL_ID_ICA_PCLN_HDR_MEDIUM</div></th>
+	<th><div>KERNEL_ID_ICA_BLC_GLOBAL_MEDIUM</div></th>
+	<th><div>KERNEL_ID_ICA_INL_MEDIUM</div></th>
+	<th><div>KERNEL_ID_ICA_PCLN_HDR_SHORT</div></th>
+	<th><div>KERNEL_ID_ICA_BLC_GLOBAL_SHORT</div></th>
+	<th><div>KERNEL_ID_ICA_INL_SHORT</div></th>
+	<th><div>KERNEL_ID_X2B_MD</div></th>
+	<th><div>KERNEL_ID_DOL</div></th>
+	<th><div>KERNEL_ID_PADDER_ISA_SCALED_B</div></th>
+	<th><div>KERNEL_ID_PADDER_ISA_SCALED_A</div></th>
+	<th><div>KERNEL_ID_PADDER_ISA_FULL</div></th>
+	<th><div>KERNEL_ID_PADDER_ISA_ORIG</div></th>
+	<th><div>KERNEL_ID_PIXEL_FORMATTER_HIGH</div></th>
+	<th><div>KERNEL_ID_PIFCONV_SIS_B</div></th>
+	<th><div>KERNEL_ID_PIFCONV_SIS_A</div></th>
+	<th><div>KERNEL_ID_SIS_B</div></th>
+	<th><div>KERNEL_ID_SIS_A</div></th>
+	<th><div>KERNEL_ID_STRMCROP_SIS_B</div></th>
+	<th><div>KERNEL_ID_STRMCROP_SIS_A</div></th>
+	<th><div>KERNEL_ID_ESPA_B2B</div></th>
+	<th><div>KERNEL_ID_ESPA_SIS_B</div></th>
+	<th><div>KERNEL_ID_ESPA_SIS_A</div></th>
+	<th><div>KERNEL_ID_ESPA_IR_DEPTH</div></th>
+	<th><div>KERNEL_ID_ESPA_FULL_OUT</div></th>
+	<th><div>KERNEL_ID_ESPA_SCALED_B</div></th>
+	<th><div>KERNEL_ID_ESPA_SCALED_A</div></th>
+	<th><div>KERNEL_ID_ESPA_ORIG_OUT</div></th>
+	<th><div>KERNEL_ID_PIFCONV_ISA_IR_DEPTH</div></th>
+	<th><div>KERNEL_ID_PIFCONV_ISA_FULL_OUT</div></th>
+	<th><div>KERNEL_ID_PIFCONV_ISA_SCALED_B</div></th>
+	<th><div>KERNEL_ID_PIFCONV_ISA_SCALED_A</div></th>
+	<th><div>KERNEL_ID_PIFCONV_ISA_ORIG</div></th>
+	<th><div>KERNEL_ID_AF_STAT</div></th>
+	<th><div>KERNEL_ID_AE_CCM_STAT</div></th>
+	<th><div>KERNEL_ID_AE_STAT</div></th>
+	<th><div>KERNEL_ID_AWB_STAT</div></th>
+	<th><div>KERNEL_ID_R2I_DS_B</div></th>
+	<th><div>KERNEL_ID_R2I_DS_A</div></th>
+	<th><div>KERNEL_ID_R2I_SIE_GTM</div></th>
+	<th><div>KERNEL_ID_R2I_SIE_USM</div></th>
+	<th><div>KERNEL_ID_R2I_SIE_CSC</div></th>
+	<th><div>KERNEL_ID_R2I_SIE_CCM</div></th>
+	<th><div>KERNEL_ID_B2B_LCA</div></th>
+	<th><div>KERNEL_ID_B2B_WBA</div></th>
+	<th><div>KERNEL_ID_B2R_BNR</div></th>
+	<th><div>KERNEL_ID_B2R_DEMOSAIC</div></th>
+	<th><div>KERNEL_ID_GDDPC_PEXT_SAM</div></th>
+	<th><div>KERNEL_ID_GDDPC_PEXT</div></th>
+	<th><div>KERNEL_ID_GDDPC_PEXT_PEXT</div></th>
+	<th><div>KERNEL_ID_LSC_HDR</div></th>
+	<th><div>KERNEL_ID_PCLN_HDR</div></th>
+	<th><div>KERNEL_ID_BLC_GRID_OB_FF</div></th>
+	<th><div>KERNEL_ID_ICA_BLC_GLOBAL</div></th>
+	<th><div>KERNEL_ID_ICA_INL</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_GAMMASTAR_GRID</div></th>
+	<th><div>KERNEL_ID_DVS_STATS_L2</div></th>
+	<th><div>KERNEL_ID_DVS_STATS_L1</div></th>
+	<th><div>KERNEL_ID_DVS_STATS_L0</div></th>
+	<th><div>KERNEL_ID_STREAM_CROP_PSA_H</div></th>
+	<th><div>KERNEL_ID_ACM_GLIM</div></th>
+	<th><div>KERNEL_ID_ESPA_V2S_PSA_1</div></th>
+	<th><div>KERNEL_ID_ESPA</div></th>
+	<th><div>KERNEL_ID_XNR_VLF_SE</div></th>
+	<th><div>KERNEL_ID_XNR_VLF</div></th>
+	<th><div>KERNEL_ID_XNR_LFE</div></th>
+	<th><div>KERNEL_ID_XNR_LF_SE</div></th>
+	<th><div>KERNEL_ID_XNR_LF</div></th>
+	<th><div>KERNEL_ID_XNR_MF_SE</div></th>
+	<th><div>KERNEL_ID_XNR_MF</div></th>
+	<th><div>KERNEL_ID_XNR_HF_SE</div></th>
+	<th><div>KERNEL_ID_XNR_HF</div></th>
+	<th><div>KERNEL_ID_XNR_VHF</div></th>
+	<th><div>KERNEL_ID_GLTM</div></th>
+	<th><div>KERNEL_ID_VCSC</div></th>
+	<th><div>KERNEL_ID_DVS_DVS</div></th>
+	<th><div>KERNEL_ID_DVS_YBIN</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_YUV1_IEFD</div></th>
+	<th><div>KERNEL_ID_YUV1_SPLITTER</div></th>
+	<th><div>KERNEL_ID_GTC_GTM</div></th>
+	<th><div>KERNEL_ID_GTC_CSC_CDS</div></th>
+	<th><div>KERNEL_ID_GAMMASTAR</div></th>
+	<th><div>KERNEL_ID_VCA_VCR2</div></th>
+	<th><div>KERNEL_ID_ACM_ACM</div></th>
+	<th><div>KERNEL_ID_ACM_CCM</div></th>
+	<th><div>KERNEL_ID_DEMOSAIC_DEMOSAIC</div></th>
+	<th><div>KERNEL_ID_RYNR_BNLM</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+	<th><div>KERNEL_ID_SPARE</div></th>
+  </tr>
+  <tr>
+	<td>0</td>			<!-- KERNEL_ID_GET_PAF  -->
+	<td>0</td>			<!-- KERNEL_ID_GET_MEDIUM  -->
+	<td>0</td>			<!-- KERNEL_ID_GET_SHORT  -->
+	<td>0</td>			<!-- KERNEL_ID_CACHED_PARAMETER_OUT_AE_STAT  -->
+	<td>1</td>			<!-- KERNEL_ID_PUT  -->
+	<td>0</td>			<!-- KERNEL_ID_SPT_PAF  -->
+	<td>0</td>			<!-- KERNEL_ID_SPT_3A_STAT_AWB  -->
+	<td>0</td>			<!-- KERNEL_ID_SPT_3A_STAT_AF  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_IR_DEPTH  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_VIDEO_FULL  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_YUV_B  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_BAYER  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_SIS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_PUT_SIS_A  -->
+	<td>1</td>			<!-- KERNEL_ID_LSC_GRID  -->
+	<td>0</td>			<!-- KERNEL_ID_BLC_GRID  -->
+	<td>1</td>			<!-- KERNEL_ID_GET_HIGH  -->
+	<td>1</td>			<!-- KERNEL_ID_PROGRAM_CONTROL_INIT  -->
+	<td>1</td>			<!-- KERNEL_ID_PROGRAM_INIT  -->
+	<td>1</td>			<!-- KERNEL_ID_CACHED_PARAMETER_IN  -->
+	<td>0</td>			<!-- KERNEL_ID_PAF  -->
+	<td>0</td>			<!-- KERNEL_ID_X2B_RGBIR  -->
+	<td>0</td>			<!-- KERNEL_ID_X2B_SVE  -->
+	<td>0</td>			<!-- KERNEL_ID_PIXEL_FORMATTER_MEDIUM  -->
+	<td>0</td>			<!-- KERNEL_ID_PIXEL_FORMATTER_SHORT  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_PCLN_HDR_MEDIUM  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_BLC_GLOBAL_MEDIUM  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_INL_MEDIUM  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_PCLN_HDR_SHORT  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_BLC_GLOBAL_SHORT  -->
+	<td>0</td>			<!-- KERNEL_ID_ICA_INL_SHORT  -->
+	<td>0</td>			<!-- KERNEL_ID_X2B_MD  -->
+	<td>0</td>			<!-- KERNEL_ID_DOL  -->
+	<td>0</td>			<!-- KERNEL_ID_PADDER_ISA_SCALED_B  -->
+	<td>0</td>			<!-- KERNEL_ID_PADDER_ISA_SCALED_A  -->
+	<td>0</td>			<!-- KERNEL_ID_PADDER_ISA_FULL  -->
+	<td>1</td>			<!-- KERNEL_ID_PADDER_ISA_ORIG  -->
+	<td>1</td>			<!-- KERNEL_ID_PIXEL_FORMATTER_HIGH  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_SIS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_SIS_A  -->
+	<td>0</td>			<!-- KERNEL_ID_SIS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_SIS_A  -->
+	<td>0</td>			<!-- KERNEL_ID_STRMCROP_SIS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_STRMCROP_SIS_A  -->
+	<td>1</td>			<!-- KERNEL_ID_ESPA_B2B  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_SIS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_SIS_A  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_IR_DEPTH  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_FULL_OUT  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_SCALED_B  -->
+	<td>0</td>			<!-- KERNEL_ID_ESPA_SCALED_A  -->
+	<td>1</td>			<!-- KERNEL_ID_ESPA_ORIG_OUT  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_ISA_IR_DEPTH  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_ISA_FULL_OUT  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_ISA_SCALED_B  -->
+	<td>0</td>			<!-- KERNEL_ID_PIFCONV_ISA_SCALED_A  -->
+	<td>1</td>			<!-- KERNEL_ID_PIFCONV_ISA_ORIG  -->
+	<td>0</td>			<!-- KERNEL_ID_AF_STAT  -->
+	<td>0</td>			<!-- KERNEL_ID_AE_CCM_STAT  -->
+	<td>0</td>			<!-- KERNEL_ID_AE_STAT  -->
+	<td>0</td>			<!-- KERNEL_ID_AWB_STAT  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_DS_B  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_DS_A  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_SIE_GTM  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_SIE_USM  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_SIE_CSC  -->
+	<td>0</td>			<!-- KERNEL_ID_R2I_SIE_CCM  -->
+	<td>1</td>			<!-- KERNEL_ID_B2B_LCA  -->
+	<td>1</td>			<!-- KERNEL_ID_B2B_WBA  -->
+	<td>0</td>			<!-- KERNEL_ID_B2R_BNR  -->
+	<td>0</td>			<!-- KERNEL_ID_B2R_DEMOSAIC  -->
+	<td>1</td>			<!-- KERNEL_ID_GDDPC_PEXT_SAM  -->
+	<td>1</td>			<!-- KERNEL_ID_GDDPC_PEXT  -->
+	<td>1</td>			<!-- KERNEL_ID_GDDPC_PEXT_PEXT  -->
+	<td>1</td>			<!-- KERNEL_ID_LSC_HDR  -->
+	<td>1</td>			<!-- KERNEL_ID_PCLN_HDR  -->
+	<td>0</td>			<!-- KERNEL_ID_BLC_GRID_OB_FF  -->
+	<td>1</td>			<!-- KERNEL_ID_ICA_BLC_GLOBAL  -->
+	<td>1</td>			<!-- KERNEL_ID_ICA_INL  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>1</td>			<!-- KERNEL_ID_GAMMASTAR_GRID  -->
+	<td>0</td>			<!-- KERNEL_ID_DVS_STATS_L2  -->
+	<td>0</td>			<!-- KERNEL_ID_DVS_STATS_L1  -->
+	<td>0</td>			<!-- KERNEL_ID_DVS_STATS_L0  -->
+	<td>1</td>			<!-- KERNEL_ID_STREAM_CROP_PSA_H  -->
+	<td>0</td>			<!-- KERNEL_ID_ACM_GLIM  -->
+	<td>1</td>			<!-- KERNEL_ID_ESPA_V2S_PSA_1  -->
+	<td>1</td>			<!-- KERNEL_ID_ESPA  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_VLF_SE  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_VLF  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_LFE  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_LF_SE  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_LF  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_MF_SE  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_MF  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_HF_SE  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_HF  -->
+	<td>1</td>			<!-- KERNEL_ID_XNR_VHF  -->
+	<td>1</td>			<!-- KERNEL_ID_GLTM  -->
+	<td>1</td>			<!-- KERNEL_ID_VCSC  -->
+	<td>0</td>			<!-- KERNEL_ID_DVS_DVS  -->
+	<td>0</td>			<!-- KERNEL_ID_DVS_YBIN  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>1</td>			<!-- KERNEL_ID_YUV1_IEFD  -->
+	<td>1</td>			<!-- KERNEL_ID_YUV1_SPLITTER  -->
+	<td>1</td>			<!-- KERNEL_ID_GTC_GTM  -->
+	<td>1</td>			<!-- KERNEL_ID_GTC_CSC_CDS  -->
+	<td>1</td>			<!-- KERNEL_ID_GAMMASTAR  -->
+	<td>1</td>			<!-- KERNEL_ID_VCA_VCR2  -->
+	<td>1</td>			<!-- KERNEL_ID_ACM_ACM  -->
+	<td>1</td>			<!-- KERNEL_ID_ACM_CCM  -->
+	<td>1</td>			<!-- KERNEL_ID_DEMOSAIC_DEMOSAIC  -->
+	<td>1</td>			<!-- KERNEL_ID_RYNR_BNLM  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+	<td>0</td>			<!-- KERNEL_ID_SPARE  -->
+  </tr>
+</table>
+
+
+
+##### routing_bitmap=0x9332D54D4265A91AA69A646489
+<table id="rbm">
+  <tr>
+	<th><div>LBFF_V2S_1_OUTPUT_MUX</div></th>
+	<th><div>PSA_3_BNLM_TO_GLTM_BLK</div></th>
+	<th><div>PSA_3_VCSC_TO_GLTM_BLK</div></th>
+	<th><div>PSA_2_STILLS_MODE_MUX</div></th>
+	<th><div>PSA_3_VCSC_BP_MUX</div></th>
+	<th><div>B2B_MUX_X2B_DEMUX_PORT_BLK</div></th>
+	<th><div>B2B_MUX_DPC_DEMUX_PORT_BLK</div></th>
+	<th><div>DPC_MUX_LSC_DEMUX_PORT_BLK</div></th>
+	<th><div>B2B_MUX_LSC_DEMUX_PORT_BLK</div></th>
+	<th><div>DPC_MUX_X2B_DEMUX_PORT_BLK</div></th>
+	<th><div>LSC_MUX_DPC_DEMUX_PORT_BLK</div></th>
+	<th><div>LSC_MUX_X2B_DEMUX_PORT_BLK</div></th>
+	<th><div>DPC_MUX_INPUT_CORR_DEMUX_PORT_BLK</div></th>
+	<th><div>LSC_MUX_INPUT_CORR_DEMUX_PORT_BLK</div></th>
+	<th><div>PAF_X2B_PORT_BLK</div></th>
+	<th><div>PAF_ISA_STREAM_PORT_BLK</div></th>
+	<th><div>PAF_GDDPC_PORT_BLK</div></th>
+	<th><div>PAF_STREAM_SYNC_CFG</div></th>
+	<th><div>PAF_SRC_SEL</div></th>
+	<th><div>MAIN_INPUT_DOL_DEMUX_PORT_BLK</div></th>
+	<th><div>DOL_MUX_SEL</div></th>
+	<th><div>MAIN_INPUT_DOL_DEMUX_SEL</div></th>
+	<th><div>IR_DEPTH_MUX_SEL</div></th>
+	<th><div>SVE_RGBIR_BP_MUX_DEMUX_SEL</div></th>
+	<th><div>X2B_DEMUX_SEL</div></th>
+	<th><div>X2B_MUX_SEL</div></th>
+	<th><div>ISA_SCALED_A_OUT_DEMUX_SEL</div></th>
+	<th><div>X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK</div></th>
+	<th><div>X2B_MUX_DPC_DEMUX_PORT_BLK</div></th>
+	<th><div>X2B_MUX_LSC_DEMUX_PORT_BLK</div></th>
+	<th><div>AEMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AEMUX_B2B_MUX_PORT_BLK</div></th>
+	<th><div>AE_MUX_SEL</div></th>
+	<th><div>AFMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AFMUX_B2B_MUX_PORT_BLK</div></th>
+	<th><div>AF_MUX_SEL</div></th>
+	<th><div>AWBMUX_INPUT_CORR_PORT_BLK</div></th>
+	<th><div>AWBMUX_B2B_MUX_PORT_BLK</div></th>
+	<th><div>AWB_MUX_SEL</div></th>
+	<th><div>DPC_DEMUX_SEL</div></th>
+	<th><div>DPC_MUX_SEL</div></th>
+	<th><div>ISA_ORIG_OUT_DEMUX_SEL</div></th>
+	<th><div>B2B_MUX_SEL</div></th>
+	<th><div>LSC_DEMUX_SEL</div></th>
+	<th><div>LSC_MUX_SEL</div></th>
+	<th><div>ISA_INPUT_CORR_DEMUX_SEL</div></th>
+  </tr>
+  <tr>
+	<td>100</td>			<!-- LBFF_V2S_1_OUTPUT_MUX  -->
+	<td>10</td>			<!-- PSA_3_BNLM_TO_GLTM_BLK  -->
+	<td>01</td>			<!-- PSA_3_VCSC_TO_GLTM_BLK  -->
+	<td>10</td>			<!-- PSA_2_STILLS_MODE_MUX  -->
+	<td>01</td>			<!-- PSA_3_VCSC_BP_MUX  -->
+	<td>10</td>			<!-- B2B_MUX_X2B_DEMUX_PORT_BLK  -->
+	<td>01</td>			<!-- B2B_MUX_DPC_DEMUX_PORT_BLK  -->
+	<td>01</td>			<!-- DPC_MUX_LSC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- B2B_MUX_LSC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- DPC_MUX_X2B_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- LSC_MUX_DPC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- LSC_MUX_X2B_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- DPC_MUX_INPUT_CORR_DEMUX_PORT_BLK  -->
+	<td>01</td>			<!-- LSC_MUX_INPUT_CORR_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- PAF_X2B_PORT_BLK  -->
+	<td>10</td>			<!-- PAF_ISA_STREAM_PORT_BLK  -->
+	<td>10</td>			<!-- PAF_GDDPC_PORT_BLK  -->
+	<td>0001</td>			<!-- PAF_STREAM_SYNC_CFG  -->
+	<td>001</td>			<!-- PAF_SRC_SEL  -->
+	<td>10</td>			<!-- MAIN_INPUT_DOL_DEMUX_PORT_BLK  -->
+	<td>01</td>			<!-- DOL_MUX_SEL  -->
+	<td>01</td>			<!-- MAIN_INPUT_DOL_DEMUX_SEL  -->
+	<td>10</td>			<!-- IR_DEPTH_MUX_SEL  -->
+	<td>10</td>			<!-- SVE_RGBIR_BP_MUX_DEMUX_SEL  -->
+	<td>100</td>			<!-- X2B_DEMUX_SEL  -->
+	<td>100</td>			<!-- X2B_MUX_SEL  -->
+	<td>01</td>			<!-- ISA_SCALED_A_OUT_DEMUX_SEL  -->
+	<td>10</td>			<!-- X2B_MUX_INPUT_CORR_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- X2B_MUX_DPC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- X2B_MUX_LSC_DEMUX_PORT_BLK  -->
+	<td>10</td>			<!-- AEMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AEMUX_B2B_MUX_PORT_BLK  -->
+	<td>10</td>			<!-- AE_MUX_SEL  -->
+	<td>10</td>			<!-- AFMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AFMUX_B2B_MUX_PORT_BLK  -->
+	<td>10</td>			<!-- AF_MUX_SEL  -->
+	<td>10</td>			<!-- AWBMUX_INPUT_CORR_PORT_BLK  -->
+	<td>01</td>			<!-- AWBMUX_B2B_MUX_PORT_BLK  -->
 	<td>10</td>			<!-- AWB_MUX_SEL  -->
 	<td>010</td>			<!-- DPC_DEMUX_SEL  -->
 	<td>001</td>			<!-- DPC_MUX_SEL  -->

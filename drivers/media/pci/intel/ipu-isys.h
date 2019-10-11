@@ -57,6 +57,8 @@
 #define IPU_ISYS_MAX_WIDTH		16384U
 #define IPU_ISYS_MAX_HEIGHT		16384U
 
+#define NR_OF_CSI2_BE_SOC_DEV 8
+
 struct task_struct;
 
 /*
@@ -124,8 +126,7 @@ struct ipu_isys {
 	struct ipu_isys_csi2 *csi2;
 	struct ipu_isys_tpg *tpg;
 	struct ipu_isys_csi2_be csi2_be;
-	struct ipu_isys_csi2_be_soc csi2_be_soc;
-
+	struct ipu_isys_csi2_be_soc csi2_be_soc[NR_OF_CSI2_BE_SOC_DEV];
 	const struct firmware *fw;
 	struct sg_table fw_sgt;
 

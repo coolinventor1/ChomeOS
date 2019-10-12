@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8183dfe5_2edbf569",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-10-12T01:32:37Z",
+      "side": 1,
+      "message": "In this backtrace, the dom-\u003epgtlock has already got, So I have to avoid retry the lock. It seems we can not always acquire it.\n\nmtk_iommu_iotlb_sync\niommu_iotlb_gather_add_page\nmtk_iommu_tlb_flush_page_nosync\n__arm_v7s_unmap\nmtk_iommu_unmap",
+      "parentUuid": "e9d8e4f7_2d756f96",
+      "revId": "0f7da6cf8edf2f824c9d9370b0f8135394616106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dccf323e_1175e2e7",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-11T12:33:00Z",
       "side": 1,
       "message": "It looks like we will always use mtk_iommu_tlb_add_flush_nosync() and mtk_iommu_tlb_sync() in pairs now. Perhaps they should be merged into one function, e.g. mtk_iommu_tlb_flush_range_sync()?\n\n(If we go with dom-\u003eflush_lock from my suggestion above, we could then just acquire and release that from the new unified function.)",
+      "revId": "0f7da6cf8edf2f824c9d9370b0f8135394616106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7afc932_8c9df905",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-10-12T01:32:37Z",
+      "side": 1,
+      "message": "Thanks. I will use a new patch to merge them into one function.",
+      "parentUuid": "dccf323e_1175e2e7",
       "revId": "0f7da6cf8edf2f824c9d9370b0f8135394616106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

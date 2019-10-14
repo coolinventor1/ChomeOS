@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a695b6d2_0f97eb92",
+        "filename": "drivers/net/wireless/realtek/rtw88/ps.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-14T21:44:39Z",
+      "side": 1,
+      "message": "if you\u0027re exiting with a timeout, you should probably check the value one more time. As is, you\u0027ll wait up to 100ms, but if the bit gets cleared between 80 and 100 ms, you\u0027ll still print the below warning.",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "8a5208ba83fcaed5101167ab51598de883643230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

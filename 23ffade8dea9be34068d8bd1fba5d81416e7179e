@@ -34,6 +34,24 @@
       "revId": "23ffade8dea9be34068d8bd1fba5d81416e7179e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41dd1e2e_af025ba1",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-10-14T15:51:49Z",
+      "side": 0,
+      "message": "How far back does it go to? I.e. will it work with firmwares released 5 years ago? And what is the downside of keeping this check?",
+      "parentUuid": "05e29a58_9ae2a21f",
+      "revId": "23ffade8dea9be34068d8bd1fba5d81416e7179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

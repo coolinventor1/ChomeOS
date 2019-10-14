@@ -46,6 +46,30 @@
       "revId": "e5c0636e4211e908703bf500bb58e2e81e74fe4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7469948f_790da1f3",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2019-10-14T21:13:12Z",
+      "side": 1,
+      "message": "Indeed. How about dealing with it like this?\nhttps://partner-android-review.git.corp.google.com/c/kernel/private/msm-google/+/1191152/9/fs/proc/task_mmu.c\nFor me, it\u0027s straightforward.",
+      "parentUuid": "c61dc570_e9e50889",
+      "range": {
+        "startLine": 1651,
+        "startChar": 16,
+        "endLine": 1651,
+        "endChar": 29
+      },
+      "revId": "e5c0636e4211e908703bf500bb58e2e81e74fe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

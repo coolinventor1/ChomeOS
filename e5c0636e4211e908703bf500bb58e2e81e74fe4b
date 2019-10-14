@@ -22,6 +22,30 @@
       "revId": "e5c0636e4211e908703bf500bb58e2e81e74fe4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61dc570_e9e50889",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-10-14T20:37:34Z",
+      "side": 1,
+      "message": "We are under page table lock, so an LRU page can\u0027t be unmapped, freed and reused for something else.\n\nHowever, it can be isolated and therefore skipped here (i.e., false negative). But this shouldn\u0027t hurt us because reclaiming an isolated LRU page is likely to fail due to the race with the other party that isolates the page (e.g., mlock, migration, etc.).",
+      "parentUuid": "b195b6da_9612e469",
+      "range": {
+        "startLine": 1651,
+        "startChar": 16,
+        "endLine": 1651,
+        "endChar": 29
+      },
+      "revId": "e5c0636e4211e908703bf500bb58e2e81e74fe4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

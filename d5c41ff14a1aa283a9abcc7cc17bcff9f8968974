@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e57f727f_384d5aae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-14T09:08:02Z",
+      "side": 1,
+      "message": "Done. Rebased to chromeos-4.19",
+      "parentUuid": "467c7952_de4ea8ea",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bd9c22e_4c886f64",
         "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2019-10-10T06:08:48Z",
       "side": 1,
       "message": "Is there always only 1 entry in sgt?",
+      "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546780ae_06dba5e4",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-14T09:08:02Z",
+      "side": 1,
+      "message": "For the __swiotlb_sync_* case that we want to hack around, there\u0027s always only one entry.\nFor the other case, it looks like there *might* be more than one entry for __iommu_get_sgtable one. But I don\u0027t think we can properly fill in the dma_address here if there\u0027s more than one entry, and there *should* be no harm to fill the first entry?",
+      "parentUuid": "1bd9c22e_4c886f64",
       "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

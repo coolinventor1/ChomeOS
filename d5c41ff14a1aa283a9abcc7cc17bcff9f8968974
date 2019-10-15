@@ -99,6 +99,24 @@
       "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d316676_933515e6",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T04:25:03Z",
+      "side": 1,
+      "message": "Done.\n\nI originally thought that the sg_alloc_table_from_pages would already merge the contiguous entries, so the only case this could have more than one entries is when it\u0027s not contiguous.\nTo check if I understand this correctly, so this case is that the physical address are not contiguous (so sg_alloc_table_from_pages won\u0027t merge them) but it\u0027s still IOVA-contiguous from the DMA address side of view?",
+      "parentUuid": "45e99ba9_79cd563a",
+      "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

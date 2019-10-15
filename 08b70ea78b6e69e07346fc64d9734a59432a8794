@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26f590c6_011996ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-15T10:43:07Z",
+      "side": 1,
+      "message": "nit: It would be good to explain what it is useful for here.",
+      "revId": "08b70ea78b6e69e07346fc64d9734a59432a8794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

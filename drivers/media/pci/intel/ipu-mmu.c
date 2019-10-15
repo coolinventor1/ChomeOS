@@ -455,7 +455,8 @@ static size_t l2_unmap(struct iommu_domain *domain, unsigned long iova,
 }
 
 static size_t ipu_mmu_unmap(struct iommu_domain *domain,
-			    unsigned long iova, size_t size, struct iommu_iotlb_gather *iotlb_gather)
+			    unsigned long iova, size_t size,
+			    struct iommu_iotlb_gather *gather)
 {
 	return l2_unmap(domain, iova, 0, size);
 }

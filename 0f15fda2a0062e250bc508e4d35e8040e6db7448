@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "379f7f8e_e5c16ed1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T09:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f84a77b_58dc3cc0",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "0f15fda2a0062e250bc508e4d35e8040e6db7448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1e7619f_f7d95909",
         "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0f15fda2a0062e250bc508e4d35e8040e6db7448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173c668b_bb64e4af",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T09:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e7619f_f7d95909",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 40
+      },
+      "revId": "0f15fda2a0062e250bc508e4d35e8040e6db7448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

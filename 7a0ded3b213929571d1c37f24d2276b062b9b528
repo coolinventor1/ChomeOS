@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49afcdcd_0dc60c04",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-15T00:18:09Z",
+      "side": 1,
+      "message": "you should check again after the last 20ms sleep before declaring a timeout",
+      "range": {
+        "startLine": 771,
+        "startChar": 1,
+        "endLine": 771,
+        "endChar": 2
+      },
+      "revId": "7a0ded3b213929571d1c37f24d2276b062b9b528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

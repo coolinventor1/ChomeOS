@@ -373,21 +373,7 @@ int ipu_isys_vidioc_querycap(struct file *file, void *fh,
 	    | V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING
 	    | V4L2_CAP_DEVICE_CAPS;
 
-	cap->device_caps = V4L2_CAP_STREAMING;
-
-	switch (av->aq.vbq.type) {
-	case V4L2_BUF_TYPE_VIDEO_CAPTURE:
-		cap->device_caps |= V4L2_CAP_VIDEO_CAPTURE;
-		break;
-	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		cap->device_caps |= V4L2_CAP_VIDEO_CAPTURE_MPLANE;
-		break;
-	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		cap->device_caps |= V4L2_CAP_VIDEO_OUTPUT_MPLANE;
-		break;
-	default:
-		WARN_ON(1);
-	}
+	cap->device_caps = av->vdev.device_caps;
 
 	return 0;
 }
@@ -1789,19 +1775,23 @@ int ipu_isys_video_init(struct ipu_isys_video *av,
 	spin_lock_init(&av->ip.short_packet_queue_lock);
 	av->ip.isys = av->isys;
 
+	av->vdev.device_caps = V4L2_CAP_STREAMING;
 	if (pad_flags & MEDIA_PAD_FL_SINK) {
 		/* data_offset is available only for multi-plane buffers */
 		if (av->line_header_length) {
 			av->aq.vbq.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
 			ioctl_ops = &ioctl_ops_mplane;
+			av->vdev.device_caps |= V4L2_CAP_VIDEO_CAPTURE_MPLANE;
 		} else {
 			av->aq.vbq.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
 			ioctl_ops = &ioctl_ops_splane;
+			av->vdev.device_caps |= V4L2_CAP_VIDEO_CAPTURE;
 		}
 		av->vdev.vfl_dir = VFL_DIR_RX;
 	} else {
 		av->aq.vbq.type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
 		av->vdev.vfl_dir = VFL_DIR_TX;
+		av->vdev.device_caps |= V4L2_CAP_VIDEO_OUTPUT_MPLANE;
 	}
 	rval = ipu_isys_queue_init(&av->aq);
 	if (rval)

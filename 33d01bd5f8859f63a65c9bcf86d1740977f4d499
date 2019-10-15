@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8037e75_0221491b",
+        "filename": "drivers/platform/chrome/cros_ec_sensorhub_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2019-10-15T06:58:46Z",
+      "side": 1,
+      "message": "event?",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "33d01bd5f8859f63a65c9bcf86d1740977f4d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -117,6 +117,24 @@
       "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0735af_f6842889",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-15T10:41:15Z",
+      "side": 1,
+      "message": "Correct. Thanks!\n\n(In principle that\u0027s not always true for all sg_tables, but vb2_dc expects and ensures that the tables are IOVA-contiguous, so we can assume it here.)",
+      "parentUuid": "1d316676_933515e6",
+      "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

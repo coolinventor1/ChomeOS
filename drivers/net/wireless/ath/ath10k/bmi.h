@@ -38,12 +38,18 @@
 
 /* Maximum data size used for BMI transfers */
 #define BMI_MAX_DATA_SIZE	256
+#define BMI_MAX_DATA_SIZE_LONG	2048
 
-/* len = cmd + addr + length */
 #define BMI_MAX_CMDBUF_SIZE (BMI_MAX_DATA_SIZE + \
 			sizeof(u32) + \
 			sizeof(u32) + \
 			sizeof(u32))
+#define BMI_MAX_CMDBUF_SIZE_LONG (BMI_MAX_DATA_SIZE_LONG + \
+			sizeof(u32) + \
+			sizeof(u32) + \
+			sizeof(u32))
+
+#define BMI_MAX_XFERBUF_SIZE	max_t(size_t, BMI_MAX_CMDBUF_SIZE, BMI_MAX_CMDBUF_SIZE_LONG)
 
 /* BMI Commands */
 
@@ -83,65 +89,72 @@ enum bmi_cmd_id {
 
 #define ATH10K_BMI_BOARD_ID_STATUS_MASK 0xff
 
-struct bmi_cmd {
-	__le32 id; /* enum bmi_cmd_id */
-	union {
-		struct {
-		} done;
-		struct {
-			__le32 addr;
-			__le32 len;
-		} read_mem;
-		struct {
-			__le32 addr;
-			__le32 len;
-			u8 payload[0];
-		} write_mem;
-		struct {
-			__le32 addr;
-			__le32 param;
-		} execute;
-		struct {
-			__le32 addr;
-		} set_app_start;
-		struct {
-			__le32 addr;
-		} read_soc_reg;
-		struct {
-			__le32 addr;
-			__le32 value;
-		} write_soc_reg;
-		struct {
-		} get_target_info;
-		struct {
-			__le32 rom_addr;
-			__le32 ram_addr; /* or value */
-			__le32 size;
-			__le32 activate; /* 0=install, but dont activate */
-		} rompatch_install;
-		struct {
-			__le32 patch_id;
-		} rompatch_uninstall;
-		struct {
-			__le32 count;
-			__le32 patch_ids[0]; /* length of @count */
-		} rompatch_activate;
-		struct {
-			__le32 count;
-			__le32 patch_ids[0]; /* length of @count */
-		} rompatch_deactivate;
-		struct {
-			__le32 addr;
-		} lz_start;
-		struct {
-			__le32 len; /* max BMI_MAX_DATA_SIZE */
-			u8 payload[0]; /* length of @len */
-		} lz_data;
-		struct {
-			u8 name[BMI_NVRAM_SEG_NAME_SZ];
-		} nvram_process;
-		u8 payload[BMI_MAX_CMDBUF_SIZE];
+#define BMI_CMD_TMPL(PAYLOAD_SIZE)	\
+	__le32 id; /* enum bmi_cmd_id */ \
+	union { \
+		struct { \
+		} done; \
+		struct { \
+			__le32 addr; \
+			__le32 len; \
+		} read_mem; \
+		struct { \
+			__le32 addr; \
+			__le32 len; \
+			u8 payload[0]; \
+		} write_mem; \
+		struct { \
+			__le32 addr; \
+			__le32 param; \
+		} execute; \
+		struct { \
+			__le32 addr; \
+		} set_app_start; \
+		struct { \
+			__le32 addr; \
+		} read_soc_reg; \
+		struct { \
+			__le32 addr; \
+			__le32 value; \
+		} write_soc_reg; \
+		struct { \
+		} get_target_info; \
+		struct { \
+			__le32 rom_addr; \
+			__le32 ram_addr; /* or value */ \
+			__le32 size; \
+			__le32 activate; /* 0=install, but dont activate */ \
+		} rompatch_install; \
+		struct { \
+			__le32 patch_id; \
+		} rompatch_uninstall; \
+		struct { \
+			__le32 count; \
+			__le32 patch_ids[0]; /* length of @count */ \
+		} rompatch_activate; \
+		struct { \
+			__le32 count; \
+			__le32 patch_ids[0]; /* length of @count */ \
+		} rompatch_deactivate; \
+		struct { \
+			__le32 addr; \
+		} lz_start; \
+		struct { \
+			__le32 len; /* max BMI_MAX_DATA_SIZE */ \
+			u8 payload[0]; /* length of @len */ \
+		} lz_data; \
+		struct { \
+			u8 name[BMI_NVRAM_SEG_NAME_SZ]; \
+		} nvram_process; \
+		u8 payload[PAYLOAD_SIZE]; \
 	};
+
+struct bmi_cmd {
+	BMI_CMD_TMPL(BMI_MAX_DATA_SIZE);
+} __packed;
+
+struct bmi_cmd_long {
+	BMI_CMD_TMPL(BMI_MAX_DATA_SIZE_LONG);
 } __packed;
 
 union bmi_resp {

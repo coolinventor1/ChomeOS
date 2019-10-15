@@ -348,10 +348,10 @@ int ath10k_bmi_execute(struct ath10k *ar, u32 address, u32 param, u32 *result)
 
 int ath10k_bmi_lz_data(struct ath10k *ar, const void *buffer, u32 length)
 {
-	struct bmi_cmd cmd;
-	u32 hdrlen = sizeof(cmd.id) + sizeof(cmd.lz_data);
+	struct bmi_cmd *cmd;
+	const u32 hdrlen = sizeof(cmd->id) + sizeof(cmd->lz_data);
 	u32 txlen;
-	int ret;
+	int ret = 0;
 
 	ath10k_dbg(ar, ATH10K_DBG_BMI, "bmi lz data buffer 0x%pK length %d\n",
 		   buffer, length);
@@ -361,27 +361,32 @@ int ath10k_bmi_lz_data(struct ath10k *ar, const void *buffer, u32 length)
 		return -EBUSY;
 	}
 
+	cmd = kmalloc(BMI_MAX_XFERBUF_SIZE, GFP_KERNEL);
+	BUG_ON(!cmd);
+
 	while (length) {
-		txlen = min(length, BMI_MAX_DATA_SIZE - hdrlen);
+		txlen = min(length, BMI_MAX_DATA_SIZE_LONG - hdrlen);
 
 		WARN_ON_ONCE(txlen & 3);
 
-		cmd.id          = __cpu_to_le32(BMI_LZ_DATA);
-		cmd.lz_data.len = __cpu_to_le32(txlen);
-		memcpy(cmd.lz_data.payload, buffer, txlen);
+		cmd->id          = __cpu_to_le32(BMI_LZ_DATA);
+		cmd->lz_data.len = __cpu_to_le32(txlen);
+		memcpy(cmd->lz_data.payload, buffer, txlen);
 
-		ret = ath10k_hif_exchange_bmi_msg(ar, &cmd, hdrlen + txlen,
+		ret = ath10k_hif_exchange_bmi_msg(ar, cmd, hdrlen + txlen,
 						  NULL, NULL);
 		if (ret) {
 			ath10k_warn(ar, "unable to write to the device\n");
-			return ret;
+			goto end_lz_data;
 		}
 
 		buffer += txlen;
 		length -= txlen;
 	}
 
-	return 0;
+end_lz_data:
+	kfree(cmd);
+	return ret;
 }
 
 int ath10k_bmi_lz_stream_start(struct ath10k *ar, u32 address)

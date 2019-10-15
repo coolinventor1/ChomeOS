@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4b8472f5_da5b5fd3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 96
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T08:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6868388_4f1423f5",
+      "range": {
+        "startLine": 634,
+        "startChar": 2,
+        "endLine": 634,
+        "endChar": 14
+      },
+      "revId": "1c164218e129a5398907deb5bf97f4d2128c176f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da56f093_c21ab924",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 96
@@ -53,6 +77,30 @@
       "writtenOn": "2019-09-08T00:27:34Z",
       "side": 1,
       "message": "What\u0027t that pin?",
+      "range": {
+        "startLine": 635,
+        "startChar": 13,
+        "endLine": 635,
+        "endChar": 41
+      },
+      "revId": "1c164218e129a5398907deb5bf97f4d2128c176f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edaeffb_ed3eb158",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 96
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T08:20:41Z",
+      "side": 1,
+      "message": "Moved to another node and renamed.",
+      "parentUuid": "da56f093_c21ab924",
       "range": {
         "startLine": 635,
         "startChar": 13,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "d4b7af7c_6b61887f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 96
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T08:20:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8696f62_5b12e610",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 641,
+        "endChar": 15
+      },
+      "revId": "1c164218e129a5398907deb5bf97f4d2128c176f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "928cb90d_93bf622e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 96
@@ -99,6 +171,30 @@
       "writtenOn": "2019-09-08T00:27:34Z",
       "side": 1,
       "message": "And this one?",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 34
+      },
+      "revId": "1c164218e129a5398907deb5bf97f4d2128c176f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8360d78d_9fc0d8c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 96
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-15T08:20:41Z",
+      "side": 1,
+      "message": "Moved to another node and renamed.",
+      "parentUuid": "928cb90d_93bf622e",
       "range": {
         "startLine": 643,
         "startChar": 6,

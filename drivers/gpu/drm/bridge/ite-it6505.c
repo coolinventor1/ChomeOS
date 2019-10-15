@@ -1125,9 +1125,15 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return MODE_NO_INTERLACE;
 
+	if (mode->hdisplay == 1440 && mode->vdisplay == 900 &&
+	    mode->clock == 106500) {
+		DRM_INFO("ite/fixup 1440x900 mode to 1440x900 RB mode\n");
+		goto MODEOK;
+	}
 	/* Max 1200p at 5.4 Ghz, one lane */
 	if (mode->clock > MAXPCLK)
 		return MODE_CLOCK_HIGH;
+MODEOK:
 	vid->clock = mode->clock;
 
 	return MODE_OK;

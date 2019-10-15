@@ -129,6 +129,7 @@ config CROS_EC_SPI
 config CROS_EC_USBPD_NOTIFY
 	tristate "ChromeOS USB-C power delivery event notifier"
 	depends on CROS_EC
+	default y
 	help
 	  If you say Y here, you get support for USB-C PD event notifications
 	  from the ChromeOS EC. On ACPI platorms this driver will bind to the
@@ -232,7 +233,7 @@ config CROS_EC_SYSFS
 config CROS_EC_TYPEC
 	tristate "ChromeOS Embedded Controller USB Type-C class subdriver"
 	depends on TYPEC && CROS_EC_USBPD_NOTIFY
-	default n
+	default y
 	help
 	  Say Y here to enable the USB Type-C class subdriver for ChromeOS
 	  devices.

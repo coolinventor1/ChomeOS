@@ -5,6 +5,7 @@
  * Copyright 2019 Google LLC.
  */
 
+#include <linux/workqueue.h>
 #include <linux/kernel.h>
 #include <linux/kthread.h>
 #include <linux/delay.h>
@@ -19,6 +20,9 @@
 
 #define DRV_NAME "cros-ec-typec"
 
+#define SVID_DISCOVERY_MAX	16
+#define PDO_MODES 6
+
 struct port_data {
 	int port_num;
 	struct typec_port *port;
@@ -26,6 +30,8 @@ struct port_data {
 	struct usb_pd_identity p_identity;
 	struct typec_data *typec;
 	struct typec_capability caps;
+	struct typec_altmode *partner_altmodes[SVID_DISCOVERY_MAX];
+	struct delayed_work alt_mode_wq;
 };
 
 struct typec_data {
@@ -173,6 +179,76 @@ static int cros_typec_query_pd_info(struct typec_data *typec, int port_num)
 	return 0;
 }
 
+static int cros_typec_add_altmodes(struct typec_data *typec, int port_num)
+{
+	struct port_data *port;
+	struct typec_altmode_desc amode_desc;
+	struct typec_altmode *amode = NULL;
+	struct ec_params_usb_pd_get_mode_request req;
+	struct ec_params_usb_pd_get_mode_response resp;
+	int ret = 0;
+	int i;
+
+	port = typec->ports[port_num];
+	req.port = port_num;
+	req.svid_idx = 0;
+
+	do {
+		memset(&resp, 0, sizeof(resp));
+		ret = cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_GET_AMODE,
+					&req, sizeof(req), &resp, sizeof(resp));
+		if (ret < 0)
+			return ret;
+		if (!resp.svid) {
+			dev_err(typec->dev, "Port:%d No SVID data\n", port_num);
+			break;
+		}
+
+		memset(&amode_desc, 0, sizeof(amode_desc));
+		amode_desc.svid = resp.svid;
+		for (i = 0; i < PDO_MODES; i++) {
+			if (!resp.vdo[i])
+				break;
+			/* Register the alt mode here */
+			/* FIXME: Assuming one alternate mode VDO per SVID */
+			amode_desc.vdo = resp.vdo[i];
+			amode_desc.mode = i;
+			amode = typec_partner_register_altmode(port->partner,
+							&amode_desc);
+			port->partner_altmodes[req.svid_idx] = amode;
+		}
+		req.svid_idx++;
+	} while (req.svid_idx < SVID_DISCOVERY_MAX);
+
+	return 0;
+}
+
+static void alt_mode_work_func(struct work_struct *work)
+{
+	struct port_data *port = container_of(work, struct port_data,
+			alt_mode_wq.work);
+	cros_typec_add_altmodes(port->typec, port->port_num);
+}
+
+void unregister_partner(struct typec_data *typec, int port_num)
+{
+	int i;
+	struct port_data *port;
+
+	port = typec->ports[port_num];
+
+	cancel_delayed_work(&port->alt_mode_wq);
+	/* First unregister all the partner alt modes */
+	for (i = 0; i < SVID_DISCOVERY_MAX; i++) {
+		if (!port->partner_altmodes[i])
+			continue;
+		typec_unregister_altmode(port->partner_altmodes[i]);
+		port->partner_altmodes[i] = NULL;
+	}
+	typec_unregister_partner(port->partner);
+	port->partner = NULL;
+}
+
 static int cros_typec_add_partner(struct typec_data *typec, int port_num,
 		bool pd_enabled)
 {
@@ -207,8 +283,7 @@ static int cros_typec_add_partner(struct typec_data *typec, int port_num,
 	return ret;
 
 unregister_partner:
-	typec_unregister_partner(port->partner);
-	port->partner = NULL;
+	unregister_partner(typec, port_num);
 	return ret;
 }
 
@@ -238,13 +313,14 @@ static int cros_typec_set_port_params_v1(struct typec_data *typec,
 		bool pd_enabled =
 			res->enabled & PD_CTRL_RESP_ENABLED_PD_CAPABLE;
 		ret = cros_typec_add_partner(typec, port_num, pd_enabled);
-		if (!ret)
+		if (!ret) {
+			schedule_delayed_work(&port->alt_mode_wq,
+				msecs_to_jiffies(5000));
 			return ret;
+		}
 	}
-	if (!(res->enabled & PD_CTRL_RESP_ENABLED_CONNECTED) && port->partner) {
-		typec_unregister_partner(port->partner);
-		port->partner = NULL;
-	}
+	if (!(res->enabled & PD_CTRL_RESP_ENABLED_CONNECTED) && port->partner)
+		unregister_partner(typec, port_num);
 	return 0;
 }
 
@@ -387,6 +463,7 @@ static int cros_typec_probe(struct platform_device *pd)
 			goto unregister_ports;
 		}
 
+		INIT_DELAYED_WORK(&port->alt_mode_wq, alt_mode_work_func);
 		ret = typec->port_update(typec, i);
 		if (ret < 0) {
 			dev_err(dev, "Failed to update typec port %d\n", i);

@@ -550,6 +550,20 @@ static bool mtk_dpi_encoder_mode_fixup(struct drm_encoder *encoder,
 				       const struct drm_display_mode *mode,
 				       struct drm_display_mode *adjusted_mode)
 {
+	if (mode->hdisplay == 1440 && mode->vdisplay == 900 &&
+	    mode->clock == 106500) {
+		DRM_INFO("fixup 1440x900 mode to 1440x900 RB mode\n");
+		adjusted_mode->clock = 88750;
+		adjusted_mode->hdisplay = 1440;
+		adjusted_mode->hsync_start = 1488;
+		adjusted_mode->hsync_end = 1520;
+		adjusted_mode->htotal = 1600;
+		adjusted_mode->vdisplay = 900;
+		adjusted_mode->vsync_start = 903;
+		adjusted_mode->vsync_end = 909;
+		adjusted_mode->vtotal = 926;
+	}
+
 	return true;
 }
 
@@ -558,6 +572,8 @@ static void mtk_dpi_encoder_mode_set(struct drm_encoder *encoder,
 				     struct drm_display_mode *adjusted_mode)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
+
+	DRM_INFO("adjusted_mode->clock = %d\n", adjusted_mode->clock);
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }

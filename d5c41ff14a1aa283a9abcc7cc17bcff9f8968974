@@ -81,6 +81,24 @@
       "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e99ba9_79cd563a",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-15T03:36:45Z",
+      "side": 1,
+      "message": "I think we also wanted to enable cached mappings for some image buffers for some additional software processing (crrev.com/c/1816617). That would go through the IOMMU DMA ops.\n\nWe can still assign the DMA addresses ourselves here in a simple loop. Since this is vb2-dma-contig, the addresses should be IOVA-contiguous, so we can just add the size of the previous entry to obtain the DMA address of the next one.",
+      "parentUuid": "546780ae_06dba5e4",
+      "revId": "d5c41ff14a1aa283a9abcc7cc17bcff9f8968974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

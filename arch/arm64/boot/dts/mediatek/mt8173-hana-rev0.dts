@@ -23,3 +23,12 @@
 			"google,hana-rev1", "google,hana-rev0",
 			"google,hana", "mediatek,mt8173";
 };
+
+&cpu_thermal {
+	trips {
+		cpu_crit: cpu_crit@0 {
+			temperature = <100000>;
+			type = "critical";
+		};
+	};
+};

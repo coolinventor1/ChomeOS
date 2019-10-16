@@ -20,6 +20,7 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/iio/common/cros_ec_sensors_core.h>
+#include <linux/iio/events.h>
 #include <linux/iio/iio.h>
 #include <linux/kernel.h>
 #include <linux/mfd/cros_ec.h>
@@ -45,6 +46,14 @@ static const struct iio_event_spec cros_ec_activity_single_shot[] = {
 		.type = IIO_EV_TYPE_CHANGE,
 		/* significant motion trigger when we get out of still. */
 		.dir = IIO_EV_DIR_FALLING,
+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
+	 },
+};
+
+static const struct iio_event_spec cros_ec_double_tap_events[] = {
+	{
+		.type = IIO_EV_TYPE_THRESH,
+		.dir = IIO_EV_DIR_EITHER,
 		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
 	 },
 };
@@ -135,6 +144,27 @@ static int cros_ec_write_event_config(struct iio_dev *indio_dev,
 	return ret;
 }
 
+static void push_double_tap_events(struct iio_dev *indio_dev)
+{
+	u64 ev;
+
+	ev = IIO_UNMOD_EVENT_CODE(IIO_COUNT, indio_dev->num_channels - 1,
+				  IIO_EV_TYPE_THRESH, IIO_EV_DIR_RISING);
+	iio_push_event(indio_dev, ev, iio_get_time_ns(indio_dev));
+}
+
+static int cros_ec_activity_push_data(
+		struct iio_dev *indio_dev,
+		s16 *data,
+		s64 timestamp)
+{
+	uint8_t activity = data[0] & 0xFF;
+
+	if (activity & MOTIONSENSE_ACTIVITY_DOUBLE_TAP)
+		push_double_tap_events(indio_dev);
+	return cros_ec_sensors_push_data(indio_dev, data, timestamp);
+}
+
 /* Not implemented */
 static int cros_ec_read_event_value(struct iio_dev *indio_dev,
 				    const struct iio_chan_spec *chan,
@@ -189,7 +219,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	ret = cros_ec_sensors_core_init(pdev, indio_dev, true,
-			cros_ec_sensors_capture, cros_ec_sensors_push_data);
+			cros_ec_sensors_capture, cros_ec_activity_push_data);
 	if (ret)
 		return ret;
 
@@ -207,7 +237,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		return ret;
 	activities = st->core.resp->list_activities.enabled |
 		     st->core.resp->list_activities.disabled;
-	nb_activities = hweight_long(activities) + 1;
+	nb_activities = hweight_long(activities) + 2;
 
 	if (!activities)
 		return -ENODEV;
@@ -220,6 +250,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 
 	channel = &st->channels[0];
 	index = 0;
+
 	for_each_set_bit(i, &activities, BITS_PER_LONG) {
 		channel->scan_index = index;
 
@@ -252,6 +283,17 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	channel->scan_type.sign = 's';
 	channel->scan_type.realbits = 64;
 	channel->scan_type.storagebits = 64;
+	channel++;
+	index++;
+
+	/* Double Tap */
+	channel->scan_index = index;
+	channel->type = IIO_COUNT;
+	channel->event_spec = cros_ec_double_tap_events;
+	channel->num_event_specs = ARRAY_SIZE(cros_ec_double_tap_events);
+	channel->scan_type.sign = 'u';
+	channel->scan_type.realbits = 16;
+	channel->scan_type.storagebits = 16;
 
 	indio_dev->channels = st->channels;
 	indio_dev->num_channels = index + 1;

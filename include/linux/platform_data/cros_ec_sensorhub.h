@@ -49,8 +49,8 @@ struct __ec_todo_packed cros_ec_fifo_info {
 struct cros_ec_sensors_ring_sample {
 	uint8_t sensor_id;
 	uint8_t flag;
-	int16_t  vector[3];
-	s64      timestamp;
+	int16_t vector[3];
+	s64     timestamp;
 } __packed;
 
 /* State used for cros_ec_ring_fix_overflow */

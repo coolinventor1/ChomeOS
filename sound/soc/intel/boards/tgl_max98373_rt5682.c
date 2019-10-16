@@ -369,7 +369,7 @@ static struct snd_soc_dai_link tgl_max98373_rt5682_dailink[] = {
 
 /* audio machine driver */
 static struct snd_soc_card tgl_max98373_rt5682_card = {
-	.name         = "tgl_max98373_rt5682",
+	.name         = "tgl_max73rt82",
 	.owner        = THIS_MODULE,
 	.dai_link     = tgl_max98373_rt5682_dailink,
 	.num_links = ARRAY_SIZE(tgl_max98373_rt5682_dailink),

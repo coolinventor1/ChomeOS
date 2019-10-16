@@ -20,6 +20,14 @@
 #define CROS_EC_SENSOR_PDEV_MAX (CROS_EC_SENSOR_MAX + 1)
 
 /**
+ * struct cros_ec_sensor_platform - ChromeOS EC sensor platform information.
+ * @sensor_num: Id of the sensor, as reported by the EC.
+ */
+struct cros_ec_sensor_platform {
+	u8 sensor_num;
+};
+
+/**
  * struct cros_ec_sensorhub - Sensor Hub device data.
  *
  * @ec:           Embedded Controller where the hub is located.

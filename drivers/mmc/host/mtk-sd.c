@@ -977,8 +977,8 @@ static int msdc_auto_cmd_done(struct msdc_host *host, int events,
 static void msdc_track_cmd_data(struct msdc_host *host,
 				struct mmc_command *cmd, struct mmc_data *data)
 {
-	if (host->error)
-		dev_dbg(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
+	//if (host->error)
+		dev_info(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
 			__func__, cmd->opcode, cmd->arg, host->error);
 }
 
@@ -1128,6 +1128,7 @@ static void msdc_start_command(struct msdc_host *host,
 	rawcmd = msdc_cmd_prepare_raw_cmd(host, mrq, cmd);
 
 	sdr_set_bits(host->base + MSDC_INTEN, cmd_ints_mask);
+	pr_err("--mmc cmd:%d, arg:0x%x\n", cmd->opcode, cmd->arg);
 	writel(cmd->arg, host->base + SDC_ARG);
 	writel(rawcmd, host->base + SDC_CMD);
 }

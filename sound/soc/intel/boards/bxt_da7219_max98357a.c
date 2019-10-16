@@ -723,8 +723,8 @@ static int broxton_audio_probe(struct platform_device *pdev)
 				broxton_dais[i].name = "SSP0-Codec";
 				broxton_dais[i].cpus->dai_name = "SSP0 Pin";
 			}
-		}
 		broxton_dais[i].platforms = platform_component;
+		}
 	}
 
 	/* override plaform name, if required */

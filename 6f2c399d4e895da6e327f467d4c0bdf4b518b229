@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7764a83_55daeb3a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-17T21:14:50Z",
+      "side": 1,
+      "message": "Instead of this here, I would expect the following in \"mt8173-hana.dtsi\" (where all the other hana stuff is):\n\n  /* Lower temperature from 115 C to 100 C */\n  \u0026cpu_crit: {\n    temperature \u003d \u003c100000\u003e;\n  };",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "6f2c399d4e895da6e327f467d4c0bdf4b518b229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

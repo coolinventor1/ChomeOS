@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebe28591_b146dc9b",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "super nit, tab?\n\nAlso, C-style /* */ comments in the kernel, I think?",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba8ea0e_31728e05",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_ipi_msg.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "super nit again, single new line?",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6dd3f2e_34db0045",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "blank space after declaration",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80797a40_beb3b12d",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "Identation is weird.\n\nBut apart from that, it seems equivalent to:\n\nif (img_crop_right \u003e\u003d 16) {\n   img_crop_right -\u003d 16;\n}\n\n...",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d103f233_962c2d1f",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "I think this can be replaced by round_up in include/linux/kernel.h .",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3fb5607_0db7bb7b",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c57a232_14a29537",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-17T07:46:50Z",
+      "side": 1,
+      "message": "Maybe better for clarity, but technically not needed.",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -339,13 +339,6 @@
 	clock-frequency = <100000>;
 };
 
-&i2c8 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&i2c8_pins>;
-	status = "okay";
-	clock-frequency = <100000>;
-};
-
 &mipi_tx0 {
 	status = "okay";
 };
@@ -463,11 +456,23 @@
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
 		};
+		pins_reset {
+			pinmux = <PINMUX_GPIO111__FUNC_GPIO111>;
+			output-low;
+		};
 	};
 
 	camera_pins_cam1_mclk_on: cam1@2 {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+		};
+		pins_reset {
+			pinmux = <PINMUX_GPIO109__FUNC_GPIO109>;
+			output-low;
+		};
+		pins_powerdown {
+			pinmux = <PINMUX_GPIO107__FUNC_GPIO107>;
+			output-high;
 		};
 	};
 

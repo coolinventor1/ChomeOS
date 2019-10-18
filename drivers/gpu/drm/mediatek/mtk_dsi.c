@@ -672,6 +672,13 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_disable_engine_clk;
 	}
 
+	if (dsi->panel) {
+		if (drm_panel_prepare_power(dsi->panel)) {
+			DRM_ERROR("failed to prepare power the panel\n");
+			goto err_disable_digital_clk;
+		}
+	}
+
 	mtk_dsi_enable(dsi);
 
 	if (dsi->driver_data->has_shadow_ctl)
@@ -701,6 +708,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	}
 
 	return 0;
+
+err_prepare_power:
+	if (dsi->panel) {
+		if (drm_panel_unprepare_power(dsi->panel))
+			DRM_ERROR("failed to unprepare power the panel\n");
+	}
 err_disable_digital_clk:
 	clk_disable_unprepare(dsi->digital_clk);
 err_disable_engine_clk:
@@ -748,6 +761,11 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	clk_disable_unprepare(dsi->digital_clk);
 
 	phy_power_off(dsi->phy);
+
+	if (dsi->panel) {
+		if (drm_panel_unprepare_power(dsi->panel))
+			DRM_ERROR("failed to unprepare power the panel\n");
+	}
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)

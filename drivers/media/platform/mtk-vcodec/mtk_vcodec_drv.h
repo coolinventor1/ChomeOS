@@ -361,6 +361,8 @@ struct mtk_vcodec_enc_pdata {
 
 	bool uses_ext;
 	bool supports_vp8;
+	unsigned long min_bitrate;
+	unsigned long max_bitrate;
 };
 
 /**

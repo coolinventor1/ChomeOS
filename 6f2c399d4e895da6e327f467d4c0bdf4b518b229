@@ -22,6 +22,30 @@
       "revId": "6f2c399d4e895da6e327f467d4c0bdf4b518b229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d1f6ad_80099b69",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-10-18T01:35:11Z",
+      "side": 1,
+      "message": "Won\u0027t this CL (and diander\u0027s suggestion) affect *all* hana devices?\n\nIf this is truly only required for a particular oak/hana derivative, we should endeavor to scope this change to just where it is required.\n\nTo do so, I think we should first investigate creating a new .dts, inheriting from hana-rev0, with just this temperature change.  This may require a new SKU strapping \u0026 corresponding BIOS change, so please loop in jwerner@.",
+      "parentUuid": "d7764a83_55daeb3a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "6f2c399d4e895da6e327f467d4c0bdf4b518b229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bebab628_d37a79f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-18T12:14:11Z",
+      "side": 1,
+      "message": "We\u0027re going to need far more details in the commit message.",
+      "revId": "ee05d8977c7373eb4cb657f441853bc68448057e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3138c69e_f9fffc51",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-18T12:14:11Z",
+      "side": 1,
+      "message": "support_rb is u8, so if you want this, use `? 1 : 0;`",
+      "range": {
+        "startLine": 2031,
+        "startChar": 43,
+        "endLine": 2031,
+        "endChar": 55
+      },
+      "revId": "ee05d8977c7373eb4cb657f441853bc68448057e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2edee7_d77e0617",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-18T12:14:11Z",
+      "side": 1,
+      "message": "if (closure.support_rb \u003e\u003d 0)\n   return closure.support_rb;",
+      "range": {
+        "startLine": 2046,
+        "startChar": 0,
+        "endLine": 2048,
+        "endChar": 28
+      },
+      "revId": "ee05d8977c7373eb4cb657f441853bc68448057e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

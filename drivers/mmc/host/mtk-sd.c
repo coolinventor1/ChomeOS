@@ -569,6 +569,8 @@ static void msdc_reset_hw(struct msdc_host *host)
 static void msdc_cmd_next(struct msdc_host *host,
 		struct mmc_request *mrq, struct mmc_command *cmd);
 
+static int mmc_test_hs400_tune(struct mmc_card *card);
+
 static const u32 cmd_ints_mask = MSDC_INTEN_CMDRDY | MSDC_INTEN_RSPCRCERR |
 			MSDC_INTEN_CMDTMO | MSDC_INTEN_ACMDRDY |
 			MSDC_INTEN_ACMDCRCERR | MSDC_INTEN_ACMDTMO;
@@ -1992,6 +1994,7 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 				     MSDC_IOCON_DSPL | MSDC_IOCON_W_DSPL);
 			msdc_set_data_delay(host, 0);
 		}
+		mmc_test_hs400_tune(mmc->card);
 		goto tune_done;
 	}
 	if (host->hs400_mode &&
@@ -2020,6 +2023,249 @@ tune_done:
 				EMMC_TOP_CMD);
 	}
 	return ret;
+}
+
+static u32 get_final_delay(struct msdc_host *host, u32 delay)
+{
+        int start = 0, len = 0;
+        int start_final = 0, len_final = 0;
+        u8 final_phase = 0xff;
+
+        if (delay == 0) {
+                dev_err(host->dev, "phase error: [map:%x]\n", delay);
+                return final_phase;
+        }
+
+        while (start < PAD_DELAY_MAX) {
+                len = get_delay_len(delay, start);
+                if (len_final < len) {
+                        start_final = start;
+                        len_final = len;
+                }
+                start += len ? len : 1;
+                if (len >= 8 && start_final < 4)
+                        break;
+        }
+
+        /* The rule is that to find the smallest delay cell */
+        if (start_final == 0)
+                final_phase = (start_final + len_final / 3) % PAD_DELAY_MAX;
+        else
+                final_phase = (start_final + len_final / 2) % PAD_DELAY_MAX;
+        dev_err(host->dev, "phase: [map:%x] [maxlen:%d] [final:%d]\n",
+                delay, len_final, final_phase);
+
+        return final_phase;
+}
+
+static void mmc_test_prepare_mrq(struct mmc_card *card,
+        struct mmc_request *mrq, struct scatterlist *sg, unsigned sg_len,
+        unsigned dev_addr, unsigned blocks, unsigned blksz, int write)
+{
+        WARN_ON(!mrq || !mrq->cmd || !mrq->data || !mrq->stop);
+
+        if (blocks > 1) {
+                mrq->cmd->opcode = write ?
+                        MMC_WRITE_MULTIPLE_BLOCK : MMC_READ_MULTIPLE_BLOCK;
+        } else {
+                mrq->cmd->opcode = write ?
+                        MMC_WRITE_BLOCK : MMC_READ_SINGLE_BLOCK;
+        }
+
+        mrq->cmd->arg = dev_addr;
+        if (!mmc_card_blockaddr(card))
+                mrq->cmd->arg <<= 9;
+
+        mrq->cmd->flags = MMC_RSP_R1 | MMC_CMD_ADTC;
+
+        if (blocks == 1)
+                mrq->stop = NULL;
+        else {
+                mrq->stop->opcode = MMC_STOP_TRANSMISSION;
+                mrq->stop->arg = 0;
+                mrq->stop->flags = MMC_RSP_R1B | MMC_CMD_AC;
+        }
+
+        mrq->data->blksz = blksz;
+        mrq->data->blocks = blocks;
+        mrq->data->flags = write ? MMC_DATA_WRITE : MMC_DATA_READ;
+        mrq->data->sg = sg;
+        mrq->data->sg_len = sg_len;
+
+        mmc_set_data_timeout(mrq->data, card);
+}
+
+static int mmc_test_busy(struct mmc_command *cmd)
+{
+        return !(cmd->resp[0] & R1_READY_FOR_DATA) ||
+                (R1_CURRENT_STATE(cmd->resp[0]) == R1_STATE_PRG);
+}
+
+static int mmc_test_wait_busy(struct mmc_card *card)
+{
+        int ret, busy;
+        struct mmc_command cmd = {0};
+        struct msdc_host *host = mmc_priv(card->host);
+
+        busy = 0;
+        do {
+                memset(&cmd, 0, sizeof(struct mmc_command));
+
+                cmd.opcode = MMC_SEND_STATUS;
+                cmd.arg = card->rca << 16;
+                cmd.flags = MMC_RSP_R1 | MMC_CMD_AC;
+
+                ret = mmc_wait_for_cmd(card->host, &cmd, 0);
+                if (ret)
+                        break;
+
+                if (!busy && mmc_test_busy(&cmd)) {
+                        busy = 1;
+                        if (card->host->caps & MMC_CAP_WAIT_WHILE_BUSY)
+                                dev_info(host->dev, "Warning: Host not wait for busy state\n");
+                }
+        } while (mmc_test_busy(&cmd));
+
+        return ret;
+}
+
+static int mmc_test_check_result(struct mmc_card *card,
+                                 struct mmc_request *mrq)
+{
+        int ret;
+
+        WARN_ON(!mrq || !mrq->cmd || !mrq->data);
+
+        ret = 0;
+
+        if (!ret && mrq->cmd->error)
+                ret = mrq->cmd->error;
+        if (!ret && mrq->data->error)
+                ret = mrq->data->error;
+        if (!ret && mrq->stop && mrq->stop->error)
+                ret = mrq->stop->error;
+        if (!ret && mrq->data->bytes_xfered !=
+                mrq->data->blocks * mrq->data->blksz)
+                ret = RESULT_FAIL;
+
+        if (ret == -EINVAL)
+                ret = RESULT_UNSUP_HOST;
+
+        return ret;
+}
+
+static int mmc_test_simple_transfer(struct mmc_card *card,
+        struct scatterlist *sg, unsigned sg_len, unsigned dev_addr,
+        unsigned blocks, unsigned blksz, int write)
+{
+        struct mmc_request mrq = {0};
+        struct mmc_command cmd = {0};
+        struct mmc_command stop = {0};
+        struct mmc_data data = {0};
+
+        mrq.cmd = &cmd;
+        mrq.data = &data;
+        mrq.stop = &stop;
+        mmc_test_prepare_mrq(card, &mrq, sg, sg_len, dev_addr,
+                blocks, blksz, write);
+
+        mmc_wait_for_req(card->host, &mrq);
+
+        mmc_test_wait_busy(card);
+
+        return mmc_test_check_result(card, &mrq);
+}
+
+static int mmc_test_hs400_tune(struct mmc_card *card)
+{
+        int ret;
+        struct scatterlist sg;
+        int i;
+        u32 val;
+        u32 result = 0;
+        u32 final_dly1;
+        u32 final_dly3;
+        u8 *data_buf;
+        struct msdc_host *host;
+
+	if(!card)
+		return 0;
+
+	host = mmc_priv(card->host);
+
+        data_buf = kzalloc(512, GFP_KERNEL);
+        if (!data_buf)
+                return -ENOMEM;
+
+        ret = mmc_set_blocklen(card, 512);
+        if (ret)
+                return ret;
+
+        mmc_retune_disable(card->host);
+
+        sg_init_one(&sg, data_buf, 512);
+
+        //pm_runtime_get_sync(host->dev);
+        dev_err(host->dev, "HS400 DS Tuning\n");
+        //sdr_set_field(host->base + tune_reg, (0x3f << 8), 0x27);
+	if (host->top_base)
+		dev_err(host->dev, "EMMC50_PAD_DS_TUNE %08x.\n", readl(host->top_base + EMMC50_PAD_DS_TUNE));
+	else
+		dev_err(host->dev, "PAD_DS_TUNE %08x.\n", readl(host->base + PAD_DS_TUNE));
+        for (i = 0; i < 32; i++) {
+		if (host->top_base)
+			sdr_set_field(host->top_base + EMMC50_PAD_DS_TUNE, PAD_DS_TUNE_DLY1, i);
+		else
+			sdr_set_field(host->base + PAD_DS_TUNE, PAD_DS_TUNE_DLY1, i);
+                ret = mmc_test_simple_transfer(card, &sg, 1, 0, 1, 512, 0);
+                if (!ret)
+                        result |= (1 << i);
+        }
+        dev_err(host->dev, "Result of HS400 DS tune DLY1: %x\n", result);
+        final_dly1 = get_final_delay(host, result);
+        if (final_dly1 == 0xff) {
+                dev_err(host->dev, "Failed to get DLY1 delay!\n");
+                goto done;
+        }
+	if (host->top_base)
+		sdr_set_field(host->top_base + EMMC50_PAD_DS_TUNE, PAD_DS_TUNE_DLY1, final_dly1);
+	else
+		sdr_set_field(host->base + PAD_DS_TUNE, PAD_DS_TUNE_DLY1, final_dly1);
+        result = 0;
+        for (i = 0; i < 32; i++) {
+		if (host->top_base)
+			sdr_set_field(host->top_base + EMMC50_PAD_DS_TUNE, PAD_DS_TUNE_DLY3, i);
+		else
+			sdr_set_field(host->base + PAD_DS_TUNE, PAD_DS_TUNE_DLY3, i);
+                ret = mmc_test_simple_transfer(card, &sg, 1, 0, 1, 512, 0);
+                if (!ret)
+                        result |= (1 << i);
+        }
+        dev_err(host->dev, "Result of HS400 DS tune DLY3: %x\n", result);
+        final_dly3 = get_final_delay(host, result);
+        if (final_dly3 == 0xff) {
+                dev_err(host->dev, "Failed to get DLY3 delay!\n");
+                goto done;
+        }
+	if (host->top_base)
+		sdr_set_field(host->top_base + EMMC50_PAD_DS_TUNE, PAD_DS_TUNE_DLY3, final_dly3);
+	else
+		sdr_set_field(host->base + PAD_DS_TUNE, PAD_DS_TUNE_DLY3, final_dly3);
+        val = readl(host->base + PAD_DS_TUNE);
+        dev_err(host->dev, "Fianl PAD_DS_TUNE: 0x%x\n", val);
+        dev_err(host->dev, "PAD_TUNE %08x.\n",
+                        readl(host->base + tune_reg));
+	if (host->top_base)
+		writel(host->hs400_ds_delay,
+		       host->top_base + EMMC50_PAD_DS_TUNE);
+	else
+		writel(host->hs400_ds_delay, host->base + PAD_DS_TUNE);
+        //pm_runtime_mark_last_busy(host->dev);
+        //pm_runtime_put_autosuspend(host->dev);
+        mmc_retune_enable(card->host);
+
+done:
+        return 0;
 }
 
 static int msdc_prepare_hs400_tuning(struct mmc_host *mmc, struct mmc_ios *ios)

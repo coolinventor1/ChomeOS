@@ -51,14 +51,33 @@ irqfd_inject(struct work_struct *work)
 		container_of(work, struct kvm_kernel_irqfd, inject);
 	struct kvm *kvm = irqfd->kvm;
 
-	if (!irqfd->resampler) {
+	if (!irqfd->resampler && !irqfd->eventfd_deassert) {
 		kvm_set_irq(kvm, KVM_USERSPACE_IRQ_SOURCE_ID, irqfd->gsi, 1,
 				false);
 		kvm_set_irq(kvm, KVM_USERSPACE_IRQ_SOURCE_ID, irqfd->gsi, 0,
 				false);
-	} else
-		kvm_set_irq(kvm, KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID,
+	} else {
+		kvm_set_irq(kvm, irqfd->eventfd_deassert ?
+			    KVM_USERSPACE_IRQ_SOURCE_ID : KVM_IRQFD_RESAMPLE_IRQ_SOURCE_ID,
 			    irqfd->gsi, 1, false);
+		if (irqfd->eventfd_deassert) {
+			__u64 unused;
+			eventfd_ctx_read(irqfd->eventfd, true, &unused);
+		}
+	}
+}
+
+static void
+irqfd_inject_deassert(struct work_struct *work)
+{
+	struct kvm_kernel_irqfd *irqfd =
+                container_of(work, struct kvm_kernel_irqfd, inject_deassert);
+	struct kvm *kvm = irqfd->kvm;
+	__u64 unused;
+
+	kvm_set_irq(kvm, KVM_USERSPACE_IRQ_SOURCE_ID, irqfd->gsi, 0,
+		    false);
+	eventfd_ctx_read(irqfd->eventfd_deassert, true, &unused);
 }
 
 /*
@@ -130,12 +149,16 @@ irqfd_shutdown(struct work_struct *work)
 	 * further events.
 	 */
 	eventfd_ctx_remove_wait_queue(irqfd->eventfd, &irqfd->wait, &cnt);
+	if (irqfd->eventfd_deassert)
+		eventfd_ctx_remove_wait_queue(irqfd->eventfd_deassert, &irqfd->wait_deassert, &cnt);
 
 	/*
 	 * We know no new events will be scheduled at this point, so block
 	 * until all previously outstanding events have completed
 	 */
 	flush_work(&irqfd->inject);
+	if (irqfd->eventfd_deassert)
+		flush_work(&irqfd->inject_deassert);
 
 	if (irqfd->resampler) {
 		irqfd_resampler_shutdown(irqfd);
@@ -149,6 +172,8 @@ irqfd_shutdown(struct work_struct *work)
 	irq_bypass_unregister_consumer(&irqfd->consumer);
 #endif
 	eventfd_ctx_put(irqfd->eventfd);
+	if (irqfd->eventfd_deassert)
+		eventfd_ctx_put(irqfd->eventfd_deassert);
 	kfree(irqfd);
 }
 
@@ -188,11 +213,8 @@ int __attribute__((weak)) kvm_arch_set_irq_inatomic(
  * Called with wqh->lock held and interrupts disabled
  */
 static int
-irqfd_wakeup(wait_queue_t *wait, unsigned mode, int sync, void *key)
+irqfd_wakeup_common(struct kvm_kernel_irqfd *irqfd, unsigned long flags, int assert)
 {
-	struct kvm_kernel_irqfd *irqfd =
-		container_of(wait, struct kvm_kernel_irqfd, wait);
-	unsigned long flags = (unsigned long)key;
 	struct kvm_kernel_irq_routing_entry irq;
 	struct kvm *kvm = irqfd->kvm;
 	unsigned seq;
@@ -204,11 +226,10 @@ irqfd_wakeup(wait_queue_t *wait, unsigned mode, int sync, void *key)
 			seq = read_seqcount_begin(&irqfd->irq_entry_sc);
 			irq = irqfd->irq_entry;
 		} while (read_seqcount_retry(&irqfd->irq_entry_sc, seq));
-		/* An event has been signaled, inject an interrupt */
-		if (kvm_arch_set_irq_inatomic(&irq, kvm,
-					      KVM_USERSPACE_IRQ_SOURCE_ID, 1,
-					      false) == -EWOULDBLOCK)
-			schedule_work(&irqfd->inject);
+		if (!assert || kvm_arch_set_irq_inatomic(&irq, kvm,
+							 KVM_USERSPACE_IRQ_SOURCE_ID, 1,
+							 false) == -EWOULDBLOCK)
+			schedule_work(assert ? &irqfd->inject : &irqfd->inject_deassert);
 		srcu_read_unlock(&kvm->irq_srcu, idx);
 	}
 
@@ -236,6 +257,24 @@ irqfd_wakeup(wait_queue_t *wait, unsigned mode, int sync, void *key)
 	return 0;
 }
 
+static int
+irqfd_wakeup_assert(wait_queue_t *wait, unsigned mode, int sync, void *key)
+{
+	struct kvm_kernel_irqfd *irqfd =
+		container_of(wait, struct kvm_kernel_irqfd, wait);
+	unsigned long flags = (unsigned long)key;
+	return irqfd_wakeup_common(irqfd, flags, true);
+}
+
+static int
+irqfd_wakeup_deassert(wait_queue_t *wait, unsigned mode, int sync, void *key)
+{
+	struct kvm_kernel_irqfd *irqfd =
+		container_of(wait, struct kvm_kernel_irqfd, wait_deassert);
+	unsigned long flags = (unsigned long)key;
+	return irqfd_wakeup_common(irqfd, flags, false);
+}
+
 static void
 irqfd_ptable_queue_proc(struct file *file, wait_queue_head_t *wqh,
 			poll_table *pt)
@@ -243,6 +282,15 @@ irqfd_ptable_queue_proc(struct file *file, wait_queue_head_t *wqh,
 	struct kvm_kernel_irqfd *irqfd =
 		container_of(pt, struct kvm_kernel_irqfd, pt);
 	add_wait_queue(wqh, &irqfd->wait);
+}
+
+static void
+irqfd_ptable_queue_deassert_proc(struct file *file, wait_queue_head_t *wqh,
+				 poll_table *pt)
+{
+	struct kvm_kernel_irqfd *irqfd =
+		container_of(pt, struct kvm_kernel_irqfd, pt_deassert);
+        add_wait_queue(wqh, &irqfd->wait_deassert);
 }
 
 /* Must be called under irqfds.lock */
@@ -288,8 +336,8 @@ static int
 kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 {
 	struct kvm_kernel_irqfd *irqfd, *tmp;
-	struct fd f;
-	struct eventfd_ctx *eventfd = NULL, *resamplefd = NULL;
+	struct fd f, f_deassert;
+	struct eventfd_ctx *eventfd = NULL, *eventfd_deassert = NULL, *resamplefd = NULL;
 	int ret;
 	unsigned int events;
 	int idx;
@@ -313,6 +361,14 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 		ret = -EBADF;
 		goto out;
 	}
+	if (args->flags & KVM_IRQFD_FLAG_EXPLICIT) {
+		f_deassert = fdget(args->resamplefd);
+		if (!f_deassert.file) {
+			fdput(f);
+			ret = -EBADF;
+			goto out;
+		}
+	}
 
 	eventfd = eventfd_ctx_fileget(f.file);
 	if (IS_ERR(eventfd)) {
@@ -322,7 +378,18 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 
 	irqfd->eventfd = eventfd;
 
-	if (args->flags & KVM_IRQFD_FLAG_RESAMPLE) {
+	if (args->flags & KVM_IRQFD_FLAG_EXPLICIT) {
+		INIT_WORK(&irqfd->inject_deassert, irqfd_inject_deassert);
+
+		eventfd_deassert = eventfd_ctx_fileget(f_deassert.file);
+		if (IS_ERR(eventfd_deassert)) {
+			ret = PTR_ERR(eventfd_deassert);
+			goto fail;
+		}
+
+		irqfd->eventfd_deassert = eventfd_deassert;
+
+	} else if (args->flags & KVM_IRQFD_FLAG_RESAMPLE) {
 		struct kvm_kernel_irqfd_resampler *resampler;
 
 		resamplefd = eventfd_ctx_fdget(args->resamplefd);
@@ -374,14 +441,22 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 	 * Install our own custom wake-up handling so we are notified via
 	 * a callback whenever someone signals the underlying eventfd
 	 */
-	init_waitqueue_func_entry(&irqfd->wait, irqfd_wakeup);
+	init_waitqueue_func_entry(&irqfd->wait, irqfd_wakeup_assert);
 	init_poll_funcptr(&irqfd->pt, irqfd_ptable_queue_proc);
+	if (irqfd->eventfd_deassert) {
+		init_waitqueue_func_entry(&irqfd->wait_deassert, irqfd_wakeup_deassert);
+		init_poll_funcptr(&irqfd->pt_deassert, irqfd_ptable_queue_deassert_proc);
+	}
 
 	spin_lock_irq(&kvm->irqfds.lock);
 
 	ret = 0;
 	list_for_each_entry(tmp, &kvm->irqfds.items, list) {
-		if (irqfd->eventfd != tmp->eventfd)
+		if (irqfd->eventfd != tmp->eventfd &&
+		    (!irqfd->eventfd_deassert || irqfd->eventfd_deassert != tmp->eventfd) &&
+		    (!tmp->eventfd_deassert || irqfd->eventfd != tmp->eventfd_deassert) &&
+		    (!irqfd->eventfd_deassert || !tmp->eventfd_deassert ||
+		     irqfd->eventfd_deassert != tmp->eventfd_deassert))
 			continue;
 		/* This fd is used for another irq already. */
 		ret = -EBUSY;
@@ -405,6 +480,13 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 	if (events & POLLIN)
 		schedule_work(&irqfd->inject);
 
+	if (irqfd->eventfd_deassert) {
+		events = f_deassert.file->f_op->poll(f_deassert.file, &irqfd->pt_deassert);
+
+		if (events & POLLIN)
+			schedule_work(&irqfd->inject_deassert);
+	}
+
 #ifdef CONFIG_HAVE_KVM_IRQ_BYPASS
 	irqfd->consumer.token = (void *)irqfd->eventfd;
 	irqfd->consumer.add_producer = kvm_arch_irq_bypass_add_producer;
@@ -424,6 +506,8 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
 	 * we might race against the POLLHUP
 	 */
 	fdput(f);
+	if (irqfd->eventfd_deassert)
+		fdput(f_deassert);
 	return 0;
 
 fail:
@@ -436,7 +520,12 @@ fail:
 	if (eventfd && !IS_ERR(eventfd))
 		eventfd_ctx_put(eventfd);
 
+	if (eventfd_deassert && !IS_ERR(eventfd_deassert))
+                eventfd_ctx_put(eventfd_deassert);
+
 	fdput(f);
+	if (args->flags & KVM_IRQFD_FLAG_EXPLICIT)
+		fdput(f_deassert);
 
 out:
 	kfree(irqfd);
@@ -566,8 +655,11 @@ kvm_irqfd_deassign(struct kvm *kvm, struct kvm_irqfd *args)
 int
 kvm_irqfd(struct kvm *kvm, struct kvm_irqfd *args)
 {
-	if (args->flags & ~(KVM_IRQFD_FLAG_DEASSIGN | KVM_IRQFD_FLAG_RESAMPLE))
+	if (args->flags & ~(KVM_IRQFD_FLAG_DEASSIGN | KVM_IRQFD_FLAG_RESAMPLE | KVM_IRQFD_FLAG_EXPLICIT))
 		return -EINVAL;
+
+        if ((args->flags & KVM_IRQFD_FLAG_RESAMPLE) && (args->flags & KVM_IRQFD_FLAG_EXPLICIT))
+                return -EINVAL;
 
 	if (args->flags & KVM_IRQFD_FLAG_DEASSIGN)
 		return kvm_irqfd_deassign(kvm, args);

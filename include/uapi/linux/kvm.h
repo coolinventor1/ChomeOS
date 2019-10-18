@@ -834,6 +834,7 @@ struct kvm_ppc_smmu_info {
 #define KVM_CAP_IOEVENTFD_ANY_LENGTH 122
 #define KVM_CAP_IMMEDIATE_EXIT 136
 #define KVM_CAP_S390_BPB 152
+#define KVM_CAP_IRQFD_EXPLICIT 250 /* 176 is next upstream */
 
 #ifdef KVM_CAP_IRQ_ROUTING
 
@@ -917,6 +918,7 @@ struct kvm_xen_hvm_config {
  * emulation.  See Documentation/virtual/kvm/api.txt.
  */
 #define KVM_IRQFD_FLAG_RESAMPLE (1 << 1)
+#define KVM_IRQFD_FLAG_EXPLICIT (1 << 2)
 
 struct kvm_irqfd {
 	__u32 fd;

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48d5de87_ab83855a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-18T05:33:26Z",
+      "side": 1,
+      "message": "nit: It seems like XXX does YYY.",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 477,
+        "endChar": 40
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e159e5_1dafa70b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-18T05:33:26Z",
+      "side": 1,
+      "message": "Let\u0027s just say \"The hardware\". We don\u0027t know if it\u0027s limited to the specific implementation on Rockchip SoCs.",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 23
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1688488e_cadb4dcc",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-18T05:33:26Z",
+      "side": 1,
+      "message": "CodingStyle: Linux uses only the /* */ comment style.",
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53f3fab_fa139075",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-18T05:33:26Z",
+      "side": 1,
+      "message": "nit: work around (it\u0027s a verb in this context)",
+      "range": {
+        "startLine": 480,
+        "startChar": 4,
+        "endLine": 480,
+        "endChar": 14
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

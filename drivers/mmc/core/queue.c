@@ -89,9 +89,13 @@ void mmc_cqe_recovery_notifier(struct mmc_request *mrq)
 	struct mmc_queue *mq = q->queuedata;
 	unsigned long flags;
 
+	pr_err("%s:Before spin_lock_irqsave.\n", __func__);
 	spin_lock_irqsave(q->queue_lock, flags);
+	pr_err("%s:After spin_lock_irqsave.\n", __func__);
 	__mmc_cqe_recovery_notifier(mq);
+	pr_err("%s:Before spin_unlock_irqrestore.\n", __func__);
 	spin_unlock_irqrestore(q->queue_lock, flags);
+	pr_err("%s:After spin_unlock_irqrestore.\n", __func__);
 }
 
 static enum blk_eh_timer_return mmc_cqe_timed_out(struct request *req)
@@ -128,14 +132,18 @@ static enum blk_eh_timer_return mmc_mq_timed_out(struct request *req,
 	unsigned long flags;
 	int ret;
 
+	pr_err("%s:Before spin_lock_irqsave.\n", __func__);
 	spin_lock_irqsave(q->queue_lock, flags);
+	pr_err("%s:After spin_lock_irqsave.\n", __func__);
 
 	if (mq->recovery_needed || !mq->use_cqe)
 		ret = BLK_EH_RESET_TIMER;
 	else
 		ret = mmc_cqe_timed_out(req);
 
+	pr_err("%s:Before spin_unlock_irqrestore.\n", __func__);
 	spin_unlock_irqrestore(q->queue_lock, flags);
+	pr_err("%s:After spin_unlock_irqrestore.\n", __func__);
 
 	return ret;
 }
@@ -157,9 +165,13 @@ static void mmc_mq_recovery_handler(struct work_struct *work)
 
 	mq->in_recovery = false;
 
+	pr_err("%s:Before spin_lock_irq.\n", __func__);
 	spin_lock_irq(q->queue_lock);
+	pr_err("%s:After spin_lock_irq.\n", __func__);
 	mq->recovery_needed = false;
+	pr_err("%s:Before spin_unlock_irq.\n", __func__);
 	spin_unlock_irq(q->queue_lock);
+	pr_err("%s:After spin_unlock_irq.\n", __func__);
 
 	mmc_put_card(mq->card, &mq->ctx);
 
@@ -258,10 +270,14 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
 
 	issue_type = mmc_issue_type(mq, req);
 
+	pr_err("%s:Before spin_lock_irq.\n", __func__);
 	spin_lock_irq(q->queue_lock);
+	pr_err("%s:After spin_lock_irq.\n", __func__);
 
 	if (mq->recovery_needed || mq->busy) {
+		pr_err("%s:Before111 spin_unlock_irq.\n", __func__);
 		spin_unlock_irq(q->queue_lock);
+		pr_err("%s:After111 spin_unlock_irq.\n", __func__);
 		return BLK_STS_RESOURCE;
 	}
 
@@ -269,7 +285,9 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
 	case MMC_ISSUE_DCMD:
 		if (mmc_cqe_dcmd_busy(mq)) {
 			mq->cqe_busy |= MMC_CQE_DCMD_BUSY;
+			pr_err("%s:Before222 spin_unlock_irq.\n", __func__);
 			spin_unlock_irq(q->queue_lock);
+			pr_err("%s:After222 spin_unlock_irq.\n", __func__);
 			return BLK_STS_RESOURCE;
 		}
 		break;
@@ -294,7 +312,9 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
 	get_card = (mmc_tot_in_flight(mq) == 1);
 	cqe_retune_ok = (mmc_cqe_qcnt(mq) == 1);
 
+	pr_err("%s:Before333 spin_unlock_irq.\n", __func__);
 	spin_unlock_irq(q->queue_lock);
+	pr_err("%s:After333 spin_unlock_irq.\n", __func__);
 
 	if (!(req->rq_flags & RQF_DONTPREP)) {
 		req_to_mmc_queue_req(req)->retries = 0;
@@ -328,12 +348,16 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
 	if (issued != MMC_REQ_STARTED) {
 		bool put_card = false;
 
+		pr_err("%s:Before444 spin_lock_irq.\n", __func__);
 		spin_lock_irq(q->queue_lock);
+		pr_err("%s:After444 spin_lock_irq.\n", __func__);
 		mq->in_flight[issue_type] -= 1;
 		if (mmc_tot_in_flight(mq) == 0)
 			put_card = true;
 		mq->busy = false;
+		pr_err("%s:Before555 spin_unlock_irq.\n", __func__);
 		spin_unlock_irq(q->queue_lock);
+		pr_err("%s:After555 spin_unlock_irq.\n", __func__);
 		if (put_card)
 			mmc_put_card(card, &mq->ctx);
 	} else {

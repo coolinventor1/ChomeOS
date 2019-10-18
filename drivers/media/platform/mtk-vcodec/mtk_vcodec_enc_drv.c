@@ -380,11 +380,13 @@ err_res:
 static const struct mtk_vcodec_enc_pdata mt8173_pdata = {
 	.chip = MTK_MT8173,
 	.supports_vp8 = true,
+	.max_bitrate = 4000000,
 };
 
 static const struct mtk_vcodec_enc_pdata mt8183_pdata = {
 	.chip = MTK_MT8183,
 	.uses_ext = true,
+	.max_bitrate = 60000000,
 };
 
 static const struct of_device_id mtk_vcodec_enc_match[] = {

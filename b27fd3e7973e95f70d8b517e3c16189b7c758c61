@@ -93,6 +93,23 @@
     },
     {
       "key": {
+        "uuid": "f77ff9e3_6dd98ada",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:20:02Z",
+      "side": 1,
+      "message": "Is this fall-through intentional? If yes, please add a comment:\n\n/* fall through */\n\notherwise the kernel will fail to build once we enable -Wimplicit-fallthrough.",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebe28591_b146dc9b",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 20

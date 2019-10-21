@@ -22,6 +22,30 @@
       "revId": "4eaafa3963f198038b98923512fc1e7f6734764e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f24f395_40f92258",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-10-21T13:36:37Z",
+      "side": 1,
+      "message": "Thanks for the review...\n\nThen how I should change? like this: \n---------------------\nthe original value is so long that may affect the multimedia performance of some sensitive paths in an error condition in which we neven expect to happen.\n---------------------\n(sorry for the poor english...)",
+      "parentUuid": "c2c866b2_c6f749ad",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "4eaafa3963f198038b98923512fc1e7f6734764e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

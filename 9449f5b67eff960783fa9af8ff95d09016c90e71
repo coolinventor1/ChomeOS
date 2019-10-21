@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b686bd40_af3192d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-21T07:37:10Z",
+      "side": 1,
+      "message": "FIXUP: FROMLIST: PM / AVS: SVS: Introduce SVS engine",
+      "revId": "9449f5b67eff960783fa9af8ff95d09016c90e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3a7cf2_d1997781",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-21T07:37:10Z",
+      "side": 1,
+      "message": "Add BUG\u003db:131870177 too",
+      "revId": "9449f5b67eff960783fa9af8ff95d09016c90e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bf989ef_7fa0c650",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:13:49Z",
+      "side": 1,
+      "message": "nit: In kernel, one would typically return early, rather than building nested blocks.",
+      "revId": "eee8ac6b569d80e7380add4b5d97a3debb707f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

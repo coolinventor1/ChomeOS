@@ -480,6 +480,9 @@ static int boe_panel_off(struct boe_panel *boe)
 	int ret;
 
 	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
+	ret = mipi_dsi_dcs_set_display_off(dsi);
+	if (ret < 0)
+		return ret;
 
 	ret = mipi_dsi_dcs_enter_sleep_mode(dsi);
 	if (ret < 0)
@@ -547,6 +550,7 @@ static int boe_panel_unprepare(struct drm_panel *panel)
 				ret);
 			return ret;
 		}
+		msleep(150);
 	}
 
 	boe->prepared = false;

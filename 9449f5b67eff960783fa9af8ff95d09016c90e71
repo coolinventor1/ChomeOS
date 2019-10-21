@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8e707e99_abc36962",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-21T07:58:10Z",
+      "side": 1,
+      "message": "Not done, we usually like to keep the same commit message.",
+      "parentUuid": "cfad0499_af6e2adf",
+      "revId": "9449f5b67eff960783fa9af8ff95d09016c90e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c3a7cf2_d1997781",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

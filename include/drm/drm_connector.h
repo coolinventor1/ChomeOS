@@ -225,6 +225,20 @@ enum drm_link_status {
 };
 
 /**
+ * enum drm_privacy_screen - privacy_screen status
+ *
+ * This enum is used to track and control the state of the privacy screen.
+ * There are no separate #defines for the uapi!
+ *
+ * @DRM_PRIVACY_SCREEN_DISABLED: The privacy-screen on the panel is disabled
+ * @DRM_PRIVACY_SCREEN_ENABLED:  The privacy-screen on the panel is enabled
+ */
+enum drm_privacy_screen {
+	DRM_PRIVACY_SCREEN_DISABLED = 0,
+	DRM_PRIVACY_SCREEN_ENABLED = 1,
+};
+
+/**
  * enum drm_panel_orientation - panel_orientation info for &drm_display_info
  *
  * This enum is used to track the (LCD) panel orientation. There are no
@@ -1125,6 +1139,9 @@ struct drm_connector {
 	 * &drm_mode_config.connector_free_work.
 	 */
 	struct llist_node free_node;
+
+	/* Handle used by privacy screen code */
+	void *privacy_screen_handle;
 };
 
 #define obj_to_connector(x) container_of(x, struct drm_connector, base)
@@ -1271,6 +1288,7 @@ int drm_connector_init_panel_orientation_property(
 	struct drm_connector *connector);
 int drm_connector_init_panel_orientation_property_quirk(
 	struct drm_connector *connector, int width, int height);
+int drm_connector_init_privacy_screen_property(struct drm_connector *connector);
 
 /**
  * struct drm_tile_group - Tile group metadata

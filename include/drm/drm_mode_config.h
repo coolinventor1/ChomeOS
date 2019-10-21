@@ -794,6 +794,13 @@ struct drm_mode_config {
 	struct drm_property *panel_orientation_property;
 
 	/**
+	 * @privacy_screen_property: Optional connector property to indicate
+	 * and control the state (enabled / disabled) of privacy-screen on the
+	 * panel, if present.
+	 */
+	struct drm_property *privacy_screen_property;
+
+	/**
 	 * @writeback_fb_id_property: Property for writeback connectors, storing
 	 * the ID of the output framebuffer.
 	 * See also: drm_writeback_connector_init()

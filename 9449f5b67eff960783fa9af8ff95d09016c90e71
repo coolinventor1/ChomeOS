@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "eb759835_984d5a40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-21T08:10:33Z",
+      "side": 1,
+      "message": "Ah sorry, misread the comment. Done.",
+      "parentUuid": "8e707e99_abc36962",
+      "revId": "9449f5b67eff960783fa9af8ff95d09016c90e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c3a7cf2_d1997781",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

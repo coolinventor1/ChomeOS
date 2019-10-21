@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "a96ecd78_4b5dc774",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-10-21T01:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d5de87_ab83855a",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 477,
+        "endChar": 40
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43e13ca2_d9f0087a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-10-21T01:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e159e5_1dafa70b",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 23
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1688488e_cadb4dcc",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 1
@@ -85,6 +133,48 @@
       "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db12865_6ee3def9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-10-21T01:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1688488e_cadb4dcc",
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35f218fc_cf4f7c1a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-10-21T01:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53f3fab_fa139075",
+      "range": {
+        "startLine": 480,
+        "startChar": 4,
+        "endLine": 480,
+        "endChar": 14
+      },
+      "revId": "381a3e37a09538ef6226cbdba1e34cb233e6d4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

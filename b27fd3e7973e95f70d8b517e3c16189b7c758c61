@@ -2,6 +2,97 @@
   "comments": [
     {
       "key": {
+        "uuid": "e2a8eac3_de5a53f6",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "How about IDR frame then?\n\nAlso, please use proper kernel comment style. (/* ... */ above the line)",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776ca539_925f0722",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Hex numerals in the kernel are lowercase.",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cacfdda2_1cd3552b",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Aren\u0027t these two equivalent? (assuming that the type of inst-\u003efrm_cnt is a 32-bit unsigned integer)",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 2
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c6afc1c_d0d525ec",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "The old generation doesn\u0027t use SCP. Is this really correct?",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7ba7b5_d81d0e43",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Lowercase",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebe28591_b146dc9b",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 20
@@ -59,6 +150,23 @@
     },
     {
       "key": {
+        "uuid": "5b485e19_3184b2a0",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "This should have been spotted at S_SELECTION crop rectangle validation time and be impossible to happen here.",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80797a40_beb3b12d",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -75,6 +183,29 @@
         "startChar": 0,
         "endLine": 130,
         "endChar": 2
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573f251e_9487e2dc",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Perhaps all this code could be just replaced with\n\n    return img_crop_right % 16;\n\n?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 23
       },
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -128,6 +259,63 @@
     },
     {
       "key": {
+        "uuid": "5223723f_ec8c9749",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Isn\u0027t this DIV_ROUND_UP(..., 16)?",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 38
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26951ccc_8ea0e2ce",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "The name is confusing. How about num_ext_ints?",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7703d5c_e3f6c076",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Could you please define proper fields in the struct for these?\n\nHint: If we define them as a sub-struct, we could then replace the hardcoded \"3\" above with |sizeof(...) / sizeof(int)|.",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c57a232_14a29537",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -145,6 +333,23 @@
         "endLine": 169,
         "endChar": 3
       },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707d34b6_cf748366",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T04:10:54Z",
+      "side": 1,
+      "message": "Same here. We need a proper struct and kerneldoc documentation of these fields.",
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

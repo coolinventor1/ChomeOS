@@ -70,6 +70,30 @@
       "revId": "4eaafa3963f198038b98923512fc1e7f6734764e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "245e1319_d6ceba44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-10-22T09:57:52Z",
+      "side": 1,
+      "message": "Thanks. I will use this in next time.\n\nDo I need send the new version only for this comment?\ncurrently nobody reply it...",
+      "parentUuid": "f63b234a_5e730b87",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "4eaafa3963f198038b98923512fc1e7f6734764e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

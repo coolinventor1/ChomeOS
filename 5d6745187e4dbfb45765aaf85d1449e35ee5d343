@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98560a5c_c63b713a",
+        "filename": "drivers/gpu/drm/i915/i915_guc_submission.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-10-23T15:12:01Z",
+      "side": 1,
+      "message": "These comments are really light on details. I was hoping for a description of why it was removed and what the ramifications are. I shouldn\u0027t have to sift through bugs/reviews/commit logs to figure out if this comment is even relevant to me when I\u0027m reading the code.\n\nAlso it isn\u0027t obvious that chromium:965320 refers to a bug. Could you please use http://crbug.com/965320",
+      "revId": "5d6745187e4dbfb45765aaf85d1449e35ee5d343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

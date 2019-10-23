@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5886adc4_04712a6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2019-10-23T23:02:59Z",
+      "side": 1,
+      "message": "wow that\u0027s kinda surprising but sure",
+      "parentUuid": "91095243_66fb8736",
+      "revId": "54f07cfdbb86fc7c49040b8540641c2664bd29b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0c5491_ea356ccf",
         "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
         "patchSetId": 1

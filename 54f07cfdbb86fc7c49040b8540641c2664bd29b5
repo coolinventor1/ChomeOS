@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2eb26de_2b248507",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2019-10-23T22:55:57Z",
+      "side": 1,
+      "message": "can you modify other archtectures like arm?",
+      "revId": "54f07cfdbb86fc7c49040b8540641c2664bd29b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0c5491_ea356ccf",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2019-10-23T22:55:57Z",
+      "side": 1,
+      "message": "is this reorder intentional?",
+      "revId": "54f07cfdbb86fc7c49040b8540641c2664bd29b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

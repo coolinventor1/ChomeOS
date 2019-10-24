@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e380bf_a17ba559",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T13:59:29Z",
+      "side": 1,
+      "message": "One thing that we need to be careful about here is that we can\u0027t skip a job. If we aborted a job, we need to re-run it again. However, as far as I understand, if a driver provides .job_abort(), we could end up dropping the currently running job.\n\nAlso, this will mark curr_ctx with the TRANS_ABORT flag, so it won\u0027t be run anymore.\n\nI wonder if simply the following wait (copied from v4l2_m2m_cancel_job()) wouldn\u0027t be enough:\n\n\tif (curr_ctx)\n\t\twait_event(curr_ctx-\u003efinished,\n\t\t\t\t!(curr_ctx-\u003ejob_flags \u0026 TRANS_RUNNING));",
+      "revId": "22edc9014dd58f814f9f681481b23e0a566f1891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

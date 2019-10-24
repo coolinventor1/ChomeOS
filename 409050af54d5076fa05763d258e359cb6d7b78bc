@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a015e231_9f8a5398",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2019-10-24T12:54:26Z",
+      "side": 1,
+      "message": "Looks like Miguel had it working on his device after you compiled a kernel and pushed it.",
+      "revId": "409050af54d5076fa05763d258e359cb6d7b78bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

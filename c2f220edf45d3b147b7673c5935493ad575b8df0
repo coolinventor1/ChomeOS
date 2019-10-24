@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d86f194b_935b5f3e",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T08:51:59Z",
+      "side": 1,
+      "message": "So is it that we should export v4l2_m2m_cancel_job and call it here?",
+      "parentUuid": "e0cb589d_58d93d0a",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d9612b6_26c33bfe",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-24T08:12:25Z",
       "side": 1,
       "message": "By the way, there is another problem in this driver. We need to resume the job execution here. If we don\u0027t do anything, then the device will remain idle until the application queues further work, even if there was already some work in the queues.",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44fd3ee3_bddde316",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T08:51:59Z",
+      "side": 1,
+      "message": "So we need a v4l2_m2m_try_schedule(...) here?",
+      "parentUuid": "6d9612b6_26c33bfe",
       "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

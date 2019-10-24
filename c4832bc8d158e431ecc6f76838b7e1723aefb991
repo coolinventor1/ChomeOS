@@ -46,6 +46,30 @@
       "revId": "c4832bc8d158e431ecc6f76838b7e1723aefb991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3341a518_f153bd74",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T06:31:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c06bff1_e084994c",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "c4832bc8d158e431ecc6f76838b7e1723aefb991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

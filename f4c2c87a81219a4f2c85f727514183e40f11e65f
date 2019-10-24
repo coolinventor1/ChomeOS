@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7320e988_a8e31a81",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T04:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf57695_1cdc5c4d",
+      "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2223f2a1_92fbad3f",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6e5b6f9e_4e079ed5",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T04:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2223f2a1_92fbad3f",
+      "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc67d42_abebaef3",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2019-10-23T10:52:04Z",
       "side": 1,
       "message": "Wouldn\u0027t it be safer if we call this at the very beginning and check the return value? If it\u0027s true, then we know that we cancelled the work and it isn\u0027t running. Otherwise we know that it fired already and we can return.\n\nAlso, since this function is also invoked by the timeout work now, perhaps we could move this to another function that cancels the work and calls this function when the work was cancelled successfully?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 44
+      },
+      "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c96ec9_8020c744",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T04:22:21Z",
+      "side": 1,
+      "message": "Makes sense, I didn\u0027t notice that cancel_delayed_work has a useful return value, and the check / spinlock were used to make sure the rest things won\u0027t be called twice.\nDone",
+      "parentUuid": "3dc67d42_abebaef3",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8149c9d2_57dd9373",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T04:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79bb759f_4d4f7f6b",
+      "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af693321_abeef8a3",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 4
@@ -90,6 +168,24 @@
       "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfe519b_eedcdaa9",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-24T04:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af693321_abeef8a3",
+      "revId": "f4c2c87a81219a4f2c85f727514183e40f11e65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

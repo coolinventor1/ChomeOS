@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7e0d482_94b0f699",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Changed comment which was confusing: better to just say that B frames are not supported.",
+      "parentUuid": "e2a8eac3_de5a53f6",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "776ca539_925f0722",
         "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae775d0d_4ad21e42",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776ca539_925f0722",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c05116fc_5b10d574",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "frm_cnt is declared as unsigned int, so technically it can be 64-bit. Now it is true that we are emulating the behavior of a 32-bit integer here, so we should just change it to be u32 and mention that overflows are expected in a comment.",
+      "parentUuid": "cacfdda2_1cd3552b",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 2
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c6afc1c_d0d525ec",
         "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
         "patchSetId": 20
@@ -73,6 +133,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ed6659_9436a1f7",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6afc1c_d0d525ec",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "3c2f0681_4e9d1778",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff7ba7b5_d81d0e43",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f77ff9e3_6dd98ada",
         "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
         "patchSetId": 20
@@ -107,6 +203,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211f8a26_c7d55023",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77ff9e3_6dd98ada",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "56d75793_9155451e",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe28591_b146dc9b",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba8ea0e_31728e05",
         "filename": "drivers/media/platform/mtk-vcodec/venc_ipi_msg.h",
         "patchSetId": 20
@@ -147,6 +285,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0038874f_308d8666",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_ipi_msg.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba8ea0e_31728e05",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "4135add2_ab9e231d",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6dd3f2e_34db0045",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b485e19_3184b2a0",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -181,6 +355,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77aa7124_8a6a3945",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b485e19_3184b2a0",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "4d9dcc0a_d005d067",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Or img_crop_right % 16 as Tomasz suggests indeed.",
+      "parentUuid": "80797a40_beb3b12d",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "573f251e_9487e2dc",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -227,6 +443,30 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222728ef_b6da6b0e",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Looks so indeed. And if we want to keep the warning, we can do \n\n\tif (img_crop_right \u003e 32)\n\t\tmtk_vcodec_err(vpu,  \"input not supported crop %d\\n\",\n\t\t\t       img_crop_right);\n\n\treturn img_crop_right % 16;",
+      "parentUuid": "573f251e_9487e2dc",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +493,30 @@
     },
     {
       "key": {
+        "uuid": "3817ca9f_2ca83805",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Absolutely.",
+      "parentUuid": "d103f233_962c2d1f",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3fb5607_0db7bb7b",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -273,6 +537,30 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb86cdbd_9f6f8d0e",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3fb5607_0db7bb7b",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -299,6 +587,30 @@
     },
     {
       "key": {
+        "uuid": "8404250a_7c71bb68",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "It is, nicely spotted!",
+      "parentUuid": "5223723f_ec8c9749",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 38
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26951ccc_8ea0e2ce",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -316,6 +628,24 @@
     },
     {
       "key": {
+        "uuid": "a9d681b7_273c5dc2",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26951ccc_8ea0e2ce",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7703d5c_e3f6c076",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -327,6 +657,24 @@
       "writtenOn": "2019-10-21T04:10:54Z",
       "side": 1,
       "message": "Could you please define proper fields in the struct for these?\n\nHint: If we define them as a sub-struct, we could then replace the hardcoded \"3\" above with |sizeof(...) / sizeof(int)|.",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12293e67_97d9f1b5",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "You mean using union? That could be nice, but out.base.data is not declared by this patch. And we would declare a bunch of one-member structures to clarify a purpose that is already clear. Not sure if this is worth it, or maybe as a follow-up cleanup patch.",
+      "parentUuid": "b7703d5c_e3f6c076",
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -356,6 +704,30 @@
     },
     {
       "key": {
+        "uuid": "7c98a5b8_8f962506",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it to highlight that this use-case is valid.",
+      "parentUuid": "1c57a232_14a29537",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "707d34b6_cf748366",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20
@@ -370,6 +742,24 @@
       "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c26ac2_e9e5c4a3",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "707d34b6_cf748366",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

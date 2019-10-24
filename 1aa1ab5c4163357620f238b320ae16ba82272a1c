@@ -16,6 +16,24 @@
       "revId": "1aa1ab5c4163357620f238b320ae16ba82272a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028f0402_2925289d",
+        "filename": "drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:00Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "42e277e4_c517576b",
+      "revId": "1aa1ab5c4163357620f238b320ae16ba82272a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

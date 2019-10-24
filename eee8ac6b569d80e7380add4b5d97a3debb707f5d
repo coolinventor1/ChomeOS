@@ -16,6 +16,24 @@
       "revId": "eee8ac6b569d80e7380add4b5d97a3debb707f5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf31fa72_23a8af73",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-24T07:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf989ef_7fa0c650",
+      "revId": "eee8ac6b569d80e7380add4b5d97a3debb707f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

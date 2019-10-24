@@ -19,6 +19,8 @@
 #include "mtk-cmdq-debug.h"
 #endif
 
+#include <drm/drmP.h>
+
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
 
@@ -237,6 +239,8 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	struct cmdq_task_cb *cb = &task->pkt->async_cb;
 	struct cmdq_cb_data data;
 
+	DRM_DEBUG_DRIVER("cmdq_handle %p cb_data %p\n", task->pkt, task->pkt->cb.data);
+
 	WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
 	data.sta = sta;
 	data.data = cb->data;
@@ -299,6 +303,9 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		task_end_pa = task->pa_base + task->pkt->cmd_buf_size;
 		if (curr_pa >= task->pa_base && curr_pa < task_end_pa)
 			curr_task = task;
+
+		DRM_DEBUG_DRIVER("[CMDQ] cmdq_handle %p cb_data %p\n",
+					task->pkt, task->pkt->cb.data);
 
 		if (!curr_task || curr_pa == task_end_pa - CMDQ_INST_SIZE) {
 			cmdq_task_exec_done(task, CMDQ_CB_NORMAL);
@@ -417,6 +424,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->thread = thread;
 	task->pkt = pkt;
 
+	DRM_DEBUG_DRIVER("[CMDQ] cmdq_handle %p cb_data %p\n",
+		pkt, pkt?pkt->cb.data:NULL);
+
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_enable(cmdq->clock) < 0);
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
@@ -492,7 +502,7 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 		return;
 	}
 
-	dev_err(cmdq->mbox.dev, "cmdq timeout\n");
+	dev_err(cmdq->mbox.dev, "[CMDQ] %s cmdq timeout\n", __func__);
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
 		if (first_task) {

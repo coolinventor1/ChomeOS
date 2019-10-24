@@ -9,6 +9,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "../../mailbox/mtk-cmdq-debug.h"
+#include <drm/drmP.h>
 
 #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
 #define CMDQ_EOC_IRQ_EN		BIT(0)
@@ -61,7 +62,7 @@ static void cmdq_client_timeout(struct timer_list *t)
 {
 	struct cmdq_client *client = from_timer(client, t, timer);
 
-	dev_err(client->client.dev, "cmdq timeout!\n");
+	dev_err(client->client.dev, "[CMDQ] %s cmdq timeout!\n", __func__);
 #ifdef CONFIG_MTK_CMDQ_DEBUG
 	mbox_free_channel(client->chan);
 #endif
@@ -298,16 +299,21 @@ static void cmdq_pkt_flush_async_cb(struct cmdq_cb_data data)
 	struct cmdq_task_cb *cb = &pkt->cb;
 	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
 
-	if (client->timeout_ms != CMDQ_NO_TIMEOUT) {
-		unsigned long flags = 0;
+	DRM_DEBUG_DRIVER("cmdq_handle %p cb_data %p\n", pkt, cb->data);
 
-		spin_lock_irqsave(&client->lock, flags);
+	if (client->timeout_ms != CMDQ_NO_TIMEOUT) {
+		//unsigned long flags = 0;
+
+		//spin_lock_irqsave(&client->lock, flags);
+
+		DRM_DEBUG_DRIVER("pkt_cnt %d\n", client->pkt_cnt);
+
 		if (--client->pkt_cnt == 0)
 			del_timer(&client->timer);
 		else
 			mod_timer(&client->timer, jiffies +
 				  msecs_to_jiffies(client->timeout_ms));
-		spin_unlock_irqrestore(&client->lock, flags);
+		//spin_unlock_irqrestore(&client->lock, flags);
 	}
 
 	dma_sync_single_for_cpu(client->chan->mbox->dev, pkt->pa_base,
@@ -322,7 +328,7 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 			 void *data)
 {
 	int err;
-	unsigned long flags = 0;
+	//unsigned long flags = 0;
 	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
 
 	err = cmdq_pkt_finalize(pkt);
@@ -338,11 +344,22 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 				   pkt->cmd_buf_size, DMA_TO_DEVICE);
 
 	if (client->timeout_ms != CMDQ_NO_TIMEOUT) {
-		spin_lock_irqsave(&client->lock, flags);
+		DRM_DEBUG_DRIVER("[CMDQ] before lock pkt_cnt %d\n", client->pkt_cnt);
+
+		spin_lock(&client->lock);
+
+		DRM_DEBUG_DRIVER("[CMDQ] cmdq_handle %p cb_data %p pkt_cnt %d\n",
+					pkt, data, client->pkt_cnt);
+
 		if (client->pkt_cnt++ == 0)
 			mod_timer(&client->timer, jiffies +
 				  msecs_to_jiffies(client->timeout_ms));
-		spin_unlock_irqrestore(&client->lock, flags);
+
+		DRM_DEBUG_DRIVER("[CMDQ] after mod timer pkt_cnt %d\n", client->pkt_cnt);
+
+		spin_unlock(&client->lock);
+
+		DRM_DEBUG_DRIVER("[CMDQ] after unlock pkt_cnt %d\n", client->pkt_cnt);
 	}
 
 	mbox_send_message(client->chan, pkt);

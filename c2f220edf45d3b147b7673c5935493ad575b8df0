@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f21428b2_f21016dc",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T09:44:19Z",
+      "side": 1,
+      "message": "I think that wouldn\u0027t be enough. Even if we cancel one context, there could be another context that could get scheduled afterwards.\n\nWe may want to have a global flag in the v4l2_m2m_dev that would tell v4l2_m2m_try_run() not to schedule further jobs.\n\nHow about adding an exported v4l2_m2m_suspend() helper that would do that?",
+      "parentUuid": "d86f194b_935b5f3e",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d9612b6_26c33bfe",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "So we need a v4l2_m2m_try_schedule(...) here?",
       "parentUuid": "6d9612b6_26c33bfe",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b432a0d6_c0a338a6",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T09:44:19Z",
+      "side": 1,
+      "message": "Doesn\u0027t v4l2_m2m_try_schedule() need a specific context, though? I think we may want v4l2_m2m_try_run() to be called here.\n\nHow about adding an exported v4l2_m2m_resume() helper that would clear the flag I mentioned above and call v4l2_m2m_try_run()?",
+      "parentUuid": "44fd3ee3_bddde316",
       "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

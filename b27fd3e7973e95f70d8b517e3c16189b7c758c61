@@ -681,6 +681,24 @@
     },
     {
       "key": {
+        "uuid": "ea0d5fb0_06b44316",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T09:53:53Z",
+      "side": 1,
+      "message": "A follow up patch sounds okay. We could also fix the existing code for 8173.",
+      "parentUuid": "12293e67_97d9f1b5",
+      "revId": "b27fd3e7973e95f70d8b517e3c16189b7c758c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c57a232_14a29537",
         "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
         "patchSetId": 20

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93000bcc_ce8ffe01",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_vpu_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T09:53:53Z",
+      "side": 1,
+      "message": "nit: Line longer than 80 cols.",
+      "revId": "9c71d73b11bcaea3f873ecaeaf3363a2f2680581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

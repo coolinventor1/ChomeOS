@@ -22,6 +22,30 @@
       "revId": "c4832bc8d158e431ecc6f76838b7e1723aefb991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c06bff1_e084994c",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T05:43:06Z",
+      "side": 1,
+      "message": "How about calling this one mtk_fd_hw_job_finish() and the other mtk_fd_hw_done()? The latter would correspond to when the function is supposed to be called.",
+      "parentUuid": "7171db6a_1afc5864",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "c4832bc8d158e431ecc6f76838b7e1723aefb991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

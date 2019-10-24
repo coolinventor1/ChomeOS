@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0cb589d_58d93d0a",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T08:12:25Z",
+      "side": 1,
+      "message": "Actually, I just realized that this would end up with another job being scheduled after the current one completes. We need to prevent m2m from scheduling another one.",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d9612b6_26c33bfe",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-24T08:12:25Z",
+      "side": 1,
+      "message": "By the way, there is another problem in this driver. We need to resume the job execution here. If we don\u0027t do anything, then the device will remain idle until the application queues further work, even if there was already some work in the queues.",
+      "revId": "c2f220edf45d3b147b7673c5935493ad575b8df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

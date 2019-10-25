@@ -99,8 +99,9 @@ int ssusb_wakeup_of_property_parse(struct ssusb_mtk *ssusb,
 
 void ssusb_wakeup_set(struct ssusb_mtk *ssusb, bool enable)
 {
-	if (ssusb->uwk_en)
+	if (ssusb->uwk_en) {
 		ssusb_wakeup_ip_sleep_set(ssusb, enable);
+	}
 }
 
 static void host_ports_num_get(struct ssusb_mtk *ssusb)

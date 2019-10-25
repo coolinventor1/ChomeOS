@@ -1156,6 +1156,24 @@
     },
     {
       "key": {
+        "uuid": "f46552cb_f248076e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435fa818_9099355f",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9d75077_3cfb2a93",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -1448,6 +1466,24 @@
     },
     {
       "key": {
+        "uuid": "91499877_80a173e8",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222a5b61_15d2946d",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee7a08e_544dbc90",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -1468,6 +1504,30 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c0e9c5_6aa34753",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "removed this function",
+      "parentUuid": "4ee7a08e_544dbc90",
+      "range": {
+        "startLine": 377,
+        "startChar": 53,
+        "endLine": 377,
+        "endChar": 54
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1611,6 +1671,24 @@
     },
     {
       "key": {
+        "uuid": "688ff86f_d6c3ba42",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f37b9c_ac7fb060",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "282c478e_b5ac9f38",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -1680,6 +1758,24 @@
     },
     {
       "key": {
+        "uuid": "a5efcb9f_d7cc2f07",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Added a comment on virtvdec_host_req_subscribe.",
+      "parentUuid": "2d8c783b_544c9fab",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d80dad7f_030ff0d1",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -1694,6 +1790,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f231c00_8f014cea",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80dad7f_030ff0d1",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1875,6 +1989,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea615980_f9b276d8",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f582bc_5f632e18",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2504,6 +2636,30 @@
     },
     {
       "key": {
+        "uuid": "3ba76f1c_b812f29c",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "This function was removed",
+      "parentUuid": "ec8e242d_f663788f",
+      "range": {
+        "startLine": 831,
+        "startChar": 5,
+        "endLine": 831,
+        "endChar": 9
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c7c5c27_b9a4aacf",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -2518,6 +2674,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acc0cfc_661e5a29",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Added a TODO comment in virtvdec_set_capture_format.",
+      "parentUuid": "4c7c5c27_b9a4aacf",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -3230,6 +3404,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8451e64_cdea6e74",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc58df08_4d4dcd57",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

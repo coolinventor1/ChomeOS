@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b5e516a9_6d4a0b1a",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "b2091b60_526000e2",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99977116_61229b40",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -463,6 +481,24 @@
     },
     {
       "key": {
+        "uuid": "726b0a17_d4ece37a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "I removed |buffer_type| as you suggested.\n\n\u003e Or actually, I wonder if we even need to filter for request type, because we shouldn\u0027t need to synchronously wait for more than 1 host request inside the same instance.\n\nI think we need request types because other asynchronous host requests can come during waiting.\nFor instance, HOST_REQ_BITSTREAM can come while waiting for HOST_REQ_FLUSHED.",
+      "parentUuid": "3cc53765_3a9f4981",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9773fd22_7ba82d74",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -656,6 +692,24 @@
     },
     {
       "key": {
+        "uuid": "1cf42fc8_ea18a1a6",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aadcbbfd_9ad71272",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "481485fd_39985843",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -717,6 +771,24 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eec7ca0_904ba7f1",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf99c5e8_6f392319",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -799,6 +871,30 @@
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e570b13_61cb7dfe",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb66fd1f_46f91dc5",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 15
+      },
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2926,6 +3022,24 @@
       "writtenOn": "2019-05-15T10:34:13Z",
       "side": 1,
       "message": "if *num_planes is non-zero, we have to obey what\u0027s already given in sizes[]. (It\u0027s for VIDIOC_CREATE_BUFS.) Otherwise we need to set sizes[] and *nplanes to the values matching the current format set on respective queue. (Applications might not like overriding with default values like this, even if we\u0027re trying to just fake an implementation here.)",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e3cf99_0d7480df",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-10-25T08:43:34Z",
+      "side": 1,
+      "message": "Hmm, do you mean that we should use a given sizes[i] instead of fmt-\u003eplane_fmt[i].sizeimage when num_planes is non-zero?",
+      "parentUuid": "b9b8ab67_63ab6133",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

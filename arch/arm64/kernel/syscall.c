@@ -157,7 +157,7 @@ static inline void sve_user_discard(void)
 	sve_user_disable();
 }
 
-asmlinkage void el0_svc_handler(struct pt_regs *regs)
+void el0_svc_handler(struct pt_regs *regs)
 {
 	struct thread_info __maybe_unused *ti;
 
@@ -172,7 +172,7 @@ asmlinkage void el0_svc_handler(struct pt_regs *regs)
 }
 
 #ifdef CONFIG_COMPAT
-asmlinkage void el0_svc_compat_handler(struct pt_regs *regs)
+void el0_svc_compat_handler(struct pt_regs *regs)
 {
 #ifdef CONFIG_ALT_SYSCALL
 	struct thread_info *ti = current_thread_info();

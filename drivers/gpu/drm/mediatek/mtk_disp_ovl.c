@@ -61,6 +61,7 @@
 #define	OVL_CON_AEN		BIT(8)
 #define	OVL_CON_ALPHA		0xff
 #define	OVL_CON_VIRT_FLIP	BIT(9)
+#define	OVL_CON_HORZ_FLIP	BIT(10)
 
 struct mtk_disp_ovl_data {
 	unsigned int addr;
@@ -183,8 +184,16 @@ static void mtk_ovl_layer_off(struct mtk_ddp_comp *comp, unsigned int idx,
 		       DISP_REG_OVL_RDMA_CTRL(idx));
 }
 
-static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
+static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt,
+				    unsigned int rotation)
 {
+	unsigned int ret = 0;
+	/*
+	 * TODO: I suspect we need to flip the format backwards to match the
+	 *	 scan direction
+	 */
+	bool reflect_x = (rotation & DRM_MODE_REFLECT_X) != 0;
+
 	/* The return value in switch "MEM_MODE_INPUT_FORMAT_XXX"
 	 * is defined in mediatek HW data sheet.
 	 * The alphabet order in XXX is no relation to data
@@ -193,25 +202,49 @@ static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 	switch (fmt) {
 	default:
 	case DRM_FORMAT_RGB565:
-		return OVL_CON_CLRFMT_RGB565(ovl);
+		ret |= OVL_CON_CLRFMT_RGB565(ovl);
+		if (reflect_x)
+			ret |= OVL_CON_BYTE_SWAP;
+		return ret;
 	case DRM_FORMAT_BGR565:
-		return OVL_CON_CLRFMT_RGB565(ovl) | OVL_CON_BYTE_SWAP;
+		ret |= OVL_CON_CLRFMT_RGB565(ovl);
+		if (!reflect_x)
+			ret |= OVL_CON_BYTE_SWAP;
+		return ret;
 	case DRM_FORMAT_RGB888:
-		return OVL_CON_CLRFMT_RGB888(ovl);
+		ret |= OVL_CON_CLRFMT_RGB888(ovl);
+		if (reflect_x)
+			ret |= OVL_CON_BYTE_SWAP;
+		return ret;
 	case DRM_FORMAT_BGR888:
-		return OVL_CON_CLRFMT_RGB888(ovl) | OVL_CON_BYTE_SWAP;
+		ret |= OVL_CON_CLRFMT_RGB888(ovl);
+		if (!reflect_x)
+			ret |= OVL_CON_BYTE_SWAP;
+		return ret;
 	case DRM_FORMAT_RGBX8888:
 	case DRM_FORMAT_RGBA8888:
-		return OVL_CON_CLRFMT_ARGB8888;
+		if (!reflect_x)
+			return OVL_CON_CLRFMT_ARGB8888;
+		else
+			return OVL_CON_CLRFMT_RGBA8888 | OVL_CON_BYTE_SWAP;
 	case DRM_FORMAT_BGRX8888:
 	case DRM_FORMAT_BGRA8888:
-		return OVL_CON_CLRFMT_ARGB8888 | OVL_CON_BYTE_SWAP;
+		if (!reflect_x)
+			return OVL_CON_CLRFMT_ARGB8888 | OVL_CON_BYTE_SWAP;
+		else
+			return OVL_CON_CLRFMT_RGBA8888;
 	case DRM_FORMAT_XRGB8888:
 	case DRM_FORMAT_ARGB8888:
-		return OVL_CON_CLRFMT_RGBA8888;
+		if (!reflect_x)
+			return OVL_CON_CLRFMT_RGBA8888;
+		else
+			return OVL_CON_CLRFMT_ARGB8888 | OVL_CON_BYTE_SWAP;
 	case DRM_FORMAT_XBGR8888:
 	case DRM_FORMAT_ABGR8888:
-		return OVL_CON_CLRFMT_RGBA8888 | OVL_CON_BYTE_SWAP;
+		if (!reflect_x)
+			return OVL_CON_CLRFMT_RGBA8888 | OVL_CON_BYTE_SWAP;
+		else
+			return OVL_CON_CLRFMT_ARGB8888;
 	case DRM_FORMAT_UYVY:
 		return OVL_CON_CLRFMT_UYVY | OVL_CON_MTX_YUV_TO_RGB;
 	case DRM_FORMAT_YUYV:
@@ -235,13 +268,22 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	if (!pending->enable)
 		mtk_ovl_layer_off(comp, idx, cmdq_pkt);
 
-	con = ovl_fmt_convert(ovl, fmt);
+	con = ovl_fmt_convert(ovl, fmt, pending->rotation);
 	if (idx != 0)
 		con |= OVL_CON_AEN | OVL_CON_ALPHA;
 
 	if (pending->rotation & DRM_MODE_REFLECT_Y) {
 		con |= OVL_CON_VIRT_FLIP;
 		addr += (pending->height - 1) * pending->pitch;
+	}
+
+	if (pending->rotation & DRM_MODE_REFLECT_X) {
+		con |= OVL_CON_HORZ_FLIP;
+		/*
+		 * TODO: similar to virt_flip, do we need to start at the end of
+		 *	 the line and let scanout work backwards?
+		 */
+		addr += pending->pitch;
 	}
 
 	mtk_ddp_write_relaxed(cmdq_pkt, con, comp,

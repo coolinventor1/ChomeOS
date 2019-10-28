@@ -251,6 +251,7 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 
 	err = drm_plane_create_rotation_property(plane, 0,
 						 DRM_MODE_ROTATE_0 |
+						 DRM_MODE_REFLECT_X |
 						 DRM_MODE_REFLECT_Y);
 	if (err)
 		DRM_INFO("Create rotation property failed, continuing...\n");

@@ -82,30 +82,17 @@ static const struct mtk_gate mm_clks[] = {
 	GATE_MM1(CLK_MM_DBI_IF, "mm_dbi_if", "dpi0_sel", 13),
 };
 
-static int clk_mt8183_mm_probe(struct platform_device *pdev)
+static void clk_mt8183_mm_init_early(struct device_node *node)
 {
 	struct clk_onecell_data *clk_data;
-	struct device_node *node = pdev->dev.of_node;
 
 	clk_data = mtk_alloc_clk_data(CLK_MM_NR_CLK);
 
 	mtk_clk_register_gates(node, mm_clks, ARRAY_SIZE(mm_clks),
 			clk_data);
 
-	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
+	of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
 }
 
-static const struct of_device_id of_match_clk_mt8183_mm[] = {
-	{ .compatible = "mediatek,mt8183-mmsys", },
-	{}
-};
-
-static struct platform_driver clk_mt8183_mm_drv = {
-	.probe = clk_mt8183_mm_probe,
-	.driver = {
-		.name = "clk-mt8183-mm",
-		.of_match_table = of_match_clk_mt8183_mm,
-	},
-};
-
-builtin_platform_driver(clk_mt8183_mm_drv);
+CLK_OF_DECLARE_DRIVER(mt8183_mmsys, "mediatek,mt8183-mmsys",
+			clk_mt8183_mm_init_early);

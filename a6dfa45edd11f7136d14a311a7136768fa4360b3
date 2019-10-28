@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "477b95b1_6e1de8e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "You\u0027ll want to mention rk3288-veyron somewhere in the title",
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0126068_f5ddce81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "Since the first two patches have already landed, you\u0027ll just want to send the dts patch for v2.  ...and it\u0027s slightly weird to have a Cover-letter for a 1-patch series.  Maybe use Commit-notes?  Also a good idea to mention what happened to patch #1 and #2 from the previous version (AKA say they already landed).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70038fad_bb68bf6c",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "This whole thing seems like it should be a fragment.  AKA put it in its own file like some others (rk3288-veyron-analog-audio.dtsi, rk3288-veyron-edp.dtsi, rk3288-veyron-sdmmc.dtsi, ...)",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 2
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b376c66_d7cad847",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what you\u0027re overriding in terms of pinctrl",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 2
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085be6b7_49debcd8",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "Somehow you need to add bt-activity back in for marvell, right?  ...or does nothing actually use it?  Oh, IIRC marvell BT Wakeup only works on tiger / fievel and they define this differently so maybe we\u0027re OK?\n\n...ah, yeah, that seems right.  So should be OK to remove this but make sure you mention this fact in the commit message",
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7ec6a2_db36bacd",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "We actively drive this, so I would have expected no pull, right?",
+      "range": {
+        "startLine": 457,
+        "startChar": 42,
+        "endLine": 457,
+        "endChar": 54
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc4089e_e265e038",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "This doesn\u0027t belong here.  They\u0027re already in the pinctrl section below.  ...and they have the right names (the names are supposed to match the schematics).",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 3
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae677ca6_78a32f7f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "I think you need to remove this and then add it back for marvell boards?  Unless you think it doesn\u0027t actually do anything on marvell boards.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 20
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0cc9527_e24e1aeb",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 523,
+        "startChar": 3,
+        "endLine": 523,
+        "endChar": 20
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4e912a_8946950f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "bt_enable is already here too.",
+      "range": {
+        "startLine": 602,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 4
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1ab5c6_247ecfc7",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "bt_host_wake is already here.",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 4
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1382e603_8718ee28",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-28T23:40:33Z",
+      "side": 1,
+      "message": "I\u0027d add \"bt_dev_wake\" here.  I guess keep the above two defines still and keep using them for marvell boards just because I\u0027m not sure if marvell boards do anything with them (it\u0027s been too long that I don\u0027t remember but that\u0027s the safest).  ...or you can try to figure out if they actually do anything.",
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

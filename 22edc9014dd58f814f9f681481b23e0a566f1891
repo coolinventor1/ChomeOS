@@ -16,6 +16,24 @@
       "revId": "22edc9014dd58f814f9f681481b23e0a566f1891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff71018b_954c592f",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-28T06:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e380bf_a17ba559",
+      "revId": "22edc9014dd58f814f9f681481b23e0a566f1891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

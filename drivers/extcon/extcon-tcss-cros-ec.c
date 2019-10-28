@@ -67,9 +67,6 @@ struct tcss_req {
  */
 #define USBC_CABLE_USB32_GEN2	0x03
 
-/* 4th generation TBT (10.0, 10.3125, 20.0 and 20.625 Gb/s) */
-#define TBT_CABLE_GEN4	0x01
-
 enum {
 	TCSS_ERROR = -1,
 	TCSS_SUCCESS,
@@ -94,13 +91,14 @@ struct tcss_mux {
 	bool dbg_acc;
 	bool cable;
 	bool tbt;
+	bool usb4;
 	bool tbt_type;
 	bool tbt_cable_type;
-	bool tbt_link;
+	bool tbt_usb4_link;
 
 	uint8_t dp_mode;
-	uint8_t tbt_cable_speed;
-	uint8_t tbt_cable_gen;
+	uint8_t tbt_usb4_cable_gen;
+	uint8_t tbt_usb4_cable_speed;
 };
 
 struct cros_ec_tcss_data {
@@ -241,13 +239,13 @@ static int cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
  * cros_ec_usb_pd_control() - Get role info about possible PD device attached
  * to a given port.
  * @info: pointer to struct cros_ec_tcss_info
- * @resp: pointer to struct ec_response_usb_pd_control_v3
+ * @resp: pointer to struct ec_response_usb_pd_control_v2
  * @port: USB-C port number
  *
  * Return: status of cros_ec_pd_command()
  */
 static int cros_ec_usb_pd_control(struct cros_ec_tcss_info *info,
-				  struct ec_response_usb_pd_control_v3
+				  struct ec_response_usb_pd_control_v2
 				  *resp, uint8_t port)
 {
 	struct ec_params_usb_pd_control pd_control;
@@ -257,7 +255,7 @@ static int cros_ec_usb_pd_control(struct cros_ec_tcss_info *info,
 	pd_control.mux = USB_PD_CTRL_MUX_NO_CHANGE;
 	pd_control.swap = USB_PD_CTRL_SWAP_NONE;
 
-	return cros_ec_pd_command(info, EC_CMD_USB_PD_CONTROL, 3,
+	return cros_ec_pd_command(info, EC_CMD_USB_PD_CONTROL, 2,
 				  &pd_control, sizeof(pd_control), resp,
 				  sizeof(*resp));
 }
@@ -343,7 +341,7 @@ static int tcss_cros_ec_req(struct cros_ec_tcss_info *info, int req_type,
 	case PMC_IPC_TCSS_ALTMODE_REQ_RES:
 		if (mux_data->dp)
 			tcss_req[1] |= (1 << 4);
-		else if (mux_data->tbt)
+		else if (mux_data->tbt || mux_data->usb4)
 			tcss_req[1] |= (1 << 5);
 
 		tcss_req[4] =
@@ -358,18 +356,19 @@ static int tcss_cros_ec_req(struct cros_ec_tcss_info *info, int req_type,
 
 		tcss_req[5] |= mux_data->hpd_lvl ? (1 << 6) : 0;
 
-		if (mux_data->tbt) {
+		if (mux_data->tbt || mux_data->usb4) {
 			tcss_req[6] =
 			    (mux_data->tbt_type ? (1 << 1) : 0) |
 			    (mux_data->tbt_cable_type ? (1 << 2) : 0) |
-			    (mux_data->tbt_link ? (1 << 5) : 0);
+			    (mux_data->tbt_usb4_link ? (1 << 4) : 0) |
+			    (mux_data->usb4 ? (1 << 7) : 0);
 
-			if (mux_data->tbt_cable_speed <= USBC_CABLE_USB32_GEN2)
-				tcss_req[7] |= (mux_data->tbt_cable_speed << 1);
+			if (mux_data->tbt_usb4_cable_speed <=
+			    USBC_CABLE_USB32_GEN2)
+				tcss_req[7] =
+				    (mux_data->tbt_usb4_cable_speed << 1);
 
-			tcss_req[7] |=
-			    ((mux_data->tbt_cable_gen == TBT_CABLE_GEN4) ?
-			      (1 << 4) : 0);
+			tcss_req[7] |= (mux_data->tbt_usb4_cable_gen << (1 << 4));
 		}
 		write_size = PMC_IPC_ALT_REQ_WRITE_SIZE_BYTE;
 		break;
@@ -431,7 +430,12 @@ static const char *tcss_cros_ec_conn_mode(const struct cros_ec_tcss_data
 		return "Safe Mode";
 
 	case PMC_IPC_TCSS_ALTERNATE_MODE:
-		return "Alternate mode";
+		if(mux_data->mux_info.tbt)
+			return "TBT Alternate mode";
+		else if (mux_data->mux_info.usb4)
+			return "USB4 Mode";
+		else
+			return "DP Alternate mode";
 
 	case PMC_IPC_TCSS_USB_MODE:
 		return "USB mode";
@@ -448,7 +452,7 @@ static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 					  struct cros_ec_tcss_data *mux_data,
 					  uint8_t port)
 {
-	struct ec_response_usb_pd_control_v3 usb_pd_resp;
+	struct ec_response_usb_pd_control_v2 usb_pd_resp;
 	struct ec_response_usb_pd_mux_info usb_mux_resp;
 	int ret;
 
@@ -469,7 +473,7 @@ static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 	mux_data->mux_info.dp_mode = usb_pd_resp.dp_mode;
 
 	mux_data->mux_info.cable =
-	    usb_pd_resp.tbt_flags & USB_PD_MUX_TBT_ACTIVE_CABLE;
+	    usb_pd_resp.flags & USB_PD_MUX_TBT_ACTIVE_CABLE;
 
 	mux_data->mux_info.dp = usb_mux_resp.flags & USB_PD_MUX_DP_ENABLED;
 
@@ -486,21 +490,25 @@ static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 	    usb_mux_resp.flags & USB_PD_MUX_TBT_COMPAT_ENABLED;
 
 	mux_data->mux_info.tbt_type =
-	    usb_pd_resp.tbt_flags & USB_PD_MUX_TBT_ADAPTER;
+	    usb_pd_resp.flags & USB_PD_MUX_TBT_ADAPTER;
 
 	mux_data->mux_info.tbt_cable_type =
-	    usb_pd_resp.tbt_flags & USB_PD_MUX_TBT_CABLE_TYPE;
+	    usb_pd_resp.flags & USB_PD_MUX_TBT_CABLE_TYPE;
 
-	mux_data->mux_info.tbt_link =
-	    usb_pd_resp.tbt_flags & USB_PD_MUX_TBT_LINK;
+	mux_data->mux_info.tbt_usb4_link =
+	    usb_pd_resp.flags & USB_PD_MUX_TBT_LINK;
 
-	mux_data->mux_info.tbt_cable_speed = usb_pd_resp.tbt_cable_speed;
+	mux_data->mux_info.usb4 =
+		usb_mux_resp.flags & USB_PD_MUX_USB4_ENABLED;
 
-	mux_data->mux_info.tbt_cable_gen = usb_pd_resp.tbt_cable_gen;
+	mux_data->mux_info.tbt_usb4_cable_speed = usb_pd_resp.cable_speed;
+
+	mux_data->mux_info.tbt_usb4_cable_gen = usb_pd_resp.cable_gen;
 
 	if (usb_mux_resp.flags & USB_PD_MUX_SAFE_MODE)
 		mux_data->conn_mode = PMC_IPC_TCSS_SAFE_MODE;
-	else if (mux_data->mux_info.dp || mux_data->mux_info.tbt)
+	else if (mux_data->mux_info.dp || mux_data->mux_info.tbt ||
+			mux_data->mux_info.usb4 )
 		mux_data->conn_mode = PMC_IPC_TCSS_ALTERNATE_MODE;
 	else if (mux_data->mux_info.usb)
 		mux_data->conn_mode = PMC_IPC_TCSS_USB_MODE;
@@ -531,6 +539,9 @@ uint8_t tcss_cros_ec_get_next_state(struct cros_ec_tcss_data *mux_data,
 			    PMC_IPC_TCSS_ALTERNATE_MODE)
 				ret = TCSS_REQ_HPD;
 			else
+				ret=0;
+		} else {
+			if (mux_data->mux_info.hpd_irq || mux_data->mux_info.hpd_lvl)
 				ret |= TCSS_REQ_HPD;
 		}
 	}
@@ -559,12 +570,13 @@ int tcss_cros_ec_detect_cable(struct cros_ec_tcss_info *info,
 		mux_data.mux_info.hpd_lvl, mux_data.mux_info.hpd_irq,
 		mux_data.mux_info.dp_mode, mux_data.conn_mode);
 
-	dev_dbg(info->dev,
-		"tbt=%d, tbt_type=%d, tbt_cable_type=%d, tbt_link=%d, tbt_cable_speed=%d, tbt_cable_gen=%d\n",
-		mux_data.mux_info.tbt, mux_data.mux_info.tbt_type,
-		mux_data.mux_info.tbt_cable_type, mux_data.mux_info.tbt_link,
-		mux_data.mux_info.tbt_cable_speed,
-		mux_data.mux_info.tbt_cable_gen);
+	dev_info(info->dev,
+		" tbt=%d,usb4=%d tbt_type=%d, tbt_cable_type=%d, tbt_usb4_link=%d, \n "
+			"tbt_usb4_cable_speed=%d, tbt_usb4_cable_gen=%d\n",
+		mux_data.mux_info.tbt, mux_data.mux_info.usb4, mux_data.mux_info.tbt_type,
+		mux_data.mux_info.tbt_cable_type, mux_data.mux_info.tbt_usb4_link,
+		mux_data.mux_info.tbt_usb4_cable_speed,
+		mux_data.mux_info.tbt_usb4_cable_gen);
 
 	for (i = 0; i < ARRAY_SIZE(tcss_requests); i++) {
 		if (next_seq & tcss_requests[i].request) {

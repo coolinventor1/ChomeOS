@@ -4950,7 +4950,7 @@ enum pd_cc_states {
 #define USB_PD_MUX_TBT_ADAPTER		BIT(2) /* 2nd or 3rd Gen TBT device */
 #define USB_PD_MUX_TBT_LINK		BIT(3) /* Active Link Training */
 
-struct ec_response_usb_pd_control_v3 {
+struct ec_response_usb_pd_control_v2 {
 	uint8_t enabled;
 	uint8_t role;
 	uint8_t polarity;
@@ -4958,9 +4958,9 @@ struct ec_response_usb_pd_control_v3 {
 	uint8_t cc_state; /* USBC_PD_CC_*Encoded cc state */
 	uint8_t dp_mode;  /* Current DP pin mode (MODE_DP_PIN_[A-E]) */
 	uint8_t cable_type; /* USBC_CABLE_TYPE_*cable_type */
-	uint8_t tbt_flags; /* USB_PD_MUX_*tbt_flags */
-	uint8_t tbt_cable_speed;
-	uint8_t tbt_cable_gen; /* tbt_rounded_support */
+	uint8_t flags; /* USB_PD_MUX_*tbt_flags */
+	uint8_t cable_speed;
+	uint8_t cable_gen; /* tbt_rounded_support */
 } __ec_align1;
 
 #define EC_CMD_USB_PD_PORTS 0x0102
@@ -5249,6 +5249,7 @@ struct ec_params_usb_pd_mux_info {
 #define USB_PD_MUX_HPD_LVL		BIT(4) /* HPD level is asserted */
 #define USB_PD_MUX_SAFE_MODE		BIT(5) /* TCSS safe mode */
 #define USB_PD_MUX_TBT_COMPAT_ENABLED	BIT(6) /* TBT Compat Enabled */
+#define USB_PD_MUX_USB4_ENABLED		BIT(7) /* USB4 enabled */
 
 struct ec_response_usb_pd_mux_info {
 	uint8_t flags; /* USB_PD_MUX_*-encoded USB mux state */

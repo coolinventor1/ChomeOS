@@ -88,6 +88,54 @@
     },
     {
       "key": {
+        "uuid": "0e98896d_cdf01253",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Bad habits from when I was maintaining patches I wasn\u0027t allowed to upstream. I was just trying to make sure other pinctrl calling bt_dev_wake_awake/sleep matched what I expected the pin to be configured as.",
+      "parentUuid": "3b376c66_d7cad847",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 2
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c066eb6e_d291b488",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70038fad_bb68bf6c",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 2
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "085be6b7_49debcd8",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -102,6 +150,24 @@
       "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca7d483_7c5597bb",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "085be6b7_49debcd8",
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "47b97e5c_f51483ca",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b7ec6a2_db36bacd",
+      "range": {
+        "startLine": 457,
+        "startChar": 42,
+        "endLine": 457,
+        "endChar": 54
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcc4089e_e265e038",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -148,6 +238,30 @@
       "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3f3af5_dcbdb4eb",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcc4089e_e265e038",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 3
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "20ec9b6b_96bff60c",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Kept here and removed for Broadcom.",
+      "parentUuid": "ae677ca6_78a32f7f",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 20
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0cc9527_e24e1aeb",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -194,6 +332,30 @@
       "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b00767_35be11a7",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0cc9527_e24e1aeb",
+      "range": {
+        "startLine": 523,
+        "startChar": 3,
+        "endLine": 523,
+        "endChar": 20
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "1fa5d5f4_128aeb3b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e4e912a_8946950f",
+      "range": {
+        "startLine": 602,
+        "startChar": 2,
+        "endLine": 605,
+        "endChar": 4
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d1ab5c6_247ecfc7",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -243,6 +429,30 @@
     },
     {
       "key": {
+        "uuid": "c1ed178a_94ec1e20",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d1ab5c6_247ecfc7",
+      "range": {
+        "startLine": 607,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 4
+      },
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1382e603_8718ee28",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -257,6 +467,24 @@
       "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c49647_7f60a631",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-10-29T22:05:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1382e603_8718ee28",
+      "revId": "a6dfa45edd11f7136d14a311a7136768fa4360b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

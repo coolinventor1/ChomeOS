@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ffd467e_526236eb",
+        "filename": "include/dt-bindings/regulator/regulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-29T15:43:26Z",
+      "side": 1,
+      "message": "I don\u0027t think Mark will take these.  Context:\n\nhttps://lore.kernel.org/r/20180328022808.GL29239@sirena.org.uk\n\nMark said:\n\n\u003e The very modes themselves are not defined at all\n\u003e consistently between regulators - the set of options varies wildly as\n\u003e does the range of applications they are suitable for.  We want people to\n\u003e not only define numbers here but also names that make sense in the\n\u003e context of the regulator documentation that can then be mapped into the\n\u003e concept of modes we\u0027ve inherited in the regulator subsystem.\n\n...which translates into you needing to define these modes for your regulator and not exporting the standard Linux concepts into dt-bindings.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "f06ded3a1fc304f5914854d4f934665f46cfbb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

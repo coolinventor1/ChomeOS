@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a41691a_6c71827a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-29T07:45:33Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "39aad305c593b29b95c4b38e5f5a79191f052a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d70dd9_036c2a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-10-29T07:45:33Z",
+      "side": 1,
+      "message": "BUG\u003d and TEST\u003d",
+      "revId": "39aad305c593b29b95c4b38e5f5a79191f052a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

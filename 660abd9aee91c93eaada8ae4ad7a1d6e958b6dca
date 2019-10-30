@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60ea474e_aa90e0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "Somewhere in the commit message mention that you are removing the \"bt_activity\" node even on marvell devices and indicate that we think this is fine.",
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c4dd96_7e598c76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "This one should be \"to\" Heiko.  He\u0027s the one who would land the dts.  Should be \"cc\" the Bluetooth guys.\n\n Series-to: Heiko Stuebner \u003cheiko@sntech.de\u003e",
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3adb4f8_f759ba3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "No title on commit notes.  They just get jammed after the cut on the patch.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7516fed_1b925522",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "Better to use a link that includes the message ID, which makes it easier to find even if spinics goes away.  If you have the message ID you can generally do: https://lore.kernel.org/r/\u003cmsgid\u003e, like: https://lore.kernel.org/r/4680AA6A-599F-4D5E-9A96-0655569BAE94@holtmann.org",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cda8b13_1f58c4a6",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-broadcom-bluetooth.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "I wouldn\u0027t do this in a dt fragment.  It\u0027s too easy to blow away something accidentally.\n\nSpecifically notice that \u0027arch/arm/boot/dts/rk3288-veyron-chromebook.dtsi\u0027 and \u0027arch/arm/boot/dts/rk3288-veyron-fievel.dts\u0027 try to override this so we have to be really careful to figure out who is blowing away who.  I would tend to bet that either you\u0027re blowing away one of these or one of these is blowing away you\n\n(and before you ask, yes it\u0027s totally ugly and hacky and terrible and not easy to work with)\n\nMaybe the easiest thing to do is to remove any pretense that this can be in common places and just force each board to list exactly what they want.  Thus remove it from all \".dtsi\" files and add the proper ones to all \".dts\" files.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdc51ff_ad140869",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f9a1cb_af2a043e",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a34da40_17f7ab7b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-30T15:25:55Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 71,
+        "startChar": 47,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "660abd9aee91c93eaada8ae4ad7a1d6e958b6dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

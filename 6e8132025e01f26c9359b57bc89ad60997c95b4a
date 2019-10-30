@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da3e908_99496bdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "time?",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5e2e66_f709bb9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "applying",
+      "range": {
+        "startLine": 13,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 64
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a20e0fb_66bc406c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "firmware downloading?",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baaf00b2_7d32ac42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "I think it\u0027d be nice to also record the time difference here, e.g., ieee80211 phy0: wiphy_resume+0x0/0x1d4 [cfg80211] returned 0 after 372661 usecs",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1cf189_3e91314b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "Missing Signed-off-by:",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929ff6dc_076799c9",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-10-30T06:22:10Z",
+      "side": 1,
+      "message": "use space to align \"ar\" and \"data\"\n\tret \u003d ath10k_bmi_fast_download(ar, address,\n\t\t\t\t       data, data_len);",
+      "range": {
+        "startLine": 1253,
+        "startChar": 4,
+        "endLine": 1253,
+        "endChar": 5
+      },
+      "revId": "6e8132025e01f26c9359b57bc89ad60997c95b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

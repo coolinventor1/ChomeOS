@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3542b619_f8435124",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-30T11:05:56Z",
+      "side": 1,
+      "message": "Looking at _v4l2_m2m_job_finish(), it checks if the context that it was called on is equal to curr_ctx and fails if not. Wouldn\u0027t this assignment here cause a failure when the job completes? Do we actually need this assignment?",
+      "revId": "8118fb07d019aa3adebc24003abec516e7399a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72101a5c_3fc56157",
+        "filename": "include/media/v4l2-mem2mem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-30T11:05:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be more like \"Waits for the current running job to finish\"?",
+      "range": {
+        "startLine": 227,
+        "startChar": 43,
+        "endLine": 227,
+        "endChar": 49
+      },
+      "revId": "8118fb07d019aa3adebc24003abec516e7399a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c24fc90_5ad72651",
+        "filename": "include/media/v4l2-mem2mem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-30T11:05:56Z",
+      "side": 1,
+      "message": "resume :)",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 19
+      },
+      "revId": "8118fb07d019aa3adebc24003abec516e7399a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dba58a5_1b60c63f",
+        "filename": "include/media/v4l2-mem2mem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-30T11:05:56Z",
+      "side": 1,
+      "message": "The convention is to add () at the end of function names. I think that also enables automatic cross references in the generated docs.",
+      "range": {
+        "startLine": 238,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 19
+      },
+      "revId": "8118fb07d019aa3adebc24003abec516e7399a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

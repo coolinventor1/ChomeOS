@@ -1,0 +1,53 @@
+/*
+* Support for Intel Camera Imaging ISP subsystem.
+* Copyright (c) 2010 - 2018, Intel Corporation.
+*
+* This program is free software; you can redistribute it and/or modify it
+* under the terms and conditions of the GNU General Public License,
+* version 2, as published by the Free Software Foundation.
+*
+* This program is distributed in the hope it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+* more details.
+*/
+#ifndef _dvs_controller_regmem_h_
+#define _dvs_controller_regmem_h_
+
+/* Generated with DAI generator 1.3.0 */
+
+/* enumerate for all memories for devices of type dvs_controller */
+typedef enum {
+	NUM_DAI_DVS_CONTROLLER_MEMORY_ID = 0
+} dai_dvs_controller_memory_id_t;
+
+/* enumerate for all register bank types for devices of type dvs_controller */
+typedef enum {
+	NUM_DAI_DVS_CONTROLLER_RB_TYPES = 0
+} dai_dvs_controller_rb_types_t;
+
+/* enumerate for all registers for slave port crq_in for devices of type dvs_controller */
+typedef enum {
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_CMD_FIFO_TAIL_L0_INFO = NUM_DAI_DVS_CONTROLLER_MEMORY_ID,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_ADDR_L0_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_DATA_L0_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_CMD_FIFO_TAIL_L1_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_ADDR_L1_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_DATA_L1_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_CMD_FIFO_TAIL_L2_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_ADDR_L2_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_DATA_L2_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_ACK_FIFO_TAIL_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_GENERAL_CNRL_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_DVS_ACC_ACB_ADDR_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_STATUS0_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_STATUS1_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_STATUS2_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_HW_ASSR_CLEAR_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_HW_ASSR_MASK_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_HW_ASSR_STAT_INFO,
+	DAI_DVS_CONTROLLER_REG_DVS_CONTROLLER_REG_DVS_CONTROLLER_HW_ASSR_RAW_STAT_INFO,
+	NUM_DAI_DVS_CONTROLLER_CRQ_IN_REGISTERS                                        = 19
+} dai_dvs_controller_crq_in_registers_t;
+
+#endif /* _dvs_controller_regmem_h_ */

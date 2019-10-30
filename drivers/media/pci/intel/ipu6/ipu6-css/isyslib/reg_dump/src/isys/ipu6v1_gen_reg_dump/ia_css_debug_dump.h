@@ -1,0 +1,1142 @@
+/*
+* Support for Intel Camera Imaging ISP subsystem.
+* Copyright (c) 2010 - 2018, Intel Corporation.
+*
+* This program is free software; you can redistribute it and/or modify it
+* under the terms and conditions of the GNU General Public License,
+* version 2, as published by the Free Software Foundation.
+*
+* This program is distributed in the hope it will be useful, but WITHOUT
+* ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+* FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+* more details.
+*/
+/* This file is generated, do not edit. */
+
+#ifndef __IA_CSS_DEBUG_DUMP_H_ 
+
+#define __IA_CSS_DEBUG_DUMP_H_ 
+
+
+void ia_css_debug_dump(void);
+
+void ia_css_debug_dump_u_bb_ff_fabric_top_i_dfm_eqsc(void);
+
+void ia_css_debug_dump_u_bb_ff_fabric_top_i_dfm_dfm_cmd_bank(void);
+
+void ia_css_debug_dump_u_tnr_top_TNR_EQSC_0(void);
+
+void ia_css_debug_dump_u_tnr_top_i_tnr6(void);
+
+void ia_css_debug_dump_u_ofs_top_eqc(void);
+
+void ia_css_debug_dump_u_ofs_top_gpreg(void);
+
+void ia_css_debug_dump_u_ofs_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_ofs_top_of(void);
+
+void ia_css_debug_dump_u_ofs_top_scaler1_scaler(void);
+
+void ia_css_debug_dump_u_ofs_top_scaler0_scaler(void);
+
+void ia_css_debug_dump_u_gdc_top_eqc_gdc0(void);
+
+void ia_css_debug_dump_u_gdc_top_gdc0(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_CRC(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_vlf_se_lut_blf_noisemodel_colordependent_c(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_vlf_se_lut_blf_noisemodel_colordependent_b(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_vlf_se_lut_blf_noisemodel_colordependent_a(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_lf_se_lut_blf_noisemodel_colordependent_c(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_lf_se_lut_blf_noisemodel_colordependent_b(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_lf_se_lut_blf_noisemodel_colordependent_a(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_mf_se_lut_blf_noisemodel_colordependent_c(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_mf_se_lut_blf_noisemodel_colordependent_b(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_mf_se_lut_blf_noisemodel_colordependent_a(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_hf_se_lut_blf_noisemodel_colordependent_c(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_hf_se_lut_blf_noisemodel_colordependent_b(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR_reg_m_crq_in_xnr_hf_se_lut_blf_noisemodel_colordependent_a(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_XNR(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_AckConv(void);
+
+void ia_css_debug_dump_u_psa_3_sc_top_psa_3_sc_ff_cluster_XNR_ACB(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_GLTM_GLTM(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_GLTM_GLTM_ff_gltm_LUT(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_GLTM_AckConv(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_GLTM_ACB(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_VCSC_VCSC(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_VCSC_AckConv(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_VCSC_ACB(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_psa_3_irq_ctrl(void);
+
+void ia_css_debug_dump_u_psa_3_top_psa_3_ff_cluster_acc_gp_reg(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_CRC(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_GAMMA_STAR_reg_cu_tm_set_2(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_GAMMA_STAR_reg_cu_tm_set_1(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_GAMMA_STAR_reg_cu_tm_set_0(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_GAMMA_STAR(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_sc_top_psa_2_sc_ff_cluster_GAMMA_STAR_ACB(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_ACM(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_GLIM(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_GLIM_FF_GLIM_LUT(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_CCM(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_VCR(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_VCA_ACB(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_Advanced_Demosaic_DM(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_Advanced_Demosaic_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_Advanced_Demosaic_ACB(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_YUV1_Processing_YUV_COLLECTOR(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_YUV1_Processing_IEFD(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_YUV1_Processing_YUV_SPLITTER(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_YUV1_Processing_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_YUV1_Processing_ACB(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_CSC_CDS(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_ACB(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_GTM_FF_TM_LUT(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_GTM(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_GTC_GTM_FF_Gamma_LUT(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_psa_2_irq_cntrl(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_acc_gp_reg(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_DVS_DVS_ff_dvs_rf(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_DVS_DVS(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_DVS_YBIN(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_DVS_AckConv(void);
+
+void ia_css_debug_dump_u_psa_2_top_psa_2_ff_cluster_DVS_ACB(void);
+
+void ia_css_debug_dump_u_psa_1_sc_top_psa_1_sc_ff_cluster_BNLM3_CRC(void);
+
+void ia_css_debug_dump_u_psa_1_sc_top_psa_1_sc_ff_cluster_BNLM3_AckConv(void);
+
+void ia_css_debug_dump_u_psa_1_sc_top_psa_1_sc_ff_cluster_BNLM3_ACB(void);
+
+void ia_css_debug_dump_u_psa_1_sc_top_psa_1_sc_ff_cluster_BNLM3_BNLM3(void);
+
+void ia_css_debug_dump_u_psa_1_top_psa_1_ff_cluster_psa_1_irq_ctrl(void);
+
+void ia_css_debug_dump_u_psa_1_top_psa_1_ff_cluster_acc_gp_reg(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_wpt_dfmmt(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_wpt_dfmsl(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_h_StrmPack(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_h_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_g_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_f_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_e_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_d_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_c_StrmCrop(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_dvs_controller(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_eqc_infra(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_gpregs(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_irq_controller(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_i_lbff_dfm_dfm_cmd_bank(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_h_PSA_YUV_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_g_PSA_YUV_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_f_PSA_RGB_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_e_PSA_YUV_16PPC_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_d_PSA_Bayer_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_c_PSA_Bayer_s2v_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_h_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_g_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_f_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_e_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_d_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_c_str2vec_ack_conv(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_h_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_g_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_f_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_e_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_d_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_str2vec_c_str2vec(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_5_PSA_v2s_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_4_PSA_v2s_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_1_PSA_v2s_ESPA(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_5_vec2str(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_4_vec2str(void);
+
+void ia_css_debug_dump_u_lbff_infra_top_lbff_infra_vec2str_1_vec2str(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_INL(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_INL_ff_inl_evenodd_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id7(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id6(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id5(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id4(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id3(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id2(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id1(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_PCLN_reg_ff_pcln_hdr_lut_id0(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_GBL(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_GBL_ff_gbl_lut_ch3(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_GBL_ff_gbl_lut_ch2(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_GBL_ff_gbl_lut_ch1(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputM_Corr_GBL_ff_gbl_lut_ch0(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_INL(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_INL_ff_inl_evenodd_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id7(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id6(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id5(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id4(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id3(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id2(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id1(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_PCLN_reg_ff_pcln_hdr_lut_id0(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_GBL(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_GBL_ff_gbl_lut_ch3(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_GBL_ff_gbl_lut_ch2(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_GBL_ff_gbl_lut_ch1(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_top_InputS_Corr_GBL_ff_gbl_lut_ch0(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_sc_top_DOL_DOL_DOL(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_sc_top_DOL_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_dol_sc_top_DOL_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_R2I_DS_reg_m_crq_in_ff_r2i_ds_vkernel_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_R2I_DS_reg_m_crq_in_ff_r2i_ds_hkernel_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_R2I_DS(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_B_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_R2I_DS_reg_m_crq_in_ff_r2i_ds_vkernel_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_R2I_DS_reg_m_crq_in_ff_r2i_ds_hkernel_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_R2I_DS(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_DS_A_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_USM(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_CSC(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_GTM_reg_M_FF_R2I_GTM_tmlut_gen_lut_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_GTM_reg_M_FF_R2I_GTM_glut_gen_lut_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_GTM(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_R2I_CCM(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_r2i_sc_top_R2I_SIE_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_b2r_sc_top_B2R_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_b2r_sc_top_B2R_B2R_DM(void);
+
+void ia_css_debug_dump_u_isa_ps_b2r_sc_top_B2R_B2R_BNR(void);
+
+void ia_css_debug_dump_u_isa_ps_b2r_sc_top_B2R_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_b2r_sc_top_B2R_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_LCA_reg_m_crq_in_ff_lca_grid_shift_map_red_y_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_LCA_reg_m_crq_in_ff_lca_grid_shift_map_red_x_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_LCA_reg_m_crq_in_ff_lca_grid_shift_map_blue_y_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_LCA_reg_m_crq_in_ff_lca_grid_shift_map_blue_x_memrf(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_LCA(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_WBA_4PPC(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_b2b_sc_top_B2B_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_B2b_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Pix_Pad_Orig(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Pix_Pad_Full(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Pix_Pad_Scaled_B(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Pix_Pad_Scaled_A(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPack_Isa_Full_Out(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPack_Isa_scaled_B(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPack_Isa_scaled_A(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Ir_Depth_Out_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Isa_Full_Out_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Isa_Scaled_B_Out_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Isa_Scaled_A_Out_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Isa_Orig_Out_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Sis_B_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Sis_A_Espa(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Sis_B_StrmCrop(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Sis_A_StrmCrop(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Pif_Ir_Depth_Out_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Isa_Full_Out_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Isa_Scaled_B_Out_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Isa_Scaled_A_Out_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Isa_Orig_Out_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Sis_B_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_StrmPif_Sis_A_PixOutConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_irq_cntrl(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_isa_ps_gp_reg(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_5(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_4(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_3(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_2(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_1(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_1_0(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_5(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_4(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_3(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_2(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_1(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF_FF_PAF_PHASES_SET_0_0(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_PAF(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Stat_PAF_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_b_top_isa_ps_sis_sc_ff_cluster_SIS_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_b_top_isa_ps_sis_sc_ff_cluster_SIS_SIS(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_b_top_isa_ps_sis_sc_ff_cluster_SIS_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_b_top_isa_ps_sis_sc_ff_cluster_SIS_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_a_top_isa_ps_sis_sc_ff_cluster_SIS_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_a_top_isa_ps_sis_sc_ff_cluster_SIS_SIS(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_a_top_isa_ps_sis_sc_ff_cluster_SIS_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_sis_sc_a_top_isa_ps_sis_sc_ff_cluster_SIS_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_af_statistics_reg_m_crq_in_af_statistics_af_rgb_set1(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_af_statistics_reg_m_crq_in_af_statistics_af_rgb_set0(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_af_statistics_reg_m_crq_in_af_statistics_af_y_set1(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_af_statistics_reg_m_crq_in_af_statistics_af_y_set0(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_af_statistics(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Af_Statistics_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_awb_statistics_reg_m_crq_in_awb_statistics_sat_set1(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_awb_statistics_reg_m_crq_in_awb_statistics_sat_set0(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_awb_statistics_reg_m_crq_in_awb_statistics_average_set1(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_awb_statistics_reg_m_crq_in_awb_statistics_average_set0(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_awb_statistics(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Awb_Statistics_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST7(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST6(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST5(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST4(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST3(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST2(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST1(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_HIST0(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics_reg_M_FF_AE_STATISTICS_WEIGHT_HIST(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ae_statistics(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ccm_3a(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_3a_stat_sc_top_Ae_Statistics_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_SVE_RGBIR_SVE(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_SVE_RGBIR_RGBIR(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_SVE_RGBIR_CRC(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_SVE_RGBIR_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_SVE_RGBIR_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_MD_MD_reg_m_crq_in_ff_x2b_md_depth_lut_values(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_MD_MD_reg_m_crq_in_ff_x2b_md_phase_vcm_mapping_slope(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_MD_MD(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_MD_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_x2b_sc_top_X2B_MD_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_INL(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_INL_ff_inl_evenodd_lut(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id7(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id6(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id5(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id4(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id3(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id2(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id1(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_PCLN_reg_ff_pcln_hdr_lut_id0(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_GBL(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_GBL_ff_gbl_lut_ch3(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_GBL_ff_gbl_lut_ch2(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_GBL_ff_gbl_lut_ch1(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Input_Corr_GBL_ff_gbl_lut_ch0(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_ACB(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_LSC(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_LSC_ff_lsc_hdr_lut_ch3(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_LSC_ff_lsc_hdr_lut_ch2(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_LSC_ff_lsc_hdr_lut_ch1(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Lsc_LSC_ff_lsc_hdr_lut_ch0(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_SAM(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_GDDPC_PEXT(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_GDDPC_PEXT_ff_gddpc_pext_afpix(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_PEXT(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_AckConv(void);
+
+void ia_css_debug_dump_u_isa_ps_top_isa_ps_cluster_Bayer_Dpc_Pext_ACB(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_i_isl_ps_dfm_dfm_cmd_bank(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_dma(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pf_M(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_cio2str_M(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_b_M(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_a_M(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pf_S(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_cio2str_S(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_b_S(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_a_S(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_cio2str(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_paf_cio2str(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_b(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pif_conv_a(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_paf_pif_conv_b(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_paf_pif_conv_a(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pixel_s2m_ir_depth(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pixel_s2m_sis1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pixel_s2m_sis0(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str2vec_ack_conv_isa_full_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str2vec_ack_conv_isa_scaled1_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str2vec_ack_conv_isa_scaled0_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str2vec_ack_conv_isa_orig_bayer(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str_to_vec_isa_full_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str_to_vec_isa_scaled1_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str_to_vec_isa_scaled0_yuv420(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_str_to_vec_isa_orig_bayer(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_gp_counter(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_eqc(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_gpreg(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_isl_ctrl_ps_top_pf(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_gpc_mmu_at(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_ati(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_mmui(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_at1(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_mmu1(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_at0(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_mmu_at_system_mmu0(void);
+
+void ia_css_debug_dump_u_isf_cmpr_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_isf_cmpr_top_gp_dev(void);
+
+void ia_css_debug_dump_u_isf_dma_top_isf_access_blockers_ab_group3(void);
+
+void ia_css_debug_dump_u_isf_dma_top_isf_access_blockers_ab_group2(void);
+
+void ia_css_debug_dump_u_isf_dma_top_isf_access_blockers_ab_group1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_cio2str(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_gp_counter(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_eqc(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_cio2str(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_socpf(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_gpreg(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_mipi_be1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_mipi_be0(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_mipi_be1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_mipi_be0(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_pixel_s2m3(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_pixel_s2m2(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_pixel_s2m1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_soc_pixel_s2m0(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_pixel_s2m1(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_pixel_s2m0(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_ibuf_ctrl(void);
+
+void ia_css_debug_dump_u_isl_ctrl_is_top_dma(void);
+
+void ia_css_debug_dump_u_isf_dma_top_dma_ext1_eqc(void);
+
+void ia_css_debug_dump_u_isf_dma_top_dma_ext1_dma(void);
+
+void ia_css_debug_dump_u_isf_dma_top_dma_ext0_eqc(void);
+
+void ia_css_debug_dump_u_isf_dma_top_dma_ext0_dma(void);
+
+void ia_css_debug_dump_u_isf_dma_top_eqsc_sig2cio_cmpr_irq(void);
+
+void ia_css_debug_dump_u_isf_dma_top_sig2cio(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_trace_unit(void);
+
+void ia_css_debug_dump_u_isf_dma_top_c_gpio(void);
+
+void ia_css_debug_dump_u_isf_dma_top_gpreg(void);
+
+void ia_css_debug_dump_u_isf_dma_top_gpreg_srst(void);
+
+void ia_css_debug_dump_u_isf_dma_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_master_gate_ciogate_mt2(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_master_gate_ciogate_mt1(void);
+
+void ia_css_debug_dump_u_isf_cdc_mmu_top_master_gate_ciogate_mt0(void);
+
+void ia_css_debug_dump_u_isf_dma_top_pma_if(void);
+
+void ia_css_debug_dump_u_isf_dma_top_gda(void);
+
+void ia_css_debug_dump_u_csi_hub_top_irq_ctrl1(void);
+
+void ia_css_debug_dump_u_csi_hub_top_irq_ctrl0(void);
+
+void ia_css_debug_dump_u_csi_hub_top_eqc(void);
+
+void ia_css_debug_dump_u_csi_hub_top_gpreg_drv(void);
+
+void ia_css_debug_dump_u_csi_hub_top_gpreg_fw(void);
+
+void ia_css_debug_dump_u_csi_hub_top_ibuf_ctrl(void);
+
+void ia_css_debug_dump_u_csi_port_h_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_h_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_h_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_h_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_h_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_h_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_h_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_h_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_h_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_h_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_h_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_g_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_g_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_g_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_g_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_g_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_g_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_g_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_g_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_g_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_g_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_g_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_f_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_f_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_f_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_f_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_f_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_f_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_f_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_f_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_f_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_f_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_f_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_e_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_e_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_e_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_e_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_e_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_e_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_e_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_e_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_e_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_e_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_e_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_d_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_d_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_d_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_d_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_d_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_d_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_d_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_d_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_d_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_d_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_d_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_c_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_c_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_c_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_c_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_c_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_c_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_c_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_c_irq3(void);
+
+void ia_css_debug_dump_u_csi_port_c_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_c_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_c_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_c_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_b_gpregs_fw(void);
+
+void ia_css_debug_dump_u_csi_port_b_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_b_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_b_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_b_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_b_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_b_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_b_irq3(void);
+
+void ia_css_debug_dump_u_csi_port_b_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_b_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_b_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_b_gpregs_drv(void);
+
+void ia_css_debug_dump_u_csi_port_a_sig2cio(void);
+
+void ia_css_debug_dump_u_csi_port_a_s2m(void);
+
+void ia_css_debug_dump_u_csi_port_a_tmon(void);
+
+void ia_css_debug_dump_u_csi_port_a_csi_fe(void);
+
+void ia_css_debug_dump_u_csi_port_a_ppi2csi(void);
+
+void ia_css_debug_dump_u_csi_port_a_timestamp(void);
+
+void ia_css_debug_dump_u_csi_port_a_irq2(void);
+
+void ia_css_debug_dump_u_csi_port_a_irq1(void);
+
+void ia_css_debug_dump_u_csi_port_a_irq0(void);
+
+void ia_css_debug_dump_u_csi_port_a_gpregs_drv(void);
+
+void ia_css_debug_dump_u_sp_control_tile_is_evq(void);
+
+void ia_css_debug_dump_u_sp_control_tile_is_gpc(void);
+
+void ia_css_debug_dump_u_sp_control_tile_is_sp(void);
+
+void ia_css_debug_dump_u_cmpr_cl_top_irq_ctrl(void);
+
+void ia_css_debug_dump_u_cmpr_cl_top_gp_dev(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_trace_unit(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_gpc_mmu_at(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_at_i(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_mmu_i(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_at_hbfrx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_mmu_hbfrx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_at_hbtx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_mmu_hbtx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_at_lb(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_mmu_at_system_mmu_lb(void);
+
+void ia_css_debug_dump_u_dma_top_AccessBlockers_ab_group2(void);
+
+void ia_css_debug_dump_u_dma_top_AccessBlockers_ab_group1(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_eqc_sig2cio_cmpr_irq(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_sig2cio_cmpr_irq(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_pmaif(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_gpreg(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_isys_gates_ciogate_mt_is_c(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_buttress_gates_ciogate_i(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_buttress_gates_ciogate_hbfrx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_buttress_gates_ciogate_hbtx(void);
+
+void ia_css_debug_dump_u_cdc_mmu_top_buttress_gates_ciogate_lb(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_wdt(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_srstreg(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_irqcontrol(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_irqreg(void);
+
+void ia_css_debug_dump_u_dma_top_gp_devices_configreg(void);
+
+void ia_css_debug_dump_u_dma_top_eqc_host(void);
+
+void ia_css_debug_dump_u_dma_top_eqc_dma_lb(void);
+
+void ia_css_debug_dump_u_dma_top_eqc_dma_hbfrx(void);
+
+void ia_css_debug_dump_u_dma_top_eqc_dma_hbtx(void);
+
+void ia_css_debug_dump_u_dma_top_wpt_sl_fabric_c(void);
+
+void ia_css_debug_dump_u_dma_top_wpt_dmem(void);
+
+void ia_css_debug_dump_u_dma_top_dma_lb(void);
+
+void ia_css_debug_dump_u_dma_top_dma_hbfrx(void);
+
+void ia_css_debug_dump_u_dma_top_dma_hbtx(void);
+
+void ia_css_debug_dump_u_fabric_top_wpt_dmai(void);
+
+void ia_css_debug_dump_u_fabric_top_wpt_sl_tf(void);
+
+void ia_css_debug_dump_u_fabric_top_wpt_spp1(void);
+
+void ia_css_debug_dump_u_fabric_top_wpt_spp0(void);
+
+void ia_css_debug_dump_u_fabric_top_wpt_spc(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_bba_t(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_bba_v(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_bba_c(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_mt_bba_v(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_mt_bba_c(void);
+
+void ia_css_debug_dump_u_fabric_top_cg_ctrl_bba_grpreg(void);
+
+void ia_css_debug_dump_u_fabric_top_cg_ctrl_bba_irq_ctrl(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_psa_t(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_psa_v(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_sl_psa_c(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_mt_psa_v(void);
+
+void ia_css_debug_dump_u_fabric_top_gate_mt_psa_c(void);
+
+void ia_css_debug_dump_u_fabric_top_cg_ctrl_psa_grpreg(void);
+
+void ia_css_debug_dump_u_fabric_top_cg_ctrl_psa_irq_ctrl(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_tbus_gate_isa0_sl(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_data_bus_gate_isa0_sl(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_cbus_gate_isa0_sl(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_data_bus_gate_isa0_mt(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_cbus_gate_isa0_mt(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_cg_ctrl_isa0_grpreg(void);
+
+void ia_css_debug_dump_u_multi_isa_fabric_top_cg_ctrl_isa0_irq_ctrl(void);
+
+void ia_css_debug_dump_u_fabric_top_cf_dev_cl_gp_srst(void);
+
+void ia_css_debug_dump_u_fabric_top_cf_dev_cl_irqcontrol(void);
+
+void ia_css_debug_dump_u_fabric_top_cf_dev_cl_eqc_dmai(void);
+
+void ia_css_debug_dump_u_fabric_top_cf_dev_cl_dma_internal(void);
+
+void ia_css_debug_dump_u_sp_proxy_tile_ps_0_evq(void);
+
+void ia_css_debug_dump_u_sp_proxy_tile_ps_0_gpc(void);
+
+void ia_css_debug_dump_u_sp_proxy_tile_ps_0_sp(void);
+
+void ia_css_debug_dump_u_sp_control_tile_ps_evq(void);
+
+void ia_css_debug_dump_u_sp_control_tile_ps_gpc(void);
+
+void ia_css_debug_dump_u_sp_control_tile_ps_sp(void);
+
+void ia_css_debug_dump_u_buttress_top_butt_reg(void);
+
+void ia_css_debug_dump_stbench_tb_regs(void);
+
+#endif /* __IA_CSS_DEBUG_DUMP_H_ */
+

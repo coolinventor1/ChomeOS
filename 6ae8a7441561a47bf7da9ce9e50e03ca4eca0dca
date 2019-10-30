@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61eb925c_336059d4",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-10-30T08:25:50Z",
+      "side": 1,
+      "message": "This can fits in one line (\u003c80 chars)",
+      "range": {
+        "startLine": 1252,
+        "startChar": 1,
+        "endLine": 1253,
+        "endChar": 27
+      },
+      "revId": "6ae8a7441561a47bf7da9ce9e50e03ca4eca0dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

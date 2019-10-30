@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "774b417c_d9dbb4ca",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-10-30T15:44:42Z",
+      "side": 1,
+      "message": "Given that (afaict) mainline i915 doesn\u0027t do this for multi-planar fbs, i\u0027m a bit nervous about diverging from that behavior. Has this been tested with a YUV (and probably multi-planar compressed for good measure) fb?",
+      "range": {
+        "startLine": 549,
+        "startChar": 13,
+        "endLine": 549,
+        "endChar": 26
+      },
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

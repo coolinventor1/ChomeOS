@@ -3110,11 +3110,11 @@ static void v4l2_ctrl_request_queue(struct media_request_object *obj)
 	struct v4l2_ctrl_ref *ref_ctrl, *ref_ctrl_prev = NULL;
 
 	mutex_lock(hdl->lock);
-	if (list_empty(&main_hdl->requests_queued))
-		goto queue;
-
 	prev_hdl = list_last_entry(&main_hdl->requests_queued,
 				   struct v4l2_ctrl_handler, requests_queued);
+
+	if (list_empty(&main_hdl->requests_queued))
+		goto queue;
 	/*
 	 * Note: prev_hdl and hdl must contain the same list of control
 	 * references, so if any differences are detected then that is a
@@ -3138,16 +3138,23 @@ static void v4l2_ctrl_request_queue(struct media_request_object *obj)
 		ref_ctrl->req = ref_ctrl_prev->req;
 	}
 queue:
+	trace_printk("%s %d %px %px %px\n", __func__, __LINE__, hdl,
+		     main_hdl, prev_hdl);
 	list_add_tail(&hdl->requests_queued, &main_hdl->requests_queued);
 	mutex_unlock(prev_hdl->lock);
 	hdl->request_is_queued = true;
 	mutex_unlock(hdl->lock);
+	trace_printk("END %s %d %px %px %px\n", __func__, __LINE__, hdl,
+			main_hdl, prev_hdl);
 }
 
 static void v4l2_ctrl_request_unbind(struct media_request_object *obj)
 {
 	struct v4l2_ctrl_handler *hdl =
 		container_of(obj, struct v4l2_ctrl_handler, req_obj);
+
+	trace_printk("%s %d %px %d\n", __func__, __LINE__, hdl,
+		     hdl->request_is_queued);
 
 	list_del_init(&hdl->requests);
 	mutex_lock(hdl->lock);
@@ -3156,6 +3163,8 @@ static void v4l2_ctrl_request_unbind(struct media_request_object *obj)
 		hdl->request_is_queued = false;
 	}
 	mutex_unlock(hdl->lock);
+	trace_printk("END %s %d %px %px\n", __func__, __LINE__, hdl,
+		     hdl->requests_queued.next);
 }
 
 static void v4l2_ctrl_request_release(struct media_request_object *obj)
@@ -3163,8 +3172,13 @@ static void v4l2_ctrl_request_release(struct media_request_object *obj)
 	struct v4l2_ctrl_handler *hdl =
 		container_of(obj, struct v4l2_ctrl_handler, req_obj);
 
+	trace_printk("%s %d %px\n", __func__, __LINE__, hdl);
+
 	v4l2_ctrl_handler_free(hdl);
 	kfree(hdl);
+
+	trace_printk("END %s %d %px %llx\n", __func__, __LINE__, hdl,
+		     *(u64*)((u8*)hdl + 0xa0));
 }
 
 static const struct media_request_object_ops req_ops = {
@@ -4031,11 +4045,15 @@ void v4l2_ctrl_request_complete(struct media_request *req,
 		v4l2_ctrl_unlock(ctrl);
 	}
 
+	trace_printk("%s %d %px %d\n", __func__, __LINE__, hdl,
+		     hdl->request_is_queued);
 	mutex_lock(hdl->lock);
 	WARN_ON(!hdl->request_is_queued);
 	list_del_init(&hdl->requests_queued);
 	hdl->request_is_queued = false;
 	mutex_unlock(hdl->lock);
+	trace_printk("END %s %d %px %px\n", __func__, __LINE__, hdl,
+		     hdl->requests_queued.next);
 	media_request_object_complete(obj);
 	media_request_object_put(obj);
 }

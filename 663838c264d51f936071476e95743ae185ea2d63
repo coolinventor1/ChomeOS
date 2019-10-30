@@ -22,6 +22,30 @@
       "revId": "663838c264d51f936071476e95743ae185ea2d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44644183_4229e8a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-30T11:09:03Z",
+      "side": 1,
+      "message": "For reference, see the step 4 of https://hverkuil.home.xs4all.nl/codec-api/uapi/v4l/dev-encoder.html#initialization .",
+      "parentUuid": "c3d05fc4_c31dec12",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "663838c264d51f936071476e95743ae185ea2d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

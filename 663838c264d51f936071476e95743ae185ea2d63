@@ -46,6 +46,30 @@
       "revId": "663838c264d51f936071476e95743ae185ea2d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ea0528_94fbbeda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-10-30T11:13:39Z",
+      "side": 1,
+      "message": "I can finally test this CL today.\nWith this CL, an encoder initialization fails.\nSeems like the firmware issues an error, but not sure it is really a hardware requirement.\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/0c4a6476f96f3bd85cb749b68350a249e0b9d7b3/drivers/media/pci/go2001/go2001_hw.c#868",
+      "parentUuid": "c3d05fc4_c31dec12",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "663838c264d51f936071476e95743ae185ea2d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

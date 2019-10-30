@@ -162,7 +162,7 @@ static int vidioc_jpeg_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	}
 
-	v4l2_dbg(2, debug, &jpeg->v4l2_dev, "%s val = %d",
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev, "%s val = %d",
 		 v4l2_ctrl_get_name(ctrl->id), ctrl->val);
 
 	return ret;
@@ -291,6 +291,7 @@ static void mtk_jpeg_bound_align_image(u32 *w, unsigned int wmin,
 		*w += w_step;
 	if (*h < height && (*h + h_step) <= hmax)
 		*h += h_step;
+	pr_err("mmm %s,line:%d (%d %d) (%d,%d) (%d %d)\n",__FUNCTION__,__LINE__ ,width,height,  w_step, h_step, walign, halign);
 }
 
 static void mtk_jpeg_adjust_fmt_mplane(struct mtk_jpeg_ctx *ctx,
@@ -342,7 +343,9 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_format *f,
 					      (u32)MTK_JPEG_MAX_WIDTH);
 			align_w = pix_mp->width;
 			align_h = pix_mp->height;
+			pr_err("mmm %s,line:%d (%d,%d)\n",__FUNCTION__,__LINE__,align_w, align_h);
 			align_w = round_up(align_w, 2);
+			pr_err("mmm %s,line:%d (%d,%d)\n",__FUNCTION__,__LINE__,align_w, align_h);
 			if (pix_mp->num_planes == 1U) {
 				align_w = align_w << 1;
 				mtk_jpeg_bound_align_image(&align_w,
@@ -355,6 +358,7 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_format *f,
 				pix_mp->plane_fmt[0].bytesperline = align_w;
 				pix_mp->plane_fmt[0].sizeimage =
 					align_w * align_h;
+				pr_err("mmm %s,line:%d (%d,%d) (%d)\n",__FUNCTION__,__LINE__,align_w, align_h,pix_mp->plane_fmt[0].sizeimage);
 			} else if (pix_mp->num_planes == 2U) {
 				mtk_jpeg_bound_align_image(&align_w,
 							   MTK_JPEG_MIN_WIDTH,
@@ -369,6 +373,7 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_format *f,
 				pix_mp->plane_fmt[1].bytesperline = align_w;
 				pix_mp->plane_fmt[1].sizeimage =
 					(align_w * align_h) / 2;
+				pr_err("mmm %s,line:%d (%d,%d) (%d,%d)\n",__FUNCTION__,__LINE__,align_w, align_h,pix_mp->plane_fmt[0].sizeimage,pix_mp->plane_fmt[1].sizeimage);
 			} else {
 				v4l2_err(&ctx->jpeg->v4l2_dev,
 					 "Unsupport num planes = %d\n",
@@ -441,10 +446,10 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_format *f,
 		memset(pfmt->reserved, 0, sizeof(pfmt->reserved));
 	}
 end:
-	v4l2_dbg(2, debug, &jpeg->v4l2_dev, "wxh:%ux%u\n",
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev, "wxh:%ux%u\n",
 		 pix_mp->width, pix_mp->height);
 	for (i = 0; i < pix_mp->num_planes; i++) {
-		v4l2_dbg(2, debug, &jpeg->v4l2_dev,
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev,
 			 "plane[%d] bpl=%u, size=%u\n",
 			 i,
 			 pix_mp->plane_fmt[i].bytesperline,
@@ -480,7 +485,7 @@ static int mtk_jpeg_g_fmt_vid_mplane(struct file *file, void *priv,
 	pix_mp->xfer_func = ctx->xfer_func;
 	pix_mp->quantization = ctx->quantization;
 
-	v4l2_dbg(1, debug, &jpeg->v4l2_dev, "(%d) g_fmt:%c%c%c%c wxh:%ux%u\n",
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev, "(%d) g_fmt:%c%c%c%c wxh:%ux%u\n",
 		 f->type,
 		 (pix_mp->pixelformat & 0xff),
 		 (pix_mp->pixelformat >>  8 & 0xff),
@@ -495,7 +500,7 @@ static int mtk_jpeg_g_fmt_vid_mplane(struct file *file, void *priv,
 		pfmt->sizeimage = q_data->sizeimage[i];
 		memset(pfmt->reserved, 0, sizeof(pfmt->reserved));
 
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev,
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev,
 			 "plane[%d] bpl=%u, size=%u\n",
 			 i,
 			 pfmt->bytesperline,
@@ -515,7 +520,7 @@ static int mtk_jpeg_try_fmt_vid_cap_mplane(struct file *file, void *priv,
 	if (!fmt)
 		fmt = ctx->cap_q.fmt;
 
-	v4l2_dbg(2, debug, &ctx->jpeg->v4l2_dev, "(%d) try_fmt:%c%c%c%c\n",
+	v4l2_dbg(0, debug, &ctx->jpeg->v4l2_dev, "(%d) try_fmt:%c%c%c%c\n",
 		 f->type,
 		 (fmt->fourcc & 0xff),
 		 (fmt->fourcc >>  8 & 0xff),
@@ -536,7 +541,7 @@ static int mtk_jpeg_try_fmt_vid_out_mplane(struct file *file, void *priv,
 	if (!fmt)
 		fmt = ctx->out_q.fmt;
 
-	v4l2_dbg(2, debug, &ctx->jpeg->v4l2_dev, "(%d) try_fmt:%c%c%c%c\n",
+	v4l2_dbg(0, debug, &ctx->jpeg->v4l2_dev, "(%d) try_fmt:%c%c%c%c\n",
 		 f->type,
 		 (fmt->fourcc & 0xff),
 		 (fmt->fourcc >>  8 & 0xff),
@@ -578,7 +583,7 @@ static int mtk_jpeg_s_fmt_mplane(struct mtk_jpeg_ctx *ctx,
 	ctx->xfer_func = pix_mp->xfer_func;
 	ctx->quantization = pix_mp->quantization;
 
-	v4l2_dbg(1, debug, &jpeg->v4l2_dev, "(%d) s_fmt:%c%c%c%c wxh:%ux%u\n",
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev, "(%d) s_fmt:%c%c%c%c wxh:%ux%u\n",
 		 f->type,
 		 (q_data->fmt->fourcc & 0xff),
 		 (q_data->fmt->fourcc >>  8 & 0xff),
@@ -590,9 +595,9 @@ static int mtk_jpeg_s_fmt_mplane(struct mtk_jpeg_ctx *ctx,
 		q_data->bytesperline[i] = pix_mp->plane_fmt[i].bytesperline;
 		q_data->sizeimage[i] = pix_mp->plane_fmt[i].sizeimage;
 
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev,
-			 "plane[%d] bpl=%u, size=%u\n",
-			 i, q_data->bytesperline[i], q_data->sizeimage[i]);
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev,
+			 "plane[%d] %s,%d bpl=%u, size=%u %zu\n",__FUNCTION__,__LINE__,
+			 i, q_data->bytesperline[i], q_data->sizeimage[i],pix_mp->plane_fmt[i].sizeimage);
 	}
 
 	return 0;
@@ -757,7 +762,7 @@ static int mtk_jpeg_queue_setup(struct vb2_queue *q,
 	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 	int i;
 
-	v4l2_dbg(1, debug, &jpeg->v4l2_dev, "(%d) buf_req count=%u\n",
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev, "(%d) buf_req count=%u\n",
 		 q->type, *num_buffers);
 
 	q_data = mtk_jpeg_get_q_data(ctx, q->type);
@@ -766,15 +771,17 @@ static int mtk_jpeg_queue_setup(struct vb2_queue *q,
 
 	if (*num_planes) {
 		for (i = 0; i < *num_planes; i++)
-			if (sizes[i] < q_data->sizeimage[i])
+			if (sizes[i] < q_data->sizeimage[i]) {
+				pr_err("mmg %s,line:%d %d,%d\n",__FUNCTION__,__LINE__, sizes[i],q_data->sizeimage[i]);
 				return -EINVAL;
+			}
 		return 0;
 	}
 
 	*num_planes = q_data->fmt->colplanes;
 	for (i = 0; i < q_data->fmt->colplanes; i++) {
 		sizes[i] = q_data->sizeimage[i];
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "sizeimage[%d]=%u\n",
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev, "sizeimage[%d]=%u\n",
 			 i, sizes[i]);
 	}
 
@@ -805,14 +812,14 @@ static bool mtk_jpeg_check_resolution_change(struct mtk_jpeg_ctx *ctx,
 
 	q_data = &ctx->out_q;
 	if (q_data->w != param->pic_w || q_data->h != param->pic_h) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Picture size change\n");
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev, "Picture size change\n");
 		return true;
 	}
 
 	q_data = &ctx->cap_q;
 	if (q_data->fmt != mtk_jpeg_find_format(ctx, param->dst_fourcc,
 						MTK_JPEG_FMT_TYPE_CAPTURE)) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "format change\n");
+		v4l2_dbg(0, debug, &jpeg->v4l2_dev, "format change\n");
 		return true;
 	}
 	return false;
@@ -841,7 +848,7 @@ static void mtk_jpeg_set_queue_data(struct mtk_jpeg_ctx *ctx,
 		q_data->sizeimage[i] = param->comp_size[i];
 	}
 
-	v4l2_dbg(1, debug, &jpeg->v4l2_dev,
+	v4l2_dbg(0, debug, &jpeg->v4l2_dev,
 		 "set_parse cap:%c%c%c%c pic(%u, %u), buf(%u, %u)\n",
 		 (param->dst_fourcc & 0xff),
 		 (param->dst_fourcc >>  8 & 0xff),
@@ -923,9 +930,8 @@ static void mtk_jpeg_set_param(struct mtk_jpeg_ctx *ctx,
 		((padding_width >> 4) * (padding_height >> (is_420 ? 4 : 3)) *
 		(is_420 ? 6 : 4)) - 1;
 
-	v4l2_dbg(0, 2, &jpeg->v4l2_dev, "fmt %d, w,h %d,%d, enable_exif %d,",
-		 "enc_quality %d, restart_interval %d,img_stride %d,",
-		 "mem_stride %d,totalEncDu %d\n",
+	pr_err("%s %d fmt %d, w,h %d,%d, enable_exif %d,enc_quality %d, restart_interval %d,img_stride %d,mem_stride %d,totalEncDu %d\n",
+		 __FUNCTION__,__LINE__,
 		 param->enc_format, param->enc_w, param->enc_h,
 		 param->enable_exif, param->enc_quality,
 		 param->restart_interval, param->img_stride,
@@ -953,7 +959,7 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 		memset(enc_param, 0, sizeof(*enc_param));
 		mtk_jpeg_set_param(ctx, enc_param);
 		if (jpeg_src_buf->flags & MTK_JPEG_BUF_FLAGS_LAST_FRAME) {
-			v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Got eos");
+			v4l2_dbg(0, debug, &jpeg->v4l2_dev, "Got eos");
 			goto end;
 		}
 		if (ctx->state == MTK_JPEG_INIT)
@@ -963,7 +969,7 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 		memset(param, 0, sizeof(*param));
 
 		if (jpeg_src_buf->flags & MTK_JPEG_BUF_FLAGS_LAST_FRAME) {
-			v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Got eos\n");
+			v4l2_dbg(0, debug, &jpeg->v4l2_dev, "Got eos\n");
 			goto end;
 		}
 		header_valid = mtk_jpeg_parse(param,
@@ -1103,6 +1109,7 @@ static void mtk_jpeg_set_enc_dst(struct mtk_jpeg_ctx *ctx,
 	bs->dma_addr += bs->dma_addr_offset;
 	bs->dma_addr_offsetmask = bs->dma_addr & JPEG_ENC_DST_ADDR_OFFSET_MASK;
 	bs->size = mtk_jpeg_align(vb2_plane_size(dst_buf, 0), 128);
+	pr_err("%s,line:%d %p,data_offset:%zu,size:%zu\n",__FUNCTION__,__LINE__,bs->dma_addr, vb2_plane_size(dst_buf, 0),bs->size);
 }
 
 static void mtk_jpeg_set_enc_src(struct mtk_jpeg_ctx *ctx,
@@ -1117,6 +1124,7 @@ static void mtk_jpeg_set_enc_src(struct mtk_jpeg_ctx *ctx,
 				src_buf->planes[i].data_offset;
 		fb->fb_addr[i].size = (size_t)src_buf->planes[i].length -
 			src_buf->planes[i].data_offset;
+		pr_err("%s,line:%d %p,data_offset:%zu,size:%zu,length:%zu\n",__FUNCTION__,__LINE__,fb->fb_addr[i].dma_addr, src_buf->planes[i].data_offset,fb->fb_addr[i].size,src_buf->planes[i].length);
 	}
 }
 

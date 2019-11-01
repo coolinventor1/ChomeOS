@@ -766,9 +766,18 @@ static int iwl_pcie_alloc_rxq_dma(struct iwl_trans *trans,
 			goto err;
 	}
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	rxq->rb_stts = trans_pcie->base_rb_stts + rxq->id * rb_stts_size;
 	rxq->rb_stts_dma =
 		trans_pcie->base_rb_stts_dma + rxq->id * rb_stts_size;
+=======
+	/* Allocate the driver's pointer to receive buffer status */
+	rxq->rb_stts = dma_alloc_coherent(dev,
+					  use_rx_td ? sizeof(__le16) : sizeof(struct iwl_rb_status),
+					  &rxq->rb_stts_dma, GFP_KERNEL);
+	if (!rxq->rb_stts)
+		goto err;
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
 	if (!use_rx_td)
 		return 0;

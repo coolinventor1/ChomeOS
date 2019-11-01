@@ -114,9 +114,16 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 			    bool monitor_only, unsigned int delay);
 int iwl_fw_dbg_error_collect(struct iwl_fw_runtime *fwrt,
 			     enum iwl_fw_dbg_trigger trig_type);
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 int _iwl_fw_dbg_ini_collect(struct iwl_fw_runtime *fwrt,
 			    enum iwl_fw_ini_trigger_id id);
 int iwl_fw_dbg_ini_collect(struct iwl_fw_runtime *fwrt, u32 legacy_trigger_id);
+=======
+int _iwl_fw_dbg_collect(struct iwl_fw_runtime *fwrt,
+			enum iwl_fw_dbg_trigger trig,
+			const char *str, size_t len,
+			struct iwl_fw_dbg_trigger_tlv *trigger);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 int iwl_fw_dbg_collect(struct iwl_fw_runtime *fwrt,
 		       enum iwl_fw_dbg_trigger trig, const char *str,
 		       size_t len, struct iwl_fw_dbg_trigger_tlv *trigger);
@@ -229,8 +236,15 @@ iwl_fw_ini_trigger_on(struct iwl_fw_runtime *fwrt,
 	struct iwl_fw_ini_trigger *trig;
 	u32 usec;
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	if (!fwrt->trans->dbg.ini_valid || id == IWL_FW_TRIGGER_ID_INVALID ||
 	    id >= IWL_FW_TRIGGER_ID_NUM || !fwrt->dump.active_trigs[id].active)
+=======
+
+
+	if (!fwrt->trans->ini_valid || id >= IWL_FW_TRIGGER_ID_NUM ||
+	    !fwrt->dump.active_trigs[id].active)
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		return false;
 
 	trig = fwrt->dump.active_trigs[id].trig;
@@ -367,6 +381,10 @@ static inline void iwl_fw_resume_timestamp(struct iwl_fw_runtime *fwrt) {}
 
 #endif /* CPTCFG_IWLWIFI_DEBUGFS */
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
+=======
+void iwl_fw_dbg_collect_sync(struct iwl_fw_runtime *fwrt);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 void iwl_fw_dbg_apply_point(struct iwl_fw_runtime *fwrt,
 			    enum iwl_fw_ini_apply_point apply_point);
 
@@ -390,8 +408,13 @@ static inline void iwl_fw_umac_set_alive_err_table(struct iwl_trans *trans,
 		trans->dbg.umac_error_event_table = umac_error_event_table;
 }
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 void iwl_fw_dbg_stop_sync(struct iwl_fw_runtime *fwrt);
+=======
+void iwl_fwrt_stop_device(struct iwl_fw_runtime *fwrt);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 static inline void iwl_fw_error_collect(struct iwl_fw_runtime *fwrt)
 {
 	if (fwrt->trans->dbg.ini_valid && fwrt->trans->dbg.hw_error) {
@@ -422,4 +445,9 @@ static inline void iwl_fwrt_update_fw_versions(struct iwl_fw_runtime *fwrt,
 }
 
 void iwl_fw_error_print_fseq_regs(struct iwl_fw_runtime *fwrt);
+=======
+/* This bit is used to differentiate the legacy dump from the ini dump */
+#define INI_DUMP_BIT BIT(31)
+
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 #endif  /* __iwl_fw_dbg_h__ */

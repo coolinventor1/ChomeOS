@@ -976,7 +976,11 @@ iwl_op_mode_mvm_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 
 	mutex_lock(&mvm->mutex);
 	err = iwl_run_init_mvm_ucode(mvm, true);
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	if (err && err != -ERFKILL)
+=======
+	if (err)
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		iwl_fw_dbg_error_collect(&mvm->fwrt, FW_DBG_TRIGGER_DRIVER);
 	if (!iwlmvm_mod_params.init_dbg || !err)
 		iwl_mvm_stop_device(mvm);
@@ -1019,6 +1023,20 @@ iwl_op_mode_mvm_start(struct iwl_trans *trans, const struct iwl_cfg *cfg,
 
 	return op_mode;
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
+=======
+ out_unregister:
+	if (iwlmvm_mod_params.init_dbg)
+		return op_mode;
+
+	ieee80211_unregister_hw(mvm->hw);
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+	iwl_mvm_vendor_cmds_unregister(mvm);
+#endif
+	mvm->hw_registered = false;
+	iwl_mvm_leds_exit(mvm);
+	iwl_mvm_thermal_exit(mvm);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
  out_free:
 	iwl_fw_flush_dumps(&mvm->fwrt);
 	iwl_fw_runtime_free(&mvm->fwrt);

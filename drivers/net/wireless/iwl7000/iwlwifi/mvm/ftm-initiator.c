@@ -196,6 +196,7 @@ static void iwl_mvm_ftm_cmd(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
 	for (i = 0; i < ETH_ALEN; i++)
 		cmd->macaddr_mask[i] = ~req->mac_addr_mask[i];
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 #ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
 	if (IWL_MVM_FTM_INITIATOR_COMMON_CALIB) {
 		cmd->common_calib =
@@ -227,6 +228,22 @@ static void iwl_mvm_ftm_cmd(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
 	}
 
 	/* Don't report AP's TSF */
+=======
+	if (vif->bss_conf.assoc)
+		memcpy(cmd->range_req_bssid, vif->bss_conf.bssid, ETH_ALEN);
+	else
+		eth_broadcast_addr(cmd->range_req_bssid);
+
+#ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
+	if (IWL_MVM_FTM_INITIATOR_COMMON_CALIB) {
+		cmd->common_calib =
+			cpu_to_le16(IWL_MVM_FTM_INITIATOR_COMMON_CALIB);
+		cmd->initiator_flags |=
+			cpu_to_le32(IWL_TOF_INITIATOR_FLAGS_COMMON_CALIB);
+	}
+#endif
+	/* TODO: fill in tsf_mac_id if needed */
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 	cmd->tsf_mac_id = cpu_to_le32(0xff);
 }
 
@@ -502,7 +519,13 @@ static int iwl_mvm_ftm_range_resp_valid(struct iwl_mvm *mvm, u8 request_id,
 static void iwl_mvm_debug_range_resp(struct iwl_mvm *mvm, u8 index,
 				     struct cfg80211_pmsr_result *res)
 {
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	s64 rtt_avg = div_s64(res->ftm.rtt_avg * 100, 6666);
+=======
+	s64 rtt_avg = res->ftm.rtt_avg * 100;
+
+	do_div(rtt_avg, 6666);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
 	IWL_DEBUG_INFO(mvm, "entry %d\n", index);
 	IWL_DEBUG_INFO(mvm, "\tstatus: %d\n", res->status);
@@ -569,8 +592,11 @@ void iwl_mvm_ftm_range_resp(struct iwl_mvm *mvm, struct iwl_rx_cmd_buffer *rxb)
 				fw_ap = (void *)&fw_resp_v6->ap[i];
 
 			result.final = fw_resp->ap[i].last_burst;
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 			result.ap_tsf = le32_to_cpu(fw_ap->start_tsf);
 			result.ap_tsf_valid = 1;
+=======
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		} else {
 			/* the first part is the same for old and new APIs */
 			fw_ap = (void *)&fw_resp_v5->ap[i];

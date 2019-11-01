@@ -1096,10 +1096,19 @@ static int iwl_dump_ini_dev_mem_iter(struct iwl_fw_runtime *fwrt,
 				     struct iwl_fw_ini_region_cfg *reg,
 				     void *range_ptr, int idx)
 {
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	struct iwl_fw_ini_error_dump_range *range = range_ptr;
 	u32 addr = le32_to_cpu(reg->start_addr[idx]) + le32_to_cpu(reg->offset);
+=======
+	u32 addr, offset = le32_to_cpu(reg->offset);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	range->internal_base_addr = cpu_to_le32(addr);
+=======
+	range->start_addr = reg->start_addr[idx];
+	addr = le32_to_cpu(range->start_addr);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 	range->range_data_size = reg->internal.range_data_size;
 	iwl_trans_read_mem_bytes(fwrt->trans, addr, range->data,
 				 le32_to_cpu(reg->internal.range_data_size));
@@ -1703,23 +1712,35 @@ iwl_dump_ini_mem(struct iwl_fw_runtime *fwrt,
 					     le32_to_cpu(reg->name_len)));
 	memcpy(header->name, reg->name, le32_to_cpu(header->name_len));
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	range = ops->fill_mem_hdr(fwrt, reg, header);
 	if (!range) {
 		IWL_ERR(fwrt,
 			"WRT: failed to fill region header: id=%d, type=%d\n",
 			le32_to_cpu(reg->region_id), type);
 		memset(*data, 0, size);
+=======
+	range = ops->fill_mem_hdr(fwrt, header);
+	if (!range) {
+		memset(*data, 0, le32_to_cpu((*data)->len));
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		return;
 	}
 
 	for (i = 0; i < num_of_ranges; i++) {
 		int range_size = ops->fill_range(fwrt, reg, range, i);
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 		if (range_size < 0) {
 			IWL_ERR(fwrt,
 				"WRT: failed to dump region: id=%d, type=%d\n",
 				le32_to_cpu(reg->region_id), type);
 			memset(*data, 0, size);
+=======
+		if (range_data_size < 0) {
+			IWL_ERR(fwrt, "Failed to dump region type %d\n", type);
+			memset(*data, 0, le32_to_cpu((*data)->len));
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 			return;
 		}
 		range = range + range_size;
@@ -1992,7 +2013,14 @@ iwl_fw_error_ini_dump_file(struct iwl_fw_runtime *fwrt,
 	struct iwl_fw_error_dump_file *dump_file;
 	struct iwl_fw_ini_trigger *trigger;
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	if (!iwl_fw_ini_trigger_on(fwrt, trig_id))
+=======
+	if (id == FW_DBG_TRIGGER_FW_ASSERT)
+		id = IWL_FW_TRIGGER_ID_FW_ASSERT;
+
+	if (!iwl_fw_ini_trigger_on(fwrt, id))
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		return NULL;
 
 	trigger = fwrt->dump.active_trigs[trig_id].trig;
@@ -2099,6 +2127,7 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 			    bool monitor_only,
 			    unsigned int delay)
 {
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	u32 trig_type = le32_to_cpu(desc->trig_desc.type);
 	int ret;
 
@@ -2114,6 +2143,9 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 	 * consecutive triggers collection
 	 */
 	if (test_and_set_bit(fwrt->dump.wks[0].idx, &fwrt->dump.active_wks))
+=======
+	if (test_and_set_bit(IWL_FWRT_STATUS_DUMPING, &fwrt->status))
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		return -EBUSY;
 
 	if (WARN_ON(fwrt->dump.desc))
@@ -2125,7 +2157,11 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 	fwrt->dump.desc = desc;
 	fwrt->dump.monitor_only = monitor_only;
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	schedule_delayed_work(&fwrt->dump.wks[0].wk, usecs_to_jiffies(delay));
+=======
+	schedule_delayed_work(&fwrt->dump.wk, usecs_to_jiffies(delay));
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
 	return 0;
 }
@@ -2148,10 +2184,23 @@ int iwl_fw_dbg_error_collect(struct iwl_fw_runtime *fwrt,
 	iwl_dump_error_desc->len = 0;
 
 	ret = iwl_fw_dbg_collect_desc(fwrt, iwl_dump_error_desc, false, 0);
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	if (ret)
+=======
+	if (ret) {
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		kfree(iwl_dump_error_desc);
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	else
 		iwl_trans_sync_nmi(fwrt->trans);
+=======
+	} else {
+		set_bit(STATUS_FW_WAIT_DUMP, &fwrt->trans->status);
+
+		/* trigger nmi to halt the fw */
+		iwl_force_nmi(fwrt->trans);
+	}
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 
 	return ret;
 }
@@ -2202,13 +2251,29 @@ IWL_EXPORT_SYMBOL(iwl_fw_dbg_collect);
 int _iwl_fw_dbg_ini_collect(struct iwl_fw_runtime *fwrt,
 			    enum iwl_fw_ini_trigger_id id)
 {
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
+=======
+	struct iwl_fw_dump_desc *desc;
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 	struct iwl_fw_ini_active_triggers *active;
 	u32 occur, delay;
 	unsigned long idx;
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	if (!iwl_fw_ini_trigger_on(fwrt, id)) {
 		IWL_WARN(fwrt, "WRT: Trigger %d is not active, aborting dump\n",
 			 id);
+=======
+	if (!fwrt->trans->ini_valid)
+		return _iwl_fw_dbg_collect(fwrt, id, str, len, NULL);
+
+	if (id == FW_DBG_TRIGGER_USER)
+		id = IWL_FW_TRIGGER_ID_USER_TRIGGER;
+
+	active = &fwrt->dump.active_trigs[id];
+
+	if (WARN_ON(!active->active))
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		return -EINVAL;
 	}
 
@@ -2871,6 +2936,7 @@ void iwl_fw_dbg_apply_point(struct iwl_fw_runtime *fwrt,
 }
 IWL_EXPORT_SYMBOL(iwl_fw_dbg_apply_point);
 
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 void iwl_fw_dbg_stop_sync(struct iwl_fw_runtime *fwrt)
 {
 	int i;
@@ -3035,3 +3101,28 @@ int iwl_fw_dbg_stop_restart_recording(struct iwl_fw_runtime *fwrt,
 	return ret;
 }
 IWL_EXPORT_SYMBOL(iwl_fw_dbg_stop_restart_recording);
+=======
+void iwl_fwrt_stop_device(struct iwl_fw_runtime *fwrt)
+{
+	/* if the wait event timeout elapses instead of wake up then
+	 * the driver did not receive NMI interrupt and can not assume the FW
+	 * is halted
+	 */
+	int ret = wait_event_timeout(fwrt->trans->fw_halt_waitq,
+				     !test_bit(STATUS_FW_WAIT_DUMP,
+					       &fwrt->trans->status),
+				     msecs_to_jiffies(2000));
+	if (!ret) {
+		/* failed to receive NMI interrupt, assuming the FW is stuck */
+		set_bit(STATUS_FW_ERROR, &fwrt->trans->status);
+
+		clear_bit(STATUS_FW_WAIT_DUMP, &fwrt->trans->status);
+	}
+
+	/* Assuming the op mode mutex is held at this point */
+	iwl_fw_dbg_collect_sync(fwrt);
+
+	iwl_trans_stop_device(fwrt->trans);
+}
+IWL_EXPORT_SYMBOL(iwl_fwrt_stop_device);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)

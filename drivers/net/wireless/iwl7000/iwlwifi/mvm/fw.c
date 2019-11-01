@@ -554,9 +554,15 @@ static int iwl_send_phy_cfg_cmd(struct iwl_mvm *mvm)
 
 #ifdef CPTCFG_IWLWIFI_ATLAS_PLATFORM_WORKAROUND
 	if (dmi_match(DMI_BOARD_NAME, "Atlas")) {
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 		IWL_DEBUG_INFO(mvm,
 			       "Enabling platform workaround on board '%s'\n",
 			       dmi_get_system_info(DMI_BOARD_NAME));
+=======
+		IWL_INFO(mvm,
+			 "Enabling platform workaround on board '%s'\n",
+			 dmi_get_system_info(DMI_BOARD_NAME));
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		/*
 		 * We're using this bit to indicate the platform workaround;
 		 * it's usually always clear because we cannot have 4 antennas,
@@ -1038,9 +1044,13 @@ int iwl_mvm_up(struct iwl_mvm *mvm)
 	ret = iwl_mvm_load_rt_fw(mvm);
 	if (ret) {
 		IWL_ERR(mvm, "Failed to start RT ucode: %d\n", ret);
+<<<<<<< HEAD   (14d0a0 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 		if (ret != -ERFKILL)
 			iwl_fw_dbg_error_collect(&mvm->fwrt,
 						 FW_DBG_TRIGGER_DRIVER);
+=======
+		iwl_fw_dbg_error_collect(&mvm->fwrt, FW_DBG_TRIGGER_DRIVER);
+>>>>>>> BRANCH (9edf72 FROMLIST: ASoC: Intel: Reduce Resource notification trace to)
 		goto error;
 	}
 

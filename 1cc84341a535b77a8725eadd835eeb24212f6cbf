@@ -16,6 +16,24 @@
       "revId": "1cc84341a535b77a8725eadd835eeb24212f6cbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7853459a_9b84c9ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 0,
+      "message": "This is not from 3.18, but it doesn\u0027t affect boot, so left this for component owner if they need to modify.",
+      "parentUuid": "bb9fef1f_1f95ce49",
+      "revId": "1cc84341a535b77a8725eadd835eeb24212f6cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

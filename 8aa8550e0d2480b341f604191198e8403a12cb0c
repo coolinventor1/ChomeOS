@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c262ed5b_71c021b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c335f806_446ee0b3",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d62ae50b_7a1ee766",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev1.dts",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "29a65091_5294452a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62ae50b_7a1ee766",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74c28f_b4f56ef8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev3.dts",
         "patchSetId": 7
@@ -47,6 +83,30 @@
       "writtenOn": "2019-11-01T08:02:34Z",
       "side": 1,
       "message": "You don\u0027t really need all these, just match the 2 below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 59
+      },
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ade96e8_b3d0e92d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev3.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Tested on my elm, it still needs google,elm-rev1 and google,elm-rev2",
+      "parentUuid": "9b74c28f_b4f56ef8",
       "range": {
         "startLine": 20,
         "startChar": 14,
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "520cb404_6766938d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a901acb2_6f0937bf",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "495616a4_7239e76a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-evb.dts",
         "patchSetId": 7
@@ -90,6 +168,24 @@
       "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6090794_1c89b3df",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-evb.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "495616a4_7239e76a",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ad4ab31b_bfea9a87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482013e1_3c8ab7f8",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a19257a6_6dc48bd2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 7
@@ -124,6 +238,24 @@
       "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ef63cc_2d5bcf46",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19257a6_6dc48bd2",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "377fd6fe_779c0760",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Can cherry pick from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/297891 later",
+      "parentUuid": "783a8394_48424971",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70da4933_92b2ef1e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 7
@@ -158,6 +308,47 @@
       "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9b580a_c790d90c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70da4933_92b2ef1e",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52c2da71_9d82b8e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "cherry pick from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/268255\nand\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/340662\n\nrestore this for now",
+      "range": {
+        "startLine": 923,
+        "startChar": 2,
+        "endLine": 955,
+        "endChar": 4
+      },
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "d76e29f6_a3cde52e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Can cherry pick from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/290196 later.",
+      "parentUuid": "c1d1c5ec_9e1cbf11",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "672cce3c_e67071cc",
         "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 7
@@ -192,6 +401,24 @@
       "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db699dbc_dc07b379",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T13:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672cce3c_e67071cc",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

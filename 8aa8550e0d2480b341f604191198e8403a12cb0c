@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c335f806_446ee0b3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Drop this.",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62ae50b_7a1ee766",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "ditto, drop this",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b74c28f_b4f56ef8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev3.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "You don\u0027t really need all these, just match the 2 below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 59
+      },
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a901acb2_6f0937bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Let\u0027s try to be consistent with how we named device tree entries on kukui/veyron.\n\nSo this should be:\nmt8173-oak-elm.dts\n\nI think you can drop the dts for the old revisions of the HW",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495616a4_7239e76a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-evb.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Drop this change, we don\u0027t really care about evb (unless we change something in mt8173.dtsi that would break it).",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482013e1_3c8ab7f8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Drop support for oak, that\u0027s fine.",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19257a6_6dc48bd2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Why is this required?",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783a8394_48424971",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Let\u0027s upstream this or find a FROMLIST patch for it at least.",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70da4933_92b2ef1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Err, this just moves the block from below, right? Drop this change?",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d1c5ec_9e1cbf11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Find a FROMLIST or try to upstream again?",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672cce3c_e67071cc",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 1,
+      "message": "Let\u0027s separate this to a CHROMIUM change (and renormalize), and push the config options that you can already push.",
+      "revId": "8aa8550e0d2480b341f604191198e8403a12cb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

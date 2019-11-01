@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9fef1f_1f95ce49",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-01T08:02:34Z",
+      "side": 0,
+      "message": "Split this out as a separate change.",
+      "revId": "1cc84341a535b77a8725eadd835eeb24212f6cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

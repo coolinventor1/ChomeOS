@@ -22,6 +22,30 @@
       "revId": "f06ded3a1fc304f5914854d4f934665f46cfbb92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab424dce_ea7dc53c",
+        "filename": "include/dt-bindings/regulator/regulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-01T07:13:01Z",
+      "side": 1,
+      "message": "I remove this for now and use the numbers directly.\nIn 3.18 dts, \"dlg,da9211\" and \"mediatek,mt6397-regulator\" are using this node, but it\u0027s optional, not sure it they are needed. \nIn 4.19 mt6358.dtsi, they use regulator-allowed-modes \u003d \u003c0 1\u003e; directly without defining them in regulators. \nIf this property for these nodes are required, maybe all mtk regulators should define these modes?",
+      "parentUuid": "5ffd467e_526236eb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "f06ded3a1fc304f5914854d4f934665f46cfbb92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

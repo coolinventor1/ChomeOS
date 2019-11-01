@@ -1038,9 +1038,13 @@ int iwl_mvm_up(struct iwl_mvm *mvm)
 	ret = iwl_mvm_load_rt_fw(mvm);
 	if (ret) {
 		IWL_ERR(mvm, "Failed to start RT ucode: %d\n", ret);
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 		if (ret != -ERFKILL)
 			iwl_fw_dbg_error_collect(&mvm->fwrt,
 						 FW_DBG_TRIGGER_DRIVER);
+=======
+		iwl_fw_dbg_error_collect(&mvm->fwrt, FW_DBG_TRIGGER_DRIVER);
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 		goto error;
 	}
 

@@ -476,12 +476,15 @@ struct iwl_mvm_vif {
 	netdev_features_t features;
 
 	struct iwl_probe_resp_data __rcu *probe_resp_data;
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 
 	/* we can only have 2 GTK + 2 IGTK active at a time */
 	struct ieee80211_key_conf *ap_early_keys[4];
 
 	/* 26-tone RU OFDMA transmissions should be blocked */
 	bool he_ru_2mhz_block;
+=======
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 };
 
 static inline struct iwl_mvm_vif *
@@ -1175,6 +1178,7 @@ struct iwl_mvm {
 		u8 num_filter_addrs;
 	} csi_cfg;
 
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	/* we store up to some number of chunks, plus the first notification */
 	struct iwl_csi_data_buffer csi_data_entries[IWL_CSI_MAX_EXPECTED_CHUNKS + 1];
 
@@ -1186,6 +1190,14 @@ struct iwl_mvm {
 	struct {
 		u8 csi_notif;
 	} cmd_ver;
+=======
+	/* we can have up to four chunks, plus the first notification */
+	struct iwl_csi_data_buffer csi_data_entries[5];
+
+	unsigned int csi_portid;
+
+	struct list_head list;
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 #endif /* CPTCFG_IWLMVM_VENDOR_CMDS */
 
 	struct ieee80211_vif *nan_vif;
@@ -2005,10 +2017,31 @@ static inline u32 iwl_mvm_flushable_queues(struct iwl_mvm *mvm)
 static inline void iwl_mvm_stop_device(struct iwl_mvm *mvm)
 {
 	lockdep_assert_held(&mvm->mutex);
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
+=======
+	/* If IWL_MVM_STATUS_HW_RESTART_REQUESTED bit is set then we received
+	 * an assert. Since we failed to bring the interface up, mac80211
+	 * will not attempt to reconfig the device,
+	 * which handles the dump collection in assert flow,
+	 * so trigger dump collection here.
+	 */
+	if (test_and_clear_bit(IWL_MVM_STATUS_HW_RESTART_REQUESTED,
+			       &mvm->status))
+		iwl_fw_dbg_collect_desc(&mvm->fwrt, &iwl_dump_desc_assert,
+					false, 0);
+
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 	iwl_fw_cancel_timestamp(&mvm->fwrt);
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
+=======
+	iwl_fwrt_stop_device(&mvm->fwrt);
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 	clear_bit(IWL_MVM_STATUS_FIRMWARE_RUNNING, &mvm->status);
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 	iwl_fw_dbg_stop_sync(&mvm->fwrt);
 	iwl_trans_stop_device(mvm->trans);
+=======
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 	iwl_free_fw_paging(&mvm->fwrt);
 	iwl_fw_dump_conf_clear(&mvm->fwrt);
 }

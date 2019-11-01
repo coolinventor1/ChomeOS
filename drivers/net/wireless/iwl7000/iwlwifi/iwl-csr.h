@@ -329,7 +329,10 @@ enum {
 #define CSR_HW_REV_TYPE_QNJ		(0x0000360)
 #define CSR_HW_REV_TYPE_QNJ_B0		(0x0000364)
 #define CSR_HW_REV_TYPE_QU_B0		(0x0000334)
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 #define CSR_HW_REV_TYPE_QU_C0		(0x0000338)
+=======
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)
 #define CSR_HW_REV_TYPE_QUZ		(0x0000354)
 #define CSR_HW_REV_TYPE_HR_CDB		(0x0000340)
 #define CSR_HW_REV_TYPE_SO		(0x0000370)

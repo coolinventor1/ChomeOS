@@ -2626,6 +2626,7 @@ ieee80211_sband_set_num_iftypes_data(struct ieee80211_supported_band *sband,
 	sband->n_iftype_data = n;
 }
 
+<<<<<<< HEAD   (3fb719 CHROMIUM: iwl7000: pcie: don't consider IV len in A-MSDU)
 static inline u16
 ieee80211_sband_get_num_iftypes_data(struct ieee80211_supported_band *sband)
 {
@@ -2705,3 +2706,31 @@ static inline void cfg80211_bss_iter(struct wiphy *wiphy,
 	 */
 }
 #endif /* CFG80211_VERSION < KERNEL_VERSION(5,3,0) */
+=======
+#endif /* CFG80211_VERSION < KERNEL_VERSION(4,21,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(5,1,0)
+static inline int cfg80211_vendor_cmd_get_sender(struct wiphy *wiphy)
+{
+	/* cfg80211 doesn't really let us backport this */
+	return 0;
+}
+
+static inline struct sk_buff *
+cfg80211_vendor_event_alloc_ucast(struct wiphy *wiphy,
+				  struct wireless_dev *wdev,
+				  unsigned int portid, int approxlen,
+				  int event_idx, gfp_t gfp)
+{
+	/*
+	 * We might be able to fake backporting this, but not the
+	 * associated changes to __cfg80211_send_event_skb(), at
+	 * least not without duplicating all that code.
+	 * And in any case, we cannot backport the get_sender()
+	 * function above properly, so we might as well ignore
+	 * this all.
+	 */
+	return NULL;
+}
+#endif /* CFG80211_VERSION < KERNEL_VERSION(5,1,0) */
+>>>>>>> BRANCH (f8d893 BACKPORT: drm/i915: Extending HDCP for HSW, BDW and BXT+)

@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90e7c793_8998be36",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-brain.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be enough to have \u0027default\u0027 since the two configurations are identical?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dda996_9201c581",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "Same question as for brain: wouldn\u0027t only be \u0027default\u0027 be enough in this case?",
+      "range": {
+        "startLine": 452,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 36
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c4fe50e_9e9915ea",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mighty.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "what happened with suspend_l_wake?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d03f05_d8313153",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mighty.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "what happened with suspend_l_sleep?",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f113b465_77cc356a",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mighty.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "actually, are these entries really needed here?\n\nmighty includes \"rk3288-veyron-jaq.dts\", which provides it with the config from jaq (including the suspend line).",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b48dac04_dcfe41f5",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-tiger.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-11-01T23:40:19Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed and it\u0027s probably even harmful. tiger includes \"rk3288-veyron-fievel.dts\", which provides it with the above pinctrl config and some more, we don\u0027t want to override this.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "981ca838da2a7527379a16cc02bd92db0fcc0e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

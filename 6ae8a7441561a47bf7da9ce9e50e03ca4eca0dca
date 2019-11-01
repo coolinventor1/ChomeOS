@@ -22,6 +22,30 @@
       "revId": "6ae8a7441561a47bf7da9ce9e50e03ca4eca0dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe7eaea_bce68d30",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-11-01T05:45:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61eb925c_336059d4",
+      "range": {
+        "startLine": 1252,
+        "startChar": 1,
+        "endLine": 1253,
+        "endChar": 27
+      },
+      "revId": "6ae8a7441561a47bf7da9ce9e50e03ca4eca0dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

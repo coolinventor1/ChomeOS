@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8585969_7360aa8e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-02T07:03:01Z",
+      "side": 1,
+      "message": "Compat preference is google,elm-rev2 (no google,elm) on my testing elm chromebook, perhaps fw needs to add more compatible (? I\u0027ll try other version of firmware too.",
+      "parentUuid": "2ba56d2a_86e096db",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c374461c_6d7151d3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
         "patchSetId": 8
@@ -36,6 +60,24 @@
       "writtenOn": "2019-11-01T19:55:11Z",
       "side": 1,
       "message": "Can you please copy over the -hana.dts stuff, and see what can be moved to the common oak.dtsi? I believe elm and hana should share a lot, so a lot of these changes can be removed.",
+      "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f991a392_027014ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-02T07:03:01Z",
+      "side": 1,
+      "message": "hana includes from elm, and if we don\u0027t care oak, can we modify the elm changes to oak? such as node deletes and the i2c which ps8640 belongs",
+      "parentUuid": "c374461c_6d7151d3",
       "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

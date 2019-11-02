@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5c587edc_9fdb50f3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-02T07:06:44Z",
+      "side": 1,
+      "message": "Oh! Didn\u0027t realize you have such an old elm, you should probably use a more recent one.\n\nWe can\u0027t/shouldn\u0027t really change the FW, so maybe we\u0027ll need to match all the elm-rev* then.",
+      "parentUuid": "e8585969_7360aa8e",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c374461c_6d7151d3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
         "patchSetId": 8
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "hana includes from elm, and if we don\u0027t care oak, can we modify the elm changes to oak? such as node deletes and the i2c which ps8640 belongs",
       "parentUuid": "c374461c_6d7151d3",
+      "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831022e8_1b6abbed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-02T07:06:44Z",
+      "side": 1,
+      "message": "Yup that sounds good.",
+      "parentUuid": "f991a392_027014ea",
       "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

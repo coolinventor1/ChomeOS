@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "70a433a8_c60d2dc6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-02T07:11:36Z",
+      "side": 1,
+      "message": "Some more info here: https://docs.google.com/document/d/1KPgAH8n1ru5USpOaz6Z43OPjPM1Bgl-OP94329O20dc/edit?disco\u003dAAAADfMii-k\n\nrev3 \u003d\u003d PVT",
+      "parentUuid": "5c587edc_9fdb50f3",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "a7713e64bb8b26ccd97f3ef384d26e4b529bad2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c374461c_6d7151d3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
         "patchSetId": 8

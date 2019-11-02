@@ -23,7 +23,7 @@
  */
 
 #include <drm/drm_prime.h>
-
+#include <linux/dma-buf.h>
 #include "virtgpu_drv.h"
 
 /* Empty Implementations as there should not be any other driver for a virtual

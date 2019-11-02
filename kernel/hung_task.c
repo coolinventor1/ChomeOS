@@ -212,6 +212,8 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
 		show_workqueue_state();
 	}
 	if (hung_task_call_panic) {
+		/* Dump all tasks. */
+		show_state_filter(TASK_UNINTERRUPTIBLE);
 		trigger_all_cpu_backtrace();
 		panic("hung_task: blocked tasks");
 	}

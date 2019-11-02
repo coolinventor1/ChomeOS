@@ -16,6 +16,7 @@
 
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
+#include <linux/cpufreq_times.h>
 #include <linux/cpu_cooling.h>
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -23,6 +24,7 @@
 #include <linux/kernel_stat.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of.h>
 #include <linux/pm_qos.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
@@ -151,6 +153,12 @@ __weak void arch_set_freq_scale(struct cpumask *cpus, unsigned long cur_freq,
 {
 }
 EXPORT_SYMBOL_GPL(arch_set_freq_scale);
+
+__weak void arch_set_max_freq_scale(struct cpumask *cpus,
+				    unsigned long policy_max_freq)
+{
+}
+EXPORT_SYMBOL_GPL(arch_set_max_freq_scale);
 
 /*
  * This is a generic cpufreq init() routine which can be used by cpufreq
@@ -379,6 +387,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
 					 CPUFREQ_POSTCHANGE, freqs);
 
 		cpufreq_stats_record_transition(policy, freqs->new);
+		cpufreq_times_record_transition(policy, freqs->new);
 		policy->cur = freqs->new;
 	}
 }
@@ -1457,6 +1466,7 @@ static int cpufreq_online(unsigned int cpu)
 			goto out_destroy_policy;
 
 		cpufreq_stats_create_table(policy);
+		cpufreq_times_create_policy(policy);
 
 		write_lock_irqsave(&cpufreq_driver_lock, flags);
 		list_add(&policy->policy_list, &cpufreq_policy_list);
@@ -1519,10 +1529,20 @@ static int cpufreq_add_dev(struct device *dev, struct subsys_interface *sif)
 			return ret;
 	}
 
-	/* Create sysfs link on CPU registration */
 	policy = per_cpu(cpufreq_cpu_data, cpu);
-	if (policy)
+	if (policy) {
+		/* Create sysfs link on CPU registration */
 		add_cpu_dev_symlink(policy, cpu);
+
+		/*
+		 * Some usb devices request cpu frequency larger than a
+		 * specific value
+		 */
+		down_write(&policy->rwsem);
+		of_property_read_u32(dev->of_node, "complex-usb-min-frequency",
+				     &policy->complexusb_minfreq);
+		up_write(&policy->rwsem);
+	}
 
 	return 0;
 }
@@ -2017,9 +2037,15 @@ EXPORT_SYMBOL(cpufreq_unregister_notifier);
 unsigned int cpufreq_driver_fast_switch(struct cpufreq_policy *policy,
 					unsigned int target_freq)
 {
+	int ret;
+
 	target_freq = clamp_val(target_freq, policy->min, policy->max);
 
-	return cpufreq_driver->fast_switch(policy, target_freq);
+	ret = cpufreq_driver->fast_switch(policy, target_freq);
+	if (ret)
+		cpufreq_times_record_transition(policy, ret);
+
+	return ret;
 }
 EXPORT_SYMBOL_GPL(cpufreq_driver_fast_switch);
 
@@ -2385,6 +2411,21 @@ int cpufreq_set_policy(struct cpufreq_policy *policy,
 	new_policy->min = freq_qos_read_value(&policy->constraints, FREQ_QOS_MIN);
 	new_policy->max = freq_qos_read_value(&policy->constraints, FREQ_QOS_MAX);
 
+	/*
+	 * adjust if plug complex usb device
+	 * This code doesn't use cpufreq_verify_within_limits()
+	 * because we don't want to override someone else's max
+	 * (if the device is thermally throttled we'd rather just
+	 * sacrifice the quality of USB instead of going over our
+	 * thermal budget).
+	 */
+	if (policy->complexusb_cnt && policy->complexusb_minfreq) {
+		if (policy->complexusb_minfreq > new_policy->min)
+			new_policy->min = policy->complexusb_minfreq;
+		if (new_policy->min > new_policy->max)
+			new_policy->min = new_policy->max;
+	}
+
 	/* verify the cpu speed can be set within this limit */
 	ret = cpufreq_driver->verify(new_policy);
 	if (ret)
@@ -2393,6 +2434,8 @@ int cpufreq_set_policy(struct cpufreq_policy *policy,
 	policy->min = new_policy->min;
 	policy->max = new_policy->max;
 	trace_cpu_frequency_limits(policy);
+
+	arch_set_max_freq_scale(policy->cpus, policy->max);
 
 	policy->cached_target_freq = UINT_MAX;
 
@@ -2493,6 +2536,49 @@ void cpufreq_update_limits(unsigned int cpu)
 		cpufreq_update_policy(cpu);
 }
 EXPORT_SYMBOL_GPL(cpufreq_update_limits);
+
+/**
+ * cpufreq_start_complex_usb
+ *
+ * set cpu min frequency to complex-usb-min-frequency
+ * which define in dts
+ */
+void cpufreq_start_complex_usb(void)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(0);
+	bool need_update;
+
+	down_write(&policy->rwsem);
+	policy->complexusb_cnt++;
+	need_update = policy->complexusb_cnt == 1;
+	up_write(&policy->rwsem);
+	cpufreq_cpu_put(policy);
+
+	if (need_update)
+		cpufreq_update_policy(0);
+}
+EXPORT_SYMBOL(cpufreq_start_complex_usb);
+
+/**
+ * cpufreq_end_complex_usb
+ *
+ * revover cpu min frequency
+ */
+void cpufreq_end_complex_usb(void)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(0);
+	bool need_update;
+
+	down_write(&policy->rwsem);
+	policy->complexusb_cnt--;
+	need_update = policy->complexusb_cnt == 0;
+	up_write(&policy->rwsem);
+	cpufreq_cpu_put(policy);
+
+	if (need_update)
+		cpufreq_update_policy(0);
+}
+EXPORT_SYMBOL(cpufreq_end_complex_usb);
 
 /*********************************************************************
  *               BOOST						     *

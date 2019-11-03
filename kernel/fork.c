@@ -769,7 +769,38 @@ static int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
 __cacheline_aligned_in_smp DEFINE_SPINLOCK(mmlist_lock);
 
 #define allocate_mm()	(kmem_cache_alloc(mm_cachep, GFP_KERNEL))
+#ifdef CONFIG_KSTALED
+static struct kstaled_struct *mm_kstaled(void)
+{
+	struct pglist_data *node = NODE_DATA(first_memory_node);
+
+	return &node->kstaled;
+}
+
+static void rcu_free_mm(struct rcu_head *rcu)
+{
+	struct mm_struct *mm = container_of(rcu, struct mm_struct, rcu_head);
+
+	kmem_cache_free(mm_cachep, mm);
+}
+
+static void free_mm(struct mm_struct *mm)
+{
+	struct kstaled_struct *kstaled = mm_kstaled();
+
+	spin_lock(&kstaled->mm_list_lock);
+	list_del_rcu(&mm->mm_list);
+	spin_unlock(&kstaled->mm_list_lock);
+
+	call_rcu(&mm->rcu_head, rcu_free_mm);
+}
+#else
 #define free_mm(mm)	(kmem_cache_free(mm_cachep, (mm)))
+static struct kstaled_struct *mm_kstaled(void)
+{
+	return NULL;
+}
+#endif
 
 static unsigned long default_dump_filter = MMF_DUMP_FILTER_DEFAULT;
 
@@ -819,6 +850,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
 static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p,
 	struct user_namespace *user_ns)
 {
+	struct kstaled_struct *kstaled = mm_kstaled();
+
 	mm->mmap = NULL;
 	mm->mm_rb = RB_ROOT;
 	mm->vmacache_seqnum = 0;
@@ -861,6 +894,11 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p,
 		goto fail_nocontext;
 
 	mm->user_ns = get_user_ns(user_ns);
+	if (kstaled) {
+		spin_lock(&kstaled->mm_list_lock);
+		list_add_tail_rcu(&mm->mm_list, &kstaled->mm_list);
+		spin_unlock(&kstaled->mm_list_lock);
+	}
 	return mm;
 
 fail_nocontext:

@@ -524,6 +524,8 @@ struct mm_struct {
 #endif
 #ifdef CONFIG_KSTALED
 	atomic_t throttle_disabled;
+	struct list_head mm_list;
+	struct rcu_head rcu_head;
 #endif
 } __randomize_layout;
 

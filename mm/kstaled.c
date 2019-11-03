@@ -15,6 +15,7 @@
 #include <linux/sched/task_stack.h>
 #include <linux/swap.h>
 #include <linux/compaction.h>
+#include <linux/sched/mm.h>
 
 #include "internal.h"
 
@@ -35,6 +36,7 @@
  * more proactive but also consume more CPU. Zero means disabled.
  */
 static unsigned kstaled_ratio __read_mostly;
+static unsigned kstaled_mode __read_mostly;
 static DECLARE_WAIT_QUEUE_HEAD(kstaled_wait);
 
 unsigned long node_shrink_list(struct pglist_data *node, struct list_head *list,
@@ -569,6 +571,167 @@ static void kstaled_walk_pmdp(struct kstaled_struct *kstaled)
 	trace_kstaled_aging(node->node_id, true, hot);
 }
 
+static int kstaled_test_vma(unsigned long addr, unsigned long next, struct mm_walk *walk)
+{
+	struct vm_area_struct *vma = walk->vma;
+
+	if (vma->vm_flags & (VM_SPECIAL | VM_LOCKED))
+		return 1;
+
+	if (vma == get_gate_vma(walk->mm))
+		return 1;
+
+	if (is_vm_hugetlb_page(vma))
+		return 1;
+
+	if (vma_is_dax(vma))
+		return 1;
+
+	if (vma_is_anonymous(vma))
+		return 0;
+
+	return !vma->vm_file || !vma->vm_file->f_mapping ||
+	       !vma->vm_file->f_mapping->a_ops->writepage ||
+	       mapping_unevictable(vma->vm_file->f_mapping);
+}
+
+struct kstaled_walk_priv {
+	unsigned head;
+	unsigned long hot;
+};
+
+static int kstaled_scan_pte(pmd_t *pmd, unsigned long addr,
+			    unsigned long end, struct mm_walk *walk)
+{
+	int i;
+	pte_t *pte;
+	spinlock_t *ptl;
+	struct kstaled_walk_priv *priv = walk->private;
+
+	if (!pmd_present(*pmd) || !pmd_young(*pmd) || is_huge_zero_pmd(*pmd) ||
+	    pmd_trans_huge(*pmd))
+		return 0;
+
+	pte = pte_offset_map_lock(walk->mm, pmd, addr, &ptl);
+
+	for (i = 0; addr != end; i++, addr += PAGE_SIZE) {
+		unsigned age;
+		struct page *page;
+
+		if (!pte_present(pte[i]) || !pte_young(pte[i]) ||
+		    is_zero_pfn(pte_pfn(pte[i])))
+			continue;
+
+		if (!ptep_test_and_clear_young(walk->vma, addr, pte + i))
+			continue;
+
+		page = compound_head(pte_page(pte[i]));
+		age = kstaled_xchg_age(page, priv->head);
+		if (priv->head && age != priv->head && PageLRU(page))
+			priv->hot += hpage_nr_pages(page);
+	}
+
+	pte_unmap_unlock(pte, ptl);
+
+	return 0;
+}
+
+static int kstaled_scan_pmd(pud_t *pud, unsigned long addr,
+			    unsigned long end, struct mm_walk *walk)
+{
+	int i;
+	pmd_t *pmd;
+	spinlock_t *ptl;
+	struct kstaled_walk_priv *priv = walk->private;
+
+	if (!pud_present(*pud) || is_huge_zero_pud(*pud))
+		return 0;
+
+	pmd = pmd_offset(pud, addr);
+	ptl = pmd_lock(walk->mm, pmd);
+
+	for (i = 0; addr != end; i++, addr = pmd_addr_end(addr, end)) {
+		unsigned age;
+		struct page *page;
+
+		if (!pmd_present(pmd[i]) || !pmd_young(pmd[i]) ||
+		    is_huge_zero_pmd(pmd[i]))
+			continue;
+
+		if (!pmd_trans_huge(pmd[i]) && ((addr & ~PMD_MASK) ||
+						addr + PMD_SIZE > end))
+			continue;
+
+		if (!pmdp_test_and_clear_young(walk->vma, addr, pmd + i))
+			continue;
+
+		if (!pmd_trans_huge(pmd[i]))
+			continue;
+
+		page = pmd_page(pmd[i]);
+		age = kstaled_xchg_age(page, priv->head);
+		if (priv->head && age != priv->head && PageLRU(page))
+			priv->hot += hpage_nr_pages(page);
+	}
+
+	spin_unlock(ptl);
+
+	return 0;
+}
+
+static unsigned long kstaled_scan_mm(struct mm_struct *mm, unsigned head)
+{
+	struct kstaled_walk_priv priv = {
+		.head = head,
+	};
+	struct mm_walk walk = {
+		.pud_late = kstaled_scan_pmd,
+		.pmd_entry = kstaled_scan_pte,
+		.test_walk = kstaled_test_vma,
+		.mm = mm,
+		.private = &priv,
+	};
+
+	if (!down_read_trylock(&mm->mmap_sem))
+		return 0;
+
+	walk_page_range(FIRST_USER_ADDRESS, mm->highest_vm_end, &walk);
+	up_read(&mm->mmap_sem);
+
+	cond_resched();
+
+	return priv.hot;
+}
+
+static void kstaled_walk_mm(struct kstaled_struct *kstaled)
+{
+	struct mm_struct *mm;
+	unsigned long hot = 0;
+	struct pglist_data *node = kstaled_node(kstaled);
+
+	VM_BUG_ON(!current_is_kswapd());
+
+	rcu_read_lock();
+
+	list_for_each_entry_rcu(mm, &kstaled->mm_list, mm_list) {
+		if (!mmget_not_zero(mm))
+			continue;
+
+		rcu_read_unlock();
+		hot += kstaled_scan_mm(mm, kstaled->head);
+		rcu_read_lock();
+		mmput_async(mm);
+	}
+
+	rcu_read_unlock();
+
+	inc_node_state(node, KSTALED_BACKGROUND_AGING);
+	if (hot)
+		mod_node_page_state(node, KSTALED_BACKGROUND_HOT, hot);
+
+	trace_kstaled_aging(node->node_id, true, hot);
+}
+
 static void kstaled_drain_active(struct kstaled_struct *kstaled, enum lru_list lru)
 {
 	int i;
@@ -1035,7 +1198,10 @@ static int kstaled_node_worker(void *arg)
 		kstaled_estimate_demands(kstaled, &ctx);
 
 		if (ctx.walk_pmdp) {
-			kstaled_walk_pmdp(kstaled);
+			if (kstaled_mode)
+				kstaled_walk_mm(kstaled);
+			else
+				kstaled_walk_pmdp(kstaled);
 			kstaled_advance_head(kstaled);
 			wake_up_all(&kstaled->throttled);
 			ctx.hot = node_page_state(node, KSTALED_DIRECT_HOT);
@@ -1098,8 +1264,35 @@ static ssize_t ratio_store(struct kobject *kobj,
 
 static struct kobj_attribute kstaled_ratio_attr = __ATTR_RW(ratio);
 
+static ssize_t mode_show(struct kobject *kobj,
+				struct kobj_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%u\n", kstaled_mode);
+}
+
+static ssize_t mode_store(struct kobject *kobj,
+				 struct kobj_attribute *attr,
+				 const char *buf, size_t len)
+{
+	int err;
+	unsigned mode;
+
+	err = kstrtouint(buf, 10, &mode);
+	if (err)
+		return err;
+
+	pr_info_ratelimited("kstaled: set mode to %u\n", mode);
+
+	kstaled_mode = mode;
+
+	return len;
+}
+
+static struct kobj_attribute kstaled_mode_attr = __ATTR_RW(mode);
+
 static struct attribute *kstaled_attrs[] = {
 	&kstaled_ratio_attr.attr,
+	&kstaled_mode_attr.attr,
 	NULL
 };
 
@@ -1117,6 +1310,8 @@ static int __init kstaled_module_init(void)
 
 	INIT_LIST_HEAD(&kstaled->pmdp_list);
 	spin_lock_init(&kstaled->pmdp_list_lock);
+	INIT_LIST_HEAD(&kstaled->mm_list);
+	spin_lock_init(&kstaled->mm_list_lock);
 	init_waitqueue_head(&kstaled->throttled);
 	kstaled_init_ring(kstaled);
 

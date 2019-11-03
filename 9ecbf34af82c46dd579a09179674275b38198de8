@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b518b9f_bd3c8fc9",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-03T19:04:12Z",
+      "side": 1,
+      "message": "A test_walk callback seems cleaner to me.\n\nAlso we might want to skip VM_SPECIAL, gate_vma, file vma that is mapping_unevictable or doesn\u0027t have vma-\u003evm_file-\u003ef_mapping-\u003ea_ops-\u003ewritepage, and probably dax.",
+      "range": {
+        "startLine": 1932,
+        "startChar": 0,
+        "endLine": 1942,
+        "endChar": 13
+      },
+      "revId": "9ecbf34af82c46dd579a09179674275b38198de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2885b069_db35dfc2",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-03T19:04:12Z",
+      "side": 1,
+      "message": "Why do we need to flush tlb?",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1947,
+        "endChar": 19
+      },
+      "revId": "9ecbf34af82c46dd579a09179674275b38198de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

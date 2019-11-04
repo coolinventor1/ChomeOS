@@ -22,6 +22,30 @@
       "revId": "d4b06bde13c63933e3282661381b3ce523f6736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413b32dd_fca5c038",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-04T21:49:48Z",
+      "side": 1,
+      "message": "We clear young on pmd for both thp and small pte. For the former the reason is obvious; for the latter, it\u0027s an optimization: after we have cleared young on child pte entries, we also clear young on their parent pmd entry, so next time if none of the pte entries is accessed, we skip all of them based on the pmd not being young. x86_64 makes sure young is set on pmd entry when any of its child pte entries is access. But I haven\u0027t been able to verify this on arm64.",
+      "parentUuid": "b7f3b3a2_90e69728",
+      "range": {
+        "startLine": 668,
+        "startChar": 7,
+        "endLine": 668,
+        "endChar": 21
+      },
+      "revId": "d4b06bde13c63933e3282661381b3ce523f6736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "d4b06bde13c63933e3282661381b3ce523f6736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd24fbb_bf113ef0",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-04T21:56:09Z",
+      "side": 1,
+      "message": "thanks for the explanation.  that\u0027s helpful.",
+      "parentUuid": "413b32dd_fca5c038",
+      "range": {
+        "startLine": 668,
+        "startChar": 7,
+        "endLine": 668,
+        "endChar": 21
+      },
+      "revId": "d4b06bde13c63933e3282661381b3ce523f6736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

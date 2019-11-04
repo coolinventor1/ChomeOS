@@ -22,6 +22,30 @@
       "revId": "1d5716068d69664d96cd1e634d9f1aed4785a909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e9fcfe_d313584f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-11-04T19:14:33Z",
+      "side": 1,
+      "message": "Right, graphics_HwOverlays.canvas2D is just complaining that there\u0027s 1 overlay when it expects more.  It\u0027s mentioned in the commit message.  ...but there are no user-visible failure happening.",
+      "parentUuid": "481b242e_9144decd",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 236,
+        "endChar": 13
+      },
+      "revId": "1d5716068d69664d96cd1e634d9f1aed4785a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7f3b3a2_90e69728",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-04T21:21:47Z",
+      "side": 1,
+      "message": "There is something suspicious here:  we just cleared the \"young\" bit.  But we are going to drop the information on the floor if PMD is not trans huge.",
+      "range": {
+        "startLine": 668,
+        "startChar": 7,
+        "endLine": 668,
+        "endChar": 21
+      },
+      "revId": "d4b06bde13c63933e3282661381b3ce523f6736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -48,6 +48,8 @@ struct ath10k_hif_ops {
 	 */
 	void (*stop)(struct ath10k *ar);
 
+	int (*sleep)(struct ath10k *ar, bool enable_sleep);
+
 	int (*swap_mailbox)(struct ath10k *ar);
 
 	int (*get_htt_tx_complete)(struct ath10k *ar);
@@ -112,6 +114,14 @@ static inline int ath10k_hif_diag_write(struct ath10k *ar, u32 address,
 		return -EOPNOTSUPP;
 
 	return ar->hif.ops->diag_write(ar, address, data, nbytes);
+}
+
+static inline int ath10k_hif_set_mbox_sleep(struct ath10k *ar, bool enable_sleep)
+{
+	if (!ar->hif.ops->sleep)
+		return -EOPNOTSUPP;
+
+	return ar->hif.ops->sleep(ar, enable_sleep);
 }
 
 static inline int ath10k_hif_exchange_bmi_msg(struct ath10k *ar,

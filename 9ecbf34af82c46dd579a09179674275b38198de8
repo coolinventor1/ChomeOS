@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "061de3ca_69a44d56",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2019-11-05T01:51:58Z",
+      "side": 1,
+      "message": "I agree with you, Yu. However, I\u0027m not sure it\u0027s worth to add more effort to clean it up at this moment. Anyway, once you guys decide to change it, I hope to change other kernel altogether on even android(I will do) so makes them consistent.",
+      "parentUuid": "7b518b9f_bd3c8fc9",
+      "range": {
+        "startLine": 1932,
+        "startChar": 0,
+        "endLine": 1942,
+        "endChar": 13
+      },
+      "revId": "9ecbf34af82c46dd579a09179674275b38198de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2885b069_db35dfc2",
         "filename": "fs/proc/task_mmu.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-03T19:04:12Z",
       "side": 1,
       "message": "Why do we need to flush tlb?",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1947,
+        "endChar": 19
+      },
+      "revId": "9ecbf34af82c46dd579a09179674275b38198de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c197a5bf_706eb512",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2019-11-05T01:51:58Z",
+      "side": 1,
+      "message": "It\u0027s just dump copy from other code. I don\u0027t think we need it.\nThanks for catching, Yu.",
+      "parentUuid": "2885b069_db35dfc2",
       "range": {
         "startLine": 1947,
         "startChar": 0,

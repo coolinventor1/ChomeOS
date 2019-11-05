@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe632a7_5562a5ab",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-05T09:22:41Z",
+      "side": 1,
+      "message": "Neither v6 nor v7 include this change, so I\u0027m not sure where this comes from.",
+      "revId": "3e43bc814ac58a60b0cc976e30f17464334b0866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "664a4c35_66966b9f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-05T09:22:41Z",
+      "side": 0,
+      "message": "This isn\u0027t a difference between v6 and v7 on list.",
+      "revId": "7dd28a864e7a66088ae42668cf94f316b5cc584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "a6a4156fa00a848328436e77d8b620f067f3a77e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4f49ae_6b890e1d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-broadcom-bluetooth.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2019-11-05T21:54:46Z",
+      "side": 1,
+      "message": "It was still in SDIO_PWRSEQ for most of the patches -- it stopped working at that point.",
+      "parentUuid": "be35f388_e8b5bcaa",
+      "range": {
+        "startLine": 17,
+        "startChar": 35,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "a6a4156fa00a848328436e77d8b620f067f3a77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

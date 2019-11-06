@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1b71172_672cdaa8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-06T09:24:24Z",
+      "side": 1,
+      "message": "Should not be needed right?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "3ac75731d1df428f910e7c464893b9bc404568f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d05c5f4e_472df487",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-juniper.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-06T09:24:24Z",
+      "side": 1,
+      "message": "no need to match -rev1.",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "3ac75731d1df428f910e7c464893b9bc404568f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

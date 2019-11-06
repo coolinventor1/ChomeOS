@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec3609b0_e87e6d69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-06T12:33:12Z",
+      "side": 1,
+      "message": "Please re-use the same BUG as the one that introduced the commit.",
+      "revId": "ef831521e2983bf1c5cc786e9114cc56d174b955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

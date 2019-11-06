@@ -16,6 +16,24 @@
       "revId": "7dd28a864e7a66088ae42668cf94f316b5cc584d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b16dfd_873f6f6b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2019-11-06T02:02:26Z",
+      "side": 0,
+      "message": "Hi This License is changed by https://git.kernel.org/pub/scm/linux/kernel/git/tglx/linux-spdx.git/commit/?h\u003dbatch8\u0026id\u003d9614db0eeb09.",
+      "parentUuid": "664a4c35_66966b9f",
+      "revId": "7dd28a864e7a66088ae42668cf94f316b5cc584d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

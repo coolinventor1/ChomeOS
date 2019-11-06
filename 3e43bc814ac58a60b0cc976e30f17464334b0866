@@ -16,6 +16,24 @@
       "revId": "3e43bc814ac58a60b0cc976e30f17464334b0866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f14781_6990ff2a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mt8183_mipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2019-11-06T02:02:26Z",
+      "side": 1,
+      "message": "This is add by flowing change.  (https://patchwork.kernel.org/patch/11154107/)\n\nI will move this to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1873837/3",
+      "parentUuid": "ffe632a7_5562a5ab",
+      "revId": "3e43bc814ac58a60b0cc976e30f17464334b0866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

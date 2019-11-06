@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93df0023_9a5f0cc8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-rev0.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2019-11-06T08:42:44Z",
+      "side": 1,
+      "message": "Add google,jacuzzi-rev0 ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "8fe3d4c51c480d0630455146e50691c136f7a69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

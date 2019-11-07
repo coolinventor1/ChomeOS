@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6ca12f_8a77d928",
+        "filename": "drivers/gpu/drm/bridge/analogix/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "$(CONFIG_ANALOGIX_ANX7625)",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 5
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa25c16d_544aa10f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "Don\u0027t need this cnt++, since it\u0027s already incremented in the for loop.\n(I believe this had already been pointed out by reviewer upstream (https://lore.kernel.org/patchwork/patch/1138060/#1336688) and fixed in the v3. Is the v3 fromlist supposed to be newer than this commit???)",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 9
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc6a566_e7e37c5a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 925,
+        "startChar": 1,
+        "endLine": 925,
+        "endChar": 9
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7c9bba_150a9d10",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "These three nodes are never used outside of this function. Should them be local variables instead?\n\nAlso need to do of_node_put() on extcon_node/edp_node after they are used.",
+      "range": {
+        "startLine": 1484,
+        "startChar": 0,
+        "endLine": 1487,
+        "endChar": 55
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f695f10_bdc2044c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "The (tx|rx)_p*_client are all not unregistered on the error path. (Which the v3 fromlist also does this correctly)",
+      "range": {
+        "startLine": 1930,
+        "startChar": 0,
+        "endLine": 1938,
+        "endChar": 14
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5bcd6a_cc1b7285",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "rx_p0_client? rx_p3_client is never used or initialized.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 32,
+        "endLine": 1950,
+        "endChar": 44
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0647fb5d_2d97c319",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need to initialize this.",
+      "range": {
+        "startLine": 1959,
+        "startChar": 8,
+        "endLine": 1959,
+        "endChar": 12
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ea1687_836a3a78",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "nit: unnecessary comment.",
+      "range": {
+        "startLine": 1980,
+        "startChar": 14,
+        "endLine": 1980,
+        "endChar": 36
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b467c939_757e3556",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1997,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:24:43Z",
+      "side": 1,
+      "message": "ret is not set in this error path.\n\nProbably can be rewritten as:\n\nif (IS_ERR(platform-\u003eextcon)) {\n\tret \u003d PTR_ERR(platform-\u003eextcon);\n\tif (ret !\u003d -EPROBE_DEFER)\n\t\tDRM_DEV_ERROR(\u0026client-\u003edev,\n\t\t\t      \"can not get extcon device!\");\n\tgoto err0;\n}",
+      "range": {
+        "startLine": 1990,
+        "startChar": 2,
+        "endLine": 1997,
+        "endChar": 0
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

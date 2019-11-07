@@ -206,6 +206,29 @@
       "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c206b8a5_97ac680b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T04:27:28Z",
+      "side": 1,
+      "message": "super nit: some of these #define are indented using space instead of tab. Probably better to use tab for all of them.",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "7efaddc1dd60e24dfeece3de9e5824bad7736d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

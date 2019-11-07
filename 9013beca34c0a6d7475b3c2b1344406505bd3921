@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dc690aa1_87934638",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T07:14:39Z",
+      "side": 1,
+      "message": "We use the upstream Linux guidelines for Chrome OS kernel changes. Please check https://www.kernel.org/doc/html/latest/process/submitting-patches.html .\n\nOn top of that, we have some additional conventions mostly to help the team members in bookkeeping. See https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md .",
+      "parentUuid": "b5e516a9_6d4a0b1a",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99977116_61229b40",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 5
@@ -493,6 +511,24 @@
       "side": 1,
       "message": "I removed |buffer_type| as you suggested.\n\n\u003e Or actually, I wonder if we even need to filter for request type, because we shouldn\u0027t need to synchronously wait for more than 1 host request inside the same instance.\n\nI think we need request types because other asynchronous host requests can come during waiting.\nFor instance, HOST_REQ_BITSTREAM can come while waiting for HOST_REQ_FLUSHED.",
       "parentUuid": "3cc53765_3a9f4981",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3e552b_42d160e4",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T07:14:39Z",
+      "side": 1,
+      "message": "\u003e For instance, HOST_REQ_BITSTREAM can come while waiting for HOST_REQ_FLUSHED.\n\nThat\u0027s true. However, there would be only 1 waiter for any given context and the waiter itself could just wake up on any request for given context and check on its own whether that\u0027s what it\u0027s waiting for.\n\nHowever, this is something that should be brought up in upstream review instead, so let\u0027s keep it as is for now.",
+      "parentUuid": "726b0a17_d4ece37a",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -3214,6 +3250,24 @@
       "side": 1,
       "message": "Hmm, do you mean that we should use a given sizes[i] instead of fmt-\u003eplane_fmt[i].sizeimage when num_planes is non-zero?",
       "parentUuid": "b9b8ab67_63ab6133",
+      "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c55debc_6ef8de94",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T07:14:39Z",
+      "side": 1,
+      "message": "Specifically:\n\nif (!*nplanes) {\n    // Override sizes[] with current format plane[].sizeimage\n    // Override *nplanes with current format num_planes\n}",
+      "parentUuid": "10e3cf99_0d7480df",
       "revId": "9013beca34c0a6d7475b3c2b1344406505bd3921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

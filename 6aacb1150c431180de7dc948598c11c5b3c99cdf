@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8886e5f0_6e998a7a",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T09:31:54Z",
+      "side": 1,
+      "message": "That\u0027s right, indeed if the list is empty, there couldn\u0027t be any _complete() racing with us anymore.\n\nThat said, just locking main_hdl-\u003elock should be enough and actually cleaner, because main_hdl and not prev_hdl is the owner of the list which we\u0027re accessing in the list_add_tail() above.",
+      "parentUuid": "35b693d9_041dcc72",
+      "revId": "6aacb1150c431180de7dc948598c11c5b3c99cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b62ca5e8_1d9ede71",
         "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
         "patchSetId": 3

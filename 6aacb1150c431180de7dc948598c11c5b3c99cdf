@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35b693d9_041dcc72",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T09:11:18Z",
+      "side": 1,
+      "message": "Yes I meant to lock main_hdl-\u003elock and prev_hdl-\u003elock, but had a typo and locked the wrong one.\n\nCome to think of it, since it\u0027s guaranteed that v4l2_ctrl_request_queue and v4l2_ctrl_request_complete can\u0027t race with each other for the same request, we actually only need to lock prev_hdl-\u003elock here to prevent b:143444009. I feel it\u0027s clearer to also lock main_hdl-\u003elock though.",
+      "parentUuid": "5c5bc6ce_d1c76e49",
+      "revId": "6aacb1150c431180de7dc948598c11c5b3c99cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b62ca5e8_1d9ede71",
         "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-07T07:53:51Z",
       "side": 1,
       "message": "What happens if we jump to the label from line 3114?",
+      "revId": "6aacb1150c431180de7dc948598c11c5b3c99cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b3948f_2620fd33",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-07T09:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62ca5e8_1d9ede71",
       "revId": "6aacb1150c431180de7dc948598c11c5b3c99cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

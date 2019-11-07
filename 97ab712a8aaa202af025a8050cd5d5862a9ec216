@@ -22,6 +22,30 @@
       "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b026a71_3a13337e",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2019-11-07T04:24:14Z",
+      "side": 1,
+      "message": "I believe Robert testing with the screenshot tool involved Yf CCS, that is multi-planar compressed.\n\nWhat is your concerned with YUV formats? Or more specifically, what do you want to test there?",
+      "parentUuid": "774b417c_d9dbb4ca",
+      "range": {
+        "startLine": 549,
+        "startChar": 13,
+        "endLine": 549,
+        "endChar": 26
+      },
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

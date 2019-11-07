@@ -72,8 +72,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
+	DRM_DEBUG_DRIVER("cookie = %p dma_addr = 0x%X size = %zu\n",
+			 mtk_gem->cookie, mtk_gem->dma_addr,
 			 size);
 
 	return mtk_gem;
@@ -89,11 +89,18 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
 
-	if (mtk_gem->sg)
+	if (mtk_gem->sg) {
+		DRM_DEBUG_DP("destroy sg\n");
 		drm_prime_gem_destroy(obj, mtk_gem->sg);
-	else
+	}
+	else {
+		DRM_DEBUG_DP("free cookie 0x%p dma_addr 0x%X size %d\n",
+			mtk_gem->cookie, mtk_gem->dma_addr,
+			obj->size);
+
 		dma_free_attrs(priv->dma_dev, obj->size, mtk_gem->cookie,
 			       mtk_gem->dma_addr, mtk_gem->dma_attrs);
+	}
 
 	/* release file pointer to gem object. */
 	drm_gem_object_release(obj);
@@ -124,6 +131,10 @@ int mtk_drm_gem_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 
 	/* drop reference from allocate - handle holds it now. */
 	drm_gem_object_put_unlocked(&mtk_gem->base);
+
+	DRM_DEBUG_DP("cookie = %p dma_addr = 0x%X size = %zu handle %u\n",
+			 mtk_gem->cookie, mtk_gem->dma_addr,
+			 args->size, args->handle);
 
 	return 0;
 
@@ -285,6 +296,10 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 
 	/* drop reference from allocate - handle holds it now. */
 	drm_gem_object_unreference_unlocked(&mtk_gem->base);
+
+	DRM_DEBUG_DP("cookie = %p dma_addr = 0x%X size = %zu handle %u ==\n",
+				 mtk_gem->cookie, mtk_gem->dma_addr,
+				 args->size, args->handle);
 
 	return 0;
 

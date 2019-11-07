@@ -46,6 +46,30 @@
       "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e718971d_c2d94a84",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-11-07T16:18:33Z",
+      "side": 1,
+      "message": "[briefly talked to both Robert and Mark on chat about this]\n\nI don\u0027t care about YUV vs Yf CCS, just that some multi-plane format was tested.\n\nI\u0027m concerned that we\u0027re not doing the same thing as upstream here. Upstream only creates a handle for the first plane, not all of them afaict. So I\u0027m wondering if creating a handle for each plane is the right thing to do. I don\u0027t know, so I\u0027m hoping someone can clarify.",
+      "parentUuid": "6b026a71_3a13337e",
+      "range": {
+        "startLine": 549,
+        "startChar": 13,
+        "endLine": 549,
+        "endChar": 26
+      },
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

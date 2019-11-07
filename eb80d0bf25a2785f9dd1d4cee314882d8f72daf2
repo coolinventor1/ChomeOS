@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0369c5_02d11af6",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-07T17:13:34Z",
+      "side": 1,
+      "message": "chromeos-kernel-4_19-4.19.81-r901: \u001b[1m../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.81-r901/work/chromeos-kernel-4_19-4.19.81/drivers/hid/hid-core.c:1326:3: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027hid_warn_once\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m",
+      "revId": "eb80d0bf25a2785f9dd1d4cee314882d8f72daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

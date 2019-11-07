@@ -215,6 +215,12 @@
 						120000 183
 						125000 161>;
 	};
+
+	mtk_fsource: fsource {
+		compatible = "mtk-fsource";
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+		vfsource-supply = <&mt6358_vefuse_reg>;
+	};
 };
 
 &afe {

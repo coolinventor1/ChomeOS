@@ -1163,7 +1163,6 @@ static int alpha_pll_fabia_set_rate(struct clk_hw *hw, unsigned long rate,
 	u32 l, alpha_width = pll_alpha_width(pll);
 	u64 a;
 	unsigned long rrate;
-	int ret = 0;
 
 	rrate = alpha_pll_round_rate(rate, prate, &l, &a, alpha_width);
 

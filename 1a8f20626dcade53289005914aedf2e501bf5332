@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bca6035b_3bf591d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T08:33:34Z",
+      "side": 1,
+      "message": "I think those are just generic values for Hantro G1, nothing specific to RK3288.\n\nRather than that, I\u0027d suggest explaining why this control is needed.",
+      "revId": "1a8f20626dcade53289005914aedf2e501bf5332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5bd27a4_72b4a15f",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T08:33:34Z",
+      "side": 1,
+      "message": "Could we use the BIT() macro, as the code above does?",
+      "revId": "1a8f20626dcade53289005914aedf2e501bf5332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

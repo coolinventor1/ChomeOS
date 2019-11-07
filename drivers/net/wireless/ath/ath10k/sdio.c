@@ -552,6 +552,15 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 	for (i = 0; i < n_lookaheads; i++) {
 		htc_hdr = (struct ath10k_htc_hdr *)&lookaheads[i];
 		last_in_bundle = false;
+		ath10k_warn(ar,"htc_hdr i:%d, n_lookaheads:%d, eid:0x%x, flags:0x%x, len:0x%x, trailer_len:0x%x, seq_no:0x%x, pad_len:0x%x\n",
+			i,
+			n_lookaheads,
+			htc_hdr->eid,
+			htc_hdr->flags,
+			htc_hdr->len,
+			htc_hdr->trailer_len,
+			htc_hdr->seq_no,
+			htc_hdr->pad_len);
 
 		if (le16_to_cpu(htc_hdr->len) >
 		    ATH10K_HTC_MBOX_MAX_PAYLOAD_LENGTH) {
@@ -736,6 +745,7 @@ static int ath10k_sdio_mbox_rxmsg_pending_handler(struct ath10k *ar,
 		 */
 		ret = ath10k_sdio_mbox_rx_alloc(ar, lookaheads,
 						n_lookaheads);
+		ath10k_warn(ar, "n_rx_pkts %d\n", ar_sdio->n_rx_pkts);
 		if (ret)
 			break;
 

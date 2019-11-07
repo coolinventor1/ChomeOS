@@ -938,6 +938,13 @@
 	pinctrl-0 = <&pwm0_pin_default>;
 };
 
+&pwrap {
+	mtk_fsource: fsource {
+		compatible = "mtk-fsource";
+		vfsource-supply = <&mt6358_vefuse_reg>;
+	};
+};
+
 &scp {
 	status = "okay";
 	pinctrl-names = "default";

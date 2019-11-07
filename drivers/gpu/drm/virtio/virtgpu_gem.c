@@ -115,8 +115,7 @@ int virtio_gpu_gem_object_open(struct drm_gem_object *obj,
 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
 	struct virtio_gpu_object_array *objs;
 
-	if (!vgdev->has_virgl_3d || !qobj->hw_res_handle ||
-            qobj->resource_v2)
+	if (!vgdev->has_virgl_3d)
 		return 0;
 
 	objs = virtio_gpu_array_alloc(1);
@@ -136,7 +135,7 @@ void virtio_gpu_gem_object_close(struct drm_gem_object *obj,
 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
 	struct virtio_gpu_object_array *objs;
 
-	if (!vgdev->has_virgl_3d || qobj->resource_v2)
+	if (!vgdev->has_virgl_3d)
 		return;
 
 	objs = virtio_gpu_array_alloc(1);

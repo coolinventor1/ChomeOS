@@ -70,6 +70,24 @@
       "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "276a7de5_a56538c4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-08T06:57:39Z",
+      "side": 1,
+      "message": "I tested on MT8173 and MT8183.\nDo you think we should test on other devices, though I have no other kind of devices?",
+      "parentUuid": "8b356f0a_0e259031",
+      "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

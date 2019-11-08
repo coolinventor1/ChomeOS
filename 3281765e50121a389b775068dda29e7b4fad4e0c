@@ -52,6 +52,24 @@
       "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b356f0a_0e259031",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1230644
+      },
+      "writtenOn": "2019-11-08T06:42:42Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nDoes this patch test without any issue?\nI remember that in v4l2 interface, the sizeimage filled by driver is because different hw has different memory requirements\nI recall that size is required by hw, different hw has different align requirements and pre-fetch size.\nI wonder if we remove this, there will be iommu fault because hw pre-fetch to unmapped address",
+      "parentUuid": "a51f5cbb_e9b94696",
+      "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

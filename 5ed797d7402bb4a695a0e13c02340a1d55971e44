@@ -34,6 +34,24 @@
       "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89f8854_153bf43c",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-08T05:38:38Z",
+      "side": 1,
+      "message": "We only support YUV 4:2:0 8-bit formats in this driver, so no Hi10 either.",
+      "parentUuid": "babbbc9b_8e1a5b0d",
+      "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

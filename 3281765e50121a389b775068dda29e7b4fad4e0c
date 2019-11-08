@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b621b8f0_f72e1062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-08T06:01:14Z",
+      "side": 1,
+      "message": "FYI, moved this back here, as it\u0027s a part of the upstream patch, which should be applied as is.",
+      "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

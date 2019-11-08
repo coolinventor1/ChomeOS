@@ -74,7 +74,7 @@ void ath10k_debug_print_hwfw_info(struct ath10k *ar)
 	if (firmware)
 		crc = crc32_le(0, firmware->data, firmware->size);
 
-	ath10k_info(ar, "firmware ver %s api %d features %s crc32 %08x\n",
+	ath10k_info(ar, "Dummy firmware ver %s api %d features %s crc32 %08x\n",
 		    ar->hw->wiphy->fw_version,
 		    ar->fw_api,
 		    fw_features,

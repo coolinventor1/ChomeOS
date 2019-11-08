@@ -16,6 +16,24 @@
       "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babbbc9b_8e1a5b0d",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-08T04:11:04Z",
+      "side": 1,
+      "message": "How about HIGH_10 profile?\nRK3399 supports HIGH 10 profile according to the spec.",
+      "parentUuid": "b510a824_462fa62d",
+      "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

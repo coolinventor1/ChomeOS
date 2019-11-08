@@ -106,6 +106,24 @@
       "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15d7ddc2_cda196c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-08T07:33:03Z",
+      "side": 1,
+      "message": "Alright, I confirmed no iommu error was shown in dmesg.\nThanks for advice.",
+      "parentUuid": "9d29ae34_bbd4b23b",
+      "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

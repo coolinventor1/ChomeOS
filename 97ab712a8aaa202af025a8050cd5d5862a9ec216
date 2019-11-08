@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d4f92c3_8728ca36",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2019-11-08T01:42:05Z",
+      "side": 1,
+      "message": "Am I missing something here?\nIt looks like its creating 1 handle and using it for any additional planes.\n\nAt least for Y-tiled CCS I think that\u0027s right as they share the same bo.\nIf anything, what we\u0027re missing here from upstream is the case that the objects are different for each plane and thus need different handles. (I don\u0027t think this case happens with minigbm, at least for i915)",
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ea4b69_ede75b94",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2019-11-08T01:42:05Z",
+      "side": 1,
+      "message": "Don\u0027t think this if block is needed? The continue above should handle it",
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "774b417c_d9dbb4ca",
         "filename": "drivers/gpu/drm/drm_framebuffer.c",
         "patchSetId": 4

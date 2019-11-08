@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b510a824_462fa62d",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-08T03:34:32Z",
+      "side": 1,
+      "message": "This comment isn\u0027t accurate, because the driver doesn\u0027t support YUV 4:2:2, so we can\u0027t support Hi422 on RK3399. I think we can just remove it.",
+      "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

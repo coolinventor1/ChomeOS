@@ -52,6 +52,24 @@
       "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a997ac_dc80791e",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-08T06:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89f8854_153bf43c",
+      "revId": "5ed797d7402bb4a695a0e13c02340a1d55971e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

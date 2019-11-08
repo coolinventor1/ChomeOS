@@ -88,6 +88,24 @@
       "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d29ae34_bbd4b23b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1230644
+      },
+      "writtenOn": "2019-11-08T07:17:11Z",
+      "side": 1,
+      "message": "This driver was implemented for MT8173.\nYou could check if there is iommu fault log when testing bitstreams",
+      "parentUuid": "276a7de5_a56538c4",
+      "revId": "3281765e50121a389b775068dda29e7b4fad4e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

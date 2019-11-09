@@ -852,7 +852,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 	if (IS_ENABLED(CONFIG_MTK_CMDQ)) {
 		mtk_crtc->cmdq_client = cmdq_mbox_create(dev,
-				drm_crtc_index(&mtk_crtc->base), 50);
+				drm_crtc_index(&mtk_crtc->base), CMDQ_NO_TIMEOUT);
 		of_property_read_u32_index(dev->of_node, "mediatek,gce-events",
 					   drm_crtc_index(&mtk_crtc->base),
 					   &mtk_crtc->cmdq_event);

@@ -1406,7 +1406,8 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 					drm_crtc_vblank_count(crtc),
 				msecs_to_jiffies(50));
 
-		WARN(!ret, "[CRTC:%d:%s] vblank wait timed out last %d %d\n",
+		if (!ret)
+		pr_info("[CRTC:%d:%s] vblank wait timed out last %d %d==========================================\n",
 		     crtc->base.id, crtc->name,
 		     old_state->crtcs[i].last_vblank_count ,
 			drm_crtc_vblank_count(crtc));

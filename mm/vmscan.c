@@ -880,14 +880,31 @@ enum page_references {
 	PAGEREF_ACTIVATE,
 };
 
-static enum page_references page_check_references(struct page *page,
+static enum page_references page_check_references(struct pglist_data *pgdat,
+						  struct page *page,
 						  struct scan_control *sc)
 {
 	int referenced_ptes, referenced_page;
 	unsigned long vm_flags;
 
+	if (kstaled_is_enabled()) {
+		if (kstaled_get_age(page))
+			return PAGEREF_ACTIVATE;
+		if (page_mapcount(page) <= 1)
+			return PAGEREF_RECLAIM;
+	}
+
 	referenced_ptes = page_referenced(page, 1, sc->target_mem_cgroup,
 					  &vm_flags);
+	if (kstaled_is_enabled()) {
+		inc_node_state(pgdat, KSTALED_RMAP_AGING);
+		if (!kstaled_get_age(page))
+			return PAGEREF_RECLAIM;
+
+		mod_node_page_state(pgdat, KSTALED_RMAP_HOT, hpage_nr_pages(page));
+		return PAGEREF_ACTIVATE;
+	}
+
 	referenced_page = TestClearPageReferenced(page);
 
 	/*
@@ -1137,10 +1154,7 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		}
 
 		if (!skip_reference_check)
-			references = page_check_references(page, sc);
-		else if (kstaled_is_enabled())
-			references = kstaled_get_age(page) ?
-				     PAGEREF_ACTIVATE : PAGEREF_RECLAIM;
+			references = page_check_references(pgdat, page, sc);
 
 		switch (references) {
 		case PAGEREF_ACTIVATE:
@@ -1857,7 +1871,7 @@ unsigned long node_shrink_list(struct pglist_data *node, struct list_head *list,
 	}
 
 	blk_start_plug(&plug);
-	reclaimed = shrink_page_list(list, node, &sc, 0, NULL, true);
+	reclaimed = shrink_page_list(list, node, &sc, 0, NULL, false);
 	blk_finish_plug(&plug);
 
 	spin_lock_irq(&node->lru_lock);

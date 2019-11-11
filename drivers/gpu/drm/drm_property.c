@@ -485,6 +485,10 @@ int drm_mode_getproperty_ioctl(struct drm_device *dev,
 	}
 	out_resp->count_values = value_count;
 
+	if (!strcmp(out_resp->name, "CTM"))
+		DRM_DEBUG_ATOMIC("property flags 0x%X %s %d value_count %d\n",
+		property->flags, out_resp->name, out_resp->prop_id, value_count);
+
 	copied = 0;
 	enum_ptr = u64_to_user_ptr(out_resp->enum_blob_ptr);
 
@@ -807,6 +811,8 @@ int drm_mode_createblob_ioctl(struct drm_device *dev,
 	list_add_tail(&blob->head_file, &file_priv->blobs);
 	mutex_unlock(&dev->mode_config.blob_lock);
 
+	DRM_DEBUG_ATOMIC("blob 0x%p length %d id %d\n", blob, out_resp->length, out_resp->blob_id);
+
 	return 0;
 
 out_blob:
@@ -874,10 +880,14 @@ bool drm_property_change_valid_get(struct drm_property *property,
 {
 	int i;
 
-	if (property->flags & DRM_MODE_PROP_IMMUTABLE)
+	if (property->flags & DRM_MODE_PROP_IMMUTABLE) {
+		DRM_ERROR("flags DRM_MODE_PROP_IMMUTABLE\n");
 		return false;
+	}
 
 	*ref = NULL;
+
+	DRM_DEBUG_ATOMIC("property %d flag 0x%X value %d\n", property->base.id, property->flags, value);
 
 	if (drm_property_type_is(property, DRM_MODE_PROP_RANGE)) {
 		if (value < property->values[0] || value > property->values[1])
@@ -903,6 +913,9 @@ bool drm_property_change_valid_get(struct drm_property *property,
 			return true;
 
 		blob = drm_property_lookup_blob(property->dev, value);
+
+		DRM_DEBUG_ATOMIC("%s blob 0x%p\n", dev_name(property->dev->dev), blob);
+
 		if (blob) {
 			*ref = &blob->base;
 			return true;
@@ -922,6 +935,9 @@ bool drm_property_change_valid_get(struct drm_property *property,
 	for (i = 0; i < property->num_values; i++)
 		if (property->values[i] == value)
 			return true;
+
+	DRM_DEBUG_ATOMIC("cannot find any property\n");
+
 	return false;
 }
 

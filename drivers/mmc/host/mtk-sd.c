@@ -1819,6 +1819,7 @@ static int hs400_tune_response(struct mmc_host *mmc, u32 opcode)
 {
 	struct msdc_host *host = mmc_priv(mmc);
 	u32 cmd_delay = 0;
+	u32 tune_reg = host->dev_comp->pad_tune_reg;
 	struct msdc_delay_phase final_cmd_delay = { 0,};
 	u8 final_delay;
 	int cmd_err;
@@ -1838,7 +1839,7 @@ static int hs400_tune_response(struct mmc_host *mmc, u32 opcode)
 	else
 		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
 	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
-		sdr_set_field(host->base + PAD_CMD_TUNE,
+		sdr_set_field(host->base + tune_reg,
 			      PAD_CMD_TUNE_RX_DLY3, i);
 		/*
 		 * Using the same parameters, it may sometimes pass the test,
@@ -1856,9 +1857,9 @@ static int hs400_tune_response(struct mmc_host *mmc, u32 opcode)
 		}
 	}
 	final_cmd_delay = get_best_delay(host, cmd_delay);
-	sdr_set_field(host->base + PAD_CMD_TUNE, PAD_CMD_TUNE_RX_DLY3,
-		      final_cmd_delay.final_phase);
 	final_delay = final_cmd_delay.final_phase;
+	sdr_set_field(host->base + tune_reg,
+			      PAD_CMD_TUNE_RX_DLY3, final_delay);
 
 	dev_dbg(host->dev, "Final cmd pad delay: %x\n", final_delay);
 	return final_delay == 0xff ? -EIO : 0;

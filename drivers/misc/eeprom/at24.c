@@ -56,7 +56,7 @@
  */
 
 static const char * const at24_supply_names[] = {
-	"power", "i2c",
+	"vcc", "i2c",
 };
 
 #define AT24_NUM_SUPPLIES ARRAY_SIZE(at24_supply_names)
@@ -85,7 +85,6 @@ struct at24_data {
 
 	struct gpio_desc *wp_gpio;
 
-	bool has_supplies;
 	struct regulator_bulk_data supplies[AT24_NUM_SUPPLIES];
 	/*
 	 * Some chips tie up multiple I2C addresses; dummy devices reserve
@@ -694,12 +693,10 @@ static int at24_probe(struct i2c_client *client)
 
 	for (i = 0; i < AT24_NUM_SUPPLIES; i++)
 		at24->supplies[i].supply = at24_supply_names[i];
-
-	err =  devm_regulator_bulk_get(&at24->client[0].client->dev,
-				       AT24_NUM_SUPPLIES, at24->supplies);
-	if (err == -EPROBE_DEFER)
+	err = devm_regulator_bulk_get(&at24->client[0].client->dev,
+				      AT24_NUM_SUPPLIES, at24->supplies);
+	if (err)
 		return err;
-	at24->has_supplies = !err;
 
 	at24->wp_gpio = devm_gpiod_get_optional(dev, "wp", GPIOD_OUT_HIGH);
 	if (IS_ERR(at24->wp_gpio))
@@ -724,24 +721,23 @@ static int at24_probe(struct i2c_client *client)
 
 	i2c_set_clientdata(client, at24);
 
+	err = regulator_bulk_enable(AT24_NUM_SUPPLIES, at24->supplies);
+	if (err) {
+		dev_err(dev, "Failed to enable power regulators\n");
+		at24_remove_dummy_clients(at24);
+		return err;
+	}
+
 	/* enable runtime pm */
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
-	if (at24->has_supplies) {
-		err = regulator_bulk_enable(AT24_NUM_SUPPLIES, at24->supplies);
-		if (err) {
-			dev_err(dev, "Failed to enable power regulators\n");
-			return err;
-		}
-	}
 
 	/*
 	 * Perform a one-byte test read to verify that the
 	 * chip is functional.
 	 */
 	err = at24_read(at24, 0, &test_byte, 1);
-	pm_runtime_put(dev);
+	pm_runtime_idle(dev);
 	if (err) {
 		err = -ENODEV;
 		goto err_clients;
@@ -780,6 +776,8 @@ static int at24_probe(struct i2c_client *client)
 err_clients:
 	at24_remove_dummy_clients(at24);
 	pm_runtime_disable(dev);
+	regulator_bulk_disable(AT24_NUM_SUPPLIES,
+			       at24->supplies);
 
 	return err;
 }
@@ -792,22 +790,20 @@ static int at24_remove(struct i2c_client *client)
 
 	at24_remove_dummy_clients(at24);
 	pm_runtime_disable(&client->dev);
-	pm_runtime_set_suspended(&client->dev);
-	if (at24->has_supplies)
+	if (pm_runtime_status_suspended(&client->dev))
 		regulator_bulk_disable(AT24_NUM_SUPPLIES, at24->supplies);
+	pm_runtime_set_suspended(&client->dev);
 
 	return 0;
 }
+
 static int __maybe_unused at24_suspend(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct at24_data *at24 = i2c_get_clientdata(client);
 
-	if (at24->has_supplies)
-		return regulator_bulk_disable(AT24_NUM_SUPPLIES,
-					      at24->supplies);
-
-	return 0;
+	return regulator_bulk_disable(AT24_NUM_SUPPLIES,
+				      at24->supplies);
 }
 
 static int __maybe_unused at24_resume(struct device *dev)
@@ -815,11 +811,8 @@ static int __maybe_unused at24_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct at24_data *at24 = i2c_get_clientdata(client);
 
-	if (at24->has_supplies)
-		return regulator_bulk_enable(AT24_NUM_SUPPLIES,
-					     at24->supplies);
-
-	return 0;
+	return regulator_bulk_enable(AT24_NUM_SUPPLIES,
+				     at24->supplies);
 }
 
 static const struct dev_pm_ops at24_pm_ops = {

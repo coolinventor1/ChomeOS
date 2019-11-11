@@ -76,7 +76,7 @@
 		compatible = "atmel,24c64";
 		reg = <0x50>;
 		pagesize = <64>;
-		power-supply = <&mt6358_vcamio_reg>;
+		vcc-supply = <&mt6358_vcamio_reg>;
 		i2c-supply = <&mt6358_vcamio_reg>;
 	};
 
@@ -130,7 +130,7 @@
 		compatible = "atmel,24c64";
 		reg = <0x50>;
 		pagesize = <64>;
-		power-supply = <&mt6358_vcn18_reg>;
+		vcc-supply = <&mt6358_vcn18_reg>;
 		i2c-supply = <&mt6358_vcn18_reg>;
 	};
 

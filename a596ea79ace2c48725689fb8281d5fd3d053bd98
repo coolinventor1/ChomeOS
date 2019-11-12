@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47db19b2_1dbe5fa8",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-12T22:04:45Z",
+      "side": 1,
+      "message": "Why change this?",
+      "range": {
+        "startLine": 1874,
+        "startChar": 56,
+        "endLine": 1874,
+        "endChar": 61
+      },
+      "revId": "a596ea79ace2c48725689fb8281d5fd3d053bd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

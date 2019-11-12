@@ -30,6 +30,8 @@
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#include <linux/regulator/consumer.h>
 #include <linux/scatterlist.h>
 #include <linux/sched.h>
 #include <linux/slab.h>
@@ -227,6 +229,7 @@ struct mtk_i2c {
 	unsigned char auto_restart;
 	bool ignore_restart_irq;
 	const struct mtk_i2c_compatible *dev_comp;
+	struct regulator_bulk_data supplies[1];
 };
 
 static const struct i2c_adapter_quirks mt6577_i2c_quirks = {
@@ -990,6 +993,17 @@ static int mtk_i2c_probe(struct platform_device *pdev)
 		}
 		clk = i2c->clk_pmic;
 	}
+	i2c->supplies[0].supply = "bus";
+	ret =  devm_regulator_bulk_get(&pdev->dev, 1, i2c->supplies);
+	if (ret)
+		return ret;
+
+	ret = regulator_bulk_enable(1, i2c->supplies);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to enable power regulators\n");
+		return ret;
+	}
+	pm_runtime_set_active(&pdev->dev);
 
 	strlcpy(i2c->adap.name, I2C_DRV_NAME, sizeof(i2c->adap.name));
 
@@ -1038,6 +1052,9 @@ static int mtk_i2c_remove(struct platform_device *pdev)
 	struct mtk_i2c *i2c = platform_get_drvdata(pdev);
 
 	i2c_del_adapter(&i2c->adap);
+	pm_runtime_disable(i2c->dev);
+	if (pm_runtime_status_suspended(i2c->dev))
+		regulator_bulk_disable(1, i2c->supplies);
 
 	return 0;
 }
@@ -1058,12 +1075,19 @@ static int mtk_i2c_resume(struct device *dev)
 
 	mtk_i2c_clock_disable(i2c);
 
-	return 0;
+	return regulator_bulk_enable(1, i2c->supplies);
+}
+
+static int mtk_i2c_suspend(struct device *dev)
+{
+	struct mtk_i2c *i2c = dev_get_drvdata(dev);
+
+	return regulator_bulk_disable(1, i2c->supplies);
 }
 #endif
 
 static const struct dev_pm_ops mtk_i2c_pm = {
-	SET_SYSTEM_SLEEP_PM_OPS(NULL, mtk_i2c_resume)
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_i2c_suspend, mtk_i2c_resume)
 };
 
 static struct platform_driver mtk_i2c_driver = {

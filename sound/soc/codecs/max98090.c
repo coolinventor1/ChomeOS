@@ -7,6 +7,7 @@
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
  */
+#define DEBUG
 
 #include <linux/acpi.h>
 #include <linux/clk.h>
@@ -2322,21 +2323,39 @@ static void max98090_pll_work(struct work_struct *work)
 	struct max98090_priv *max98090 =
 		container_of(work, struct max98090_priv, pll_work);
 	struct snd_soc_codec *codec = max98090->codec;
+	unsigned int pll;
+	int i;
 
 	if (!snd_soc_codec_is_active(codec))
-		return;
+		goto leave;
 
 	dev_info(codec->dev, "PLL unlocked\n");
 
 	/* Toggle shutdown OFF then ON */
 	snd_soc_update_bits(codec, M98090_REG_DEVICE_SHUTDOWN,
 			    M98090_SHDNN_MASK, 0);
-	msleep(10);
+	msleep(100);
 	snd_soc_update_bits(codec, M98090_REG_DEVICE_SHUTDOWN,
 			    M98090_SHDNN_MASK, M98090_SHDNN_MASK);
 
 	/* Give PLL time to lock */
-	msleep(10);
+	msleep(3);
+
+	for (i = 0; i < 10; ++i) {
+		/* Check lock status */
+		pll = snd_soc_read(codec, M98090_REG_DEVICE_STATUS);
+		if (!(pll & M98090_ULK_MASK))
+			goto leave;
+
+		/* Give PLL time to lock */
+		msleep(1);
+	}
+	dev_info(codec->dev, "PLL lock failed\n");
+
+leave:
+	/* Enable PLL unlock interrupt */
+	snd_soc_update_bits(codec, M98090_REG_INTERRUPT_S,
+			    M98090_IULK_MASK, 1 << M98090_IULK_SHIFT);
 }
 
 static void max98090_jack_work(struct work_struct *work)
@@ -2473,6 +2492,9 @@ static irqreturn_t max98090_interrupt(int irq, void *data)
 
 	if (active & M98090_ULK_MASK) {
 		dev_dbg(codec->dev, "M98090_ULK_MASK\n");
+		/* Disable PLL unlock interrupt */
+		snd_soc_update_bits(codec, M98090_REG_INTERRUPT_S,
+				    M98090_IULK_MASK, 0);
 		schedule_work(&max98090->pll_work);
 	}
 

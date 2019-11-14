@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb41cf51_0eb277be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-11-14T21:21:26Z",
+      "side": 1,
+      "message": "Is it the same as reverting this patch?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1797372/",
+      "revId": "544fd2afdb24957e70e4d85c3e81cff1f0701216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

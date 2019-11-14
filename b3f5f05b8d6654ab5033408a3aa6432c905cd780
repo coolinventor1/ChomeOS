@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad8c23d_59b9faf9",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-14T22:49:13Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t clear pmd_young.  Probably needs a better name, may be something with \"should\" in it.",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 35
+      },
+      "revId": "b3f5f05b8d6654ab5033408a3aa6432c905cd780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

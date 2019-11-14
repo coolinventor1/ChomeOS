@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c1c6fd2_dd22b499",
+        "filename": "include/linux/mmzone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-14T22:16:57Z",
+      "side": 1,
+      "message": "What is the reason for retaining an empty struct here rather than ifdefing it out for !CONFIG_STALED case?",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 751,
+        "endChar": 7
+      },
+      "revId": "a1d54752d437bb7b65d97a650a48902df060cc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

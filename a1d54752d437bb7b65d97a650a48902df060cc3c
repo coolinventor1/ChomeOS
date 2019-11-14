@@ -22,6 +22,30 @@
       "revId": "a1d54752d437bb7b65d97a650a48902df060cc3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201f45eb_91fb1d76",
+        "filename": "include/linux/mmzone.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-14T22:20:09Z",
+      "side": 1,
+      "message": "No strong reason, only KSTALED_LRU_TYPES and KSTALED_MAX_AGE don\u0027t exist when !CONFIG_KSTALED. But this can be changed.",
+      "parentUuid": "5c1c6fd2_dd22b499",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 751,
+        "endChar": 7
+      },
+      "revId": "a1d54752d437bb7b65d97a650a48902df060cc3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c891e9_4ef84d2b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-15T11:44:12Z",
+      "side": 1,
+      "message": "Should this be static?",
+      "revId": "df52293953d16c4196755ed1f411899c871b50ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc574e56_5d0a754f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-15T11:44:12Z",
+      "side": 1,
+      "message": "Okay, so I can see the difference from hantro here is that we have one more bitmap to track the previous active (and not matched yet) DPB entries. AFAICT this is a reasonable optimization and should be functionally equivalent, so I guess we can use this variant in the generic helper in the future.",
+      "revId": "df52293953d16c4196755ed1f411899c871b50ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d38567e2_d605a6ee",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-15T11:44:12Z",
+      "side": 1,
+      "message": "These 3 fields don\u0027t exist in the upstream UAPI anymore [1]. Instead, DPB should be used directly, as the hantro driver does [2].\n\n[1] https://patchwork.kernel.org/patch/11097931/\n[2] https://chromium.googlesource.com/chromiumos/third_party/kernel/+/df52293953d16c4196755ed1f411899c871b50ac/drivers/staging/media/hantro/hantro_h264.c#589",
+      "revId": "df52293953d16c4196755ed1f411899c871b50ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

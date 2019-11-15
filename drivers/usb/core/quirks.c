@@ -25,11 +25,68 @@ static unsigned int quirk_count;
 
 static char quirks_param[128];
 
+static u32 parse_quirks_param(const char *field)
+{
+	u32 flags = 0;
+
+	/* Collect the flags */
+	for (; *field; field++) {
+		switch (*field) {
+		case 'a':
+			flags |= USB_QUIRK_STRING_FETCH_255;
+			break;
+		case 'b':
+			flags |= USB_QUIRK_RESET_RESUME;
+			break;
+		case 'c':
+			flags |= USB_QUIRK_NO_SET_INTF;
+			break;
+		case 'd':
+			flags |= USB_QUIRK_CONFIG_INTF_STRINGS;
+			break;
+		case 'e':
+			flags |= USB_QUIRK_RESET;
+			break;
+		case 'f':
+			flags |= USB_QUIRK_HONOR_BNUMINTERFACES;
+			break;
+		case 'g':
+			flags |= USB_QUIRK_DELAY_INIT;
+			break;
+		case 'h':
+			flags |= USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL;
+			break;
+		case 'i':
+			flags |= USB_QUIRK_DEVICE_QUALIFIER;
+			break;
+		case 'j':
+			flags |= USB_QUIRK_IGNORE_REMOTE_WAKEUP;
+			break;
+		case 'k':
+			flags |= USB_QUIRK_NO_LPM;
+			break;
+		case 'l':
+			flags |= USB_QUIRK_LINEAR_FRAME_INTR_BINTERVAL;
+			break;
+		case 'm':
+			flags |= USB_QUIRK_DISCONNECT_SUSPEND;
+			break;
+		case 'n':
+			flags |= USB_QUIRK_DELAY_CTRL_MSG;
+			break;
+		case 'o':
+			flags |= USB_QUIRK_HUB_SLOW_RESET;
+			break;
+		/* Ignore unrecognized flag characters */
+		}
+	}
+	return flags;
+}
+
 static int quirks_param_set(const char *val, const struct kernel_param *kp)
 {
 	char *p, *field;
 	u16 vid, pid;
-	u32 flags;
 	size_t i;
 	int err;
 
@@ -64,6 +121,8 @@ static int quirks_param_set(const char *val, const struct kernel_param *kp)
 	}
 
 	for (i = 0, p = (char *)val; p && *p;) {
+		u32 flags;
+
 		/* Each entry consists of VID:PID:flags */
 		field = strsep(&p, ":");
 		if (!field)
@@ -83,57 +142,7 @@ static int quirks_param_set(const char *val, const struct kernel_param *kp)
 		if (!field || !*field)
 			break;
 
-		/* Collect the flags */
-		for (flags = 0; *field; field++) {
-			switch (*field) {
-			case 'a':
-				flags |= USB_QUIRK_STRING_FETCH_255;
-				break;
-			case 'b':
-				flags |= USB_QUIRK_RESET_RESUME;
-				break;
-			case 'c':
-				flags |= USB_QUIRK_NO_SET_INTF;
-				break;
-			case 'd':
-				flags |= USB_QUIRK_CONFIG_INTF_STRINGS;
-				break;
-			case 'e':
-				flags |= USB_QUIRK_RESET;
-				break;
-			case 'f':
-				flags |= USB_QUIRK_HONOR_BNUMINTERFACES;
-				break;
-			case 'g':
-				flags |= USB_QUIRK_DELAY_INIT;
-				break;
-			case 'h':
-				flags |= USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL;
-				break;
-			case 'i':
-				flags |= USB_QUIRK_DEVICE_QUALIFIER;
-				break;
-			case 'j':
-				flags |= USB_QUIRK_IGNORE_REMOTE_WAKEUP;
-				break;
-			case 'k':
-				flags |= USB_QUIRK_NO_LPM;
-				break;
-			case 'l':
-				flags |= USB_QUIRK_LINEAR_FRAME_INTR_BINTERVAL;
-				break;
-			case 'm':
-				flags |= USB_QUIRK_DISCONNECT_SUSPEND;
-				break;
-			case 'n':
-				flags |= USB_QUIRK_DELAY_CTRL_MSG;
-				break;
-			case 'o':
-				flags |= USB_QUIRK_HUB_SLOW_RESET;
-				break;
-			/* Ignore unrecognized flag characters */
-			}
-		}
+		flags = parse_quirks_param(field);
 
 		quirk_list[i++] = (struct quirk_entry)
 			{ .vid = vid, .pid = pid, .flags = flags };

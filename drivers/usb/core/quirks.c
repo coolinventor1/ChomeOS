@@ -564,11 +564,34 @@ static u32 usb_detect_dynamic_quirks(struct usb_device *udev)
 	return flags;
 }
 
+#if IS_ENABLED(CONFIG_OF)
+static bool usb_detect_dt_quirks(struct usb_device *udev)
+{
+	const char *qstr;
+
+	if (udev->dev.of_node && !of_property_read_u32(udev->dev.of_node,
+					"quirks", &qstr)) {
+		udev->flags = parse_quriks_param(qstr);
+		return true;
+	} else {
+		return false;
+	}
+}
+#endif
+static bool usb_detect_dt_quirks(struct usb_device *udev)
+{
+	return false;
+}
+#endif
+
 /*
  * Detect any quirks the device has, and do any housekeeping for it if needed.
  */
 void usb_detect_quirks(struct usb_device *udev)
 {
+	if (usb_detect_dt_quirks(udev))
+		return;
+
 	udev->quirks = usb_detect_static_quirks(udev, usb_quirk_list);
 
 	/*

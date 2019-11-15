@@ -22,6 +22,30 @@
       "revId": "d72cfaca5d7089a4ea3d9b0b4442405590095c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2c2c38_608e6185",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2019-11-15T17:36:49Z",
+      "side": 1,
+      "message": "4.19 being more recent, there were only a couple minor conflicts to resolve here so its basically the same as the patch I submitted upstream.\n\n4.4 backport will digress due the all the differences between 4.4 and upstream.\nI haven\u0027t tested on 4.4 yet but I\u0027m planning to run i-g-t tests on it.\n\nFYI, will backport to 4.14 also. I think with these 3 kernels, it should cover platforms capable of render decompression.",
+      "parentUuid": "f975b0a1_22d94788",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 3
+      },
+      "revId": "d72cfaca5d7089a4ea3d9b0b4442405590095c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

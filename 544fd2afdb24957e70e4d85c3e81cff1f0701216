@@ -16,6 +16,24 @@
       "revId": "544fd2afdb24957e70e4d85c3e81cff1f0701216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f27a40_acd55974",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-11-15T00:36:39Z",
+      "side": 1,
+      "message": "The diffs in the CL you referenced [chromium:1797372] and in\n[chromium:1799664] are in fact identical, the difference is \nchromium:1797372 is applied against branch chromeos-3.18 [Gale]\nwhile chromium:1799664 is branch chromeos-4.14-gw [Mistral].\nIn this CL I\u0027m restoring Mistral code so I referenced the\nchromeos-4.14-gw CL.\n\nThere\u0027s an identical CL chromium:1884263 in your incoming\nqueue for restoring Gale, so in that one I reference the\nchromeos-3.18 CL as the base change being reversed.",
+      "parentUuid": "bb41cf51_0eb277be",
+      "revId": "544fd2afdb24957e70e4d85c3e81cff1f0701216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

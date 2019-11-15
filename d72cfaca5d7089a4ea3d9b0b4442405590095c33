@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f975b0a1_22d94788",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2019-11-15T14:50:46Z",
+      "side": 1,
+      "message": "the implementation of this function is a little bit different than the patch for v4.4 (crrev.com/c/1870809). Is that due to difference in the kernel? if not, can we apply the same changes on the other patch so the implementation is the same?",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 3
+      },
+      "revId": "d72cfaca5d7089a4ea3d9b0b4442405590095c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -65,6 +65,9 @@ Required properties for host-controller nodes with device nodes:
 - #address-cells: shall be 1
 - #size-cells: shall be 0
 
+Optional properties:
+- quirks: a set of quirk letters <<"defined in kernel-parameters.txt">>
+  Each letter maps to one quirk. This will override default usb core quirk list.
 
 Example:
 
@@ -75,6 +78,7 @@ Example:
 	hub@1 {		/* hub connected to port 1 */
 		compatible = "usb5e3,608";
 		reg = <1>;
+		quirks = "gi";
 	};
 
 	device@2 {	/* device connected to port 2 */

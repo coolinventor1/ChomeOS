@@ -534,6 +534,9 @@ static int ath10k_sdio_mbox_alloc_bundle(struct ath10k *ar,
 	return 0;
 }
 
+bool p1 = true;
+bool p2 = true;
+
 static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 				     u32 lookaheads[], int n_lookaheads)
 {
@@ -556,9 +559,12 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 		last_in_bundle = false;
 
 		if (le16_to_cpu(htc_hdr->len) > ATH10K_HTC_MBOX_MAX_PAYLOAD_LENGTH) {
+			if (p1) {
 			ath10k_warn(ar, "payload length %d exceeds max htc length: %zu\n",
 				    le16_to_cpu(htc_hdr->len),
 				    ATH10K_HTC_MBOX_MAX_PAYLOAD_LENGTH);
+			p1 = false;
+			}
 			ret = -ENOMEM;
 			goto err;
 		}
@@ -1399,7 +1405,6 @@ static int ath10k_sdio_prep_async_req(struct ath10k *ar, u32 addr,
 }
 
 /* IRQ handler */
-
 static void ath10k_sdio_irq_handler(struct sdio_func *func)
 {
 	struct ath10k_sdio *ar_sdio = sdio_get_drvdata(func);
@@ -1424,9 +1429,11 @@ static void ath10k_sdio_irq_handler(struct sdio_func *func)
 
 	sdio_claim_host(ar_sdio->func);
 
-	if (ret && ret != -ECANCELED)
+	if (ret && ret != -ECANCELED && p2) {
 		ath10k_warn(ar, "failed to process pending SDIO interrupts: %d\n",
 			    ret);
+		p2 = false;
+	}
 }
 
 /* sdio HIF functions */
@@ -1520,6 +1527,8 @@ static void ath10k_sdio_hif_power_down(struct ath10k *ar)
 	sdio_release_host(ar_sdio->func);
 
 	ar_sdio->is_disabled = true;
+	p1 = true;
+	p2 = true;
 }
 
 static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,

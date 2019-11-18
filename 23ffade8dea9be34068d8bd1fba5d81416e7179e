@@ -88,6 +88,24 @@
       "revId": "23ffade8dea9be34068d8bd1fba5d81416e7179e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2b1195_d561d5be",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2019-11-18T09:27:21Z",
+      "side": 0,
+      "message": "I upload patch 4 to keep this check.",
+      "parentUuid": "c8c4a400_2ebddc94",
+      "revId": "23ffade8dea9be34068d8bd1fba5d81416e7179e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

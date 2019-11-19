@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0
-//
-// Copyright (c) 2018 MediaTek Inc.
+/*
+ * Copyright (c) 2018 MediaTek Inc.
+ *
+ * Author: Jerry-ch Chen <jerry-ch.chen@mediatek.com>
+ *
+ */
 
 #include <linux/clk.h>
 #include <linux/dma-mapping.h>
@@ -1258,6 +1262,6 @@ static struct platform_driver mtk_fd_driver = {
 	}
 };
 module_platform_driver(mtk_fd_driver);
-
+MODULE_AUTHOR("Jerry-ch Chen <jerry-ch.chen@mediatek.com>");
+MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("Mediatek FD driver");
-MODULE_LICENSE("GPL");

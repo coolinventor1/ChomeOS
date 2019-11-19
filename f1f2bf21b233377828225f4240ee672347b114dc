@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d22fd92_620f5829",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T10:31:47Z",
+      "side": 0,
+      "message": "nit: Let\u0027s not touch existing style issues in a patch that does a functional change.",
+      "revId": "f1f2bf21b233377828225f4240ee672347b114dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

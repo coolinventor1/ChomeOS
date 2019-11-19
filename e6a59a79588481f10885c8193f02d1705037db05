@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9320cfd5_00e77dfa",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T10:27:38Z",
+      "side": 1,
+      "message": "I don\u0027t know exactly how the SCP IPI mechanism works, but given that we don\u0027t wait for INIT or ENQ, isn\u0027t the IPI executed synchronously?",
+      "revId": "e6a59a79588481f10885c8193f02d1705037db05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

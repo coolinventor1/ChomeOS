@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd05651_2b8827c1",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T10:37:31Z",
+      "side": 1,
+      "message": "For a follow-up improvement: We should allocate this buffer in driver probe and free in driver remove, not every time we start and stop.",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad9bdae_1feef9b2",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T10:37:31Z",
+      "side": 1,
+      "message": "Should this be a separate change?",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180906ac_a33a675c",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T10:37:31Z",
+      "side": 1,
+      "message": "Should this and the suspend change be in its own CL?",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -104,6 +104,7 @@ struct img_ipi_frameparam {
 	struct img_input inputs[IMG_MAX_HW_INPUTS];
 	struct img_output outputs[IMG_MAX_HW_OUTPUTS];
 	struct tuning_addr tuning_data;
+	struct tuning_addr tuning_working_buf_data;
 	struct img_addr subfrm_data;
 	struct img_sw_addr config_data;
 	struct img_sw_addr self_data;

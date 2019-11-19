@@ -279,7 +279,7 @@ static void dip_scp_handler(void *data, unsigned int len, void *priv)
 
 	ipi_param = (struct img_ipi_param *)data;
 	if (ipi_param->usage == IMG_IPI_INIT ||
-	    ipi_param->usage == IMG_IPI_DEINIT )
+	    ipi_param->usage == IMG_IPI_DEINIT)
 		return;
 
 	if (ipi_param->usage != IMG_IPI_FRAME) {
@@ -343,19 +343,21 @@ static void dip_composer_workfunc(struct work_struct *work)
 
 	if (!req->img_fparam.frameparam.tuning_data.present) {
 		/*
-		 * When user enqueued without tuning buffer,
-		 * it would use driver internal buffer.
+		 * When receiving a frame without the tuning buffer,
+		 * SCP uses a default tuning setting inside its firmware.
 		 */
 		dev_dbg(dip_dev->dev,
 			"%s: frame_no(%d) has no tuning_data\n",
 			__func__, req->img_fparam.frameparam.frame_no);
 
-		mtk_dip_wbuf_to_ipi_tuning_addr
-				(&req->img_fparam.frameparam.tuning_data,
-				 &buf->tuning_buf);
-		memset(buf->tuning_buf.vaddr, 0, DIP_TUNING_SZ);
+		req->img_fparam.frameparam.tuning_data.pa = 0;
+		req->img_fparam.frameparam.tuning_data.iova = 0;
 	}
 
+	mtk_dip_wbuf_to_ipi_tuning_addr
+			(&req->img_fparam.frameparam.tuning_working_buf_data,
+			 &buf->tuning_buf);
+	memset(buf->tuning_buf.vaddr, 0, DIP_TUNING_SZ);
 	mtk_dip_wbuf_to_ipi_img_sw_addr(&req->img_fparam.frameparam.self_data,
 					&buf->frameparam);
 	memcpy(buf->frameparam.vaddr, &req->img_fparam.frameparam,

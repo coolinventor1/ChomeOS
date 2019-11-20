@@ -22,6 +22,30 @@
       "revId": "fda7221fabeab55f72abeed3f8ec48f75bbd1c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f72002_772fba8e",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2019-11-20T05:50:12Z",
+      "side": 1,
+      "message": "Fix uploaded in patch 45",
+      "parentUuid": "bd2f29a9_c7c7d969",
+      "range": {
+        "startLine": 2001,
+        "startChar": 22,
+        "endLine": 2001,
+        "endChar": 25
+      },
+      "revId": "fda7221fabeab55f72abeed3f8ec48f75bbd1c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

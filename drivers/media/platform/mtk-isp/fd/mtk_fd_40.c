@@ -1139,9 +1139,7 @@ static int mtk_fd_suspend(struct device *dev)
 	if (pm_runtime_suspended(dev))
 		return 0;
 
-	if (fd->fd_stream_count)
-		if (mtk_fd_job_abort(fd))
-			mtk_fd_hw_job_finish(fd, VB2_BUF_STATE_ERROR);
+	v4l2_m2m_suspend(fd->m2m_dev);
 
 	/* suspend FD HW */
 	writel(0x0, fd->fd_base + MTK_FD_REG_OFFSET_INT_EN);
@@ -1170,6 +1168,8 @@ static int mtk_fd_resume(struct device *dev)
 	writel(MTK_FD_SET_HW_ENABLE, fd->fd_base + MTK_FD_REG_OFFSET_HW_ENABLE);
 	writel(0x1, fd->fd_base + MTK_FD_REG_OFFSET_INT_EN);
 	dev_dbg(dev, "%s:enable clock\n", __func__);
+
+	v4l2_m2m_resume(fd->m2m_dev);
 
 	return 0;
 }

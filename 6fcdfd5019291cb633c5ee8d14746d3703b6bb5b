@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01cd6105_a6b9f6f4",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-20T03:36:09Z",
+      "side": 1,
+      "message": "Follow up CL in CL:1923997",
+      "parentUuid": "abd05651_2b8827c1",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ad9bdae_1feef9b2",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 12
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9b2ea8f1_174b7ed3",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-20T03:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad9bdae_1feef9b2",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "180906ac_a33a675c",
         "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
         "patchSetId": 12
@@ -50,6 +86,24 @@
       "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40abdee_7c04b6fd",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-20T03:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180906ac_a33a675c",
+      "revId": "6fcdfd5019291cb633c5ee8d14746d3703b6bb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

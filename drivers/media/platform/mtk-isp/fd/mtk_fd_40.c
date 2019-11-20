@@ -60,7 +60,7 @@ static inline struct mtk_fd_ctx *fh_to_ctx(struct v4l2_fh *fh)
 }
 
 /*  */
-static dma_addr_t mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_dev *fd)
+static int mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_dev *fd)
 {
 	struct device *dev = fd->dev;
 	void *va;
@@ -76,22 +76,18 @@ static dma_addr_t mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_dev *fd)
 	fd->rs_dma_buf = va;
 	fd->rs_dma_handle = dma_handle;
 
-	return dma_handle;
+	return 0;
 }
 
 static int mtk_fd_send_ipi_init(struct mtk_fd_dev *fd)
 {
 	struct ipi_message fd_init_msg;
-	dma_addr_t rs_dma_addr;
 
 	fd_init_msg.cmd_id = MTK_FD_IPI_CMD_INIT;
 
 	fd_init_msg.fd_init_param.fd_manager.scp_addr = fd->scp_mem.scp_addr;
 	fd_init_msg.fd_init_param.fd_manager.dma_addr = fd->scp_mem.dma_addr;
 
-	rs_dma_addr = mtk_fd_hw_alloc_rs_dma_addr(fd);
-	if (!rs_dma_addr)
-		return -ENOMEM;
 	memset(fd->rs_dma_buf, 0, MTK_FD_RS_BUF_SIZE);
 
 	fd_init_msg.fd_init_param.rs_dma_addr = fd->rs_dma_handle;
@@ -102,10 +98,9 @@ static int mtk_fd_send_ipi_init(struct mtk_fd_dev *fd)
 
 static void mtk_fd_free_dma_handle(struct mtk_fd_dev *fd)
 {
-	if (!IS_ERR(fd->rs_dma_buf))
-		dma_free_coherent(fd->dev, MTK_FD_RS_BUF_SIZE,
-				  fd->rs_dma_buf,
-				  fd->rs_dma_handle);
+	dma_free_coherent(fd->dev, MTK_FD_RS_BUF_SIZE,
+			  fd->rs_dma_buf,
+			  fd->rs_dma_handle);
 }
 
 static int mtk_fd_hw_enable(struct mtk_fd_dev *fd)
@@ -115,8 +110,6 @@ static int mtk_fd_hw_enable(struct mtk_fd_dev *fd)
 	ret = mtk_fd_send_ipi_init(fd);
 	if (ret) {
 		dev_err(fd->dev, "Failed to send fd ipi init\n");
-		if (!IS_ERR(fd->rs_dma_buf))
-			mtk_fd_free_dma_handle(fd);
 		return ret;
 	}
 	return 0;
@@ -213,11 +206,6 @@ err_rproc_shutdown:
 static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 {
 	fd->fd_stream_count--;
-
-	if (fd->fd_stream_count == 0) {
-		if (!IS_ERR(fd->rs_dma_buf))
-			mtk_fd_free_dma_handle(fd);
-	}
 
 	rproc_shutdown(fd->rproc_handle);
 }
@@ -1110,6 +1098,12 @@ static int mtk_fd_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	ret = mtk_fd_hw_alloc_rs_dma_addr(fd);
+	if (ret) {
+		dev_err(dev, "Failed to allocate dma buffer: %d\n", ret);
+		return ret;
+	}
+
 	mutex_init(&fd->vfd_lock);
 	init_completion(&fd->fd_job_finished);
 	INIT_DELAYED_WORK(&fd->job_timeout_work, mtk_fd_job_timeout_work);
@@ -1126,6 +1120,7 @@ static int mtk_fd_probe(struct platform_device *pdev)
 err_destroy_mutex:
 	mutex_destroy(&fd->vfd_lock);
 	pm_runtime_disable(fd->dev);
+	mtk_fd_free_dma_handle(fd);
 	return ret;
 }
 
@@ -1145,6 +1140,7 @@ static int mtk_fd_remove(struct platform_device *pdev)
 			  fd->scp_mem_virt_addr,
 			  fd->scp_mem.scp_addr);
 	mutex_destroy(&fd->vfd_lock);
+	mtk_fd_free_dma_handle(fd);
 	rproc_put(fd->rproc_handle);
 
 	return 0;

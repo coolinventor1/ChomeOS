@@ -22,6 +22,30 @@
       "revId": "3a1d5a71da8ba8ef8f4946fa5c7c6d1b9564c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5b1dde_6e2e92c6",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-20T08:17:15Z",
+      "side": 1,
+      "message": "Yes, and we will add direct aging back later. But its implementation, which is based mm_struct list walk, will be slightly different.",
+      "parentUuid": "76944892_c43772eb",
+      "range": {
+        "startLine": 1967,
+        "startChar": 30,
+        "endLine": 1967,
+        "endChar": 33
+      },
+      "revId": "3a1d5a71da8ba8ef8f4946fa5c7c6d1b9564c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

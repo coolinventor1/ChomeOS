@@ -16,6 +16,24 @@
       "revId": "e6a59a79588481f10885c8193f02d1705037db05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6197bd_f9b27d5e",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1317356
+      },
+      "writtenOn": "2019-11-20T06:44:15Z",
+      "side": 1,
+      "message": "As far as I know, the IPI only executed synchronously if the timeout is set by caller, then it would wait for the ack from scp after sending the IPI.\nCurrently, MTK_FD_IPI_SEND_TIMEOUT is set to 0 since the FD HW won\u0027t send irq back if we set the timeout...\nConsidering the rproc_shutdown() below, I use the wait for completion timeout here.",
+      "parentUuid": "9320cfd5_00e77dfa",
+      "revId": "e6a59a79588481f10885c8193f02d1705037db05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

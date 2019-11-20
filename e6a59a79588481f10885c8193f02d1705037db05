@@ -70,6 +70,24 @@
       "revId": "e6a59a79588481f10885c8193f02d1705037db05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c813d0_79288430",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-20T10:37:35Z",
+      "side": 1,
+      "message": "We can\u0027t just continue executing driver code before the SCP operation completes, regardless how short it is. It\u0027s a race condition and just asking for problems in the future when some timing changes. Please debug why SCP crashes when MTK_FD_IPI_CMD_INIT is called in synchronous mode.\n\nFor MTK_FD_IPI_SEND_ASYNC, rather than a per-driver macro, perhaps we should have a generic constant defined by the header that declares the scp_ipi_send() API?",
+      "parentUuid": "4e327afe_7bcc87c7",
+      "revId": "e6a59a79588481f10885c8193f02d1705037db05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

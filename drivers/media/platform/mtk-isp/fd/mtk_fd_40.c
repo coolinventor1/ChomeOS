@@ -206,9 +206,9 @@ static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 	if (fd->fd_stream_count == 0) {
 		if (!IS_ERR(fd->rs_dma_buf))
 			mtk_fd_free_dma_handle(fd);
-
-		rproc_shutdown(fd->rproc_handle);
 	}
+
+	rproc_shutdown(fd->rproc_handle);
 }
 
 static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,

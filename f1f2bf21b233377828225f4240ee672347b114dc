@@ -16,6 +16,24 @@
       "revId": "f1f2bf21b233377828225f4240ee672347b114dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c710c04_97563bb3",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-20T03:08:20Z",
+      "side": 0,
+      "message": "Done. My clang-format vim plugin is automatically removing extra new lines at EOF even when I asked it to only format a selection range of lines. I\u0027ll see how can I fix this...",
+      "parentUuid": "8d22fd92_620f5829",
+      "revId": "f1f2bf21b233377828225f4240ee672347b114dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

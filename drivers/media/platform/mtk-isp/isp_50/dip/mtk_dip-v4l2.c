@@ -308,7 +308,8 @@ static int mtk_dip_vb2_video_buf_init(struct vb2_buffer *vb)
 
 	for (i = 0; i < vb->num_planes; i++) {
 		dev_buf->scp_daddr[i] = 0;
-		dev_buf->isp_daddr[i] =	vb2_dma_contig_plane_dma_addr(vb, i);
+		dev_buf->isp_daddr[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
+			vb->planes[i].data_offset;
 	}
 
 	return 0;
@@ -383,6 +384,7 @@ static int mtk_dip_vb2_video_queue_setup(struct vb2_queue *vq,
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	int i;
+	unsigned int data_offset = 0;
 
 	/* set num_planes for reqbufs cases */
 	if (!*num_planes)
@@ -390,7 +392,12 @@ static int mtk_dip_vb2_video_queue_setup(struct vb2_queue *vq,
 
 	for (i = 0; i < *num_planes; i++) {
 		if (sizes[i] <= 0)
-			sizes[i] = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
+			sizes[i] = fmt->fmt.pix_mp.plane_fmt[i].sizeimage + data_offset;
+
+		/* Plane size should consider both bytesused and data_offset. */
+		/* Here we use (n)th plane size as (n+1)th data_offset. */
+		/* TODO: v4l2_plane data_offset should be set from user. */
+		data_offset = sizes[i];
 
 		*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
 	}
@@ -1686,6 +1693,22 @@ static const struct mtk_dip_dev_format img3_fmts[] = {
 		.row_depth = { 8 },
 		.num_planes = 1,
 		.num_cplanes = 2,
+	},
+	{
+		.format	= V4L2_PIX_FMT_YVU420M,
+		.mdp_color	= DIP_MCOLOR_YV12,
+		.depth		= { 8, 2, 2 },
+		.row_depth	= { 8, 4, 4 },
+		.num_planes	= 3,
+		.num_cplanes = 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_NV12M,
+		.mdp_color	= DIP_MCOLOR_NV12,
+		.depth		= { 8, 4 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.num_cplanes = 1,
 	}
 };
 

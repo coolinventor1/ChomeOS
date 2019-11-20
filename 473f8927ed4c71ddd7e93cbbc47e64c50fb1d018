@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a3e5c1c_f271e9f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-11-20T20:03:35Z",
+      "side": 1,
+      "message": "Please use your bug number and indicate that this is a chrryrpick. Specifically for this change \"BUG\u003db:144717080\"\nSearch gerrit for cherrypick examples to understand how the commit message has to look.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "473f8927ed4c71ddd7e93cbbc47e64c50fb1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

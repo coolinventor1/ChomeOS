@@ -977,6 +977,9 @@ i915_gem_execbuffer_move_to_gpu(struct drm_i915_gem_request *req,
 static bool
 i915_gem_check_execbuffer(struct drm_i915_gem_execbuffer2 *exec)
 {
+	if ((exec->flags & I915_EXEC_RING_MASK) == I915_EXEC_BLT)
+		return false;
+
 	if (exec->flags & __I915_EXEC_UNKNOWN_FLAGS)
 		return false;
 

@@ -3776,8 +3776,11 @@ static int snd_soc_dai_link_event(struct snd_soc_dapm_widget *w,
 	struct snd_pcm_runtime *runtime = NULL;
 	unsigned int fmt;
 	int ret = 0;
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 
 	config = rtd->dai_link->params + rtd->params_select;
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 
 	if (WARN_ON(!config) ||
 	    WARN_ON(list_empty(&w->edges[SND_SOC_DAPM_DIR_OUT]) ||

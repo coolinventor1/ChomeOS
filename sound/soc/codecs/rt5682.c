@@ -74,7 +74,11 @@ struct rt5682_priv {
 };
 
 static const struct reg_sequence patch_list[] = {
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 	{RT5682_HP_IMP_SENS_CTRL_19, 0x1000},
+=======
+	{0x01c1, 0x1000},
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	{RT5682_DAC_ADC_DIG_VOL1, 0xa020},
 };
 

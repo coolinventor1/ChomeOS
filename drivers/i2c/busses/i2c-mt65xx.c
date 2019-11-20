@@ -637,7 +637,11 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
 		writel(I2C_DMA_INT_FLAG_NONE, i2c->pdmabase + OFFSET_INT_FLAG);
 		writel(I2C_DMA_CON_RX, i2c->pdmabase + OFFSET_CON);
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		dma_rd_buf = i2c_get_dma_safe_msg_buf(msgs, 1);
+=======
+		dma_rd_buf = i2c_get_dma_safe_msg_buf(msgs, 0);
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		if (!dma_rd_buf)
 			return -ENOMEM;
 
@@ -660,7 +664,11 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
 		writel(I2C_DMA_INT_FLAG_NONE, i2c->pdmabase + OFFSET_INT_FLAG);
 		writel(I2C_DMA_CON_TX, i2c->pdmabase + OFFSET_CON);
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		dma_wr_buf = i2c_get_dma_safe_msg_buf(msgs, 1);
+=======
+		dma_wr_buf = i2c_get_dma_safe_msg_buf(msgs, 0);
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		if (!dma_wr_buf)
 			return -ENOMEM;
 
@@ -683,7 +691,11 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
 		writel(I2C_DMA_CLR_FLAG, i2c->pdmabase + OFFSET_INT_FLAG);
 		writel(I2C_DMA_CLR_FLAG, i2c->pdmabase + OFFSET_CON);
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		dma_wr_buf = i2c_get_dma_safe_msg_buf(msgs, 1);
+=======
+		dma_wr_buf = i2c_get_dma_safe_msg_buf(msgs, 0);
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		if (!dma_wr_buf)
 			return -ENOMEM;
 
@@ -695,7 +707,11 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
 			return -ENOMEM;
 		}
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		dma_rd_buf = i2c_get_dma_safe_msg_buf((msgs + 1), 1);
+=======
+		dma_rd_buf = i2c_get_dma_safe_msg_buf((msgs + 1), 0);
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		if (!dma_rd_buf) {
 			dma_unmap_single(i2c->dev, wpaddr,
 					 msgs->len, DMA_TO_DEVICE);

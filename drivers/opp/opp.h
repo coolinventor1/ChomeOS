@@ -130,7 +130,10 @@ enum opp_table_access {
  * @dev_list:	list of devices that share these OPPs
  * @opp_list:	table of opps
  * @kref:	for reference count of the table.
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
  * @list_kref:	for reference count of the OPP list.
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
  * @lock:	mutex protecting the opp_list and dev_list.
  * @np:		struct device_node pointer for opp's DT node.
  * @clock_latency_ns_max: Max clock latency in nanoseconds.

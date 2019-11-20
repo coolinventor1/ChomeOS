@@ -602,6 +602,7 @@ struct ath10k_hw_params {
 	 * to avoid it sending spurious acks.
 	 */
 	bool hw_filter_reset_required;
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 
 	/* target supporting fw download via diag ce */
 	bool fw_diag_ce_download;
@@ -613,6 +614,8 @@ struct ath10k_hw_params {
 
 	/* tx stats support over pktlog */
 	bool tx_stats_over_pktlog;
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 };
 
 struct htt_rx_desc;

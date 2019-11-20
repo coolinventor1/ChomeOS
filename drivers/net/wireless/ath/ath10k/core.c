@@ -86,8 +86,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = true,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA988X_HW_2_0_VERSION,
@@ -122,8 +125,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = true,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA9887_HW_1_0_VERSION,
@@ -159,6 +165,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
 	},
@@ -189,6 +196,8 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.num_wds_entries = 0x20,
 		.uart_pin_workaround = true,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA6174_HW_2_1_VERSION,
@@ -223,8 +232,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA6174_HW_2_1_VERSION,
@@ -259,8 +271,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA6174_HW_3_0_VERSION,
@@ -295,8 +310,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA6174_HW_3_2_VERSION,
@@ -334,8 +352,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = true,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA99X0_HW_2_0_DEV_VERSION,
@@ -376,8 +397,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA9984_HW_1_0_DEV_VERSION,
@@ -423,8 +447,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA9888_HW_2_0_DEV_VERSION,
@@ -469,8 +496,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA9377_HW_1_0_DEV_VERSION,
@@ -505,8 +535,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA9377_HW_1_1_DEV_VERSION,
@@ -543,8 +576,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = true,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = QCA4019_HW_1_0_DEV_VERSION,
@@ -586,8 +622,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = false,
 		.rri_on_ddr = false,
 		.hw_filter_reset_required = true,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 	{
 		.id = WCN3990_HW_1_0_DEV_VERSION,
@@ -614,8 +653,11 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 		.shadow_reg_support = true,
 		.rri_on_ddr = true,
 		.hw_filter_reset_required = false,
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		.fw_diag_ce_download = false,
 		.tx_stats_over_pktlog = false,
+=======
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	},
 };
 

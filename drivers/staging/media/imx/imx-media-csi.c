@@ -166,6 +166,9 @@ static int csi_get_upstream_endpoint(struct csi_priv *priv,
 	struct v4l2_subdev *sd;
 	struct media_pad *pad;
 
+	if (!IS_ENABLED(CONFIG_OF))
+		return -ENXIO;
+
 	if (!priv->src_sd)
 		return -EPIPE;
 
@@ -1072,7 +1075,11 @@ static int csi_link_validate(struct v4l2_subdev *sd,
 			     struct v4l2_subdev_format *sink_fmt)
 {
 	struct csi_priv *priv = v4l2_get_subdevdata(sd);
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 	struct v4l2_fwnode_endpoint upstream_ep = { .bus_type = 0 };
+=======
+	struct v4l2_fwnode_endpoint upstream_ep;
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 	bool is_csi2;
 	int ret;
 

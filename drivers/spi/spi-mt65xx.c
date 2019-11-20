@@ -531,11 +531,19 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 		mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, len);
 		mtk_spi_setup_packet(master);
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		cnt = mdata->xfer_len / 4;
+=======
+		cnt = len / 4;
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		iowrite32_rep(mdata->base + SPI_TX_DATA_REG,
 				trans->tx_buf + mdata->num_xfered, cnt);
 
+<<<<<<< HEAD   (55704c CHROMIUM: ARM: rockchip: Update linker script.)
 		remainder = mdata->xfer_len % 4;
+=======
+		remainder = len % 4;
+>>>>>>> BRANCH (133a6d Revert "block, bfq: inject other-queue I/O into seeky idle q)
 		if (remainder > 0) {
 			reg_val = 0;
 			memcpy(&reg_val,

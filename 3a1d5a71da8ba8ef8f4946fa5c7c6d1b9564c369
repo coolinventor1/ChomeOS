@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76944892_c43772eb",
+        "filename": "mm/vmstat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-11-20T07:05:59Z",
+      "side": 1,
+      "message": "is this an intended change?",
+      "range": {
+        "startLine": 1967,
+        "startChar": 30,
+        "endLine": 1967,
+        "endChar": 33
+      },
+      "revId": "3a1d5a71da8ba8ef8f4946fa5c7c6d1b9564c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

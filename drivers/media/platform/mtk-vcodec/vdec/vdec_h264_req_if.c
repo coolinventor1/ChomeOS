@@ -2,6 +2,7 @@
 
 #include <linux/module.h>
 #include <linux/slab.h>
+#include <linux/sort.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/h264-ctrls.h>
 #include <media/videobuf2-dma-contig.h>
@@ -469,13 +470,239 @@ update_ref_list(u8 *ref_list, const u8 *translation_table)
 	}
 }
 
-static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst)
+#define HANTRO_CMP(a, b) ((a) < (b) ? -1 : 1)
+#define HANTRO_H264_DPB_SIZE		16
+
+struct hantro_h264_reflist_builder {
+	const struct v4l2_h264_dpb_entry *dpb;
+	s32 pocs[HANTRO_H264_DPB_SIZE];
+	u8 unordered_reflist[HANTRO_H264_DPB_SIZE];
+	int frame_nums[HANTRO_H264_DPB_SIZE];
+	s32 curpoc;
+	u8 num_valid;
+};
+
+static s32 get_poc(enum v4l2_field field, s32 top_field_order_cnt,
+		   s32 bottom_field_order_cnt)
+{
+	switch (field) {
+	case V4L2_FIELD_TOP:
+		return top_field_order_cnt;
+	case V4L2_FIELD_BOTTOM:
+		return bottom_field_order_cnt;
+	default:
+		break;
+	}
+
+	return min(top_field_order_cnt, bottom_field_order_cnt);
+}
+
+static void init_reflist_builder(struct vdec_h264_slice_inst *inst, u32 field,
+				 struct v4l2_ctrl_h264_decode_params *dec_param,
+				 struct hantro_h264_reflist_builder *b)
+{
+	const struct v4l2_ctrl_h264_slice_params *slice_params;
+	const struct v4l2_ctrl_h264_sps *sps;
+	const struct v4l2_h264_dpb_entry *dpb = dec_param->dpb;
+	struct vb2_queue *cap_q = &inst->ctx->fh.m2m_ctx->cap_q_ctx.q;
+	int cur_frame_num, max_frame_num;
+	unsigned int i;
+
+	slice_params = get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAMS);
+	sps = get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_SPS);
+	max_frame_num = 1 << (sps->log2_max_frame_num_minus4 + 4);
+	cur_frame_num = slice_params->frame_num;
+
+	memset(b, 0, sizeof(*b));
+	b->dpb = dpb;
+	b->curpoc = get_poc(field, dec_param->top_field_order_cnt,
+			    dec_param->bottom_field_order_cnt);
+
+	for (i = 0; i < ARRAY_SIZE(dec_param->dpb); i++) {
+		struct vb2_v4l2_buffer *buf;
+		int buf_idx;
+
+		if (!(dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE))
+			continue;
+
+		buf_idx = vb2_find_timestamp(cap_q, dpb[i].reference_ts, 0);
+		if (buf_idx < 0)
+			continue;
+
+		buf = to_vb2_v4l2_buffer(vb2_get_buffer(cap_q, buf_idx));
+
+		/*
+		 * Handle frame_num wraparound as described in section
+		 * '8.2.4.1 Decoding process for picture numbers' of the spec.
+		 * TODO: This logic will have to be adjusted when we start
+		 * supporting interlaced content.
+		 */
+		if (dpb[i].frame_num > cur_frame_num)
+			b->frame_nums[i] = (int)dpb[i].frame_num - max_frame_num;
+		else
+			b->frame_nums[i] = dpb[i].frame_num;
+
+		b->pocs[i] = get_poc(buf->field, dpb[i].top_field_order_cnt,
+				     dpb[i].bottom_field_order_cnt);
+		b->unordered_reflist[b->num_valid] = i;
+		b->num_valid++;
+	}
+
+	for (i = b->num_valid; i < ARRAY_SIZE(dec_param->dpb); i++)
+		b->unordered_reflist[i] = i;
+}
+
+static int p_ref_list_cmp(const void *ptra, const void *ptrb, const void *data)
+{
+	const struct hantro_h264_reflist_builder *builder = data;
+	const struct v4l2_h264_dpb_entry *a, *b;
+	u8 idxa, idxb;
+
+	idxa = *((u8 *)ptra);
+	idxb = *((u8 *)ptrb);
+	a = &builder->dpb[idxa];
+	b = &builder->dpb[idxb];
+
+	if ((a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) !=
+	    (b->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)) {
+		/* Short term pics firt. */
+		if (!(a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM))
+			return -1;
+		else
+			return 1;
+	}
+
+	/*
+	 * Short term pics in descending pic num order, long term ones in
+	 * ascending order.
+	 */
+	if (!(a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM))
+		return HANTRO_CMP(builder->frame_nums[idxb],
+				  builder->frame_nums[idxa]);
+
+	return HANTRO_CMP(a->pic_num, b->pic_num);
+}
+
+static int b0_ref_list_cmp(const void *ptra, const void *ptrb, const void *data)
+{
+	const struct hantro_h264_reflist_builder *builder = data;
+	const struct v4l2_h264_dpb_entry *a, *b;
+	s32 poca, pocb;
+	u8 idxa, idxb;
+
+	idxa = *((u8 *)ptra);
+	idxb = *((u8 *)ptrb);
+	a = &builder->dpb[idxa];
+	b = &builder->dpb[idxb];
+
+	if ((a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) !=
+	    (b->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)) {
+		/* Short term pics firt. */
+		if (!(a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM))
+			return -1;
+		else
+			return 1;
+	}
+
+	/* Long term pics in ascending pic num order. */
+	if (a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)
+		return HANTRO_CMP(a->pic_num, b->pic_num);
+
+	poca = builder->pocs[idxa];
+	pocb = builder->pocs[idxb];
+
+	/*
+	 * Short term pics with POC < cur POC first in POC descending order
+	 * followed by short term pics with POC > cur POC in POC ascending
+	 * order.
+	 */
+	if ((poca < builder->curpoc) != (pocb < builder->curpoc))
+		return HANTRO_CMP(poca, pocb);
+	else if (poca < builder->curpoc)
+		return HANTRO_CMP(pocb, poca);
+
+	return HANTRO_CMP(poca, pocb);
+}
+
+static int b1_ref_list_cmp(const void *ptra, const void *ptrb, const void *data)
+{
+	const struct hantro_h264_reflist_builder *builder = data;
+	const struct v4l2_h264_dpb_entry *a, *b;
+	s32 poca, pocb;
+	u8 idxa, idxb;
+
+	idxa = *((u8 *)ptra);
+	idxb = *((u8 *)ptrb);
+	a = &builder->dpb[idxa];
+	b = &builder->dpb[idxb];
+
+	if ((a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) !=
+	    (b->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)) {
+		/* Short term pics firt. */
+		if (!(a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM))
+			return -1;
+		else
+			return 1;
+	}
+
+	/* Long term pics in ascending pic num order. */
+	if (a->flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)
+		return HANTRO_CMP(a->pic_num, b->pic_num);
+
+	poca = builder->pocs[idxa];
+	pocb = builder->pocs[idxb];
+
+	/*
+	 * Short term pics with POC > cur POC first in POC ascending order
+	 * followed by short term pics with POC < cur POC in POC descending
+	 * order.
+	 */
+	if ((poca < builder->curpoc) != (pocb < builder->curpoc))
+		return HANTRO_CMP(pocb, poca);
+	else if (poca < builder->curpoc)
+		return HANTRO_CMP(pocb, poca);
+
+	return HANTRO_CMP(poca, pocb);
+}
+
+static void
+build_p_ref_list(const struct hantro_h264_reflist_builder *builder,
+		 u8 *reflist)
+{
+	memcpy(reflist, builder->unordered_reflist,
+	       sizeof(builder->unordered_reflist));
+	sort_r(reflist, builder->num_valid, sizeof(*reflist),
+	       p_ref_list_cmp, NULL, builder);
+}
+
+static void
+build_b_ref_lists(const struct hantro_h264_reflist_builder *builder,
+		  u8 *b0_reflist, u8 *b1_reflist)
+{
+	memcpy(b0_reflist, builder->unordered_reflist,
+	       sizeof(builder->unordered_reflist));
+	sort_r(b0_reflist, builder->num_valid, sizeof(*b0_reflist),
+	       b0_ref_list_cmp, NULL, builder);
+
+	memcpy(b1_reflist, builder->unordered_reflist,
+	       sizeof(builder->unordered_reflist));
+	sort_r(b1_reflist, builder->num_valid, sizeof(*b1_reflist),
+	       b1_ref_list_cmp, NULL, builder);
+
+	if (builder->num_valid > 1 &&
+	    !memcmp(b1_reflist, b0_reflist, builder->num_valid))
+		swap(b1_reflist[0], b1_reflist[1]);
+}
+
+static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst,
+				       u32 field)
 {
 	struct mtk_h264_dec_slice_param *slice_param = &inst->h264_slice_param;
 	const struct v4l2_ctrl_h264_decode_params *dec_params =
 		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAMS);
 	struct v4l2_ctrl_h264_decode_params fixed_params = *dec_params;
 	u8 translation_table[ARRAY_SIZE(dec_params->dpb)] = { 32, };
+	struct hantro_h264_reflist_builder reflist_builder;
 
 	update_dpb(dec_params, inst->dpb, translation_table);
 	memcpy(fixed_params.dpb, inst->dpb, sizeof(inst->dpb));
@@ -496,6 +723,17 @@ static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst)
 			     V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX));
 	get_h264_decode_parameters(&slice_param->decode_params, &fixed_params);
 	get_h264_dpb_list(inst, slice_param);
+
+	/* Reset the lists provided by user-space and compute our own */
+	memset(fixed_params.ref_pic_list_p0, 0, sizeof(fixed_params.ref_pic_list_p0));
+	memset(fixed_params.ref_pic_list_b0, 0, sizeof(fixed_params.ref_pic_list_b0));
+	memset(fixed_params.ref_pic_list_b1, 0, sizeof(fixed_params.ref_pic_list_b1));
+	init_reflist_builder(inst, field, &fixed_params, &reflist_builder);
+	build_p_ref_list(&reflist_builder,
+			 slice_param->decode_params.ref_pic_list_p0);
+	build_b_ref_lists(&reflist_builder,
+			  slice_param->decode_params.ref_pic_list_b0,
+			  slice_param->decode_params.ref_pic_list_b1);
 
 	memcpy(&inst->vsi->h264_slice_params, slice_param,
 	       sizeof(struct mtk_h264_dec_slice_param));
@@ -743,7 +981,7 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	inst->vsi->dec.c_fb_dma = c_fb_dma;
 	inst->vsi->dec.vdec_fb_va = vdec_fb_va;
 
-	get_vdec_decode_parameters(inst);
+	get_vdec_decode_parameters(inst, dst_buf_info->vb.field);
 	*res_chg = inst->vsi->dec.resolution_changed;
 	if (*res_chg) {
 		mtk_vcodec_debug(inst, "- resolution changed -");

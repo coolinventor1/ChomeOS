@@ -52,6 +52,24 @@
       "revId": "e6a59a79588481f10885c8193f02d1705037db05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e327afe_7bcc87c7",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1317356
+      },
+      "writtenOn": "2019-11-20T07:47:25Z",
+      "side": 1,
+      "message": "\u003e Could we then use a non-zero timeout for MTK_FD_IPI_CMD_EXIT to simplify the code?\n\u003e \n\u003e Also, why is it okay not to wait for MTK_FD_IPI_CMD_INIT to complete?\n\nI\u0027ve tried setting it as 100 for MTK_FD_IPI_CMD_EXIT, looks fine after few times open and close of camera app.\nBut the SCP might crashed or FD HW won\u0027t send irq  back if I set non-zero timeout for MTK_FD_IPI_CMD_INIT...\n\nI think it doesn\u0027t take much time in SCP for FD_IPI_CMD_INIT, and so does for the FD_IPI_CMD_EXIT.\nMaybe it should be fine if not waiting for both complete?\nI would like to define the MTK_FD_IPI_SEND_ASYNC as zero and use it when sending IPIs\n\nret \u003d scp_ipi_send(fd-\u003escp_pdev, SCP_IPI_FD_CMD, \u0026fd_ipi_msg,\n\t\t   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_ASYNC);\n\nhow do you think?\n\nThanks",
+      "parentUuid": "0a956599_a7dc5bc5",
+      "revId": "e6a59a79588481f10885c8193f02d1705037db05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

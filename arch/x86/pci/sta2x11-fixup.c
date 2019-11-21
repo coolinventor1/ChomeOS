@@ -238,6 +238,7 @@ static void sta2x11_map_ep(struct pci_dev *pdev)
 
 	if (!map)
 		return;
+
 	pci_read_config_dword(pdev, AHB_BASE(0), &map->amba_base);
 
 	/* Configure AHB mapping */

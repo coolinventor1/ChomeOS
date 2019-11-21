@@ -1398,6 +1398,7 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 	int i;
 	bool interrupted;
 	unsigned long isolated = 0;
+	unsigned long reclaimed = 0;
 	struct kstaled_struct *kstaled = kstaled_of_zone(zone);
 
 	VM_BUG_ON(current_is_kswapd());
@@ -1408,9 +1409,15 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 	__count_zid_vm_events(ALLOCSTALL, zone_idx(zone), 1);
 
 	for (i = 0; i < KSTALED_LRU_TYPES; i++) {
-		if (kstaled_lru_reclaimable(i) &&
-		    kstaled_reclaim_lru(kstaled, i, gfp_mask, &isolated))
-			return true;
+		if (!kstaled_lru_reclaimable(i))
+			continue;
+
+		reclaimed += kstaled_reclaim_lru(kstaled, i, gfp_mask,
+						 &isolated);
+	}
+
+	if (reclaimed) {
+		return true;
 	}
 
 	if (kstaled_shrink_slab(kstaled, gfp_mask))

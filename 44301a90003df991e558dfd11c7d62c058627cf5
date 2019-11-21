@@ -94,6 +94,53 @@
       "revId": "44301a90003df991e558dfd11c7d62c058627cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3b8a60_741a97ff",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-11-21T03:30:52Z",
+      "side": 1,
+      "message": "I will add lock to protect the channel resource in my cursor updating function.\nIt seems reasonable, I have to make sure all the resource is validate because the destroy was called by myself.",
+      "parentUuid": "b6c3e091_a44ad378",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "44301a90003df991e558dfd11c7d62c058627cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78cf370_35e36785",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-11-21T03:30:52Z",
+      "side": 1,
+      "message": "Actually we only need to protect\nmbox_send_message() and mbox_client_txdone() two funtcions.\nIf we ask client to protect cmdq_pkt_flush_async() or cmdq_pkt_flush() whole function,\nit means that there are some redundant codes was did protection unnecessary.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "44301a90003df991e558dfd11c7d62c058627cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

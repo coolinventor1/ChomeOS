@@ -142,6 +142,24 @@
       "revId": "e6a59a79588481f10885c8193f02d1705037db05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2881c847_f4e574c7",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-22T16:05:47Z",
+      "side": 1,
+      "message": "Okay, thanks!\n\nYes, assuming that 300 ms is the right timeout here, but I guess it should be fine.",
+      "parentUuid": "83824dbf_bab148c8",
+      "revId": "e6a59a79588481f10885c8193f02d1705037db05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

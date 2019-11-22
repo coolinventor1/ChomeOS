@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bba21a5_295c4eb9",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-22T21:11:13Z",
+      "side": 1,
+      "message": "!(allow_disk_based_swap \u0026\u0026  atomic_read(\u0026proc_poll_event) \u003d\u003d 0) to match the test below.",
+      "revId": "0e2bf091c8b73ae62d8127d2f2bfa13c4cc441de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

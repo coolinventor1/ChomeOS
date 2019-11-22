@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f1ac63c_78f3f94b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-22T05:29:59Z",
+      "side": 1,
+      "message": "nit: Please keep the original tags (e.g. signed-off-by) from the patch. (Note that there is no need to include your sign-off below Change-Id if it\u0027s already included in the original patch.)",
+      "revId": "e26b37eaf10072b884d5aca0abb70338d0f89b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

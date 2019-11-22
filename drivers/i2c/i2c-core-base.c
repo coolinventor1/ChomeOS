@@ -1269,6 +1269,17 @@ static int i2c_register_adapter(struct i2c_adapter *adap)
 		goto out_reg;
 
 	dev_dbg(&adap->dev, "adapter [%s] registered\n", adap->name);
+	regulator_bulk_set_supply_names(adap->supplies,
+					i2c_supply_names, I2C_NUM_SUPPLIES);
+	res =  devm_regulator_bulk_get(&adap->dev, I2C_NUM_SUPPLIES,
+				       adap->supplies);
+	if (res)
+		goto out_reg;
+	res = regulator_bulk_enable(I2C_NUM_SUPPLIES, adap->supplies);
+	if (res) {
+		dev_err(&adap->dev, "Failed to enable power regulators\n");
+		goto out_reg;
+	}
 
 	pm_runtime_no_callbacks(&adap->dev);
 	pm_suspend_ignore_children(&adap->dev, true);

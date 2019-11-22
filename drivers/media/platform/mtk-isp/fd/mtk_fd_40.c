@@ -107,7 +107,9 @@ static int mtk_fd_hw_enable(struct mtk_fd_dev *fd)
 {
 	int ret;
 
+	pm_runtime_get_sync(fd->dev);
 	ret = mtk_fd_send_ipi_init(fd);
+	pm_runtime_put(fd->dev);
 	if (ret) {
 		dev_err(fd->dev, "Failed to send fd ipi init\n");
 		return ret;

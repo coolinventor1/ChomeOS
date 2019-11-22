@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d720df_b0f6858b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-22T03:42:39Z",
+      "side": 1,
+      "message": "We write commit messages in the kernel using imperative form:\n\nhttps://www.kernel.org/doc/html/latest/process/submitting-patches.html#describe-your-changes\n\nAlso the code here and the change made in this CL is not specific to Chromium, so the description needs to be generic as well.\n\nI\u0027d suggest rewriting to the following:\n\n The Hantro G1 decoder supports H.264 profiles from Baseline to\n High, with the exception of the Extended profile.\n\n Expose the V4L2_CID_MPEG_VIDEO_H264_PROFILE control, so that the\n applications can query the driver for the list of supported\n profiles.",
+      "revId": "f9ec5fd981a922ecb53519939907cb399a15603c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

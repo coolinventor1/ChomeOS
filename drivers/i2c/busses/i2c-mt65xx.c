@@ -1062,8 +1062,24 @@ static int mtk_i2c_resume(struct device *dev)
 }
 #endif
 
+static int __maybe_unused mtk_i2c_runtime_suspend(struct device *dev)
+{
+	struct mtk_i2c *i2c = dev_get_drvdata(dev);
+
+	return regulator_bulk_disable(I2C_NUM_SUPPLIES, i2c->adap.supplies);
+}
+
+static int __maybe_unused mtk_i2c_runtime_resume(struct device *dev)
+{
+	struct mtk_i2c *i2c = dev_get_drvdata(dev);
+
+	return regulator_bulk_enable(I2C_NUM_SUPPLIES, i2c->adap.supplies);
+}
+
 static const struct dev_pm_ops mtk_i2c_pm = {
 	SET_SYSTEM_SLEEP_PM_OPS(NULL, mtk_i2c_resume)
+	SET_RUNTIME_PM_OPS(mtk_i2c_runtime_suspend,
+			   mtk_i2c_runtime_resume, NULL)
 };
 
 static struct platform_driver mtk_i2c_driver = {

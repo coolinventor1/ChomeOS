@@ -71,13 +71,13 @@
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
 	clock-frequency = <400000>;
+	bus-supply = <&mt6358_vcamio_reg>;
 
 	at24@50 {
 		compatible = "atmel,24c64";
 		reg = <0x50>;
 		pagesize = <64>;
-		power-supply = <&mt6358_vcamio_reg>;
-		i2c-supply = <&mt6358_vcamio_reg>;
+		vcc-supply = <&mt6358_vcamio_reg>;
 	};
 
 	sensor_main: sensor_main {
@@ -125,13 +125,13 @@
 	pinctrl-0 = <&i2c4_pins>;
 	status = "okay";
 	clock-frequency = <400000>;
+	bus-supply = <&mt6358_vcn18_reg>;
 
 	at24@50 {
 		compatible = "atmel,24c64";
 		reg = <0x50>;
 		pagesize = <64>;
-		power-supply = <&mt6358_vcn18_reg>;
-		i2c-supply = <&mt6358_vcn18_reg>;
+		vcc-supply = <&mt6358_vcn18_reg>;
 	};
 
 	sensor_sub: sensor_sub {

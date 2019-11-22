@@ -613,16 +613,8 @@ static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 	}
 
 	if (!intra_only && !(frmhdr->flags &
-			     V4L2_VP9_FRAME_HDR_FLAG_ERR_RES)) {
+			     V4L2_VP9_FRAME_HDR_FLAG_ERR_RES))
 		last_info->mv_base_addr = ctx->hw.vp9d.mv_base_addr;
-
-		if (!(frmhdr->sgmnt_params.flags &
-		      V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED) &&
-		    !(frmhdr->sgmnt_params.flags &
-		      V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP))
-			last_info->last_segid_flag =
-				!last_info->last_segid_flag;
-	}
 
 	/* store mv base address, before yuv_virstride change */
 	ctx->hw.vp9d.mv_base_addr =
@@ -787,6 +779,12 @@ static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 		vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9_SEGIDLAST_BASE);
 	}
 
+	if ((frmhdr->sgmnt_params.flags &
+	     V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED) &&
+	    (frmhdr->sgmnt_params.flags &
+	     V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP))
+		last_info->last_segid_flag =
+			!last_info->last_segid_flag;
 
 	if (!last_info->mv_base_addr)
 		last_info->mv_base_addr = ctx->hw.vp9d.mv_base_addr;
@@ -1275,8 +1273,11 @@ void rk3399_vdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 			(frmhdr->sgmnt_params.feature_enabled[i][3] << 3);
 	}
 
-	last_info->segmentation_enable = frmhdr->sgmnt_params.flags &
-		V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED;
+	if (!last_info->segmentation_enable)
+		last_info->segmentation_enable =
+			frmhdr->sgmnt_params.flags &
+			V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED;
+
 	last_info->show_frame = frmhdr->flags &
 		V4L2_VP9_FRAME_HDR_FLAG_SHOW_FRAME;
 	last_info->width = frmhdr->frame_width;

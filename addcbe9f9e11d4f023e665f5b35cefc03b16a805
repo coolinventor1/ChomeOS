@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4763c0f0_ccfc4ab3",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/physmem_hostmem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "Builder is complaining:\n\n:   CC [M]  drivers/gpu/drm/nouveau/nvkm/core/client.o\n: ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.84-r940/work/chromeos-kernel-4_19-4.19.84/drivers/gpu/drm/img-rogue/1.10/physmem_hostmem.c:66:2: error: invalid initializer\n:   HostMemCpuPAddrToDevPAddr,\n:   ^\n: ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.84-r940/work/chromeos-kernel-4_19-4.19.84/drivers/gpu/drm/img-rogue/1.10/physmem_hostmem.c:66:2: error: (near initialization for \u0027gsHostMemDevPhysHeapFuncs.\u003canonymous\u003e\u0027)\n: ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.84-r940/work/chromeos-kernel-4_19-4.19.84/drivers/gpu/drm/img-rogue/1.10/physmem_hostmem.c:68:2: warning: initialization from incompatible pointer type\n:   HostMemDevPAddrToCpuPAddr,\n:   ^\n\n\nNeeds the fix:\n/* heap callbacks for host driver\u0027s device\u0027s heap */\nstatic PHYS_HEAP_FUNCTIONS gsHostMemDevPhysHeapFuncs \u003d\n{\n        /* pfnCpuPAddrToDevPAddr */\n        .pfnCpuPAddrToDevPAddr \u003d HostMemCpuPAddrToDevPAddr,\n        /* pfnDevPAddrToCpuPAddr */\n        .pfnDevPAddrToCpuPAddr \u003d HostMemDevPAddrToCpuPAddr,\n        /* pfnGetRegionId */\n        .pfnGetRegionId \u003d NULL,\n};",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be11912_9c19a421",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/physmem_lma.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "remove space",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 985,
+        "endChar": 3
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f180783_eebc5468",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/physmem_lma.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "same here, builder needs designations",
+      "range": {
+        "startLine": 1365,
+        "startChar": 0,
+        "endLine": 1398,
+        "endChar": 2
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49bdcc05_ab8d6046",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/system/vmm_type_stub.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02cdea57_a21f3e89",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/system/vmm_type_stub.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b301cb_4212b165",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/system/vmm_type_stub.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97351eb_cb057c7b",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/system/vmm_type_stub.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-11-22T05:49:37Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 24
+      },
+      "revId": "addcbe9f9e11d4f023e665f5b35cefc03b16a805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

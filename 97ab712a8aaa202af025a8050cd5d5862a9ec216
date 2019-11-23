@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f4b3aef_0c9d23cc",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2019-11-23T04:40:09Z",
+      "side": 1,
+      "message": "As you confirmed already, there is only one object per fb.",
+      "parentUuid": "5d4f92c3_8728ca36",
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ea4b69_ede75b94",
         "filename": "drivers/gpu/drm/drm_framebuffer.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-08T01:42:05Z",
       "side": 1,
       "message": "Don\u0027t think this if block is needed? The continue above should handle it",
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40c2461_4c7780b5",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2019-11-23T04:40:09Z",
+      "side": 1,
+      "message": "I tried to minimize changes from the patch on the list. Happy to remove it if that\u0027s the preferred option.",
+      "parentUuid": "00ea4b69_ede75b94",
       "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -119,6 +155,30 @@
       "side": 1,
       "message": "code is little bit confusing, but it creates a handle only once, for r-\u003ehandles[0] and then we have if (i \u003e 0) { r-\u003ehandles[i] \u003d r-\u003ehandles[0]; continue; }",
       "parentUuid": "e718971d_c2d94a84",
+      "range": {
+        "startLine": 549,
+        "startChar": 13,
+        "endLine": 549,
+        "endChar": 26
+      },
+      "revId": "97ab712a8aaa202af025a8050cd5d5862a9ec216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5dc566_7e2d57ed",
+        "filename": "drivers/gpu/drm/drm_framebuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2019-11-23T04:40:09Z",
+      "side": 1,
+      "message": "Sean, Juston Li verified we have one object per fb in this kernel.\nAs Robert noticed, we create only one handle and set the same to all the planes. It has been tested with a Yf CCS fb and it works fine.  Does that address your concerns?",
+      "parentUuid": "7017f9fd_5923aa30",
       "range": {
         "startLine": 549,
         "startChar": 13,

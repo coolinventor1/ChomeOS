@@ -83,6 +83,7 @@ enum hwmon_temp_attributes {
 	hwmon_temp_lowest,
 	hwmon_temp_highest,
 	hwmon_temp_reset_history,
+	hwmon_temp_enable,
 };
 
 #define HWMON_T_INPUT		BIT(hwmon_temp_input)
@@ -109,6 +110,7 @@ enum hwmon_temp_attributes {
 #define HWMON_T_LOWEST		BIT(hwmon_temp_lowest)
 #define HWMON_T_HIGHEST		BIT(hwmon_temp_highest)
 #define HWMON_T_RESET_HISTORY	BIT(hwmon_temp_reset_history)
+#define HWMON_T_ENABLE		BIT(hwmon_temp_enable)
 
 enum hwmon_in_attributes {
 	hwmon_in_input,
@@ -162,6 +164,7 @@ enum hwmon_curr_attributes {
 	hwmon_curr_max_alarm,
 	hwmon_curr_lcrit_alarm,
 	hwmon_curr_crit_alarm,
+	hwmon_curr_enable,
 };
 
 #define HWMON_C_INPUT		BIT(hwmon_curr_input)
@@ -179,6 +182,7 @@ enum hwmon_curr_attributes {
 #define HWMON_C_MAX_ALARM	BIT(hwmon_curr_max_alarm)
 #define HWMON_C_LCRIT_ALARM	BIT(hwmon_curr_lcrit_alarm)
 #define HWMON_C_CRIT_ALARM	BIT(hwmon_curr_crit_alarm)
+#define HWMON_C_ENABLE		BIT(hwmon_curr_enable)
 
 enum hwmon_power_attributes {
 	hwmon_power_average,
@@ -209,6 +213,7 @@ enum hwmon_power_attributes {
 	hwmon_power_max_alarm,
 	hwmon_power_lcrit_alarm,
 	hwmon_power_crit_alarm,
+	hwmon_power_enable,
 };
 
 #define HWMON_P_AVERAGE			BIT(hwmon_power_average)
@@ -239,14 +244,17 @@ enum hwmon_power_attributes {
 #define HWMON_P_MAX_ALARM		BIT(hwmon_power_max_alarm)
 #define HWMON_P_LCRIT_ALARM		BIT(hwmon_power_lcrit_alarm)
 #define HWMON_P_CRIT_ALARM		BIT(hwmon_power_crit_alarm)
+#define HWMON_P_ENABLE			BIT(hwmon_power_enable)
 
 enum hwmon_energy_attributes {
 	hwmon_energy_input,
 	hwmon_energy_label,
+	hwmon_energy_enable,
 };
 
 #define HWMON_E_INPUT			BIT(hwmon_energy_input)
 #define HWMON_E_LABEL			BIT(hwmon_energy_label)
+#define HWMON_E_ENABLE			BIT(hwmon_energy_enable)
 
 enum hwmon_humidity_attributes {
 	hwmon_humidity_input,
@@ -257,6 +265,7 @@ enum hwmon_humidity_attributes {
 	hwmon_humidity_max_hyst,
 	hwmon_humidity_alarm,
 	hwmon_humidity_fault,
+	hwmon_humidity_enable,
 };
 
 #define HWMON_H_INPUT			BIT(hwmon_humidity_input)
@@ -267,6 +276,7 @@ enum hwmon_humidity_attributes {
 #define HWMON_H_MAX_HYST		BIT(hwmon_humidity_max_hyst)
 #define HWMON_H_ALARM			BIT(hwmon_humidity_alarm)
 #define HWMON_H_FAULT			BIT(hwmon_humidity_fault)
+#define HWMON_H_ENABLE			BIT(hwmon_humidity_enable)
 
 enum hwmon_fan_attributes {
 	hwmon_fan_input,
@@ -280,6 +290,7 @@ enum hwmon_fan_attributes {
 	hwmon_fan_min_alarm,
 	hwmon_fan_max_alarm,
 	hwmon_fan_fault,
+	hwmon_fan_enable,
 };
 
 #define HWMON_F_INPUT			BIT(hwmon_fan_input)
@@ -293,6 +304,7 @@ enum hwmon_fan_attributes {
 #define HWMON_F_MIN_ALARM		BIT(hwmon_fan_min_alarm)
 #define HWMON_F_MAX_ALARM		BIT(hwmon_fan_max_alarm)
 #define HWMON_F_FAULT			BIT(hwmon_fan_fault)
+#define HWMON_F_ENABLE			BIT(hwmon_fan_enable)
 
 enum hwmon_pwm_attributes {
 	hwmon_pwm_input,

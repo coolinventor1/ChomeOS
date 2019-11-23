@@ -351,6 +351,7 @@ static const char * const hwmon_temp_attr_templates[] = {
 	[hwmon_temp_lowest] = "temp%d_lowest",
 	[hwmon_temp_highest] = "temp%d_highest",
 	[hwmon_temp_reset_history] = "temp%d_reset_history",
+	[hwmon_temp_enable] = "temp%d_enable",
 };
 
 static const char * const hwmon_in_attr_templates[] = {
@@ -388,6 +389,7 @@ static const char * const hwmon_curr_attr_templates[] = {
 	[hwmon_curr_max_alarm] = "curr%d_max_alarm",
 	[hwmon_curr_lcrit_alarm] = "curr%d_lcrit_alarm",
 	[hwmon_curr_crit_alarm] = "curr%d_crit_alarm",
+	[hwmon_curr_enable] = "curr%d_enable",
 };
 
 static const char * const hwmon_power_attr_templates[] = {
@@ -419,11 +421,13 @@ static const char * const hwmon_power_attr_templates[] = {
 	[hwmon_power_max_alarm] = "power%d_max_alarm",
 	[hwmon_power_lcrit_alarm] = "power%d_lcrit_alarm",
 	[hwmon_power_crit_alarm] = "power%d_crit_alarm",
+	[hwmon_power_enable] = "power%d_enable",
 };
 
 static const char * const hwmon_energy_attr_templates[] = {
 	[hwmon_energy_input] = "energy%d_input",
 	[hwmon_energy_label] = "energy%d_label",
+	[hwmon_energy_enable] = "energy%d_enable",
 };
 
 static const char * const hwmon_humidity_attr_templates[] = {
@@ -435,6 +439,7 @@ static const char * const hwmon_humidity_attr_templates[] = {
 	[hwmon_humidity_max_hyst] = "humidity%d_max_hyst",
 	[hwmon_humidity_alarm] = "humidity%d_alarm",
 	[hwmon_humidity_fault] = "humidity%d_fault",
+	[hwmon_humidity_enable] = "humidity%d_enable",
 };
 
 static const char * const hwmon_fan_attr_templates[] = {
@@ -449,6 +454,7 @@ static const char * const hwmon_fan_attr_templates[] = {
 	[hwmon_fan_min_alarm] = "fan%d_min_alarm",
 	[hwmon_fan_max_alarm] = "fan%d_max_alarm",
 	[hwmon_fan_fault] = "fan%d_fault",
+	[hwmon_fan_enable] = "fan%d_enable",
 };
 
 static const char * const hwmon_pwm_attr_templates[] = {

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72c84b79_49bf12ad",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-25T13:26:48Z",
+      "side": 1,
+      "message": "I think we may need to consider 2 things here:\n - the i2c device driver may have its own suspend/resume callbacks so we need to call them,\n - (if we consider my comment below) the device might be already runtime suspended when we are suspending, so the regulator would be already disabled.",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7bc320_1e5a3784",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-25T13:26:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have our own runtime PM ops provided, so that we turn off the regulator when the I2C device is powered off?",
+      "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

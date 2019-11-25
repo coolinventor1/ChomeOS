@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24623db5_55c47806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1331387
+      },
+      "writtenOn": "2019-11-25T19:28:33Z",
+      "side": 1,
+      "message": "So, conflicts will arise in files where Upstream and ChromeOS have done changes at the same place.\nIn case, we decide to go with ChromeOS changes (i.e. to ignore Upstream changes), then the file will not be present until there was a change in the file with no conflict.\n\nTo check the resolution, you can select `Auto-Merge` -\u003e Latest Patchset. That way, it will show as how conflict was resolved.\n\nLet me know if I was not clear in this.",
+      "parentUuid": "5bf4440b_c8a59de3",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "1263329ecce9551bdfb812808f9cb9a670181b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0073e32d_e8158504",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-25T19:09:05Z",
       "side": 1,
       "message": "Hum, I can\u0027t see this file as well:\nhttps://screenshot.googleplex.com/sxdY5cWk88y\n\nNow I\u0027m thinking maybe I\u0027m looking at the wrong place.\nCould you let me know what\u0027s the best way to find these files where conflicts were resolved? Thanks! I\u0027m looking at the diff between \"Parent 1\" and \"Patchset 3\":\nhttps://screenshot.googleplex.com/uqqZE0EBbRF",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "1263329ecce9551bdfb812808f9cb9a670181b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db7100d_f1c8dfa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1331387
+      },
+      "writtenOn": "2019-11-25T19:28:33Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "0073e32d_e8158504",
       "range": {
         "startLine": 15,
         "startChar": 0,

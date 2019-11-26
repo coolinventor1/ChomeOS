@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35e9606e_a8a378df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-11-26T21:33:14Z",
+      "side": 1,
+      "message": "Move this down with the change ID",
+      "revId": "9b596b1cdff44a0007e914a4e3dbce482bc0b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4e4025_14cdb1bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-11-26T21:33:14Z",
+      "side": 1,
+      "message": "No need to add this, the bot will add it when it gets submitted, thanks for being proactive though.",
+      "revId": "9b596b1cdff44a0007e914a4e3dbce482bc0b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -279,8 +279,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 			ctx->id, src_buf->vb2_queue->type,
 			src_buf->index, src_buf, src_buf_info);
 
-	if (src_buf_info->lastframe) {
-		mtk_v4l2_debug(1, "Got empty flush input buffer.");
+	/* Sanity check - this should never happen */
+	if (src_vb2_v4l2 == &ctx->empty_flush_buf) {
+		mtk_v4l2_err("Got flush input buffer in stateless decoder!");
 
 		vdec_if_decode(ctx, NULL, NULL, &res_chg);
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
@@ -346,10 +347,18 @@ static void vb2ops_vdec_stateless_buf_queue(struct vb2_buffer *vb)
 			ctx->id, vb->vb2_queue->type,
 			vb->index, vb);
 
+	vb2_v4l2 = to_vb2_v4l2_buffer(vb);
+
+	/* Sanity check - this should never happen */
+	if (vb2_v4l2 == &ctx->empty_flush_buf) {
+		mtk_v4l2_err("(%d) unexpected flush buffer\n",
+			     vb->vb2_queue->type);
+		return;
+	}
+
 	/*
 	 * check if this buffer is ready to be used after decode
 	 */
-	vb2_v4l2 = to_vb2_v4l2_buffer(vb);
 	if (vb->vb2_queue->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		dst_buf = container_of(vb2_v4l2, struct mtk_video_dec_buf, vb);
 		mutex_lock(&ctx->lock);
@@ -373,9 +382,8 @@ static void vb2ops_vdec_stateless_buf_queue(struct vb2_buffer *vb)
 	}
 	mutex_unlock(&ctx->lock);
 
-	mtk_v4l2_debug(3, "(%d) id=%d, bs=%p used = %d last_frame = %d",
-		vb->vb2_queue->type,
-		vb->index, src_buf, src_buf->used, src_buf->lastframe);
+	mtk_v4l2_debug(3, "(%d) id=%d, bs=%p used = %d",
+		vb->vb2_queue->type, vb->index, src_buf, src_buf->used);
 
 	if (ctx->state == MTK_STATE_INIT) {
 		ctx->state = MTK_STATE_HEADER;

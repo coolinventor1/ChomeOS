@@ -173,6 +173,7 @@
 		};
 
 		pp2040_s5a: smps5 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <1744000>;
 			regulator-max-microvolt = <2040000>;
 		};
@@ -184,12 +185,14 @@
 		};
 
 		pp1000_l2a: ldo2 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <944000>;
 			regulator-max-microvolt = <1056000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
 		pp1000_l3a: ldo3 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <968000>;
 			regulator-max-microvolt = <1064000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -208,6 +211,7 @@
 		vdda_qrefs_0p9:
 		vdda_usb_ss_dp_core:
 		pp900_l4a: ldo4 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <824000>;
 			regulator-max-microvolt = <928000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -226,6 +230,7 @@
 		vddio_ebi0:
 		vddq:
 		pp600_l6a: ldo6 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <568000>;
 			regulator-max-microvolt = <648000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -233,6 +238,7 @@
 
 		vdd_cx_wlan:
 		pp800_l9a: ldo9 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <488000>;
 			regulator-max-microvolt = <800000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -288,6 +294,7 @@
 		};
 
 		pp2700_l16a: ldo16 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <2496000>;
 			regulator-max-microvolt = <3304000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -296,7 +303,8 @@
 		vdda_qusb_hs0_3p1:
 		vdd_pdphy:
 		pp3100_l17a: ldo17 {
-			regulator-min-microvolt = <3104000>;
+			/* TODO: not ppvar, so min/max should be the same */
+			regulator-min-microvolt = <2920000>;
 			regulator-max-microvolt = <3232000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
@@ -322,7 +330,8 @@
 		qcom,pmic-id = "c";
 
 		pp1300_s8c: smps8 {
-			regulator-min-microvolt = <1304000>;
+			/* TODO: not ppvar, so min/max should be the same */
+			regulator-min-microvolt = <1120000>;
 			regulator-max-microvolt = <1408000>;
 		};
 
@@ -334,6 +343,7 @@
 
 		vdd_wcss_adc_dac:
 		pp1300_l2c: ldo2 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <1168000>;
 			regulator-max-microvolt = <1304000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -358,6 +368,7 @@
 		ld_pp1800_esim_l4c:
 		vddpx_5:
 		pp1800_l4c: ldo4 {
+			/* TODO: not ppvar, so min/max should be the same */
 			regulator-min-microvolt = <1648000>;
 			regulator-max-microvolt = <3304000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -372,6 +383,7 @@
 
 		vddpx_2:
 		ppvar_l6c: ldo6 {
+			/* TODO: max should probably be 2.95 to match vmmc */
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <3304000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -401,13 +413,15 @@
 		};
 
 		pp3300_l10c: ldo10 {
-			regulator-min-microvolt = <3304000>;
+			/* TODO: not ppvar, so min/max should be the same */
+			regulator-min-microvolt = <3000000>;
 			regulator-max-microvolt = <3400000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
 		pp3300_l11c: ldo11 {
-			regulator-min-microvolt = <3304000>;
+			/* TODO: not ppvar, so min/max should be the same */
+			regulator-min-microvolt = <3000000>;
 			regulator-max-microvolt = <3400000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};

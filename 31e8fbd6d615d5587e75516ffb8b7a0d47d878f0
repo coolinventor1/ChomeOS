@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f567992_97eb9ccb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-11-26T06:23:16Z",
+      "side": 1,
+      "message": "Why cmdq flow is different with shadow register flow?",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 6
+      },
+      "revId": "31e8fbd6d615d5587e75516ffb8b7a0d47d878f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

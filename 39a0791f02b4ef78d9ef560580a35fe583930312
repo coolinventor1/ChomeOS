@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d72a258_692f9557",
+        "filename": "drivers/gpu/drm/i915/i915_gem_execbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2019-11-27T15:08:09Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1927351/2#message-0497d6a0318ef582732f9b2ca52bf9106b8c38ec",
+      "range": {
+        "startLine": 1877,
+        "startChar": 18,
+        "endLine": 1877,
+        "endChar": 57
+      },
+      "revId": "39a0791f02b4ef78d9ef560580a35fe583930312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f35349d_df23836d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-28T07:07:06Z",
+      "side": 1,
+      "message": "Writing crrev.com/c/1474857 may be useful.\nCould you also write a revert reason?\n\nThanks!",
+      "revId": "87cca4439a1528e968df30ef41c9cfca3834fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

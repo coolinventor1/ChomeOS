@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba748f91_7aaae22e",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-11-29T05:33:23Z",
+      "side": 1,
+      "message": "I think we need to call pm_runtime_suspend(\u0026adap-\u003edev) and pm_runtime_resume(\u0026adap-\u003edev) before we disable/enable regulator.\n\nI\u0027m a bit comfused. So we have to check the regulator status before disable it?",
+      "parentUuid": "72c84b79_49bf12ad",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe7bc320_1e5a3784",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 2

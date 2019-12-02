@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8ae092_8979c218",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-02T09:15:15Z",
+      "side": 1,
+      "message": "If it should never happen, can it be prevented by driver design rather than explicit checks? I suspect that it already is, given that the only place that can queue this empty flush buf is decoder_cmd and we\u0027re using the m2m helper for stateless decoder. If so, we can just remove this redundant check.",
+      "revId": "cab13fd76d93d6e07a8404cdbe7c343ccf1a24cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb7b828_74a629ce",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-02T09:15:15Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "cab13fd76d93d6e07a8404cdbe7c343ccf1a24cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

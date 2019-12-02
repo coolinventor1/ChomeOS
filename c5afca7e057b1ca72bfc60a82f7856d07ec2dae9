@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8269c89_69e7f10e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-02T22:46:56Z",
+      "side": 1,
+      "message": "This should be:\n\nSigned-off-by: Abhishek Pandit-Subedi \u003cabhishekpandit@chromium.org\u003e\nSigned-off-by: Marcel Holtmann \u003cmarcel@holtmann.org\u003e\n(cherry picked from commit d462af20dbfa1b9b1a831412f32d9d6757b82459)\n\nBUG\u003db:13943542414\t\nTEST\u003demerge-veyron_minnie-kernelnext chromeos-kernel-4_19\n\nChange-Id: I725bc3cec94f879173b54c03ba4bb3d7187b06fa\nSigned-off-by: Abhishek Pandit-Subedi \u003cabhishekpandit@chromium.org\u003e\n\n\naka: leave the upstream commit message intact, add CrOS info afterwards and add your signed-off-by tag. The first SOB tag is from the upstream commit, the second for the integration into the CrOS tree.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "c5afca7e057b1ca72bfc60a82f7856d07ec2dae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

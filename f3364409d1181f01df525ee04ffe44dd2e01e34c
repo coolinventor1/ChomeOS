@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e03e026_808bc096",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-02T23:47:24Z",
+      "side": 1,
+      "message": "Please re-add the author SOB from the original patch:\n\nSigned-off-by: Abhishek Pandit-Subedi \u003cabhishekpandit@chromium.org\u003e",
+      "revId": "f3364409d1181f01df525ee04ffe44dd2e01e34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -889,6 +889,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 
 		mtk_crtc->ddp_comp[i] = comp;
+		mtk_crtc->ddp_comp[i]->mmsys_regs = priv->config_regs;
+		mtk_crtc->ddp_comp[i]->sw_rst_bit = mtk_crtc->mmsys_reg_data->sw_rst_bits[comp->id];
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)

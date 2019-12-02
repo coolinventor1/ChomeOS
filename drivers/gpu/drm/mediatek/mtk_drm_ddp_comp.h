@@ -116,6 +116,8 @@ struct mtk_ddp_comp {
 	const struct mtk_ddp_comp_funcs *funcs;
 	resource_size_t regs_pa;
 	u8 subsys;
+	void __iomem *mmsys_regs;
+	u32 sw_rst_bit;
 };
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
@@ -252,4 +254,5 @@ void mtk_ddp_write_relaxed(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 void mtk_ddp_write_mask(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 			struct mtk_ddp_comp *comp, unsigned int offset,
 			unsigned int mask);
+void mtk_ddp_comp_reset(struct mtk_ddp_comp *comp);
 #endif /* MTK_DRM_DDP_COMP_H */

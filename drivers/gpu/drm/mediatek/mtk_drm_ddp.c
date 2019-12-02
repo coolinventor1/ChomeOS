@@ -216,19 +216,6 @@ struct mtk_ddp {
 	const struct mtk_ddp_data	*data;
 };
 
-struct mtk_mmsys_reg_data {
-	u32 ovl0_mout_en;
-	u32 rdma0_sout_sel_in;
-	u32 rdma0_sout_color0;
-	u32 rdma1_sout_sel_in;
-	u32 rdma1_sout_dpi0;
-	u32 rdma1_sout_dsi0;
-	u32 dpi0_sel_in;
-	u32 dpi0_sel_in_rdma1;
-	u32 dsi0_sel_in;
-	u32 dsi0_sel_in_rdma1;
-};
-
 static const unsigned int mt2701_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_BLS] = MT2701_MUTEX_MOD_DISP_BLS,
 	[DDP_COMPONENT_COLOR0] = MT2701_MUTEX_MOD_DISP_COLOR,
@@ -288,6 +275,10 @@ static const unsigned int mt8183_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_RDMA0] = MT8183_MUTEX_MOD_DISP_RDMA0,
 	[DDP_COMPONENT_RDMA1] = MT8183_MUTEX_MOD_DISP_RDMA1,
 	[DDP_COMPONENT_WDMA0] = MT8183_MUTEX_MOD_DISP_WDMA0,
+};
+
+static const unsigned int mt8183_sw_rst_bits[DDP_COMPONENT_ID_MAX] = {
+	[DDP_COMPONENT_DSI0] = BIT(25),
 };
 
 static const unsigned int mt2712_mutex_sof[DDP_MUTEX_SOF_DSI3 + 1] = {
@@ -360,6 +351,7 @@ const struct mtk_mmsys_reg_data mt8183_mmsys_reg_data = {
 	.dpi0_sel_in_rdma1 = MT8183_DPI0_SEL_IN_RDMA1,
 	.dsi0_sel_in = MT8183_DISP_DSI0_SEL_IN,
 	.dsi0_sel_in_rdma1 = MT8183_DSI0_SEL_IN_RDMA1,
+	.sw_rst_bits = mt8183_sw_rst_bits,
 };
 
 static unsigned int mtk_ddp_mout_en(const struct mtk_mmsys_reg_data *data,

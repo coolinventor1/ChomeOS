@@ -85,6 +85,8 @@
 #define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
+#define MMSYS_SW0_RST_BITS			0x144
+
 void mtk_ddp_write(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 		   struct mtk_ddp_comp *comp, unsigned int offset)
 {
@@ -460,4 +462,19 @@ void mtk_ddp_comp_unregister(struct drm_device *drm, struct mtk_ddp_comp *comp)
 	struct mtk_drm_private *private = drm->dev_private;
 
 	private->ddp_comp[comp->id] = NULL;
+}
+
+void mtk_ddp_update_bits(void __iomem *regs, u32 offset, u32 mask, u32 value)
+{
+	u32 tmp = readl(regs + offset);
+
+	tmp = (tmp & ~mask) | (value & mask);
+	writel(tmp, regs + offset);
+}
+
+void mtk_ddp_comp_reset(struct mtk_ddp_comp *comp)
+{
+	mtk_ddp_update_bits(comp->mmsys_regs, MMSYS_SW0_RST_BITS, comp->sw_rst_bit, ~comp->sw_rst_bit);
+	wmb();
+	mtk_ddp_update_bits(comp->mmsys_regs, MMSYS_SW0_RST_BITS, comp->sw_rst_bit, comp->sw_rst_bit);
 }

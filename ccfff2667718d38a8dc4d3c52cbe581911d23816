@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f711e60_48acdc59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-12-03T19:22:52Z",
+      "side": 1,
+      "message": "As mentioned by Jongpil, this is at least on the list, so please mark it as FROMLIST: and include a link to the patch: https://patchwork.kernel.org/patch/11250887/",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ccfff2667718d38a8dc4d3c52cbe581911d23816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c307d3_3daaec42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-12-03T19:22:52Z",
+      "side": 1,
+      "message": "b:141585114",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "ccfff2667718d38a8dc4d3c52cbe581911d23816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

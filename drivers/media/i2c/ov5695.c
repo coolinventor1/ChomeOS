@@ -992,15 +992,16 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 		return ret;
 	}
 
-	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
+	gpiod_set_value_cansleep(ov5695->reset_gpio, 0);
 
 	ret = regulator_bulk_enable(OV5695_NUM_SUPPLIES, ov5695->supplies);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable regulators\n");
 		goto disable_clk;
 	}
+	usleep_range(200, 300);
 
-	gpiod_set_value_cansleep(ov5695->reset_gpio, 0);
+	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
 
 	/* 8192 cycles prior to first SCCB transaction */
 	delay_us = ov5695_cal_delay(8192);
@@ -1017,7 +1018,7 @@ disable_clk:
 static void __ov5695_power_off(struct ov5695 *ov5695)
 {
 	clk_disable_unprepare(ov5695->xvclk);
-	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
+	gpiod_set_value_cansleep(ov5695->reset_gpio, 0);
 	regulator_bulk_disable(OV5695_NUM_SUPPLIES, ov5695->supplies);
 }
 
@@ -1268,6 +1269,8 @@ static int ov5695_probe(struct i2c_client *client,
 	struct v4l2_subdev *sd;
 	int ret;
 
+	dev_info(dev, "ov5695 probe +\n");
+
 	ov5695 = devm_kzalloc(dev, sizeof(*ov5695), GFP_KERNEL);
 	if (!ov5695)
 		return -ENOMEM;
@@ -1337,6 +1340,8 @@ static int ov5695_probe(struct i2c_client *client,
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_idle(dev);
+
+	dev_info(dev, "ov5695 probe -\n");
 
 	return 0;
 

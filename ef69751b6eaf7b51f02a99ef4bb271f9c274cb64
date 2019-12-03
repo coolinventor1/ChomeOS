@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "afd5ad2b_406f726a",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-03T07:39:22Z",
+      "side": 1,
+      "message": "pm_generic_resume() and _suspend() should be the good functions to call.\n\nRather than checking the regulator, we can check whether the device is runtime suspended or not. Because the state of the regulator depends only on the runtime status.",
+      "parentUuid": "ba748f91_7aaae22e",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe7bc320_1e5a3784",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 2
@@ -60,6 +84,24 @@
       "writtenOn": "2019-11-25T13:26:48Z",
       "side": 1,
       "message": "Shouldn\u0027t we have our own runtime PM ops provided, so that we turn off the regulator when the I2C device is powered off?",
+      "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dda2af0_baab1ea9",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-03T07:39:22Z",
+      "side": 1,
+      "message": "Sorry I got confused by the \"runtime\" in the system callbacks above and no \"runtime\" in the runtime callbacks below.\n\nFor both system and runtime PM ops, we need to invoke device\u0027s callbacks if they exist. That can be done by using appropriate pm_generic_*_suspend/resume() helpers in our callbacks.",
+      "parentUuid": "fe7bc320_1e5a3784",
       "revId": "ef69751b6eaf7b51f02a99ef4bb271f9c274cb64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

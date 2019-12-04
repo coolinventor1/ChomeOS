@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be2ff840_d60db31b",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2019-12-04T17:35:18Z",
+      "side": 1,
+      "message": "This is from https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/media/usb/uvc/uvc_driver.c?id\u003dv4.19.87\u0026id2\u003dv4.19.86\n\nJust for future reference",
+      "revId": "4da7355e675bd3bb23c7d653f8bafdf02bab2c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

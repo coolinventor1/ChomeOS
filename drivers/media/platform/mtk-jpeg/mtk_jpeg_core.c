@@ -3,6 +3,7 @@
  * Copyright (c) 2016 MediaTek Inc.
  * Author: Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
  *         Rick Chang <rick.chang@mediatek.com>
+ *         Xia Jiang <xia.jiang@mediatek.com>
  */
 
 #include <linux/clk.h>
@@ -32,7 +33,7 @@ static struct mtk_jpeg_fmt mtk_jpeg_formats[] = {
 		.fourcc		= V4L2_PIX_FMT_JPEG,
 		.colplanes	= 1,
 		.flags		= MTK_JPEG_FMT_FLAG_DEC_OUTPUT |
-					MTK_JPEG_FMT_FLAG_ENC_CAPTURE,
+				  MTK_JPEG_FMT_FLAG_ENC_CAPTURE,
 	},
 	{
 		.fourcc		= V4L2_PIX_FMT_YUV420M,
@@ -97,20 +98,12 @@ enum {
 	MTK_JPEG_BUF_FLAGS_LAST_FRAME		= 1,
 };
 
-static const struct mtk_jpeg_framesize mtk_jpeg_framesizes = {
-	.fourcc	= V4L2_PIX_FMT_JPEG,
-	.stepwise = { 16U, 8192U, 16U, 16U, 8192U, 16U }
-};
-
 struct mtk_jpeg_src_buf {
 	struct vb2_v4l2_buffer b;
 	struct list_head list;
 	int flags;
 	struct mtk_jpeg_dec_param dec_param;
-	struct mtk_jpeg_enc_param enc_param;
 };
-
-#define MTK_MAX_CTRLS_HINT	20
 
 static int debug;
 module_param(debug, int, 0644);
@@ -150,24 +143,19 @@ static int mtk_jpeg_querycap(struct file *file, void *priv,
 static int vidioc_jpeg_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_jpeg_ctx *ctx = ctrl_to_ctx(ctrl);
-	struct jpeg_enc_param *p = &ctx->jpeg_param;
-	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 	int ret = 0;
 
 	switch (ctrl->id) {
 	case V4L2_CID_JPEG_RESTART_INTERVAL:
-		p->restart_interval = ctrl->val;
+		ctx->restart_interval = ctrl->val;
 		break;
 	case V4L2_CID_JPEG_COMPRESSION_QUALITY:
-		p->enc_quality = ctrl->val;
+		ctx->enc_quality = ctrl->val;
 		break;
-	case V4L2_CID_JPEG_ENABLE_EXIF:
-		p->enable_exif = ctrl->val;
+	case V4L2_CID_JPEG_ACTIVE_MARKER:
+		ctx->enable_exif = ctrl->val & V4L2_JPEG_ACTIVE_MARKER_APP1;
 		break;
 	}
-
-	v4l2_dbg(2, debug, &jpeg->v4l2_dev, "%s val = %d",
-		 v4l2_ctrl_get_name(ctrl->id), ctrl->val);
 
 	return ret;
 }
@@ -182,29 +170,19 @@ int mtk_jpeg_ctrls_setup(struct mtk_jpeg_ctx *ctx)
 	struct v4l2_ctrl_handler *handler = &ctx->ctrl_hdl;
 	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 
-	v4l2_ctrl_handler_init(handler, MTK_MAX_CTRLS_HINT);
+	v4l2_ctrl_handler_init(handler, 3);
 
 	if (jpeg->mode == MTK_JPEG_ENC) {
 		v4l2_ctrl_new_std(handler, ops, V4L2_CID_JPEG_RESTART_INTERVAL,
 				  0, 100, 1, 0);
-		if (handler->error) {
-			v4l2_err(&jpeg->v4l2_dev, "V4L2_CID_JPEG_RESTART_INTERVAL Init control handler fail %d\n",
-				 handler->error);
-			return handler->error;
-		}
 		v4l2_ctrl_new_std(handler, ops,
 				  V4L2_CID_JPEG_COMPRESSION_QUALITY, 48, 100, 1,
 				  90);
+		v4l2_ctrl_new_std(handler, ops, V4L2_CID_JPEG_ACTIVE_MARKER, 0,
+				  V4L2_JPEG_ACTIVE_MARKER_APP1, 0, 0);
+
 		if (handler->error) {
-			v4l2_err(&jpeg->v4l2_dev, "V4L2_CID_JPEG_COMPRESSION_QUALITY Init control handler fail %d\n",
-			handler->error);
-			return handler->error;
-		}
-		v4l2_ctrl_new_std(handler, ops, V4L2_CID_JPEG_ENABLE_EXIF, 0,
-				  1, 1, 0);
-		if (handler->error) {
-			v4l2_err(&jpeg->v4l2_dev, "V4L2_CID_JPEG_ACTIVE_MARKER Init control handler fail %d\n",
-				 handler->error);
+			v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
 			return handler->error;
 		}
 	}
@@ -257,21 +235,12 @@ static int mtk_jpeg_enum_fmt_vid_out(struct file *file, void *priv,
 				 MTK_JPEG_FMT_FLAG_DEC_OUTPUT);
 }
 
-static int mtk_jpeg_enum_framesizes(struct file *file, void *priv,
-				struct v4l2_frmsizeenum *fsize)
-{
-	if (fsize->index != 0)
-		return -EINVAL;
-
-	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
-	fsize->stepwise = mtk_jpeg_framesizes.stepwise;
-	return 0;
-}
-
 static struct mtk_jpeg_q_data *
 mtk_jpeg_get_q_data(struct mtk_jpeg_ctx *ctx, enum v4l2_buf_type type)
 {
-	return V4L2_TYPE_IS_OUTPUT(type) ? &ctx->out_q : &ctx->cap_q;
+	if (V4L2_TYPE_IS_OUTPUT(type))
+		return &ctx->out_q;
+	return &ctx->cap_q;
 }
 
 static struct mtk_jpeg_fmt *mtk_jpeg_find_format(struct mtk_jpeg_ctx *ctx,
@@ -282,12 +251,12 @@ static struct mtk_jpeg_fmt *mtk_jpeg_find_format(struct mtk_jpeg_ctx *ctx,
 
 	if (ctx->jpeg->mode ==  MTK_JPEG_ENC)
 		fmt_flag = (fmt_type == MTK_JPEG_FMT_TYPE_OUTPUT) ?
-				MTK_JPEG_FMT_FLAG_ENC_OUTPUT :
-				MTK_JPEG_FMT_FLAG_ENC_CAPTURE;
+			   MTK_JPEG_FMT_FLAG_ENC_OUTPUT :
+			   MTK_JPEG_FMT_FLAG_ENC_CAPTURE;
 	else
 		fmt_flag = (fmt_type == MTK_JPEG_FMT_TYPE_OUTPUT) ?
-		   MTK_JPEG_FMT_FLAG_DEC_OUTPUT :
-		   MTK_JPEG_FMT_FLAG_DEC_CAPTURE;
+			   MTK_JPEG_FMT_FLAG_DEC_OUTPUT :
+			   MTK_JPEG_FMT_FLAG_DEC_CAPTURE;
 
 	for (k = 0; k < MTK_JPEG_NUM_FORMATS; k++) {
 		struct mtk_jpeg_fmt *fmt = &mtk_jpeg_formats[k];
@@ -297,25 +266,6 @@ static struct mtk_jpeg_fmt *mtk_jpeg_find_format(struct mtk_jpeg_ctx *ctx,
 	}
 
 	return NULL;
-}
-
-static void mtk_jpeg_bound_align_image(u32 *w, unsigned int wmin,
-				       unsigned int wmax, unsigned int walign,
-				       u32 *h, unsigned int hmin,
-				       unsigned int hmax, unsigned int halign)
-{
-	int width, height, w_step, h_step;
-
-	width = *w;
-	height = *h;
-	w_step = 1 << walign;
-	h_step = 1 << halign;
-
-	v4l_bound_align_image(w, wmin, wmax, walign, h, hmin, hmax, halign, 0);
-	if (*w < width && (*w + w_step) <= wmax)
-		*w += w_step;
-	if (*h < height && (*h + h_step) <= hmax)
-		*h += h_step;
 }
 
 static void mtk_jpeg_adjust_fmt_mplane(struct mtk_jpeg_ctx *ctx,
@@ -338,125 +288,119 @@ static void mtk_jpeg_adjust_fmt_mplane(struct mtk_jpeg_ctx *ctx,
 	}
 }
 
-static int mtk_jpeg_try_fmt_mplane(struct v4l2_format *f,
-				   struct mtk_jpeg_fmt *fmt,
-				   struct mtk_jpeg_ctx *ctx, int q_type)
+static int mtk_jpeg_try_enc_fmt_mplane(struct v4l2_format *f,
+				       struct mtk_jpeg_fmt *fmt,
+				       struct mtk_jpeg_ctx *ctx, int q_type)
 {
 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
-	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
-	int i, align_w, align_h;
+	int i;
 
 	memset(pix_mp->reserved, 0, sizeof(pix_mp->reserved));
 	pix_mp->field = V4L2_FIELD_NONE;
 
 	if (ctx->state != MTK_JPEG_INIT) {
 		mtk_jpeg_adjust_fmt_mplane(ctx, f);
-		goto end;
+		return 0;
 	}
 
 	pix_mp->num_planes = fmt->colplanes;
 	pix_mp->pixelformat = fmt->fourcc;
 
 	if (q_type == MTK_JPEG_FMT_TYPE_OUTPUT) {
-		if (jpeg->mode == MTK_JPEG_ENC) {
-			align_w = pix_mp->width;
-			align_h = pix_mp->height;
-			align_w = round_up(align_w, 2);
-			if (pix_mp->num_planes == 1U) {
-				align_w = align_w << 1;
-				mtk_jpeg_bound_align_image(&align_w,
-							   MTK_JPEG_MIN_WIDTH,
-							   MTK_JPEG_MAX_WIDTH,
-							   5, &align_h,
-							   MTK_JPEG_MIN_HEIGHT,
-							   MTK_JPEG_MAX_HEIGHT,
-							   3);
-				pix_mp->plane_fmt[0].bytesperline = align_w;
-				pix_mp->plane_fmt[0].sizeimage =
-					align_w * align_h;
-			} else if (pix_mp->num_planes == 2U) {
-				pix_mp->plane_fmt[0].bytesperline = align_w;
-				pix_mp->plane_fmt[0].sizeimage =
-					align_w * align_h;
-				pix_mp->plane_fmt[1].bytesperline = align_w;
-				pix_mp->plane_fmt[1].sizeimage =
-					(align_w * align_h) / 2;
-			} else {
-				v4l2_err(&ctx->jpeg->v4l2_dev,
-					"Unsupport num planes = %d\n",
-					pix_mp->num_planes);
-			}
-			goto end;
-		} else {
-			struct v4l2_plane_pix_format *pfmt =
-					&pix_mp->plane_fmt[0];
-
-			mtk_jpeg_bound_align_image(&pix_mp->width,
-						   MTK_JPEG_MIN_WIDTH,
-						   MTK_JPEG_MAX_WIDTH, 0,
-						   &pix_mp->height,
-						   MTK_JPEG_MIN_HEIGHT,
-					   MTK_JPEG_MAX_HEIGHT, 0);
-
-		pfmt->bytesperline = 0;
-		/* Source size must be aligned to 128 */
-		pfmt->sizeimage = mtk_jpeg_align(pfmt->sizeimage, 128);
-		if (pfmt->sizeimage == 0)
-			pfmt->sizeimage = MTK_JPEG_DEFAULT_SIZEIMAGE;
-
-		goto end;
+		if (pix_mp->num_planes == 1U) {
+			pix_mp->height = clamp(round_up(pix_mp->height, 8),
+					       MTK_JPEG_MIN_HEIGHT,
+					       MTK_JPEG_MAX_HEIGHT);
+			pix_mp->width = clamp(round_up(pix_mp->width, 32),
+					      MTK_JPEG_MIN_WIDTH,
+					      MTK_JPEG_MAX_WIDTH);
+			pix_mp->plane_fmt[0].bytesperline = pix_mp->width * 2;
+			pix_mp->plane_fmt[0].sizeimage =
+				pix_mp->width * pix_mp->height * 2;
 		}
-	}
-
-	/* type is MTK_JPEG_FMT_TYPE_CAPTURE */
-	if (jpeg->mode == MTK_JPEG_ENC) {
-		mtk_jpeg_bound_align_image(&pix_mp->width, MTK_JPEG_MIN_WIDTH,
-					   MTK_JPEG_MAX_WIDTH, 0,
-					   &pix_mp->height, MTK_JPEG_MIN_HEIGHT,
-					   MTK_JPEG_MAX_HEIGHT, 0);
+		if (pix_mp->num_planes == 2U) {
+			pix_mp->height = clamp(round_up(pix_mp->height, 16),
+					       MTK_JPEG_MIN_HEIGHT,
+					       MTK_JPEG_MAX_HEIGHT);
+			pix_mp->width = clamp(round_up(pix_mp->width, 16),
+					      MTK_JPEG_MIN_WIDTH,
+					      MTK_JPEG_MAX_WIDTH);
+			for (i = 0; i < pix_mp->num_planes; i++) {
+				pix_mp->plane_fmt[i].bytesperline =
+					pix_mp->width;
+				pix_mp->plane_fmt[i].sizeimage =
+					pix_mp->width * pix_mp->height / (i+1);
+			}
+		}
+	} else {
+		pix_mp->height = clamp(pix_mp->height, MTK_JPEG_MIN_HEIGHT,
+				       MTK_JPEG_MAX_HEIGHT);
+		pix_mp->width = clamp(pix_mp->width, MTK_JPEG_MIN_WIDTH,
+				      MTK_JPEG_MAX_WIDTH);
 
 		if (fmt->fourcc == V4L2_PIX_FMT_JPEG) {
 			pix_mp->plane_fmt[0].bytesperline = 0;
 			pix_mp->plane_fmt[0].sizeimage =
-				mtk_jpeg_align(pix_mp->plane_fmt[0].sizeimage,
-					       128);
+				round_up(pix_mp->plane_fmt[0].sizeimage, 128);
 			if (pix_mp->plane_fmt[0].sizeimage == 0)
 				pix_mp->plane_fmt[0].sizeimage =
 					MTK_JPEG_DEFAULT_SIZEIMAGE;
 		}
-	} else {
-		mtk_jpeg_bound_align_image(&pix_mp->width,
-					MTK_JPEG_MIN_WIDTH,
-				   MTK_JPEG_MAX_WIDTH, fmt->h_align,
-				   &pix_mp->height, MTK_JPEG_MIN_HEIGHT,
-				   MTK_JPEG_MAX_HEIGHT, fmt->v_align);
-
-		for (i = 0; i < fmt->colplanes; i++) {
-			struct v4l2_plane_pix_format *pfmt =
-					&pix_mp->plane_fmt[i];
-			u32 stride = pix_mp->width * fmt->h_sample[i] / 4;
-			u32 h = pix_mp->height * fmt->v_sample[i] / 4;
-
-			pfmt->bytesperline = stride;
-			pfmt->sizeimage = stride * h;
-		}
 	}
+
+	return 0;
+}
+
+static int mtk_jpeg_try_dec_fmt_mplane(struct v4l2_format *f,
+				   struct mtk_jpeg_fmt *fmt,
+				   struct mtk_jpeg_ctx *ctx, int q_type)
+{
+	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
+	int i;
+
+	memset(pix_mp->reserved, 0, sizeof(pix_mp->reserved));
+	pix_mp->field = V4L2_FIELD_NONE;
+
+	if (ctx->state != MTK_JPEG_INIT) {
+		mtk_jpeg_adjust_fmt_mplane(ctx, f);
+		return 0;
+	}
+
+	pix_mp->num_planes = fmt->colplanes;
+	pix_mp->pixelformat = fmt->fourcc;
+
+	if (q_type == MTK_JPEG_FMT_TYPE_OUTPUT) {
+		struct v4l2_plane_pix_format *pfmt = &pix_mp->plane_fmt[0];
+
+		pix_mp->height = clamp(pix_mp->height, MTK_JPEG_MIN_HEIGHT,
+				       MTK_JPEG_MAX_HEIGHT);
+		pix_mp->width = clamp(pix_mp->width, MTK_JPEG_MIN_WIDTH,
+				      MTK_JPEG_MAX_WIDTH);
+
+		memset(pfmt->reserved, 0, sizeof(pfmt->reserved));
+		pfmt->bytesperline = 0;
+		/* Source size must be aligned to 128 */
+		pfmt->sizeimage = round_up(pfmt->sizeimage, 128);
+		if (pfmt->sizeimage == 0)
+			pfmt->sizeimage = MTK_JPEG_DEFAULT_SIZEIMAGE;
+		return 0;
+	}
+
+	/* type is MTK_JPEG_FMT_TYPE_CAPTURE */
+	pix_mp->height = clamp(round_up(pix_mp->height, fmt->v_align),
+			       MTK_JPEG_MIN_HEIGHT, MTK_JPEG_MAX_HEIGHT);
+	pix_mp->width = clamp(round_up(pix_mp->width, fmt->h_align),
+			      MTK_JPEG_MIN_WIDTH, MTK_JPEG_MAX_WIDTH);
 
 	for (i = 0; i < fmt->colplanes; i++) {
-		struct v4l2_plane_pix_format *pfmt =
-				&pix_mp->plane_fmt[i];
-		memset(pfmt->reserved, 0, sizeof(pfmt->reserved));
+		struct v4l2_plane_pix_format *pfmt = &pix_mp->plane_fmt[i];
+		u32 stride = pix_mp->width * fmt->h_sample[i] / 4;
+		u32 h = pix_mp->height * fmt->v_sample[i] / 4;
+
+		pfmt->bytesperline = stride;
+		pfmt->sizeimage = stride * h;
 	}
-end:
-	v4l2_dbg(2, debug, &jpeg->v4l2_dev, "wxh:%ux%u\n",
-		 pix_mp->width, pix_mp->height);
-	for (i = 0; i < pix_mp->num_planes; i++) {
-		v4l2_dbg(2, debug, &jpeg->v4l2_dev,
-			 "plane[%d] bpl=%u, size=%u\n",
-			 i,
-			 pix_mp->plane_fmt[i].bytesperline,
-			 pix_mp->plane_fmt[i].sizeimage);
-	}
+
 	return 0;
 }
 
@@ -516,6 +460,7 @@ static int mtk_jpeg_try_fmt_vid_cap_mplane(struct file *file, void *priv,
 {
 	struct mtk_jpeg_ctx *ctx = mtk_jpeg_fh_to_ctx(priv);
 	struct mtk_jpeg_fmt *fmt;
+	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 
 	fmt = mtk_jpeg_find_format(ctx, f->fmt.pix_mp.pixelformat,
 				   MTK_JPEG_FMT_TYPE_CAPTURE);
@@ -529,7 +474,12 @@ static int mtk_jpeg_try_fmt_vid_cap_mplane(struct file *file, void *priv,
 		 (fmt->fourcc >> 16 & 0xff),
 		 (fmt->fourcc >> 24 & 0xff));
 
-	return mtk_jpeg_try_fmt_mplane(f, fmt, ctx, MTK_JPEG_FMT_TYPE_CAPTURE);
+	if (jpeg->mode == MTK_JPEG_ENC)
+		return mtk_jpeg_try_enc_fmt_mplane(f, fmt, ctx,
+						   MTK_JPEG_FMT_TYPE_CAPTURE);
+	else
+		return mtk_jpeg_try_dec_fmt_mplane(f, fmt, ctx,
+						   MTK_JPEG_FMT_TYPE_CAPTURE);
 }
 
 static int mtk_jpeg_try_fmt_vid_out_mplane(struct file *file, void *priv,
@@ -537,6 +487,7 @@ static int mtk_jpeg_try_fmt_vid_out_mplane(struct file *file, void *priv,
 {
 	struct mtk_jpeg_ctx *ctx = mtk_jpeg_fh_to_ctx(priv);
 	struct mtk_jpeg_fmt *fmt;
+	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 
 	fmt = mtk_jpeg_find_format(ctx, f->fmt.pix_mp.pixelformat,
 				   MTK_JPEG_FMT_TYPE_OUTPUT);
@@ -550,7 +501,12 @@ static int mtk_jpeg_try_fmt_vid_out_mplane(struct file *file, void *priv,
 		 (fmt->fourcc >> 16 & 0xff),
 		 (fmt->fourcc >> 24 & 0xff));
 
-	return mtk_jpeg_try_fmt_mplane(f, fmt, ctx, MTK_JPEG_FMT_TYPE_OUTPUT);
+	if (jpeg->mode == MTK_JPEG_ENC)
+		return mtk_jpeg_try_enc_fmt_mplane(f, fmt, ctx,
+						   MTK_JPEG_FMT_TYPE_OUTPUT);
+	else
+		return mtk_jpeg_try_dec_fmt_mplane(f, fmt, ctx,
+						   MTK_JPEG_FMT_TYPE_OUTPUT);
 }
 
 static int mtk_jpeg_s_fmt_mplane(struct mtk_jpeg_ctx *ctx,
@@ -646,39 +602,57 @@ static int mtk_jpeg_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_SOURCE_CHANGE:
 		return v4l2_src_change_event_subscribe(fh, sub);
-	case V4L2_EVENT_EOS:
-		return v4l2_event_subscribe(fh, sub, 2, NULL);
-	default:
-		return -EINVAL;
 	}
+
+	return v4l2_ctrl_subscribe_event(fh, sub);
 }
 
 static int mtk_jpeg_g_selection(struct file *file, void *priv,
 				struct v4l2_selection *s)
 {
 	struct mtk_jpeg_ctx *ctx = mtk_jpeg_fh_to_ctx(priv);
+	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 
-	if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
-		return -EINVAL;
+	if (jpeg->mode == MTK_JPEG_ENC) {
+		if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
+			return -EINVAL;
 
-	switch (s->target) {
-	case V4L2_SEL_TGT_COMPOSE:
-	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
-		s->r.width = ctx->out_q.w;
-		s->r.height = ctx->out_q.h;
-		s->r.left = 0;
-		s->r.top = 0;
-		break;
-	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
-	case V4L2_SEL_TGT_COMPOSE_PADDED:
-		s->r.width = ctx->cap_q.w;
-		s->r.height = ctx->cap_q.h;
-		s->r.left = 0;
-		s->r.top = 0;
-		break;
-	default:
-		return -EINVAL;
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+		case V4L2_SEL_TGT_CROP_BOUNDS:
+		case V4L2_SEL_TGT_CROP_DEFAULT:
+			s->r.width = ctx->out_q.w;
+			s->r.height = ctx->out_q.h;
+			s->r.left = 0;
+			s->r.top = 0;
+			break;
+		default:
+			return -EINVAL;
+		}
+	} else {
+		if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+			return -EINVAL;
+
+		switch (s->target) {
+		case V4L2_SEL_TGT_COMPOSE:
+		case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+			s->r.width = ctx->out_q.w;
+			s->r.height = ctx->out_q.h;
+			s->r.left = 0;
+			s->r.top = 0;
+			break;
+		case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+		case V4L2_SEL_TGT_COMPOSE_PADDED:
+			s->r.width = ctx->cap_q.w;
+			s->r.height = ctx->cap_q.h;
+			s->r.left = 0;
+			s->r.top = 0;
+			break;
+		default:
+			return -EINVAL;
+		}
 	}
+
 	return 0;
 }
 
@@ -686,20 +660,38 @@ static int mtk_jpeg_s_selection(struct file *file, void *priv,
 				struct v4l2_selection *s)
 {
 	struct mtk_jpeg_ctx *ctx = mtk_jpeg_fh_to_ctx(priv);
+	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 
-	if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
-		return -EINVAL;
+	if (jpeg->mode == MTK_JPEG_ENC) {
+		if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
+			return -EINVAL;
 
-	switch (s->target) {
-	case V4L2_SEL_TGT_COMPOSE:
-		s->r.left = 0;
-		s->r.top = 0;
-		s->r.width = ctx->out_q.w;
-		s->r.height = ctx->out_q.h;
-		break;
-	default:
-		return -EINVAL;
+		switch (s->target) {
+		case V4L2_SEL_TGT_CROP:
+			s->r.left = 0;
+			s->r.top = 0;
+			ctx->out_q.w = s->r.width;
+			ctx->out_q.h = s->r.height;
+			break;
+		default:
+			return -EINVAL;
+		}
+	} else {
+		if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+			return -EINVAL;
+
+		switch (s->target) {
+		case V4L2_SEL_TGT_COMPOSE:
+			s->r.left = 0;
+			s->r.top = 0;
+			ctx->out_q.w = s->r.width;
+			ctx->out_q.h = s->r.height;
+			break;
+		default:
+			return -EINVAL;
+		}
 	}
+
 	return 0;
 }
 
@@ -720,7 +712,7 @@ static int mtk_jpeg_qbuf(struct file *file, void *priv, struct v4l2_buffer *buf)
 		return -EINVAL;
 	}
 
-	vb = vq->bufs[buf->index];
+	vb = vb2_get_buffer(vq, buf->index);
 	jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(vb);
 	jpeg_src_buf->flags = (buf->m.planes[0].bytesused == 0) ?
 		MTK_JPEG_BUF_FLAGS_LAST_FRAME : MTK_JPEG_BUF_FLAGS_INIT;
@@ -730,8 +722,8 @@ end:
 
 static const struct v4l2_ioctl_ops mtk_jpeg_ioctl_ops = {
 	.vidioc_querycap                = mtk_jpeg_querycap,
-	.vidioc_enum_fmt_vid_cap = mtk_jpeg_enum_fmt_vid_cap,
-	.vidioc_enum_fmt_vid_out = mtk_jpeg_enum_fmt_vid_out,
+	.vidioc_enum_fmt_vid_cap	= mtk_jpeg_enum_fmt_vid_cap,
+	.vidioc_enum_fmt_vid_out	= mtk_jpeg_enum_fmt_vid_out,
 	.vidioc_try_fmt_vid_cap_mplane	= mtk_jpeg_try_fmt_vid_cap_mplane,
 	.vidioc_try_fmt_vid_out_mplane	= mtk_jpeg_try_fmt_vid_out_mplane,
 	.vidioc_g_fmt_vid_cap_mplane    = mtk_jpeg_g_fmt_vid_mplane,
@@ -740,7 +732,6 @@ static const struct v4l2_ioctl_ops mtk_jpeg_ioctl_ops = {
 	.vidioc_s_fmt_vid_out_mplane    = mtk_jpeg_s_fmt_vid_out_mplane,
 	.vidioc_qbuf                    = mtk_jpeg_qbuf,
 	.vidioc_subscribe_event         = mtk_jpeg_subscribe_event,
-	.vidioc_enum_framesizes         = mtk_jpeg_enum_framesizes,
 	.vidioc_g_selection		= mtk_jpeg_g_selection,
 	.vidioc_s_selection		= mtk_jpeg_s_selection,
 
@@ -861,88 +852,10 @@ static void mtk_jpeg_set_queue_data(struct mtk_jpeg_ctx *ctx,
 		 param->dec_w, param->dec_h);
 }
 
-static void mtk_jpeg_set_param(struct mtk_jpeg_ctx *ctx,
-					struct mtk_jpeg_enc_param *param)
-{
-	struct mtk_jpeg_q_data *q_data_src = &ctx->out_q;
-	struct jpeg_enc_param *jpeg_params = &ctx->jpeg_param;
-	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
-	u32 width_even;
-	u32 is_420;
-	u32 padding_width;
-	u32 padding_height;
-
-	switch (q_data_src->fmt->fourcc) {
-	case V4L2_PIX_FMT_YUYV:
-		param->enc_format = JPEG_YUV_FORMAT_YUYV;
-		break;
-	case V4L2_PIX_FMT_YVYU:
-		param->enc_format = JPEG_YUV_FORMAT_YVYU;
-		break;
-	case V4L2_PIX_FMT_NV12M:
-		param->enc_format = JPEG_YUV_FORMAT_NV12;
-		break;
-	case V4L2_PIX_FMT_NV21M:
-		param->enc_format = JPEG_YUV_FORMAT_NV12;
-		break;
-	default:
-		v4l2_err(&jpeg->v4l2_dev, "Unsupport fourcc =%d\n",
-				q_data_src->fmt->fourcc);
-		break;
-	}
-	param->enc_w = q_data_src->w;
-	param->enc_h = q_data_src->h;
-
-	if (jpeg_params->enc_quality >= 97)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q97;
-	else if (jpeg_params->enc_quality >= 95)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q95;
-	else if (jpeg_params->enc_quality >= 92)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q92;
-	else if (jpeg_params->enc_quality >= 90)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q90;
-	else if (jpeg_params->enc_quality >= 87)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q87;
-	else if (jpeg_params->enc_quality >= 84)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q84;
-	else if (jpeg_params->enc_quality >= 80)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q80;
-	else if (jpeg_params->enc_quality >= 74)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q74;
-	else if (jpeg_params->enc_quality >= 64)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q64;
-	else if (jpeg_params->enc_quality >= 60)
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q60;
-	else
-		param->enc_quality = JPEG_ENCODE_QUALITY_Q48;
-
-	param->enable_exif = jpeg_params->enable_exif;
-	param->restart_interval = jpeg_params->restart_interval;
-
-	width_even = ((param->enc_w + 1) >> 1) << 1;
-	is_420 = (param->enc_format == JPEG_YUV_FORMAT_NV12 ||
-			param->enc_format == JPEG_YUV_FORMAT_NV12) ? 1:0;
-	padding_width = mtk_jpeg_align(param->enc_w, 16);
-	padding_height = mtk_jpeg_align(param->enc_h, is_420 ? 16 : 8);
-	if (!is_420)
-		width_even = width_even << 1;
-
-	param->img_stride = mtk_jpeg_align(width_even, (is_420 ? 16 : 32));
-	param->mem_stride = mtk_jpeg_align(width_even, (is_420 ? 16 : 32));
-	param->total_encdu =
-		((padding_width >> 4) * (padding_height >> (is_420 ? 4 : 3)) *
-						 (is_420 ? 6 : 4)) - 1;
-	v4l2_dbg(0, 2, &jpeg->v4l2_dev, "fmt %d, w,h %d,%d, enable_exif %d, enc_quality %d, restart_interval %d,img_stride %d, mem_stride %d, totalEncDu %d\n",
-		param->enc_format, param->enc_w, param->enc_h,
-		param->enable_exif, param->enc_quality, param->restart_interval,
-		param->img_stride, param->mem_stride, param->total_encdu);
-}
-
 static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 {
 	struct mtk_jpeg_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
 	struct mtk_jpeg_dec_param *param;
-	struct mtk_jpeg_enc_param *enc_param;
 	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 	struct mtk_jpeg_src_buf *jpeg_src_buf;
 	bool header_valid;
@@ -954,10 +867,7 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 		goto end;
 
 	jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(vb);
-	if (jpeg->mode ==  MTK_JPEG_ENC) {
-		enc_param = &jpeg_src_buf->enc_param;
-		memset(enc_param, 0, sizeof(*enc_param));
-		mtk_jpeg_set_param(ctx, enc_param);
+	if (jpeg->mode == MTK_JPEG_ENC) {
 		if (jpeg_src_buf->flags & MTK_JPEG_BUF_FLAGS_LAST_FRAME) {
 			v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Got eos");
 			goto end;
@@ -1043,9 +953,8 @@ static void mtk_jpeg_stop_streaming(struct vb2_queue *q)
 		src_buf = mtk_jpeg_vb2_to_srcbuf(&vb->vb2_buf);
 		mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
 		ctx->state = MTK_JPEG_RUNNING;
-	} else if (V4L2_TYPE_IS_OUTPUT(q->type)) {
+	} else if (V4L2_TYPE_IS_OUTPUT(q->type))
 		ctx->state = MTK_JPEG_INIT;
-	}
 
 	while ((vb = mtk_jpeg_buf_remove(ctx, q->type)))
 		v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);
@@ -1069,8 +978,8 @@ static void mtk_jpeg_set_dec_src(struct mtk_jpeg_ctx *ctx,
 {
 	bs->str_addr = vb2_dma_contig_plane_dma_addr(src_buf, 0);
 	bs->end_addr = bs->str_addr +
-			 mtk_jpeg_align(vb2_get_plane_payload(src_buf, 0), 16);
-	bs->size = mtk_jpeg_align(vb2_plane_size(src_buf, 0), 128);
+		       round_up(vb2_get_plane_payload(src_buf, 0), 16);
+	bs->size = round_up(vb2_plane_size(src_buf, 0), 128);
 }
 
 static int mtk_jpeg_set_dec_dst(struct mtk_jpeg_ctx *ctx,
@@ -1100,30 +1009,43 @@ static int mtk_jpeg_set_dec_dst(struct mtk_jpeg_ctx *ctx,
 	return 0;
 }
 
-static void mtk_jpeg_set_enc_dst(struct mtk_jpeg_ctx *ctx,
-				struct vb2_buffer *dst_buf,
-				struct mtk_jpeg_enc_bs *bs)
+static void mtk_jpeg_set_enc_dst(struct mtk_jpeg_ctx *ctx, void __iomem *base,
+				 struct vb2_buffer *dst_buf,
+				 struct mtk_jpeg_enc_bs *bs)
 {
-	bs->dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0) &
-		      (~JPEG_ENC_DST_ADDR_OFFSET_MASK);
-	bs->dma_addr_offset = 0;
+	bs->dma_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0);
+	bs->dma_addr_offset = ctx->enable_exif ? MTK_JPEG_DEFAULT_EXIF_SIZE : 0;
 	bs->dma_addr_offsetmask = bs->dma_addr & JPEG_ENC_DST_ADDR_OFFSET_MASK;
-	bs->size = mtk_jpeg_align(vb2_plane_size(dst_buf, 0), 128);
+	bs->size = round_up(vb2_plane_size(dst_buf, 0), 128);
+
+	mtk_jpeg_enc_set_dst_addr(base, bs->dma_addr, bs->size,
+				  bs->dma_addr_offset,
+				  bs->dma_addr_offsetmask);
 }
 
-static void mtk_jpeg_set_enc_src(struct mtk_jpeg_ctx *ctx,
-				struct vb2_buffer *src_buf,
-				struct mtk_jpeg_enc_fb *fb)
+static void mtk_jpeg_set_enc_src(struct mtk_jpeg_ctx *ctx, void __iomem *base,
+				 struct vb2_buffer *src_buf,
+				 struct mtk_jpeg_enc_fb *fb)
 {
 	int i;
+
+	mtk_jpeg_enc_set_img_size(base, ctx->out_q.w, ctx->out_q.h);
+	mtk_jpeg_enc_set_encFormat(base, ctx->out_q.fmt->fourcc);
+	mtk_jpeg_enc_set_blk_num(base, ctx->out_q.fmt->fourcc, ctx->out_q.w,
+				 ctx->out_q.h);
+	mtk_jpeg_enc_set_stride(base, ctx->out_q.fmt->fourcc, ctx->out_q.w,
+				ctx->out_q.h, ctx->out_q.bytesperline[0]);
 
 	for (i = 0; i < src_buf->num_planes; i++) {
 		fb->fb_addr[i].dma_addr =
 			vb2_dma_contig_plane_dma_addr(src_buf, i) +
-				src_buf->planes[i].data_offset;
-		fb->fb_addr[i].size = (size_t)src_buf->planes[i].length -
 			src_buf->planes[i].data_offset;
+		fb->fb_addr[i].size = vb2_plane_size(src_buf, i) -
+				      src_buf->planes[i].data_offset;
 	}
+
+	mtk_jpeg_enc_set_src_addr(base, fb->fb_addr[0].dma_addr,
+				  fb->fb_addr[1].dma_addr);
 }
 
 static void mtk_jpeg_device_run(void *priv)
@@ -1132,7 +1054,6 @@ static void mtk_jpeg_device_run(void *priv)
 	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
 	enum vb2_buffer_state buf_state = VB2_BUF_STATE_ERROR;
-	unsigned long flags;
 	struct mtk_jpeg_src_buf *jpeg_src_buf;
 	struct mtk_jpeg_bs bs;
 	struct mtk_jpeg_fb fb;
@@ -1152,37 +1073,37 @@ static void mtk_jpeg_device_run(void *priv)
 	}
 
 	if (jpeg->mode == MTK_JPEG_ENC) {
-		mtk_jpeg_set_enc_dst(ctx, &dst_buf->vb2_buf, &enc_bs);
-		mtk_jpeg_set_enc_src(ctx, &src_buf->vb2_buf, &enc_fb);
-
-		spin_lock_irqsave(&jpeg->hw_lock, flags);
 		mtk_jpeg_enc_reset(jpeg->reg_base);
-		mtk_jpeg_enc_set_config(jpeg->reg_base,
-				&jpeg_src_buf->enc_param, &enc_bs, &enc_fb);
+
+		mtk_jpeg_set_enc_dst(ctx, jpeg->reg_base, &dst_buf->vb2_buf,
+				     &enc_bs);
+		mtk_jpeg_set_enc_src(ctx, jpeg->reg_base, &src_buf->vb2_buf,
+				     &enc_fb);
+		mtk_jpeg_enc_set_ctrl_cfg(jpeg->reg_base, ctx->enable_exif,
+					  ctx->enc_quality,
+					  ctx->restart_interval);
 
 		mtk_jpeg_enc_start(jpeg->reg_base);
 	} else {
-		if (mtk_jpeg_check_resolution_change(ctx,
-			&jpeg_src_buf->dec_param)) {
+		if (mtk_jpeg_check_resolution_change
+			(ctx, &jpeg_src_buf->dec_param)) {
 			mtk_jpeg_queue_src_chg_event(ctx);
 			ctx->state = MTK_JPEG_SOURCE_CHANGE;
 			v4l2_m2m_job_finish(jpeg->m2m_dev, ctx->fh.m2m_ctx);
 			return;
-	}
+		}
 
-	mtk_jpeg_set_dec_src(ctx, &src_buf->vb2_buf, &bs);
+		mtk_jpeg_set_dec_src(ctx, &src_buf->vb2_buf, &bs);
 		if (mtk_jpeg_set_dec_dst(ctx, &jpeg_src_buf->dec_param,
-			&dst_buf->vb2_buf, &fb))
+					 &dst_buf->vb2_buf, &fb))
 			goto device_run_end;
 
-		spin_lock_irqsave(&jpeg->hw_lock, flags);
 		mtk_jpeg_dec_reset(jpeg->reg_base);
 		mtk_jpeg_dec_set_config(jpeg->reg_base,
-				&jpeg_src_buf->dec_param, &bs, &fb);
+					&jpeg_src_buf->dec_param, &bs, &fb);
 
 		mtk_jpeg_dec_start(jpeg->reg_base);
 	}
-	spin_unlock_irqrestore(&jpeg->hw_lock, flags);
 	return;
 
 device_run_end:
@@ -1250,7 +1171,6 @@ static void mtk_jpeg_clk_off(struct mtk_jpeg_dev *jpeg)
 	clk_disable_unprepare(jpeg->clk_jpeg);
 	if (jpeg->mode == MTK_JPEG_DEC)
 		clk_disable_unprepare(jpeg->clk_jpeg_smi);
-
 }
 
 static irqreturn_t mtk_jpeg_irq(int irq, void *priv)
@@ -1260,7 +1180,7 @@ static irqreturn_t mtk_jpeg_irq(int irq, void *priv)
 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
 	struct mtk_jpeg_src_buf *jpeg_src_buf;
 	enum vb2_buffer_state buf_state = VB2_BUF_STATE_ERROR;
-	u32	irq_ret;
+	u32 irq_ret;
 	u32 ret, result_size;
 	int i;
 
@@ -1276,17 +1196,19 @@ static irqreturn_t mtk_jpeg_irq(int irq, void *priv)
 
 	if (jpeg->mode == MTK_JPEG_ENC) {
 		ret = mtk_jpeg_enc_get_int_status(jpeg->reg_base);
-		irq_ret = mtk_jpeg_enc_enum_result(jpeg->reg_base, ret,
-							&result_size);
+		irq_ret = mtk_jpeg_enc_enum_result(jpeg->reg_base, ret);
 
 		if (irq_ret >= MTK_JPEG_ENC_RESULT_STALL)
 			mtk_jpeg_enc_reset(jpeg->reg_base);
 
 		if (irq_ret != MTK_JPEG_ENC_RESULT_DONE) {
-			v4l2_err(&jpeg->v4l2_dev, "encode failed\n");
+			dev_err(jpeg->dev, "encode failed\n");
 			goto irq_end;
 		}
-		vb2_set_plane_payload(&dst_buf->vb2_buf, 0, result_size);
+
+		result_size = mtk_jpeg_enc_get_file_size(jpeg->reg_base);
+		vb2_set_plane_payload(&dst_buf->vb2_buf, 0,
+				      result_size);
 	} else {
 		ret = mtk_jpeg_dec_get_int_status(jpeg->reg_base);
 		irq_ret = mtk_jpeg_dec_enum_result(ret);
@@ -1295,13 +1217,14 @@ static irqreturn_t mtk_jpeg_irq(int irq, void *priv)
 			mtk_jpeg_dec_reset(jpeg->reg_base);
 
 		if (irq_ret != MTK_JPEG_DEC_RESULT_EOF_DONE) {
-			v4l2_err(&jpeg->v4l2_dev, "decode failed\n");
+			dev_err(jpeg->dev, "decode failed\n");
 			goto irq_end;
 		}
 
-	for (i = 0; i < dst_buf->vb2_buf.num_planes; i++)
-		vb2_set_plane_payload(&dst_buf->vb2_buf, i,
-				      jpeg_src_buf->dec_param.comp_size[i]);
+		for (i = 0; i < dst_buf->vb2_buf.num_planes; i++)
+			vb2_set_plane_payload
+				(&dst_buf->vb2_buf, i,
+				 jpeg_src_buf->dec_param.comp_size[i]);
 	}
 
 	buf_state = VB2_BUF_STATE_DONE;
@@ -1313,10 +1236,9 @@ irq_end:
 	return IRQ_HANDLED;
 }
 
-static void mtk_jpeg_set_default_params(struct mtk_jpeg_ctx *ctx)
+static void mtk_jpeg_set_enc_default_params(struct mtk_jpeg_ctx *ctx)
 {
 	struct mtk_jpeg_q_data *q = &ctx->out_q;
-	int i, align_w, align_h;
 
 	ctx->fh.ctrl_handler = &ctx->ctrl_hdl;
 
@@ -1325,63 +1247,60 @@ static void mtk_jpeg_set_default_params(struct mtk_jpeg_ctx *ctx)
 	ctx->quantization = V4L2_QUANTIZATION_DEFAULT;
 	ctx->xfer_func = V4L2_XFER_FUNC_DEFAULT;
 
-	if (ctx->jpeg->mode == MTK_JPEG_ENC) {
-		q->w = MTK_JPEG_MIN_WIDTH;
-		q->h = MTK_JPEG_MIN_HEIGHT;
+	q->w = MTK_JPEG_MIN_WIDTH;
+	q->h = MTK_JPEG_MIN_HEIGHT;
 
-		q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_YUYV,
-					      MTK_JPEG_FMT_TYPE_OUTPUT);
+	q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_YUYV,
+				      MTK_JPEG_FMT_TYPE_OUTPUT);
 
-		align_w = q->w;
-		align_h = q->h;
-		align_w = round_up(align_w, 2);
-		align_w = align_w << 1;
-		v4l_bound_align_image(&align_w,
-					MTK_JPEG_MIN_WIDTH,
-					MTK_JPEG_MAX_WIDTH, 5,
-					&align_h,
-					MTK_JPEG_MIN_HEIGHT,
-					MTK_JPEG_MAX_HEIGHT, 3, 0);
+	q->w = clamp(round_up(q->w, 32), MTK_JPEG_MIN_WIDTH,
+		     MTK_JPEG_MAX_WIDTH);
+	q->h = clamp(round_up(q->h, 8), MTK_JPEG_MIN_HEIGHT,
+		     MTK_JPEG_MAX_HEIGHT);
 
-		if (align_w < MTK_JPEG_MIN_WIDTH &&
-			(align_w + 32) <= MTK_JPEG_MAX_WIDTH)
-			align_w += 32;
-		if (align_h < MTK_JPEG_MIN_HEIGHT &&
-			(align_h + 8) <= MTK_JPEG_MAX_HEIGHT)
-			align_h += 8;
-
-		q->sizeimage[0] = align_w * align_h;
-		q->bytesperline[0] = align_w;
-	} else {
-		q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_JPEG,
-						      MTK_JPEG_FMT_TYPE_OUTPUT);
-		q->w = MTK_JPEG_MIN_WIDTH;
-		q->h = MTK_JPEG_MIN_HEIGHT;
-		q->bytesperline[0] = 0;
-		q->sizeimage[0] = MTK_JPEG_DEFAULT_SIZEIMAGE;
-	}
+	q->sizeimage[0] = q->w * q->h * 2;
+	q->bytesperline[0] = q->w * 2;
 
 	q = &ctx->cap_q;
-	if (ctx->jpeg->mode == MTK_JPEG_ENC) {
-		q->w = MTK_JPEG_MIN_WIDTH;
-		q->h = MTK_JPEG_MIN_HEIGHT;
-		q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_JPEG,
-					MTK_JPEG_FMT_TYPE_CAPTURE);
-		q->bytesperline[0] = 0;
-		q->sizeimage[0] = MTK_JPEG_DEFAULT_SIZEIMAGE;
-	} else {
-		q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_YUV420M,
-					MTK_JPEG_FMT_TYPE_CAPTURE);
-		q->w = MTK_JPEG_MIN_WIDTH;
-		q->h = MTK_JPEG_MIN_HEIGHT;
+	q->w = MTK_JPEG_MIN_WIDTH;
+	q->h = MTK_JPEG_MIN_HEIGHT;
+	q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_JPEG,
+				      MTK_JPEG_FMT_TYPE_CAPTURE);
+	q->bytesperline[0] = 0;
+	q->sizeimage[0] = MTK_JPEG_DEFAULT_SIZEIMAGE;
+}
 
-		for (i = 0; i < q->fmt->colplanes; i++) {
-			u32 stride = q->w * q->fmt->h_sample[i] / 4;
-			u32 h = q->h * q->fmt->v_sample[i] / 4;
+static void mtk_jpeg_set_dec_default_params(struct mtk_jpeg_ctx *ctx)
+{
+	struct mtk_jpeg_q_data *q = &ctx->out_q;
+	int i;
 
-			q->bytesperline[i] = stride;
-			q->sizeimage[i] = stride * h;
-			}
+	ctx->fh.ctrl_handler = &ctx->ctrl_hdl;
+
+	ctx->colorspace = V4L2_COLORSPACE_JPEG,
+	ctx->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	ctx->quantization = V4L2_QUANTIZATION_DEFAULT;
+	ctx->xfer_func = V4L2_XFER_FUNC_DEFAULT;
+
+	q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_JPEG,
+					      MTK_JPEG_FMT_TYPE_OUTPUT);
+	q->w = MTK_JPEG_MIN_WIDTH;
+	q->h = MTK_JPEG_MIN_HEIGHT;
+	q->bytesperline[0] = 0;
+	q->sizeimage[0] = MTK_JPEG_DEFAULT_SIZEIMAGE;
+
+	q = &ctx->cap_q;
+	q->fmt = mtk_jpeg_find_format(ctx, V4L2_PIX_FMT_YUV420M,
+					      MTK_JPEG_FMT_TYPE_CAPTURE);
+	q->w = MTK_JPEG_MIN_WIDTH;
+	q->h = MTK_JPEG_MIN_HEIGHT;
+
+	for (i = 0; i < q->fmt->colplanes; i++) {
+		u32 stride = q->w * q->fmt->h_sample[i] / 4;
+		u32 h = q->h * q->fmt->v_sample[i] / 4;
+
+		q->bytesperline[i] = stride;
+		q->sizeimage[i] = stride * h;
 	}
 }
 
@@ -1420,7 +1339,11 @@ static int mtk_jpeg_open(struct file *file)
 		goto error;
 	}
 
-	mtk_jpeg_set_default_params(ctx);
+	if (jpeg->mode == MTK_JPEG_ENC)
+		mtk_jpeg_set_enc_default_params(ctx);
+	else
+		mtk_jpeg_set_dec_default_params(ctx);
+
 	mutex_unlock(&jpeg->lock);
 	return 0;
 
@@ -1459,6 +1382,21 @@ static const struct v4l2_file_operations mtk_jpeg_fops = {
 
 static int mtk_jpeg_clk_init(struct mtk_jpeg_dev *jpeg)
 {
+	struct device_node *node;
+	struct platform_device *pdev;
+
+	node = of_parse_phandle(jpeg->dev->of_node, "mediatek,larb", 0);
+	if (!node)
+		return -EINVAL;
+	pdev = of_find_device_by_node(node);
+	if (WARN_ON(!pdev)) {
+		of_node_put(node);
+		return -EINVAL;
+	}
+	of_node_put(node);
+
+	jpeg->larb = &pdev->dev;
+
 	if (jpeg->mode == MTK_JPEG_ENC) {
 		jpeg->clk_jpeg = devm_clk_get(jpeg->dev, "jpgenc");
 		return PTR_ERR_OR_ZERO(jpeg->clk_jpeg);
@@ -1495,21 +1433,17 @@ static int mtk_jpeg_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
 	jpeg_irq = platform_get_irq(pdev, 0);
-	if (!res || jpeg_irq < 0) {
-		v4l2_err(&jpeg->v4l2_dev, "Failed to get jpeg_irq %d.\n",
-			jpeg_irq);
-		ret = -EINVAL;
-		return ret;
+	if (jpeg_irq < 0) {
+		dev_err(&pdev->dev, "Failed to get jpeg_irq %d.\n", jpeg_irq);
+		return jpeg_irq;
 	}
 
 	ret = devm_request_irq(&pdev->dev, jpeg_irq, mtk_jpeg_irq, 0,
 			       pdev->name, jpeg);
 	if (ret) {
-		v4l2_err(&jpeg->v4l2_dev, "Failed to request jpeg_irq %d (%d)\n",
+		dev_err(&pdev->dev, "Failed to request jpeg_irq %d (%d)\n",
 			jpeg_irq, ret);
-		ret = -EINVAL;
 		goto err_req_irq;
 	}
 
@@ -1560,8 +1494,8 @@ static int mtk_jpeg_probe(struct platform_device *pdev)
 	video_set_drvdata(jpeg->vfd_jpeg, jpeg);
 	v4l2_info(&jpeg->v4l2_dev,
 		  "jpeg device %d registered as /dev/video%d (%d,%d)\n",
-		jpeg->mode, jpeg->vfd_jpeg->num, VIDEO_MAJOR,
-		jpeg->vfd_jpeg->minor);
+		  jpeg->mode, jpeg->vfd_jpeg->num, VIDEO_MAJOR,
+		  jpeg->vfd_jpeg->minor);
 
 	platform_set_drvdata(pdev, jpeg);
 

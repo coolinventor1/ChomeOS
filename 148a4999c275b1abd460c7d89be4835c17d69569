@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3885d0aa_072935a8",
+        "filename": "drivers/gpu/drm/i915/intel_connector.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-12-04T02:53:14Z",
+      "side": 1,
+      "message": "why are you dragging in this whole file?",
+      "revId": "148a4999c275b1abd460c7d89be4835c17d69569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

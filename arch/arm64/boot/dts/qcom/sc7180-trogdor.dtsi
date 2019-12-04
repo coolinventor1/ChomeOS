@@ -456,7 +456,7 @@
 	vdds-supply = <&vdda_mipi_dsi0_pll>;
 };
 
-edp_brij_i2c: &i2c2 {
+edp_brij_i2c: &i2c2_bb {
 	status = "okay";
 	clock-frequency = <400000>;
 
@@ -500,7 +500,7 @@ edp_brij_i2c: &i2c2 {
 	};
 };
 
-ap_ts_pen_1v8: &i2c4 {
+ap_ts_pen_1v8: &i2c4_bb {
 	status = "okay";
 	clock-frequency = <400000>;
 
@@ -534,12 +534,12 @@ ap_ts_pen_1v8: &i2c4 {
 	};
 };
 
-ap_sar_sensor_i2c: &i2c5 {
+ap_sar_sensor_i2c: &i2c5_bb {
 	status = "okay";
 	clock-frequency = <400000>; /* TODO: Confirm and add i2c device */
 };
 
-ap_tp_i2c: &i2c7 {
+ap_tp_i2c: &i2c7_bb {
 	status = "okay";
 	clock-frequency = <400000>;
 	trackpad@15 {
@@ -554,7 +554,7 @@ ap_tp_i2c: &i2c7 {
 	};
 };
 
-hp_i2c: &i2c9 {
+hp_i2c: &i2c9_bb {
 	status = "okay";
 	clock-frequency = <400000>;
 
@@ -766,7 +766,27 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&i2c2_bb_default {
+	pinconf {
+		pins = "gpio15", "gpio16";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
 &qup_i2c4_default {
+	pinconf {
+		pins = "gpio115", "gpio116";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
+&i2c4_bb_default {
 	pinconf {
 		pins = "gpio115", "gpio116";
 		drive-strength = <2>;
@@ -786,7 +806,27 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&i2c5_bb_default {
+	pinconf {
+		pins = "gpio25", "gpio26";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
 &qup_i2c7_default {
+	pinconf {
+		pins = "gpio6", "gpio7";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
+&i2c7_bb_default {
 	pinconf {
 		pins = "gpio6", "gpio7";
 		drive-strength = <2>;
@@ -806,6 +846,16 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&i2c9_bb_default {
+	pinconf {
+		pins = "gpio46", "gpio47";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
 &qup_spi0_default {
 	pinconf {
 		pins = "gpio34", "gpio35", "gpio36", "gpio37";
@@ -814,7 +864,28 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&spi0_bb_default {
+	pinconf {
+		pins = "gpio34", "gpio35", "gpio36", "gpio37";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
 &qup_spi6_default {
+	pinmux {
+		/* Override default to only be single spi */
+		pins = "gpio59", "gpio60", "gpio61", "gpio62";
+	};
+
+	pinconf {
+		pins = "gpio59", "gpio60", "gpio61", "gpio62";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&spi6_bb_default {
 	pinmux {
 		/* Override default to only be single spi */
 		pins = "gpio59", "gpio60", "gpio61", "gpio62";

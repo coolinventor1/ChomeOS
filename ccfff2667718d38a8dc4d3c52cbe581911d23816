@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fb76584_b43f47e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-12-04T01:19:04Z",
+      "side": 1,
+      "message": "FYI: I left a bunch of comments on the change upstream.",
+      "parentUuid": "2f711e60_48acdc59",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ccfff2667718d38a8dc4d3c52cbe581911d23816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8c307d3_3daaec42",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

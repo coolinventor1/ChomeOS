@@ -2144,5 +2144,7 @@ MODULE_AUTHOR("Seth Forshee <seth.forshee@canonical.com>");
 MODULE_AUTHOR("Christian Brauner <christian.brauner@ubuntu.com>");
 MODULE_DESCRIPTION("id shifting filesystem");
 MODULE_LICENSE("GPL v2");
+unsigned int dummy_patch = 600;
+module_param(dummy_patch, int, 0644);
 module_init(shiftfs_init)
 module_exit(shiftfs_exit)

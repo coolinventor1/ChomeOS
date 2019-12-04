@@ -16,6 +16,24 @@
       "revId": "148a4999c275b1abd460c7d89be4835c17d69569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b8c725_73f56d0a",
+        "filename": "drivers/gpu/drm/i915/intel_connector.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2019-12-04T17:58:55Z",
+      "side": 1,
+      "message": "Yikes, my bad.\nFile removed and the actual change to intel_connector_destroy() done on intel_display.c",
+      "parentUuid": "3885d0aa_072935a8",
+      "revId": "148a4999c275b1abd460c7d89be4835c17d69569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -288,8 +288,10 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	delay = p->desc->delay.prepare;
 	if (p->no_hpd)
 		delay += p->desc->delay.hpd_absent_delay;
-	if (delay)
+	if (delay) {
+		pr_info("DOUG: delay: %d\n", (int)delay);
 		msleep(delay);
+	}
 
 	p->prepared = true;
 

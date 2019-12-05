@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6efe8519_acf185ec",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-12-05T09:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2761e504_22733083",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "6ebaf674facb2c3222d33779ab671030b0fbced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d246e476_3fe1bf9c",
         "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "6ebaf674facb2c3222d33779ab671030b0fbced5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b031d3_e667cfcc",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-12-05T09:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d246e476_3fe1bf9c",
+      "revId": "6ebaf674facb2c3222d33779ab671030b0fbced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "6ebaf674facb2c3222d33779ab671030b0fbced5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec25d8dc_2eacd687",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-12-05T09:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2d82d8_c614ae48",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "6ebaf674facb2c3222d33779ab671030b0fbced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

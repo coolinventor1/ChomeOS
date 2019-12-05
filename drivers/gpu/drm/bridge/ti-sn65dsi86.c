@@ -445,7 +445,7 @@ static void ti_sn_bridge_set_dsi_dp_rate(struct ti_sn_bridge *pdata)
 	/* set DP data rate */
 	dp_rate_mhz = ((bit_rate_mhz / pdata->dsi->lanes) * DP_CLK_FUDGE_NUM) /
 							DP_CLK_FUDGE_DEN;
-	for (i = 0; i < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut) - 1; i++)
+	for (i = 0; i < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut) - 2; i++)
 		if (ti_sn_bridge_dp_rate_lut[i] > dp_rate_mhz)
 			break;
 
@@ -722,7 +722,7 @@ static int ti_sn_bridge_probe(struct i2c_client *client,
 	ret = drm_of_find_panel_or_bridge(pdata->dev->of_node, 1, 0,
 					  &pdata->panel, NULL);
 	if (ret) {
-		DRM_ERROR("could not find any panel node\n");
+		DRM_ERROR("could not find any panel node: %d\n", ret);
 		return ret;
 	}
 

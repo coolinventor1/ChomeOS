@@ -312,7 +312,7 @@ static int ti_sn_bridge_attach(struct drm_bridge *bridge)
 	}
 
 	/* TODO: setting to 4 lanes always for now */
-	dsi->lanes = 2;
+	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO;
 
@@ -366,7 +366,7 @@ static u32 ti_sn_bridge_get_dsi_freq(struct ti_sn_bridge *pdata)
 
 	bit_rate_khz = mode->clock *
 			mipi_dsi_pixel_format_to_bpp(pdata->dsi->format);
-	clk_freq_khz = bit_rate_khz / (pdata->dsi->lanes * 2);
+	clk_freq_khz = bit_rate_khz / (pdata->dsi->lanes /* * 2*/);
 
 	return clk_freq_khz;
 }
@@ -412,6 +412,8 @@ static void ti_sn_bridge_set_refclk_freq(struct ti_sn_bridge *pdata)
 		if (refclk_lut[i] == refclk_rate)
 			break;
 
+	pr_info("DOUG: refclk_rate=%d, i=%d\n", (int)refclk_rate, (int)i);
+
 	regmap_update_bits(pdata->regmap, SN_DPPLL_SRC_REG, REFCLK_FREQ_MASK,
 			   REFCLK_FREQ(i));
 }
@@ -427,28 +429,33 @@ static const unsigned int ti_sn_bridge_dp_rate_lut[] = {
 
 static void ti_sn_bridge_set_dsi_dp_rate(struct ti_sn_bridge *pdata)
 {
-	unsigned int bit_rate_mhz, clk_freq_mhz, dp_rate_mhz;
-	unsigned int val, i;
+	unsigned int bit_rate_mhz, /*clk_freq_mhz,*/ dp_rate_mhz;
+	unsigned int /*val,*/ i;
 	struct drm_display_mode *mode =
 		&pdata->bridge.encoder->crtc->state->adjusted_mode;
 
 	/* set DSIA clk frequency */
+	pr_info("DOUG: mode->clock=%d\n", (int)mode->clock);
 	bit_rate_mhz = (mode->clock / 1000) *
 			mipi_dsi_pixel_format_to_bpp(pdata->dsi->format);
-	clk_freq_mhz = bit_rate_mhz / (pdata->dsi->lanes * 2);
+//	clk_freq_mhz = bit_rate_mhz / (pdata->dsi->lanes * 2);
+//	pr_info("DOUG: bit_rate_mhz=%d, clk_freq_mhz=%d\n", (int)bit_rate_mhz, (int)clk_freq_mhz);
 
 	/* for each increment in val, frequency increases by 5MHz */
-	val = (MIN_DSI_CLK_FREQ_MHZ / 5) +
-		(((clk_freq_mhz - MIN_DSI_CLK_FREQ_MHZ) / 5) & 0xFF);
-	regmap_write(pdata->regmap, SN_DSIA_CLK_FREQ_REG, val);
+//	val = (MIN_DSI_CLK_FREQ_MHZ / 5) +
+//		(((clk_freq_mhz - MIN_DSI_CLK_FREQ_MHZ) / 5) & 0xFF);
+//	val +=1;
+//	regmap_write(pdata->regmap, SN_DSIA_CLK_FREQ_REG, val);
+//	pr_info("DOUG: val=%d\n", (int)val);
 
 	/* set DP data rate */
-	dp_rate_mhz = ((bit_rate_mhz / pdata->dsi->lanes) * DP_CLK_FUDGE_NUM) /
+	dp_rate_mhz = ((bit_rate_mhz / /*pdata->dsi->lanes*/ 2) * DP_CLK_FUDGE_NUM) /
 							DP_CLK_FUDGE_DEN;
 	for (i = 0; i < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut) - 2; i++)
 		if (ti_sn_bridge_dp_rate_lut[i] > dp_rate_mhz)
 			break;
 
+	pr_info("DOUG: DP_DATARATE(i)=%d\n", (int)DP_DATARATE(i));
 	regmap_update_bits(pdata->regmap, SN_DATARATE_CONFIG_REG,
 			   DP_DATARATE_MASK, DP_DATARATE(i));
 }
@@ -505,7 +512,7 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 			   CHA_DSI_LANES_MASK, val);
 
 	/* DP lane config */
-	val = DP_NUM_LANES(pdata->dsi->lanes - 1);
+	val = DP_NUM_LANES(min(/*pdata->dsi->lanes*/ 1, 3));
 	regmap_update_bits(pdata->regmap, SN_SSC_CONFIG_REG, DP_NUM_LANES_MASK,
 			   val);
 

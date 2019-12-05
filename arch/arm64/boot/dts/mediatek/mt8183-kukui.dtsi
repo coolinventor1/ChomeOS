@@ -113,19 +113,6 @@
 		compatible = "linux,bt-sco";
 	};
 
-	sound: mt8183-mt6358-ts3a227e-max98357a {
-		compatible = "mediatek,mt8183_mt6358_ts3a227_max98357";
-		mediatek,platform = <&afe>;
-		mediatek,hdmi-codec = <&it6505dptx>;
-		pinctrl-names = "default",
-				"aud_tdm_out_on",
-				"aud_tdm_out_off";
-		pinctrl-0 = <&aud_pins_default>;
-		pinctrl-1 = <&aud_pins_tdm_out_on>;
-		pinctrl-2 = <&aud_pins_tdm_out_off>;
-		status = "okay";
-	};
-
 	wifi_pwrseq: wifi-pwrseq {
 		compatible = "mmc-pwrseq-simple";
 		pinctrl-names = "default";
@@ -374,21 +361,6 @@
 	clock-frequency = <100000>;
 	#address-cells = <1>;
 	#size-cells = <0>;
-
-	ts3a227e: ts3a227e@3b {
-		pinctrl-names = "default";
-		pinctrl-0 = <&ts3a227e_pins>;
-		compatible = "ti,ts3a227e";
-		reg = <0x3b>;
-		interrupt-parent = <&pio>;
-		interrupts = <157 IRQ_TYPE_LEVEL_LOW>;
-
-		/*
-		 * Only kukui variants with a headphone jack
-		 * will enable this node.
-		 */
-		status = "disabled";
-	};
 };
 
 &i2c6 {
@@ -875,15 +847,6 @@
 				 <PINMUX_GPIO15__FUNC_SPI5_MO>,
 				 <PINMUX_GPIO16__FUNC_SPI5_CLK>;
 			bias-disable;
-		};
-	};
-
-	ts3a227e_pins: ts3a227e_pins {
-		pins1 {
-			pinmux = <PINMUX_GPIO157__FUNC_GPIO157>;
-			input-enable;
-			bias-enable;
-			bias-pull-up;
 		};
 	};
 

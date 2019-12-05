@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6dae2f10_4ab3299e",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "(FTR, I can\u0027t sort strings ,-( Need to go back to school to learn my alphabet. )",
+      "parentUuid": "ee0cc048_c13d4a87",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41536a56_bf1e890b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
         "patchSetId": 17
@@ -171,6 +189,30 @@
       "side": 1,
       "message": "Remove rev7 in this CL, will add back in other CL",
       "parentUuid": "b4b3e7b8_74740326",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a25eedb_8bc0631f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-hana.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbfb27cb_7c6205bc",
       "range": {
         "startLine": 20,
         "startChar": 14,

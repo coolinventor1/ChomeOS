@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0183f52_4b3a1755",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "\"FROMLIST CL:1774712\", to make it a tad clearer",
+      "revId": "1263f1ca56fc09afe27ff06af9211ff86df62f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43351ba6_9a19cc4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "Add CL:486621, very good explanation there ,-P",
+      "revId": "1263f1ca56fc09afe27ff06af9211ff86df62f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ce97a1_95a98a75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "add b:144074525",
+      "revId": "1263f1ca56fc09afe27ff06af9211ff86df62f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195c428f_b09422fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "TODO(b:..):",
+      "revId": "1263f1ca56fc09afe27ff06af9211ff86df62f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d248c96_43eb18f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T08:52:49Z",
+      "side": 1,
+      "message": "Add BUG\u003d for all the bugs above, too.",
+      "revId": "1263f1ca56fc09afe27ff06af9211ff86df62f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

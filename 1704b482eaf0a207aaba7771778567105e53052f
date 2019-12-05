@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be4deaa_b8c42763",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:27:14Z",
+      "side": 1,
+      "message": "Please also add chromium:901264 for tracking patches related to the data offset hack.",
+      "revId": "1704b482eaf0a207aaba7771778567105e53052f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d9ca60_a6bbebc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:27:14Z",
+      "side": 1,
+      "message": "What\u0027s \"self unit test\"?",
+      "revId": "1704b482eaf0a207aaba7771778567105e53052f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e1eaf2_c2242d35",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:27:14Z",
+      "side": 1,
+      "message": "Could you add a TODO comment like crrev.com/c/1905189?",
+      "revId": "1704b482eaf0a207aaba7771778567105e53052f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

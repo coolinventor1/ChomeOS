@@ -323,6 +323,8 @@ static int ti_sn_bridge_attach(struct drm_bridge *bridge)
 	if (!(val & DPPLL_CLK_SRC_DSICLK))
 		dsi->mode_flags |= MIPI_DSI_CLOCK_NON_CONTINUOUS;
 
+	pr_info("DOUG: SN_DPPLL_SRC_REG=%x, dsi->mode_flags=%x", (int)val, (int)dsi->mode_flags);
+
 	ret = mipi_dsi_attach(dsi);
 	if (ret < 0) {
 		DRM_ERROR("failed to attach dsi to host\n");

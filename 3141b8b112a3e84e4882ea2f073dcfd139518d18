@@ -16,6 +16,24 @@
       "revId": "3141b8b112a3e84e4882ea2f073dcfd139518d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a0d9ca_0114cc00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2019-12-05T09:16:52Z",
+      "side": 1,
+      "message": "Hi Tomasz,\n\nI\u0027ve confirmed with video guys, this description is wrong, the hardware will parse the update flag itself and update the segment maps, and it requires the software to swap the cur and last segmap bases after that.",
+      "parentUuid": "73c6d412_7b1bdaf9",
+      "revId": "3141b8b112a3e84e4882ea2f073dcfd139518d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

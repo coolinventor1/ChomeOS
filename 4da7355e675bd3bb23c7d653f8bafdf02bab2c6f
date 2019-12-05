@@ -16,6 +16,23 @@
       "revId": "4da7355e675bd3bb23c7d653f8bafdf02bab2c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285d8fa9_950f7751",
+        "filename": "drivers/net/wireless/ath/ath10k/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2019-12-05T17:44:19Z",
+      "side": 1,
+      "message": "This is quite different from upstream, is this what we intended or inherited from CrOS",
+      "revId": "4da7355e675bd3bb23c7d653f8bafdf02bab2c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

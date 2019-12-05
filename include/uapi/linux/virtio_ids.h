@@ -46,4 +46,6 @@
 #define VIRTIO_ID_PMEM         27 /* virtio pmem */
 #define VIRTIO_ID_WL           30 /* virtio wayland */
 
+#define VIRTIO_ID_VIDEO        29 /* virtio video  */
+
 #endif /* _LINUX_VIRTIO_IDS_H */

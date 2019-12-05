@@ -28,6 +28,8 @@ obj-y += rc/
 
 obj-$(CONFIG_CEC_CORE) += cec/
 
+obj-$(CONFIG_VIDEO_VIRTIO)  += virtio/
+
 #
 # Finally, merge the drivers that require the core
 #

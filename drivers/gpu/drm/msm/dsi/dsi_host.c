@@ -263,11 +263,11 @@ void dsi_host_enable_tpg(struct mipi_dsi_host *host)
 
 	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
-	dsi_write(msm_host,0x19c, 0x100);
+	dsi_write(msm_host,0x198, 0x100);
 	wmb();
-	dsi_write(msm_host,0x1a4,0x5);
+	dsi_write(msm_host,0x1a0,0x5);
 	wmb();
-	dsi_write(msm_host,0x15c,0x31);
+	dsi_write(msm_host,0x158,0x31);
 	wmb();
 }
 

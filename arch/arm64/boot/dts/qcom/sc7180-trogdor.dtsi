@@ -619,7 +619,7 @@ hp_i2c: &i2c9_bb {
 	cd-gpios = <&tlmm 69 GPIO_ACTIVE_LOW>;
 };
 
-&spi0_bb {
+&spi0 {
 	status = "okay";
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
@@ -648,7 +648,7 @@ hp_i2c: &i2c9_bb {
 	};
 };
 
-&spi6_bb {
+&spi6 {
 	status = "okay";
 	cr50@0 {
 		compatible = "google,cr50";

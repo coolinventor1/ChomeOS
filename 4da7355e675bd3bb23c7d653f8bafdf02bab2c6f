@@ -33,6 +33,24 @@
       "revId": "4da7355e675bd3bb23c7d653f8bafdf02bab2c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc05e8b7_b61ec825",
+        "filename": "drivers/net/wireless/ath/ath10k/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1331387
+      },
+      "writtenOn": "2019-12-05T17:59:36Z",
+      "side": 1,
+      "message": "Discussed with Roy. Few of the changes present in upstream stable were already present in our branch and therefore, it didn\u0027t show in the diff.",
+      "parentUuid": "285d8fa9_950f7751",
+      "revId": "4da7355e675bd3bb23c7d653f8bafdf02bab2c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

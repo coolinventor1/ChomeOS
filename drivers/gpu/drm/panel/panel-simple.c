@@ -709,6 +709,9 @@ static const struct panel_desc auo_b116xak01 = {
 	.size = {
 		.width = 256,
 		.height = 144,
+	}, // DOUG
+	.delay = {
+		.hpd_absent_delay = 1000, // DOUG
 	},
 };
 
@@ -1828,7 +1831,7 @@ static const struct panel_desc innolux_p120zdg_bf1 = {
 		.height = 169,
 	},
 	.delay = {
-		.hpd_absent_delay = 200,
+		.hpd_absent_delay = 200, // DOUG
 		.unprepare = 500,
 	},
 };

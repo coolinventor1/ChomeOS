@@ -528,8 +528,13 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 	 * authentication method. We need to enable this method in the eDP panel
 	 * at DisplayPort address 0x0010A prior to link training.
 	 */
-	drm_dp_dpcd_writeb(&pdata->aux, DP_EDP_CONFIGURATION_SET,
-			   DP_ALTERNATE_SCRAMBLER_RESET_ENABLE);
+//	drm_dp_dpcd_writeb(&pdata->aux, DP_EDP_CONFIGURATION_SET,
+//			   DP_ALTERNATE_SCRAMBLER_RESET_ENABLE);
+
+	ret = regmap_write(pdata->regmap, 0xff, 0x07);
+	ret = regmap_write(pdata->regmap, 0x16, 1);
+	ret = regmap_write(pdata->regmap, 0xff, 0x0);
+	regmap_update_bits(pdata->regmap, 0x5a, 0x3, 0);
 
 	/* Semi auto link training mode */
 	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0x0A);

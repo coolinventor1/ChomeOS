@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0422279d_5043775a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-05T09:18:34Z",
+      "side": 1,
+      "message": "To better match to the schematic, shall I use pp1800_alw for the name?\n(schematic: https://drive.google.com/file/d/1xS0rHEyJf14OBUibgjyhjoD454f50nvc/view)\n\nIn the case, shall I put pp1800_alw in this optional dtsi?  Or just put the pp1800_alw to an upper layer dtsi?  (although no one would use it except this dtsi)?",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

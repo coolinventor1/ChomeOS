@@ -117,6 +117,7 @@ static u32 dpu_hw_ctl_get_pending_flush(struct dpu_hw_ctl *ctx)
 
 static inline void dpu_hw_ctl_trigger_flush_v1(struct dpu_hw_ctl *ctx)
 {
+//	pr_info("DOUG: %s pending_intf_flush_mask: %#010x, pending_flush_mask: %#010x\n", __func__, (int)ctx->pending_intf_flush_mask, (int)ctx->pending_flush_mask);
 
 	if (ctx->pending_flush_mask & BIT(INTF_IDX))
 		DPU_REG_WRITE(&ctx->hw, CTL_INTF_FLUSH,

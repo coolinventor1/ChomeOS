@@ -462,9 +462,17 @@ phy_en_fail:
 	return;
 }
 
+void dsi_host_enable_tpg(struct mipi_dsi_host *host);
+
 static void dsi_mgr_bridge_enable(struct drm_bridge *bridge)
 {
+	int id=dsi_mgr_bridge_get_id(bridge);
+	struct msm_dsi *msm_dsi=dsi_mgr_get_dsi(id);
+	struct mipi_dsi_host *host=msm_dsi->host;
 	DBG("");
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
+	dsi_host_enable_tpg(host);
 }
 
 static void dsi_mgr_bridge_disable(struct drm_bridge *bridge)

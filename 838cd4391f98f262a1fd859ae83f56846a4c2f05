@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "290cacd2_f2f4e8a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "mt6397rtc: CL:1774712\nRemove mfg_async-supply: b/144398313",
+      "parentUuid": "a844956e_b6b22eca",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95679abf_78835c6b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8373b1_6585eb7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "The number is provided by MTK in CL:1941412",
+      "parentUuid": "95679abf_78835c6b",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "9386eda2_3cd7445e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-elm.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Tested on elm DVT, we still need these 2 strings to find correct fdt\n\nrev1\u00262 has regulator-always-on deleted in mt6397_vgp6_reg",
+      "parentUuid": "41536a56_bf1e890b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 40
+      },
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b3e7b8_74740326",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-hana.dts",
         "patchSetId": 17
@@ -99,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "bbfb27cb_7c6205bc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-hana.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Remove rev7 in this CL, will add back in other CL",
+      "parentUuid": "b4b3e7b8_74740326",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "231ce227_ff5f155b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-hana.dts",
         "patchSetId": 17
@@ -116,6 +200,24 @@
     },
     {
       "key": {
+        "uuid": "59cfebe6_a26354bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-hana.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "231ce227_ff5f155b",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d104e12_2d3ef65c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -127,6 +229,24 @@
       "writtenOn": "2019-12-05T04:33:19Z",
       "side": 1,
       "message": "diff -u mt8173-oak.dtsi ~/chromiumos/src/third_party/kernel/v3.18/arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi \u003e oak.diff",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f808d95_a24dac91",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "thanks for helping the diff",
+      "parentUuid": "3d104e12_2d3ef65c",
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "93ec51ab_e334e91f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f6fa2e_d00d1f40",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1330c4ed_71c9172a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -164,6 +302,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea55ca6e_49162f13",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1330c4ed_71c9172a",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +340,24 @@
     },
     {
       "key": {
+        "uuid": "75de696b_b1ede373",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158e878d_1e5996ce",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32cbb349_0d4f6f3d",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -198,6 +372,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d92abb7_1eb47d2c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cbb349_0d4f6f3d",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -218,6 +410,24 @@
     },
     {
       "key": {
+        "uuid": "cf252837_59b8e897",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc7b4f18_f18e5e06",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55474984_7dc57aa3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -235,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "aee41aaf_7dcfade2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done.\nBug adding reg\u003d\u003c1\u003e in port@1 would cause no ui",
+      "parentUuid": "55474984_7dc57aa3",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9272c4b9_4df99bb2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -249,6 +477,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a6d8bde_6ac4deb4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9272c4b9_4df99bb2",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "ed2400a6_000cd0b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea099ca_87c8bfa0",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 24
+      },
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3488c4f7_7c0c67d0",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -289,6 +559,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237aaf6f_471b210b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3488c4f7_7c0c67d0",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -309,6 +597,24 @@
     },
     {
       "key": {
+        "uuid": "c84214bc_498088e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed9431e_bf45de43",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a3b14c1_8490c19f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -323,6 +629,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6570a8e5_317a5212",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3b14c1_8490c19f",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -343,6 +667,24 @@
     },
     {
       "key": {
+        "uuid": "c73d8661_294b326d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8a411a_8a48ecce",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f838f6f7_98f033c0",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -360,6 +702,24 @@
     },
     {
       "key": {
+        "uuid": "fe8e063e_5992e4f1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f838f6f7_98f033c0",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e20d29a4_bcfc3157",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -374,6 +734,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2473f8ee_ce44489c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20d29a4_bcfc3157",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +778,30 @@
     },
     {
       "key": {
+        "uuid": "e0bfd409_a1116f77",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4477d5_33934a4d",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 43
+      },
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09f5ba4a_90b8f1b8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -414,6 +816,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818d4f3a_5e125054",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f5ba4a_90b8f1b8",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -434,6 +854,24 @@
     },
     {
       "key": {
+        "uuid": "fb26e24b_8d0199f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdac4647_e3ee62e2",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e648a9d_c78c0ff4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -448,6 +886,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d3fd7de_5514c7fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e648a9d_c78c0ff4",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -468,6 +924,24 @@
     },
     {
       "key": {
+        "uuid": "435f0c4a_7696356c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b46889_3d3303cd",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c606eca9_fa08feaa",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -482,6 +956,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782b90d1_48adef0d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c606eca9_fa08feaa",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -502,6 +994,24 @@
     },
     {
       "key": {
+        "uuid": "1e23542f_e3530539",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2900292_dbbc7b3e",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "528ab0b0_8a208e70",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -519,6 +1029,24 @@
     },
     {
       "key": {
+        "uuid": "39b07c3b_8667f210",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "528ab0b0_8a208e70",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d4474d8_b2a30d61",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 17
@@ -533,6 +1061,24 @@
       "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c368250_9382d9a1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-05T08:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4474d8_b2a30d61",
+      "revId": "838cd4391f98f262a1fd859ae83f56846a4c2f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

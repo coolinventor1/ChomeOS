@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc556e6_82d4f256",
+        "filename": "block/blk-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1384904
+      },
+      "writtenOn": "2019-12-05T00:33:02Z",
+      "side": 1,
+      "message": "Trying to understand the code.\nIf both pd block size and filesystem block size are 16k(in test), where is this 4096 from?",
+      "revId": "285d9848384a244b1beeee9158fb36124ffced22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4153ab5_25aeaf96",
+        "filename": "block/blk-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1384904
+      },
+      "writtenOn": "2019-12-05T00:33:02Z",
+      "side": 1,
+      "message": "Does each bio map to one 16kb write, or one bio can contain multiple 16kb writes?\nIf former, and each entry if 4096, better to change the check from \"% 4\" to \"!\u003d 4\"?",
+      "revId": "285d9848384a244b1beeee9158fb36124ffced22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

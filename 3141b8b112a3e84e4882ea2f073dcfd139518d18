@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c6d412_7b1bdaf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T07:23:15Z",
+      "side": 1,
+      "message": "Are you sure this is really correct? The VP9 specification seems to mention:\n\nsegmentation_enabled equal to 1 indicates that this frame makes use of the segmentation tool;\nsegmentation_enabled equal to 0 indicates that the frame does not use segmentation.\nsegmentation_update_map equal to 1 indicates that the segmentation map should be updated during the\ndecoding of this frame. segmentation_update_map equal to 0 means that the segmentation map from the\nprevious frame is used.\n\nwhich would suggest that the update is done by the frame that has this flag in the header.",
+      "revId": "3141b8b112a3e84e4882ea2f073dcfd139518d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

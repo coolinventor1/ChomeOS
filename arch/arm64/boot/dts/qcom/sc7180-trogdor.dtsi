@@ -662,7 +662,7 @@ hp_i2c: &i2c9 {
 };
 
 &spi10 {
-	status = "okay";
+//	status = "okay";
 	/* TODO: Confirm */
 	cros_ec_fp: ec@0 {
 		compatible = "google,cros-ec-spi";

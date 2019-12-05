@@ -264,10 +264,13 @@ void dsi_host_enable_tpg(struct mipi_dsi_host *host)
 	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	dsi_write(msm_host,0x198, 0x100);
+	udelay(100);
 	wmb();
 	dsi_write(msm_host,0x1a0,0x5);
+	udelay(100);
 	wmb();
 	dsi_write(msm_host,0x158,0x31);
+	udelay(100);
 	wmb();
 }
 

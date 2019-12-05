@@ -1000,6 +1000,7 @@ static void dsi_op_mode_config(struct msm_dsi_host *msm_host,
 	dsi_ctrl = dsi_read(msm_host, REG_DSI_CTRL);
 
 	if (!enable) {
+		pr_info("DOUG: %s %d\n", __func__, __LINE__);
 		dsi_ctrl &= ~(DSI_CTRL_ENABLE | DSI_CTRL_VID_MODE_EN |
 				DSI_CTRL_CMD_MODE_EN);
 		dsi_intr_ctrl(msm_host, DSI_IRQ_MASK_CMD_MDP_DONE |
@@ -1008,6 +1009,7 @@ static void dsi_op_mode_config(struct msm_dsi_host *msm_host,
 		if (video_mode) {
 			dsi_ctrl |= DSI_CTRL_VID_MODE_EN;
 		} else {		/* command mode */
+			pr_info("DOUG: %s %d\n", __func__, __LINE__);
 			dsi_ctrl |= DSI_CTRL_CMD_MODE_EN;
 			dsi_intr_ctrl(msm_host, DSI_IRQ_MASK_CMD_MDP_DONE, 1);
 		}
@@ -1036,6 +1038,7 @@ static void dsi_wait4video_done(struct msm_dsi_host *msm_host)
 	u32 ret = 0;
 	struct device *dev = &msm_host->pdev->dev;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	dsi_intr_ctrl(msm_host, DSI_IRQ_MASK_VIDEO_DONE, 1);
 
 	reinit_completion(&msm_host->video_comp);
@@ -1427,6 +1430,7 @@ static void dsi_err_worker(struct work_struct *work)
 	msm_host->err_work_state = 0;
 
 	/* enable dsi error interrupt */
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	dsi_intr_ctrl(msm_host, DSI_IRQ_MASK_ERROR, 1);
 }
 
@@ -1986,6 +1990,8 @@ int msm_dsi_host_xfer_prepare(struct mipi_dsi_host *host,
 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	/* TODO: make sure dsi_cmd_mdp is idle.
 	 * Since DSI6G v1.2.0, we can set DSI_TRIG_CTRL.BLOCK_DMA_WITHIN_FRAME
 	 * to ask H/W to wait until cmd mdp is idle. S/W wait is not needed.
@@ -2020,6 +2026,7 @@ void msm_dsi_host_xfer_restore(struct mipi_dsi_host *host,
 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	dsi_intr_ctrl(msm_host, DSI_IRQ_MASK_CMD_DMA_DONE, 0);
 	dsi_write(msm_host, REG_DSI_CTRL, msm_host->dma_cmd_ctrl_restore);
 
@@ -2273,6 +2280,8 @@ void msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
 int msm_dsi_host_enable(struct mipi_dsi_host *host)
 {
 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	dsi_op_mode_config(msm_host,
 		!!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO), true);

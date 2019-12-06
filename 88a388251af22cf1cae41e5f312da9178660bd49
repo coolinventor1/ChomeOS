@@ -22,6 +22,53 @@
       "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65021298_2845649c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:08:47Z",
+      "side": 1,
+      "message": "pp1800_alw sounds better yes.\n\nUpper layer is ok.",
+      "parentUuid": "0422279d_5043775a",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60367a96_a7eaf0c2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:08:47Z",
+      "side": 1,
+      "message": "What\u0027s the point of specifying these if they are always on?\n\n(ok to keep if that\u0027s a common thing.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -8,3 +8,10 @@ config DRM_VIRTIO_GPU
 	   QEMU based VMMs (like KVM or Xen).
 
 	   If unsure say M.
+
+config DRM_VIRTIO_GPU_DUMMY
+	bool "Virtio dummy GPU"
+	depends on DRM_VIRTIO_GPU
+	help
+           This modifies the virtio GPU driver to use the dummy mode
+           which does not rely on VMM to provide the virtio GPU device.

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb1c4008_03ed06f6",
+        "filename": "block/blk-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1384904
+      },
+      "writtenOn": "2019-12-06T18:42:55Z",
+      "side": 1,
+      "message": "Discussed offline, that\u0027s kernel page size.",
+      "parentUuid": "6dc556e6_82d4f256",
+      "revId": "285d9848384a244b1beeee9158fb36124ffced22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4153ab5_25aeaf96",
         "filename": "block/blk-core.c",
         "patchSetId": 2

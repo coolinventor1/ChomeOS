@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1568ade_569d5ebb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:51:26Z",
+      "side": 1,
+      "message": "err, now I see that the other rails tend to be names type_ppVOLTAGE, maybe do that, too?",
+      "revId": "6ce1b503f90a77de89b0512ee5db8ef4213f6708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5e10724c_44fdc1e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-06T01:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65021298_2845649c",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60367a96_a7eaf0c2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2019-12-06T01:08:47Z",
       "side": 1,
       "message": "What\u0027s the point of specifying these if they are always on?\n\n(ok to keep if that\u0027s a common thing.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "88a388251af22cf1cae41e5f312da9178660bd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69ff529_4eda83a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-da7219.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-06T01:52:39Z",
+      "side": 1,
+      "message": "da7219 driver needs them even if they are always on\nhttps://elixir.bootlin.com/linux/v5.4.2/source/sound/soc/codecs/da7219.c#L1862",
+      "parentUuid": "60367a96_a7eaf0c2",
       "range": {
         "startLine": 68,
         "startChar": 0,

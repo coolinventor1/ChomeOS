@@ -464,7 +464,7 @@ edp_brij_i2c: &i2c2_bb {
 		compatible = "ti,sn65dsi86";
 		reg = <0x2d>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&edp_brij_en>, <&edp_brij_irq>, <&brij_suspend>;
+		pinctrl-0 = <&edp_brij_en>, <&edp_brij_irq>;
 
 		interrupt-parent = <&tlmm>;
 		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
@@ -1021,20 +1021,6 @@ hp_i2c: &i2c9_bb {
 		pinconf {
 			pins = "gpio42";
 			bias-disable;
-		};
-	};
-
-	brij_suspend: brij-suspend {
-		pinmux {
-			pins = "gpio32";
-			function = "gpio";
-		};
-
-		pinconf {
-			pins = "gpio32";
-			bias-disable;
-			drive-strength = <2>;
-			output-low; // TODO: no!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 		};
 	};
 

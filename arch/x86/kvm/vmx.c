@@ -7869,6 +7869,8 @@ static __init int hardware_setup(void)
 {
 	unsigned long host_bndcfgs;
 	int r = -ENOMEM, i;
+	int j;
+	uint8_t* ptr;
 
 	rdmsrl_safe(MSR_EFER, &host_efer);
 
@@ -7885,6 +7887,17 @@ static __init int hardware_setup(void)
 	memset(vmx_vmwrite_bitmap, 0xff, PAGE_SIZE);
 
 	memset(vmx_io_bitmap_a, 0xff, PAGE_SIZE);
+
+	ptr = (uint8_t*) vmx_io_bitmap_a;
+
+	ptr[12] = 0; // 0x60 through 0x67 (0x60 and 0x64 for keyboard, 0x62 and 0x66 for EC data/cmd)
+	ptr[64] = 0; // 0x200 through 0x207 (more EC stuff)
+
+	// 0x800 to 0x9ff
+	for (j = 256; j < 320; j++) {
+		ptr[j] = 0;
+	}
+
 	memset(vmx_io_bitmap_b, 0xff, PAGE_SIZE);
 
 	if (setup_vmcs_config(&vmcs_config) < 0) {

@@ -1875,7 +1875,7 @@
 				};
 			};
 
-			dsi0: qcom,mdss_dsi_ctrl0@ae94000 {
+			dsi0: dsi@ae94000 {
 				compatible = "qcom,mdss-dsi-ctrl";
 				reg = <0 0x0ae94000 0 0x400>;
 				reg-names = "dsi_ctrl";
@@ -1899,8 +1899,7 @@
 				phys = <&dsi0_phy>;
 				phy-names = "dsi";
 
-				#address-cells = <1>;
-				#size-cells = <0>;
+				status = "disabled";
 
 				ports {
 					#address-cells = <1>;
@@ -1921,7 +1920,7 @@
 				};
 			};
 
-			dsi0_phy: dsi-phy0@ae94400 {
+			dsi0_phy: dsi-phy@ae94400 {
 				compatible = "qcom,dsi-phy-10nm";
 				reg = <0 0x0ae94400 0 0x200>,
 				      <0 0x0ae94600 0 0x280>,
@@ -1936,6 +1935,7 @@
 				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>;
 				clock-names = "iface";
 
+				status = "disabled";
 			};
 		};
 

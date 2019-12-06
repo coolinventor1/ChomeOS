@@ -537,6 +537,15 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 		return;
 	}
 
+	{
+		u8 data;
+
+		drm_dp_dpcd_readb(&pdata->aux, DP_MAX_LINK_RATE, &data);
+		pr_info("DOUG: DP_MAX_LINK_RATE=%d\n", (int)data);
+		drm_dp_dpcd_readb(&pdata->aux, DP_MAX_LANE_COUNT, &data);
+		pr_info("DOUG: DP_MAX_LANE_COUNT=%d\n", (int)data);
+	}
+
 	/**
 	 * The SN65DSI86 only supports ASSR Display Authentication method and
 	 * this method is enabled by default. An eDP panel must support this

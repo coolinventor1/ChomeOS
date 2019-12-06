@@ -457,7 +457,9 @@ static void ti_sn_bridge_set_dsi_dp_rate(struct ti_sn_bridge *pdata)
 		if (ti_sn_bridge_dp_rate_lut[i] > dp_rate_mhz)
 			break;
 
-	pr_info("DOUG: DP_DATARATE(i)=%d\n", (int)DP_DATARATE(i));
+	i = 4;
+
+	pr_info("DOUG: i=%d\n", (int)i);
 	regmap_update_bits(pdata->regmap, SN_DATARATE_CONFIG_REG,
 			   DP_DATARATE_MASK, DP_DATARATE(i));
 }

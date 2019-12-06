@@ -333,7 +333,10 @@ static int ti_sn_bridge_attach(struct drm_bridge *bridge)
 	pdata->dsi = dsi;
 
 	/* attach panel to bridge */
-	drm_panel_attach(pdata->panel, &pdata->connector);
+	ret = drm_panel_attach(pdata->panel, &pdata->connector);
+	if (ret) {
+		pr_info("DOUG: drm_panel_attach failed!!! %d", ret);
+	}
 
 	return 0;
 

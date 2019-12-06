@@ -1220,12 +1220,12 @@ hp_i2c: &i2c9 {
 
 	sd_cd_od: sd-cd-od {
 		pinmux {
-			pins = "gpio44";
+			pins = "gpio69";
 			function = "gpio";
 		};
 
 		pinconf {
-			pins = "gpio44";
+			pins = "gpio69";
 			bias-pull-up;
 		};
 	};

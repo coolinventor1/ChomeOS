@@ -17,6 +17,7 @@
 / {
 	aliases {
 		hsuart0 = &uart3;
+		i2c5 = &ap_sar_sensor_i2c;
 		serial0 = &uart8;
 	};
 
@@ -121,6 +122,21 @@
 		power-supply = <&ppvar_sys>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ap_edp_bklten>;
+	};
+
+	/* Pins are swapped, so use bitbang */
+	ap_sar_sensor_i2c: i2c5-bb {
+		compatible = "i2c-gpio";
+
+		sda-gpios = <&tlmm 25 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		scl-gpios = <&tlmm 26 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c5_bb_default>;
+		i2c-gpio,delay-us = <2>;	/* ~100 kHz */
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		clock-frequency = <400000>; /* TODO: Confirm and add i2c device */
 	};
 
 	panel: panel {
@@ -285,6 +301,10 @@
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1800000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+
+			/* TODO: Until sar sensor driver is there */
+			regulator-always-on;
+			regulator-boot-on;
 		};
 
 		pp1800_alc5682:
@@ -536,11 +556,6 @@ ap_ts_pen_1v8: &i2c4 {
 	};
 };
 
-ap_sar_sensor_i2c: &i2c5 {
-	status = "okay";
-	clock-frequency = <400000>; /* TODO: Confirm and add i2c device */
-};
-
 ap_tp_i2c: &i2c7 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -778,6 +793,7 @@ hp_i2c: &i2c9 {
 	};
 };
 
+/* Leave this here in case we do rework and unswap */
 &qup_i2c5_default {
 	pinconf {
 		pins = "gpio25", "gpio26";
@@ -1102,6 +1118,21 @@ hp_i2c: &i2c9 {
 			pins = "gpio28";
 			/* TODO: confirm we want internal pull down */
 			bias-pull-down;
+		};
+	};
+
+	i2c5_bb_default: i2c5-bb-default {
+		pinconf {
+			pins = "gpio25", "gpio26";
+			drive-strength = <2>;
+
+			/* Has external pullup */
+			bias-disable;
+		};
+
+		pinmux {
+			pins = "gpio25", "gpio26";
+			function = "gpio";
 		};
 	};
 

@@ -615,22 +615,6 @@
 				status = "disabled";
 			};
 
-			spi0_bb: spi0-bb {
-				compatible = "spi-gpio";
-				status = "disabled";
-
-				#address-cells = <0x1>;
-				#size-cells = <0x0>;
-
-				gpio-sck = <&tlmm 36 0>;
-				gpio-miso = <&tlmm 34 0>;
-				gpio-mosi = <&tlmm 35 0>;
-				cs-gpios = <&tlmm 37 0>;
-				num-chipselects = <1>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&spi0_bb_default>;
-			};
-
 			uart0: serial@880000 {
 				compatible = "qcom,geni-uart";
 				reg = <0 0x00880000 0 0x4000>;
@@ -687,19 +671,6 @@
 				pinctrl-names = "default";
 				pinctrl-0 = <&qup_i2c2_default>;
 				interrupts = <GIC_SPI 603 IRQ_TYPE_LEVEL_HIGH>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				status = "disabled";
-			};
-
-			i2c2_bb: i2c2-bb {
-				compatible = "i2c-gpio";
-
-				sda-gpios = <&tlmm 15 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				scl-gpios = <&tlmm 16 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&i2c2_bb_default>;
-				i2c-gpio,delay-us = <2>;	/* ~100 kHz */
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";
@@ -766,19 +737,6 @@
 				status = "disabled";
 			};
 
-			i2c4_bb: i2c4-bb {
-				compatible = "i2c-gpio";
-
-				sda-gpios = <&tlmm 115 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				scl-gpios = <&tlmm 116 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&i2c4_bb_default>;
-				i2c-gpio,delay-us = <2>;	/* ~100 kHz */
-				#address-cells = <1>;
-				#size-cells = <0>;
-				status = "disabled";
-			};
-
 			uart4: serial@890000 {
 				compatible = "qcom,geni-uart";
 				reg = <0 0x00890000 0 0x4000>;
@@ -798,19 +756,6 @@
 				pinctrl-names = "default";
 				pinctrl-0 = <&qup_i2c5_default>;
 				interrupts = <GIC_SPI 606 IRQ_TYPE_LEVEL_HIGH>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				status = "disabled";
-			};
-
-			i2c5_bb: i2c5-bb {
-				compatible = "i2c-gpio";
-
-				sda-gpios = <&tlmm 25 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				scl-gpios = <&tlmm 26 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&i2c5_bb_default>;
-				i2c-gpio,delay-us = <2>;	/* ~100 kHz */
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";
@@ -878,22 +823,6 @@
 				status = "disabled";
 			};
 
-			spi6_bb: spi6-bb {
-				compatible = "spi-gpio";
-				status = "disabled";
-
-				#address-cells = <0x1>;
-				#size-cells = <0x0>;
-
-				gpio-sck = <&tlmm 61 0>;
-				gpio-miso = <&tlmm 59 0>;
-				gpio-mosi = <&tlmm 60 0>;
-				cs-gpios = <&tlmm 62 0>;
-				num-chipselects = <1>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&spi6_bb_default>;
-			};
-
 			uart6: serial@a80000 {
 				compatible = "qcom,geni-uart";
 				reg = <0 0x00a80000 0 0x4000>;
@@ -913,19 +842,6 @@
 				pinctrl-names = "default";
 				pinctrl-0 = <&qup_i2c7_default>;
 				interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				status = "disabled";
-			};
-
-			i2c7_bb: i2c7-bb {
-				compatible = "i2c-gpio";
-
-				sda-gpios = <&tlmm 6 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				scl-gpios = <&tlmm 7 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&i2c7_bb_default>;
-				i2c-gpio,delay-us = <2>;	/* ~100 kHz */
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";
@@ -987,19 +903,6 @@
 				pinctrl-names = "default";
 				pinctrl-0 = <&qup_i2c9_default>;
 				interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
-				#address-cells = <1>;
-				#size-cells = <0>;
-				status = "disabled";
-			};
-
-			i2c9_bb: i2c9-bb {
-				compatible = "i2c-gpio";
-
-				sda-gpios = <&tlmm 46 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				scl-gpios = <&tlmm 47 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&i2c9_bb_default>;
-				i2c-gpio,delay-us = <2>;	/* ~100 kHz */
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";
@@ -1189,13 +1092,6 @@
 				};
 			};
 
-			i2c2_bb_default: i2c2-bb-default {
-				pinmux {
-					pins = "gpio15", "gpio16";
-					function = "gpio";
-				};
-			};
-
 			qup_i2c3_default: qup-i2c3-default {
 				pinmux {
 					pins = "gpio38", "gpio39";
@@ -1210,24 +1106,10 @@
 				};
 			};
 
-			i2c4_bb_default: i2c4-bb-default {
-				pinmux {
-					pins = "gpio115", "gpio116";
-					function = "gpio";
-				};
-			};
-
 			qup_i2c5_default: qup-i2c5-default {
 				pinmux {
 					pins = "gpio25", "gpio26";
 					function = "qup05";
-				};
-			};
-
-			i2c5_bb_default: i2c5-bb-default {
-				pinmux {
-					pins = "gpio25", "gpio26";
-					function = "gpio";
 				};
 			};
 
@@ -1245,13 +1127,6 @@
 				};
 			};
 
-			i2c7_bb_default: i2c7-bb-default {
-				pinmux {
-					pins = "gpio6", "gpio7";
-					function = "gpio";
-				};
-			};
-
 			qup_i2c8_default: qup-i2c8-default {
 				pinmux {
 					pins = "gpio42", "gpio43";
@@ -1263,13 +1138,6 @@
 				pinmux {
 					pins = "gpio46", "gpio47";
 					function = "qup13";
-				};
-			};
-
-			i2c9_bb_default: i2c9-bb-default {
-				pinmux {
-					pins = "gpio46", "gpio47";
-					function = "gpio";
 				};
 			};
 
@@ -1292,34 +1160,6 @@
 					pins = "gpio34", "gpio35",
 					       "gpio36", "gpio37";
 					function = "qup00";
-				};
-			};
-
-			spi0_bb_default: spi0-bb-default {
-				pinmux {
-					pins = "gpio34", "gpio35",
-					       "gpio36", "gpio37";
-					function = "gpio";
-				};
-				cs {
-					pins = "gpio37";
-					bias-disable;
-					output-high;
-				};
-				clk {
-					pins = "gpio36";
-					bias-pull-down;
-					output-low;
-				};
-				miso {
-					pins = "gpio34";
-					bias-pull-down;
-					input-enable;
-				};
-				mosi {
-					pins = "gpio35";
-					bias-pull-down;
-					output-low;
 				};
 			};
 
@@ -1354,34 +1194,6 @@
 					       "gpio61", "gpio62",
 					       "gpio68", "gpio72";
 					function = "qup10";
-				};
-			};
-
-			spi6_bb_default: spi6-bb-default {
-				pinmux {
-					pins = "gpio59", "gpio60",
-					       "gpio61", "gpio62";
-					function = "gpio";
-				};
-				cs {
-					pins = "gpio62";
-					bias-disable;
-					output-high;
-				};
-				clk {
-					pins = "gpio61";
-					bias-pull-down;
-					output-low;
-				};
-				miso {
-					pins = "gpio59";
-					bias-pull-down;
-					input-enable;
-				};
-				mosi {
-					pins = "gpio60";
-					bias-pull-down;
-					output-low;
 				};
 			};
 

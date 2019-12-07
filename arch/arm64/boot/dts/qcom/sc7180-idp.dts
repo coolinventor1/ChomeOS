@@ -479,9 +479,8 @@
 
 	vdda-supply = <&vreg_l3c_1p2>;
 
-	panel@0 {
+	panel {
 		compatible = "visionox,rm69299-1080p-display";
-		reg = <0>;
 
 		vdda-supply = <&vreg_l8c_1p8>;
 		vdd3p3-supply = <&vreg_l18a_2p8>;

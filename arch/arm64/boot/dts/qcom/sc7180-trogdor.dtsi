@@ -558,7 +558,7 @@ ap_ts_pen_1v8: &i2c4 {
 
 ap_tp_i2c: &i2c7 {
 	status = "okay";
-	clock-frequency = <400000>;
+	clock-frequency = <100000>;
 	trackpad@15 {
 		compatible = "elan,ekth3000";
 		reg = <0x15>;

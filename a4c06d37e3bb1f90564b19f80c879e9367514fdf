@@ -46,6 +46,30 @@
       "revId": "a4c06d37e3bb1f90564b19f80c879e9367514fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9eea16_f2084ebb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-08T17:53:30Z",
+      "side": 1,
+      "message": "I guess lcd_pp3300 is the pp3300_panel in schematic.  The diagram has a \"EN\".  But the DTS here doesn\u0027t have.  How could I tell whether pp3300_panel and DA7219_VDD_MIC are identical or not?\n\n(schematic: https://drive.google.com/file/d/1xS0rHEyJf14OBUibgjyhjoD454f50nvc/view)",
+      "parentUuid": "134bdb6b_16aff57d",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "a4c06d37e3bb1f90564b19f80c879e9367514fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

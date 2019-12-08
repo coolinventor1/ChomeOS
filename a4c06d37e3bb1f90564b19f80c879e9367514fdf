@@ -22,6 +22,30 @@
       "revId": "a4c06d37e3bb1f90564b19f80c879e9367514fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134bdb6b_16aff57d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-08T16:25:20Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "3af39f1e_6c409c68",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "a4c06d37e3bb1f90564b19f80c879e9367514fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -587,6 +587,7 @@
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
+			iommus = <&apps_smmu 0x40 0x2>;
 			status = "disabled";
 
 			i2c0: i2c@880000 {

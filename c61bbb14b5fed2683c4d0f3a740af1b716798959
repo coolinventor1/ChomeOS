@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c046f633_ee7178c7",
+        "filename": "drivers/power/supply/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-09T23:23:15Z",
+      "side": 1,
+      "message": "Benson: I think it might not be right to have a \"depends on\" here. The CHARGER_CROS_USBPD driver should compile and function even if the CROS_EC_USBPD_NOTIFY driver isn\u0027t compiled in. WDYT?",
+      "range": {
+        "startLine": 640,
+        "startChar": 1,
+        "endLine": 640,
+        "endChar": 32
+      },
+      "revId": "c61bbb14b5fed2683c4d0f3a740af1b716798959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

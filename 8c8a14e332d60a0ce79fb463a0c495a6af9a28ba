@@ -22,6 +22,23 @@
       "revId": "8c8a14e332d60a0ce79fb463a0c495a6af9a28ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b2a673_104dd5c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2019-12-09T05:55:42Z",
+      "side": 1,
+      "message": "Missing BUG and TEST",
+      "revId": "8c8a14e332d60a0ce79fb463a0c495a6af9a28ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

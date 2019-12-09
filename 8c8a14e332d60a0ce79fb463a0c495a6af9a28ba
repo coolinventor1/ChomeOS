@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39f42ed5_e7a6f41e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2019-12-09T05:54:56Z",
+      "side": 1,
+      "message": "FROMLIST: drm/edid:\n\nYou need to add FROMLIST before the title and you need to add the upstream review patch link for tracking.\nPlease refer to the doc: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "8c8a14e332d60a0ce79fb463a0c495a6af9a28ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

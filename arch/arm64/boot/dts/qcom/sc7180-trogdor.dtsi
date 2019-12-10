@@ -681,6 +681,7 @@ hp_i2c: &i2c9 {
 	status = "okay";
 	cros_ec_fp: ec@0 {
 		compatible = "google,cros-ec-spi";
+		status = "disabled";
 		reg = <0>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;

@@ -1,0 +1,23 @@
+Google Chrome OS EC(Embedded Controller) PD Event notifier
+
+Chrome OS devices have an Embedded Controller(EC) which controls Power Delivery (PD)
+functions. The EC delivers notifications to the host system for PD related events.
+This node is intended to allow the host to receive these event notifications.
+
+The node for this device should be under a cros-ec node like google,cros-ec-spi.
+
+Required properties:
+- compatible: "google,cros-ec-pd-update"
+
+Example:
+&spi5 {
+	cros_ec: ec@0 {
+		compatible = "google,cros-ec-spi";
+
+		...
+
+		pdupdate {
+			compatible = "google,cros-ec-pd-update";
+		};
+	};
+};

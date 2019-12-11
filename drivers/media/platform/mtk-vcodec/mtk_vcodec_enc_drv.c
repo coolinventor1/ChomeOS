@@ -341,15 +341,16 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 			goto err_res;
 		}
 		disable_irq(dev->enc_lt_irq); /* VENC_LT */
+		snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s_%s",
+			"[MTK_V4L2_VENC]", "LT");
+	} else {
+		snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
+			"[MTK_V4L2_VENC]");
 	}
 
 	mutex_init(&dev->enc_mutex);
 	mutex_init(&dev->dev_mutex);
 	spin_lock_init(&dev->irqlock);
-
-	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
-		 "[MTK_V4L2_VENC]");
-
 	ret = v4l2_device_register(&pdev->dev, &dev->v4l2_dev);
 	if (ret) {
 		mtk_v4l2_err("v4l2_device_register err=%d", ret);
@@ -373,9 +374,12 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	vfd_enc->vfl_dir        = VFL_DIR_M2M;
 	vfd_enc->device_caps	= V4L2_CAP_VIDEO_M2M_MPLANE |
 					V4L2_CAP_STREAMING;
-
-	snprintf(vfd_enc->name, sizeof(vfd_enc->name), "%s",
-		 MTK_VCODEC_ENC_NAME);
+	if (dev->venc_pdata->has_lt_irq)
+		snprintf(vfd_enc->name, sizeof(vfd_enc->name), "%s_%s",
+			MTK_VCODEC_ENC_NAME, "lt");
+	else
+		snprintf(vfd_enc->name, sizeof(vfd_enc->name), "%s",
+			MTK_VCODEC_ENC_NAME);
 	video_set_drvdata(vfd_enc, dev);
 	dev->vfd_enc = vfd_enc;
 	platform_set_drvdata(pdev, dev);
@@ -423,6 +427,17 @@ err_res:
 
 static const struct mtk_vcodec_enc_pdata mt8173_pdata = {
 	.chip = MTK_MT8173,
+	.has_lt_irq = false,
+	.capture_formats = mtk_video_formats_capture_mt8173,
+	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_mt8173),
+	.output_formats = mtk_video_formats_output_mt8173,
+	.num_output_formats = ARRAY_SIZE(mtk_video_formats_output_mt8173),
+	.min_bitrate = 1,
+	.max_bitrate = 4000000,
+};
+
+static const struct mtk_vcodec_enc_pdata mt8173_vp8_pdata = {
+	.chip = MTK_MT8173,
 	.has_lt_irq = true,
 	.capture_formats = mtk_video_formats_capture_mt8173,
 	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_mt8173),
@@ -431,6 +446,7 @@ static const struct mtk_vcodec_enc_pdata mt8173_pdata = {
 	.min_bitrate = 1,
 	.max_bitrate = 4000000,
 };
+
 
 static const struct mtk_vcodec_enc_pdata mt8183_pdata = {
 	.chip = MTK_MT8183,
@@ -446,7 +462,8 @@ static const struct mtk_vcodec_enc_pdata mt8183_pdata = {
 };
 
 static const struct of_device_id mtk_vcodec_enc_match[] = {
-	{.compatible = "mediatek,mt8173-vcodec-enc", .data = &mt8173_pdata},
+	{.compatible = "mtk,mt8173-avc-enc", .data = &mt8173_pdata},
+	{.compatible = "mtk,mt8173-vp8-enc", .data = &mt8173_vp8_pdata},
 	{.compatible = "mediatek,mt8183-vcodec-enc", .data = &mt8183_pdata},
 	{},
 };

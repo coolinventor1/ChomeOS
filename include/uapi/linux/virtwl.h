@@ -28,6 +28,8 @@ struct virtwl_ioctl_new {
 	int fd; /* return fd */
 	__u32 flags; /* currently always 0 */
 	union {
+		/* index of socket if type == VIRTWL_IOCTL_NEW_CTX */
+		__u32 index;
 		/* size of allocation if type == VIRTWL_IOCTL_NEW_ALLOC */
 		__u32 size;
 		/* buffer description if type == VIRTWL_IOCTL_NEW_DMABUF */

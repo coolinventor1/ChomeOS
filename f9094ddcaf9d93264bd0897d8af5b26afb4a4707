@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8253a0a6_d4d4e3d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-12T00:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902c23ac_289b8375",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "f9094ddcaf9d93264bd0897d8af5b26afb4a4707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13104d29_34b1a3c2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ed86226d_548fe26c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-12T00:07:36Z",
+      "side": 1,
+      "message": "Saw stuff on the serial port, but not all the way booted; updated.",
+      "parentUuid": "13104d29_34b1a3c2",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "f9094ddcaf9d93264bd0897d8af5b26afb4a4707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e37976d_b267f934",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-12T00:02:17Z",
       "side": 1,
       "message": "This is the change id from \u0027CHROMIUM: config: Add SC7180 stuff for Qualcomm/generic\u0027 from the sandbox, better use a new one to avoid confusing our tools. Then again, gerrit now already knows this change id, it might be more practical to change the change id of the other patch in the next sandbox.",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "f9094ddcaf9d93264bd0897d8af5b26afb4a4707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81dff9d_2ce05a8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-12T00:07:36Z",
+      "side": 1,
+      "message": "Oops.  Kept it the same.  Sorry about that.",
+      "parentUuid": "2e37976d_b267f934",
       "range": {
         "startLine": 29,
         "startChar": 11,

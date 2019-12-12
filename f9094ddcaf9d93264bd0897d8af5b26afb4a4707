@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "13104d29_34b1a3c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-12T00:03:08Z",
+      "side": 1,
+      "message": "nit: do you actually get that far?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "f9094ddcaf9d93264bd0897d8af5b26afb4a4707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e37976d_b267f934",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

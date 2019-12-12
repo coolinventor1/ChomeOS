@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3cd33b3_7773b728",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-12-12T22:00:52Z",
+      "side": 1,
+      "message": "Pick a lane: either label this CHROMIUM (and why) or send it upstream and give it a FROMLIST label.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "f4a8024d9df3c628e5b96c9d76aa9432f1960348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01a5eca_c595ccd2",
+        "filename": "drivers/net/wireless/realtek/rtw88/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-12-12T22:00:52Z",
+      "side": 1,
+      "message": "It\u0027s a little odd that you\u0027re using the RC (rate control) field for this. Other drivers in similar situations seem to have used max_tid_amsdu_len instead.",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "f4a8024d9df3c628e5b96c9d76aa9432f1960348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

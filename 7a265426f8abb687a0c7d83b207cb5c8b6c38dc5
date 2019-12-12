@@ -22,6 +22,30 @@
       "revId": "7a265426f8abb687a0c7d83b207cb5c8b6c38dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873b1530_be1bdbfc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-12T00:15:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4525dfa_f90d955a",
+      "range": {
+        "startLine": 1042,
+        "startChar": 17,
+        "endLine": 1042,
+        "endChar": 56
+      },
+      "revId": "7a265426f8abb687a0c7d83b207cb5c8b6c38dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

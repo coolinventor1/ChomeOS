@@ -51,6 +51,24 @@
       "revId": "285d9848384a244b1beeee9158fb36124ffced22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd718d6_bfc3c018",
+        "filename": "block/blk-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1384904
+      },
+      "writtenOn": "2019-12-13T05:19:08Z",
+      "side": 1,
+      "message": "double checked simulator code: http://google3/cloud/cluster/testing/e2e_test/persistentdisk/simulate_db.c?l\u003d108\u0026rcl\u003d244258353 markBlockAtomic is called for each kPageSizeBytes(16kB), and each write is npages * kPageSizeBytes. So every write contains multiple(npages) 16kB and multiple cookies.\nSo if every write maps to one bio, then that\u0027s the place we need to fix.",
+      "parentUuid": "c4153ab5_25aeaf96",
+      "revId": "285d9848384a244b1beeee9158fb36124ffced22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

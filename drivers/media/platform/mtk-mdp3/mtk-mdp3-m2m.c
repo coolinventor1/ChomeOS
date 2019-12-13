@@ -114,11 +114,11 @@ static void mdp_m2m_worker(struct work_struct *work)
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
-	mdp_set_src_config(&param.inputs[0], frame, &src_vb->vb2_buf);
+	mdp_set_src_config(&param.inputs[0], frame, src_vb);
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
-	mdp_set_dst_config(&param.outputs[0], frame, &dst_vb->vb2_buf);
+	mdp_set_dst_config(&param.outputs[0], frame, dst_vb);
 
 	dst_vb->vb2_buf.timestamp = src_vb->vb2_buf.timestamp;
 	param.timestamp = src_vb->vb2_buf.timestamp;
@@ -813,4 +813,3 @@ void mdp_m2m_job_finish(struct mdp_m2m_ctx *ctx)
 
 	mdp_m2m_process_done(ctx, vb_state);
 }
-

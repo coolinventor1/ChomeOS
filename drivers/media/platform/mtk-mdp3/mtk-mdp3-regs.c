@@ -599,7 +599,7 @@ static u32 mdp_fmt_get_plane_size(const struct mdp_format *fmt,
 }
 
 static void mdp_prepare_buffer(struct img_image_buffer *b,
-			       struct mdp_frame *frame, struct vb2_buffer *vb)
+			struct mdp_frame *frame, struct vb2_v4l2_buffer *vb)
 {
 	struct v4l2_pix_format_mplane *pix_mp = &frame->format.fmt.pix_mp;
 	unsigned int i;
@@ -614,7 +614,15 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 		b->format.plane_fmt[i].size =
 			mdp_fmt_get_plane_size(frame->mdp_fmt, stride,
 					       pix_mp->height, i);
-		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i);
+		/*
+		 * TODO(crbug.com/901264): The way to pass an offset within a
+		 * DMA-buf is not defined in V4L2 specification, so we abuse
+		 * data_offset for now. Fix it when we have the right interface,
+		 * including any necessary validation and potential alignment
+		 * issues.
+		 */
+		b->iova[i] = vb2_dma_contig_plane_dma_addr(&vb->vb2_buf, i) +
+			vb->planes[i].data_offset;
 	}
 	for (; i < MDP_COLOR_GET_PLANE_COUNT(b->format.colorformat); ++i) {
 		u32 stride = mdp_fmt_get_stride_contig(frame->mdp_fmt,
@@ -630,7 +638,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 }
 
 void mdp_set_src_config(struct img_input *in,
-			struct mdp_frame *frame, struct vb2_buffer *vb)
+			struct mdp_frame *frame, struct vb2_v4l2_buffer *vb)
 {
 	in->buffer.format.width = frame->format.fmt.pix_mp.width;
 	in->buffer.format.height = frame->format.fmt.pix_mp.height;
@@ -690,7 +698,7 @@ static void mdp_set_orientation(struct img_output *out,
 }
 
 void mdp_set_dst_config(struct img_output *out,
-			struct mdp_frame *frame, struct vb2_buffer *vb)
+			struct mdp_frame *frame, struct vb2_v4l2_buffer *vb)
 {
 	out->buffer.format.width = frame->compose.width;
 	out->buffer.format.height = frame->compose.height;
@@ -736,4 +744,3 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 
 	return 0;
 }
-

@@ -365,11 +365,10 @@ int mdp_check_scaling_ratio(const struct v4l2_rect *crop,
 			    const struct v4l2_rect *compose, s32 rotation,
 	const struct mdp_limit *limit);
 void mdp_set_src_config(struct img_input *in,
-			struct mdp_frame *frame, struct vb2_buffer *vb);
+			struct mdp_frame *frame, struct vb2_v4l2_buffer *vb);
 void mdp_set_dst_config(struct img_output *out,
-			struct mdp_frame *frame, struct vb2_buffer *vb);
+			struct mdp_frame *frame, struct vb2_v4l2_buffer *vb);
 
 int mdp_frameparam_init(struct mdp_frameparam *param);
 
 #endif  /* __MTK_MDP3_REGS_H__ */
-

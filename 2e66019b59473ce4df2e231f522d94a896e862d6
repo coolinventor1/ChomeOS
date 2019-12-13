@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ba7a437_839d8d94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-13T17:34:15Z",
+      "side": 1,
+      "message": "Makes sense as\n\"soc: mediatek: cmdq: fixup wrong input order of write api\" below was already merged here:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1963312\n\n(and then I added a bunch of other changes that appear to conflict)",
+      "revId": "2e66019b59473ce4df2e231f522d94a896e862d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

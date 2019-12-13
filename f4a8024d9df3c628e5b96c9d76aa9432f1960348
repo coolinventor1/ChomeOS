@@ -117,6 +117,30 @@
       "revId": "f4a8024d9df3c628e5b96c9d76aa9432f1960348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76301c37_ed1e038d",
+        "filename": "drivers/net/wireless/realtek/rtw88/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-12-13T03:01:06Z",
+      "side": 1,
+      "message": "It\u0027s trade-off, because I\u0027ve also seen that latest kernel version allows driver to report if we want to aggregate AMSDU by ieee80211_ops::can_aggregate_in_amsdu. But then we need to further pick more patches into R79\u0027s 4.14 kernel, and R79 is branched a long time ago, I think we can switch to use ieee80211_ops::can_aggregate_in_amsdu() or something on ToT.",
+      "parentUuid": "62e69550_79efd51c",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "f4a8024d9df3c628e5b96c9d76aa9432f1960348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

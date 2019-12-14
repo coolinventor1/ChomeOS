@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c27d826b_74ae6a1c",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-12-14T01:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52605b2_52e462ea",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e1f74f6_12c123a8",
         "filename": "drivers/hwmon/pmbus/max20730.c",
         "patchSetId": 1
@@ -81,6 +105,24 @@
       "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dac75b9_19795aab",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-12-14T01:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8782a6b4_d09061a8",
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +170,30 @@
       "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e445b8b3_2333e29c",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-12-14T01:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4976ab39_2218290d",
+      "range": {
+        "startLine": 328,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 5
+      },
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

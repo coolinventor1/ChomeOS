@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "933b4888_71c51583",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2019-12-14T01:32:37Z",
+      "side": 1,
+      "message": "Redundant break?",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1f74f6_12c123a8",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2019-12-14T01:32:37Z",
+      "side": 1,
+      "message": "Looks like a case is missing here?",
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2403348b_089c6dae",
+        "filename": "drivers/hwmon/pmbus/max20730.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2019-12-14T01:32:37Z",
+      "side": 1,
+      "message": "Might be a dumb question; where is this pointer \u0027data\u0027 stored later? For example, a call like i2c_set_clientdata(client, data).",
+      "range": {
+        "startLine": 328,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 5
+      },
+      "revId": "7343cfb75c6896205204d5eb80d0e712eb7fb5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

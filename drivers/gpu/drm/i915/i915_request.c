@@ -66,7 +66,9 @@ static signed long i915_fence_wait(struct dma_fence *fence,
 				   bool interruptible,
 				   signed long timeout)
 {
-	return i915_request_wait(to_request(fence), interruptible, timeout);
+	return i915_request_wait(to_request(fence), 
+				 interruptible | I915_WAIT_BOOST, 
+				 timeout);
 }
 
 static void i915_fence_release(struct dma_fence *fence)

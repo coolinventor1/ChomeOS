@@ -40,6 +40,31 @@ DEFINE_EVENT(cpu, cpu_idle,
 	TP_ARGS(state, cpu_id)
 );
 
+TRACE_EVENT(cpu_idle_latency,
+
+	TP_PROTO(int state, unsigned int cpu_id, unsigned int enter_lat, unsigned int exit_lat),
+
+	TP_ARGS(state, cpu_id, enter_lat, exit_lat),
+
+	TP_STRUCT__entry(
+		__field(int, state)
+		__field(u32, cpu_id)
+		__field(u32, enter_lat)
+		__field(u32, exit_lat)
+	),
+
+	TP_fast_assign(
+		__entry->state		= state;
+		__entry->cpu_id		= cpu_id;
+		__entry->enter_lat	= enter_lat;
+		__entry->exit_lat	= exit_lat;
+	),
+
+	TP_printk("state=%d cpu_id=%u enter=%u exit=%u",
+		  __entry->state, __entry->cpu_id,
+		  __entry->enter_lat, __entry->exit_lat)
+);
+
 TRACE_EVENT(powernv_throttle,
 
 	TP_PROTO(int chip_id, const char *reason, int pmax),

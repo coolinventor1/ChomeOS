@@ -211,6 +211,49 @@ int cpuidle_complete_freeze(void)
 }
 #endif /* CONFIG_SUSPEND */
 
+#include <linux/arm-smccc.h>
+#include <asm/smp_plat.h>
+#include <asm/arch_timer.h>
+
+#define SMC_PMF_GET_TIMESTAMP_64        (0xC2000010)
+#define SMC_PSCI_VERSION		(0x84000000)
+
+#define PMF_IMPL_ID 			(0x41)
+#define PMF_SVC_ID_RT			(1)
+#define DEFINE_TID(_svcid, _tid)	((PMF_IMPL_ID << 24) | ((_svcid) << 10) | ((_tid) << 0))
+
+#define PMF_TID_RT_ENTER_LOW_PWR		DEFINE_TID(PMF_SVC_ID_RT, 2)
+#define PMF_TID_RT_EXIT_HW_LOW_PWR		DEFINE_TID(PMF_SVC_ID_RT, 3)
+#define PMF_TID_RT_ENTER_PSCI			DEFINE_TID(PMF_SVC_ID_RT, 0)
+
+static u64 _get_pmf_timestamp(unsigned long tid, unsigned int cpuid)
+{
+	struct arm_smccc_res res;
+	u64 mpidr = cpu_logical_map(cpuid);
+
+	arm_smccc_smc(SMC_PMF_GET_TIMESTAMP_64, tid, mpidr, 0, 0, 0, 0, 0, &res);
+
+	if (res.a0)
+		return 0;
+	else
+		return res.a1;
+}
+
+static u64 _get_current_timestamp(unsigned int cpuid)
+{
+	return arch_counter_get_cntpct();
+}
+
+static u64 _get_enter_end(unsigned int cpuid)
+{
+	return _get_pmf_timestamp(PMF_TID_RT_ENTER_LOW_PWR, cpuid);
+}
+
+static u64 _get_exit_begin(unsigned int cpuid)
+{
+	return _get_pmf_timestamp(PMF_TID_RT_EXIT_HW_LOW_PWR, cpuid);
+}
+
 /**
  * cpuidle_enter_state - enter the state and update stats
  * @dev: cpuidle device for this cpu
@@ -226,6 +269,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
 	bool broadcast = !!(target_state->flags & CPUIDLE_FLAG_TIMER_STOP);
 	ktime_t time_start, time_end;
 	s64 diff;
+	u64 t[4];
 
 	/*
 	 * Tell the time framework to switch to a broadcast timer because our
@@ -243,6 +287,8 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
 		broadcast = false;
 	}
 
+	t[0] = _get_current_timestamp(dev->cpu); /* enter_begin */
+
 	/* Take note of the planned idle state. */
 	sched_idle_set_state(target_state, index);
 
@@ -253,9 +299,17 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
 	entered_state = target_state->enter(dev, drv, index);
 	start_critical_timings();
 
+	t[3] = _get_current_timestamp(dev->cpu); /* exit_end */
+
 	sched_clock_idle_wakeup_event();
 	time_end = ns_to_ktime(local_clock());
 	trace_cpu_idle_rcuidle(PWR_EVENT_EXIT, dev->cpu);
+
+	t[1] = _get_enter_end(dev->cpu);	/* enter_end */
+	t[2] = _get_exit_begin(dev->cpu);	/* exit_begin */
+
+	if (entered_state > 0)
+		trace_cpu_idle_latency(entered_state, dev->cpu, t[1] - t[0], t[3] - t[2]);
 
 	/* The cpu is no longer idle or about to enter idle. */
 	sched_idle_set_state(NULL, -1);

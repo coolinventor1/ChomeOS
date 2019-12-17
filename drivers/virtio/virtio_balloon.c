@@ -19,6 +19,7 @@
 #include <linux/mount.h>
 #include <linux/magic.h>
 #include <linux/pseudo_fs.h>
+#include <linux/oom.h>
 
 /*
  * Balloon device works in 4K page units.  So each page is pointed to by
@@ -113,6 +114,9 @@ struct virtio_balloon {
 
 	/* To register a shrinker to shrink memory upon memory pressure */
 	struct shrinker shrinker;
+
+	/* To register a notifier block to free memory on OOM */
+	struct notifier_block oom_nb;
 };
 
 static struct virtio_device_id id_table[] = {
@@ -860,6 +864,54 @@ static int virtio_balloon_register_shrinker(struct virtio_balloon *vb)
 	return register_shrinker(&vb->shrinker);
 }
 
+static int virtio_balloon_oom_notify(struct notifier_block *self,
+				     unsigned long unused,
+				     void *arg)
+{
+	struct zone *zone;
+	unsigned long *freed = arg;
+	struct virtio_balloon *vb = container_of(self,
+						 struct virtio_balloon,
+						 oom_nb);
+
+	/* Stop inflating the balloon */
+	cancel_work_sync(&vb->update_balloon_size_work);
+
+	/* Free pages until all zones are above the min watermark. */
+	for_each_populated_zone(zone) {
+		unsigned long zone_free_target = (
+			min_wmark_pages(zone) + low_wmark_pages(zone)
+		) / 2;
+		unsigned long zone_free = zone_page_state(zone, NR_FREE_PAGES);
+
+		while (zone_free < zone_free_target && vb->num_pages > 0) {
+			/*
+			 * Free as many pages at once as possible, even if that
+			 * means going a bit over. Even if there is only one
+			 * page needed for this zone, the next page might not be
+			 * from this zone. It's OK to free a little extra, since
+			 * there's a good change we'll just OOM again.
+			 */
+			*freed += leak_balloon(vb,
+					       VIRTIO_BALLOON_ARRAY_PFNS_MAX);
+			zone_free = zone_page_state(zone, NR_FREE_PAGES);
+		}
+	}
+	update_balloon_size(vb);
+	return NOTIFY_OK;
+}
+
+static void virtio_balloon_unregister_oom_nb(struct virtio_balloon *vb)
+{
+	unregister_oom_notifier(&vb->oom_nb);
+}
+
+static int virtio_balloon_register_oom_nb(struct virtio_balloon *vb)
+{
+	vb->oom_nb.notifier_call = virtio_balloon_oom_notify;
+	return register_oom_notifier(&vb->oom_nb);
+}
+
 static int virtballoon_probe(struct virtio_device *vdev)
 {
 	struct virtio_balloon *vb;
@@ -944,12 +996,20 @@ static int virtballoon_probe(struct virtio_device *vdev)
 		if (err)
 			goto out_del_balloon_wq;
 	}
+	if (virtio_has_feature(vb->vdev,
+			VIRTIO_BALLOON_F_DEFLATE_ON_OOM_FOR_REALS)) {
+		err = virtio_balloon_register_oom_nb(vb);
+		if (err)
+			goto out_unregister_shrinker;
+	}
 	virtio_device_ready(vdev);
 
 	if (towards_target(vb))
 		virtballoon_changed(vdev);
 	return 0;
 
+out_unregister_shrinker:
+	virtio_balloon_unregister_shrinker(vb);
 out_del_balloon_wq:
 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
 		destroy_workqueue(vb->balloon_wq);
@@ -990,6 +1050,9 @@ static void virtballoon_remove(struct virtio_device *vdev)
 
 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
 		virtio_balloon_unregister_shrinker(vb);
+	if (virtio_has_feature(vb->vdev,
+			VIRTIO_BALLOON_F_DEFLATE_ON_OOM_FOR_REALS))
+		virtio_balloon_unregister_oom_nb(vb);
 	spin_lock_irq(&vb->stop_update_lock);
 	vb->stop_update = true;
 	spin_unlock_irq(&vb->stop_update_lock);
@@ -1057,6 +1120,7 @@ static unsigned int features[] = {
 	VIRTIO_BALLOON_F_DEFLATE_ON_OOM,
 	VIRTIO_BALLOON_F_FREE_PAGE_HINT,
 	VIRTIO_BALLOON_F_PAGE_POISON,
+	VIRTIO_BALLOON_F_DEFLATE_ON_OOM_FOR_REALS,
 };
 
 static struct virtio_driver virtio_balloon_driver = {

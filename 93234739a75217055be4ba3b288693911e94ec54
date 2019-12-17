@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "020c7f90_88fddf99",
+        "filename": "drivers/media/i2c/ov5695.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T11:44:57Z",
+      "side": 1,
+      "message": "Missing space.",
+      "range": {
+        "startLine": 997,
+        "startChar": 13,
+        "endLine": 997,
+        "endChar": 15
+      },
+      "revId": "93234739a75217055be4ba3b288693911e94ec54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "836a0ec1_829fbc72",
         "filename": "drivers/media/i2c/ov5695.c",
         "patchSetId": 1

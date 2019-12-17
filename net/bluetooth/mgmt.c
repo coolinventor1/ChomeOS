@@ -24,6 +24,7 @@
 
 /* Bluetooth HCI Management interface */
 
+#include <linux/delay.h>
 #include <linux/module.h>
 #include <asm/unaligned.h>
 
@@ -114,6 +115,7 @@ static const u16 mgmt_commands[] = {
 	MGMT_OP_GET_PHY_CONFIGURATION,
 	MGMT_OP_SET_PHY_CONFIGURATION,
 	MGMT_OP_SET_WAKE_CAPABLE,
+	MGMT_OP_SUSPEND_NOTIFIER,
 };
 
 static const u16 mgmt_events[] = {
@@ -1407,6 +1409,12 @@ static int set_discoverable(struct sock *sk, struct hci_dev *hdev, void *data,
 	if (!hci_dev_test_flag(hdev, HCI_CONNECTABLE)) {
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DISCOVERABLE,
 				      MGMT_STATUS_REJECTED);
+		goto failed;
+	}
+
+	if (hdev->suspend.advertising_paused) {
+		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DISCOVERABLE,
+				      MGMT_STATUS_BUSY);
 		goto failed;
 	}
 
@@ -3839,6 +3847,13 @@ void mgmt_start_discovery_complete(struct hci_dev *hdev, u8 status)
 	}
 
 	hci_dev_unlock(hdev);
+
+	/* Handle suspend notifier */
+	if (test_and_clear_bit(SUSPEND_UNPAUSE_DISCOVERY,
+			       hdev->suspend.tasks)) {
+		BT_DBG("Unpaused discovery");
+		mgmt_suspend_notifier_complete(hdev, status);
+	}
 }
 
 static bool discovery_type_is_valid(struct hci_dev *hdev, uint8_t type,
@@ -3896,6 +3911,13 @@ static int start_discovery_internal(struct sock *sk, struct hci_dev *hdev,
 
 	if (!discovery_type_is_valid(hdev, cp->type, &status)) {
 		err = mgmt_cmd_complete(sk, hdev->id, op, status,
+					&cp->type, sizeof(cp->type));
+		goto failed;
+	}
+
+	/* Can't start discovery when it is paused */
+	if (hdev->suspend.discovery_paused) {
+		err = mgmt_cmd_complete(sk, hdev->id, op, MGMT_STATUS_BUSY,
 					&cp->type, sizeof(cp->type));
 		goto failed;
 	}
@@ -4067,6 +4089,12 @@ void mgmt_stop_discovery_complete(struct hci_dev *hdev, u8 status)
 	}
 
 	hci_dev_unlock(hdev);
+
+	/* Handle suspend notifier */
+	if (test_and_clear_bit(SUSPEND_PAUSE_DISCOVERY, hdev->suspend.tasks)) {
+		BT_DBG("Paused discovery");
+		mgmt_suspend_notifier_complete(hdev, status);
+	}
 }
 
 static int stop_discovery(struct sock *sk, struct hci_dev *hdev, void *data,
@@ -4298,6 +4326,17 @@ static void set_advertising_complete(struct hci_dev *hdev, u8 status,
 	if (match.sk)
 		sock_put(match.sk);
 
+	/* Handle suspend notifier */
+	if (test_and_clear_bit(SUSPEND_PAUSE_ADVERTISING,
+			       hdev->suspend.tasks)) {
+		BT_DBG("Paused advertising");
+		mgmt_suspend_notifier_complete(hdev, status);
+	} else if (test_and_clear_bit(SUSPEND_UNPAUSE_ADVERTISING,
+				      hdev->suspend.tasks)) {
+		BT_DBG("Unpaused advertising");
+		mgmt_suspend_notifier_complete(hdev, status);
+	}
+
 	/* If "Set Advertising" was just disabled and instance advertising was
 	 * set up earlier, then re-enable multi-instance advertising.
 	 */
@@ -4348,6 +4387,10 @@ static int set_advertising(struct sock *sk, struct hci_dev *hdev, void *data,
 	if (cp->val != 0x00 && cp->val != 0x01 && cp->val != 0x02)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_ADVERTISING,
 				       MGMT_STATUS_INVALID_PARAMS);
+
+	if (hdev->suspend.advertising_paused)
+		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_ADVERTISING,
+				       MGMT_STATUS_BUSY);
 
 	hci_dev_lock(hdev);
 
@@ -4531,7 +4574,7 @@ static int set_scan_params(struct sock *sk, struct hci_dev *hdev,
 		hci_req_init(&req, hdev);
 
 		hci_req_add_le_scan_disable(&req);
-		hci_req_add_le_passive_scan(&req);
+		hci_req_add_le_passive_scan(&req, false);
 
 		hci_req_run(&req, NULL);
 	}
@@ -4775,6 +4818,207 @@ static int set_event_mask(struct sock *sk, struct hci_dev *hdev,
 		mgmt_pending_remove(cmd);
 
 failed:
+	hci_dev_unlock(hdev);
+	return err;
+}
+
+void mgmt_suspend_notifier_complete(struct hci_dev *hdev, u8 status)
+{
+	struct mgmt_pending_cmd *cmd;
+	unsigned long bit;
+
+	hci_dev_lock(hdev);
+
+	/* Only complete if there are no outstanding tasks or we timed out */
+	if (status != MGMT_STATUS_TIMEOUT) {
+		bit = find_first_bit(hdev->suspend.tasks, __SUSPEND_NUM_TASKS);
+		BT_DBG("Attempting complete and first bit is %u", bit);
+		if (bit != __SUSPEND_NUM_TASKS)
+			goto unlock;
+	} else {
+		status = MGMT_STATUS_SUCCESS;
+	}
+
+	cmd = pending_find_data(MGMT_OP_SUSPEND_NOTIFIER, hdev, NULL);
+	if (!cmd)
+		goto unlock;
+
+	cmd->cmd_complete(cmd, status);
+	mgmt_pending_remove(cmd);
+
+	/* Also cancel any scheduled suspend notifier timeout */
+	cancel_delayed_work(&hdev->suspend_timer);
+
+	/* Toggle suspended state */
+	hdev->suspend.is_suspended = !hdev->suspend.is_suspended;
+
+	BT_DBG("Completing suspend_notifier");
+
+unlock:
+	hci_dev_unlock(hdev);
+}
+
+static void suspend_req_complete(struct hci_dev *hdev, u8 status, u16 opcode)
+{
+	BT_DBG("Request complete opcode=0x%x, status=0x%x", opcode, status);
+
+	/* Expecting LE Set scan to return */
+	if (opcode == HCI_OP_LE_SET_SCAN_ENABLE &&
+	    test_and_clear_bit(SUSPEND_LE_SET_SCAN_ENABLE, hdev->suspend.tasks))
+		mgmt_suspend_notifier_complete(hdev, status);
+}
+
+static int suspend_notifier(struct sock *sk, struct hci_dev *hdev, void *data,
+			    u16 len)
+{
+	struct mgmt_pending_cmd *cmd;
+	struct mgmt_cp_suspend_notifier *cp = data;
+	struct hci_conn *conn;
+	struct hci_request req;
+	int err = 0;
+	int old_state;
+	bool is_suspended;
+
+	/* Shouldn't be calling suspend if powered down or powering down. */
+	if (!hdev_is_powered(hdev) || mgmt_powering_down(hdev))
+		return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_SUSPEND_NOTIFIER,
+					 MGMT_STATUS_REJECTED, NULL, 0);
+
+	hci_dev_lock(hdev);
+
+	if (pending_find(MGMT_OP_SUSPEND_NOTIFIER, hdev)) {
+		err = mgmt_cmd_complete(sk, hdev->id, MGMT_OP_SUSPEND_NOTIFIER,
+					MGMT_STATUS_BUSY, NULL, 0);
+		goto exit;
+	}
+
+	/* Check that suspend and resume notifiers are called in the right
+	 * state.
+	 */
+	is_suspended = hdev->suspend.is_suspended;
+	if ((cp->suspend_type == MGMT_SUSPEND_TYPE_PREPARE && is_suspended) ||
+	    (cp->suspend_type == MGMT_SUSPEND_TYPE_RESUME  && !is_suspended)) {
+		err = mgmt_cmd_complete(sk, hdev->id, MGMT_OP_SUSPEND_NOTIFIER,
+					MGMT_STATUS_BUSY, NULL, 0);
+		goto exit;
+	}
+
+	cmd = mgmt_pending_add(sk, MGMT_OP_SUSPEND_NOTIFIER, hdev, data, len);
+	if (!cmd) {
+		err = -ENOMEM;
+		goto exit;
+	}
+
+	cmd->cmd_complete = generic_cmd_complete;
+
+	/**
+	 * Pseudo-code for suspend
+	 *
+	 * - Pause discovery
+	 * - Pause advertising
+	 * - Classic: Set event filter wake capable devices and page scan.
+	 * - LE: Enable le passive scan with whitelist (allow_rpa = true).
+	 *       Scan should be at 20% duty cycle
+	 * - Soft disconnect all connected devices
+	 */
+	if (cp->suspend_type == MGMT_SUSPEND_TYPE_PREPARE) {
+		hci_req_init(&req, hdev);
+
+		/* Pause discovery if not already stopped */
+		old_state = hdev->discovery.state;
+		if (old_state != DISCOVERY_STOPPED) {
+			set_bit(SUSPEND_PAUSE_DISCOVERY, hdev->suspend.tasks);
+			hci_discovery_set_state(hdev, DISCOVERY_STOPPING);
+			queue_work(hdev->req_workqueue,
+				   &hdev->stop_discov_update);
+		}
+
+		hdev->suspend.discovery_paused = true;
+		hdev->suspend.discovery_old_state = old_state;
+
+		/* Stop advertising */
+		old_state = hci_dev_test_flag(hdev, HCI_ADVERTISING);
+		if (old_state) {
+			set_bit(SUSPEND_PAUSE_ADVERTISING, hdev->suspend.tasks);
+			cancel_delayed_work(&hdev->discov_off);
+			queue_delayed_work(hdev->req_workqueue,
+					   &hdev->discov_off, 0);
+		}
+
+		hdev->suspend.advertising_paused = true;
+		hdev->suspend.advertising_old_state = old_state;
+
+		/* Enable event filter for existing devices */
+		hci_req_set_event_filter(&req, false);
+
+		/* Enable passive scan at lower duty cycle */
+		hci_req_enable_le_suspend_scan(&req, true);
+
+		hdev->suspend.freeze_filters = true;
+
+		/* Run commands before disconnecting */
+		err = hci_req_run(&req, suspend_req_complete);
+
+		/* Soft disconnect everything (power off)*/
+		list_for_each_entry(conn, &hdev->conn_hash.list, list) {
+			hci_disconnect(conn, HCI_ERROR_REMOTE_POWER_OFF);
+		}
+
+		/* Prime the suspend timeout now */
+		schedule_delayed_work(&hdev->suspend_timer,
+				      SUSPEND_NOTIFIER_TIMEOUT);
+
+		goto exit;
+	}
+
+	/**
+	 * Pseudo-code for resume
+	 *
+	 * - Classic: Clear event filter
+	 * - LE: Reset passive/background scanning to normal
+	 * - Unpause advertising
+	 * - Unpause discovery
+	 */
+	if (cp->suspend_type == MGMT_SUSPEND_TYPE_RESUME) {
+		hci_req_init(&req, hdev);
+
+		hdev->suspend.freeze_filters = false;
+
+		/* Clear event filter */
+		hci_req_set_event_filter(&req, true);
+
+		/* Reset passive/background scanning to normal */
+		hci_req_enable_le_suspend_scan(&req, false);
+
+		/* TODO: Verify advertising is unpaused correctly */
+		hdev->suspend.advertising_paused = false;
+		if (hdev->suspend.advertising_old_state) {
+			set_bit(SUSPEND_UNPAUSE_ADVERTISING,
+				hdev->suspend.tasks);
+			hci_dev_set_flag(hdev, HCI_ADVERTISING);
+			queue_work(hdev->req_workqueue,
+				   &hdev->discoverable_update);
+			hdev->suspend.advertising_old_state = 0;
+		}
+
+		/* Unpause discovery */
+		hdev->suspend.discovery_paused = false;
+		if (hdev->suspend.discovery_old_state != DISCOVERY_STOPPED &&
+		    hdev->suspend.discovery_old_state != DISCOVERY_STOPPING) {
+			set_bit(SUSPEND_UNPAUSE_DISCOVERY, hdev->suspend.tasks);
+			hci_discovery_set_state(hdev, DISCOVERY_STARTING);
+			queue_work(hdev->req_workqueue,
+				   &hdev->start_discov_update);
+		}
+
+		err = hci_req_run(&req, suspend_req_complete);
+
+		/* Prime the resume timeout now */
+		schedule_delayed_work(&hdev->suspend_timer,
+				      SUSPEND_NOTIFIER_TIMEOUT);
+	}
+
+exit:
 	hci_dev_unlock(hdev);
 	return err;
 }
@@ -7200,6 +7444,7 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
 	{ get_phy_configuration,   MGMT_GET_PHY_CONFIGURATION_SIZE },
 	{ set_phy_configuration,   MGMT_SET_PHY_CONFIGURATION_SIZE },
 	{ set_wake_capable,	   MGMT_SET_WAKE_CAPABLE_SIZE },
+	{ suspend_notifier,	   MGMT_SUSPEND_NOTIFIER_SIZE },
 };
 
 void mgmt_index_added(struct hci_dev *hdev)

@@ -763,6 +763,16 @@ struct mgmt_cp_set_wake_capable {
 	u8 wake_capable;
 } __packed;
 
+#define MGMT_OP_SUSPEND_NOTIFIER			0x004C
+#define MGMT_SUSPEND_NOTIFIER_SIZE			1
+struct mgmt_cp_suspend_notifier {
+	__u8	suspend_type;
+} __packed;
+enum mgmt_suspend_notifier_type {
+	MGMT_SUSPEND_TYPE_PREPARE = 0,
+	MGMT_SUSPEND_TYPE_RESUME = 1,
+};
+
 #define MGMT_EV_CMD_COMPLETE		0x0001
 struct mgmt_ev_cmd_complete {
 	__le16	opcode;

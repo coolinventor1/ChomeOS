@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "69067fb1_e03d5ca8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "Isn\u0027t \"mediatek\" the prefix usually used upstream? Let\u0027s keep it that way.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 17,
+        "endLine": 1323,
+        "endChar": 20
+      },
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7be1500_4b16e335",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 1
@@ -13,6 +36,91 @@
       "writtenOn": "2019-12-17T03:14:41Z",
       "side": 1,
       "message": "Don\u0027t touch the file mode.",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0baf4ec_2602ba89",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "Btw, what does \"lt\" stands for here?",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcfe6e9c_4f65b1c6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "Maybe we can use more explicit names like MTK_V4L2_ENC_AVC and MTK_V4L2_ENC_VP8?",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fa214f_01b1dce6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "This should be renamed to mt8173_avc_pdata.",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337d3f60_845e8178",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "This formats array will include VP8, which I guess we don\u0027t want here?",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b8273d_f5e1270d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "Same here, this will include AVC as a valid capture format.",
       "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +161,23 @@
         "endLine": 465,
         "endChar": 54
       },
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce784733_e4ccef8b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T04:42:11Z",
+      "side": 1,
+      "message": "Is this enough to guarantee that the old \"mediatek,mt8183-vcodec-enc\" will keep working as expected?\n\nI think we should also update the bindings documentation to introduce the new compatible strings, and mention clearly that this older string should be considered deprecated.",
       "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

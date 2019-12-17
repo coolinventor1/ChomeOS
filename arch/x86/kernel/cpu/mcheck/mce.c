@@ -1659,6 +1659,10 @@ static int __mcheck_cpu_apply_quirks(struct cpuinfo_x86 *c)
 		 */
 		if (c->x86 == 0x15 && c->x86_model <= 0xf)
 			mce_flags.overflow_recov = 1;
+<<<<<<< HEAD   (dc47c0 CHROMIUM: rtw88: disable TX-AMSDU on 2.4G band)
+=======
+
+>>>>>>> BRANCH (bfb9e5 Linux 4.14.159)
 	}
 
 	if (c->x86_vendor == X86_VENDOR_INTEL) {

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2fa07f02_498eb05d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T09:34:34Z",
+      "side": 1,
+      "message": "I just kept this check that was in the original code, but indeed this should be prevented by design (although not hard-enforced). Let\u0027s remove this.",
+      "parentUuid": "ab8ae092_8979c218",
+      "revId": "cab13fd76d93d6e07a8404cdbe7c343ccf1a24cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bb7b828_74a629ce",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "cab13fd76d93d6e07a8404cdbe7c343ccf1a24cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c1b818_4c0c6cd2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-17T09:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb7b828_74a629ce",
+      "revId": "cab13fd76d93d6e07a8404cdbe7c343ccf1a24cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

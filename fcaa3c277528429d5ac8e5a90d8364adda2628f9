@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7be1500_4b16e335",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-17T03:14:41Z",
+      "side": 1,
+      "message": "Don\u0027t touch the file mode.",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35dcc733_4a75fdcc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-17T03:14:41Z",
+      "side": 1,
+      "message": "avoid the unnecessary change.",
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d115531e_46383983",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-17T03:14:41Z",
+      "side": 1,
+      "message": "avc_?",
+      "range": {
+        "startLine": 465,
+        "startChar": 53,
+        "endLine": 465,
+        "endChar": 54
+      },
+      "revId": "fcaa3c277528429d5ac8e5a90d8364adda2628f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

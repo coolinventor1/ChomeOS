@@ -367,17 +367,36 @@ vidioc_s_fmt_out_mplane(struct file *file, void *priv, struct v4l2_format *f)
 {
 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
 	struct hantro_ctx *ctx = fh_to_ctx(priv);
+	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx, f->type);
 	const struct hantro_fmt *formats;
 	unsigned int num_fmts;
+<<<<<<< HEAD   (13a9b8 FROMGIT: mmc: mediatek: fix CMD_TA to 2 for MT8173 HS200/HS4)
 	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx, f->type);
+=======
+>>>>>>> BRANCH (dc7122 Linux 5.4.4)
 	int ret;
 
+<<<<<<< HEAD   (13a9b8 FROMGIT: mmc: mediatek: fix CMD_TA to 2 for MT8173 HS200/HS4)
+=======
+	ret = vidioc_try_fmt_out_mplane(file, priv, f);
+	if (ret)
+		return ret;
+
+>>>>>>> BRANCH (dc7122 Linux 5.4.4)
 	if (!hantro_is_encoder_ctx(ctx)) {
 		struct vb2_queue *peer_vq;
 
 		if (vb2_is_streaming(vq))
 			return -EBUSY;
 
+		/*
+		 * In order to support dynamic resolution change,
+		 * the decoder admits a resolution change, as long
+		 * as the pixelformat remains. Can't be done if streaming.
+		 */
+		if (vb2_is_streaming(vq) || (vb2_is_busy(vq) &&
+		    pix_mp->pixelformat != ctx->src_fmt.pixelformat))
+			return -EBUSY;
 		/*
 		 * Since format change on the OUTPUT queue will reset
 		 * the CAPTURE queue, we can't allow doing so
@@ -388,13 +407,16 @@ vidioc_s_fmt_out_mplane(struct file *file, void *priv, struct v4l2_format *f)
 		if (vb2_is_busy(peer_vq))
 			return -EBUSY;
 	} else {
+<<<<<<< HEAD   (13a9b8 FROMGIT: mmc: mediatek: fix CMD_TA to 2 for MT8173 HS200/HS4)
+=======
+		/*
+		 * The encoder doesn't admit a format change if
+		 * there are OUTPUT buffers allocated.
+		 */
+>>>>>>> BRANCH (dc7122 Linux 5.4.4)
 		if (vb2_is_busy(vq))
 			return -EBUSY;
 	}
-
-	ret = vidioc_try_fmt_out_mplane(file, priv, f);
-	if (ret)
-		return ret;
 
 	formats = hantro_get_formats(ctx, &num_fmts);
 	ctx->vpu_src_fmt = hantro_find_format(formats, num_fmts,

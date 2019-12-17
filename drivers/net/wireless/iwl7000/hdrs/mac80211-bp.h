@@ -2167,6 +2167,7 @@ static inline size_t cfg80211_rekey_akm(struct cfg80211_gtk_rekey_data *data)
 }
 
 #if CFG80211_VERSION < KERNEL_VERSION(5,7,0)
+#ifndef CHROMIUM_CFG80211_HE_BSS_COLOR
 /**
  * struct cfg80211_he_bss_color - AP settings for BSS coloring
  *
@@ -2179,6 +2180,7 @@ struct cfg80211_he_bss_color {
 	bool disabled;
 	bool partial;
 };
+#endif
 
 /**
  * enum nl80211_tid_config - TID config state

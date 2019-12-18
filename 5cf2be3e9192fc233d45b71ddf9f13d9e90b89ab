@@ -70,6 +70,24 @@
       "revId": "5cf2be3e9192fc233d45b71ddf9f13d9e90b89ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef92e7ef_e53b4ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-18T13:50:44Z",
+      "side": 1,
+      "message": "Okay, that should be reasonable. Could you change the test to something like \"Face is detected in front camera preview.\"? Thanks.",
+      "parentUuid": "14db6ae8_95b0a797",
+      "revId": "5cf2be3e9192fc233d45b71ddf9f13d9e90b89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

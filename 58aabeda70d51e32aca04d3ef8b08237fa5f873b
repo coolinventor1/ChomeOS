@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260b6297_20a4dad5",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:06:08Z",
+      "side": 1,
+      "message": "mt8173 vp8",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "58aabeda70d51e32aca04d3ef8b08237fa5f873b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710b3512_6ef4109a",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:06:08Z",
+      "side": 1,
+      "message": "please use mediatek,",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "58aabeda70d51e32aca04d3ef8b08237fa5f873b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb2e2a4_7b942eb8",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:06:08Z",
+      "side": 1,
+      "message": "why there is no mt8183-venc node here?",
+      "revId": "58aabeda70d51e32aca04d3ef8b08237fa5f873b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a15922f_fa8171b8",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:06:08Z",
+      "side": 1,
+      "message": "Here also need change correspondingly.\n\nlist them:\nthe clocks needed by vp8 venc: \"venc_sel_src\", \"venc_sel\"\nthe clocks needed by avc venc:　\"venc_lt_sel_src\", \"venc_lt_sel\",",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "58aabeda70d51e32aca04d3ef8b08237fa5f873b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

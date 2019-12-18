@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c86d03a_321a9152",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-18T07:22:14Z",
+      "side": 1,
+      "message": "This is not a simple fixup (e.g. for compile failure or sync up with upstream). Please use a normal subject with the CHROMIUM: tag.",
+      "revId": "ffe49ea259c9700505c58728f53ef959dc8d91b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5940cd0d_e11e7dd8",
+        "filename": "include/linux/lsm_hooks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1241706
+      },
+      "writtenOn": "2019-12-18T21:49:01Z",
+      "side": 1,
+      "message": "The name of this project is called KTD (Container Threat Detection). The objective of the project is to provide special security features to GKE. The current design of KTD calls for kernel changes that are fundamentally not upstream-able (because of dependencies on some Google-specific stuff, among other things). These kernel changes take the form of a custom LSM. We decided that including these kernel changes in COS is ok for now, provided that proper control knobs are supported, in order to meet business requirements. go/crst has more details about the project.\n\nThis patch set is part of the KTD project.",
+      "parentUuid": "489cc8b7_5679e52b",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

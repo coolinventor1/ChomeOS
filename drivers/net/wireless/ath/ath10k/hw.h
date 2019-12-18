@@ -618,6 +618,9 @@ struct ath10k_hw_params {
 	bool tx_stats_over_pktlog;
 
 	u32 start_retry;
+
+	/* support dynamic sar */
+	bool dynamic_sar_support;
 };
 
 struct htt_rx_desc;

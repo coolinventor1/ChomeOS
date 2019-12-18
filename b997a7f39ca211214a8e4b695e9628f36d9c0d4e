@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "489cc8b7_5679e52b",
+        "filename": "include/linux/lsm_hooks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2019-12-18T21:41:28Z",
+      "side": 1,
+      "message": "Any reason for this series patch not upstream?\n\nJust want to understand the context.\n\nThanks",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

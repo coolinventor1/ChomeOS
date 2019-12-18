@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3231317_64fe2d27",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:26:28Z",
+      "side": 1,
+      "message": "hmm. you could put the core_id in the platform data.\n\nThen something like:\n\nif (dev-\u003evenc_pdata-\u003ecore_id \u003d\u003d VENC_LT_SYS)\n\tsnprintf(dev-\u003ev4l2_dev.name, sizeof(dev-\u003ev4l2_dev.name), \"%s_%s\",\n\t\t\"[MTK_V4L2_VP8_ENC]\", \"LT\");\nelse\n\tsnprintf(dev-\u003ev4l2_dev.name, sizeof(dev-\u003ev4l2_dev.name), \"%s\",\n\t\t\"[MTK_V4L2_VP8_ENC]\");\n\n\nIn another file(mtk_vcodec_enc.c), you change the string from \"lt\" to \"vp8\" in v3.\nSo keep consistent. also use vp8 here?\n\n\tsnprintf(dev-\u003ev4l2_dev.name, sizeof(dev-\u003ev4l2_dev.name), \"%s_%s\",\n\t\t\"[MTK_V4L2_VP8_ENC]\", \"vp8\");",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 21
+      },
+      "revId": "5cdbc6b36f843bbbad39c1de10c2a83b866e430c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc443f8_6239a6b1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:26:28Z",
+      "side": 1,
+      "message": "I guess has_lt_irq is not a proper name now...\n\nmaybe is_vp8_venc or is_lt_venc?",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 12
+      },
+      "revId": "5cdbc6b36f843bbbad39c1de10c2a83b866e430c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ac6828_9f2cda8f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T07:26:28Z",
+      "side": 1,
+      "message": "Is it necessary to add irq_handle into the platform_data?\nBoth are the same handle.\n\nNote: You don\u0027t add it in mt8183.",
+      "revId": "5cdbc6b36f843bbbad39c1de10c2a83b866e430c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

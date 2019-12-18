@@ -24,9 +24,16 @@
 #define DW9768_REG_MASK_MSB			0x03
 #define DW9768_REG_MASK_LSB			0xff
 #define DW9768_SET_POSITION_ADDR                0x03
-
 #define DW9768_CMD_DELAY			0xff
+/*
+ * This acts as the minimum granularity of lens movement.
+ * Keep this value power of 2, so the control steps can be
+ * uniformly adjusted for gradual lens movement, with desired
+ * number of control steps.
+ */
+#define DW9768_CTRL_STEPS			16
 #define DW9768_CTRL_DELAY_US			5000
+#define DW9768_CURRENT_INSTALL_TIME		20000
 
 #define DW9768_DAC_SHIFT			8
 
@@ -36,6 +43,7 @@ struct dw9768 {
 	struct v4l2_subdev sd;
 	struct regulator *vin;
 	struct regulator *vdd;
+	u16 curr_val;
 };
 
 static inline struct dw9768 *to_dw9768_vcm(struct v4l2_ctrl *ctrl)
@@ -62,9 +70,7 @@ static struct regval_list dw9768_init_regs[] = {
 };
 
 static struct regval_list dw9768_release_regs[] = {
-	{0x02, 0x00},
-	{DW9768_CMD_DELAY, DW9768_CMD_DELAY},
-	{0x01, 0x00},
+	{0x02, 0x02},
 	{DW9768_CMD_DELAY, DW9768_CMD_DELAY},
 };
 
@@ -107,6 +113,21 @@ static int dw9768_set_position(struct dw9768 *dw9768, u16 val)
 
 static int dw9768_release(struct dw9768 *dw9768)
 {
+	struct i2c_client *client = v4l2_get_subdevdata(&dw9768->sd);
+	int ret, val;
+
+	for (val = round_down(dw9768->curr_val, DW9768_CTRL_STEPS);
+	     val >= 0; val -= DW9768_CTRL_STEPS) {
+		ret = dw9768_set_position(dw9768, val);
+		if (ret) {
+			dev_err_once(&client->dev, "%s I2C failure: %d",
+				     __func__, ret);
+			return ret;
+		}
+		usleep_range(DW9768_CURRENT_INSTALL_TIME,
+			     DW9768_CURRENT_INSTALL_TIME + 1000);
+	}
+
 	return dw9768_write_array(dw9768, dw9768_release_regs,
 				  ARRAY_SIZE(dw9768_release_regs));
 }
@@ -169,8 +190,10 @@ static int dw9768_set_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct dw9768 *dw9768 = to_dw9768_vcm(ctrl);
 
-	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE)
+	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE) {
+		dw9768->curr_val = ctrl->val;
 		return dw9768_set_position(dw9768, ctrl->val);
+	}
 
 	return 0;
 }

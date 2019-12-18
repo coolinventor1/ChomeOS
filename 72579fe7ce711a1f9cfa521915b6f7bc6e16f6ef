@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ffe6ef3_52dcc6da",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T09:51:18Z",
+      "side": 1,
+      "message": "core_id looks not used?",
+      "range": {
+        "startLine": 246,
+        "startChar": 5,
+        "endLine": 246,
+        "endChar": 12
+      },
+      "revId": "72579fe7ce711a1f9cfa521915b6f7bc6e16f6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6136e7db_979f973e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T09:51:18Z",
+      "side": 1,
+      "message": "Don\u0027t touch the original format. You change nothing here.",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 50
+      },
+      "revId": "72579fe7ce711a1f9cfa521915b6f7bc6e16f6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b126570_aee57d6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T09:51:18Z",
+      "side": 1,
+      "message": "mt8183 is avc or vp8?",
+      "revId": "72579fe7ce711a1f9cfa521915b6f7bc6e16f6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

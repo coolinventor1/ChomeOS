@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d93b3142_a829d21c",
+        "filename": "drivers/media/i2c/ov5695.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-18T02:36:58Z",
+      "side": 1,
+      "message": "nit: Line longer than 80 characters. Please break the line after the string.",
+      "revId": "932e6a6eabc9b09bd7a0cfc0f4d5e92630ce0672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "5cf2be3e9192fc233d45b71ddf9f13d9e90b89ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14db6ae8_95b0a797",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1317356
+      },
+      "writtenOn": "2019-12-18T07:41:18Z",
+      "side": 1,
+      "message": "\u003e Preview is much better, but since this is a face detection driver, is there a simple way to make sure that face detection is working?\n\nYes, I always use front camera preview to check if it\u0027s working.\nThe face will be lighting up if being detected.\nIf my face is covered by my hands, my face will be dark.",
+      "parentUuid": "6c6c739a_e8f20d9e",
+      "revId": "5cf2be3e9192fc233d45b71ddf9f13d9e90b89ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

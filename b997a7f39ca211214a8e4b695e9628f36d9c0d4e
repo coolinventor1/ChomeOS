@@ -34,6 +34,24 @@
       "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8f47bd_ec9bdccc",
+        "filename": "include/linux/lsm_hooks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-18T22:33:26Z",
+      "side": 1,
+      "message": "Thanks for sharing the details, you have a overall design doc at go/ktd-dd which also points to the upstream plan separate from this code.",
+      "parentUuid": "5940cd0d_e11e7dd8",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87541d8b_94b2066e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T03:49:00Z",
+      "side": 1,
+      "message": "It looks both code are the same.\n\nint sys_id;\n\nif (dev-\u003evenc_pdata-\u003ehas_lt_irq)\n    sys_id \u003d VENC_LT_SYS;\nelse\n    sys_id \u003d VENC_SYS;",
+      "revId": "eda56e6343cee76b68b8bcfc3fc10a621bfae23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34aec77_8da3e41b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-18T03:49:00Z",
+      "side": 1,
+      "message": "Is mt8183_venc avc or vp8?",
+      "range": {
+        "startLine": 470,
+        "startChar": 55,
+        "endLine": 470,
+        "endChar": 67
+      },
+      "revId": "eda56e6343cee76b68b8bcfc3fc10a621bfae23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88d75ce_4faf461e",
+        "filename": "include/linux/lsm_hooks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2019-12-19T00:48:36Z",
+      "side": 1,
+      "message": "Thanks,Thomas/Robert for the context.\n\nKnew KTD project, and will dive into the details.",
+      "parentUuid": "bc8f47bd_ec9bdccc",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

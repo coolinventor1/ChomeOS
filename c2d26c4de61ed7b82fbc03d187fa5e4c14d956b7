@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3ba06c6_69772a7c",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T02:30:02Z",
+      "side": 1,
+      "message": "The code added below already includes the same condition, so these lines should have be removed.",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "c2d26c4de61ed7b82fbc03d187fa5e4c14d956b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

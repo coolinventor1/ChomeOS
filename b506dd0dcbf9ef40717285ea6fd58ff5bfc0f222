@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "985b26e4_13ba2f38",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2019-12-19T07:42:15Z",
+      "side": 1,
+      "message": "Hi tomasz,\nour video team explained that:\n\"for intra frame, the hardware would not use last frame information, so these lastframe related registers are ignored in this case\"",
+      "parentUuid": "36324bcc_14777857",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8212f0b3_74ff5bcb",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "008ee1cf_17a32d69",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2019-12-19T07:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8212f0b3_74ff5bcb",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c510546_92ad1cee",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 6
@@ -50,6 +86,24 @@
       "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "620a87a6_586b30a7",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2019-12-19T07:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c510546_92ad1cee",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -10,6 +10,7 @@
 
 #include <linux/completion.h>
 #include <linux/types.h>
+#include <linux/ktime.h>
 
 struct mmc_data;
 struct mmc_request;
@@ -168,6 +169,9 @@ struct mmc_request {
 	bool			cap_cmd_during_tfr;
 
 	int			tag;
+
+	/* hack: cpuidle latency */
+	ktime_t			req_time;
 };
 
 struct mmc_card;

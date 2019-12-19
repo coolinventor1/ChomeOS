@@ -266,8 +266,13 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
 		tick_broadcast_exit();
 	}
 
+	if (entered_state >= 0)
+		dev->last_state = entered_state;
+
 	if (!cpuidle_state_is_coupled(drv, index))
 		local_irq_enable();
+
+	dev->last_state = PWR_EVENT_EXIT;
 
 	if (entered_state >= 0) {
 		s64 diff, delay = drv->states[entered_state].exit_latency;

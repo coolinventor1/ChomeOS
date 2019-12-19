@@ -1255,7 +1255,7 @@ static int ath10k_download_fw(struct ath10k *ar)
 	}
 
 	memset(&latency_qos, 0, sizeof(latency_qos));
-	pm_qos_add_request(&latency_qos, PM_QOS_CPU_DMA_LATENCY, 0);
+	pm_qos_add_request(&latency_qos, PM_QOS_CPU_DMA_LATENCY, 2000);
 
 	ret = ath10k_bmi_fast_download(ar, address, data, data_len);
 

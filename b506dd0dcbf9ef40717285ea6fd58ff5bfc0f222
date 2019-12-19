@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36324bcc_14777857",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T04:33:39Z",
+      "side": 1,
+      "message": "Is this really correct? We use this value few lines below to decide if wet set RKVDEC_SEG_EN_LASTFRAME and RKVDEC_LAST_INTRA_ONLY, which I suppose are related to the last frame, but here we already override last_info with information about current frame.",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8212f0b3_74ff5bcb",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T04:33:39Z",
+      "side": 1,
+      "message": "Could we refactor this to make it easier to follow? The current structure suggests that the last and current segmap never change places, so it\u0027s misleading. How about defining segmap in rk3399_vdec_vp9d_priv_tbl as follows?\n\n  struct rk3399_vdec_vp9d_segmap {\n    u8 data[RKV_VP9D_MAX_SEGMAP_SIZE];\n  };\n\n  struct rk3399_vdec_vp9d_priv_tbl {\n    // ...\n    struct rk3399_vdec_vp9d_segmap segmap[RKV_VP9D_NUM_SEGMAP];\n  };\n\nThen we could rename last_info-\u003elast_segid_flag to last_info-\u003esegmap_idx and change the code here to do:\n\n  hw_base \u003d ctx-\u003ehw.vp9d.priv_tbl.dma +\n    offsetof(struct rk3399_vdec_vp9d_priv_tbl, segmap[!last_info-\u003esegmap_idx]);\n  vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9_SEGIDCUR_BASE);\n  hw_base \u003d ctx-\u003ehw.vp9d.priv_tbl.dma +\n    offsetof(struct rk3399_vdec_vp9d_priv_tbl, segmap[last_info-\u003esegmap]);\n  vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9_SEGIDLAST_BASE);\n\nif ((frmhdr-\u003esgmnt_params.flags \u0026\n     V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED) \u0026\u0026\n    (frmhdr-\u003esgmnt_params.flags \u0026\n     V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP))\n\tlast_info-\u003esegmap_idx \u003d\t!last_info-\u003esegmap_idx;\n\nWDYT?",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c510546_92ad1cee",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T04:33:39Z",
+      "side": 1,
+      "message": "How about an unconditional bitwise OR?\n\n  last_info-\u003esegmentation_enable |\u003d\n\t\t\tfrmhdr-\u003esgmnt_params.flags \u0026\n\t\t\tV4L2_VP9_SGMNT_PARAM_FLAG_ENABLED;",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "3141b8b112a3e84e4882ea2f073dcfd139518d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1785e413_7c6a3f23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T04:33:39Z",
+      "side": 1,
+      "message": "Okay, I think it makes sense now. +/- one suspicious thing I noticed during the review and suggestions how to improve the code readability.",
+      "parentUuid": "c7a0d9ca_0114cc00",
+      "revId": "3141b8b112a3e84e4882ea2f073dcfd139518d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b721e3c_d943336f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-19T22:30:11Z",
+      "side": 1,
+      "message": "nit: dashes are preferred.  ;-)",
+      "range": {
+        "startLine": 1147,
+        "startChar": 22,
+        "endLine": 1147,
+        "endChar": 41
+      },
+      "revId": "2ecbaaa2de5595beecb4e3a90743194dd83ef6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e54d84_7e6829d0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-19T22:30:11Z",
+      "side": 1,
+      "message": "This wasn\u0027t quite right?",
+      "range": {
+        "startLine": 1151,
+        "startChar": 3,
+        "endLine": 1151,
+        "endChar": 16
+      },
+      "revId": "2ecbaaa2de5595beecb4e3a90743194dd83ef6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7de1827_c0859a97",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-19T22:30:11Z",
+      "side": 1,
+      "message": "Ah, I guess b/146470679 says we should get rid of this?",
+      "range": {
+        "startLine": 1147,
+        "startChar": 0,
+        "endLine": 1165,
+        "endChar": 3
+      },
+      "revId": "2ecbaaa2de5595beecb4e3a90743194dd83ef6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

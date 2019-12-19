@@ -14,6 +14,7 @@
 #include <linux/init.h>
 #include <linux/interrupt.h>
 #include <linux/completion.h>
+#include <linux/cpuidle.h>
 #include <linux/device.h>
 #include <linux/delay.h>
 #include <linux/pagemap.h>
@@ -142,6 +143,7 @@ void mmc_request_done(struct mmc_host *host, struct mmc_request *mrq)
 {
 	struct mmc_command *cmd = mrq->cmd;
 	int err = cmd->error;
+	struct cpuidle_device *cdev;
 
 	/* Flag re-tuning needed on CRC errors */
 	if (cmd->opcode != MMC_SEND_TUNING_BLOCK &&
@@ -159,6 +161,14 @@ void mmc_request_done(struct mmc_host *host, struct mmc_request *mrq)
 
 	if (host->ongoing_mrq == mrq)
 		host->ongoing_mrq = NULL;
+
+	/* HACK */
+	cdev = cpuidle_get_device();
+	trace_mmc_request_latency(mmc_hostname(host),
+			cmd->opcode,
+			mrq->data ? mrq->data->bytes_xfered : 0,
+			ktime_us_delta(ktime_get(), mrq->req_time),
+			(cdev && is_idle_task(current) && cdev->last_state > 0));
 
 	mmc_complete_cmd(mrq);
 
@@ -255,6 +265,8 @@ static void __mmc_start_request(struct mmc_host *host, struct mmc_request *mrq)
 		 */
 		reinit_completion(&mrq->cmd_completion);
 	}
+
+	mrq->req_time = ktime_get();
 
 	trace_mmc_request_start(host, mrq);
 

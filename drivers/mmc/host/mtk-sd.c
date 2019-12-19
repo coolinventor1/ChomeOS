@@ -993,6 +993,7 @@ static void msdc_request_done(struct msdc_host *host, struct mmc_request *mrq)
 	ret = cancel_delayed_work(&host->req_timeout);
 	if (!ret) {
 		/* delay work already running */
+		trace_printk("delay work already running\n");
 		return;
 	}
 	spin_lock_irqsave(&host->lock, flags);

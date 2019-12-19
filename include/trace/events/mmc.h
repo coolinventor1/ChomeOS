@@ -187,6 +187,33 @@ TRACE_EVENT(mmc_request_done,
 		  __entry->hold_retune, __entry->retune_period)
 );
 
+TRACE_EVENT(mmc_request_latency,
+
+	TP_PROTO(const char* name, u32 opcode, u32 bytes, u32 latency, u32 cpuidled),
+
+	TP_ARGS(name, opcode, bytes, latency, cpuidled),
+
+	TP_STRUCT__entry(
+		__field(u32, bytes)
+		__field(u32, opcode)
+		__field(u32, latency)
+		__field(u32, cpuidled)
+		__string(name, name)
+	),
+
+	TP_fast_assign(
+		__entry->bytes = bytes;
+		__entry->opcode = opcode;
+		__entry->latency = latency;
+		__entry->cpuidled = cpuidled;
+		__assign_str(name, name);
+	),
+
+	TP_printk("%s: opcode=%u bytes_xfered=%u latency=%u cpuidled=%u",
+		__get_str(name), __entry->opcode, __entry->bytes,
+		__entry->latency, __entry->cpuidled)
+);
+
 #endif /* _TRACE_MMC_H */
 
 /* This part must be outside protection */

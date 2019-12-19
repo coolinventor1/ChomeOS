@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f76a073d_edf20453",
+        "filename": "include/linux/lsm_hooks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:21:09Z",
+      "side": 1,
+      "message": "Yay kerndoc! Thank you for adding this. :)",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "489cc8b7_5679e52b",
         "filename": "include/linux/lsm_hooks.h",
         "patchSetId": 2
@@ -67,6 +84,29 @@
       "side": 1,
       "message": "Thanks,Thomas/Robert for the context.\n\nKnew KTD project, and will dive into the details.",
       "parentUuid": "bc8f47bd_ec9bdccc",
+      "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff60b0d_d133905f",
+        "filename": "kernel/fork.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:21:09Z",
+      "side": 1,
+      "message": "I\u0027m surprised no other LSMs have needed this before. This seems fine to me. I might suggest naming it \"security_task_final()\" or something, but that change isn\u0027t needed here.",
+      "range": {
+        "startLine": 2076,
+        "startChar": 1,
+        "endLine": 2076,
+        "endChar": 25
+      },
       "revId": "b997a7f39ca211214a8e4b695e9628f36d9c0d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

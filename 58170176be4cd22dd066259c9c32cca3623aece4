@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd0ef489_6aed7f3c",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb54a7d_7d785e2a",
+      "range": {
+        "startLine": 594,
+        "startChar": 23,
+        "endLine": 594,
+        "endChar": 25
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da97d46c_3d9f31dc",
         "filename": "security/container/process.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51aef491_7cc6bdbe",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da97d46c_3d9f31dc",
+      "range": {
+        "startLine": 423,
+        "startChar": 38,
+        "endLine": 423,
+        "endChar": 40
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "56c2f7a2_73ea0c26",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "I agree, I think moving to security field on 5+ would make sense to get it cleaner.",
+      "parentUuid": "da4f5fb0_c346d128",
+      "range": {
+        "startLine": 450,
+        "startChar": 14,
+        "endLine": 450,
+        "endChar": 17
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84a40894_5c22f3a3",
         "filename": "security/container/process.c",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b96c8253_def522be",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "For the current usage, I think it is fine but I would rather be careful and will memset it by default on this function and fill_stream_description.",
+      "parentUuid": "84a40894_5c22f3a3",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 10
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2239888_3aef81a3",
         "filename": "security/container/process.c",
         "patchSetId": 2
@@ -108,6 +204,24 @@
       "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f32cde_1436ac1e",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "I think the idea is that all other file types can have the path resolved genericaly. Looking at the types, I think all applies. FIFO and SOCK are different because their path is not interesting.\n\nAdded a comment to clarify.",
+      "parentUuid": "e2239888_3aef81a3",
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "176026df_694027d6",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "It is freed in free_file_data using the allocated field which is correctly aligned. Added a comment.",
+      "parentUuid": "e14f8cff_e4e620ba",
+      "range": {
+        "startLine": 592,
+        "startChar": 29,
+        "endLine": 592,
+        "endChar": 33
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4cde278_1e05b897",
         "filename": "security/container/vsock.c",
         "patchSetId": 2
@@ -154,6 +292,30 @@
       "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa24d90_fe0ed8fe",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4cde278_1e05b897",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

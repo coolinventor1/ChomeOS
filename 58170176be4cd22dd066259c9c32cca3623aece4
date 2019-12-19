@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb54a7d_7d785e2a",
+        "filename": "security/container/monitor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "%zu",
+      "range": {
+        "startLine": 594,
+        "startChar": 23,
+        "endLine": 594,
+        "endChar": 25
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da97d46c_3d9f31dc",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "%zu",
+      "range": {
+        "startLine": 423,
+        "startChar": 38,
+        "endLine": 423,
+        "endChar": 40
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4f5fb0_c346d128",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "This still feels like a layering violation. container ID should likely be entirely core kernel or entirely LSM. Mixing them seems weird to me.",
+      "range": {
+        "startLine": 450,
+        "startChar": 14,
+        "endLine": 450,
+        "endChar": 17
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a40894_5c22f3a3",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "should anything in schema_file or fdata be zeroed out here?",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 10
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2239888_3aef81a3",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "If we get here, it\u0027s not a fifo nor a socket. perhaps add a sanity check for anything unexpected here. i.e. whitelist everything else you DO expect to check on here?",
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e14f8cff_e4e620ba",
+        "filename": "security/container/process.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "Where does this get freed? It needs to know that path !\u003d buf, and to DTRT for alignment before calling free_pages() on fullpath.arg",
+      "range": {
+        "startLine": 592,
+        "startChar": 29,
+        "endLine": 592,
+        "endChar": 33
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4cde278_1e05b897",
+        "filename": "security/container/vsock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2019-12-19T22:58:18Z",
+      "side": 1,
+      "message": "[] preferred over [0]",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "58170176be4cd22dd066259c9c32cca3623aece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

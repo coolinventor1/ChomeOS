@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "46c7addd_70544b4b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T08:12:51Z",
+      "side": 1,
+      "message": "Thanks a lot for double checking this and a quick response!",
+      "parentUuid": "985b26e4_13ba2f38",
+      "revId": "b506dd0dcbf9ef40717285ea6fd58ff5bfc0f222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8212f0b3_74ff5bcb",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 6

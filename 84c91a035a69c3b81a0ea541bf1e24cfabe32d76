@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b521fb_425f40e8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-20T00:05:08Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to use sdc1_on/off like the IDP, unless we have reasons to believe this causes problems or isn\u0027t correct in some way.",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 66
+      },
+      "revId": "84c91a035a69c3b81a0ea541bf1e24cfabe32d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641450a5_2fa4cf6b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-20T00:05:08Z",
+      "side": 1,
+      "message": "What is the reason for disabling these modes?",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 536,
+        "endChar": 45
+      },
+      "revId": "84c91a035a69c3b81a0ea541bf1e24cfabe32d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

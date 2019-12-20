@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e065a2e_cc16b78b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2019-12-20T06:27:57Z",
+      "side": 1,
+      "message": "got added twice, will remove this",
+      "parentUuid": "0d5e7e41_67750fb2",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "88813691710a424b1124f8bfd657ad22223dd680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b694d78d_4739ac42",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-19T16:09:26Z",
       "side": 1,
       "message": "Why two change ids?",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "88813691710a424b1124f8bfd657ad22223dd680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05096c59_ff7544bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2019-12-20T06:27:57Z",
+      "side": 1,
+      "message": "will remove this.",
+      "parentUuid": "b694d78d_4739ac42",
       "range": {
         "startLine": 69,
         "startChar": 11,

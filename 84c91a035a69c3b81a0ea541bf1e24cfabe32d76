@@ -93,6 +93,30 @@
       "revId": "84c91a035a69c3b81a0ea541bf1e24cfabe32d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7885372_8702a776",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-12-20T22:15:43Z",
+      "side": 1,
+      "message": "eMMC initialization fails with hs400, I created b/146670930.\n\nSo far I haven\u0027t seen issues with hs200, I suggest we leave it enabled unless we know it also has problems.",
+      "parentUuid": "11156840_0b0fc29a",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 536,
+        "endChar": 45
+      },
+      "revId": "84c91a035a69c3b81a0ea541bf1e24cfabe32d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -14,6 +14,7 @@
 #include <linux/mmc/sdio.h>
 #include <linux/mmc/sd.h>
 #include <linux/bitfield.h>
+#include <linux/pm_qos.h>
 #include "core.h"
 #include "bmi.h"
 #include "debug.h"
@@ -2699,9 +2700,21 @@ static struct sdio_driver ath10k_sdio_driver = {
 	},
 };
 
+static unsigned int idle_value = 175;
+module_param_named(idle_value, idle_value, uint, 0644);
+static struct pm_qos_request pm_qos_req;
 static int __init ath10k_sdio_init(void)
 {
 	int ret;
+
+	memset(&pm_qos_req, 0, sizeof(pm_qos_req));
+	printk("pm_qos_add_request PM_QOS_CPU_DMA_LATENCY 0 ==>\n");
+	pm_qos_add_request(&pm_qos_req, PM_QOS_CPU_DMA_LATENCY, 0);
+	printk("pm_qos_add_request PM_QOS_CPU_DMA_LATENCY 0 <==\n");
+
+	printk("pm_qos_update_request :%d ==>\n", idle_value);
+	pm_qos_update_request(&pm_qos_req, idle_value);
+	printk("pm_qos_update_request :%d <==\n", idle_value);
 
 	ret = sdio_register_driver(&ath10k_sdio_driver);
 	if (ret)
@@ -2713,6 +2726,11 @@ static int __init ath10k_sdio_init(void)
 static void __exit ath10k_sdio_exit(void)
 {
 	sdio_unregister_driver(&ath10k_sdio_driver);
+
+	printk("pm_qos_remove_request ==>\n");
+	pm_qos_remove_request(&pm_qos_req);
+	printk("pm_qos_remove_request <==\n");
+
 }
 
 module_init(ath10k_sdio_init);

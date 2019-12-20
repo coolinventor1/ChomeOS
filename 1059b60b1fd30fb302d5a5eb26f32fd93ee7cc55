@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f43b7b0_f61a32b1",
+        "filename": "sound/soc/intel/common/soc-intel-quirks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2019-12-20T18:35:52Z",
+      "side": 1,
+      "message": "Shall this be further patched by the regular CPUID of CML? i.e., 0xA5 and 0xA6.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "1059b60b1fd30fb302d5a5eb26f32fd93ee7cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

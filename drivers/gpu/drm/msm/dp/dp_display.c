@@ -303,7 +303,7 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 		DRM_DEBUG_DP("no downstream devices connected\n");
 		rc = -EINVAL;
 		if (!first_clk_en) {
-			dp_power_force_disable_link_clk(dp->power);
+		  //dp_power_force_disable_link_clk(dp->power);
 			first_clk_en = true;
 		}
 		goto end;
@@ -318,7 +318,7 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	dp->dp_display.max_pclk_khz = dp->parser->max_pclk_khz;
 notify:
 	if (!first_clk_en) {
-		dp_power_force_disable_link_clk(dp->power);
+	  //dp_power_force_disable_link_clk(dp->power);
 		first_clk_en = true;
 	}
 	dp_display_send_hpd_notification(dp, true);
@@ -660,9 +660,13 @@ static int dp_display_enable(struct msm_dp *dp_display)
 
 	dp_aux_init(dp->aux, dp->parser->aux_cfg);
 
+	DRM_ERROR("Calling dp_ctrl_on()\n");
 	rc = dp_ctrl_on(dp->ctrl);
-	if (!rc)
+	if (!rc) {
 		dp->power_on = true;
+		DRM_ERROR("Calling panel_tpg_config()\n");
+		dp_panel_tpg_config(dp->panel, true);
+	}
 
 	return rc;
 }
@@ -972,6 +976,7 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 	int rc = 0;
 	struct dp_display_private *dp_display;
 
+	DRM_ERROR("Entered msm_dp_display_enable\n");
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 	if (!dp_display->dp_mode.drm_mode.clock) {
 		DRM_ERROR("invalid params\n");

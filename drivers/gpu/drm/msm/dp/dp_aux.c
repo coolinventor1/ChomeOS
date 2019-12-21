@@ -322,6 +322,13 @@ static ssize_t dp_aux_transfer(struct drm_dp_aux *drm_aux,
 
 	aux->native = msg->request & (DP_AUX_NATIVE_WRITE & DP_AUX_NATIVE_READ);
 
+	if ((msg->address == 0x30) && !aux->native) {
+		DRM_ERROR("Skip segment reads. msg->address: 0x%x\n", msg->address);
+		return 1;
+	}
+
+	if (!aux->native)
+		DRM_ERROR("transfer request for  msg->address: 0x%x\n", msg->address);
 	/* Ignore address only message */
 	if ((msg->size == 0) || (msg->buffer == NULL)) {
 		msg->reply = aux->native ?

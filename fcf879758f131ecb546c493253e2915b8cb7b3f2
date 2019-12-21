@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "924c7732_f34bc959",
+        "filename": "drm_backport",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-12-21T06:16:56Z",
+      "side": 1,
+      "message": "maybe we don\u0027t want that file 😊",
+      "revId": "fcf879758f131ecb546c493253e2915b8cb7b3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

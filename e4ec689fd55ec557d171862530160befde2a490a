@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2966e48_669fd1b4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-23T05:34:19Z",
+      "side": 1,
+      "message": "still don\u0027t touch this line.",
+      "revId": "e4ec689fd55ec557d171862530160befde2a490a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7a0b47_370d4f7b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-12-23T05:34:19Z",
+      "side": 1,
+      "message": "I see several these code:\n\nif (pdata-\u003eis_vp8_venc \u003d\u003d true)\n   snprintf xx\nelse\n xx\n\nCan we use the string MTK_V4L2_VP8_ENC and MTK_V4L2_AVC_ENC in the plat_data?",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 14
+      },
+      "revId": "e4ec689fd55ec557d171862530160befde2a490a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

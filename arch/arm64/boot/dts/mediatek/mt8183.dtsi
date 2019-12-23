@@ -335,7 +335,7 @@
 				 <&topckgen CLK_TOP_ARMPLL_DIV_PLL1>;
 			clock-names = "cpu", "intermediate";
 			operating-points-v2 = <&cluster0_opp>;
-			cpu-idle-states = <&MCDI_CPU &MCDI_CLUSTER>;
+			cpu-idle-states = <&MCDI_CPU0 &MCDI_CLUSTER0>;
 		};
 
 		cpu1: cpu@1 {
@@ -445,6 +445,24 @@
 
 		idle-states {
 			entry-method = "arm,psci";
+
+			MCDI_CPU0: mcdi-cpu0 {
+				compatible = "arm,idle-state";
+				local-timer-stop;
+				arm,psci-suspend-param = <0x00010001>;
+				entry-latency-us = <400>;
+				exit-latency-us = <400>;
+				min-residency-us = <1600>;
+			};
+
+			MCDI_CLUSTER0: mcdi-cluster0 {
+				compatible = "arm,idle-state";
+				local-timer-stop;
+				arm,psci-suspend-param = <0x01010001>;
+				entry-latency-us = <500>;
+				exit-latency-us = <800>;
+				min-residency-us = <2600>;
+			};
 
 			MCDI_CPU: mcdi-cpu {
 				compatible = "arm,idle-state";

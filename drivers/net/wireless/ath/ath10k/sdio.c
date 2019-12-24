@@ -2677,6 +2677,11 @@ static void ath10k_sdio_remove(struct sdio_func *func)
 		   "sdio removed func %d vendor 0x%x device 0x%x\n",
 		   func->num, func->vendor, func->device);
 
+	if (ar->state != ATH10K_STATE_ON) {
+		ath10k_warn(ar, "sdio can not remove, state: %d\n", ar->state);
+		return;
+	}
+
 	ath10k_core_unregister(ar);
 
 	netif_napi_del(&ar->napi);

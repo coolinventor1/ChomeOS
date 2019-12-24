@@ -1394,12 +1394,16 @@ static int ath10k_sdio_hif_set_mbox_sleep(struct ath10k *ar, bool enable_sleep)
 	int retry = ATH10K_CIS_READ_RETRY, ret = 0;
 	unsigned char rtc_state = 0;
 
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "%s enable_sleep: %d, mbox_state:%d\n", 
+		__func__, enable_sleep, ar_sdio->mbox_state);
+
 	sdio_claim_host(ar_sdio->func);
 
 	ret = ath10k_sdio_read32(ar, ATH10K_FIFO_TIMEOUT_AND_CHIP_CONTROL, &val);
 	if (ret) {
 		ath10k_warn(ar, "failed to read fifo/chip control register: %d\n",
 			    ret);
+		WARN_ON(1);
 		goto release;
 	}
 
@@ -1447,6 +1451,10 @@ release:
 static void ath10k_sdio_sleep_timer_handler(struct timer_list *t)
 {
 	struct ath10k_sdio *ar_sdio = from_timer(ar_sdio, t, sleep_timer);
+	struct ath10k *ar = ar_sdio->ar;
+
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "%s mbox_state:%d\n", 
+		__func__, ar_sdio->mbox_state);
 
 	ar_sdio->mbox_state = SDIO_MBOX_REQUEST_TO_SLEEP_STATE;
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);

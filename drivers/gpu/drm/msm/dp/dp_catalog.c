@@ -39,17 +39,17 @@
 #define DP_INTERRUPT_STATUS2_MASK (DP_INTERRUPT_STATUS2 << DP_INTERRUPT_STATUS_MASK_SHIFT)
 
 static u8 const vm_pre_emphasis[4][4] = {
-	{0x00, 0x0B, 0x12, 0xFF},       /* pe0, 0 db */
-	{0x00, 0x0A, 0x12, 0xFF},       /* pe1, 3.5 db */
-	{0x00, 0x0C, 0xFF, 0xFF},       /* pe2, 6.0 db */
+	{0x00, 0x0B, 0x14, 0xFF},       /* pe0, 0 db */
+	{0x00, 0x0B, 0x12, 0xFF},       /* pe1, 3.5 db */
+	{0x00, 0x0B, 0xFF, 0xFF},       /* pe2, 6.0 db */
 	{0xFF, 0xFF, 0xFF, 0xFF}        /* pe3, 9.5 db */
 };
 
 /* voltage swing, 0.2v and 1.0v are not support */
 static u8 const vm_voltage_swing[4][4] = {
-	{0x07, 0x0F, 0x14, 0xFF}, /* sw0, 0.4v  */
-	{0x11, 0x1D, 0x1F, 0xFF}, /* sw1, 0.6 v */
-	{0x18, 0x1F, 0xFF, 0xFF}, /* sw1, 0.8 v */
+	{0x07, 0x0F, 0x16, 0xFF}, /* sw0, 0.4v  */
+	{0x11, 0x1E, 0x1F, 0xFF}, /* sw1, 0.6 v */
+	{0x19, 0x1F, 0xFF, 0xFF}, /* sw1, 0.8 v */
 	{0xFF, 0xFF, 0xFF, 0xFF}  /* sw1, 1.2 v, optional */
 };
 
@@ -104,6 +104,16 @@ static inline void dp_write_phy(struct dp_catalog_private *catalog,
 	writel(data, catalog->io->phy_io.base + offset);
 }
 
+static inline u32 dp_read_phy(struct dp_catalog_private *catalog,
+			       u32 offset)
+{
+	/*
+	 * To make sure phy reg writes happens before any other operation,
+	 * this function uses writel() instread of writel_relaxed()
+	 */
+	return readl_relaxed(catalog->io->phy_io.base + offset);
+}
+
 static inline void dp_write_pll(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
@@ -122,6 +132,18 @@ static inline void dp_write_ln_tx1(struct dp_catalog_private *catalog,
 	writel_relaxed(data, catalog->io->ln_tx1_io.base + offset);
 }
 
+static inline u32 dp_read_ln_tx0(struct dp_catalog_private *catalog,
+			       u32 offset)
+{
+	return readl_relaxed(catalog->io->ln_tx0_io.base + offset);
+}
+
+static inline u32 dp_read_ln_tx1(struct dp_catalog_private *catalog,
+			       u32 offset)
+{
+	return readl_relaxed(catalog->io->ln_tx1_io.base + offset);
+}
+
 static inline void dp_write_usb_cm(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
@@ -132,6 +154,16 @@ static inline void dp_write_usb_cm(struct dp_catalog_private *catalog,
 	writel(data, catalog->io->usb3_dp_com.base + offset);
 }
 
+static inline u32 dp_read_usb_cm(struct dp_catalog_private *catalog,
+			       u32 offset)
+{
+	/*
+	 * To make sure usb reg writes happens before any other operation,
+	 * this function uses writel() instread of writel_relaxed()
+	 */
+	return readl_relaxed(catalog->io->usb3_dp_com.base + offset);
+}
+
 static inline void dp_write_p0(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
@@ -140,6 +172,16 @@ static inline void dp_write_p0(struct dp_catalog_private *catalog,
 	 * this function uses writel() instread of writel_relaxed()
 	 */
 	writel(data, catalog->io->dp_p0.base + offset);
+}
+
+static inline u32 dp_read_p0(struct dp_catalog_private *catalog,
+			       u32 offset)
+{
+	/*
+	 * To make sure interface reg writes happens before any other operation,
+	 * this function uses writel() instread of writel_relaxed()
+	 */
+	return readl_relaxed(catalog->io->dp_p0.base + offset);
 }
 
 static inline u32 dp_read_link(struct dp_catalog_private *catalog, u32 offset)
@@ -259,6 +301,169 @@ void dp_catalog_aux_update_cfg(struct dp_catalog *dp_catalog,
 	dp_write_phy(catalog, cfg[type].offset,
 			cfg[type].lut[new_index]);
 	cfg[type].current_index = new_index;
+}
+
+void dp_catalog_dump_regs(struct dp_catalog *dp_catalog)
+{
+	struct dp_catalog_private *catalog = container_of(dp_catalog,
+		struct dp_catalog_private, dp_catalog);
+	int i;
+	u32 len = 0;
+	u32 addr_off = 0;
+	u32 x0, x4, x8, xc;
+
+
+	pr_info("AHB regs\n");
+	len = catalog->io->dp_ahb.len;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_ahb(catalog, addr_off + 0x0);
+		x4 = dp_read_ahb(catalog, addr_off + 0x4);
+		x8 = dp_read_ahb(catalog, addr_off + 0x8);
+		xc = dp_read_ahb(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("AUXCLK regs\n");
+	addr_off = 0;
+	len = catalog->io->dp_aux.len;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_aux(catalog, addr_off + 0x0);
+		x4 = dp_read_aux(catalog, addr_off + 0x4);
+		x8 = dp_read_aux(catalog, addr_off + 0x8);
+		xc = dp_read_aux(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+
+	pr_info("LCLK regs\n");
+	len = catalog->io->dp_link.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_link(catalog, addr_off + 0x0);
+		x4 = dp_read_link(catalog, addr_off + 0x4);
+		x8 = dp_read_link(catalog, addr_off + 0x8);
+		xc = dp_read_link(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("P0CLK regs\n");
+	len = catalog->io->dp_p0.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_p0(catalog, addr_off + 0x0);
+		x4 = dp_read_p0(catalog, addr_off + 0x4);
+		x8 = dp_read_p0(catalog, addr_off + 0x8);
+		xc = dp_read_p0(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("USB3 DP COM regs\n");
+	len = catalog->io->usb3_dp_com.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_usb_cm(catalog, addr_off + 0x0);
+		x4 = dp_read_usb_cm(catalog, addr_off + 0x4);
+		x8 = dp_read_usb_cm(catalog, addr_off + 0x8);
+		xc = dp_read_usb_cm(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("LN TX0 regs\n");
+	len = catalog->io->ln_tx0_io.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_ln_tx0(catalog, addr_off + 0x0);
+		x4 = dp_read_ln_tx0(catalog, addr_off + 0x4);
+		x8 = dp_read_ln_tx0(catalog, addr_off + 0x8);
+		xc = dp_read_ln_tx0(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("LN TX1 regs\n");
+	len = catalog->io->ln_tx1_io.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_ln_tx1(catalog, addr_off + 0x0);
+		x4 = dp_read_ln_tx1(catalog, addr_off + 0x4);
+		x8 = dp_read_ln_tx1(catalog, addr_off + 0x8);
+		xc = dp_read_ln_tx1(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
+
+	pr_info("DP PHY regs\n");
+	len = catalog->io->phy_io.len;
+	addr_off = 0;
+
+	if (len % 16)
+	  len += 16;
+	len /= 16;
+
+	for (i = 0; i < len; i++) {
+		x0 = dp_read_phy(catalog, addr_off + 0x0);
+		x4 = dp_read_phy(catalog, addr_off + 0x4);
+		x8 = dp_read_phy(catalog, addr_off + 0x8);
+		xc = dp_read_phy(catalog, addr_off + 0xc);
+		pr_info("%08x : %08x %08x %08x %08x\n", addr_off, x0, x4, x8,
+			xc);
+
+		addr_off += 16;
+	}
 }
 
 void dp_catalog_aux_setup(struct dp_catalog *dp_catalog,

@@ -45,6 +45,8 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	DRM_DEBUG_DP("version: %d.%d\n", major, minor);
 	DRM_DEBUG_DP("link_rate=%d\n", link_info->rate);
 	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);
+	link_info->num_lanes = 2;
+	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);
 
 	rlen = drm_dp_dpcd_read(panel->aux->drm_aux, DP_DPCD_REV,
 		dpcd, (DP_RECEIVER_CAP_SIZE + 1));
@@ -81,7 +83,7 @@ static u32 dp_panel_get_supported_bpp(struct dp_panel *dp_panel,
 		bpp -= 6;
 	}
 
-	return bpp;
+	return 24;
 }
 
 static void dp_panel_set_test_mode(struct dp_panel_private *panel,
@@ -314,6 +316,17 @@ void dp_panel_tpg_config(struct dp_panel *dp_panel, bool enable)
 	dp_catalog_panel_tpg_enable(catalog, &panel->dp_panel.dp_mode.drm_mode);
 }
 
+void dp_panel_dump_regs(struct dp_panel *dp_panel)
+{
+	struct dp_catalog *catalog;
+	struct dp_panel_private *panel;
+
+	panel = container_of(dp_panel, struct dp_panel_private, dp_panel);
+	catalog = panel->catalog;
+
+	dp_catalog_dump_regs(catalog);
+}
+
 int dp_panel_timing_cfg(struct dp_panel *dp_panel)
 {
 	int rc = 0;
@@ -398,6 +411,7 @@ int dp_panel_init_panel_info(struct dp_panel *dp_panel)
 	DRM_DEBUG_DP("bpp = %d\n", dp_panel->dp_mode.bpp);
 
 	dp_panel->dp_mode.bpp = max_t(u32, 18, min_t(u32, dp_panel->dp_mode.bpp, 30));
+	dp_panel->dp_mode.bpp = 24;
 	DRM_DEBUG_DP("updated bpp = %d\n", dp_panel->dp_mode.bpp);
 
 	return rc;

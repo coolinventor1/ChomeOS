@@ -646,6 +646,15 @@ static int dp_display_prepare(struct msm_dp *dp)
 	return 0;
 }
 
+static void dp_display_dump(struct msm_dp *dp_display)
+{
+	struct dp_display_private *dp;
+
+	dp = container_of(dp_display, struct dp_display_private, dp_display);
+
+	dp_panel_dump_regs(dp->panel);
+}
+
 static int dp_display_enable(struct msm_dp *dp_display)
 {
 	int rc = 0;
@@ -665,8 +674,10 @@ static int dp_display_enable(struct msm_dp *dp_display)
 	if (!rc) {
 		dp->power_on = true;
 		DRM_ERROR("Calling panel_tpg_config()\n");
-		dp_panel_tpg_config(dp->panel, true);
+		//dp_panel_tpg_config(dp->panel, true);
 	}
+
+	dp_display_dump(dp_display);
 
 	return rc;
 }

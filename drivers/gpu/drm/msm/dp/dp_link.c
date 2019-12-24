@@ -519,7 +519,9 @@ static int dp_link_parse_link_training_params(struct dp_link_private *link)
 	}
 
 	link->request.test_lane_count = bp;
-	DRM_DEBUG_DP("lane count = 0x%x\n", link->request.test_lane_count);
+	//DRM_ERROR("lane count = 0x%x\n", link->request.test_lane_count);
+	//link->request.test_lane_count = 2;
+	//DRM_ERROR("lane count = 0x%x\n", link->request.test_lane_count);
 	return 0;
 }
 
@@ -602,6 +604,9 @@ static int dp_link_parse_request(struct dp_link_private *link)
 
 	if (!(data & DP_AUTOMATED_TEST_REQUEST)) {
 		DRM_DEBUG_DP("no test requested\n");
+		//DRM_ERROR("before lane count = 0x%x\n", link->request.test_lane_count);
+		//link->request.test_lane_count = 2;
+		//DRM_ERROR("before lane count = 0x%x\n", link->request.test_lane_count);
 		return 0;
 	}
 
@@ -724,7 +729,7 @@ static void dp_link_parse_sink_status_field(struct dp_link_private *link)
 static int dp_link_process_link_training_request(struct dp_link_private *link)
 {
 	if (link->request.test_requested != DP_TEST_LINK_TRAINING)
-		return -EINVAL;
+  		return -EINVAL;
 
 	DRM_DEBUG_DP("Test:0x%x link rate = 0x%x, lane count = 0x%x\n",
 			DP_TEST_LINK_TRAINING,
@@ -986,6 +991,10 @@ int dp_link_process_request(struct dp_link *dp_link)
 	dp_link_reset_data(link);
 
 	dp_link_parse_sink_status_field(link);
+	//pr_err("hardcoding num_lanes\n");
+	//link->dp_link.link_params.num_lanes = link->request.test_lane_count;
+	//link->dp_link.link_params.rate = link->request.test_link_rate;
+	//pr_err("num_lanes = %d\n", link->dp_link.link_params.num_lanes);
 	mutex_unlock(&link->test_response_mutex);
 
 	if (link->request.test_requested == DP_TEST_LINK_EDID_READ) {

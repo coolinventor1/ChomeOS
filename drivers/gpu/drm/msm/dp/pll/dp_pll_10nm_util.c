@@ -123,6 +123,10 @@ static int dp_config_vco_rate_10nm(struct msm_dp_pll *pll,
 		PLL_REG_W(dp_res->phy_base, REG_DP_PHY_PD_CTL, 0x7d);
 	}
 
+	//keep all the lanes in ON state
+	PLL_REG_W(dp_res->phy_base, REG_DP_PHY_PD_CTL, 0x7d);
+
+
 	PLL_REG_W(dp_res->pll_base, QSERDES_COM_SVS_MODE_CLK_SEL, 0x01);
 	PLL_REG_W(dp_res->pll_base, QSERDES_COM_SYSCLK_EN_SEL, 0x37);
 	PLL_REG_W(dp_res->pll_base, QSERDES_COM_SYS_CLK_CTRL, 0x02);
@@ -288,6 +292,9 @@ static int dp_pll_enable_10nm(struct clk_hw *hw)
 		bias_en = 0x3f;
 		drvr_en = 0x10;
 	}
+
+	bias_en = 0x3f;
+	drvr_en = 0x10;
 
 	if (dp_res->lane_cnt != 4) {
 		if (dp_res->orientation == ORIENTATION_CC1) {

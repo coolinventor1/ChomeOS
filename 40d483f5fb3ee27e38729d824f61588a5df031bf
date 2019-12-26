@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5015697c_5c13af5b",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-12-26T17:26:32Z",
+      "side": 1,
+      "message": "Comment needs alteration.",
+      "revId": "40d483f5fb3ee27e38729d824f61588a5df031bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07a2a07_d68f343c",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-12-26T17:26:32Z",
+      "side": 1,
+      "message": "When we use dm-crypt, the device will always be a block device, so we should remove that code that was added for file based swap experiment.",
+      "revId": "40d483f5fb3ee27e38729d824f61588a5df031bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

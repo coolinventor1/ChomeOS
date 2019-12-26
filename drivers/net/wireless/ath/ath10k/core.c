@@ -2390,6 +2390,13 @@ static int ath10k_core_compat_services(struct ath10k *ar)
 	return 0;
 }
 
+
+unsigned int loadfail = 0;
+
+/* FIXME: most of these should be readonly */
+module_param_named(loadfail, loadfail, uint, 0644);
+
+
 int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
 		      const struct ath10k_fw_components *fw)
 {
@@ -2654,8 +2661,10 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
 	/* we don't care about HTT in UTF mode */
 	if (mode == ATH10K_FIRMWARE_MODE_NORMAL) {
 		status = ath10k_htt_setup(&ar->htt);
-		if (status) {
+		if (loadfail || status) {
 			ath10k_err(ar, "failed to setup htt: %d\n", status);
+			loadfail--;
+			status = -110;
 			goto err_hif_stop;
 		}
 	}

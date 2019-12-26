@@ -2057,6 +2057,7 @@ static void ath10k_core_restart(struct work_struct *work)
 	int restart_count;
 
 	restart_count = atomic_add_return(1, &ar->restart_count);
+	ath10k_warn(ar, "begin restart, count: %d\n", restart_count);
 	if (restart_count > 1) {
 		ath10k_warn(ar, "can not restart, count: %d\n", restart_count);
 		atomic_dec(&ar->restart_count);

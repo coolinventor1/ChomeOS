@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "612b31e4_2e345c2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-12-26T19:31:11Z",
+      "side": 1,
+      "message": "Break with period.",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b002ea_89872acb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-12-26T19:31:11Z",
+      "side": 1,
+      "message": "will",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1ea460_6fabe4ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-12-26T19:31:11Z",
+      "side": 1,
+      "message": "May be useful to add a sentence or paragraph that motivates this change.",
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579c2f56_457a59f6",
+        "filename": "mm/mremap.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-12-26T19:31:11Z",
+      "side": 1,
+      "message": "Should this be a bool for better isolation?  i.e. move_vma doesn\u0027t need to see the other flags.",
+      "range": {
+        "startLine": 262,
+        "startChar": 16,
+        "endLine": 262,
+        "endChar": 35
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

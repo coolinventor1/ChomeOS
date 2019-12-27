@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a58812c1_c2c9ec5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-12-27T23:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612b31e4_2e345c2b",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61b002ea_89872acb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bb2f36ea_c5d3bb1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-12-27T23:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b002ea_89872acb",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f1ea460_6fabe4ce",
         "filename": "/COMMIT_MSG",
         "patchSetId": 19
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "f475e95f_0babc6dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-12-27T23:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1ea460_6fabe4ce",
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "579c2f56_457a59f6",
         "filename": "mm/mremap.c",
         "patchSetId": 19
@@ -76,6 +142,30 @@
       "writtenOn": "2019-12-26T19:31:11Z",
       "side": 1,
       "message": "Should this be a bool for better isolation?  i.e. move_vma doesn\u0027t need to see the other flags.",
+      "range": {
+        "startLine": 262,
+        "startChar": 16,
+        "endLine": 262,
+        "endChar": 35
+      },
+      "revId": "ea284a4a882cc5d9d53093f6cc5250cb858772bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64a892e_764c73ac",
+        "filename": "mm/mremap.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-12-27T23:13:39Z",
+      "side": 1,
+      "message": "I personally have no style preference so I\u0027m just going to wait and do exactly what the upstream maintainers want me to do :D I like the idea of the bool, I\u0027ll ask some mm maintainers to provide comments.",
+      "parentUuid": "579c2f56_457a59f6",
       "range": {
         "startLine": 262,
         "startChar": 16,

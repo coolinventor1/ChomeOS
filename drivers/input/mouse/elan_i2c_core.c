@@ -1014,7 +1014,8 @@ static irqreturn_t elan_isr(int irq, void *dev_id)
 		complete(&data->fw_completion);
 		goto out;
 	}
-
+	dev_err(dev, "RAVI::Reached here");
+	dump_stack();
 	error = data->ops->get_report(data->client, report);
 	if (error)
 		goto out;
@@ -1277,7 +1278,7 @@ static int __maybe_unused elan_suspend(struct device *dev)
 
 	if (!data->input->inhibited) {
 
-		disable_irq(client->irq);
+		//disable_irq(client->irq);
 
 		if (device_may_wakeup(dev)) {
 			ret = elan_sleep(data);
@@ -1307,7 +1308,7 @@ static int __maybe_unused elan_resume(struct device *dev)
 		}
 
 		ret = elan_reactivate(data);
-		enable_irq(client->irq);
+		//enable_irq(client->irq);
 	}
 
 	return ret;

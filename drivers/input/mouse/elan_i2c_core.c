@@ -190,7 +190,7 @@ static int elan_disable_power(struct elan_tp_data *data)
 	return error;
 }
 
-static int elan_sleep(struct elan_tp_data *data)
+/* static int elan_sleep(struct elan_tp_data *data)
 {
 	int repeat = ETP_RETRY_COUNT;
 	int error;
@@ -204,7 +204,7 @@ static int elan_sleep(struct elan_tp_data *data)
 	} while (--repeat > 0);
 
 	return error;
-}
+} */
 
 static int elan_query_product(struct elan_tp_data *data)
 {
@@ -1005,6 +1005,9 @@ static irqreturn_t elan_isr(int irq, void *dev_id)
 	int error;
 	u8 report[ETP_MAX_REPORT_LEN];
 
+	dev_err(dev, "RAVI::Reached here");
+	dump_stack();
+
 	/*
 	 * When device is connected to i2c bus, when all IAP page writes
 	 * complete, the driver will receive interrupt and must read
@@ -1014,7 +1017,7 @@ static irqreturn_t elan_isr(int irq, void *dev_id)
 		complete(&data->fw_completion);
 		goto out;
 	}
-
+	
 	error = data->ops->get_report(data->client, report);
 	if (error)
 		goto out;
@@ -1280,11 +1283,11 @@ static int __maybe_unused elan_suspend(struct device *dev)
 		disable_irq(client->irq);
 
 		if (device_may_wakeup(dev)) {
-			ret = elan_sleep(data);
+			//ret = elan_sleep(data);
 			/* Enable wake from IRQ */
 			data->irq_wake = (enable_irq_wake(client->irq) == 0);
 		} else {
-			ret = elan_disable_power(data);
+			//ret = elan_disable_power(data);
 		}
 	}
 
@@ -1306,7 +1309,7 @@ static int __maybe_unused elan_resume(struct device *dev)
 			data->irq_wake = false;
 		}
 
-		ret = elan_reactivate(data);
+		//ret = elan_reactivate(data);
 		enable_irq(client->irq);
 	}
 

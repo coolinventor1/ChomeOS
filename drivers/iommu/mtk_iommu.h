@@ -25,6 +25,7 @@ struct mtk_iommu_suspend_reg {
 	u32				int_main_control;
 	u32				ivrp_paddr;
 	u32				vld_pa_rng;
+	u32				wr_len;
 };
 
 enum mtk_iommu_plat {
@@ -42,6 +43,7 @@ struct mtk_iommu_plat_data {
 	bool                has_bclk;
 	bool                has_sub_comm[2];
 	bool                has_vld_pa_rng;
+	bool                has_wr_len;
 	bool                reset_axi;
 	u32                 m4u1_mask;
 	u32                 inv_sel_reg;

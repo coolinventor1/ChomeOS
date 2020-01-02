@@ -199,6 +199,7 @@ enum ppfear_regs {
 #define TGL_LPM_STATUS_OFFSET			0x1C3C
 #define TGL_LPM_NUM_MODES			8
 #define TGL_LPM_REG_BANK_OFFSET 		0x30
+#define TGL_LPM_LIVE_STATUS_OFFSET		0x1C5C
 
 const char *lpm_modes[] = {
 	"S0i2.0",
@@ -263,6 +264,7 @@ struct pmc_reg_map {
 	const u32 lpm_status_offset;
 	const int lpm_num_modes;
 	const u32 lpm_reg_bank_offset;
+	const u32 lpm_live_status_offset;
 };
 
 /**

@@ -575,6 +575,7 @@ static const struct pmc_reg_map tgl_reg_map = {
 	.lpm_reg_bank_offset = TGL_LPM_REG_BANK_OFFSET,
 	.lpm_status_offset = TGL_LPM_STATUS_OFFSET,
 	.lpm_num_modes = TGL_LPM_NUM_MODES,
+	.lpm_live_status_offset = TGL_LPM_LIVE_STATUS_OFFSET,
 };
 
 static inline u8 pmc_core_reg_read_byte(struct pmc_dev *pmcdev, int offset)
@@ -993,6 +994,36 @@ static int pmc_core_substate_status_regs_show(struct seq_file *s, void *unused)
 }
 DEFINE_SHOW_ATTRIBUTE(pmc_core_substate_status_regs);
 
+static int pmc_core_substate_live_status_regs_show(struct seq_file *s,
+						   void *unused)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	const struct pmc_bit_map **maps = pmcdev->map->lpm_sts;
+	u32 offset = pmcdev->map->lpm_live_status_offset;
+	int num_modes = pmcdev->map->lpm_num_modes - 2;
+	u32 live_sts_reg[num_modes];
+	int index, idx, reg_len = 32, bit_mask;
+
+	for (index = 0; index < num_modes; index++) {
+		live_sts_reg[index] = pmc_core_reg_read(pmcdev, offset);
+		offset += 4;
+	}
+
+	for (idx = 0; maps[idx]; idx++) {
+		seq_printf(s, "\nLPM_LIVE_STATUS_%d: 0x%x\n", idx,
+			   live_sts_reg[idx]);
+		for (index = 0; maps[idx][index].name && index < reg_len;
+		     index++) {
+			bit_mask = maps[idx][index].bit_mask;
+			seq_printf(s, "%s %-20d\n", maps[idx][index].name,
+				   (live_sts_reg[idx] & bit_mask) ? 1 : 0);
+		}
+	}
+
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(pmc_core_substate_live_status_regs);
+
 static int pmc_core_pkgc_show(struct seq_file *s, void *unused)
 {
 	struct pmc_dev *pmcdev = s->private;
@@ -1069,6 +1100,12 @@ static void pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
 		debugfs_create_file("substate_status_registers", 0444,
 				    pmcdev->dbgfs_dir, pmcdev,
 				    &pmc_core_substate_status_regs_fops);
+	}
+
+	if (pmcdev->map->lpm_status_offset) {
+		debugfs_create_file("substate_live_status_registers", 0444,
+				    pmcdev->dbgfs_dir, pmcdev,
+				    &pmc_core_substate_live_status_regs_fops);
 	}
 }
 #else

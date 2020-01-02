@@ -196,6 +196,9 @@ enum ppfear_regs {
 
 /* Tigerlake Low Power Mode debug registers */
 #define TGL_LPM_STS_LATCH_EN_OFFSET		0x1C34
+#define TGL_LPM_STATUS_OFFSET			0x1C3C
+#define TGL_LPM_NUM_MODES			8
+#define TGL_LPM_REG_BANK_OFFSET 		0x30
 
 const char *lpm_modes[] = {
 	"S0i2.0",
@@ -242,6 +245,7 @@ struct pmc_reg_map {
 	const struct pmc_bit_map **slps0_dbg_maps;
 	const struct pmc_bit_map *ltr_show_sts;
 	const struct pmc_bit_map *msr_sts;
+	const struct pmc_bit_map **lpm_sts;
 	const u32 slp_s0_offset;
 	const u32 ltr_ignore_offset;
 	const int regmap_length;
@@ -256,6 +260,9 @@ struct pmc_reg_map {
 	const u32 lpm_en_offset;
 	const u32 lpm_residency_offset;
 	const u32 lpm_latch_offset;
+	const u32 lpm_status_offset;
+	const int lpm_num_modes;
+	const u32 lpm_reg_bank_offset;
 };
 
 /**

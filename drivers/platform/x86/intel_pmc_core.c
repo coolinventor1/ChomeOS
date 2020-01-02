@@ -408,6 +408,152 @@ static const struct pmc_reg_map icl_reg_map = {
 	.ltr_ignore_max = ICL_NUM_IP_IGN_ALLOWED,
 };
 
+static const struct pmc_bit_map tgl_lpm_sts0_map[] = {
+	{"CS18_OFF_STS",		BIT(18)},
+	{"CS19_OFF_STS",		BIT(19)},
+	{"CS20_OFF_STS",		BIT(20)},
+	{"CS21_OFF_STS",		BIT(21)},
+	{"CS22_OFF_STS",		BIT(22)},
+	{"CS23_OFF_STS",		BIT(23)},
+	{"CS24_OFF_STS",		BIT(24)},
+	{"CS25_OFF_STS",		BIT(25)},
+	{"CS26_OFF_STS",		BIT(26)},
+	{"CS27_OFF_STS",		BIT(27)},
+	{"CS29_OFF_STS",		BIT(29)},
+	{"CS31_OFF_STS",		BIT(31)},
+	{}
+};
+
+static const struct pmc_bit_map tgl_lpm_sts1_map[] = {
+	{"AGENT2_PG_STS",		BIT(2)},
+	{"AGENT3_PG_STS",		BIT(3)},
+	{"AGENT4_PG_STS",		BIT(4)},
+	{"AGENT5_PG_STS",		BIT(5)},
+	{"AGENT6_PG_STS",		BIT(6)},
+	{"AGENT7_PG_STS",		BIT(7)},
+	{"AGENT8_PG_STS",		BIT(8)},
+	{"AGENT9_PG_STS",		BIT(9)},
+	{"AGENT10_PG_STS",		BIT(10)},
+	{"AGENT11_PG_STS",		BIT(11)},
+	{"AGENT12_PG_STS",		BIT(12)},
+	{"AGENT13_PG_STS",		BIT(13)},
+	{"AGENT14_PG_STS",		BIT(14)},
+	{"AGENT16_PG_STS",		BIT(16)},
+	{"AGENT17_PG_STS",		BIT(17)},
+	{"AGENT19_PG_STS",		BIT(19)},
+	{"AGENT20_PG_STS",		BIT(20)},
+	{"AGENT25_PG_STS",		BIT(25)},
+	{"AGENT26_PG_STS",		BIT(26)},
+	{"AGENT27_PG_STS",		BIT(27)},
+	{"AGENT28_PG_STS",		BIT(28)},
+	{"AGENT29_PG_STS",		BIT(29)},
+	{"AGENT30_PG_STS",		BIT(30)},
+	{"AGENT31_PG_STS",		BIT(31)},
+	{}
+};
+
+static const struct pmc_bit_map tgl_lpm_sts2_map[] = {
+	{"IP0_D3_STS",			BIT(0)},
+	{"IP1_D3_STS",			BIT(1)},
+	{"IP2_D3_STS",			BIT(2)},
+	{"IP5_D3_STS",			BIT(5)},
+	{"IP6_D3_STS",			BIT(6)},
+	{"IP7_D3_STS",			BIT(7)},
+	{"IP8_D3_STS",			BIT(8)},
+	{"IP9_D3_STS",			BIT(9)},
+	{"IP10_D3_STS",			BIT(10)},
+	{"IP11_D3_STS",			BIT(11)},
+	{"IP12_D3_STS",			BIT(12)},
+	{}
+};
+
+static const struct pmc_bit_map tgl_lpm_sts3_map[] = {
+	{"IP1_VNN_REQ_STS",		BIT(1)},
+	{"IP2_VNN_REQ_STS",		BIT(2)},
+	{"IP3_VNN_REQ_STS",		BIT(3)},
+	{"IP4_VNN_REQ_STS",		BIT(4)},
+	{"IP5_VNN_REQ_STS",		BIT(5)},
+	{"IP6_VNN_REQ_STS",		BIT(6)},
+	{"IP7_VNN_REQ_STS",		BIT(7)},
+	{"IP8_VNN_REQ_STS",		BIT(8)},
+	{"IP9_VNN_REQ_STS",		BIT(9)},
+	{"IP10_VNN_REQ_STS",		BIT(10)},
+	{"IP11_VNN_REQ_STS",		BIT(11)},
+	{"IP12_VNN_REQ_STS",		BIT(12)},
+	{"IP14_VNN_REQ_STS",		BIT(14)},
+	{"IP15_VNN_REQ_STS",		BIT(15)},
+	{"IP16_VNN_REQ_STS",		BIT(16)},
+	{"IP17_VNN_REQ_STS",		BIT(17)},
+	{"IP20_VNN_REQ_STS",		BIT(20)},
+	{"IP21_VNN_REQ_STS",		BIT(21)},
+	{"IP22_VNN_REQ_STS",		BIT(22)},
+	{"IP24_VNN_REQ_STS",		BIT(24)},
+	{"IP25_VNN_REQ_STS",		BIT(25)},
+	{}
+};
+
+static const struct pmc_bit_map tgl_lpm_sts4_map[] = {
+	{"MISC_REQ_STS_0",		BIT(0)},
+	{"MISC_REQ_STS_3",		BIT(3)},
+	{"MISC_REQ_STS_5",		BIT(5)},
+	{"MISC_REQ_STS_6",		BIT(6)},
+	{"MISC_REQ_STS_7",		BIT(7)},
+	{"MISC_REQ_STS_10",		BIT(10)},
+	{"MISC_REQ_STS_12",		BIT(12)},
+	{"MISC_REQ_STS_16",		BIT(16)},
+	{"MISC_REQ_STS_17",		BIT(17)},
+	{"MISC_REQ_STS_18",		BIT(18)},
+	{"MISC_REQ_STS_22",		BIT(22)},
+	{"MISC_REQ_STS_24",		BIT(24)},
+	{}
+};
+
+static const struct pmc_bit_map tgl_lpm_sts5_map[] = {
+	{"SIG0_WAKE_STS",		BIT(0)},
+	{"SIG0_LIVE_STS",		BIT(1)},
+	{"SIG1_WAKE_STS",		BIT(2)},
+	{"SIG1_LIVE_STS",		BIT(3)},
+	{"SIG2_WAKE_STS",		BIT(4)},
+	{"SIG2_LIVE_STS",		BIT(5)},
+	{"SIG3_WAKE_STS",		BIT(6)},
+	{"SIG3_LIVE_STS",		BIT(7)},
+	{"SIG4_WAKE_STS",		BIT(8)},
+	{"SIG4_LIVE_STS",		BIT(9)},
+	{"SIG5_WAKE_STS",		BIT(10)},
+	{"SIG5_LIVE_STS",		BIT(11)},
+	{"SIG6_WAKE_STS",		BIT(12)},
+	{"SIG6_LIVE_STS",		BIT(13)},
+	{"SIG7_WAKE_STS",		BIT(14)},
+	{"SIG7_LIVE_STS",		BIT(15)},
+	{"SIG8_WAKE_STS",		BIT(16)},
+	{"SIG8_LIVE_STS",		BIT(17)},
+	{"SIG9_WAKE_STS",		BIT(18)},
+	{"SIG9_LIVE_STS",		BIT(19)},
+	{"SIG10_WAKE_STS",		BIT(20)},
+	{"SIG10_LIVE_STS",		BIT(21)},
+	{"SIG11_WAKE_STS",		BIT(22)},
+	{"SIG11_LIVE_STS",		BIT(23)},
+	{"SIG12_WAKE_STS",		BIT(24)},
+	{"SIG12_LIVE_STS",		BIT(25)},
+	{"SIG13_WAKE_STS",		BIT(26)},
+	{"SIG13_LIVE_STS",		BIT(27)},
+	{"SIG14_WAKE_STS",		BIT(28)},
+	{"SIG14_LIVE_STS",		BIT(29)},
+	{"SIG15_WAKE_STS",		BIT(30)},
+	{"SIG15_LIVE_STS",		BIT(31)},
+	{}
+};
+
+static const struct pmc_bit_map *tgl_lpm_sts_maps[] = {
+	tgl_lpm_sts0_map,
+	tgl_lpm_sts1_map,
+	tgl_lpm_sts2_map,
+	tgl_lpm_sts3_map,
+	tgl_lpm_sts4_map,
+	tgl_lpm_sts5_map,
+	NULL,
+};
+
 static const struct pmc_reg_map tgl_reg_map = {
 	.pfear_sts = ext_tgl_pfear_map,
 	.slp_s0_offset = CNP_PMC_SLP_S0_RES_COUNTER_OFFSET,
@@ -425,6 +571,10 @@ static const struct pmc_reg_map tgl_reg_map = {
 	.lpm_en_offset = TGL_LPM_EN_OFFSET,
 	.lpm_residency_offset = TGL_LPM_RESIDENCY_OFFSET,
 	.lpm_latch_offset = TGL_LPM_STS_LATCH_EN_OFFSET,
+	.lpm_sts = tgl_lpm_sts_maps,
+	.lpm_reg_bank_offset = TGL_LPM_REG_BANK_OFFSET,
+	.lpm_status_offset = TGL_LPM_STATUS_OFFSET,
+	.lpm_num_modes = TGL_LPM_NUM_MODES,
 };
 
 static inline u8 pmc_core_reg_read_byte(struct pmc_dev *pmcdev, int offset)
@@ -815,6 +965,34 @@ static int pmc_core_substate_residency_show(struct seq_file *s, void *unused)
 }
 DEFINE_SHOW_ATTRIBUTE(pmc_core_substate_residency);
 
+static int pmc_core_substate_status_regs_show(struct seq_file *s, void *unused)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	const struct pmc_bit_map **maps = pmcdev->map->lpm_sts;
+	u32 offset = pmcdev->map->lpm_status_offset;
+	int num_modes = pmcdev->map->lpm_num_modes - 2;
+	u32 sts_reg[num_modes];
+	int index, idx, reg_len = 32, bit_mask;
+
+	for (index = 0; index < num_modes; index++) {
+		sts_reg[index] = pmc_core_reg_read(pmcdev, offset);
+		offset += 4;
+	}
+
+	for (idx = 0; maps[idx]; idx++) {
+		seq_printf(s, "\nLPM_STATUS_%d: 0x%x\n", idx, sts_reg[idx]);
+		for (index = 0; maps[idx][index].name && index < reg_len;
+		     index++) {
+			bit_mask = maps[idx][index].bit_mask;
+			seq_printf(s, "%s %-20d\n", maps[idx][index].name,
+				   (sts_reg[idx] & bit_mask) ? 1 : 0);
+		}
+	}
+
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(pmc_core_substate_status_regs);
+
 static int pmc_core_pkgc_show(struct seq_file *s, void *unused)
 {
 	struct pmc_dev *pmcdev = s->private;
@@ -885,6 +1063,12 @@ static void pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
 		debugfs_create_file("substate_residencies", 0444,
 				    pmcdev->dbgfs_dir, pmcdev,
 				    &pmc_core_substate_residency_fops);
+	}
+
+	if (pmcdev->map->lpm_status_offset) {
+		debugfs_create_file("substate_status_registers", 0444,
+				    pmcdev->dbgfs_dir, pmcdev,
+				    &pmc_core_substate_status_regs_fops);
 	}
 }
 #else

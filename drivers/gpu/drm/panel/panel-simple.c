@@ -243,6 +243,8 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 
 	regulator_disable(p->supply);
 
+	dev_info(panel->dev, "[jitao test] %s disable supply\n", __func__);
+
 	if (p->desc->delay.unprepare)
 		msleep(p->desc->delay.unprepare);
 
@@ -265,6 +267,7 @@ static int panel_simple_prepare(struct drm_panel *panel)
 		dev_err(panel->dev, "failed to enable supply: %d\n", err);
 		return err;
 	}
+	dev_info(panel->dev, "[jitao test] %s enable supply\n", __func__);
 
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 
@@ -415,6 +418,8 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	if (IS_ERR(panel->supply))
 		return PTR_ERR(panel->supply);
 
+	dev_info(dev, "[jitao test] %s get supply\n", __func__);
+
 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
 						     GPIOD_OUT_LOW);
 	if (IS_ERR(panel->enable_gpio)) {
@@ -478,6 +483,8 @@ static int panel_simple_remove(struct device *dev)
 	panel_simple_disable(&panel->base);
 	panel_simple_unprepare(&panel->base);
 
+	dev_info(panel->dev, "[jitao test] %s disable supply\n", __func__);
+
 	if (panel->ddc)
 		put_device(&panel->ddc->dev);
 
@@ -493,6 +500,7 @@ static void panel_simple_shutdown(struct device *dev)
 
 	panel_simple_disable(&panel->base);
 	panel_simple_unprepare(&panel->base);
+	dev_info(panel->dev, "[jitao test] %s disable supply\n", __func__);
 }
 
 static const struct drm_display_mode ampire_am_480272h3tmqw_t01h_mode = {

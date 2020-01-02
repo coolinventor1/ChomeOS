@@ -1430,6 +1430,8 @@ static void anx7625_post_disable(struct drm_bridge *bridge)
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight unprepared.\n");
 
+	dev_info(dev, "[jitao test] %s run drm_panel_unprepare\n", __func__);
+
 	atomic_set(&ctx->panel_power, 0);
 }
 
@@ -1449,6 +1451,9 @@ static void anx7625_pre_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to prepare panel: %d\n", ret);
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight prepared.\n");
+
+	dev_info(dev, "[jitao test] %s run drm_panel_prepare\n", __func__);
+
 	atomic_set(&ctx->panel_power, 1);
 }
 

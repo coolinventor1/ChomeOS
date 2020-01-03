@@ -1095,6 +1095,7 @@ xfs_dax_writepages(
 	struct xfs_inode *ip = XFS_I(mapping->host);
 
 	xfs_iflags_clear(ip, XFS_ITRUNCATED);
+
 	return dax_writeback_mapping_range(mapping,
 					   xfs_inode_buftarg(ip)->bt_bdev, wbc);
 }

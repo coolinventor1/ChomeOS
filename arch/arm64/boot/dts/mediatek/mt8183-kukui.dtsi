@@ -447,6 +447,16 @@
 	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_D2>;
 };
 
+&mmc1 {
+	qc_wifi: wifi@1 {
+		reg = <1>;
+		};
+};
+
+&qc_wifi {
+	qcom,ath10k-calibration-variant = "krane";
+};
+
 &mt6358_vdram2_reg {
 	regulator-always-on;
 };

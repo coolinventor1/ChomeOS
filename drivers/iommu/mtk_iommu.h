@@ -31,6 +31,7 @@ struct mtk_iommu_suspend_reg {
 enum mtk_iommu_plat {
 	M4U_MT2701,
 	M4U_MT2712,
+	M4U_MT6779,
 	M4U_MT8173,
 	M4U_MT8183,
 };
@@ -44,6 +45,7 @@ struct mtk_iommu_plat_data {
 	bool                has_sub_comm[2];
 	bool                has_vld_pa_rng;
 	bool                has_wr_len;
+	bool                has_misc_ctrl[2];
 	bool                reset_axi;
 	u32                 m4u1_mask;
 	u32                 inv_sel_reg;

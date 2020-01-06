@@ -22,6 +22,30 @@
       "revId": "7fb71eccba31ce627932629686c9b274c1eb7fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4cb42f_32a4aa58",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sta_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2020-01-06T22:31:00Z",
+      "side": 1,
+      "message": "Hmm, yes, thanks! Let me check if there is a follow up upstream commit for this. If not, we should probably wait till that gets in and submit that as well.",
+      "parentUuid": "fc2357dd_8934297a",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "7fb71eccba31ce627932629686c9b274c1eb7fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

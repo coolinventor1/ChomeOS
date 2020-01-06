@@ -22,6 +22,30 @@
       "revId": "e21d960eb90d0e0ef102ba62d2bbf8a376511aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57190250_c656d67b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-06T08:03:21Z",
+      "side": 1,
+      "message": "This should not be upstream, as this node is optional (not needed when TrustZone is used). Well actually this should be, but not in this .dtsi file - sdm845-cheza.dtsi is the correct one.\n\nLet me upstream that first, then we can revert this CL, and apply the correct UPSTREAM one.",
+      "parentUuid": "28706c5f_3439eef1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e21d960eb90d0e0ef102ba62d2bbf8a376511aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

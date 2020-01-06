@@ -22,6 +22,30 @@
       "revId": "fbd1ffd0bf593726df5db57dcf6397b8cc19d2cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8029a8bf_0406ae3d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-06T04:34:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed4f707_6f7bb87f",
+      "range": {
+        "startLine": 422,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 10
+      },
+      "revId": "fbd1ffd0bf593726df5db57dcf6397b8cc19d2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

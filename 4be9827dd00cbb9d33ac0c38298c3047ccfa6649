@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9265d882_edaa1f78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-06T18:44:41Z",
+      "side": 1,
+      "message": "This is the correct naming scheme, but it\u0027s not what Qualcomm already upstreamed. I see \"LE_Krane\" in their ath10k-firmware repository.\n\n$ .../path/to/qca-swiss-army-knife/tools/scripts/ath10k/ath10k-bdencoder -i QCA6174/hw3.0/board-2.bin | grep \u0027bus\u003dsdio.*variant\u0027\nBoardNames[72]: \u0027bus\u003dsdio,bmi-chip-id\u003d0,bmi-board-id\u003d4,variant\u003dLE_Krane\u0027",
+      "range": {
+        "startLine": 422,
+        "startChar": 36,
+        "endLine": 422,
+        "endChar": 44
+      },
+      "revId": "4be9827dd00cbb9d33ac0c38298c3047ccfa6649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c2ac4d_695f922b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-06T18:44:41Z",
+      "side": 1,
+      "message": "while that is correct per the current binding doc, it\u0027s not *really* how DT is supposed to work. This usually should have a more precise chip-specific ID, like \"qcom,qca6174\" or similar. But maybe that can be worked out separately upstream. Or just ignore it, since this is \"good enough.\"",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 28
+      },
+      "revId": "4be9827dd00cbb9d33ac0c38298c3047ccfa6649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

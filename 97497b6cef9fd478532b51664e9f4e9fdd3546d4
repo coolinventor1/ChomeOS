@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a65039c_7d47160b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-06T08:16:04Z",
+      "side": 1,
+      "message": "audio_fs?",
+      "range": {
+        "startLine": 197,
+        "startChar": 31,
+        "endLine": 197,
+        "endChar": 37
+      },
+      "revId": "97497b6cef9fd478532b51664e9f4e9fdd3546d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a0c965_95765aef",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-06T08:16:04Z",
+      "side": 1,
+      "message": "audio_word_length?",
+      "range": {
+        "startLine": 199,
+        "startChar": 31,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "97497b6cef9fd478532b51664e9f4e9fdd3546d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d9c980_db6f620e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-06T08:16:04Z",
+      "side": 1,
+      "message": "full name for this too? audio_channels ?",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "97497b6cef9fd478532b51664e9f4e9fdd3546d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7606034_a0f8f4bb",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-06T08:16:04Z",
+      "side": 1,
+      "message": "This should be moved to a later position. IIUC the runtime resume callback might be called after this, so need to fully initialize the device before calling this.",
+      "range": {
+        "startLine": 2738,
+        "startChar": 1,
+        "endLine": 2738,
+        "endChar": 41
+      },
+      "revId": "97497b6cef9fd478532b51664e9f4e9fdd3546d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

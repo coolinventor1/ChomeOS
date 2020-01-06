@@ -142,8 +142,7 @@ static int acp3x_max_startup(struct snd_pcm_substream *substream)
 	/*
 	 * On this platform for PCM device we support stereo
 	 */
-	machine->cap_i2s_instance = I2S_SP_INSTANCE;
-	machine->play_i2s_instance = I2S_SP_INSTANCE;
+	machine->play_i2s_instance = I2S_BT_INSTANCE;
 
 	runtime->hw.channels_max = DUAL_CHANNEL;
 	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
@@ -162,6 +161,9 @@ static const struct snd_soc_ops acp3x_max_play_ops = {
 
 SND_SOC_DAILINK_DEF(acp3x_i2s,
 	DAILINK_COMP_ARRAY(COMP_CPU("acp3x_i2s_playcap.0")));
+
+SND_SOC_DAILINK_DEF(acp3x_bt,
+	DAILINK_COMP_ARRAY(COMP_CPU("acp3x_i2s_playcap.1")));
 
 SND_SOC_DAILINK_DEF(rt5682,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC5682:00", "rt5682-aif1")));
@@ -190,7 +192,7 @@ static struct snd_soc_dai_link acp3x_dai_5682_98357[] = {
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.dpcm_playback = 1,
 		.ops = &acp3x_max_play_ops,
-		SND_SOC_DAILINK_REG(acp3x_i2s, max, platform),
+		SND_SOC_DAILINK_REG(acp3x_bt, max, platform),
 	},
 };
 

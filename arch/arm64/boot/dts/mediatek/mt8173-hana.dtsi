@@ -12,7 +12,7 @@
  * GNU General Public License for more details.
  */
 
-#include "mt8173-elm.dtsi"
+#include "mt8173-oak.dtsi"
 
 &i2c_tunnel {
 	google,limited-passthrough;

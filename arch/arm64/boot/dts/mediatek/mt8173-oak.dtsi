@@ -79,7 +79,7 @@
 
 		lid {
 			label = "Lid";
-			gpios = <&pio 12 GPIO_ACTIVE_LOW>;
+			gpios = <&pio 69 GPIO_ACTIVE_LOW>;
 			linux,code = <0>; /* SW_LID */
 			linux,input-type = <5>; /* EV_SW */
 			gpio-key,wakeup;
@@ -143,6 +143,7 @@
 		regulator-name = "PS8640_1V2";
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
+		regulator-enable-ramp-delay = <2000>;
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
@@ -159,11 +160,67 @@
 	};
 
 	sound: sound {
-		compatible = "mediatek,mt8173-rt5650-rt5514";
-		mediatek,audio-codec = <&rt5650 &rt5514>;
+		compatible = "mediatek,mt8173-rt5650";
+		mediatek,audio-codec = <&rt5650 &hdmi0>;
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_i2s2>;
+
+		mediatek,mclk = <1>;
+		codec-capture {
+			sound-dai = <&rt5650 1>;
+		};
+	};
+
+	hdmi_mux: hdmi_mux {
+		compatible = "gpio-display-mux";
+		status = "okay";
+		detect-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hdmi_mux_pins>;
+		ddc-i2c-bus = <&hdmiddc0>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 { /* input */
+				reg = <0>;
+
+				hdmi_mux_in: endpoint {
+					remote-endpoint = <&hdmi0_out>;
+				};
+			};
+
+			port@1 { /* output */
+				reg = <1>;
+
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				hdmi_mux_out_anx: endpoint@0 {
+					reg = <0>;
+					remote-endpoint = <&anx7688_in>;
+				};
+
+				hdmi_mux_out_hdmi: endpoint@1 {
+					reg = <1>;
+					remote-endpoint = <&hdmi_connector_in>;
+				};
+			};
+		};
+	};
+
+	hdmicon: connector {
+		compatible = "hdmi-connector";
+		label = "hdmi";
+		type = "a";
+
+		port {
+			hdmi_connector_in: endpoint {
+				remote-endpoint = <&hdmi_mux_out_hdmi>;
+			};
+		};
 	};
 };
 
@@ -190,7 +247,16 @@
 };
 
 &cpu_thermal {
-	sustainable-power = <5000>; /* milliwatts */
+	sustainable-power = <4500>; /* milliwatts */
+	trips {
+		threshold: trip-point@0 {
+			temperature = <60000>;
+		};
+
+		target: trip-point@1 {
+			temperature = <65000>;
+		};
+	};
 };
 
 &dsi0 {
@@ -200,8 +266,6 @@
 		#size-cells = <0>;
 
 		port@1 {
-			reg = <1>;
-
 			dsi0_out: endpoint {
 				remote-endpoint = <&ps8640_in>;
 			};
@@ -228,13 +292,12 @@
 
 &hdmi0 {
 	status = "okay";
-
 	ports {
 		port@1 {
 			reg = <1>;
 
 			hdmi0_out: endpoint {
-				remote-endpoint = <&anx7814_in>;
+				remote-endpoint = <&hdmi_mux_in>;
 			};
 		};
 	};
@@ -242,7 +305,7 @@
 
 &hdmi_phy {
 	status = "okay";
-	mediatek,ibias = <0x3f>;
+	mediatek,ibias = <0xc>;
 };
 
 &i2c0 {
@@ -257,16 +320,39 @@
 		interrupts = <3 IRQ_TYPE_EDGE_BOTH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5650_irq>;
-		realtek,jd-mode = <3>;
+		#sound-dai-cells = <1>;
+		realtek,dmic1-data-pin = <2>;
+		realtek,jd-mode = <2>;
 	};
 
-	rt5514: audio-codec@57 {
-		compatible = "realtek,rt5514";
-		reg = <0x57>;
-		interrupt-parent = <&pio>;
-		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
+	ps8640: edp-bridge@8 {
+		compatible = "parade,ps8640";
+		reg = <0x8>;
+		sleep-gpios = <&pio 127 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
+		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&rt5514_irq>;
+		pinctrl-0 = <&ps8640_pins>;
+		vdd12-supply = <&ps8640_fixed_1v2>;
+		vdd33-supply = <&mt6397_vgp2_reg>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			ps8640_in: endpoint {
+				remote-endpoint = <&dsi0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			ps8640_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
 	};
 };
 
@@ -324,27 +410,6 @@
 		interrupt-parent = <&pio>;
 		interrupts = <88 IRQ_TYPE_LEVEL_LOW>;
 	};
-
-	anx7814: anx7814@72 {
-		compatible = "analogix,anx7814";
-		status = "okay";
-		reg = <0x72>;
-		interrupt-parent = <&pio>;
-		interrupts = <99 IRQ_TYPE_LEVEL_LOW>;   /* INTP */
-		hpd-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
-		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 83 GPIO_ACTIVE_LOW>;
-		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&anx7814_pins>;
-		ddc-i2c-bus = <&hdmiddc0>;
-
-		port {
-			anx7814_in: endpoint {
-				remote-endpoint = <&hdmi0_out>;
-			};
-		};
-	};
 };
 
 &i2c4 {
@@ -358,6 +423,7 @@
 		interrupt-parent = <&pio>;
 		interrupts = <117 IRQ_TYPE_LEVEL_LOW>;
 		reg = <0x15>;
+		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
 	};
 
@@ -368,36 +434,6 @@
 		reg = <0x2c>;
 		hid-descr-addr = <0x0020>;
 		wakeup-source;
-	};
-
-	ps8640: edp-bridge@18 {
-		compatible = "parade,ps8640";
-		reg = <0x18>;
-		sleep-gpios = <&pio 127 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
-		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ps8640_pins>;
-		vdd12-supply = <&ps8640_fixed_1v2>;
-		vdd33-supply = <&mt6397_vgp2_reg>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@0 {
-			reg = <0>;
-
-			ps8640_in: endpoint {
-				remote-endpoint = <&dsi0_out>;
-			};
-		};
-
-		port@1 {
-			reg = <1>;
-
-			ps8640_out: endpoint {
-				remote-endpoint = <&panel_in>;
-			};
-		};
 	};
 };
 
@@ -417,7 +453,7 @@
 	mmc-hs400-1_8v;
 	cap-mmc-hw-reset;
 	hs400-ds-delay = <0x14015>;
-	mediatek,hs200-cmd-int-delay=<26>;
+	mediatek,hs200-cmd-int-delay=<30>;
 	mediatek,hs400-cmd-int-delay=<14>;
 	mediatek,hs400-cmd-resp-sel-rising;
 	vmmc-supply = <&mt6397_vemc_3v3_reg>;
@@ -438,7 +474,6 @@
 	sd-uhs-sdr50;
 	sd-uhs-sdr104;
 	cd-gpios = <&pio 1 GPIO_ACTIVE_HIGH>;
-	wp-gpios = <&pio 42 GPIO_ACTIVE_HIGH>;
 	vmmc-supply = <&mt6397_vmch_reg>;
 	vqmmc-supply = <&mt6397_vmc_reg>;
 };
@@ -456,7 +491,7 @@
 	sdr104-clk-delay = <5>;
 	keep-power-in-suspend;
 	enable-sdio-wakeup;
-	cap-sdio-irq;
+	//cap-sdio-irq;
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;
 	non-removable;
@@ -483,7 +518,7 @@
 		marvell,caldata_ed_mac = /bits/ 8 <
 0x01 0x00 0x07 0x00 0x14 0x00 0x01 0x00 0x00 0x00 0x12 0x00 0x02 0x00 0x01 0x00
 0x01 0x00 0x00 0x00 0x12 0x00 0x02 0x00 0x01 0x00
-                >;
+		>;
 	};
 };
 
@@ -501,23 +536,14 @@
 };
 
 &pio {
-	anx7814_pins: anx7814_pins {
-		pins1 {
-			pinmux = <MT8173_PIN_33_DAICLK__FUNC_GPIO33>,
-				 <MT8173_PIN_35_DAIPCMOUT__FUNC_GPIO35>,
-				 <MT8173_PIN_36_DAISYNC__FUNC_GPIO36>,
-				 <MT8173_PIN_83_AUD_CLK_MOSI__FUNC_GPIO83>,
-				 <MT8173_PIN_99_UCTS1__FUNC_GPIO99>;
-		};
-	};
-
 	aud_i2s2: aud_i2s2 {
 		pins1 {
 			pinmux = <MT8173_PIN_128_I2S0_LRCK__FUNC_I2S1_WS>,
 				 <MT8173_PIN_129_I2S0_BCK__FUNC_I2S1_BCK>,
 				 <MT8173_PIN_130_I2S0_MCK__FUNC_I2S1_MCK>,
 				 <MT8173_PIN_131_I2S0_DATA0__FUNC_I2S1_DO_1>,
-				 <MT8173_PIN_116_UCTS0__FUNC_I2S2_DI_1>,
+				 <MT8173_PIN_12_EINT12__FUNC_I2S2_WS>,
+				 <MT8173_PIN_13_EINT13__FUNC_I2S2_BCK>,
 				 <MT8173_PIN_132_I2S0_DATA1__FUNC_I2S2_DI_2>;
 			bias-pull-down;
 		};
@@ -561,6 +587,12 @@
 		tablet_mode_pins {
 			pinmux = <MT8173_PIN_121_KPROW2__FUNC_GPIO121>;
 			bias-pull-up;
+		};
+	};
+
+	hdmi_mux_pins: hdmi_mux_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_36_DAISYNC__FUNC_GPIO36>;
 		};
 	};
 
@@ -609,12 +641,6 @@
 
 		pins_insert {
 			pinmux = <MT8173_PIN_1_EINT1__FUNC_GPIO1>;
-			bias-pull-up;
-		};
-
-		pins_wp {
-			pinmux = <MT8173_PIN_42_DSI_TE__FUNC_GPIO42>;
-			input-enable;
 			bias-pull-up;
 		};
 	};
@@ -778,13 +804,6 @@
 		};
 	};
 
-	rt5514_irq: rt5514_irq {
-		pins1 {
-			pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
-			bias-pull-down;
-		};
-	};
-
 	spi_pins_a: spi1 {
 		pins1 {
 			pinmux = <MT8173_PIN_0_EINT0__FUNC_GPIO0>;
@@ -837,6 +856,10 @@
 		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
+
+		mt6397rtc: mt6397rtc {
+			compatible = "mediatek,mt6397-rtc";
+		};
 
 		syscfg_pctl_pmic: syscfg_pctl_pmic@c000 {
 			compatible = "mediatek,mt6397-pctl-pmic-syscfg",
@@ -1035,6 +1058,7 @@
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-enable-ramp-delay = <218>;
+				regulator-always-on;
 			};
 
 			mt6397_vibr_reg: ldo_vibr {
@@ -1046,10 +1070,6 @@
 			};
 		};
 	};
-};
-
-&scpsys {
-	mfg_async-supply = <&da9211_vgpu_reg>;
 };
 
 &spi {
@@ -1078,10 +1098,24 @@
 				sbs,i2c-retry-count = <2>;
 				sbs,poll-retry-count = <1>;
 			};
+		};
 
-			thermal@4c {
-				compatible = "ti,tmp432";
-				reg = <0x4c>;
+		i2c_tunnel_b: i2c-tunnel@1 {
+			compatible = "google,cros-ec-i2c-tunnel";
+			google,remote-bus = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			anx7688: anx7688@2c {
+				compatible = "analogix,anx7688";
+				status = "okay";
+				reg = <0x2c>;
+
+				port {
+					anx7688_in: endpoint {
+						remote-endpoint = <&hdmi_mux_out_anx>;
+					};
+				};
 			};
 		};
 	};

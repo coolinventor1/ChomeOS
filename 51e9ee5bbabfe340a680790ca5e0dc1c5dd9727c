@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a86a60f_98bded2e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-06T18:43:54Z",
+      "side": 1,
+      "message": "how could that possibly actually work? The string I see in board-2.bin is \"LE_Krane\", not \"krane\"",
+      "range": {
+        "startLine": 457,
+        "startChar": 36,
+        "endLine": 457,
+        "endChar": 41
+      },
+      "revId": "51e9ee5bbabfe340a680790ca5e0dc1c5dd9727c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

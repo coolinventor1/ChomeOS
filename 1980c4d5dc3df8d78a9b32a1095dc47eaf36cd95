@@ -22,6 +22,30 @@
       "revId": "1980c4d5dc3df8d78a9b32a1095dc47eaf36cd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf4b7f0_a1cb4a4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-01-06T03:05:47Z",
+      "side": 1,
+      "message": "\u003e IIUC, this title is misleading since the one board not supported is oak itself, right?  Also, is there a FROMLIST version of this since it is focuses only on devices that are upstreamable?\n\u003e \n\nNot yet upstreamed. We plane to upstream this after ps8640 is merged in mainline. If gpio-mux and anx7688 is not successfully accepted, we might drop those 2 bindings in the dts we will send upstream. Upstream is tracked in b/147123917\n\n\u003e I actually would have preferred that you do .dts refactoring on chromeos-3.18 first, since that configuration is still actively being built \u0026 tested.  Once it is proven to work with no regressions, then cherry-pick to -4.19.  It\u0027s too late for this CL, \n\u003e  but let\u0027s try to merge this back to 3.18, and then use that going forward.\n\u003e \n\nOkay, will merge back to 3.18\n\n\u003e And yes, I realize this means dropping support for oak on 3.18, but if it is safe to do on 4.19 it should be safe on 3.18 as well, no?\n\u003e But, keeping the two .dts synchronized will reduce the delta going forward through the uprev, which should reduce cognitive load and make it easier to compare for regressions.",
+      "parentUuid": "bae4edaa_fabfadc5",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "1980c4d5dc3df8d78a9b32a1095dc47eaf36cd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

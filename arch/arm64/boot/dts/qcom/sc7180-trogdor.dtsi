@@ -124,6 +124,35 @@
 			};
 		};
 	};
+
+	max98357a: max98357a {
+		compatible = "maxim,max98357a";
+		sdmode-gpios = <&tlmm 23 GPIO_ACTIVE_HIGH>;
+		#sound-dai-cells = <0>;
+	};
+};
+
+&soc {
+
+	snd {
+		compatible = "qcom,sc7180-sndcard";
+		model = "sc7180-snd-card";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&sec_mi2s_active &sec_mi2s_dout_active
+			     &sec_mi2s_ws_active>;
+
+		mm1-dai-link {
+			link-name = "MultiMedia1";
+			cpu {
+				sound-dai = <&lpass_cpu  1>;
+			};
+			codec {
+				sound-dai = <&max98357a>;
+			};
+		};
+	};
+
 };
 
 &qspi {

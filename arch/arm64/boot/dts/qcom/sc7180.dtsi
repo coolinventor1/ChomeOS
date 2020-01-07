@@ -867,22 +867,6 @@
 			reg-names = "lpass-lpaif", "lpass-cc";
 		};
 
-		snd {
-			compatible = "qcom,sc7180-sndcard";
-			model = "sc7180-snd-card";
-
-			pinctrl-names = "default";
-			pinctrl-0 = <&sec_mi2s_active &sec_mi2s_dout_active
-				     &sec_mi2s_ws_active>;
-
-			mm1-dai-link {
-				link-name = "MultiMedia1";
-				cpu {
-					sound-dai = <&lpass_cpu  1>;
-				};
-			};
-		};
-
 		sdhc_1: sdhci@7c4000 {
 			compatible = "qcom,sc7180-sdhci", "qcom,sdhci-msm-v5";
 			reg = <0 0x7c4000 0 0x1000>;

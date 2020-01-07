@@ -162,9 +162,13 @@ int dma_release_from_dev_coherent(struct device *dev, int order, void *vaddr);
 int dma_mmap_from_dev_coherent(struct device *dev, struct vm_area_struct *vma,
 			    void *cpu_addr, size_t size, int *ret);
 
+<<<<<<< HEAD   (d423ba FROMGIT: arm64: dts: qcom: sdm845: Rename gic-its node to ms)
 void *dma_to_virt_dev_coherent(struct device *dev, dma_addr_t dma_handle);
 
 void *dma_alloc_from_global_coherent(ssize_t size, dma_addr_t *dma_handle);
+=======
+void *dma_alloc_from_global_coherent(struct device *dev, ssize_t size, dma_addr_t *dma_handle);
+>>>>>>> BRANCH (5825c8 Linux 5.4.8)
 int dma_release_from_global_coherent(int order, void *vaddr);
 int dma_mmap_from_global_coherent(struct vm_area_struct *vma, void *cpu_addr,
 				  size_t size, int *ret);
@@ -174,6 +178,7 @@ int dma_mmap_from_global_coherent(struct vm_area_struct *vma, void *cpu_addr,
 #define dma_release_from_dev_coherent(dev, order, vaddr) (0)
 #define dma_mmap_from_dev_coherent(dev, vma, vaddr, order, ret) (0)
 
+<<<<<<< HEAD   (d423ba FROMGIT: arm64: dts: qcom: sdm845: Rename gic-its node to ms)
 static inline void *dma_to_virt_dev_coherent(struct device *dev,
 					     dma_addr_t dma_handle)
 {
@@ -181,6 +186,9 @@ static inline void *dma_to_virt_dev_coherent(struct device *dev,
 }
 
 static inline void *dma_alloc_from_global_coherent(ssize_t size,
+=======
+static inline void *dma_alloc_from_global_coherent(struct device *dev, ssize_t size,
+>>>>>>> BRANCH (5825c8 Linux 5.4.8)
 						   dma_addr_t *dma_handle)
 {
 	return NULL;
@@ -591,6 +599,10 @@ static inline unsigned long dma_get_merge_boundary(struct device *dev)
 static inline dma_addr_t dma_map_single_attrs(struct device *dev, void *ptr,
 		size_t size, enum dma_data_direction dir, unsigned long attrs)
 {
+	/* DMA must never operate on areas that might be remapped. */
+	if (dev_WARN_ONCE(dev, is_vmalloc_addr(ptr),
+			  "rejecting DMA map of vmalloc memory\n"))
+		return DMA_MAPPING_ERROR;
 	debug_dma_map_single(dev, ptr, size);
 	return dma_map_page_attrs(dev, virt_to_page(ptr), offset_in_page(ptr),
 			size, dir, attrs);

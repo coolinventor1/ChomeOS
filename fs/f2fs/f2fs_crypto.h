@@ -65,8 +65,8 @@ struct f2fs_encryption_context {
 #define F2FS_AES_256_XTS_KEY_SIZE 64
 #define F2FS_MAX_KEY_SIZE 64
 
-#define F2FS_KEY_DESC_PREFIX "f2fs:"
-#define F2FS_KEY_DESC_PREFIX_SIZE 5
+#define F2FS_KEY_DESC_PREFIX FS_KEY_DESC_PREFIX
+#define F2FS_KEY_DESC_PREFIX_SIZE FS_KEY_DESC_PREFIX_SIZE
 
 struct f2fs_encryption_key {
 	__u32 mode;

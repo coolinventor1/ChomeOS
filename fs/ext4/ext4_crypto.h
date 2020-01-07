@@ -63,8 +63,8 @@ struct ext4_encryption_context {
 #define EXT4_AES_256_XTS_KEY_SIZE 64
 #define EXT4_MAX_KEY_SIZE 64
 
-#define EXT4_KEY_DESC_PREFIX "ext4:"
-#define EXT4_KEY_DESC_PREFIX_SIZE 5
+#define EXT4_KEY_DESC_PREFIX FS_KEY_DESC_PREFIX
+#define EXT4_KEY_DESC_PREFIX_SIZE FS_KEY_DESC_PREFIX_SIZE
 
 /* This is passed in from userspace into the kernel keyring */
 struct ext4_encryption_key {

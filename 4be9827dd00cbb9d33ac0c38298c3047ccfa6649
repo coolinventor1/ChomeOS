@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb304e9d_86687271",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-07T02:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9265d882_edaa1f78",
+      "range": {
+        "startLine": 422,
+        "startChar": 36,
+        "endLine": 422,
+        "endChar": 44
+      },
+      "revId": "4be9827dd00cbb9d33ac0c38298c3047ccfa6649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76c2ac4d_695f922b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-06T18:44:41Z",
       "side": 1,
       "message": "while that is correct per the current binding doc, it\u0027s not *really* how DT is supposed to work. This usually should have a more precise chip-specific ID, like \"qcom,qca6174\" or similar. But maybe that can be worked out separately upstream. Or just ignore it, since this is \"good enough.\"",
+      "range": {
+        "startLine": 452,
+        "startChar": 2,
+        "endLine": 452,
+        "endChar": 28
+      },
+      "revId": "4be9827dd00cbb9d33ac0c38298c3047ccfa6649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd70071_1aef837d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-07T02:31:26Z",
+      "side": 1,
+      "message": "I see. I will just ignore it for now.",
+      "parentUuid": "76c2ac4d_695f922b",
       "range": {
         "startLine": 452,
         "startChar": 2,

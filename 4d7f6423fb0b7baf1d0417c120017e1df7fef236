@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b98e1645_5c3daf98",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T02:59:33Z",
+      "side": 1,
+      "message": "Since bytesperline is a part of the v4l2_format, it should be validated in respective VIDIOC_TRY_FMT. We should move the code from lines 289-296 there and just always use bytesperline wherever stride is needed anywhere else in the driver.",
+      "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

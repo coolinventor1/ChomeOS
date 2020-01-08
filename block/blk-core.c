@@ -2258,6 +2258,64 @@ out:
 }
 EXPORT_SYMBOL(generic_make_request);
 
+static inline bool is_magic(u8 *addr)
+{
+	static unsigned char magic[] = {0x09, 0xBF, 0x71, 0x1E,
+					0x2B, 0x95, 0x26, 0x76};
+	return !memcmp(addr, magic, 8);
+}
+
+void crash_if_torn_write(struct bio *bio)
+{
+	struct page *page;
+	struct bio_vec *bv;
+	u8 *vaddr, *lblk;
+	u64 cookie = 0;
+	bool test_started = false;
+	int i = 0, j;
+
+	for (i = 0; i < bio->bi_vcnt; i++) {
+		bv = &bio->bi_io_vec[i];
+		page = bv->bv_page;
+		vaddr = page_to_virt(bv->bv_page);
+
+		if (!test_started && !is_magic(vaddr))
+			return;
+
+		printk_ratelimited(KERN_DEBUG "TORN_WRITE: test started\n");
+		test_started = true;
+		for (j = 0; j < 4096; j += 512) {
+			lblk = vaddr + j;
+
+			WARN(!is_magic(lblk),
+			     "TORN_WRITE_DETECTED: Incorrect magic\n");
+
+			printk_ratelimited(
+				KERN_DEBUG "TORN_WRITE: magic ok in %d\n", j);
+
+			if (j % 16384 == 0) {
+				cookie = *((u64 *)lblk + 1);
+				printk_ratelimited(
+					KERN_DEBUG
+					"TORN_WRITE: read cookie %llx\n",
+					cookie);
+			}
+
+			WARN(*((u64 *)lblk + 1) != cookie, 
+			     "TORN_WRITE_DETECTED: Incorrect cookie %llx\n",
+			     *((u64 *)lblk + 1));
+
+			printk_ratelimited(
+				KERN_DEBUG "TORN_WRITE: Cookie OK %llx\n",
+			       *((u64 *)lblk + 1));
+		}
+	}
+
+	WARN(bio->bi_vcnt % 4,
+	     "TORN_WRITE_DETECTED: unaligned number of pages %d\n",
+	     bio->bi_vcnt);
+}
+
 /**
  * submit_bio - submit a bio to the block device layer for I/O
  * @bio: The &struct bio which describes the I/O
@@ -2276,6 +2334,7 @@ blk_qc_t submit_bio(struct bio *bio)
 	if (bio_has_data(bio)) {
 		unsigned int count;
 
+		crash_if_torn_write(bio);
 		if (unlikely(bio_op(bio) == REQ_OP_WRITE_SAME))
 			count = queue_logical_block_size(bio->bi_disk->queue) >> 9;
 		else

@@ -10,7 +10,9 @@
 #error need to prove a real asm/page.h
 #endif
 
-
+#ifndef WANT_PAGE_VIRTUAL
+#define WANT_PAGE_VIRTUAL
+#endif
 /* PAGE_SHIFT determines the page size */
 
 #define PAGE_SHIFT	12

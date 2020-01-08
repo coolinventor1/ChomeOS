@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8cfa61_ef81b79b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-08T07:47:46Z",
+      "side": 1,
+      "message": "sorry, didn\u0027t notice this.\n\nIf this patches is coming from bluetooth/bluetooth-next, then it should be \"FROMGIT\", not \"UPSTREAM\".\n\nIf it has been merged to linux/master, then it\u0027s \"UPSTREAM\" and this line should be \"(cherry picked from commit 19220f35b3708dc069135046061fbe7366d5cb6e)\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "79e454b99566d52573dae8acd75f7080f833d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d832cc_d4a82b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-08T07:47:46Z",
+      "side": 1,
+      "message": "Indent. Please align with \"hciconfig\".",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "79e454b99566d52573dae8acd75f7080f833d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

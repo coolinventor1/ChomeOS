@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59087d6a_97c0a4b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-01-08T12:17:55Z",
+      "side": 1,
+      "message": "I\u0027d like to know what is the real issue though (this is a generic timing adjustment CL)",
+      "revId": "aa1887bc147a7c7ec91279c86f53b52d29b4c0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

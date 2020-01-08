@@ -4,6 +4,10 @@
 
 #include <linux/types.h>
 
+#ifndef WANT_PAGE_VIRTUAL
+#define WANT_PAGE_VIRTUAL
+#endif
+
 #ifdef __KERNEL__
 
 #include <asm/page_types.h>

@@ -16,6 +16,24 @@
       "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a07d51a_add72e54",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2020-01-08T06:06:03Z",
+      "side": 1,
+      "message": "This checking logic is in function \"mtk_dip_pipe_try_fmt,\" and should be executed when VIDIOC_TRY_FMT is called. Currently, the calling sequence in dip driver is \"VIDIOC_TRY_FMT -\u003e mtk_dip_videoc_try_fmt -\u003e mtk_dip_pipe_try_fmt\" to complete format validation.",
+      "parentUuid": "b98e1645_5c3daf98",
+      "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78231e0c_9d1899a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2020-01-08T16:18:12Z",
+      "side": 1,
+      "message": "Didn\u0027t follow this part. What does \"trigger-based traffic\" mean?\nIs it referring to uplink MU? https://www.wlanpedia.org/tech/11ax/11ax-trigger-uplink/\nWhy is that case different?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 61
+      },
+      "revId": "9039a0bd6dac434b5c8b70f750a9e95574eab6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

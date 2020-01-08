@@ -643,7 +643,7 @@ static int boe_panel_enable(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode boe_tv101wum_nl6_default_mode = {
-	.clock = 159425,
+	.clock = 159425*50/60,
 	.hdisplay = 1200,
 	.hsync_start = 1200 + 100,
 	.hsync_end = 1200 + 100 + 40,
@@ -671,7 +671,7 @@ static const struct panel_desc boe_tv101wum_nl6_desc = {
 };
 
 static const struct drm_display_mode auo_kd101n80_45na_default_mode = {
-	.clock = 157000,
+	.clock = 157000*50/60,
 	.hdisplay = 1200,
 	.hsync_start = 1200 + 80,
 	.hsync_end = 1200 + 80 + 24,
@@ -699,7 +699,7 @@ static const struct panel_desc auo_kd101n80_45na_desc = {
 };
 
 static const struct drm_display_mode boe_tv101wum_n53_default_mode = {
-	.clock = 159833,
+	.clock = 159833*50/60,
 	.hdisplay = 1200,
 	.hsync_start = 1200 + 114,
 	.hsync_end = 1200 + 114 + 10,
@@ -727,7 +727,7 @@ static const struct panel_desc boe_tv101wum_n53_desc = {
 };
 
 static const struct drm_display_mode auo_b101uan08_3_default_mode = {
-	.clock = 159667,
+	.clock = 159667*50/60,
 	.hdisplay = 1200,
 	.hsync_start = 1200 + 60,
 	.hsync_end = 1200 + 60 + 4,

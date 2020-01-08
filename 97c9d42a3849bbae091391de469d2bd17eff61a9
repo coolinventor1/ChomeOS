@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "862a94ff_6aa97ea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-01-08T05:22:50Z",
+      "side": 1,
+      "message": "The format is wrong. It should be\n\n\"\"\"\nSigned-off-by: Rocky Liao \u003crjliao@codeaurora.org\u003e\nSigned-off-by: Marcel Holtmann \u003cmarcel@holtmann.org\u003e\n(cherry picked from commit 19220f35b3708dc069135046061fbe7366d5cb6e\n git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git\n master)\n\nBUG\u003d\nTEST\u003d\n\nChange-Id: I9a9986df30b47808d7c4b9e800758615325b14fc\nSigned-off-by: Rocky Liao \u003crjliao@codeaurora.org\u003e\n\"\"\"",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "97c9d42a3849bbae091391de469d2bd17eff61a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

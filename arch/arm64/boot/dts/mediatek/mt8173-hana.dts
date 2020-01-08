@@ -13,12 +13,13 @@
  */
 
 /dts-v1/;
-#include "mt8173-oak.dtsi"
+#include "mt8173-hana.dtsi"
 
 / {
-	model = "Mediatek Elm board";
-	compatible = "google,elm-rev8", "google,elm-rev7", "google,elm-rev6",
-			"google,elm-rev5", "google,elm-rev4", "google,elm-rev3",
-			"google,elm-rev2", "google,elm-rev1",
-			"google,elm", "mediatek,mt8173";
+	model = "Mediatek Hana rev0 board";
+	compatible = "google,hana-rev6",
+			"google,hana-rev5", "google,hana-rev4",
+			"google,hana-rev3", "google,hana-rev2",
+			"google,hana-rev1", "google,hana-rev0",
+			"google,hana", "mediatek,mt8173";
 };

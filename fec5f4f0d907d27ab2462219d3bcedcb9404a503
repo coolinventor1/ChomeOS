@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34d9038b_58758cb9",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-01-09T06:58:09Z",
+      "side": 1,
+      "message": "OK. Got it.",
+      "parentUuid": "13650b7c_1201972e",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2a6d1e7_eb5c0f63",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 5
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "93f7714c_b943e776",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-01-09T06:58:09Z",
+      "side": 1,
+      "message": "I will call pm_runtime_resume to resume slave device before we enable the regulator.\nHow about the suspend and regulator disable? Disable the regulator and then suspend slave device?",
+      "parentUuid": "3a963ebe_d5d11d38",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9247d3a9_78955f14",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 5
@@ -64,6 +100,24 @@
       "writtenOn": "2020-01-09T06:22:59Z",
       "side": 1,
       "message": "Do we need this explicit call? Since the devm_ helper was used, wouldn\u0027t the driver core put the regulator automatically when the device is unregistered?",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015c0091_903b39bb",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-01-09T06:58:09Z",
+      "side": 1,
+      "message": "Yes. I will remove it.",
+      "parentUuid": "9247d3a9_78955f14",
       "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

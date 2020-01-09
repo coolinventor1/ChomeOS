@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5144e33_bf9ae6ac",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T13:47:45Z",
+      "side": 1,
+      "message": "nit: The kernel comment style is either\n\n/* Single line comment. */\n\nor \n\n/*\n * Multi\n * line\n * comment.\n */",
+      "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b98e1645_5c3daf98",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-dev.c",
         "patchSetId": 3
@@ -34,6 +51,24 @@
       "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b295dea2_67e6b370",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T13:47:45Z",
+      "side": 1,
+      "message": "Okay, thanks for clarification.",
+      "parentUuid": "0a07d51a_add72e54",
+      "revId": "4d7f6423fb0b7baf1d0417c120017e1df7fef236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

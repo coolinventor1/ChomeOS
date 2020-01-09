@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fa2b5dca_ed8f6ffe",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T09:08:13Z",
+      "side": 1,
+      "message": "I think you mean the other way around, first call regulator_enable() and then pm_generic_runtime_resume(). For suspend, first call pm_generic_runtime_suspend() and then regulator_disable().",
+      "parentUuid": "93f7714c_b943e776",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9247d3a9_78955f14",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 5

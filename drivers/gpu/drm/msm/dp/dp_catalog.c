@@ -217,6 +217,7 @@ void dp_catalog_aux_reset(struct dp_catalog *dp_catalog)
 
 	aux_ctrl &= ~DP_AUX_CTRL_RESET;
 	dp_write_aux(catalog, REG_DP_AUX_CTRL, aux_ctrl);
+	wmb();
 }
 
 void dp_catalog_aux_enable(struct dp_catalog *dp_catalog, bool enable)
@@ -268,6 +269,7 @@ void dp_catalog_aux_setup(struct dp_catalog *dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 	int i = 0;
 
+#if 0
 	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, DP_PHY_PD_CTL_PWRDN |
 		DP_PHY_PD_CTL_AUX_PWRDN | DP_PHY_PD_CTL_PLL_PWRDN |
 		DP_PHY_PD_CTL_DP_CLAMP_EN);
@@ -277,6 +279,14 @@ void dp_catalog_aux_setup(struct dp_catalog *dp_catalog,
 		QSERDES_COM_BIAS_EN_CLKBUFLR_EN, QSERDES_COM_BIAS_EN |
 		QSERDES_COM_BIAS_EN_MUX | QSERDES_COM_CLKBUF_L_EN |
 		QSERDES_COM_EN_SYSCLK_TX_SEL);
+#endif
+	pr_err("dp_catalog_aux_setup:+\n");
+	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, 0x65);
+	dp_write_pll(catalog, QSERDES_COM_BIAS_EN_CLKBUFLR_EN, 0x1b);
+	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, 0x02);
+	wmb();
+	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, 0x7d);
+	dp_write_pll(catalog, QSERDES_COM_BIAS_EN_CLKBUFLR_EN, 0x3f);
 
 	/* DP AUX CFG register programming */
 	for (i = 0; i < PHY_AUX_CFG_MAX; i++) {
@@ -290,6 +300,7 @@ void dp_catalog_aux_setup(struct dp_catalog *dp_catalog,
 	dp_write_phy(catalog, REG_DP_PHY_AUX_INTERRUPT_MASK, PHY_AUX_STOP_ERR_MASK |
 			PHY_AUX_DEC_ERR_MASK | PHY_AUX_SYNC_ERR_MASK |
 			PHY_AUX_ALIGN_ERR_MASK | PHY_AUX_REQ_ERR_MASK);
+	wmb();
 }
 
 int dp_catalog_aux_get_irq(struct dp_catalog *dp_catalog)

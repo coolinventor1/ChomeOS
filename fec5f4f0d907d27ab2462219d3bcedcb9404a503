@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13650b7c_1201972e",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T06:22:59Z",
+      "side": 1,
+      "message": "Note that regulator_is_enabled() is invalid here if the regulator has more than 1 consumer (e.g. the regulator is also used for other purposes than I2C bus). In that case, the function could return true even if the I2C code didn\u0027t enable the regulator itself. Please see the comment note in https://elixir.bootlin.com/linux/v5.5-rc5/source/drivers/regulator/core.c#L2856.\n\nInstead, we can use pm_runtime_status_suspended(), because we know that the I2C code only enables the regulator if the slave device is not runtime suspended.",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a6d1e7_eb5c0f63",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T06:22:59Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a963ebe_d5d11d38",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T06:22:59Z",
+      "side": 1,
+      "message": "The regulator needs to be enabled before calling the slave device\u0027s runtime resume callback. Otherwise the callback could try to do I2C communication with the device and fail.",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9247d3a9_78955f14",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T06:22:59Z",
+      "side": 1,
+      "message": "Do we need this explicit call? Since the devm_ helper was used, wouldn\u0027t the driver core put the regulator automatically when the device is unregistered?",
+      "revId": "fec5f4f0d907d27ab2462219d3bcedcb9404a503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

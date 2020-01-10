@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd7e8dfc_c71b7de3",
+        "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-10T23:30:32Z",
+      "side": 1,
+      "message": "why \"worldwide\" only? shouldn\u0027t this command apply to all regions? or am I misunderstanding how rtw_phy_set_tx_power_sar() handles this?",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "7ee0764c79f2dbc1c922457cf6b55fb5a6b12e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

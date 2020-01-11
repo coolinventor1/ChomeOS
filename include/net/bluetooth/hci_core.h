@@ -88,7 +88,7 @@ struct discovery_state {
 	unsigned long		scan_duration;
 };
 
-#define SUSPEND_NOTIFIER_TIMEOUT	msecs_to_jiffies(4000) /* 4 seconds */
+#define SUSPEND_NOTIFIER_TIMEOUT	msecs_to_jiffies(2000) /* 2 seconds */
 
 enum suspend_tasks {
 	SUSPEND_PAUSE_DISCOVERY,
@@ -98,8 +98,19 @@ enum suspend_tasks {
 	SUSPEND_UNPAUSE_ADVERTISING,
 
 	SUSPEND_LE_SET_SCAN_ENABLE,
+	SUSPEND_DISCONNECTING,
 
+	SUSPEND_POWER_ON,
+	SUSPEND_POWER_OFF,
+
+
+	SUSPEND_PREPARE_NOTIFIER,
 	__SUSPEND_NUM_TASKS
+};
+
+enum suspended_state {
+	BT_RUNNING = 0,
+	BT_SUSPENDED,
 };
 
 struct suspend_state {
@@ -109,13 +120,20 @@ struct suspend_state {
 	bool	discovery_paused;
 	bool	advertising_paused;
 
+	bool	was_powered;
+	int	disconnect_counter;
+
 	/* BREDR: Disallow changing event filters + page scan.
 	 * LE: Disallow changing whitelist, scan params and scan enable.
 	 */
 	bool	freeze_filters;
-	bool	is_suspended;
 
 	DECLARE_BITMAP(tasks, __SUSPEND_NUM_TASKS);
+	wait_queue_head_t	tasks_wait_q;
+
+	struct work_struct	prepare;
+	enum suspended_state	next_state;
+	enum suspended_state	state;
 };
 
 struct hci_conn_hash {
@@ -427,7 +445,6 @@ struct hci_dev {
 	struct work_struct	discoverable_update;
 	struct delayed_work	le_scan_disable;
 	struct delayed_work	le_scan_restart;
-	struct delayed_work	suspend_timer;
 
 	struct sk_buff_head	rx_q;
 	struct sk_buff_head	raw_q;
@@ -446,6 +463,7 @@ struct hci_dev {
 
 	struct discovery_state	discovery;
 	struct suspend_state	suspend;
+	struct notifier_block	suspend_notifier;
 	struct hci_conn_hash	conn_hash;
 
 	struct list_head	mgmt_pending;
@@ -1658,7 +1676,6 @@ void mgmt_advertising_added(struct sock *sk, struct hci_dev *hdev,
 void mgmt_advertising_removed(struct sock *sk, struct hci_dev *hdev,
 			      u8 instance);
 int mgmt_phy_configuration_changed(struct hci_dev *hdev, struct sock *skip);
-void mgmt_suspend_notifier_complete(struct hci_dev *hdev, u8 status);
 
 u8 hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
 		      u16 to_multiplier);

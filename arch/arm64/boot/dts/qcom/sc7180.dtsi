@@ -2160,8 +2160,8 @@
 				 <&pdc_reset PDC_MODEM_SYNC_RESET>;
 			reset-names = "mss_restart", "pdc_reset";
 
-			qcom,halt-regs = <&tcsr_mutex_regs 0x23000 0x25000 0x24000 &mpss_perph 0x20 0x0 0x0>;
-			qcom,tcsr-regs = <&tcsr_regs 0xb3e4>;
+			qcom,halt-regs = <&tcsr_mutex_regs 0x23000 0x25000 0x24000>;
+			qcom,halt-nav-regs = <&mss 0x20 &tcsr_regs 0xb3e4>;
 
 			power-domains = <&aoss_qmp AOSS_QMP_LS_MODEM>,
 					<&rpmhpd SC7180_CX>,
@@ -2202,7 +2202,7 @@
 
 		mss: clock-controller@41aa000 {
 			compatible = "qcom,sc7180-mss";
-			reg = <0 0x041aa000 0 0x100>;
+			reg = <0 0x041a8000 0 0x8000>;
 			reg-names = "cc";
 			#clock-cells = <1>;
 		};

@@ -16,10 +16,10 @@
 #include "common.h"
 
 static struct clk_branch mss_axi_nav_clk = {
-	.halt_reg = 0xbc,
+	.halt_reg = 0x20bc,
 	.halt_check = BRANCH_HALT,
 	.clkr = {
-		.enable_reg = 0xbc,
+		.enable_reg = 0x20bc,
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "mss_axi_nav_clk",
@@ -29,10 +29,10 @@ static struct clk_branch mss_axi_nav_clk = {
 };
 
 static struct clk_branch mss_axi_crypto_clk = {
-	.halt_reg = 0xcc,
+	.halt_reg = 0x20cc,
 	.halt_check = BRANCH_HALT,
 	.clkr = {
-		.enable_reg = 0xcc,
+		.enable_reg = 0x20cc,
 		.enable_mask = BIT(0),
 		.hw.init = &(struct clk_init_data){
 			.name = "mss_axi_crypto_clk",

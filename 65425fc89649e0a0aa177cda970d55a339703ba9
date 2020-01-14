@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cd13f35_83419510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-01-14T05:55:00Z",
+      "side": 1,
+      "message": "The pon driver appears to be more than just the power key, though.  In fact the main pon driver is more about reboot mode than about the power key.  The power key comes because there\u0027s a sub-driver.  If all we care about is the power key, we\u0027d just delete that node, right?\n\nMaybe your commit message can talk more about why we don\u0027t want the reboot mode driver?  Not that I know tons about it, but I assume it has something to do with rebooting into fastboot?",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

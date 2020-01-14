@@ -194,6 +194,13 @@ static const struct pci_device_id bochs_pci_tbl[] = {
 		.driver_data = BOCHS_QEMU_STDVGA,
 	},
 	{
+		.vendor      = 0x1ae0,
+		.device      = 0xa002,
+		.subvendor   = 0x1ae0,
+		.subdevice   = 0x0001,
+		.driver_data = BOCHS_QEMU_STDVGA,
+	},
+	{
 		.vendor      = 0x1234,
 		.device      = 0x1111,
 		.subvendor   = PCI_ANY_ID,

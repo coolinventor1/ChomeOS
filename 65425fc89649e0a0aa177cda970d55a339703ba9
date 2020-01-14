@@ -46,6 +46,30 @@
       "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b111b3f_3ae18e9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-01-14T06:55:06Z",
+      "side": 1,
+      "message": "Actually it is probably OK if we leave this node enabled and just disable the power key. I suppose anyone can write to the PMIC spare registers to indicate the reboot mode. Unless we don\u0027t care about expressing the reboot mode. I\u0027m mostly wanting to remove the power key event.",
+      "parentUuid": "a8bf112b_566958bb",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

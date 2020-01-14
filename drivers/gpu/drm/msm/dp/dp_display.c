@@ -650,8 +650,10 @@ static int dp_display_enable(struct msm_dp *dp_display)
 	//dp_aux_init(dp->aux, dp->parser->aux_cfg);
 
 	rc = dp_ctrl_on(dp->ctrl);
-	if (!rc)
+	if (!rc) {
 		dp->power_on = true;
+		dp_panel_tpg_config(dp->panel, true);
+	}
 
 	return rc;
 }

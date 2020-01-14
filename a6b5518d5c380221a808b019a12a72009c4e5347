@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238281da_6b086b87",
+        "filename": "arch/arm64/boot/dts/qcom/pm6150.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-01-14T18:06:45Z",
+      "side": 1,
+      "message": "This is an upstream file.  Can you split this into 2 changes and post this upstream?  We don\u0027t have to wait for it to land (we can pick FROMLIST), but it\u0027ll save us effort untangling in the future.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "a6b5518d5c380221a808b019a12a72009c4e5347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

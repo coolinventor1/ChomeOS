@@ -50,5 +50,14 @@ void drm_printf(struct drm_printer *p, const char *f, ...)
 	vaf.va = &args;
 	p->printfn(p, &vaf);
 	va_end(args);
+
+	va_start(args, f);
+	vaf.fmt = f;
+	vaf.va = &args;
+
+	drm_trace_printf("[%ps] *ERROR* %pV", __builtin_return_address(0),
+			 &vaf);
+
+	va_end(args);
 }
 EXPORT_SYMBOL(drm_printf);

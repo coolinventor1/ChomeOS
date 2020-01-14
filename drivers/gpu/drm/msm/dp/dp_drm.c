@@ -115,6 +115,16 @@ static enum drm_mode_status dp_connector_mode_valid(struct drm_connector *connec
 		return MODE_ERROR;
 	}
 
+	/*
+	if (mode->hdisplay != 1920)
+		return MODE_BAD;
+	if (mode->vdisplay != 1080)
+		return MODE_BAD;
+	*/
+	if (mode->vrefresh !=60 )
+		return MODE_BAD;
+
+	pr_err("Mode selected %d x %d @ %d\n", mode->hdisplay, mode->vdisplay, mode->vrefresh);
 	dp_disp = to_dp_connector(connector)->dp_display;
 	debug = dp_display_get_debug(dp_disp);
 

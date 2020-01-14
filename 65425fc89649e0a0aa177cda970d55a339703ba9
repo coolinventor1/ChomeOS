@@ -70,6 +70,30 @@
       "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323012dd_b4244528",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-01-14T16:58:05Z",
+      "side": 1,
+      "message": "My knowledge of reboot mode is nearly zilch.  I\u0027m remembering right that it\u0027s an Android thing for getting into fastboot mode of the bootloader, right?\n\nPresumably Qualcomm might care about this feature for their debug patches?  ...so unless it\u0027s hurting something maybe good to leave it in?",
+      "parentUuid": "2b111b3f_3ae18e9c",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

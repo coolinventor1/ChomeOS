@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dc0c87e_a251075b",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-14T08:17:48Z",
+      "side": 1,
+      "message": "nit: The multiline comment style in Linux has the first line empty, i.e.\n\n/*\n * Ring control and Power control register\n * ...\n */",
+      "revId": "9f774b0f3a32e57165cab3cbbdc4b9c58874097c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb3f266_c82ccd72",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-14T08:17:48Z",
+      "side": 1,
+      "message": "Is it just me, or the indentation here is not aligned?",
+      "revId": "9f774b0f3a32e57165cab3cbbdc4b9c58874097c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f575771c_49b2d28e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-14T08:17:48Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "9f774b0f3a32e57165cab3cbbdc4b9c58874097c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0954891e_3819568c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-14T08:17:48Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "9f774b0f3a32e57165cab3cbbdc4b9c58874097c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae800b71_7dfe3965",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-14T08:17:48Z",
+      "side": 1,
+      "message": "Double space",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "9f774b0f3a32e57165cab3cbbdc4b9c58874097c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -94,6 +94,30 @@
       "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e261a222_d6f4e2f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-01-14T17:00:39Z",
+      "side": 1,
+      "message": "Yes something in the bootloader will be reading this spare register in the PMIC to figure out if it should go into recovery mode or stay in the bootloader waiting for a usb message.",
+      "parentUuid": "323012dd_b4244528",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "65425fc89649e0a0aa177cda970d55a339703ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d14cc120_dfb72b88",
+        "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-15T00:33:21Z",
+      "side": 1,
+      "message": "why did you skip REALTEK_VNDCMD_SAR_BAND_5G_BAND2?",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "7ee0764c79f2dbc1c922457cf6b55fb5a6b12e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd7e8dfc_c71b7de3",
         "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "It will apply to all regions, because \"worldwide\" can be seen as \"otherwise\" in SAR TX power limit array.\n\nLet me clear the flow.\nrtw_phy_set_tx_power_sar() is used to convert SAR value into Realtek\u0027s TX power index, and get the difference to tx base power, and then store them into array.\n\nrtw_phy_get_tx_power_limit() is used to get tx power limit, and SAR is one of the factors. We use following rule to get SAR factor from above array. \n  sar \u003d is_existing(sar_tbl[regd]) ? sar_tbl[regd] : sar_tbl[WW];\n\nSo, if I change above source code to\n  for_each(path)\n    for_each(reg)\n      rtw_phy_set_tx_power_sar(rtwdev, reg, path, ...)\nThe final result will be identical.\n\nYou may wonder why we define \u0027sar_tbl[REGD_NUM]\u0027 (for n regions) instead of \u0027sar_tbl\u0027 (only 1 region). The reason is we want to cover all possible cases of SAR defined in variant sources with variant regions.",
       "parentUuid": "bd7e8dfc_c71b7de3",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "7ee0764c79f2dbc1c922457cf6b55fb5a6b12e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f87b3f6_9c7bea28",
+        "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-15T00:33:21Z",
+      "side": 1,
+      "message": "Can you mention this (how worldwide is intersected with other possible sources) in the commit message?",
+      "parentUuid": "34325cd1_e9f05af0",
       "range": {
         "startLine": 40,
         "startChar": 35,

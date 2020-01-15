@@ -114,7 +114,6 @@
 		compatible = "auo,b116xa01";
 		power-supply = <&pp3300_dx_edp>;
 		backlight = <&backlight>;
-		no-hpd; /*TODO: Evaluate hpd */
 
 		ports {
 			port {
@@ -459,6 +458,7 @@ edp_brij_i2c: &i2c2 {
 		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
 
 		enable-gpios = <&tlmm 14 GPIO_ACTIVE_HIGH>;
+		ti,hpd-bridgegpio = <2>;
 
 		vpll-supply = <&pp1800_edp_vpll>;
 		vccio-supply = <&pp1800_brij_vccio>;

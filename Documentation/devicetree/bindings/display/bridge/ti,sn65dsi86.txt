@@ -33,6 +33,10 @@ Optional properties:
 
 - suspend-gpios: specification for GPIO1 pin on bridge (active low)
 
+- ti,hpd-bridgegpio: If specified HPD has been routed to one of the GPIO
+                     pins on the bridge so it can be read unbuffered
+		     (no debouncing).  This is an integer 1-4.
+
 Required nodes:
 This device has two video ports. Their connections are modelled using the
 OF graph bindings specified in Documentation/devicetree/bindings/graph.txt.
@@ -51,6 +55,7 @@ edp-bridge@2d {
 
 	enable-gpios = <&msmgpio 33 GPIO_ACTIVE_HIGH>;
 	suspend-gpios = <&msmgpio 34 GPIO_ACTIVE_LOW>;
+	ti,hpd-bridgegpio = <2>;
 
 	interrupts-extended = <&gpio3 4 IRQ_TYPE_EDGE_FALLING>;
 

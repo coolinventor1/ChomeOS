@@ -383,18 +383,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 
 	device_init_wakeup(&pdev->dev, 1);
 
-	rtc->rtc_dev = rtc_device_register("mt6397-rtc", &pdev->dev,
-					   &mtk_rtc_ops, THIS_MODULE);
-	if (IS_ERR(rtc->rtc_dev)) {
+	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+
+	if (IS_ERR(rtc->rtc_dev))
 		dev_err(&pdev->dev, "register rtc device failed\n");
-		ret = PTR_ERR(rtc->rtc_dev);
-		goto out_free_irq;
-	}
+		return PTR_ERR(rtc->rtc_dev);
 
-	return 0;
+	rtc->rtc_dev->ops = &mtk_rtc_ops;
 
-out_free_irq:
-	free_irq(rtc->irq, rtc);
+	ret = rtc_register_device(rtc->rtc_dev);
+	if (ret)
+		free_irq(rtc->irq, rtc);
+
 	return ret;
 }
 
@@ -402,7 +402,6 @@ static int mtk_rtc_remove(struct platform_device *pdev)
 {
 	struct mt6397_rtc *rtc = platform_get_drvdata(pdev);
 
-	rtc_device_unregister(rtc->rtc_dev);
 	free_irq(rtc->irq, rtc);
 
 	return 0;

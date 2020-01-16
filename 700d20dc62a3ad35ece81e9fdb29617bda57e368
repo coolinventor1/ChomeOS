@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5d7681b_aec2ee36",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-16T18:43:28Z",
+      "side": 1,
+      "message": "any reason to do this, rather than just print the phys_addr_t directly with %pap (Documentation/printk-formats.txt)?",
+      "range": {
+        "startLine": 344,
+        "startChar": 55,
+        "endLine": 345,
+        "endChar": 40
+      },
+      "revId": "700d20dc62a3ad35ece81e9fdb29617bda57e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d28fb6_3325db63",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-16T18:43:28Z",
+      "side": 1,
+      "message": "This seems a bit strange, esp. considering that \u0027unsigned long\u0027 varies based on the arch. So in some cases you\u0027re going to print 4*8 bytes, other times 4*4 bytes.\n\nYou could just do print_hex_dump_bytes() instead. (Or does this code need to limit its use of \"external\" code?)",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 37
+      },
+      "revId": "700d20dc62a3ad35ece81e9fdb29617bda57e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

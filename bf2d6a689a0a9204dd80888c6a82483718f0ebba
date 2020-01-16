@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bf820c3_9fe6d294",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-16T07:33:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer doing this in multiple lines using a temporary variable.",
+      "range": {
+        "startLine": 444,
+        "startChar": 35,
+        "endLine": 445,
+        "endChar": 59
+      },
+      "revId": "bf2d6a689a0a9204dd80888c6a82483718f0ebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be6447b_dcb711a0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-16T07:33:11Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP(...., 2)",
+      "range": {
+        "startLine": 1318,
+        "startChar": 26,
+        "endLine": 1319,
+        "endChar": 49
+      },
+      "revId": "bf2d6a689a0a9204dd80888c6a82483718f0ebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7f866c_55596c21",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-16T07:33:11Z",
+      "side": 1,
+      "message": "Align with \u0027(\u0027 on the previous line.",
+      "revId": "bf2d6a689a0a9204dd80888c6a82483718f0ebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a128074a_a22c7115",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-16T07:33:11Z",
+      "side": 1,
+      "message": "5",
+      "range": {
+        "startLine": 1829,
+        "startChar": 49,
+        "endLine": 1829,
+        "endChar": 51
+      },
+      "revId": "bf2d6a689a0a9204dd80888c6a82483718f0ebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b245a6cd_b7d0ef94",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-16T07:33:11Z",
+      "side": 1,
+      "message": "Since we only use SIMPLE_DEV_PM_OPS for now, there should be no need to run pm_runtime functions.",
+      "range": {
+        "startLine": 2653,
+        "startChar": 0,
+        "endLine": 2653,
+        "endChar": 41
+      },
+      "revId": "bf2d6a689a0a9204dd80888c6a82483718f0ebba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

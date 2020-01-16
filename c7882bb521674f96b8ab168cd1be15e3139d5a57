@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d9c8b22_d70d85ed",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-16T20:49:16Z",
+      "side": 1,
+      "message": "beware this prints with KERN_DEBUG. Make sure that does what you want (e.g., shows up in console-ramoops).",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 22
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1e2ed4_eb82fff4",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-16T20:49:16Z",
+      "side": 1,
+      "message": "it\u0027s nice to know how this is derived. Is this \u0027sizeof(*prz-\u003ebuffer) + XXX\u0027? And \u0027XXX\u0027 just some guess on how much context data we want? Are we sure this isn\u0027t going to fault in any normal circumstances? (e.g., bounds check the \u0027XXX\u0027?)",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

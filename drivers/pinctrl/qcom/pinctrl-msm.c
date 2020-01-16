@@ -65,6 +65,7 @@ struct msm_pinctrl {
 	DECLARE_BITMAP(dual_edge_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(enabled_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(skip_wake_irqs, MAX_NR_GPIO);
+	DECLARE_BITMAP(enabled_wake_irqs, MAX_NR_GPIO);
 
 	const struct msm_pinctrl_soc_data *soc;
 	void __iomem *regs[MAX_NR_TILES];
@@ -815,8 +816,16 @@ static void msm_gpio_irq_disable(struct irq_data *d)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	unsigned long flags;
+	bool wake_irq;
 
-	if (d->parent_data)
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+
+	wake_irq = test_bit(d->hwirq, pctrl->enabled_wake_irqs);
+
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+
+	if (d->parent_data && !wake_irq)
 		irq_chip_disable_parent(d);
 
 	if (test_bit(d->hwirq, pctrl->skip_wake_irqs))
@@ -976,6 +985,10 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
 	raw_spin_lock_irqsave(&pctrl->lock, flags);
 
 	irq_set_irq_wake(pctrl->irq, on);
+	if (on)
+		set_bit(d->hwirq, pctrl->enabled_wake_irqs);
+	else
+		clear_bit(d->hwirq, pctrl->enabled_wake_irqs);
 
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 

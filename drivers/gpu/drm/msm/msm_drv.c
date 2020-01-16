@@ -1038,6 +1038,8 @@ static int msm_pm_suspend(struct device *dev)
 {
 	struct drm_device *ddev = dev_get_drvdata(dev);
 	struct msm_drm_private *priv = ddev->dev_private;
+	struct msm_kms *kms = priv->kms;
+	int rc = 0;
 
 	if (WARN_ON(priv->pm_state))
 		drm_atomic_state_put(priv->pm_state);
@@ -1048,6 +1050,12 @@ static int msm_pm_suspend(struct device *dev)
 		DRM_ERROR("Failed to suspend dpu, %d\n", ret);
 		return ret;
 	}
+
+	kms->funcs->disable_commit(kms);
+
+	kms->funcs->disable_dsi(kms);
+
+	rc = pm_runtime_put_sync(dev);
 
 	return 0;
 }
@@ -1067,6 +1075,17 @@ static int msm_pm_resume(struct device *dev)
 
 	return ret;
 }
+
+static int msm_pm_suspend_late(struct device *dev)
+{
+	int rc = 0;
+
+	pm_runtime_get_noresume(dev);
+
+	return rc;
+
+}
+
 #endif
 
 #ifdef CONFIG_PM
@@ -1097,9 +1116,11 @@ static int msm_runtime_resume(struct device *dev)
 
 	return 0;
 }
+
 #endif
 
 static const struct dev_pm_ops msm_pm_ops = {
+	SET_LATE_SYSTEM_SLEEP_PM_OPS(msm_pm_suspend_late, NULL)
 	SET_SYSTEM_SLEEP_PM_OPS(msm_pm_suspend, msm_pm_resume)
 	SET_RUNTIME_PM_OPS(msm_runtime_suspend, msm_runtime_resume, NULL)
 };

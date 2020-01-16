@@ -718,7 +718,7 @@ out:
 }
 
 static const struct iio_trigger_ops sx9310_trigger_ops = {
-	.set_trigger_state = &sx9310_set_trigger_state,
+	.set_trigger_state = sx9310_set_trigger_state,
 };
 
 static irqreturn_t sx9310_trigger_handler(int irq, void *private)
@@ -780,10 +780,10 @@ static int sx9310_buffer_postdisable(struct iio_dev *indio_dev)
 }
 
 static const struct iio_buffer_setup_ops sx9310_buffer_setup_ops = {
-	.preenable = &sx9310_buffer_preenable,
-	.postenable = &iio_triggered_buffer_postenable,
-	.predisable = &iio_triggered_buffer_predisable,
-	.postdisable = &sx9310_buffer_postdisable,
+	.preenable = sx9310_buffer_preenable,
+	.postenable = iio_triggered_buffer_postenable,
+	.predisable = iio_triggered_buffer_predisable,
+	.postdisable = sx9310_buffer_postdisable,
 };
 
 struct sx9310_reg_default {
@@ -984,8 +984,8 @@ static int sx9310_probe(struct i2c_client *client,
 	}
 
 	ret = devm_iio_triggered_buffer_setup(&client->dev, indio_dev,
-					      &iio_pollfunc_store_time,
-					      &sx9310_trigger_handler,
+					      iio_pollfunc_store_time,
+					      sx9310_trigger_handler,
 					      &sx9310_buffer_setup_ops);
 	if (ret < 0)
 		return ret;

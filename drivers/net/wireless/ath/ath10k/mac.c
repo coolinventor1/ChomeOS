@@ -6983,6 +6983,7 @@ void ath10k_mac_wait_tx_complete(struct ath10k *ar)
 	/* mac80211 doesn't care if we really xmit queued frames or not
 	 * we'll collect those frames either way if we stop/delete vdevs
 	 */
+	ath10k_warn(ar, "%s state:%d pending:%d-%d\n", __func__, ar->state, ar->htt.num_pending_tx, ar->htt.num_pending_mgmt_tx);
 
 	if (ar->state == ATH10K_STATE_WEDGED)
 		return;
@@ -7004,6 +7005,8 @@ void ath10k_mac_wait_tx_complete(struct ath10k *ar)
 	if (time_left == 0 || skip)
 		ath10k_warn(ar, "failed to flush transmit queue (skip %i ar-state %i): %ld\n",
 			    skip, ar->state, time_left);
+
+	ath10k_warn(ar, "%s time_left:%d, pending:%d-%d\n", __func__, time_left, ar->htt.num_pending_tx, ar->htt.num_pending_mgmt_tx);
 }
 
 static void ath10k_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
@@ -7012,6 +7015,10 @@ static void ath10k_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct ath10k *ar = hw->priv;
 	struct ath10k_vif *arvif;
 	u32 bitmap;
+
+	ath10k_warn(ar, "%s drop:%d, pending:%d-%d\n", __func__, drop, ar->htt.num_pending_tx, ar->htt.num_pending_mgmt_tx);
+
+	WARN_ON(1);
 
 	if (drop) {
 		if (vif && vif->type == NL80211_IFTYPE_STATION) {

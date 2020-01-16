@@ -143,15 +143,18 @@ void ath10k_htt_tx_txq_update(struct ieee80211_hw *hw,
 void ath10k_htt_tx_dec_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
+	ath10k_warn(htt->ar, "%s htt->num_pending_tx:%d\n", __func__, htt->num_pending_tx);
 
 	htt->num_pending_tx--;
 	if (htt->num_pending_tx == htt->max_num_pending_tx - 1)
 		ath10k_mac_tx_unlock(htt->ar, ATH10K_TX_PAUSE_Q_FULL);
+	ath10k_warn(htt->ar, "%s 2 htt->num_pending_tx:%d\n", __func__, htt->num_pending_tx);
 }
 
 int ath10k_htt_tx_inc_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
+	ath10k_warn(htt->ar, "%s htt->num_pending_tx:%d\n", __func__, htt->num_pending_tx);
 
 	if (htt->num_pending_tx >= htt->max_num_pending_tx)
 		return -EBUSY;
@@ -159,6 +162,7 @@ int ath10k_htt_tx_inc_pending(struct ath10k_htt *htt)
 	htt->num_pending_tx++;
 	if (htt->num_pending_tx == htt->max_num_pending_tx)
 		ath10k_mac_tx_lock(htt->ar, ATH10K_TX_PAUSE_Q_FULL);
+	ath10k_warn(htt->ar, "%s 2 htt->num_pending_tx:%d\n", __func__, htt->num_pending_tx);
 
 	return 0;
 }
@@ -167,7 +171,8 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 				   bool is_presp)
 {
 	struct ath10k *ar = htt->ar;
-
+	ath10k_warn(ar, "%s htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
+	WARN_ON(1);
 	lockdep_assert_held(&htt->tx_lock);
 
 	if (!is_mgmt || !ar->hw_params.max_probe_resp_desc_thres)
@@ -178,6 +183,7 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 		return -EBUSY;
 
 	htt->num_pending_mgmt_tx++;
+	ath10k_warn(ar, "%s 2 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 
 	return 0;
 }
@@ -185,11 +191,13 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 void ath10k_htt_tx_mgmt_dec_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
+	ath10k_warn(htt->ar, "%s htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 
 	if (!htt->ar->hw_params.max_probe_resp_desc_thres)
 		return;
 
 	htt->num_pending_mgmt_tx--;
+	ath10k_warn(htt->ar, "%s 2 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 }
 
 int ath10k_htt_tx_alloc_msdu_id(struct ath10k_htt *htt, struct sk_buff *skb)
@@ -1359,6 +1367,7 @@ static int ath10k_htt_tx_hl(struct ath10k_htt *htt, enum ath10k_hw_txrx_mode txm
 	skb_push(msdu, sizeof(*tx_desc));
 	cmd_hdr = (struct htt_cmd_hdr *)msdu->data;
 	tx_desc = (struct htt_data_tx_desc *)(msdu->data + sizeof(*cmd_hdr));
+	ath10k_warn(ar, "%s htt->num_pending_tx:%d\n", __func__, htt->num_pending_tx);
 
 	cmd_hdr->msg_type = HTT_H2T_MSG_TYPE_TX_FRM;
 	tx_desc->flags0 = flags0;

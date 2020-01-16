@@ -7013,6 +7013,10 @@ static void ath10k_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct ath10k_vif *arvif;
 	u32 bitmap;
 
+	ath10k_warn(ar, "%s drop:%d\n", __func__, drop);
+
+	WARN_ON(1);
+
 	if (drop) {
 		if (vif && vif->type == NL80211_IFTYPE_STATION) {
 			bitmap = ~(1 << WMI_MGMT_TID);

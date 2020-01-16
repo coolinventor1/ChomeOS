@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ac3a9ff_832299be",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-16T20:59:51Z",
+      "side": 1,
+      "message": "Yeah I noticed that.  I confirmed that the output shows up in console-ramoops.",
+      "parentUuid": "1d9c8b22_d70d85ed",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 22
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b1e2ed4_eb82fff4",
         "filename": "fs/pstore/ram_core.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-16T20:49:16Z",
       "side": 1,
       "message": "it\u0027s nice to know how this is derived. Is this \u0027sizeof(*prz-\u003ebuffer) + XXX\u0027? And \u0027XXX\u0027 just some guess on how much context data we want? Are we sure this isn\u0027t going to fault in any normal circumstances? (e.g., bounds check the \u0027XXX\u0027?)",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015ee854_a2491c07",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-16T20:59:51Z",
+      "side": 1,
+      "message": "prz-\u003ebuffer is at least a page, because it is mapped via either ioremap or vmap.  Those operate at a page granularity.  This ensures that it is both page-aligned, and a multiple of page size.  We are not going to fault on accessing 32 bytes there.\n\nI picked 32, because it seemed large enough to look for a pattern.",
+      "parentUuid": "8b1e2ed4_eb82fff4",
       "range": {
         "startLine": 344,
         "startChar": 22,

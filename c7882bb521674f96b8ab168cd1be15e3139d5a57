@@ -93,6 +93,30 @@
       "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8515327_f4117caa",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-16T23:00:09Z",
+      "side": 1,
+      "message": "I haven\u0027t followed where you think the corruptions are, but presumably you\u0027re hoping that it\u0027s not in prz itself, but only in prz-\u003ebuffer? Then sure, I suppose you\u0027re OK. (It still seems wise to check against prz-\u003ebuffer_size.)",
+      "parentUuid": "015ee854_a2491c07",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

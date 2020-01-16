@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e809cd83_851a0876",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-16T19:40:38Z",
+      "side": 1,
+      "message": "No, just ignorance on my part.  I wasn\u0027t aware that there is a format specifier for that.  I\u0027ll fix it.",
+      "parentUuid": "f5d7681b_aec2ee36",
+      "range": {
+        "startLine": 344,
+        "startChar": 55,
+        "endLine": 345,
+        "endChar": 40
+      },
+      "revId": "700d20dc62a3ad35ece81e9fdb29617bda57e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6d28fb6_3325db63",
         "filename": "fs/pstore/ram_core.c",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "700d20dc62a3ad35ece81e9fdb29617bda57e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc77aeb_18438401",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-16T19:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d28fb6_3325db63",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 37
+      },
+      "revId": "700d20dc62a3ad35ece81e9fdb29617bda57e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

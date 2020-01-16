@@ -117,6 +117,30 @@
       "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c30291cf_5d6bf389",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-16T23:03:46Z",
+      "side": 1,
+      "message": "prz-\u003ebuffer-\u003estart is the field that we have already seen corrupted.  But, it\u0027s a 4 byte field, and so I can\u0027t read too much into where those bytes could have come from.",
+      "parentUuid": "d8515327_f4117caa",
+      "range": {
+        "startLine": 344,
+        "startChar": 22,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

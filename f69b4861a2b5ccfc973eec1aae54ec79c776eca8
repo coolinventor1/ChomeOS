@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9cfe96_431dccd3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-17T06:09:50Z",
+      "side": 1,
+      "message": "This line should have one more indent. Run clang-format?",
+      "revId": "f69b4861a2b5ccfc973eec1aae54ec79c776eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51aae312_a7dd7a8b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 2305,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-17T06:09:50Z",
+      "side": 1,
+      "message": "I think the pm_runtime_{get/put}_sync is also unnecessary for now.",
+      "range": {
+        "startLine": 2305,
+        "startChar": 2,
+        "endLine": 2305,
+        "endChar": 21
+      },
+      "revId": "f69b4861a2b5ccfc973eec1aae54ec79c776eca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

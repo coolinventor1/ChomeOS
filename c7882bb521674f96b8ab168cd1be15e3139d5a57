@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "c061da11_45e61bd1",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-17T21:39:11Z",
+      "side": 1,
+      "message": "\u003e The comment above kmsg_dump reads:\n\u003e \n\u003e /**\n\u003e  * kmsg_dump - dump kernel log to kernel message dumpers.\n\u003e  * @reason: the reason (oops, panic etc) for dumping\n\u003e  *\n\u003e  * Call each of the registered dumper\u0027s dump() callback, which can\n\u003e  * retrieve the kmsg records with kmsg_dump_get_line() or\n\u003e  * kmsg_dump_get_buffer().\n\u003e  */\n\nGood catch (and that corrects my understanding of this pstore stuff a bit). Although, the \u0027reason\u0027 can also include things like KMSG_DUMP_RESTART, which can just include a regular reboot. So adding extra loud indications even for non-already-crashing scenarios seems like a good thing to do.\n\n\u003e In other words, this path is only taken when an actual crash is occurring. It is part of the code that copies the contents of the dmesg buffer into persistent memory.\n\nAck, although see my comment above. I don\u0027t know why I thought console-ramoops was populated iteratively. Maybe it\u0027s just the \"console\" naming that misled me.\n\n\u003e I agree with your intent and wouldn\u0027t mind working on a separate patch to do that in all the pstore paths.  But it\u0027s a little involved because of the infinite recursion issue.  In the mean time, I\u0027d like to get this in to figure out the current bug.\n\nSure, nothing I\u0027m saying should block the current patch. Just thought I\u0027d mention it, in case it\u0027s obviously helpful.",
+      "parentUuid": "d48614d4_af2b35d8",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 9
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d9c8b22_d70d85ed",
         "filename": "fs/pstore/ram_core.c",
         "patchSetId": 5

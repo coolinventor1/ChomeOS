@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d48614d4_af2b35d8",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-01-17T19:57:58Z",
+      "side": 1,
+      "message": "My understanding comes from this stack trace:\n\n[  749.089981]  persistent_ram_update+0x28/0x3c\n[  749.089986]  persistent_ram_write+0x67/0xa9\n[  749.089990]  ramoops_pstore_write+0x14b/0x1e2\n[  749.089994]  pstore_dump+0x31b/0x3b1\n[  749.089999]  kmsg_dump+0xcc/0xfe\n[  749.090004]  panic+0x12e/0x26a\n[  749.090008]  lkdtm_PANIC+0x17/0x17\n[  749.090012]  direct_entry+0xf6/0x10b\n[  749.090016]  full_proxy_write+0x6e/0x92\n[  749.090021]  __vfs_write+0x45/0x14b\n[  749.090025]  ? selinux_file_permission+0x73/0x10c\n[  749.090029]  vfs_write+0xe5/0x195\n[  749.090033]  SyS_write+0x67/0xc0\n[  749.090037]  do_syscall_64+0x6b/0xf7\n\nThe comment above kmsg_dump reads:\n\n/**\n * kmsg_dump - dump kernel log to kernel message dumpers.\n * @reason: the reason (oops, panic etc) for dumping\n *\n * Call each of the registered dumper\u0027s dump() callback, which can\n * retrieve the kmsg records with kmsg_dump_get_line() or\n * kmsg_dump_get_buffer().\n */\n\n\nIn other words, this path is only taken when an actual crash is occurring. It is part of the code that copies the contents of the dmesg buffer into persistent memory.\n\nThere are other use-cases for pstore that I don\u0027t completely understand.  Some of them do log continuously.  But, I avoided touching them in this patch: note that persistent_ram_write_instr is only used in one place and doesn\u0027t replace all the callers of persistent_ram_write.  That\u0027s because when I tried to replace all instances, I ended up with what appeared to be infinite recursion: the print statements seemed to recurse back into persistent_ram_write.\n\nI agree with your intent and wouldn\u0027t mind working on a separate patch to do that in all the pstore paths.  But it\u0027s a little involved because of the infinite recursion issue.  In the mean time, I\u0027d like to get this in to figure out the current bug.",
+      "parentUuid": "0d6daf03_b5ad9547",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 9
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d9c8b22_d70d85ed",
         "filename": "fs/pstore/ram_core.c",
         "patchSetId": 5

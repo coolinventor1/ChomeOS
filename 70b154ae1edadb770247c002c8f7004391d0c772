@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d9b3f12_6277795e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-01-17T04:44:05Z",
+      "side": 1,
+      "message": "Dan: Do you happen to remember why we didn\u0027t have the interrupt setup here?\n\nThe line is connected in HW. Maybe the interrupt is not super useful, but without this we get a warning on every boot (and violate the binding document that says it\u0027s mandatory).",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

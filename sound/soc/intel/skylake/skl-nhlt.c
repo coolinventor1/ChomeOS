@@ -295,7 +295,7 @@ static void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 	struct skl_i2s_config_blob_legacy *i2s_config;
 	struct skl_clk_parent_src *parent;
 	struct skl_ssp_clk *sclk, *sclkfs;
-	struct nhlt_fmt_cfg *fmt_cfg;
+	struct nhlt_fmt_cfg *fmt_cfg, *fmt_cfg_tmp;
 	struct wav_fmt_ext *wav_fmt;
 	unsigned long rate = 0;
 	u16 channels, bps;
@@ -329,19 +329,18 @@ static void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 		 * derive the rate.
 		 */
 		for (j = i; j < fmt->fmt_count; j++) {
-			fmt_cfg = &fmt->fmt_config[j];
-			wav_fmt = &fmt_cfg->fmt_ext;
+			fmt_cfg_tmp = &fmt->fmt_config[j];
+			wav_fmt = &fmt_cfg_tmp->fmt_ext;
 			if ((fs == wav_fmt->fmt.samples_per_sec) &&
-			   (bps == wav_fmt->fmt.bits_per_sample))
-				channels = max_t(u16, channels,
-						wav_fmt->fmt.channels);
+			   (bps == wav_fmt->fmt.bits_per_sample)) {
+					fmt_cfg = fmt_cfg_tmp;
+					channels = max_t(u16, channels,
+							wav_fmt->fmt.channels);
+			}
 		}
 
 		rate = channels * bps * fs;
-
-		/* present = false */
-		i2s_config_ext = (struct skl_i2s_config_blob_ext *)
-					fmt->fmt_config[0].config.caps;
+		i2s_config_ext = (struct skl_i2s_config_blob_ext *)fmt_cfg->config.caps;
 
 		/* MCLK Divider Source Select */
 		if (is_legacy_blob(i2s_config_ext->hdr.sig)) {

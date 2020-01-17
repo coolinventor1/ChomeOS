@@ -34,6 +34,24 @@
       "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9795d8ad_c65df4c0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-01-17T06:30:38Z",
+      "side": 1,
+      "message": "Verify that da9211_irq_handler() is being called. But if reg_val doesn\u0027t meet handled condition (reg_val \u0026 DA9211_E_OV_CURR_A or reg_val \u0026 DA9211_E_OV_CURR_B), interrupt would not be handled. \n\nlocalhost ~ # cat /proc/irq/25/spurious \ncount 19225\nunhandled 19185\nlast_unhandled 4294832276 ms",
+      "parentUuid": "ce441507_42bdd679",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

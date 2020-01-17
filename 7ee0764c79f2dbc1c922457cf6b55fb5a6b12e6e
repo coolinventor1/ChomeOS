@@ -141,6 +141,30 @@
       "revId": "7ee0764c79f2dbc1c922457cf6b55fb5a6b12e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def0f220_e7f0b8fb",
+        "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-17T22:27:02Z",
+      "side": 1,
+      "message": "\u003e Sorry. I\u0027m not clear about \"other possible sources\" you mentioned. \n\u003e Do you mean the formula \"sar \u003d is_existing(sar_tbl[regd]) ? sar_tbl[regd] : sar_tbl[WW];\"?\n\u003e Or, you want to know the detail about \"to cover all possible cases of SAR defined in variant sources with variant regions\" I mentioned.\n\nAren\u0027t those very similar? The conditional you highlight in the first question is only relevant when there are other (non-WW) regions in use, with limits that don\u0027t come from this nl80211 command.\n\nI feel like it\u0027s quite reasonable to explain both in the commit message, since your SAR code is pretty complicated, and it\u0027s important that you document what we actually expect from the nl80211 API.",
+      "parentUuid": "bea26cc0_3d66e528",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "7ee0764c79f2dbc1c922457cf6b55fb5a6b12e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

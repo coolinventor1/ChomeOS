@@ -298,8 +298,6 @@ static void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 	struct nhlt_fmt_cfg *fmt_cfg;
 	struct wav_fmt_ext *wav_fmt;
 	unsigned long rate = 0;
-	bool present = false;
-	int rate_index = 0;
 	u16 channels, bps;
 	u8 clk_src;
 	int i, j;
@@ -341,47 +339,41 @@ static void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 
 		rate = channels * bps * fs;
 
-		/* check if the rate is added already to the given SSP's sclk */
-		for (j = 0; (j < SKL_MAX_CLK_RATES) &&
-			    (sclk[id].rate_cfg[j].rate != 0); j++) {
-			if (sclk[id].rate_cfg[j].rate == rate) {
-				present = true;
-				break;
-			}
+		/* present = false */
+		i2s_config_ext = (struct skl_i2s_config_blob_ext *)
+					fmt->fmt_config[0].config.caps;
+
+		/* MCLK Divider Source Select */
+		if (is_legacy_blob(i2s_config_ext->hdr.sig)) {
+			i2s_config = ext_to_legacy_blob(i2s_config_ext);
+			clk_src = get_clk_src(i2s_config->mclk,
+					SKL_MNDSS_DIV_CLK_SRC_MASK);
+		} else {
+			clk_src = get_clk_src(i2s_config_ext->mclk,
+					SKL_MNDSS_DIV_CLK_SRC_MASK);
 		}
 
-		/* Fill rate and parent for sclk/sclkfs */
-		if (!present) {
-			i2s_config_ext = (struct skl_i2s_config_blob_ext *)
-						fmt->fmt_config[0].config.caps;
+		parent = skl_get_parent_clk(clk_src);
 
-			/* MCLK Divider Source Select */
-			if (is_legacy_blob(i2s_config_ext->hdr.sig)) {
-				i2s_config = ext_to_legacy_blob(i2s_config_ext);
-				clk_src = get_clk_src(i2s_config->mclk,
-						SKL_MNDSS_DIV_CLK_SRC_MASK);
-			} else {
-				clk_src = get_clk_src(i2s_config_ext->mclk,
-						SKL_MNDSS_DIV_CLK_SRC_MASK);
+		/*
+		 * Do not copy the config data if there is no parent
+		 * clock available for this clock source select
+		 */
+		if (!parent)
+			continue;
+
+		for (j = 0; j < SKL_MAX_CLK_RATES; j++) {
+			if (sclk[id].rate_cfg[j].rate == rate) {
+				break;
+			} else if (sclk[id].rate_cfg[j].rate == 0) {
+				sclk[id].rate_cfg[j].rate = rate;
+				sclk[id].rate_cfg[j].config = fmt_cfg;
+				sclkfs[id].rate_cfg[j].rate = rate;
+				sclkfs[id].rate_cfg[j].config = fmt_cfg;
+				sclk[id].parent_name = parent->name;
+				sclkfs[id].parent_name = parent->name;
+				break;
 			}
-
-			parent = skl_get_parent_clk(clk_src);
-
-			/*
-			 * Do not copy the config data if there is no parent
-			 * clock available for this clock source select
-			 */
-			if (!parent)
-				continue;
-
-			sclk[id].rate_cfg[rate_index].rate = rate;
-			sclk[id].rate_cfg[rate_index].config = fmt_cfg;
-			sclkfs[id].rate_cfg[rate_index].rate = rate;
-			sclkfs[id].rate_cfg[rate_index].config = fmt_cfg;
-			sclk[id].parent_name = parent->name;
-			sclkfs[id].parent_name = parent->name;
-
-			rate_index++;
 		}
 	}
 }
@@ -393,7 +385,9 @@ static void skl_get_mclk(struct skl *skl, struct skl_ssp_clk *mclk,
 	struct skl_i2s_config_blob_legacy *i2s_config;
 	struct nhlt_specific_cfg *fmt_cfg;
 	struct skl_clk_parent_src *parent;
+	unsigned long rate;
 	u32 clkdiv, div_ratio;
+	int i;
 	u8 clk_src;
 
 	fmt_cfg = &fmt->fmt_config[0].config;
@@ -425,9 +419,17 @@ static void skl_get_mclk(struct skl *skl, struct skl_ssp_clk *mclk,
 	if (!parent)
 		return;
 
-	mclk[id].rate_cfg[0].rate = parent->rate/div_ratio;
-	mclk[id].rate_cfg[0].config = &fmt->fmt_config[0];
-	mclk[id].parent_name = parent->name;
+	rate = parent->rate/div_ratio;
+	for (i = 0; i < SKL_MAX_CLK_RATES; i++) {
+		if (mclk[id].rate_cfg[i].rate == rate)
+			break;
+		else if (mclk[id].rate_cfg[i].rate == 0) {
+			mclk[id].rate_cfg[i].rate = rate;
+			mclk[id].rate_cfg[i].config = &fmt->fmt_config[0];
+			mclk[id].parent_name = parent->name;
+			break;
+		}
+	}
 }
 
 void skl_get_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks)

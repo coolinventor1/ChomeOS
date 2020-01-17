@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e65e55d_e098e396",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 21
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-01-17T06:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae0ec3d_41c9a895",
+      "range": {
+        "startLine": 4,
+        "startChar": 35,
+        "endLine": 4,
+        "endChar": 58
+      },
+      "revId": "cc3fce961111ab6b4b8ba624fdc84608d385d7c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d74e67_b0b2d37b",
         "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "cc3fce961111ab6b4b8ba624fdc84608d385d7c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98fdbaa2_3d01a6d0",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 21
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-01-17T06:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d74e67_b0b2d37b",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "cc3fce961111ab6b4b8ba624fdc84608d385d7c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

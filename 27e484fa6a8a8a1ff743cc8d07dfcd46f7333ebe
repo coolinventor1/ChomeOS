@@ -22,6 +22,30 @@
       "revId": "27e484fa6a8a8a1ff743cc8d07dfcd46f7333ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "639ef205_3f4f4b0b",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-01-17T06:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac07855_2309f45d",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "revId": "27e484fa6a8a8a1ff743cc8d07dfcd46f7333ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

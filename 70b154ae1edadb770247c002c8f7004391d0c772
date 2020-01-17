@@ -16,6 +16,24 @@
       "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce441507_42bdd679",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-01-17T05:40:58Z",
+      "side": 1,
+      "message": "Would see this kernel warning:\n\n[ 1793.772905] irq 25: nobody cared (try booting with the \"irqpoll\" option)\n[ 1793.779612] CPU: 0 PID: 118 Comm: irq/25-da9211 Not tainted 4.19.95 #67\n[ 1793.786213] Hardware name: Mediatek Hana rev0 board (DT)\n[ 1793.791514] Call trace:\n[ 1793.793959]  dump_backtrace+0x0/0x170\n[ 1793.797613]  show_stack+0x20/0x2c\n[ 1793.800921]  dump_stack+0xd4/0x10c\n[ 1793.804315]  __report_bad_irq+0x50/0xe4\n[ 1793.808141]  note_interrupt+0x194/0x1d8\n[ 1793.811969]  handle_irq_event_percpu+0x54/0x68\n[ 1793.816402]  handle_irq_event+0x48/0x78\n[ 1793.820228]  handle_level_irq+0xfc/0x164\n[ 1793.824141]  generic_handle_irq+0x30/0x48\n[ 1793.828143]  mtk_eint_irq_handler+0x18c/0x264\n[ 1793.832490]  __handle_domain_irq+0x84/0xc4\n[ 1793.836577]  gic_handle_irq+0x70/0xb8\n[ 1793.840229]  el1_irq+0xb0/0x128\n[ 1793.843362]  _raw_spin_unlock_irq+0x20/0x50\n[ 1793.847534]  irq_finalize_oneshot+0xd0/0xf8\n[ 1793.851708]  irq_thread_fn+0x5c/0x70\n[ 1793.855274]  irq_thread+0xb4/0x144\n[ 1793.858667]  kthread+0x120/0x130\n[ 1793.861886]  ret_from_fork+0x10/0x18\n[ 1793.865450] handlers:\n[ 1793.867716] [\u003c00000000be53c7d5\u003e] irq_default_primary_handler threaded [\u003c00000000b72088b4\u003e] da9211_irq_handler\n\n\nNot harmful (crashing) but the warning appears after booting for some time",
+      "parentUuid": "0d9b3f12_6277795e",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

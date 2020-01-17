@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0d6daf03_b5ad9547",
+        "filename": "fs/pstore/ram_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-17T19:40:15Z",
+      "side": 1,
+      "message": "\u003e persistent_write_instr is only called if we are crashing anyway.\n\nThat\u0027s not true, is it? I thought pstore is writing out all the time, and it just ends up being useful when you\u0027ve already crashed and rebooted, such that this is the only \"flight recorder\" info we have.\n\nMaybe you\u0027re confused with $BUG, which occurs when we\u0027re already crashing for some other reason (e.g., intentionally) and then we hang when we can\u0027t even finish our panic correctly (because we see a fault within a fault).\n\nI don\u0027t think any of that means that we could only possibly see this corruption when we\u0027re crashing already. (And on the contrary: if the corruption is happening at other not-already-crashing times, making this noisier and easier to highlight would be a nice boon, no?)\n\nOr maybe I\u0027m missing something.",
+      "parentUuid": "0ccac798_3d08fb42",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 9
+      },
+      "revId": "c7882bb521674f96b8ab168cd1be15e3139d5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d9c8b22_d70d85ed",
         "filename": "fs/pstore/ram_core.c",
         "patchSetId": 5

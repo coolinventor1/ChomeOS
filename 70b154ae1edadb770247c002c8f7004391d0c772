@@ -88,6 +88,24 @@
       "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c67cd0_2419b4ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-01-18T04:17:16Z",
+      "side": 1,
+      "message": "The counter will be reset over some time. The actual total interrupt is more than 19k.\nIf the mask doesn\u0027t contain DA9211_E_OV_CURR_A or DA9211_E_OV_CURR_B, it will not be handled. I will check in the datasheet of what those mask are. \nbtw, DA9211_E_OV_CURR_A is 16. Most mask we got is 3. And some times it\u0027s 19, which will be handled.",
+      "parentUuid": "ab8ae14c_854b5285",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

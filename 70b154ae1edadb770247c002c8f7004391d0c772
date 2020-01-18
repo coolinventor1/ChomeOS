@@ -70,6 +70,24 @@
       "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8ae14c_854b5285",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-01-18T01:22:20Z",
+      "side": 1,
+      "message": "(BTW, this doesn\u0027t block this CL, we want the interrupt in dts since that\u0027s what the binding and driver requires, but we should figure out if this creates any other issues)",
+      "parentUuid": "06819495_b2b92251",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

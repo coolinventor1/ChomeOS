@@ -204,14 +204,49 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 	}
 }
 
+<<<<<<< HEAD   (8c48b6 FROMGIT: regulator: vctrl-regulator: Avoid deadlock getting )
+=======
+static void mtk_iommu_tlb_flush_walk(unsigned long iova, size_t size,
+				     size_t granule, void *cookie)
+{
+	struct mtk_iommu_data *data = cookie;
+	unsigned long flags;
+
+	spin_lock_irqsave(&data->tlb_lock, flags);
+	mtk_iommu_tlb_add_flush_nosync(iova, size, granule, false, cookie);
+	mtk_iommu_tlb_sync(cookie);
+	spin_unlock_irqrestore(&data->tlb_lock, flags);
+}
+
+static void mtk_iommu_tlb_flush_leaf(unsigned long iova, size_t size,
+				     size_t granule, void *cookie)
+{
+	struct mtk_iommu_data *data = cookie;
+	unsigned long flags;
+
+	spin_lock_irqsave(&data->tlb_lock, flags);
+	mtk_iommu_tlb_add_flush_nosync(iova, size, granule, true, cookie);
+	mtk_iommu_tlb_sync(cookie);
+	spin_unlock_irqrestore(&data->tlb_lock, flags);
+}
+
+>>>>>>> BRANCH (ba1987 Linux 5.4.13)
 static void mtk_iommu_tlb_flush_page_nosync(struct iommu_iotlb_gather *gather,
 					    unsigned long iova, size_t granule,
 					    void *cookie)
 {
 	struct mtk_iommu_data *data = cookie;
+<<<<<<< HEAD   (8c48b6 FROMGIT: regulator: vctrl-regulator: Avoid deadlock getting )
 	struct iommu_domain *domain = &data->m4u_dom->domain;
 
 	iommu_iotlb_gather_add_page(domain, gather, iova, granule);
+=======
+	unsigned long flags;
+
+	spin_lock_irqsave(&data->tlb_lock, flags);
+	mtk_iommu_tlb_add_flush_nosync(iova, granule, granule, true, cookie);
+	spin_unlock_irqrestore(&data->tlb_lock, flags);
+>>>>>>> BRANCH (ba1987 Linux 5.4.13)
 }
 
 static const struct iommu_flush_ops mtk_iommu_flush_ops = {
@@ -418,6 +453,7 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
 				 struct iommu_iotlb_gather *gather)
 {
 	struct mtk_iommu_data *data = mtk_iommu_get_m4u_data();
+<<<<<<< HEAD   (8c48b6 FROMGIT: regulator: vctrl-regulator: Avoid deadlock getting )
 	size_t length = gather->end - gather->start;
 
 	if (gather->start == ULONG_MAX)
@@ -425,6 +461,13 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
 
 	mtk_iommu_tlb_flush_range_sync(gather->start, length, gather->pgsize,
 				       data);
+=======
+	unsigned long flags;
+
+	spin_lock_irqsave(&data->tlb_lock, flags);
+	mtk_iommu_tlb_sync(data);
+	spin_unlock_irqrestore(&data->tlb_lock, flags);
+>>>>>>> BRANCH (ba1987 Linux 5.4.13)
 }
 
 static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,

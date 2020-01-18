@@ -57,6 +57,10 @@ struct mtk_iommu_data {
 	struct mtk_iommu_domain		*m4u_dom;
 	struct iommu_group		*m4u_group;
 	bool                            enable_4GB;
+<<<<<<< HEAD   (8c48b6 FROMGIT: regulator: vctrl-regulator: Avoid deadlock getting )
+=======
+	bool				tlb_flush_active;
+>>>>>>> BRANCH (ba1987 Linux 5.4.13)
 	spinlock_t			tlb_lock; /* lock for tlb range flush */
 
 	struct iommu_device		iommu;

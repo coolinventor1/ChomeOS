@@ -52,6 +52,24 @@
       "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06819495_b2b92251",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-01-18T00:55:18Z",
+      "side": 1,
+      "message": "Huh ok, sounds like good to have.\n\n2 questions:\n - How many interrupts do we get? (I see 19k above, but is that over a long period of time?)\n - So we get interrupts but do nothing with them, what causes the interrupts, i.e. what other bits are set? Can you check in the datasheet? (assuming we have a datasheet, else ask Tony for a contact at Dialog) Since we presumably don\u0027t care, should we mask out these other interrupts?",
+      "parentUuid": "9795d8ad_c65df4c0",
+      "revId": "70b154ae1edadb770247c002c8f7004391d0c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

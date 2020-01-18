@@ -702,9 +702,16 @@ static int zr364xx_vidioc_querycap(struct file *file, void *priv,
 {
 	struct zr364xx_camera *cam = video_drvdata(file);
 
+<<<<<<< HEAD   (f74a9b Merge "CHROMIUM: Merge 'v4.19.96' into chromeos-4.19" into c)
 	strscpy(cap->driver, DRIVER_DESC, sizeof(cap->driver));
 	strscpy(cap->card, cam->udev->product, sizeof(cap->card));
 	strscpy(cap->bus_info, dev_name(&cam->udev->dev),
+=======
+	strlcpy(cap->driver, DRIVER_DESC, sizeof(cap->driver));
+	if (cam->udev->product)
+		strlcpy(cap->card, cam->udev->product, sizeof(cap->card));
+	strlcpy(cap->bus_info, dev_name(&cam->udev->dev),
+>>>>>>> BRANCH (d2f5ae Revert "cfg80211/mac80211: make ieee80211_send_layer2_update)
 		sizeof(cap->bus_info));
 	cap->device_caps = V4L2_CAP_VIDEO_CAPTURE |
 			    V4L2_CAP_READWRITE |

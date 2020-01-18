@@ -412,6 +412,7 @@ static size_t mtk_iommu_unmap(struct iommu_domain *domain,
 static void mtk_iommu_flush_iotlb_all(struct iommu_domain *domain)
 {
 	mtk_iommu_tlb_flush_all(mtk_iommu_get_m4u_data());
+<<<<<<< HEAD   (f74a9b Merge "CHROMIUM: Merge 'v4.19.96' into chromeos-4.19" into c)
 }
 
 static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
@@ -425,6 +426,8 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
 
 	mtk_iommu_tlb_flush_range_sync(gather->start, length, gather->pgsize,
 				       data);
+=======
+>>>>>>> BRANCH (d2f5ae Revert "cfg80211/mac80211: make ieee80211_send_layer2_update)
 }
 
 static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,

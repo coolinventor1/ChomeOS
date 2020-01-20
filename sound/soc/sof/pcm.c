@@ -487,13 +487,9 @@ static int sof_pcm_open(struct snd_pcm_substream *substream)
 
 	caps = &spcm->pcm.caps[substream->stream];
 
-	/* set any runtime constraints based on topology */
-	snd_pcm_hw_constraint_step(substream->runtime, 0,
-				   SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
-				   le32_to_cpu(caps->period_size_min));
-	snd_pcm_hw_constraint_step(substream->runtime, 0,
-				   SNDRV_PCM_HW_PARAM_PERIOD_BYTES,
-				   le32_to_cpu(caps->period_size_min));
+	/* set runtime constraint to use integer period count */
+	snd_pcm_hw_constraint_integer(substream->runtime,
+				      SNDRV_PCM_HW_PARAM_PERIODS);
 
 	/* set runtime config */
 	runtime->hw.info = ops->hw_info; /* platform-specific */
@@ -616,7 +612,7 @@ static int sof_pcm_new(struct snd_soc_pcm_runtime *rtd)
 
 	snd_pcm_lib_preallocate_pages(pcm->streams[stream].substream,
 				      SNDRV_DMA_TYPE_DEV_SG, sdev->dev,
-				      le32_to_cpu(caps->buffer_size_min),
+				      0,
 				      le32_to_cpu(caps->buffer_size_max));
 capture:
 	stream = SNDRV_PCM_STREAM_CAPTURE;
@@ -633,7 +629,7 @@ capture:
 
 	snd_pcm_lib_preallocate_pages(pcm->streams[stream].substream,
 				      SNDRV_DMA_TYPE_DEV_SG, sdev->dev,
-				      le32_to_cpu(caps->buffer_size_min),
+				      0,
 				      le32_to_cpu(caps->buffer_size_max));
 
 	return 0;

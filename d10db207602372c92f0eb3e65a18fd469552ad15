@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bcdda39_3ad44f28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2020-01-20T02:18:18Z",
+      "side": 1,
+      "message": "The problematic SHA that caused you to need this revert (fe5eff339f262f) is a merge commit,\nand it does not have any explanations for why that definition of ieee80211_send_layer2_update\nwas required for \u003c 4.20 kernel versions, or why that had to be thrown in together with a merge commit. \n\n\nI am still digging, apologies for being so slow.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 96
+      },
+      "revId": "d10db207602372c92f0eb3e65a18fd469552ad15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "776efd4c_24cfc2df",
+        "filename": "drivers/pci/msi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2020-01-20T02:19:51Z",
+      "side": 1,
+      "message": "nit picking: Two different ways of doing read-disable-writeback in the same if-else; one uses enabled and the other doesn\u0027t.",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 41
+      },
+      "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17574b1c_d8b62531",
+        "filename": "drivers/pci/msi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2020-01-20T02:19:51Z",
+      "side": 1,
+      "message": "What if enabled is flipped AFTER msgctrl is read? I think its going result in a race.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 58
+      },
+      "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

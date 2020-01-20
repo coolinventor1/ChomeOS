@@ -224,6 +224,10 @@ enum t100_type {
 
 #define MXT_PIXELS_PER_MM	20
 
+static bool skip_config_init = false;
+module_param(skip_config_init, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(skip_config_init, "Skip config initialization at driver probe");
+
 struct mxt_info {
 	u8 family_id;
 	u8 variant_id;
@@ -2184,6 +2188,13 @@ static int mxt_initialize(struct mxt_data *data)
 	error = mxt_acquire_irq(data);
 	if (error)
 		return error;
+
+	/*
+	 * If module param skip_config_init is set, skip requesting config file
+	 * from firmware subsystem and complete initialization now.
+	 */
+	if (skip_config_init)
+		return mxt_configure_objects(data, NULL);
 
 	error = request_firmware_nowait(THIS_MODULE, true, data->config_file,
 					&client->dev, GFP_KERNEL, data,

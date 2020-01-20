@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c3fbe3a_2324eda5",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T07:15:10Z",
+      "side": 1,
+      "message": "vb2_get_buffer() does -\u003eindex range check.",
+      "revId": "6610ea75265831451cd38b5400e01af231be074b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "369c80d2_7b28fded",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T07:15:10Z",
+      "side": 1,
+      "message": "Here we do \"-\u003eindex \u003c q-\u003enum_buffers\" check again. So we can drop the one we do earlier and add \"if (!vb)\" error-control here\n\n\nif (!vb) {\n    dev_err(ctx-\u003ejpeg-\u003edev, \"buffer index out of range\\n\");\n    return -EINVAL;\n}",
+      "revId": "6610ea75265831451cd38b5400e01af231be074b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

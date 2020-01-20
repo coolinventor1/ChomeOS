@@ -66,7 +66,7 @@ static inline int crypto_memneq(const void *a, const void *b, size_t size)
 	}
 	return neq != 0UL ? 1 : 0;
 }
-#endif
+#endif /* CFG80211_VERSION < KERNEL_VERSION(3,13,0) */
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0)
 
@@ -2198,7 +2198,10 @@ cfg80211_crypto_ciphers_group(struct cfg80211_crypto_settings *crypto,
 #define cfg_he_cap(params) params->he_cap
 #else
 #define cfg_he_cap(params) NULL
+#endif /* >= 4.20 */
 
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,14,0)
 /* Layer 2 Update frame (802.2 Type 1 LLC XID Update response) */
 struct iapp_layer2_update {
 	u8 da[ETH_ALEN];	/* broadcast */
@@ -2249,7 +2252,7 @@ void cfg80211_send_layer2_update(struct net_device *dev, const u8 *addr)
 int ieee80211_get_vht_max_nss(struct ieee80211_vht_cap *cap,
 			      enum ieee80211_vht_chanwidth bw,
 			      int mcs, bool ext_nss_bw_capable);
-#endif /* >= 4.20 */
+#endif /* < 4.14 */
 
 /*
  * Upstream this is on 4.16+, but it was backported to chromeos 4.4

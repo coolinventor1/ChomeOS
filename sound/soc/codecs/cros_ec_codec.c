@@ -8,6 +8,7 @@
  * EC for audio function.
  */
 
+#define DEBUG
 #include <crypto/hash.h>
 #include <crypto/sha.h>
 #include <linux/acpi.h>
@@ -288,7 +289,7 @@ static int i2s_rx_hw_params(struct snd_pcm_substream *substream,
 		snd_soc_params_to_bclk(params));
 
 	p.cmd = EC_CODEC_I2S_RX_SET_BCLK;
-	p.set_bclk_param.bclk = snd_soc_params_to_bclk(params);
+	p.set_bclk_param.bclk = 48000 * 64;
 	return send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_I2S_RX,
 				    (uint8_t *)&p, sizeof(p), NULL, 0);
 }

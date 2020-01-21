@@ -1248,6 +1248,7 @@ static int set_filter_clk(struct snd_soc_dapm_widget *w,
 	else
 		reg = RT5682_PLL_TRACK_2;
 
+	dev_dbg(component->dev, "%s, reg=0x%x, idx=%d\n", __func__, reg, idx);
 	snd_soc_component_update_bits(component, reg,
 		RT5682_FILTER_CLK_DIV_MASK, idx << RT5682_FILTER_CLK_DIV_SFT);
 
@@ -2103,11 +2104,12 @@ static int rt5682_hw_params(struct snd_pcm_substream *substream,
 		snd_soc_component_update_bits(component, RT5682_I2S1_SDP,
 			RT5682_I2S1_DL_MASK, len_1);
 		if (rt5682->master[RT5682_AIF1]) {
-			snd_soc_component_update_bits(component, 
-				RT5682_ADDA_CLK_1, 
+			dev_dbg(dai->dev, "pre_div=%d, sysclk_src=%d\n", pre_div, rt5682->sysclk_src);
+			snd_soc_component_update_bits(component,
+				RT5682_ADDA_CLK_1,
 				RT5682_I2S_M_DIV_MASK | RT5682_I2S_CLK_SRC_MASK |
 				RT5682_DAC_OSR_MASK,
-				pre_div << RT5682_I2S_M_DIV_SFT | 
+				pre_div << RT5682_I2S_M_DIV_SFT |
 				(rt5682->sysclk_src) << RT5682_I2S_CLK_SRC_SFT |
 				RT5682_DAC_OSR_D_2);
 		}
@@ -2144,6 +2146,58 @@ static int rt5682_hw_params(struct snd_pcm_substream *substream,
 
 	return 0;
 }
+
+int rt5682_set_dai_clocks(struct snd_soc_component *component,
+		unsigned int dai_id, unsigned int srate)
+{
+	struct rt5682_priv *rt5682 = snd_soc_component_get_drvdata(component);
+	int pre_div;
+
+	rt5682->lrck[dai_id] = srate;
+	pre_div = rl6231_get_clk_info(rt5682->sysclk, rt5682->lrck[dai_id]);
+
+	dev_dbg(component->dev, "lrck is %dHz and pre_div is %d for iis %d\n",
+				rt5682->lrck[dai_id], pre_div, dai_id);
+
+	switch (dai_id) {
+	case RT5682_AIF1:
+		snd_soc_component_update_bits(component, RT5682_I2S1_SDP,
+			RT5682_I2S1_DL_MASK, 0);
+		if (rt5682->master[RT5682_AIF1]) {
+			dev_dbg(component->dev, "sysclk_src=%d\n", rt5682->sysclk_src);
+			snd_soc_component_update_bits(component,
+				RT5682_ADDA_CLK_1,
+				RT5682_I2S_M_DIV_MASK | RT5682_I2S_CLK_SRC_MASK |
+				RT5682_DAC_OSR_MASK,
+				pre_div << RT5682_I2S_M_DIV_SFT |
+				(rt5682->sysclk_src) << RT5682_I2S_CLK_SRC_SFT |
+				RT5682_DAC_OSR_D_2);
+		}
+		snd_soc_component_update_bits(component,
+				RT5682_I2S1_SDP, RT5682_I2S1_MONO_MASK,
+				RT5682_I2S1_MONO_DIS);
+		break;
+	case RT5682_AIF2:
+		snd_soc_component_update_bits(component, RT5682_I2S2_SDP,
+			RT5682_I2S2_DL_MASK, 0);
+		if (rt5682->master[RT5682_AIF2]) {
+			snd_soc_component_update_bits(component,
+				RT5682_I2S_M_CLK_CTRL_1, RT5682_I2S2_M_PD_MASK,
+				pre_div << RT5682_I2S2_M_PD_SFT);
+		}
+		snd_soc_component_update_bits(component,
+				RT5682_I2S2_SDP, RT5682_I2S2_MONO_MASK,
+				RT5682_I2S2_MONO_DIS);
+		break;
+	default:
+		dev_err(component->dev, "Invalid dai_id: %d\n", dai_id);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(rt5682_set_dai_clocks);
+
 
 static int rt5682_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 {

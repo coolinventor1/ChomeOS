@@ -1338,6 +1338,9 @@ enum {
 	RT5682_CLK_SEL_I2S2_ASRC,
 };
 
+int rt5682_set_dai_clocks(struct snd_soc_component *component,
+                          unsigned int dai_id, unsigned int srate);
+
 int rt5682_sel_asrc_clk_src(struct snd_soc_component *component,
 		unsigned int filter_mask, unsigned int clk_src);
 

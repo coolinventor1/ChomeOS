@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea583ca4_6bd13199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-01-21T23:18:54Z",
+      "side": 1,
+      "message": "Random question: why did you lose the tags from upstream?  Specifically:\n\n    Signed-off-by: Thomas Gleixner \u003ctglx@linutronix.de\u003e\n    Reviewed-by: Douglas Anderson \u003cdianders@chromium.org\u003e\n    Cc: stable@vger.kernel.org\n    Link: https://lore.kernel.org/r/20200109155910.907-2-swboyd@chromium.org\n\nDid you strip them on purpose?  They are useful...",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "49e7ac8ec3839ebc33c9b01a4114a892dd4c3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

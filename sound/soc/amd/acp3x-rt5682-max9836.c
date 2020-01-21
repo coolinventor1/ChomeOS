@@ -53,18 +53,28 @@ static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 
 	dev_info(rtd->dev, "codec dai name = %s\n", codec_dai->name);
 
-	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_MCLK,
-				     PCO_PLAT_CLK, SND_SOC_CLOCK_IN);
+	/* set codec PLL */
+	ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL2, RT5682_PLL1_S_MCLK,
+				  PCO_PLAT_CLK, RT5682_PLL_FREQ);
 	if (ret < 0) {
-		dev_err(rtd->dev, "can't set codec sysclk: %d\n", ret);
+		dev_err(rtd->dev, "can't set rt5682 PLL: %d\n", ret);
 		return ret;
 	}
 
-	/* set system source as MCLK */
-	ret = snd_soc_dai_set_pll(codec_dai, 0, RT5682_PLL1_S_MCLK,
-				  PCO_PLAT_CLK, 0);
+	/* Set codec sysclk */
+	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL2,
+			RT5682_PLL_FREQ, SND_SOC_CLOCK_IN);
 	if (ret < 0) {
-		dev_err(rtd->dev, "can't set codec pll: %d\n", ret);
+		dev_err(rtd->dev,
+			"Failed to set rt5682 SYSCLK: %d\n", ret);
+		return ret;
+	}
+
+	/* Set tdm/i2s1 master bclk ratio */
+	ret = snd_soc_dai_set_bclk_ratio(codec_dai, 64);
+	if (ret < 0) {
+		dev_err(rtd->dev,
+			"Failed to set rt5682 tdm bclk ratio: %d\n", ret);
 		return ret;
 	}
 

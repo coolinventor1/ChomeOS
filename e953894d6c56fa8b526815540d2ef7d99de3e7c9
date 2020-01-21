@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39f81872_94220823",
+        "filename": "drivers/pci/msi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-01-21T17:33:55Z",
+      "side": 1,
+      "message": "Right, I had the impression that in basic MSI the maskall flag was optional or maybe not present in early devices, but didn\u0027t have that impression for MSI-X. I\u0027m not an expert, so I\u0027m hoping Bjorn can set me straight there.",
+      "parentUuid": "776efd4c_24cfc2df",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 41
+      },
+      "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17574b1c_d8b62531",
         "filename": "drivers/pci/msi.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-20T02:19:51Z",
       "side": 1,
       "message": "What if enabled is flipped AFTER msgctrl is read? I think its going result in a race.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 58
+      },
+      "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97e6b1a_92102e9a",
+        "filename": "drivers/pci/msi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-01-21T17:33:55Z",
+      "side": 1,
+      "message": "Eesh, hopefully there are locks held higher up the stack. This bug is to fix torn writes from the device\u0027s perspective, but assumes there are no SMP race issues. Do you think there\u0027s locking missing?",
+      "parentUuid": "17574b1c_d8b62531",
       "range": {
         "startLine": 323,
         "startChar": 0,

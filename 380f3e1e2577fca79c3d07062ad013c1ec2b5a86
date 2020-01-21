@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8011d5_ae9ba1b3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-01-21T03:32:25Z",
+      "side": 1,
+      "message": "Have a function with descriptive name for the check of regCF \u003d\u003d 0xF0 / regCF \u003d\u003d 0x70?",
+      "range": {
+        "startLine": 400,
+        "startChar": 5,
+        "endLine": 400,
+        "endChar": 36
+      },
+      "revId": "380f3e1e2577fca79c3d07062ad013c1ec2b5a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

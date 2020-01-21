@@ -141,6 +141,30 @@
       "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282e669c_8ed8073b",
+        "filename": "drivers/pci/msi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-01-21T21:07:10Z",
+      "side": 1,
+      "message": "Hm, an interesting result. I can\u0027t explain it at the moment.\n\nI looked around for locks, but was dismayed that I couldn\u0027t seem to find them. However if this were an issue, it would be an issue all over the place: pci_msix_clear_and_set_ctrl() for instance. It seems like a good question to ask the maintainer when we get his attention.",
+      "parentUuid": "466c2ce5_74444a1a",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 58
+      },
+      "revId": "e953894d6c56fa8b526815540d2ef7d99de3e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

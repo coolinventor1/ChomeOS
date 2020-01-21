@@ -43,6 +43,9 @@
 #define DUAL_CHANNEL		2
 
 static struct snd_soc_jack pco_jack;
+static struct snd_soc_component *rt5682_component;
+static struct snd_soc_dai *rt5682_dai;
+static int clk_count;
 
 static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 {
@@ -51,7 +54,21 @@ static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	struct snd_soc_component *component = codec_dai->component;
 
+	rt5682_component = component;
+	rt5682_dai = codec_dai;
+	clk_count = 0;
+
 	dev_info(rtd->dev, "codec dai name = %s\n", codec_dai->name);
+
+	/* set rt5682 dai fmt */
+	ret =  snd_soc_dai_set_fmt(codec_dai, SND_SOC_DAIFMT_I2S
+				| SND_SOC_DAIFMT_NB_NF
+				| SND_SOC_DAIFMT_CBM_CFM);
+	if (ret < 0) {
+		dev_err(rtd->card->dev,
+				"Failed to set rt5682 dai fmt: %d\n", ret);
+		return ret;
+	}
 
 	/* set codec PLL */
 	ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL2, RT5682_PLL1_S_MCLK,
@@ -77,6 +94,8 @@ static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 			"Failed to set rt5682 tdm bclk ratio: %d\n", ret);
 		return ret;
 	}
+
+	rt5682_set_dai_clocks(component, RT5682_AIF1, 48000);
 
 	ret = snd_soc_card_jack_new(card, "Headset Jack",
 				SND_JACK_HEADSET | SND_JACK_LINEOUT |
@@ -142,6 +161,35 @@ static int acp3x_5682_startup(struct snd_pcm_substream *substream)
 				   &constraints_rates);
 }
 
+static void enable_clk()
+{
+	struct snd_soc_dapm_context *rt5682_dapm;
+
+	if (rt5682_component && !clk_count) {
+		rt5682_dapm = &rt5682_component->dapm;
+		snd_soc_dapm_force_enable_pin(rt5682_dapm, "I2S1");
+		snd_soc_dapm_force_enable_pin(rt5682_dapm, "PLL2F");
+		snd_soc_dapm_force_enable_pin(rt5682_dapm, "PLL2B");
+		snd_soc_dapm_sync(rt5682_dapm);
+	}
+	// TODO: Add lock
+	clk_count++;
+}
+
+static void disable_clk()
+{
+	struct snd_soc_dapm_context *rt5682_dapm;
+
+	clk_count--;
+	if (rt5682_component && !clk_count) {
+		rt5682_dapm = &rt5682_component->dapm;
+		snd_soc_dapm_disable_pin(rt5682_dapm, "I2S1");
+		snd_soc_dapm_disable_pin(rt5682_dapm, "PLL2F");
+		snd_soc_dapm_disable_pin(rt5682_dapm, "PLL2B");
+		snd_soc_dapm_sync(rt5682_dapm);
+	}
+}
+
 static int acp3x_max_startup(struct snd_pcm_substream *substream)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
@@ -152,6 +200,7 @@ static int acp3x_max_startup(struct snd_pcm_substream *substream)
 	/*
 	 * On this platform for PCM device we support stereo
 	 */
+	enable_clk();
 	machine->play_i2s_instance = I2S_BT_INSTANCE;
 
 	runtime->hw.channels_max = DUAL_CHANNEL;
@@ -161,15 +210,28 @@ static int acp3x_max_startup(struct snd_pcm_substream *substream)
 				   &constraints_rates);
 }
 
+static void acp3x_max_shutdown(struct snd_pcm_substream *substream)
+{
+	disable_clk();
+}
+
 static int acp3x_ec_startup(struct snd_pcm_substream *substream)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_card *card = rtd->card;
 	struct acp3x_platform_info *machine = snd_soc_card_get_drvdata(card);
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 
+	snd_soc_dai_set_bclk_ratio(codec_dai, 64);
 	machine->cap_i2s_instance = I2S_BT_INSTANCE;
+	enable_clk();
 
 	return 0;
+}
+
+static void acp3x_ec_shutdown(struct snd_pcm_substream *substream)
+{
+	disable_clk();
 }
 
 static const struct snd_soc_ops acp3x_5682_ops = {
@@ -178,10 +240,12 @@ static const struct snd_soc_ops acp3x_5682_ops = {
 
 static const struct snd_soc_ops acp3x_max_play_ops = {
 	.startup = acp3x_max_startup,
+	.shutdown = acp3x_max_shutdown,
 };
 
 static const struct snd_soc_ops acp3x_ec_cap_ops = {
 	.startup = acp3x_ec_startup,
+	.shutdown = acp3x_ec_shutdown,
 };
 
 SND_SOC_DAILINK_DEF(acp3x_i2s,
@@ -269,7 +333,8 @@ static int acp3x_probe(struct platform_device *pdev)
 	int ret;
 	struct snd_soc_card *card;
 	struct acp3x_platform_info *machine;
-
+	rt5682_component = NULL;
+	rt5682_dai = NULL;
 	machine = devm_kzalloc(&pdev->dev, sizeof(*machine), GFP_KERNEL);
 	if (!machine)
 		return -ENOMEM;

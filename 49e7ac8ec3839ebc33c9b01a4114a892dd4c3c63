@@ -70,6 +70,30 @@
       "revId": "49e7ac8ec3839ebc33c9b01a4114a892dd4c3c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2a772b_b86e21f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-01-21T23:23:20Z",
+      "side": 1,
+      "message": "It was a 1:1 match so it got very confused and git blew up when I used --replace during a rebase session.",
+      "parentUuid": "24d7089d_698d3168",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "49e7ac8ec3839ebc33c9b01a4114a892dd4c3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

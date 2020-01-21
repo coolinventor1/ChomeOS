@@ -46,6 +46,30 @@
       "revId": "49e7ac8ec3839ebc33c9b01a4114a892dd4c3c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d7089d_698d3168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-01-21T23:21:56Z",
+      "side": 1,
+      "message": "Doh.  Oh well.  I\u0027d be curious what your problems were with fromupstream.py...",
+      "parentUuid": "a994ca48_41da3221",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "49e7ac8ec3839ebc33c9b01a4114a892dd4c3c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

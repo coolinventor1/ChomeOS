@@ -46,6 +46,19 @@
 		vin-supply = <&ppvar_sys>;
 	};
 
+	pp1200_brij_r: pp1200-brij-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1200_brij";
+
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+
+		gpio = <&tlmm 30 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&brij_pp1200_en>;
+	};
+
 	pp5000_a: pp5000-a-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pp5000_a";
@@ -462,8 +475,8 @@ edp_brij_i2c: &i2c2 {
 
 		vpll-supply = <&pp1800_edp_vpll>;
 		vccio-supply = <&pp1800_brij_vccio>;
-		vcca-supply = <&pp1200_brij>;
-		vcc-supply = <&pp1200_brij>;
+		vcca-supply = <&pp1200_brij_r>;
+		vcc-supply = <&pp1200_brij_r>;
 
 		clocks = <&rpmhcc RPMH_LN_BB_CLK3>;
 		clock-names = "refclk";
@@ -503,7 +516,7 @@ ap_ts_pen_1v8: &i2c4 {
 		post-power-on-delay-ms = <100>;
 
 		interrupt-parent = <&tlmm>;
-		interrupts = <104 IRQ_TYPE_LEVEL_LOW>;
+		interrupts = <21 IRQ_TYPE_LEVEL_LOW>;
 
 		hid-descr-addr = <0x1>; /* TODO: Confirm */
 	};
@@ -612,7 +625,20 @@ hp_i2c: &i2c9 {
 	cd-gpios = <&tlmm 69 GPIO_ACTIVE_LOW>;
 };
 
-ap_ec_spi: &spi0 {
+ap_h1_spi: &spi0 {
+	status = "okay";
+	tpm@0 {
+		compatible = "google,cr50";
+		reg = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&h1_ap_int_odl>;
+		spi-max-frequency = <800000>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <42 IRQ_TYPE_EDGE_RISING>;
+	};
+};
+
+ap_ec_spi: &spi6 {
 	status = "okay";
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
@@ -641,19 +667,6 @@ ap_ec_spi: &spi0 {
 	};
 };
 
-ap_h1_spi: &spi6 {
-	status = "okay";
-	cr50@0 {
-		compatible = "google,cr50";
-		reg = <0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&h1_ap_int_odl>;
-		spi-max-frequency = <800000>;
-		interrupt-parent = <&tlmm>;
-		interrupts = <21 IRQ_TYPE_EDGE_RISING>;
-	};
-};
-
 ap_spi_fp: &spi10 {
 	status = "okay";
 
@@ -663,7 +676,7 @@ ap_spi_fp: &spi10 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&fp_to_ap_irq_l>, <&fp_rst_l>, <&fpmcu_boot0>, <&fpmcu_sel_od>;
+		pinctrl-0 = <&fp_to_ap_irq_l>, <&fp_rst_l>, <&fpmcu_boot0>, <&fpmcu_sel>;
 		spi-max-frequency = <3000000>;
 	};
 };
@@ -863,7 +876,7 @@ ap_spi_fp: &spi10 {
 };
 
 &pm6150l_gpio {
-	gpio-line-names = "AP_SUSPEND_L", /* TODO: Remove if doesn't work */
+	gpio-line-names = "AP_SUSPEND", /* TODO: Remove if doesn't work */
 			  "",
 			  "",
 			  "",
@@ -883,6 +896,19 @@ ap_spi_fp: &spi10 {
 	 */
 	pinctrl-names = "default";
 	pinctrl-0 = <&bios_flash_wp_l>;
+
+	ap_ec_int_l: ap-ec-int-l {
+		pinmux {
+			pins = "gpio94";
+			function = "gpio";
+			input-enable;
+		};
+
+		pinconf {
+			pins = "gpio94";
+			bias-pull-up;
+		};
+	};
 
 	ap_edp_bklten: ap-edp-bklten {
 		pinmux {
@@ -910,27 +936,28 @@ ap_spi_fp: &spi10 {
 		};
 	};
 
-	ap_ec_int_l: ec-ap-int-l {
+	brij_pp1200_en: brij-pp1200-en {
 		pinmux {
-		       pins = "gpio94";
-		       function = "gpio";
-		       input-enable;
-		};
-
-		pinconf {
-		       pins = "gpio94";
-		       bias-pull-up;
-		};
-	};
-
-	edp_brij_en: edp-brij-en {
-		pinmux {
-			pins = "gpio14";
+			pins = "gpio30";
 			function = "gpio";
 		};
 
 		pinconf {
-			pins = "gpio14";
+			pins = "gpio30";
+			drive-strength = <2>;
+			bias-disable;
+		};
+
+	};
+
+	edp_brij_en: edp-brij-en {
+		pinmux {
+			pins = "gpio104";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio104";
 			drive-strength = <2>;
 			bias-disable;
 		};
@@ -962,7 +989,6 @@ ap_spi_fp: &spi10 {
 		};
 	};
 
-
 	en_pp3300_dx_edp: en-pp3300-dx-edp {
 		pinmux {
 			pins = "gpio106";
@@ -990,7 +1016,7 @@ ap_spi_fp: &spi10 {
 		};
 	};
 
-	fpmcu_sel_od: fpmcu-sel-od {
+	fpmcu_sel: fpmcu-sel {
 		pinmux {
 			pins = "gpio22";
 			function = "gpio";
@@ -1036,13 +1062,13 @@ ap_spi_fp: &spi10 {
 
 	h1_ap_int_odl: h1-ap-int-odl {
 		pinmux {
-			pins = "gpio21";
+			pins = "gpio42";
 			function = "gpio";
 			input-enable;
 		};
 
 		pinconf {
-			pins = "gpio21";
+			pins = "gpio42";
 			bias-pull-up;
 		};
 	};
@@ -1062,12 +1088,12 @@ ap_spi_fp: &spi10 {
 
 	pen_irq_l: pen-irq-l {
 		pinmux {
-			pins = "gpio104";
+			pins = "gpio21";
 			function = "gpio";
 		};
 
 		pinconf {
-			pins = "gpio104";
+			pins = "gpio21";
 
 			/* Has external pullup */
 			bias-disable;

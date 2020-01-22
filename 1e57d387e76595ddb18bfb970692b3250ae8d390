@@ -22,6 +22,23 @@
       "revId": "1e57d387e76595ddb18bfb970692b3250ae8d390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b4c46c_df7f5715",
+        "filename": "include/uapi/nl80211-vnd-realtek.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2020-01-22T18:50:54Z",
+      "side": 1,
+      "message": "I\u0027m still a little concerned about the inclusion of 5G_BAND_2 in the command signature here. In another comment it was explained that band 2 is included to make it consistent with other SAR tables, but I don\u0027t see why that necessitates exposing an unused attribute to the API. \n\nWith different vendors providing different SAR implementations we need to emphasize being explicit and clear about the behavior of vendor commands. It seems like this is a very likely spot for confusion, as there is no way for the caller to know from this file that band 2 is going unused. If there are plans to support band 2 in the future, then I think at the very least there should be some documentation to explain what the caller should expect in regards to behavior on band 2.",
+      "revId": "1e57d387e76595ddb18bfb970692b3250ae8d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -288,7 +288,7 @@ int virtio_gpu_dma_buf_to_handle(struct dma_buf *dma_buf, bool no_wait,
 	struct virtio_gpu_object *qobj;
 	struct virtio_gpu_device *vgdev;
 
-	if (dma_buf->ops != &virtgpu_dmabuf_ops)
+	if (dma_buf->ops != &virtgpu_dmabuf_ops.ops)
 		return -EINVAL;
 
 	qobj = gem_to_virtio_gpu_obj(dma_buf->priv);

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd781cf6_7e9f2387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-01-22T21:02:23Z",
+      "side": 1,
+      "message": "Missing commit label (e.g. chromium/upstream/fromgit etc.)",
+      "revId": "1d312a94073ed01a0affcb947d1a45347aaa3bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8c3e8b_37e7cce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-01-22T21:02:23Z",
+      "side": 1,
+      "message": "double change id",
+      "revId": "1d312a94073ed01a0affcb947d1a45347aaa3bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

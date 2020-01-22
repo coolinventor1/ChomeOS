@@ -63,8 +63,8 @@ static int devfreq_passive_get_target_freq(struct devfreq *devfreq,
 	}
 
 	if (devfreq->opp_table && parent_devfreq->opp_table)
-		opp = dev_pm_opp_xlate_opp(parent_devfreq->opp_table,
-					   devfreq->opp_table, p_opp);
+		opp = dev_pm_opp_xlate_required_opp(parent_devfreq->opp_table,
+						    devfreq->opp_table, p_opp);
 	if (opp) {
 		*freq = dev_pm_opp_get_freq(opp);
 		dev_pm_opp_put(opp);

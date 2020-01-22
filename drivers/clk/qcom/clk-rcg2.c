@@ -218,13 +218,6 @@ static int _freq_tbl_determine_rate(struct clk_hw *hw, const struct freq_tbl *f,
 
 	clk_flags = clk_hw_get_flags(hw);
 	p = clk_hw_get_parent_by_index(hw, index);
-	if (!p) {
-		pr_info("DOUG: %s no parent hw=%pS, index=%d, p=%pS\n", __func__, hw, index, p);
-		return -EINVAL;
-	}
-
-//	pr_info("DOUG: %s hw=%pS, index=%d, p=%pS\n", __func__, hw, index, p);
-
 	if (clk_flags & CLK_SET_RATE_PARENT) {
 		rate = f->freq;
 		if (f->pre_div) {
@@ -254,11 +247,6 @@ static int clk_rcg2_determine_rate(struct clk_hw *hw,
 				   struct clk_rate_request *req)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
-
-//	pr_info("DOUG: %s hw=%pS, req=%pS, rcg=%pS\n", __func__, hw, req, rcg);
-//	if (hw->init) {
-//		pr_info("DOUG: %s name=%s\n", __func__, hw->init->name);
-//	}
 
 	return _freq_tbl_determine_rate(hw, rcg->freq_tbl, req, CEIL);
 }

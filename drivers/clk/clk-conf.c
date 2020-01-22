@@ -82,11 +82,7 @@ static int __set_clk_rates(struct device_node *node, bool clk_supplier)
 	struct clk *clk;
 	u32 rate;
 
-	pr_info("DOUG: %s %d, %pOF\n", __func__, __LINE__, node);
-
 	of_property_for_each_u32(node, "assigned-clock-rates", prop, cur, rate) {
-		pr_info("DOUG: %s %d, i=%d, rate=%d\n", __func__, __LINE__, index, rate);
-
 		if (rate) {
 			rc = of_parse_phandle_with_args(node, "assigned-clocks",
 					"#clock-cells",	index, &clkspec);

@@ -57,9 +57,9 @@
 #include <linux/syscalls.h>
 #include <linux/uaccess.h>
 #include <linux/virtio.h>
+#include <linux/virtio_dma_buf.h>
 #include <linux/virtio_wl.h>
 
-#include <drm/virtio_drm.h>
 #include <uapi/linux/dma-buf.h>
 
 #ifdef CONFIG_DRM_VIRTIO_GPU
@@ -94,6 +94,7 @@ struct virtwl_vfd {
 
 struct virtwl_info {
 	dev_t dev_num;
+	struct virtio_device *vdev;
 	struct device *dev;
 	struct class *class;
 	struct cdev cdev;
@@ -706,7 +707,27 @@ static int encode_vfd_ids(struct virtwl_vfd **vfds, size_t vfd_count,
 }
 
 #ifdef SEND_VIRTGPU_RESOURCES
-static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
+static int get_dma_buf_id(struct virtwl_info *vi,
+			  struct dma_buf *dma_buf, u32 *id)
+{
+	struct dma_buf_attachment *attach;
+	uint64_t uuid_low, uuid_high;
+	int ret = 0;
+
+	attach = dma_buf_attach(dma_buf, &vi->vdev->dev);
+	if (IS_ERR(attach))
+		return PTR_ERR(attach);
+
+	ret = get_virtio_dma_buf_uuid(dma_buf, &uuid_low, &uuid_high);
+	*id = (u32) uuid_low;
+
+	dma_buf_detach(dma_buf, attach);
+
+	return ret;
+}
+
+static int encode_vfd_ids_foreign(struct virtwl_info *vi,
+				  struct virtwl_vfd **vfds,
 				  struct dma_buf **virtgpu_dma_bufs,
 				  size_t vfd_count,
 				  struct virtio_wl_ctrl_vfd_send_vfd *vfd_ids)
@@ -719,9 +740,8 @@ static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_LOCAL;
 			vfd_ids[i].id = cpu_to_le32(vfds[i]->id);
 		} else if (virtgpu_dma_bufs[i]) {
-			ret = virtio_gpu_dma_buf_to_handle(virtgpu_dma_bufs[i],
-							   false,
-							   &vfd_ids[i].id);
+			ret = get_dma_buf_id(vi, virtgpu_dma_bufs[i],
+					     &vfd_ids[i].id);
 			if (ret)
 				return ret;
 			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU;
@@ -825,7 +845,8 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 #ifdef SEND_VIRTGPU_RESOURCES
 	if (foreign_id) {
 		ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID;
-		ret = encode_vfd_ids_foreign(vfds, virtgpu_dma_bufs, vfd_count,
+		ret = encode_vfd_ids_foreign(vi, vfds, virtgpu_dma_bufs,
+			vfd_count,
 			(struct virtio_wl_ctrl_vfd_send_vfd *)vfd_ids);
 	} else {
 		ret = encode_vfd_ids(vfds, vfd_count, (__le32 *)vfd_ids);
@@ -1354,6 +1375,7 @@ static int probe_common(struct virtio_device *vdev)
 		return -ENOMEM;
 
 	vdev->priv = vi;
+	vi->vdev = vdev;
 
 	ret = alloc_chrdev_region(&vi->dev_num, 0, 1, "wl");
 	if (ret) {

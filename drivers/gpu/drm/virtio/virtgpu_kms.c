@@ -162,7 +162,7 @@ int virtio_gpu_init(struct drm_device *dev)
 	}
 
 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_RESOURCE_V2)) {
-		if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_HOST_COHERENT)) {
+		if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_HOST_VISIBLE)) {
 			vgdev->cbar = 4;
 			vgdev->caddr = pci_resource_start(dev->pdev, vgdev->cbar);
 			vgdev->csize = pci_resource_len(dev->pdev, vgdev->cbar);
@@ -178,10 +178,18 @@ int virtio_gpu_init(struct drm_device *dev)
 			}
 		}
 
-		if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_SHARED_GUEST))
+		if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_RESOURCE_SHARED))
 			vgdev->has_shared_guest = true;
 
 		vgdev->has_resource_v2 = true;
+
+//		if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_SUBMIT_CMD_V2))
+//			vgdev->has_execbuffer_v2 = true;
+
+		vgdev->has_execbuffer_v2 = true;
+		DRM_INFO("resource_v2: %u, shared guest: %u, execbuffer v2: %u\n",
+			  vgdev->has_resource_v2, vgdev->has_shared_guest,
+			  vgdev->has_execbuffer_v2);
 	}
 
 	ret = virtio_find_vqs(vgdev->vdev, 2, vqs, callbacks, names, NULL);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6624750_56093625",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-22T01:54:26Z",
+      "side": 1,
+      "message": "Is this to support PCI hotplug for tunneled devices? Or to support the host controller itself?\n\nAlso, I probably lack context: why do we need to make modifications to both chromiumos-x86_64.flavour.config as well as chromeos-intel-pineview.flavour.config ?\n\nI thought the later alone would be sufficient.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "70d8aa42593799f443ee5f5e09b80de458f08940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

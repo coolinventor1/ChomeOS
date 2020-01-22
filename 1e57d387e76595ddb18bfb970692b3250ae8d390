@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e816164_2bc9e8f2",
+        "filename": "include/uapi/nl80211-vnd-realtek.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-22T18:34:26Z",
+      "side": 1,
+      "message": "do you really need to count them out here? Seems like that\u0027s just asking to be out of date if you ever add new bands (e.g., for 6GHz, etc.).",
+      "range": {
+        "startLine": 16,
+        "startChar": 60,
+        "endLine": 16,
+        "endChar": 64
+      },
+      "revId": "1e57d387e76595ddb18bfb970692b3250ae8d390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

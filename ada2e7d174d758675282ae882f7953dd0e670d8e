@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53116400_1b94e685",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-22T01:51:44Z",
+      "side": 1,
+      "message": "Is this required for CONFIG_USB4?\n\nI\u0027m trying to gauge whether this needs to be reverted later.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "ada2e7d174d758675282ae882f7953dd0e670d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

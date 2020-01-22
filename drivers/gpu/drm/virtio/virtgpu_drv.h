@@ -27,6 +27,7 @@
 #define VIRTIO_DRV_H
 
 #include <linux/virtio.h>
+#include <linux/virtio_dma_buf.h>
 #include <linux/virtio_ids.h>
 #include <linux/virtio_config.h>
 #include <linux/virtio_gpu.h>
@@ -49,6 +50,11 @@
 #define DRIVER_MAJOR 0
 #define DRIVER_MINOR 1
 #define DRIVER_PATCHLEVEL 0
+
+#define UUID_NOT_INITIALIZED 0
+#define UUID_INITIALIZING 1
+#define UUID_INITIALIZED 2
+#define UUID_INITIALIZATION_FAILED 3
 
 struct virtio_gpu_object_params {
 	uint32_t format;
@@ -93,6 +99,10 @@ struct virtio_gpu_object {
 	bool created;
 	enum virtio_gpu_memory_type guest_memory_type;
 	enum virtio_gpu_caching_type caching_type;
+
+	int uuid_state;
+	uint64_t uuid_low;
+	uint64_t uuid_high;
 };
 #define gem_to_virtio_gpu_obj(gobj) \
 	container_of((gobj), struct virtio_gpu_object, gem_base)
@@ -241,6 +251,8 @@ struct virtio_gpu_device {
 
 	struct idr request_idr;
 	spinlock_t request_idr_lock;
+
+	spinlock_t resource_export_lock;
 };
 
 struct virtio_gpu_fpriv {
@@ -380,6 +392,10 @@ void virtio_gpu_dequeue_ctrl_func(struct work_struct *work);
 void virtio_gpu_dequeue_cursor_func(struct work_struct *work);
 void virtio_gpu_dequeue_fence_func(struct work_struct *work);
 
+int
+virtio_gpu_cmd_resource_assign_uuid(struct virtio_gpu_device *vgdev,
+				    struct virtio_gpu_object *bo);
+
 /* virtio_gpu_display.c */
 int virtio_gpu_framebuffer_init(struct drm_device *dev,
 				struct virtio_gpu_framebuffer *vgfb,
@@ -423,7 +439,7 @@ int virtio_gpu_object_wait(struct virtio_gpu_object *bo, bool no_wait);
 
 /* virtgpu_prime.c */
 struct dma_buf_ops;
-extern const struct dma_buf_ops virtgpu_dmabuf_ops;
+extern const struct virtio_dma_buf_ops virtgpu_dmabuf_ops;
 struct dma_buf *virtgpu_gem_prime_export(struct drm_device *dev,
 					 struct drm_gem_object *obj,
 					 int flags);

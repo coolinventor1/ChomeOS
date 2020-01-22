@@ -23,23 +23,70 @@
  */
 
 #include <linux/dma-buf.h>
+#include <linux/virtio_dma_buf.h>
 #include "virtgpu_drv.h"
 
 /* Empty Implementations as there should not be any other driver for a virtual
  * device that might share buffers with virtgpu
  */
 
-const struct dma_buf_ops virtgpu_dmabuf_ops =  {
-	.attach = drm_gem_map_attach,
-	.detach = drm_gem_map_detach,
-	.map_dma_buf = drm_gem_map_dma_buf,
-	.unmap_dma_buf = drm_gem_unmap_dma_buf,
-	.release = drm_gem_dmabuf_release,
-	.map = drm_gem_dmabuf_kmap,
-	.unmap = drm_gem_dmabuf_kunmap,
-	.mmap = drm_gem_dmabuf_mmap,
-	.vmap = drm_gem_dmabuf_vmap,
-	.vunmap = drm_gem_dmabuf_vunmap,
+static int virtgpu_virtio_get_uuid(struct dma_buf *buf,
+				   uint64_t *uuid_low,
+				   uint64_t *uuid_high)
+{
+	struct drm_gem_object *obj = buf->priv;
+	struct virtio_gpu_object *bo = gem_to_virtio_gpu_obj(obj);
+	struct virtio_gpu_device *vgdev = obj->dev->dev_private;
+
+	if (bo->uuid_state == UUID_NOT_INITIALIZED)
+		return -ENODEV;
+
+	wait_event(vgdev->resp_wq, bo->uuid_state != UUID_INITIALIZING);
+	if (bo->uuid_state == UUID_INITIALIZATION_FAILED)
+		return -ENODEV;
+
+	*uuid_low = bo->uuid_low;
+	*uuid_high = bo->uuid_high;
+
+	return 0;
+}
+
+int virtgpu_virtio_attach(struct dma_buf *buf, struct dma_buf_attachment *attach)
+{
+	struct drm_gem_object *obj = buf->priv;
+	struct virtio_gpu_object *bo = gem_to_virtio_gpu_obj(obj);
+	struct virtio_gpu_device *vgdev = obj->dev->dev_private;
+	bool needs_init = false;
+	int ret = 0;
+
+	spin_lock(&vgdev->resource_export_lock);
+	if (bo->uuid_state == UUID_NOT_INITIALIZED) {
+		bo->uuid_state = UUID_INITIALIZING;
+		needs_init = true;
+	}
+	spin_unlock(&vgdev->resource_export_lock);
+
+	if (needs_init)
+		ret = virtio_gpu_cmd_resource_assign_uuid(vgdev, bo);
+	return ret;
+}
+
+const struct virtio_dma_buf_ops virtgpu_dmabuf_ops =  {
+	.ops = {
+		.attach = virtio_dma_buf_attach,
+		.detach = drm_gem_map_detach,
+		.map_dma_buf = drm_gem_map_dma_buf,
+		.unmap_dma_buf = drm_gem_unmap_dma_buf,
+		.release = drm_gem_dmabuf_release,
+		.map = drm_gem_dmabuf_kmap,
+		.unmap = drm_gem_dmabuf_kunmap,
+		.mmap = drm_gem_dmabuf_mmap,
+		.vmap = drm_gem_dmabuf_vmap,
+		.vunmap = drm_gem_dmabuf_vunmap,
+	},
+	.virtio_attach = virtgpu_virtio_attach,
+	.device_attach = drm_gem_map_attach,
+	.get_uuid = virtgpu_virtio_get_uuid,
 };
 
 struct dma_buf *virtgpu_gem_prime_export(struct drm_device *dev,
@@ -47,10 +94,25 @@ struct dma_buf *virtgpu_gem_prime_export(struct drm_device *dev,
 					 int flags)
 {
 	struct dma_buf *buf;
+	DEFINE_VIRTIO_DMA_BUF_EXPORT_INFO(exp_info);
 
-	buf = drm_gem_prime_export(dev, obj, flags);
-	if (!IS_ERR(buf))
-		buf->ops = &virtgpu_dmabuf_ops;
+	exp_info.ops = &virtgpu_dmabuf_ops;
+	exp_info.size = obj->size;
+	exp_info.flags = flags;
+	exp_info.priv = obj;
+
+	if (dev->driver->gem_prime_res_obj) {
+		exp_info.resv = dev->driver->gem_prime_res_obj(obj);
+	} else {
+		exp_info.resv = obj->resv;
+	}
+
+	buf = virtio_dma_buf_export(&exp_info);
+	if (IS_ERR(buf))
+		return buf;
+
+	drm_dev_get(dev);
+	drm_gem_object_get(obj);
 
 	return buf;
 }
@@ -60,7 +122,7 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
 {
 	struct drm_gem_object *obj;
 
-	if (buf->ops == &virtgpu_dmabuf_ops) {
+	if (buf->ops == &virtgpu_dmabuf_ops.ops) {
 		obj = buf->priv;
 		if (obj->dev == dev) {
 			/*

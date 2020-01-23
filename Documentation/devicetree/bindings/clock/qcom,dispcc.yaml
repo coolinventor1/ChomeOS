@@ -19,18 +19,6 @@ properties:
       - qcom,sc7180-dispcc
       - qcom,sdm845-dispcc
 
-  clocks:
-    minItems: 1
-    maxItems: 2
-    items:
-      - description: Board XO source
-      - description: GPLL0 source from GCC
-
-  clock-names:
-    items:
-      - const: xo
-      - const: gpll0
-
   '#clock-cells':
     const: 1
 
@@ -46,22 +34,113 @@ properties:
 required:
   - compatible
   - reg
-  - clocks
-  - clock-names
   - '#clock-cells'
   - '#reset-cells'
   - '#power-domain-cells'
+
+if:
+  properties:
+    compatible:
+      contains:
+        const: qcom,sc7180-dispcc
+then:
+  oneOf:
+    # xo/gpll0 are required always; test clock can optionally be at end
+    - properties:
+        clocks:
+          minItems: 2
+          items:
+            - description: Board XO source
+            - description: GPLL0 source from GCC
+            - description: Test clock
+
+        clock-names:
+          minItems: 2
+          items:
+            - const: xo
+            - const: gpll0
+            - const: test
+
+    # If we have them, we can specify both DSI PHY clocks
+    - properties:
+        clocks:
+          minItems: 4
+          items:
+            - description: Board XO source
+            - description: GPLL0 source from GCC
+            - description: Byte clock from DSI PHY
+            - description: Pixel clock from DSI PHY
+            - description: Test clock
+
+        clock-names:
+          minItems: 4
+          items:
+            - const: xo
+            - const: gpll0
+            - const: dsi_phy_pll_byte
+            - const: dsi_phy_pll_pixel
+            - const: test
+
+    # If we have them, we can specify both DP PHY clocks
+    - properties:
+        clocks:
+          minItems: 4
+          items:
+            - description: Board XO source
+            - description: GPLL0 source from GCC
+            - description: Link clock from DP PHY
+            - description: VCO DIV clock from DP PHY
+            - description: Test clock
+
+        clock-names:
+          minItems: 4
+          items:
+            - const: xo
+            - const: gpll0
+            - const: dp_phy_pll_link
+            - const: dp_phy_pll_vco_div
+            - const: test
+
+    # If we have both DSI and DP PHY clocks, specify DSI first
+    - properties:
+        clocks:
+          minItems: 6
+          items:
+            - description: Board XO source
+            - description: GPLL0 source from GCC
+            - description: Byte clock from DSI PHY
+            - description: Pixel clock from DSI PHY
+            - description: Link clock from DP PHY
+            - description: VCO DIV clock from DP PHY
+            - description: Test clock
+
+        clock-names:
+          minItems: 6
+          items:
+            - const: xo
+            - const: gpll0
+            - const: dsi_phy_pll_byte
+            - const: dsi_phy_pll_pixel
+            - const: dp_phy_pll_link
+            - const: dp_phy_pll_vco_div
+            - const: test
+
+  required:
+    - clocks
+    - clock-names
 
 examples:
   # Example of DISPCC with clock node properties for SDM845:
   - |
     clock-controller@af00000 {
-      compatible = "qcom,sdm845-dispcc";
-      reg = <0xaf00000 0x10000>;
-      clocks = <&rpmhcc 0>, <&gcc 24>;
-      clock-names = "xo", "gpll0";
+      compatible = "qcom,sc7180-dispcc";
+      reg = <0 0x0af00000 0 0x200000>;
+      clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GCC_DISP_GPLL0_CLK_SRC>,
+               <&dsi0_phy 0>, <&dsi0_phy 1>;
+      clock-names = "xo", "gpll0",
+                    "dsi_phy_pll_byte", "dsi_phy_pll_pixel";
       #clock-cells = <1>;
       #reset-cells = <1>;
       #power-domain-cells = <1>;
-     };
+    };
 ...

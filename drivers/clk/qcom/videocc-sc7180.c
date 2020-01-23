@@ -39,7 +39,7 @@ static struct clk_alpha_pll video_pll0 = {
 		.hw.init = &(struct clk_init_data){
 			.name = "video_pll0",
 			.parent_data = &(const struct clk_parent_data){
-				.fw_name = "bi_tcxo",
+				.fw_name = "xo",
 			},
 			.num_parents = 1,
 			.ops = &clk_alpha_pll_fabia_ops,
@@ -54,9 +54,9 @@ static const struct parent_map video_cc_parent_map_1[] = {
 };
 
 static const struct clk_parent_data video_cc_parent_data_1[] = {
-	{ .fw_name = "bi_tcxo" },
+	{ .fw_name = "xo" },
 	{ .hw = &video_pll0.clkr.hw },
-	{ .fw_name = "core_bi_pll_test_se", .name = "core_bi_pll_test_se" },
+	{ .fw_name = "test" },
 };
 
 static const struct freq_tbl ftbl_video_cc_venus_clk_src[] = {

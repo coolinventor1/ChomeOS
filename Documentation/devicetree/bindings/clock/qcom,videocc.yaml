@@ -19,13 +19,6 @@ properties:
       - qcom,sc7180-videocc
       - qcom,sdm845-videocc
 
-  clocks:
-    maxItems: 1
-
-  clock-names:
-    items:
-      - const: xo
-
   '#clock-cells':
     const: 1
 
@@ -41,22 +34,46 @@ properties:
 required:
   - compatible
   - reg
-  - clocks
-  - clock-names
   - '#clock-cells'
   - '#reset-cells'
   - '#power-domain-cells'
 
+# Allow no "xo" clock on sdm845 since it didn't used to be required
+# to specify it.
+if:
+  not:
+    properties:
+      compatible:
+        contains:
+          const: qcom,sdm845-videocc
+then:
+  properties:
+    clocks:
+      minItems: 1
+      items:
+        - description: Board XO source
+        - description: Test clock
+
+    clock-names:
+      minItems: 1
+      items:
+        - const: xo
+        - const: test
+
+  required:
+  - clocks
+  - clock-names
+
 examples:
   # Example of VIDEOCC with clock node properties for SDM845:
   - |
-    clock-controller@ab00000 {
-      compatible = "qcom,sdm845-videocc";
-      reg = <0xab00000 0x10000>;
+    videocc: clock-controller@ab00000 {
+      compatible = "qcom,sc7180-videocc";
+      reg = <0 0x0ab00000 0 0x10000>;
       clocks = <&rpmhcc 0>;
       clock-names = "xo";
       #clock-cells = <1>;
       #reset-cells = <1>;
       #power-domain-cells = <1>;
-     };
+    };
 ...

@@ -426,7 +426,7 @@
 	};
 };
 
-&dsi0 {
+&dsi_controller {
 	status = "okay";
 	vdda-supply = <&vdda_mipi_dsi0_1p2>;
 
@@ -440,7 +440,7 @@
 	};
 };
 
-&dsi0_phy {
+&dsi_phy {
 	status = "okay";
 	vdds-supply = <&vdda_mipi_dsi0_pll>;
 };
@@ -570,11 +570,11 @@ hp_i2c: &i2c9 {
 	};
 };
 
-&mdss {
+&display_subsystem {
 	status = "okay";
 };
 
-&mdss_mdp {
+&display_controller {
 	status = "okay";
 };
 

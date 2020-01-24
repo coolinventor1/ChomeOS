@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "793fab8b_f47454ba",
+        "filename": "security/commoncap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-24T19:30:17Z",
+      "side": 1,
+      "message": "Looks this change is quite different from \nupsteam\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/security/commoncap.c?id\u003dv4.19.98\u0026id2\u003dv4.19.97\n\nWhy we do not use upstream?",
+      "revId": "bd619436debc413aa6e0c49b55010f26b462ebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

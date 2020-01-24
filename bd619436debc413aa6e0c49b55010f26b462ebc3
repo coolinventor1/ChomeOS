@@ -16,6 +16,24 @@
       "revId": "bd619436debc413aa6e0c49b55010f26b462ebc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94677f2e_dfbb4de4",
+        "filename": "security/commoncap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1331387
+      },
+      "writtenOn": "2020-01-24T21:31:30Z",
+      "side": 1,
+      "message": "As per my understanding, this API looks same to me  (i.e. in our branch and upstream branch). What difference did you see?",
+      "parentUuid": "793fab8b_f47454ba",
+      "revId": "bd619436debc413aa6e0c49b55010f26b462ebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -68,7 +68,11 @@ static void warn_setuid_and_fcaps_mixed(const char *fname)
  * cap_has_capability() returns 0 when a task has a capability, but the
  * kernel's capable() and has_capability() returns 1 for this case.
  */
+<<<<<<< HEAD   (0ebd97 LAKITU: merge-v4.19.97 from branch/tag: v4.19.97 into branch)
 int __cap_capable(const struct cred *cred, struct user_namespace *targ_ns,
+=======
+int cap_capable(const struct cred *cred, struct user_namespace *targ_ns,
+>>>>>>> BRANCH (d183c8 Linux 4.19.98)
 		int cap, unsigned int opts)
 {
 	struct user_namespace *ns = targ_ns;

@@ -5,12 +5,17 @@
 
 #define pr_fmt(fmt)	"[drm-dp] %s: " fmt, __func__
 
+#include <linux/device.h>
+#include <linux/jiffies.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <linux/debugfs.h>
 #include <linux/component.h>
 #include <linux/of_irq.h>
+#include <linux/types.h>
+#include <linux/gpio/consumer.h>
+#include <linux/of_gpio.h>
 
 #include "msm_drv.h"
 #include "msm_kms.h"
@@ -51,12 +56,24 @@ struct dp_display_private {
 	struct dp_link    *link;
 	struct dp_panel   *panel;
 	struct dp_ctrl    *ctrl;
+	struct dp_hpd     *hpd;
 	struct dp_debug   *debug;
 
 	struct dp_usbpd_cb usbpd_cb;
 	struct dp_display_mode dp_mode;
 	struct msm_dp dp_display;
 };
+
+struct dp_hpd {
+	struct device *dev;
+	struct delayed_work work;
+
+	int hpd_irq;
+	bool alt_mode_cfg_done;
+	int gpio_num;
+	bool hpd_gpio_val;
+};
+
 
 static const struct of_device_id dp_dt_match[] = {
 	{.compatible = "qcom,dp-display"},
@@ -152,11 +169,13 @@ static int dp_display_bind(struct device *dev, struct device *master,
 	priv = drm->dev_private;
 	priv->dp = &(dp->dp_display);
 
+#if 0
 	rc = dp->parser->parse(dp->parser);
 	if (rc) {
 		DRM_ERROR("device tree parsing failed\n");
 		goto end;
 	}
+#endif
 
 	rc = dp_get_pll(dp);
 	if (rc)
@@ -489,6 +508,183 @@ end:
 	return rc;
 }
 
+static irqreturn_t dp_gpio_isr(int unused, void *data)
+{
+
+	struct dp_hpd *gpio_hpd = data;
+	u32 const disconnect_timeout_retry = 50;
+	bool hpd_val;
+	int i;
+
+	pr_err("DP HPD ISR called\n");
+
+	if (!gpio_hpd)
+		return IRQ_NONE;
+
+	hpd_val = gpio_get_value_cansleep(gpio_hpd->gpio_num);
+
+	if (!gpio_hpd->hpd_gpio_val && hpd_val) {
+		gpio_hpd->hpd_gpio_val = true;
+		queue_delayed_work(system_wq, &gpio_hpd->work, 0);
+		return IRQ_HANDLED;
+	}
+
+	if (!gpio_hpd->hpd_gpio_val)
+		return IRQ_HANDLED;
+
+	/* In DP 1.2 spec, 100msec is recommended for the detection
+	 * of HPD connect event.
+	 * For now, Here we'll poll HPD status for
+	 * 50x2ms = 100ms and if HPD is always low, we know DP is
+	 * disconnected. If HPD is high, HPD_IRQ will be handled
+	 */
+	for (i = 0; i < disconnect_timeout_retry; i++) {
+		if (hpd_val) {
+			dp_display_usbpd_attention_cb(gpio_hpd->dev);
+			return IRQ_HANDLED;
+		}
+		usleep_range(2000, 2100);
+		hpd_val = gpio_get_value_cansleep(gpio_hpd->gpio_num);
+	}
+
+	gpio_hpd->hpd_gpio_val = false;
+	queue_delayed_work(system_wq, &gpio_hpd->work, 0);
+	return IRQ_HANDLED;
+}
+
+static void dp_gpio_hpd_work(struct work_struct *work)
+{
+	struct delayed_work *dw = to_delayed_work(work);
+	struct dp_hpd *gpio_hpd = container_of(dw, struct dp_hpd, work);
+	int ret;
+	struct dp_display_private *dp;
+
+#if 0 //workaround for interrupt
+	bool hpd_val;
+
+	queue_delayed_work(system_wq, &gpio_hpd->work, HZ * 2);
+
+	hpd_val = gpio_get_value_cansleep(gpio_hpd->gpio_num);
+	if (hpd_val == gpio_hpd->hpd_gpio_val)
+		return;
+	else
+		gpio_hpd->hpd_gpio_val = hpd_val;
+#else
+	gpio_hpd->hpd_gpio_val = gpio_get_value_cansleep(gpio_hpd->gpio_num);
+#endif
+
+	dp = dev_get_drvdata(gpio_hpd->dev);
+	if (!dp) {
+		DRM_ERROR("no driver data found\n");
+		return;
+	}
+
+	dp->usbpd->hpd_high = gpio_hpd->hpd_gpio_val;
+	dp->usbpd->alt_mode_cfg_done = gpio_hpd->hpd_gpio_val;
+
+	if (gpio_hpd->hpd_gpio_val) {
+		devm_free_irq(gpio_hpd->dev,
+			gpio_hpd->hpd_irq, gpio_hpd);
+		ret = devm_request_threaded_irq(gpio_hpd->dev,
+			gpio_hpd->hpd_irq, NULL,
+			dp_gpio_isr,
+			IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+			"dp-gpio-intp", gpio_hpd);
+		dp_display_usbpd_configure_cb(gpio_hpd->dev);
+	} else {
+		devm_free_irq(gpio_hpd->dev,
+				gpio_hpd->hpd_irq, gpio_hpd);
+		ret = devm_request_threaded_irq(gpio_hpd->dev,
+			gpio_hpd->hpd_irq, NULL,
+			dp_gpio_isr,
+			IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
+			"dp-gpio-intp", gpio_hpd);
+		dp_display_usbpd_disconnect_cb(gpio_hpd->dev);
+	}
+
+	if (ret < 0)
+		pr_err("Ts: Can't configure ISR for HPD\n");
+}
+
+struct dp_hpd *dp_gpio_hpd_get(struct device *dev)
+{
+	const char *hpd_gpio_name = "qcom,dp-hpd-gpio";
+	struct dp_hpd *gpio_hpd;
+	int rc;
+	struct dp_pinctrl pinctrl = {0};
+	int edge;
+
+	gpio_hpd = devm_kzalloc(dev, sizeof(*gpio_hpd), GFP_KERNEL);
+	if (!gpio_hpd) {
+		rc = -ENOMEM;
+		goto error;
+	}
+
+	pinctrl.pin = devm_pinctrl_get(dev);
+	if (!IS_ERR_OR_NULL(pinctrl.pin)) {
+		pinctrl.state_hpd_active = pinctrl_lookup_state(pinctrl.pin,
+						"mdss_dp_hpd_active");
+	}
+
+	gpio_hpd->gpio_num = of_get_named_gpio(dev->of_node,
+		hpd_gpio_name, 0);
+	if (!gpio_is_valid(gpio_hpd->gpio_num)) {
+		pr_err("%s gpio not specified\n", hpd_gpio_name);
+		rc = -EINVAL;
+		goto gpio_error;
+	}
+
+	rc = gpio_request(gpio_hpd->gpio_num, hpd_gpio_name);
+	if (rc) {
+		pr_err("%s: failed to request gpio\n", hpd_gpio_name);
+		rc = -EINVAL;
+		goto gpio_error;
+	}
+
+	gpio_direction_input(gpio_hpd->gpio_num);
+	gpio_hpd->hpd_irq = gpio_to_irq(gpio_hpd->gpio_num);
+	gpio_hpd->dev = dev;
+
+	gpio_hpd->hpd_gpio_val = gpio_get_value_cansleep(gpio_hpd->gpio_num);
+
+	edge = gpio_hpd->hpd_gpio_val ? IRQF_TRIGGER_LOW : IRQF_TRIGGER_HIGH;
+
+	rc = devm_request_threaded_irq(gpio_hpd->dev, gpio_hpd->hpd_irq,
+		NULL, dp_gpio_isr,
+		edge | IRQF_ONESHOT,
+		"dp-gpio-intp", gpio_hpd);
+	if (rc) {
+		pr_err("Failed to request INTP threaded IRQ: %d\n", rc);
+		goto gpio_error;
+	}
+
+	INIT_DELAYED_WORK(&gpio_hpd->work, dp_gpio_hpd_work);
+
+	return gpio_hpd;
+
+gpio_error:
+	gpio_free(gpio_hpd->gpio_num);
+	devm_kfree(dev, gpio_hpd);
+error:
+	return ERR_PTR(rc);
+}
+
+struct dp_hpd *dp_hpd_get(struct device *dev, struct dp_parser *parser)
+{
+	struct dp_hpd *dp_hpd = NULL;
+
+	if (parser->hpd_gpio) {
+		dp_hpd = dp_gpio_hpd_get(dev);
+		if (IS_ERR(dp_hpd)) {
+			DRM_ERROR("failed to get gpio hpd\n");
+			return ERR_PTR(-EINVAL);
+		}
+		queue_delayed_work(system_wq, &dp_hpd->work, 0);
+	}
+
+	return dp_hpd;
+}
+
 static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 {
 	dp_ctrl_put(dp->ctrl);
@@ -530,6 +726,12 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 		DRM_ERROR("failed to initialize parser, rc = %d\n", rc);
 		dp->parser = NULL;
 		goto error_parser;
+	}
+
+	rc = dp->parser->parse(dp->parser);
+	if (rc) {
+		DRM_ERROR("device tree parsing failed\n");
+		goto error_catalog;
 	}
 
 	dp->catalog = dp_catalog_get(dev, &dp->parser->io);
@@ -585,6 +787,14 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 		goto error_ctrl;
 	}
 
+	dp->hpd = dp_hpd_get(dev, dp->parser);
+	if (IS_ERR(dp->hpd)) {
+		rc = PTR_ERR(dp->hpd);
+		pr_err("failed to initialize hpd, rc = %d\n", rc);
+		dp->hpd = NULL;
+		goto error_hpd;
+	}
+
 	dp->debug = dp_debug_get(dev, dp->panel, dp->usbpd,
 				dp->link, &dp->dp_display.connector);
 	if (IS_ERR(dp->debug)) {
@@ -595,6 +805,8 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	}
 
 	return rc;
+
+error_hpd:
 error_debug:
 	dp_ctrl_put(dp->ctrl);
 error_ctrl:
@@ -855,7 +1067,6 @@ static int dp_display_probe(struct platform_device *pdev)
 
 	dp->pdev = pdev;
 	dp->name = "drm_dp";
-
 	rc = dp_init_sub_modules(dp);
 	if (rc) {
 		DRM_ERROR("init sub module failed\n");

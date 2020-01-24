@@ -1441,6 +1441,20 @@
 					bias-pull-down;
 				};
 			};
+
+			msm_dp_hotplug_tlmm: msm_dp_hotplug_tlmm {
+				mux {
+					pins = "gpio117";
+					function = "dp_hot";
+				};
+
+				conf {
+					pins = "gpio117";
+					input-enable;
+					bias-disable;
+					drive-strength = <2>;
+				};
+			};
 		};
 
 		mss_pil: remoteproc-modem@4080000 {
@@ -1938,6 +1952,10 @@
                                qcom,aux-cfg9-settings = [44 03];
 
                                qcom,max-pclk-frequency-khz = <675000>;
+				qcom,dp-hpd-gpio = <&tlmm 117 GPIO_ACTIVE_HIGH>;
+
+				pinctrl-names =	"mdss_dp_hpd_active";
+				pinctrl-0 = <&msm_dp_hotplug_tlmm>;
 
                                ports {
                                        #address-cells = <1>;

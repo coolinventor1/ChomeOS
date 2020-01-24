@@ -34,6 +34,24 @@
       "revId": "bd619436debc413aa6e0c49b55010f26b462ebc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422a37f0_50ffbb41",
+        "filename": "security/commoncap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-24T22:42:46Z",
+      "side": 1,
+      "message": "Compare line to line and they are the same.\nLooks those conflicts come from the fact that \nwe already have some patches merged some time ago.",
+      "parentUuid": "94677f2e_dfbb4de4",
+      "revId": "bd619436debc413aa6e0c49b55010f26b462ebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

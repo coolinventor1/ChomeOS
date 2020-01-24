@@ -570,6 +570,10 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&its {
+	status = "okay";
+};
+
 &mdss {
 	status = "okay";
 };

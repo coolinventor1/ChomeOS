@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96765089_60771cc2",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-28T22:23:44Z",
+      "side": 1,
+      "message": "We should use upstream here:\n1.) This is upstream\n2.) This is mediateck ARM SOC.",
+      "revId": "022c3730be8c67f8d34117aa3e2fa72901b65b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

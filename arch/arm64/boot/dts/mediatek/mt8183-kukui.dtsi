@@ -1026,6 +1026,24 @@
 			google,usb-port-id = <0>;
 			#extcon-cells = <0>;
 		};
+
+		typec: typec@0 {
+			compatible = "google,cros-ec-typec";
+
+			port@0 {
+				port-number = <0>;
+				power-role = "dual";
+				data-role = "dual";
+				try-power-role = "source";
+			};
+
+			port@1 {
+				port-number = <1>;
+				power-role = "dual";
+				data-role = "dual";
+				try-power-role = "source";
+			};
+		};
 	};
 };
 

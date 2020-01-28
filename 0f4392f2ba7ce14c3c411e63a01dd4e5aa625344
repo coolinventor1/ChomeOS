@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d37a25_b7fc80c9",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-28T03:40:19Z",
+      "side": 1,
+      "message": "As discussed in the bug, V4L2 subdev drivers shouldn\u0027t use dev_*_drvdata() directly. A following sequence can be used instead to get driver private data from a struct device:\n\n\tstruct i2c_client *client \u003d to_i2c_client(dev);\n\tstruct v4l2_subdev *sd \u003d i2c_get_clientdata(client);\n\tstruct dw9768 *dw9768 \u003d sd_to_dw9768(sd);",
+      "revId": "0f4392f2ba7ce14c3c411e63a01dd4e5aa625344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f03190_a32c6d97",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-28T03:40:19Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0f4392f2ba7ce14c3c411e63a01dd4e5aa625344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

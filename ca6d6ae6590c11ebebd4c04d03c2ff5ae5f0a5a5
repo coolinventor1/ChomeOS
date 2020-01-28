@@ -16,6 +16,23 @@
       "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e94d6e0_f434c77d",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T19:53:24Z",
+      "side": 1,
+      "message": "Can we do a bounds check of port_num here, to make sure it\u0027s \u003c typec-\u003enum_ports?",
+      "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

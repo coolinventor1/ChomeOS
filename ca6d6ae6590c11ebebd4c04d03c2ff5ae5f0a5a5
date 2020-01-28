@@ -51,6 +51,24 @@
       "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f752c4_5d3f5bd4",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T19:57:48Z",
+      "side": 1,
+      "message": "Let\u0027s abandon and unregister, ie goto unregister_ports.",
+      "parentUuid": "ab580514_329ede2f",
+      "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

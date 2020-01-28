@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce7d3d77_49709215",
+        "filename": "Documentation/devicetree/bindings/watchdog/arm_smc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2020-01-28T06:26:34Z",
+      "side": 1,
+      "message": "The checkpatch wanted this in a separate patch for some reason, I ignored it.",
+      "revId": "b754f6a4fe4631aea84bfd0307d5ff16f23c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49073cd_27770965",
+        "filename": "drivers/watchdog/arm_smc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2020-01-28T06:26:34Z",
+      "side": 1,
+      "message": "I added this",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "b754f6a4fe4631aea84bfd0307d5ff16f23c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

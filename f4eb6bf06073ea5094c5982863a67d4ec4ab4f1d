@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a07d1e11_05264f6d",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2020-01-29T20:57:19Z",
+      "side": 1,
+      "message": "Even though the External Abort cannot reproduce in my environment, I\u0027ve tested this patch and found the pr_err (both at line 996 and 1005) generate way too much messages continuously, overflowing dmesg and preventing normal operation. We have to reduce number of messages. Because all the \"External Abort\" happened only on boot time and very specific period (3 - 5 seconds after boot), how about limiting those messages by looking at Boot Timestamp? (Kernel API ktime_get_boottime() should be useful).",
+      "revId": "f4eb6bf06073ea5094c5982863a67d4ec4ab4f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d78dffd_da9bc217",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2020-01-29T20:57:19Z",
+      "side": 1,
+      "message": "I recommend to put \"pr_err(\"%s: %d %p\u003d%p\\n\", __func__, __LINE__, res-\u003estart, base);\" here to show relationship between the physical address and mapped address of the SPI controller. On the crash log we only see the mapped address (such as 0xffffff9009aa7304) and it is hard to determine which of 3 SPI ports (spi0\u003d78b9000(CR50), spi1\u003d7af5000(NOR Flash), spi2\u003d78b5000(spidev/Thread radio)) was associated with the exception.",
+      "revId": "f4eb6bf06073ea5094c5982863a67d4ec4ab4f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

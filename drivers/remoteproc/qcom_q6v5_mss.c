@@ -471,6 +471,24 @@ static int q6v5_reset_deassert(struct q6v5 *qproc)
 	return ret;
 }
 
+static int q6v5_remap_mpss(struct q6v5 *qproc)
+{
+	qproc->mpss_region = devm_ioremap_wc(qproc->dev, qproc->mpss_phys, qproc->mpss_size);
+	if (!qproc->mpss_region) {
+		dev_err(qproc->dev, "unable to map memory region: %pa+%zx\n",
+			&qproc->mpss_phys, qproc->mpss_size);
+		return -EBUSY;
+	}
+
+	return 0;
+}
+
+static void q6v5_unmap_mpss(struct q6v5 *qproc)
+{
+	devm_iounmap(qproc->dev, qproc->mpss_region);
+	qproc->mpss_region = NULL;
+}
+
 static int q6v5_rmb_pbl_wait(struct q6v5 *qproc, int ms)
 {
 	unsigned long timeout;
@@ -1110,6 +1128,10 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 			max_addr = ALIGN(phdr->p_paddr + phdr->p_memsz, SZ_4K);
 	}
 
+	ret = q6v5_remap_mpss(qproc);
+	if (ret)
+		goto release_firmware;
+
 	mpss_reloc = relocate ? min_addr : qproc->mpss_phys;
 	qproc->mpss_reloc = mpss_reloc;
 	/* Load firmware segments */
@@ -1160,6 +1182,7 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 		size += phdr->p_memsz;
 	}
 
+	q6v5_unmap_mpss(qproc);
 	/* Transfer ownership of modem ddr region to q6 */
 	ret = q6v5_xfer_mem_ownership(qproc, &qproc->mpss_perm, true,
 				      qproc->mpss_phys, qproc->mpss_size);
@@ -1205,6 +1228,10 @@ static void qcom_q6v5_dump_segment(struct rproc *rproc,
 	void *ptr = rproc_da_to_va(rproc, segment->da, segment->size);
 
 	/* Unlock mba before copying segments */
+	if (!qproc->dump_mba_loaded) {
+		qproc->dump_mba_loaded = true;
+		ret = q6v5_remap_mpss(qproc);
+	}
 
 	if (!ptr || ret)
 		memset(dest, 0xff, segment->size);
@@ -1214,6 +1241,10 @@ static void qcom_q6v5_dump_segment(struct rproc *rproc,
 	qproc->dump_segment_mask |= mask;
 
 	/* Reclaim mba after copying segments */
+	if (qproc->dump_segment_mask == qproc->dump_complete_mask) {
+		qproc->dump_mba_loaded = false;
+		q6v5_unmap_mpss(qproc);
+	}
 }
 
 static int q6v5_start(struct rproc *rproc)
@@ -1546,12 +1577,6 @@ static int q6v5_alloc_memory_region(struct q6v5 *qproc)
 
 	qproc->mpss_phys = qproc->mpss_reloc = r.start;
 	qproc->mpss_size = resource_size(&r);
-	qproc->mpss_region = devm_ioremap_wc(qproc->dev, qproc->mpss_phys, qproc->mpss_size);
-	if (!qproc->mpss_region) {
-		dev_err(qproc->dev, "unable to map memory region: %pa+%zx\n",
-			&r.start, qproc->mpss_size);
-		return -EBUSY;
-	}
 
 	return 0;
 }

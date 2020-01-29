@@ -46,6 +46,30 @@
       "revId": "3acb987d3c6fec4eae8e6acb9d120c03a2261ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f4dfc0_20c14787",
+        "filename": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-01-29T18:30:49Z",
+      "side": 1,
+      "message": "No, this wasn\u0027t reproduced locally. I suspect that this either from a broken access point or even someone trying out attacks. We would need to know which sanity checks actually fail if we want to dig into this further. That in turn would require to enable debugging in the driver and waiting until this pops up again. Not sure if we want to wait for that long. I\u0027d rather apply the patch as-is and fix it up later if needed. At the very least, we\u0027ll have to fix the locking problem.\n\nProblem with the existing calls to brcmf_sdio_rxfail() is that parameters are (false, false), and that those calls are not always triggered. Of course, that means worst case there is no easy solution. But sure, we can wait for more feedback.",
+      "parentUuid": "e8be3d84_a21e1c65",
+      "range": {
+        "startLine": 1933,
+        "startChar": 7,
+        "endLine": 1933,
+        "endChar": 25
+      },
+      "revId": "3acb987d3c6fec4eae8e6acb9d120c03a2261ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

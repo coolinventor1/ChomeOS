@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "25545e1a_1a43c3c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-01-29T19:52:43Z",
+      "side": 1,
+      "message": "Will add this with the patch that contains Jon\u0027s logic to pull port info from EC.",
+      "parentUuid": "b28d01cc_e49b393f",
+      "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e94d6e0_f434c77d",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 9
@@ -69,6 +87,24 @@
       "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0d912e_3b2de874",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-01-29T19:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f752c4_5d3f5bd4",
+      "revId": "ca6d6ae6590c11ebebd4c04d03c2ff5ae5f0a5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

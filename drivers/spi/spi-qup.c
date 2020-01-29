@@ -130,6 +130,8 @@
 #define SPI_DELAY_THRESHOLD		1
 #define SPI_DELAY_RETRY			10
 
+static  u32 last_uptime = 0;
+
 struct spi_qup {
 	void __iomem		*base;
 	struct device		*dev;
@@ -993,8 +995,15 @@ static void spi_qup_set_cs(struct spi_device *spi, bool val)
 	struct spi_qup *controller;
 	u32 spi_ioc;
 	u32 spi_ioc_orig;
+	u32 current_uptime = 0;
+	ktime_t uptime = ktime_get_boottime();
 	int ret;
 
+	current_uptime = uptime / 1000000000;
+	if ((current_uptime - last_uptime) >= 1) {
+		pr_err("%s: %d - PM suspend state is - %d\n",__func__, __LINE__, pm_runtime_suspended(controller->dev));
+	}
+	
 	controller = spi_master_get_devdata(spi->master);
 	if (pm_runtime_suspended(controller->dev)) {
 		ret = spi_qup_pm_resume_runtime(controller->dev);
@@ -1008,13 +1017,19 @@ static void spi_qup_set_cs(struct spi_device *spi, bool val)
 	else
 		spi_ioc &= ~SPI_IO_C_FORCE_CS;
 
-	if (spi_ioc != spi_ioc_orig)
+	if (spi_ioc != spi_ioc_orig){
+		if ((current_uptime - last_uptime) >= 1) {
+			pr_err("%s: %d - PM suspend state is - %d\n",__func__, __LINE__, pm_runtime_suspended(controller->dev));
+		}
 		writel_relaxed(spi_ioc, controller->base + SPI_IO_CONTROL);
+	}
 
 	if(pm_runtime_suspended(controller->dev)) {
 		clk_disable_unprepare(controller->cclk);
 		clk_disable_unprepare(controller->iclk);
 	}
+
+	last_uptime = current_uptime;
 }
 
 static int spi_qup_probe(struct platform_device *pdev)
@@ -1034,6 +1049,7 @@ static int spi_qup_probe(struct platform_device *pdev)
 	if (IS_ERR(base))
 		return PTR_ERR(base);
 
+	pr_err("%s: %d %p = %p\n", __func__, __LINE__, res->start, base);
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return irq;
@@ -1202,6 +1218,7 @@ static int spi_qup_pm_suspend_runtime(struct device *device)
 	u32 config;
 
 	/* Enable clocks auto gaiting */
+	pr_err("%s: %d\n",__func__,__LINE__);
 	config = readl(controller->base + QUP_CONFIG);
 	config |= QUP_CONFIG_CLOCK_AUTO_GATE;
 	writel_relaxed(config, controller->base + QUP_CONFIG);
@@ -1219,10 +1236,12 @@ static int spi_qup_pm_resume_runtime(struct device *device)
 	u32 config;
 	int ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = clk_prepare_enable(controller->iclk);
 	if (ret)
 		return ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = clk_prepare_enable(controller->cclk);
 	if (ret)
 		return ret;
@@ -1231,6 +1250,7 @@ static int spi_qup_pm_resume_runtime(struct device *device)
 	config = readl_relaxed(controller->base + QUP_CONFIG);
 	config &= ~QUP_CONFIG_CLOCK_AUTO_GATE;
 	writel_relaxed(config, controller->base + QUP_CONFIG);
+	pr_err("%s: %d\n",__func__,__LINE__);
 	return 0;
 }
 #endif /* CONFIG_PM */
@@ -1242,10 +1262,12 @@ static int spi_qup_suspend(struct device *device)
 	struct spi_qup *controller = spi_master_get_devdata(master);
 	int ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = spi_master_suspend(master);
 	if (ret)
 		return ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = spi_qup_set_state(controller, QUP_STATE_RESET);
 	if (ret)
 		return ret;
@@ -1254,6 +1276,7 @@ static int spi_qup_suspend(struct device *device)
 		clk_disable_unprepare(controller->cclk);
 		clk_disable_unprepare(controller->iclk);
 	}
+	pr_err("%s: %d\n",__func__,__LINE__);
 	return 0;
 }
 
@@ -1263,18 +1286,22 @@ static int spi_qup_resume(struct device *device)
 	struct spi_qup *controller = spi_master_get_devdata(master);
 	int ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = clk_prepare_enable(controller->iclk);
 	if (ret)
 		return ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = clk_prepare_enable(controller->cclk);
 	if (ret)
 		return ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	ret = spi_qup_set_state(controller, QUP_STATE_RESET);
 	if (ret)
 		return ret;
 
+	pr_err("%s: %d\n",__func__,__LINE__);
 	return spi_master_resume(master);
 }
 #endif /* CONFIG_PM_SLEEP */

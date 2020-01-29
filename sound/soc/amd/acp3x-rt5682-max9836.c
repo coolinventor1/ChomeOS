@@ -141,7 +141,26 @@ static const struct snd_pcm_hw_constraint_list constraints_channels = {
 	.mask = 0,
 };
 
-static int acp3x_5682_startup(struct snd_pcm_substream *substream)
+static int acp3x_5682_play_startup(struct snd_pcm_substream *substream)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct acp3x_platform_info *machine = snd_soc_card_get_drvdata(card);
+
+	/*
+	 * On this platform for PCM device we support stereo
+	 */
+	machine->play_i2s_instance = I2S_SP_INSTANCE;
+
+	runtime->hw.channels_max = DUAL_CHANNEL;
+	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
+				   &constraints_channels);
+	return snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_RATE,
+				   &constraints_rates);
+}
+
+static int acp3x_5682_cap_startup(struct snd_pcm_substream *substream)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -152,7 +171,6 @@ static int acp3x_5682_startup(struct snd_pcm_substream *substream)
 	 * On this platform for PCM device we support stereo
 	 */
 	machine->cap_i2s_instance = I2S_SP_INSTANCE;
-	machine->play_i2s_instance = I2S_SP_INSTANCE;
 
 	runtime->hw.channels_max = DUAL_CHANNEL;
 	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
@@ -232,8 +250,12 @@ static void acp3x_ec_shutdown(struct snd_pcm_substream *substream)
 	disable_clk();
 }
 
-static const struct snd_soc_ops acp3x_5682_ops = {
-	.startup = acp3x_5682_startup,
+static const struct snd_soc_ops acp3x_5682_play_ops = {
+	.startup = acp3x_5682_play_startup,
+};
+
+static const struct snd_soc_ops acp3x_5682_cap_ops = {
+	.startup = acp3x_5682_cap_startup,
 };
 
 static const struct snd_soc_ops acp3x_max_play_ops = {
@@ -246,11 +268,12 @@ static const struct snd_soc_ops acp3x_ec_cap_ops = {
 	.shutdown = acp3x_ec_shutdown,
 };
 
-SND_SOC_DAILINK_DEF(acp3x_i2s,
+SND_SOC_DAILINK_DEF(acp3x_i2s_play,
 	DAILINK_COMP_ARRAY(COMP_CPU("acp3x_i2s_playcap.0")));
-
-SND_SOC_DAILINK_DEF(acp3x_bt,
+SND_SOC_DAILINK_DEF(acp3x_i2s_cap,
 	DAILINK_COMP_ARRAY(COMP_CPU("acp3x_i2s_playcap.1")));
+SND_SOC_DAILINK_DEF(acp3x_bt,
+	DAILINK_COMP_ARRAY(COMP_CPU("acp3x_i2s_playcap.2")));
 
 SND_SOC_DAILINK_DEF(rt5682,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC5682:00", "rt5682-aif1")));
@@ -270,9 +293,17 @@ static struct snd_soc_dai_link acp3x_dai_5682_98357[] = {
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.init = acp3x_5682_init,
 		.dpcm_playback = 1,
+		.ops = &acp3x_5682_play_ops,
+		SND_SOC_DAILINK_REG(acp3x_i2s_play, rt5682, platform),
+	},
+	{
+		.name = "acp3x-5682-cap",
+		.stream_name = "Capture",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
+				| SND_SOC_DAIFMT_CBM_CFM,
 		.dpcm_capture = 1,
-		.ops = &acp3x_5682_ops,
-		SND_SOC_DAILINK_REG(acp3x_i2s, rt5682, platform),
+		.ops = &acp3x_5682_cap_ops,
+		SND_SOC_DAILINK_REG(acp3x_i2s_cap, rt5682, platform),
 	},
 	{
 		.name = "acp3x-max98357-play",
@@ -285,7 +316,7 @@ static struct snd_soc_dai_link acp3x_dai_5682_98357[] = {
 	},
 	{
 		.name = "acp3x-ec-capture",
-		.stream_name = "Capture",
+		.stream_name = "DMIC Capture",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
 				| SND_SOC_DAIFMT_CBS_CFS,
 		.dpcm_capture = 1,

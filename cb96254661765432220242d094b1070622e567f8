@@ -68,6 +68,54 @@
       "revId": "cb96254661765432220242d094b1070622e567f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18016075_ad99b136",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-30T04:56:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "553c962c_f64b5976",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "cb96254661765432220242d094b1070622e567f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "135cbd4e_2ee7f611",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-30T04:56:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04b7dfaa_d6d6822b",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "cb96254661765432220242d094b1070622e567f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

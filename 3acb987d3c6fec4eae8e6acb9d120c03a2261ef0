@@ -94,6 +94,30 @@
       "revId": "3acb987d3c6fec4eae8e6acb9d120c03a2261ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c62633_29c1aee3",
+        "filename": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-30T01:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd92da4_adb4c12e",
+      "range": {
+        "startLine": 1933,
+        "startChar": 7,
+        "endLine": 1933,
+        "endChar": 25
+      },
+      "revId": "3acb987d3c6fec4eae8e6acb9d120c03a2261ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

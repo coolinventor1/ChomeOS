@@ -16,6 +16,24 @@
       "revId": "bb91a258538329fe3ea63efbff9daa236bd07cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e560c7_e5b37784",
+        "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340192
+      },
+      "writtenOn": "2020-01-30T10:50:38Z",
+      "side": 1,
+      "message": "As I wrote in commit message, it\u0027s already set up on ARM.",
+      "parentUuid": "5eee4a7d_08797a81",
+      "revId": "bb91a258538329fe3ea63efbff9daa236bd07cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

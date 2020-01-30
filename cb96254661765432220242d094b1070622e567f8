@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e04f5059_06a9690b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-30T02:36:39Z",
+      "side": 1,
+      "message": "I\u0027d probably drop mention of \u0027ipq40xx\u0027 from\nthe description.  SFE is not specific to that\ndevice and I believe is not relevant on\nv4.14-gw / Mistral kernel.",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "cb96254661765432220242d094b1070622e567f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b7dfaa_d6d6822b",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-30T02:36:39Z",
+      "side": 1,
+      "message": "Consider a comment to document its purpose, either here\nor down with the sysfs get / set functions.\n\nI sorta prefer a name similar as in the CL description\ne.g. sfe_bypass_enable / /sys/sfe_cm/bypass_enable, seems\na little more descriptive than \u0027ifb\u0027\n\nOptional.",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "cb96254661765432220242d094b1070622e567f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553c962c_f64b5976",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-30T02:36:39Z",
+      "side": 1,
+      "message": "Could group this into the \u0027struct sfe_cm\u0027\nstate block.  Could also utilize __sc-\u003elock to\nserialize read / write access.\n\nOptional.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "cb96254661765432220242d094b1070622e567f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

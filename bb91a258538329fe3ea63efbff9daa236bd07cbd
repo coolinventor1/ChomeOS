@@ -34,6 +34,24 @@
       "revId": "bb91a258538329fe3ea63efbff9daa236bd07cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842c4e09_c5962168",
+        "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-01-31T02:15:04Z",
+      "side": 1,
+      "message": "Sorry, I missed that part of the message.",
+      "parentUuid": "35e560c7_e5b37784",
+      "revId": "bb91a258538329fe3ea63efbff9daa236bd07cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

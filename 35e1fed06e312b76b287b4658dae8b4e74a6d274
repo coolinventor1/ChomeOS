@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08f1a73f_9de2c6ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2020-01-31T23:53:05Z",
+      "side": 1,
+      "message": "NIT: Long line",
+      "range": {
+        "startLine": 11,
+        "startChar": 69,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "35e1fed06e312b76b287b4658dae8b4e74a6d274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

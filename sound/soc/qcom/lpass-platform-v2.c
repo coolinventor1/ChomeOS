@@ -347,7 +347,7 @@ static irqreturn_t lpass_platform_lpaif_irq(int irq, void *data)
 
 	/* Handle per channel interrupts */
 	for (chan = 0; chan < LPASS_MAX_DMA_CHANNELS; chan++) {
-		if (irqs & chan && drvdata->substream[chan]) {
+		if (drvdata->substream[chan]) {
 			rv = lpass_dma_interrupt_handler(
 						drvdata->substream[chan],
 						drvdata, chan, irqs);
@@ -437,7 +437,7 @@ int qcom_lpass_platform_register(struct platform_device *pdev)
 
 
 	ret = devm_request_irq(&pdev->dev, drvdata->lpaif_irq,
-			lpass_platform_lpaif_irq, IRQF_TRIGGER_RISING,
+			lpass_platform_lpaif_irq, IRQF_TRIGGER_HIGH,
 			"lpass-irq-lpaif", drvdata);
 	if (ret) {
 		dev_err(&pdev->dev, "irq request failed: %d\n", ret);

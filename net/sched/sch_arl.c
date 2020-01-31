@@ -157,7 +157,7 @@ static bool arl_check_drain(struct arl_sched_data *q)
 	if (q->vars.state != ARL_LATENCY_PROBE && q->vars.state != ARL_STABLE)
 		return false;
 
-	/* No need to DRAIN unless it is under load */
+	/* No need to DRAIN if the latency is low */
 	if (minmax_get(&q->vars.st_min_hrtt) < ARL_LOW_LATENCY)
 		return false;
 
@@ -1286,8 +1286,10 @@ static int arl_change(struct Qdisc *sch, struct nlattr *opt)
 		q->params.buffer = nla_get_u32(tb[TCA_ARL_BUFFER])
 				   * NSEC_PER_USEC;
 
+	/* Covert max_bw from Bps to KBps */
 	if (tb[TCA_ARL_MAX_BW])
-		q->params.max_bw = nla_get_u64(tb[TCA_ARL_MAX_BW]) / 1000;
+		q->params.max_bw = div_u64(nla_get_u64(tb[TCA_ARL_MAX_BW]),
+					   1000);
 
 	if (tb[TCA_ARL_MIN_RATE])
 		q->params.min_rate = div_u64(nla_get_u64(tb[TCA_ARL_MIN_RATE]),
@@ -1494,7 +1496,7 @@ static int arl_dump_stats(struct Qdisc *sch, struct gnet_dump *d)
 	struct arl_sched_data *q = qdisc_priv(sch);
 	struct tc_arl_xstats st = { 0 };
 
-	/* convert bw and rate from KBps to Kbps */
+	/* convert bw and rate from KBps to Kbits */
 	st.max_bw = q->stats.max_bw * 8;
 	st.min_rate = q->stats.min_rate * 8;
 	st.base_rate = q->vars.base_rate * 8;

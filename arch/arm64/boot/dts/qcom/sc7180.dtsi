@@ -850,6 +850,39 @@
 			};
 		};
 
+		lpass_cpu: lpass {
+			compatible = "qcom, lpass-cpu-sc7180";
+
+                       iommus = <&apps_smmu 0x102F 0x0000>,
+                                <&apps_smmu 0x1030 0x0001>,
+                                <&apps_smmu 0x1026 0x0000>;
+
+			#sound-dai-cells = <1>;
+
+			interrupts = <0 160 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "lpass-irq-lpaif";
+
+			reg = <0 0x62F00000 0 0x29000>,
+			      <0 0x62D00000 0 0x50000>;
+			reg-names = "lpass-lpaif", "lpass-cc";
+		};
+
+		snd {
+			compatible = "qcom,sc7180-sndcard";
+			model = "sc7180-snd-card";
+
+			pinctrl-names = "default";
+			pinctrl-0 = <&sec_mi2s_active &sec_mi2s_dout_active
+				     &sec_mi2s_ws_active>;
+
+			mm1-dai-link {
+				link-name = "MultiMedia1";
+				cpu {
+					sound-dai = <&lpass_cpu  1>;
+				};
+			};
+		};
+
 		sdhc_1: sdhci@7c4000 {
 			compatible = "qcom,sc7180-sdhci", "qcom,sdhci-msm-v5";
 			reg = <0 0x7c4000 0 0x1000>;
@@ -1963,6 +1996,45 @@
 					pins = "gpio86", "gpio87",
 					       "gpio88", "gpio89";
 					function = "qup14";
+				};
+			};
+
+			sec_mi2s_active: sec-mi2s-active {
+				pinmux {
+					pins = "gpio49";
+					function = "mi2s_1";
+				};
+
+				pinconf {
+					pins = "gpio49";
+					drive-strength = <8>;
+					bias-pull-up;
+				};
+			};
+
+			sec_mi2s_ws_active: sec-mi2s-ws-active {
+				pinmux {
+					pins = "gpio50";
+					function = "mi2s_1";
+				};
+
+				pinconf {
+					pins = "gpio50";
+					drive-strength = <8>;
+					bias-pull-up;
+				};
+			};
+
+			sec_mi2s_dout_active: sec-mi2s-dout-active {
+				pinmux {
+					pins = "gpio51";
+					function = "mi2s_1";
+				};
+
+				pinconf {
+					pins = "gpio51";
+					drive-strength = <8>;
+					bias-pull-up;
 				};
 			};
 

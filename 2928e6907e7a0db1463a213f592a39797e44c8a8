@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0141c49f_731695bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-02-03T08:33:41Z",
+      "side": 1,
+      "message": "Please also add \n\nBUG\u003db:148637704\nBUG\u003db:148637653",
+      "revId": "2928e6907e7a0db1463a213f592a39797e44c8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70eb50d_50d59c21",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-02-03T08:33:41Z",
+      "side": 1,
+      "message": "We should do this test only when *both* queues are starting to stream, otherwise we will hit the same problem that we fixed in chromium:1020303.\n\nAlso let\u0027s mark this as a hack, since this is not the best possible fix for this issue.",
+      "revId": "2928e6907e7a0db1463a213f592a39797e44c8a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

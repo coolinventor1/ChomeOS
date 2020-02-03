@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d0c366_1d92de84",
+        "filename": "drivers/misc/eeprom/at24.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-02-03T06:27:04Z",
+      "side": 1,
+      "message": "Missing \"regulator_disable(at24-\u003evcc_reg);\" here",
+      "revId": "43f670daef6656c4baee9c55a59791cd15b1af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

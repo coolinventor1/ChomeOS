@@ -508,6 +508,7 @@ static void dsi_mgr_bridge_post_disable(struct drm_bridge *bridge)
 	struct drm_panel *panel = msm_dsi->panel;
 	bool is_dual_dsi = IS_DUAL_DSI();
 	int ret;
+	struct msm_dsi_pll *src_pll;
 
 	DBG("id=%d", id);
 
@@ -538,6 +539,10 @@ static void dsi_mgr_bridge_post_disable(struct drm_bridge *bridge)
 			pr_err("%s: Panel %d unprepare failed,%d\n", __func__,
 								id, ret);
 	}
+
+	/* Save PLL status if it is a clock source */
+	src_pll = msm_dsi_phy_get_pll(msm_dsi->phy);
+	msm_dsi_pll_save_state(src_pll);
 
 	ret = msm_dsi_host_power_off(host);
 	if (ret)

@@ -122,7 +122,7 @@ static int virtio_video_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		value = virtio_video_v4l2_level_to_virtio(ctrl->val);
 		ret = virtio_video_cmd_set_control(vv, stream->stream_id,
 						   control, value);
-
+		break;
 	case V4L2_CID_MPEG_VIDEO_H264_PROFILE:
 		value = virtio_video_v4l2_profile_to_virtio(ctrl->val);
 		ret = virtio_video_cmd_set_control(vv, stream->stream_id,

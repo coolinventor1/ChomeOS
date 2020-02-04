@@ -450,8 +450,9 @@ static const char *tcss_cros_ec_conn_mode(const struct cros_ec_tcss_data
 
 static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 					  struct cros_ec_tcss_data *mux_data,
-					  uint8_t port)
+					  uint8_t port, bool force)
 {
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
 	struct ec_response_usb_pd_control_v2 usb_pd_resp;
 	struct ec_response_usb_pd_mux_info usb_mux_resp;
 	int ret;
@@ -489,6 +490,9 @@ static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 	mux_data->mux_info.tbt_usb4_cable_speed = usb_pd_resp.cable_speed;
 
 	mux_data->mux_info.tbt_usb4_cable_gen = usb_pd_resp.cable_gen;
+
+	if (force)
+		tcss_info->conn_mode = usb_pd_resp.tcss_state;
 
 	mux_data->mux_info.dp = usb_mux_resp.flags & USB_PD_MUX_DP_ENABLED;
 
@@ -560,7 +564,7 @@ int tcss_cros_ec_detect_cable(struct cros_ec_tcss_info *info,
 	uint8_t next_seq;
 	int ret, i;
 
-	ret = tcss_cros_ec_get_current_state(info, &mux_data, port);
+	ret = tcss_cros_ec_get_current_state(info, &mux_data, port, force);
 	if (ret <= TCSS_ERROR)
 		return ret;
 

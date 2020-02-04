@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcdfddf9_a3c19e77",
+        "filename": "drivers/thunderbolt/nhi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-04T21:35:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "299f71c7_260566a7",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "ecb198241a0a7f0719d7e183ff6a13939e38ddb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b08c095_0740e5ed",
         "filename": "drivers/thunderbolt/nhi_ops.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ecb198241a0a7f0719d7e183ff6a13939e38ddb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f09bfda_ba925b1d",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-04T21:35:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b08c095_0740e5ed",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "ecb198241a0a7f0719d7e183ff6a13939e38ddb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

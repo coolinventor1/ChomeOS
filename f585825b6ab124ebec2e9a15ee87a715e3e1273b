@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc9a66e1_54627d64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129265
+      },
+      "writtenOn": "2020-02-04T19:15:32Z",
+      "side": 1,
+      "message": "Probably need more description of the problem that is fixed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "f585825b6ab124ebec2e9a15ee87a715e3e1273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48475fd8_db7869da",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1129265
+      },
+      "writtenOn": "2020-02-04T19:15:32Z",
+      "side": 1,
+      "message": "This function is a misnomer as it looks it getting a state, but it is also doing the setting of states, can we split this into two?",
+      "range": {
+        "startLine": 530,
+        "startChar": 7,
+        "endLine": 530,
+        "endChar": 35
+      },
+      "revId": "f585825b6ab124ebec2e9a15ee87a715e3e1273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f6f504_f09bf248",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1129265
+      },
+      "writtenOn": "2020-02-04T19:15:32Z",
+      "side": 1,
+      "message": "This one is get, rest should be put into another method.",
+      "range": {
+        "startLine": 532,
+        "startChar": 1,
+        "endLine": 534,
+        "endChar": 69
+      },
+      "revId": "f585825b6ab124ebec2e9a15ee87a715e3e1273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e37af66_e79aa940",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4954,
+      "author": {
+        "id": 1129265
+      },
+      "writtenOn": "2020-02-04T19:15:32Z",
+      "side": 1,
+      "message": "Probably need to elaborate based on which enum (TCSS_REQ_* or PMC_IPC_TCSS*)",
+      "range": {
+        "startLine": 4954,
+        "startChar": 9,
+        "endLine": 4954,
+        "endChar": 19
+      },
+      "revId": "f585825b6ab124ebec2e9a15ee87a715e3e1273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

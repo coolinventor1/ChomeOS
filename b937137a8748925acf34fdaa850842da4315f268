@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dcab03e_aa66c540",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-02-05T21:45:54Z",
+      "side": 1,
+      "message": "don\u0027t you want to change this? and hey, after I nearly wrote up a review comment for you upstream, I noticed that you already fixed this here:\nhttps://patchwork.kernel.org/patch/11359681/\n\nSounds like a conversation we had recently...",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 43
+      },
+      "revId": "b937137a8748925acf34fdaa850842da4315f268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

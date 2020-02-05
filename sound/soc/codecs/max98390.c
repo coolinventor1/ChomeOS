@@ -24,6 +24,7 @@
 #include <sound/tlv.h>
 #include "max98390.h"
 
+#if 0
 static struct reg_default max98390_reg_defaults[] = {
 	{ SOFTWARE_RESET , 0x00},
 	{ INT_RAW1 , 0x00},
@@ -604,20 +605,15 @@ static struct reg_default max98390_reg_defaults[] = {
 	{ MAX98390_R23FF_GLOBAL_EN , 0x01},   
 	{ MAX98390_R24FF_REV_ID    , 0xFF}, 	 
 };
-
+#endif
 
 static int max98390_dai_set_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt)
 {
-	struct snd_soc_codec *codec = codec_dai->codec;
-	struct max98390_priv *max98390 = snd_soc_codec_get_drvdata(codec);
-	unsigned int mode = 0;
-	unsigned int format = 0;
-	bool use_pdm = false;
-	unsigned int invert = 0;
+	struct snd_soc_component *component = codec_dai->component;
 
 	printk("%s:Enter\n", __func__);
 
-	dev_dbg(codec->dev, "%s: fmt 0x%08X\n", __func__, fmt);
+	dev_dbg(component->dev, "%s: fmt 0x%08X\n", __func__, fmt);
 
 	return 0;
 }
@@ -626,11 +622,6 @@ static int max98390_dai_hw_params(struct snd_pcm_substream *substream,
 	struct snd_pcm_hw_params *params,
 	struct snd_soc_dai *dai)
 {
-	struct snd_soc_codec *codec = dai->codec;
-	struct max98390_priv *max98390 = snd_soc_codec_get_drvdata(codec);
-	unsigned int sampling_rate = 0;
-	unsigned int chan_sz = 0;
-
 	printk("%s:Enter\n", __func__);
 
 	return 0;
@@ -640,11 +631,9 @@ static int max98390_dai_tdm_slot(struct snd_soc_dai *dai,
 	unsigned int tx_mask, unsigned int rx_mask,
 	int slots, int slot_width)
 {
-	struct snd_soc_codec *codec = dai->codec;
-	struct max98390_priv *max98390 = snd_soc_codec_get_drvdata(codec);
+	struct snd_soc_component *component = dai->component;
+	struct max98390_priv *max98390 = snd_soc_component_get_drvdata(component);
 	
-	int bsel = 0;
-	unsigned int chan_sz = 0;
 	printk("%s:Enter\n", __func__);
 
 	if (!tx_mask && !rx_mask && !slots && !slot_width)
@@ -663,8 +652,8 @@ static int max98390_dai_tdm_slot(struct snd_soc_dai *dai,
 static int max98390_dai_set_sysclk(struct snd_soc_dai *dai,
 	int clk_id, unsigned int freq, int dir)
 {
-	struct snd_soc_codec *codec = dai->codec;
-	struct max98390_priv *max98390 = snd_soc_codec_get_drvdata(codec);
+	struct snd_soc_component *component = dai->component;
+	struct max98390_priv *max98390 = snd_soc_component_get_drvdata(component);
 	printk("%s:Enter\n", __func__);
 
 	max98390->sysclk = freq;
@@ -683,7 +672,6 @@ static int max98390_feedforward_event(struct snd_soc_dapm_widget *w,
 				      int event)
 {
 	u32  ret = 0;
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 
 	printk("%s:Enter\n", __func__);
 	
@@ -712,7 +700,6 @@ static int max98390_feedback_event(struct snd_soc_dapm_widget *w,
 				   int event)
 {
 	u32  ret = 0;
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 
 	printk("%s:Enter\n", __func__);
 
@@ -755,6 +742,7 @@ static const struct snd_soc_dapm_route max98390_audio_map[] = {
 	{"ADCs", NULL, "MAX98390_IN"},
 };
 
+#if 0
 static DECLARE_TLV_DB_SCALE(max98390_digital_tlv, -1600, 25, 0);
 
 static bool max98390_readable_register(struct device *dev, unsigned int reg)
@@ -780,6 +768,7 @@ static bool max98390_volatile_reg(struct device *dev, unsigned int reg)
 		return false;
 	}
 }
+#endif
 
 static const char * const max98390_boost_voltage_text[] = {
 	"6.5V", "6.625V", "6.75V", "6.875V", "7V", "7.125V", "7.25V", "7.375V",
@@ -834,12 +823,10 @@ static struct snd_soc_dai_driver max98390_dai[] = {
 	}
 };
 
-static int max98390_probe(struct snd_soc_codec *codec)
+static int max98390_probe(struct snd_soc_component *component)
 {
 	//struct max98390_priv *max98390 = snd_soc_codec_get_drvdata(codec);
-	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
-	
-	int i;
+	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(component);
 
 	printk("ASoC: max98390_probe \n");
 
@@ -880,16 +867,14 @@ static const struct dev_pm_ops max98390_pm = {
 	SET_SYSTEM_SLEEP_PM_OPS(max98390_suspend, max98390_resume)
 };
 
-static const struct snd_soc_codec_driver soc_codec_dev_max98390 = {
+static const struct snd_soc_component_driver soc_codec_dev_max98390 = {
 	.probe = max98390_probe,
-	.component_driver = {
-		.controls = max98390_snd_controls,
-		.num_controls = ARRAY_SIZE(max98390_snd_controls),
-		.dapm_widgets = max98390_dapm_widgets,
-		.num_dapm_widgets = ARRAY_SIZE(max98390_dapm_widgets),
-		.dapm_routes = max98390_audio_map,
-		.num_dapm_routes = ARRAY_SIZE(max98390_audio_map),
-	},
+	.controls = max98390_snd_controls,
+	.num_controls = ARRAY_SIZE(max98390_snd_controls),
+	.dapm_widgets = max98390_dapm_widgets,
+	.num_dapm_widgets = ARRAY_SIZE(max98390_dapm_widgets),
+	.dapm_routes = max98390_audio_map,
+	.num_dapm_routes = ARRAY_SIZE(max98390_audio_map),
 };
 
 
@@ -920,7 +905,6 @@ static int max98390_i2c_probe(struct i2c_client *i2c,
 
 	int ret = 0;
 	int reg = 0;
-	int i = 0;
 	int loop = 0;
 	u32 val;
 	u32 len;
@@ -928,6 +912,8 @@ static int max98390_i2c_probe(struct i2c_client *i2c,
 	
 	struct max98390_priv *max98390 = NULL;
 	struct i2c_adapter *adapter = to_i2c_adapter(i2c->dev.parent);
+
+	const __be32 * param;
 
 	printk("ASoC: MAX98390 i2c probe \n");
 
@@ -966,7 +952,7 @@ static int max98390_i2c_probe(struct i2c_client *i2c,
 	dev_info(&i2c->dev, "MAX98390 revisionID: 0x%02X\n", reg);
 
 	/* default configuration */
-	const __be32 * param = of_get_property(i2c->dev.of_node,
+	param = of_get_property(i2c->dev.of_node,
 		"maxim,param", &len);
 
 	printk("max98390: param len %d\n", len);
@@ -984,7 +970,7 @@ static int max98390_i2c_probe(struct i2c_client *i2c,
 		}
 	}
 	
-	ret = snd_soc_register_codec(&i2c->dev, &soc_codec_dev_max98390,
+	ret = devm_snd_soc_register_component(&i2c->dev, &soc_codec_dev_max98390,
 			      max98390_dai, ARRAY_SIZE(max98390_dai));
 
 	return ret;
@@ -994,12 +980,12 @@ static int max98390_i2c_remove(struct i2c_client *client)
 {
 	printk("%s:Enter\n", __func__);
 
-	snd_soc_unregister_codec(&client->dev);
+	snd_soc_unregister_component(&client->dev);
 	return 0;
 }
 
 
-static const struct i2c_device_id max98390_i2c_ids[] = {
+static const struct i2c_device_id max98390_i2c_id[] = {
 	{ "max98390", 0},
 	{ },
 };
@@ -1017,7 +1003,7 @@ static struct i2c_driver max98390_i2c_driver = {
 	},
 	.probe  = max98390_i2c_probe,
 	.remove = max98390_i2c_remove,
-	.id_table = max98390_i2c_ids,
+	.id_table = max98390_i2c_id,
 };
 
 static int __init init_max98390(void)

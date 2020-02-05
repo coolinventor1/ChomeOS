@@ -2539,6 +2539,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
 		xhci->bus_state[1].resume_done[i] = 0;
 		/* Only the USB 2.0 completions will ever be used. */
 		init_completion(&xhci->bus_state[1].rexit_done[i]);
+		init_completion(&xhci->bus_state[0].u3exit_done[i]);
 	}
 
 	if (scratchpad_alloc(xhci, flags))

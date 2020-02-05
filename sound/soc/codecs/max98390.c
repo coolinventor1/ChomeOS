@@ -898,6 +898,13 @@ static const struct of_device_id max98390_dt_ids[] = {
 MODULE_DEVICE_TABLE(of, max98390_dt_ids);
 #endif
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id max98390_acpi_match[] = {
+	{ .id = "MX98390", },
+	{ }
+};
+MODULE_DEVICE_TABLE(acpi, max98390_acpi_match);
+#endif
 
 static int max98390_i2c_probe(struct i2c_client *i2c,
 	const struct i2c_device_id *id)
@@ -999,6 +1006,9 @@ static struct i2c_driver max98390_i2c_driver = {
 #ifdef CONFIG_OF			
 		.of_match_table = max98390_dt_ids,
 #endif		
+#ifdef CONFIG_ACPI
+		.acpi_match_table = ACPI_PTR(max98390_acpi_match),
+#endif
 		//.pm = &max98390_pm,
 	},
 	.probe  = max98390_i2c_probe,

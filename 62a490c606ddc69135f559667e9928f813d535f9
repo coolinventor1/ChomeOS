@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2abdcf67_7024664b",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2020-02-05T18:23:10Z",
+      "side": 1,
+      "message": "This is a critical flaw, pointer \"controller\" is not initialized yet. \"controller \u003d spi_master_get_devdata(spi-\u003emaster);\" must be above.",
+      "revId": "62a490c606ddc69135f559667e9928f813d535f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

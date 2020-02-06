@@ -46,6 +46,30 @@
       "revId": "b937137a8748925acf34fdaa850842da4315f268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "721b25fb_48eda252",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-02-06T17:57:24Z",
+      "side": 1,
+      "message": "It doesn\u0027t actually require NO_HE to change -- it just requires one of the other channel parameters (e.g., bandwidth) to change while we\u0027re connected on a NO_HE channel. Suppose we fail the \"identical\" check at line 392; then because NO_HE is included on the left-hand (\"flags\") but is masked out of the right-hand side (\"ifmgd-\u003eflags \u0026 MASK\"), we will always fail this check.\n\nIOW, if only the bandwidth changed, but otherwise we\u0027re on all the same *_DISABLE_* settings, we may perform an erroneous disconnect.",
+      "parentUuid": "a2f329a0_5ab268ff",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 43
+      },
+      "revId": "b937137a8748925acf34fdaa850842da4315f268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

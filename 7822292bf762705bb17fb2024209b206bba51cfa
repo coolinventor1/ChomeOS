@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aeb2088_2307e860",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-06T20:24:04Z",
+      "side": 0,
+      "message": "Unless this dropped include is replaced with \"#include \u003clinux/module.h\u003e\", the build failure will still be observed.",
+      "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

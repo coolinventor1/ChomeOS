@@ -129,9 +129,13 @@ int ipa_mem_config(struct ipa *ipa)
 	/* Make sure the end is within the region's mapped space */
 	mem_size = 8 * u32_get_bits(val, SHARED_MEM_SIZE_FMASK);
 	dev_dbg(dev, "shared memory size 0x%x bytes\n", mem_size);
-	if (ipa->mem_offset + mem_size > ipa->mem_size)
-		return -EINVAL;
-	ipa->mem_size = mem_size;	/* Update to hardware-reported size */
+	if (ipa->mem_offset + mem_size > ipa->mem_size) {
+		dev_err(dev, "ignoring hardware reported IPA memory size\n");
+		dev_err(dev, "reported size: 0x%08x  limiting to: 0x%08x\n",
+			mem_size, ipa->mem_size);
+	} else {
+		ipa->mem_size = mem_size;
+	}
 
 	/* Verify each defined memory region is valid, and if indicated
 	 * for the region, write "canary" values in the space prior to

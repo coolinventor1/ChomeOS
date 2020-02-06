@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7641da5_3f31ffe7",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-06T19:25:35Z",
+      "side": 0,
+      "message": "This is causing your problem.",
+      "revId": "88d6ef09795d0823e01fd56f4204371ad854e2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

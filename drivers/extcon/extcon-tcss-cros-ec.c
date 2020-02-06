@@ -124,11 +124,11 @@ struct tcss_mux {
 	bool hpd_lvl;
 	bool hpd_irq;
 	bool dbg_acc;
-	bool cable;
+	bool active_cable;
 	bool tbt;
 	bool usb4;
 	bool tbt_type;
-	bool tbt_cable_type;
+	bool optical_cable;
 	bool tbt_usb4_link;
 
 	u8 dp_mode;
@@ -148,6 +148,7 @@ struct cros_ec_tcss_data {
 struct cros_ec_tcss_info {
 	u8 num_ports;
 	struct work_struct tcss_work;
+	struct work_struct bh_work;
 	struct notifier_block notifier;
 	struct device *dev;
 	struct cros_ec_device *ec;
@@ -238,9 +239,9 @@ static int cros_ec_pd_command(struct cros_ec_tcss_info *info,
  *
  * Return: status of cros_ec_pd_command()
  */
-static int __maybe_unused
-cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
-			     struct ec_response_usb_pd_mux_info *resp, u8 port)
+static int cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
+					struct ec_response_usb_pd_mux_info
+					*resp, u8 port)
 {
 	struct ec_params_usb_pd_mux_info req;
 
@@ -259,9 +260,9 @@ cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
  *
  * Return: status of cros_ec_pd_command()
  */
-static int __maybe_unused
-cros_ec_usb_pd_control(struct cros_ec_tcss_info *info,
-		       struct ec_response_usb_pd_control_v2 *resp, u8 port)
+static int cros_ec_usb_pd_control(struct cros_ec_tcss_info *info,
+				  struct ec_response_usb_pd_control_v2
+				  *resp, u8 port)
 {
 	struct ec_params_usb_pd_control pd_control;
 
@@ -294,6 +295,35 @@ static int cros_ec_pd_get_num_ports(struct cros_ec_tcss_info *info)
 	return ret;
 }
 
+/**
+ * cros_ec_pd_get_port_info() - Get USB-C port's USB2 & USB3 num info.
+ * @info: pointer to struct cros_ec_tcss_info
+ * @port: USB-C port number
+ *
+ * Return: status of cros_ec_pd_command()
+ */
+static int cros_ec_pd_get_port_info(struct cros_ec_tcss_info *info,
+				    u8 port)
+{
+	struct cros_ec_tcss_data *tcss_data = &info->tcss[port];
+	struct ec_response_locate_chip resp;
+	struct ec_params_locate_chip req;
+	int ret;
+
+	req.type = EC_CHIP_TYPE_TCPC;
+	req.index = port;
+
+	ret = cros_ec_pd_command(info, EC_CMD_LOCATE_CHIP, 0,
+				 &req, sizeof(req), &resp, sizeof(resp));
+	if (ret > -EIO) {
+		/* Assign USB2 & USB3 numbers */
+		tcss_data->usb2_port = resp.reserved & 0x0F;
+		tcss_data->usb3_port = resp.reserved >> 4;
+	}
+
+	return ret;
+}
+
 static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 {
 	if (mux_data->dp)
@@ -303,7 +333,7 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 
 	tcss_req[4] =
 	    (mux_data->polarity ? PMC_IPC_ALTMODE_REQ_MODE_DATA_CONN : 0) |
-	    (mux_data->cable ? PMC_IPC_ALTMODE_REQ_MODE_DATA_CABLE : 0) |
+	    (mux_data->active_cable ? PMC_IPC_ALTMODE_REQ_MODE_DATA_CABLE : 0) |
 	    (mux_data->ufp ? PMC_IPC_ALTMODE_REQ_MODE_DATA_UFP : 0) |
 	    (mux_data->polarity ? PMC_IPC_ALTMODE_REQ_MODE_DATA_ORI : 0);
 
@@ -317,7 +347,7 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 		tcss_req[6] =
 		    (mux_data->tbt_type ?
 		     PMC_IPC_ALTMODE_REQ_MODE_TBT_TYPE : 0) |
-		    (mux_data->tbt_cable_type ?
+		    (mux_data->optical_cable ?
 		     PMC_IPC_ALTMODE_REQ_MODE_TBT_CABLE_TYPE : 0) |
 		    (mux_data->tbt_usb4_link ?
 		     PMC_IPC_ALTMODE_REQ_MODE_USB4_TBT_LINK_TR : 0) |
@@ -333,9 +363,8 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 	}
 }
 
-static int __maybe_unused
-cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type, u8 port,
-		 struct tcss_mux *mux_data)
+static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
+			    u8 port, struct tcss_mux *mux_data)
 {
 	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
 	struct device *dev = info->dev;
@@ -420,8 +449,8 @@ cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type, u8 port,
 	return 0;
 }
 
-static const char __maybe_unused
-*cros_ec_conn_mode_to_string(const struct cros_ec_tcss_data *mux_data)
+static const char *cros_ec_conn_mode_to_string(const struct cros_ec_tcss_data
+					  *mux_data)
 {
 	switch (mux_data->conn_mode) {
 	case PMC_IPC_SAFE_MODE:
@@ -444,6 +473,81 @@ static const char __maybe_unused
 	default:
 		return "Unknown mode";
 	}
+}
+
+static int cros_ec_tcss_get_current_state(struct cros_ec_tcss_info *info,
+					  struct cros_ec_tcss_data *mux_data,
+					  u8 port)
+{
+	struct ec_response_usb_pd_control_v2 usb_pd_resp;
+	struct ec_response_usb_pd_mux_info usb_mux_resp;
+	int ret;
+
+	ret = cros_ec_usb_get_pd_mux_state(info, &usb_mux_resp, port);
+	if (ret <= -EIO) {
+		dev_err(info->dev, "failed getting mux state = %d\n", ret);
+		return ret;
+	}
+
+	ret = cros_ec_usb_pd_control(info, &usb_pd_resp, port);
+	if (ret <= -EIO) {
+		dev_err(info->dev, "failed getting role err = %d\n", ret);
+		return ret;
+	}
+
+	mux_data->mux_info.ufp = (usb_pd_resp.cc_state == PD_CC_DFP_ATTACHED);
+	mux_data->mux_info.dbg_acc =
+		(usb_pd_resp.cc_state == PD_CC_UFP_DEBUG_ACC ||
+		usb_pd_resp.cc_state == PD_CC_DFP_DEBUG_ACC);
+	mux_data->mux_info.dp_mode = usb_pd_resp.dp_mode;
+
+	mux_data->mux_info.active_cable =
+	    usb_pd_resp.control_flags & USB_PD_MUX_TBT_ACTIVE_CABLE;
+
+	mux_data->mux_info.optical_cable =
+	    usb_pd_resp.control_flags & USB_PD_MUX_TBT_CABLE_TYPE;
+
+	mux_data->mux_info.tbt_type =
+	    usb_pd_resp.control_flags & USB_PD_MUX_TBT_ADAPTER;
+
+	mux_data->mux_info.tbt_usb4_link =
+	    usb_pd_resp.control_flags & USB_PD_MUX_TBT_LINK;
+
+	mux_data->mux_info.tbt_usb4_cable_speed = usb_pd_resp.cable_speed;
+
+	mux_data->mux_info.tbt_usb4_cable_gen = usb_pd_resp.cable_gen;
+
+	mux_data->mux_info.dp = usb_mux_resp.flags & USB_PD_MUX_DP_ENABLED;
+
+	mux_data->mux_info.usb = usb_mux_resp.flags & USB_PD_MUX_USB_ENABLED;
+
+	mux_data->mux_info.polarity =
+	    usb_mux_resp.flags & USB_PD_MUX_POLARITY_INVERTED;
+
+	mux_data->mux_info.hpd_lvl = usb_mux_resp.flags & USB_PD_MUX_HPD_LVL;
+
+	mux_data->mux_info.hpd_irq = usb_mux_resp.flags & USB_PD_MUX_HPD_IRQ;
+
+	mux_data->mux_info.tbt =
+	    usb_mux_resp.flags & USB_PD_MUX_TBT_COMPAT_ENABLED;
+
+	mux_data->mux_info.usb4 =
+		usb_mux_resp.flags & USB_PD_MUX_USB4_ENABLED;
+
+	if (usb_mux_resp.flags & USB_PD_MUX_SAFE_MODE)
+		mux_data->conn_mode = PMC_IPC_SAFE_MODE;
+	else if (mux_data->mux_info.dp || mux_data->mux_info.tbt ||
+		 mux_data->mux_info.usb4)
+		mux_data->conn_mode = PMC_IPC_ALT_MODE;
+	else if (mux_data->mux_info.usb)
+		mux_data->conn_mode = PMC_IPC_USB_MODE;
+	else
+		mux_data->conn_mode = PMC_IPC_DISCONNECT_MODE;
+
+	dev_dbg(info->dev, " Port=%d, Connection mode = %s\n", port,
+		cros_ec_conn_mode_to_string(mux_data));
+
+	return 0;
 }
 
 u8 cros_ec_tcss_get_next_state_req(struct cros_ec_tcss_data *mux_data,
@@ -475,15 +579,93 @@ u8 cros_ec_tcss_get_next_state_req(struct cros_ec_tcss_data *mux_data,
 	return ret;
 }
 
+int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
+			      bool force, u8 port)
+{
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	struct cros_ec_tcss_data mux_data;
+	u8 next_seq;
+	int ret, i;
+
+	ret = cros_ec_tcss_get_current_state(info, &mux_data, port);
+	if (ret <= -EIO)
+		return ret;
+
+	next_seq = cros_ec_tcss_get_next_state_req(&mux_data, tcss_info);
+	if (!next_seq)
+		return 0;
+
+	dev_dbg(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
+		port, mux_data.mux_info.ufp, mux_data.mux_info.dp,
+		mux_data.mux_info.usb, mux_data.mux_info.polarity);
+
+	dev_dbg(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
+		mux_data.mux_info.hpd_lvl, mux_data.mux_info.hpd_irq,
+		mux_data.mux_info.dp_mode, mux_data.conn_mode);
+
+	dev_info(info->dev,
+		 "tbt=%d,usb4=%d tbt_type=%d, optical_cable=%d, tbt_usb4_link=%d\n",
+		 mux_data.mux_info.tbt, mux_data.mux_info.usb4,
+		 mux_data.mux_info.tbt_type, mux_data.mux_info.optical_cable,
+		 mux_data.mux_info.tbt_usb4_link);
+
+	dev_info(info->dev, "tbt_usb4_cable_speed=%d, tbt_usb4_cable_gen=%d\n",
+		 mux_data.mux_info.tbt_usb4_cable_speed,
+		 mux_data.mux_info.tbt_usb4_cable_gen);
+
+	for (i = 0; i < ARRAY_SIZE(tcss_requests); i++) {
+		if (next_seq & tcss_requests[i]) {
+			ret = cros_ec_tcss_req(info, ffs(tcss_requests[i]),
+					       port, &mux_data.mux_info);
+			if (ret)
+				break;
+		}
+	}
+
+	if (ret) {
+		dev_err(info->dev, "Error port=%d, error=%d\n", port, ret);
+	} else {
+		mux_data.mux_info.hpd_irq = 0;
+		tcss_info->mux_info = mux_data.mux_info;
+		tcss_info->conn_mode = mux_data.conn_mode;
+	}
+
+	return ret;
+}
+
+static void cros_ec_tcss_bh_work(struct work_struct *work)
+{
+	struct cros_ec_tcss_info *info =
+	    container_of(work, struct cros_ec_tcss_info, bh_work);
+	u8 i;
+
+	for (i = 0; i < info->num_ports; i++) {
+		if (cros_ec_tcss_detect_cable(info, false, i) > -EIO)
+			continue;
+		dev_err(info->dev, "Port %d, Error detecting cable\n", i);
+	}
+}
+
 static int cros_ec_tcss_event(struct notifier_block *nb,
 			      unsigned long queued_during_suspend,
 			      void *_notify)
 {
+	struct cros_ec_tcss_info *info =
+	    container_of(nb, struct cros_ec_tcss_info, notifier);
+
+	schedule_work(&info->bh_work);
+
 	return NOTIFY_DONE;
 }
 
 static int cros_ec_tcss_remove(struct platform_device *pdev)
 {
+	struct cros_ec_tcss_info *info = platform_get_drvdata(pdev);
+
+	blocking_notifier_chain_unregister(&info->ec->event_notifier,
+					   &info->notifier);
+	cancel_work_sync(&info->bh_work);
+
 	return 0;
 }
 
@@ -492,6 +674,7 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
 	struct device *dev = &pdev->dev;
 	struct cros_ec_tcss_info *info;
+	u8 i;
 	int ret;
 
 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
@@ -514,7 +697,7 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	info->tcss = devm_kzalloc(dev, sizeof(*info->tcss) * info->num_ports,
 				  GFP_KERNEL);
 	if (!info->tcss)
-		return -ENOMEM;
+		ret = -ENOMEM;
 
 	platform_set_drvdata(pdev, info);
 
@@ -527,8 +710,30 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	INIT_WORK(&info->bh_work, cros_ec_tcss_bh_work);
+
+	/* Perform initial detection */
+	for (i = 0; i < info->num_ports; i++) {
+		ret = cros_ec_pd_get_port_info(info, i);
+		if (ret <= -EIO) {
+			dev_err(dev, "failed getting USB port info! ret = %d\n",
+				ret);
+			goto remove_tcss;
+		}
+
+		ret = cros_ec_tcss_detect_cable(info, true, i);
+		if (ret <= -EIO) {
+			dev_err(dev, "failed to detect initial cable state\n");
+			goto remove_tcss;
+		}
+	}
 
 	return 0;
+
+remove_tcss:
+	cros_ec_tcss_remove(pdev);
+
+	return ret;
 }
 
 #ifdef CONFIG_PM_SLEEP
@@ -539,6 +744,18 @@ static int cros_ec_tcss_suspend(struct device *dev)
 
 static int cros_ec_tcss_resume(struct device *dev)
 {
+	struct cros_ec_tcss_info *info = dev_get_drvdata(dev);
+	u8 port;
+	int ret;
+
+	for (port = 0; port < info->num_ports; port++) {
+		ret = cros_ec_tcss_detect_cable(info, true, port);
+		if (ret <= -EIO) {
+			dev_err(dev, "cable detection failed on resume\n");
+			return ret;
+		}
+	}
+
 	return 0;
 }
 

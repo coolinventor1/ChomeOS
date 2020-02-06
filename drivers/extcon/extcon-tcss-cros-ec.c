@@ -79,6 +79,7 @@ enum pmc_ipc_conn_mode {
 	PMC_IPC_TCSS_USB_MODE,
 	PMC_IPC_TCSS_ALTERNATE_MODE,
 	PMC_IPC_TCSS_SAFE_MODE,
+	PMC_IPC_TCSS_HPD_MODE,
 	PMC_IPC_TCSS_TOTAL_MODES,
 };
 
@@ -138,6 +139,7 @@ static const uint8_t tcss_mode_states[][PMC_IPC_TCSS_TOTAL_MODES] = {
 					TCSS_REQ_SAFE_MODE | TCSS_REQ_ALT_MODE,
 		[PMC_IPC_TCSS_SAFE_MODE] = TCSS_REQ_CONNECT |
 					TCSS_REQ_SAFE_MODE,
+		[PMC_IPC_TCSS_HPD_MODE] = TCSS_REQ_NONE,
 	},
 
 	/* From USB mode -> Disconnect mode -> Safe mode */
@@ -147,6 +149,7 @@ static const uint8_t tcss_mode_states[][PMC_IPC_TCSS_TOTAL_MODES] = {
 		[PMC_IPC_TCSS_ALTERNATE_MODE] = TCSS_REQ_SAFE_MODE |
 						TCSS_REQ_ALT_MODE,
 		[PMC_IPC_TCSS_SAFE_MODE] = TCSS_REQ_SAFE_MODE,
+		[PMC_IPC_TCSS_HPD_MODE] = TCSS_REQ_NONE,
 	},
 
 	/* From Safe mode -> Disconnect mode -> Alternate mode */
@@ -155,6 +158,7 @@ static const uint8_t tcss_mode_states[][PMC_IPC_TCSS_TOTAL_MODES] = {
 		[PMC_IPC_TCSS_USB_MODE] = TCSS_REQ_CONNECT,
 		[PMC_IPC_TCSS_ALTERNATE_MODE] = TCSS_REQ_ALT_MODE,
 		[PMC_IPC_TCSS_SAFE_MODE] = TCSS_REQ_NONE,
+		[PMC_IPC_TCSS_HPD_MODE] = TCSS_REQ_NONE,
 	},
 
 	/*
@@ -168,6 +172,15 @@ static const uint8_t tcss_mode_states[][PMC_IPC_TCSS_TOTAL_MODES] = {
 		[PMC_IPC_TCSS_ALTERNATE_MODE] = TCSS_REQ_ALT_MODE,
 		[PMC_IPC_TCSS_SAFE_MODE] = TCSS_REQ_DISCONNECT |
 					TCSS_REQ_CONNECT | TCSS_REQ_SAFE_MODE,
+		[PMC_IPC_TCSS_HPD_MODE] = TCSS_REQ_NONE,
+	},
+
+	[PMC_IPC_TCSS_HPD_MODE] = {
+		[PMC_IPC_TCSS_DISCONNECT_MODE] = TCSS_REQ_NONE,
+		[PMC_IPC_TCSS_USB_MODE] = TCSS_REQ_NONE,
+		[PMC_IPC_TCSS_ALTERNATE_MODE] = TCSS_REQ_NONE,
+		[PMC_IPC_TCSS_SAFE_MODE] = TCSS_REQ_NONE,
+		[PMC_IPC_TCSS_HPD_MODE] = TCSS_REQ_NONE,
 	},
 };
 
@@ -473,40 +486,44 @@ static int tcss_cros_ec_get_current_state(struct cros_ec_tcss_info *info,
 	mux_data->mux_info.dp_mode = usb_pd_resp.dp_mode;
 
 	mux_data->mux_info.active_cable =
-	    usb_pd_resp.control_flags & USB_PD_CTRL_ACTIVE_CABLE;
+	    !!(usb_pd_resp.control_flags & USB_PD_CTRL_ACTIVE_CABLE);
 
 	mux_data->mux_info.optical_cable =
-	    usb_pd_resp.control_flags & USB_PD_CTRL_OPTICAL_CABLE;
+	    !!(usb_pd_resp.control_flags & USB_PD_CTRL_OPTICAL_CABLE);
 
 	mux_data->mux_info.tbt_type =
-	    usb_pd_resp.control_flags & USB_PD_CTRL_TBT_LEGACY_ADAPTER;
+	    !!(usb_pd_resp.control_flags & USB_PD_CTRL_TBT_LEGACY_ADAPTER);
 
 	mux_data->mux_info.tbt_usb4_link =
-	    usb_pd_resp.control_flags & USB_PD_CTRL_ACTIVE_LINK_UNIDIR;
+	    !!(usb_pd_resp.control_flags & USB_PD_CTRL_ACTIVE_LINK_UNIDIR);
 
 	mux_data->mux_info.tbt_usb4_cable_speed = usb_pd_resp.cable_speed;
 
 	mux_data->mux_info.tbt_usb4_cable_gen = usb_pd_resp.cable_gen;
 
-	if (force)
-		tcss_info->conn_mode = usb_pd_resp.tcss_state;
+	mux_data->mux_info.dp = !!(usb_mux_resp.flags & USB_PD_MUX_DP_ENABLED);
 
-	mux_data->mux_info.dp = usb_mux_resp.flags & USB_PD_MUX_DP_ENABLED;
-
-	mux_data->mux_info.usb = usb_mux_resp.flags & USB_PD_MUX_USB_ENABLED;
+	mux_data->mux_info.usb = !!(usb_mux_resp.flags & USB_PD_MUX_USB_ENABLED);
 
 	mux_data->mux_info.polarity =
-	    usb_mux_resp.flags & USB_PD_MUX_POLARITY_INVERTED;
+	    !!(usb_mux_resp.flags & USB_PD_MUX_POLARITY_INVERTED);
 
-	mux_data->mux_info.hpd_lvl = usb_mux_resp.flags & USB_PD_MUX_HPD_LVL;
+	mux_data->mux_info.hpd_lvl = !!(usb_mux_resp.flags & USB_PD_MUX_HPD_LVL);
 
-	mux_data->mux_info.hpd_irq = usb_mux_resp.flags & USB_PD_MUX_HPD_IRQ;
+	mux_data->mux_info.hpd_irq = !!(usb_mux_resp.flags & USB_PD_MUX_HPD_IRQ);
 
 	mux_data->mux_info.tbt =
-	    usb_mux_resp.flags & USB_PD_MUX_TBT_COMPAT_ENABLED;
+	    !!(usb_mux_resp.flags & USB_PD_MUX_TBT_COMPAT_ENABLED);
 
 	mux_data->mux_info.usb4 =
-		usb_mux_resp.flags & USB_PD_MUX_USB4_ENABLED;
+		!!(usb_mux_resp.flags & USB_PD_MUX_USB4_ENABLED);
+
+	if (force) {
+		tcss_info->conn_mode = usb_pd_resp.tcss_state;
+
+		if (tcss_info->conn_mode == PMC_IPC_TCSS_HPD_MODE)
+			mux_data->mux_info.hpd_lvl = 1;
+	}
 
 	if (usb_mux_resp.flags & USB_PD_MUX_SAFE_MODE)
 		mux_data->conn_mode = PMC_IPC_TCSS_SAFE_MODE;

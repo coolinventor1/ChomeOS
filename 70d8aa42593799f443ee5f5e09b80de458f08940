@@ -46,6 +46,30 @@
       "revId": "70d8aa42593799f443ee5f5e09b80de458f08940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09fa5db6_5318843d",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-02-06T23:58:35Z",
+      "side": 1,
+      "message": "\u003e\u003eIs this to support PCI hotplug for tunneled devices?\n\u003eYes for this.\n\nDoes the USB4 driver work with this config disabled? We will want to disable this once everything is working.",
+      "parentUuid": "7a9a7bbd_3d705af8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "70d8aa42593799f443ee5f5e09b80de458f08940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

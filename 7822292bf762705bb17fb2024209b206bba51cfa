@@ -52,6 +52,24 @@
       "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e5854d_79039dac",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-02-06T21:46:12Z",
+      "side": 0,
+      "message": "Ok, back to the original issue, why \u003csound/soc-acpi-intel-match.h\u003e causing issue for this file? as I see it\u0027s included in other files?",
+      "parentUuid": "370bdc97_24ea9e1a",
+      "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

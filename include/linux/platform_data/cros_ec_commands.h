@@ -4951,7 +4951,7 @@ struct ec_response_usb_pd_control_v2 {
 	char state[32];
 	uint8_t cc_state;       /* enum pd_cc_states representing cc state */
 	uint8_t dp_mode;        /* Current DP pin mode (MODE_DP_PIN_[A-E]) */
-	uint8_t reserved;       /* Reserved for future use */
+	uint8_t tcss_state;     /* Early boot state of TCSS */
 	uint8_t control_flags;  /* USB_PD_CTRL_*flags */
 	uint8_t cable_speed;    /* TBT_SS_* cable speed */
 	uint8_t cable_gen;      /* TBT_GEN3_* cable rounded support */
@@ -5868,6 +5868,52 @@ struct ec_params_charger_control {
  */
 #define EC_PRIVATE_HOST_COMMAND_VALUE(command) \
 	(EC_CMD_BOARD_SPECIFIC_BASE + (command))
+
+/*****************************************************************************/
+/* Locate peripheral chips
+ *
+ * Return values:
+ * EC_RES_UNAVAILABLE: The chip type is supported but not found on system.
+ * EC_RES_INVALID_PARAM: The chip type was unrecognized.
+ * EC_RES_OVERFLOW: The index number exceeded the number of chip instances.
+ */
+#define EC_CMD_LOCATE_CHIP 0x0126
+
+enum ec_chip_type {
+	EC_CHIP_TYPE_CBI_EEPROM = 0,
+	EC_CHIP_TYPE_TCPC = 1,
+	EC_CHIP_TYPE_COUNT,
+	EC_CHIP_TYPE_MAX = 0xFF,
+};
+
+enum ec_bus_type {
+	EC_BUS_TYPE_I2C = 0,
+	EC_BUS_TYPE_EMBEDDED = 1,
+	EC_BUS_TYPE_COUNT,
+	EC_BUS_TYPE_MAX = 0xFF,
+};
+
+struct ec_i2c_info {
+	uint16_t port;  /* Physical port for device */
+	uint16_t addr;  /* 7-bit (or 10-bit) address */
+};
+
+struct ec_params_locate_chip {
+	uint8_t type;           /* enum ec_chip_type */
+	uint8_t index;          /* Specifies one instance of chip type */
+	/* Used for type specific parameters in future */
+	union {
+		uint16_t reserved;
+	};
+} __ec_align2;
+
+struct ec_response_locate_chip {
+	uint8_t bus_type;       /* enum ec_bus_type */
+	uint8_t reserved;       /* Aligning the following union to 2 bytes */
+	union {
+		struct ec_i2c_info i2c_info;
+	};
+} __ec_align2;
 
 /*****************************************************************************/
 /*

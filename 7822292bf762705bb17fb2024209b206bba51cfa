@@ -106,6 +106,24 @@
       "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6af085e_92c44c53",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-06T22:15:45Z",
+      "side": 0,
+      "message": "The build failure is observed on non-Intel architectures. If you want this file to only build on X86, limit it as such in the respective Kconfig file, and don\u0027t claim that it builds for other architectures. Either case, depending on secondary includes like it is done here is wrong. This patch is making it even worse by depending on tertiary (or even quaternary) includes.\n\nI would at this point suggest to consider reading Documentation/process/submit-checklist.rst, starting with item 1). We should really not have to argue about this.",
+      "parentUuid": "781b9b68_0f666aa5",
+      "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

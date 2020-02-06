@@ -70,6 +70,24 @@
       "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde20c78_a98e24d5",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-06T21:53:20Z",
+      "side": 0,
+      "message": "I have no idea why the include of \u003csound/soc-acpi-intel-match.h\u003e was removed in this patch. You authored the patch, not me. You should know. Why do you ask me ? The removal is causing compile failures, which is why I tagged the patch CR-2.",
+      "parentUuid": "a9e5854d_79039dac",
+      "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

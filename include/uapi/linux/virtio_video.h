@@ -47,11 +47,19 @@
  */
 #define VIRTIO_VIDEO_F_RESOURCE_NON_CONTIG 1
 
+enum virtio_video_device_type {
+	VIRTIO_VIDEO_DEVICE_UNDEFINED = 0,
+
+	VIRTIO_VIDEO_DEVICE_ENCODER = 0x0100,
+	VIRTIO_VIDEO_DEVICE_DECODER,
+};
+
 /*
  * Image formats
  */
 
 enum virtio_video_format {
+	VIRTIO_VIDEO_FORMAT_UNDEFINED = 0,
 	/* Raw formats */
 	VIRTIO_VIDEO_FORMAT_RAW_MIN = 1,
 	VIRTIO_VIDEO_FORMAT_ARGB8888 = VIRTIO_VIDEO_FORMAT_RAW_MIN,
@@ -60,7 +68,6 @@ enum virtio_video_format {
 	VIRTIO_VIDEO_FORMAT_YUV420, /* 12  YUV 4:2:0     */
 	VIRTIO_VIDEO_FORMAT_YVU420, /* 12  YVU 4:2:0     */
 	VIRTIO_VIDEO_FORMAT_RAW_MAX = VIRTIO_VIDEO_FORMAT_YVU420,
-
 	/* Coded formats */
 	VIRTIO_VIDEO_FORMAT_CODED_MIN = 0x1000,
 	VIRTIO_VIDEO_FORMAT_MPEG2 =
@@ -74,6 +81,7 @@ enum virtio_video_format {
 };
 
 enum virtio_video_profile {
+	VIRTIO_VIDEO_PROFILE_UNDEFINED = 0,
 	/* H.264 */
 	VIRTIO_VIDEO_PROFILE_H264_MIN = 0x100,
 	VIRTIO_VIDEO_PROFILE_H264_BASELINE = VIRTIO_VIDEO_PROFILE_H264_MIN,
@@ -88,7 +96,6 @@ enum virtio_video_profile {
 	VIRTIO_VIDEO_PROFILE_H264_STEREOHIGH,
 	VIRTIO_VIDEO_PROFILE_H264_MULTIVIEWHIGH,
 	VIRTIO_VIDEO_PROFILE_H264_MAX = VIRTIO_VIDEO_PROFILE_H264_MULTIVIEWHIGH,
-
 	/* HEVC */
 	VIRTIO_VIDEO_PROFILE_HEVC_MIN = 0x200,
 	VIRTIO_VIDEO_PROFILE_HEVC_MAIN = VIRTIO_VIDEO_PROFILE_HEVC_MIN,
@@ -96,7 +103,6 @@ enum virtio_video_profile {
 	VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
 	VIRTIO_VIDEO_PROFILE_HEVC_MAX =
 		VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
-
 	/* VP8 */
 	VIRTIO_VIDEO_PROFILE_VP8_MIN = 0x300,
 	VIRTIO_VIDEO_PROFILE_VP8_PROFILE0 = VIRTIO_VIDEO_PROFILE_VP8_MIN,
@@ -104,7 +110,6 @@ enum virtio_video_profile {
 	VIRTIO_VIDEO_PROFILE_VP8_PROFILE2,
 	VIRTIO_VIDEO_PROFILE_VP8_PROFILE3,
 	VIRTIO_VIDEO_PROFILE_VP8_MAX = VIRTIO_VIDEO_PROFILE_VP8_PROFILE3,
-
 	/* VP9 */
 	VIRTIO_VIDEO_PROFILE_VP9_MIN = 0x400,
 	VIRTIO_VIDEO_PROFILE_VP9_PROFILE0 = VIRTIO_VIDEO_PROFILE_VP9_MIN,
@@ -115,6 +120,7 @@ enum virtio_video_profile {
 };
 
 enum virtio_video_level {
+	VIRTIO_VIDEO_LEVEL_UNDEFINED = 0,
 	/* H.264 */
 	VIRTIO_VIDEO_LEVEL_H264_MIN = 0x100,
 	VIRTIO_VIDEO_LEVEL_H264_1_0 = VIRTIO_VIDEO_LEVEL_H264_MIN,
@@ -140,9 +146,7 @@ enum virtio_video_level {
  */
 
 struct virtio_video_config {
-	__le32 version;
-	__le32 max_caps_length;
-	__le32 max_resp_length;
+	__le32 max_cap_length;
 };
 
 /*
@@ -150,30 +154,30 @@ struct virtio_video_config {
  */
 
 enum virtio_video_cmd_type {
+	VIRTIO_VIDEO_CMD_UNDEFINED = 0,
 	/* Command */
 	VIRTIO_VIDEO_CMD_QUERY_CAPABILITY = 0x0100,
+	VIRTIO_VIDEO_CMD_QUERY_CONTROL,
 	VIRTIO_VIDEO_CMD_STREAM_CREATE,
 	VIRTIO_VIDEO_CMD_STREAM_DESTROY,
 	VIRTIO_VIDEO_CMD_STREAM_DRAIN,
 	VIRTIO_VIDEO_CMD_RESOURCE_CREATE,
+	VIRTIO_VIDEO_CMD_RESOURCE_DESTROY,
 	VIRTIO_VIDEO_CMD_RESOURCE_QUEUE,
-	VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL,
 	VIRTIO_VIDEO_CMD_QUEUE_CLEAR,
 	VIRTIO_VIDEO_CMD_GET_PARAMS,
 	VIRTIO_VIDEO_CMD_SET_PARAMS,
-	VIRTIO_VIDEO_CMD_QUERY_CONTROL,
 	VIRTIO_VIDEO_CMD_GET_CONTROL,
 	VIRTIO_VIDEO_CMD_SET_CONTROL,
-
 	/* Response */
 	VIRTIO_VIDEO_RESP_OK_NODATA = 0x0200,
 	VIRTIO_VIDEO_RESP_OK_QUERY_CAPABILITY,
+	VIRTIO_VIDEO_RESP_OK_QUERY_CONTROL,
 	VIRTIO_VIDEO_RESP_OK_RESOURCE_QUEUE,
 	VIRTIO_VIDEO_RESP_OK_GET_PARAMS,
-	VIRTIO_VIDEO_RESP_OK_QUERY_CONTROL,
 	VIRTIO_VIDEO_RESP_OK_GET_CONTROL,
 
-	VIRTIO_VIDEO_RESP_ERR_INVALID_OPERATION = 0x0300,
+	VIRTIO_VIDEO_RESP_ERR_UNSPEC = 0x0300,
 	VIRTIO_VIDEO_RESP_ERR_OUT_OF_MEMORY,
 	VIRTIO_VIDEO_RESP_ERR_INVALID_STREAM_ID,
 	VIRTIO_VIDEO_RESP_ERR_INVALID_RESOURCE_ID,
@@ -188,6 +192,7 @@ struct virtio_video_cmd_hdr {
 
 /* VIRTIO_VIDEO_CMD_QUERY_CAPABILITY */
 enum virtio_video_queue_type {
+	VIRTIO_VIDEO_QUEUE_TYPE_UNDEFINED = 0,
 	VIRTIO_VIDEO_QUEUE_TYPE_INPUT = 0x100,
 	VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT,
 };
@@ -195,19 +200,25 @@ enum virtio_video_queue_type {
 struct virtio_video_query_capability {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
-	__u8 padding[4];
+	__u8 paddings[4];
 };
 
-enum virtio_video_planes_layout_flag {
-	VIRTIO_VIDEO_PLANES_LAYOUT_SINGLE_BUFFER = 1 << 0,
-	VIRTIO_VIDEO_PLANES_LAYOUT_PER_PLANE = 1 << 1,
+enum virtio_video_planes_layout {
+	VIRTIO_VIDEO_PLANES_LAYOUT_UNSPEC = 0,
+	VIRTIO_VIDEO_PLANES_LAYOUT_CONTIGUOUS,
+};
+
+enum virtio_video_mem_layout {
+	VIRTIO_VIDEO_MEM_LAYOUT_UNSPEC = 0,
+
+	VIRTIO_VIDEO_MEM_LAYOUT_CONTIG = 1,
 };
 
 struct virtio_video_format_range {
 	__le32 min;
 	__le32 max;
 	__le32 step;
-	__u8 padding[4];
+	__u8 paddings[4];
 };
 
 struct virtio_video_format_frame {
@@ -221,8 +232,7 @@ struct virtio_video_format_frame {
 struct virtio_video_format_desc {
 	__le64 mask;
 	__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* types */
-	__le32 planes_layout; /* Bitmask with VIRTIO_VIDEO_PLANES_LAYOUT_* */
-	__le32 plane_align;
+	__le32 planes_layout; /* One of VIRTIO_VIDEO_PLANES_LAYOUT_* types */
 	__le32 num_frames;
 	/* Followed by struct virtio_video_format_frame frames[] */
 };
@@ -243,8 +253,6 @@ struct virtio_video_stream_create {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 in_mem_type; /* One of VIRTIO_VIDEO_MEM_TYPE_* types */
 	__le32 out_mem_type; /* One of VIRTIO_VIDEO_MEM_TYPE_* types */
-	__le32 coded_format; /* One of VIRTIO_VIDEO_FORMAT_* types */
-	__u8 padding[4];
 	__u8 tag[64];
 };
 
@@ -266,16 +274,21 @@ struct virtio_video_mem_entry {
 };
 
 #define VIRTIO_VIDEO_MAX_PLANES 8
-
 struct virtio_video_resource_create {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
 	__le32 resource_id;
-	__le32 planes_layout;
 	__le32 num_planes;
-	__le32 plane_offsets[VIRTIO_VIDEO_MAX_PLANES];
 	__le32 num_entries[VIRTIO_VIDEO_MAX_PLANES];
+	__u8 padding[4];
 	/* Followed by struct virtio_video_mem_entry entries[] */
+};
+
+/* VIRTIO_VIDEO_CMD_RESOURCE_DESTROY */
+struct virtio_video_resource_destroy {
+	struct virtio_video_cmd_hdr hdr;
+	__le32 resource_id;
+	__u8 padding[4];
 };
 
 /* VIRTIO_VIDEO_CMD_RESOURCE_QUEUE */
@@ -292,7 +305,6 @@ struct virtio_video_resource_queue {
 enum virtio_video_buffer_flag {
 	VIRTIO_VIDEO_BUFFER_FLAG_ERR = 0x0001,
 	VIRTIO_VIDEO_BUFFER_FLAG_EOS = 0x0002,
-
 	/* Encoder only */
 	VIRTIO_VIDEO_BUFFER_FLAG_IFRAME = 0x0004,
 	VIRTIO_VIDEO_BUFFER_FLAG_PFRAME = 0x0008,
@@ -306,14 +318,7 @@ struct virtio_video_resource_queue_resp {
 	__le32 size; /* Encoded size */
 };
 
-/* VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL */
-struct virtio_video_resource_destroy_all {
-	struct virtio_video_cmd_hdr hdr;
-	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
-	__u8 padding[4];
-};
-
-/* VIRTIO_VIDEO_CMD_QUEUE_CLEAR */
+/* VIRTIO_VIDEO_QUEUE_CLEAR */
 struct virtio_video_queue_clear {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
@@ -349,7 +354,7 @@ struct virtio_video_params {
 struct virtio_video_get_params {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
-	__u8 padding[4];
+	__u8 paddings[4];
 };
 
 struct virtio_video_get_params_resp {
@@ -365,7 +370,8 @@ struct virtio_video_set_params {
 
 /* VIRTIO_VIDEO_CMD_QUERY_CONTROL */
 enum virtio_video_control_type {
-	VIRTIO_VIDEO_CONTROL_BITRATE = 1,
+	VIRTIO_VIDEO_CONTROL_UNDEFINED = 0,
+	VIRTIO_VIDEO_CONTROL_BITRATE = 0x100,
 	VIRTIO_VIDEO_CONTROL_PROFILE,
 	VIRTIO_VIDEO_CONTROL_LEVEL,
 };
@@ -376,13 +382,13 @@ struct virtio_video_query_control_profile {
 };
 
 struct virtio_video_query_control_level {
-	__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* */
+	__le32 profile; /* One of VIRTIO_VIDEO_PROFILE_* */
 	__u8 padding[4];
 };
 
 struct virtio_video_query_control {
 	struct virtio_video_cmd_hdr hdr;
-	__le32 control; /* One of VIRTIO_VIDEO_CONTROL_* types */
+	__le32 control; /* One of VIRTIO_VIDEO_CONTROL_{PROFILE, LEVEL} types */
 	__u8 padding[4];
 	/*
 	 * Followed by a value of struct virtio_video_query_control_*
@@ -390,13 +396,13 @@ struct virtio_video_query_control {
 	 */
 };
 
-struct virtio_video_query_control_resp_profile {
+struct virtio_video_query_control_profile_resp {
 	__le32 num;
 	__u8 padding[4];
 	/* Followed by an array le32 profiles[] */
 };
 
-struct virtio_video_query_control_resp_level {
+struct virtio_video_query_control_level_resp {
 	__le32 num;
 	__u8 padding[4];
 	/* Followed by an array le32 level[] */
@@ -449,15 +455,13 @@ struct virtio_video_set_control_resp {
 /*
  * Events
  */
-
 enum virtio_video_event_type {
+	VIRTIO_VIDEO_EVENT_UNDEFINED = 0,
 	/* For all devices */
-	VIRTIO_VIDEO_EVENT_ERROR = 0x0100,
-
+	VIRTIO_VIDEO_EVENT_RESOLUTION_CHANGED = 0x0100,
 	/* For decoder only */
 	VIRTIO_VIDEO_EVENT_DECODER_RESOLUTION_CHANGED = 0x0200,
 };
-
 struct virtio_video_event {
 	__le32 event_type; /* One of VIRTIO_VIDEO_EVENT_* types */
 	__le32 stream_id;

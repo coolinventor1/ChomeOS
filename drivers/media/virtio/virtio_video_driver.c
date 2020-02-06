@@ -231,8 +231,8 @@ static int virtio_video_probe(struct virtio_device *vdev)
 	vv->got_caps = false;
 
 	INIT_LIST_HEAD(&vv->devices_list);
-
 	ret = virtio_video_init(vv);
+
 	if (ret) {
 		v4l2_err(&vv->v4l2_dev,
 			 "failed to init virtio video\n");

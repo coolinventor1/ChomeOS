@@ -88,6 +88,24 @@
       "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781b9b68_0f666aa5",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-02-06T21:59:01Z",
+      "side": 0,
+      "message": "I saw you commented \"This is causing your problem.\" so just try to understand and fix correctly, in my build, with or without this include, it all build fine, sorry for any confusion.",
+      "parentUuid": "dde20c78_a98e24d5",
+      "revId": "7822292bf762705bb17fb2024209b206bba51cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

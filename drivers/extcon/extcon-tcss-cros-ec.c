@@ -23,6 +23,8 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
+#include <asm/intel_scu_ipc.h>
+
 #define PMC_IPC_USBC_CMD_ID			0xA7
 
 /* Connection request/response */
@@ -150,6 +152,7 @@ struct cros_ec_tcss_info {
 	struct device *dev;
 	struct cros_ec_device *ec;
 	struct cros_ec_tcss_data *tcss;
+	struct intel_scu_ipc_dev *scu;
 };
 
 static const u8 tcss_requests[] = {
@@ -188,6 +191,297 @@ static const u8 tcss_mode_states[][PMC_IPC_TOTAL_MODES] = {
 
 };
 
+/**
+ * cros_ec_pd_command() - Send a command to the EC.
+ * @info: pointer to struct cros_ec_tcss_info
+ * @command: EC command
+ * @version: EC command version
+ * @outdata: EC command output data
+ * @outsize: Size of outdata
+ * @indata: EC command input data
+ * @insize: Size of indata
+ *
+ * Return: 0 on success, error number on failure.
+ */
+static int cros_ec_pd_command(struct cros_ec_tcss_info *info,
+			      unsigned int command, unsigned int version,
+			      void *outdata, unsigned int outsize,
+			      void *indata, unsigned int insize)
+{
+	struct cros_ec_command *msg;
+	int ret;
+
+	msg = kzalloc(sizeof(*msg) + max(outsize, insize), GFP_KERNEL);
+	if (!msg)
+		return -ENOMEM;
+
+	msg->version = version;
+	msg->command = command;
+	msg->outsize = outsize;
+	msg->insize = insize;
+
+	memcpy(msg->data, outdata, outsize);
+
+	ret = cros_ec_cmd_xfer_status(info->ec, msg);
+	if (ret > -EIO)
+		memcpy(indata, msg->data, insize);
+
+	kfree(msg);
+	return ret;
+}
+
+/**
+ * cros_ec_usb_get_pd_mux_state() - Get PD mux state for given port.
+ * @info: pointer to struct cros_ec_tcss_info
+ * @resp: pointer to struct ec_response_usb_pd_mux_info
+ * @port: USB-C port number
+ *
+ * Return: status of cros_ec_pd_command()
+ */
+static int __maybe_unused
+cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
+			     struct ec_response_usb_pd_mux_info *resp, u8 port)
+{
+	struct ec_params_usb_pd_mux_info req;
+
+	req.port = port;
+
+	return cros_ec_pd_command(info, EC_CMD_USB_PD_MUX_INFO, 0,
+				  &req, sizeof(req), resp, sizeof(*resp));
+}
+
+/**
+ * cros_ec_usb_pd_control() - Get role info about possible PD device attached
+ * to a given port.
+ * @info: pointer to struct cros_ec_tcss_info
+ * @resp: pointer to struct ec_response_usb_pd_control_v2
+ * @port: USB-C port number
+ *
+ * Return: status of cros_ec_pd_command()
+ */
+static int __maybe_unused
+cros_ec_usb_pd_control(struct cros_ec_tcss_info *info,
+		       struct ec_response_usb_pd_control_v2 *resp, u8 port)
+{
+	struct ec_params_usb_pd_control pd_control;
+
+	pd_control.port = port;
+	pd_control.role = USB_PD_CTRL_ROLE_NO_CHANGE;
+	pd_control.mux = USB_PD_CTRL_MUX_NO_CHANGE;
+	pd_control.swap = USB_PD_CTRL_SWAP_NONE;
+
+	return cros_ec_pd_command(info, EC_CMD_USB_PD_CONTROL, 2,
+				  &pd_control, sizeof(pd_control), resp,
+				  sizeof(*resp));
+}
+
+/**
+ * cros_ec_pd_get_num_ports() - Get number of EC charge ports.
+ * @info: pointer to struct cros_ec_tcss_info
+ *
+ * Return: status of cros_ec_pd_command()
+ */
+static int cros_ec_pd_get_num_ports(struct cros_ec_tcss_info *info)
+{
+	struct ec_response_usb_pd_ports resp;
+	int ret;
+
+	ret = cros_ec_pd_command(info, EC_CMD_USB_PD_PORTS, 0,
+				 NULL, 0, &resp, sizeof(resp));
+	if (ret > -EIO)
+		info->num_ports = resp.num_ports;
+
+	return ret;
+}
+
+static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
+{
+	if (mux_data->dp)
+		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_DP;
+	else if (mux_data->tbt || mux_data->usb4)
+		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_TBT_USB4;
+
+	tcss_req[4] =
+	    (mux_data->polarity ? PMC_IPC_ALTMODE_REQ_MODE_DATA_CONN : 0) |
+	    (mux_data->cable ? PMC_IPC_ALTMODE_REQ_MODE_DATA_CABLE : 0) |
+	    (mux_data->ufp ? PMC_IPC_ALTMODE_REQ_MODE_DATA_UFP : 0) |
+	    (mux_data->polarity ? PMC_IPC_ALTMODE_REQ_MODE_DATA_ORI : 0);
+
+	if (mux_data->dp_mode <= MODE_DP_PIN_F)
+		tcss_req[5] = ffs(mux_data->dp_mode);
+
+	tcss_req[5] |= mux_data->hpd_lvl ?
+			PMC_IPC_ALTMODE_REQ_MODE_HPD_HIGH : 0;
+
+	if (mux_data->tbt || mux_data->usb4) {
+		tcss_req[6] =
+		    (mux_data->tbt_type ?
+		     PMC_IPC_ALTMODE_REQ_MODE_TBT_TYPE : 0) |
+		    (mux_data->tbt_cable_type ?
+		     PMC_IPC_ALTMODE_REQ_MODE_TBT_CABLE_TYPE : 0) |
+		    (mux_data->tbt_usb4_link ?
+		     PMC_IPC_ALTMODE_REQ_MODE_USB4_TBT_LINK_TR : 0) |
+		    (mux_data->usb4 ? PMC_IPC_ALTMODE_REQ_MODE_USB4_CONN : 0);
+
+		if (mux_data->tbt_usb4_cable_speed <= USBC_CABLE_USB32_GEN2)
+			tcss_req[7] =
+			    (mux_data->tbt_usb4_cable_speed <<
+			     PMC_IPC_ALTMODE_REQ_MODE_CABLE_SPEED_SHIFT);
+
+		tcss_req[7] |= (mux_data->tbt_usb4_cable_gen <<
+				PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
+	}
+}
+
+static int __maybe_unused
+cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type, u8 port,
+		 struct tcss_mux *mux_data)
+{
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	struct device *dev = info->dev;
+	u32 write_size, tcss_res;
+	u8 tcss_req[8] = { 0 };
+	int ret;
+
+	tcss_req[0] = req_type | tcss_info->usb3_port << 4;
+
+	switch (req_type) {
+	case PMC_IPC_CONN_REQ_RES:
+		tcss_req[1] = tcss_info->usb2_port |
+		    (mux_data->ufp ? PMC_IPC_CONN_REQ_UFP : 0) |
+		    (mux_data->polarity ? PMC_IPC_CONN_REQ_ORI : 0) |
+		    (mux_data->dbg_acc ? PMC_IPC_CONN_REQ_DBG_ACC : 0);
+		write_size = PMC_IPC_CONN_REQ_WRITE_SIZE_BYTE;
+		break;
+
+	case PMC_IPC_DIS_REQ_RES:
+		tcss_req[1] = tcss_info->usb2_port;
+		write_size = PMC_IPC_DIS_REQ_WRITE_SIZE_BYTE;
+		break;
+
+	case PMC_IPC_SFMODE_REQ_RES:
+		write_size = PMC_IPC_SFMODE_REQ_WRITE_SIZE_BYTE;
+		break;
+
+	case PMC_IPC_ALTMODE_REQ_RES:
+		cros_ec_tcss_altmode_req(mux_data, tcss_req);
+		write_size = PMC_IPC_ALT_REQ_WRITE_SIZE_BYTE;
+		break;
+
+	case PMC_IPC_HPD_REQ_RES:
+		tcss_req[1] = (mux_data->hpd_lvl ? PMC_IPC_DP_HPD_REQ_LVL : 0) |
+		    (mux_data->hpd_irq ? PMC_IPC_DP_HPD_REQ_IRQ : 0);
+		write_size = PMC_IPC_HPD_REQ_WRITE_SIZE_BYTE;
+		break;
+
+	default:
+		dev_err(dev, "Invalid req type to PMC = %d", req_type);
+		return -EIO;
+	}
+
+	ret = intel_scu_ipc_dev_command(info->scu, PMC_IPC_USBC_CMD_ID, 0,
+					tcss_req, write_size, &tcss_res,
+					sizeof(tcss_res));
+	if (ret) {
+		dev_err(dev, "IPC to PMC failed with error %d\n", ret);
+		return -EIO;
+	}
+	dev_dbg(dev, "tcss_res=0x%x", tcss_res);
+
+	switch (req_type) {
+	case PMC_IPC_CONN_REQ_RES:
+	case PMC_IPC_DIS_REQ_RES:
+		if (((tcss_res & PMC_IPC_CONN_RES_REQ_MASK) != req_type) ||
+		    ((tcss_res & PMC_IPC_CONN_RES_USB3_PORT_MASK) !=
+		      (tcss_info->usb3_port <<
+		       PMC_IPC_CONN_RES_USB3_PORT_SHIFT)) ||
+		    ((tcss_res & PMC_IPC_CONN_RES_USB2_PORT_MASK) !=
+		      (tcss_info->usb2_port <<
+		       PMC_IPC_CONN_RES_USB2_PORT_SHIFT)) ||
+		    (tcss_res & PMC_IPC_CONN_DIS_RES_STATUS_MASK)) {
+			dev_err(dev, "PMC TCSS req %d failed\n", req_type);
+			return -EIO;
+		}
+		break;
+	case PMC_IPC_SFMODE_REQ_RES:
+	case PMC_IPC_ALTMODE_REQ_RES:
+	case PMC_IPC_HPD_REQ_RES:
+		if (((tcss_res & PMC_IPC_CONN_RES_REQ_MASK) != req_type) ||
+		    ((tcss_res & PMC_IPC_CONN_RES_USB3_PORT_MASK) !=
+		      (tcss_info->usb3_port <<
+		       PMC_IPC_CONN_RES_USB3_PORT_SHIFT)) ||
+		    (tcss_res & PMC_IPC_SAFE_ALT_HPD_RES_STATUS_MASK)) {
+			dev_err(dev, "PMC TCSS req %d failed\n", req_type);
+			return -EIO;
+		}
+		break;
+	}
+
+	return 0;
+}
+
+static const char __maybe_unused
+*cros_ec_conn_mode_to_string(const struct cros_ec_tcss_data *mux_data)
+{
+	switch (mux_data->conn_mode) {
+	case PMC_IPC_SAFE_MODE:
+		return "Safe Mode";
+
+	case PMC_IPC_ALT_MODE:
+		if (mux_data->mux_info.tbt)
+			return "TBT Alternate mode";
+		else if (mux_data->mux_info.usb4)
+			return "USB4 Mode";
+		else
+			return "DP Alternate mode";
+
+	case PMC_IPC_USB_MODE:
+		return "USB mode";
+
+	case PMC_IPC_DISCONNECT_MODE:
+		return "Disconnect mode";
+
+	default:
+		return "Unknown mode";
+	}
+}
+
+u8 cros_ec_tcss_get_next_state_req(struct cros_ec_tcss_data *mux_data,
+				   struct cros_ec_tcss_data *prev_mux_data)
+{
+	u8 ret =
+	    tcss_mode_states[prev_mux_data->conn_mode][mux_data->conn_mode];
+
+	/* before entering alternate mode enter safe mode */
+	if (ret == TO_REQ(PMC_IPC_SFMODE_REQ_RES))
+		mux_data->conn_mode = PMC_IPC_SAFE_MODE;
+	/* check for HPD */
+	else if (ret == TO_REQ(PMC_IPC_ALTMODE_REQ_RES)) {
+		if (mux_data->mux_info.dp &&
+		    (mux_data->mux_info.hpd_irq ||
+		     mux_data->mux_info.hpd_lvl !=
+		     prev_mux_data->mux_info.hpd_lvl)) {
+			if (prev_mux_data->conn_mode ==
+			    PMC_IPC_ALT_MODE)
+				ret = TO_REQ(PMC_IPC_HPD_REQ_RES);
+			else
+				ret = 0;
+		} else {
+			if (mux_data->mux_info.hpd_irq ||
+			    mux_data->mux_info.hpd_lvl)
+				ret |= TO_REQ(PMC_IPC_HPD_REQ_RES);
+		}
+	}
+	return ret;
+}
+
+static int cros_ec_tcss_event(struct notifier_block *nb,
+			      unsigned long queued_during_suspend,
+			      void *_notify)
+{
+	return NOTIFY_DONE;
+}
+
 static int cros_ec_tcss_remove(struct platform_device *pdev)
 {
 	return 0;
@@ -198,6 +492,7 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
 	struct device *dev = &pdev->dev;
 	struct cros_ec_tcss_info *info;
+	int ret;
 
 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
 	if (!info)
@@ -206,6 +501,16 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	info->ec = ec;
 	info->dev = dev;
 
+	info->scu = devm_intel_scu_ipc_dev_get(dev);
+	if (!info->scu)
+		return -EPROBE_DEFER;
+
+	ret = cros_ec_pd_get_num_ports(info);
+	if (ret <= -EIO) {
+		dev_err(dev, "failed getting number of ports! ret = %d\n", ret);
+		return -ENODEV;
+	}
+
 	info->tcss = devm_kzalloc(dev, sizeof(*info->tcss) * info->num_ports,
 				  GFP_KERNEL);
 	if (!info->tcss)
@@ -213,8 +518,17 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, info);
 
-	return 0;
+	/* Get Port detection events from the EC */
+	info->notifier.notifier_call = cros_ec_tcss_event;
+	ret = blocking_notifier_chain_register(&info->ec->event_notifier,
+					       &info->notifier);
+	if (ret <= -EIO) {
+		dev_err(dev, "failed to register notifier\n");
+		return ret;
+	}
 
+
+	return 0;
 }
 
 #ifdef CONFIG_PM_SLEEP

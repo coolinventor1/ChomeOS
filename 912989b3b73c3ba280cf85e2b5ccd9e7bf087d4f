@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "640fb510_0685a535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-07T18:52:03Z",
+      "side": 1,
+      "message": "Now that the Link: is above it\u0027s not so bad to use a branch with an unstable git hash like this, but since 5.6-rc1 comes out in two days and (probably) Bjorn will rebase right away, we could probably wait?",
+      "range": {
+        "startLine": 19,
+        "startChar": 62,
+        "endLine": 19,
+        "endChar": 91
+      },
+      "revId": "912989b3b73c3ba280cf85e2b5ccd9e7bf087d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

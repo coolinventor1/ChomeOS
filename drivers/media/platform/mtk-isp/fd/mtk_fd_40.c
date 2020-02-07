@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2020 MediaTek Inc.
  *
  * Author: Jerry-ch Chen <jerry-ch.chen@mediatek.com>
  *
@@ -26,29 +26,8 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-core.h>
-
+#include <uapi/linux/mtk_fd_40.h>
 #include "mtk_fd.h"
-
-/* Set the face angle and directions to be detected */
-#define V4L2_CID_MTK_FD_DETECT_POSE		(V4L2_CID_USER_MTK_FD_BASE + 1)
-
-/* Set image widths for an input image to be scaled down for face detection */
-#define V4L2_CID_MTK_FD_SCALE_DOWN_IMG_WIDTH	(V4L2_CID_USER_MTK_FD_BASE + 2)
-
-/* Set image heights for an input image to be scaled down for face detection */
-#define V4L2_CID_MTK_FD_SCALE_DOWN_IMG_HEIGHT	(V4L2_CID_USER_MTK_FD_BASE + 3)
-
-/* Set the length of scale down size array */
-#define V4L2_CID_MTK_FD_SCALE_IMG_NUM		(V4L2_CID_USER_MTK_FD_BASE + 4)
-
-/* Set the detection speed, usually reducing accuracy. */
-#define V4L2_CID_MTK_FD_DETECT_SPEED		(V4L2_CID_USER_MTK_FD_BASE + 5)
-
-/* Select the detection model or algorithm to be used. */
-#define V4L2_CID_MTK_FD_DETECTION_MODEL		(V4L2_CID_USER_MTK_FD_BASE + 6)
-
-/* We reserve 16 controls for this driver. */
-#define V4L2_CID_MTK_FD_MAX			16
 
 static const struct v4l2_pix_format_mplane mtk_fd_img_fmts[] = {
 	{
@@ -77,14 +56,11 @@ static const struct v4l2_pix_format_mplane mtk_fd_img_fmts[] = {
 	},
 };
 
-#define NUM_FORMATS ARRAY_SIZE(mtk_fd_img_fmts)
-
 static inline struct mtk_fd_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
 	return container_of(fh, struct mtk_fd_ctx, fh);
 }
 
-/*  */
 static int mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_dev *fd)
 {
 	struct device *dev = fd->dev;
@@ -93,10 +69,9 @@ static int mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_dev *fd)
 
 	va = dma_alloc_coherent(dev, MTK_FD_RS_BUF_SIZE, &dma_handle,
 				GFP_KERNEL);
-	if (!va) {
-		dev_err(dev, "dma_alloc null va\n");
+	if (!va)
 		return -ENOMEM;
-	}
+
 	memset(va, 0, MTK_FD_RS_BUF_SIZE);
 	fd->rs_dma_buf = va;
 	fd->rs_dma_handle = dma_handle;
@@ -205,7 +180,6 @@ static int mtk_fd_hw_connect(struct mtk_fd_dev *fd)
 	int ret;
 
 	ret = rproc_boot(fd->rproc_handle);
-
 	if (ret < 0) {
 		/**
 		 * Return 0 if downloading firmware successfully,
@@ -263,7 +237,7 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
 
 	reinit_completion(&fd->fd_job_finished);
 	schedule_delayed_work(&fd->job_timeout_work,
-			      msecs_to_jiffies(MTK_FD_HW_TIMEOUT));
+			      msecs_to_jiffies(MTK_FD_HW_TIMEOUT_MSEC));
 
 	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_ENQUEUE;
 	memcpy(&fd_ipi_msg.fd_enq_param, fd_param, sizeof(struct fd_enq_param));
@@ -341,39 +315,36 @@ static int mtk_fd_vb2_queue_setup(struct vb2_queue *vq,
 				  struct device *alloc_devs[])
 {
 	struct mtk_fd_ctx *ctx = vb2_get_drv_priv(vq);
-	unsigned int size[2];
-	unsigned int plane;
+	int i;
 
-	switch (vq->type) {
-	case V4L2_BUF_TYPE_META_CAPTURE:
-		size[0] = ctx->dst_fmt.buffersize;
-		break;
-	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		size[0] = ctx->src_fmt.plane_fmt[0].sizeimage;
-		if (*num_planes == 2)
-			size[1] = ctx->src_fmt.plane_fmt[1].sizeimage;
-		break;
-	}
-
-	if (*num_planes > 2)
-		return -EINVAL;
-	if (*num_planes == 0) {
-		if (vq->type == V4L2_BUF_TYPE_META_CAPTURE) {
-			sizes[0] = ctx->dst_fmt.buffersize;
+	if (vq->type == V4L2_BUF_TYPE_META_CAPTURE) {
+		if (*num_planes == 0) {
 			*num_planes = 1;
+			sizes[0] = ctx->dst_fmt.buffersize;
 			return 0;
 		}
 
-		*num_planes = ctx->src_fmt.num_planes;
-		for (plane = 0; plane < *num_planes; plane++)
-			sizes[plane] = ctx->src_fmt.plane_fmt[plane].sizeimage;
+		if (*num_planes != 1 || sizes[0] < ctx->dst_fmt.buffersize)
+			return -EINVAL;
+
 		return 0;
 	}
 
-	for (plane = 0; plane < *num_planes; plane++) {
-		if (sizes[plane] < size[plane])
-			return -EINVAL;
+	/* V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE */
+	if (*num_planes == 0) {
+		*num_planes = ctx->src_fmt.num_planes;
+		for (i = 0; i < ctx->src_fmt.num_planes; ++i)
+			sizes[i] = ctx->src_fmt.plane_fmt[i].sizeimage;
+		return 0;
 	}
+
+	if (*num_planes < ctx->src_fmt.num_planes)
+		return -EINVAL;
+
+	for (i = 0; i < ctx->src_fmt.num_planes; ++i)
+		if (sizes[i] < ctx->src_fmt.plane_fmt[i].sizeimage)
+			return -EINVAL;
+
 	return 0;
 }
 
@@ -455,7 +426,7 @@ static int mtk_fd_querycap(struct file *file, void *fh,
 static int mtk_fd_enum_fmt_out_mp(struct file *file, void *fh,
 				  struct v4l2_fmtdesc *f)
 {
-	if (f->index >= NUM_FORMATS)
+	if (f->index >= ARRAY_SIZE(mtk_fd_img_fmts))
 		return -EINVAL;
 
 	f->pixelformat = mtk_fd_img_fmts[f->index].pixelformat;
@@ -463,16 +434,8 @@ static int mtk_fd_enum_fmt_out_mp(struct file *file, void *fh,
 }
 
 static void mtk_fd_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
-				  const struct v4l2_pix_format_mplane *sfmt)
+				  u32 pixfmt)
 {
-	dfmt->field = V4L2_FIELD_NONE;
-	dfmt->colorspace = V4L2_COLORSPACE_BT2020;
-	dfmt->num_planes = sfmt->num_planes;
-	dfmt->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
-	dfmt->quantization = V4L2_QUANTIZATION_DEFAULT;
-	dfmt->xfer_func =
-		V4L2_MAP_XFER_FUNC_DEFAULT(dfmt->colorspace);
-
 	/* Keep user setting as possible */
 	dfmt->width = clamp(dfmt->width,
 			    MTK_FD_OUTPUT_MIN_WIDTH,
@@ -481,17 +444,13 @@ static void mtk_fd_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
 			     MTK_FD_OUTPUT_MIN_HEIGHT,
 			     MTK_FD_OUTPUT_MAX_HEIGHT);
 
-	if (sfmt->num_planes == 2) {
-		/* NV16M and NV61M has 1 byte per pixel */
-		dfmt->plane_fmt[0].bytesperline = dfmt->width;
-		dfmt->plane_fmt[1].bytesperline = dfmt->width;
-	} else {
-		/* 2 bytes per pixel */
-		dfmt->plane_fmt[0].bytesperline = dfmt->width * 2;
-	}
+	v4l2_fill_pixfmt_mp(dfmt, pixfmt, dfmt->width, dfmt->height);
 
-	dfmt->plane_fmt[0].sizeimage =
-		dfmt->height * dfmt->plane_fmt[0].bytesperline;
+	dfmt->field = V4L2_FIELD_NONE;
+	dfmt->colorspace = V4L2_COLORSPACE_BT2020;
+	dfmt->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	dfmt->quantization = V4L2_QUANTIZATION_DEFAULT;
+	dfmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(dfmt->colorspace);
 }
 
 static const struct v4l2_pix_format_mplane *mtk_fd_find_fmt(u32 format)
@@ -499,7 +458,7 @@ static const struct v4l2_pix_format_mplane *mtk_fd_find_fmt(u32 format)
 	unsigned int i;
 	const struct v4l2_pix_format_mplane *dev_fmt;
 
-	for (i = 0; i < NUM_FORMATS; i++) {
+	for (i = 0; i < ARRAY_SIZE(mtk_fd_img_fmts); i++) {
 		dev_fmt = &mtk_fd_img_fmts[i];
 		if (dev_fmt->pixelformat == format)
 			return dev_fmt;
@@ -516,10 +475,12 @@ static int mtk_fd_try_fmt_out_mp(struct file *file,
 	const struct v4l2_pix_format_mplane *fmt;
 
 	fmt = mtk_fd_find_fmt(pix_mp->pixelformat);
-	if (!fmt)
-		fmt = &mtk_fd_img_fmts[0];	/* Get default img fmt */
+	if (!fmt) {
+		/* Get default img fmt */
+		fmt = &mtk_fd_img_fmts[0];
+	}
 
-	mtk_fd_fill_pixfmt_mp(pix_mp, fmt);
+	mtk_fd_fill_pixfmt_mp(pix_mp, fmt->pixelformat);
 	return 0;
 }
 
@@ -569,7 +530,7 @@ static int mtk_fd_g_fmt_meta_cap(struct file *file, void *fh,
 				 struct v4l2_format *f)
 {
 	f->fmt.meta.dataformat = V4L2_META_FMT_MTFD_RESULT;
-	f->fmt.meta.buffersize = sizeof(struct fd_user_output);
+	f->fmt.meta.buffersize = sizeof(struct mtk_fd_hw_result);
 
 	return 0;
 }
@@ -644,6 +605,11 @@ mtk_fd_queue_init(void *priv, struct vb2_queue *src_vq,
 	return vb2_queue_init(dst_vq);
 }
 
+static const char * const extra_model_qmenu[] = {
+	"Default model",
+	"Model for MTK FD algo library",
+};
+
 static struct v4l2_ctrl_config mtk_fd_controls[] = {
 	{
 		.id = V4L2_CID_MTK_FD_SCALE_DOWN_IMG_WIDTH,
@@ -653,7 +619,8 @@ static struct v4l2_ctrl_config mtk_fd_controls[] = {
 		.max = MTK_FD_OUTPUT_MAX_WIDTH,
 		.step = 1,
 		.def = MTK_FD_OUTPUT_MAX_WIDTH,
-		.dims = { MTK_FD_SCALE_ARR_NUM },
+		.dims = { MTK_FD_NUM_SCALE_SIZE },
+		.is_private = 1,
 	},
 	{
 		.id = V4L2_CID_MTK_FD_SCALE_DOWN_IMG_HEIGHT,
@@ -663,16 +630,18 @@ static struct v4l2_ctrl_config mtk_fd_controls[] = {
 		.max = MTK_FD_OUTPUT_MAX_HEIGHT,
 		.step = 1,
 		.def = MTK_FD_OUTPUT_MAX_HEIGHT,
-		.dims = { MTK_FD_SCALE_ARR_NUM },
+		.dims = { MTK_FD_NUM_SCALE_SIZE },
+		.is_private = 1,
 	},
 	{
 		.id = V4L2_CID_MTK_FD_SCALE_IMG_NUM,
 		.name = "FD scale size counts",
 		.type = V4L2_CTRL_TYPE_INTEGER,
 		.min = 0,
-		.max = MTK_FD_SCALE_ARR_NUM,
+		.max = MTK_FD_NUM_SCALE_SIZE,
 		.step = 1,
 		.def = 0,
+		.is_private = 1,
 	},
 	{
 		.id = V4L2_CID_MTK_FD_DETECT_POSE,
@@ -683,6 +652,7 @@ static struct v4l2_ctrl_config mtk_fd_controls[] = {
 		.step = 1,
 		.def = 0x3ff,
 		.dims = { MTK_FD_FACE_ANGLE_NUM },
+		.is_private = 1,
 	},
 	{
 		.id = V4L2_CID_MTK_FD_DETECT_SPEED,
@@ -692,15 +662,17 @@ static struct v4l2_ctrl_config mtk_fd_controls[] = {
 		.max = MTK_FD_MAX_SPEEDUP,
 		.step = 1,
 		.def = 0,
+		.is_private = 1,
 	},
 	{
 		.id = V4L2_CID_MTK_FD_DETECTION_MODEL,
-		.name = "FD use extra model",
-		.type = V4L2_CTRL_TYPE_BOOLEAN,
+		.name = "FD extra detection model",
+		.type = V4L2_CTRL_TYPE_MENU,
 		.min = 0,
 		.max = 1,
-		.step = 1,
 		.def = 0,
+		.is_private = 1,
+		.qmenu = extra_model_qmenu,
 	},
 };
 
@@ -728,7 +700,8 @@ static int mtk_fd_ctrls_setup(struct mtk_fd_ctx *ctx)
 	return 0;
 }
 
-static unsigned int get_fd_img_fmt(unsigned int fourcc)
+/* Translate the image format for FD HW */
+static unsigned int get_fd_img_fmt(struct device *dev, unsigned int fourcc)
 {
 	switch (fourcc) {
 	case V4L2_PIX_FMT_VYUY:
@@ -744,7 +717,8 @@ static unsigned int get_fd_img_fmt(unsigned int fourcc)
 	case V4L2_PIX_FMT_NV61M:
 		return MTK_FD_HW_FMT_YVU_2P;
 	default:
-		return MTK_FD_HW_FMT_UNKNOWN;
+		dev_warn(dev, "%s: Unsupported V4L2_PIX_FMT\n", __func__);
+		return 0;
 	}
 }
 
@@ -756,10 +730,10 @@ static void init_ctx_fmt(struct mtk_fd_ctx *ctx)
 	/* Initialize M2M source fmt */
 	src_fmt->width = MTK_FD_OUTPUT_MAX_WIDTH;
 	src_fmt->height = MTK_FD_OUTPUT_MAX_HEIGHT;
-	mtk_fd_fill_pixfmt_mp(src_fmt, &mtk_fd_img_fmts[0]);
+	mtk_fd_fill_pixfmt_mp(src_fmt, mtk_fd_img_fmts[0].pixelformat);
 
 	/* Initialize M2M destination fmt */
-	dst_fmt->buffersize = sizeof(struct fd_user_output);
+	dst_fmt->buffersize = sizeof(struct mtk_fd_hw_result);
 	dst_fmt->dataformat = V4L2_META_FMT_MTFD_RESULT;
 }
 
@@ -851,10 +825,12 @@ static void mtk_fd_fill_user_param(struct user_param *user_param,
 	if (ctrl)
 		for (i = 0; i < ctrl->elems; i++)
 			user_param->scale_img_width[i] = ctrl->p_new.p_u16[i];
+
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_FD_SCALE_DOWN_IMG_HEIGHT);
 	if (ctrl)
 		for (i = 0; i < ctrl->elems; i++)
 			user_param->scale_img_height[i] = ctrl->p_new.p_u16[i];
+
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_FD_SCALE_IMG_NUM);
 	if (ctrl)
 		user_param->scale_img_num = ctrl->val;
@@ -863,9 +839,11 @@ static void mtk_fd_fill_user_param(struct user_param *user_param,
 	if (ctrl)
 		for (i = 0; i < ctrl->elems; i++)
 			user_param->face_directions[i] = ctrl->p_new.p_u16[i];
+
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_FD_DETECT_SPEED);
 	if (ctrl)
 		user_param->fd_speedup = ctrl->val;
+
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_FD_DETECTION_MODEL);
 	if (ctrl)
 		user_param->fd_extra_model = ctrl->val;
@@ -876,29 +854,29 @@ static void mtk_fd_device_run(void *priv)
 	struct mtk_fd_ctx *ctx = priv;
 	struct mtk_fd_dev *fd = ctx->fd_dev;
 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
+	struct vb2_buffer *src_vb2_buf, *dst_vb2_buf;
 	struct fd_enq_param fd_param;
-	void *plane_vaddr;
+	int i;
 
 	src_buf = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
 	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
+	src_vb2_buf = &src_buf->vb2_buf;
+	dst_vb2_buf = &dst_buf->vb2_buf;
 
-	fd_param.src_img[0].dma_addr =
-		vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
+	for (i = 0; i < ctx->src_fmt.num_planes; i++)
+		fd_param.src_img[i].dma_addr =
+			vb2_dma_contig_plane_dma_addr(src_vb2_buf, i);
 	fd_param.user_result.dma_addr =
-		vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
-	plane_vaddr = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
-	fd_param.output_vaddr = (u64)(unsigned long)plane_vaddr;
+		vb2_dma_contig_plane_dma_addr(dst_vb2_buf, 0);
 	fd_param.user_param.src_img_fmt =
-		get_fd_img_fmt(ctx->src_fmt.pixelformat);
-	if (ctx->src_fmt.num_planes == 2)
-		fd_param.src_img[1].dma_addr =
-			vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 1);
+		get_fd_img_fmt(fd->dev, ctx->src_fmt.pixelformat);
+
 	mtk_fd_fill_user_param(&fd_param.user_param, &ctx->hdl);
 
 	/* Complete request controls if any */
-	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req, &ctx->hdl);
+	v4l2_ctrl_request_complete(src_vb2_buf->req_obj.req, &ctx->hdl);
 
-	fd->output = plane_vaddr;
+	fd->output = vb2_plane_vaddr(dst_vb2_buf, 0);
 	mtk_fd_hw_job_exec(fd, &fd_param);
 }
 
@@ -952,6 +930,13 @@ err_free_dev:
 	return ret;
 }
 
+static void mtk_fd_video_device_unregister(struct mtk_fd_dev *fd)
+{
+	v4l2_m2m_unregister_media_controller(fd->m2m_dev);
+	video_unregister_device(&fd->vfd);
+	video_device_release(&fd->vfd);
+}
+
 static int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd)
 {
 	struct media_device *mdev = &fd->mdev;
@@ -994,9 +979,7 @@ static int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd)
 	return 0;
 
 err_unreg_vdev:
-	v4l2_m2m_unregister_media_controller(fd->m2m_dev);
-	video_unregister_device(&fd->vfd);
-	video_device_release(&fd->vfd);
+	mtk_fd_video_device_unregister(fd);
 err_cleanup_mdev:
 	media_device_cleanup(mdev);
 	v4l2_m2m_release(fd->m2m_dev);
@@ -1021,8 +1004,8 @@ static irqreturn_t mtk_fd_irq(int irq, void *data)
 
 	/* must read this register otherwise HW will keep sending irq */
 	readl(fd->fd_base + MTK_FD_REG_OFFSET_INT_VAL);
-	fd->output->number = readl(fd->fd_base + MTK_FD_REG_OFFSET_RESULT);
-	dev_dbg(fd->dev, "mtk_fd_face_num:%d\n", fd->output->number);
+	fd->output->num_result = readl(fd->fd_base + MTK_FD_REG_OFFSET_RESULT);
+	dev_dbg(fd->dev, "mtk_fd_face_num:%d\n", fd->output->num_result);
 
 	mtk_fd_hw_done(fd, VB2_BUF_STATE_DONE);
 	return IRQ_HANDLED;
@@ -1048,9 +1031,11 @@ static int mtk_fd_hw_get_scp_mem(struct mtk_fd_dev *fd)
 
 	fd->scp_mem.scp_addr = addr;
 	fd->scp_mem_virt_addr = ptr;
-	dev_info(dev, "scp addr:%pad va:%pK\n", &addr, ptr);
 
 	/*
+	 * FIXME: Assume SCP DMA and physical addresses are the same until
+	 * dma_map_single() is fixed to handle reserved memory allocations.
+	 *
 	 * This reserved memory is also be used by FD HW.
 	 * Need to get iova address for FD DMA.
 	 */
@@ -1062,7 +1047,6 @@ static int mtk_fd_hw_get_scp_mem(struct mtk_fd_dev *fd)
 		goto fail_free_mem;
 	}
 	fd->scp_mem.dma_addr = addr;
-	dev_info(dev, "scp iova addr:%pad\n", &addr);
 
 	return 0;
 

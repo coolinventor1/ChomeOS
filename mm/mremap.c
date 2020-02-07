@@ -552,6 +552,15 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	if (down_write_killable(&current->mm->mmap_sem))
 		return -EINTR;
 
+	if (flags & MREMAP_FIXED_NOREPLACE) {
+		struct vm_area_struct *vma = find_vma(mm, new_addr);
+
+		if (vma && vma->vm_start < new_addr + new_len)
+			return -EEXIST;
+
+		flags |= MREMAP_FIXED;
+	}
+
 	if (flags & MREMAP_FIXED) {
 		ret = mremap_to(addr, old_len, new_addr, new_len,
 				&locked, &uf, &uf_unmap_early, &uf_unmap);

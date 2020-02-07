@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35ef2b44_c319b0d2",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T20:24:19Z",
+      "side": 1,
+      "message": "If this is a modification that is going to remain in platform/cros/ec , then can we separate it into a distinct CL which updates cros_ec_commands.h to be in sync with the definitions in platform/cros/ec.\n\nThis CL should only add the helper functions to the driver C file. (This makes tracking and reverting things later a lot easier).",
+      "revId": "dc8f5247f21ca2ea622ee29a285bad49b6ab4bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

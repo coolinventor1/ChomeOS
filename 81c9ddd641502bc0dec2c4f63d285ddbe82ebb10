@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2e4512_a323f4f6",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/mlme.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-02-07T22:52:00Z",
+      "side": 1,
+      "message": "you just deleted the \u0027else\u0027 here...",
+      "revId": "81c9ddd641502bc0dec2c4f63d285ddbe82ebb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

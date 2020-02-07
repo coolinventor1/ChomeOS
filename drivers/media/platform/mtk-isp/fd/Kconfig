@@ -12,8 +12,8 @@ config VIDEO_MEDIATEK_FD
 	default n
 	help
 		Support the Face Detection (FD) feature in the Mediatek
-		mt8183 Soc.
+		MT8183 Soc.
 
 		FD driver is a V4L2 memory-to-memory device driver which
 		provides hardware accelerated face detection function,
-		it can detect different sizes of faces in a raw image.
+		it can detect different sizes of faces in a YUV image.

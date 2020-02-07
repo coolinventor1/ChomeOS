@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5388ff4_9f035199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-02-07T22:54:50Z",
+      "side": 1,
+      "message": "Since there is no unit test for this, it could be more helpful to list the command to enable this feature and the command to dump the related stats here.",
+      "revId": "df41136865b5f288888a85d9a46e903958ac48a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

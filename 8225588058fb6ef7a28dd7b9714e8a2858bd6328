@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace49908_ea1a6c4f",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4940,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-08T02:45:29Z",
+      "side": 1,
+      "message": "Vijay,\nPlease make sure these definitions are available in the header file from src/platform/ec",
+      "range": {
+        "startLine": 4920,
+        "startChar": 0,
+        "endLine": 4940,
+        "endChar": 28
+      },
+      "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

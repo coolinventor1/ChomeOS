@@ -34,6 +34,24 @@
       "revId": "dc8f5247f21ca2ea622ee29a285bad49b6ab4bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9c6f12_57868529",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-08T00:12:27Z",
+      "side": 1,
+      "message": "same change is merged in EC, okay to keep it in separate CL",
+      "parentUuid": "36c27dd6_adea9b5a",
+      "revId": "dc8f5247f21ca2ea622ee29a285bad49b6ab4bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

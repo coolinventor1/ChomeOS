@@ -16,6 +16,24 @@
       "revId": "df41136865b5f288888a85d9a46e903958ac48a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8139aa08_f25c3ba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-02-08T03:28:13Z",
+      "side": 1,
+      "message": "Yea, the Autotest does not directly validate any of\nthe changed functionality.  Intent is just to establish\na minimal baseline of no kernel panic / crash introduced.\n\nI added a new block of text with an example of setting\nthe sysfs entry to control SFE UDP flow acceleration\ndelay.  I also included a sample SFE connection state\ndump and text on how to distinguish whether SFE is\nperforming flow acceleration delay vs. fast forwarding.\n\nDone.",
+      "parentUuid": "f5388ff4_9f035199",
+      "revId": "df41136865b5f288888a85d9a46e903958ac48a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

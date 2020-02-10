@@ -22,6 +22,53 @@
       "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b482c54_2c16c174",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4940,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-02-10T17:35:01Z",
+      "side": 1,
+      "message": "These definitions are already available in the EC code in https://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/master/include/usb_pd.h#618",
+      "parentUuid": "ace49908_ea1a6c4f",
+      "range": {
+        "startLine": 4920,
+        "startChar": 0,
+        "endLine": 4940,
+        "endChar": 28
+      },
+      "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "632196c8_4db1b3b9",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-02-10T17:35:01Z",
+      "side": 1,
+      "message": "These flags should be updated to match the latest in the EC code/\nhttps://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/master/include/ec_commands.h#5253",
+      "range": {
+        "startLine": 4943,
+        "startChar": 8,
+        "endLine": 4943,
+        "endChar": 23
+      },
+      "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

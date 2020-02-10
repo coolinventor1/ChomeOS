@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3e11ea06_4f8ded6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-02-10T05:51:23Z",
+      "side": 1,
+      "message": "It looks there was newer patchset for this. Please follow up stream comments pending if any, and post the final version.",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "2929f8d07679266bae3dd8120115eb39a06db99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d34b4ce9_4f64031e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

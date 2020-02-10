@@ -10,15 +10,7 @@ config SND_SOC_LPASS_CPU
 	tristate
 	select REGMAP_MMIO
 
-config SND_SOC_LPASS_CPU_V2
-	tristate
-	select REGMAP_MMIO
-
 config SND_SOC_LPASS_PLATFORM
-	tristate
-	select REGMAP_MMIO
-
-config SND_SOC_LPASS_PLATFORM_V2
 	tristate
 	select REGMAP_MMIO
 
@@ -31,12 +23,6 @@ config SND_SOC_LPASS_APQ8016
 	tristate
 	select SND_SOC_LPASS_CPU
 	select SND_SOC_LPASS_PLATFORM
-
-config SND_SOC_LPASS_SC7180
-	tristate
-	default y
-	select SND_SOC_LPASS_CPU_V2
-	select SND_SOC_LPASS_PLATFORM_V2
 
 config SND_SOC_STORM
 	tristate "ASoC I2S support for Storm boards"

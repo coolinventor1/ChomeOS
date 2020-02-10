@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c8ce56aa_e0f61e26",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4940,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-10T18:31:42Z",
+      "side": 1,
+      "message": "Thanks Keith. Glad it\u0027s taken care already.\nI was just looking at the ec_commands.h in the EC source.",
+      "parentUuid": "0b482c54_2c16c174",
+      "range": {
+        "startLine": 4920,
+        "startChar": 0,
+        "endLine": 4940,
+        "endChar": 28
+      },
+      "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "632196c8_4db1b3b9",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a41bb7e7_296e6498",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-10T18:31:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "632196c8_4db1b3b9",
+      "range": {
+        "startLine": 4943,
+        "startChar": 8,
+        "endLine": 4943,
+        "endChar": 23
+      },
+      "revId": "8225588058fb6ef7a28dd7b9714e8a2858bd6328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -3483,6 +3483,7 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
 	name = "sound-dai";
 	num_codecs = of_count_phandle_with_args(of_node, name,
 						"#sound-dai-cells");
+	printk(KERN_ERR "@@ cychiang num_codecs:%d\n", num_codecs);
 	if (num_codecs <= 0) {
 		if (num_codecs == -ENOENT)
 			dev_err(dev, "No 'sound-dai' property\n");
@@ -3503,10 +3504,12 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
 		ret = of_parse_phandle_with_args(of_node, name,
 						 "#sound-dai-cells",
 						 index, &args);
+		printk(KERN_ERR "@@ cychiang of_parse_phandle_with_args ret:%d\n", ret);
 		if (ret)
 			goto err;
 		component->of_node = args.np;
 		ret = snd_soc_get_dai_name(&args, &component->dai_name);
+		printk(KERN_ERR "@@ cychiang snd_soc_get_dai_name ret:%d\n", ret);
 		if (ret < 0)
 			goto err;
 	}

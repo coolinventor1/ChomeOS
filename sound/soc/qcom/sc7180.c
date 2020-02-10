@@ -151,6 +151,7 @@ static int sc7180_snd_platform_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	int ret;
 	printk(KERN_ERR"\nAJIT in %s\n",__func__);
+	printk(KERN_ERR"\ncychiang02101758 %s\n",__func__);
 
 	card = kzalloc(sizeof(*card), GFP_KERNEL);
 	if (!card)

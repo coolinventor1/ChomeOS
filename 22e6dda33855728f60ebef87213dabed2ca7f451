@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "c9f2dc12_f5ff4ce5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:35:19Z",
+      "side": 1,
+      "message": "can you change it to human readable? is this success or fail?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 16
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "352115a7_4e0f41f6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -41,6 +64,29 @@
         "startChar": 1,
         "endLine": 252,
         "endChar": 0
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdc96bf_329d7241",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:35:19Z",
+      "side": 1,
+      "message": "1. I would prefer using a static global than a stack var.\n2. If using a stack var - let\u0027s initialize it?",
+      "range": {
+        "startLine": 286,
+        "startChar": 33,
+        "endLine": 286,
+        "endChar": 37
       },
       "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -71,6 +117,52 @@
     },
     {
       "key": {
+        "uuid": "74de39dc_1826ef81",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:35:19Z",
+      "side": 1,
+      "message": "input sanitize.",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 77
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73554118_18292de7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:35:19Z",
+      "side": 1,
+      "message": "please wrap this in a macro, it\u0027s unreadable and looks like spells",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 308,
+        "endChar": 66
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99666078_3c02c2dd",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -87,6 +179,29 @@
         "startChar": 1,
         "endLine": 333,
         "endChar": 2
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5da5279_558f520a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:35:19Z",
+      "side": 1,
+      "message": "please add a default",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 7
       },
       "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

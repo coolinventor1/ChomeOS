@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdfcce09_a5316233",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "Why -EIO? Why not simply ret \u003e\u003d 0?",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8f286b_c514fbcc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "Why -EIO? Can we just check for \u003e\u003d 0 ?",
+      "range": {
+        "startLine": 291,
+        "startChar": 5,
+        "endLine": 291,
+        "endChar": 15
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99666078_3c02c2dd",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "It is probably better to do a guard clause here:\n\n if (!mux_data-\u003etbt \u0026\u0026 !mux_data-\u003eusb4)\n    return;\n\nWe can save one level of indentation there too.",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 333,
+        "endChar": 2
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9001ad46_44b6699c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "Yikes! This is a big if statement. Perhaps we can just split it into multiple consecutive if checks, and use a goto to return? next big case does the same error return and debug print anyway. I think this would make it slightly more readable and easier to figure out among the parentheses:\n\n if (tcss_res \u0026 PMC_IPC_CONN_RES_REQ_MASK !\u003d req_type)\n    goto err;\n if (tcss_res \u0026 PMC_IPC_CONN_RES_USB3_PORT_MASK !\u003d tcss_info-\u003eusb3_port \u003c\u003c PMC_IPC_CONN_RES_USB3_POR_SHIFT)\n    goto err;\n\netc...\n\nand then at end:\n\n return 0;\nerr:\n dev_err(dev, \"PMC TCSS req %d failed\\n\", req_type);\n return -EIO;\n}\n\nAt the very least we can get rid of some of the inner parentheses since operator precedence would ensure correct evaluation.",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 3
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903bc73c_a3df98bd",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "I think for most of the mux info functions, we can probably just add them in the commit where they are used.",
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89c1f4e_3da4bd47",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T00:53:28Z",
+      "side": 1,
+      "message": "Are you going to fill this in later? If so, I would suggest it is better to just add it in the commit where it is used. Likely the same for the #defines too (it can be posted in patches following on from skeleton).",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 1
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

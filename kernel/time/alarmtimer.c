@@ -83,7 +83,11 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 {
 	unsigned long flags;
 	struct rtc_device *rtc = to_rtc_device(dev);
+<<<<<<< HEAD   (5c6366 UPSTREAM: ASoC: soc-core: call soc_bind_dai_link() under snd)
 	struct platform_device *pdev;
+=======
+	struct wakeup_source *__ws;
+>>>>>>> BRANCH (32ac27 Revert "cpufreq: Avoid creating excessively large stack fram)
 	int ret = 0;
 
 	if (rtcdev)

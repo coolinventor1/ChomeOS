@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1c37e9_3d39819b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-12T05:44:47Z",
+      "side": 1,
+      "message": "since we\u0027re at it, usually safer to use sizeof(inst-\u003evsi_ctx.h264_slice_params)",
+      "range": {
+        "startLine": 503,
+        "startChar": 15,
+        "endLine": 503,
+        "endChar": 46
+      },
+      "revId": "a02bf9401c05c6be2cce77ab0c5d7ee41b49b6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063c162d_5a65e6ee",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-12T05:44:47Z",
+      "side": 1,
+      "message": "Usually safer to take the size of the destination?",
+      "range": {
+        "startLine": 764,
+        "startChar": 35,
+        "endLine": 764,
+        "endChar": 56
+      },
+      "revId": "a02bf9401c05c6be2cce77ab0c5d7ee41b49b6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2ab7d9_aa893a0a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-12T05:44:47Z",
+      "side": 1,
+      "message": "So this is valid only if ABI version \u003c 2?",
+      "revId": "a02bf9401c05c6be2cce77ab0c5d7ee41b49b6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

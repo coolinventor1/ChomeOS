@@ -16,6 +16,24 @@
       "revId": "042ab3a914a0dbd3d894fca70367a7f2dee73ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d795a86_280415fe",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-02-12T06:19:26Z",
+      "side": 1,
+      "message": "The v4l2_m2m_ctx_release calls v4l2_m2m_cancel_job, which prevent new device_run from being run, and (if a current job is running) waits until that job calls v4l2_m2m_job_finish.\n\nSo in this case, after v4l2_m2m_ctx_release, the mdp-\u003ejob_wq should always be empty IIUC (or in a near-empty state where the remaining job has run past v4l2_m2m_job_finish and would not use the m2m_ctx anymore.)\n\nI changed the calling order a little and removed the unnecessary flush_workqueue.",
+      "parentUuid": "865e07a7_db748f17",
+      "revId": "042ab3a914a0dbd3d894fca70367a7f2dee73ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

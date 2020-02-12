@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "8234b990_000c9640",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-12T18:51:46Z",
+      "side": 1,
+      "message": "It will allow you to print an error of unexpected request type and return -EIO\n\nright now you will return success...",
+      "parentUuid": "a9daab65_4f4207a7",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 7
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9001ad46_44b6699c",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2

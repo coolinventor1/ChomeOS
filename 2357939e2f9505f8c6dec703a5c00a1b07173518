@@ -22,6 +22,30 @@
       "revId": "2357939e2f9505f8c6dec703a5c00a1b07173518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b969281_b4097879",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4789,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-12T15:54:36Z",
+      "side": 1,
+      "message": "This is how it was sent upstream. I can add a fixup note and re-align it.",
+      "parentUuid": "1ef2efc6_1ede209c",
+      "range": {
+        "startLine": 4789,
+        "startChar": 2,
+        "endLine": 4789,
+        "endChar": 10
+      },
+      "revId": "2357939e2f9505f8c6dec703a5c00a1b07173518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

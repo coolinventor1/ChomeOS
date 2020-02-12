@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "281d1ffd_0ec9d641",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T19:12:31Z",
+      "side": 1,
+      "message": "That should be fine, since we would have bailed out at line 379, if it\u0027s an invalid req_type.",
+      "parentUuid": "8234b990_000c9640",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 7
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9001ad46_44b6699c",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "671c08dc_1195525d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-02-12T10:09:15Z",
+      "side": 1,
+      "message": "Have you had a corresponding change in bluez? I am not able to find it. Please make a such change and Cq-Depend on each other so that they will get merged together.",
+      "range": {
+        "startLine": 12,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "d9a0ff984a6da5de5b40cda3cd493492280948bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "228d789f_e76d8e65",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9f2dc12_f5ff4ce5",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 16
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "370e6cb1_2e69dcc5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack. Using 0 (ret \u003c 0) makes it more readable.",
+      "parentUuid": "bdfcce09_a5316233",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "352115a7_4e0f41f6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c5b6680a_0cf00a6e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "352115a7_4e0f41f6",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bdc96bf_329d7241",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-11T01:35:19Z",
       "side": 1,
       "message": "1. I would prefer using a static global than a stack var.\n2. If using a stack var - let\u0027s initialize it?",
+      "range": {
+        "startLine": 286,
+        "startChar": 33,
+        "endLine": 286,
+        "endChar": 37
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ab794f_f41d9acf",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Initializing a stack var sounds good to me.",
+      "parentUuid": "6bdc96bf_329d7241",
       "range": {
         "startLine": 286,
         "startChar": 33,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a0bbd112_080d8f64",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f8f286b_c514fbcc",
+      "range": {
+        "startLine": 291,
+        "startChar": 5,
+        "endLine": 291,
+        "endChar": 15
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74de39dc_1826ef81",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fb91e3_7f67c3b5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74de39dc_1826ef81",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 77
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "76e59e85_f3e0c4db",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "73554118_18292de7",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 308,
+        "endChar": 66
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99666078_3c02c2dd",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "5a0e5f8f_aad7d841",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99666078_3c02c2dd",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 333,
+        "endChar": 2
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5da5279_558f520a",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -197,6 +389,30 @@
       "writtenOn": "2020-02-11T01:35:19Z",
       "side": 1,
       "message": "please add a default",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 7
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9daab65_4f4207a7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "I believe default can be removed, if it simply breaks out of the switch statement.",
+      "parentUuid": "d5da5279_558f520a",
       "range": {
         "startLine": 391,
         "startChar": 1,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "db8c160b_1796a653",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack. Agreed there are too many parentheses here.",
+      "parentUuid": "9001ad46_44b6699c",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 3
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "903bc73c_a3df98bd",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -246,6 +486,24 @@
       "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dc1e0c_0947f726",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "903bc73c_a3df98bd",
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -269,6 +527,30 @@
       "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6d03a7_d9580080",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e89c1f4e_3da4bd47",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 1
+      },
+      "revId": "22e6dda33855728f60ebef87213dabed2ca7f451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

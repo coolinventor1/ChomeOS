@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22d3e77b_44f683de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-13T23:01:37Z",
+      "side": 1,
+      "message": "For this whole series, should use b:149513575",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "27c6ead5d0b5789383d7a6a3b4752f84c0773adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26716f8f_9141b16d",
         "filename": "Documentation/devicetree/bindings/display/visionox,rm69299.yaml",
         "patchSetId": 1

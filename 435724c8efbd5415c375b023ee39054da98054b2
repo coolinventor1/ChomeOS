@@ -22,6 +22,30 @@
       "revId": "435724c8efbd5415c375b023ee39054da98054b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83265e6c_7a693588",
+        "filename": "drivers/thunderbolt/icm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-13T20:06:52Z",
+      "side": 1,
+      "message": "Yea, since nothing changed on TBT side from ICL to TGL, so we should be ok to reuse the same function.",
+      "parentUuid": "327cc6da_a3584c79",
+      "range": {
+        "startLine": 2285,
+        "startChar": 22,
+        "endLine": 2285,
+        "endChar": 42
+      },
+      "revId": "435724c8efbd5415c375b023ee39054da98054b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

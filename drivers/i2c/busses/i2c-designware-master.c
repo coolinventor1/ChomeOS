@@ -66,7 +66,7 @@ static int i2c_dw_set_timings_master(struct dw_i2c_dev *dev)
 					scl_falling_time,
 					0);	/* No offset */
 	}
-	dev_dbg(dev->dev, "Standard Mode HCNT:LCNT = %d:%d\n",
+	dev_info(dev->dev, "Standard Mode HCNT:LCNT = %d:%d\n",
 		dev->ss_hcnt, dev->ss_lcnt);
 
 	/*
@@ -103,7 +103,7 @@ static int i2c_dw_set_timings_master(struct dw_i2c_dev *dev)
 					scl_falling_time,
 					0);	/* No offset */
 	}
-	dev_dbg(dev->dev, "Fast Mode%s HCNT:LCNT = %d:%d\n",
+	dev_info(dev->dev, "Fast Mode%s HCNT:LCNT = %d:%d\n",
 		fp_str, dev->fs_hcnt, dev->fs_lcnt);
 
 	/* Check is high speed possible and fall back to fast mode if not */
@@ -117,7 +117,7 @@ static int i2c_dw_set_timings_master(struct dw_i2c_dev *dev)
 			dev->hs_hcnt = 0;
 			dev->hs_lcnt = 0;
 		} else if (dev->hs_hcnt && dev->hs_lcnt) {
-			dev_dbg(dev->dev, "High Speed Mode HCNT:LCNT = %d:%d\n",
+			dev_info(dev->dev, "High Speed Mode HCNT:LCNT = %d:%d\n",
 				dev->hs_hcnt, dev->hs_lcnt);
 		}
 	}
@@ -136,7 +136,7 @@ static int i2c_dw_set_timings_master(struct dw_i2c_dev *dev)
 	default:
 		mode_str = "Fast Mode";
 	}
-	dev_dbg(dev->dev, "Bus speed: %s%s\n", mode_str, fp_str);
+	dev_info(dev->dev, "Bus speed: %s%s\n", mode_str, fp_str);
 
 out:
 	return ret;
@@ -422,7 +422,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	struct dw_i2c_dev *dev = i2c_get_adapdata(adap);
 	int ret;
 
-	dev_dbg(dev->dev, "%s: msgs: %d\n", __func__, num);
+	dev_info(dev->dev, "%s: msgs: %d\n", __func__, num);
 
 	pm_runtime_get_sync(dev->dev);
 

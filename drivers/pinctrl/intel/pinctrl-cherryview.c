@@ -854,7 +854,7 @@ static int chv_pinmux_set_mux(struct pinctrl_dev *pctldev, unsigned function,
 			value |= CHV_PADCTRL1_INVRXTX_TXENABLE;
 		chv_writel(value, reg);
 
-		dev_dbg(pctrl->dev, "configured pin %u mode %u OE %sinverted\n",
+		dev_info(pctrl->dev, "configured pin %u mode %u OE %sinverted\n",
 			pin, altfunc->mode, altfunc->invert_oe ? "" : "not ");
 	}
 
@@ -872,6 +872,7 @@ static int chv_gpio_request_enable(struct pinctrl_dev *pctldev,
 	void __iomem *reg;
 	u32 value;
 
+	printk(KERN_INFO "chv_gpio_request_enable\n");
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
 	if (chv_pad_locked(pctrl, offset)) {
@@ -931,6 +932,7 @@ static void chv_gpio_disable_free(struct pinctrl_dev *pctldev,
 	unsigned long flags;
 	void __iomem *reg;
 	u32 value;
+	printk(KERN_INFO "chv_gpio_disable_free\n");
 
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
@@ -1181,7 +1183,7 @@ static int chv_config_set(struct pinctrl_dev *pctldev, unsigned pin,
 			return -ENOTSUPP;
 		}
 
-		dev_dbg(pctrl->dev, "pin %d set config %d arg %u\n", pin,
+		dev_info(pctrl->dev, "pin %d set config %d arg %u\n", pin,
 			param, arg);
 	}
 
@@ -1328,6 +1330,7 @@ static void chv_gpio_irq_ack(struct irq_data *d)
 	struct chv_pinctrl *pctrl = gpiochip_get_data(gc);
 	int pin = irqd_to_hwirq(d);
 	u32 intr_line;
+	printk(KERN_INFO "chv_gpio_irq_ack\n");
 
 	raw_spin_lock(&chv_lock);
 
@@ -1365,11 +1368,13 @@ static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 
 static void chv_gpio_irq_mask(struct irq_data *d)
 {
+	printk(KERN_INFO "chv_gpio_irq_mask\n");
 	chv_gpio_irq_mask_unmask(d, true);
 }
 
 static void chv_gpio_irq_unmask(struct irq_data *d)
 {
+	printk(KERN_INFO "chv_gpio_irq_unmask\n");
 	chv_gpio_irq_mask_unmask(d, false);
 }
 
@@ -1385,6 +1390,7 @@ static unsigned chv_gpio_irq_startup(struct irq_data *d)
 	 * read back the values from hardware now, set correct flow handler
 	 * and update mappings before the interrupt is being used.
 	 */
+	printk(KERN_INFO "chv_gpio_irq_startup\n");
 	if (irqd_get_trigger_type(d) == IRQ_TYPE_NONE) {
 		struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 		struct chv_pinctrl *pctrl = gpiochip_get_data(gc);
@@ -1495,6 +1501,7 @@ static void chv_gpio_irq_handler(struct irq_desc *desc)
 	unsigned long pending;
 	u32 intr_line;
 
+	printk(KERN_INFO "chv_gpio_irq_handler\n");
 	chained_irq_enter(chip, desc);
 
 	pending = readl(pctrl->regs + CHV_INTSTAT);
@@ -1761,6 +1768,7 @@ static int chv_pinctrl_suspend_noirq(struct device *dev)
 	struct chv_pinctrl *pctrl = platform_get_drvdata(pdev);
 	unsigned long flags;
 	int i;
+	printk(KERN_INFO "chv_pinctrl_suspend_noirq\n");
 
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
@@ -1795,6 +1803,7 @@ static int chv_pinctrl_resume_noirq(struct device *dev)
 	struct chv_pinctrl *pctrl = platform_get_drvdata(pdev);
 	unsigned long flags;
 	int i;
+	printk(KERN_INFO "chv_pinctrl_resume_noirq\n");
 
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
@@ -1822,7 +1831,7 @@ static int chv_pinctrl_resume_noirq(struct device *dev)
 		val = readl(reg) & ~CHV_PADCTRL0_GPIORXSTATE;
 		if (ctx->padctrl0 != val) {
 			chv_writel(ctx->padctrl0, reg);
-			dev_dbg(pctrl->dev, "restored pin %2u ctrl0 0x%08x\n",
+			dev_info(pctrl->dev, "restored pin %2u ctrl0 0x%08x\n",
 				desc->number, readl(reg));
 		}
 
@@ -1830,7 +1839,7 @@ static int chv_pinctrl_resume_noirq(struct device *dev)
 		val = readl(reg);
 		if (ctx->padctrl1 != val) {
 			chv_writel(ctx->padctrl1, reg);
-			dev_dbg(pctrl->dev, "restored pin %2u ctrl1 0x%08x\n",
+			dev_info(pctrl->dev, "restored pin %2u ctrl1 0x%08x\n",
 				desc->number, readl(reg));
 		}
 	}

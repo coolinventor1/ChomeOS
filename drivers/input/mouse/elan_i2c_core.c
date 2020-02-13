@@ -335,7 +335,7 @@ static int elan_inhibit(struct input_dev *input_dev)
 	struct i2c_client *client = data->client;
 	int ret;
 
-	dev_dbg(&client->dev, "inhibiting\n");
+	dev_info(&client->dev, "inhibiting\n");
 
 	/*
 	 * We are taking the mutex to make sure sysfs operations are
@@ -362,7 +362,7 @@ static int elan_uninhibit(struct input_dev *input_dev)
 	struct i2c_client *client = data->client;
 	int ret;
 
-	dev_dbg(&client->dev, "uninhibiting\n");
+	dev_info(&client->dev, "uninhibiting\n");
 
 	ret = mutex_lock_interruptible(&data->sysfs_mutex);
 	if (ret)
@@ -475,7 +475,7 @@ static int elan_write_fw_block(struct elan_tp_data *data,
 		if (!error)
 			return 0;
 
-		dev_dbg(&data->client->dev,
+		dev_info(&data->client->dev,
 			"IAP retrying page %d (error: %d)\n", idx, error);
 	} while (--retry > 0);
 
@@ -542,7 +542,7 @@ static int elan_update_firmware(struct elan_tp_data *data,
 	struct i2c_client *client = data->client;
 	int retval;
 
-	dev_dbg(&client->dev, "Starting firmware update....\n");
+	dev_info(&client->dev, "Starting firmware update....\n");
 
 	disable_irq(client->irq);
 	data->in_fw_update = true;
@@ -939,7 +939,7 @@ static void elan_report_contact(struct elan_tp_data *data,
 		pressure = finger_data[4];
 
 		if (pos_x > data->max_x || pos_y > data->max_y) {
-			dev_dbg(input->dev.parent,
+			dev_info(input->dev.parent,
 				"[%d] x=%d y=%d over max (%d, %d)",
 				contact_num, pos_x, pos_y,
 				data->max_x, data->max_y);
@@ -1237,7 +1237,7 @@ static int elan_probe(struct i2c_client *client,
 	/* Make sure there is something at this address */
 	error = i2c_smbus_read_byte(client);
 	if (error < 0) {
-		dev_dbg(&client->dev, "nothing at this address: %d\n", error);
+		dev_info(&client->dev, "nothing at this address: %d\n", error);
 		return -ENXIO;
 	}
 
@@ -1261,7 +1261,7 @@ static int elan_probe(struct i2c_client *client,
 		 data->sm_version,
 		 data->iap_version);
 
-	dev_dbg(dev,
+	dev_info(dev,
 		"Elan Touchpad Extra Information:\n"
 		"    Max ABS X,Y:   %d,%d\n"
 		"    Width X,Y:   %d,%d\n"

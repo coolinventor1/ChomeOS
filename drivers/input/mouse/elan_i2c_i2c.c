@@ -475,7 +475,7 @@ static int elan_i2c_iap_get_mode(struct i2c_client *client, enum tp_mode *mode)
 	}
 
 	constant = le16_to_cpup((__le16 *)val);
-	dev_dbg(&client->dev, "iap control reg: 0x%04x.\n", constant);
+	dev_info(&client->dev, "iap control reg: 0x%04x.\n", constant);
 
 	*mode = (constant & ETP_I2C_MAIN_MODE_ON) ? MAIN_MODE : IAP_MODE;
 

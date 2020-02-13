@@ -46,6 +46,30 @@
       "revId": "2357939e2f9505f8c6dec703a5c00a1b07173518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1282c6d0_2490bc8f",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4789,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-13T00:35:22Z",
+      "side": 1,
+      "message": "I went back and ran clang-format on this piece of code (there is a kernel config that my formatter automatically picks up).\n\nIt reformats the same way.\n\nSo I don\u0027t think I will change this.",
+      "parentUuid": "3b969281_b4097879",
+      "range": {
+        "startLine": 4789,
+        "startChar": 2,
+        "endLine": 4789,
+        "endChar": 10
+      },
+      "revId": "2357939e2f9505f8c6dec703a5c00a1b07173518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

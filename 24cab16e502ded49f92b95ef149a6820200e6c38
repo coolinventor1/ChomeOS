@@ -74,6 +74,29 @@
     },
     {
       "key": {
+        "uuid": "6731f14e_756f02e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-13T22:46:52Z",
+      "side": 1,
+      "message": "b:144185390",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "24cab16e502ded49f92b95ef149a6820200e6c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd73f437_8e637201",
         "filename": "Documentation/devicetree/bindings/edac/qcom-kryo-edac.yaml",
         "patchSetId": 1

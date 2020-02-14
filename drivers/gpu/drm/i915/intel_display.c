@@ -8922,6 +8922,10 @@ static void assert_can_disable_lcpll(struct drm_i915_private *dev_priv)
 		I915_STATE_WARN(crtc->active, "CRTC for pipe %c enabled\n",
 		     pipe_name(crtc->pipe));
 
+	printk("REZ: CPU PWM1:%d PCH PWM1:%d\n",
+			I915_READ(BLC_PWM_CPU_CTL2) & BLM_PWM_ENABLE,
+			I915_READ(BLC_PWM_PCH_CTL1) & BLM_PCH_PWM_ENABLE);
+
 	I915_STATE_WARN(I915_READ(HSW_PWR_WELL_CTL_DRIVER(HSW_DISP_PW_GLOBAL)),
 			"Display power well on\n");
 	I915_STATE_WARN(I915_READ(SPLL_CTL) & SPLL_PLL_ENABLE, "SPLL enabled\n");

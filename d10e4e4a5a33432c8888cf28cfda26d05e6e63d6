@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2a5859e_01a72614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-02-14T17:52:09Z",
+      "side": 1,
+      "message": "¯\\_(ツ)_/¯\n\nit matches our other config changes, so it\u0027s good enough for me at least.",
+      "parentUuid": "386359f5_6ae31135",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "d10e4e4a5a33432c8888cf28cfda26d05e6e63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "240007f6_cc992542",
         "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-14T17:45:48Z",
       "side": 1,
       "message": "Is this generated somehow? I just tacked it onto the end.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 30
+      },
+      "revId": "d10e4e4a5a33432c8888cf28cfda26d05e6e63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68bcb7f0_ac611eb6",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-02-14T17:52:09Z",
+      "side": 1,
+      "message": "Yeah this should be regenerated as a defconfig: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/b5b4be33e8908ca9ad68ff613e75f619ae10c974",
+      "parentUuid": "240007f6_cc992542",
       "range": {
         "startLine": 464,
         "startChar": 0,

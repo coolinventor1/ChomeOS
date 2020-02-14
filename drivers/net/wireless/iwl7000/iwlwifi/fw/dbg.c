@@ -2119,7 +2119,7 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 	if (WARN_ON(fwrt->dump.desc))
 		iwl_fw_free_dump_desc(fwrt);
 
-	IWL_WARN(fwrt, "Collecting data: trigger %d fired.\n",
+	IWL_ERR(fwrt, "Collecting data: trigger %d fired.\n",
 		 le32_to_cpu(desc->trig_desc.type));
 
 	fwrt->dump.desc = desc;
@@ -2173,7 +2173,7 @@ int iwl_fw_dbg_collect(struct iwl_fw_runtime *fwrt,
 			return 0;
 
 		if (trigger->flags & IWL_FW_DBG_FORCE_RESTART) {
-			IWL_WARN(fwrt, "Force restart: trigger %d fired.\n",
+			IWL_ERR(fwrt, "Force restart: trigger %d fired.\n",
 				 trig);
 			iwl_force_nmi(fwrt->trans);
 			return 0;

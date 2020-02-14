@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a121900b_6db96362",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-14T20:31:27Z",
+      "side": 1,
+      "message": "Not needed here; implied in series.",
+      "revId": "a94e6d6920119ec6d47c31325f84e6ca3f5b9599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

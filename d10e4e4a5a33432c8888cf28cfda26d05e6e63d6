@@ -93,6 +93,30 @@
       "revId": "d10e4e4a5a33432c8888cf28cfda26d05e6e63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addb5b50_2781bc2e",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2020-02-14T18:12:22Z",
+      "side": 1,
+      "message": "We should probably put this in documentation somewhere so it\u0027s not just hidden in a commit message on an old branch of the kernel (maybe in the new termina care and feeding guide).",
+      "parentUuid": "68bcb7f0_ac611eb6",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 30
+      },
+      "revId": "d10e4e4a5a33432c8888cf28cfda26d05e6e63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

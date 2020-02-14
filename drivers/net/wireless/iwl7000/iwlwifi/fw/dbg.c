@@ -2119,8 +2119,8 @@ int iwl_fw_dbg_collect_desc(struct iwl_fw_runtime *fwrt,
 	if (WARN_ON(fwrt->dump.desc))
 		iwl_fw_free_dump_desc(fwrt);
 
-	IWL_WARN(fwrt, "Collecting data: trigger %d fired.\n",
-		 le32_to_cpu(desc->trig_desc.type));
+	IWL_ERR(fwrt, "Collecting data: trigger %d fired.\n",
+		le32_to_cpu(desc->trig_desc.type));
 
 	fwrt->dump.desc = desc;
 	fwrt->dump.monitor_only = monitor_only;

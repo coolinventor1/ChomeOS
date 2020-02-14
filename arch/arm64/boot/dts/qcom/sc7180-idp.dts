@@ -331,7 +331,13 @@
 	status = "okay";
 };
 
+&mdp {
+	status = "okay";
+};
 
+&mdss {
+	status = "okay";
+};
 
 &qfprom {
 	vcc-supply = <&vreg_l11a_1p8>;

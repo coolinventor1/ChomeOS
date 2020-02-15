@@ -20,6 +20,7 @@
 
 #define DEFAULT_SAMPLE_RATE_48K		48000
 #define DEFAULT_MCLK_RATE		19200000
+#define RT5682_PLL1_FREQ (48000 * 512)
 
 int qcom_snd_parse_of(struct snd_soc_card *card)
 {
@@ -149,25 +150,10 @@ static int sc7180_snd_hw_params(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
-	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	int ret = 0;
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
-		/*
-		 * Use ASRC for internal clocks, as PLL rate isn't multiple
-		 * of BCLK.
-		 */
-		rt5682_sel_asrc_clk_src(
-			codec_dai->component,
-			RT5682_DA_STEREO1_FILTER | RT5682_AD_STEREO1_FILTER,
-			RT5682_CLK_SEL_I2S1_ASRC);
-		ret = snd_soc_component_set_sysclk(codec_dai->component,
-			RT5682_SCLK_SRC_MCLK, 0, DEFAULT_MCLK_RATE,
-			SND_SOC_CLOCK_IN);
-		if (ret < 0)
-			dev_err(rtd->dev,
-			"snd_soc_dai_set_sysclk err = %d\n", ret);
 		break;
 	case MI2S_SECONDARY:
 		break;
@@ -250,6 +236,7 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 	struct sc7180_snd_data *data = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	int ret;
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
@@ -260,6 +247,22 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 				DEFAULT_MCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		}
 		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
+
+		/* Configure PLL1 for codec */
+		ret = snd_soc_dai_set_pll(codec_dai, 0, RT5682_PLL1_S_MCLK,
+						DEFAULT_MCLK_RATE, RT5682_PLL1_FREQ);
+		if (ret < 0) {
+			dev_err(rtd->dev, "can't set codec pll: %d\n", ret);
+			return ret;
+		}
+
+		/* Configure sysclk for codec */
+		ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL1,
+						RT5682_PLL1_FREQ, SND_SOC_CLOCK_IN);
+		if (ret < 0)
+			dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
+
+
 		break;
 	case MI2S_SECONDARY:
 		break;

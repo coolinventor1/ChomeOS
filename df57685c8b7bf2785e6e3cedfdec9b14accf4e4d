@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30b750c_2d45a757",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-15T19:54:56Z",
+      "side": 1,
+      "message": "What about the \"suspend_noirq\" and \"runtime_suspend\" callbacks? If TGL is similar to ICL should the |tgl_nhi_ops| also define those functions?",
+      "revId": "df57685c8b7bf2785e6e3cedfdec9b14accf4e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

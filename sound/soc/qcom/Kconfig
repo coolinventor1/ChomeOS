@@ -129,6 +129,7 @@ config SND_SOC_SC7180
 	depends on I2C
 	default y
 	select SND_SOC_MAX98357A
+	select SND_SOC_RT5682
 	help
 	  To add support for audio on Qualcomm Technologies Inc.
 	  SC7180 SoC-based systems.

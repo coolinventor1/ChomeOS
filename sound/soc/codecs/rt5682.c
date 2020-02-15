@@ -1169,6 +1169,8 @@ static int rt5682_div_sel(struct rt5682_priv *rt5682,
 {
 	int i;
 
+	pr_info("rt5682_div_sel target = %d, sysclk = %d\n", target, rt5682->sysclk);
+
 	if (rt5682->sysclk < target) {
 		pr_err("sysclk rate %d is too low\n",
 			rt5682->sysclk);

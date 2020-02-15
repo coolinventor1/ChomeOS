@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09218b78_2757d987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-15T00:21:43Z",
+      "side": 1,
+      "message": "This suggests that the patch does not originate from upstream but from a stable release branch. It should thus be tagged FROMGIT:. Also, as the automation noticed, the upstream/git treee reference is missing. In general, using the fromupstream.py script avoids all such issues.",
+      "revId": "09541abd59609853841d3d9e1f953e050a3dc768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

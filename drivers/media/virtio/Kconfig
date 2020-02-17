@@ -10,3 +10,10 @@ config VIRTIO_VIDEO
 	help
           This is the virtual video driver for virtio.
           Say Y or M.
+
+config VIRTIO_VIDEO_EXPORTED_BUFFER
+	bool "Use exported virtio objects as video buffers"
+	depends on VIRTIO_VIDEO
+	help
+          When selected the virtio video driver uses virtio objects exported
+          from another virtio device as video buffers.

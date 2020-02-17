@@ -29,7 +29,7 @@
 #define REG_VOLT_LUT			0x114
 #define REG_PERF_STATE			0x920
 
-#define QCOM_ICC_TAG_ACTIVE_ONLY	1
+#define QCOM_ICC_TAG_ACTIVE_ONLY	BIT(0) | BIT(1)
 
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;

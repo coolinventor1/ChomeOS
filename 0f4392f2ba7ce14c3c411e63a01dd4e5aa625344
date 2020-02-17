@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "487dd33f_10fa4355",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-17T04:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d37a25_b7fc80c9",
+      "revId": "0f4392f2ba7ce14c3c411e63a01dd4e5aa625344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6f03190_a32c6d97",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "0f4392f2ba7ce14c3c411e63a01dd4e5aa625344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7edb9c_555c4a60",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-17T04:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f03190_a32c6d97",
+      "revId": "0f4392f2ba7ce14c3c411e63a01dd4e5aa625344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

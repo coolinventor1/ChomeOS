@@ -122,6 +122,10 @@ static void virtio_video_dec_stop_streaming(struct vb2_queue *vq)
 static const struct vb2_ops virtio_video_dec_qops = {
 	.queue_setup	 = virtio_video_queue_setup,
 	.buf_init	 = virtio_video_buf_init,
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+	/* TODO(keiichiw): Don't we always need buf_prepare? */
+	.buf_prepare	 = virtio_video_buf_prepare,
+#endif
 	.buf_cleanup	 = virtio_video_buf_cleanup,
 	.buf_queue	 = virtio_video_dec_buf_queue,
 	.start_streaming = virtio_video_dec_start_streaming,

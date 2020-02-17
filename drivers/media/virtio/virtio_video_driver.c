@@ -172,10 +172,18 @@ static int virtio_video_probe(struct virtio_device *vdev)
 		virtio_video_event_ack
 	};
 
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+	if (!virtio_has_feature(vdev, VIRTIO_VIDEO_F_RESOURCE_VIRTIO_OBJECT)) {
+		dev_err(dev, "device must support exported virtio objects\n");
+		return -ENODEV;
+	}
+#else
 	if (!virtio_has_feature(vdev, VIRTIO_VIDEO_F_RESOURCE_GUEST_PAGES)) {
 		dev_err(dev, "device must support guest allocated buffers\n");
 		return -ENODEV;
 	}
+#endif
+
 
 	vv = devm_kzalloc(dev, sizeof(*vv), GFP_KERNEL);
 	if (!vv)
@@ -290,7 +298,11 @@ static struct virtio_device_id id_table[] = {
 };
 
 static unsigned int features[] = {
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+	VIRTIO_VIDEO_F_RESOURCE_VIRTIO_OBJECT,
+#else
 	VIRTIO_VIDEO_F_RESOURCE_GUEST_PAGES,
+#endif
 	VIRTIO_VIDEO_F_RESOURCE_NON_CONTIG,
 };
 

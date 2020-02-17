@@ -25,6 +25,7 @@
 #include <linux/virtio_config.h>
 #include <linux/virtio_video.h>
 #include <linux/list.h>
+#include <media/videobuf2-core.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/v4l2-ctrls.h>
@@ -207,6 +208,10 @@ struct virtio_video_buffer {
 	struct v4l2_m2m_buffer v4l2_m2m_vb;
 	uint32_t resource_id;
 	bool queued;
+
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+	uuid_t uuid;
+#endif
 };
 
 static inline gfp_t
@@ -300,12 +305,22 @@ int virtio_video_cmd_stream_create(struct virtio_video *vv, uint32_t stream_id,
 int virtio_video_cmd_stream_destroy(struct virtio_video *vv,
 				    uint32_t stream_id);
 int virtio_video_cmd_stream_drain(struct virtio_video *vv, uint32_t stream_id);
+
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+int virtio_video_cmd_resource_create(struct virtio_video *vv,
+				     uint32_t stream_id, uint32_t resource_id,
+				     uint32_t queue_type,
+				     struct virtio_video_object_entry *ent,
+				     unsigned int num_planes,
+				     struct vb2_plane *planes);
+#else
 int virtio_video_cmd_resource_create(struct virtio_video *vv,
 				     uint32_t stream_id, uint32_t resource_id,
 				     uint32_t queue_type,
 				     struct virtio_video_mem_entry *ents,
-				    unsigned int num_planes,
+				     unsigned int num_planes,
 				     unsigned int *num_entry);
+#endif
 int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 					  struct virtio_video_stream *stream,
 					  uint32_t queue_type);
@@ -354,6 +369,9 @@ void virtio_video_mark_drain_complete(struct virtio_video_stream *stream,
 int virtio_video_queue_setup(struct vb2_queue *vq, unsigned int *num_buffers,
 			     unsigned int *num_planes, unsigned int sizes[],
 			     struct device *alloc_devs[]);
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+int virtio_video_buf_prepare(struct vb2_buffer *vb);
+#endif
 int virtio_video_buf_init(struct vb2_buffer *vb);
 void virtio_video_buf_cleanup(struct vb2_buffer *vb);
 int virtio_video_querycap(struct file *file, void *fh,

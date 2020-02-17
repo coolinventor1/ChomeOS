@@ -418,9 +418,14 @@ int virtio_video_cmd_stream_create(struct virtio_video *vv, uint32_t stream_id,
 
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_CREATE);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
+	req_p->coded_format = cpu_to_le32(format);
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+	req_p->in_mem_type = cpu_to_le32(VIRTIO_VIDEO_MEM_TYPE_VIRTIO_OBJECT);
+	req_p->out_mem_type = cpu_to_le32(VIRTIO_VIDEO_MEM_TYPE_VIRTIO_OBJECT);
+#else
 	req_p->in_mem_type = cpu_to_le32(VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES);
 	req_p->out_mem_type = cpu_to_le32(VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES);
-	req_p->coded_format = cpu_to_le32(format);
+#endif
 	strncpy(req_p->tag, tag, sizeof(req_p->tag) - 1);
 	req_p->tag[sizeof(req_p->tag) - 1] = 0;
 
@@ -457,6 +462,40 @@ int virtio_video_cmd_stream_drain(struct virtio_video *vv, uint32_t stream_id)
 	return virtio_video_queue_cmd_buffer(vv, vbuf);
 }
 
+#ifdef CONFIG_VIRTIO_VIDEO_EXPORTED_BUFFER
+int virtio_video_cmd_resource_create(struct virtio_video *vv,
+				     uint32_t stream_id, uint32_t resource_id,
+				     uint32_t queue_type,
+				     struct virtio_video_object_entry *ents,
+				     unsigned int num_planes,
+				     struct vb2_plane *planes)
+{
+	unsigned int i = 0;
+	struct virtio_video_resource_create *req_p;
+	struct virtio_video_vbuffer *vbuf;
+
+	req_p = virtio_video_alloc_req(vv, &vbuf, sizeof(*req_p));
+	if (IS_ERR(req_p))
+		return PTR_ERR(req_p);
+
+	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_RESOURCE_CREATE);
+	req_p->hdr.stream_id = cpu_to_le32(stream_id);
+	req_p->resource_id = cpu_to_le32(resource_id);
+	req_p->queue_type = cpu_to_le32(queue_type);
+	req_p->planes_layout = cpu_to_le32(
+		VIRTIO_VIDEO_PLANES_LAYOUT_SINGLE_BUFFER);
+	req_p->num_planes = cpu_to_le32(num_planes);
+	for (i = 0; i < num_planes; i++)
+		req_p->plane_offsets[i] = planes[i].data_offset;
+
+	vbuf->data_buf = ents;
+	vbuf->data_size = sizeof(*ents);
+
+	return virtio_video_queue_cmd_buffer(vv, vbuf);
+}
+
+#else
+
 int virtio_video_cmd_resource_create(struct virtio_video *vv,
 				     uint32_t stream_id, uint32_t resource_id,
 				     uint32_t queue_type,
@@ -476,7 +515,7 @@ int virtio_video_cmd_resource_create(struct virtio_video *vv,
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 	req_p->resource_id = cpu_to_le32(resource_id);
 	req_p->queue_type = cpu_to_le32(queue_type);
-	 req_p->num_planes = cpu_to_le32(num_planes);
+	req_p->num_planes = cpu_to_le32(num_planes);
 
 	for (i = 0; i < num_planes; i++) {
 		nents += num_entry[i];
@@ -488,6 +527,7 @@ int virtio_video_cmd_resource_create(struct virtio_video *vv,
 
 	return virtio_video_queue_cmd_buffer(vv, vbuf);
 }
+#endif
 
 int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 					  struct virtio_video_stream *stream,
@@ -1009,4 +1049,3 @@ int virtio_video_cmd_set_control(struct virtio_video *vv, uint32_t stream_id,
 
 	return virtio_video_queue_cmd_buffer(vv, vbuf);
 }
-

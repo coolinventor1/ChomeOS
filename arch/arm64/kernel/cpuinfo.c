@@ -106,8 +106,7 @@ static const char *const compat_hwcap2_str[] = {
 static int c_show(struct seq_file *m, void *v)
 {
 	int i, j;
-	bool compat = IS_ENABLED(CONFIG_COMPAT) /* HACK, since our 32-bit tasks don't have PER_LINUX32... */
-		      || personality(current->personality) == PER_LINUX32;
+	bool compat = personality(current->personality) == PER_LINUX32;
 
 	for_each_online_cpu(i) {
 		struct cpuinfo_arm64 *cpuinfo = &per_cpu(cpu_data, i);
@@ -119,7 +118,12 @@ static int c_show(struct seq_file *m, void *v)
 		 * "processor".  Give glibc what it expects.
 		 */
 		seq_printf(m, "processor\t: %d\n", i);
-		if (compat)
+		/*
+		 * HACK: IS_ENABLED(CONFIG_COMPAT) in the condition is
+		 * to expose the model name to our 32-bit tasks that
+		 * don't have PER_LINUX32.
+		 */
+		if (IS_ENABLED(CONFIG_COMPAT) || compat)
 			seq_printf(m, "model name\t: ARMv8 Processor rev %d (%s)\n",
 				   MIDR_REVISION(midr), COMPAT_ELF_PLATFORM);
 

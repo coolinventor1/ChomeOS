@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c59b4782_3a04dcbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-18T22:22:38Z",
+      "side": 1,
+      "message": "You should specify this is TGL support.",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "435724c8efbd5415c375b023ee39054da98054b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4aa94b_ce6470b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-18T22:22:38Z",
+      "side": 1,
+      "message": "For all patches that you plan to revert, please add the following tag after BUG,TEST etc, rather than adding it to Commit text which is difficult to track.\n\nE.g:\n\nBUG\u003db:148460168\nTEST\u003d....\nTOREVERT: \u003cinsert_reason_here\u003e\n\nThen, we can grep for TOREVERT and find the patches.",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "435724c8efbd5415c375b023ee39054da98054b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "327cc6da_a3584c79",
         "filename": "drivers/thunderbolt/icm.c",
         "patchSetId": 2
@@ -46,6 +92,30 @@
       "revId": "435724c8efbd5415c375b023ee39054da98054b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56c42e9_6d11d34a",
+        "filename": "drivers/thunderbolt/icm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-18T22:22:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83265e6c_7a693588",
+      "range": {
+        "startLine": 2285,
+        "startChar": 22,
+        "endLine": 2285,
+        "endChar": 42
+      },
+      "revId": "435724c8efbd5415c375b023ee39054da98054b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

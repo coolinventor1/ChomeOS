@@ -719,10 +719,21 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
 	struct xhci_dequeue_state deq_state;
 
 	if (unlikely(TRB_TO_SUSPEND_PORT(le32_to_cpu(trb->generic.field[3])))) {
-		if (!xhci->devs[slot_id])
+		if (!xhci->devs[slot_id]) {
 			xhci_warn(xhci, "Stop endpoint command "
 				"completion for disabled slot %u\n",
 				slot_id);
+			return;
+		}
+		ep_index = TRB_TO_EP_INDEX(le32_to_cpu(trb->generic.field[3]));
+		ep = &xhci->devs[slot_id]->eps[ep_index];
+		if (!list_empty(&ep->cancelled_td_list))
+			xhci_warn(xhci, "Stop ep 0x%x slot %d for suspend with cancelled tds left\n",
+				  ep_index, slot_id);
+		if (!(ep->ep_state & EP_HAS_STREAMS) &&
+		    !list_empty(&ep->ring->td_list))
+			xhci_warn(xhci, "Stop ep 0x%x slot %d for suspend with pending tds leftt\n",
+				  ep_index, slot_id);
 		return;
 	}
 

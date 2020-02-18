@@ -687,6 +687,7 @@ static void __iomem *chv_padreg(struct chv_pinctrl *pctrl, unsigned offset,
 	offset = FAMILY_PAD_REGS_OFF + FAMILY_PAD_REGS_SIZE * family_no +
 		 GPIO_REGS_SIZE * pad_no;
 
+	dev_info(pctrl->dev, "chv_padreg returning %p\n",pctrl->regs + offset + reg);
 	return pctrl->regs + offset + reg;
 }
 
@@ -872,7 +873,7 @@ static int chv_gpio_request_enable(struct pinctrl_dev *pctldev,
 	void __iomem *reg;
 	u32 value;
 
-	printk(KERN_INFO "chv_gpio_request_enable\n");
+	dev_info(pctrl->dev, "chv_gpio_request_enable\n");
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
 	if (chv_pad_locked(pctrl, offset)) {
@@ -1352,6 +1353,7 @@ static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
+	printk(KERN_INFO "chv_gpio_irq_mask_unmask, pin=%d\n",pin);
 	intr_line = readl(chv_padreg(pctrl, pin, CHV_PADCTRL0));
 	intr_line &= CHV_PADCTRL0_INTSEL_MASK;
 	intr_line >>= CHV_PADCTRL0_INTSEL_SHIFT;
@@ -1591,6 +1593,7 @@ static int chv_gpio_probe(struct chv_pinctrl *pctrl, int irq)
 	}
 
 	/* Do not add GPIOs that can only generate GPEs to the IRQ domain */
+	dev_info(pctrl->dev, "pctrl->regs=%p\n", pctrl->regs);
 	for (i = 0; i < community->npins; i++) {
 		const struct pinctrl_pin_desc *desc;
 		u32 intsel;

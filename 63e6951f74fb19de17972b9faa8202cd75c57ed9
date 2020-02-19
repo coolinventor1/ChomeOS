@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b96cfa8_8ebdb489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1130284
+      },
+      "writtenOn": "2020-02-19T20:29:43Z",
+      "side": 1,
+      "message": "Please include test procedure, such as\ncd /sys/kernel/debug/ieee80211/phy1/ath10k\necho hw-restart \u003e simulate_fw_crash ; echo hard \u003e simulate_fw_crash\nVerify wlan-5000mhz interface successfully recovers from restart.",
+      "revId": "63e6951f74fb19de17972b9faa8202cd75c57ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

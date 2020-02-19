@@ -483,7 +483,7 @@ static int anx7625_dsi_video_timing_config(struct anx7625_data *ctx)
 			(n & 0xff));
 	/* diff */
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
-			MIPI_DIGITAL_ADJ_1, 0x37);
+			MIPI_DIGITAL_ADJ_1, 0x3D);
 
 	ret |= anx7625_odfc_config(ctx, post_divider - 1);
 
@@ -1744,6 +1744,133 @@ static void anx7625_bridge_mode_set(struct drm_bridge *bridge,
 	mutex_unlock(&ctx->lock);
 }
 
+static bool anx7625_bridge_mode_fixup(struct drm_bridge *bridge,
+				 const struct drm_display_mode *mode,
+				 struct drm_display_mode *adj)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+	struct device *dev = &ctx->client->dev;
+	u32 hsync, hfp, hbp, hactive, hblanking;
+	u32 adj_hsync, adj_hfp, adj_hbp, adj_hblanking, delta_adj;
+	u32 vref, adj_clock;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "drm mode fixup set\n");
+
+	mutex_lock(&ctx->lock);
+
+	hactive = mode->hdisplay;
+	hsync = mode->hsync_end - mode->hsync_start;
+	hfp = mode->hsync_start - mode->hdisplay;
+	hbp = mode->htotal - mode->hsync_end;
+	hblanking = mode->htotal - mode->hdisplay;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "before mode fixup\n");
+	DRM_DEV_DEBUG_DRIVER(dev, "hsync(%d),hfp(%d),hbp(%d),clock(%d)\n",
+			     hsync,
+			     hfp,
+			     hbp,
+			     adj->clock);
+	DRM_DEV_DEBUG_DRIVER(dev, "hsync_start(%d),hsync_end(%d),htotal(%d)\n",
+			     adj->hsync_start,
+			     adj->hsync_end,
+			     adj->htotal);
+
+	adj_hfp = hfp;
+	adj_hsync = hsync;
+	adj_hbp = hbp;
+	adj_hblanking = hblanking;
+
+	/* plus 1 if hfp is odd */
+	if (hfp & 0x1) {
+		adj_hfp = hfp + 1;
+		adj_hblanking += 1;
+	}
+
+	/* minus 1 if hbp is odd */
+	if (hbp & 0x1) {
+		adj_hbp = hbp - 1;
+		adj_hblanking -= 1;
+	}
+
+	/* plus 1 if hsync is odd */
+	if (hsync & 0x1) {
+		if (adj_hblanking < hblanking)
+			adj_hsync = hsync + 1;
+		else
+			adj_hsync = hsync - 1;
+	}
+
+	/*
+	 * once illegal timing detected, use default HFP, HSYNC, HBP
+	 */
+	if ((hblanking < HBLANKING_MIN) || (hfp < HP_MIN && hbp < HP_MIN))
+	{
+		adj_hsync = SYNC_LEN_DEF;
+		adj_hfp = HFP_HBP_DEF;
+		adj_hbp = HFP_HBP_DEF;
+		vref = adj->clock * 1000 / (adj->htotal * adj->vtotal);
+		if (hblanking < HBLANKING_MIN) {
+			delta_adj = HBLANKING_MIN - hblanking;
+			adj_clock = vref * delta_adj * adj->vtotal;
+			adj->clock += DIV_ROUND_UP(adj_clock, 1000);
+		} else {
+			delta_adj = hblanking - HBLANKING_MIN;
+			adj_clock = vref * delta_adj * adj->vtotal;
+			adj->clock -= DIV_ROUND_UP(adj_clock, 1000);
+		}
+
+		DRM_WARN("illegal hblanking timing, use default.\n");
+		DRM_WARN("hfp(%d),hbp(%d),hsync(%d).\n", hfp, hbp, hsync);
+	} else if (adj_hfp < HP_MIN) {
+		/* adjust hfp if hfp less than HP_MIN */
+		delta_adj = HP_MIN - adj_hfp;
+		adj_hfp = HP_MIN;
+
+		/*
+		 * balance total HBlanking pixel, if HBP hasn't enough space,
+		 * adjust HSYNC length, otherwize adjust HBP
+		 */
+		if ((adj_hbp - delta_adj) < HP_MIN)
+			/* hbp not enough space */
+			adj_hsync -= delta_adj;
+		else
+			adj_hbp -= delta_adj;
+	} else if (adj_hbp < HP_MIN) {
+		delta_adj = HP_MIN - adj_hbp;
+		adj_hbp = HP_MIN;
+
+		/*
+		 * balance total HBlanking pixel, if HBP hasn't enough space,
+		 * adjust HSYNC length, otherwize adjust HBP
+		 */
+		if ((adj_hfp - delta_adj) < HP_MIN)
+			/* hbp not enough space */
+			adj_hsync -= delta_adj;
+		else
+			adj_hfp -= delta_adj;
+	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "after mode fixup\n");
+	DRM_DEV_DEBUG_DRIVER(dev, "hsync(%d),hfp(%d),hbp(%d),clock(%d)\n",
+			     adj_hsync,
+			     adj_hfp,
+			     adj_hbp,
+			     adj->clock);
+
+	/* reconstruct timing */
+	adj->hsync_start = adj->hdisplay + adj_hfp;
+	adj->hsync_end = adj->hsync_start + adj_hsync;
+	adj->htotal = adj->hsync_end + adj_hbp;
+	DRM_DEV_DEBUG_DRIVER(dev, "hsync_start(%d),hsync_end(%d),htotal(%d)\n",
+			     adj->hsync_start,
+			     adj->hsync_end,
+			     adj->htotal);
+
+	mutex_unlock(&ctx->lock);
+
+	return true;
+}
+
 static void anx7625_bridge_enable(struct drm_bridge *bridge)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
@@ -1805,6 +1932,7 @@ static const struct drm_bridge_funcs anx7625_bridge_funcs = {
 	.pre_enable = anx7625_pre_enable,
 	.mode_valid = anx7625_bridge_mode_valid,
 	.mode_set = anx7625_bridge_mode_set,
+	.mode_fixup = anx7625_bridge_mode_fixup,
 	.enable = anx7625_bridge_enable,
 };
 

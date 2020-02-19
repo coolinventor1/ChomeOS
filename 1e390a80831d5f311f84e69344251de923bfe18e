@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b018a293_60abe67d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-19T23:06:40Z",
+      "side": 1,
+      "message": "This should also enable the same config in the generic chromiumos-arm64.flavour.config file. Please enable it in both files.",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "1e390a80831d5f311f84e69344251de923bfe18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

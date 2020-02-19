@@ -669,7 +669,8 @@ static int __maybe_unused spi_geni_runtime_suspend(struct device *dev)
 	if (ret)
 		return ret;
 
-	icc_set_bw(mas->se.icc_path[GENI_TO_CORE], 0, 0);
+	// icc_set_bw(mas->se.icc_path[GENI_TO_CORE], 0, 0);
+	icc_set_bw(mas->se.icc_path[GENI_TO_CORE], Bps_to_icc(1000), Bps_to_icc(1000));
 	icc_set_bw(mas->se.icc_path[CPU_TO_GENI], 0, 0);
 
 	return 0;

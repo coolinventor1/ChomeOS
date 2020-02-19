@@ -16,6 +16,24 @@
       "revId": "df57685c8b7bf2785e6e3cedfdec9b14accf4e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e509c59_301617bc",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-19T18:38:50Z",
+      "side": 1,
+      "message": "True, the PM flows will be coming in later on next Si revision for TGL and then we will add those here.",
+      "parentUuid": "a30b750c_2d45a757",
+      "revId": "df57685c8b7bf2785e6e3cedfdec9b14accf4e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

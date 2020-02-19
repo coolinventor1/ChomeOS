@@ -10,11 +10,8 @@
 #include <dt-bindings/clock/qcom,gpucc-sc7180.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/clock/qcom,videocc-sc7180.h>
-<<<<<<< HEAD
 #include <dt-bindings/interconnect/qcom,sc7180.h>
-=======
 #include <dt-bindings/interconnect/qcom,osm-l3.h>
->>>>>>> 894ac5b08c62d... WIP: arm64: dts: qcom: sc7180: Add OSM L3 interconnect provider
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/phy/phy-qcom-qusb2.h>
 #include <dt-bindings/power/qcom-aoss-qmp.h>

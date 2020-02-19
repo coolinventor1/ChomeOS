@@ -1428,15 +1428,19 @@ void iwl_mvm_rx_missed_beacons_notif(struct iwl_mvm *mvm,
 	u32 stop_trig_missed_bcon, stop_trig_missed_bcon_since_rx;
 	u32 rx_missed_bcon, rx_missed_bcon_since_rx;
 	struct ieee80211_vif *vif;
+	static uint32_t missed_beacons_instances = 0;
 	u32 id = le32_to_cpu(mb->mac_id);
 
-	IWL_DEBUG_INFO(mvm,
-		       "missed bcn mac_id=%u, consecutive=%u (%u, %u, %u)\n",
-		       le32_to_cpu(mb->mac_id),
-		       le32_to_cpu(mb->consec_missed_beacons),
-		       le32_to_cpu(mb->consec_missed_beacons_since_last_rx),
-		       le32_to_cpu(mb->num_recvd_beacons),
-		       le32_to_cpu(mb->num_expected_beacons));
+	missed_beacons_instances++;
+	IWL_ERR(mvm, "missed_beacons_instances:%d\n", missed_beacons_instances);
+
+	IWL_ERR(mvm,
+		"missed bcn mac_id=%u, consecutive=%u (%u, %u, %u)\n",
+		le32_to_cpu(mb->mac_id),
+		le32_to_cpu(mb->consec_missed_beacons),
+		le32_to_cpu(mb->consec_missed_beacons_since_last_rx),
+		le32_to_cpu(mb->num_recvd_beacons),
+		le32_to_cpu(mb->num_expected_beacons));
 
 	rcu_read_lock();
 

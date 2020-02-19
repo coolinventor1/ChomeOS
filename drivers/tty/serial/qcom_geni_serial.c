@@ -1331,7 +1331,7 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 	port->se.peak_bw_core = console ? Bps_to_icc(1000) :
 		Bps_to_icc(CORE_2X_100_MHZ);
 	port->se.avg_bw_cpu = Bps_to_icc(1000);
-	port->se.avg_bw_cpu = Bps_to_icc(1000);
+	port->se.peak_bw_cpu = Bps_to_icc(1000);
 
 	port->name = devm_kasprintf(uport->dev, GFP_KERNEL,
 			"qcom_geni_serial_%s%d",

@@ -242,6 +242,7 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 	case MI2S_PRIMARY:
 		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
 		if (++(data->pri_mi2s_clk_count) == 1) {
+			dev_info(rtd->dev, "@@ cychiang enable mclk\n");
 			snd_soc_dai_set_sysclk(cpu_dai,
 				LPASS_MCLK0,
 				DEFAULT_MCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
@@ -280,9 +281,12 @@ static void  sc7180_snd_shutdown(struct snd_pcm_substream *substream)
 	struct sc7180_snd_data *data = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
 
+	dev_info(rtd->dev, "@@ cychiang %s, data->pri_mi2s_clk_count = %d\n", __func__, data ->pri_mi2s_clk_count );
+
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
 		if (--(data->pri_mi2s_clk_count) == 0) {
+			dev_info(rtd->dev, "@@ cychiang disable mclk\n");
 			snd_soc_dai_set_sysclk(cpu_dai,
 				LPASS_MCLK0,
 				0, SNDRV_PCM_STREAM_PLAYBACK);

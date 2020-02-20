@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "77d1a3d2_d54b205d",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T07:54:44Z",
+      "side": 1,
+      "message": "Sorry, I mean the name of the second argument. The function name as of this CL sounds good to me.",
+      "parentUuid": "6ac76224_651bfe41",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a9bc3cf_384c1ae2",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 6
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "Okay. We would remove free_ctrls tag here.\nFor the above dw9768_remove(), does you mean deleting dw9768_subdev_cleanup or makig anything change?",
       "parentUuid": "49b37423_ee4fe4eb",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6e140c_7f39d5ad",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T07:54:44Z",
+      "side": 1,
+      "message": "Just generally I consider 3 lines of code not to deserve a separate function. :)",
+      "parentUuid": "f08c24b7_fe65ebee",
       "revId": "cf7580d0960879b1caea012357153efd7840abe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

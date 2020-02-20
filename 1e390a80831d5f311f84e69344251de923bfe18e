@@ -22,6 +22,30 @@
       "revId": "1e390a80831d5f311f84e69344251de923bfe18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b1e20e_c8cd3532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2020-02-20T10:12:51Z",
+      "side": 1,
+      "message": "Ok but just to understand more about this, I see everyone adding qcom configs also to generic arm64 flavour config. I understand \n in upstream it is because we want to have a single arm64 image thing, but here in chrome won\u0027t it be redundant? Probably the split config will take care of it when ARCH_QCOM\u003dn?",
+      "parentUuid": "b018a293_60abe67d",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "1e390a80831d5f311f84e69344251de923bfe18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

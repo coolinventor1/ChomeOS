@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ac76224_651bfe41",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-20T06:19:52Z",
+      "side": 1,
+      "message": "From my perspective, DAC is the short name of digital-to-analog converter.\nIn fact, here the register address that could be set is composed of DAC_MSB and DAC_LSB.\nAnd DAC data input：Positive output current \u003d D [9:0]/1023X100[mA], which still has still some relation with DAC.\nSo here I updated *_set_position to *_et_dac.\nAnyway, *_set_val should be okay.",
+      "parentUuid": "0a0a5b3e_4248303d",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a9bc3cf_384c1ae2",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-20T05:53:18Z",
       "side": 1,
       "message": "nit: Since this function is a runtime PM callback, would it make sense to rename it to dw9768_runtime_suspend?",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b3cb35_e1710b65",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-20T06:19:52Z",
+      "side": 1,
+      "message": "Sorry that I just modified the function type.\nYeah, maybe *_runtime_suspend is more proper.",
+      "parentUuid": "9a9bc3cf_384c1ae2",
       "revId": "cf7580d0960879b1caea012357153efd7840abe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "e5e71a8b_224322c9",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-20T06:19:52Z",
+      "side": 1,
+      "message": "This is clean for the last version.\nActually we add this for debug. As Menghui test ITS failed using this change.\nNext upstream version we would remove it.",
+      "parentUuid": "40123943_2d4d02ab",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f9628b3_3c130d4c",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 6
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "5beda85c_b8a55b0e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-20T06:19:52Z",
+      "side": 1,
+      "message": "yes.Copy that.",
+      "parentUuid": "3f9628b3_3c130d4c",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49b37423_ee4fe4eb",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 6
@@ -98,6 +170,24 @@
       "writtenOn": "2020-02-20T05:53:18Z",
       "side": 1,
       "message": "dw9768_subdev_cleanup() already calls this, so we would end up with a double free. I\u0027d suggest just moving the contents of dw9768_subdev_cleanup() directly here (and to dw9768_remove()) and removing that function.",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f08c24b7_fe65ebee",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2020-02-20T06:19:52Z",
+      "side": 1,
+      "message": "Okay. We would remove free_ctrls tag here.\nFor the above dw9768_remove(), does you mean deleting dw9768_subdev_cleanup or makig anything change?",
+      "parentUuid": "49b37423_ee4fe4eb",
       "revId": "cf7580d0960879b1caea012357153efd7840abe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

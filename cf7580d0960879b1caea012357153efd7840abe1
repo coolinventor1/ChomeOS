@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0a5b3e_4248303d",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "nit: Wasn\u0027t \"val\" a better name, since the parameter contains the DAC *value*?",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9bc3cf_384c1ae2",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "nit: Since this function is a runtime PM callback, would it make sense to rename it to dw9768_runtime_suspend?",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658ad239_39eb8102",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "nit: ...and dw9768_runtime_resume in case of this one?",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40123943_2d4d02ab",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "Please make sure to remove this when posting v3. :)",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9628b3_3c130d4c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "And this one.",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b37423_ee4fe4eb",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 1,
+      "message": "dw9768_subdev_cleanup() already calls this, so we would end up with a double free. I\u0027d suggest just moving the contents of dw9768_subdev_cleanup() directly here (and to dw9768_remove()) and removing that function.",
+      "revId": "cf7580d0960879b1caea012357153efd7840abe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

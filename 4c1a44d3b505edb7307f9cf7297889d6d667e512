@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33b1497c_1faf7f9e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 0,
+      "message": "Why is it okay to remove this delay?",
+      "revId": "4c1a44d3b505edb7307f9cf7297889d6d667e512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deafaa1c_215f09f8",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-20T05:53:18Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "4c1a44d3b505edb7307f9cf7297889d6d667e512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

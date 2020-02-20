@@ -16,6 +16,24 @@
       "revId": "429aeb58e5d2829fd5e5d1474eb8d7f34b8577b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90df66f_391f71cc",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2020-02-20T09:32:27Z",
+      "side": 0,
+      "message": "Running olddefconfig does the normalization here right? So are you saying that should be done separately and then add the QCOM_WDT as separate patch?",
+      "parentUuid": "ee30fe7b_d7c38555",
+      "revId": "429aeb58e5d2829fd5e5d1474eb8d7f34b8577b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

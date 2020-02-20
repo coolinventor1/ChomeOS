@@ -16,6 +16,7 @@
 		compatible = "hid-over-i2c";
 		reg = <0x2c>;
 		hid-descr-addr = <0x20>;
+		vdd-supply = <&pp3300_trackpad>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&trackpad_pins>;

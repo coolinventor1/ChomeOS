@@ -56,6 +56,15 @@
 		gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
 	};
 
+	pp3300_trackpad: pp3300_trackpad {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_trackpad";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
 	vddio_mipibrdg: vddio-mipibrdg {
 		compatible = "regulator-fixed";
 		regulator-name = "vddio_mipibrdg";
@@ -131,6 +140,7 @@
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&trackpad_pins>;
+		vcc-supply = <&pp3300_trackpad>;
 
 		interrupts-extended = <&pio 7 IRQ_TYPE_LEVEL_LOW>;
 

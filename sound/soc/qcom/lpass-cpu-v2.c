@@ -28,9 +28,7 @@ static int lpass_cpu_daiops_set_sysclk(struct snd_soc_dai *dai, int clk_id,
 {
 	struct lpass_drvdata *drvdata = snd_soc_dai_get_drvdata(dai);
 
-	dev_info(dai->dev, "%s set sysclk to %lu\n", __func__, freq);
-
-	if (freq != 19200000 && freq != 0) {
+	if (freq != 19200000 || freq != 0) {
 		dev_err(dai->dev, "invalid mclk freq = %d\n",freq);
 		return -1;
 	}

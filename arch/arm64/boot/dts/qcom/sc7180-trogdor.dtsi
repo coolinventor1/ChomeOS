@@ -598,7 +598,8 @@ hp_i2c: &i2c9 {
 
 		audio-routing =
 			"Headphone Jack", "HPOL",
-			"Headphone Jack", "HPOR";
+			"Headphone Jack", "HPOR",
+			"IN1P", "Headset Mic";
 
 		mm0-dai-link {
 			link-name = "MultiMedia0";

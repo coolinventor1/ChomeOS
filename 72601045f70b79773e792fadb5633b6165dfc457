@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d115db3_9474b149",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T19:08:08Z",
+      "side": 1,
+      "message": "Please use the tag TOREVERT: \u003cInsert reason\u003e \nafter the BUG, TEST tags to specify this as a CL to be reverted. That would be a more efficient way to track the CLs we need to revert.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "72601045f70b79773e792fadb5633b6165dfc457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c22a44_71fcbb28",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T19:08:08Z",
+      "side": 1,
+      "message": "Please remove #if-fery (especially #if 0 blocks).",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 6
+      },
+      "revId": "72601045f70b79773e792fadb5633b6165dfc457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -142,6 +142,30 @@
       "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f4f533_f91637e3",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-21T23:22:44Z",
+      "side": 1,
+      "message": "I see these definitions are already there in https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/linux/usb/typec_dp.h#n52\n\nWe can reuse that and remove these defines.",
+      "parentUuid": "fc5ae233_26c63bec",
+      "range": {
+        "startLine": 4944,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 0
+      },
+      "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

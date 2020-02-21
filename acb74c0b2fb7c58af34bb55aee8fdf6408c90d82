@@ -118,6 +118,30 @@
       "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e929f07b_a421f030",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T23:15:08Z",
+      "side": 1,
+      "message": "Who is going to be using these macros? If it\u0027s only the extcon driver then it should just be in it\u0027s own header (or defined in it\u0027s C file).\n\nBTW, these are already included here:\nhttps://elixir.bootlin.com/linux/latest/source/include/linux/usb/typec_dp.h#L52\n\nThose values can be used along with the BIT() macro.",
+      "parentUuid": "fc5ae233_26c63bec",
+      "range": {
+        "startLine": 4944,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 0
+      },
+      "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

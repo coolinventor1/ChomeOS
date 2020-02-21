@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b165d104_1cc3f8c8",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T21:08:45Z",
+      "side": 0,
+      "message": "is it alright for this to be removed?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "6bdde50f17bb23efb90aec1f68b4bb0c646a9877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

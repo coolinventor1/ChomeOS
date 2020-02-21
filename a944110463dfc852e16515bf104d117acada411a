@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0787fd32_9ffa2075",
+        "filename": "drivers/net/wireless/realtek/rtw88/vndcmd.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-02-21T23:27:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like this -- why can\u0027t we do a union of rules? Or I suppose we just have to ensure nobody incorrectly programs ACPI rules too?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "a944110463dfc852e16515bf104d117acada411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

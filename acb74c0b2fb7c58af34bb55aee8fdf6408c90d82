@@ -70,6 +70,30 @@
       "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b127896f_d6474717",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T20:11:53Z",
+      "side": 1,
+      "message": "In that case, can we use the same format (i.e hex values instead of BIT() values)?\n\nI apologize since I realize it\u0027s nitpicky, but we should try to remain as close to EC as possible (and this code is extcon-agnostic so it will not be reverted later).",
+      "parentUuid": "82452261_55a079e6",
+      "range": {
+        "startLine": 4944,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 0
+      },
+      "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

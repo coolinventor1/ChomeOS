@@ -16,6 +16,24 @@
       "revId": "a5a06d89fac0d993aeddded903f0b3930bb3f784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087c046a_f5100c56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-02-21T02:38:13Z",
+      "side": 1,
+      "message": "I guess this adding documents has no dependencies as cpuidle itself has been already existed in kernel. I backported this because crrev.com/c/1994709 has a dependency on this.",
+      "parentUuid": "22b4fb65_a4360531",
+      "revId": "a5a06d89fac0d993aeddded903f0b3930bb3f784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

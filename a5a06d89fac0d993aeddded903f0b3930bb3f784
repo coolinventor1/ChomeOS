@@ -34,6 +34,24 @@
       "revId": "a5a06d89fac0d993aeddded903f0b3930bb3f784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195e4b47_b518f3b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-21T02:39:40Z",
+      "side": 1,
+      "message": "I think hsinyi means that you can add the Cq-depend if you want the whole series to be committed atomically. I don\u0027t think it\u0027s necessary actually, as the commits should be bissectable, as they come from upstream.",
+      "parentUuid": "087c046a_f5100c56",
+      "revId": "a5a06d89fac0d993aeddded903f0b3930bb3f784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

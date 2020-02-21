@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5ebb6e_5d1bf3aa",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T19:16:31Z",
+      "side": 1,
+      "message": "I don\u0027t see these lines of code in the corresponding master EC code (https://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/master/include/ec_commands.h#5253)\n\nCan you kindly point to the EC header where this is defined? If not, do we need to add this here?",
+      "range": {
+        "startLine": 4944,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 0
+      },
+      "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

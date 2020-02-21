@@ -22,6 +22,30 @@
       "revId": "6bdde50f17bb23efb90aec1f68b4bb0c646a9877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64f5554_bee84f42",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-21T22:36:54Z",
+      "side": 0,
+      "message": "Yea. As mentioned earlier this confi option is only for Broxton SOCs\nThe same functionality is now provided by pmc_core.",
+      "parentUuid": "b165d104_1cc3f8c8",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "6bdde50f17bb23efb90aec1f68b4bb0c646a9877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

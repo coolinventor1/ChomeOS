@@ -94,6 +94,30 @@
       "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5ae233_26c63bec",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4950,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-02-21T21:51:14Z",
+      "side": 1,
+      "message": "Because the MODE_DP_PIN_* definitions come for the DP Alt Mode standard, the EC code has them defined in usb_pd.h, along with all the other VDO message definitions.\n\nThe rest of ec_commands.h are ChromeEC defined entities.  Is there somewhere else in the kernel code where it would make sense to add the MODE_DP_PIN_* definitions so that ec_commands.h stays more in sync?  Is there a header file that defines structures from the USB PD and associated specifications?",
+      "parentUuid": "b127896f_d6474717",
+      "range": {
+        "startLine": 4944,
+        "startChar": 0,
+        "endLine": 4950,
+        "endChar": 0
+      },
+      "revId": "acb74c0b2fb7c58af34bb55aee8fdf6408c90d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

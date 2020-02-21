@@ -46,6 +46,30 @@
       "revId": "1e390a80831d5f311f84e69344251de923bfe18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98bd334_ad30f696",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-21T01:53:19Z",
+      "side": 1,
+      "message": "The arm64 config is a \"generic\" config that can be used to make sure everything builds together across all arm64 platforms. It\u0027s not about collecting things that are set when ARCH_QCOM\u003dn.",
+      "parentUuid": "a3b1e20e_c8cd3532",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "1e390a80831d5f311f84e69344251de923bfe18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

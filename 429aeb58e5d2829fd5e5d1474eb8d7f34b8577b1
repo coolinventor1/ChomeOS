@@ -34,6 +34,24 @@
       "revId": "429aeb58e5d2829fd5e5d1474eb8d7f34b8577b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1d87079_d506a5e9",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-21T01:53:19Z",
+      "side": 0,
+      "message": "Yes, make that another CL before this one.",
+      "parentUuid": "a90df66f_391f71cc",
+      "revId": "429aeb58e5d2829fd5e5d1474eb8d7f34b8577b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

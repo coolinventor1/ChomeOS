@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aafba820_4e1d7f51",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-24T11:33:01Z",
+      "side": 1,
+      "message": "I know nothing about this code, but this looks like dangerous out of bound writes?\n\nAre we sure that bs-\u003eva always has an extra 5 bytes available at the end?",
+      "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

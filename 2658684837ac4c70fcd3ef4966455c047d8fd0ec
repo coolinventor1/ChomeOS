@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b5ee456_4028a65c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1362396
+      },
+      "writtenOn": "2020-02-24T12:38:57Z",
+      "side": 1,
+      "message": "Hi Dongchun,\nCould we increase this steps to value like 64 to improve open/close performance?\nThe value 16 impacts performance of preview start \u0026 sensor switch quite a lot.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "2658684837ac4c70fcd3ef4966455c047d8fd0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

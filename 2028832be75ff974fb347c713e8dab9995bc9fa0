@@ -34,6 +34,41 @@
       "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5db6608_1bb81f97",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-02-24T13:05:13Z",
+      "side": 1,
+      "message": "Also I don\u0027t see how this is necessary at all. These bytes are written identically every time we call vpu_dec_start. Can\u0027t we just make the firmware behave as if they were always present?",
+      "parentUuid": "0c72471f_061a5b43",
+      "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665c7582_9af52bbd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-02-24T13:05:13Z",
+      "side": 1,
+      "message": "Good call moving this, but this should be a separate CL.",
+      "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

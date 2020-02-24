@@ -732,7 +732,10 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	int pipe = priv->num_pipes;
 	int ret;
 	int i;
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
 	bool has_ctm = false;
+=======
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 	uint gamma_lut_size = 0;
 
 	if (!path)
@@ -785,6 +788,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		mtk_crtc->ddp_comp[i] = comp;
 
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
 		if (comp->funcs) {
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
@@ -792,6 +796,10 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			if (comp->funcs->gamma_set)
 				gamma_lut_size = MTK_LUT_SIZE;
 		}
+=======
+		if (comp->funcs && comp->funcs->gamma_set)
+			gamma_lut_size = MTK_LUT_SIZE;
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
@@ -812,6 +820,14 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 				NULL, pipe);
 	if (ret < 0)
 		return ret;
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
+=======
+
+	if (gamma_lut_size)
+		drm_mode_crtc_set_gamma_size(&mtk_crtc->base, gamma_lut_size);
+	drm_crtc_enable_color_mgmt(&mtk_crtc->base, 0, false, gamma_lut_size);
+	priv->num_pipes++;
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 
 	if (gamma_lut_size)
 		drm_mode_crtc_set_gamma_size(&mtk_crtc->base, gamma_lut_size);

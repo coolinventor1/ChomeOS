@@ -83,6 +83,10 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 {
 	unsigned long flags;
 	struct rtc_device *rtc = to_rtc_device(dev);
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
+=======
+	struct wakeup_source *__ws;
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 	struct platform_device *pdev;
 	int ret = 0;
 
@@ -94,13 +98,23 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 	if (!device_may_wakeup(rtc->dev.parent))
 		return -1;
 
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
 	pdev = platform_device_register_data(dev, "alarmtimer",
 					     PLATFORM_DEVID_AUTO, NULL, 0);
 	if (!IS_ERR(pdev))
 		device_init_wakeup(&pdev->dev, true);
+=======
+	__ws = wakeup_source_register(dev, "alarmtimer");
+	pdev = platform_device_register_data(dev, "alarmtimer",
+					     PLATFORM_DEVID_AUTO, NULL, 0);
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 
 	spin_lock_irqsave(&rtcdev_lock, flags);
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
 	if (!IS_ERR(pdev) && !rtcdev) {
+=======
+	if (__ws && !IS_ERR(pdev) && !rtcdev) {
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 		if (!try_module_get(rtc->owner)) {
 			ret = -1;
 			goto unlock;
@@ -109,6 +123,11 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 		rtcdev = rtc;
 		/* hold a reference so it doesn't go away */
 		get_device(dev);
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
+=======
+		ws = __ws;
+		__ws = NULL;
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 		pdev = NULL;
 	} else {
 		ret = -1;
@@ -117,6 +136,10 @@ unlock:
 	spin_unlock_irqrestore(&rtcdev_lock, flags);
 
 	platform_device_unregister(pdev);
+<<<<<<< HEAD   (e51b36 UPSTREAM: powercap/intel_rapl: add support for TigerLake Mob)
+=======
+	wakeup_source_unregister(__ws);
+>>>>>>> BRANCH (f22dcb Linux 5.4.22)
 
 	return ret;
 }

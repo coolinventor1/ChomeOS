@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c48bae2_a690974e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "Line over 80 characters.",
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e2f892_57a6073d",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "nit: We should wrap to new line here, before \"__func__\".",
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84825ec_219703e9",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "Could we just always run this code, without checking the condition, to avoid the extra I2C transfer and simplify the sequence?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 55
+      },
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42acbd83_7abdc209",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "nit: Should wrap this line too.",
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fc8f2c_0710a9e9",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "nit: Should be wrapped into a multi-line comment.",
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec85e507_c8253927",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "nit: Please wrap to new line. (Honoring the multi-line style comment like below.)\n\n/*\n * Line 1.\n * Line 2.\n */",
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62f2d6a_79c19a58",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-24T07:39:42Z",
+      "side": 1,
+      "message": "nit: The other wait of t_OPR has + 100. It probably doesn\u0027t matter for correctness, but better to use the same value consistently. I\u0027d go with 100 to shorten the worst case initialization time.",
+      "range": {
+        "startLine": 263,
+        "startChar": 49,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "888249279a3339e671102439ab6c2bae000561c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

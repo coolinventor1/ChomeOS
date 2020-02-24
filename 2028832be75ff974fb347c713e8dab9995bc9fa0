@@ -16,6 +16,24 @@
       "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c72471f_061a5b43",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-02-24T11:43:28Z",
+      "side": 1,
+      "message": "Should allocate enough buffer size for output buffer(bs). For decoder hw, need to use extra 256 bytes for output buffer(bs).",
+      "parentUuid": "aafba820_4e1d7f51",
+      "revId": "2028832be75ff974fb347c713e8dab9995bc9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

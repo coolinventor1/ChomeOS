@@ -72,6 +72,7 @@ static const struct snd_kcontrol_new controls[] = {
 static const struct snd_kcontrol_new m98360a_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
+	SOC_DAPM_PIN_SWITCH("Spk"),
 };
 
 static const struct snd_soc_dapm_widget widgets[] = {
@@ -101,6 +102,15 @@ static const struct snd_soc_dapm_widget max98373_widgets[] = {
 static const struct snd_soc_dapm_route max98373_map[] = {
 	{ "Left Spk", NULL, "Left BE_OUT" },
 	{ "Right Spk", NULL, "Right BE_OUT" },
+};
+
+/* For MAX98360A amp */
+static const struct snd_soc_dapm_widget max98360a_widgets[] = {
+	SND_SOC_DAPM_SPK("Spk", NULL),
+};
+
+static const struct snd_soc_dapm_route max98360a_map[] = {
+	{"Spk", NULL, "Speaker"},
 };
 
 static struct snd_soc_jack headset;
@@ -146,17 +156,24 @@ static int da7219_codec_init(struct snd_soc_pcm_runtime *rtd)
 
 static int speaker_amp_init(struct snd_soc_pcm_runtime *rtd)
 {
-	int ret;
+	const struct snd_soc_dapm_widget *snd_widget = max98373_widgets;
+	const struct snd_soc_dapm_route *snd_route = max98373_map;
+	int ret, size = 2;
+
+	/* sof- prefix is added to the card name */
+	if (!strcmp(rtd->card->name, "sof-da7219max98360a")) {
+		snd_widget = max98360a_widgets;
+		snd_route = max98360a_map;
+		size = 1;
+	}
 
 	/* Add widgets */
-	ret = snd_soc_dapm_new_controls(&rtd->card->dapm, max98373_widgets,
-					ARRAY_SIZE(max98373_widgets));
+	ret = snd_soc_dapm_new_controls(&rtd->card->dapm, snd_widget, size);
 	if (ret)
 		return ret;
 
 	/* Add routes */
-	return snd_soc_dapm_add_routes(&rtd->card->dapm, max98373_map,
-				       ARRAY_SIZE(max98373_map));
+	return snd_soc_dapm_add_routes(&rtd->card->dapm, snd_route, size);
 }
 
 static int ssp1_hw_params(struct snd_pcm_substream *substream,
@@ -249,8 +266,9 @@ SND_SOC_DAILINK_DEF(ssp1_amps,
 	DAILINK_COMP_ARRAY(
 	/* Left */	COMP_CODEC(MAXIM_DEV0_NAME, MAX98373_CODEC_DAI),
 	/* Right */	COMP_CODEC(MAXIM_DEV1_NAME, MAX98373_CODEC_DAI)));
-/* For the driver-less spk amp */
-SND_SOC_DAILINK_DEF(dummy, DAILINK_COMP_ARRAY(COMP_DUMMY()));
+
+SND_SOC_DAILINK_DEF(ssp1_m98360a,
+	DAILINK_COMP_ARRAY(COMP_CODEC("MX98360A:00", "HiFi")));
 
 SND_SOC_DAILINK_DEF(dmic_pin,
 	DAILINK_COMP_ARRAY(COMP_CPU("DMIC01 Pin")));
@@ -383,7 +401,8 @@ static int audio_probe(struct platform_device *pdev)
 			.no_pcm = 1,
 			.dpcm_playback = 1,
 			.ignore_pmdown_time = 1,
-			SND_SOC_DAILINK_REG(ssp1_pin, dummy, platform) };
+			.init = speaker_amp_init,
+			SND_SOC_DAILINK_REG(ssp1_pin, ssp1_m98360a, platform) };
 	}
 
 	INIT_LIST_HEAD(&ctx->hdmi_pcm_list);

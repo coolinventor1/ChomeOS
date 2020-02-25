@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a759de85_52db32e3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-25T23:02:50Z",
+      "side": 1,
+      "message": "EC_USB3_PORT_SHIFT",
+      "range": {
+        "startLine": 345,
+        "startChar": 50,
+        "endLine": 345,
+        "endChar": 51
+      },
+      "revId": "fb444eca90041d5082a25eedc34b2fee1450c190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

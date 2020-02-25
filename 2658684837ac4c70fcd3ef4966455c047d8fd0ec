@@ -22,6 +22,30 @@
       "revId": "2658684837ac4c70fcd3ef4966455c047d8fd0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab5975d_fca36eee",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1362396
+      },
+      "writtenOn": "2020-02-25T06:55:58Z",
+      "side": 1,
+      "message": "When set to 64, there is still a little sound when move lens back to 0 position.",
+      "parentUuid": "1b5ee456_4028a65c",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "2658684837ac4c70fcd3ef4966455c047d8fd0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

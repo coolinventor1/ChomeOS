@@ -16,6 +16,24 @@
       "revId": "6f51f48d1657f832602fb992d8e1d4377d66a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354e4286_f9bd5c96",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-25T00:07:03Z",
+      "side": 1,
+      "message": "That was to align the code with the code in the upstream kernel.",
+      "parentUuid": "c68e3479_e183da62",
+      "revId": "6f51f48d1657f832602fb992d8e1d4377d66a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

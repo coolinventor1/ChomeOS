@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f23297a0_7d9b56a9",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5512,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-25T22:53:51Z",
+      "side": 1,
+      "message": "It looks like this would be better placed in the CL which adds EC_CMD_LOCATE_CHIP, since that is going to be reverted.",
+      "range": {
+        "startLine": 5509,
+        "startChar": 0,
+        "endLine": 5512,
+        "endChar": 28
+      },
+      "revId": "633821ada38e225a4ed9e80142d569d0214fcb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

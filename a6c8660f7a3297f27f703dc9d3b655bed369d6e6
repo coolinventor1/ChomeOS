@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbbcb57b_89d0ccf8",
+        "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2020-02-25T00:09:30Z",
+      "side": 1,
+      "message": "GPIOs L_BKLTEN, L_BKLTCTL, L_VDDEN, SYS_PWROK, SYS_RESETB, MKL_RSTB are not defined. Any reason? They are part of community 4 GPIOs. I am seeing these GPIOs listed in the EDS.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 12
+      },
+      "revId": "a6c8660f7a3297f27f703dc9d3b655bed369d6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

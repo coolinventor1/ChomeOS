@@ -69,6 +69,30 @@
       "revId": "2658684837ac4c70fcd3ef4966455c047d8fd0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634a9e91_466a5dea",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-02-25T07:31:48Z",
+      "side": 1,
+      "message": "Yeah, thinking about the physics, it should be fine. However, for some reason other drivers seem to be doing this in steps.\n\nI\u0027d suggest leaving this out for v3, double checking with the vendor and then creating a separate patch to change this if we confirm it\u0027s correct. WDYT?",
+      "parentUuid": "d38ed211_8971e0c4",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 2
+      },
+      "revId": "2658684837ac4c70fcd3ef4966455c047d8fd0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

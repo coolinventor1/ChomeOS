@@ -34,6 +34,24 @@
       "revId": "6f51f48d1657f832602fb992d8e1d4377d66a43f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d872e7_17c34adc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-25T00:10:12Z",
+      "side": 1,
+      "message": "Gotcha, thanks.",
+      "parentUuid": "354e4286_f9bd5c96",
+      "revId": "6f51f48d1657f832602fb992d8e1d4377d66a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

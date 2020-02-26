@@ -22,6 +22,76 @@
 
 #include "extcon-tcss-cros-ec.h"
 
+static const u8 tcss_requests[] = {
+	TO_REQ(PMC_IPC_DIS_REQ_RES),
+	TO_REQ(PMC_IPC_CONN_REQ_RES),
+	TO_REQ(PMC_IPC_SFMODE_REQ_RES),
+	TO_REQ(PMC_IPC_ALTMODE_REQ_RES),
+	TO_REQ(PMC_IPC_HPD_REQ_RES),
+};
+
+/*
+ * TCSS state transition diagram
+ *                  Open
+ *                /|\/|\/|\
+ *                /   |   \
+ *               /    |    \
+ *          Connect/  |     \         __Detach__
+ *         Disonnect Disconnect      /          \
+ *            /       |       \     /            \
+ *           /        |        \   /              \
+ *         \|/        |       \|/\|/              |
+ *           USB      |     Alternate            HPD
+ *          /|\       |       /|\  \             /|\
+ *           \        |        /    \            /
+ *            \       |       /      \__Attach__/
+ *           Safe/    |      /
+ *            USB     |  Alternate
+ *               \    |    /
+ *               \|/  |   /
+ *                   Safe
+ *
+ * This look up table retrieves the request given previous mode and
+ * the next mode.
+ * [Previous mode] [next mode]
+ */
+static const u8 tcss_mode_states[][PMC_IPC_TOTAL_MODES] = {
+	[PMC_IPC_DISCONNECT_MODE] = {
+		[PMC_IPC_DISCONNECT_MODE] = 0,
+		[PMC_IPC_USB_MODE] = TO_REQ(PMC_IPC_CONN_REQ_RES),
+		[PMC_IPC_SAFE_MODE] = TO_REQ(PMC_IPC_CONN_REQ_RES) |
+					TO_REQ(PMC_IPC_SFMODE_REQ_RES),
+		[PMC_IPC_ALT_MODE] = TO_REQ(PMC_IPC_CONN_REQ_RES) |
+					TO_REQ(PMC_IPC_SFMODE_REQ_RES) |
+					TO_REQ(PMC_IPC_ALTMODE_REQ_RES),
+	},
+
+	[PMC_IPC_USB_MODE] = {
+		[PMC_IPC_DISCONNECT_MODE] = TO_REQ(PMC_IPC_DIS_REQ_RES),
+		[PMC_IPC_USB_MODE] = 0,
+		[PMC_IPC_SAFE_MODE] = TO_REQ(PMC_IPC_SFMODE_REQ_RES),
+		[PMC_IPC_ALT_MODE] = TO_REQ(PMC_IPC_SFMODE_REQ_RES) |
+					TO_REQ(PMC_IPC_ALTMODE_REQ_RES),
+	},
+
+	[PMC_IPC_SAFE_MODE] = {
+		[PMC_IPC_DISCONNECT_MODE] = TO_REQ(PMC_IPC_DIS_REQ_RES),
+		[PMC_IPC_USB_MODE] = TO_REQ(PMC_IPC_CONN_REQ_RES),
+		[PMC_IPC_SAFE_MODE] = 0,
+		[PMC_IPC_ALT_MODE] = TO_REQ(PMC_IPC_ALTMODE_REQ_RES),
+	},
+
+	[PMC_IPC_ALT_MODE] = {
+		[PMC_IPC_DISCONNECT_MODE] = TO_REQ(PMC_IPC_DIS_REQ_RES),
+		[PMC_IPC_USB_MODE] = TO_REQ(PMC_IPC_DIS_REQ_RES) |
+					TO_REQ(PMC_IPC_CONN_REQ_RES),
+		[PMC_IPC_SAFE_MODE] = TO_REQ(PMC_IPC_DIS_REQ_RES) |
+					TO_REQ(PMC_IPC_CONN_REQ_RES) |
+					TO_REQ(PMC_IPC_SFMODE_REQ_RES),
+		[PMC_IPC_ALT_MODE] = TO_REQ(PMC_IPC_ALTMODE_REQ_RES),
+	},
+};
+
 /**
  * cros_ec_pd_command() - Send a command to the EC.
  * @info: pointer to struct cros_ec_tcss_info
@@ -299,23 +369,18 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 	if (!mux_data || !tcss_req)
 		return;
 
-	if (mux_data->dp)
+	if (mux_data->dp) {
 		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_DP;
-	else if (mux_data->tbt || mux_data->usb4)
+
+		if (mux_data->dp_mode <= BIT(DP_PIN_ASSIGN_F))
+			tcss_req[5] = ffs(mux_data->dp_mode);
+
+		tcss_req[5] |= mux_data->hpd_lvl ?
+		       PMC_IPC_ALTMODE_REQ_MODE_HPD_HIGH : 0;
+	} else if (mux_data->tbt || mux_data->usb4) {
 		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_TBT_USB4;
 
-	tcss_req[4] = MUX_DATA_CONN_INFO(mux_data);
-
-	if (mux_data->dp_mode <= BIT(DP_PIN_ASSIGN_F))
-		tcss_req[5] = ffs(mux_data->dp_mode);
-
-	tcss_req[5] |= mux_data->hpd_lvl ?
-		       PMC_IPC_ALTMODE_REQ_MODE_HPD_HIGH : 0;
-
-	if (!mux_data->tbt && !mux_data->usb4)
-		return;
-
-	tcss_req[6] = (mux_data->tbt_type ?
+		tcss_req[6] = (mux_data->tbt_type ?
 		       PMC_IPC_ALTMODE_REQ_MODE_TBT_TYPE : 0) |
 		      (mux_data->optical_cable ?
 		       PMC_IPC_ALTMODE_REQ_MODE_TBT_CABLE_TYPE : 0) |
@@ -324,12 +389,15 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 		      (mux_data->usb4 ?
 		       PMC_IPC_ALTMODE_REQ_MODE_USB4_CONN : 0);
 
-	if (mux_data->tbt_usb4_cable_speed <= USBC_CABLE_USB32_GEN2)
-		tcss_req[7] = (mux_data->tbt_usb4_cable_speed <<
+		if (mux_data->tbt_usb4_cable_speed <= USBC_CABLE_USB32_GEN2)
+			tcss_req[7] = (mux_data->tbt_usb4_cable_speed <<
 			       PMC_IPC_ALTMODE_REQ_MODE_CABLE_SPEED_SHIFT);
 
-	tcss_req[7] |= (mux_data->tbt_usb4_cable_gen <<
+		tcss_req[7] |= (mux_data->tbt_usb4_cable_gen <<
 			PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
+	}
+
+	tcss_req[4] = MUX_DATA_CONN_INFO(mux_data);
 }
 
 static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,

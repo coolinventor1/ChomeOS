@@ -140,6 +140,29 @@
       "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4733153f_558036af",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-26T22:40:18Z",
+      "side": 1,
+      "message": "goto can be used here, while removing the above error message (since that\u0027s printed in the goto label.",
+      "range": {
+        "startLine": 413,
+        "startChar": 3,
+        "endLine": 413,
+        "endChar": 15
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

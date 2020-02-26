@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92efbeb1_a991e4a3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-26T19:30:18Z",
+      "side": 1,
+      "message": "please stick to one type.\n\nHere you do ret \u003c 0 (which I think is better because errno is \u003c 0)\n\nand in other places ret \u003e\u003d 0",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a42283_56171812",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-26T19:30:18Z",
+      "side": 1,
+      "message": "you have an err: label, please use it",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 14
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070a91f6_f8b81ec6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-26T19:30:18Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 14
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

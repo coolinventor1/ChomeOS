@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9853400e_5eca8993",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-26T00:54:27Z",
+      "side": 1,
+      "message": "all bool variables assignment need to be\n!!(flags \u0026 MACRO)",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "088397d4380b3429c90c2e3d59cbceaa5e6154a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

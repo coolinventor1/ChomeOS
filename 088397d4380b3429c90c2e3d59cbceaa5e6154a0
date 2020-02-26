@@ -46,6 +46,30 @@
       "revId": "088397d4380b3429c90c2e3d59cbceaa5e6154a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2e462f_7d0c3fd3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-26T01:14:12Z",
+      "side": 1,
+      "message": "While at it, will group the bool and non-bool variables together.",
+      "parentUuid": "2ffad0b2_29d359bf",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "088397d4380b3429c90c2e3d59cbceaa5e6154a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -303,23 +303,18 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 	if (!mux_data || !tcss_req)
 		return;
 
-	if (mux_data->dp)
+	if (mux_data->dp) {
 		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_DP;
-	else if (mux_data->tbt || mux_data->usb4)
+
+		if (mux_data->dp_mode <= BIT(DP_PIN_ASSIGN_F))
+			tcss_req[5] = ffs(mux_data->dp_mode);
+
+		tcss_req[5] |= mux_data->hpd_lvl ?
+		       PMC_IPC_ALTMODE_REQ_MODE_HPD_HIGH : 0;
+	} else if (mux_data->tbt || mux_data->usb4) {
 		tcss_req[1] |= PMC_IPC_ALTMODE_REQ_MODE_TBT_USB4;
 
-	tcss_req[4] = MUX_DATA_CONN_INFO(mux_data);
-
-	if (mux_data->dp_mode <= BIT(DP_PIN_ASSIGN_F))
-		tcss_req[5] = ffs(mux_data->dp_mode);
-
-	tcss_req[5] |= mux_data->hpd_lvl ?
-		       PMC_IPC_ALTMODE_REQ_MODE_HPD_HIGH : 0;
-
-	if (!mux_data->tbt && !mux_data->usb4)
-		return;
-
-	tcss_req[6] = (mux_data->tbt_type ?
+		tcss_req[6] = (mux_data->tbt_type ?
 		       PMC_IPC_ALTMODE_REQ_MODE_TBT_TYPE : 0) |
 		      (mux_data->optical_cable ?
 		       PMC_IPC_ALTMODE_REQ_MODE_TBT_CABLE_TYPE : 0) |
@@ -328,12 +323,15 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 		      (mux_data->usb4 ?
 		       PMC_IPC_ALTMODE_REQ_MODE_USB4_CONN : 0);
 
-	if (mux_data->tbt_usb4_cable_speed <= USBC_CABLE_USB32_GEN2)
-		tcss_req[7] = (mux_data->tbt_usb4_cable_speed <<
+		if (mux_data->tbt_usb4_cable_speed <= USBC_CABLE_USB32_GEN2)
+			tcss_req[7] = (mux_data->tbt_usb4_cable_speed <<
 			       PMC_IPC_ALTMODE_REQ_MODE_CABLE_SPEED_SHIFT);
 
-	tcss_req[7] |= (mux_data->tbt_usb4_cable_gen <<
+		tcss_req[7] |= (mux_data->tbt_usb4_cable_gen <<
 			PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
+	}
+
+	tcss_req[4] = MUX_DATA_CONN_INFO(mux_data);
 }
 
 static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
@@ -342,8 +340,9 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
 	struct device *dev = info->dev;
 	u32 write_size, tcss_res;
-	u8 tcss_req[8] = { 0 };
+	u8 tcss_req[8] = { 0 }, tcss_status;
 	int ret;
+	bool retry = true;
 
 	tcss_req[0] = req_type | tcss_info->usb3_port << EC_USB3_PORT_SHIFT;
 
@@ -382,6 +381,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 		goto err;
 	}
 
+retry:
 	ret = intel_scu_ipc_dev_command(info->scu, PMC_IPC_USBC_CMD_ID, 0,
 					tcss_req, write_size, &tcss_res,
 					sizeof(tcss_res));
@@ -391,33 +391,38 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	}
 	dev_dbg(dev, "tcss_res=0x%x", tcss_res);
 
+	if ((tcss_res & PMC_IPC_CONN_RES_REQ_MASK) != req_type)
+		goto err;
+	if ((tcss_res & PMC_IPC_CONN_RES_USB3_PORT_MASK) !=
+	    (tcss_info->usb3_port << PMC_IPC_CONN_RES_USB3_PORT_SHIFT))
+		goto err;
+
 	switch (req_type) {
 	case PMC_IPC_CONN_REQ_RES:
 	case PMC_IPC_DIS_REQ_RES:
-		if ((tcss_res & PMC_IPC_CONN_RES_REQ_MASK) != req_type)
-			goto err;
-		if ((tcss_res & PMC_IPC_CONN_RES_USB3_PORT_MASK) !=
-		    (tcss_info->usb3_port << PMC_IPC_CONN_RES_USB3_PORT_SHIFT))
-			goto err;
 		if ((tcss_res & PMC_IPC_CONN_RES_USB2_PORT_MASK) !=
 		    (tcss_info->usb2_port << PMC_IPC_CONN_RES_USB2_PORT_SHIFT))
 			goto err;
-		if (tcss_res & PMC_IPC_CONN_DIS_RES_STATUS_MASK)
-			goto err;
+		tcss_status = PMC_IPC_CONN_DIS_RES_STATUS(tcss_res);
 		break;
 	case PMC_IPC_SFMODE_REQ_RES:
 	case PMC_IPC_ALTMODE_REQ_RES:
 	case PMC_IPC_HPD_REQ_RES:
-		if (((tcss_res & PMC_IPC_CONN_RES_REQ_MASK) != req_type) ||
-		    ((tcss_res & PMC_IPC_CONN_RES_USB3_PORT_MASK) !=
-		     (tcss_info->usb3_port <<
-		      PMC_IPC_CONN_RES_USB3_PORT_SHIFT)) ||
-		    (tcss_res & PMC_IPC_SAFE_ALT_HPD_RES_STATUS_MASK))
-			goto err;
+		tcss_status = PMC_IPC_SAFE_ALT_HPD_RES_STATUS(tcss_res);
 		break;
 	}
 
-	return 0;
+	if (tcss_status == TCSS_STATUS_UNSUCCESS_RETRY) {
+		if (retry == true) {
+			retry = false;
+			goto retry;
+		}
+		goto err;
+	}
+
+	if (tcss_status == TCSS_STATUS_SUCCESS)
+		return 0;
+
 err:
 	dev_err(dev, "PMC TCSS req %d failed\n", req_type);
 	return -EIO;

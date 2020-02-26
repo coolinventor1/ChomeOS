@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f4a0356_25190e01",
+        "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-02-26T01:49:30Z",
+      "side": 1,
+      "message": "I am curious: Why is JSP using the gpio_base whereas TGL doesn\u0027t use it: https://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/a45e28da9d456a26470aaa80ed594dbffe30ffc7/drivers/pinctrl/intel/pinctrl-tigerlake.c?pli\u003d1#24\n\nI remember CNL used gpio_base as well and it was mostly motivated by what Windows is doing: https://lore.kernel.org/patchwork/patch/855244/\n\nI would expect that kernel driver for recent Intel platforms would be more consistent?",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "a6c8660f7a3297f27f703dc9d3b655bed369d6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbbcb57b_89d0ccf8",
         "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
         "patchSetId": 1

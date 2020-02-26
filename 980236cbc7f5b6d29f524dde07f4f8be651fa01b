@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "545a2ccb_184fb71d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-26T19:43:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92efbeb1_a991e4a3",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 13
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1a42283_56171812",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "078183b5_ede146a4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-26T19:43:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1a42283_56171812",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 14
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "070a91f6_f8b81ec6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae331111_85680731",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-26T19:43:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "070a91f6_f8b81ec6",
+      "range": {
+        "startLine": 386,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 14
+      },
+      "revId": "980236cbc7f5b6d29f524dde07f4f8be651fa01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

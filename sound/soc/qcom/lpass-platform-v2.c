@@ -521,7 +521,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
 	irqreturn_t ret = IRQ_NONE;
 	int rv;
 
-	if (interrupts & LPAIF_IRQ_PER(chan)) {
+	if (interrupts & LPAIF_IRQ_PER(chan) || (interrupts & (1<<15))) {
 
 		rv = regmap_write(drvdata->lpaif_map,
 				LPASS_LPAIF_IRQ_CLEAR,
@@ -535,7 +535,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
 		ret = IRQ_HANDLED;
 	}
 
-	if (interrupts & LPAIF_IRQ_XRUN(chan)) {
+	if (interrupts & LPAIF_IRQ_XRUN(chan) || (interrupts & (1<<16))) {
 
 		rv = regmap_write(drvdata->lpaif_map,
 				LPASS_LPAIF_IRQ_CLEAR,
@@ -550,7 +550,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
 		ret = IRQ_HANDLED;
 	}
 
-	if (interrupts & LPAIF_IRQ_ERR(chan)) {
+	if (interrupts & LPAIF_IRQ_ERR(chan) || (interrupts & (1<<17))) {
 
 		rv = regmap_write(drvdata->lpaif_map,
 				LPASS_LPAIF_IRQ_CLEAR,

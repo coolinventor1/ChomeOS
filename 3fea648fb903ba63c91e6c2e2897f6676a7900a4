@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e3c7d24_a6f7d3ea",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-26T06:19:30Z",
+      "side": 1,
+      "message": "Should this be a pdc interrupt?",
+      "range": {
+        "startLine": 1198,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 45
+      },
+      "revId": "3fea648fb903ba63c91e6c2e2897f6676a7900a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe67272_a20bcc5e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-26T06:19:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to match previous sandboxes. Not sure what\u0027s going on. It would also be nice to use \u003c\u003e around phandle specifier pairs so that we don\u0027t have to split up the units in our minds.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 3,
+        "endLine": 1228,
+        "endChar": 39
+      },
+      "revId": "3fea648fb903ba63c91e6c2e2897f6676a7900a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed9a8b4_8aa22fcb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-02-26T06:19:30Z",
+      "side": 1,
+      "message": "This needs to be 0x8000",
+      "range": {
+        "startLine": 1259,
+        "startChar": 25,
+        "endLine": 1259,
+        "endChar": 30
+      },
+      "revId": "3fea648fb903ba63c91e6c2e2897f6676a7900a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

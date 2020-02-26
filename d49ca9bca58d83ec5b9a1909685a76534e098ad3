@@ -16,6 +16,24 @@
       "revId": "d49ca9bca58d83ec5b9a1909685a76534e098ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc8bf2a_2002318e",
+        "filename": "sound/soc/sof/intel/hda-dsp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-02-26T21:20:04Z",
+      "side": 0,
+      "message": "Ack. Will work on this to resolve.",
+      "parentUuid": "f6400e4d_07930692",
+      "revId": "d49ca9bca58d83ec5b9a1909685a76534e098ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

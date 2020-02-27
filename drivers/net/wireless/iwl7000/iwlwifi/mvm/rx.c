@@ -596,17 +596,28 @@ static void iwl_mvm_stat_iterator(void *_data, u8 *mac,
 	if (iwl_mvm_has_new_rx_stats_api(mvm)) {
 		struct mvm_statistics_general *general =
 			data->general;
-
-		mvmvif->beacon_stats.num_beacons =
+		u32 new_num_beacons =
 			le32_to_cpu(general->beacon_counter[vif_id]);
+
+		if (new_num_beacons == 0) {
+			IWL_ERR(mvm, "newAPI: num_beacons: %d -> 0\n",
+				mvmvif->beacon_stats.num_beacons);
+		}
+		mvmvif->beacon_stats.num_beacons = new_num_beacons;
 		mvmvif->beacon_stats.avg_signal =
 			-general->beacon_average_energy[vif_id];
 	} else {
 		struct mvm_statistics_general_v8 *general =
 			data->general;
-
-		mvmvif->beacon_stats.num_beacons =
+		u32 new_num_beacons =
 			le32_to_cpu(general->beacon_counter[vif_id]);
+
+		if (new_num_beacons == 0) {
+			IWL_ERR(mvm, "oldAPI: num_beacons: %d -> 0\n",
+				mvmvif->beacon_stats.num_beacons);
+		}
+
+		mvmvif->beacon_stats.num_beacons = new_num_beacons;
 		mvmvif->beacon_stats.avg_signal =
 			-general->beacon_average_energy[vif_id];
 	}
@@ -618,7 +629,7 @@ static void iwl_mvm_stat_iterator(void *_data, u8 *mac,
 		return;
 
 	if (sig == 0) {
-		IWL_DEBUG_RX(mvm, "RSSI is 0 - skip signal based decision\n");
+		IWL_ERR(mvm, "RSSI is 0 - skip signal based decision\n");
 		return;
 	}
 

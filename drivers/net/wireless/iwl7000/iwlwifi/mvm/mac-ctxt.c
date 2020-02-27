@@ -64,6 +64,7 @@
 
 #include <linux/etherdevice.h>
 #include <net/mac80211.h>
+#include "iwl-debug.h"
 #include "iwl-io.h"
 #include "iwl-prph.h"
 #include "fw-api.h"
@@ -1430,14 +1431,17 @@ void iwl_mvm_rx_missed_beacons_notif(struct iwl_mvm *mvm,
 	u32 rx_missed_bcon, rx_missed_bcon_since_rx;
 	struct ieee80211_vif *vif;
 	u32 id = le32_to_cpu(mb->mac_id);
+	static u32 missed_beacon_instances;
 
-	IWL_DEBUG_INFO(mvm,
-		       "missed bcn mac_id=%u, consecutive=%u (%u, %u, %u)\n",
-		       le32_to_cpu(mb->mac_id),
-		       le32_to_cpu(mb->consec_missed_beacons),
-		       le32_to_cpu(mb->consec_missed_beacons_since_last_rx),
-		       le32_to_cpu(mb->num_recvd_beacons),
-		       le32_to_cpu(mb->num_expected_beacons));
+	IWL_ERR(mvm,
+		"missed bcn mac_id=%u, consecutive=%u (%u, %u, %u)\n",
+		le32_to_cpu(mb->mac_id),
+		le32_to_cpu(mb->consec_missed_beacons),
+		le32_to_cpu(mb->consec_missed_beacons_since_last_rx),
+		le32_to_cpu(mb->num_recvd_beacons),
+		le32_to_cpu(mb->num_expected_beacons));
+	missed_beacon_instances++;
+	IWL_ERR(mvm, "missed_beacon_instances: %d\n", missed_beacon_instances);
 
 	rcu_read_lock();
 

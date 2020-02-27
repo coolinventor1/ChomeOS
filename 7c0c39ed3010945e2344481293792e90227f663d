@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78e82360_0ac6605f",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/mac-ctxt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2020-02-27T20:56:49Z",
+      "side": 1,
+      "message": "this is misleading, since we commented out the firmware dump below.",
+      "range": {
+        "startLine": 1440,
+        "startChar": 3,
+        "endLine": 1440,
+        "endChar": 16
+      },
+      "revId": "7c0c39ed3010945e2344481293792e90227f663d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -661,6 +661,7 @@ void __hci_req_update_eir(struct hci_request *req)
 void hci_req_add_le_scan_disable(struct hci_request *req)
 {
 	struct hci_dev *hdev = req->hdev;
+	u8 enable;
 
 	/* Early exit if we've frozen filters for suspend*/
 	if (hdev->freeze_filters) {
@@ -683,6 +684,10 @@ void hci_req_add_le_scan_disable(struct hci_request *req)
 		hci_req_add(req, HCI_OP_LE_SET_SCAN_ENABLE, sizeof(cp), &cp);
 	}
 
+	enable = 0;
+	hci_req_add(req, HCI_OP_LE_SET_ADDR_RESOLV_ENABLE, sizeof(enable),
+		    &enable);
+
 	/* It is possible that the only HCI command built into the command queue
 	 * is HCI_OP_LE_SET_SCAN_ENABLE. If the only command is skipped
 	 * at run time in hci_core.c:hci_cmd_work(), the corresponding event
@@ -701,8 +706,25 @@ static void del_from_white_list(struct hci_request *req, bdaddr_t *bdaddr,
 	cp.bdaddr_type = bdaddr_type;
 	bacpy(&cp.bdaddr, bdaddr);
 
-	BT_DBG("Remove %pMR (0x%x) from whitelist", &cp.bdaddr, cp.bdaddr_type);
+	BT_DBG("abshack: Remove %pMR (0x%x) from whitelist", &cp.bdaddr, cp.bdaddr_type);
 	hci_req_add(req, HCI_OP_LE_DEL_FROM_WHITE_LIST, sizeof(cp), &cp);
+}
+
+static void del_from_irk_offload(struct hci_request *req, bdaddr_t *bdaddr,
+				u8 bdaddr_type)
+{
+	struct hci_dev *hdev = req->hdev;
+	struct hci_cp_le_del_from_resolv_list cp;
+
+	/* Only del if supported */
+	if (!hci_dev_test_flag(hdev, HCI_IRK_OFFLOAD))
+		return;
+
+	cp.bdaddr_type = bdaddr_type;
+	bacpy(&cp.bdaddr, bdaddr);
+
+	BT_WARN("abshack: Remove %pMR (0x%x) from irk offload", &cp.bdaddr, cp.bdaddr_type);
+	hci_req_add(req, HCI_OP_LE_DEL_FROM_RESOLV_LIST, sizeof(cp), &cp);
 }
 
 /* Adds connection to white list if needed. On error, returns -1 */
@@ -712,7 +734,8 @@ static int add_to_white_list(struct hci_request *req,
 {
 	struct hci_cp_le_add_to_white_list cp;
 	struct hci_dev *hdev = req->hdev;
-	bool allow_rpa = !!(flags & LE_SCAN_FLAG_ALLOW_RPA);
+	bool allow_rpa = hci_dev_test_flag(hdev, HCI_IRK_OFFLOAD) ||
+			 !!(flags & LE_SCAN_FLAG_ALLOW_RPA);
 	bool suspend = !!(flags & LE_SCAN_FLAG_SUSPEND);
 
 	/* Already in white list */
@@ -739,8 +762,54 @@ static int add_to_white_list(struct hci_request *req,
 	cp.bdaddr_type = params->addr_type;
 	bacpy(&cp.bdaddr, &params->addr);
 
-	BT_DBG("Add %pMR (0x%x) to whitelist", &cp.bdaddr, cp.bdaddr_type);
+	BT_WARN("abshack: Add %pMR (0x%x) to whitelist", &cp.bdaddr, cp.bdaddr_type);
 	hci_req_add(req, HCI_OP_LE_ADD_TO_WHITE_LIST, sizeof(cp), &cp);
+
+	return 0;
+}
+
+static int add_to_irk_offload(struct hci_request *req,
+			     struct hci_conn_params *params, u8 *num_entries,
+			     u8 flags)
+{
+	struct hci_cp_le_add_to_resolv_list cp;
+	struct hci_dev *hdev = req->hdev;
+	bool suspend = !!(flags & LE_SCAN_FLAG_SUSPEND);
+	struct smp_irk *irk;
+
+	/* Only add if it's supported */
+	if (!hci_dev_test_flag(hdev, HCI_IRK_OFFLOAD))
+		return 0;
+
+	/* If it's in whitelist, it's in irk offload. */
+	if (hci_bdaddr_list_lookup(&hdev->le_resolv_list, &params->addr,
+				   params->addr_type))
+		return 0;
+
+	if (*num_entries >= hdev->le_resolv_list_size)
+		return -1;
+
+	/* If no irk is found, no need to write it to resolv list. */
+	irk = hci_find_irk_by_addr(hdev, &params->addr, params->addr_type);
+	if (!irk)
+		return 0;
+
+	/* During suspend, only wakeable devices can be in resolv list */
+	if (suspend && !hci_bdaddr_list_lookup(&hdev->wakeable, &params->addr,
+					       params->addr_type))
+		return 0;
+
+	*num_entries += 1;
+	cp.bdaddr_type = params->addr_type;
+	bacpy(&cp.bdaddr, &params->addr);
+
+	/* TODO: Only copy peer address. Leave local blank. This needs to change
+	 * before it's upstreamed. */
+	memcpy(&cp.peer_irk[0], &irk->val[0], 16);
+	memcpy(&cp.local_irk[0], &hdev->irk[0], 16);
+
+	BT_WARN("abshack1: Add %pMR (0x%x) to irk offload", &cp.bdaddr, cp.bdaddr_type);
+	hci_req_add(req, HCI_OP_LE_ADD_TO_RESOLV_LIST, sizeof(cp), &cp);
 
 	return 0;
 }
@@ -751,7 +820,9 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 	struct hci_conn_params *params;
 	struct bdaddr_list *b;
 	u8 white_list_entries = 0;
-	bool allow_rpa = !!(flags & LE_SCAN_FLAG_ALLOW_RPA);
+	u8 irk_entries = 0;
+	bool allow_rpa = hci_dev_test_flag(hdev, HCI_IRK_OFFLOAD) ||
+			 !!(flags & LE_SCAN_FLAG_ALLOW_RPA);
 	bool suspend = !!(flags & LE_SCAN_FLAG_SUSPEND);
 	bool wakeable, pend_conn, pend_report;
 
@@ -780,6 +851,8 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 			if (!wakeable) {
 				del_from_white_list(req, &b->bdaddr,
 						    b->bdaddr_type);
+				del_from_irk_offload(req, &b->bdaddr,
+						     b->bdaddr_type);
 				continue;
 			}
 		} else {
@@ -789,6 +862,8 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 			if (!pend_conn && !pend_report) {
 				del_from_white_list(req, &b->bdaddr,
 						    b->bdaddr_type);
+				del_from_irk_offload(req, &b->bdaddr,
+						     b->bdaddr_type);
 				continue;
 			}
 
@@ -801,6 +876,7 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 		}
 
 		white_list_entries++;
+		irk_entries++;
 	}
 
 	/* Since all no longer valid white list entries have been
@@ -816,6 +892,8 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 	list_for_each_entry(params, &hdev->pend_le_conns, action) {
 		if (add_to_white_list(req, params, &white_list_entries, flags))
 			return 0x00;
+		if (add_to_irk_offload(req, params, &irk_entries, flags))
+			return 0x00;
 	}
 
 	/* After adding all new pending connections, walk through
@@ -824,6 +902,8 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 	 */
 	list_for_each_entry(params, &hdev->pend_le_reports, action) {
 		if (add_to_white_list(req, params, &white_list_entries, flags))
+			return 0x00;
+		if (add_to_irk_offload(req, params, &irk_entries, flags))
 			return 0x00;
 	}
 
@@ -836,6 +916,10 @@ static u8 update_white_list(struct hci_request *req, u8 flags)
 		list_for_each_entry(params, &hdev->le_conn_params, list) {
 			if (add_to_white_list(req, params, &white_list_entries,
 					      flags))
+				return 0x00;
+
+			if (add_to_irk_offload(req, params, &irk_entries,
+					       flags))
 				return 0x00;
 		}
 	}
@@ -937,6 +1021,7 @@ void __hci_req_add_le_passive_scan(struct hci_request *req, u8 flags)
 	u8 own_addr_type;
 	u8 filter_policy;
 	u8 window, interval;
+	u8 enable;
 
 	/* We allow whitelisting even with RPAs in suspend. In the worst case,
 	 * we won't be able to wake from devices that use the privacy1.2
@@ -982,6 +1067,11 @@ void __hci_req_add_le_passive_scan(struct hci_request *req, u8 flags)
 	    (hdev->le_features[0] & HCI_LE_EXT_SCAN_POLICY))
 		filter_policy |= 0x02;
 
+	if (hci_dev_test_flag(hdev, HCI_IRK_OFFLOAD))
+		filter_policy |= 0x02;
+
+	BT_WARN("abshack: Filter policy is %u", filter_policy);
+
 	if (flags & LE_SCAN_FLAG_SUSPEND) {
 		window = LE_SUSPEND_SCAN_WINDOW;
 		interval = LE_SUSPEND_SCAN_INTERVAL;
@@ -989,6 +1079,11 @@ void __hci_req_add_le_passive_scan(struct hci_request *req, u8 flags)
 		window = hdev->le_scan_window;
 		interval = hdev->le_scan_interval;
 	}
+
+	BT_WARN("abshack: Enable irk offload");
+	enable = 1;
+	hci_req_add(req, HCI_OP_LE_SET_ADDR_RESOLV_ENABLE, sizeof(enable),
+		    &enable);
 
 	BT_DBG("LE passive scan with whitelist = %d", filter_policy);
 	hci_req_start_scan(req, LE_SCAN_PASSIVE, interval, window,

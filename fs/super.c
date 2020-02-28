@@ -799,8 +799,7 @@ cancel_readonly:
 	return retval;
 }
 
-static void do_emergency_remount(struct work_struct *work)
-{
+void do_force_remount_sb_all(void) {
 	struct super_block *sb, *p = NULL;
 
 	spin_lock(&sb_lock);
@@ -826,6 +825,11 @@ static void do_emergency_remount(struct work_struct *work)
 	if (p)
 		__put_super(p);
 	spin_unlock(&sb_lock);
+}
+
+static void do_emergency_remount(struct work_struct *work)
+{
+	do_force_remount_sb_all();
 	kfree(work);
 	printk("Emergency Remount complete\n");
 }

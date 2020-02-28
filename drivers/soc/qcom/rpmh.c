@@ -12,6 +12,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/psci.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
@@ -174,25 +175,30 @@ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
 			struct rpmh_request *rpm_msg)
 {
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
-	int ret = -EINVAL;
+	int ret = 0;
 	struct cache_req *req;
 	int i;
 
 	rpm_msg->msg.state = state;
 
-	/* Cache the request in our store and link the payload */
-	for (i = 0; i < rpm_msg->msg.num_cmds; i++) {
-		req = cache_rpm_request(ctrlr, state, &rpm_msg->msg.cmds[i]);
-		if (IS_ERR(req))
-			return PTR_ERR(req);
+	if (psci_has_osi_support()) {
+		/* Cache the request in our store and link the payload */
+		for (i = 0; i < rpm_msg->msg.num_cmds; i++) {
+			req = cache_rpm_request(ctrlr, state,
+						&rpm_msg->msg.cmds[i]);
+			if (IS_ERR(req))
+				return PTR_ERR(req);
+		}
 	}
-
-	rpm_msg->msg.state = state;
 
 	if (state == RPMH_ACTIVE_ONLY_STATE) {
 		WARN_ON(irqs_disabled());
 		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msg->msg);
 	} else {
+		if (!psci_has_osi_support())
+			ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
+						       &rpm_msg->msg);
+
 		/* Clean up our call by spoofing tx_done */
 		ret = 0;
 		rpmh_tx_done(&rpm_msg->msg, ret);
@@ -380,23 +386,34 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 		cmd += n[i];
 	}
 
-	if (state != RPMH_ACTIVE_ONLY_STATE) {
+	if (state != RPMH_ACTIVE_ONLY_STATE && psci_has_osi_support()) {
 		cache_batch(ctrlr, req);
 		return 0;
 	}
 
 	for (i = 0; i < count; i++) {
-		struct completion *compl = &compls[i];
+		if (state == RPMH_ACTIVE_ONLY_STATE) {
+			struct completion *compl = &compls[i];
 
-		init_completion(compl);
-		rpm_msgs[i].completion = compl;
-		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msgs[i].msg);
+			init_completion(compl);
+			rpm_msgs[i].completion = compl;
+			ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr),
+						 &rpm_msgs[i].msg);
+		} else {
+			ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
+						       &rpm_msgs[i].msg);
+		}
+
 		if (ret) {
 			pr_err("Error(%d) sending RPMH message addr=%#x\n",
 			       ret, rpm_msgs[i].msg.cmds[0].addr);
 			break;
 		}
 	}
+
+	/* Seems we don't get completions for non active-only */
+	if (state != RPMH_ACTIVE_ONLY_STATE)
+		goto exit;
 
 	time_left = RPMH_TIMEOUT_MS;
 	while (i--) {

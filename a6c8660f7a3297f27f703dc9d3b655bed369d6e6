@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df7c558d_5f62d1bb",
+        "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2020-02-28T01:11:25Z",
+      "side": 1,
+      "message": "Hi Furquan,\n\nIt is a initial work in progress patch. will be fixed in the upstream revision and structure should be same as TGL.\nwe have pushed it here to enable the PO.",
+      "parentUuid": "8f4a0356_25190e01",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "a6c8660f7a3297f27f703dc9d3b655bed369d6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbbcb57b_89d0ccf8",
         "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a6c8660f7a3297f27f703dc9d3b655bed369d6e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c085e401_2da5fb7f",
+        "filename": "drivers/pinctrl/intel/pinctrl-jasperlake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2020-02-28T01:11:25Z",
+      "side": 1,
+      "message": "Hi Karthik\n\nIt is a initial work in progress patch. will be fixed in the upstream revision.\nwe have pushed it here to enable the PO.",
+      "parentUuid": "fbbcb57b_89d0ccf8",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 12
+      },
+      "revId": "a6c8660f7a3297f27f703dc9d3b655bed369d6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -634,6 +634,15 @@ static int hci_init3_req(struct hci_request *req, unsigned long opt)
 		if (hdev->le_features[0] & HCI_LE_DATA_LEN_EXT)
 			events[0] |= 0x40;	/* LE Data Length Change */
 
+		/* If the controller supports the Privacy features, set the
+		 * correct dev flags.
+		 */
+		if (hdev->le_features[0] & HCI_LE_PRIVACY) {
+			hci_dev_set_flag(hdev, HCI_IRK_OFFLOAD);
+			BT_WARN("abshack: IRK offload is enabled");
+		}
+
+
 		/* If the controller supports Extended Scanner Filter
 		 * Policies, enable the correspondig event.
 		 */

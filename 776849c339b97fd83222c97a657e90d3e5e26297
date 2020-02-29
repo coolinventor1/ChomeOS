@@ -22,6 +22,30 @@
       "revId": "776849c339b97fd83222c97a657e90d3e5e26297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52dbdb87_8d4cb7d1",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-29T01:20:31Z",
+      "side": 1,
+      "message": "The previous checks didn\u0027t allow the notifier chain to be called.\n\nEC generates USB mux events when there are Type-C events (plug and unplug).\n\nIf the PD notifier driver can be used, we can revert this patch.\nOtherwise, this has to be properly handled in this driver, working in conjunction with EC.",
+      "parentUuid": "8b0f5dc4_46295c51",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 66
+      },
+      "revId": "776849c339b97fd83222c97a657e90d3e5e26297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

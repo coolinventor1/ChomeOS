@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
+
+# enable debug message
+ccflags-y += -DDEBUG
+
 snd-soc-hsw-rt5640-objs := hsw_rt5640.o
 snd-soc-sst-bdw-rt5650-mach-objs := bdw-rt5650.o
 snd-soc-sst-bdw-rt5677-mach-objs := bdw-rt5677.o

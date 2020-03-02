@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
+
+# enable debug message
+ccflags-y += -DDEBUG
+
 snd-soc-sst-dsp-objs := sst-dsp.o
 snd-soc-sst-ipc-objs := sst-ipc.o
 snd-soc-acpi-intel-match-objs := soc-acpi-intel-byt-match.o soc-acpi-intel-cht-match.o \

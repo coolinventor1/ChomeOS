@@ -16,6 +16,7 @@
  *			Wu Fengguang <wfg@linux.intel.com>
  */
 
+#define DEBUG
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pci.h>
@@ -1705,6 +1706,7 @@ static void sync_eld_via_acomp(struct hda_codec *codec,
 {
 	struct hdmi_spec *spec = codec->spec;
 	struct hdmi_eld *eld = &spec->temp_eld;
+	struct hda_pcm *pcm = NULL;
 	struct snd_jack *jack = NULL;
 	bool changed;
 	int size;
@@ -1732,6 +1734,16 @@ static void sync_eld_via_acomp(struct hda_codec *codec,
 		eld->eld_valid = false;
 		eld->eld_size = 0;
 	}
+
+	if (per_pin->pcm_idx >= 0 && per_pin->pcm_idx < spec->pcm_used)
+		pcm = get_pcm_rec(spec, per_pin->pcm_idx);
+
+	if (!eld->monitor_present || !eld->eld_valid)
+		codec_dbg(codec, "%s: disconnect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
+	if (eld->monitor_present && eld->eld_valid)
+		codec_dbg(codec, "%s: connect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
 
 	/* pcm_idx >=0 before update_eld() means it is in monitor
 	 * disconnected event. Jack must be fetched before update_eld()
@@ -2898,6 +2910,7 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	int dev_id = pipe;
 
 	pin_nid = intel_port2pin(codec, port);
+	codec_dbg(codec, "%s: for pin:%d port=%d\n", __func__, pin_nid, pipe);
 	if (!pin_nid)
 		return;
 	/* skip notification during system suspend (but not in runtime PM);

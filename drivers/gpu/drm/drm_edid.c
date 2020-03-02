@@ -28,6 +28,7 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define DEBUG
 #include <linux/hdmi.h>
 #include <linux/i2c.h>
 #include <linux/kernel.h>
@@ -1932,6 +1933,20 @@ out:
 	return NULL;
 }
 
+static void print_edid(struct drm_connector *connector, char *override,
+		       u8 *edid)
+{
+	char prefix_str[32];
+
+	if (!edid)
+		return;
+
+	snprintf(prefix_str, 32, "EDID(%s%s): ", connector->name, override);
+
+	print_hex_dump_debug(prefix_str, DUMP_PREFIX_OFFSET, 16, 1, edid,
+			     (edid[0x7e] + 1) * EDID_LENGTH, false);
+}
+
 /**
  * drm_do_get_edid - get EDID data using a custom EDID block read function
  * @connector: connector we're probing
@@ -1962,8 +1977,10 @@ struct edid *drm_do_get_edid(struct drm_connector *connector,
 	struct edid *override;
 
 	override = drm_get_override_edid(connector);
-	if (override)
+	if (override) {
+		print_edid(connector, "-OR", (u8 *)override);
 		return override;
+	}
 
 	edid = (u8 *)drm_do_get_edid_base_block(connector, get_edid_block, data);
 	if (!edid)
@@ -1971,8 +1988,10 @@ struct edid *drm_do_get_edid(struct drm_connector *connector,
 
 	/* if there's no extensions or no connector, we're done */
 	valid_extensions = edid[0x7e];
-	if (valid_extensions == 0)
+	if (valid_extensions == 0) {
+		print_edid(connector, "", edid);
 		return (struct edid *)edid;
+	}
 
 	new = krealloc(edid, (valid_extensions + 1) * EDID_LENGTH, GFP_KERNEL);
 	if (!new)
@@ -2020,6 +2039,8 @@ struct edid *drm_do_get_edid(struct drm_connector *connector,
 		kfree(edid);
 		edid = new;
 	}
+
+	print_edid(connector, "", edid);
 
 	return (struct edid *)edid;
 

@@ -1620,8 +1620,14 @@ static inline void tcp_write_queue_purge(struct sock *sk)
 	struct sk_buff *skb;
 
 	tcp_chrono_stop(sk, TCP_CHRONO_BUSY);
-	while ((skb = __skb_dequeue(&sk->sk_write_queue)) != NULL)
+	while ((skb = __skb_dequeue(&sk->sk_write_queue)) != NULL){
+		pr_err("%s(%d) %pK just got unlinked %pF %pF %pF\n",
+				 __func__, __LINE__, skb,
+				__builtin_return_address(0),
+				__builtin_return_address(1),
+				__builtin_return_address(2));
 		sk_wmem_free_skb(sk, skb);
+	}
 	sk_mem_reclaim(sk);
 	tcp_clear_all_retrans_hints(tcp_sk(sk));
 	tcp_init_send_head(sk);
@@ -1712,6 +1718,7 @@ static inline struct sk_buff *tcp_rtx_queue_tail(const struct sock *sk)
 
 static inline void __tcp_add_write_queue_tail(struct sock *sk, struct sk_buff *skb)
 {
+	pr_err("%s(%d) next: %pK next->prev: %pK\n", __func__, __LINE__, skb, skb->prev);
 	__skb_queue_tail(&sk->sk_write_queue, skb);
 }
 

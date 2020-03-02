@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ba3a7f71_f74851d8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-03-02T22:05:05Z",
+      "side": 1,
+      "message": "I checked the sandbox, this line was changed by \"arm64: dts: qcom: sc7180: Fixup mss clks to use entire regspace\", I guess we should squash that into this patch.",
+      "parentUuid": "ffe67272_a20bcc5e",
+      "range": {
+        "startLine": 1227,
+        "startChar": 3,
+        "endLine": 1228,
+        "endChar": 39
+      },
+      "revId": "3fea648fb903ba63c91e6c2e2897f6676a7900a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ed9a8b4_8aa22fcb",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2020-02-26T06:19:30Z",
       "side": 1,
       "message": "This needs to be 0x8000",
+      "range": {
+        "startLine": 1259,
+        "startChar": 25,
+        "endLine": 1259,
+        "endChar": 30
+      },
+      "revId": "3fea648fb903ba63c91e6c2e2897f6676a7900a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f775f9b_ff0fa232",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-03-02T22:05:05Z",
+      "side": 1,
+      "message": "ok, that\u0027s also done by \"arm64: dts: qcom: sc7180: Fixup mss clks to use entire regspace\" in the sandbox.",
+      "parentUuid": "5ed9a8b4_8aa22fcb",
       "range": {
         "startLine": 1259,
         "startChar": 25,

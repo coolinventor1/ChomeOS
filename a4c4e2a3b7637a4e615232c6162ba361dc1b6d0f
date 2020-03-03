@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b292508_edf0ad93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T01:38:33Z",
+      "side": 1,
+      "message": "extcon",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "a4c4e2a3b7637a4e615232c6162ba361dc1b6d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171196ad_576b9ce1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T01:38:33Z",
+      "side": 1,
+      "message": "Can be removed so that patch subject starts with an active verb",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "a4c4e2a3b7637a4e615232c6162ba361dc1b6d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be6affa_a5019586",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T01:38:33Z",
+      "side": 1,
+      "message": "TOREVERT label after this",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "a4c4e2a3b7637a4e615232c6162ba361dc1b6d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471057ec_9472f2da",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T01:38:33Z",
+      "side": 1,
+      "message": "Indentation (checkpatch?)",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "a4c4e2a3b7637a4e615232c6162ba361dc1b6d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d77787_73af888f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T01:38:33Z",
+      "side": 1,
+      "message": "Can we check and return for errors, so we don\u0027t have to add more indentation? (as in cros_ec_pd_get_num_ports())",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "a4c4e2a3b7637a4e615232c6162ba361dc1b6d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

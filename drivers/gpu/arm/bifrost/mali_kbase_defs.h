@@ -49,7 +49,7 @@
 #include <linux/file.h>
 #include <linux/sizes.h>
 
-#ifdef CONFIG_MALI_BUSLOG
+#ifdef CONFIG_MALI_BIFROST_BUSLOG
 #include <linux/bus_logger.h>
 #endif
 
@@ -63,9 +63,9 @@
 #include <linux/debugfs.h>
 #endif				/* CONFIG_DEBUG_FS */
 
-#ifdef CONFIG_MALI_DEVFREQ
+#ifdef CONFIG_MALI_BIFROST_DEVFREQ
 #include <linux/devfreq.h>
-#endif /* CONFIG_MALI_DEVFREQ */
+#endif /* CONFIG_MALI_BIFROST_DEVFREQ */
 
 #include <linux/clk.h>
 #include <linux/regulator/consumer.h>
@@ -77,16 +77,16 @@
 #endif
 
 /** Enable SW tracing when set */
-#ifdef CONFIG_MALI_MIDGARD_ENABLE_TRACE
+#ifdef CONFIG_MALI_BIFROST_ENABLE_TRACE
 #define KBASE_TRACE_ENABLE 1
 #endif
 
 #ifndef KBASE_TRACE_ENABLE
-#ifdef CONFIG_MALI_DEBUG
+#ifdef CONFIG_MALI_BIFROST_DEBUG
 #define KBASE_TRACE_ENABLE 1
 #else
 #define KBASE_TRACE_ENABLE 0
-#endif				/* CONFIG_MALI_DEBUG */
+#endif				/* CONFIG_MALI_BIFROST_DEBUG */
 #endif				/* KBASE_TRACE_ENABLE */
 
 /** Dump Job slot trace on error (only active if KBASE_TRACE_ENABLE != 0) */
@@ -621,7 +621,7 @@ struct kbase_jd_atom {
 	struct sync_fence *fence;
 	struct sync_fence_waiter sync_waiter;
 #endif				/* CONFIG_SYNC */
-#if defined(CONFIG_MALI_DMA_FENCE) || defined(CONFIG_SYNC_FILE)
+#if defined(CONFIG_MALI_BIFROST_DMA_FENCE) || defined(CONFIG_SYNC_FILE)
 	struct {
 		/* Use the functions/API defined in mali_kbase_fence.h to
 		 * when working with this sub struct */
@@ -687,7 +687,7 @@ struct kbase_jd_atom {
 		 */
 		atomic_t dep_count;
 	} dma_fence;
-#endif /* CONFIG_MALI_DMA_FENCE || CONFIG_SYNC_FILE*/
+#endif /* CONFIG_MALI_BIFROST_DMA_FENCE || CONFIG_SYNC_FILE*/
 
 	/* Note: refer to kbasep_js_atom_retained_state, which will take a copy of some of the following members */
 	enum base_jd_event_code event_code;
@@ -1538,7 +1538,7 @@ struct kbase_device {
 	char devname[DEVNAME_SIZE];
 	u32  id;
 
-#ifdef CONFIG_MALI_NO_MALI
+#ifdef CONFIG_MALI_BIFROST_NO_MALI
 	void *model;
 	struct kmem_cache *irq_slab;
 	struct workqueue_struct *irq_workq;
@@ -1546,7 +1546,7 @@ struct kbase_device {
 	atomic_t serving_gpu_irq;
 	atomic_t serving_mmu_irq;
 	spinlock_t reg_op_lock;
-#endif	/* CONFIG_MALI_NO_MALI */
+#endif	/* CONFIG_MALI_BIFROST_NO_MALI */
 
 	struct kbase_pm_device_data pm;
 	struct kbasep_js_device_data js_data;
@@ -1612,7 +1612,7 @@ struct kbase_device {
 	struct list_head        kctx_list;
 	struct mutex            kctx_list_lock;
 
-#ifdef CONFIG_MALI_DEVFREQ
+#ifdef CONFIG_MALI_BIFROST_DEVFREQ
 	struct devfreq_dev_profile devfreq_profile;
 	struct devfreq *devfreq;
 	unsigned long current_freqs[BASE_MAX_NR_CLOCKS_REGULATORS];
@@ -1652,7 +1652,7 @@ struct kbase_device {
 		bool force_fallback_model;
 	} ipa;
 #endif /* CONFIG_DEVFREQ_THERMAL */
-#endif /* CONFIG_MALI_DEVFREQ */
+#endif /* CONFIG_MALI_BIFROST_DEVFREQ */
 	unsigned long previous_frequency;
 
 	atomic_t job_fault_debug;
@@ -1661,9 +1661,9 @@ struct kbase_device {
 	struct dentry *mali_debugfs_directory;
 	struct dentry *debugfs_ctx_directory;
 
-#ifdef CONFIG_MALI_DEBUG
+#ifdef CONFIG_MALI_BIFROST_DEBUG
 	u64 debugfs_as_read_bitmap;
-#endif /* CONFIG_MALI_DEBUG */
+#endif /* CONFIG_MALI_BIFROST_DEBUG */
 
 	wait_queue_head_t job_fault_wq;
 	wait_queue_head_t job_fault_resume_wq;
@@ -1722,7 +1722,7 @@ struct kbase_device {
 
 	bool protected_mode_support;
 
-#ifdef CONFIG_MALI_BUSLOG
+#ifdef CONFIG_MALI_BIFROST_BUSLOG
 	struct bus_logger_client *buslogger;
 #endif
 
@@ -1737,7 +1737,7 @@ struct kbase_device {
 	/* See KBASE_SERIALIZE_* for details */
 	u8 serialize_jobs;
 
-#ifdef CONFIG_MALI_CINSTR_GWT
+#ifdef CONFIG_MALI_BIFROST_CINSTR_GWT
 	u8 backup_serialize_jobs;
 #endif
 
@@ -2182,12 +2182,12 @@ struct kbase_context {
 
 	struct list_head waiting_soft_jobs;
 	spinlock_t waiting_soft_jobs_lock;
-#ifdef CONFIG_MALI_DMA_FENCE
+#ifdef CONFIG_MALI_BIFROST_DMA_FENCE
 	struct {
 		struct list_head waiting_resource;
 		struct workqueue_struct *wq;
 	} dma_fence;
-#endif /* CONFIG_MALI_DMA_FENCE */
+#endif /* CONFIG_MALI_BIFROST_DMA_FENCE */
 
 	int as_nr;
 
@@ -2257,7 +2257,7 @@ struct kbase_context {
 
 	u8 trim_level;
 
-#ifdef CONFIG_MALI_CINSTR_GWT
+#ifdef CONFIG_MALI_BIFROST_CINSTR_GWT
 	bool gwt_enabled;
 
 	bool gwt_was_enabled;
@@ -2271,7 +2271,7 @@ struct kbase_context {
 	s16 atoms_count[KBASE_JS_ATOM_SCHED_PRIO_COUNT];
 };
 
-#ifdef CONFIG_MALI_CINSTR_GWT
+#ifdef CONFIG_MALI_BIFROST_CINSTR_GWT
 /**
  * struct kbasep_gwt_list_element - Structure used to collect GPU
  *                                  write faults.

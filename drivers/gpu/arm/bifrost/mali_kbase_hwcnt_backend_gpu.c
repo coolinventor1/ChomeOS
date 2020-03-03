@@ -26,7 +26,7 @@
 #include "mali_kbase.h"
 #include "mali_kbase_pm_ca.h"
 #include "mali_kbase_hwaccess_instr.h"
-#ifdef CONFIG_MALI_NO_MALI
+#ifdef CONFIG_MALI_BIFROST_NO_MALI
 #include "backend/gpu/mali_kbase_model_dummy.h"
 #endif
 
@@ -356,7 +356,7 @@ static int kbasep_hwcnt_backend_gpu_create(
 	if (!backend->cpu_dump_va)
 		goto alloc_error;
 
-#ifdef CONFIG_MALI_NO_MALI
+#ifdef CONFIG_MALI_BIFROST_NO_MALI
 	/* The dummy model needs the CPU mapping. */
 	gpu_model_set_dummy_prfcnt_base_cpu(backend->cpu_dump_va);
 #endif
@@ -447,7 +447,7 @@ static int kbasep_hwcnt_backend_gpu_info_create(
 
 	info->kbdev = kbdev;
 
-#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY
+#ifdef CONFIG_MALI_BIFROST_PRFCNT_SET_SECONDARY
 	info->use_secondary = true;
 #else
 	info->use_secondary = false;

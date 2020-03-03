@@ -45,7 +45,7 @@
 
 #include <linux/of.h>
 
-#ifdef CONFIG_MALI_CORESTACK
+#ifdef CONFIG_MALI_BIFROST_CORESTACK
 bool corestack_driver_control = true;
 #else
 bool corestack_driver_control; /* Default value of 0/false */
@@ -58,7 +58,7 @@ MODULE_PARM_DESC(corestack_driver_control,
 		"to the Mali GPU is known to be problematic.");
 KBASE_EXPORT_TEST_API(corestack_driver_control);
 
-#ifdef CONFIG_MALI_PLATFORM_POWER_DOWN_ONLY
+#ifdef CONFIG_MALI_BIFROST_PLATFORM_POWER_DOWN_ONLY
 bool platform_power_down_only = true;
 #else
 bool platform_power_down_only; /* Default value of 0/false */

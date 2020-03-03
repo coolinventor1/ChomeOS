@@ -17,49 +17,49 @@
 bob_defaults {
     name: "mali_kbase_shared_config_defaults",
     no_mali: {
-        kbuild_options: ["CONFIG_MALI_NO_MALI=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_NO_MALI=y"],
     },
     mali_real_hw: {
-        kbuild_options: ["CONFIG_MALI_REAL_HW=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_REAL_HW=y"],
     },
     mali_devfreq: {
-        kbuild_options: ["CONFIG_MALI_DEVFREQ=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_DEVFREQ=y"],
     },
     mali_midgard_dvfs: {
-        kbuild_options: ["CONFIG_MALI_MIDGARD_DVFS=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_DVFS=y"],
     },
     mali_debug: {
-        kbuild_options: ["CONFIG_MALI_DEBUG=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_DEBUG=y"],
     },
     buslog: {
-        kbuild_options: ["CONFIG_MALI_BUSLOG=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_BUSLOG=y"],
     },
     cinstr_job_dump: {
-        kbuild_options: ["CONFIG_MALI_JOB_DUMP=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_JOB_DUMP=y"],
     },
     cinstr_vector_dump: {
-        kbuild_options: ["CONFIG_MALI_VECTOR_DUMP=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_VECTOR_DUMP=y"],
     },
     cinstr_gwt: {
-        kbuild_options: ["CONFIG_MALI_CINSTR_GWT=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_CINSTR_GWT=y"],
     },
     mali_gator_support: {
-        kbuild_options: ["CONFIG_MALI_GATOR_SUPPORT=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_GATOR_SUPPORT=y"],
     },
     mali_system_trace: {
-        kbuild_options: ["CONFIG_MALI_SYSTEM_TRACE=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_SYSTEM_TRACE=y"],
     },
     mali_pwrsoft_765: {
-        kbuild_options: ["CONFIG_MALI_PWRSOFT_765=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_PWRSOFT_765=y"],
     },
     mali_memory_fully_backed: {
-        kbuild_options: ["CONFIG_MALI_MEMORY_FULLY_BACKED=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_MEMORY_FULLY_BACKED=y"],
     },
     mali_dma_buf_map_on_demand: {
-        kbuild_options: ["CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND=y"],
     },
     mali_dma_buf_legacy_compat: {
-        kbuild_options: ["CONFIG_MALI_DMA_BUF_LEGACY_COMPAT=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_DMA_BUF_LEGACY_COMPAT=y"],
     },
     kbuild_options: [
         "MALI_UNIT_TEST={{.unit_test_code}}",
@@ -89,10 +89,10 @@ bob_kernel_module {
         "thirdparty/*.c",
     ],
     kbuild_options: [
-        "CONFIG_MALI_KUTF=n",
-        "CONFIG_MALI_MIDGARD=m",
-        "CONFIG_MALI_NO_MALI_DEFAULT_GPU={{.gpu}}",
-        "CONFIG_MALI_PLATFORM_NAME={{.mali_platform_name}}",
+        "CONFIG_MALI_BIFROST_KUTF=n",
+        "CONFIG_MALI_BIFROST=m",
+        "CONFIG_MALI_BIFROST_NO_MALI_DEFAULT_GPU={{.gpu}}",
+        "CONFIG_MALI_BIFROST_PLATFORM_NAME={{.mali_platform_name}}",
     ],
     buslog: {
         extra_symbols: [
@@ -100,28 +100,28 @@ bob_kernel_module {
         ],
     },
     mali_corestack: {
-        kbuild_options: ["CONFIG_MALI_CORESTACK=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_CORESTACK=y"],
     },
     mali_platform_power_down_only: {
-        kbuild_options: ["CONFIG_MALI_PLATFORM_POWER_DOWN_ONLY=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_PLATFORM_POWER_DOWN_ONLY=y"],
     },
     mali_error_inject: {
-        kbuild_options: ["CONFIG_MALI_ERROR_INJECT=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_ERROR_INJECT=y"],
     },
     mali_error_inject_random: {
-        kbuild_options: ["CONFIG_MALI_ERROR_INJECT_RANDOM=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_ERROR_INJECT_RANDOM=y"],
     },
     cinstr_secondary_hwc: {
-        kbuild_options: ["CONFIG_MALI_PRFCNT_SET_SECONDARY=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_PRFCNT_SET_SECONDARY=y"],
     },
     mali_2mb_alloc: {
-        kbuild_options: ["CONFIG_MALI_2MB_ALLOC=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_2MB_ALLOC=y"],
     },
     mali_hw_errata_1485982_not_affected: {
-        kbuild_options: ["CONFIG_MALI_HW_ERRATA_1485982_NOT_AFFECTED=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_HW_ERRATA_1485982_NOT_AFFECTED=y"],
     },
     mali_hw_errata_1485982_use_clock_alternative: {
-        kbuild_options: ["CONFIG_MALI_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE=y"],
+        kbuild_options: ["CONFIG_MALI_BIFROST_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE=y"],
     },
     gpu_has_csf: {
         srcs: [

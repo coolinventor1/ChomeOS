@@ -316,7 +316,7 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx,
 	if (kbase_check_alloc_sizes(kctx, *flags, va_pages, commit_pages, extent))
 		goto bad_sizes;
 
-#ifdef CONFIG_MALI_MEMORY_FULLY_BACKED
+#ifdef CONFIG_MALI_BIFROST_MEMORY_FULLY_BACKED
 	/* Ensure that memory is fully physically-backed. */
 	if (*flags & BASE_MEM_GROW_ON_GPF)
 		commit_pages = va_pages;
@@ -872,7 +872,7 @@ int kbase_mem_flags_change(struct kbase_context *kctx, u64 gpu_addr, unsigned in
 		goto out_unlock;
 	}
 
-	if (IS_ENABLED(CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND)) {
+	if (IS_ENABLED(CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND)) {
 		/* Future use will use the new flags, existing mapping
 		 * will NOT be updated as memory should not be in use
 		 * by the GPU when updating the flags.
@@ -881,7 +881,7 @@ int kbase_mem_flags_change(struct kbase_context *kctx, u64 gpu_addr, unsigned in
 		ret = 0;
 	} else if (reg->gpu_alloc->imported.umm.current_mapping_usage_count) {
 		/*
-		 * When CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND is not enabled the
+		 * When CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND is not enabled the
 		 * dma-buf GPU mapping should always be present, check that
 		 * this is the case and warn and skip the page table update if
 		 * not.
@@ -940,7 +940,7 @@ int kbase_mem_do_sync_imported(struct kbase_context *kctx,
 	if (reg->gpu_alloc->type != KBASE_MEM_TYPE_IMPORTED_UMM)
 		return ret;
 	/*
-	 * Attempting to sync with CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND
+	 * Attempting to sync with CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND
 	 * enabled can expose us to a Linux Kernel issue between v4.6 and
 	 * v4.19. We will not attempt to support cache syncs on dma-bufs that
 	 * are mapped on demand (i.e. not on import), even on pre-4.6, neither
@@ -949,7 +949,7 @@ int kbase_mem_do_sync_imported(struct kbase_context *kctx,
 	 * Instead, only support syncing when we always map dma-bufs on import,
 	 * or if the particular buffer is mapped right now.
 	 */
-	if (IS_ENABLED(CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND) &&
+	if (IS_ENABLED(CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND) &&
 	    !reg->gpu_alloc->imported.umm.current_mapping_usage_count)
 		return ret;
 
@@ -1122,7 +1122,7 @@ int kbase_mem_umm_map(struct kbase_context *kctx,
 
 	alloc->imported.umm.current_mapping_usage_count++;
 	if (alloc->imported.umm.current_mapping_usage_count != 1) {
-		if (IS_ENABLED(CONFIG_MALI_DMA_BUF_LEGACY_COMPAT)) {
+		if (IS_ENABLED(CONFIG_MALI_BIFROST_DMA_BUF_LEGACY_COMPAT)) {
 			if (!kbase_is_region_invalid_or_free(reg)) {
 				err = kbase_mem_do_sync_imported(kctx, reg,
 						KBASE_SYNC_TO_DEVICE);
@@ -1136,7 +1136,7 @@ int kbase_mem_umm_map(struct kbase_context *kctx,
 	if (err)
 		goto bad_map_attachment;
 
-#ifdef CONFIG_MALI_CINSTR_GWT
+#ifdef CONFIG_MALI_BIFROST_CINSTR_GWT
 	if (kctx->gwt_enabled)
 		gwt_mask = ~KBASE_REG_GPU_WR;
 #endif
@@ -1193,7 +1193,7 @@ void kbase_mem_umm_unmap(struct kbase_context *kctx,
 {
 	alloc->imported.umm.current_mapping_usage_count--;
 	if (alloc->imported.umm.current_mapping_usage_count) {
-		if (IS_ENABLED(CONFIG_MALI_DMA_BUF_LEGACY_COMPAT)) {
+		if (IS_ENABLED(CONFIG_MALI_BIFROST_DMA_BUF_LEGACY_COMPAT)) {
 			if (!kbase_is_region_invalid_or_free(reg)) {
 				int err = kbase_mem_do_sync_imported(kctx, reg,
 						KBASE_SYNC_TO_CPU);
@@ -1355,7 +1355,7 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx,
 	reg->gpu_alloc->imported.umm.current_mapping_usage_count = 0;
 	reg->extent = 0;
 
-	if (!IS_ENABLED(CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND)) {
+	if (!IS_ENABLED(CONFIG_MALI_BIFROST_DMA_BUF_MAP_ON_DEMAND)) {
 		int err;
 
 		reg->gpu_alloc->imported.umm.current_mapping_usage_count = 1;
@@ -2018,7 +2018,7 @@ int kbase_mem_commit(struct kbase_context *kctx, u64 gpu_addr, u64 new_pages)
 	if (reg->flags & KBASE_REG_DONT_NEED)
 		goto out_unlock;
 
-#ifdef CONFIG_MALI_MEMORY_FULLY_BACKED
+#ifdef CONFIG_MALI_BIFROST_MEMORY_FULLY_BACKED
 	/* Reject resizing commit size */
 	if (reg->flags & KBASE_REG_PF_GROW)
 		new_pages = reg->nr_pages;
@@ -2355,7 +2355,7 @@ static int kbase_cpu_mmap(struct kbase_context *kctx,
 	return err;
 }
 
-#ifdef CONFIG_MALI_VECTOR_DUMP
+#ifdef CONFIG_MALI_BIFROST_VECTOR_DUMP
 static void kbase_free_unused_jit_allocations(struct kbase_context *kctx)
 {
 	/* Free all cached/unused JIT allocations as their contents are not
@@ -2388,7 +2388,7 @@ static int kbase_mmu_dump_mmap(struct kbase_context *kctx,
 	size = (vma->vm_end - vma->vm_start);
 	nr_pages = size >> PAGE_SHIFT;
 
-#ifdef CONFIG_MALI_VECTOR_DUMP
+#ifdef CONFIG_MALI_BIFROST_VECTOR_DUMP
 	kbase_free_unused_jit_allocations(kctx);
 #endif
 

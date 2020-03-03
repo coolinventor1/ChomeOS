@@ -34,7 +34,7 @@ MALI_USE_CSF ?= 0
 MALI_UNIT_TEST ?= 0
 MALI_KERNEL_TEST_API ?= 0
 MALI_COVERAGE ?= 0
-CONFIG_MALI_PLATFORM_NAME ?= "devicetree"
+CONFIG_MALI_BIFROST_PLATFORM_NAME ?= "devicetree"
 
 # Set up our defines, which will be passed to gcc
 DEFINES = \
@@ -47,10 +47,10 @@ DEFINES = \
 
 ifeq ($(KBUILD_EXTMOD),)
 # in-tree
-DEFINES +=-DMALI_KBASE_PLATFORM_PATH=../../$(src)/platform/$(CONFIG_MALI_PLATFORM_NAME)
+DEFINES +=-DMALI_KBASE_PLATFORM_PATH=../../$(src)/platform/$(CONFIG_MALI_BIFROST_PLATFORM_NAME)
 else
 # out-of-tree
-DEFINES +=-DMALI_KBASE_PLATFORM_PATH=$(src)/platform/$(CONFIG_MALI_PLATFORM_NAME)
+DEFINES +=-DMALI_KBASE_PLATFORM_PATH=$(src)/platform/$(CONFIG_MALI_BIFROST_PLATFORM_NAME)
 endif
 
 DEFINES += -I$(srctree)/drivers/staging/android
@@ -113,7 +113,7 @@ SRC := \
 	thirdparty/mali_kbase_mmap.c
 
 
-ifeq ($(CONFIG_MALI_CINSTR_GWT),y)
+ifeq ($(CONFIG_MALI_BIFROST_CINSTR_GWT),y)
 	SRC += mali_kbase_gwt.c
 endif
 
@@ -129,18 +129,18 @@ endif
 ccflags-y += -I$(KBASE_PATH)
 
 # Tell the Linux build system from which .o file to create the kernel module
-obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o
+obj-$(CONFIG_MALI_BIFROST) += mali_kbase.o
 
 # Tell the Linux build system to enable building of our .c files
 mali_kbase-y := $(SRC:.c=.o)
 
 # Kconfig passes in the name with quotes for in-tree builds - remove them.
-platform_name := $(shell echo $(CONFIG_MALI_PLATFORM_NAME))
+platform_name := $(shell echo $(CONFIG_MALI_BIFROST_PLATFORM_NAME))
 MALI_PLATFORM_DIR := platform/$(platform_name)
 ccflags-y += -I$(src)/$(MALI_PLATFORM_DIR)
 include $(src)/$(MALI_PLATFORM_DIR)/Kbuild
 
-ifeq ($(CONFIG_MALI_DEVFREQ),y)
+ifeq ($(CONFIG_MALI_BIFROST_DEVFREQ),y)
   ifeq ($(CONFIG_DEVFREQ_THERMAL),y)
     include $(src)/ipa/Kbuild
   endif
@@ -150,7 +150,7 @@ ifeq ($(MALI_USE_CSF),1)
 	include $(src)/csf/Kbuild
 endif
 
-mali_kbase-$(CONFIG_MALI_DMA_FENCE) += \
+mali_kbase-$(CONFIG_MALI_BIFROST_DMA_FENCE) += \
 	mali_kbase_dma_fence.o \
 	mali_kbase_fence.o
 mali_kbase-$(CONFIG_SYNC) += \
@@ -169,4 +169,4 @@ ccflags-y += -I$(src)/backend/gpu
 subdir-ccflags-y += -I$(src)/backend/gpu
 
 # For kutf and mali_kutf_irq_latency_test
-obj-$(CONFIG_MALI_KUTF) += tests/
+obj-$(CONFIG_MALI_BIFROST_KUTF) += tests/

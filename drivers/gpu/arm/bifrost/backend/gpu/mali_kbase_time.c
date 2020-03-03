@@ -77,7 +77,7 @@ void kbase_backend_get_gpu_time(struct kbase_device *kbdev, u64 *cycle_counter,
  * Note : If GPU resets occur then the counters are reset to zero, the delay may
  * not be as expected.
  */
-#ifndef CONFIG_MALI_NO_MALI
+#ifndef CONFIG_MALI_BIFROST_NO_MALI
 void kbase_wait_write_flush(struct kbase_device *kbdev)
 {
 	u32 base_count = 0;
@@ -108,4 +108,4 @@ void kbase_wait_write_flush(struct kbase_device *kbdev)
 	kbase_pm_release_gpu_cycle_counter(kbdev);
 	kbase_pm_context_idle(kbdev);
 }
-#endif				/* CONFIG_MALI_NO_MALI */
+#endif				/* CONFIG_MALI_BIFROST_NO_MALI */

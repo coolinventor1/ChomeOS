@@ -135,9 +135,9 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 	kbdev->pm.backend.ca_cores_enabled = ~0ull;
 	kbdev->pm.backend.gpu_powered = false;
 	kbdev->pm.suspending = false;
-#ifdef CONFIG_MALI_DEBUG
+#ifdef CONFIG_MALI_BIFROST_DEBUG
 	kbdev->pm.backend.driver_ready_for_irqs = false;
-#endif /* CONFIG_MALI_DEBUG */
+#endif /* CONFIG_MALI_BIFROST_DEBUG */
 	init_waitqueue_head(&kbdev->pm.backend.gpu_in_desired_state_wait);
 
 	/* Initialise the metrics subsystem */
@@ -180,7 +180,7 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 		return 0;
 	}
 
-	if (IS_ENABLED(CONFIG_MALI_HW_ERRATA_1485982_NOT_AFFECTED)) {
+	if (IS_ENABLED(CONFIG_MALI_BIFROST_HW_ERRATA_1485982_NOT_AFFECTED)) {
 		kbdev->pm.backend.l2_always_on = false;
 		kbdev->pm.backend.gpu_clock_slow_down_wa = false;
 
@@ -188,7 +188,7 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 	}
 
 	/* WA1: L2 always_on for GPUs being affected by GPU2017-1336 */
-	if (!IS_ENABLED(CONFIG_MALI_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE)) {
+	if (!IS_ENABLED(CONFIG_MALI_BIFROST_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE)) {
 		kbdev->pm.backend.gpu_clock_slow_down_wa = false;
 		if (kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_GPU2017_1336))
 			kbdev->pm.backend.l2_always_on = true;
@@ -320,7 +320,7 @@ static void kbase_pm_gpu_poweroff_wait_wq(struct work_struct *data)
 
 static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 {
-#if defined(CONFIG_MALI_MIDGARD_DVFS)
+#if defined(CONFIG_MALI_BIFROST_DVFS)
 	struct clk *clk = kbdev->clocks[0];
 #endif
 
@@ -331,7 +331,7 @@ static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 	if (WARN_ON_ONCE(!kbdev->pm.backend.gpu_clock_suspend_freq))
 		return;
 
-#if defined(CONFIG_MALI_DEVFREQ)
+#if defined(CONFIG_MALI_BIFROST_DEVFREQ)
 
 	/* Suspend devfreq */
 	devfreq_suspend_device(kbdev->devfreq);
@@ -343,7 +343,7 @@ static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 	kbase_devfreq_force_freq(kbdev,
 			kbdev->pm.backend.gpu_clock_suspend_freq);
 
-#elif defined(CONFIG_MALI_MIDGARD_DVFS) /* CONFIG_MALI_DEVFREQ */
+#elif defined(CONFIG_MALI_BIFROST_DVFS) /* CONFIG_MALI_BIFROST_DEVFREQ */
 
 	if (WARN_ON_ONCE(!clk))
 		return;
@@ -360,19 +360,19 @@ static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 				kbdev->pm.backend.gpu_clock_suspend_freq)))
 		dev_err(kbdev->dev, "Failed to set suspend freq\n");
 
-#endif /* CONFIG_MALI_MIDGARD_DVFS */
+#endif /* CONFIG_MALI_BIFROST_DVFS */
 }
 
 static void kbase_pm_l2_clock_normalize(struct kbase_device *kbdev)
 {
-#if defined(CONFIG_MALI_MIDGARD_DVFS)
+#if defined(CONFIG_MALI_BIFROST_DVFS)
 	struct clk *clk = kbdev->clocks[0];
 #endif
 
 	if (!kbdev->pm.backend.gpu_clock_slow_down_wa)
 		return;
 
-#if defined(CONFIG_MALI_DEVFREQ)
+#if defined(CONFIG_MALI_BIFROST_DEVFREQ)
 
 	/* Restore GPU clock to the previous one */
 	kbase_devfreq_force_freq(kbdev, kbdev->previous_frequency);
@@ -380,7 +380,7 @@ static void kbase_pm_l2_clock_normalize(struct kbase_device *kbdev)
 	/* Resume devfreq */
 	devfreq_resume_device(kbdev->devfreq);
 
-#elif defined(CONFIG_MALI_MIDGARD_DVFS) /* CONFIG_MALI_DEVFREQ */
+#elif defined(CONFIG_MALI_BIFROST_DVFS) /* CONFIG_MALI_BIFROST_DEVFREQ */
 
 	if (WARN_ON_ONCE(!clk))
 		return;
@@ -393,7 +393,7 @@ static void kbase_pm_l2_clock_normalize(struct kbase_device *kbdev)
 	/* Restart the metrics gathering framework */
 	kbase_pm_metrics_start(kbdev);
 
-#endif /* CONFIG_MALI_MIDGARD_DVFS */
+#endif /* CONFIG_MALI_BIFROST_DVFS */
 }
 
 static void kbase_pm_gpu_clock_control_worker(struct work_struct *data)
@@ -569,7 +569,7 @@ int kbase_hwaccess_pm_powerup(struct kbase_device *kbdev,
 
 	/* We are ready to receive IRQ's now as power policy is set up, so
 	 * enable them now. */
-#ifdef CONFIG_MALI_DEBUG
+#ifdef CONFIG_MALI_BIFROST_DEBUG
 	kbdev->pm.backend.driver_ready_for_irqs = true;
 #endif
 	kbase_pm_enable_interrupts(kbdev);

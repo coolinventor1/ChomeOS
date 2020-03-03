@@ -31,7 +31,7 @@
 #include <backend/gpu/mali_kbase_mmu_hw_direct.h>
 #include <mali_kbase_reset_gpu.h>
 
-#if !defined(CONFIG_MALI_NO_MALI)
+#if !defined(CONFIG_MALI_BIFROST_NO_MALI)
 
 
 #ifdef CONFIG_DEBUG_FS
@@ -190,7 +190,7 @@ u32 kbase_reg_read(struct kbase_device *kbdev, u32 offset)
 }
 
 KBASE_EXPORT_TEST_API(kbase_reg_read);
-#endif /* !defined(CONFIG_MALI_NO_MALI) */
+#endif /* !defined(CONFIG_MALI_BIFROST_NO_MALI) */
 
 /**
  * kbase_report_gpu_fault - Report a GPU fault.

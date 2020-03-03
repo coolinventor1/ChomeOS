@@ -24,6 +24,8 @@ struct cros_typec_data {
 	unsigned int cmd_ver;
 	/* Array of ports, indexed by port number. */
 	struct typec_port *ports[EC_USB_PD_MAX_PORTS];
+	/* Cap for each port. */
+	struct typec_capability *caps[EC_USB_PD_MAX_PORTS];
 };
 
 static int cros_typec_parse_port_props(struct typec_capability *cap,
@@ -75,7 +77,7 @@ static int cros_typec_parse_port_props(struct typec_capability *cap,
 static int cros_typec_init_ports(struct cros_typec_data *typec)
 {
 	struct device *dev = typec->dev;
-	struct typec_capability cap;
+	struct typec_capability *cap;
 	struct fwnode_handle *fwnode;
 	int ret;
 	int i;
@@ -103,12 +105,14 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 		}
 
 		dev_dbg(dev, "Registering port %d\n", port_num);
+		cap = devm_kzalloc(dev, sizeof(*cap), GFP_KERNEL);
+		typec->caps[port_num] = cap;
 
-		ret = cros_typec_parse_port_props(&cap, fwnode, dev);
+		ret = cros_typec_parse_port_props(cap, fwnode, dev);
 		if (ret < 0)
 			goto unregister_ports;
 
-		typec->ports[port_num] = typec_register_port(dev, &cap);
+		typec->ports[port_num] = typec_register_port(dev, cap);
 		if (IS_ERR(typec->ports[port_num])) {
 			dev_err(dev, "Failed to register port %d\n", port_num);
 			ret = PTR_ERR(typec->ports[port_num]);

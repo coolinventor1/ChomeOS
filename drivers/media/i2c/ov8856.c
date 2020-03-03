@@ -1181,7 +1181,6 @@ static int ov8856_probe(struct i2c_client *client)
 	if (ret) {
 		dev_err(&client->dev, "failed to check HW configuration: %d",
 			ret);
-		return ret;
 	}
 
 	ov8856 = devm_kzalloc(&client->dev, sizeof(*ov8856), GFP_KERNEL);

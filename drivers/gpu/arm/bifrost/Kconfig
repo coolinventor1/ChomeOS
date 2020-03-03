@@ -21,14 +21,15 @@
 
 
 menuconfig MALI_BIFROST
-	tristate "Mali Midgard series support"
+	tristate "Mali Bifrost series support"
 	depends on ARM || ARM64
 	depends on THERMAL || THERMAL=n
+	depends on !MALI_MIDGARD
 	select GPU_TRACEPOINTS if ANDROID
 	select DMA_SHARED_BUFFER
 	default n
 	help
-	  Enable this option to build support for a ARM Mali Midgard GPU.
+	  Enable this option to build support for a ARM Mali Bifrost GPU.
 
 	  To compile this driver as a module, choose M here:
 	  this will generate a single module, called mali_kbase.
@@ -283,4 +284,4 @@ config MALI_BIFROST_PRFCNT_SET_SECONDARY
 
 	  If unsure, say N.
 
-source "drivers/gpu/arm/midgard/platform/Kconfig"
+source "drivers/gpu/arm/bifrost/platform/Kconfig"

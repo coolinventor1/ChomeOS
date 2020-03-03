@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ff87c29_4f013605",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T23:39:20Z",
+      "side": 1,
+      "message": "nit: Perhaps better to specify \"Initial\" caps ?",
+      "revId": "49ef51db1baf2dcd88e9644deb70b4267698a618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb26841_470605f8",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T23:39:20Z",
+      "side": 1,
+      "message": "I think we should add ENOMEM checks here.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "49ef51db1baf2dcd88e9644deb70b4267698a618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

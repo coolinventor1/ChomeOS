@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9de01643_13446c72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1130079
+      },
+      "writtenOn": "2020-03-03T01:15:22Z",
+      "side": 1,
+      "message": "Those two call tree path are exactly the same. Do you think tcp_sendmsg_locked (or tcp_sendpage_locked) are called from two threads without lock_sock / unlock_sock involved? Perhaps because those two low-level functions are exported via inet_stream_ops function pointer? If so, what layer are you suspecting that calling low-level function without proper lock?",
+      "revId": "7ce9026b0d1deb960c067bd7050d5a0e9b153db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

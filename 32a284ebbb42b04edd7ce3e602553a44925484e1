@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7b0d9f8_2c90890e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-03T09:46:20Z",
+      "side": 1,
+      "message": "Can we make this two arrays? The odd entries and even entries seems to be used as two separate arrays. Or an array of a struct with two fields.",
+      "range": {
+        "startLine": 2062,
+        "startChar": 4,
+        "endLine": 2062,
+        "endChar": 29
+      },
+      "revId": "32a284ebbb42b04edd7ce3e602553a44925484e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

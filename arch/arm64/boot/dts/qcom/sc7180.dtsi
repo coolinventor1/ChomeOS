@@ -402,7 +402,11 @@
 
 			bus-width = <8>;
 			non-removable;
-			supports-cqe;
+
+			// Temporarily hack out CQE since it's causing s2r problems.
+			// We'll remove this when those are resolved.  b/149015185
+			//
+			// supports-cqe;
 
 			mmc-ddr-1_8v;
 			mmc-hs200-1_8v;

@@ -5682,6 +5682,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
 		struct dc_stream_update stream_update;
 	} *bundle;
 
+	
 	bundle = kzalloc(sizeof(*bundle), GFP_KERNEL);
 
 	if (!bundle) {
@@ -5705,6 +5706,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
 		bool plane_needs_flip;
 		struct dc_plane_state *dc_plane;
 		struct dm_plane_state *dm_new_plane_state = to_dm_plane_state(new_plane_state);
+
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"%s overlay type to commit @ %d\n",__func__, __LINE__);
 
 		/* Cursor plane is handled after stream updates */
 		if (plane->type == DRM_PLANE_TYPE_CURSOR)
@@ -6918,30 +6922,48 @@ static int dm_update_plane_state(struct dc *dc,
 	if (plane->type == DRM_PLANE_TYPE_CURSOR)
 		return 0;
 
+	if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+		printk(KERN_CRIT"%s START overlay plane type \n",__func__);
+
 	needs_reset = should_reset_plane(state, plane, old_plane_state,
 					 new_plane_state);
 
 	/* Remove any changed/removed planes */
 	if (!enable) {
-		if (!needs_reset)
-			return 0;
 
-		if (!old_plane_crtc)
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"%s overlay type disabling @ %d\n",__func__, __LINE__);
+
+		if (!needs_reset) {
+			if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
 			return 0;
+		}
+
+		if (!old_plane_crtc) {
+			if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
+			return 0;
+		}
 
 		old_crtc_state = drm_atomic_get_old_crtc_state(
 				state, old_plane_crtc);
 		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
 
-		if (!dm_old_crtc_state->stream)
+		if (!dm_old_crtc_state->stream) {
+			if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
 			return 0;
+		}
 
 		DRM_DEBUG_ATOMIC("Disabling DRM plane: %d on DRM crtc %d\n",
 				plane->base.id, old_plane_crtc->base.id);
-
 		ret = dm_atomic_get_state(state, &dm_state);
-		if (ret)
+		if (ret) {
+			if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
 			return ret;
+		}
 
 		if (!dc_remove_plane_from_context(
 				dc,
@@ -6949,6 +6971,8 @@ static int dm_update_plane_state(struct dc *dc,
 				dm_old_plane_state->dc_state,
 				dm_state->context)) {
 
+			if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
 			ret = EINVAL;
 			return ret;
 		}
@@ -6958,9 +6982,14 @@ static int dm_update_plane_state(struct dc *dc,
 		dm_new_plane_state->dc_state = NULL;
 
 		*lock_and_validation_needed = true;
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"%s overlay type disabling done @ %d\n",__func__, __LINE__);
 
 	} else { /* Add new planes */
 		struct dc_plane_state *dc_new_plane_state;
+
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"%s overlay type enabling @ %d\n",__func__, __LINE__);
 
 		if (drm_atomic_plane_disabling(plane->state, new_plane_state))
 			return 0;
@@ -6983,9 +7012,12 @@ static int dm_update_plane_state(struct dc *dc,
 		if (!dc_new_plane_state)
 			return -ENOMEM;
 
-		DRM_DEBUG_DRIVER("Enabling DRM plane: %d on DRM crtc %d\n",
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"Enabling DRM plane: %d on DRM crtc %d\n",
 				plane->base.id, new_plane_crtc->base.id);
 
+		DRM_DEBUG_DRIVER("Enabling DRM plane: %d on DRM crtc %d\n",
+				plane->base.id, new_plane_crtc->base.id);
 		ret = fill_dc_plane_attributes(
 			new_plane_crtc->dev->dev_private,
 			dc_new_plane_state,
@@ -7027,8 +7059,9 @@ static int dm_update_plane_state(struct dc *dc,
 		dm_new_plane_state->dc_state->update_flags.bits.full_update = 1;
 
 		*lock_and_validation_needed = true;
+		if (plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk(KERN_CRIT"%s overlay type enabling done @ %d\n",__func__, __LINE__);
 	}
-
 
 	return ret;
 }
@@ -7456,11 +7489,11 @@ static int amdgpu_dm_atomic_check(struct drm_device *dev,
 
 fail:
 	if (ret == -EDEADLK)
-		DRM_DEBUG_DRIVER("Atomic check stopped to avoid deadlock.\n");
+		printk(KERN_CRIT"Atomic check stopped to avoid deadlock.\n");
 	else if (ret == -EINTR || ret == -EAGAIN || ret == -ERESTARTSYS)
-		DRM_DEBUG_DRIVER("Atomic check stopped due to signal.\n");
+		printk(KERN_CRIT"Atomic check stopped due to signal.\n");
 	else
-		DRM_DEBUG_DRIVER("Atomic check failed with err: %d \n", ret);
+		printk(KERN_CRIT"Atomic check failed with err: %d \n", ret);
 
 	return ret;
 }

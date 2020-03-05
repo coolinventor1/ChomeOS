@@ -289,8 +289,7 @@ int cirrus_fbdev_init(struct cirrus_device *cdev)
 	drm_fb_helper_prepare(cdev->dev, &gfbdev->helper,
 			      &cirrus_fb_helper_funcs);
 
-	ret = drm_fb_helper_init(cdev->dev, &gfbdev->helper,
-				 CIRRUSFB_CONN_LIMIT);
+	ret = drm_fb_helper_init(cdev->dev, &gfbdev->helper);
 	if (ret)
 		return ret;
 

@@ -56,6 +56,12 @@ ap_h1_spi: &spi6 {};
 	enable-gpios = <&tlmm 14 GPIO_ACTIVE_HIGH>;
 };
 
+/* Make all rev0s wifi-only. */
+&remoteproc_mpss {
+	firmware-name = "sc7180-mss/google-trogdor-nolte/mba.mbn",
+			"sc7180-mss/google-trogdor-nolte/modem.mdt";
+};
+
 /* PINCTRL - modifications to sc7180-trogdor.dtsi */
 
 &ap_suspend_l_neuter {

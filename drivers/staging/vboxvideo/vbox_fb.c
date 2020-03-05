@@ -238,7 +238,7 @@ int vbox_fbdev_init(struct drm_device *dev)
 	spin_lock_init(&fbdev->dirty_lock);
 
 	drm_fb_helper_prepare(dev, &fbdev->helper, &vbox_fb_helper_funcs);
-	ret = drm_fb_helper_init(dev, &fbdev->helper, vbox->num_crtcs);
+	ret = drm_fb_helper_init(dev, &fbdev->helper);
 	if (ret)
 		return ret;
 

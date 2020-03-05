@@ -279,8 +279,7 @@ int mgag200_fbdev_init(struct mga_device *mdev)
 
 	drm_fb_helper_prepare(mdev->dev, &mfbdev->helper, &mga_fb_helper_funcs);
 
-	ret = drm_fb_helper_init(mdev->dev, &mfbdev->helper,
-				 MGAG200FB_CONN_LIMIT);
+	ret = drm_fb_helper_init(mdev->dev, &mfbdev->helper);
 	if (ret)
 		goto err_fb_helper;
 

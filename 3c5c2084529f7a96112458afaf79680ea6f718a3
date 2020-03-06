@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaf29055_c41e9174",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-03-06T04:12:02Z",
+      "side": 1,
+      "message": "Why is this necessary in the UUID case but not the SG case? I would think the two situations should differ only at the virtio protocol level. So if the UUID case needs to handle the dma-buf changing at the v4l2 level, then wouldn\u0027t the SG case need to as well?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

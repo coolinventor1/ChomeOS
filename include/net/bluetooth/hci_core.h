@@ -333,6 +333,7 @@ struct hci_dev {
 	__u32		clock;
 	struct controller_id_t controller_id;
 	__u8		wide_band_speech;
+	__u8		sched_limit;
 
 	__u16		devid_source;
 	__u16		devid_vendor;

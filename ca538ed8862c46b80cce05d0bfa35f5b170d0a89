@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f11e5c6_63ea34a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-03-09T20:40:50Z",
+      "side": 1,
+      "message": "Do you also want to make sure that both the revert and the upstream cherry-pick are submitted together? If so, you can add Cq-Depend here to make circular dependency with the upstream cherry-pick.",
+      "revId": "ca538ed8862c46b80cce05d0bfa35f5b170d0a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

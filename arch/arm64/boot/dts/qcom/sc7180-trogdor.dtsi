@@ -706,6 +706,17 @@ ap_spi_fp: &spi10 {
 
 &usb_1_dwc3 {
 	dr_mode = "host";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	hub@1 {		/* 2.0 hub connected to port 1 */
+		compatible = "0bda, 5411";
+		reg = <1>;
+	};
+	hub@2 {		/* 3.0 hub connected to port 2 */
+		compatible = "0bda, 0411";
+		reg = <2>;
+	};
 };
 
 &usb_1_hsphy {

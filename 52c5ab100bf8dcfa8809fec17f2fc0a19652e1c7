@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d41a5613_a8df86c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-03-09T10:04:11Z",
+      "side": 1,
+      "message": "Not really sure if we should do this in a BACKPORT (as the diff now does not quite match the original commit message). Or maybe we should do similar thing in a CHROMIUM commit?",
+      "revId": "52c5ab100bf8dcfa8809fec17f2fc0a19652e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

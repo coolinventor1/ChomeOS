@@ -476,7 +476,7 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	ret = dev_pm_opp_register_notifier(cpu_dev, &info->opp_nb);
 	if (ret) {
 		pr_warn("cannot register opp notification\n");
-		goto out_free_opp_table;
+		goto out_disable_clock;
 	}
 
 	mutex_init(&info->lock);

@@ -169,9 +169,9 @@ config QCOM_Q6V5_WCSS
 
 config QCOM_Q6V5_IPA_NOTIFY
 	tristate
-	depends on QCOM_IPA
+	depends on IPA
 	depends on QCOM_Q6V5_MSS
-	default QCOM_IPA
+	default IPA
 
 config QCOM_SYSMON
 	tristate "Qualcomm sysmon driver"

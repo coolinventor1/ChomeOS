@@ -22,6 +22,30 @@
       "revId": "ab886668a94f712096342c2a8472530a9e949269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95126972_9d872e90",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-10T22:15:36Z",
+      "side": 1,
+      "message": "I\u0027d think if you need them to be printed at all, it would be in the case of a retry, so placing them at L438 (if at all necessary) would be better.\n\nAre these retries observed in practice? Does the request succeed on the second try?",
+      "parentUuid": "88c75983_dc663247",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 54
+      },
+      "revId": "ab886668a94f712096342c2a8472530a9e949269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

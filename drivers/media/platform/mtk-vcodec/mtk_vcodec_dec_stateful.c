@@ -31,7 +31,7 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.flags = V4L2_FMT_FLAG_DYN_RESOLUTION,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_MT21C,
+		.fourcc = V4L2_PIX_FMT_NV12,
 		.type = MTK_FMT_FRAME,
 		.num_planes = 2,
 	},

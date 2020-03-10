@@ -46,6 +46,30 @@
       "revId": "ab886668a94f712096342c2a8472530a9e949269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63130dd2_b9c490a4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-10T22:27:34Z",
+      "side": 1,
+      "message": "this is needed until all the TCSS issues are settled, easy to analyze the logs with this print on every request being sent even for success \u0026 failure",
+      "parentUuid": "95126972_9d872e90",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 54
+      },
+      "revId": "ab886668a94f712096342c2a8472530a9e949269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

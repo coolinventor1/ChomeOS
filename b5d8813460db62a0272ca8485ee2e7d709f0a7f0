@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1db2e7b6_4cc0e922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-03-10T03:12:04Z",
+      "side": 1,
+      "message": "Same as other CL -- Signed-off-by block should probably be in same paragraph as change-id",
+      "revId": "b5d8813460db62a0272ca8485ee2e7d709f0a7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8359a2_028c19bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-03-10T03:12:04Z",
+      "side": 1,
+      "message": "Same as other commit -- I don\u0027t think you can use the Change-Id. This should instead be:\n\nCq-Depend: chromium:2095700",
+      "revId": "b5d8813460db62a0272ca8485ee2e7d709f0a7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

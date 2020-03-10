@@ -1,0 +1,669 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc55baab_7091caff",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "2020?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2f9db4_cc0cea25",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5488900_740a1a41",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Could you use same state names with state machines in the V4L2 documentation?\nhttps://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/dev-decoder.html#state-machine",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3241239_75d4a138",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t validate if (min \u003c\u003d val) holds. For example, within_range(1, 0, 0) returns true.\nHow about changing this condition to ((min \u003c\u003d val) \u0026\u0026 (val \u003c\u003d max))?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce804990_cf48a83a",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Add a prefix \"virtio_video_\" like other functions?",
+      "range": {
+        "startLine": 390,
+        "startChar": 21,
+        "endLine": 390,
+        "endChar": 38
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f43127_50b86b98",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Add \"virtio_video\" prefix?",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe140555_91547de6",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Generally speaking, it\u0027s a good idea to avoid initializing a local pointer with NULL at its declaration if it must be initialized below.\nThis is because compilers can raise an error when you forget the actual initialization.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d6d655_b253c277",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Instead of hard-coding -1, let\u0027s use -EINVAL.\nSame comments for all other \"return -1\" in this patch.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ca611b_0bd0e108",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Instead of returning from here, please add an error label and goto statements to centralize error handlings.\ncf. https://www.kernel.org/doc/html/v5.4/process/coding-style.html#centralized-exiting-of-functions",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3aa94f_91cc97d6",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "\"err\" is not a good name, as the following \u0027kfree\u0027 must be executed even without an error.\nHow about renaming it to \"out_free_buf\" like the example here?\n\nhttps://www.kernel.org/doc/html/v5.4/process/coding-style.html#centralized-exiting-of-functions",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9c96ba_ac3169b6",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "same",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780e4829_19628ff0",
+        "filename": "drivers/media/virtio/virtio_video_caps.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "these functions should be called under \"err\" label.",
+      "range": {
+        "startLine": 471,
+        "startChar": 3,
+        "endLine": 472,
+        "endChar": 16
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad80231_95e35364",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Need to check if ctrl is non-null",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9c2df8_a0630793",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Don\u0027t we want to check |num|?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61dd55da_4d4b4b88",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "How about having a word like \"virtio\" in the name?",
+      "range": {
+        "startLine": 422,
+        "startChar": 25,
+        "endLine": 422,
+        "endChar": 43
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e546771d_f05e0029",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "v4l2-compliance test raises an error on this prefix \"virtio:\".\nWe have two options:\n1. Move the driver code to /platform/ and use a prefix \"platform:\" like other virtual drivers such as vivid and vicodec.\n2. Modify v4l2-compliance test.\n\nI\u0027m not sure which is better, though.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0dac02_2d59f623",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "How about changing the interface like this?\n\nstatic bool in_stepped_interval(const struct virtio_video_format_range* range, uint32_t point)",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299caaa1_ba04e654",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "You can use within_range",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f566ff5f_922b4ad2",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Can\u0027t we support V4L2_SEL_TGT_COMPOSE as well?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f86d66_6fcb08cf",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Why is this condition needed?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58110024_7326efb8",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "width and height don\u0027t make any sense for coded formats whose metadata are in stream, such as VPx and H.264.\n\nSo,\nif (pix_mp-\u003ewidth \u003d\u003d 0 \u0026\u0026 pix_mp-\u003eheight \u003d\u003d 0)  {\n\tstream-\u003ecurrent_frame \u003d \u0026fmt-\u003eframes[0];\n\treturn 0;\n}",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9092a4d1_6f94a6e3",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "height",
+      "range": {
+        "startLine": 426,
+        "startChar": 47,
+        "endLine": 426,
+        "endChar": 52
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d658beef_c20f09c1",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "If num_frames\u003d\u003d0, Null-dereference can occur.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62804dda_fa0294ad",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "This is not always correct because the host can returns an empty buffer with the EOS flag.\nIn such case, we need to set 0 to bytesused.\nWe may need to improve the protocol.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5850d2af_9d0f89ca",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Question: \nWhy do you enqueue buffers here instead of in virtio_video_dec_buf_queue?\nFurthermore, I wonder why we have virtio_video_cmd_resource_queue for INPUT both in this function and that function.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afcc7d5_0dbc1050",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Can\u0027t we narrow the range that requires the lock?\nHow about obtaining a lock just before virtio_video_cmd_resource_queue()?\n\nAt least, we should get lock inside of the for-loop.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b044af_1a84a660",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "How about printing vvd-\u003etype?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5528337_c20694d1",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "As I mentioned in the previous version, it\u0027s better to avoid expensive operations like stream creation in open callback because applications usually open a video device only to query capabilities.\nWe can delay to send stream_create until calling REQBUFS.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2ce77f_386303f8",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Since VIRTIO_VIODE_COTROLs are optional , we shouldn\u0027t call it unconditonally.\nEspecially, CONTROL_PROFILE is valid only when a special type of coded formats is used.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3b60eb_f2716eb7",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "unreachable or error?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199809ce_742db817",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "error?",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d32d47_0b1eda83",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "Please do these cleanups after goto.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0eb89e2_9d46befa",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "BUG_ON shouldn\u0027t be added.\nAt least, /scripts/checkpatch.pl complains it.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9ee484_d929be59",
+        "filename": "drivers/media/virtio/virtio_video_helpers.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "0 is a valid profile. e.g. V4L2_MPEG_VIDEO_H264_LEVEL_1_0 \u003d\u003d 0.\nHow about returning a negative number for errors?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57482eed_eb27c549",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "How about renaming virtio_video_resource_id_{get,put} to {virtio_video_resource_id_alloc, remove}?\nIt sounds like a function like *_get doesn\u0027t have any side effect but it does.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a057db5_316b09ed",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "We should make DESTROY_ALL a synchrounous command.\nIt seems that stream-\u003e{src,dst}_destroyed is defined but not used.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89bcdd4_75ff479f",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-10T10:27:09Z",
+      "side": 1,
+      "message": "I think we need to make this synchronous?\nEven get_params is synchrnous and called after set_params, get_params can return parameters that is not changed by set_params.",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

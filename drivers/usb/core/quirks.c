@@ -230,6 +230,7 @@ static const struct usb_device_id usb_quirk_list[] = {
 	/* Logitech PTZ Pro Camera */
 	{ USB_DEVICE(0x046d, 0x0853), .driver_info = USB_QUIRK_DELAY_INIT },
 
+<<<<<<< HEAD   (80d052 FIXUP: CHROMIUMOS: iwl7000: add driver)
 	/* Logitech Logitech Screen Share */
 	{ USB_DEVICE(0x046d, 0x086c), .driver_info = USB_QUIRK_NO_LPM },
 
@@ -237,6 +238,10 @@ static const struct usb_device_id usb_quirk_list[] = {
 	{ USB_DEVICE(0x046d, 0x0881), .driver_info = USB_QUIRK_NO_LPM },
 	{ USB_DEVICE(0x046d, 0x0888), .driver_info = USB_QUIRK_NO_LPM },
 	{ USB_DEVICE(0x046d, 0x0889), .driver_info = USB_QUIRK_NO_LPM },
+=======
+	/* Logitech Screen Share */
+	{ USB_DEVICE(0x046d, 0x086c), .driver_info = USB_QUIRK_NO_LPM },
+>>>>>>> BRANCH (6fd21f Linux 4.4.216)
 
 	/* Logitech Quickcam Fusion */
 	{ USB_DEVICE(0x046d, 0x08c1), .driver_info = USB_QUIRK_RESET_RESUME },

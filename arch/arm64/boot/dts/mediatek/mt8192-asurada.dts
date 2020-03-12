@@ -53,15 +53,15 @@
 	        regulator-always-on;
 	};
 
-	mt6360_ldo3_reg: regulator@0 {
-	        compatible = "regulator-fixed";
-	        regulator-name = "mmc1_io";
-		/* TODO: This should be adjustable. */
-	        regulator-min-microvolt = <3300000>;
-	        regulator-max-microvolt = <3300000>;
-	        enable-active-high;
-	        regulator-always-on;
-	};
+  mt6360_ldo3_reg: regulator@0 {
+          compatible = "regulator-fixed";
+          regulator-name = "mmc1_io";
+    /* TODO: This should be adjustable. */
+          regulator-min-microvolt = <3300000>;
+          regulator-max-microvolt = <3300000>;
+          enable-active-high;
+          regulator-always-on;
+  };
 
 	mt6360_ldo5_reg: regulator@0 {
 	        compatible = "regulator-fixed";
@@ -205,7 +205,7 @@
 //	sd-uhs-sdr104;
 	cd-gpios = <&pio 17 GPIO_ACTIVE_LOW>;
 	vmmc-supply = <&mt6360_ldo5_reg>;
-	vqmmc-supply = <&mt6360_ldo3_reg>;
+	vqmmc-supply = <&mt6360_ldo3_reg_test>;
 };
 
 &dpi0 {
@@ -652,6 +652,15 @@
 			google,usb-port-id = <0>;
 			#extcon-cells = <0>;
 		};
+
+    mt6360_ldo3_reg_test: regulator@0 {
+            compatible = "regulator-cros-ec";
+            regulator-name = "mmc1_io_test";
+            regulator-min-microvolt = <1800000>;
+            regulator-max-microvolt = <3300000>;
+            index = <0>;
+            states = <1800000 3300000>;
+    };
 	};
 };
 

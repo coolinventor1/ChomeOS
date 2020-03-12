@@ -18,7 +18,7 @@
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
 		pwms = <&pwm0 0 500000>;
-		power-supply = <&bl_pp5000>;
+		power-supply = <&test_reg>;
 		enable-gpios = <&pio 176 0>;
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
@@ -1056,6 +1056,16 @@
 			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <0>;
 			#extcon-cells = <0>;
+		};
+
+		/* TODO: for testing only */
+		test_reg: test_reg {
+			compatible = "regulator-cros-ec";
+			regulator-name = "some-random-reg";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <3000000>;
+			index = <0>;
+			states = <1800000 3000000>;
 		};
 	};
 };

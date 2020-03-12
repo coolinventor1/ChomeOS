@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ed3ffc_5015dad4",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-03-12T18:39:09Z",
+      "side": 1,
+      "message": "I\u0027m still really nervous that some other firmware that ELAN has issued will use the least significant bit of byte 33 for something else and cause touches to be erroneously reported as palms. If upstream accepts this as-is then I\u0027m OK with it, but it would be much better to only do this after checking the firmware version (which is accessible here as `ts-\u003efw_version`).",
+      "revId": "abcdba2fbb2a3a8225c995394aabf5845402b788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

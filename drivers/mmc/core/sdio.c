@@ -550,9 +550,28 @@ out:
 	return err;
 }
 
+#define R4_OCR(x)		(x & 0xFFFFFF)
+#define R4_FUNCTION_NUMBER(x)	((x & 0x70000000) >> 28)
+static bool valid_rocr(u32 rocr)
+{
+	pr_err("--current rocr=0x%08x\n", rocr);
+	pr_err("*rocr check b:0x%08x ocr:0x%08x f:%d\n",
+		rocr & MMC_CARD_BUSY, R4_OCR(rocr),
+		R4_FUNCTION_NUMBER(rocr));
+
+	return (rocr & MMC_CARD_BUSY) && R4_OCR(rocr) &&
+		R4_FUNCTION_NUMBER(rocr);
+}
+
 static void mmc_sdio_resend_if_cond(struct mmc_host *host,
 				    struct mmc_card *card)
 {
+	pr_err("---sdio resend ocr:0x%08x, ocr_avail:0x%08x",
+		 host->card->ocr, host->ocr_avail);
+	mmc_power_off(host);
+	mmc_delay(10);
+	mmc_power_up(host, host->card->ocr);
+
 	sdio_reset(host);
 	mmc_go_idle(host);
 	mmc_send_if_cond(host, host->ocr_avail);
@@ -592,6 +611,7 @@ try_again:
 	 */
 	if (!powered_resume) {
 		err = mmc_send_io_op_cond(host, ocr, &rocr);
+		pr_err("---sned op cond ocr=0x%08x, rocr=0x%08x\n", ocr, rocr);
 		if (err)
 			goto err;
 	}
@@ -612,6 +632,12 @@ try_again:
 	if (IS_ERR(card)) {
 		err = PTR_ERR(card);
 		goto err;
+	}
+
+	if (!valid_rocr(rocr)) {
+		mmc_sdio_resend_if_cond(host, card);
+		retries--;
+		goto try_again;
 	}
 
 	if ((rocr & R4_MEMORY_PRESENT) &&
@@ -652,7 +678,8 @@ try_again:
 	if (!powered_resume && (rocr & ocr & R4_18V_PRESENT)) {
 		err = mmc_set_signal_voltage(host, MMC_SIGNAL_VOLTAGE_180,
 					ocr);
-		if (err == -EAGAIN) {
+		pr_err("---mmc voltage change err=%d, again=%d\n", err, EAGAIN);
+		if (err == -EAGAIN || err == -EILSEQ) {
 			mmc_sdio_resend_if_cond(host, card);
 			retries--;
 			goto try_again;
@@ -1047,6 +1074,7 @@ static int mmc_sdio_power_restore(struct mmc_host *host)
 
 	sdio_reset(host);
 	mmc_go_idle(host);
+	mmc_set_clock(host, host->f_min);
 	mmc_send_if_cond(host, host->ocr_avail);
 
 	ret = mmc_send_io_op_cond(host, 0, NULL);

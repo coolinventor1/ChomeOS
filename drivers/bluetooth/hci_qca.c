@@ -1314,11 +1314,17 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
 		if (!speed)
 			return 0;
 
-		/* Disable flow control for wcn3990 to deassert RTS while
+		/* Disable flow control for wcn399x to deassert RTS while
 		 * changing the baudrate of chip and host.
 		 */
-		if (qca_is_wcn399x(soc_type))
+		if (qca_is_wcn399x(soc_type)) {
 			hci_uart_set_flow_control(hu, true);
+<<<<<<< HEAD   (9097bd CHROMIUM: ath10k: Update last_tx_bitrate when fixed rate is )
+=======
+			reinit_completion(&qca->drop_ev_comp);
+			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+		}
+>>>>>>> CHANGE (1d5f6e CHROMIUM: WAR: Bluetooth: Added Drop baud rate change vendor)
 
 		qca_baudrate = qca_get_baudrate_value(speed);
 		bt_dev_dbg(hu->hdev, "Set UART speed to %d", speed);
@@ -1331,6 +1337,22 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
 error:
 		if (qca_is_wcn399x(soc_type))
 			hci_uart_set_flow_control(hu, false);
+<<<<<<< HEAD   (9097bd CHROMIUM: ath10k: Update last_tx_bitrate when fixed rate is )
+=======
+
+			/* Wait for the controller to send the vendor event
+			 * for the baudrate change command.
+			 */
+			if (!wait_for_completion_timeout(&qca->drop_ev_comp,
+						 msecs_to_jiffies(100))) {
+				bt_dev_err(hu->hdev,
+					   "Failed to change controller baudrate\n");
+				ret = -ETIMEDOUT;
+			}
+
+			clear_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+		}
+>>>>>>> CHANGE (1d5f6e CHROMIUM: WAR: Bluetooth: Added Drop baud rate change vendor)
 	}
 
 	return ret;

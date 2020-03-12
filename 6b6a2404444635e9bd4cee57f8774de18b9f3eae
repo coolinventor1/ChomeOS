@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8be41a4_4323a399",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1197871
+      },
+      "writtenOn": "2020-03-12T16:13:07Z",
+      "side": 1,
+      "message": "I suggest to leave this error as is preferably OR remove it.",
+      "revId": "6b6a2404444635e9bd4cee57f8774de18b9f3eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

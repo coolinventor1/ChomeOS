@@ -190,8 +190,12 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct device *dma_dev;
 	int ret;
 
-	if (!iommu_present(&platform_bus_type))
+	pr_err("%s\n", __func__);
+
+	if (!iommu_present(&platform_bus_type)) {
+		pr_err("%s iommu not ready\n", __func__);
 		return -EPROBE_DEFER;
+	}
 
 	pdev = of_find_device_by_node(private->mutex_node);
 	if (!pdev) {
@@ -386,6 +390,8 @@ static int mtk_drm_bind(struct device *dev)
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm;
 	int ret;
+	
+	pr_err("%s\n", __func__);
 
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm))

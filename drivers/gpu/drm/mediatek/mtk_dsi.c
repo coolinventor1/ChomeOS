@@ -1171,6 +1171,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int comp_id;
 	int ret;
 
+	pr_err("%s\n", __func__);
+
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1264,6 +1266,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to add component: %d\n", ret);
 		goto err_unregister_host;
 	}
+	
+	pr_err("%s done\n", __func__);
 
 	return 0;
 

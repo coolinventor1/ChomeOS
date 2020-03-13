@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b048928_c6a20621",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1197871
+      },
+      "writtenOn": "2020-03-13T22:19:19Z",
+      "side": 1,
+      "message": "conflict",
+      "revId": "84cc2aabe2a6e3443eda1f0951c7c01a52c4e267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

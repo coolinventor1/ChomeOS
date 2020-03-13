@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e0d4e28_d7cb6311",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T06:57:04Z",
+      "side": 1,
+      "message": "Can you split this CL into different ones, each fixing a single issue? This will help understanding what is fixed and allow to easily revert the fixes as they become unneeded by new upstream updates.\n\nFor the TODO/BUG notes, feel free to have them all into a single CL as splitting them will probably not make sense.",
+      "revId": "80625b504b96efe6509dbbb371c887678dbda6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a6d0da_9a7f492f",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T06:57:04Z",
+      "side": 1,
+      "message": "For safety, let\u0027s make this a switch case.",
+      "revId": "80625b504b96efe6509dbbb371c887678dbda6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

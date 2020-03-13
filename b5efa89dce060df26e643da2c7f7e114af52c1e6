@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1ed1507_ec475fdc",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1197871
+      },
+      "writtenOn": "2020-03-13T23:52:08Z",
+      "side": 1,
+      "message": "this code differs from cherry picked code...",
+      "revId": "b5efa89dce060df26e643da2c7f7e114af52c1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

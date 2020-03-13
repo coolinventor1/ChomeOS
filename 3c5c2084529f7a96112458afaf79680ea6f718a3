@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "856c18d7_06c3a352",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s keep this function (as well as its declaration) always visible to simplify the code, even it if ends up being empty when not using virtio exported buffers.",
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed97f179_2d133b4d",
         "filename": "drivers/media/virtio/virtio_video_device.c",
         "patchSetId": 5
@@ -13,6 +30,24 @@
       "writtenOn": "2020-03-10T08:39:41Z",
       "side": 1,
       "message": "I found that #ifdef is not preferred in Linux kernel code:\nhttps://www.kernel.org/doc/html/v4.10/process/coding-style.html#conditional-compilation\n\nI\u0027ll try to avoid using this",
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49504eca_49bf5a22",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "I was about to suggest using IS_ENABLED(), yes.",
+      "parentUuid": "ed97f179_2d133b4d",
       "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +119,74 @@
         "endLine": 156,
         "endChar": 60
       },
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76de2aa_66588e54",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "Right now virtio objects and guest pages are made mutually exclusive at compile time. I don\u0027t see any reason why a driver compiled with virtio objects support could not use guests pages if the device does not support virtio objects, or if the user decides that guest pages would be a better fit.\n\nAt least, the selection between virtio objects and guest pages should be done at runtime.",
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead9dcd6_50bb19ce",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "Same here, all features should be exposed.",
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340c8e07_8bf880e0",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "Once you switch to runtime selection, make sure to give different names to these two functions and allow them to be exist at the same time. A lot of code can also probably be shared by a third, common function.",
+      "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b33f30_6a8830d1",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T08:23:20Z",
+      "side": 1,
+      "message": "Let\u0027s do the whitespace fixing in your fix CL.",
       "revId": "3c5c2084529f7a96112458afaf79680ea6f718a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -298,6 +298,24 @@
     },
     {
       "key": {
+        "uuid": "29929045_3bd7305b",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-03-13T07:36:30Z",
+      "side": 1,
+      "message": "I don\u0027t see anything wrong with having this in platform with the other virtual drivers, since it is clearly one.",
+      "parentUuid": "e546771d_f05e0029",
+      "revId": "afe82edf96db401fa2e857433fc49c27a22126f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a0dac02_2d59f623",
         "filename": "drivers/media/virtio/virtio_video_device.c",
         "patchSetId": 4

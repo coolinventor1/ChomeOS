@@ -892,15 +892,19 @@ static void arl_sample_latency_egress(struct arl_sched_data *q,
 
 	/* Only process TCP packets */
 	if (likely(htons(ETH_P_IP) == skb->protocol)) {
+		if (unlikely(!pskb_may_pull(skb, sizeof(*iph))))
+			return;
 		iph = ip_hdr(skb);
 		tcph = arl_get_tcp_header_ipv4(skb, &tcphdr);
-		if (!tcph)
+		if (!tcph || !iph)
 			return;
 		ct = arl_egress_find_ct_v4(skb, iph, tcph);
 	} else if (likely(htons(ETH_P_IPV6) == skb->protocol)) {
+		if (unlikely(!pskb_may_pull(skb, sizeof(*ipv6h))))
+			return;
 		ipv6h = ipv6_hdr(skb);
 		tcph = arl_get_tcp_header_ipv6(skb, &tcphdr);
-		if (!tcph)
+		if (!tcph || !ipv6h)
 			return;
 		ct = arl_egress_find_ct_v6(skb, ipv6h, tcph);
 	}

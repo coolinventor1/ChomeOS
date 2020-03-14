@@ -70,6 +70,30 @@
       "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f8c442_52a16d0f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-14T01:55:01Z",
+      "side": 1,
+      "message": "\u003e I have asked Azhar/Casey to backport these patches. Let me know if you are going to take care of this.\n\nThanks Raj,I think it\u0027s better if someone at Intel handles this, they will have a better idea of what patches are missing between chromeos-5.4 and the mainline / gregkh\u0027s tree.\n\n\u003e I have updated Heikki about this. I believe he is also of the same impression that this has to be taken care in the Mux agent driver (to be more precise drivers/usb/typec/cros_ec_usbc.c in his example / reference code)\n\nHeikki’s example doesn’t handle the mux directly. cros_ec_usbc.c is the Type C connector class driver in that example. There, we first get a handle to the mux device:\n port-\u003etypec_mux \u003d fwnode_typec_mux_get(fwnode, NULL);\n\n|port-\u003etypec_mux| is then just used for all mux operations like so:\n typec_mux_set(port-\u003etypec_mux, \u0026port-\u003estate)\n\nwhere |port-\u003estate| contains the updated options for operating mode. NOTE: HSL/SBU orientation *is not* set here, just overall CC polarity, that too via the following call:\n typec_switch_set(port-\u003etypec_sw, orientation);\n\nThe Mux agent driver implementation of typec_mux_set()  will *actually* configure the mux (and can use the sbu/hsl ACPI properties that are available to it).\n\nI hope this helps clarify things.\n\n\u003e This is the crosbug that I created for this task.\n\u003e https://partnerissuetracker.corp.google.com/issues/151418064\n\nThanks! I will link this against our umbrella kernel bug.",
+      "parentUuid": "11bed7aa_867892d3",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11bed7aa_867892d3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-14T01:30:46Z",
+      "side": 1,
+      "message": "RE: I have asked Azhar/Casey to backport these patches.\n\nThis is the crosbug that I created for this task.\nhttps://partnerissuetracker.corp.google.com/issues/151418064",
+      "parentUuid": "56df27d1_8c91d493",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

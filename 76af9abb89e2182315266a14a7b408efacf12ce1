@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d850018_4ab361e9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-14T00:23:55Z",
+      "side": 1,
+      "message": "Hi Vijay,\n\nThis data is going to be a part of the Mux agent ACPI entry AFAIK. Please see:\n\nhttps://chrome-internal-review.googlesource.com/c/chromeos/third_party/coreboot-intel-private/jsl-tgl/+/2564977/3/src/mainboard/google/volteer/acpi/usbc.asl \n\nSimilarly, the |tcss_data-\u003esbu_orientation| and |tcss_data-\u003ehsl_orientation| properties can be added to the above ACPI definition and can be used by the mux agent driver. NOTE: Intel will need to update its upstream mux agent implementation to account for these properties if they are provided in ACPI. This is likely the right path to follow in the long-term anyway.\n\nPerhaps Raj might have more context about this. Since the mux agent upstream patches are in gregkh\u0027s tree AFAICT, we can backport those patches.\n\nThe temporary fix that needs to be made in this case is that the extcon driver will need to \"talk\" to the Mux agent driver, instead of issuing an intel_scu_ipc_dev_command() directly. I prefer this approach since it mimicks what type c connector class will do, even if it means slightly more temporary code\n\nIf and only if Intel can provide upstream patches that deal with sbu/hsl orientation in the mux agent driver we *could* consider reading the ACPI directly here for the super-short term, since extcon is temporary anyway. I enthusiastically prefer avoiding this (I\u0027m not sure if there\u0027s a clean way to do it).",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

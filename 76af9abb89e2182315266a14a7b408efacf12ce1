@@ -22,6 +22,30 @@
       "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56df27d1_8c91d493",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-14T01:28:18Z",
+      "side": 1,
+      "message": "RE: This is likely the right path to follow in the long-term anyway.\nAck\n\nRE: Since the mux agent upstream patches are in gregkh\u0027s tree AFAICT, we can backport those patches.\n\nI have asked Azhar/Casey to backport these patches. Let me know if you are going to take care of this.\n\nRE: NOTE: Intel will need to update its upstream mux agent implementation to account for these properties if they are provided in ACPI\n\nI have updated Heikki about this. I believe he is also of the same impression that this has to be taken care in the Mux agent driver (to be more precise drivers/usb/typec/cros_ec_usbc.c in his example / reference code)",
+      "parentUuid": "1d850018_4ab361e9",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "76af9abb89e2182315266a14a7b408efacf12ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

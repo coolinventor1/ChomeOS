@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "288ec6b4_4b581ad6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2020-03-16T16:25:49Z",
+      "side": 1,
+      "message": "Use CL number instead of commit hash for Cq-Depend\n\nchromium:2097899",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "2ebc86faa86aa3efdc316da7e7352890697f01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ece2f8fd_97a6e380",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-16T09:57:04Z",
+      "side": 1,
+      "message": "Currently, the driver always use GUEST_PAGES when the host supports it even if the host supports virtio objects as well.\n\nIdeally, it\u0027s best for users to specify which method is used, but I couldn\u0027t a good way.\nThough we can do this by defining a new ioctl, I feel it\u0027s too much.\n\nDo you have any idea on it?",
+      "revId": "ba471e4aeb4ffc98d12ef2ad39cd6aab864ea903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1216cd0d_f159db68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-16T09:59:35Z",
+      "side": 1,
+      "message": "Sounds good! Thank you for the suggestion. Will do.",
+      "parentUuid": "1e0d4e28_d7cb6311",
+      "revId": "80625b504b96efe6509dbbb371c887678dbda6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82a6d0da_9a7f492f",
         "filename": "drivers/media/virtio/virtio_video_vq.c",
         "patchSetId": 7

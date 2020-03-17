@@ -277,7 +277,7 @@
 struct meye_grab_buffer {
 	int state;			/* state of buffer */
 	unsigned long size;		/* size of jpg frame */
-	u64 ts;				/* timestamp */
+	struct timeval timestamp;	/* timestamp */
 	unsigned long sequence;		/* sequence number */
 };
 

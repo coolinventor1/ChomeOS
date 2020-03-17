@@ -748,7 +748,7 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 			break;
 		}
 
-		vb->timestamp = timestamp;
+		vb->timestamp = timestamp * NSEC_PER_SEC;
 	}
 
 	v4l2_m2m_buf_done(v4l2_vb, done_state);

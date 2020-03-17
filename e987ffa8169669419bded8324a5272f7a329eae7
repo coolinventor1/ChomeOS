@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "475feabc_5ad8feaf",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-17T07:14:23Z",
+      "side": 1,
+      "message": "The function is only used once, can we inline this?",
+      "range": {
+        "startLine": 2163,
+        "startChar": 19,
+        "endLine": 2163,
+        "endChar": 40
+      },
+      "revId": "e987ffa8169669419bded8324a5272f7a329eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc2c69a_97579e24",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-17T07:14:23Z",
+      "side": 1,
+      "message": "it6505-\u003eedid !\u003d NULL",
+      "range": {
+        "startLine": 2165,
+        "startChar": 8,
+        "endLine": 2165,
+        "endChar": 22
+      },
+      "revId": "e987ffa8169669419bded8324a5272f7a329eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

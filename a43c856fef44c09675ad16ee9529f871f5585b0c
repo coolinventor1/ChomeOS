@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "388684d9_5bf56c96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-03-17T07:27:13Z",
+      "side": 1,
+      "message": "I changed my mind.  This should probably be a real subject describing this patch, with format consistent with this file\u0027s git log history:\n\nCHROMIUM: Input: melfas_mip4 - apply Wilco specific delay time to sarien only",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "a43c856fef44c09675ad16ee9529f871f5585b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40efba4_d166421f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-03-17T07:27:13Z",
+      "side": 1,
+      "message": "nit: Using CL:XXXX is convenient for gerrit.  However, the canonical kernel way to do this is described in [0].\n\n[0] https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html\n\n(1) If you want to refer to a specific commit, don’t just refer to the SHA-1 ID of the commit. Please also include the oneline summary of the commit, to make it easier for reviewers to know what it is about. Example:\n\nCommit e21d2170f36602ae2708 (\"video: remove unnecessary\nplatform_set_drvdata()\") removed the unnecessary\nplatform_set_drvdata(), but left the variable \"dev\" unused,\ndelete it.\n\n(2) Add a \"Fixes:\" tag.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "a43c856fef44c09675ad16ee9529f871f5585b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aeaab5c_e878dbbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-03-17T07:27:13Z",
+      "side": 1,
+      "message": "This isn\u0027t sufficient.  What specifically did you test to ensure the patch is working correctly on hana and sarien.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "a43c856fef44c09675ad16ee9529f871f5585b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

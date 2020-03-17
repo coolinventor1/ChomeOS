@@ -5834,6 +5834,23 @@
     },
     {
       "key": {
+        "uuid": "00d3e588_c200cdf9",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-17T09:20:59Z",
+      "side": 1,
+      "message": "Manually updated this identifier as per upstream discussion: https://markmail.org/message/ojeeyxn5dyxmch76",
+      "revId": "0e181fc795b88322a98faf5d06a0d1983a4d0d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93424710_90b9d7d2",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 8

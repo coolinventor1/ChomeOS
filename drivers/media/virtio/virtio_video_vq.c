@@ -877,6 +877,7 @@ virtio_video_cmd_set_params(struct virtio_video *vv,
 			    struct video_format_info *format_info,
 			    uint32_t queue_type)
 {
+	/* TODO(keiichiw): Make set_params synchronous */
 	int i;
 	struct virtio_video_set_params *req_p;
 	struct virtio_video_vbuffer *vbuf;

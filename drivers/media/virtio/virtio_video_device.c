@@ -719,6 +719,22 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 		virtio_video_queue_eos_event(stream);
 	}
 
+	/*
+	 * If a buffer has an error, bytesused must be 0.
+	 * Also, ChromeOS's host returns an empty buffer with EOS flag.
+	 * In such case, bytesused must be 0.
+	 *
+	 * TODO(keiichiw): In the current spec, EOS flag can be added for
+	 * non-empty buffers, but we don't have no way of knowing if an
+	 * EOS buffer is empty or not in the decoder because |size| is only for
+	 *  the encoder. How should we update the spec?
+	 */
+	if ((flags & VIRTIO_VIDEO_BUFFER_FLAG_ERR) ||
+	    (flags & VIRTIO_VIDEO_BUFFER_FLAG_EOS)) {
+		v4l2_m2m_buf_done(v4l2_vb, done_state);
+		return;
+	}
+
 	if (!V4L2_TYPE_IS_OUTPUT(vb2_queue->type)) {
 		switch (vvd->type) {
 		case VIRTIO_VIDEO_DEVICE_ENCODER:

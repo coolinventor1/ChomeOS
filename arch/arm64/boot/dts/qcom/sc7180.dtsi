@@ -139,8 +139,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD0>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -175,8 +173,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD1>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_100>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -208,8 +204,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD2>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_200>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -241,8 +235,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD3>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_300>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -274,8 +266,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD4>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_400>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -307,8 +297,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
-			power-domains = <&CPU_PD5>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_500>;
 			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
@@ -340,8 +328,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1740>;
 			dynamic-power-coefficient = <405>;
-			power-domains = <&CPU_PD6>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_600>;
 			operating-points-v2 = <&cpu6_opp_table>;
 			#cooling-cells = <2>;
@@ -382,8 +368,6 @@
 			enable-method = "psci";
 			capacity-dmips-mhz = <1740>;
 			dynamic-power-coefficient = <405>;
-			power-domains = <&CPU_PD7>;
-			power-domain-names = "psci";
 			next-level-cache = <&L2_700>;
 			operating-points-v2 = <&cpu6_opp_table>;
 			#cooling-cells = <2>;
@@ -450,60 +434,6 @@
 				core7 {
 					cpu = <&CPU7>;
 				};
-			};
-		};
-
-		idle-states {
-			entry-method = "psci";
-
-			LITTLE_CPU_SLEEP_0: cpu-sleep-0-0 {
-				compatible = "arm,idle-state";
-				idle-state-name = "little-power-down";
-				arm,psci-suspend-param = <0x40000003>;
-				entry-latency-us = <549>;
-				exit-latency-us = <901>;
-				min-residency-us = <1774>;
-				local-timer-stop;
-			};
-
-			LITTLE_CPU_SLEEP_1: cpu-sleep-0-1 {
-				compatible = "arm,idle-state";
-				idle-state-name = "little-rail-power-down";
-				arm,psci-suspend-param = <0x40000004>;
-				entry-latency-us = <702>;
-				exit-latency-us = <915>;
-				min-residency-us = <4001>;
-				local-timer-stop;
-			};
-
-			BIG_CPU_SLEEP_0: cpu-sleep-1-0 {
-				compatible = "arm,idle-state";
-				idle-state-name = "big-power-down";
-				arm,psci-suspend-param = <0x40000003>;
-				entry-latency-us = <523>;
-				exit-latency-us = <1244>;
-				min-residency-us = <2207>;
-				local-timer-stop;
-			};
-
-			BIG_CPU_SLEEP_1: cpu-sleep-1-1 {
-				compatible = "arm,idle-state";
-				idle-state-name = "big-rail-power-down";
-				arm,psci-suspend-param = <0x40000004>;
-				entry-latency-us = <526>;
-				exit-latency-us = <1854>;
-				min-residency-us = <5555>;
-				local-timer-stop;
-			};
-
-			CLUSTER_SLEEP_0: cluster-sleep-0 {
-				compatible = "arm,idle-state";
-				idle-state-name = "cluster-power-down";
-				arm,psci-suspend-param = <0x40003444>;
-				entry-latency-us = <3263>;
-				exit-latency-us = <6562>;
-				min-residency-us = <9926>;
-				local-timer-stop;
 			};
 		};
 	};
@@ -754,70 +684,6 @@
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
-
-		CPU_PD0: cpu-pd0 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD1: cpu-pd1 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD2: cpu-pd2 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD3: cpu-pd3 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD4: cpu-pd4 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD5: cpu-pd5 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&LITTLE_CPU_SLEEP_0>,
-					     <&LITTLE_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD6: cpu-pd6 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&BIG_CPU_SLEEP_0>,
-					     <&BIG_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
-
-		CPU_PD7: cpu-pd7 {
-			#power-domain-cells = <0>;
-			power-domains = <&apps_rsc>;
-			domain-idle-states = <&BIG_CPU_SLEEP_0>,
-					     <&BIG_CPU_SLEEP_1>,
-					     <&CLUSTER_SLEEP_0>;
-		};
 	};
 
 	soc: soc@0 {
@@ -3354,7 +3220,6 @@
 					  <SLEEP_TCS   3>,
 					  <WAKE_TCS    3>,
 					  <CONTROL_TCS 1>;
-			#power-domain-cells = <0>;
 
 			rpmhcc: clock-controller {
 				compatible = "qcom,sc7180-rpmh-clk";

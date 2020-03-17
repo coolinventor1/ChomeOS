@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb9ec870_05d93710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-17T06:13:02Z",
+      "side": 1,
+      "message": "Since the original CL is FROMLIST, I think the fixup should be same with original CL?",
+      "parentUuid": "fe1f19eb_afce61ac",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "f74964deadeee1388b9f04aa8fb0de349d8f06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c6d000d_4b8977d8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-13T09:51:34Z",
       "side": 1,
       "message": "Also need to verify this doesn\u0027t regress sarien",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "f74964deadeee1388b9f04aa8fb0de349d8f06ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a291301f_2f2c8ab8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-17T06:13:02Z",
+      "side": 1,
+      "message": "Verified by taylor_huang@compal",
+      "parentUuid": "6c6d000d_4b8977d8",
       "range": {
         "startLine": 14,
         "startChar": 0,

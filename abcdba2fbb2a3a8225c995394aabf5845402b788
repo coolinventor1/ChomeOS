@@ -16,6 +16,24 @@
       "revId": "abcdba2fbb2a3a8225c995394aabf5845402b788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e350b5_48fee7a5",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2020-03-17T01:09:24Z",
+      "side": 1,
+      "message": "I could commit to upstream first if Dmitry also hope so. Elan confirmed the least significant bit of byte 33 is 1 for all firmware.",
+      "parentUuid": "77ed3ffc_5015dad4",
+      "revId": "abcdba2fbb2a3a8225c995394aabf5845402b788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b9b17094_f0b19f52",
+        "filename": "Documentation/devicetree/bindings/input/atkbd.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-03-19T22:54:02Z",
+      "side": 1,
+      "message": "It is a bit confusing as \"usage codes\" applicable to HID only, with PS/2 it is scancodes, and for cros-ec and other keyboards it could be something completely different.",
+      "parentUuid": "1896621f_0cccdac8",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b631620_01b2f807",
         "filename": "drivers/input/keyboard/atkbd.c",
         "patchSetId": 1
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "\u003e \u003e Instead of binary attribute I\u0027d probably have a list:\n\u003e \u003e \n\u003e \u003e 12 23 56 ..\n\u003e \u003e \n\u003e \u003e We have many sysfs attributes like this.\n\u003e \n\u003e Just to confirm, your suggestion it to have a regular attribute that would have an ordered list of usage codes in hex. Something like:\n\u003e \n\u003e \"0xE038 0xE020 ...\"\n\u003e \n\u003e Is that right?\n\n\nActually if we\u0027re having a text attribute, I was wondering if we could have some thing like this:\n\n1:0xE038\n2:0xE020\n...\n\n\ni.e. 1 line for each key, and it includes the key  index.",
       "parentUuid": "cbd353f0_2690fcb3",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26816a53_c418527c",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-03-19T22:54:02Z",
+      "side": 1,
+      "message": "Multi-line format is bound to draw ire of Greg KH. But we have plenty of examples of multiple values on one line (i.e. a list of values).",
+      "parentUuid": "52b0a72a_c540e50a",
       "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

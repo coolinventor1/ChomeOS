@@ -152,6 +152,10 @@ struct xhci_hcd_mtk {
 	struct regmap *uwk;
 	u32 uwk_reg_base;
 	u32 uwk_vers;
+#ifdef CONFIG_DEBUG_FS
+	char cmd_buf[1024];
+	struct dentry *debugfs_root;
+#endif
 };
 
 static inline struct xhci_hcd_mtk *hcd_to_mtk(struct usb_hcd *hcd)
@@ -179,6 +183,11 @@ static inline void xhci_mtk_drop_ep_quirk(struct usb_hcd *hcd,
 {
 }
 
+#endif
+
+#ifdef CONFIG_DEBUG_FS
+int mtk_xhci_init_debugfs(struct xhci_hcd *xhci);
+void mtk_xhci_exit_debugfs(struct xhci_hcd *xhci);
 #endif
 
 #endif		/* _XHCI_MTK_H_ */

@@ -472,10 +472,10 @@ static void mtk_mdp_m2m_get_bufs(struct mtk_mdp_ctx *ctx)
 	s_frame = &ctx->s_frame;
 	d_frame = &ctx->d_frame;
 
-	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
+	src_vb = &v4l2_m2m_next_src_buf(ctx->m2m_ctx)->vb2_buf;
 	mtk_mdp_prepare_addr(ctx, src_vb, s_frame, &s_frame->addr);
 
-	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
+	dst_vb = &v4l2_m2m_next_dst_buf(ctx->m2m_ctx)->vb2_buf;
 	mtk_mdp_prepare_addr(ctx, dst_vb, d_frame, &d_frame->addr);
 
 	src_vbuf = to_vb2_v4l2_buffer(src_vb);
@@ -494,9 +494,9 @@ static void mtk_mdp_process_done(void *priv, int vb_state)
 	if (!ctx)
 		return;
 
-	src_vb = v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
+	src_vb = &v4l2_m2m_src_buf_remove(ctx->m2m_ctx)->vb2_buf;
 	src_vbuf = to_vb2_v4l2_buffer(src_vb);
-	dst_vb = v4l2_m2m_dst_buf_remove(ctx->m2m_ctx);
+	dst_vb = &v4l2_m2m_dst_buf_remove(ctx->m2m_ctx)->vb2_buf;
 	dst_vbuf = to_vb2_v4l2_buffer(dst_vb);
 
 	dst_vbuf->timecode = src_vbuf->timecode;

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a35f29b0_d8be69ff",
+        "filename": "Documentation/devicetree/bindings/input/atkbd.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e I do not believe we need this property as size can be determined form the other property.\n\nAgree.",
+      "parentUuid": "e059e90a_1d1ccf7d",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb86e4d1_8f6727fa",
         "filename": "Documentation/devicetree/bindings/input/atkbd.txt",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-19T22:26:36Z",
       "side": 1,
       "message": "I would probably call it \"function-row-map\". The name of the device is not needed as it is attached to a particular device, and we might reuse format for let\u0027s say cros-ec.",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1896621f_0cccdac8",
+        "filename": "Documentation/devicetree/bindings/input/atkbd.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e I would probably call it \"function-row-map\". The name of the device is not needed as it is attached to a particular device, and we might reuse format for let\u0027s say cros-ec.\n\nSure. I\u0027d like to retain \"usage-codes\", so I\u0027ll rename it to \"function-row-usage-codes\"",
+      "parentUuid": "bb86e4d1_8f6727fa",
       "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "241ab1dd_6cc358eb",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e u16/u8 in kernel code.\n\nWill do.",
+      "parentUuid": "7b631620_01b2f807",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33431f78_614ae324",
         "filename": "drivers/input/keyboard/atkbd.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-19T22:26:36Z",
       "side": 1,
       "message": "I do not think this is needed.",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e286a9ec_695d9612",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e I do not think this is needed.\n\nOK, will remove",
+      "parentUuid": "33431f78_614ae324",
       "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "cbd353f0_2690fcb3",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e Instead of binary attribute I\u0027d probably have a list:\n\u003e \n\u003e 12 23 56 ..\n\u003e \n\u003e We have many sysfs attributes like this.\n\nJust to confirm, your suggestion it to have a regular attribute that would have an ordered list of usage codes in hex. Something like:\n\n\"0xE038 0xE020 ...\"\n\nIs that right?",
+      "parentUuid": "7aa33ab3_895f6973",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b90f7d94_bf3f8ade",
         "filename": "drivers/input/keyboard/atkbd.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-03-19T22:26:36Z",
       "side": 1,
       "message": "use device_property_count_uNN().\n\nAlso, for simplicity, I\u0027d go with U32.",
+      "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a587f6_7b448b08",
+        "filename": "drivers/input/keyboard/atkbd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-03-19T22:47:25Z",
+      "side": 1,
+      "message": "\u003e use device_property_count_uNN().\n\u003e \n\u003e Also, for simplicity, I\u0027d go with U32.\n\nWill do.",
+      "parentUuid": "b90f7d94_bf3f8ade",
       "revId": "e4adce6adaf8374eb3275b095ee844d678217342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

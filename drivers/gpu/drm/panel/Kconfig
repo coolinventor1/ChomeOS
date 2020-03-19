@@ -375,4 +375,13 @@ config DRM_PANEL_TRULY_NT35597_WQXGA
 	help
 	  Say Y here if you want to enable support for Truly NT35597 WQXGA Dual DSI
 	  Video Mode panel
+
+config DRM_PANEL_TRULY_HX83112A_1080P
+	tristate "Truly 1080P"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	help
+	  Say Y here if you want to enable support for Truly HX83112A 1080P
+	  DSI Video Mode panel.
+
 endmenu

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9471c908_eb33d7f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-19T03:40:49Z",
+      "side": 1,
+      "message": "Should this have a CQ-DEPEND to chromium:2049386 ?",
+      "revId": "d17561dfd73d5c2019a695ebb8fdac5e517dd403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

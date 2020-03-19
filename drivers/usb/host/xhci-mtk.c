@@ -558,6 +558,10 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	if (ret)
 		goto dealloc_usb2_hcd;
 
+#ifdef CONFIG_DEBUG_FS
+	mtk_xhci_init_debugfs(xhci);
+#endif
+
 	return 0;
 
 dealloc_usb2_hcd:
@@ -591,6 +595,9 @@ static int xhci_mtk_remove(struct platform_device *dev)
 	struct usb_hcd	*hcd = mtk->hcd;
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct usb_hcd  *shared_hcd = xhci->shared_hcd;
+#ifdef CONFIG_DEBUG_FS
+	mtk_xhci_exit_debugfs(xhci);
+#endif
 
 	usb_remove_hcd(shared_hcd);
 	xhci->shared_hcd = NULL;

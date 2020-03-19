@@ -348,13 +348,20 @@ void scsi_device_unbusy(struct scsi_device *sdev)
 {
 	struct Scsi_Host *shost = sdev->host;
 	struct scsi_target *starget = scsi_target(sdev);
+	unsigned long flags;
 
 	scsi_dec_host_busy(shost);
 
 	if (starget->can_queue > 0)
 		atomic_dec(&starget->target_busy);
 
+	spin_lock_irqsave(&sdev->budget_lock, flags);
 	atomic_dec(&sdev->device_busy);
+
+	/* Other mechanisms have already kicked queues */
+	sdev->budget_contention = 0;
+	spin_unlock_irqrestore(&sdev->budget_lock, flags);
+
 }
 
 static void scsi_kick_queue(struct request_queue *q)
@@ -1624,17 +1631,36 @@ static void scsi_mq_put_budget(struct blk_mq_hw_ctx *hctx)
 {
 	struct request_queue *q = hctx->queue;
 	struct scsi_device *sdev = q->queuedata;
+	unsigned long flags;
+	bool was_contention = false;
 
+	spin_lock_irqsave(&sdev->budget_lock, flags);
 	atomic_dec(&sdev->device_busy);
+
+	/* Schedule the queue if there was budget contention */
+	if (sdev->budget_contention) {
+		sdev->budget_contention = 0;
+		was_contention = true;
+	}
+	spin_unlock_irqrestore(&sdev->budget_lock, flags);
+
+	if (was_contention)
+		blk_mq_run_hw_queues(sdev->request_queue, true);
 }
 
 static bool scsi_mq_get_budget(struct blk_mq_hw_ctx *hctx)
 {
 	struct request_queue *q = hctx->queue;
 	struct scsi_device *sdev = q->queuedata;
+	unsigned long flags;
 
-	if (scsi_dev_queue_ready(q, sdev))
+	spin_lock_irqsave(&sdev->budget_lock, flags);
+	if (scsi_dev_queue_ready(q, sdev)) {
+		spin_unlock_irqrestore(&sdev->budget_lock, flags);
 		return true;
+	}
+	sdev->budget_contention = true;
+	spin_unlock_irqrestore(&sdev->budget_lock, flags);
 
 	if (atomic_read(&sdev->device_busy) == 0 && !scsi_device_blocked(sdev))
 		blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);

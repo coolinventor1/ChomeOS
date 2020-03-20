@@ -1006,6 +1006,8 @@ static int vdec_stop_capture(struct venus_inst *inst)
 		venus_helper_free_dpb_bufs(inst);
 		break;
 	default:
+		INIT_LIST_HEAD(&inst->registeredbufs);
+		pr_err("%s: invalid state\n", __func__);
 		return 0;
 	}
 

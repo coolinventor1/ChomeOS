@@ -1380,9 +1380,9 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 	if (kstaled_throttle_disabled(current))
 		return true;
 
-	/* limited retries in case we are not making any progress */
+	/* keep retrying as long as there are cold pages */
 	if (isolated)
-		return false;
+		return true;
 
 	/* throttle before retry because cold pages have run out */
 	interrupted = kstaled_throttle_alloc(zone, order, gfp_mask);

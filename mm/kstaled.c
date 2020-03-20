@@ -986,6 +986,13 @@ done:
 			       ctx->walk_mm, ctx->nr_to_reclaim);
 }
 
+void kstaled_wakeup_worker(void)
+{
+	/* it's fine if the check is reordered or races with kstaled */
+	if (waitqueue_active(&kstaled_wait))
+		wake_up_interruptible_all(&kstaled_wait);
+}
+
 static int kstaled_node_worker(void *arg)
 {
 	DEFINE_WAIT(wait);
@@ -1038,6 +1045,10 @@ static int kstaled_node_worker(void *arg)
 		timeout -= jiffies;
 		if (timeout < 0) {
 			mod_node_page_state(node, KSTALED_TIMEOUT, -timeout);
+			continue;
+		}
+		if (ctx.walk_mm) {
+			schedule_timeout_interruptible(timeout);
 			continue;
 		}
 sleep:

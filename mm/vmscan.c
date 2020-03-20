@@ -4004,9 +4004,6 @@ void wakeup_kswapd(struct zone *zone, gfp_t gfp_flags, int order,
 {
 	pg_data_t *pgdat;
 
-	if (kstaled_is_enabled())
-		return;
-
 	if (!managed_zone(zone))
 		return;
 

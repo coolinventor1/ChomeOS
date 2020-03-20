@@ -985,12 +985,20 @@ done:
 			       ctx->walk_mm, ctx->nr_to_reclaim);
 }
 
+void kstaled_wakeup_worker(void)
+{
+	/* it's fine if the check is reordered or races with kstaled */
+	if (waitqueue_active(&kstaled_wait))
+		wake_up_interruptible_all(&kstaled_wait);
+}
+
 static int kstaled_node_worker(void *arg)
 {
 	DEFINE_WAIT(wait);
 	struct kstaled_struct *kstaled = arg;
 	struct pglist_data *node = kstaled_node(kstaled);
 	struct kstaled_context ctx = {};
+	bool need_reclaim = false;
 
 	set_freezable();
 	current->flags |= PF_MEMALLOC | PF_SWAPWRITE | PF_KSWAPD;
@@ -1026,9 +1034,13 @@ static int kstaled_node_worker(void *arg)
 			ctx.hot = node_page_state(node, KSTALED_DIRECT_HOT);
 		}
 
-		while (kstaled_balance_lru(kstaled,
-		       reclaimed >= ctx.nr_to_reclaim, &scanned, &reclaimed))
+		while ((need_reclaim || ctx.nr_to_reclaim) &&
+		       kstaled_balance_lru(kstaled,
+					   reclaimed >= ctx.nr_to_reclaim,
+					   &scanned, &reclaimed))
 			;
+
+		need_reclaim = false;
 
 		scanned += atomic_long_xchg(&kstaled->scanned, 0);
 		if (scanned)
@@ -1039,9 +1051,13 @@ static int kstaled_node_worker(void *arg)
 			mod_node_page_state(node, KSTALED_TIMEOUT, -timeout);
 			continue;
 		}
+		if (ctx.walk_mm) {
+			schedule_timeout_interruptible(timeout);
+			continue;
+		}
 sleep:
 		prepare_to_wait(&kstaled_wait, &wait, TASK_INTERRUPTIBLE);
-		schedule_timeout(timeout);
+		need_reclaim = schedule_timeout(timeout);
 		finish_wait(&kstaled_wait, &wait);
 	}
 

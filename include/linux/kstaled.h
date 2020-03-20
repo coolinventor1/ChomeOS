@@ -52,6 +52,7 @@ struct zone;
 #define KSTALED_AGE_MASK	(KSTALED_MAX_AGE << KSTALED_AGE_PGOFF)
 
 bool kstaled_is_enabled(void);
+void kstaled_wakeup_worker(void);
 bool kstaled_ring_inuse(struct pglist_data *node);
 void kstaled_add_mm(struct mm_struct *mm);
 void kstaled_del_mm(struct mm_struct *mm);
@@ -74,6 +75,10 @@ void kstaled_put_page_ref(struct page *page);
 static inline bool kstaled_is_enabled(void)
 {
 	return false;
+}
+
+static inline void kstaled_wakeup_worker(void)
+{
 }
 
 static inline bool kstaled_ring_inuse(struct pglist_data *node)

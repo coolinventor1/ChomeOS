@@ -3816,9 +3816,6 @@ void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 {
 	pg_data_t *pgdat;
 
-	if (kstaled_is_enabled())
-		return;
-
 	if (!managed_zone(zone))
 		return;
 

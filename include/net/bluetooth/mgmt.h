@@ -608,6 +608,23 @@ struct mgmt_cp_set_appearance {
 } __packed;
 #define MGMT_SET_APPEARANCE_SIZE	2
 
+#define MGMT_OP_SET_BLOCKED_KEYS	0x0046
+
+#define HCI_BLOCKED_KEY_TYPE_LINKKEY	0x00
+#define HCI_BLOCKED_KEY_TYPE_LTK	0x01
+#define HCI_BLOCKED_KEY_TYPE_IRK	0x02
+
+struct mgmt_blocked_key_info {
+	__u8 type;
+	__u8 val[16];
+} __packed;
+
+struct mgmt_cp_set_blocked_keys {
+	__le16 key_count;
+	struct mgmt_blocked_key_info keys[0];
+} __packed;
+#define MGMT_OP_SET_BLOCKED_KEYS_SIZE 2
+
 /*
  * Begin chromium only op_codes
  */
@@ -694,12 +711,6 @@ enum mgmt_set_event_mask_byte_7 {
 	MGMT_EVENT_MASK_LE_META				=  (1 << 6),
 };
 
-#define MGMT_OP_READ_SUPPORTED_CAPABILITIES		0x0063
-#define MGMT_READ_SUPPORTED_CAPABILITIES_SIZE		0
-struct mgmt_rp_read_supported_capabilities {
-	__u8 wide_band_speech;
-} __packed;
-
 #define MGMT_OP_SET_KERNEL_DEBUG			0x0064
 #define MGMT_SET_KERNEL_DEBUG_SIZE			1
 struct mgmt_cp_set_kernel_debug {
@@ -716,23 +727,6 @@ struct mgmt_cp_set_wake_capable {
 /*
  * End chromium only op_codes
  */
-
-#define MGMT_OP_SET_BLOCKED_KEYS	0x0046
-
-#define HCI_BLOCKED_KEY_TYPE_LINKKEY	0x00
-#define HCI_BLOCKED_KEY_TYPE_LTK	0x01
-#define HCI_BLOCKED_KEY_TYPE_IRK	0x02
-
-struct mgmt_blocked_key_info {
-	__u8 type;
-	__u8 val[16];
-} __packed;
-
-struct mgmt_cp_set_blocked_keys {
-	__le16 key_count;
-	struct mgmt_blocked_key_info keys[0];
-} __packed;
-#define MGMT_OP_SET_BLOCKED_KEYS_SIZE 2
 
 #define MGMT_EV_CMD_COMPLETE		0x0001
 struct mgmt_ev_cmd_complete {

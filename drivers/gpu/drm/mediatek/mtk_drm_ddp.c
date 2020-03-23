@@ -54,6 +54,23 @@
 #define MT8183_RDMA0_SOUT_COLOR0			0x1
 #define MT8183_RDMA1_SOUT_DSI0				0x1
 
+#define MT8192_DISP_OVL0_2L_MOUT_EN		0xf18
+#define MT8192_DISP_OVL0_MOUT_EN		0xf1c
+#define OVL0_MOUT_EN_DISP_RDMA0				BIT(0)
+#define MT8192_DISP_RDMA0_SEL_IN		0xf2c
+#define MT8192_RDMA0_SEL_IN_OVL0_2L			0x3
+
+#define MT8192_DISP_RDMA0_SOUT_SEL		0xf30
+#define MT8192_DISP_CCORR0_SOUT_SEL		0xf34
+#define MT8192_CCORR0_SOUT_AAL0				0x1
+#define MT8192_DISP_AAL0_SEL_IN			0xf38
+#define MT8192_AAL0_SEL_IN_CCORR0			0x1
+#define MT8192_DISP_DITHER0_MOUT_EN		0xf3c
+#define MT8192_DITHER0_MOUT_DSI0			BIT(0)
+#define MT8192_DISP_DSI0_SEL_IN			0xf40
+#define MT8192_DSI0_SEL_IN_DITHER0			0x1
+
+
 #define MT2701_DISP_MUTEX0_MOD0			0x2c
 #define MT2701_DISP_MUTEX0_SOF0			0x30
 #define MT8183_DISP_MUTEX0_MOD0			0x30
@@ -67,6 +84,17 @@
 #define DISP_REG_MUTEX_MOD2(n)			(0x34 + 0x20 * (n))
 
 #define INT_MUTEX				BIT(1)
+
+#define MT8192_MUTEX_MOD_DISP_OVL0		0
+#define MT8192_MUTEX_MOD_DISP_OVL0_2L		1
+#define MT8192_MUTEX_MOD_DISP_RDMA0		2
+#define MT8192_MUTEX_MOD_DISP_COLOR0		4
+#define MT8192_MUTEX_MOD_DISP_CCORR0		5
+#define MT8192_MUTEX_MOD_DISP_AAL0		6
+#define MT8192_MUTEX_MOD_DISP_GAMMA0		7
+#define MT8192_MUTEX_MOD_DISP_DITHER0		8
+#define MT8192_MUTEX_MOD_DISP_OVL2_2L		16
+#define MT8192_MUTEX_MOD_DISP_RDMA4		17
 
 #define MT8183_MUTEX_MOD_DISP_RDMA0		0
 #define MT8183_MUTEX_MOD_DISP_RDMA1		1
@@ -211,14 +239,27 @@ struct mtk_ddp {
 
 struct mtk_mmsys_reg_data {
 	u32 ovl0_mout_en;
+	u32 ovl0_mout_en_ovl0_2l;
+	u32 ovl0_2l_mout_en;
+	u32 ovl0_2l_mout_en_rdma0;
+	u32 rdma0_sel_in;
+	u32 rdma0_sel_in_ovl0_2l;
 	u32 rdma0_sout_sel_in;
 	u32 rdma0_sout_color0;
+	u32 ccorr0_sout_sel;
+	u32 ccorr0_sout_aal0;
+	u32 aal0_sel_in;
+	u32 aal0_sel_in_ccorr0;
+	u32 dither0_mout_en;
+	u32 dither0_mout_dsi0;
 	u32 rdma1_sout_sel_in;
 	u32 rdma1_sout_dpi0;
 	u32 rdma1_sout_dsi0;
 	u32 dpi0_sel_in;
 	u32 dpi0_sel_in_rdma1;
 	u32 dsi0_sel_in;
+	u32 dsi0_sel_in_rdma0;
+	u32 dsi0_sel_in_dither0;
 	u32 dsi0_sel_in_rdma1;
 };
 
@@ -283,6 +324,19 @@ static const unsigned int mt8183_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_WDMA0] = MT8183_MUTEX_MOD_DISP_WDMA0,
 };
 
+static const unsigned int mt8192_mutex_mod[DDP_COMPONENT_ID_MAX] = {
+	[DDP_COMPONENT_AAL0] = MT8192_MUTEX_MOD_DISP_AAL0,
+	[DDP_COMPONENT_CCORR] = MT8192_MUTEX_MOD_DISP_CCORR0,
+	[DDP_COMPONENT_COLOR0] = MT8192_MUTEX_MOD_DISP_COLOR0,
+	[DDP_COMPONENT_DITHER] = MT8192_MUTEX_MOD_DISP_DITHER0,
+	[DDP_COMPONENT_GAMMA] = MT8192_MUTEX_MOD_DISP_GAMMA0,
+	[DDP_COMPONENT_OVL0] = MT8192_MUTEX_MOD_DISP_OVL0,
+	[DDP_COMPONENT_OVL_2L0] = MT8192_MUTEX_MOD_DISP_OVL0_2L,
+	[DDP_COMPONENT_OVL_2L2] = MT8192_MUTEX_MOD_DISP_OVL2_2L,
+	[DDP_COMPONENT_RDMA0] = MT8192_MUTEX_MOD_DISP_RDMA0,
+	[DDP_COMPONENT_RDMA4] = MT8192_MUTEX_MOD_DISP_RDMA4,
+};
+
 static const unsigned int mt2712_mutex_sof[DDP_MUTEX_SOF_DSI3 + 1] = {
 	[DDP_MUTEX_SOF_SINGLE_MODE] = MUTEX_SOF_SINGLE_MODE,
 	[DDP_MUTEX_SOF_DSI0] = MUTEX_SOF_DSI0,
@@ -327,6 +381,13 @@ static const struct mtk_ddp_data mt8183_ddp_driver_data = {
 	.mutex_sof_reg = MT8183_DISP_MUTEX0_SOF0,
 };
 
+static const struct mtk_ddp_data mt8192_ddp_driver_data = {
+	.mutex_mod = mt8192_mutex_mod,
+	.mutex_sof = mt8183_mutex_sof,
+	.mutex_mod_reg = MT8183_DISP_MUTEX0_MOD0,
+	.mutex_sof_reg = MT8183_DISP_MUTEX0_SOF0,
+};
+
 const struct mtk_mmsys_reg_data mt2701_mmsys_reg_data = {
 	.ovl0_mout_en = DISP_REG_CONFIG_DISP_OVL_MOUT_EN,
 	.dsi0_sel_in = DISP_REG_CONFIG_DSI_SEL,
@@ -345,14 +406,44 @@ const struct mtk_mmsys_reg_data mt8173_mmsys_reg_data = {
 
 const struct mtk_mmsys_reg_data mt8183_mmsys_reg_data = {
 	.ovl0_mout_en = MT8183_DISP_OVL0_MOUT_EN,
+	.ovl0_mout_en_ovl0_2l = OVL0_MOUT_EN_OVL0_2L,
+	.ovl0_2l_mout_en = MT8183_DISP_OVL0_2L_MOUT_EN,
+	.ovl0_2l_mout_en_rdma0 = OVL0_2L_MOUT_EN_DISP_PATH0,
+	.rdma0_sel_in = MT8183_DISP_PATH0_SEL_IN,
+	.rdma0_sel_in_ovl0_2l = DISP_PATH0_SEL_IN_OVL0_2L,
 	.rdma0_sout_sel_in = MT8183_DISP_RDMA0_SOUT_SEL_IN,
 	.rdma0_sout_color0 = MT8183_RDMA0_SOUT_COLOR0,
+	.dither0_mout_en = MT8183_DISP_DITHER0_MOUT_EN,
+	.dither0_mout_dsi0 = DITHER0_MOUT_IN_DSI0,
 	.rdma1_sout_sel_in = MT8183_DISP_RDMA1_SOUT_SEL_IN,
 	.rdma1_sout_dsi0 = MT8183_RDMA1_SOUT_DSI0,
 	.dpi0_sel_in = MT8183_DISP_DPI0_SEL_IN,
 	.dpi0_sel_in_rdma1 = MT8183_DPI0_SEL_IN_RDMA1,
 	.dsi0_sel_in = MT8183_DISP_DSI0_SEL_IN,
+	.dsi0_sel_in_rdma0 = DSI0_SEL_IN_RDMA0,
 	.dsi0_sel_in_rdma1 = MT8183_DSI0_SEL_IN_RDMA1,
+};
+
+const struct mtk_mmsys_reg_data mt8192_mmsys_reg_data = {
+	.ovl0_mout_en = MT8192_DISP_OVL0_MOUT_EN,
+	.ovl0_2l_mout_en = MT8192_DISP_OVL0_2L_MOUT_EN,
+	.ovl0_2l_mout_en_rdma0 = OVL0_MOUT_EN_DISP_RDMA0,
+	.rdma0_sel_in = MT8192_DISP_RDMA0_SEL_IN,
+	.rdma0_sel_in_ovl0_2l = MT8192_RDMA0_SEL_IN_OVL0_2L,
+	.rdma0_sout_sel_in = MT8192_DISP_RDMA0_SOUT_SEL,
+	.rdma0_sout_color0 = MT8183_RDMA0_SOUT_COLOR0,
+	.ccorr0_sout_sel = MT8192_DISP_CCORR0_SOUT_SEL,
+	.ccorr0_sout_aal0 = MT8192_CCORR0_SOUT_AAL0,
+	.aal0_sel_in = MT8192_DISP_AAL0_SEL_IN,
+	.aal0_sel_in_ccorr0 = MT8192_AAL0_SEL_IN_CCORR0,
+	.dither0_mout_en = MT8192_DISP_DITHER0_MOUT_EN,
+	.dither0_mout_dsi0 = DITHER0_MOUT_IN_DSI0,
+	.rdma1_sout_sel_in = MT8183_DISP_RDMA1_SOUT_SEL_IN,
+	.rdma1_sout_dsi0 = MT8183_RDMA1_SOUT_DSI0,
+	.dpi0_sel_in = MT8183_DISP_DPI0_SEL_IN,
+	.dpi0_sel_in_rdma1 = MT8183_DPI0_SEL_IN_RDMA1,
+	.dsi0_sel_in = MT8192_DISP_DSI0_SEL_IN,
+	.dsi0_sel_in_dither0 = MT8192_DSI0_SEL_IN_DITHER0,
 };
 
 static unsigned int mtk_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
@@ -385,18 +476,18 @@ static unsigned int mtk_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
 		value = OD1_MOUT_EN_RDMA1;
 	} else if (cur == DDP_COMPONENT_OVL0 && next == DDP_COMPONENT_OVL_2L0) {
 		*addr = data->ovl0_mout_en;
-		value = OVL0_MOUT_EN_OVL0_2L;
+		value = data->ovl0_mout_en_ovl0_2l;
 	} else if (cur == DDP_COMPONENT_OVL_2L0 &&
 		   next == DDP_COMPONENT_RDMA0) {
-		*addr = MT8183_DISP_OVL0_2L_MOUT_EN;
-		value = OVL0_2L_MOUT_EN_DISP_PATH0;
+		*addr = data->ovl0_2l_mout_en;
+		value = data->ovl0_2l_mout_en_rdma0;
 	} else if (cur == DDP_COMPONENT_OVL_2L1 &&
 		   next == DDP_COMPONENT_RDMA1) {
 		*addr = MT8183_DISP_OVL1_2L_MOUT_EN;
 		value = OVL1_2L_MOUT_EN_RDMA1;
 	} else if (cur == DDP_COMPONENT_DITHER && next == DDP_COMPONENT_DSI0) {
-		*addr = MT8183_DISP_DITHER0_MOUT_EN;
-		value = DITHER0_MOUT_IN_DSI0;
+		*addr = data->dither0_mout_en;
+		value = data->dither0_mout_dsi0;
 	} else {
 		value = 0;
 	}
@@ -458,11 +549,17 @@ static unsigned int mtk_ddp_sel_in(const struct mtk_mmsys_reg_data *data,
 		value = DSI_SEL_IN_BLS;
 	} else if (cur == DDP_COMPONENT_OVL_2L0 &&
 		   next == DDP_COMPONENT_RDMA0) {
-		*addr = MT8183_DISP_PATH0_SEL_IN;
-		value = DISP_PATH0_SEL_IN_OVL0_2L;
+		*addr = data->rdma0_sel_in;
+		value = data->rdma0_sel_in_ovl0_2l;
 	} else if (cur == DDP_COMPONENT_RDMA0 && next == DDP_COMPONENT_DSI0) {
 		*addr = data->dsi0_sel_in;
-		value = DSI0_SEL_IN_RDMA0;
+		value = data->dsi0_sel_in_rdma0;
+	} else if (cur == DDP_COMPONENT_CCORR && next == DDP_COMPONENT_AAL0) {
+		*addr = data->aal0_sel_in;
+		value = data->aal0_sel_in_ccorr0;
+	} else if (cur == DDP_COMPONENT_DITHER && next == DDP_COMPONENT_DSI0) {
+		*addr = data->dsi0_sel_in;
+		value = data->dsi0_sel_in_dither0;
 	} else {
 		value = 0;
 	}
@@ -534,6 +631,9 @@ static unsigned int mtk_ddp_sout_sel(const struct mtk_mmsys_reg_data *data,
 	} else if (cur == DDP_COMPONENT_RDMA1 && next == DDP_COMPONENT_DSI0) {
 		*addr = data->rdma1_sout_sel_in;
 		value = data->rdma1_sout_dsi0;
+	} else if (cur == DDP_COMPONENT_CCORR && next == DDP_COMPONENT_AAL0) {
+		*addr = data->ccorr0_sout_sel;
+		value = data->ccorr0_sout_aal0;
 	} else {
 		value = 0;
 	}
@@ -804,6 +904,8 @@ static const struct of_device_id ddp_driver_dt_match[] = {
 	  .data = &mt8173_ddp_driver_data},
 	{ .compatible = "mediatek,mt8183-disp-mutex",
 	  .data = &mt8183_ddp_driver_data},
+	{ .compatible = "mediatek,mt8192-disp-mutex",
+	  .data = &mt8192_ddp_driver_data},
 	{},
 };
 MODULE_DEVICE_TABLE(of, ddp_driver_dt_match);

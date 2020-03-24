@@ -820,7 +820,7 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 	struct hci_dev *hdev = req->hdev;
 	u8 own_addr_type;
 	u8 filter_policy;
-	u8 window, interval;
+	u16 window, interval;
 
 	if (hdev->scanning_paused) {
 		bt_dev_dbg(hdev, "Scanning is paused for suspend");
@@ -860,9 +860,12 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 		window = LE_SUSPEND_SCAN_WINDOW;
 		interval = LE_SUSPEND_SCAN_INTERVAL;
 	} else {
-		window = hdev->le_scan_window;
-		interval = hdev->le_scan_interval;
+		//window = hdev->le_scan_window;
+		//interval = hdev->le_scan_interval;
+		window = 0x0030;
+		interval = 0x03C0;
 	}
+        BT_WARN("%s @@ window 0x%04X interval 0x%04X", flags & LE_SCAN_FLAG_SUSPEND ? "suspend" : "non-suspend", window, interval);
 
 	bt_dev_dbg(hdev, "LE passive scan with whitelist = %d", filter_policy);
 	memset(&param_cp, 0, sizeof(param_cp));

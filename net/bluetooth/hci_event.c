@@ -5053,17 +5053,18 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
 	 * device found events.
 	 */
 	if (hdev->le_scan_type == LE_SCAN_PASSIVE) {
-		if (type == LE_ADV_DIRECT_IND)
-			return;
+		//if (type == LE_ADV_DIRECT_IND)
+		//	return;
 
-		if (!hci_pend_le_action_lookup(&hdev->pend_le_reports,
-					       bdaddr, bdaddr_type))
-			return;
+		//if (!hci_pend_le_action_lookup(&hdev->pend_le_reports,
+		//			       bdaddr, bdaddr_type))
+		//	return;
 
 		if (type == LE_ADV_NONCONN_IND || type == LE_ADV_SCAN_IND)
 			flags = MGMT_DEV_FOUND_NOT_CONNECTABLE;
 		else
 			flags = 0;
+                BT_WARN("@@ send mgmt_device_found");
 		mgmt_device_found(hdev, bdaddr, LE_LINK, bdaddr_type, NULL,
 				  rssi, flags, data, len, NULL, 0);
 		return;

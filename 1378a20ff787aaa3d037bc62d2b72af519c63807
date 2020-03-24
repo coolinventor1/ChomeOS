@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7ad0c63_09ff72fd",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-03-24T21:01:24Z",
+      "side": 1,
+      "message": "why drop the READ_ONCE annotation?",
+      "range": {
+        "startLine": 684,
+        "startChar": 5,
+        "endLine": 684,
+        "endChar": 21
+      },
+      "revId": "1378a20ff787aaa3d037bc62d2b72af519c63807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

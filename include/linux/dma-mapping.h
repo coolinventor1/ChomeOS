@@ -210,6 +210,7 @@ static inline const struct dma_map_ops *get_dma_ops(struct device *dev)
 {
 	if (dev && dev->dma_ops)
 		return dev->dma_ops;
+        printk("get_dma_ops calling get_arch_dma_ops\n");
 	return get_arch_dma_ops(dev ? dev->bus : NULL);
 }
 
@@ -274,6 +275,7 @@ static inline int dma_map_sg_attrs(struct device *dev, struct scatterlist *sg,
 	int ents;
 
 	BUG_ON(!valid_dma_direction(dir));
+        //printk("calling map_sg@%pS\n", ops->map_sg);
 	ents = ops->map_sg(dev, sg, nents, dir, attrs);
 	BUG_ON(ents < 0);
 	debug_dma_map_sg(dev, sg, nents, ents, dir);

@@ -108,6 +108,16 @@
 #include <net/busy_poll.h>
 #include <linux/errqueue.h>
 
+
+uint64_t __get_rdtsc(void);
+void __add_stat(int type, int bytes, uint64_t ticks);
+
+#define TRACE_START() uint64_t start = __get_rdtsc();
+#define TRACE_END(op, count) if (count >= 0)  __add_stat(op, count, __get_rdtsc() - start);
+
+#define TYPE_NET_RECV 80
+#define TYPE_NET_SEND 81    
+
 #ifdef CONFIG_NET_RX_BUSY_POLL
 unsigned int sysctl_net_busy_read __read_mostly;
 unsigned int sysctl_net_busy_poll __read_mostly;
@@ -619,8 +629,16 @@ EXPORT_SYMBOL(__sock_tx_timestamp);
 
 static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
 {
+    TRACE_START()
 	int ret = sock->ops->sendmsg(sock, msg, msg_data_left(msg));
 	BUG_ON(ret == -EIOCBQUEUED);
+    if (!ret) {
+       int i;
+       size_t len = 0;
+       for (i = 0; i < msg->msg_iter.nr_segs; ++i)
+         len += msg->msg_iter.iov[i].iov_len;
+       TRACE_END(TYPE_NET_SEND, len);
+    }
 	return ret;
 }
 
@@ -792,7 +810,10 @@ EXPORT_SYMBOL_GPL(__sock_recv_ts_and_drops);
 static inline int sock_recvmsg_nosec(struct socket *sock, struct msghdr *msg,
 				     int flags)
 {
-	return sock->ops->recvmsg(sock, msg, msg_data_left(msg), flags);
+    TRACE_START()
+	int ret = sock->ops->recvmsg(sock, msg, msg_data_left(msg), flags);
+    TRACE_END(TYPE_NET_RECV, ret);
+    return ret;
 }
 
 int sock_recvmsg(struct socket *sock, struct msghdr *msg, int flags)

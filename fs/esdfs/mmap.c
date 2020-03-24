@@ -13,7 +13,7 @@
 
 #include "esdfs.h"
 
-static int esdfs_fault(struct vm_fault *vmf)
+int esdfs_fault(struct vm_fault *vmf)
 {
 	int err;
 	struct file *file;

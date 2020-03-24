@@ -1362,14 +1362,20 @@ static int compat_ioctl_check_table(unsigned int xcmd)
 	return ioctl_pointer[i] == xcmd;
 }
 
+void do_page_fault_dump(void);
+
 COMPAT_SYSCALL_DEFINE3(ioctl, unsigned int, fd, unsigned int, cmd,
 		       compat_ulong_t, arg32)
 {
 	unsigned long arg = arg32;
 	struct fd f = fdget(fd);
 	int error = -EBADF;
-	if (!f.file)
+	if (!f.file) {
+        if (cmd == FIOCLEX) {
+          do_page_fault_dump();
+        }
 		goto out;
+    }
 
 	/* RED-PEN how should LSM module know it's handling 32bit? */
 	error = security_file_ioctl(f.file, cmd, arg);

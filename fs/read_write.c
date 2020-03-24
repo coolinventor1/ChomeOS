@@ -34,6 +34,55 @@ const struct file_operations generic_ro_fops = {
 
 EXPORT_SYMBOL(generic_ro_fops);
 
+//---------------------------------------------------------------------------------------------------------//
+extern const struct file_operations ext4_file_operations;
+extern const struct file_operations esdfs_main_fops;
+extern const struct file_operations pipefifo_fops;
+
+uint64_t __get_rdtsc(void);
+void __add_stat(int type, int bytes, uint64_t ticks);
+
+#define TYPE_RW_NONE_BASE    50
+#define TYPE_RW_OTHER_BASE   53
+#define TYPE_RW_DEFAULT_BASE 56
+#define TYPE_RW_EXT4_BASE    59
+#define TYPE_RW_ESD_BASE     62
+#define TYPE_RW_PIPE_BASE    65
+#define TYPE_RW_FUSE_BASE    68
+
+#define RW_OP_READ 0
+#define RW_OP_WRITE 1
+#define RW_OP_SEEK 2
+
+int __get_rw_type(struct file *file, int op) {
+  if (!file || !file->f_op)
+    return TYPE_RW_NONE_BASE + op;
+
+  if (file->f_op == &generic_ro_fops)
+    return TYPE_RW_DEFAULT_BASE + op;
+
+  if (file->f_op == &ext4_file_operations)
+    return TYPE_RW_EXT4_BASE + op;
+
+  if (file->f_op == &esdfs_main_fops)
+    return TYPE_RW_ESD_BASE + op;
+
+  if (file->f_op == &pipefifo_fops)
+    return TYPE_RW_PIPE_BASE + op;
+
+  return TYPE_RW_OTHER_BASE + op;
+}
+
+#define TRACE_START() uint64_t start = __get_rdtsc();
+#define TRACE_ENDF(file, count, op) if (file && count >= 0) { \
+  __add_stat(__get_rw_type(file, op), count, __get_rdtsc() - start); \
+}
+
+#define TRACE_END(count, op) TRACE_ENDF(f.file, count, op)
+
+//---------------------------------------------------------------------------------------------------------//
+
+
 static inline bool unsigned_offsets(struct file *file)
 {
 	return file->f_mode & FMODE_UNSIGNED_OFFSET;
@@ -303,6 +352,7 @@ EXPORT_SYMBOL(vfs_llseek);
 
 off_t ksys_lseek(unsigned int fd, off_t offset, unsigned int whence)
 {
+    TRACE_START()
 	off_t retval;
 	struct fd f = fdget_pos(fd);
 	if (!f.file)
@@ -316,6 +366,7 @@ off_t ksys_lseek(unsigned int fd, off_t offset, unsigned int whence)
 			retval = -EOVERFLOW;	/* LFS: should only happen on 32 bit platforms */
 	}
 	fdput_pos(f);
+    TRACE_END(0, RW_OP_SEEK)
 	return retval;
 }
 
@@ -336,6 +387,7 @@ SYSCALL_DEFINE5(llseek, unsigned int, fd, unsigned long, offset_high,
 		unsigned long, offset_low, loff_t __user *, result,
 		unsigned int, whence)
 {
+    TRACE_START()
 	int retval;
 	struct fd f = fdget_pos(fd);
 	loff_t offset;
@@ -358,6 +410,7 @@ SYSCALL_DEFINE5(llseek, unsigned int, fd, unsigned long, offset_high,
 	}
 out_putf:
 	fdput_pos(f);
+    TRACE_END(0, RW_OP_SEEK)
 	return retval;
 }
 #endif
@@ -575,6 +628,7 @@ static inline void file_pos_write(struct file *file, loff_t pos)
 
 ssize_t ksys_read(unsigned int fd, char __user *buf, size_t count)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret = -EBADF;
 
@@ -585,6 +639,7 @@ ssize_t ksys_read(unsigned int fd, char __user *buf, size_t count)
 			file_pos_write(f.file, pos);
 		fdput_pos(f);
 	}
+    TRACE_END(ret, RW_OP_READ)
 	return ret;
 }
 
@@ -595,6 +650,7 @@ SYSCALL_DEFINE3(read, unsigned int, fd, char __user *, buf, size_t, count)
 
 ssize_t ksys_write(unsigned int fd, const char __user *buf, size_t count)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret = -EBADF;
 
@@ -606,6 +662,7 @@ ssize_t ksys_write(unsigned int fd, const char __user *buf, size_t count)
 		fdput_pos(f);
 	}
 
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 
@@ -618,6 +675,7 @@ SYSCALL_DEFINE3(write, unsigned int, fd, const char __user *, buf,
 ssize_t ksys_pread64(unsigned int fd, char __user *buf, size_t count,
 		     loff_t pos)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret = -EBADF;
 
@@ -632,7 +690,8 @@ ssize_t ksys_pread64(unsigned int fd, char __user *buf, size_t count,
 		fdput(f);
 	}
 
-	return ret;
+    TRACE_END(ret, RW_OP_READ)
+    return ret;
 }
 
 SYSCALL_DEFINE4(pread64, unsigned int, fd, char __user *, buf,
@@ -644,6 +703,7 @@ SYSCALL_DEFINE4(pread64, unsigned int, fd, char __user *, buf,
 ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
 		      size_t count, loff_t pos)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret = -EBADF;
 
@@ -657,7 +717,7 @@ ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
 			ret = vfs_write(f.file, buf, count, &pos);
 		fdput(f);
 	}
-
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 
@@ -1016,6 +1076,7 @@ static ssize_t vfs_writev(struct file *file, const struct iovec __user *vec,
 static ssize_t do_readv(unsigned long fd, const struct iovec __user *vec,
 			unsigned long vlen, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret = -EBADF;
 
@@ -1030,12 +1091,14 @@ static ssize_t do_readv(unsigned long fd, const struct iovec __user *vec,
 	if (ret > 0)
 		add_rchar(current, ret);
 	inc_syscr(current);
+    TRACE_END(ret, RW_OP_READ)
 	return ret;
 }
 
 static ssize_t do_writev(unsigned long fd, const struct iovec __user *vec,
 			 unsigned long vlen, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret = -EBADF;
 
@@ -1050,6 +1113,7 @@ static ssize_t do_writev(unsigned long fd, const struct iovec __user *vec,
 	if (ret > 0)
 		add_wchar(current, ret);
 	inc_syscw(current);
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 
@@ -1062,6 +1126,7 @@ static inline loff_t pos_from_hilo(unsigned long high, unsigned long low)
 static ssize_t do_preadv(unsigned long fd, const struct iovec __user *vec,
 			 unsigned long vlen, loff_t pos, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret = -EBADF;
 
@@ -1079,12 +1144,14 @@ static ssize_t do_preadv(unsigned long fd, const struct iovec __user *vec,
 	if (ret > 0)
 		add_rchar(current, ret);
 	inc_syscr(current);
+    TRACE_END(ret, RW_OP_READ)
 	return ret;
 }
 
 static ssize_t do_pwritev(unsigned long fd, const struct iovec __user *vec,
 			  unsigned long vlen, loff_t pos, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret = -EBADF;
 
@@ -1102,6 +1169,7 @@ static ssize_t do_pwritev(unsigned long fd, const struct iovec __user *vec,
 	if (ret > 0)
 		add_wchar(current, ret);
 	inc_syscw(current);
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 
@@ -1182,6 +1250,7 @@ static size_t do_compat_readv(compat_ulong_t fd,
 				 const struct compat_iovec __user *vec,
 				 compat_ulong_t vlen, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret;
 	loff_t pos;
@@ -1193,6 +1262,7 @@ static size_t do_compat_readv(compat_ulong_t fd,
 	if (ret >= 0)
 		f.file->f_pos = pos;
 	fdput_pos(f);
+    TRACE_END(ret, RW_OP_READ)
 	return ret;
 
 }
@@ -1208,6 +1278,7 @@ static long do_compat_preadv64(unsigned long fd,
 				  const struct compat_iovec __user *vec,
 				  unsigned long vlen, loff_t pos, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret;
 
@@ -1220,6 +1291,7 @@ static long do_compat_preadv64(unsigned long fd,
 	if (f.file->f_mode & FMODE_PREAD)
 		ret = compat_readv(f.file, vec, vlen, &pos, flags);
 	fdput(f);
+    TRACE_END(ret, RW_OP_READ)
 	return ret;
 }
 
@@ -1292,6 +1364,7 @@ static size_t do_compat_writev(compat_ulong_t fd,
 				  const struct compat_iovec __user* vec,
 				  compat_ulong_t vlen, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f = fdget_pos(fd);
 	ssize_t ret;
 	loff_t pos;
@@ -1303,6 +1376,7 @@ static size_t do_compat_writev(compat_ulong_t fd,
 	if (ret >= 0)
 		f.file->f_pos = pos;
 	fdput_pos(f);
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 
@@ -1317,6 +1391,7 @@ static long do_compat_pwritev64(unsigned long fd,
 				   const struct compat_iovec __user *vec,
 				   unsigned long vlen, loff_t pos, rwf_t flags)
 {
+    TRACE_START()
 	struct fd f;
 	ssize_t ret;
 
@@ -1329,6 +1404,7 @@ static long do_compat_pwritev64(unsigned long fd,
 	if (f.file->f_mode & FMODE_PWRITE)
 		ret = compat_writev(f.file, vec, vlen, &pos, flags);
 	fdput(f);
+    TRACE_END(ret, RW_OP_WRITE)
 	return ret;
 }
 

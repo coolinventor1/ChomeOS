@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae621757_05246d26",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-03-24T16:52:36Z",
+      "side": 1,
+      "message": "you regressed this part; in prior versions, you avoided this for WW chipsets; now you call it unconditionally again. NAK.",
+      "range": {
+        "startLine": 1515,
+        "startChar": 0,
+        "endLine": 1515,
+        "endChar": 62
+      },
+      "revId": "79ed14f865dfa35be614ea0bf77200b9ea67913f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

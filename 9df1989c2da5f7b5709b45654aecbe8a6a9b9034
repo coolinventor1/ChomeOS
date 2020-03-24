@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceb6b609_5665cdf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-03-24T20:22:56Z",
+      "side": 1,
+      "message": "I am not sure how broken the GPIO support currently is, but we should ensure that there is a CQ-Depend between this and the coreboot change that lands in chromium tree.",
+      "revId": "9df1989c2da5f7b5709b45654aecbe8a6a9b9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

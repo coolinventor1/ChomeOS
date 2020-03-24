@@ -16,6 +16,24 @@
       "revId": "9df1989c2da5f7b5709b45654aecbe8a6a9b9034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b98d455_dc2659ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-03-24T22:25:38Z",
+      "side": 1,
+      "message": "Sure Furquan! Not sure what is the format for Cq-Depend between coreboot and kernel.Usually we do this Cq-Depend: chromium:39801, however as for coreboot CL, Should I do this: Cq-Depend: coreboot:39801.  Please help/ Thx.",
+      "parentUuid": "ceb6b609_5665cdf4",
+      "revId": "9df1989c2da5f7b5709b45654aecbe8a6a9b9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

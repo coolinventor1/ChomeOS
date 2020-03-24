@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e28c04e6_e7d77f43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-24T23:04:26Z",
+      "side": 1,
+      "message": "I\u0027m surprised it let you have two Change-Id: lines?\nI\u0027d remove the one that isn\u0027t relevant",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "a7666377bdba5fec22dc3ac76eb8d627148d0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f07368_a592d778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-24T23:04:26Z",
+      "side": 1,
+      "message": "nit: move this line to below BUG/TEST lines",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "a7666377bdba5fec22dc3ac76eb8d627148d0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c9c7a4_7ae12a0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-24T23:04:26Z",
+      "side": 1,
+      "message": "nit: in CrOS we usually do\nBUG\u003db:152062524\nTEST\u003dmanually check cpuset through cpu onlining \u0026 offlining\n\nand have a blank line in between these lines and the block with the Change-id and s-o-b lines\n\nbut I noticed Chromium/Android moved to using : instead of \u003d and they also stopped requiring TEST",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "a7666377bdba5fec22dc3ac76eb8d627148d0161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

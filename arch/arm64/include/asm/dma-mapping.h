@@ -32,6 +32,8 @@ static inline const struct dma_map_ops *get_arch_dma_ops(struct bus_type *bus)
 	 * We expect no ISA devices, and all other DMA masters are expected to
 	 * have someone call arch_setup_dma_ops at device creation time.
 	 */
+  printk("get_arch_dma_ops\n");
+  dump_stack();
 	return &dummy_dma_ops;
 }
 

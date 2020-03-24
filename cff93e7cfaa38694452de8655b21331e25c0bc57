@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c86bbfb_e28f72d9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-03-24T08:58:08Z",
+      "side": 1,
+      "message": "oops, vsi_ctx is a struct not a pointer.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 0
+      },
+      "revId": "cff93e7cfaa38694452de8655b21331e25c0bc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

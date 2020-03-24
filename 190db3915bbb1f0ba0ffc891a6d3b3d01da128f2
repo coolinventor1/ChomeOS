@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0deb1745_52c2e2ab",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-24T22:40:04Z",
+      "side": 1,
+      "message": "maybe !!total_swap_pages \nsince it\u0027s a boolean?",
+      "range": {
+        "startLine": 374,
+        "startChar": 9,
+        "endLine": 374,
+        "endChar": 25
+      },
+      "revId": "190db3915bbb1f0ba0ffc891a6d3b3d01da128f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9dcc0c_38d14744",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-24T22:40:04Z",
+      "side": 1,
+      "message": "same suggestion here",
+      "range": {
+        "startLine": 381,
+        "startChar": 9,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "190db3915bbb1f0ba0ffc891a6d3b3d01da128f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

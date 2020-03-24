@@ -34,6 +34,24 @@
       "revId": "9df1989c2da5f7b5709b45654aecbe8a6a9b9034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80bef6ca_964cb931",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-03-24T22:29:05Z",
+      "side": 1,
+      "message": "We basically need to wait until the coreboot change lands upstream and then when it is cherry-picked to chromium tree, this CL will have to be updated using the normal conventions i.e. chromium:xyz where xyz is the CL # for cherry-picked coreboot change. I have added Caveh and Nick here to help with that. \n\nShaunak - you will have to ensure that you add Cq-Depend: chromium:2116670 to commit message in your coreboot CL upstream. This will create a circular dependency to ensure both changes land together.",
+      "parentUuid": "6b98d455_dc2659ba",
+      "revId": "9df1989c2da5f7b5709b45654aecbe8a6a9b9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

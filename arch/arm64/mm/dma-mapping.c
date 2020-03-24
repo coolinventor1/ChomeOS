@@ -490,6 +490,7 @@ static int __dummy_map_sg(struct device *dev, struct scatterlist *sgl,
 			  int nelems, enum dma_data_direction dir,
 			  unsigned long attrs)
 {
+  dump_stack();
 	return 0;
 }
 

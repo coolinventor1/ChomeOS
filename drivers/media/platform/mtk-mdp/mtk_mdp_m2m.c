@@ -568,7 +568,7 @@ static int mtk_mdp_m2m_queue_setup(struct vb2_queue *vq,
 	*num_planes = frame->fmt->num_planes;
 	for (i = 0; i < frame->fmt->num_planes; i++) {
 		sizes[i] = frame->payload[i];
-		allocators[i] = ctx->mdp_dev->alloc_ctx;
+		allocators[i] = NULL;
 	}
 	return 0;
 }

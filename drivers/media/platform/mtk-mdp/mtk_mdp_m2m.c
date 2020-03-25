@@ -727,14 +727,6 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 			       struct v4l2_requestbuffers *reqbufs)
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
-
-	if (reqbufs->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE &&
-	    reqbufs->type != V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		dev_err(&mdp->pdev->dev, "Wrong buffer type %d",
-			reqbufs->type);
-		return -EINVAL;
-	}
 
 	return v4l2_m2m_reqbufs(file, ctx->m2m_ctx, reqbufs);
 }

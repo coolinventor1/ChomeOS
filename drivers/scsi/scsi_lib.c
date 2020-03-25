@@ -355,6 +355,7 @@ void scsi_device_unbusy(struct scsi_device *sdev)
 		atomic_dec(&starget->target_busy);
 
 	atomic_dec(&sdev->device_busy);
+	trace_printk("scsi_device_unbusy\n");
 }
 
 static void scsi_kick_queue(struct request_queue *q)
@@ -576,8 +577,12 @@ static bool scsi_end_request(struct request *req, blk_status_t error,
 	struct scsi_device *sdev = cmd->device;
 	struct request_queue *q = sdev->request_queue;
 
-	if (blk_update_request(req, error, bytes))
+	trace_printk("scsi_end_request start\n");
+
+	if (blk_update_request(req, error, bytes)) {
+		trace_printk("scsi_end_request returns true\n");
 		return true;
+	}
 
 	if (blk_queue_add_random(q))
 		add_disk_randomness(req->rq_disk);
@@ -619,6 +624,7 @@ static bool scsi_end_request(struct request *req, blk_status_t error,
 		blk_mq_run_hw_queues(q, true);
 
 	percpu_ref_put(&q->q_usage_counter);
+	trace_printk("scsi_end_request returns false\n");
 	return false;
 }
 
@@ -936,6 +942,8 @@ void scsi_io_completion(struct scsi_cmnd *cmd, unsigned int good_bytes)
 	struct request *req = cmd->request;
 	blk_status_t blk_stat = BLK_STS_OK;
 
+	trace_printk("scsi_io_completion start\n");
+
 	if (unlikely(result))	/* a nz result may or may not be an error */
 		result = scsi_io_completion_nz_result(cmd, result, &blk_stat);
 
@@ -960,8 +968,10 @@ void scsi_io_completion(struct scsi_cmnd *cmd, unsigned int good_bytes)
 	 * to retry code. Fast path should return in this block.
 	 */
 	if (likely(blk_rq_bytes(req) > 0 || blk_stat == BLK_STS_OK)) {
-		if (likely(!scsi_end_request(req, blk_stat, good_bytes)))
+		if (likely(!scsi_end_request(req, blk_stat, good_bytes))) {
+			trace_printk("scsi_io_completion no bytes exit\n");
 			return; /* no bytes remaining */
+		}
 	}
 
 	/* Kill remainder if no retries. */
@@ -969,6 +979,7 @@ void scsi_io_completion(struct scsi_cmnd *cmd, unsigned int good_bytes)
 		if (scsi_end_request(req, blk_stat, blk_rq_bytes(req)))
 			WARN_ONCE(true,
 			    "Bytes remaining after failed, no-retry command");
+		trace_printk("scsi_io_completion no retries exit\n");
 		return;
 	}
 
@@ -980,6 +991,7 @@ void scsi_io_completion(struct scsi_cmnd *cmd, unsigned int good_bytes)
 		scsi_io_completion_reprep(cmd, q);
 	else
 		scsi_io_completion_action(cmd, result);
+	trace_printk("scsi_io_completion normal exit, result=%d\n", result);
 }
 
 static blk_status_t scsi_init_sgtable(struct request *req,
@@ -1284,6 +1296,7 @@ static inline int scsi_dev_queue_ready(struct request_queue *q,
 	unsigned int busy;
 
 	busy = atomic_inc_return(&sdev->device_busy) - 1;
+	trace_printk("scsi_dev_queue_ready after inc of busy\n");
 	if (atomic_read(&sdev->device_blocked)) {
 		if (busy)
 			goto out_dec;
@@ -1302,6 +1315,7 @@ static inline int scsi_dev_queue_ready(struct request_queue *q,
 
 	return 1;
 out_dec:
+	trace_printk("scsi_dev_queue_ready about to dec busy\n");
 	atomic_dec(&sdev->device_busy);
 	return 0;
 }
@@ -1455,7 +1469,7 @@ static void scsi_softirq_done(struct request *rq)
 	unsigned long wait_for = (cmd->allowed + 1) * rq->timeout;
 	int disposition;
 
-	trace_printk("done rq=%px\n", rq);
+	trace_printk("done start rq=%px\n", rq);
 	INIT_LIST_HEAD(&cmd->eh_entry);
 
 	atomic_inc(&cmd->device->iodone_cnt);
@@ -1487,6 +1501,7 @@ static void scsi_softirq_done(struct request *rq)
 			scsi_eh_scmd_add(cmd);
 			break;
 	}
+	trace_printk("done end rq=%px, disposition=%d\n", rq, disposition);
 }
 
 /**
@@ -1626,6 +1641,7 @@ static void scsi_mq_put_budget(struct blk_mq_hw_ctx *hctx)
 	struct request_queue *q = hctx->queue;
 	struct scsi_device *sdev = q->queuedata;
 
+	trace_printk("scsi_mq_put_budget\n");
 	atomic_dec(&sdev->device_busy);
 }
 
@@ -1633,13 +1649,24 @@ static bool scsi_mq_get_budget(struct blk_mq_hw_ctx *hctx)
 {
 	struct request_queue *q = hctx->queue;
 	struct scsi_device *sdev = q->queuedata;
+	int device_busy;
+	enum scsi_device_state sdev_state;
+	bool is_blocked;
 
 	if (scsi_dev_queue_ready(q, sdev))
 		return true;
 
-	blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);
+	device_busy = atomic_read(&sdev->device_busy);
+	sdev_state = sdev->sdev_state;
+	is_blocked = sdev_state == SDEV_BLOCK || sdev_state == SDEV_CREATED_BLOCK;
+	if (device_busy == 0 && !is_blocked) {
+		trace_printk("Return false and queue\n");
+		blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);
+	} else {
+		trace_printk("Return false don't queue (device_busy=%d, sdev_state=%d, hctx=%px, q=%px)\n",
+			     device_busy, sdev_state, hctx, q);
+	}
 
-	trace_printk("scsi_mq_get_budget returns false\n");
 	return false;
 }
 
@@ -2716,6 +2743,7 @@ void scsi_start_queue(struct scsi_device *sdev)
 {
 	struct request_queue *q = sdev->request_queue;
 
+	trace_printk("start, q=%px\n", q);
 	blk_mq_unquiesce_queue(q);
 }
 

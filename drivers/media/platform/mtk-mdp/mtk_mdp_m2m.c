@@ -1128,8 +1128,8 @@ error_ctrls:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx);
-	mutex_unlock(&mdp->lock);
 err_ctx_alloc:
+	mutex_unlock(&mdp->lock);
 
 	return ret;
 }

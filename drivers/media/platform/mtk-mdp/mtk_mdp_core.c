@@ -62,24 +62,6 @@ static const struct of_device_id mtk_mdp_of_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, mtk_mdp_of_ids);
 
-static void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp)
-{
-	struct device *dev = &mdp->pdev->dev;
-	int i;
-
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_clock_on(dev, mdp->comp[i]);
-}
-
-static void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
-{
-	struct device *dev = &mdp->pdev->dev;
-	int i;
-
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_clock_off(dev, mdp->comp[i]);
-}
-
 static void mtk_mdp_wdt_worker(struct work_struct *work)
 {
 	struct mtk_mdp_dev *mdp =
@@ -238,56 +220,12 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	return 0;
 }
 
-#if defined(CONFIG_PM_RUNTIME) || defined(CONFIG_PM_SLEEP)
-static int mtk_mdp_pm_suspend(struct device *dev)
-{
-	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
-
-	mtk_mdp_clock_off(mdp);
-
-	return 0;
-}
-
-static int mtk_mdp_pm_resume(struct device *dev)
-{
-	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
-
-	mtk_mdp_clock_on(mdp);
-
-	return 0;
-}
-#endif /* CONFIG_PM_RUNTIME || CONFIG_PM_SLEEP */
-
-#ifdef CONFIG_PM_SLEEP
-static int mtk_mdp_suspend(struct device *dev)
-{
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	return mtk_mdp_pm_suspend(dev);
-}
-
-static int mtk_mdp_resume(struct device *dev)
-{
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	return mtk_mdp_pm_resume(dev);
-}
-#endif /* CONFIG_PM_SLEEP */
-
-static const struct dev_pm_ops mtk_mdp_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(mtk_mdp_suspend, mtk_mdp_resume)
-	SET_RUNTIME_PM_OPS(mtk_mdp_pm_suspend, mtk_mdp_pm_resume, NULL)
-};
-
 static struct platform_driver mtk_mdp_driver = {
 	.probe		= mtk_mdp_probe,
 	.remove		= mtk_mdp_remove,
 	.driver = {
 		.name	= MTK_MDP_MODULE_NAME,
 		.owner	= THIS_MODULE,
-		.pm	= &mtk_mdp_pm_ops,
 		.of_match_table = mtk_mdp_of_ids,
 	}
 };

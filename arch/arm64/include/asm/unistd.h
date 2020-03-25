@@ -153,6 +153,7 @@
 #define __NR_compat_getresgid		171
 #define __NR_compat_prctl		172
 #define __NR_compat_rt_sigreturn	173
+<<<<<<< HEAD   (ad87b9 UPSTREAM: media: platform: VIDEO_MEDIATEK_JPEG can also depe)
 #define __NR_compat_rt_sigaction	174
 #define __NR_compat_rt_sigprocmask	175
 #define __NR_compat_rt_sigpending	176
@@ -236,8 +237,11 @@
 #define __NR_compat_timer_getoverrun	260
 #define __NR_compat_timer_delete	261
 #define __NR_compat_clock_settime	262
+=======
+>>>>>>> BRANCH (462afc Linux 5.4.28)
 #define __NR_compat_clock_gettime	263
 #define __NR_compat_clock_getres	264
+<<<<<<< HEAD   (ad87b9 UPSTREAM: media: platform: VIDEO_MEDIATEK_JPEG can also depe)
 #define __NR_compat_clock_nanosleep	265
 #define __NR_compat_statfs64		266
 #define __NR_compat_fstatfs64		267
@@ -363,6 +367,8 @@
 #define __NR_compat_execveat		387
 #define __NR_compat_userfaultfd		388
 #define __NR_compat_membarrier		389
+=======
+>>>>>>> BRANCH (462afc Linux 5.4.28)
 #define __NR_compat_clock_gettime64	403
 #define __NR_compat_clock_getres_time64	406
 

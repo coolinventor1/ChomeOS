@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70e934b_7eb40470",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-25T04:02:38Z",
+      "side": 1,
+      "message": "I\u0027d decouple this check logic into another wrapper function, that do a CMD_AUX_NATIVE_READ after CMD_AUX_NATIVE_WRITE.",
+      "range": {
+        "startLine": 967,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 2
+      },
+      "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10c138ec_e598c54a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-03-25T04:02:38Z",
+      "side": 1,
+      "message": "one more indent",
+      "range": {
+        "startLine": 986,
+        "startChar": 0,
+        "endLine": 988,
+        "endChar": 9
+      },
+      "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

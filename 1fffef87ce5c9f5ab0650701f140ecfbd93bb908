@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9736d7f5_0092ee2d",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-03-25T23:56:14Z",
+      "side": 1,
+      "message": "Is it strictly necessary to unregister the SDIO device and remove the card, or could it be enough to download the firmware, which is the main thing _card_init() does besides registering the device and adding the card?\n\nSorry if that\u0027s a dumb question, my memory of the details of this issue/driver has faded quite  bit.",
+      "range": {
+        "startLine": 1574,
+        "startChar": 2,
+        "endLine": 1576,
+        "endChar": 36
+      },
+      "revId": "1fffef87ce5c9f5ab0650701f140ecfbd93bb908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

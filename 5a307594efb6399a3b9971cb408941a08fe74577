@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49532a10_0b7f1898",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1397611
+      },
+      "writtenOn": "2020-03-25T10:54:57Z",
+      "side": 1,
+      "message": "When freq \u003d\u003d cci_df-\u003eold_freq, it means, the voltage of current opp item is changed.\nWe need to update voltage, even the frequency doesn\u0027t change.",
+      "parentUuid": "d0a947e8_625e6261",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "5a307594efb6399a3b9971cb408941a08fe74577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a177ef99_536f96d5",
         "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-16T08:52:48Z",
       "side": 1,
       "message": "The passive governor gives mapped cpufreq to cci then mtk_cci_devfreq_target() changes cci freq and voltage. Why do we change cci voltage here? (and what is the purpose of this notifier)",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "5a307594efb6399a3b9971cb408941a08fe74577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce1bc64_0ea4a077",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1397611
+      },
+      "writtenOn": "2020-03-25T10:54:57Z",
+      "side": 1,
+      "message": "This is for SVS feature.\nSVS will monitor current IC and temperature, and decide voltage for each frequency dynamically.\nFor example, \n\t\topp2_15: opp-1196000000 {\n\t\t\topp-hz \u003d /bits/ 64 \u003c1196000000\u003e;\n\t\t\topp-microvolt \u003d \u003c1050000\u003e;\n\t\t};\nThis is default [freq, volt] which we write at dts.\nBut SVS may change \"opp-microvolt\" when the temperature changed.\nIf the required voltage raise, we need to change it immediately, or system may cras.",
+      "parentUuid": "a177ef99_536f96d5",
       "range": {
         "startLine": 108,
         "startChar": 3,

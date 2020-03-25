@@ -22,6 +22,30 @@
       "revId": "1378a20ff787aaa3d037bc62d2b72af519c63807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e9e591_49014e87",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-03-25T01:41:45Z",
+      "side": 1,
+      "message": "Unfortunately when CONFIG_SWAP is not set, we have\n\n#define total_swap_pages 0L\n\nand READONCE() will cause a build error.",
+      "parentUuid": "e7ad0c63_09ff72fd",
+      "range": {
+        "startLine": 684,
+        "startChar": 5,
+        "endLine": 684,
+        "endChar": 21
+      },
+      "revId": "1378a20ff787aaa3d037bc62d2b72af519c63807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

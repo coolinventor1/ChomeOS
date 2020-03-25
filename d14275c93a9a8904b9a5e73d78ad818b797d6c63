@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "98f86258_ed621531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-03-25T23:03:21Z",
+      "side": 1,
+      "message": "could also add b:152062524",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "d14275c93a9a8904b9a5e73d78ad818b797d6c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f2bb32f_ae6d3c1f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

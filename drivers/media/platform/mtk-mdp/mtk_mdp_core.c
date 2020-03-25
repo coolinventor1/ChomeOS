@@ -50,7 +50,10 @@ static const struct of_device_id mtk_mdp_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8173-mdp-wrot",
 		.data = (void *)MTK_MDP_WROT
-	}
+	}, {
+		// this needs to be terminated with an empty entry
+		0
+	},
 };
 
 static const struct of_device_id mtk_mdp_of_ids[] = {

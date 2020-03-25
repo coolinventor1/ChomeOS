@@ -615,8 +615,6 @@ static int mtk_mdp_m2m_querycap(struct file *file, void *fh,
 	strlcpy(cap->driver, mdp->pdev->name, sizeof(cap->driver));
 	strlcpy(cap->card, mdp->pdev->name, sizeof(cap->card));
 	strlcpy(cap->bus_info, "platform:mt8173", sizeof(cap->bus_info));
-	cap->device_caps = V4L2_CAP_STREAMING | V4L2_CAP_VIDEO_M2M_MPLANE;
-	cap->capabilities = cap->device_caps | V4L2_CAP_DEVICE_CAPS;
 
 	return 0;
 }

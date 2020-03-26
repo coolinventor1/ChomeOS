@@ -1219,6 +1219,7 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 	bool no_tag = false;
 	int errors, queued;
 	blk_status_t ret = BLK_STS_OK;
+	bool no_budget_avail = false;
 
 	if (list_empty(list)) {
 		d_trace("q empty\n");
@@ -1240,6 +1241,7 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 		d_trace("Going to process hctx=%px, got_budget=%d\n", hctx, got_budget);
 		if (!got_budget && !blk_mq_get_dispatch_budget(hctx)) {
 			d_trace("no budget hctx=%px\n", hctx);
+			no_budget_avail = true;
 			break;
 		}
 
@@ -1360,8 +1362,9 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 		    (no_tag && list_empty_careful(&hctx->dispatch_wait.entry))) {
 			d_trace("call blk_mq_run_hw_queue, hctx=%px\n", hctx);
 			blk_mq_run_hw_queue(hctx, true);
-		} else if (needs_restart && (ret == BLK_STS_RESOURCE)) {
-			d_trace("call blk_mq_delay_run_hw_queue, hctx=%px\n", hctx);
+		} else if (needs_restart && (ret == BLK_STS_RESOURCE ||
+					     no_budget_avail)) {
+			d_trace("call blk_mq_delay_run_hw_queue, hctx=%px, ret=%d, nba=%d\n", hctx, ret, no_budget_avail);
 			blk_mq_delay_run_hw_queue(hctx, BLK_MQ_RESOURCE_DELAY);
 		}
 

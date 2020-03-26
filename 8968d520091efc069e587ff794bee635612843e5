@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb1df746_761dc81f",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-03-26T17:42:12Z",
+      "side": 1,
+      "message": "Also, null-func frames don\u0027t have a sequence number, right? Presumably your hardware/firmware knows this?",
+      "range": {
+        "startLine": 318,
+        "startChar": 30,
+        "endLine": 318,
+        "endChar": 51
+      },
+      "revId": "8968d520091efc069e587ff794bee635612843e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

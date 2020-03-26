@@ -198,6 +198,8 @@ static const struct mtk_mdp_fmt *mtk_mdp_try_fmt_mplane(struct mtk_mdp_ctx *ctx,
 	int i;
 
 	fmt = mtk_mdp_find_fmt(pix_mp->pixelformat, f->type);
+	if (!fmt)
+		fmt = mtk_mdp_find_fmt_by_index(0, f->type);
 	if (!fmt) {
 		dev_dbg(&ctx->mdp_dev->pdev->dev,
 			"pixelformat format 0x%X invalid\n",

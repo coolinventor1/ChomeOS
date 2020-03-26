@@ -80,6 +80,9 @@ void blk_mq_sched_restart(struct blk_mq_hw_ctx *hctx)
 	blk_mq_run_hw_queue(hctx, true);
 }
 
+// Ugly hack to only trace SCSI block calls.
+#define d_trace if (q->mq_ops->get_budget) trace_printk
+
 /*
  * Only SCSI implements .get_budget and .put_budget, and SCSI restarts
  * its queue by itself in its completion handler, so we don't need to
@@ -99,26 +102,30 @@ static bool blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
 	do {
 		struct request *rq;
 
+		d_trace("loop start, hctx=%px\n", hctx);
 		if (!list_empty_careful(&hctx->dispatch)) {
 			ret = true;
 			break;
 		}
 
+		d_trace("going to check for has_work, hctx==%px\n", hctx);
 		if (e->type->ops.has_work && !e->type->ops.has_work(hctx))
 			break;
 
-		/* Put ret = true here to fix??? */
+		d_trace("getting budget, hctx=%px\n", hctx);
 		if (!blk_mq_get_dispatch_budget(hctx)) {
-			trace_printk("hctx=%px, no budget\n", hctx);
+			d_trace("no budget, hctx=%px\n", hctx);
 			break;
 		}
+		d_trace("got budget, hctx=%px, d_r=%pf\n", hctx, e->type->ops.dispatch_request);
 
-		trace_printk("hctx=%px, d_r=%pf\n", hctx, e->type->ops.dispatch_request);
 		rq = e->type->ops.dispatch_request(hctx);
 		if (!rq) {
+			d_trace("putting budget, hctx=%px\n", hctx);
 			blk_mq_put_dispatch_budget(hctx);
 			break;
 		}
+		d_trace("dispatched, adding to rq_list, hctx=%px\n", hctx);
 
 		/*
 		 * Now this rq owns the budget which has to be released
@@ -161,25 +168,30 @@ static bool blk_mq_do_dispatch_ctx(struct blk_mq_hw_ctx *hctx)
 	do {
 		struct request *rq;
 
+		d_trace("loop start, hctx=%px\n", hctx);
 		if (!list_empty_careful(&hctx->dispatch)) {
 			ret = true;
 			break;
 		}
 
+		d_trace("going to check ctx_map, hctx==%px\n", hctx);
 		if (!sbitmap_any_bit_set(&hctx->ctx_map))
 			break;
 
+		d_trace("getting budget, hctx=%px\n", hctx);
 		if (!blk_mq_get_dispatch_budget(hctx)) {
-			trace_printk("hctx=%px, no budget\n", hctx);
+			d_trace("no budget, hctx=%px\n", hctx);
 			break;
 		}
+		d_trace("got budget, hctx=%px\n", hctx);
 
-		trace_printk("hctx=%px, calling blk_mq_dequeue_from_ctx\n", hctx);
 		rq = blk_mq_dequeue_from_ctx(hctx, ctx);
 		if (!rq) {
+			d_trace("putting budget, hctx=%px\n", hctx);
 			blk_mq_put_dispatch_budget(hctx);
 			break;
 		}
+		d_trace("dispatched, adding to rq_list, hctx=%px\n", hctx);
 
 		/*
 		 * Now this rq owns the budget which has to be released

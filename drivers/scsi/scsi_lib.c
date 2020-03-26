@@ -1665,6 +1665,7 @@ static bool scsi_mq_get_budget(struct blk_mq_hw_ctx *hctx)
 	atomic_inc(&sdev->budget_contention);
 	if (scsi_dev_queue_ready(q, sdev)) {
 		atomic_dec(&sdev->budget_contention);
+		trace_printk("Return true\n");
 		return true;
 	}
 

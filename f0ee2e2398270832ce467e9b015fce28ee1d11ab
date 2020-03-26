@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d3e0dcd_0435f9d7",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-26T03:59:26Z",
+      "side": 1,
+      "message": "nit: Also needs to call regulator_disable in release",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 361,
+        "endChar": 23
+      },
+      "revId": "f0ee2e2398270832ce467e9b015fce28ee1d11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

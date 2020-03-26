@@ -547,21 +547,20 @@ static void mtk_mdp_m2m_device_run(void *priv)
 }
 
 static int mtk_mdp_m2m_queue_setup(struct vb2_queue *vq,
-			const void *parg,
 			unsigned int *num_buffers, unsigned int *num_planes,
-			unsigned int sizes[], void *allocators[])
+			unsigned int sizes[], struct device *alloc_devs[])
 {
 	struct mtk_mdp_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_mdp_frame *frame;
 	int i;
 
 	frame = mtk_mdp_ctx_get_frame(ctx, vq->type);
-
 	*num_planes = frame->fmt->num_planes;
-	for (i = 0; i < frame->fmt->num_planes; i++) {
+	for (i = 0; i < frame->fmt->num_planes; i++)
 		sizes[i] = frame->payload[i];
-		allocators[i] = NULL;
-	}
+	mtk_mdp_dbg(2, "[%d] type:%d, planes:%d, buffers:%d, size:%u,%u",
+		    ctx->id, vq->type, *num_planes, *num_buffers,
+		    sizes[0], sizes[1]);
 	return 0;
 }
 

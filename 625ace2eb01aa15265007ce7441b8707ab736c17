@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9d4a20a_d53da1bb",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-03-27T23:01:53Z",
+      "side": 1,
+      "message": "you don\u0027t need this comparison, when \u0027enable\u0027 is already bool.",
+      "range": {
+        "startLine": 732,
+        "startChar": 23,
+        "endLine": 732,
+        "endChar": 28
+      },
+      "revId": "625ace2eb01aa15265007ce7441b8707ab736c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81186cd_2a942ec4",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-03-27T23:01:53Z",
+      "side": 1,
+      "message": "it\u0027s a little weird using strings like this instead of just a simple bool formatting (e.g., Y/N, 1/0). You already get the \"coex ...\" info just by the name.",
+      "range": {
+        "startLine": 744,
+        "startChar": 16,
+        "endLine": 744,
+        "endChar": 33
+      },
+      "revId": "625ace2eb01aa15265007ce7441b8707ab736c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

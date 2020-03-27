@@ -46,6 +46,30 @@
       "revId": "1fffef87ce5c9f5ab0650701f140ecfbd93bb908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f074c255_79ced339",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-03-27T01:42:54Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like the \u0027hardware reset\u0027 really does much in terms of resetting the hardware for multi-function cards:\n\nmmc_hw_reset\n  mmc_sdio_hw_reset\n    mmc_card_set_removed(card);\n    _mmc_detect_change(host, 0, false);\n\nI wonder if recovery is even possible without a power cycle / actual HW reset (which wouldn\u0027t play well with upstream / other functions) if the FW is in a borked state. Apparently it works for the WiFi function though ...\n\nMy memory on this issue isn\u0027t fresh and my SDIO background is fairly limited, I\u0027m not sure I can be of much help without doing a deep dive into the issue myself 😞",
+      "parentUuid": "68f316d5_ff06380a",
+      "range": {
+        "startLine": 1574,
+        "startChar": 2,
+        "endLine": 1576,
+        "endChar": 36
+      },
+      "revId": "1fffef87ce5c9f5ab0650701f140ecfbd93bb908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

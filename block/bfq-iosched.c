@@ -432,8 +432,11 @@ static struct bfq_io_cq *bfq_bic_lookup(struct bfq_data *bfqd,
 void bfq_schedule_dispatch(struct bfq_data *bfqd)
 {
 	if (bfqd->queued != 0) {
+		trace_printk("schedule dispatch %px %d\n", bfqd, bfqd->queued);
 		bfq_log(bfqd, "");
 		blk_mq_run_hw_queues(bfqd->queue, true);
+	} else {
+		trace_printk("don't schedule dispatch %px\n", bfqd);
 	}
 }
 
@@ -6994,6 +6997,7 @@ static void bfq_idle_slice_timer_body(struct bfq_queue *bfqq)
 	enum bfqq_expiration reason;
 	unsigned long flags;
 
+	trace_printk("timer start %px\n", bfqq);
 	BFQ_BUG_ON(!bfqd);
 	spin_lock_irqsave(&bfqd->lock, flags);
 
@@ -7001,32 +7005,37 @@ static void bfq_idle_slice_timer_body(struct bfq_queue *bfqq)
 	bfq_clear_bfqq_wait_request(bfqq);
 
 	if (bfqq != bfqd->in_service_queue) {
+		trace_printk("not inservice queue %px %px\n", bfqq, bfqd->in_service_queue);
 		spin_unlock_irqrestore(&bfqd->lock, flags);
 		return;
 	}
 
-	if (bfq_bfqq_budget_timeout(bfqq))
+	if (bfq_bfqq_budget_timeout(bfqq)) {
 		/*
 		 * Also here the queue can be safely expired
 		 * for budget timeout without wasting
 		 * guarantees
 		 */
+		trace_printk("budget timeout %px\n", bfqq);
 		reason = BFQQE_BUDGET_TIMEOUT;
-	else if (bfqq->queued[0] == 0 && bfqq->queued[1] == 0)
+	} else if (bfqq->queued[0] == 0 && bfqq->queued[1] == 0) {
 		/*
 		 * The queue may not be empty upon timer expiration,
 		 * because we may not disable the timer when the
 		 * first request of the in-service queue arrives
 		 * during disk idling.
 		 */
+		trace_printk("too idle %px\n", bfqq);
 		reason = BFQQE_TOO_IDLE;
-	else
+	} else {
 		goto schedule_dispatch;
+	}
 
 	bfq_bfqq_expire(bfqd, bfqq, true, reason);
 
 schedule_dispatch:
 	spin_unlock_irqrestore(&bfqd->lock, flags);
+	trace_printk("going to dispatch %px\n", bfqq);
 	bfq_schedule_dispatch(bfqd);
 }
 
@@ -7220,6 +7229,7 @@ static int bfq_init_queue(struct request_queue *q, struct elevator_type *e)
 		return -ENOMEM;
 	}
 	eq->elevator_data = bfqd;
+	pr_info("DOUG: bfqd=%px, q=%px, e=%px, eq=%px\n", bfqd, q, e, eq);
 
 	spin_lock_irq(&q->queue_lock);
 	q->elevator = eq;

@@ -19,6 +19,8 @@
 #include <linux/iio/iio.h>
 #include <linux/irqreturn.h>
 #include <linux/mfd/cros_ec.h>
+#include <linux/platform_device.h>
+#include <linux/platform_data/cros_ec_sensorhub.h>
 
 enum {
 	X,
@@ -42,6 +44,8 @@ enum {
  * minimum sampling period to use when device is suspending.
  */
 #define CROS_EC_MIN_SUSPEND_SAMPLING_FREQUENCY 1000  /* 1 second */
+
+typedef irqreturn_t (*cros_ec_sensors_capture_t)(int irq, void *p);
 
 /*
  * Function to read the sensor data.
@@ -110,8 +114,9 @@ struct cros_ec_sensors_core_state {
 
 /* Basic initialization of the core structure. */
 int cros_ec_sensors_core_init(struct platform_device *pdev,
-			      struct iio_dev *indio_dev,
-			      bool physical_device);
+			      struct iio_dev *indio_dev, bool physical_device,
+			      cros_ec_sensors_capture_t trigger_capture,
+			      cros_ec_sensorhub_push_data_cb_t push_data);
 
 /*
  * cros_ec_sensors_capture - the trigger handler function
@@ -125,6 +130,9 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
  * the associated buffer.
  */
 irqreturn_t cros_ec_sensors_capture(int irq, void *p);
+int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
+			      s16 *data,
+			      s64 timestamp);
 
 
 /*
@@ -140,20 +148,6 @@ irqreturn_t cros_ec_sensors_capture(int irq, void *p);
  */
 int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *st,
 				 u16 opt_length);
-
-/*
- * cros_ec_sensors_core_read/write: handler for core attributes.
- *
-<<<<<<< HEAD
- * Handler for attributes identical among sensors:
- * - frequency,
- * - sampling_frequency.
-=======
- * Return:	the type of value returned by the device
- */
-int cros_ec_sensors_core_read(struct cros_ec_sensors_core_state *st,
-			      struct iio_chan_spec const *chan,
-			      int *val, int *val2, long mask);
 
 /**
  * cros_ec_sensors_core_read_avail() - get available values
@@ -173,14 +167,12 @@ int cros_ec_sensors_core_read_avail(struct iio_dev *indio_dev,
 				    int *length,
 				    long mask);
 
-/**
- * cros_ec_sensors_core_write() - function to write a value to the sensor
- * @st:		pointer to state information for device
- * @chan:	channel specification structure table
- * @val:	first part of value to write
- * @val2:	second part of value to write
- * @mask:	specifies which values to write
->>>>>>> 6fe20ff1624f1... iio: common: cros_ec_sensors: Expose cros_ec_sensors frequency range via iio sysfs
+/*
+ * cros_ec_sensors_core_read/write: handler for core attributes.
+ *
+ * Handler for attributes identical among sensors:
+ * - frequency,
+ * - sampling_frequency.
  *
  * cmd_lock lock must be held.
  */

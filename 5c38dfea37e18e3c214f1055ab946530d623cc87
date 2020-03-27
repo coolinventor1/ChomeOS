@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee139cf3_3370d38b",
+        "filename": "fs/namespace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2020-03-27T22:29:33Z",
+      "side": 1,
+      "message": "This should probably be more robust before submitting, but I wanted to get your take on the concept.",
+      "revId": "5c38dfea37e18e3c214f1055ab946530d623cc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

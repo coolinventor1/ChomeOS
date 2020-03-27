@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be5f7088_ebda6535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-03-27T17:19:40Z",
+      "side": 1,
+      "message": "Use the proper format:\n(cherry picked from commit 6e876c3dd205d30b0db6850e97a03d75457df007)",
+      "revId": "810feeb83b1f4840587b31f50d974506547d3947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

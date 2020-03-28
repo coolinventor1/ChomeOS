@@ -146,6 +146,10 @@ struct mtk_iommu_iova_region {
 	size_t			size;
 };
 
+static const struct mtk_iommu_iova_region single_domain[] = {
+	{.iova_base = 0, .size = SZ_4G},
+};
+
 /*
  * There may be 1 or 2 M4U HWs, But we always expect they are in the same domain
  * for the performance.
@@ -911,6 +915,8 @@ static const struct mtk_iommu_plat_data mt2712_data = {
 	.has_vld_pa_rng   = true,
 	.larbid_remap[0] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9},
 	.inv_sel_reg = REG_MMU_INV_SEL,
+	.iova_region  = single_domain,
+	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
 static const struct mtk_iommu_plat_data mt6779_data = {
@@ -923,6 +929,8 @@ static const struct mtk_iommu_plat_data mt6779_data = {
 	.has_misc_ctrl = {true, false},
 	.inv_sel_reg = REG_MMU_INV_SEL_MT6779,
 	.m4u1_mask =  BIT(6),
+	.iova_region  = single_domain,
+	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
 static const struct mtk_iommu_plat_data mt8173_data = {
@@ -932,6 +940,8 @@ static const struct mtk_iommu_plat_data mt8173_data = {
 	.reset_axi    = true,
 	.larbid_remap[0] = {0, 1, 2, 3, 4, 5}, /* Linear mapping. */
 	.inv_sel_reg = REG_MMU_INV_SEL,
+	.iova_region  = single_domain,
+	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
 static const struct mtk_iommu_plat_data mt8183_data = {
@@ -939,6 +949,8 @@ static const struct mtk_iommu_plat_data mt8183_data = {
 	.reset_axi    = true,
 	.larbid_remap[0] = {0, 4, 5, 6, 7, 2, 3, 1},
 	.inv_sel_reg = REG_MMU_INV_SEL,
+	.iova_region  = single_domain,
+	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
 static const struct of_device_id mtk_iommu_of_ids[] = {

@@ -140,22 +140,30 @@ static int scp_ipi_init(struct mtk_scp *scp)
 
 static void scp_reset_assert(const struct mtk_scp *scp)
 {
+#if 0
 	u32 val;
 
 	val = readl(scp->reg_base + MT8183_SW_RSTN);
 	val &= ~MT8183_SW_RSTN_BIT;
 	writel(val, scp->reg_base + MT8183_SW_RSTN);
+#endif
+	writel(1, scp->reg_base + 0x30004);
 }
 
 static void scp_reset_deassert(const struct mtk_scp *scp)
 {
+#if 0
 	u32 val;
 
 	val = readl(scp->reg_base + MT8183_SW_RSTN);
 	val |= MT8183_SW_RSTN_BIT;
 	writel(val, scp->reg_base + MT8183_SW_RSTN);
+#endif
+	writel(1, scp->reg_base + 0x30000);
 }
 
+static irqreturn_t scp_irq_handler(int irq, void *priv)
+__attribute__((unused));
 static irqreturn_t scp_irq_handler(int irq, void *priv)
 {
 	struct mtk_scp *scp = priv;
@@ -264,6 +272,7 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	/* Turn on the power of SCP's SRAM before using it. */
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 
+#if 0
 	/*
 	 * Set I-cache and D-cache size before loading SCP FW.
 	 * SCP SRAM logical address may change when cache size setting differs.
@@ -271,9 +280,12 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	writel(MT8183_SCP_CACHE_CON_WAYEN | MT8183_SCP_CACHESIZE_8KB,
 	       scp->reg_base + MT8183_SCP_CACHE_CON);
 	writel(MT8183_SCP_CACHESIZE_8KB, scp->reg_base + MT8183_SCP_DCACHE_CON);
+#endif
 
 	ret = scp_elf_load_segments(rproc, fw);
 	clk_disable_unprepare(scp->clk);
+
+	printk(KERN_ERR "TB: =======%s\n", __func__);
 
 	return ret;
 }
@@ -295,6 +307,7 @@ static int scp_start(struct rproc *rproc)
 
 	scp_reset_deassert(scp);
 
+#if 0
 	ret = wait_event_interruptible_timeout(
 					run->wq,
 					run->signaled,
@@ -309,15 +322,18 @@ static int scp_start(struct rproc *rproc)
 		dev_err(dev, "wait SCP interrupted by a signal!\n");
 		goto stop;
 	}
+#endif
 	clk_disable_unprepare(scp->clk);
 	dev_info(dev, "SCP is ready. FW version %s\n", run->fw_ver);
 
 	return 0;
 
+#if 0
 stop:
 	scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
 	return ret;
+#endif
 }
 
 static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
@@ -595,6 +611,7 @@ static int scp_probe(struct platform_device *pdev)
 
 	scp_add_rpmsg_subdev(scp);
 
+#if 0
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
 					pdev->name, scp);
@@ -603,6 +620,7 @@ static int scp_probe(struct platform_device *pdev)
 		dev_err(dev, "failed to request irq\n");
 		goto remove_subdev;
 	}
+#endif
 
 	ret = rproc_add(rproc);
 	if (ret)

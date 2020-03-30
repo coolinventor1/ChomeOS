@@ -275,8 +275,7 @@ static void intel_hpd_irq_storm_reenable_work(struct work_struct *work)
 
 enum intel_hotplug_state
 intel_encoder_hotplug(struct intel_encoder *encoder,
-		      struct intel_connector *connector,
-		      bool irq_received)
+		      struct intel_connector *connector)
 {
 	struct drm_device *dev = connector->base.dev;
 	enum drm_connector_status old_status;
@@ -394,12 +393,17 @@ static void i915_hotplug_work_func(struct work_struct *work)
 		intel_encoder = intel_connector->encoder;
 		hpd_bit = BIT(intel_encoder->hpd_pin);
 		if ((hpd_event_bits | hpd_retry_bits) & hpd_bit) {
-			DRM_DEBUG_KMS("Connector %s (pin %i) received hotplug event.\n",
-				      connector->name, intel_encoder->hpd_pin);
+			struct intel_encoder *encoder =
+				intel_attached_encoder(connector);
 
-			switch (intel_encoder->hotplug(intel_encoder,
-						       intel_connector,
-						       hpd_event_bits & hpd_bit)) {
+			if (hpd_event_bits & hpd_bit)
+				intel_connector->hotplug_retries = 0;
+			else
+				intel_connector->hotplug_retries++;
+
+			DRM_DEBUG_KMS("Connector %s (pin %i) received hotplug event.\n",
+					connector->name, intel_encoder->hpd_pin);
+			switch (encoder->hotplug(encoder, intel_connector)) {
 			case INTEL_HOTPLUG_UNCHANGED:
 				break;
 			case INTEL_HOTPLUG_CHANGED:

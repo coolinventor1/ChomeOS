@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efefa61a_680701ab",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-30T18:22:15Z",
+      "side": 1,
+      "message": "Please use PLATFORM_DEVID_NONE or PLATFORM_DEVID_AUTO instead of magic numbers.",
+      "range": {
+        "startLine": 438,
+        "startChar": 10,
+        "endLine": 438,
+        "endChar": 12
+      },
+      "revId": "42d6502b358a3dfc2696785873e3eff4ed840ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

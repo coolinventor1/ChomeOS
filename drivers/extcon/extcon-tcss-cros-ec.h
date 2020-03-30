@@ -107,8 +107,8 @@ enum pmc_ipc_conn_mode {
 /* TCSS result status */
 enum tcss_res_status {
 	TCSS_STATUS_SUCCESS = 0,
-	TCSS_STATUS_UNSUCCESS,
 	TCSS_STATUS_UNSUCCESS_RETRY,
+	TCSS_STATUS_IGNORE_ERROR,
 	TCSS_STATUS_FATAL,
 };
 

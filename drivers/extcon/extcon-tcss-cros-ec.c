@@ -421,7 +421,8 @@ retry_pmc_ipc_cmd:
 		goto err;
 	}
 
-	if (pmc_cmd_sts == TCSS_STATUS_SUCCESS)
+	if (pmc_cmd_sts == TCSS_STATUS_SUCCESS ||
+		pmc_cmd_sts == TCSS_STATUS_IGNORE_ERROR)
 		return 0;
 
 	if (pmc_cmd_sts == TCSS_STATUS_UNSUCCESS_RETRY && retry_pmc_cmd) {

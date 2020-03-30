@@ -22,6 +22,30 @@
       "revId": "42d6502b358a3dfc2696785873e3eff4ed840ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b0a0bd_a531349f",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-30T18:24:54Z",
+      "side": 1,
+      "message": "Ack.\n\nI\u0027ve based this on instances of -1 being used in upstream code (https://elixir.bootlin.com/linux/latest/source/arch/m68k/kernel/time.c#L145), but will change this nevertheless.",
+      "parentUuid": "efefa61a_680701ab",
+      "range": {
+        "startLine": 438,
+        "startChar": 10,
+        "endLine": 438,
+        "endChar": 12
+      },
+      "revId": "42d6502b358a3dfc2696785873e3eff4ed840ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

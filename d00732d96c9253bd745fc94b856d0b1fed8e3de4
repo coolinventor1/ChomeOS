@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc1fc855_c43a4958",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1377465
+      },
+      "writtenOn": "2020-03-31T05:09:16Z",
+      "side": 1,
+      "message": "A quick question: here and in other similar places, why do you prefer to use unlocked versions of v4l2_ctrl_* API?",
+      "revId": "d00732d96c9253bd745fc94b856d0b1fed8e3de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "d00732d96c9253bd745fc94b856d0b1fed8e3de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a957ba_0e1f2411",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-31T09:46:41Z",
+      "side": 1,
+      "message": "Yes, the handler-\u003elock pointer is assigned on line 517.",
+      "parentUuid": "f1e6268e_8dfa0b25",
+      "revId": "d00732d96c9253bd745fc94b856d0b1fed8e3de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

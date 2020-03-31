@@ -16,6 +16,24 @@
       "revId": "d00732d96c9253bd745fc94b856d0b1fed8e3de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d780f037_3b6291f0",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2020-03-31T05:38:50Z",
+      "side": 1,
+      "message": "This is because the lock is already acquired above.\nmutex_lock(\u0026ov2740-\u003emutex);\nWe use the same mutex for the control handler in ov2740_init_controls().",
+      "parentUuid": "bc1fc855_c43a4958",
+      "revId": "d00732d96c9253bd745fc94b856d0b1fed8e3de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

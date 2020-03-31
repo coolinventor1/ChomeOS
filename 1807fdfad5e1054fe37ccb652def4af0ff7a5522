@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b881bdc_f6923f9f",
+        "filename": "drivers/misc/eeprom/eeprom-gt9769.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1256042
+      },
+      "writtenOn": "2020-03-31T03:17:23Z",
+      "side": 1,
+      "message": "Just saw the eeprom has write-function. Should we have a mutex to prevent race condition?",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "1807fdfad5e1054fe37ccb652def4af0ff7a5522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

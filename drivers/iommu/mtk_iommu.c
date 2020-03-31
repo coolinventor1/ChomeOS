@@ -139,6 +139,7 @@ static const struct iommu_ops mtk_iommu_ops;
 #define MTK_IOMMU_4GB_MODE_REMAP_BASE	 0x140000000UL
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
+static LIST_HEAD(iommu_vpulist);	/* List the iommu_vpu HW */
 
 #define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
 
@@ -151,6 +152,19 @@ static const struct mtk_iommu_iova_region single_domain[] = {
 	{.iova_base = 0, .size = SZ_4G},
 };
 
+static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
+	{ .iova_base = 0x0, .size = SZ_4G},	      /* disp : 0 ~ 4G */
+	{ .iova_base = SZ_4G, .size = SZ_4G},     /* vdec : 4G ~ 8G */
+	{ .iova_base = SZ_4G * 2, .size = SZ_4G}, /* CAM/MDP: 8G ~ 12G */
+	{ .iova_base = 0x240000000ULL, .size = 0x4000000}, /* CCU0 */
+	{ .iova_base = 0x244000000ULL, .size = 0x4000000}, /* CCU1 */
+};
+
+static const struct mtk_iommu_iova_region mt8192_multi_dom_vpu[] = {
+	{ .iova_base = 0x70000000ULL, .size = 0x12600000}, /* APU CODE */
+	{ .iova_base = 0x10000000ULL, .size = 0x10000000}, /* APU DATA */
+	{ .iova_base = 0x04000000ULL, .size = 0x400000},   /* APU VLM */
+};
 
 static struct mtk_iommu_data *tmp_domain_alloc_data; /* Only for domain_alloc. */
 
@@ -990,11 +1004,35 @@ static const struct mtk_iommu_plat_data mt8183_data = {
 	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
+static const struct mtk_iommu_plat_data mt8192_data = {
+	.m4u_plat = M4U_MT8192,
+	.hw_list = &m4ulist,
+	.larbid_remap[0] = {0, 0xff, 4, 7, 2, 9, 14, 17},
+	.larbid_remap[1] = {0, 1, 2},
+	.has_sub_comm = {true, true},
+	.has_wr_len = true,
+	.has_misc_ctrl = {true, false},
+	.inv_sel_reg = REG_MMU_INV_SEL_MT6779,
+	.m4u1_mask =  BIT(21),
+	.iova_region  = mt8192_multi_dom,
+	.iova_region_cnt = ARRAY_SIZE(mt8192_multi_dom),
+};
+
+static const struct mtk_iommu_plat_data mt8192_data_vpu = {
+	.m4u_plat     = M4U_MT8192,
+	.hw_list      = &iommu_vpulist,
+	.is_vpu	      = true,
+	.iova_region  = mt8192_multi_dom_vpu,
+	.iova_region_cnt = ARRAY_SIZE(mt8192_multi_dom_vpu),
+};
+
 static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt2712-m4u", .data = &mt2712_data},
 	{ .compatible = "mediatek,mt6779-m4u", .data = &mt6779_data},
 	{ .compatible = "mediatek,mt8173-m4u", .data = &mt8173_data},
 	{ .compatible = "mediatek,mt8183-m4u", .data = &mt8183_data},
+	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
+	{ .compatible = "mediatek,mt8192-m4u-vpu", .data = &mt8192_data_vpu},
 	{}
 };
 

@@ -151,6 +151,17 @@ static const struct mtk_iommu_iova_region single_domain[] = {
 	{.iova_base = 0, .size = SZ_4G},
 };
 
+static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
+	{ .iova_base = 0x0, .size = SZ_4G},	      /* disp : 0 ~ 4G */
+	{ .iova_base = SZ_4G, .size = SZ_4G},     /* vdec : 4G ~ 8G */
+	{ .iova_base = SZ_4G * 2, .size = SZ_4G}, /* CAM/MDP: 8G ~ 12G */
+	{ .iova_base = 0x240000000ULL, .size = 0x4000000}, /* CCU0 */
+	{ .iova_base = 0x244000000ULL, .size = 0x4000000}, /* CCU1 */
+	{ .iova_base = 0x370000000ULL, .size = 0x12600000}, /* APU CODE */
+	{ .iova_base = 0x310000000ULL, .size = 0x10000000}, /* APU DATA */
+	{ .iova_base = 0x304000000ULL, .size = 0x400000},   /* APU VLM */
+};
+
 /*
  * There may be 1 or 2 M4U HWs, But we always expect they are in the same domain
  * for the performance.
@@ -930,7 +941,6 @@ static const struct mtk_iommu_plat_data mt6779_data = {
 	.has_sub_comm = {true, true},
 	.has_wr_len = true,
 	.has_misc_ctrl = {true, false},
-	.is_apusys = {false, true},
 	.inv_sel_reg = REG_MMU_INV_SEL_MT6779,
 	.m4u1_mask =  BIT(6),
 	.iova_region  = single_domain,
@@ -957,11 +967,25 @@ static const struct mtk_iommu_plat_data mt8183_data = {
 	.iova_region_cnt = ARRAY_SIZE(single_domain),
 };
 
+static const struct mtk_iommu_plat_data mt8192_data = {
+	.m4u_plat = M4U_MT8192,
+	.larbid_remap[0] = {0, 0xff, 4, 7, 2, 9, 14, 17},
+	.larbid_remap[1] = {0, 1, 2},
+	.has_sub_comm = {true, true},
+	.has_wr_len = true,
+	.has_misc_ctrl = {true, false},
+	.inv_sel_reg = REG_MMU_INV_SEL_MT6779,
+	.m4u1_mask =  BIT(21),
+	.iova_region  = mt8192_multi_dom,
+	.iova_region_cnt = ARRAY_SIZE(mt8192_multi_dom),
+};
+
 static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt2712-m4u", .data = &mt2712_data},
 	{ .compatible = "mediatek,mt6779-m4u", .data = &mt6779_data},
 	{ .compatible = "mediatek,mt8173-m4u", .data = &mt8173_data},
 	{ .compatible = "mediatek,mt8183-m4u", .data = &mt8183_data},
+	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
 	{}
 };
 

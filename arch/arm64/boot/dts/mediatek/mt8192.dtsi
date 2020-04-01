@@ -208,6 +208,14 @@
 		compatible = "simple-bus";
 		ranges;
 
+		mmc0: mmc@11f60000 {
+			compatible = "mediatek,mt6873-mmc";
+			reg = <0 0x11f60000 0 0x1000>,
+			      <0 0x11f50000 0 0x1000>;
+			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>, <&clk26m>;
+			clock-names = "source", "hclk";
+		};
 		watchdog: watchdog@10007000 {
 			compatible = "mediatek,mt6873-wdt",
 				     "mediatek,mt6589-wdt";

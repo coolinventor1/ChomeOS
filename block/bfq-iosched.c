@@ -5205,17 +5205,44 @@ return_rq:
 static bool bfq_has_work(struct blk_mq_hw_ctx *hctx)
 {
 	struct bfq_data *bfqd = hctx->queue->elevator->elevator_data;
+	struct bfq_queue *bfqq;
+	bool result = false;
+	unsigned long flags;
+
+	/* We definitely have work if dispatch has something */
+	if (!list_empty_careful(&bfqd->dispatch))
+		return true;
+
+	/* We definitely don't have work if no dispatch and nothing busy */
+	if (bfq_tot_busy_queues(bfqd) == 0)
+		return false;
 
 	bfq_log(bfqd, "dispatch_non_empty %d busy_queues %d",
 		!list_empty_careful(&bfqd->dispatch),
 		bfq_tot_busy_queues(bfqd) > 0);
 
 	/*
-	 * Avoiding lock: a race on bfqd->busy_queues should cause at
-	 * most a call to dispatch for nothing
+	 * We might have work; be more careful now.  If we return true here
+	 * it's important that if we were called to dispatch work right now
+	 * that we would actually do the dispatch.
 	 */
-	return !list_empty_careful(&bfqd->dispatch) ||
-		bfq_tot_busy_queues(bfqd) > 0;
+	spin_lock_irqsave(&bfqd->lock, flags);
+
+	if (bfqd->strict_guarantees && bfqd->rq_in_driver > 0)
+		goto exit;
+
+	/* TODO: is it valid to call this without actually dispatching? */
+	bfqq = bfq_select_queue(bfqd);
+	if (!bfqq)
+		goto exit;
+
+	if (!bfqq->next_rq)
+		goto exit;
+
+	result = true;
+exit:
+	spin_unlock_irqrestore(&bfqd->lock, flags);
+	return result;
 }
 
 static struct request *__bfq_dispatch_request(struct blk_mq_hw_ctx *hctx)
@@ -5544,11 +5571,13 @@ static void bfq_put_cooperator(struct bfq_queue *bfqq)
 	}
 }
 
-static void bfq_exit_bfqq(struct bfq_data *bfqd, struct bfq_queue *bfqq)
+static bool bfq_exit_bfqq(struct bfq_data *bfqd, struct bfq_queue *bfqq)
 {
+	bool sched_dispatch = false;
+
 	if (bfqq == bfqd->in_service_queue) {
 		__bfq_bfqq_expire(bfqd, bfqq, BFQQE_BUDGET_TIMEOUT);
-		bfq_schedule_dispatch(bfqd);
+		sched_dispatch = true;
 	}
 
 	bfq_log_bfqq(bfqd, bfqq, "%p, %d", bfqq, bfqq->ref);
@@ -5556,6 +5585,8 @@ static void bfq_exit_bfqq(struct bfq_data *bfqd, struct bfq_queue *bfqq)
 	bfq_put_cooperator(bfqq);
 
 	bfq_release_process_ref(bfqd, bfqq);
+
+	return sched_dispatch;
 }
 
 static void bfq_exit_icq_bfqq(struct bfq_io_cq *bic, bool is_sync)
@@ -5568,13 +5599,22 @@ static void bfq_exit_icq_bfqq(struct bfq_io_cq *bic, bool is_sync)
 
 	if (bfqq && bfqd) {
 		unsigned long flags;
+		bool sched_dispatch;
 
 		spin_lock_irqsave(&bfqd->lock, flags);
 		bfqq->bic = NULL;
-		bfq_exit_bfqq(bfqd, bfqq);
+		sched_dispatch = bfq_exit_bfqq(bfqd, bfqq);
 		bic_set_bfqq(bic, NULL, is_sync);
 		BFQ_BUG_ON(bfq_tot_busy_queues(bfqd) <= 0 && bfqd->queued > 0);
 		spin_unlock_irqrestore(&bfqd->lock, flags);
+
+		/*
+		 * It was async anyway and we were holding the lock, so can
+		 * wait to schedule until we release the lock
+		 */
+		if (sched_dispatch)
+			bfq_schedule_dispatch(bfqd);
+
 	}
 }
 
@@ -6273,7 +6313,7 @@ static void bfq_update_hw_tag(struct bfq_data *bfqd)
 		blk_queue_nonrot(bfqd->queue) && bfqd->hw_tag;
 }
 
-static void bfq_completed_request(struct bfq_queue *bfqq, struct bfq_data *bfqd)
+static bool bfq_completed_request(struct bfq_queue *bfqq, struct bfq_data *bfqd)
 {
 	u64 now_ns;
 	u32 delta_us;
@@ -6399,7 +6439,7 @@ static void bfq_completed_request(struct bfq_queue *bfqq, struct bfq_data *bfqd)
 			 * zero. This would expose bfqq to violation
 			 * of its reserved service guarantees.
 			 */
-			return;
+			return false;
 		} else if (bfq_may_expire_for_budg_timeout(bfqq))
 			bfq_bfqq_expire(bfqd, bfqq, false,
 					BFQQE_BUDGET_TIMEOUT);
@@ -6410,8 +6450,7 @@ static void bfq_completed_request(struct bfq_queue *bfqq, struct bfq_data *bfqd)
 					BFQQE_NO_MORE_REQUESTS);
 	}
 
-	if (!bfqd->rq_in_driver)
-		bfq_schedule_dispatch(bfqd);
+	return !bfqd->rq_in_driver;
 }
 
 static void bfq_finish_requeue_request_body(struct bfq_queue *bfqq)
@@ -6671,18 +6710,21 @@ static void bfq_finish_requeue_request(struct request *rq)
 
 	if (likely(rq->rq_flags & RQF_STARTED)) {
 		unsigned long flags;
+		bool sched_dispatch;
 
 		spin_lock_irqsave(&bfqd->lock, flags);
 
 		if (rq == bfqd->waited_rq)
 			bfq_update_inject_limit(bfqd, bfqq);
 
-		bfq_completed_request(bfqq, bfqd);
+		sched_dispatch = bfq_completed_request(bfqq, bfqd);
 		bfq_finish_requeue_request_body(bfqq);
 
 		BFQ_BUG_ON(bfq_tot_busy_queues(bfqd) <= 0 && bfqd->queued > 0);
 
 		spin_unlock_irqrestore(&bfqd->lock, flags);
+		if (sched_dispatch)
+			bfq_schedule_dispatch(bfqd);
 	} else {
 		/*
 		 * Request rq may be still/already in the scheduler,

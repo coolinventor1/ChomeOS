@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1807c59d_c806c432",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-01T06:08:42Z",
+      "side": 0,
+      "message": "Are you sure we want to remove this VPU_INIT?\nThis isn\u0027t part wasn\u0027t removed in the chromeos-3.18 version of this patch. \n\nIt was, however, included in the upstream version of the driver that landed:\nc8eb2d7e8202 [media] media: Add Mediatek MDP Driver",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "fed590960700afb62977c4ebab0082a5c5ce92d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "310021ab_19407adb",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-01T06:08:42Z",
+      "side": 0,
+      "message": "if we keep MTK_MDP_VPU_INIT, then we might need to keep mtk_mdp_ctx_state_lock_set() as well, and use it here and for ERR.",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 777,
+        "endChar": 52
+      },
+      "revId": "fed590960700afb62977c4ebab0082a5c5ce92d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

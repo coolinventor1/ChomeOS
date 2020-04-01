@@ -18,7 +18,7 @@
  *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA
  *
  */
-
+#define DEBUG
 #include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/file.h>
@@ -2346,6 +2346,7 @@ static int snd_pcm_playback_open(struct inode *inode, struct file *file)
 		return err;
 	pcm = snd_lookup_minor_data(iminor(inode),
 				    SNDRV_DEVICE_TYPE_PCM_PLAYBACK);
+	dev_dbg(&pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].dev, "%s:\n", __func__);
 	err = snd_pcm_open(file, pcm, SNDRV_PCM_STREAM_PLAYBACK);
 	if (pcm)
 		snd_card_unref(pcm->card);
@@ -2360,6 +2361,7 @@ static int snd_pcm_capture_open(struct inode *inode, struct file *file)
 		return err;
 	pcm = snd_lookup_minor_data(iminor(inode),
 				    SNDRV_DEVICE_TYPE_PCM_CAPTURE);
+	dev_dbg(&pcm->streams[SNDRV_PCM_STREAM_CAPTURE].dev, "%s:\n", __func__);
 	err = snd_pcm_open(file, pcm, SNDRV_PCM_STREAM_CAPTURE);
 	if (pcm)
 		snd_card_unref(pcm->card);
@@ -2433,6 +2435,7 @@ static int snd_pcm_release(struct inode *inode, struct file *file)
 	substream = pcm_file->substream;
 	if (snd_BUG_ON(!substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	pcm = substream->pcm;
 	mutex_lock(&pcm->open_mutex);
 	snd_pcm_release_substream(substream);
@@ -2836,6 +2839,56 @@ static int snd_pcm_common_ioctl1(struct file *file,
 	return -ENOTTY;
 }
 
+struct ioctl_cmd_map {
+	unsigned int cmd;
+	const char *name;
+};
+
+static const struct ioctl_cmd_map cmd_map[] = {
+	{SNDRV_PCM_IOCTL_PVERSION, "PVERSION"},
+	{SNDRV_PCM_IOCTL_INFO, "INFO"},
+	{SNDRV_PCM_IOCTL_TSTAMP, "TSTAMP"},
+	{SNDRV_PCM_IOCTL_TTSTAMP, "TTSTAMP"},
+	{SNDRV_PCM_IOCTL_HW_REFINE, "HW_REFINE"},
+	{SNDRV_PCM_IOCTL_HW_PARAMS, "HW_PARAMS"},
+	{SNDRV_PCM_IOCTL_HW_FREE, "HW_FREE"},
+	{SNDRV_PCM_IOCTL_SW_PARAMS, "SW_PARAMS"},
+	{SNDRV_PCM_IOCTL_STATUS, "STATUS"},
+	{SNDRV_PCM_IOCTL_DELAY, "DELAY"},
+	{SNDRV_PCM_IOCTL_HWSYNC, "HWSYNC"},
+	{SNDRV_PCM_IOCTL_SYNC_PTR, "SYNC_PTR"},
+	{SNDRV_PCM_IOCTL_STATUS_EXT, "STATUS_EXT"},
+	{SNDRV_PCM_IOCTL_CHANNEL_INFO, "CHANNEL_INFO"},
+	{SNDRV_PCM_IOCTL_PREPARE, "PREPARE"},
+	{SNDRV_PCM_IOCTL_RESET, "RESET"},
+	{SNDRV_PCM_IOCTL_START, "START"},
+	{SNDRV_PCM_IOCTL_DRAIN, "DRAIN"},
+	{SNDRV_PCM_IOCTL_DROP, "DROP"},
+	{SNDRV_PCM_IOCTL_PAUSE, "PAUSE"},
+	{SNDRV_PCM_IOCTL_REWIND, "REWIND"},
+	{SNDRV_PCM_IOCTL_RESUME, "RESUME"},
+	{SNDRV_PCM_IOCTL_XRUN, "XRUN"},
+	{SNDRV_PCM_IOCTL_FORWARD, "FORWARD"},
+	{SNDRV_PCM_IOCTL_WRITEI_FRAMES, "WRITEI_FRAMES"},
+	{SNDRV_PCM_IOCTL_READI_FRAMES, "READI_FRAMES"},
+	{SNDRV_PCM_IOCTL_WRITEN_FRAMES, "WRITEN_FRAMES"},
+	{SNDRV_PCM_IOCTL_READN_FRAMES, "READN_FRAMES"},
+	{SNDRV_PCM_IOCTL_LINK, "LINK"},
+	{SNDRV_PCM_IOCTL_UNLINK, "UNLINK"},
+};
+
+static const char *get_ioctl_cmd_name(unsigned int cmd)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(cmd_map); i++) {
+		if (cmd == cmd_map[i].cmd)
+			return cmd_map[i].name;
+	}
+
+	return NULL;
+}
+
 static int snd_pcm_playback_ioctl1(struct file *file,
 				   struct snd_pcm_substream *substream,
 				   unsigned int cmd, void __user *arg)
@@ -2844,6 +2897,15 @@ static int snd_pcm_playback_ioctl1(struct file *file,
 		return -ENXIO;
 	if (snd_BUG_ON(substream->stream != SNDRV_PCM_STREAM_PLAYBACK))
 		return -EINVAL;
+	switch (cmd) {
+	case SNDRV_PCM_IOCTL_HWSYNC:
+	case SNDRV_PCM_IOCTL_DELAY:
+		/* overwhelming messages */
+		break;
+	default:
+		dev_dbg(&substream->pstr->dev, "%s: %s\n", __func__, get_ioctl_cmd_name(cmd));
+		break;
+	}
 	switch (cmd) {
 	case SNDRV_PCM_IOCTL_WRITEI_FRAMES:
 	{
@@ -2924,6 +2986,15 @@ static int snd_pcm_capture_ioctl1(struct file *file,
 		return -ENXIO;
 	if (snd_BUG_ON(substream->stream != SNDRV_PCM_STREAM_CAPTURE))
 		return -EINVAL;
+	switch (cmd) {
+	case SNDRV_PCM_IOCTL_HWSYNC:
+	case SNDRV_PCM_IOCTL_DELAY:
+		/* overwhelming messages */
+		break;
+	default:
+		dev_dbg(&substream->pstr->dev, "%s: %s\n", __func__, get_ioctl_cmd_name(cmd));
+		break;
+	}
 	switch (cmd) {
 	case SNDRV_PCM_IOCTL_READI_FRAMES:
 	{

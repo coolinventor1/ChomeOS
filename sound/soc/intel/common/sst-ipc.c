@@ -14,6 +14,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/types.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
@@ -58,18 +59,22 @@ static int tx_wait_done(struct sst_generic_ipc *ipc,
 	unsigned long flags;
 	int ret;
 
+	dev_dbg(ipc->dev, "%s: header 0x%llx\n", __func__, msg->header);
+
 	/* wait for DSP completion (in all cases atm inc pending) */
 	ret = wait_event_timeout(msg->waitq, msg->complete,
 		msecs_to_jiffies(IPC_TIMEOUT_MSECS));
 
 	spin_lock_irqsave(&ipc->dsp->spinlock, flags);
 	if (ret == 0) {
+		dev_dbg(ipc->dev, "%s: ipc timeout, header 0x%llx\n", __func__, msg->header);
 		if (ipc->ops.shim_dbg != NULL)
 			ipc->ops.shim_dbg(ipc, "message timeout");
 
 		list_del(&msg->list);
 		ret = -ETIMEDOUT;
 	} else {
+		dev_dbg(ipc->dev, "%s: ipc success, header 0x%llx\n", __func__, msg->header);
 
 		/* copy the data returned from DSP */
 		if (msg->rx_size)
@@ -104,6 +109,8 @@ static int ipc_tx_message(struct sst_generic_ipc *ipc, u64 header,
 	msg->errno = 0;
 	msg->pending = false;
 	msg->complete = false;
+
+	dev_dbg(ipc->dev, "%s: header 0x%llx wait %d\n", __func__, msg->header, wait);
 
 	if ((tx_bytes) && (ipc->ops.tx_data_copy != NULL))
 		ipc->ops.tx_data_copy(msg, tx_data, tx_bytes);
@@ -248,6 +255,8 @@ struct ipc_message *sst_ipc_reply_find_msg(struct sst_generic_ipc *ipc,
 	list_for_each_entry(msg, &ipc->rx_list, list) {
 		if ((msg->header & mask) == header)
 			return msg;
+		else
+			dev_dbg(ipc->dev, "%s: not match, msg header 0x%llx\n", __func__, msg->header);
 	}
 
 	return NULL;

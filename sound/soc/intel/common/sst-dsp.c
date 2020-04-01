@@ -13,7 +13,10 @@
  * GNU General Public License for more details.
  *
  */
-
+//#define DEBUG
+#ifdef DEBUG
+#define PRINT_SST_REGISTER_ACCESS
+#endif
 #include <linux/slab.h>
 #include <linux/export.h>
 #include <linux/interrupt.h>
@@ -27,6 +30,47 @@
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/intel-sst.h>
+
+#ifdef PRINT_SST_REGISTER_ACCESS
+struct sst_reg_offset_map {
+	int offset;
+	const char *name;
+};
+
+static const struct sst_reg_offset_map offset_map[] = {
+	{SST_CSR, "SST_CSR"},
+	{SST_PISR, "SST_PISR"},
+	{SST_PIMR, "SST_PIMR"},
+	{SST_ISRX, "SST_ISRX"},
+	{SST_ISRD, "SST_ISRD"},
+	{SST_IMRX, "SST_IMRX"},
+	{SST_IMRD, "SST_IMRD"},
+	{SST_IPCX, "SST_IPCX"},
+	{SST_IPCD, "SST_IPCD"},
+	{SST_ISRSC, "SST_ISRSC"},
+	{SST_ISRLPESC, "SST_ISRLPESC"},
+	{SST_IMRSC, "SST_IMRSC"},
+	{SST_IMRLPESC, "SST_IMRLPESC"},
+	{SST_IPCSC, "SST_IPCSC"},
+	{SST_IPCLPESC, "SST_IPCLPESC"},
+	{SST_CLKCTL, "SST_CLKCTL"},
+	{SST_CSR2, "SST_CSR2"},
+	{SST_LTRC, "SST_LTRC"},
+	{SST_HMDC, "SST_HMDC"},
+};
+
+static const char *get_sst_reg_offset_name(int offset)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(offset_map); i++) {
+		if (offset == offset_map[i].offset)
+			return offset_map[i].name;
+	}
+
+	return NULL;
+}
+#endif
 
 /* Internal generic low-level SST IO functions - can be overidden */
 void sst_shim32_write(void __iomem *addr, u32 offset, u32 value)
@@ -44,6 +88,9 @@ EXPORT_SYMBOL_GPL(sst_shim32_read);
 void sst_shim32_write64(void __iomem *addr, u32 offset, u64 value)
 {
 	memcpy_toio(addr + offset, &value, sizeof(value));
+#ifdef PRINT_SST_REGISTER_ACCESS
+	pr_info("=> write %s, value 0x%llx", get_sst_reg_offset_name(offset), value);
+#endif
 }
 EXPORT_SYMBOL_GPL(sst_shim32_write64);
 
@@ -52,6 +99,9 @@ u64 sst_shim32_read64(void __iomem *addr, u32 offset)
 	u64 val;
 
 	memcpy_fromio(&val, addr + offset, sizeof(val));
+#ifdef PRINT_SST_REGISTER_ACCESS
+	pr_info("=> read %s, value 0x%llx", get_sst_reg_offset_name(offset), val);
+#endif
 	return val;
 }
 EXPORT_SYMBOL_GPL(sst_shim32_read64);

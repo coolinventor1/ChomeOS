@@ -123,6 +123,10 @@ static bool blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
 		if (!rq) {
 			d_trace("putting budget, hctx=%px\n", hctx);
 			blk_mq_put_dispatch_budget(hctx);
+			if (e->type->ops.has_work && !e->type->ops.has_work(hctx)) {
+				d_trace("last second work found hctx=%px\n", hctx);
+				ret = true;
+			}
 			break;
 		}
 		d_trace("dispatched, adding to rq_list, hctx=%px\n", hctx);

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8a1efb1_7337a6b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-04-01T23:11:46Z",
+      "side": 1,
+      "message": "This patch should be sent upstream",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "4cb4079143bf284aed8a4d97b7d7e1ca92bfcd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e9e780_c0c7851c",
+        "filename": "drivers/mmc/core/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-04-01T23:11:46Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that we want this for all SDIO devices. If it is needed it should probably be enabled by a card specific quirk.",
+      "range": {
+        "startLine": 564,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 16
+      },
+      "revId": "4cb4079143bf284aed8a4d97b7d7e1ca92bfcd80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

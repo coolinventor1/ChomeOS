@@ -70,12 +70,12 @@ static inline void blk_mq_sched_requeue_request(struct request *rq)
 		e->type->ops.requeue_request(rq);
 }
 
-static inline bool blk_mq_sched_has_work(struct blk_mq_hw_ctx *hctx)
+static inline bool blk_mq_sched_might_have_work(struct blk_mq_hw_ctx *hctx)
 {
 	struct elevator_queue *e = hctx->queue->elevator;
 
-	if (e && e->type->ops.has_work)
-		return e->type->ops.has_work(hctx);
+	if (e && e->type->ops.might_have_work)
+		return e->type->ops.might_have_work(hctx);
 
 	return false;
 }

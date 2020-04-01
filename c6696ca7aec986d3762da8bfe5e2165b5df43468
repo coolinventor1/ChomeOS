@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60cf7a9b_ec2ffd37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-04-01T11:34:03Z",
+      "side": 1,
+      "message": "I mainly agree your idea and implementation, could you rebase your patch on latest CL:2043435?  Then we can continue and do some test.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57042ace_ac0c622c",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-04-01T11:34:03Z",
+      "side": 1,
+      "message": "these 2 helpers are not necessary, we can use mutex directly, right?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e529ac2_b61fc508",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-04-01T11:34:03Z",
+      "side": 1,
+      "message": "I think it could be:\n\n    __ipu_psys_scheduler_ppg_dump(psys, get_sc_list(IPU_SCHED_START_LIST), \n                                  \"start\");",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 54
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

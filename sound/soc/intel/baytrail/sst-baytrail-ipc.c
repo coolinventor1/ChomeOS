@@ -12,6 +12,7 @@
  * more details.
  */
 
+#define DEBUG
 #include <linux/types.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
@@ -313,12 +314,16 @@ static irqreturn_t sst_byt_irq_thread(int irq, void *context)
 	struct sst_dsp *sst = (struct sst_dsp *) context;
 	struct sst_byt *byt = sst_dsp_get_thread_context(sst);
 	struct sst_generic_ipc *ipc = &byt->ipc;
-	u64 header;
+	u64 header, ipcd;
 	unsigned long flags;
 
 	spin_lock_irqsave(&sst->spinlock, flags);
 
 	header = sst_dsp_shim_read64_unlocked(sst, SST_IPCD);
+	dev_dbg(ipc->dev, "%s: header 0x%llx\n", __func__, header);
+	ipcd = sst_dsp_shim_read64_unlocked(sst, SST_IPCD);
+	if (header != ipcd)
+		dev_err(ipc->dev, "%s: ipcd 0x%llx\n", __func__, ipcd);
 	if (header & SST_BYT_IPCD_BUSY) {
 		if (header & IPC_NOTIFICATION) {
 			/* message from ADSP */
@@ -639,6 +644,8 @@ EXPORT_SYMBOL_GPL(sst_byt_dsp_wait_for_ready);
 
 static void byt_tx_msg(struct sst_generic_ipc *ipc, struct ipc_message *msg)
 {
+	dev_dbg(ipc->dev, "%s: header 0x%llx\n", __func__, msg->header);
+
 	if (msg->header & IPC_HEADER_LARGE(true))
 		sst_dsp_outbox_write(ipc->dsp, msg->tx_data, msg->tx_size);
 

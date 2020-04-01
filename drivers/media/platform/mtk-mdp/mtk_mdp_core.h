@@ -4,7 +4,7 @@
  * Author: Houlong Wei <houlong.wei@mediatek.com>
  *         Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
  */
-
+#define DEBUG
 #ifndef __MTK_MDP_CORE_H__
 #define __MTK_MDP_CORE_H__
 

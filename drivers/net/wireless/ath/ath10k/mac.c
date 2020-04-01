@@ -2998,6 +2998,14 @@ static void ath10k_bss_assoc(struct ieee80211_hw *hw,
 			    arvif->bssid, arvif->vdev_id, ret);
 		return;
 	}
+
+	if (ath10k_peer_stats_enabled(ar)) {
+		ret = ath10k_wmi_request_stats(ar, ar->fw_stats_req_mask);
+		if (ret) {
+			ath10k_warn(ar, "could not request stats (%d)\n", ret);
+			return;
+		}
+	}
 }
 
 static void ath10k_bss_disassoc(struct ieee80211_hw *hw,

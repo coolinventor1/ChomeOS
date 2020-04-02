@@ -175,7 +175,7 @@ static int dp_display_bind(struct device *dev, struct device *master,
 	drm = dev_get_drvdata(master);
 
 	dp = container_of(g_dp_display,
-			struct dp_display_private, dp_display)
+			struct dp_display_private, dp_display);
 
 	dp->dp_display.drm_dev = drm;
 	priv = drm->dev_private;
@@ -563,6 +563,13 @@ static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 	dp_audio_put(dp->audio);
 }
 
+static void dp_display_handle_plugged_change(struct msm_dp *dp_display,
+		bool plugged)
+{
+	if (dp_display->plugged_cb && dp_display->codec_dev)
+		dp_display->plugged_cb(dp_display->codec_dev, plugged);
+}
+
 static int dp_init_sub_modules(struct dp_display_private *dp)
 {
 	int rc = 0;
@@ -712,6 +719,18 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 
 	return rc;
 }
+int dp_display_set_plugged_cb(struct msm_dp *dp_display,
+		hdmi_codec_plugged_cb fn, struct device *codec_dev)
+{
+	bool plugged;
+
+	dp_display->plugged_cb = fn;
+	dp_display->codec_dev = codec_dev;
+	plugged = dp_display->is_connected;
+	dp_display_handle_plugged_change(dp_display, plugged);
+
+	return 0;
+}
 
 static int dp_display_post_enable(struct msm_dp *dp_display)
 {
@@ -726,7 +745,8 @@ static int dp_display_post_enable(struct msm_dp *dp_display)
 		dp->audio->bw_code = drm_dp_link_rate_to_bw_code(rate);
 		dp->audio->lane_count = dp->link->link_params.num_lanes;
 	}
-
+	/* signal the connect event late to synchronize video and display */
+	dp_display_handle_plugged_change(dp_display, true);
 	return 0;
 }
 
@@ -738,7 +758,8 @@ static int dp_display_pre_disable(struct msm_dp *dp_display)
 
 	if (dp->usbpd->alt_mode_cfg_done)
 		dp_link_psm_config(dp->link, &dp->panel->link_info, true);
-
+	/* signal the disconnect event early to ensure proper teardown */
+	dp_display_handle_plugged_change(dp_display, false);
 	return 0;
 }
 

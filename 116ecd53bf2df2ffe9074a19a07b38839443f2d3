@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f86de2_9dd095ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-04-02T18:46:23Z",
+      "side": 1,
+      "message": "Mind being a little more verbose about which conflicts you encountered and how you solved them?",
+      "revId": "116ecd53bf2df2ffe9074a19a07b38839443f2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

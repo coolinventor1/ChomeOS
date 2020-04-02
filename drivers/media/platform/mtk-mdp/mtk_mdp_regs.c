@@ -1,8 +1,16 @@
-// SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2015-2016 MediaTek Inc.
  * Author: Houlong Wei <houlong.wei@mediatek.com>
  *         Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  */
 
 #include <linux/platform_device.h>
@@ -83,6 +91,9 @@ void mtk_mdp_hw_set_in_size(struct mtk_mdp_ctx *ctx)
 	config->y = 0;
 	config->w = frame->width;
 	config->h = frame->height;
+	mtk_mdp_dbg(2, "cx=%d cy=%d cw=%d ch=%d x=%d y=%d w=%d h=%d",
+	    config->crop_x, config->crop_y, config->crop_w, config->crop_h,
+			config->x, config->y, config->w, config->h);
 }
 
 void mtk_mdp_hw_set_in_image_format(struct mtk_mdp_ctx *ctx)
@@ -97,8 +108,11 @@ void mtk_mdp_hw_set_in_image_format(struct mtk_mdp_ctx *ctx)
 	config->w_stride = 0; /* MDP will calculate it by color format. */
 	config->h_stride = 0; /* MDP will calculate it by color format. */
 
-	for (i = 0; i < src_buf->plane_num; i++)
+	mtk_mdp_dbg(2, "plane num=%d format=%d", src_buf->plane_num, config->format);
+	for (i = 0; i < src_buf->plane_num; i++) {
+	mtk_mdp_dbg(2, "plane[%d] size=%lu", i, frame->payload[i]);
 		src_buf->plane_size[i] = frame->payload[i];
+	}
 }
 
 void mtk_mdp_hw_set_out_size(struct mtk_mdp_ctx *ctx)
@@ -114,6 +128,9 @@ void mtk_mdp_hw_set_out_size(struct mtk_mdp_ctx *ctx)
 	config->y = 0;
 	config->w = frame->width;
 	config->h = frame->height;
+	mtk_mdp_dbg(2, "cx=%d cy=%d cw=%d ch=%d x=%d y=%d w=%d h=%d",
+	    config->crop_x, config->crop_y, config->crop_w, config->crop_h,
+			config->x, config->y, config->w, config->h);
 }
 
 void mtk_mdp_hw_set_out_image_format(struct mtk_mdp_ctx *ctx)
@@ -127,8 +144,11 @@ void mtk_mdp_hw_set_out_image_format(struct mtk_mdp_ctx *ctx)
 	config->format = mtk_mdp_map_color_format(frame->fmt->pixelformat);
 	config->w_stride = 0; /* MDP will calculate it by color format. */
 	config->h_stride = 0; /* MDP will calculate it by color format. */
-	for (i = 0; i < dst_buf->plane_num; i++)
+	mtk_mdp_dbg(2, "plane num=%d format=%d", dst_buf->plane_num, config->format);
+	for (i = 0; i < dst_buf->plane_num; i++) {
+	mtk_mdp_dbg(2, "plane[%d] size=%lu", i, frame->payload[i]);
 		dst_buf->plane_size[i] = frame->payload[i];
+	}
 }
 
 void mtk_mdp_hw_set_rotation(struct mtk_mdp_ctx *ctx)
@@ -138,6 +158,7 @@ void mtk_mdp_hw_set_rotation(struct mtk_mdp_ctx *ctx)
 	misc->orientation = ctx->ctrls.rotate->val;
 	misc->hflip = ctx->ctrls.hflip->val;
 	misc->vflip = ctx->ctrls.vflip->val;
+	mtk_mdp_dbg(2, "orient=%d h=%d v=%d", misc->orientation, misc->hflip, misc->vflip);
 }
 
 void mtk_mdp_hw_set_global_alpha(struct mtk_mdp_ctx *ctx)
@@ -145,4 +166,5 @@ void mtk_mdp_hw_set_global_alpha(struct mtk_mdp_ctx *ctx)
 	struct mdp_config_misc *misc = &ctx->vpu.vsi->misc;
 
 	misc->alpha = ctx->ctrls.global_alpha->val;
+	mtk_mdp_dbg(2, "alpha=%d", misc->alpha);
 }

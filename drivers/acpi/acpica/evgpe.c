@@ -60,6 +60,9 @@ acpi_ev_update_gpe_enable_mask(struct acpi_gpe_event_info *gpe_event_info)
 	}
 
 	gpe_register_info->enable_mask = gpe_register_info->enable_for_run;
+	printk(KERN_INFO "magf: acpi_ev_update_gpe_enable_mask, base=0x%x, enable_mask = 0x%x, register_bit=0x%x "
+			"gep->runtime_count=%d\n", gpe_register_info->base_gpe_number,
+			gpe_register_info->enable_mask, register_bit, gpe_event_info->runtime_count);
 	return_ACPI_STATUS(AE_OK);
 }
 
@@ -397,7 +400,7 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 			 */
 			if (!(gpe_register_info->enable_for_run |
 			      gpe_register_info->enable_for_wake)) {
-				ACPI_DEBUG_PRINT((ACPI_DB_INTERRUPTS,
+				printk(KERN_INFO "magf:"
 						  "Ignore disabled registers for GPE %02X-%02X: "
 						  "RunEnable=%02X, WakeEnable=%02X\n",
 						  gpe_register_info->
@@ -408,7 +411,7 @@ u32 acpi_ev_gpe_detect(struct acpi_gpe_xrupt_info *gpe_xrupt_list)
 						  gpe_register_info->
 						  enable_for_run,
 						  gpe_register_info->
-						  enable_for_wake));
+						  enable_for_wake);
 				continue;
 			}
 
@@ -659,6 +662,20 @@ acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
 	register_bit = acpi_hw_get_gpe_register_bit(gpe_event_info);
 
 	/* GPE currently enabled (enable bit == 1)? */
+	if (gpe_number == 0x03) {
+		printk(KERN_INFO "enable space_id=%d, bit_width=%d, bit_offset=%d, access_width=%d, "
+			"address = 0x%llx, register_bit=0x%x\n", gpe_register_info->enable_address.space_id,
+			gpe_register_info->enable_address.bit_width,
+			gpe_register_info->enable_address.bit_offset,
+			gpe_register_info->enable_address.access_width,
+			gpe_register_info->enable_address.address, register_bit);
+		printk(KERN_INFO "status space_id=%d, bit_width=%d, bit_offset=%d, access_width=%d, "
+			"address = 0x%llx, register_bit=0x%x\n", gpe_register_info->status_address.space_id,
+			gpe_register_info->status_address.bit_width,
+			gpe_register_info->status_address.bit_offset,
+			gpe_register_info->status_address.access_width,
+			gpe_register_info->status_address.address, register_bit);
+	}
 
 	status = acpi_hw_read(&enable_reg, &gpe_register_info->enable_address);
 	if (ACPI_FAILURE(status)) {
@@ -673,15 +690,14 @@ acpi_ev_detect_gpe(struct acpi_namespace_node *gpe_device,
 	}
 
 	/* Check if there is anything active at all in this GPE */
-
-	ACPI_DEBUG_PRINT((ACPI_DB_INTERRUPTS,
-			  "Read registers for GPE %02X: Status=%02X, Enable=%02X, "
+	if (gpe_number == 0x03)
+		printk(KERN_INFO  "magf: Read registers for GPE %02X: Status=%02X, Enable=%02X, "
 			  "RunEnable=%02X, WakeEnable=%02X\n",
 			  gpe_number,
 			  (u32)(status_reg & register_bit),
 			  (u32)(enable_reg & register_bit),
 			  gpe_register_info->enable_for_run,
-			  gpe_register_info->enable_for_wake));
+			  gpe_register_info->enable_for_wake);
 
 	enabled_status_byte = (u8)(status_reg & enable_reg);
 	if (!(enabled_status_byte & register_bit)) {

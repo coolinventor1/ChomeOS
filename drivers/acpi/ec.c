@@ -347,9 +347,11 @@ static inline bool acpi_ec_is_gpe_raised(struct acpi_ec *ec)
 
 static inline void acpi_ec_enable_gpe(struct acpi_ec *ec, bool open)
 {
-	if (open)
+	if (open) {
+		printk(KERN_INFO "magf: acpi_enable_gpi called, open is 1\n");
 		acpi_enable_gpe(NULL, ec->gpe);
-	else {
+	} else {
+		printk(KERN_INFO "magf: acpi_set_gpe to ACPI_GPE_ENABLE\n");
 		BUG_ON(ec->reference_count < 1);
 		acpi_set_gpe(NULL, ec->gpe, ACPI_GPE_ENABLE);
 	}
@@ -359,6 +361,7 @@ static inline void acpi_ec_enable_gpe(struct acpi_ec *ec, bool open)
 		 * software need to manually trigger a pseudo GPE event on
 		 * EN=1 writes.
 		 */
+		printk(KERN_INFO "magf: acpi_ec_is_gep_raised return true\n");
 		ec_dbg_raw("Polling quirk");
 		advance_transaction(ec);
 	}
@@ -366,11 +369,13 @@ static inline void acpi_ec_enable_gpe(struct acpi_ec *ec, bool open)
 
 static inline void acpi_ec_disable_gpe(struct acpi_ec *ec, bool close)
 {
-	if (close)
+	if (close) {
+		printk(KERN_INFO "magf: acpi_disable_gpe, close is 1\n");
 		acpi_disable_gpe(NULL, ec->gpe);
-	else {
+	} else {
 		BUG_ON(ec->reference_count < 1);
 		acpi_set_gpe(NULL, ec->gpe, ACPI_GPE_DISABLE);
+		printk(KERN_INFO "magf: acpi_set_gpe to ACPI_GPE_DISABLE\n");
 	}
 }
 
@@ -386,6 +391,7 @@ static inline void acpi_ec_clear_gpe(struct acpi_ec *ec)
 	 * Warning: do not move the check into advance_transaction() as the
 	 * EC commands will be sent without GPE raised.
 	 */
+	/* printk(KERN_INFO "magf: acpi_ec_clear_gpe\n"); */
 	if (!acpi_ec_is_gpe_raised(ec))
 		return;
 	acpi_clear_gpe(NULL, ec->gpe);
@@ -397,16 +403,20 @@ static inline void acpi_ec_clear_gpe(struct acpi_ec *ec)
 
 static void acpi_ec_submit_request(struct acpi_ec *ec)
 {
+	printk(KERN_INFO "magf: acpi_ec_submit_request enter, refcount=%d\n", ec->reference_count);
 	ec->reference_count++;
 	if (test_bit(EC_FLAGS_GPE_HANDLER_INSTALLED, &ec->flags) &&
-	    ec->reference_count == 1)
+	    ec->reference_count == 1) {
 		acpi_ec_enable_gpe(ec, true);
+		printk(KERN_INFO "magf: acpi_ec_submit_request1 submited\n");
+	}
 }
 
 static void acpi_ec_complete_request(struct acpi_ec *ec)
 {
 	bool flushed = false;
 
+	printk(KERN_INFO "magf: acpi_ec_complete_request enter, refcount=%d\n", ec->reference_count);
 	ec->reference_count--;
 	if (test_bit(EC_FLAGS_GPE_HANDLER_INSTALLED, &ec->flags) &&
 	    ec->reference_count == 0)
@@ -421,6 +431,7 @@ static void acpi_ec_mask_gpe(struct acpi_ec *ec)
 	if (!test_bit(EC_FLAGS_GPE_MASKED, &ec->flags)) {
 		acpi_ec_disable_gpe(ec, false);
 		ec_dbg_drv("Polling enabled");
+		printk(KERN_INFO "magf: acpi_ec_mask_gpe, polling enabled\n");
 		set_bit(EC_FLAGS_GPE_MASKED, &ec->flags);
 	}
 }
@@ -431,6 +442,7 @@ static void acpi_ec_unmask_gpe(struct acpi_ec *ec)
 		clear_bit(EC_FLAGS_GPE_MASKED, &ec->flags);
 		acpi_ec_enable_gpe(ec, false);
 		ec_dbg_drv("Polling disabled");
+		printk(KERN_INFO "magf: acpi_ec_unmask_gpe, polling disabled\n");
 	}
 }
 
@@ -455,12 +467,15 @@ static bool acpi_ec_submit_flushable_request(struct acpi_ec *ec)
 
 static void acpi_ec_submit_query(struct acpi_ec *ec)
 {
+	printk(KERN_INFO "magf: acpi_ec_submit_query\n");
 	acpi_ec_mask_gpe(ec);
 	if (!acpi_ec_event_enabled(ec))
 		return;
 	if (!test_and_set_bit(EC_FLAGS_QUERY_PENDING, &ec->flags)) {
 		ec_dbg_evt("Command(%s) submitted/blocked",
 			   acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+		printk(KERN_INFO "magf: command(%s) submitted/blocked\n",
+			acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
 		ec->nr_pending_queries++;
 		queue_work(ec_wq, &ec->work);
 	}
@@ -468,16 +483,23 @@ static void acpi_ec_submit_query(struct acpi_ec *ec)
 
 static void acpi_ec_complete_query(struct acpi_ec *ec)
 {
-	if (test_and_clear_bit(EC_FLAGS_QUERY_PENDING, &ec->flags))
+	printk(KERN_INFO "magf: acpi_ec_complete_query\n");
+	if (test_and_clear_bit(EC_FLAGS_QUERY_PENDING, &ec->flags)) {
 		ec_dbg_evt("Command(%s) unblocked",
 			   acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+		printk(KERN_INFO "magf: command(%s) unblocked\n",
+			acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+	}
 	acpi_ec_unmask_gpe(ec);
 }
 
 static inline void __acpi_ec_enable_event(struct acpi_ec *ec)
 {
-	if (!test_and_set_bit(EC_FLAGS_QUERY_ENABLED, &ec->flags))
+	printk(KERN_INFO "magf: _acpi_ec_enable_event\n");
+	if (!test_and_set_bit(EC_FLAGS_QUERY_ENABLED, &ec->flags)) {
+		printk(KERN_INFO "magf: event unblocked\n");
 		ec_log_drv("event unblocked");
+	}
 	/*
 	 * Unconditionally invoke this once after enabling the event
 	 * handling mechanism to detect the pending events.
@@ -487,8 +509,11 @@ static inline void __acpi_ec_enable_event(struct acpi_ec *ec)
 
 static inline void __acpi_ec_disable_event(struct acpi_ec *ec)
 {
-	if (test_and_clear_bit(EC_FLAGS_QUERY_ENABLED, &ec->flags))
+	printk(KERN_INFO "magf: _acpi_ec_disable_event\n");
+	if (test_and_clear_bit(EC_FLAGS_QUERY_ENABLED, &ec->flags)) {
 		ec_log_drv("event blocked");
+		printk(KERN_INFO "magf: event blocked\n");
+	}
 }
 
 /*
@@ -634,6 +659,8 @@ static void advance_transaction(struct acpi_ec *ec)
 
 	ec_dbg_stm("%s (%d)", in_interrupt() ? "IRQ" : "TASK",
 		   smp_processor_id());
+	printk(KERN_INFO "magf: acvance_transaction, %s (%d)\n", in_interrupt() ? "IRQ" : "TASK",
+				smp_processor_id());
 	/*
 	 * By always clearing STS before handling all indications, we can
 	 * ensure a hardware STS 0->1 change after this clearing can always
@@ -657,6 +684,7 @@ static void advance_transaction(struct acpi_ec *ec)
 	if (!t)
 		goto err;
 	if (t->flags & ACPI_EC_COMMAND_POLL) {
+		printk(KERN_INFO "magf: ACPI_EC_COMMAND_POLL flags set\n");
 		if (t->wlen > t->wi) {
 			if ((status & ACPI_EC_FLAG_IBF) == 0)
 				acpi_ec_write_data(ec, t->wdata[t->wi++]);
@@ -667,9 +695,12 @@ static void advance_transaction(struct acpi_ec *ec)
 				t->rdata[t->ri++] = acpi_ec_read_data(ec);
 				if (t->rlen == t->ri) {
 					ec_transaction_transition(ec, ACPI_EC_COMMAND_COMPLETE);
-					if (t->command == ACPI_EC_COMMAND_QUERY)
+					if (t->command == ACPI_EC_COMMAND_QUERY) {
 						ec_dbg_evt("Command(%s) completed by hardware",
 							   acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+						printk(KERN_INFO "magf: command(%s) completed by hardware",
+							acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+					}
 					wakeup = true;
 				}
 			} else
@@ -681,6 +712,7 @@ static void advance_transaction(struct acpi_ec *ec)
 		}
 		goto out;
 	} else {
+		printk(KERN_INFO "magf: ACPI_EC_COMMAND_POLL flags clear\n");
 		if (EC_FLAGS_QUERY_HANDSHAKE &&
 		    !(status & ACPI_EC_FLAG_SCI) &&
 		    (t->command == ACPI_EC_COMMAND_QUERY)) {
@@ -689,6 +721,8 @@ static void advance_transaction(struct acpi_ec *ec)
 			ec_transaction_transition(ec, ACPI_EC_COMMAND_COMPLETE);
 			ec_dbg_evt("Command(%s) completed by software",
 				   acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
+			printk(KERN_INFO "magf: command(%s) completed by software",
+				acpi_ec_cmd_string(ACPI_EC_COMMAND_QUERY));
 			wakeup = true;
 		} else if ((status & ACPI_EC_FLAG_IBF) == 0) {
 			acpi_ec_write_cmd(ec, t->command);
@@ -950,12 +984,14 @@ static void acpi_ec_start(struct acpi_ec *ec, bool resuming)
 	spin_lock_irqsave(&ec->lock, flags);
 	if (!test_and_set_bit(EC_FLAGS_STARTED, &ec->flags)) {
 		ec_dbg_drv("Starting EC");
+		printk(KERN_INFO "magf: starting ec\n");
 		/* Enable GPE for event processing (SCI_EVT=1) */
 		if (!resuming) {
 			acpi_ec_submit_request(ec);
 			ec_dbg_ref(ec, "Increase driver");
 		}
 		ec_log_drv("EC started");
+		printk(KERN_INFO "magf: EC started\n");
 	}
 	spin_unlock_irqrestore(&ec->lock, flags);
 }
@@ -978,6 +1014,7 @@ static void acpi_ec_stop(struct acpi_ec *ec, bool suspending)
 	spin_lock_irqsave(&ec->lock, flags);
 	if (acpi_ec_started(ec)) {
 		ec_dbg_drv("Stopping EC");
+		printk(KERN_INFO "magf: stopping ec\n");
 		set_bit(EC_FLAGS_STOPPED, &ec->flags);
 		spin_unlock_irqrestore(&ec->lock, flags);
 		wait_event(ec->wait, acpi_ec_stopped(ec));
@@ -991,6 +1028,7 @@ static void acpi_ec_stop(struct acpi_ec *ec, bool suspending)
 		clear_bit(EC_FLAGS_STARTED, &ec->flags);
 		clear_bit(EC_FLAGS_STOPPED, &ec->flags);
 		ec_log_drv("EC stopped");
+		printk(KERN_INFO "magf: ec stopped\n");
 	}
 	spin_unlock_irqrestore(&ec->lock, flags);
 }
@@ -1003,6 +1041,7 @@ static void acpi_ec_enter_noirq(struct acpi_ec *ec)
 	ec->busy_polling = true;
 	ec->polling_guard = 0;
 	ec_log_drv("interrupt blocked");
+	printk(KERN_INFO "magf: interrupt blocked\n");
 	spin_unlock_irqrestore(&ec->lock, flags);
 }
 
@@ -1014,6 +1053,7 @@ static void acpi_ec_leave_noirq(struct acpi_ec *ec)
 	ec->busy_polling = ec_busy_polling;
 	ec->polling_guard = ec_polling_guard;
 	ec_log_drv("interrupt unblocked");
+	printk(KERN_INFO "magf: interrupt unblocked\n");
 	spin_unlock_irqrestore(&ec->lock, flags);
 }
 
@@ -1239,6 +1279,7 @@ static void acpi_ec_event_handler(struct work_struct *work)
 	unsigned long flags;
 	struct acpi_ec *ec = container_of(work, struct acpi_ec, work);
 
+	printk(KERN_INFO "magf: Event STarted\n");
 	ec_dbg_evt("Event started");
 
 	spin_lock_irqsave(&ec->lock, flags);
@@ -1262,6 +1303,7 @@ static void acpi_ec_event_handler(struct work_struct *work)
 	spin_unlock_irqrestore(&ec->lock, flags);
 
 	ec_dbg_evt("Event stopped");
+	printk(KERN_INFO "Event stopped\n");
 
 	acpi_ec_check_event(ec);
 }
@@ -1272,6 +1314,7 @@ static u32 acpi_ec_gpe_handler(acpi_handle gpe_device,
 	unsigned long flags;
 	struct acpi_ec *ec = data;
 
+	printk(KERN_INFO "acpi_ec_gpe_handler\n");
 	spin_lock_irqsave(&ec->lock, flags);
 	advance_transaction(ec);
 	spin_unlock_irqrestore(&ec->lock, flags);
@@ -1388,18 +1431,21 @@ ec_parse_device(acpi_handle handle, u32 Level, void *context, void **retval)
 		return AE_OK;
 
 	if (boot_ec && boot_ec_is_ecdt && EC_FLAGS_IGNORE_DSDT_GPE) {
+		printk(KERN_INFO "magf: it is boot_ec\n");
 		/*
 		 * Always inherit the GPE number setting from the ECDT
 		 * EC.
 		 */
 		ec->gpe = boot_ec->gpe;
 	} else {
+		printk(KERN_INFO "magf: not boot ec\n");
 		/* Get GPE bit assignment (EC events). */
 		/* TODO: Add support for _GPE returning a package */
 		status = acpi_evaluate_integer(handle, "_GPE", NULL, &tmp);
 		if (ACPI_FAILURE(status))
 			return status;
 		ec->gpe = tmp;
+		printk(KERN_INFO "magf: gpe = %d\n", ec->gpe);
 	}
 	/* Use the global lock for all EC transactions? */
 	tmp = 0;
@@ -1458,8 +1504,10 @@ static int ec_install_handlers(struct acpi_ec *ec, bool handle_events)
 		status = acpi_install_gpe_raw_handler(NULL, ec->gpe,
 					  ACPI_GPE_EDGE_TRIGGERED,
 					  &acpi_ec_gpe_handler, ec);
+		printk(KERN_INFO "magf: acpi_install_gpe_raw_handler\n");
 		/* This is not fatal as we can poll EC events */
 		if (ACPI_SUCCESS(status)) {
+			printk(KERN_INFO "magf: install gpe_raw_handler succ\n");
 			set_bit(EC_FLAGS_GPE_HANDLER_INSTALLED, &ec->flags);
 			acpi_ec_leave_noirq(ec);
 			if (test_bit(EC_FLAGS_STARTED, &ec->flags) &&
@@ -1677,6 +1725,7 @@ void __init acpi_ec_dsdt_probe(void)
 	acpi_status status;
 	int ret;
 
+	printk(KERN_INFO "magf: acpi_ec_dsdt_probe enter\n");
 	/*
 	 * If a platform has ECDT, there is no need to proceed as the
 	 * following probe is not a part of the ACPI device enumeration,
@@ -1686,6 +1735,7 @@ void __init acpi_ec_dsdt_probe(void)
 	if (boot_ec)
 		return;
 
+	printk(KERN_INFO "magf: acpi_ec_alloc\n");
 	ec = acpi_ec_alloc();
 	if (!ec)
 		return;
@@ -1699,6 +1749,7 @@ void __init acpi_ec_dsdt_probe(void)
 		acpi_ec_free(ec);
 		return;
 	}
+	printk(KERN_INFO "magf: acpi_get_devices return\n");
 
 	/*
 	 * When the DSDT EC is available, always re-configure boot EC to

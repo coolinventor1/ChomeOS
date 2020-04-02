@@ -64,8 +64,8 @@ acpi_status
 acpi_hw_low_set_gpe(struct acpi_gpe_event_info *gpe_event_info, u32 action)
 {
 	struct acpi_gpe_register_info *gpe_register_info;
-	acpi_status status = AE_OK;
-	u64 enable_mask;
+	acpi_status status = AE_OK, status_temp = AE_OK;
+	u64 enable_mask, enable_temp = 0;
 	u32 register_bit;
 
 	ACPI_FUNCTION_ENTRY();
@@ -87,6 +87,17 @@ acpi_hw_low_set_gpe(struct acpi_gpe_event_info *gpe_event_info, u32 action)
 	/* Set or clear just the bit that corresponds to this GPE */
 
 	register_bit = acpi_hw_get_gpe_register_bit(gpe_event_info);
+
+        printk(KERN_INFO "enable space_id=%d, bit_width=%d, bit_offset=%d, access_width=%d, "
+                        "address = 0x%llx, register_bit=0x%x\n", gpe_register_info->enable_address.space_id,
+                        gpe_register_info->enable_address.bit_width,
+                        gpe_register_info->enable_address.bit_offset,
+                        gpe_register_info->enable_address.access_width,
+                        gpe_register_info->enable_address.address, register_bit);
+
+	printk(KERN_INFO "magf: acpi_hw_low_set_gpe, base_gpe_number=0x%x, orig enable_mask=0x%x, register_bit=0x%x\n",
+			gpe_register_info->base_gpe_number, enable_mask, register_bit);
+
 	switch (action) {
 	case ACPI_GPE_CONDITIONAL_ENABLE:
 
@@ -99,12 +110,14 @@ acpi_hw_low_set_gpe(struct acpi_gpe_event_info *gpe_event_info, u32 action)
 		/*lint -fallthrough */
 
 	case ACPI_GPE_ENABLE:
-
+		printk(KERN_INFO "magf: GPE_ENABLE base_gpe_number=0x%x, enable_mask=0x%x, register_bit=0x%x\n",
+				gpe_register_info->base_gpe_number, enable_mask, register_bit);
 		ACPI_SET_BIT(enable_mask, register_bit);
 		break;
 
 	case ACPI_GPE_DISABLE:
-
+		printk(KERN_INFO "magf: GPE_DISABLE base_gpe_number=0x%x, enable_mask=0x%x, register_bit=0x%x\n",
+				gpe_register_info->base_gpe_number, enable_mask, register_bit);
 		ACPI_CLEAR_BIT(enable_mask, register_bit);
 		break;
 
@@ -113,6 +126,8 @@ acpi_hw_low_set_gpe(struct acpi_gpe_event_info *gpe_event_info, u32 action)
 		ACPI_ERROR((AE_INFO, "Invalid GPE Action, %u", action));
 		return (AE_BAD_PARAMETER);
 	}
+	printk(KERN_INFO "magf: final enable mask = 0x%llx, mask_for_run=0x%x, register_bit=0x%x\n",
+			enable_mask, gpe_register_info->mask_for_run, register_bit);
 
 	if (!(register_bit & gpe_register_info->mask_for_run)) {
 
@@ -121,6 +136,14 @@ acpi_hw_low_set_gpe(struct acpi_gpe_event_info *gpe_event_info, u32 action)
 		status =
 		    acpi_hw_write(enable_mask,
 				  &gpe_register_info->enable_address);
+		printk(KERN_INFO "write enable_mask to enable_address, status=%d\n", status);
+
+		status_temp = acpi_hw_read(&enable_temp, &gpe_register_info->enable_address);
+		if (ACPI_FAILURE(status_temp)) {
+			printk(KERN_INFO "reread enable register failed, status=%d\n", status_temp);
+		}else{
+			printk(KERN_INFO "reread enable register succ, value=0x%llx\n", enable_temp);
+		}
 	}
 	return (status);
 }

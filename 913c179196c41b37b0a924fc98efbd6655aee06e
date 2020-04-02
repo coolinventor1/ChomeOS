@@ -16,6 +16,24 @@
       "revId": "913c179196c41b37b0a924fc98efbd6655aee06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8784bb6_884ede71",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-04-02T18:51:25Z",
+      "side": 1,
+      "message": "actually i think i accidentally picked up the effective_cpus line from 4.4 context, i\u0027ll delete it and retest",
+      "parentUuid": "20b8f41b_db2ab266",
+      "revId": "913c179196c41b37b0a924fc98efbd6655aee06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

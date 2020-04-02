@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d03fd56_81c37d3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-04-02T04:22:37Z",
+      "side": 1,
+      "message": "OK, will do",
+      "parentUuid": "60cf7a9b_ec2ffd37",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57042ace_ac0c622c",
         "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6f14ec47_bbfff793",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-04-02T04:22:37Z",
+      "side": 1,
+      "message": "Yeah, just me being lazy. It\u0027s easier to type. I was also going to experiment with different lock types. Those helpers would make things simpler, since appropriate lock API in called internally, no need to grep the entire file and replace lock/unlock functions.\n\nBut can drop those.",
+      "parentUuid": "57042ace_ac0c622c",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e529ac2_b61fc508",
         "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-01T11:34:03Z",
       "side": 1,
       "message": "I think it could be:\n\n    __ipu_psys_scheduler_ppg_dump(psys, get_sc_list(IPU_SCHED_START_LIST), \n                                  \"start\");",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 54
+      },
+      "revId": "c6696ca7aec986d3762da8bfe5e2165b5df43468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d560a0_5f3fed66",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-l-scheduler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-04-02T04:22:37Z",
+      "side": 1,
+      "message": "Well, could be. I didn\u0027t want to have a function call over 80-chars and didn\u0027t want to\nsplit it into 2 or 3 lines. If we can do something in one line - then, well, why not.",
+      "parentUuid": "8e529ac2_b61fc508",
       "range": {
         "startLine": 354,
         "startChar": 0,

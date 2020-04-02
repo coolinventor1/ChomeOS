@@ -45,6 +45,30 @@
       "revId": "fed590960700afb62977c4ebab0082a5c5ce92d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243317f0_d520b3e9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-02T10:15:54Z",
+      "side": 0,
+      "message": "I\u0027d indeed reduce this CL only to the changes needed strictly to fix the problem mentioned in the description. If there are any other changes needed for making this driver work, I\u0027d suggest splitting them into separate CLs.",
+      "parentUuid": "310021ab_19407adb",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 777,
+        "endChar": 52
+      },
+      "revId": "fed590960700afb62977c4ebab0082a5c5ce92d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

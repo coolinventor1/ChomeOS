@@ -9,6 +9,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
 
 #include "mtk_mdp_comp.h"
 
@@ -57,6 +58,16 @@ void mtk_mdp_comp_clock_on(struct device *dev, struct mtk_mdp_comp *comp)
 {
 	int i, err;
 
+	dev_info(dev, "%s(%s)\n", __func__, dev_name(comp->dev));
+	if (dev != comp->dev) {
+		err = pm_runtime_get_sync(comp->dev);
+
+		if (err < 0)
+			dev_err(comp->dev,
+				"failed to runtime get, err %d. type:%d id:%d\n",
+				err, comp->type, comp->id);
+	}
+
 	for (i = 0; i < ARRAY_SIZE(comp->clk); i++) {
 		if (IS_ERR(comp->clk[i]))
 			continue;
@@ -77,11 +88,17 @@ void mtk_mdp_comp_clock_off(struct device *dev, struct mtk_mdp_comp *comp)
 			continue;
 		clk_disable_unprepare(comp->clk[i]);
 	}
+
+	dev_info(dev, "%s(%s)\n", __func__, dev_name(comp->dev));
+	if (dev != comp->dev) {
+		pm_runtime_put(comp->dev);
+	}
 }
 
 int mtk_mdp_comp_init(struct device *dev, struct device_node *node,
 		      struct mtk_mdp_comp *comp, enum mtk_mdp_comp_id comp_id)
 {
+	struct platform_device *pdev;
 	int i;
 
 	if (comp_id < 0 || comp_id >= MTK_MDP_COMP_ID_MAX) {
@@ -101,6 +118,15 @@ int mtk_mdp_comp_init(struct device *dev, struct device_node *node,
 		if (comp->type != MTK_MDP_RDMA)
 			break;
 	}
+
+	pdev = of_find_device_by_node(node);
+	if (!pdev) {
+		dev_warn(dev, "Unable to find comp device %s\n",
+			node->full_name);
+		of_node_put(node);
+		return -EPROBE_DEFER;
+	}
+	comp->dev = &pdev->dev;
 
 	return 0;
 }

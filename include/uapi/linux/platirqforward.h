@@ -8,6 +8,7 @@
 #ifndef _UAPIPLATIRQFORWARD_H
 #define _UAPIPLATIRQFORWARD_H
 
+#include <linux/types.h>
 #include <linux/ioctl.h>
 
 #define PLAT_IRQ_FORWARD_API_VERSION	0

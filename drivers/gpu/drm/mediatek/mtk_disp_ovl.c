@@ -333,6 +333,8 @@ static int mtk_disp_ovl_bind(struct device *dev, struct device *master,
 	struct drm_device *drm_dev = data;
 	int ret;
 
+	pr_err("%s\n", __func__);
+
 	ret = mtk_ddp_comp_register(drm_dev, &priv->ddp_comp);
 	if (ret < 0) {
 		dev_err(dev, "Failed to register component %pOF: %d\n",
@@ -407,6 +409,8 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 	ret = component_add(dev, &mtk_disp_ovl_component_ops);
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
+
+	pr_err("%s\n", __func__);
 
 	return ret;
 }

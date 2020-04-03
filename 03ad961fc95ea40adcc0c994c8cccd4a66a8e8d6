@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "216ca8df_d1589f1b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T05:09:57Z",
+      "side": 1,
+      "message": "My current feeling is this is a bit of a red herring.\n\nWhat the patch is doing is associating a larb device with the corresponding component, and then enabling the larb\u0027s power domain when turning on clocks for the component...\n\nhowever, all of these components are in the same MM power domain, as are their larb\u0027s...\n\nSo I think actually \"enabling the larb\u0027s power domain\" is really just enabling the *component\u0027s* power domain...\n\nthis would explain why we need to add this part here.\nIt may also explain why even with this larb patch in place the mdp is still not totally working ... only some of the comps use larbs.\n\nMy guess is what we really want to do is just drop this explicit larb linkage patch, and just explicitly enable the corresponding (MM) power domain when enabling clocks for any of the comps - whether they have a larb or not.  I believe this is what tfiga concluded last night as well.\n\nThe trick is, how to find the struct device for the corresponding comp - at present we are actually cheating by using the larb\u0027s struct device.",
+      "parentUuid": "069ad901_8cc6145f",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aefa94fa_314fbb3e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 13

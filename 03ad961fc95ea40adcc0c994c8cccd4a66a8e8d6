@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ff3f1b4a_4e598b9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-03T04:40:54Z",
+      "side": 1,
+      "message": "I wonder if this is necessary. See Tomasz\u0027s comment on https://crrev.com/c/2111538",
+      "parentUuid": "1ad5c1cb_fd979957",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aefa94fa_314fbb3e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 13

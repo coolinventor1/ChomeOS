@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49c1fd20_90598555",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:40:08Z",
+      "side": 1,
+      "message": "Please fix up the commit message...",
+      "revId": "c44f2bbd6d6a25564bb4524ed10623eb430d9a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e382c6d4_d4508bf0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:40:08Z",
+      "side": 1,
+      "message": "What I don\u0027t understand yet is why we need this for the mdp_*, but not for the 4.19 DRM components that also use iommu/larb?",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "c44f2bbd6d6a25564bb4524ed10623eb430d9a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9e83db_08813ebd",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:40:08Z",
+      "side": 1,
+      "message": "drop this hunk",
+      "revId": "c44f2bbd6d6a25564bb4524ed10623eb430d9a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a60bb3c3_8ae84a38",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:40:08Z",
+      "side": 1,
+      "message": "for consistency with mdp3, you might want just do pm_runtime_put() here and pm_runtime_get_sync() up in clock_on.  (see the mdp3 version of this file \u0026 the implementation of mtk_smi_larb_put/get for details).",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "c44f2bbd6d6a25564bb4524ed10623eb430d9a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2227b38_6a00d506",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:40:08Z",
+      "side": 1,
+      "message": "drop this hunk",
+      "range": {
+        "startLine": 2,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "c44f2bbd6d6a25564bb4524ed10623eb430d9a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

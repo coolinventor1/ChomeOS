@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fb88cf8_6bae4768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2020-04-03T18:03:52Z",
+      "side": 1,
+      "message": "This should still have the original patch\u0027s author, Daniel Axtens \u003cdja@axtens.net\u003e",
+      "revId": "5108a30bfbf9faec8f98b38d5ac69577f9ae7dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "681aa840_b963fe2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2020-04-03T18:03:52Z",
+      "side": 1,
+      "message": "Some vim status lines added to the commit message?",
+      "revId": "5108a30bfbf9faec8f98b38d5ac69577f9ae7dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

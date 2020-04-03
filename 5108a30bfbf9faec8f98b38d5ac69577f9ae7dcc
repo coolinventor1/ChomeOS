@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa192cca_dbdc82ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2020-04-03T18:17:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to add that? This preamble comes from CQ or some other tooling, gets put before my first comment which is on ln 7.\n\nLn 90 has the original author attributed on a signed-off-by line, is that sufficient?",
+      "parentUuid": "6fb88cf8_6bae4768",
+      "revId": "5108a30bfbf9faec8f98b38d5ac69577f9ae7dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "681aa840_b963fe2b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "5108a30bfbf9faec8f98b38d5ac69577f9ae7dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3743948_ad7d379c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2020-04-03T18:17:23Z",
+      "side": 1,
+      "message": "Yep, good catch. Fixed.",
+      "parentUuid": "681aa840_b963fe2b",
+      "revId": "5108a30bfbf9faec8f98b38d5ac69577f9ae7dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "069ad901_8cc6145f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-03T04:52:52Z",
+      "side": 1,
+      "message": "hmm, no it needs these, otherwise I get this error from video_decode_accelerator_tests:\n[0403/155029.298987:VERBOSE1:v4l2_video_decode_accelerator.cc(2358)] SetupFormats(): Image processor not available",
+      "parentUuid": "ff3f1b4a_4e598b9a",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aefa94fa_314fbb3e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 13

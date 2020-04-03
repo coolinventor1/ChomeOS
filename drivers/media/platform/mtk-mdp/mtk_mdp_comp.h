@@ -48,6 +48,7 @@ struct mtk_mdp_comp {
 	struct clk		*clk[2];
 	void __iomem		*regs;
 	struct device		*larb_dev;
+	struct device		*dev;
 	enum mtk_mdp_comp_type	type;
 	enum mtk_mdp_comp_id	id;
 };

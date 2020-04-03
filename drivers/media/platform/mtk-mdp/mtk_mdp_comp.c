@@ -66,6 +66,13 @@ void mtk_mdp_comp_clock_on(struct device *dev, struct mtk_mdp_comp *comp)
 				err, comp->type, comp->id);
 	}
 
+	dev_info(comp->dev, "%s()\n", __func__);
+	err = pm_runtime_get_sync(comp->dev);
+	if (err < 0)
+		dev_err(comp->dev,
+			"failed to runtime get, err %d. type:%d id:%d\n",
+			err, comp->type, comp->id);
+
 	for (i = 0; i < ARRAY_SIZE(comp->clk); i++) {
 		if (IS_ERR(comp->clk[i]))
 			continue;
@@ -87,8 +94,12 @@ void mtk_mdp_comp_clock_off(struct device *dev, struct mtk_mdp_comp *comp)
 		clk_disable_unprepare(comp->clk[i]);
 	}
 
+	dev_info(comp->dev, "%s()\n", __func__);
+	pm_runtime_put(comp->dev);
+
 	if (comp->larb_dev)
 		pm_runtime_put(comp->larb_dev);
+
 }
 
 int mtk_mdp_comp_init(struct device *dev, struct device_node *node,
@@ -96,6 +107,7 @@ int mtk_mdp_comp_init(struct device *dev, struct device_node *node,
 {
 	struct device_node *larb_node;
 	struct platform_device *larb_pdev;
+	struct platform_device *pdev;
 	int i;
 
 	if (comp_id < 0 || comp_id >= MTK_MDP_COMP_ID_MAX) {
@@ -115,6 +127,15 @@ int mtk_mdp_comp_init(struct device *dev, struct device_node *node,
 		if (comp->type != MTK_MDP_RDMA)
 			break;
 	}
+
+	pdev = of_find_device_by_node(node);
+	if (!pdev) {
+		dev_warn(dev, "Unable to find comp device %s\n",
+			node->full_name);
+		of_node_put(node);
+		return -EPROBE_DEFER;
+	}
+	comp->dev = &pdev->dev;
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;

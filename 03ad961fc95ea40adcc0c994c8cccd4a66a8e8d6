@@ -62,6 +62,30 @@
       "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccd115b_117045bd",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-03T04:25:13Z",
+      "side": 1,
+      "message": "I\u0027ve made this change in https://crrev.com/c/2135234",
+      "parentUuid": "aefa94fa_314fbb3e",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

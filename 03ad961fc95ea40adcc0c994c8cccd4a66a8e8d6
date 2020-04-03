@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "5496add3_7bdddc10",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T07:49:58Z",
+      "side": 1,
+      "message": "Alas, I tried replacing the larb\u0027s device with the comp\u0027s device in pm_runtime_get_sync() and the pm_runtime_get_sync() results in a hung task induced system reboot.",
+      "parentUuid": "216ca8df_d1589f1b",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aefa94fa_314fbb3e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 13

@@ -1049,6 +1049,7 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 	struct smu10_clock_voltage_information *pinfo = &(smu10_data->clock_vol_info);
 	struct smu10_voltage_dependency_table *pclk_vol_table = NULL;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (pinfo == NULL)
 		return -EINVAL;
 
@@ -1057,9 +1058,11 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 		pclk_vol_table = pinfo->vdd_dep_on_mclk;
 		break;
 	case amd_pp_f_clock:
+		printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		pclk_vol_table = pinfo->vdd_dep_on_fclk;
 		break;
 	case amd_pp_dcf_clock:
+		printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		pclk_vol_table = pinfo->vdd_dep_on_dcefclk;
 		break;
 	case amd_pp_soc_clock:
@@ -1087,6 +1090,7 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 		}
 	}
 
+	printk(KERN_CRIT"SHIRISH %s %d clocks->num_levels %d pclk_vol_table->count %d\n",__func__,__LINE__,clocks->num_levels,pclk_vol_table->count);
 	return 0;
 }
 

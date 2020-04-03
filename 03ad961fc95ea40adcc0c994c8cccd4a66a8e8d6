@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "994fc97b_9d0ca563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:59:43Z",
+      "side": 1,
+      "message": "Please fix up the commit message...",
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad5c1cb_fd979957",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:59:43Z",
+      "side": 1,
+      "message": "What I don\u0027t understand yet is why we need this for the mdp_*, but not for the 4.19 DRM components that also use iommu/larb?",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 989,
+        "endChar": 28
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefa94fa_314fbb3e",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-03T03:59:43Z",
+      "side": 1,
+      "message": "for consistency with mdp3, you might want just do pm_runtime_put() here and pm_runtime_get_sync() up in clock_on.  (see the mdp3 version of this file \u0026 the implementation of mtk_smi_larb_put/get for details).",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "03ad961fc95ea40adcc0c994c8cccd4a66a8e8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

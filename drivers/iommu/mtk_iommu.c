@@ -526,10 +526,12 @@ static int mtk_iommu_add_device(struct device *dev)
 	/* Link the consumer device with the smi-larb device(supplier) */
 	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
 	larbdev = data->larb_imu[larbid].dev;
-	link = device_link_add(dev, larbdev,
-			       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-	if (!link)
-		dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	if (larbdev) {
+		link = device_link_add(dev, larbdev,
+				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		if (!link)
+			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	}
 
 	iommu_group_put(group);
 	return 0;
@@ -550,7 +552,8 @@ static void mtk_iommu_remove_device(struct device *dev)
 
 	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
 	larbdev = data->larb_imu[larbid].dev;
-	device_link_remove(dev, larbdev);
+	if (larbdev)
+		device_link_remove(dev, larbdev);
 
 	iommu_group_remove_device(dev);
 	iommu_fwspec_free(dev);
@@ -767,12 +770,14 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	struct component_match  *match = NULL;
 	void                    *protect;
 	int                     i, larb_nr, ret;
+	bool			is_vpu;
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
 	data->dev = dev;
 	data->plat_data = of_device_get_match_data(dev);
+	is_vpu = data->plat_data->is_vpu;
 
 	/* Protect memory. HW will access here while translation fault.*/
 	protect = devm_kzalloc(dev, MTK_PROTECT_PA_ALIGN * 2, GFP_KERNEL);
@@ -803,10 +808,10 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 
 	larb_nr = of_count_phandle_with_args(dev->of_node,
 					     "mediatek,larbs", NULL);
-	if (larb_nr < 0)
+	if (larb_nr < 0 && !is_vpu)
 		return larb_nr;
 
-	for (i = 0; i < larb_nr; i++) {
+	for (i = 0; i < larb_nr && !is_vpu; i++) {
 		struct device_node *larbnode;
 		struct platform_device *plarbdev;
 		bool larbdev_is_bound = false;
@@ -879,7 +884,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	 * the consumer will power get when iommu is needed.
 	 */
 	pm_runtime_put_sync(dev);
-	return component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
+	return is_vpu ? 0 :
+		component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
 }
 
 static int __maybe_unused mtk_iommu_suspend(struct device *dev)

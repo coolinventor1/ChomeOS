@@ -50,6 +50,7 @@ struct mtk_iommu_plat_data {
 	bool                has_wr_len;
 	bool                has_misc_ctrl[2];
 	struct list_head    *hw_list;
+	bool                is_vpu;
 	bool                reset_axi;
 	u32                 m4u1_mask;
 	u32                 inv_sel_reg;

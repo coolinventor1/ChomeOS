@@ -151,23 +151,8 @@ static const struct mtk_iommu_iova_region single_domain[] = {
 	{.iova_base = 0, .size = SZ_4G},
 };
 
-/*
- * There may be 1 or 2 M4U HWs, But we always expect they are in the same domain
- * for the performance.
- *
- * Here always return the mtk_iommu_data of the first probed M4U where the
- * iommu domain information is recorded.
- */
-static struct mtk_iommu_data *mtk_iommu_get_m4u_data(void)
-{
-	struct mtk_iommu_data *data;
-	struct list_head *head = data->plat_data->hw_list;
 
-	for_each_m4u(data, head)
-		return data;
-
-	return NULL;
-}
+static struct mtk_iommu_data *tmp_domain_alloc_data; /* Only for domain_alloc. */
 
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 {
@@ -361,7 +346,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom)
 
 static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 {
-	struct mtk_iommu_data *data = mtk_iommu_get_m4u_data();
+	struct mtk_iommu_data *data = tmp_domain_alloc_data;
 	const struct mtk_iommu_iova_region *region;
 	struct mtk_iommu_domain *dom;
 
@@ -384,6 +369,7 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 	dom->domain.geometry.aperture_end = region->iova_base +
 						region->size - 1;
 	dom->domain.geometry.force_aperture = true;
+	tmp_domain_alloc_data = NULL; /* Avoid others call this global. */
 
 	return &dom->domain;
 
@@ -600,6 +586,7 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 		iommu_group_ref_get(group);
 	}
 	data->cur_domid = domid;
+	tmp_domain_alloc_data = data;
 	return group;
 }
 

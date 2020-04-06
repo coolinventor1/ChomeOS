@@ -6374,6 +6374,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
 	struct sched_domain *sd;
 	struct perf_domain *pd;
 
+	trace_sched_find_energy_efficient_cpu_pre(p, prev_cpu, sync);
+
 	rcu_read_lock();
 	pd = rcu_dereference(rd->pd);
 	if (!pd || READ_ONCE(rd->overutilized))
@@ -6403,6 +6405,9 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
 	latency_sensitive = uclamp_latency_sensitive(p);
 	boosted = uclamp_boosted(p);
 	target_cap = boosted ? 0 : ULONG_MAX;
+
+	trace_sched_find_energy_efficient_cpu_post(p, task_util_est(p),
+						   latency_sensitive, boosted);
 
 	for (; pd; pd = pd->next) {
 		unsigned long cur_delta, spare_cap, max_spare_cap = 0;

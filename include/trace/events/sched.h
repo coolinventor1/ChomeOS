@@ -723,6 +723,64 @@ TRACE_EVENT(sched_compute_energy,
 );
 #endif
 
+
+#ifdef CONFIG_SMP
+TRACE_EVENT(sched_find_energy_efficient_cpu_pre,
+
+	TP_PROTO(struct task_struct *tsk, int prev_cpu, int sync),
+
+	TP_ARGS(tsk, prev_cpu, sync),
+
+	TP_STRUCT__entry(
+		__array( char, comm,	TASK_COMM_LEN	)
+		__field( pid_t,		pid		)
+		__field( int,		prev_cpu	)
+		__field( int,		sync		)
+		__bitmask(cpumask,	num_possible_cpus())
+	),
+
+	TP_fast_assign(
+		memcpy(__entry->comm, tsk->comm, TASK_COMM_LEN);
+		__entry->pid		= tsk->pid;
+		__entry->prev_cpu	= prev_cpu;
+		__entry->sync		= sync;
+		__assign_bitmask(cpumask, cpumask_bits(tsk->cpus_ptr),
+				num_possible_cpus());
+	),
+
+	TP_printk("comm=%s pid=%d prev_cpu=%d sync=%d cpus=%s",
+			__entry->comm, __entry->pid, __entry->prev_cpu,
+			__entry->sync, __get_bitmask(cpumask))
+);
+
+TRACE_EVENT(sched_find_energy_efficient_cpu_post,
+
+	TP_PROTO(struct task_struct *tsk, unsigned long util_est, int ls, int boosted),
+
+	TP_ARGS(tsk, util_est, ls, boosted),
+
+	TP_STRUCT__entry(
+		__array( char, comm,	TASK_COMM_LEN	)
+		__field( pid_t,		pid		)
+		__field( unsigned long,	util_est	)
+		__field( int,		ls		)
+		__field( int,		boosted		)
+	),
+
+	TP_fast_assign(
+		memcpy(__entry->comm, tsk->comm, TASK_COMM_LEN);
+		__entry->pid		= tsk->pid;
+		__entry->util_est	= util_est;
+		__entry->ls		= ls;
+		__entry->boosted	= boosted;
+	),
+
+	TP_printk("comm=%s pid=%d util_est=%lu latency_sensitive=%d boosted=%d",
+			__entry->comm, __entry->pid, __entry->util_est,
+			__entry->ls, __entry->boosted)
+);
+#endif
+
 #endif /* _TRACE_SCHED_H */
 
 /* This part must be outside protection */

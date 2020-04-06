@@ -39,6 +39,23 @@
       "revId": "e4ec689fd55ec557d171862530160befde2a490a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6b1f03_982dc5fb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-06T15:54:43Z",
+      "side": 1,
+      "message": "Lines longer than 80 columns.",
+      "revId": "e4ec689fd55ec557d171862530160befde2a490a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -158,6 +158,7 @@ static int cr50_spi_flow_control(struct tpm_tis_spi_phy *phy,
 	unsigned long timeout = jiffies + CR50_FLOW_CONTROL;
 	struct spi_message m;
 	int ret;
+	int loops = 0;
 
 	spi_xfer->len = 1;
 
@@ -169,9 +170,13 @@ static int cr50_spi_flow_control(struct tpm_tis_spi_phy *phy,
 			return ret;
 
 		if (time_after(jiffies, timeout)) {
-			dev_warn(dev, "Timeout during flow control\n");
+			dev_warn(dev, "Timeout during flow control, loops=%d, buf=%#x, needs_waking=%d\n",
+				 loops,
+				 (int)phy->iobuf[0],
+				 (int)cr50_needs_waking(to_cr50_spi_phy(phy)));
 			return -EBUSY;
 		}
+		loops++;
 	} while (!(phy->iobuf[0] & 0x01));
 
 	return 0;

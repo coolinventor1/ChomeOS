@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63fa9476_c75a4846",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-04-07T22:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40163c70_509766a7",
+      "revId": "353643d87fd166a9262bb75216a7474e360b417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef831994_6b3e143f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "353643d87fd166a9262bb75216a7474e360b417a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2178dcb_60535837",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-04-07T22:18:09Z",
+      "side": 1,
+      "message": "Done. I followed the guideline at https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/master/kernel_faq.md#upstream_backport_fromlist_and-you. However, I found it hard to read to squeeze all additional info into one block, so I separate them.",
+      "parentUuid": "ef831994_6b3e143f",
+      "revId": "353643d87fd166a9262bb75216a7474e360b417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

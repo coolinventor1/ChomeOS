@@ -139,8 +139,9 @@ static const struct iommu_ops mtk_iommu_ops;
 #define MTK_IOMMU_4GB_MODE_REMAP_BASE	 0x140000000UL
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
+static LIST_HEAD(iommu_vpulist);	/* List the iommu_vpu HW */
 
-#define for_each_m4u(data)	list_for_each_entry(data, &m4ulist, list)
+#define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
 
 struct mtk_iommu_iova_region {
 	dma_addr_t		iova_base;
@@ -157,27 +158,15 @@ static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
 	{ .iova_base = SZ_4G * 2, .size = SZ_4G}, /* CAM/MDP: 8G ~ 12G */
 	{ .iova_base = 0x240000000ULL, .size = 0x4000000}, /* CCU0 */
 	{ .iova_base = 0x244000000ULL, .size = 0x4000000}, /* CCU1 */
-	{ .iova_base = 0x370000000ULL, .size = 0x12600000}, /* APU CODE */
-	{ .iova_base = 0x310000000ULL, .size = 0x10000000}, /* APU DATA */
-	{ .iova_base = 0x304000000ULL, .size = 0x400000},   /* APU VLM */
 };
 
-/*
- * There may be 1 or 2 M4U HWs, But we always expect they are in the same domain
- * for the performance.
- *
- * Here always return the mtk_iommu_data of the first probed M4U where the
- * iommu domain information is recorded.
- */
-static struct mtk_iommu_data *mtk_iommu_get_m4u_data(void)
-{
-	struct mtk_iommu_data *data;
+static const struct mtk_iommu_iova_region mt8192_multi_dom_vpu[] = {
+	{ .iova_base = 0x70000000ULL, .size = 0x12600000}, /* APU CODE */
+	{ .iova_base = 0x10000000ULL, .size = 0x10000000}, /* APU DATA */
+	{ .iova_base = 0x04000000ULL, .size = 0x400000},   /* APU VLM */
+};
 
-	for_each_m4u(data)
-		return data;
-
-	return NULL;
-}
+static struct mtk_iommu_data *tmp_domain_alloc_data; /* Only for domain_alloc. */
 
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 {
@@ -187,8 +176,9 @@ static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 static void mtk_iommu_tlb_flush_all(void *cookie)
 {
 	struct mtk_iommu_data *data = cookie;
+	struct list_head *head = data->plat_data->hw_list;
 
-	for_each_m4u(data) {
+	for_each_m4u(data, head) {
 		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
 			       data->base + data->plat_data->inv_sel_reg);
 		writel_relaxed(F_ALL_INVLD, data->base + REG_MMU_INVALIDATE);
@@ -200,18 +190,21 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 					   size_t granule, void *cookie)
 {
 	struct mtk_iommu_data *data = cookie;
-	unsigned long flags;
+	struct list_head *head = data->plat_data->hw_list;
+	unsigned long flags, end;
 	int ret;
 	u32 tmp;
 
-	for_each_m4u(data) {
+	for_each_m4u(data, head) {
 		spin_lock_irqsave(&data->tlb_lock, flags);
 		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
 			       data->base + data->plat_data->inv_sel_reg);
 
-		writel_relaxed(iova, data->base + REG_MMU_INVLD_START_A);
-		writel_relaxed(iova + size - 1,
-			       data->base + REG_MMU_INVLD_END_A);
+		tmp = lower_32_bits(iova) | upper_32_bits(iova);
+		writel_relaxed(tmp, data->base + REG_MMU_INVLD_START_A);
+		end = iova + size - 1;
+		tmp = lower_32_bits(end) | upper_32_bits(end);
+		writel_relaxed(tmp, data->base + REG_MMU_INVLD_END_A);
 		writel_relaxed(F_MMU_INV_RANGE,
 			       data->base + REG_MMU_INVALIDATE);
 
@@ -369,7 +362,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom)
 
 static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 {
-	struct mtk_iommu_data *data = mtk_iommu_get_m4u_data();
+	struct mtk_iommu_data *data = tmp_domain_alloc_data;
 	const struct mtk_iommu_iova_region *region;
 	struct mtk_iommu_domain *dom;
 
@@ -392,6 +385,7 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 	dom->domain.geometry.aperture_end = region->iova_base +
 						region->size - 1;
 	dom->domain.geometry.force_aperture = true;
+	tmp_domain_alloc_data = NULL; /* Avoid others call this global. */
 
 	return &dom->domain;
 
@@ -447,13 +441,23 @@ static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 	struct mtk_iommu_data *data = dom->data;
+	int ret;
+
+	dev_err(data->dev, "%s %s size %d\n", __func__, dev_name(data->dev), size);
 
 	/* The "4GB mode" M4U physically can not use the lower remap of Dram. */
 	if (data->enable_4GB)
 		paddr |= BIT_ULL(32);
 
+	ret = pm_runtime_get_sync(data->dev);
+	if (ret < 0) {
+		dev_err(data->dev, "pm runtime get fail %d in map.\n", ret);
+		return ret;
+	}
 	/* Synchronize with the tlb_lock */
-	return dom->iop->map(dom->iop, iova, paddr, size, prot);
+	ret = dom->iop->map(dom->iop, iova, paddr, size, prot);
+	pm_runtime_put_sync(data->dev);
+	return ret;
 }
 
 static size_t mtk_iommu_unmap(struct iommu_domain *domain,
@@ -461,15 +465,34 @@ static size_t mtk_iommu_unmap(struct iommu_domain *domain,
 			      struct iommu_iotlb_gather *gather)
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+	struct mtk_iommu_data *data = dom->data;
+	size_t sz;
+	int ret;
 
-	return dom->iop->unmap(dom->iop, iova, size, gather);
+	ret = pm_runtime_get_sync(data->dev);
+	if (ret < 0) {
+		dev_err(data->dev, "pm runtime get fail %d in unmap.\n", ret);
+		return ret;
+	}
+	sz = dom->iop->unmap(dom->iop, iova, size, gather);
+	pm_runtime_put_sync(data->dev);
+
+	return sz;
 }
 
 static void mtk_iommu_flush_iotlb_all(struct iommu_domain *domain)
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+	struct mtk_iommu_data *data = dom->data;
+	int ret;
 
-	mtk_iommu_tlb_flush_all(dom->data);
+	ret = pm_runtime_get_sync(data->dev);
+	if (ret < 0) {
+		dev_err(data->dev, "pm runtime get fail %d in tlb all.\n", ret);
+		return;
+	}
+	mtk_iommu_tlb_flush_all(data);
+	pm_runtime_put_sync(data->dev);
 }
 
 static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
@@ -554,10 +577,13 @@ static void mtk_iommu_remove_device(struct device *dev)
 static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev->iommu_fwspec;
-	struct mtk_iommu_data *data = fwspec->iommu_priv;
+	struct mtk_iommu_data *c_data = fwspec->iommu_priv, *data;
+	struct list_head *hw_list = c_data->plat_data->hw_list;
 	struct iommu_group *group;
 	int domid;
 
+	/* If 2 M4U share a domain, Put the corresponding info in first data. */
+	data = list_first_entry(hw_list, typeof(*data), list);
 	if (!data)
 		return ERR_PTR(-ENODEV);
 
@@ -578,6 +604,7 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 		iommu_group_ref_get(group);
 	}
 	data->cur_domid = domid;
+	tmp_domain_alloc_data = data;
 	return group;
 }
 
@@ -663,14 +690,14 @@ static const struct iommu_ops mtk_iommu_ops = {
 static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 {
 	u32 regval;
-	int ret;
+	/*int ret;
 
 	ret = clk_prepare_enable(data->bclk);
 	if (ret) {
 		dev_err(data->dev, "Failed to enable iommu bclk(%d)\n", ret);
 		return ret;
 	}
-
+	*/
 	regval = readl_relaxed(data->base + REG_MMU_CTRL_REG);
 	if (data->plat_data->m4u_plat == M4U_MT8173)
 		regval |= F_MMU_PREFETCH_RT_REPLACE_MOD |
@@ -754,12 +781,14 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	struct component_match  *match = NULL;
 	void                    *protect;
 	int                     i, larb_nr, ret;
+	bool			is_vpu;
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
 	data->dev = dev;
 	data->plat_data = of_device_get_match_data(dev);
+	is_vpu = data->plat_data->is_vpu;
 
 	/* Protect memory. HW will access here while translation fault.*/
 	protect = devm_kzalloc(dev, MTK_PROTECT_PA_ALIGN * 2, GFP_KERNEL);
@@ -790,10 +819,10 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 
 	larb_nr = of_count_phandle_with_args(dev->of_node,
 					     "mediatek,larbs", NULL);
-	if (larb_nr < 0)
+	if (larb_nr < 0 && !is_vpu)
 		return larb_nr;
 
-	for (i = 0; i < larb_nr; i++) {
+	for (i = 0; i < larb_nr && !is_vpu; i++) {
 		struct device_node *larbnode;
 		struct platform_device *plarbdev;
 		bool larbdev_is_bound = false;
@@ -833,6 +862,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, data);
 
+	dev_err(data->dev, "Begin to enable PM\n");
+
 	pm_runtime_enable(dev);
 
 	ret = pm_runtime_get_sync(dev);
@@ -856,7 +887,7 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		return ret;
 
 	spin_lock_init(&data->tlb_lock);
-	list_add_tail(&data->list, &m4ulist);
+	list_add_tail(&data->list, data->plat_data->hw_list);
 
 	if (!iommu_present(&platform_bus_type))
 		bus_set_iommu(&platform_bus_type, &mtk_iommu_ops);
@@ -866,7 +897,10 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	 * the consumer will power get when iommu is needed.
 	 */
 	pm_runtime_put_sync(dev);
-	return component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
+
+	dev_err(data->dev, "End to enable PM.Probe done\n");
+	return is_vpu ? 0 :
+		component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
 }
 
 static int __maybe_unused mtk_iommu_suspend(struct device *dev)
@@ -874,6 +908,8 @@ static int __maybe_unused mtk_iommu_suspend(struct device *dev)
 	struct mtk_iommu_data *data = dev_get_drvdata(dev);
 	struct mtk_iommu_suspend_reg *reg = &data->reg;
 	void __iomem *base = data->base;
+
+	dev_err(data->dev, "suspend disable clk\n");
 
 	reg->wr_len = readl_relaxed(base + REG_MMU_WR_LEN);
 	reg->misc_ctrl = readl_relaxed(base + REG_MMU_MISC_CTRL);
@@ -896,14 +932,18 @@ static int __maybe_unused mtk_iommu_resume(struct device *dev)
 	int ret;
 
 	/* Avoid first resume to affect the register below default value. */
-	if (!m4u_dom)
-		return 0;
+
+	dev_err(data->dev, "resume enable clk %px.\n", m4u_dom);
 
 	ret = clk_prepare_enable(data->bclk);
 	if (ret) {
 		dev_err(data->dev, "Failed to enable clk(%d) in resume\n", ret);
 		return ret;
 	}
+	
+	if (!m4u_dom)
+		return 0;
+	
 	writel_relaxed(reg->wr_len, base + REG_MMU_WR_LEN);
 	writel_relaxed(reg->misc_ctrl, base + REG_MMU_MISC_CTRL);
 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM_DIS);
@@ -969,6 +1009,8 @@ static const struct mtk_iommu_plat_data mt8183_data = {
 
 static const struct mtk_iommu_plat_data mt8192_data = {
 	.m4u_plat = M4U_MT8192,
+	.hw_list = &m4ulist,
+	.has_bclk     = true,
 	.larbid_remap[0] = {0, 0xff, 4, 7, 2, 9, 14, 17},
 	.larbid_remap[1] = {0, 1, 2},
 	.has_sub_comm = {true, true},

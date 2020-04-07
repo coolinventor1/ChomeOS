@@ -53,6 +53,9 @@ struct mtk_iommu_plat_data {
 	bool                reset_axi;
 	u32                 m4u1_mask;
 	u32                 inv_sel_reg;
+	bool                is_vpu;
+	struct list_head    *hw_list;
+
 	unsigned char       larbid_remap[2][MTK_LARB_NR_MAX];
 
 	const unsigned int  iova_region_cnt;

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40163c70_509766a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-04-07T16:34:26Z",
+      "side": 1,
+      "message": "This block should be below the original commit message (i.e. after the cherry picked section).",
+      "revId": "353643d87fd166a9262bb75216a7474e360b417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef831994_6b3e143f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-04-07T16:34:26Z",
+      "side": 1,
+      "message": "There should be an additional sign-off (the first one is the exact commit from upstream, the second one is a sign-off into the chromium repo).",
+      "revId": "353643d87fd166a9262bb75216a7474e360b417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

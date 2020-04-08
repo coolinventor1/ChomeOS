@@ -3588,6 +3588,7 @@ enum ieee80211_reconfig_type {
  * @del_nan_func: Remove a NAN function. The driver must call
  *	ieee80211_nan_func_terminated() with
  *	NL80211_NAN_FUNC_TERM_REASON_USER_REQUEST reason code upon removal.
+<<<<<<< HEAD   (703b90 ath10k: Fix compilation error)
  *
  * @get_ftm_responder_stats: Retrieve FTM responder statistics, if available.
  *	Statistics should be cumulative, currently no way to reset is provided.
@@ -3595,6 +3596,12 @@ enum ieee80211_reconfig_type {
  *	station when @sta is non-NULL. When @sta is NULL, then the configuration
  *	will be for all the connected clients in the vif.
  *	This callback may sleep.
+=======
+ * @can_aggregate_in_amsdu: Called in order to determine if HW supports
+ *	aggregating two specific frames in the same A-MSDU. The relation
+ *	between the skbs should be symmetric and transitive. Note that while
+ *	skb is always a real frame, head may or may not be an A-MSDU.
+>>>>>>> BRANCH (7f4f14 FROMGIT:Bluetooth: btusb: handle mSBC audio over USB Endpoin)
  */
 struct ieee80211_ops {
 	void (*tx)(struct ieee80211_hw *hw,
@@ -3879,6 +3886,7 @@ struct ieee80211_ops {
 	void (*del_nan_func)(struct ieee80211_hw *hw,
 			    struct ieee80211_vif *vif,
 			    u8 instance_id);
+<<<<<<< HEAD   (703b90 ath10k: Fix compilation error)
 	int (*get_ftm_responder_stats)(struct ieee80211_hw *hw,
 				       struct ieee80211_vif *vif,
 				       struct cfg80211_ftm_responder_stats *ftm_stats);
@@ -3886,6 +3894,11 @@ struct ieee80211_ops {
 			      struct ieee80211_vif *vif,
 			      struct ieee80211_sta *sta,
 			      struct ieee80211_tid_config *tid_conf);
+=======
+	bool (*can_aggregate_in_amsdu)(struct ieee80211_hw *hw,
+				       struct sk_buff *head,
+				       struct sk_buff *skb);
+>>>>>>> BRANCH (7f4f14 FROMGIT:Bluetooth: btusb: handle mSBC audio over USB Endpoin)
 };
 
 /**

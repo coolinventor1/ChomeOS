@@ -2078,7 +2078,10 @@ static void ath10k_pci_hif_stop(struct ath10k *ar)
 	ath10k_pci_irq_sync(ar);
 	napi_synchronize(&ar->napi);
 	napi_disable(&ar->napi);
+<<<<<<< HEAD   (703b90 ath10k: Fix compilation error)
 	cancel_work_sync(&ar_pci->dump_work);
+=======
+>>>>>>> BRANCH (7f4f14 FROMGIT:Bluetooth: btusb: handle mSBC audio over USB Endpoin)
 
 	/* Most likely the device has HTT Rx ring configured. The only way to
 	 * prevent the device from accessing (and possible corrupting) host

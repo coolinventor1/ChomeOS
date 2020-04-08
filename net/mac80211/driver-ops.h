@@ -1179,6 +1179,7 @@ static inline void drv_wake_tx_queue(struct ieee80211_local *local,
 	local->ops->wake_tx_queue(&local->hw, &txq->txq);
 }
 
+<<<<<<< HEAD   (703b90 ath10k: Fix compilation error)
 static inline int
 drv_get_ftm_responder_stats(struct ieee80211_local *local,
 			    struct ieee80211_sub_if_data *sdata,
@@ -1200,6 +1201,16 @@ static inline void schedule_and_wake_txq(struct ieee80211_local *local,
 {
 	ieee80211_schedule_txq(&local->hw, &txqi->txq);
 	drv_wake_tx_queue(local, txqi);
+=======
+static inline int drv_can_aggregate_in_amsdu(struct ieee80211_local *local,
+					     struct sk_buff *head,
+					     struct sk_buff *skb)
+{
+	if (!local->ops->can_aggregate_in_amsdu)
+		return true;
+
+	return local->ops->can_aggregate_in_amsdu(&local->hw, head, skb);
+>>>>>>> BRANCH (7f4f14 FROMGIT:Bluetooth: btusb: handle mSBC audio over USB Endpoin)
 }
 
 static inline int drv_start_nan(struct ieee80211_local *local,

@@ -158,6 +158,10 @@ int ath10k_txrx_tx_unref(struct ath10k_htt *htt,
 #endif
 	memset(&info->status, 0, sizeof(info->status));
 	info->status.rates[0].idx = -1;
+<<<<<<< HEAD   (703b90 ath10k: Fix compilation error)
+=======
+
+>>>>>>> BRANCH (7f4f14 FROMGIT:Bluetooth: btusb: handle mSBC audio over USB Endpoin)
 	trace_ath10k_txrx_tx_unref(ar, tx_done->msdu_id);
 
 	if (tx_done->status == HTT_TX_COMPL_STATE_DISCARD) {

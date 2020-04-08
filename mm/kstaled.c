@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0+
 
-#include <linux/backing-dev.h>
 #include <linux/ctype.h>
 #include <linux/freezer.h>
 #include <linux/hugetlb.h>
@@ -12,11 +11,13 @@
 #include <linux/mmu_notifier.h>
 #include <linux/mmzone.h>
 #include <linux/module.h>
+#include <linux/oom.h>
 #include <linux/pagemap.h>
 #include <linux/rmap.h>
 #include <linux/sched/mm.h>
 #include <linux/sched/signal.h>
 #include <linux/sched/task_stack.h>
+#include <linux/shmem_fs.h>
 #include <linux/swap.h>
 #include <linux/compaction.h>
 
@@ -370,11 +371,16 @@ static bool kstaled_vma_reclaimable(struct vm_area_struct *vma)
 		return false;
 
 	if (vma_is_anonymous(vma))
-		return true;
+		return total_swap_pages;
 
-	return vma->vm_file && vma->vm_file->f_mapping &&
-	       vma->vm_file->f_mapping->a_ops->writepage &&
-	       !mapping_unevictable(vma->vm_file->f_mapping);
+	if (!vma->vm_file || !vma->vm_file->f_mapping ||
+	    mapping_unevictable(vma->vm_file->f_mapping))
+		return false;
+
+	if (shmem_mapping(vma->vm_file->f_mapping))
+		return total_swap_pages;
+
+	return vma->vm_file->f_mapping->a_ops->writepage;
 }
 
 /*
@@ -447,6 +453,8 @@ static int kstaled_walk_pte(struct vm_area_struct *vma, pte_t *pte,
 		age = kstaled_xchg_age(page, head);
 		if (head && age != head && PageLRU(page))
 			hot += hpage_nr_pages(page);
+		if (pte_dirty(pte[i]) && !PageDirty(page))
+			set_page_dirty(page);
 	}
 
 	return hot;
@@ -552,7 +560,7 @@ static void kstaled_walk_mm(struct kstaled_struct *kstaled)
 	rcu_read_lock();
 
 	list_for_each_entry_rcu(mm, &kstaled->mm_list, mm_list) {
-		if (!mmget_not_zero(mm))
+		if (mm_is_oom_victim(mm) || !mmget_not_zero(mm))
 			continue;
 
 		rcu_read_unlock();
@@ -674,35 +682,16 @@ static void kstaled_prepare_lru(struct kstaled_struct *kstaled)
 
 static bool kstaled_lru_reclaimable(bool file)
 {
-	struct backing_dev_info *bdi;
-	bool can_writeback = false;
+	if (file)
+		return true;
 
-	if (!file) {
-		if (get_nr_swap_pages() > SWAP_BATCH)
-			return true;
+	if (get_nr_swap_pages() > SWAP_BATCH)
+		return true;
 
-		if (READ_ONCE(total_swap_pages))
-			pr_warn_ratelimited("kstaled: swapfile full\n");
+	if (total_swap_pages)
+		pr_warn_ratelimited("kstaled: swapfile full\n");
 
-		return false;
-	}
-
-	rcu_read_lock();
-
-	list_for_each_entry_rcu(bdi, &bdi_list, bdi_list) {
-		if (bdi->owner && bdi->owner->parent &&
-		    !bdi_write_congested(bdi)) {
-			can_writeback = true;
-			break;
-		}
-	}
-
-	rcu_read_unlock();
-
-	if (!can_writeback)
-		pr_warn_ratelimited("kstaled: writeback congested\n");
-
-	return can_writeback;
+	return false;
 }
 
 static unsigned long kstaled_reclaim_lru(struct kstaled_struct *kstaled,
@@ -715,7 +704,6 @@ static unsigned long kstaled_reclaim_lru(struct kstaled_struct *kstaled,
 	unsigned span;
 	bool clean_only;
 	struct page *page, *prev;
-	unsigned long page_reclaim;
 	unsigned long batch = 0;
 	unsigned long scanned = 0;
 	unsigned long isolated = 0;
@@ -725,7 +713,6 @@ static unsigned long kstaled_reclaim_lru(struct kstaled_struct *kstaled,
 	enum lru_list lru = kstaled_lru(file);
 	unsigned long zone_isolated[MAX_NR_ZONES] = {};
 
-	page_reclaim = file ? BIT(PG_reclaim) : 0;
 	clean_only = file ? !current_is_kswapd() : !(gfp_mask & __GFP_IO);
 
 	spin_lock_irq(&node->lru_lock);
@@ -770,11 +757,17 @@ static unsigned long kstaled_reclaim_lru(struct kstaled_struct *kstaled,
 		     (!file && PageAnon(page) && !PageSwapCache(page))))
 			break;
 
+		if (file && !PageAnon(page) && !PageReclaim(page) &&
+		    (PageDirty(page) || PageWriteback(page))) {
+			set_mask_bits(&page->flags, KSTALED_AGE_MASK,
+				      BIT(PG_reclaim));
+			continue;
+		}
+
 		if (!get_page_unless_zero(page))
 			continue;
 
-		set_mask_bits(&page->flags, KSTALED_AGE_MASK | BIT(PG_lru),
-			      page_reclaim);
+		set_mask_bits(&page->flags, KSTALED_AGE_MASK | BIT(PG_lru), 0);
 		list_move(&page->lru, &list);
 		zone_isolated[page_zonenum(page)] += npages;
 		isolated += npages;
@@ -826,7 +819,7 @@ static bool kstaled_balance_lru(struct kstaled_struct *kstaled,
 	for (i = 0; i < KSTALED_LRU_TYPES; i++) {
 		unsigned long isolated = 0;
 
-		if (file_only && !file[i])
+		if (file_only && (!file[i] || kstaled_ring_low(kstaled, true)))
 			break;
 
 		if (!kstaled_lru_reclaimable(file[i]))
@@ -991,6 +984,7 @@ static int kstaled_node_worker(void *arg)
 	struct kstaled_struct *kstaled = arg;
 	struct pglist_data *node = kstaled_node(kstaled);
 	struct kstaled_context ctx = {};
+	bool need_reclaim = false;
 
 	set_freezable();
 	current->flags |= PF_MEMALLOC | PF_SWAPWRITE | PF_KSWAPD;
@@ -1026,9 +1020,14 @@ static int kstaled_node_worker(void *arg)
 			ctx.hot = node_page_state(node, KSTALED_DIRECT_HOT);
 		}
 
-		while (kstaled_balance_lru(kstaled,
-		       reclaimed >= ctx.nr_to_reclaim, &scanned, &reclaimed))
-			;
+		if (ctx.walk_mm || ctx.nr_to_reclaim || need_reclaim) {
+			while (kstaled_balance_lru(kstaled,
+						   reclaimed >= ctx.nr_to_reclaim,
+						   &scanned, &reclaimed))
+				;
+		}
+
+		need_reclaim = false;
 
 		scanned += atomic_long_xchg(&kstaled->scanned, 0);
 		if (scanned)
@@ -1039,9 +1038,13 @@ static int kstaled_node_worker(void *arg)
 			mod_node_page_state(node, KSTALED_TIMEOUT, -timeout);
 			continue;
 		}
+		if (ctx.walk_mm) {
+			schedule_timeout_interruptible(timeout);
+			continue;
+		}
 sleep:
 		prepare_to_wait(&kstaled_wait, &wait, TASK_INTERRUPTIBLE);
-		schedule_timeout(timeout);
+		need_reclaim = schedule_timeout(timeout);
 		finish_wait(&kstaled_wait, &wait);
 	}
 
@@ -1373,16 +1376,20 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 		return true;
 	}
 
+	/* it's fine if the check is reordered or races with kstaled */
+	if (waitqueue_active(&kstaled_wait))
+		wake_up_interruptible_all(&kstaled_wait);
+
 	if (kstaled_shrink_slab(kstaled, gfp_mask, scanned))
+		return true;
+
+	/* keep retrying as long as there are cold pages */
+	if (isolated)
 		return true;
 
 	/* unlimited retries if the thread has disabled throttle */
 	if (kstaled_throttle_disabled(current))
 		return true;
-
-	/* limited retries in case we are not making any progress */
-	if (isolated)
-		return false;
 
 	/* throttle before retry because cold pages have run out */
 	interrupted = kstaled_throttle_alloc(zone, order, gfp_mask);

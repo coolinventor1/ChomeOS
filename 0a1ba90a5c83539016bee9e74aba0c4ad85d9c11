@@ -45,6 +45,29 @@
       "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f095131e_520a9cac",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-04-08T05:22:56Z",
+      "side": 1,
+      "message": "This is always same as i, just return i?",
+      "range": {
+        "startLine": 998,
+        "startChar": 8,
+        "endLine": 998,
+        "endChar": 28
+      },
+      "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

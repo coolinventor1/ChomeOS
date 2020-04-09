@@ -116,6 +116,30 @@
       "revId": "777a6698880592de85f607e23936e593070337a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933102bc_4af9ffa3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-04-09T10:40:27Z",
+      "side": 1,
+      "message": "if another thread is getting EDID, it will wait for EDID to complete.",
+      "parentUuid": "92ab0266_04caf97e",
+      "range": {
+        "startLine": 2253,
+        "startChar": 0,
+        "endLine": 2253,
+        "endChar": 42
+      },
+      "revId": "777a6698880592de85f607e23936e593070337a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "79b4bc114816a52e7e81b94025d8d53fbad617a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b992f4_0e3bc280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-09T13:25:34Z",
+      "side": 1,
+      "message": "Actually, wait.  We can send this patch out as a follow-on since I _think_ it relies on my cleanup series.  Specifically I think it relies on the fact that invalidate doesn\u0027t take the lock on its own.  I\u0027ll double-check later.",
+      "parentUuid": "9bcda977_f4384b9c",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "79b4bc114816a52e7e81b94025d8d53fbad617a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

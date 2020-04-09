@@ -140,6 +140,30 @@
       "revId": "777a6698880592de85f607e23936e593070337a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a30d20_a7a669ad",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-04-09T11:11:58Z",
+      "side": 1,
+      "message": "I mean, there is two possible thread executing order for this:\n\n1.\n* it6505_get_modes get called\n* interrupt happens and dptx_sys_fsm is called\n* it6505_get_modes calls mutex_lock(mode_lock)\n* dptx_sys_fsm checks mutex_is_locked, found that it\u0027s locked, and goto sleep;\n\n2.\n* it6505_get_modes get called\n* interrupt happens and dptx_sys_fsm is called\n* dptx_sys_fsm checks mutex_is_locked, found that it\u0027s not locked, and continue;\n* it6505_get_modes calls mutex_lock(mode_lock)\n\nWhy should these two cases be handled differently? Does calling mutex_is_locked really solves with the race condition here or just makes it less likely to happen?",
+      "parentUuid": "933102bc_4af9ffa3",
+      "range": {
+        "startLine": 2253,
+        "startChar": 0,
+        "endLine": 2253,
+        "endChar": 42
+      },
+      "revId": "777a6698880592de85f607e23936e593070337a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

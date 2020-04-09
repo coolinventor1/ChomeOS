@@ -116,6 +116,30 @@
       "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9928da0_01ba95fe",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-04-09T11:11:58Z",
+      "side": 1,
+      "message": "Why? If the write check failed, there\u0027s a break so so i would stay same with aux_check_byte_count?",
+      "parentUuid": "f49a95ce_44cc1beb",
+      "range": {
+        "startLine": 998,
+        "startChar": 8,
+        "endLine": 998,
+        "endChar": 28
+      },
+      "revId": "0a1ba90a5c83539016bee9e74aba0c4ad85d9c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

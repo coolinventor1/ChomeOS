@@ -11,6 +11,7 @@
 #include <linux/moduleparam.h>
 #include <linux/net.h>
 
+#include "hcd.h"
 #include "utils.h"
 
 MODULE_LICENSE("GPL");
@@ -67,21 +68,30 @@ static const struct kernel_param_ops mausb_client_disconnect_ops = {
 
 static int mausb_host_init(void)
 {
-	int status = mausb_create_dev();
+	int status;
 
 	mausb_pr_info("Module load. Version=%s", MAUSB_DRIVER_VERSION);
+	status = mausb_init_hcd();
+	if (status < 0)
+		goto cleanup;
 
-	if (status < 0) {
-		mausb_pr_alert("Failed to load MAUSB module!");
-		return status;
-	}
+	status = mausb_create_dev();
+	if (status < 0)
+		goto cleanup_hcd;
 
 	return 0;
+
+cleanup_hcd:
+	mausb_deinit_hcd();
+cleanup:
+	mausb_pr_alert("Failed to load MAUSB module!");
+	return status;
 }
 
 static void mausb_host_exit(void)
 {
 	mausb_pr_info("Module unloading started...");
+	mausb_deinit_hcd();
 	mausb_cleanup_dev(1);
 	mausb_pr_info("Module unloaded. Version=%s", MAUSB_DRIVER_VERSION);
 }

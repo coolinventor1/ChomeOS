@@ -16,6 +16,24 @@
       "revId": "45ada0d07a1bf149440936b64283894e1aa635e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5819e3b_f99d5619",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-10T23:49:12Z",
+      "side": 1,
+      "message": "Sure.  Funny, I was copying another similar panel that was next to this on mainline, but not in our tree.  Agree that your way of putting it is better.  :-)",
+      "parentUuid": "b56fb3be_ae44afe1",
+      "revId": "45ada0d07a1bf149440936b64283894e1aa635e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

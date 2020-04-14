@@ -87,8 +87,9 @@ static int plat_irq_forward_set_level_trigger(void *data, uint32_t irq_number_ho
 	level->trigger = trigger;
 	spin_lock_init(&(level->spinlock));
 
-	ret = request_irq(irq_number_host, plat_irq_forward_handler_level, 0, "level-triggered-irq", level);
+	ret = request_irq(irq_number_host, plat_irq_forward_handler_level, IRQF_SHARED, "level-triggered-irq", level);
 	if (ret) {
+		printk("<1> request_irq( %d ) failed. err: %d\n", irq_number_host, ret);
 	        level->trigger = NULL;
 	        eventfd_ctx_put(trigger);
 	        return ret;

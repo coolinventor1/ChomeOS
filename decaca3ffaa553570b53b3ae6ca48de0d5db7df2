@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f15618f7_f6595c80",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2020-04-14T18:02:10Z",
+      "side": 1,
+      "message": "would it be worth considering a transient-sequential-error count before panicking?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

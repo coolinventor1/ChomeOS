@@ -7892,6 +7892,7 @@ static __init int hardware_setup(void)
 
 	ptr[12] = 0; // 0x60 through 0x67 (0x60 and 0x64 for keyboard, 0x62 and 0x66 for EC data/cmd)
 	ptr[64] = 0; // 0x200 through 0x207 (more EC stuff)
+	ptr[122] = 0; // 0x3d0 through 0x3d7 (more EC stuff)
 
 	// 0x800 to 0x9ff
 	for (j = 256; j < 320; j++) {

@@ -323,6 +323,23 @@
       "revId": "062bb065280ace68a601218fe6901859b7876aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a79e61d9_3569ba6a",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-14T16:39:46Z",
+      "side": 1,
+      "message": "I missed the comment by Adam earlier.\n\nIn the worst case, CPU will be hold for 50 * 8 \u003d 400 ms. This will cause noticeable delay to user.\n\nHere he suggested to use a workqueue to do this checking, and sacrifice the samples in the beginning (acceptable).\n\nHow about that solution ?",
+      "revId": "062bb065280ace68a601218fe6901859b7876aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

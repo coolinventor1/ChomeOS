@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0189da08_84a10124",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-04-14T18:16:54Z",
+      "side": 1,
+      "message": "The history does not reflect changes in chromeos-5.4. The above patch now has SHA eb891ae97202, the patch below was merged into the above a long time ago and no longer exists in chromeos-5.4. If history is considered important enough to have in the commit log, it should also include the respective branches. The SHAs listed here are from 2013, though, so I am really not sure if/how they are still relevant. Personally, I think a simple \"Add failed block to error log if available\" would be just as good and sufficient.",
+      "revId": "0f84bdf36e7087218b08a3c866685ab18bcbfcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

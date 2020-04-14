@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dce569ca_e4c63b72",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1359717
+      },
+      "writtenOn": "2020-04-14T07:19:36Z",
+      "side": 1,
+      "message": "this is vp8/h264 separate patch modification",
+      "range": {
+        "startLine": 1431,
+        "startChar": 26,
+        "endLine": 1431,
+        "endChar": 32
+      },
+      "revId": "68547f5a7ebcc783fd5a35072e310aba48c8e806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

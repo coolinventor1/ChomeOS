@@ -3257,6 +3257,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
 		container_of(work, struct rt5645_priv, jack_detect_work.work);
 	int val, btn_type, gpio_state = 0, report = 0;
 
+	printk("setzer debug: %s", __func__);
 	if (!rt5645->component)
 		return;
 
@@ -3361,6 +3362,7 @@ static irqreturn_t rt5645_irq(int irq, void *data)
 {
 	struct rt5645_priv *rt5645 = data;
 
+	printk("setzer debug: %s", __func__);
 	queue_delayed_work(system_power_efficient_wq,
 			   &rt5645->jack_detect_work, msecs_to_jiffies(250));
 

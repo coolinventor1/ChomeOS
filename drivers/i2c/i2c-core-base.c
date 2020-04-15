@@ -342,7 +342,9 @@ static int i2c_device_probe(struct device *dev)
 			if (irq == -EINVAL || irq == -ENODATA)
 				irq = of_irq_get(dev->of_node, 0);
 		} else if (ACPI_COMPANION(dev)) {
+			dev_err(dev, "@@ get gpio irq from acpi\n");
 			irq = acpi_dev_gpio_irq_get(ACPI_COMPANION(dev), 0);
+			dev_err(dev, "@@ get gpio irq from acpi, irq = %d\n", irq);
 		}
 		if (irq == -EPROBE_DEFER)
 			return irq;

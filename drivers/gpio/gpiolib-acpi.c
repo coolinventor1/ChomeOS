@@ -10,6 +10,7 @@
  * published by the Free Software Foundation.
  */
 
+
 #include <linux/dmi.h>
 #include <linux/errno.h>
 #include <linux/gpio.h>
@@ -137,12 +138,16 @@ static int acpi_gpiochip_pin_to_gpio_offset(struct gpio_device *gdev, int pin)
 	struct gpio_pin_range *pin_range;
 
 	/* Only do translation for selected machines */
-	if (!dmi_check_system(need_acpi_gpio_translation))
+	if (!dmi_check_system(need_acpi_gpio_translation)) {
+		dev_err(&gdev->dev, "@@ acpi_gpiochip_pin_to_gpio_offset: fail dmi check\n");
 		return pin;
+	}
 
 	/* If there are no ranges in this chip, use 1:1 mapping */
-	if (list_empty(&gdev->pin_ranges))
+	if (list_empty(&gdev->pin_ranges)) {
+		dev_err(&gdev->dev, "@@ acpi_gpiochip_pin_to_gpio_offset: no range in this chip\n");
 		return pin;
+	}
 
 	list_for_each_entry(pin_range, &gdev->pin_ranges, node) {
 		const struct pinctrl_gpio_range *range = &pin_range->range;
@@ -150,8 +155,13 @@ static int acpi_gpiochip_pin_to_gpio_offset(struct gpio_device *gdev, int pin)
 
 		if (range->pins) {
 			for (i = 0; i < range->npins; i++) {
-				if (range->pins[i] == pin)
+				printk(KERN_ERR "@@ i = %d", i);
+				if (range->pins[i] == pin) {
+					printk(KERN_ERR "@@ range->pins[%d] == pin == %d", i, pin);
+					printk(KERN_ERR "@@ range->base = %d, gdev->base = %d", range->base, gdev->base);
+					printk(KERN_ERR "@@ return %d + %d - %d", range->base, i, gdev->base);
 					return range->base + i - gdev->base;
+				}
 			}
 		} else {
 			if (pin >= range->pin_base &&
@@ -159,6 +169,9 @@ static int acpi_gpiochip_pin_to_gpio_offset(struct gpio_device *gdev, int pin)
 				unsigned gpio_base;
 
 				gpio_base = range->base - gdev->base;
+				printk(KERN_ERR "@@ range->base = %d, gdev->base = %d", range->base, gdev->base);
+				printk(KERN_ERR "@@ gpio_base = %d", gpio_base);
+				printk(KERN_ERR "@@ return %d + %d - %d", gpio_base, pin, range->pin_base);
 				return gpio_base + pin - range->pin_base;
 			}
 		}
@@ -199,7 +212,9 @@ static struct gpio_desc *acpi_get_gpiod(char *path, int pin)
 	if (!chip)
 		return ERR_PTR(-EPROBE_DEFER);
 
+	printk(KERN_ERR "@@ acpi_get_gpiod, path %s, pin %d\n", path, pin);
 	offset = acpi_gpiochip_pin_to_gpio_offset(chip->gpiodev, pin);
+	printk(KERN_ERR "@@ offset = %d\n", offset);
 	if (offset < 0)
 		return ERR_PTR(offset);
 
@@ -829,22 +844,24 @@ static struct gpio_desc *acpi_get_gpiod_by_index(struct acpi_device *adev,
 	lookup.index = index;
 
 	if (propname) {
-		dev_dbg(&adev->dev, "GPIO: looking up %s\n", propname);
+		dev_err(&adev->dev, "@@ GPIO: looking up %s\n", propname);
 
 		ret = acpi_gpio_property_lookup(acpi_fwnode_handle(adev),
 						propname, index, &lookup);
 		if (ret)
 			return ERR_PTR(ret);
 
-		dev_dbg(&adev->dev, "GPIO: _DSD returned %s %d %d %u\n",
+		dev_err(&adev->dev, "@@ GPIO: _DSD returned %s %d %d %u\n",
 			dev_name(&lookup.info.adev->dev), lookup.index,
 			lookup.pin_index, lookup.active_low);
 	} else {
-		dev_dbg(&adev->dev, "GPIO: looking up %d in _CRS\n", index);
+		dev_err(&adev->dev, "@@ GPIO: looking up %d in _CRS\n", index);
 		lookup.info.adev = adev;
 	}
 
 	ret = acpi_gpio_resource_lookup(&lookup, info);
+	dev_err(&adev->dev, "@@ acpi_gpio_resource_lookup ret: %d\n", ret);
+	dev_err(&adev->dev, "@@ acpi_gpio_resource_lookup lookup.desc: %p\n", lookup.desc);
 	return ret ? ERR_PTR(ret) : lookup.desc;
 }
 
@@ -967,9 +984,20 @@ int acpi_dev_gpio_irq_get(struct acpi_device *adev, int index)
 
 		desc = acpi_get_gpiod_by_index(adev, NULL, i, &info);
 
+		dev_err(&adev->dev, "@@ acpi_get_gpiod_by_index return = %p", desc);
+
+		if (IS_ERR(desc)){
+			dev_err(&adev->dev, "@@ IS_ERR(desc) is true");
+		}
+
+		dev_err(&adev->dev, "@@ PTR_ERR(desc) is %d", PTR_ERR(desc));
+
 		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
 		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
 			return PTR_ERR(desc);
+
+		dev_err(&adev->dev, "@@ info.gpioint = %d", info.gpioint);
+		dev_err(&adev->dev, "@@ idx = %d", idx);
 
 		if (info.gpioint && idx++ == index) {
 			char label[32];
@@ -979,6 +1007,9 @@ int acpi_dev_gpio_irq_get(struct acpi_device *adev, int index)
 				return PTR_ERR(desc);
 
 			irq = gpiod_to_irq(desc);
+
+			dev_err(&adev->dev, "@@ gpiod_to_irq return %d", irq);
+
 			if (irq < 0)
 				return irq;
 

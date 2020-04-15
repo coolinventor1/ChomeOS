@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc4d2043_74c7a316",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:13:18Z",
+      "side": 1,
+      "message": "Please keep the commit message within the 75 characters width.",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107de56c_35816db7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:13:18Z",
+      "side": 1,
+      "message": "Opening a V4L2 video device node must not trigger any hardware operations (e.g. power on, firmware load). (There are some buggy drivers which do so, but they should be fixed.)\n\nIn general, runtime_pm_get_sync() and firmware load should be done as late as possibly and the time the power is on should be as short as possible to reduce power consumption. The exact place and granularity of power management depends on the particular hardware capabilities, though.\n\nMy understanding of MTK SoCs is that the hardware running the firmware is separate from the encoder hardware itself. If so, powering down the encoder after encoding one frame should be possible, because the firmware keeps the state.\n\nThat means that the driver should:\n - enable runtime PM autosuspend by calling pm_runtime_set_autosuspend_delay() and pm_runtime_use_autosuspend() in probe,\n - when the streaming starts for the first time: pm_runtime_get_sync(), load the firmware and then pm_runtime_mark_last_busy() and pm_runtime_put_autosuspend()\n - pm_runtime_get_sync() and clk_enable() just before sending a command to the firmware to encode a frame,\n - clk_disable(), pm_runtime_mark_last_busy() and pm_runtime_put_autosuspend() after the encoding completes.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfcdb59_a09c9b43",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:13:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be always called in probe?",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33857647_349e8170",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:13:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be always called in remove?",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c5e890_726f09f2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:13:18Z",
+      "side": 1,
+      "message": "Why not just call pm_runtime_*() directly?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

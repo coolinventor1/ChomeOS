@@ -394,6 +394,24 @@
       "revId": "062bb065280ace68a601218fe6901859b7876aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3771048_69d277b9",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2020-04-15T08:16:44Z",
+      "side": 1,
+      "message": "On Chrome device our observation is 50ms~80ms in dai_trigger() should be sufficient. So the retry can be 4 times with 20ms each run(4x20\u003d80ms). Is that ok in worse case?\nRegarding to the workqueue, I write the logic below, could you check it\u0027s expected?\n\n...\nda7219-\u003ewq \u003d create_rt_workqueue(\"da7219_srm\");\n\nINIT_WORK(\u0026da7219-\u003ework, check_srm_lock);\n\n...\n\nstatic int da7219_set_dai_trigger(struct snd_pcm_substream *substream, int cmd,\n\t\t\t\t  struct snd_soc_dai *dai)\n{\n\tswitch (cmd) {\n\tcase SNDRV_PCM_TRIGGER_START:\n              queue_work(da7219-\u003ewq, \u0026da7219-\u003ework);\n              break;\n        ....\n}\n\ncheck_srm_lock(struct work_struct *wk)\n{\n/* Slave mode, if SRM not enabled no need for status checks */\n\t\tpll_ctrl \u003d snd_soc_component_read32(component, DA7219_PLL_CTRL);\n\t\tif ((pll_ctrl \u0026 DA7219_PLL_MODE_MASK) !\u003d DA7219_PLL_MODE_SRM)\n\t\t\treturn 0;\n\n\t\t/* Check SRM has locked */\n\t\tdo {\n\t\t\tpll_status \u003d snd_soc_component_read32(component,\n\t\t\t\t\t\t\tDA7219_PLL_SRM_STS);\n\t\t\tif (pll_status \u0026 DA7219_PLL_SRM_STS_SRM_LOCK) {\n\t\t\t\tsrm_lock \u003d true;\n\t\t\t} else {\n\t\t\t\t++i;\n\t\t\t\tmdelay(50);\n\t\t\t}\n\t\t} while ((i \u003c DA7219_SRM_CHECK_RETRIES) \u0026\u0026 (!srm_lock));\n\n\t\tif (!srm_lock)\n\t\t\tdev_warn(component-\u003edev, \"SRM failed to lock\\n\");\n}",
+      "parentUuid": "77dbc3cd_d390d94f",
+      "revId": "062bb065280ace68a601218fe6901859b7876aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

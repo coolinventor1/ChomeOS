@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dc2d89f_4fc23792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-04-15T21:56:57Z",
+      "side": 1,
+      "message": "missing your sign off and cq-depend",
+      "revId": "1f01ade6e97b64e6dc6bc79f4aaeecf1b37af9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

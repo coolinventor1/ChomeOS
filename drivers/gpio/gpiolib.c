@@ -141,6 +141,8 @@ struct gpio_desc *gpiochip_get_desc(struct gpio_chip *chip,
 {
 	struct gpio_device *gdev = chip->gpiodev;
 
+	printk(KERN_ERR "@@ gpiochip_get_desc hwnum:%d, gdev->ngpio:%d\n", hwnum, gdev->ngpio);
+
 	if (hwnum >= gdev->ngpio)
 		return ERR_PTR(-EINVAL);
 

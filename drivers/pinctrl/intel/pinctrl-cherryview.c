@@ -1727,6 +1727,7 @@ static int chv_pinctrl_probe(struct platform_device *pdev)
 	for (i = 0; i < ARRAY_SIZE(chv_communities); i++)
 		if (!strcmp(adev->pnp.unique_id, chv_communities[i]->uid)) {
 			pctrl->community = chv_communities[i];
+			dev_err(&adev->dev, "@@ chv_communities[%d] ngpios = %d\n", i, pctrl->community->ngpios);
 			break;
 		}
 	if (i == ARRAY_SIZE(chv_communities))

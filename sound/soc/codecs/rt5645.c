@@ -4042,6 +4042,7 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 	INIT_DELAYED_WORK(&rt5645->rcclock_work, rt5645_rcclock_work);
 
 	if (rt5645->i2c->irq) {
+		dev_err(&i2c->dev, "@@ rt5645->i2c->irq=0x%x\n", rt5645->i2c->irq);
 		ret = request_threaded_irq(rt5645->i2c->irq, NULL, rt5645_irq,
 			IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING
 			| IRQF_ONESHOT, "rt5645", rt5645);
@@ -4049,6 +4050,8 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 			dev_err(&i2c->dev, "Failed to reguest IRQ: %d\n", ret);
 			goto err_enable;
 		}
+	} else {
+		dev_err(&i2c->dev, "@@ rt5645->i2c->irq=0\n");
 	}
 
 	ret = devm_snd_soc_register_component(&i2c->dev, &soc_component_dev_rt5645,

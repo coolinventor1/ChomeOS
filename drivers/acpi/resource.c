@@ -582,8 +582,10 @@ static int __acpi_dev_get_resources(struct acpi_device *adev,
 	struct res_proc_context c;
 	acpi_status status;
 
-	if (!adev || !adev->handle || !list_empty(list))
+	if (!adev || !adev->handle || !list_empty(list)) {
+		dev_err(&adev->dev, "@@ _acpi_dev_get_resources return -EINVAL\n");
 		return -EINVAL;
+	}
 
 	if (!acpi_has_method(adev->handle, method))
 		return 0;

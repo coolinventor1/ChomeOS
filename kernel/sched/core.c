@@ -1208,6 +1208,16 @@ static void __setscheduler_uclamp(struct task_struct *p,
 		uclamp_se_set(uc_se, clamp_value, false);
 	}
 
+	if (unlikely(attr->sched_flags &
+		     SCHED_FLAG_UTIL_CLAMP_LATENCY_SENSITIVE)) {
+		p->latency_sensitive =
+			(unsigned int)attr->sched_util_latency_sensitive;
+		p->use_task_latency_sensitive = true;
+	} else {
+		p->use_task_latency_sensitive = false;
+		p->latency_sensitive = 0;
+	}
+
 	if (likely(!(attr->sched_flags & SCHED_FLAG_UTIL_CLAMP)))
 		return;
 
@@ -5140,6 +5150,10 @@ static int sched_copy_attr(struct sched_attr __user *uattr, struct sched_attr *a
 	    size < SCHED_ATTR_SIZE_VER1)
 		return -EINVAL;
 
+	if ((attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_LATENCY_SENSITIVE) &&
+	    size < SCHED_ATTR_SIZE_VER2)
+		return -EINVAL;
+
 	/*
 	 * XXX: Do we want to be lenient like existing syscalls; or do we want
 	 * to be strict and return an error on out-of-bounds values?
@@ -5372,6 +5386,9 @@ SYSCALL_DEFINE4(sched_getattr, pid_t, pid, struct sched_attr __user *, uattr,
 #ifdef CONFIG_UCLAMP_TASK
 	kattr.sched_util_min = p->uclamp_req[UCLAMP_MIN].value;
 	kattr.sched_util_max = p->uclamp_req[UCLAMP_MAX].value;
+	kattr.sched_util_latency_sensitive = p->latency_sensitive;
+	if (p->use_task_latency_sensitive)
+		kattr.sched_flags |= SCHED_FLAG_UTIL_CLAMP_LATENCY_SENSITIVE;
 #endif
 
 	rcu_read_unlock();

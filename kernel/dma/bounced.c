@@ -210,3 +210,96 @@ const struct dma_map_ops dma_bounced_ops = {
 	.max_mapping_size	= dma_bounced_max_mapping_size,
 	.get_merge_boundary	= NULL,
 };
+
+/*
+ * Support for reserved memory regions defined in device tree
+ */
+#include <linux/of.h>
+#include <linux/of_fdt.h>
+#include <linux/of_reserved_mem.h>
+
+static int dma_bounced_device_init(struct reserved_mem *rmem,
+				   struct device *dev)
+{
+	struct dma_bounced_mem *mem;
+	int bitmap_size, ret = 0;
+
+	mem = kcalloc(1, sizeof(struct dma_bounced_mem), GFP_KERNEL);
+	if (!mem) {
+		pr_err("DMA bounced: failed to allocate dma_bounced_mem\n");
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	mem->virt_base = memremap(rmem->base, rmem->size, MEMREMAP_WB);
+	mem->pages = rmem->size >> PAGE_SHIFT;
+	mem->device_base = phys_to_dma(dev, rmem->base);
+
+	mem->orig_addr = kcalloc(mem->pages, sizeof(void *), GFP_KERNEL);
+	if (!mem->orig_addr) {
+		pr_err("DMA bounced: failed to kmalloc(%d * sizeof(void*))\n",
+		       mem->pages);
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	bitmap_size = BITS_TO_LONGS(mem->pages) * sizeof(long);
+	mem->bitmap = kcalloc(1, bitmap_size, GFP_KERNEL);
+	if (!mem->bitmap) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	spin_lock_init(&mem->spinlock);
+
+	dev->dma_bounced_mem = mem;
+	set_dma_ops(dev, &dma_bounced_ops);
+
+	return 0;
+
+out:
+	kfree(mem->orig_addr);
+	kfree(mem);
+	if (mem->virt_base)
+		memunmap(mem->virt_base);
+
+	return ret;
+}
+
+static void dma_bounced_device_release(struct reserved_mem *rmem,
+				       struct device *dev)
+{
+	struct dma_bounced_mem *mem = dev->dma_bounced_mem;
+
+	set_dma_ops(dev, NULL);
+	dev->dma_bounced_mem = NULL;
+
+	memunmap(mem->virt_base);
+
+	kfree(mem->orig_addr);
+	kfree(mem->bitmap);
+	kfree(mem);
+}
+
+static const struct reserved_mem_ops rmem_dma_bounced_ops = {
+	.device_init	= dma_bounced_device_init,
+	.device_release	= dma_bounced_device_release,
+};
+
+static int __init dma_bounced_setup(struct reserved_mem *rmem)
+{
+	unsigned long node = rmem->fdt_node;
+
+	if (of_get_flat_dt_prop(node, "reusable", NULL) ||
+	    of_get_flat_dt_prop(node, "linux,cma-default", NULL) ||
+	    of_get_flat_dt_prop(node, "linux,dma-default", NULL) ||
+	    of_get_flat_dt_prop(node, "no-map", NULL))
+		return -EINVAL;
+
+	rmem->ops = &rmem_dma_bounced_ops;
+	pr_info("Reserved memory: created DMA bounced memory pool at %pa, size %ld MiB\n",
+		&rmem->base, (unsigned long)rmem->size / SZ_1M);
+	return 0;
+}
+
+RESERVEDMEM_OF_DECLARE(dma, "bounced-dma-pool", dma_bounced_setup);

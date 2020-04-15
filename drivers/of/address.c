@@ -8,6 +8,7 @@
 #include <linux/logic_pio.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/pci.h>
 #include <linux/pci_regs.h>
 #include <linux/sizes.h>
@@ -992,6 +993,31 @@ out:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(of_dma_get_range);
+
+int of_dma_set_bounce_buffer(struct device *dev)
+{
+	int idx = 0, ret = 0;
+
+	if (!dev || !dev->of_node)
+		return -EINVAL;
+
+	if (!of_get_property(dev->of_node, "dma-bounced", NULL))
+		return 0;
+
+	of_property_read_u32(dev->of_node, "dma-bounced", &idx);
+
+	ret = of_reserved_mem_device_init_by_idx(dev, dev->of_node, 0);
+	if (!ret && idx)
+		ret = of_reserved_mem_device_init_by_idx(dev, dev->of_node,
+							 idx);
+
+	if (ret)
+		dev_err(dev, "of_reserved_mem_device_init_by_idx() return %d\n",
+			ret);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(of_dma_set_bounce_buffer);
 
 /**
  * of_dma_is_coherent - Check if device is coherent

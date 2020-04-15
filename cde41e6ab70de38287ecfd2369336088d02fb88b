@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0955806b_996d92b8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-15T16:42:03Z",
+      "side": 1,
+      "message": "Note that \"autosuspend\" is just a bad name. It really means \"delayed suspend\", to reduce the number of power state changes. Actually I\u0027d start without autosuspend first, because genpd already has a mechanism that measures the time the power sequencing takes and delays the power off to avoid penalty related to toggling the power frequently. If there is some negative effect to performance or power, autosuspend could be then considered.",
+      "parentUuid": "107de56c_35816db7",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bfcdb59_a09c9b43",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10

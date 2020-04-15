@@ -1275,6 +1275,11 @@ struct device {
 
 	struct device_dma_parameters *dma_parms;
 
+	void		**dma_bounced_orig_addr;
+	void		*dma_bounced_buf_base;
+	dma_addr_t	dma_bounced_base;
+	u64		dma_bounced_buf_size;
+
 	struct list_head	dma_pools;	/* dma pools (if dma'ble) */
 
 #ifdef CONFIG_DMA_DECLARE_COHERENT

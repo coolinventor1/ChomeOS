@@ -320,6 +320,7 @@ static struct reserved_mem *dma_reserved_default_memory __initdata;
 static int rmem_dma_device_init(struct reserved_mem *rmem, struct device *dev)
 {
 	struct dma_coherent_mem *mem = rmem->priv;
+	unsigned long long i;
 	int ret;
 
 	if (!mem) {
@@ -334,6 +335,25 @@ static int rmem_dma_device_init(struct reserved_mem *rmem, struct device *dev)
 	mem->use_dev_dma_pfn_offset = true;
 	rmem->priv = mem;
 	dma_assign_coherent_memory(dev, mem);
+
+	if (get_dma_ops(dev) == &dma_bounced_ops) {
+		dev->dma_bounced_base = mem->device_base;
+		dev->dma_bounced_buf_base = mem->virt_base;
+		dev->dma_bounced_buf_size = mem->size;
+
+		dev->dma_bounced_orig_addr =
+			vmalloc(mem->size * sizeof(void *));
+		if (unlikely(!dev->dma_bounced_orig_addr)) {
+			pr_err("DMA bounced: failed to vmalloc(%d * sizeof(void*))\n",
+			       mem->size);
+			dma_release_coherent_memory(mem);
+			return -ENOMEM;
+		}
+
+		for (i = 0; i < mem->size; i++)
+			dev->dma_bounced_orig_addr[i] = NULL;
+	}
+
 	return 0;
 }
 

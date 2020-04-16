@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eeffa21_7b468145",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-04-16T17:36:05Z",
+      "side": 1,
+      "message": "tcss_info-\u003emux_info.ufp initially is initialized to 0. and the mux also in disconnect mode.\nAssume the first mux request comes as usb mode with ufp \u003d 1. \nthe above if condition will be satisfies and tries to configure disconnect mode again. \n\nI think this can be avoided by checking the mux connection status, if it is not disconnect mode only the above if loop should be executed",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 1
+      },
+      "revId": "ecdb0a9cb3ffbd8fd6ff65e0a63ec1d9c6af1e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

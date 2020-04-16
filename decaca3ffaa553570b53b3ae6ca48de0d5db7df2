@@ -175,6 +175,30 @@
       "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "879beb2e_a8056721",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T17:51:16Z",
+      "side": 1,
+      "message": "It is transient in the sense the corruption is not backed into the disk payload.\n\nThe hash can not be verified. The calling tree is:\n\n    +--------------block error -----------------+\n    |                                           |\n    |                                           \\/\nverity_end_io -(queue) -\u003e verity_work ---\u003e  verity_finish_io --\u003e verity_error",
+      "parentUuid": "c3b6261e_5dcafad6",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

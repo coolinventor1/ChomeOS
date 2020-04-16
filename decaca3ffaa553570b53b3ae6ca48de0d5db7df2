@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6ec7ba3_4494bec4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T01:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46644caa_fdbd4082",
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a365ae_63956799",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-14T18:09:35Z",
       "side": 1,
       "message": "The history is from earlier kernel branches and not really relevant anymore.",
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69769c9_e86fc914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T01:26:15Z",
+      "side": 1,
+      "message": "I think it is good to know that panic on transient was supported, became too strong and then too loose.",
+      "parentUuid": "c3a365ae_63956799",
       "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a1c7c42_d9ce562b",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T01:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b660f6_b30da2e4",
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15618f7_f6595c80",
         "filename": "drivers/md/dm-verity-target.c",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2020-04-14T18:02:10Z",
       "side": 1,
       "message": "would it be worth considering a transient-sequential-error count before panicking?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6719786e_81e7b41e",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T01:26:15Z",
+      "side": 1,
+      "message": "When the block layer reports block an error to dm-verity, it is already bad:\nFrom https://bugs.chromium.org/p/chromium/issues/detail?id\u003d765937, SCSI already went through error recovery [and fail].\nSSD would have try really hard to read the blocks. If the \"transient\" error [from dm-verity point of view] was really transient [CRC error during transport for instance], SCSI layer would have retried the command (see NEEDS_RETRY in driver/scsi), mmc also a concept of retries. By default, NVMe will retries command 5 times unless the NVMe SSD has set NVME_SC_DNR (Do Not Rety) bit in the completion status field.",
+      "parentUuid": "f15618f7_f6595c80",
       "range": {
         "startLine": 135,
         "startChar": 7,

@@ -16,6 +16,24 @@
       "revId": "0f84bdf36e7087218b08a3c866685ab18bcbfcc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a626b02_41cb5cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T01:26:22Z",
+      "side": 1,
+      "message": "I added the branch (3.10). I think it is important to know why the code is missing, given it has been there originally.",
+      "parentUuid": "0189da08_84a10124",
+      "revId": "0f84bdf36e7087218b08a3c866685ab18bcbfcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

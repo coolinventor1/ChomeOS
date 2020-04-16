@@ -22,6 +22,30 @@
       "revId": "ecdb0a9cb3ffbd8fd6ff65e0a63ec1d9c6af1e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db47e40_0d4bedf0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-16T17:51:46Z",
+      "side": 1,
+      "message": "nice catch again 😊",
+      "parentUuid": "3eeffa21_7b468145",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 1
+      },
+      "revId": "ecdb0a9cb3ffbd8fd6ff65e0a63ec1d9c6af1e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

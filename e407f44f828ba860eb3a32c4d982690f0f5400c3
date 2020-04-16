@@ -22,6 +22,30 @@
       "revId": "e407f44f828ba860eb3a32c4d982690f0f5400c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f3bd76e_9f03bb35",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-16T17:12:10Z",
+      "side": 1,
+      "message": "nice catch Amara, I think I can use a temporary variable to restore current conn_mode",
+      "parentUuid": "8fbc0596_69f26e1f",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 1
+      },
+      "revId": "e407f44f828ba860eb3a32c4d982690f0f5400c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

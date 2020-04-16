@@ -223,6 +223,30 @@
       "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7343ca_fcd7073e",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-16T23:50:24Z",
+      "side": 1,
+      "message": "dm-verity could not verified that the filesystem was corrupted, because it could not read the block. It is true the block is unreadable now and likely unreadable in the future.\nHowever, assuming the access did not happen right at boot/login, \n1 - the user can still use the machine somewhat.\n2 - we will be able to upload the crash dump and monitor this behavior.\n\nThe machine is in trouble, but I don\u0027t want to make the machine completely unusable in case the error is for files that are not accessed often. \ndm-verity roles was to detect corruption due to invalid writes. If we want to protect from unreadable reads, we may consider dm-verity-fec (https://www.kynetics.com/docs/2018/introduction-to-dm-verity-on-android/#forward-error-correction-fec). But FEC won\u0027t help when the device firmware crashes, the device does not come back from suspend.",
+      "parentUuid": "bfb8b50c_6cf633db",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

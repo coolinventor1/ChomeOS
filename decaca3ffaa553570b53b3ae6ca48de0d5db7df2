@@ -247,6 +247,30 @@
       "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9598de37_7a926155",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-04-17T18:19:11Z",
+      "side": 1,
+      "message": "yeah there could be some utility in letting them continue, but the read errors will have to propagate further up the software stack and hope the upper layers do something intelligent -- which is very iffy depending on how it manifests.  I assume this would only panic for the rootfs?  I think panicing on rootfs read errors that have been retried is fine.",
+      "parentUuid": "dc7343ca_fcd7073e",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "decaca3ffaa553570b53b3ae6ca48de0d5db7df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37be6a12_bf1cf5e5",
+        "filename": "lib/vdso/gettimeofday.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-17T20:17:33Z",
+      "side": 1,
+      "message": "To be truly clean, you want to add a blank line here.",
+      "revId": "faa3551d2d919d5ee2682e943f9c5cb0a43dd5e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

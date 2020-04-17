@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e187c81_a6be4eb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-17T23:39:57Z",
+      "side": 1,
+      "message": "ha, good catch",
+      "parentUuid": "3f1a82f2_42a3defe",
+      "revId": "82b390878e4ccd05ba46e52ec5f53435eb2b685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8025999c_d07b1d16",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-17T23:28:52Z",
       "side": 1,
       "message": "this signed-off is getting repeated ... one of them can be deleted.",
+      "revId": "82b390878e4ccd05ba46e52ec5f53435eb2b685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01f8795_6874aa5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-17T23:39:57Z",
+      "side": 1,
+      "message": "It\u0027s possible that\u0027s an artifact of this, which currently doesn\u0027t handle pre-existing sign-off:\nhttps://chromium.googlesource.com/chromiumos/platform/dev-util/+/refs/heads/master/contrib/fromupstream.py\n\nOr maybe just muscle memory from \u0027git commit -s\u0027 or similar.\n\nBut yeah, might be nice to remove. Also, I think this \u0027repo upload\u0027 pre-upload checks should be catching these sorts of things.\n\n@Yan-hsuan: Do you use \u0027repo upload\u0027? Or do you skip the checks via \u0027--no-verify\u0027?",
+      "parentUuid": "8025999c_d07b1d16",
       "revId": "82b390878e4ccd05ba46e52ec5f53435eb2b685e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

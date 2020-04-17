@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5446db24_c3fe85c6",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-17T16:30:30Z",
+      "side": 1,
+      "message": "This unprotected write is not present upstream any more (got moved around I think?), but technically it needs the lock, if we ever do any asynchronous probing. (I don\u0027t believe we do, so it\u0027s not a problem in practice.)\n\nFYI.",
+      "range": {
+        "startLine": 1614,
+        "startChar": 0,
+        "endLine": 1614,
+        "endChar": 47
+      },
+      "revId": "1b5c00341842201680c8838eaa385d9b0b7e9ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -172,15 +172,15 @@ static const struct drm_display_mode visionox_rm69299_1080x2248_60hz = {
         .flags = 0,
 };
 
-static int visionox_rm69299_get_modes(struct drm_panel *panel)
+static int visionox_rm69299_get_modes(struct drm_panel *panel,
+				       struct drm_connector *connector)
 {
-	struct drm_connector *connector = panel->connector;
 	struct visionox_rm69299 *ctx = panel_to_ctx(panel);
 	struct drm_display_mode *mode;
 
 	mode = drm_mode_create(connector->dev);
 	if (!mode) {
-		DRM_DEV_ERROR(ctx->panel.dev,
+		DRM_DEV_ERROR(ctx->dev,
 			"failed to create a new display mode\n");
 		return 0;
 	}

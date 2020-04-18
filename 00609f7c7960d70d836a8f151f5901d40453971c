@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2909e45_869e9f05",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-18T01:02:08Z",
+      "side": 1,
+      "message": "cros_ec_*() format would be consistent with rest of the code.",
+      "range": {
+        "startLine": 476,
+        "startChar": 11,
+        "endLine": 476,
+        "endChar": 32
+      },
+      "revId": "00609f7c7960d70d836a8f151f5901d40453971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89795a4b_e4eabada",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-18T01:02:08Z",
+      "side": 1,
+      "message": "indentation?",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 52
+      },
+      "revId": "00609f7c7960d70d836a8f151f5901d40453971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe7057c_2dae887e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-18T01:02:08Z",
+      "side": 1,
+      "message": "Should we check for hpd_irq as well?",
+      "range": {
+        "startLine": 524,
+        "startChar": 3,
+        "endLine": 525,
+        "endChar": 31
+      },
+      "revId": "00609f7c7960d70d836a8f151f5901d40453971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "4100282e61d5c3d4dba9d8525190f018b72d784b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd4094a_e6089d29",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-04-20T10:33:45Z",
+      "side": 1,
+      "message": "I thought about it, but it seems doesn\u0027t matter I hold or not, so I choose not to hold it.\nBTW, I found that the antenna configuration can only be changed before the interface is up and running, so likely we don\u0027t have a hard requirement to hold the lock here ?",
+      "parentUuid": "fddcc6a3_7a176dc0",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 31
+      },
+      "revId": "4100282e61d5c3d4dba9d8525190f018b72d784b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

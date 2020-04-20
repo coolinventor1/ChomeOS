@@ -960,7 +960,7 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 
 	if (!ctx->pdata.low_power_mode) {
-		DRM_DEV_DEBUG_DRIVER(dev, "Anx7625 not low power mode!\n");
+		DRM_DEV_INFO(dev, "Anx7625 not low power mode!\n");
 		return;
 	}
 
@@ -971,7 +971,7 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 	gpiod_set_value(ctx->pdata.gpio_reset, 1);
 	usleep_range(10000, 11000);
 
-	DRM_DEV_DEBUG_DRIVER(dev, "Anx7625 power on !\n");
+	DRM_DEV_INFO(dev, "Anx7625 power on !\n");
 }
 
 static void anx7625_power_standby(struct anx7625_data *ctx)
@@ -979,15 +979,18 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 
 	if (!ctx->pdata.low_power_mode) {
-		DRM_DEV_DEBUG_DRIVER(dev, "anx7625 not low power mode!\n");
+		DRM_DEV_INFO(dev, "anx7625 not low power mode!\n");
 		return;
 	}
+
+	DRM_DEV_ERROR(dev, "anx7625 power SKIPPED\n");
+	return;
 
 	gpiod_set_value(ctx->pdata.gpio_reset, 0);
 	usleep_range(1000, 1100);
 	gpiod_set_value(ctx->pdata.gpio_p_on, 0);
 	usleep_range(1000, 1100);
-	DRM_DEV_DEBUG_DRIVER(dev, "anx7625 power down\n");
+	DRM_DEV_ERROR(dev, "anx7625 power down\n");
 }
 
 /* basic configurations of ANX7625 */

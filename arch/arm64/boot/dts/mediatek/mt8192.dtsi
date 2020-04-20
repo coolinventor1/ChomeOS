@@ -11,6 +11,7 @@
 #include <dt-bindings/memory/mt8192-larb-port.h>
 #include <dt-bindings/pinctrl/mt6873-pinfunc.h>
 #include <dt-bindings/power/mt8192-power.h>
+#include <dt-bindings/gpio/gpio.h>
 
 / {
 	compatible = "mediatek,mt6873";
@@ -800,7 +801,7 @@
 
 
 		i2c0: i2c0@11f00000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8183-i2c";
 			reg = <0 0x11f00000 0 0x1000>,
 				<0 0x10217080 0 0x80>;
 			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -826,7 +827,7 @@
 		};
 
 		i2c2: i2c2@11d21000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8183-i2c";
 			reg = <0 0x11d21000 0 0x1000>,
 				<0 0x10217180 0 0x180>;
 			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -839,7 +840,7 @@
 		};
 
 		i2c3: i2c3@11cb0000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8183-i2c";
 			reg = <0 0x11cb0000 0 0x1000>,
 				<0 0x10217300 0 0x80>;
 			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -852,7 +853,7 @@
 		};
 
 		i2c4: i2c4@11d22000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8183-i2c";
 			reg = <0 0x11d22000 0 0x1000>,
 				<0 0x10217380 0 0x180>;
 			interrupts = <GIC_SPI 116 IRQ_TYPE_LEVEL_HIGH 0>;

@@ -55,8 +55,10 @@ static int codec_exec_verb(struct hdac_device *dev, unsigned int cmd,
 	struct hda_bus *bus = codec->bus;
 	int err;
 
-	if (cmd == ~0)
+	if (cmd == ~0) {
+		printk("codec_exec_verb: invalid cmd:%x\n", cmd);
 		return -1;
+	}
 
  again:
 	snd_hda_power_up_pm(codec);
@@ -65,13 +67,17 @@ static int codec_exec_verb(struct hdac_device *dev, unsigned int cmd,
 		bus->no_response_fallback = 1;
 	err = snd_hdac_bus_exec_verb_unlocked(&bus->core, codec->core.addr,
 					      cmd, res);
+	printk("codec_exec_verb: hda_power_up_pm err:%x,cmd:%x,res:%x\n", err,cmd,res);
+
 	bus->no_response_fallback = 0;
 	mutex_unlock(&bus->core.cmd_mutex);
 	snd_hda_power_down_pm(codec);
+	printk("codec_exec_verb: power_down_pm\n");
 	if (!codec_in_pm(codec) && res && err == -EAGAIN) {
 		if (bus->response_reset) {
 			codec_dbg(codec,
 				  "resetting BUS due to fatal communication error\n");
+			printk("resetting BUS due to fatal communication error\n");
 			snd_hda_bus_reset(bus);
 		}
 		goto again;
@@ -79,6 +85,8 @@ static int codec_exec_verb(struct hdac_device *dev, unsigned int cmd,
 	/* clear reset-flag when the communication gets recovered */
 	if (!err || codec_in_pm(codec))
 		bus->response_reset = 0;
+	printk("codec_exec_verb: err:%x\n", err);
+
 	return err;
 }
 

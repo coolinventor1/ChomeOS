@@ -89,8 +89,10 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
 	unsigned int tmp;
 	int err;
 
-	if (cmd == ~0)
+	if (cmd == ~0) {
+		printk("snd_hdac_bus_exec_verb_unlocked: invalid cml value: %x", cmd);
 		return -EINVAL;
+	}
 
 	if (res)
 		*res = -1;
@@ -110,6 +112,8 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
 		err = bus->ops->get_response(bus, addr, res);
 		trace_hda_get_response(bus, addr, *res);
 	}
+	printk("snd_hdac_bus_exec_verb_unlocked: err code:%x, addr:%x, res:%x\n", err, addr, res);
+
 	return err;
 }
 EXPORT_SYMBOL_GPL(snd_hdac_bus_exec_verb_unlocked);

@@ -278,6 +278,12 @@ void calibrate_delay(void)
 	static bool printed;
 	int this_cpu = smp_processor_id();
 
+	pr_info("Calibrating delay loop...\n");
+	lpj = calibrate_delay_converge();
+	pr_cont("%lu.%02lu BogoMIPS (lpj=%lu)\n",
+		lpj/(500000/HZ),
+		(lpj/(5000/HZ)) % 100, lpj);
+
 	if (per_cpu(cpu_loops_per_jiffy, this_cpu)) {
 		lpj = per_cpu(cpu_loops_per_jiffy, this_cpu);
 		if (!printed)

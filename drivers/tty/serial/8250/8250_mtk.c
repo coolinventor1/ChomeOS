@@ -487,6 +487,8 @@ static int mtk8250_probe(struct platform_device *pdev)
 	struct mtk8250_data *data;
 	int err;
 
+	dev_err(&pdev->dev, "%s start\n", __func__);
+
 	if (!regs || !irq) {
 		dev_err(&pdev->dev, "no registers/irq defined\n");
 		return -EINVAL;
@@ -545,6 +547,8 @@ static int mtk8250_probe(struct platform_device *pdev)
 	pm_runtime_enable(&pdev->dev);
 
 	data->rx_wakeup_irq = platform_get_irq_optional(pdev, 1);
+
+	dev_err(&pdev->dev, "%s done!\n", __func__);
 
 	return 0;
 }

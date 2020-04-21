@@ -19,6 +19,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/workqueue.h>
 
+#include "mtk_mdp_comp.h"
 #include "mtk_mdp_core.h"
 #include "mtk_mdp_m2m.h"
 #include "mtk_vpu.h"
@@ -105,7 +106,6 @@ static inline int mtk_mdp_master_bind(struct device *dev)
 {
 	int status;
 	struct mtk_mdp_dev *mdp;
-	int i;
 
 	status = component_bind_all(dev, NULL);
 	if (status)
@@ -331,8 +331,6 @@ static struct platform_driver mtk_mdp_driver = {
 		.of_match_table = mtk_mdp_of_ids,
 	}
 };
-
-extern struct platform_driver mtk_mdp_component_driver;
 
 static struct platform_driver * const mtk_mdp_drivers[] = {
 	&mtk_mdp_driver,

@@ -566,6 +566,7 @@ static int mtk8250_probe(struct platform_device *pdev)
 		return data->line;
 
 	data->rx_wakeup_irq = platform_get_irq(pdev, 1);
+	device_init_wakeup(&pdev->dev, true);
 
 	return 0;
 }
@@ -584,6 +585,8 @@ static int mtk8250_remove(struct platform_device *pdev)
 	if (!pm_runtime_status_suspended(&pdev->dev))
 		mtk8250_runtime_suspend(&pdev->dev);
 
+	device_init_wakeup(&pdev->dev, false);
+
 	return 0;
 }
 
@@ -596,7 +599,7 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 	serial8250_suspend_port(data->line);
 
 	pinctrl_pm_select_sleep_state(dev);
-	if (irq >= 0) {
+	if (irq >= 0 && device_may_wakeup(dev)) {
 		err = enable_irq_wake(irq);
 		if (err) {
 			dev_err(dev,
@@ -616,8 +619,9 @@ static int __maybe_unused mtk8250_resume(struct device *dev)
 	struct mtk8250_data *data = dev_get_drvdata(dev);
 	int irq = data->rx_wakeup_irq;
 
-	if (irq >= 0)
+	if (irq >= 0 && device_may_wakeup(dev))
 		disable_irq_wake(irq);
+
 	pinctrl_pm_select_default_state(dev);
 
 	serial8250_resume_port(data->line);

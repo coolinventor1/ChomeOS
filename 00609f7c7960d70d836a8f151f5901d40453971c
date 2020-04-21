@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "37339671_5ba018ec",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-04-21T09:22:15Z",
+      "side": 1,
+      "message": "TBT alt mode request \u003d\u003e disconnect \u003d\u003e usb mode with ufp\u003d1 request was causing PMC error\nIs it IOM not expecting this sequence? \n\nInstead the following sequence may help:\n   Alt mode (with UFP \u003d 0, mode type \u003d 2 i.e. TBT mode) \u003d\u003e safe mode \u003d\u003e Alt mode (with UFP\u003d1 \n   mode type \u003d 0 i.e. USB mode)",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 2
+      },
+      "revId": "00609f7c7960d70d836a8f151f5901d40453971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fe7057c_2dae887e",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 4

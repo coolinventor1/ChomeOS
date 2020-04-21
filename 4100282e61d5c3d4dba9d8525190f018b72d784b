@@ -46,6 +46,30 @@
       "revId": "4100282e61d5c3d4dba9d8525190f018b72d784b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a2bdd6_d38a8269",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-21T23:04:34Z",
+      "side": 1,
+      "message": "\u003e I found that the antenna configuration can only be changed before the interface is up and running\n\nAh right. So while we\u0027re down, all the configuration changes are protected by rtnl_lock() at least, and when we\u0027re up, they can\u0027t be changed at all. I guess that\u0027s fine.",
+      "parentUuid": "fcd4094a_e6089d29",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 31
+      },
+      "revId": "4100282e61d5c3d4dba9d8525190f018b72d784b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

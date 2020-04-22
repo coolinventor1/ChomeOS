@@ -2576,12 +2576,9 @@
 				 <&gcc GCC_MSS_NAV_AXI_CLK>,
 				 <&gcc GCC_MSS_SNOC_AXI_CLK>,
 				 <&gcc GCC_MSS_MFAB_AXIS_CLK>,
-				 <&mss MSS_AXI_NAV_CLK>,
-				 <&mss MSS_AXI_CRYPTO_CLK>,
 				 <&rpmhcc RPMH_CXO_CLK>;
 			clock-names = "iface", "bus", "nav", "snoc_axi",
-				      "mnoc_axi", "mss_nav", "mss_crypto",
-				      "xo";
+				      "mnoc_axi", "xo";
 
 			qcom,smem-states = <&modem_smp2p_out 0>;
 			qcom,smem-state-names = "stop";
@@ -2591,7 +2588,7 @@
 			reset-names = "mss_restart", "pdc_reset";
 
 			qcom,halt-regs = <&tcsr_mutex_regs 0x23000 0x25000 0x24000>;
-			qcom,halt-nav-regs = <&mss 0x20 &tcsr_regs 0xb3e4>;
+			qcom,spare-regs = <&tcsr_regs 0xb3e4>;
 
 			power-domains = <&aoss_qmp AOSS_QMP_LS_MODEM>,
 					<&rpmhpd SC7180_CX>,
@@ -2623,11 +2620,6 @@
 			};
 		};
 
-		mpss_perph: syscon@41a8000 {
-			compatible = "syscon";
-			reg = <0 0x041a8000 0 0x2000>;
-		};
-
 		mss: clock-controller@41a8000 {
 			compatible = "qcom,sc7180-mss";
 			reg = <0 0x041a8000 0 0x8000>;
@@ -2638,6 +2630,7 @@
 				      "gcc_mss_nav_axi",
 				      "cfg_ahb";
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		gpu: gpu@5000000 {

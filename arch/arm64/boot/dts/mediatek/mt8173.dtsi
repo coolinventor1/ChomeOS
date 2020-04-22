@@ -1438,12 +1438,12 @@
 				 <&iommu M4U_PORT_VENC_NBM_RDMA>,
 				 <&iommu M4U_PORT_VENC_NBM_WDMA>;
 			mediatek,vpu = <&vpu>;
-			clocks = <&topckgen CLK_TOP_VENCPLL_D2>,
-				 <&topckgen CLK_TOP_VENC_SEL>;
+			clocks = <&topckgen CLK_TOP_UNIVPLL1_D2>,
+				 <&topckgen CLK_TOP_VENC_LT_SEL>;
 			clock-names = "venc_sel_src",
 				      "venc_sel";
-			assigned-clocks = <&topckgen CLK_TOP_VENC_SEL>;
-			assigned-clock-parents = <&topckgen CLK_TOP_VENCPLL_D2>;
+			assigned-clocks = <&topckgen CLK_TOP_VENC_LT_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL1_D2>;
 		};
 
 		jpegdec: jpegdec@18004000 {

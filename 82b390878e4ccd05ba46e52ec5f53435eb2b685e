@@ -105,6 +105,24 @@
       "revId": "82b390878e4ccd05ba46e52ec5f53435eb2b685e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41fff45_5c8235ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-22T19:44:12Z",
+      "side": 1,
+      "message": "We should bugfix fromupstream.py. In the meantime, I don\u0027t personally care if you double-signoff -- as long as that doesn\u0027t mean you\u0027re also ignoring other \u0027repo upload\u0027 warnings.",
+      "parentUuid": "c64e16af_29969b99",
+      "revId": "82b390878e4ccd05ba46e52ec5f53435eb2b685e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

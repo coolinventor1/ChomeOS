@@ -349,7 +349,7 @@ static int cros_typec_get_mux_info(struct cros_typec_data *typec, int port_num,
 		.port = port_num,
 	};
 
-	return cros_typec_ec_command(typec, typec->cmd_ver,
+	return cros_typec_ec_command(typec, 0,
 				    EC_CMD_USB_PD_MUX_INFO, &req, sizeof(req),
 				    resp, sizeof(*resp));
 }
@@ -436,8 +436,8 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	/* Update the switches if they exist, according to requested state */
 	ret = cros_typec_get_mux_info(typec, port_num, &mux_resp);
 	if (ret < 0) {
-		dev_warn(typec->dev, "Failed to get mux info for port: %d\n",
-			 port_num);
+		dev_warn(typec->dev, "Failed to get mux info for port: %d, err= %d\n",
+			 port_num, ret);
 		return 0;
 	}
 
@@ -447,9 +447,8 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 
 	typec->ports[port_num]->mux_flags = mux_resp.flags;
 	ret = cros_typec_configure_mux(typec, port_num, &mux_resp);
-	if (ret) {
+	if (ret)
 		dev_warn(typec->dev, "Failed to configure muxes correctly\n");
-	}
 
 	return usb_role_switch_set_role(typec->ports[port_num]->role_sw,
 					!!(resp.role & PD_CTRL_RESP_ROLE_DATA));

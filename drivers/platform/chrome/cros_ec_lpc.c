@@ -427,10 +427,12 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 				 status);
 	}
 
+#if 0
 	/* Revert this after we introduce Type C connector class driver. */
 	pdev_extcon = platform_device_register_data(dev, "extcon-tcss-cros-ec",
 						    PLATFORM_DEVID_NONE, NULL,
 						    0);
+#endif
 
 	return 0;
 }

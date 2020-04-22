@@ -45,6 +45,23 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b16eda1_dcac0d38",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:57:38Z",
+      "side": 1,
+      "message": "So looking at your data, you have a drop in performance in the RX path. I wonder if this is because your memory is coherent, so the CPU is using uncached memory (tfiga, does this make sense?).\n\ntfiga: More generally, do you feel that dma_alloc_coherent is the right thing here? Generally, we just want to make sure the memory is flushed out after the copy in the map_page function, and the cache is invalidated before this copy in unmap_page. But I\u0027m not sure how that translates in term of DMA operations.",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

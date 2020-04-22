@@ -62,6 +62,24 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8493fe_a7092225",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T04:15:52Z",
+      "side": 1,
+      "message": "(or as Claire highlighted in chat, maybe the data gets corrupted).\n\n(I quickly read through this: https://www.oreilly.com/library/view/linux-device-drivers/0596005903/ch15.html, I think I understand a little better).\n\nLooking at this:\ndma_unmap_page calls dma_unmap_page_attrs:\nhttps://elixir.bootlin.com/linux/latest/source/include/linux/dma-mapping.h#L274\n\nBut the problem here is that you only call ops-\u003eunmap_page, not dma_direct_unmap_page. dma_direct_unmap_page is what actually tells the CPU to invalidate the cache, so we\u0027ll want to call that.",
+      "parentUuid": "3b16eda1_dcac0d38",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

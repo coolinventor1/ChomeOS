@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "884935af_2de1ffa2",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:48:07Z",
+      "side": 1,
+      "message": "I like this better, to reduce indentation.\n\nif (!of_get_property(dev-\u003eof_node, \"dma-bounced\", NULL))\n   return 0;\n\n...",
+      "revId": "6b3652bb4e400245231595b81d8c7b2c2eac778b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fbefb9_295acb28",
+        "filename": "include/linux/device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:48:07Z",
+      "side": 1,
+      "message": "It\u0027s really inconvenient that we need to add those to every struct dev. I wonder if we can do things differently (like just adding a dma_ops_data pointer that gets allocated/managed by the dma_ops?)",
+      "revId": "6b3652bb4e400245231595b81d8c7b2c2eac778b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746a9e96_c8506d86",
+        "filename": "kernel/dma/coherent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:48:07Z",
+      "side": 1,
+      "message": "I wonder if we can add a new dma_ops function (init or something?) that would setup the structure below.",
+      "revId": "6b3652bb4e400245231595b81d8c7b2c2eac778b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53a4734_95923504",
+        "filename": "kernel/dma/coherent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:48:07Z",
+      "side": 1,
+      "message": "err you only need one entry per page, right?\n\nAlso, kmalloc should be good enough, right?",
+      "range": {
+        "startLine": 345,
+        "startChar": 3,
+        "endLine": 345,
+        "endChar": 39
+      },
+      "revId": "6b3652bb4e400245231595b81d8c7b2c2eac778b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d527eb1_3bc71375",
+        "filename": "kernel/dma/coherent.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T03:48:07Z",
+      "side": 1,
+      "message": "memset, or, better, use kzalloc above.",
+      "revId": "6b3652bb4e400245231595b81d8c7b2c2eac778b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

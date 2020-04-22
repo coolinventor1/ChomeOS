@@ -146,7 +146,13 @@ static int dw9768_init(struct dw9768 *dw9768)
 				 ARRAY_SIZE(dw9768_init_regs));
 	if (ret)
 		return ret;
+	val = dw9768->focus->val;
 
+#if 1
+	dw9768_set_dac(dw9768, val);
+	usleep_range(DW9768_MOVE_DELAY_US,
+                      DW9768_MOVE_DELAY_US + 1000);
+#else
 	for (val = dw9768->focus->val % DW9768_MOVE_STEPS;
 	     val <= dw9768->focus->val;
 	     val += DW9768_MOVE_STEPS) {
@@ -159,7 +165,7 @@ static int dw9768_init(struct dw9768 *dw9768)
 		usleep_range(DW9768_MOVE_DELAY_US,
 			     DW9768_MOVE_DELAY_US + 1000);
 	}
-
+#endif
 	return 0;
 }
 

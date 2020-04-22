@@ -80,6 +80,24 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb3de99_1b70df78",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-22T13:51:00Z",
+      "side": 1,
+      "message": "^^ I think the comment just above is wrong (the first one is better). Take 2.\n\nI\u0027m mixing things up because at the driver level, we are using the streaming API (dma_[un]map_single), but inside this, we are using dma_alloc_coherent which allocates coherent memory (IIUC, that means uncached memory on ARM).\n\nI believe the memory copy may be slower in that case (but only for reads, writes are as fast as cached memory? Which may explain why only RX suffers).\n\nClaire: it should be possible to benchmark this (with larger allocations).\n\nI believe the solution here would be to find a (clean) way to allocate normal memory from the memory region, and call the underlying dma_direct_[un]map_page functions to map/unmap the pages as required, so that you can still use the cache for the copies.",
+      "parentUuid": "bc8493fe_a7092225",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

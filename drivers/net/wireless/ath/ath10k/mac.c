@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2005-2011 Atheros Communications Inc.
  * Copyright (c) 2011-2017 Qualcomm Atheros, Inc.
- * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -4136,6 +4136,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	struct ath10k_txq *artxq = (void *)txq->drv_priv;
 	struct ieee80211_vif *vif = txq->vif;
 	struct ieee80211_sta *sta = txq->sta;
+	struct ath10k_sta *arsta;
 	enum ath10k_hw_txrx_mode txmode;
 	enum ath10k_mac_tx_path txpath;
 	struct sk_buff *skb;
@@ -4199,6 +4200,10 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 
 	spin_lock_bh(&ar->htt.tx_lock);
 	artxq->num_fw_queued++;
+	if (txq->sta) {
+		arsta = (struct ath10k_sta *)sta->drv_priv;
+		arsta->drv_tx_pkts[txq->tid]++;
+	}
 	spin_unlock_bh(&ar->htt.tx_lock);
 
 	return skb_len;

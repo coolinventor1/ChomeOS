@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2005-2011 Atheros Communications Inc.
  * Copyright (c) 2011-2017 Qualcomm Atheros, Inc.
- * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2018-2020, The Linux Foundation. All rights reserved.
  *
  * Permission to use, copy, modify, and/or distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -475,6 +475,9 @@ struct ath10k_sta {
 	struct work_struct tid_config_wk;
 	u8 sta_kickout;
 	unsigned long sta_kickout_timeout;
+
+	unsigned long drv_tx_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_tx_compl_pkts[IEEE80211_NUM_TIDS];
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ	(5 * HZ)

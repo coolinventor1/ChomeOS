@@ -17,7 +17,25 @@
 #include <linux/pm_runtime.h>
 
 #include "mtk_mdp_comp.h"
+#include "mtk_mdp_core.h"
 
+static const struct of_device_id mtk_mdp_comp_driver_dt_match[] = {
+	{
+		.compatible = "mediatek,mt8173-mdp-rdma",
+		.data = (void *)MTK_MDP_RDMA
+	}, {
+		.compatible = "mediatek,mt8173-mdp-rsz",
+		.data = (void *)MTK_MDP_RSZ
+	}, {
+		.compatible = "mediatek,mt8173-mdp-wdma",
+		.data = (void *)MTK_MDP_WDMA
+	}, {
+		.compatible = "mediatek,mt8173-mdp-wrot",
+		.data = (void *)MTK_MDP_WROT
+	},
+	{ },
+};
+MODULE_DEVICE_TABLE(of, mtk_mdp_comp_driver_dt_match);
 
 static const char * const mtk_mdp_comp_stem[MTK_MDP_COMP_TYPE_MAX] = {
 	"mdp-rdma",
@@ -144,7 +162,53 @@ void mtk_mdp_comp_deinit(struct device *dev, struct mtk_mdp_comp *comp)
 static int mtk_mdp_comp_bind(struct device *dev, struct device *master,
 			void *data)
 {
-	dev_info(dev, "%s()\n", __func__);
+	struct mtk_mdp_comp *comp;
+	int comp_id;
+	enum mtk_mdp_comp_type comp_type;
+	struct mtk_mdp_dev *mdp;
+	struct device_node *node;
+	int status;
+	const struct of_device_id *of_id;
+
+	dev_info(dev, "%s() dev=%p master=%p data=%p\n", __func__, dev, master, data);
+	mdp = data;
+	dev_info(dev, "%s: mdp=%p\n", __func__, mdp);
+
+	node = dev->of_node;
+	of_id = of_match_node(mtk_mdp_comp_driver_dt_match, node);
+	if (!of_id) {
+		dev_info(dev, "%s: could not match node in table\n", __func__);
+		return -ENODEV;
+	}
+
+	comp_type = (enum mtk_mdp_comp_type)of_id->data;
+	dev_info(dev, "setting up component %s (%s) type=%d\n",
+		 node->name, node->full_name, comp_type);
+	comp_id = mtk_mdp_comp_get_id(dev, node, comp_type);
+	if (comp_id < 0) {
+		dev_warn(dev, "unknown component %pOF\n",
+			 node);
+		return -ENODEV;
+	}
+
+	comp = devm_kzalloc(dev, sizeof(*comp), GFP_KERNEL);
+	if (!comp) {
+		return -ENOMEM;
+	}
+	status = mtk_mdp_comp_init(dev, node, comp, comp_id);
+	if (status) {
+		dev_err(dev, "could not init mdp component\n");
+		return status;
+	}
+
+	status = mtk_mdp_register_component(mdp, comp, comp_id);
+	if (status) {
+		dev_err(dev, "mdp component %s already registered\n",
+			node->full_name);
+		return status;
+	}
+
+	pm_runtime_enable(dev);
 
 	return 0;
 }
@@ -153,6 +217,7 @@ static void mtk_mdp_comp_unbind(struct device *dev, struct device *master,
 			   void *data)
 {
 	dev_info(dev, "%s()\n", __func__);
+	pm_runtime_disable(dev);
 }
 
 static const struct component_ops mtk_mdp_component_ops = {
@@ -174,7 +239,6 @@ static int mtk_mdp_comp_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	pm_runtime_enable(dev);
 	ret = component_add(dev, &mtk_mdp_component_ops);
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
@@ -187,18 +251,8 @@ static int mtk_mdp_comp_remove(struct platform_device *pdev)
 
 	dev_info(dev, "%s()\n", __func__);
 	component_del(dev, &mtk_mdp_component_ops);
-	pm_runtime_disable(dev);
 	return 0;
 }
-
-static const struct of_device_id mtk_mdp_comp_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8173-mdp-rdma"},
-	{ .compatible = "mediatek,mt8173-mdp-wdma"},
-	{ .compatible = "mediatek,mt8173-mdp-wrot"},
-	{ .compatible = "mediatek,mt8173-mdp-rsz"},
-	{},
-};
-MODULE_DEVICE_TABLE(of, mtk_mdp_comp_driver_dt_match);
 
 struct platform_driver mtk_mdp_component_driver = {
 	.probe          = mtk_mdp_comp_probe,

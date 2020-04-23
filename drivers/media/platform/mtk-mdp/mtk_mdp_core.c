@@ -106,37 +106,53 @@ static inline int mtk_mdp_master_bind(struct device *dev)
 {
 	int status;
 	struct mtk_mdp_dev *mdp;
-
-	status = component_bind_all(dev, NULL);
-	if (status)
-		return status;
+	mdp = dev_get_drvdata(dev);
+	dev_dbg(dev, "%s()\n", __func__);
 
 	mdp = dev_get_drvdata(dev);
+	dev_info(dev, "%s: mdp=%p\n", __func__, mdp);
+
+	status = component_bind_all(dev, mdp);
+	if (status)
+		return status;
 
 	status = mtk_mdp_register_m2m_device(mdp);
 	if (status) {
 		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
-		goto err;
+		return status;
 	}
 
+	pm_runtime_enable(dev);
+
 	return 0;
-
-err:
-	v4l2_device_unregister(&mdp->v4l2_dev);
-
-	dev_dbg(dev, "bind err %d\n", status);
-	return status;
 }
 
 static inline void mtk_mdp_master_unbind(struct device *dev)
 {
+	struct mtk_mdp_dev *mdp;
+
+	pm_runtime_disable(dev);
 	component_unbind_all(dev, NULL);
+	mdp = dev_get_drvdata(dev);
+	v4l2_device_unregister(&mdp->v4l2_dev);
 }
 
 static const struct component_master_ops mtk_mdp_com_ops = {
 	.bind		= mtk_mdp_master_bind,
 	.unbind		= mtk_mdp_master_unbind,
 };
+
+int mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
+			       struct mtk_mdp_comp *comp,
+			       int comp_id)
+{
+	if (mdp->comp[comp_id])
+		return -EBUSY;
+
+	mdp->comp[comp_id] = comp;
+
+	return 0;
+}
 
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
@@ -145,6 +161,8 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	struct device_node *node, *parent;
 	int i, ret = 0;
 	struct component_match  *match = NULL;
+
+	dev_info(dev, "%s:%d\n", __func__, __LINE__);
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
@@ -168,48 +186,57 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 
 	/* Iterate over sibling MDP function blocks */
+	i = 0;
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
 		enum mtk_mdp_comp_type comp_type;
 		int comp_id;
 		struct mtk_mdp_comp *comp;
 
-		of_id = of_match_node(mtk_mdp_comp_dt_ids, node);
-		if (!of_id)
+		if (!of_find_device_by_node(node)) {
+			dev_warn(dev, "Unable to find comp device %s\n",
+				 node->full_name);
 			continue;
+		}
+
+		of_id = of_match_node(mtk_mdp_comp_dt_ids, node);
+		if (!of_id) {
+			continue;
+                }
 
 		if (!of_device_is_available(node)) {
-			dev_err(dev, "Skipping disabled component %pOF\n",
-				node);
 			continue;
 		}
 
 		comp_type = (enum mtk_mdp_comp_type)of_id->data;
 		comp_id = mtk_mdp_comp_get_id(dev, node, comp_type);
 		if (comp_id < 0) {
-			dev_warn(dev, "Skipping unknown component %pOF\n",
+			dev_info(dev, "Skipping unknown component %pOF\n",
 				 node);
 			continue;
 		}
+
+		if (&(of_find_device_by_node(node)->dev) != dev) {
+			dev_info(dev, "I am not %pOF\n", node);
+			dev_info(dev, "adding match %d for: %pOF\n", i++, node);
+			component_match_add_release(dev, &match, release_of,
+						    compare_of, of_node_get(node));
+			continue;
+                }
+
+		dev_info(dev, "initializing self component: %pOF\n", node);
 
 		comp = devm_kzalloc(dev, sizeof(*comp), GFP_KERNEL);
 		if (!comp) {
 			ret = -ENOMEM;
 			goto err_comp;
 		}
-		mdp->comp[comp_id] = comp;
+		mtk_mdp_register_component(mdp, comp, comp_id);
 
 		ret = mtk_mdp_comp_init(dev, node, comp, comp_id);
 		if (ret)
 			goto err_comp;
 
-		/* don't add the current device as a component because it will
-		 * be registerd as a master at the end of this function */
-		if (comp->dev == dev)
-			continue;
-
-		component_match_add_release(dev, &match, release_of,
-		                            compare_of, comp->dev_node);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -242,7 +269,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
-	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", mdp->id);
 
 	return component_master_add_with_match(dev, &mtk_mdp_com_ops, match);

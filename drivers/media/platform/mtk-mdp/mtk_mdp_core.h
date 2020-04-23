@@ -221,6 +221,10 @@ struct mtk_mdp_ctx {
 
 extern int mtk_mdp_dbg_level;
 
+extern int mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
+				       struct mtk_mdp_comp *comp,
+				       int comp_id);
+
 #if defined(DEBUG)
 
 #define mtk_mdp_dbg(level, fmt, args...)				 \

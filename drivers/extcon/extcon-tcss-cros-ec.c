@@ -361,10 +361,13 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 			PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
 }
 
-static bool cros_ec_tcss_port_connected(u8 port, void __iomem *status_reg)
+static bool cros_ec_tcss_port_connected(u8 port, struct cros_ec_tcss_info *info)
 {
-	void __iomem *reg = status_reg + (IOM_REG_LEN * port);
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	void __iomem *reg;
 
+	reg = info->iom_port_status +
+	      (IOM_REG_LEN * (tcss_info->usb3_port - 1));
 	return !!(ioread32(reg) & IOM_PORT_STATUS_CONNECTED);
 }
 
@@ -435,7 +438,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	 * TCSS mux configuration by IOM. Hence, bail out on duplicate
 	 * requests with success.
 	 */
-	connected = cros_ec_tcss_port_connected(port, info->iom_port_status);
+	connected = cros_ec_tcss_port_connected(port, info);
 	dev_dbg(info->dev, "port %u connected status %u\n", port, connected);
 
 	if (req_type == PMC_IPC_DIS_REQ_RES && !connected) {

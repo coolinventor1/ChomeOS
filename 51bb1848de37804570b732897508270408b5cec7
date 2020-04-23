@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd651e03_89b2ea51",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "this \"struct device *dev\" isn\u0027t used...",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218f0a93_2461dbc6",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "as another cleanup, we can remove the \"struct device *dev\" from _clock_on/_off().",
+      "range": {
+        "startLine": 80,
+        "startChar": 27,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b321cf_4375f237",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "This silliness goes away if you just skip \"registering\" RDMA0 with the mdp device.\n\nmtk_mdp_comp_clock_on() is being called by the \"mdp\" device (actually the RDMA0\u0027s pm_runtime_resume() handler - that\u0027s why we have to do this tricky step not to call pm_runtime_get_sync(rdma0) in the middle of its own resume - to avoid a deadlock/hang.\n\nWe can avoid this by just not adding it to \"mdp-\u003ecomp[]\" in the first place.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44adeda7_8754f2f0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "move to probe() and I think it becomes:\n\n comp_type \u003d of_device_get_match_data(\u0026pdev-\u003edev);",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 49
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552bebfe_03b770f1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "move this to probe() and stash using platform_set_drvdata(pdev, data);",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc60122_652d7ff0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "only these two go in .bind() the rest can be put in probe().",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 0
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb2413a_348bb579",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "struct mtk_mdp_dev *mdp \u003d dev_get_drvdata(dev);",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf3d4b6_d34b7b7d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "no, this should only be in remove()",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650f3f1a_4197fdbc",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "bug fix: this should be in _unregister() but is missing.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 32
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3bc39f_6c5c6bd9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T11:51:32Z",
+      "side": 1,
+      "message": "move pm_runtime_disable() and mtk_mdp_unregister_m2m_device() to unbind(), but not v4l2_device_unregister().",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

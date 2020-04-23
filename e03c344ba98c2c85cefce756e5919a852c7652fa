@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ea3d38af_af6e4e33",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T17:57:09Z",
+      "side": 1,
+      "message": "there is no response for this command, its only returns success or fail",
+      "range": {
+        "startLine": 176,
+        "startChar": 9,
+        "endLine": 176,
+        "endChar": 52
+      },
+      "revId": "e03c344ba98c2c85cefce756e5919a852c7652fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0954f20_fa74cb64",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2

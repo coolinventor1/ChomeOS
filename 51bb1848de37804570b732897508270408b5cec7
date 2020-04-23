@@ -163,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "dc9adf25_7c71da30",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T12:07:50Z",
+      "side": 1,
+      "message": "note: I think this is all that is actually needed for \"rdma0\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cf3d4b6_d34b7b7d",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 2
@@ -179,6 +202,29 @@
         "startChar": 0,
         "endLine": 137,
         "endChar": 40
+      },
+      "revId": "51bb1848de37804570b732897508270408b5cec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f346accb_cb92dbdd",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T12:07:50Z",
+      "side": 1,
+      "message": "I think all of this can be removed.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
       },
       "revId": "51bb1848de37804570b732897508270408b5cec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

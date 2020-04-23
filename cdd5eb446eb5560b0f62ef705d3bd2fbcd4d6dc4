@@ -519,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "a2e16182_7a1fbde8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-23T12:04:21Z",
+      "side": 1,
+      "message": "yeah, but -\u003eprobe() is better.  Why? So we can do it early when all the devices are probing in parallel, not later in the critical path when master is waiting for its slaves to complete their bind().\n\nIn other words, do all the stuff you can in probe(), and leave .bind() only for the parts of initialization that require synchronization between master and slave:  For slave, defer initialization parts that require master to be ready to listen for slaves (ie registration); for master, defer only intializing the parts that rely on the slaves being completely done their own .bind (ie the parts that require slaves to have already registered).",
+      "parentUuid": "522ac9ba_4f0b408c",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72cc40f4_3a5161ea",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9

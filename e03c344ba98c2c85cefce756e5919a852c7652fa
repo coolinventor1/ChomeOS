@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0954f20_fa74cb64",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:10:22Z",
+      "side": 1,
+      "message": "version is - 0",
+      "range": {
+        "startLine": 184,
+        "startChar": 52,
+        "endLine": 184,
+        "endChar": 53
+      },
+      "revId": "e03c344ba98c2c85cefce756e5919a852c7652fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615ca682_5d4e0e80",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:10:22Z",
+      "side": 1,
+      "message": "need to add a TODO to handle when HID device attached?",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 0
+      },
+      "revId": "e03c344ba98c2c85cefce756e5919a852c7652fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

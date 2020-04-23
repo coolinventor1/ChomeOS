@@ -245,6 +245,5 @@ ap_h1_spi: &spi6 {};
 			  "AP_TS_PEN_I2C_SCL",
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL",
-			  "",
 			  "";
 };

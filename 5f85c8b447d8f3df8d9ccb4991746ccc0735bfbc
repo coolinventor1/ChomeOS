@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b9038f0_031eb2b4",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-23T16:28:42Z",
+      "side": 1,
+      "message": "Is this cast necessary?",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2052e8d2_6be2149d",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2020-04-22T03:48:15Z",
       "side": 1,
       "message": "uinptr_t is probably the right type here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b43c17_83788537",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-23T16:28:42Z",
+      "side": 1,
+      "message": "I don\u0027t remember seeing uintptr_t in the kernel C too much. One would typically make it unsigned long, which is also the type used by the kernel for PFNs:\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/include/asm-generic/memory_model.h;rcl\u003db24413180f5600bcb3bb70fbed5cf186b60864bd;l\u003d34",
+      "parentUuid": "2052e8d2_6be2149d",
       "range": {
         "startLine": 13,
         "startChar": 1,
@@ -42,6 +89,47 @@
         "endLine": 26,
         "endChar": 1
       },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "952cc28c_9d73f198",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-23T16:28:42Z",
+      "side": 1,
+      "message": "dma_alloc_coherent() eventually calls the .alloc() callback from dma_map_ops. Wouldn\u0027t this actually cause an infinite recursion?\n\nI believe we just don\u0027t want to provide this callback, which would make the core wrappers try to allocate from the reserved memory or fail if it doesn\u0027t work out.\n\nAs for whether we want drivers to access memory in that pool, I\u0027m afraid we don\u0027t have a choice - the API provides such functionality, the drivers are free to use it and there are legitimate cases where such allocation is the right thing to do, e.g. when the driver correctly assumes that such data could be subject to corruption by the hardware at any time and handles such cases.\n\nIf a driver uses dma_alloc_*() and doesn\u0027t handle such memory cautiously enough, it needs to be fixed.",
+      "parentUuid": "709fa055_2abbbfbe",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51f39ea_479a9be4",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-23T16:28:42Z",
+      "side": 1,
+      "message": "Ditto.",
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -95,6 +183,24 @@
       "side": 1,
       "message": "^^ I think the comment just above is wrong (the first one is better). Take 2.\n\nI\u0027m mixing things up because at the driver level, we are using the streaming API (dma_[un]map_single), but inside this, we are using dma_alloc_coherent which allocates coherent memory (IIUC, that means uncached memory on ARM).\n\nI believe the memory copy may be slower in that case (but only for reads, writes are as fast as cached memory? Which may explain why only RX suffers).\n\nClaire: it should be possible to benchmark this (with larger allocations).\n\nI believe the solution here would be to find a (clean) way to allocate normal memory from the memory region, and call the underlying dma_direct_[un]map_page functions to map/unmap the pages as required, so that you can still use the cache for the copies.",
       "parentUuid": "bc8493fe_a7092225",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25741156_a29b608e",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-23T16:28:42Z",
+      "side": 1,
+      "message": "dma_alloc_from_dev_coherent() should allow allocating memory from the reserved memory area. The caveat is that the reserved area is expected to be coherent and by default its kernel mapping is remapped to be uncached on systems without coherent DMA, like ARM64. The framework was useful for managing the buffers shared with SCP on kukui as well, so I think it might be a good idea to generalize it to allow non-coherent memory allocations as well.",
+      "parentUuid": "dcb3de99_1b70df78",
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

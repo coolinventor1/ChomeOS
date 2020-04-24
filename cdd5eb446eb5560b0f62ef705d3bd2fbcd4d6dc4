@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "23bb765c_f960a1f1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86cdab4_9a6936c7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "010af827_e73b3958",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3686aba0_4ebf80d5",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "done in https://crrev.com/c/2162505",
+      "parentUuid": "010af827_e73b3958",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "090c838a_e1d48ac2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "done in https://crrev.com/c/2162505",
+      "parentUuid": "2cc01640_9779a2d4",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6bdf996_65f04d0b",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
         "patchSetId": 9
@@ -105,6 +177,30 @@
       "writtenOn": "2020-04-21T08:41:24Z",
       "side": 1,
       "message": "shouldn\u0027t need this anymore once this is the private_data of the component device.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d7e6db_d6ec18d8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "It looks like mtk_mdp_comp_clock_on, which gets only a component structure ptr wants to call pm_runtime_get_sync() on the associated device. We need to work around that if we remove this.",
+      "parentUuid": "e6bdf996_65f04d0b",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "117afcf1_55a83e6e",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107a2ef6_471f39e3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bed0bf8_d4fd645c",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
         "patchSetId": 9
@@ -160,6 +280,30 @@
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60da4dbf_c719d475",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/2162505",
+      "parentUuid": "1bed0bf8_d4fd645c",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "a75889af_a3b1c2d4",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for having an inline extern struct definition rather than putting it in a header file?",
+      "parentUuid": "44a7437a_40a7cc85",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0402bd36_64662744",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9
@@ -197,6 +365,30 @@
       "writtenOn": "2020-04-21T08:41:24Z",
       "side": 1,
       "message": "Eventually I\u0027d like to propose we replace this open coded list of component compatibles with an array-of-components property in the mdp devicetree node, such that in its probe, this mdp driver can just iterate over the list of phandles to know which components it should be including as its component match.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e9973e_e7af2c4b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Watch this space.",
+      "parentUuid": "0402bd36_64662744",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -279,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "94dbb2b8_a0d66dd0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "changed in https://crrev.com/c/2162510",
+      "parentUuid": "d525a0bd_e99981c4",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7d6b26_460abaa3",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9
@@ -290,6 +506,24 @@
       "writtenOn": "2020-04-21T10:27:35Z",
       "side": 1,
       "message": "For now, do we still need to do any special rdma0 \"bind\" handling here?",
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65b279f_18cde653",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean here. Can you clarify?",
+      "parentUuid": "8d7d6b26_460abaa3",
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -543,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "b70989c3_bbd4a653",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e16182_7a1fbde8",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72cc40f4_3a5161ea",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9
@@ -660,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "83d5bbd9_cfaa9933",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49db96d_31349b59",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 36
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21d407a3_f9d1aff2",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9
@@ -683,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "05b90296_76ae17e4",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d407a3_f9d1aff2",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af3afa14_29a17706",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 9
@@ -703,6 +1009,30 @@
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273f0827_e8325210",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-24T05:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3afa14_29a17706",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

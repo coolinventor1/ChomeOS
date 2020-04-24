@@ -127,6 +127,8 @@
 #define VM_CMD_EN			BIT(0)
 #define TS_VFP_EN			BIT(5)
 
+#define DSI_BIST_CON		0x17C
+
 #define DSI_SHADOW_DEBUG	0x190U
 #define FORCE_COMMIT			BIT(0)
 #define BYPASS_SHADOW			BIT(1)
@@ -266,6 +268,8 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 
 static void mtk_dsi_enable(struct mtk_dsi *dsi)
 {
+	/* HACK: Grey left/right BIST pattern */
+	writel(0x0140, dsi->regs + DSI_BIST_CON);
 	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_EN, DSI_EN);
 }
 

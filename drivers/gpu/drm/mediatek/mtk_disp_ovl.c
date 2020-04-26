@@ -135,10 +135,6 @@ static void mtk_ovl_bypass_shadow(struct mtk_ddp_comp *comp)
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 
 	if (ovl->data->has_shadow) {
-		pr_err("disable ovl shadow\n");
-		mtk_ddp_write_mask(NULL, OVL_READ_WORK_REG, comp,
-				   DISP_REG_OVL_EN,
-				   OVL_READ_WORK_REG);
 		mtk_ddp_write_mask(NULL, OVL_BYPASS_SHADOW, comp,
 				   DISP_REG_OVL_EN,
 				   OVL_BYPASS_SHADOW);

@@ -369,7 +369,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		else
 			prev = DDP_COMPONENT_ID_MAX;
 
-		if (prev == DDP_COMPONENT_OVL0)
+		if (prev == DDP_COMPONENT_OVL0 || prev == DDP_COMPONENT_OVL_2L0)
 			mtk_ddp_comp_bgclr_in_on(comp);
 
 		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);

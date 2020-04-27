@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55cf0822_78705985",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-04-27T10:59:24Z",
+      "side": 0,
+      "message": "Can you change it to # CONFIG_SERAL_8250_CONSOLE is not set?",
+      "revId": "e5863142c953354983ea21125d201a1dd03e73f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

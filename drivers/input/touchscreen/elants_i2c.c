@@ -862,7 +862,7 @@ static void elants_i2c_mt_event(struct elants_data *ts, u8 *buf)
 		"n_fingers: %u, state: %04x\n",  n_fingers, finger_state);
 
 	/* Note: all fingers have the same tool type */
-	tool_type = buf[FW_POS_TOOL_TYPE] & BIT(0) ?
+	tool_type = (buf[FW_POS_TOOL_TYPE] & BIT(0)) ?
 			MT_TOOL_FINGER : MT_TOOL_PALM;
 
 	for (i = 0; i < MAX_CONTACT_NUM && n_fingers; i++) {

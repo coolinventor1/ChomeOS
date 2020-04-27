@@ -135,7 +135,6 @@ static int mtk_mdp_comp_probe(struct platform_device *pdev)
 	if (!comp) {
 		return -ENOMEM;
 	}
-	comp->regs = of_iomap(node, 0);
 	comp->dev = dev;
 
 	for (i = 0; i < ARRAY_SIZE(comp->clk); i++) {

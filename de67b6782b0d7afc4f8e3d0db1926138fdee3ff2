@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa7d5c65_e38d30a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-04-27T19:18:31Z",
+      "side": 1,
+      "message": "Does this need to change to config the pin to be output high? Or maybe it can just be dropped entirely and the reset line can be tied to vdd-supply all the time so we don\u0027t need to do anything. Looks like the driver sends a reset through an i2c transaction.",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

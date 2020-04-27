@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2aa0dfa_ce517f96",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-04-27T11:36:11Z",
+      "side": 1,
+      "message": "alexlau@: Is this work for your use case of FOURCE_KEY_FRAME in the encoder device?",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

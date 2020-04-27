@@ -46,6 +46,30 @@
       "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d234f3b_2cb8e3ba",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-04-27T19:47:57Z",
+      "side": 1,
+      "message": "Ah alright. Leaving it here with a pinconf of a pullup should work even when it\u0027s disconnected. In the future when we connect it again (presumably with some transistor to level shift) the default pull will still be fine.",
+      "parentUuid": "64ca22e2_5a673fc0",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

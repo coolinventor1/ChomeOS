@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ae9a1ad4_b6fd76e5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-27T20:06:56Z",
+      "side": 1,
+      "message": "Yeah, we\u0027ll have to see what the right thing to do for the future is.  As you pointed out the hid-over-i2c doesn\u0027t expect the reset line.  That means it won\u0027t be toggling it.  Depending on how it\u0027s hooked up w/ the level shift it could be a power leak if we leave it in a static state without ever toggling it, right?\n\nFor now I\u0027ll do a pullup though to make it explicit.  ...and I\u0027ll add a comment.",
+      "parentUuid": "3d234f3b_2cb8e3ba",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdccfa9e_26893084",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "writtenOn": "2020-04-27T19:49:43Z",
       "side": 1,
       "message": "this can be bias-pull-up instead?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 3,
+        "endLine": 1142,
+        "endChar": 16
+      },
+      "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423a1b96_865e1c1c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-27T20:06:56Z",
+      "side": 1,
+      "message": "I\u0027d rather not.  I try to not leave pulls on outputs.  I\u0027ve seen too many pin controllers that still left pulls applied even when a pin was in \"output\" (because the GPIO logic and pull logic weren\u0027t connected) and thus you ended up with a permanent power leak.\n\nI change it to override just for lazor.",
+      "parentUuid": "fdccfa9e_26893084",
       "range": {
         "startLine": 1142,
         "startChar": 3,

@@ -22,6 +22,30 @@
       "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ca22e2_5a673fc0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-27T19:44:02Z",
+      "side": 1,
+      "message": "OK, let\u0027s move this out of the dts here.  The solution we were trying was to just remove the inline connector so basically our pin is connected to nothing and the touscreen\u0027s reset pin is connected to nothing.  The touchscreen will have a pull and I guess we\u0027ll rely on the default pull at reboot to \"park\" the pin.\n\nWe probably should try to actually hook the pin up properly on future revisions though, just in case the reset is somehow useful?",
+      "parentUuid": "aa7d5c65_e38d30a4",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "de67b6782b0d7afc4f8e3d0db1926138fdee3ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

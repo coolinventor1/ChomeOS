@@ -97,6 +97,18 @@
 		gpio = <&pio 129 GPIO_ACTIVE_HIGH>;
 	};
 
+	pp1000_dpbrdg: pp1000-dpbrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1000_dpbrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1000_dpbrdg_en>;
+
+		enable-active-high;
+		regulator-always-on;
+
+		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
+	};
+
 	pp1800_mipibrdg: pp1800-mipibrdg {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1800_mipibrdg";
@@ -107,6 +119,18 @@
 		regulator-always-on;
 
 		gpio = <&pio 128 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp1800_dpbrdg: pp1800-dpbrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_dpbrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1800_dpbrdg_en>;
+
+		enable-active-high;
+		regulator-always-on;
+
+		gpio = <&pio 126 GPIO_ACTIVE_HIGH>;
 	};
 
 	/* Probably useless, as we use pp3300_mipibrdg for panel power */
@@ -134,6 +158,18 @@
 		regulator-always-on;
 
 		gpio = <&pio 127 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp3300_dpbrdg: pp3300-dpbrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_dpbrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp3300_dpbrdg_en>;
+
+		enable-active-high;
+		regulator-always-on;
+
+		gpio = <&pio 26 GPIO_ACTIVE_HIGH>;
 	};
 
 	usb_vbus_5v0: fixedregulator@0 {
@@ -212,7 +248,15 @@
 	pinctrl-names = "default", "dpimode";
 	pinctrl-0 = <&dpi_pin_default>;
 	pinctrl-1 = <&dpi_pin_func>;
-	status = "disabled";
+	status = "okay";
+
+	ports {
+		port {
+			dpi_out: endpoint {
+				remote-endpoint = <&anx7625_dp_in>;
+			};
+		};
+	};
 };
 
 &dsi0 {
@@ -446,6 +490,14 @@
 		};
 	};
 
+	i2c7_pins: i2c7 {
+		pins_bus {
+			pinmux = <PINMUX_GPIO124__FUNC_SCL7>,
+				 <PINMUX_GPIO125__FUNC_SDA7>;
+			bias-pull-up;
+		};
+	};
+
 	pp1000_mipibrdg_en: pp1000-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO129__FUNC_GPIO129>;
@@ -453,9 +505,23 @@
 		};
 	};
 
+	pp1000_dpbrdg_en: pp1000-dpbrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+			output-low;
+		};
+	};
+
 	pp1800_mipibrdg_en: pp1800-mipibrd-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO128__FUNC_GPIO128>;
+			output-low;
+		};
+	};
+
+	pp1800_dpbrdg_en: pp1800-dpbrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO126__FUNC_GPIO126>;
 			output-low;
 		};
 	};
@@ -494,9 +560,29 @@
 		};
 	};
 
+	anx7625_dp_pins: anx7625-dp-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>,
+				 <PINMUX_GPIO9__FUNC_GPIO9>;
+			output-low;
+		};
+		pins2 {
+			pinmux = <PINMUX_GPIO0__FUNC_GPIO0>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	pp3300_mipibrdg_en: pp3300-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO127__FUNC_GPIO127>;
+			output-low;
+		};
+	};
+
+	pp3300_dpbrdg_en: pp3300-dpbrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO26__FUNC_GPIO26>;
 			output-low;
 		};
 	};
@@ -636,6 +722,36 @@
 	clock-frequency = <100000>;
 
 	/* TODO: Add SAR sensor. */
+};
+
+&i2c7 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c7_pins>;
+	status = "okay";
+	clock-frequency = <100000>;
+
+	anx_bridge_dp: anx7625@58 {
+		compatible = "analogix,anx7625";
+		reg = <0x58>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&anx7625_dp_pins>;
+		panel_flags = <2>;
+		enable-gpios = <&pio 8 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 9 GPIO_ACTIVE_HIGH>;
+		vdd10-supply = <&pp1000_dpbrdg>;
+		vdd18-supply = <&pp1800_dpbrdg>;
+		vdd33-supply = <&pp3300_dpbrdg>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@1 {
+			reg = <1>;
+
+			anx7625_dp_in: endpoint {
+				remote-endpoint = <&dpi_out>;
+			};
+		};
+	};
 };
 
 &nor_flash {

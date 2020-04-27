@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15195e74_53994e46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4d2043_74c7a316",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dc00b66_40460659",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 10
@@ -39,6 +57,30 @@
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eceb5b9_63bf4a40",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:38:57Z",
+      "side": 1,
+      "message": "we separeted capture format in patch#11, h264 and vp8 formats",
+      "parentUuid": "3dc00b66_40460659",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "86e493a6_50cadd3a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:38:57Z",
+      "side": 1,
+      "message": "mtk_vcodec_init_enc_pm called in probe, so pm_enable called in probe already",
+      "parentUuid": "2bfcdb59_a09c9b43",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33857647_349e8170",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10
@@ -117,6 +177,24 @@
       "writtenOn": "2020-04-15T16:13:18Z",
       "side": 1,
       "message": "Shouldn\u0027t this be always called in remove?",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73ef4b7_5e410c9a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:38:57Z",
+      "side": 1,
+      "message": "mtk_vcodec_release_enc_pm called in remove, pm_disable called in remove already",
+      "parentUuid": "33857647_349e8170",
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -143,6 +221,30 @@
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c6d6cf_445e3e10",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:38:57Z",
+      "side": 1,
+      "message": "we try to make coding style alignment, call mtk_vcodec_enc_XXX in vcodec_enc_driver, so encapsulate a new API for pm_runtime_*",
+      "parentUuid": "c3c5e890_726f09f2",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

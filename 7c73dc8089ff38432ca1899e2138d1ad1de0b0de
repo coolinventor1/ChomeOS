@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab96c3c1_fb0cff27",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2020-04-27T21:17:01Z",
+      "side": 1,
+      "message": "Please just output high on this pin instead (or ideally wiggle it like a normal reset in the driver). Let\u0027s assume this bug gets fixed in later versions. Making it output high will:\n1. not hurt in an unreworked rev0\n2. help with prototyping a change for rev1 and beyond.\n3. smaller diff with rev1\n4. bias-pull-up is still ugly for something that\u0027s supposed to be an output (In the spirit of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2167384/1/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi#1142)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 15
+      },
+      "revId": "7c73dc8089ff38432ca1899e2138d1ad1de0b0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

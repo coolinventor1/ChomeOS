@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b86a0c37_effc1299",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-27T07:30:13Z",
+      "side": 1,
+      "message": "to fix this we should probably register the \"struct device *\" with the master rather then the comp; then in the clock_on()/_off() we can extract the comp from the device\u0027 private data.\n\nHowever, maybe let\u0027s not worry about that and just keep the struct device back pointer here.",
+      "parentUuid": "c0d7e6db_d6ec18d8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "107a2ef6_471f39e3",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
         "patchSetId": 9
@@ -572,6 +596,24 @@
       "side": 1,
       "message": "I\u0027m not sure what you mean here. Can you clarify?",
       "parentUuid": "8d7d6b26_460abaa3",
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d385b64a_191a7e0b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-27T07:30:13Z",
+      "side": 1,
+      "message": "rdma0 is the one component that\u0027s different since it is handled by this mdp driver and not the separate comp driver.\n\nWe used to be handle along with the other devices through mtk_mdp_comp_init(), but we are now no longer calling mtk_mdp_comp_init() for rdma0.\n\nSo, we need a little special processing here to find rdma0\u0027s clocks, and to enable/disable them in mtk_mdp_clock_on/_off().",
+      "parentUuid": "d65b279f_18cde653",
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

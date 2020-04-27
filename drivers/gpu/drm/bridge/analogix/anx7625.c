@@ -1347,7 +1347,7 @@ static int anx7625_parse_dt(struct device *dev,
 	if (pdata->panel_flags == 1)
 		pdata->internal_panel = 1;
 	else if (pdata->panel_flags == 2)
-		pdata->extcon_supported = 1;
+		pdata->extcon_supported = 0;
 	DRM_DEV_DEBUG_DRIVER(dev, "%s support extcon, %s internal panel\n",
 			     pdata->extcon_supported ? "" : "not",
 			     pdata->internal_panel ? "has" : "no");

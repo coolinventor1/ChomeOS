@@ -22,6 +22,30 @@
       "revId": "8b8c2d92b744cf4cfc57f9b1fa71ea25a89fb6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec82905_49ee0746",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T19:18:35Z",
+      "side": 1,
+      "message": "TODO comments inside files are frowned upon, based on my earlier upstreaming work.\nhttps://partnerissuetracker.corp.google.com/issues/153589526#comment4 does the equivalent outside this source file.",
+      "parentUuid": "4a823127_71635461",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 1
+      },
+      "revId": "8b8c2d92b744cf4cfc57f9b1fa71ea25a89fb6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

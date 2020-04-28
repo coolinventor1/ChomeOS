@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f619b3b_46fc6b86",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2020-04-28T03:29:42Z",
+      "side": 1,
+      "message": "Does the sleep need to be here and does it need to be this long? Anything interesting happening inside uart_register_driver?",
+      "revId": "83ecd249b14526ddc0550965dae6490cf05c3ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

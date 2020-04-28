@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c723a33_ca46f330",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2020-04-28T18:45:45Z",
+      "side": 1,
+      "message": "Should this go inside serial8250_isa_init_ports?",
+      "revId": "510a214ce538dd9a2b3d9f5f170b3dd69297c67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

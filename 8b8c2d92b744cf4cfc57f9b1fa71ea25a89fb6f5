@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a823127_71635461",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-28T02:49:43Z",
+      "side": 1,
+      "message": "Nit: A TODO note as discussed in previous revision would be good",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 1
+      },
+      "revId": "8b8c2d92b744cf4cfc57f9b1fa71ea25a89fb6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

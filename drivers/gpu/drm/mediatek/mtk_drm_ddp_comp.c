@@ -66,11 +66,6 @@
 #define DISP_DITHER_SIZE			0x0030
 #define DITHER_REG(idx)				(0x100 + (idx) * 4)
 
-#define DISP_GAMMA_EN				0x0000
-#define DISP_GAMMA_CFG				0x0020
-#define DISP_GAMMA_SIZE				0x0030
-#define DISP_GAMMA_LUT				0x0700
-
 #define DISP_POSTMASK_EN			0x0000
 #define DISP_POSTMASK_CFG			0x0020
 #define DISP_POSTMASK_SIZE			0x0030
@@ -82,9 +77,6 @@
 #define UFO_BYPASS				BIT(2)
 
 #define AAL_EN					BIT(0)
-
-#define GAMMA_EN				BIT(0)
-#define GAMMA_LUT_EN				BIT(1)
 
 #define DISP_DITHERING				BIT(2)
 #define DITHER_LSB_ERR_SHIFT_R(x)		(((x) & 0x7) << 28)
@@ -102,249 +94,249 @@
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
 void mtk_ddp_write(struct cmdq_pkt *cmdq_pkt, unsigned int value,
-		   struct mtk_ddp_comp *comp, unsigned int offset)
+	   struct mtk_ddp_comp *comp, unsigned int offset)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (cmdq_pkt)
-		cmdq_pkt_write(cmdq_pkt, comp->subsys,
-			       comp->regs_pa + offset, value);
-	else
+if (cmdq_pkt)
+	cmdq_pkt_write(cmdq_pkt, comp->subsys,
+		       comp->regs_pa + offset, value);
+else
 #endif
-		writel(value, comp->regs + offset);
+	writel(value, comp->regs + offset);
 }
 
 void mtk_ddp_write_relaxed(struct cmdq_pkt *cmdq_pkt, unsigned int value,
-			   struct mtk_ddp_comp *comp,
-			   unsigned int offset)
+		   struct mtk_ddp_comp *comp,
+		   unsigned int offset)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (cmdq_pkt)
-		cmdq_pkt_write(cmdq_pkt, comp->subsys,
-			       comp->regs_pa + offset, value);
-	else
+if (cmdq_pkt)
+	cmdq_pkt_write(cmdq_pkt, comp->subsys,
+		       comp->regs_pa + offset, value);
+else
 #endif
-		writel_relaxed(value, comp->regs + offset);
+	writel_relaxed(value, comp->regs + offset);
 }
 
 void mtk_ddp_write_mask(struct cmdq_pkt *cmdq_pkt,
-			unsigned int value,
-			struct mtk_ddp_comp *comp,
-			unsigned int offset,
-			unsigned int mask)
+		unsigned int value,
+		struct mtk_ddp_comp *comp,
+		unsigned int offset,
+		unsigned int mask)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (cmdq_pkt) {
-		cmdq_pkt_write_mask(cmdq_pkt, comp->subsys,
-				    comp->regs_pa + offset, value, mask);
-	} else {
+if (cmdq_pkt) {
+	cmdq_pkt_write_mask(cmdq_pkt, comp->subsys,
+			    comp->regs_pa + offset, value, mask);
+} else {
 #endif
-		u32 tmp = readl(comp->regs + offset);
+	u32 tmp = readl(comp->regs + offset);
 
-		tmp = (tmp & ~mask) | (value & mask);
-		writel(tmp, comp->regs + offset);
+	tmp = (tmp & ~mask) | (value & mask);
+	writel(tmp, comp->regs + offset);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	}
+}
 #endif
 }
 
 void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
-		    unsigned int CFG, struct cmdq_pkt *cmdq_pkt)
+	    unsigned int CFG, struct cmdq_pkt *cmdq_pkt)
 {
-	/* If bpc equal to 0, the dithering function didn't be enabled */
-	if (bpc == 0)
-		return;
+/* If bpc equal to 0, the dithering function didn't be enabled */
+if (bpc == 0)
+	return;
 
-	if (bpc >= MTK_MIN_BPC) {
-		mtk_ddp_write(cmdq_pkt, 0, comp, DISP_DITHER_5);
-		mtk_ddp_write(cmdq_pkt, 0, comp, DISP_DITHER_7);
-		mtk_ddp_write(cmdq_pkt,
-			      DITHER_LSB_ERR_SHIFT_R(MTK_MAX_BPC - bpc) |
-			      DITHER_ADD_LSHIFT_R(MTK_MAX_BPC - bpc) |
-			      DITHER_NEW_BIT_MODE,
-			      comp, DISP_DITHER_15);
-		mtk_ddp_write(cmdq_pkt,
-			      DITHER_LSB_ERR_SHIFT_B(MTK_MAX_BPC - bpc) |
-			      DITHER_ADD_LSHIFT_B(MTK_MAX_BPC - bpc) |
-			      DITHER_LSB_ERR_SHIFT_G(MTK_MAX_BPC - bpc) |
-			      DITHER_ADD_LSHIFT_G(MTK_MAX_BPC - bpc),
-			      comp, DISP_DITHER_16);
-		mtk_ddp_write(cmdq_pkt, DISP_DITHERING, comp, CFG);
-	}
+if (bpc >= MTK_MIN_BPC) {
+	mtk_ddp_write(cmdq_pkt, 0, comp, DISP_DITHER_5);
+	mtk_ddp_write(cmdq_pkt, 0, comp, DISP_DITHER_7);
+	mtk_ddp_write(cmdq_pkt,
+		      DITHER_LSB_ERR_SHIFT_R(MTK_MAX_BPC - bpc) |
+		      DITHER_ADD_LSHIFT_R(MTK_MAX_BPC - bpc) |
+		      DITHER_NEW_BIT_MODE,
+		      comp, DISP_DITHER_15);
+	mtk_ddp_write(cmdq_pkt,
+		      DITHER_LSB_ERR_SHIFT_B(MTK_MAX_BPC - bpc) |
+		      DITHER_ADD_LSHIFT_B(MTK_MAX_BPC - bpc) |
+		      DITHER_LSB_ERR_SHIFT_G(MTK_MAX_BPC - bpc) |
+		      DITHER_ADD_LSHIFT_G(MTK_MAX_BPC - bpc),
+		      comp, DISP_DITHER_16);
+	mtk_ddp_write(cmdq_pkt, DISP_DITHERING, comp, CFG);
+}
 }
 
 static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
-			  unsigned int h, unsigned int vrefresh,
-			  unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		  unsigned int h, unsigned int vrefresh,
+		  unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_OD_SIZE);
-	mtk_ddp_write(cmdq_pkt, OD_RELAYMODE, comp, DISP_OD_CFG);
-	mtk_dither_set(comp, bpc, DISP_OD_CFG, cmdq_pkt);
+mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_OD_SIZE);
+mtk_ddp_write(cmdq_pkt, OD_RELAYMODE, comp, DISP_OD_CFG);
+mtk_dither_set(comp, bpc, DISP_OD_CFG, cmdq_pkt);
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp)
 {
-	writel(1, comp->regs + DISP_OD_EN);
+writel(1, comp->regs + DISP_OD_EN);
 }
 
 static void mtk_ufoe_start(struct mtk_ddp_comp *comp)
 {
-	writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
+writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
 }
 
 static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
-			   unsigned int h, unsigned int vrefresh,
-			   unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		   unsigned int h, unsigned int vrefresh,
+		   unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_AAL_SIZE);
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_AAL_OUTPUT_SIZE);
+mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_AAL_SIZE);
+mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_AAL_OUTPUT_SIZE);
 
-	mtk_ddp_write_mask(NULL, AAL_RELAY_MODE, comp, DISP_AAL_CFG,
-			   AAL_RELAY_MODE | AAL_ENGINE_EN);
+mtk_ddp_write_mask(NULL, AAL_RELAY_MODE, comp, DISP_AAL_CFG,
+		   AAL_RELAY_MODE | AAL_ENGINE_EN);
 }
 
 static void mtk_aal_start(struct mtk_ddp_comp *comp)
 {
-	writel(AAL_EN, comp->regs + DISP_AAL_EN);
+writel(AAL_EN, comp->regs + DISP_AAL_EN);
 }
 
 static void mtk_aal_stop(struct mtk_ddp_comp *comp)
 {
-	writel_relaxed(0x0, comp->regs + DISP_AAL_EN);
+writel_relaxed(0x0, comp->regs + DISP_AAL_EN);
 }
 
 static void mtk_aal_bypass_shadow(struct mtk_ddp_comp *comp)
 {
-	mtk_ddp_write_mask(NULL, AAL_BYPASS_SHADOW, comp,
-			   DISP_AAL_SHADOW_CTRL,
-			   AAL_BYPASS_SHADOW);
+mtk_ddp_write_mask(NULL, AAL_BYPASS_SHADOW, comp,
+		   DISP_AAL_SHADOW_CTRL,
+		   AAL_BYPASS_SHADOW);
 }
 
 static void mtk_ccorr_config(struct mtk_ddp_comp *comp, unsigned int w,
-			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		     unsigned int h, unsigned int vrefresh,
+		     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_CCORR_SIZE);
-	mtk_ddp_write(cmdq_pkt, CCORR_ENGINE_EN, comp, DISP_CCORR_CFG);
+mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_CCORR_SIZE);
+mtk_ddp_write(cmdq_pkt, CCORR_ENGINE_EN, comp, DISP_CCORR_CFG);
 }
 
 static void mtk_ccorr_start(struct mtk_ddp_comp *comp)
 {
-	writel(CCORR_EN, comp->regs + DISP_CCORR_EN);
+writel(CCORR_EN, comp->regs + DISP_CCORR_EN);
 }
 
 static void mtk_ccorr_stop(struct mtk_ddp_comp *comp)
 {
-	writel_relaxed(0x0, comp->regs + DISP_CCORR_EN);
+writel_relaxed(0x0, comp->regs + DISP_CCORR_EN);
 }
 
 /* Converts a DRM S31.32 value to the HW S1.10 format. */
 static u16 mtk_ctm_s31_32_to_s1_10(u64 in)
 {
-	u16 r;
+u16 r;
 
-	/* Sign bit. */
-	r = in & BIT_ULL(63) ? BIT(11) : 0;
+/* Sign bit. */
+r = in & BIT_ULL(63) ? BIT(11) : 0;
 
-	if ((in & GENMASK_ULL(62, 33)) > 0) {
-		/* identity value 0x100000000 -> 0x400, */
-		/* if bigger this, set it to max 0x7ff. */
-		r |= GENMASK(10, 0);
-	} else {
-		/* take the 11 most important bits. */
-		r |= (in >> 22) & GENMASK(10, 0);
-	}
+if ((in & GENMASK_ULL(62, 33)) > 0) {
+	/* identity value 0x100000000 -> 0x400, */
+	/* if bigger this, set it to max 0x7ff. */
+	r |= GENMASK(10, 0);
+} else {
+	/* take the 11 most important bits. */
+	r |= (in >> 22) & GENMASK(10, 0);
+}
 
-	return r;
+return r;
 }
 
 static void mtk_ccorr_ctm_set(struct mtk_ddp_comp *comp,
-			      struct drm_crtc_state *state)
+		      struct drm_crtc_state *state)
 {
-	struct drm_property_blob *blob = state->ctm;
-	struct drm_color_ctm *ctm;
-	const u64 *input;
-	uint16_t coeffs[9] = { 0 };
-	int i;
-	struct cmdq_pkt *cmdq_pkt = NULL;
+struct drm_property_blob *blob = state->ctm;
+struct drm_color_ctm *ctm;
+const u64 *input;
+uint16_t coeffs[9] = { 0 };
+int i;
+struct cmdq_pkt *cmdq_pkt = NULL;
 
-	if (!blob)
-		return;
+if (!blob)
+	return;
 
-	ctm = (struct drm_color_ctm *)blob->data;
-	input = ctm->matrix;
+ctm = (struct drm_color_ctm *)blob->data;
+input = ctm->matrix;
 
-	for (i = 0; i < ARRAY_SIZE(coeffs); i++)
-		coeffs[i] = mtk_ctm_s31_32_to_s1_10(input[i]);
+for (i = 0; i < ARRAY_SIZE(coeffs); i++)
+	coeffs[i] = mtk_ctm_s31_32_to_s1_10(input[i]);
 
-	mtk_ddp_write(cmdq_pkt, coeffs[0] << 16 | coeffs[1],
-		      comp, DISP_CCORR_COEF_0);
-	mtk_ddp_write(cmdq_pkt, coeffs[2] << 16 | coeffs[3],
-		      comp, DISP_CCORR_COEF_1);
-	mtk_ddp_write(cmdq_pkt, coeffs[4] << 16 | coeffs[5],
-		      comp, DISP_CCORR_COEF_2);
-	mtk_ddp_write(cmdq_pkt, coeffs[6] << 16 | coeffs[7],
-		      comp, DISP_CCORR_COEF_3);
-	mtk_ddp_write(cmdq_pkt, coeffs[8] << 16,
-		      comp, DISP_CCORR_COEF_4);
+mtk_ddp_write(cmdq_pkt, coeffs[0] << 16 | coeffs[1],
+	      comp, DISP_CCORR_COEF_0);
+mtk_ddp_write(cmdq_pkt, coeffs[2] << 16 | coeffs[3],
+	      comp, DISP_CCORR_COEF_1);
+mtk_ddp_write(cmdq_pkt, coeffs[4] << 16 | coeffs[5],
+	      comp, DISP_CCORR_COEF_2);
+mtk_ddp_write(cmdq_pkt, coeffs[6] << 16 | coeffs[7],
+	      comp, DISP_CCORR_COEF_3);
+mtk_ddp_write(cmdq_pkt, coeffs[8] << 16,
+	      comp, DISP_CCORR_COEF_4);
 }
 
 static void mtk_ccorr_bypass_shadow(struct mtk_ddp_comp *comp)
 {
-	mtk_ddp_write_mask(NULL, CCORR_BYPASS_SHADOW, comp,
-			   DISP_CCORR_SHADOW,
-			   CCORR_BYPASS_SHADOW);
+mtk_ddp_write_mask(NULL, CCORR_BYPASS_SHADOW, comp,
+		   DISP_CCORR_SHADOW,
+		   CCORR_BYPASS_SHADOW);
 }
 
 static void mtk_dither_config(struct mtk_ddp_comp *comp, unsigned int w,
-			      unsigned int h, unsigned int vrefresh,
-			      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		      unsigned int h, unsigned int vrefresh,
+		      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
-	bool enable = true;
+bool enable = true;
 
-	const u32 dither_setting[] = {
-		0x00000000, /* 5 */
-		0x00003002, /* 6 */
-		0x00000000, /* 7 */
-		0x00000000, /* 8 */
-		0x00000000, /* 9 */
-		0x00000000, /* 10 */
-		0x00000000, /* 11 */
-		0x00000011, /* 12 */
-		0x00000000, /* 13 */
-		0x00000000, /* 14 */
-	};
+const u32 dither_setting[] = {
+	0x00000000, /* 5 */
+	0x00003002, /* 6 */
+	0x00000000, /* 7 */
+	0x00000000, /* 8 */
+	0x00000000, /* 9 */
+	0x00000000, /* 10 */
+	0x00000000, /* 11 */
+	0x00000011, /* 12 */
+	0x00000000, /* 13 */
+	0x00000000, /* 14 */
+};
 
-	if (bpc == 6) {
-		mtk_ddp_write(cmdq_pkt, 0x40400001, comp, DITHER_REG(15));
-		mtk_ddp_write(cmdq_pkt, 0x40404040, comp, DITHER_REG(16));
-	} else if (bpc == 5) {
-		mtk_ddp_write(cmdq_pkt, 0x50500001, comp, DITHER_REG(15));
-		mtk_ddp_write(cmdq_pkt, 0x50504040, comp, DITHER_REG(16));
-	} else {
-		enable = false;
-	}
+if (bpc == 6) {
+	mtk_ddp_write(cmdq_pkt, 0x40400001, comp, DITHER_REG(15));
+	mtk_ddp_write(cmdq_pkt, 0x40404040, comp, DITHER_REG(16));
+} else if (bpc == 5) {
+	mtk_ddp_write(cmdq_pkt, 0x50500001, comp, DITHER_REG(15));
+	mtk_ddp_write(cmdq_pkt, 0x50504040, comp, DITHER_REG(16));
+} else {
+	enable = false;
+}
 
-	if (enable) {
-		u32 idx;
+if (enable) {
+	u32 idx;
 
-		for (idx = 0; idx < ARRAY_SIZE(dither_setting); idx++)
-			mtk_ddp_write(cmdq_pkt, dither_setting[idx], comp,
-				      DITHER_REG(idx + 5));
-	}
+	for (idx = 0; idx < ARRAY_SIZE(dither_setting); idx++)
+		mtk_ddp_write(cmdq_pkt, dither_setting[idx], comp,
+			      DITHER_REG(idx + 5));
+}
 
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_DITHER_SIZE);
-	mtk_ddp_write(cmdq_pkt, enable ? DITHER_ENGINE_EN : DITHER_RELAY_MODE,
-		      comp, DISP_DITHER_CFG);
+mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_DITHER_SIZE);
+mtk_ddp_write(cmdq_pkt, enable ? DITHER_ENGINE_EN : DITHER_RELAY_MODE,
+	      comp, DISP_DITHER_CFG);
 }
 
 static void mtk_dither_start(struct mtk_ddp_comp *comp)
 {
-	writel(DITHER_EN, comp->regs + DISP_DITHER_EN);
+writel(DITHER_EN, comp->regs + DISP_DITHER_EN);
 }
 
 static void mtk_dither_stop(struct mtk_ddp_comp *comp)
 {
-	writel_relaxed(0x0, comp->regs + DISP_DITHER_EN);
+writel_relaxed(0x0, comp->regs + DISP_DITHER_EN);
 }
 
 static void mtk_dither_bypass_shadow(struct mtk_ddp_comp *comp)
@@ -352,47 +344,6 @@ static void mtk_dither_bypass_shadow(struct mtk_ddp_comp *comp)
 	mtk_ddp_write_mask(NULL, DITHER_BYPASS_SHADOW, comp,
 			   DITHER_REG(0),
 			   DITHER_BYPASS_SHADOW);
-}
-
-static void mtk_gamma_config(struct mtk_ddp_comp *comp, unsigned int w,
-			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
-{
-	mtk_ddp_write(cmdq_pkt, w << 16 | h, comp, DISP_GAMMA_SIZE);
-	mtk_dither_set(comp, bpc, DISP_GAMMA_CFG, cmdq_pkt);
-}
-
-static void mtk_gamma_start(struct mtk_ddp_comp *comp)
-{
-	writel(GAMMA_EN, comp->regs  + DISP_GAMMA_EN);
-}
-
-static void mtk_gamma_stop(struct mtk_ddp_comp *comp)
-{
-	writel_relaxed(0x0, comp->regs  + DISP_GAMMA_EN);
-}
-
-static void mtk_gamma_set(struct mtk_ddp_comp *comp,
-			  struct drm_crtc_state *state)
-{
-	unsigned int i, reg;
-	struct drm_color_lut *lut;
-	void __iomem *lut_base;
-	u32 word;
-
-	if (state->gamma_lut) {
-		reg = readl(comp->regs + DISP_GAMMA_CFG);
-		reg = reg | GAMMA_LUT_EN;
-		writel(reg, comp->regs + DISP_GAMMA_CFG);
-		lut_base = comp->regs + DISP_GAMMA_LUT;
-		lut = (struct drm_color_lut *)state->gamma_lut->data;
-		for (i = 0; i < MTK_LUT_SIZE; i++) {
-			word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
-				(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
-				((lut[i].blue >> 6) & LUT_10BIT_MASK);
-			writel(word, (lut_base + i * 4));
-		}
-	}
 }
 
 static void mtk_postmask_config(struct mtk_ddp_comp *comp, unsigned int w,
@@ -434,13 +385,6 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 	.start = mtk_dither_start,
 	.stop = mtk_dither_stop,
 	.bypass_shadow = mtk_dither_bypass_shadow,
-};
-
-static const struct mtk_ddp_comp_funcs ddp_gamma = {
-	.gamma_set = mtk_gamma_set,
-	.config = mtk_gamma_config,
-	.start = mtk_gamma_start,
-	.stop = mtk_gamma_stop,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_postmask = {
@@ -498,7 +442,7 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_DSI1]	= { MTK_DSI,		1, NULL },
 	[DDP_COMPONENT_DSI2]	= { MTK_DSI,		2, NULL },
 	[DDP_COMPONENT_DSI3]	= { MTK_DSI,		3, NULL },
-	[DDP_COMPONENT_GAMMA]	= { MTK_DISP_GAMMA,	0, &ddp_gamma },
+	[DDP_COMPONENT_GAMMA]	= { MTK_DISP_GAMMA,	0, NULL },
 	[DDP_COMPONENT_OD0]	= { MTK_DISP_OD,	0, &ddp_od },
 	[DDP_COMPONENT_OD1]	= { MTK_DISP_OD,	1, &ddp_od },
 	[DDP_COMPONENT_OVL0]	= { MTK_DISP_OVL,	0, NULL },

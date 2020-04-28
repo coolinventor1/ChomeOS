@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "cd02cbd6_da9efcf5",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-28T03:33:53Z",
+      "side": 1,
+      "message": "this is a future cleanup: we will have to pass the device intead when registering the component, and get the component from the device using dev_get_drvdata().",
+      "parentUuid": "c0d7e6db_d6ec18d8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "107a2ef6_471f39e3",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
         "patchSetId": 9
@@ -613,6 +637,24 @@
       "writtenOn": "2020-04-27T07:30:13Z",
       "side": 1,
       "message": "rdma0 is the one component that\u0027s different since it is handled by this mdp driver and not the separate comp driver.\n\nWe used to be handle along with the other devices through mtk_mdp_comp_init(), but we are now no longer calling mtk_mdp_comp_init() for rdma0.\n\nSo, we need a little special processing here to find rdma0\u0027s clocks, and to enable/disable them in mtk_mdp_clock_on/_off().",
+      "parentUuid": "d65b279f_18cde653",
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8472a344_d8668e09",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-28T03:33:53Z",
+      "side": 1,
+      "message": "this requires a fix: we should record on the rdma0 clocks here like we do in mtk_mdp_comp_probe() for all the others.",
       "parentUuid": "d65b279f_18cde653",
       "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ab55a1_512be675",
+        "filename": "virt/lib/platirqforward.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1345866
+      },
+      "writtenOn": "2020-04-28T17:41:42Z",
+      "side": 1,
+      "message": "this call fails (with EINVAL) in case of true - pass-through systems, when host system doesn\u0027t register interrupt descriptor yet. Is there a way to force descriptor initialization for hardware interrupt pass-through sources?",
+      "revId": "6180e45e89e67d248ee865c9e65f3ffd9a718bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
